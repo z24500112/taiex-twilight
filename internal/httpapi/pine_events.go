@@ -478,6 +478,20 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			s.writePineDerivedFinancial(w, r, key, exchange, code, end, derived)
 			return
 		}
+		// A generic issuer's field whose TradingView definition combines
+		// provider lines; curated issuers keep their verified statements.
+		if generic, ok := pineGenericFinancialDefinitions[key.Field]; ok && supported && key.Period != "FH" && !tsmc &&
+			len(pineMOPSFinancialSources[key.Symbol]) == 0 && pineBalanceSheetFilings[key.Symbol] == "" {
+			var stock bool
+			if err := s.S.DB.QueryRow(r.Context(), `SELECT EXISTS(SELECT 1 FROM instruments WHERE symbol=$1 AND kind='stock')`, code).Scan(&stock); err != nil {
+				s.dbError(w, err)
+				return
+			}
+			if stock {
+				s.writePineDerivedFinancial(w, r, key, exchange, code, end, generic)
+				return
+			}
+		}
 		if !supported || (key.Period == "TTM" && (metric.dataset == "TaiwanStockBalanceSheet" || metric.key == "EPS")) ||
 			(key.Period != "FQ" && key.Period != "TTM" && key.Period != "FH" && key.Period != "FY") {
 			fail(w, 422, "此財報欄位或會計期間尚未對應本站資料")
@@ -527,6 +541,10 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			dataSQL = pineGenericFinancialRows + pineFinancialAnchor
 			if key.Period != "FH" {
 				dataSQL = pineGenericFinancialRows + pineFiscalCloseFinancialAnchor
+				if key.Field == "TOTAL_NON_CURRENT_ASSETS" || key.Field == "TOTAL_NON_CURRENT_LIABILITIES" {
+					// TradingView subtracts the totals in millions (MediaTek).
+					dataSQL = pineGenericFinancialRows + pineNoncurrentFinancialAnchor
+				}
 			}
 			addend := ""
 			if key.Field == "TOTAL_OPER_EXPENSE" {
@@ -745,7 +763,14 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		if negateExpense && *value != 0 {
 			*value = -*value
 		}
-		if balanceInMillions || incomeInMillions || (key.Function == "financial" && key.Field == "TOTAL_SHARES_OUTSTANDING") {
+		// TradingView's standardized statements keep a provider statement's
+		// currency amounts in millions: a period's exact amount plots as the
+		// double nearest it in millions, times a million (533906.327 million
+		// plots as 533906327000.00006 on MediaTek's daily chart). Curated
+		// issuers keep their own verified precision.
+		computedInMillions := key.Field == "TOTAL_NON_CURRENT_ASSETS" || key.Field == "TOTAL_NON_CURRENT_LIABILITIES"
+		if balanceInMillions || incomeInMillions || (key.Function == "financial" && (key.Field == "TOTAL_SHARES_OUTSTANDING" ||
+			genericFinancial && unit == "TWD" && !(computedInMillions && key.Period != "FH"))) {
 			// Keep the precision of the observed financial series in millions.
 			millions := *value / 1_000_000
 			*value = millions * 1_000_000

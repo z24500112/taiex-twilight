@@ -62,6 +62,15 @@ func pineRatioOf(numerator, denominator []pineTerm, scale float64, unit string) 
 	return pineDerivedFinancial{numerator, denominator, scale, unit}
 }
 
+// pineGenericFinancialDefinitions are supported financial IDs whose
+// TradingView definition combines provider lines for an issuer without curated
+// statements. Each held on every quarter of TSMC's and MediaTek's native daily
+// output (tmp/infer/infer.mjs): net PPE includes right-of-use assets, which a
+// lessee-free issuer does not report.
+var pineGenericFinancialDefinitions = map[string]pineDerivedFinancial{
+	"PPE_TOTAL_NET": pineSumOf(pineLine(pineBalance, "PropertyPlantAndEquipment"), pineOptionalLine(pineBalance, "RightOfUseAsset")),
+}
+
 var pineDerivedFinancials = map[string]pineDerivedFinancial{
 	// Balance sheet lines and sums.
 	"ACCOUNTS_RECEIVABLES_NET": pineSumOf(pineOptionalLine(pineBalance, "AccountsReceivableNet"),

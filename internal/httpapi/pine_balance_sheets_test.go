@@ -27,6 +27,42 @@ func (f *recoveryFixture) pineBalanceQuery(t *testing.T, ticker, field, period, 
 	return pineBalanceQuery{ticker, field, period, end, status, body}
 }
 
+// withMillionsPrecision rounds a financial response's currency amounts the
+// way the API now plots a provider statement's amounts: the double nearest
+// the amount in millions, times a million. Archived responses that predate
+// that rule compare equal when they differ from it only in those last bits.
+func withMillionsPrecision(q pineBalanceQuery) pineBalanceQuery {
+	if q.Body == nil || q.Body["unit"] != "TWD" {
+		return q
+	}
+	items, ok := q.Body["items"].([]any)
+	if !ok {
+		return q
+	}
+	body := map[string]any{}
+	for k, v := range q.Body {
+		body[k] = v
+	}
+	rounded := make([]any, len(items))
+	for i, item := range items {
+		point, ok := item.(map[string]any)
+		value, numeric := point["value"].(float64)
+		if !ok || !numeric {
+			rounded[i] = item
+			continue
+		}
+		copy := map[string]any{}
+		for k, v := range point {
+			copy[k] = v
+		}
+		copy["value"] = value / 1_000_000 * 1_000_000
+		rounded[i] = copy
+	}
+	body["items"] = rounded
+	q.Body = body
+	return q
+}
+
 func writeBalanceQueries(t *testing.T, path string, queries []pineBalanceQuery) {
 	t.Helper()
 	raw, err := json.Marshal(queries)
@@ -59,7 +95,7 @@ func assertBalanceQuerySnapshot(t *testing.T, name string, queries []pineBalance
 		for _, review := range reviews {
 			prior = withReviewedQuarterlyEquity(t, prior, review)
 		}
-		if !reflect.DeepEqual(result, prior) {
+		if !reflect.DeepEqual(result, prior) && !reflect.DeepEqual(withMillionsPrecision(result), withMillionsPrecision(prior)) {
 			// Report every changed request, not only the first.
 			t.Errorf("API differs for %s/%s/%s at %s", result.Ticker, result.Field, result.Period, result.End)
 		}
