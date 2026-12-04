@@ -11,6 +11,8 @@
 .pine-chart-tools > button[aria-expanded=true] { border-color:var(--accent); color:var(--accent); }
 .pine-chart-actions { display:flex; gap:4px; margin-left:auto; }
 .pine-chart-actions > button { margin:4px 0; font-size:13px; }
+.pine-chart-actions > .pine-attribution { align-self:center; margin-left:6px; font-size:11px; color:var(--muted, #8a98ab); text-decoration:none; white-space:nowrap; }
+.pine-chart-actions > .pine-attribution:hover { color:var(--accent); text-decoration:underline; }
 .pine-chart-actions > button[aria-expanded=true], .pine-chart-actions > button[aria-pressed=true] { border-color:var(--accent); color:var(--accent); }
 .pine-replay { display:flex; flex-wrap:wrap; align-items:center; gap:6px; padding:4px 12px; font-size:13px; color:var(--muted); border-bottom:1px solid var(--line, #2a2f3a); }
 .pine-replay label { display:flex; align-items:center; gap:4px; white-space:nowrap; }

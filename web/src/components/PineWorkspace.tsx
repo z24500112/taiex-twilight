@@ -160,6 +160,10 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
       theme: 'dark', locale: 'zh-Hant', upColor: '#e48284', downColor: '#69bea5',
     }, { dataFeed: feed, engines: [engine] })
     chart.current = instance
+    // Vela's NOTICE allows turning its logomark off only with an equivalent
+    // visible attribution on the same screen: the "圖表由 Vela™ 提供" link in
+    // the chart toolbar, which the full-screen chart keeps.
+    instance.renderer.set('attribution', false)
     const panel = new DataWindow(chartFrame.current!, instance.i18n)
     applyTheme(panel.el, pineTheme)
     panel.el.id = 'pine-data-window'
@@ -278,6 +282,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
             <button aria-expanded={readoutOpen} aria-controls="pine-data-window" onClick={() => readout.current?.toggle()}>資料視窗</button>
             <button aria-pressed={fullscreen} onClick={() => document.fullscreenElement ? void document.exitFullscreen()
               : void chartFrame.current?.closest('.pine-market')?.requestFullscreen()}>{fullscreen ? '結束全螢幕' : '全螢幕'}</button>
+            <a className="pine-attribution" href="https://velacharts.dev" target="_blank" rel="noreferrer">圖表由 Vela™ 提供</a>
           </div>
         </div>
         {replayOpen && <div id="pine-replay" className="pine-replay" role="group" aria-label="K 棒回放">
