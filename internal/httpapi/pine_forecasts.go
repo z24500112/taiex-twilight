@@ -129,6 +129,13 @@ func (s *Server) readPineForecast(w http.ResponseWriter, r *http.Request, key pi
 	write(w, 200, map[string]any{"forecast": fields, "unit": currency, "dataset": source, "items": []pineEventPoint{}})
 }
 
+// pineAnnouncedCash is an announced cash dividend as TradingView reports it:
+// the six decimal places of the issuer's notice (TSMC's 7.00000137 is 7.000001,
+// the amount the exchange lists), in the feed's precision (7.00000095).
+func pineAnnouncedCash(v float64) float64 {
+	return pineCashDividend(math.Round(v*1e6) / 1e6)
+}
+
 // FinMind dates a TaiwanStockDividend record by its record date, which falls
 // after the ex-date. A notice is known from its announcement date and from
 // when the site received it, so the record date must not limit the search.
@@ -188,7 +195,7 @@ func (s *Server) forecastDividendNotice(r *http.Request, symbol string, cutoff i
 			if p.CashStatutorySurplus != nil {
 				amount += *p.CashStatutorySurplus
 			}
-			fields["amount"] = pineCashDividend(amount)
+			fields["amount"] = pineAnnouncedCash(amount)
 		}
 		return fields, unit, "TaiwanStockDividend", nil
 	}

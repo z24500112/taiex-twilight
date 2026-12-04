@@ -138,11 +138,12 @@ func TestPineForecastsSelectOnlyKnownUpcomingRevisions(t *testing.T) {
 	}
 }
 
-// TradingView's next dividend for TSMC on 2026-12-04 was 7.00000095 for the
-// announced 7.000001, the single-precision value its dividend series also uses.
-func TestPineCashDividendMatchesTheFeedPrecision(t *testing.T) {
-	for in, want := range map[float64]float64{7.000001: 7.00000095, 6: 6, 2.5: 2.5} {
-		if got := pineCashDividend(in); got != want {
+// TradingView's next dividend for TSMC on 2026-12-04 was 7.00000095: the
+// FinMind notice's 7.00000137 to six decimal places, in the single precision
+// its dividend series also uses (6.00003573 was 6.00003576 in March 2026).
+func TestPineAnnouncedCashMatchesTheFeedPrecision(t *testing.T) {
+	for in, want := range map[float64]float64{7.00000137: 7.00000095, 6.00003573: 6.00003576, 6: 6, 2.5: 2.5} {
+		if got := pineAnnouncedCash(in); got != want {
 			t.Errorf("%v: %v, want %v", in, got, want)
 		}
 	}
