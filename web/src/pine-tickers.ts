@@ -98,7 +98,16 @@ export function nativePineTickerID(ticker: string,order:TickerOrder='constructor
   const keys=Object.keys(inputs)
   if(order!=='constructor')keys.sort()
   if(order==='descending')keys.reverse()
-  return '='+JSON.stringify({inputs:Object.fromEntries(keys.map(key=>[key,inputs[key]])),symbol,type:chartTickerTypes[context.chart]})
+  // TradingView writes the float inputs with a decimal point even when they are
+  // whole: a box size of 50 as 50.0 and a Kagi reversal of 3 as 3.0, while the
+  // integer ones (lb, atrLength, a point and figure reversal) stay 3.
+  const floats=context.chart==='kagi'?['reversalAmount']:['boxSize']
+  const value=(key:string)=>{
+    const input=inputs[key]
+    return floats.includes(key)&&Number.isInteger(input)&&Math.abs(input as number)<1e21?(input as number).toFixed(1):JSON.stringify(input)
+  }
+  return '={"inputs":{'+keys.map(key=>JSON.stringify(key)+':'+value(key)).join(',')+'},"symbol":'+JSON.stringify(symbol)+
+    ',"type":'+JSON.stringify(chartTickerTypes[context.chart])+'}'
 }
 
 export function pineTickerContext(ticker: string) {

@@ -1,0 +1,10 @@
+//@version=6
+indicator("P v6 chart tickers")
+if barstate.islastconfirmedhistory
+    log.info(ticker.renko(syminfo.tickerid, "ATR", 10))
+    log.info(ticker.renko(syminfo.tickerid, "Traditional", 50, request_wicks = true, source = "OHLC"))
+    log.info(ticker.linebreak(syminfo.tickerid, 3))
+    log.info(ticker.kagi(syminfo.tickerid, 3))
+    log.info(ticker.pointfigure(syminfo.tickerid, "hl", "Traditional", 10, 3))
+    log.info(ticker.pointfigure(syminfo.tickerid, "close", "ATR", 14, 3))
+plot(close)

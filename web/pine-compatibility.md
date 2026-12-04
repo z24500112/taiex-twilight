@@ -48,6 +48,8 @@ log 探針（`pine-tv-taiwan-v6-logs-20261204`）在台積電日 K 最後一根�
 
 代號探針（`pine-tv-taiwan-v6-tickers-20261204`）在最後一根記下 14 個代號字串：`syminfo.tickerid`、`ticker.standard`、`ticker.heikinashi`（`={"inputs":{},"symbol":…,"type":"BarSetHeikenAshi@tv-basicstudies-60!"}`）、`ticker.new` 的時段與調整（`session.regular`、`backadjustment.off`、`settlement_as_close.inherit` 不寫入）、`ticker.modify` 疊在平均 K 線上（時段包進 `symbol`）、`ticker.inherit` 換商品保留圖種與時段。站內逐字一致。
 
+圖種代號探針（`pine-tv-taiwan-v6-chart-tickers-20261204`）於 2026-12-04 盤中執行，以 `barstate.islastconfirmedhistory` 在 2026-12-03 那根記下 `ticker.renko`（ATR、Traditional 含影線與 OHLC）、`ticker.linebreak`、`ticker.kagi`、`ticker.pointfigure`（hl／Traditional、close／ATR）共 6 個代號字串。浮點輸入即使是整數也帶小數點：磚格 `"boxSize":50.0`、Kagi 反轉 `"reversalAmount":3.0`；整數輸入維持整數（`lb`、`atrLength`、點數圖的 `reversalAmount`）。本站原本寫成 `50`、`3`，已改為相同格式，6 個字串逐字一致。`PercentageLTP` 的 `percentageLTP` 是否也帶小數點尚無原生證據，待驗證。
+
 請求選項探針（`pine-tv-taiwan-v6-request-options-20261204`）在台積電日 K 與週 K 比對 7 欄：`ignore_invalid_symbol` 請求不存在的代號、`calc_bars_count`（日、週）、同週期 `lookahead_on`（含 `close[1]`）、依位置傳入 `gaps` 與 `lookahead`，以及 `security_lower_tf` 以 `ignore_invalid_timeframe` 請求較高週期。2021 起日 K 1,436 根、週 K 304 根逐欄一致。較高週期的 `security_lower_tf` 原生回傳 na 陣列 ID，不是空陣列；直接取 `array.size()` 會以 `RE10052` 停止。重播時，本站無法解析的代號以個股頁的 404 錯誤回覆。
 
 v6 對 na 的集合 ID 呼叫內建方法時，原生依類型停止：array 為 `RE10052`、matrix 為 `RE10053`、map 為 `RE10037`，訊息為 `Cannot call <類型> methods when id of <類型> is na.`，並標出呼叫所在行。本站改為相同代碼、訊息與行號（`pine-tv-taiwan-v6-{lower-invalid-tf,na-matrix,na-map,na-push}-20261204` 四則逐字一致）。na map 的 `size()` 原生回傳 0、不報錯，本站相同。原生會略過結果未被使用的程式碼：只 `array.push()` 到之後不再讀取的 na 陣列時不報錯；本站仍會報錯，待驗證。
