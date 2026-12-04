@@ -569,6 +569,14 @@ node --experimental-strip-types web/tests/browser/pine-taiwan-signed-volume.cjs 
 node --experimental-strip-types web/tests/browser/pine-taiwan-nested-stock-history.cjs web/dist/pine-preview reports/pine-taiwan-nested-stock-history.json
 ```
 
+#### 多週期大型腳本的編譯與次要環境
+
+2026 年 12 月 5 日以使用者提供的 1,545 行 v6 多週期腳本（原稿不納入版本庫）在台積電日 K 實測：腳本在 1 分 K 請求的 expression 內再請求 5 分、15 分與日線，另有一個日線請求，`dynamic_requests=true`。修正前本站編譯超過 100 秒，個股頁在 30 秒時限內逾時。
+
+- **請求規則檢查**（`web/src/pine-request-rules.ts`）：推算 series 性質時，變數只要自我參照（`x := x + 1`）就不存入備忘表，每個函式呼叫點又重讀一次函式內容，耗時呈指數成長。現在以 Tarjan 的 low-link 判斷：自我參照不影響結果；只有讀到堆疊上更外層、尚在計算中的變數時才暫不存入。函式回傳值依引數性質快取。動態請求腳本只有在請求位於迴圈、函式為匯出函式或 `calc_bars_count` 帶型別錯誤時才需要這些性質，其餘情況直接略過。編譯由超過 100 秒降為 0.7 秒。
+- **次要環境**（`web/src/pine-request-expressions.ts`、`web/src/pine-requests.ts`）：PineTS 在每個請求環境重跑整份腳本，原本會在 5 分 K 環境裡再為 1 分 K 包裹內的 15 分與日線、以及無關的日線請求各開一個環境，整棵請求樹跑了兩輪。編譯時改為記下每個 expression 經由變數、條件與函式讀到的請求，執行時只開啟該 expression 需要的巢狀請求；外層請求的運算元只有在通往目前 expression 的擷取點，或目前 expression 需要其值時才重算。輸出與修正前逐項相同（29 條序列、505 個標籤、表格與背景色），Node 中的總時間由 60 秒以上降為 15 秒。個股頁的 30 秒執行時限改為只計腳本本身的計算：引擎等待本站回傳資料（K 棒、商品資訊、事件、函式庫）時暫停計時（`web/src/pine-engine.ts`），與 TradingView 不把行情載入計入腳本時間相同。開發版個股頁第一次套用需依序讀取 1、5、15 分 K，總共約 42 秒完成，其中讀資料約 10 秒；已快取時約 23 秒。
+- **TradingView 原生對照**（同日擷取，2330 日 K）：TradingView 編譯 28 秒、合計約 41 秒。日 K 計算的均線、布林、MK 觸發、戰法分數與日線持有狀態，2021-10 以後與原生完全一致，差異都在本站日 K 起點 2021-08-02 後的暖機期。多週期欄位依賴分鐘 K：TradingView 的 1 分 K 從 2026-03-03 起，本站從 2026-11-03 起；11-06 以後多數交易日相同，11-09、11-13、11-18、11-19、11-27、12-02、12-03 仍有一個週期的分數不同，待逐日比對分鐘 K，記為待驗證。
+
 #### v6 台股商品輸入與一分鐘子棒
 
 2026 年 11 月 28 日，在 TradingView 已登入的「Pine 相容性驗證」版面確認 Pine Editor 顯示 Pine Script® v6。以台積電和鴻海執行 26 支 v6 原稿，保存 82 次圖表匯出及四個編譯或執行診斷。68 次獨立執行用於逐棒比對，另五次匯出用於重建兩檔股票各 4,000 根原生一分 K，九次較早的匯出也保留各自的檔案與欄位位置。主圖涵蓋日、週、月及 1、5、10、15、30、60 分鐘，資料截止於 11 月 27 日。[子棒原稿、設定與匯出](../testdata/pine-tv-taiwan-minute-constituents-20261128.json) · [商品輸入原稿、設定與匯出](../testdata/pine-tv-taiwan-minute-bindings-20261128.json)

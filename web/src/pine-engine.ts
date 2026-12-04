@@ -40,9 +40,24 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   let alive = true, connected = false
   const queue: EventData[] = []
   const pending = new Map<number,(value:any,error?:string)=>void>()
-  let sequence = 0, timer:ReturnType<typeof setTimeout>|undefined
-  function arm() {if (!timer) timer = setTimeout(()=>fail(Error('Pine 執行逾時，已停止該腳本')),executionLimit)}
-  function settleTimer() {clearTimeout(timer);timer=undefined}
+  // The limit counts the script's own work. While the worker waits for the
+  // host to answer a data request (candles, symbols, events, libraries) the
+  // clock stops, as TradingView does not count loading its data against a
+  // script: a multi-timeframe script reads its minute candles one request
+  // after another, and the first run on a page fetches them over the network.
+  let sequence = 0, timer:ReturnType<typeof setTimeout>|undefined, budget:number|undefined, started = 0, reads = 0
+  function run() {
+    if (budget === undefined || reads || timer) return
+    started = Date.now()
+    timer = setTimeout(()=>fail(Error('Pine 執行逾時，已停止該腳本')),budget)
+  }
+  function pause() {
+    if (!timer || budget === undefined) return
+    clearTimeout(timer); timer = undefined
+    budget = Math.max(0, budget-(Date.now()-started))
+  }
+  function arm() {if (budget === undefined) {budget = executionLimit; run()}}
+  function settleTimer() {clearTimeout(timer);timer=undefined;budget=undefined}
   function stop(message='Pine 執行已停止') {
     if (!alive) return
     alive = false; settleTimer()
@@ -56,6 +71,7 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
     if (!alive) return
     if (connected) wire.port1.postMessage(msg)
     else queue.push(msg)
+    if (msg.kind === 'data') {reads = Math.max(0, reads-1); run()}
   }
   function call<T>(msg:EventData) {
     if (!alive) return Promise.reject<T>(Error('Pine 執行已停止'))
@@ -76,6 +92,7 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
       resolve?.(message.value,message.error)
     } else {
       if (['model','error','done','deferred'].includes(message.kind)) settleTimer()
+      if (message.kind === 'read') {reads++; pause()}
       onEvent(message)
     }
   }
