@@ -80,7 +80,12 @@ const entries = reports.map(file => {
   const report = `reports/${file}`, name = file.replace(/\.json$/, '')
   let record
   const direct = documented.filter(command => command.args[reportIndex(command)] === report).at(-1)
-  if (direct) record = entry(report, direct, `web/pine-compatibility.md:${direct.line}`)
+  // A native v6 probe report names its testdata input (scripts/pine-v6-reports.mjs).
+  const probe = /^pine-v6-(probe|logs)-/.exec(file)?.[1]
+  const input = probe && JSON.parse(readFileSync(at(report), 'utf8'))[probe === 'probe' ? 'index' : 'evidence']
+  if (input) record = entry(report, {env:{}, flags:['--experimental-strip-types'], script:`scripts/pine-v6-${probe}.cjs`,
+    args:['web/dist/pine-preview', `testdata/${input}`, report]}, 'scripts/pine-v6-reports.mjs')
+  else if (direct) record = entry(report, direct, `web/pine-compatibility.md:${direct.line}`)
   else {
     const same = byName.get(name) ?? []
     for (const script of same) {
