@@ -449,7 +449,7 @@ func (o *Official) FinancialReportPDF(ctx context.Context, symbol string, year, 
 	for _, kind := range []string{"AI1", "AI2"} {
 		name := fmt.Sprintf("%d%02d_%s_%s.pdf", year, season, symbol, kind)
 		form := url.Values{"colorchg": {"1"}, "step": {"9"}, "kind": {"A"}, "co_id": {symbol}, "filename": {name}}
-		page, err := o.document(ctx, "POST", "https://doc.twse.com.tw/server-java/t57sb01", form.Encode())
+		page, err := o.document(ctx, "POST", "https://doc.twse.com.tw/server-java/t57sb01", form.Encode(), 0)
 		if err != nil {
 			return nil, "", err
 		}
@@ -464,7 +464,7 @@ func (o *Official) FinancialReportPDF(ctx context.Context, symbol string, year, 
 		if link == nil {
 			return nil, "", fmt.Errorf("電子資料查詢作業沒有提供 %s 的下載連結", name)
 		}
-		pdf, err := o.document(ctx, "GET", "https://doc.twse.com.tw"+string(link[1]), "")
+		pdf, err := o.document(ctx, "GET", "https://doc.twse.com.tw"+string(link[1]), "", DocumentPause)
 		if err != nil {
 			return nil, "", err
 		}
@@ -476,10 +476,19 @@ func (o *Official) FinancialReportPDF(ctx context.Context, symbol string, year, 
 	return nil, "", nil
 }
 
-// document makes one request to the TWSE document server within the
-// exchange's shared request budget.
-func (o *Official) document(ctx context.Context, method, address, form string) ([]byte, error) {
-	cooldown := time.Duration(0)
+// DocumentPause is the wait after each report downloaded from the TWSE
+// document server (a request for its link waits the usual two seconds), and
+// DocumentCooldown the wait after the server answers that too much was
+// downloaded (下載過量，請稍候!), which it sends without HTTP headers.
+var (
+	DocumentPause    = 20 * time.Second
+	DocumentCooldown = 10 * time.Minute
+)
+
+// document makes one request to the TWSE document server within its own
+// request budget, which then waits at least pause.
+func (o *Official) document(ctx context.Context, method, address, form string, pause time.Duration) ([]byte, error) {
+	cooldown := pause
 	if o.Store != nil {
 		release, e := o.Store.SourceRequest(ctx, address)
 		if e != nil {
@@ -499,12 +508,16 @@ func (o *Official) document(ctx context.Context, method, address, form string) (
 	client := *o.HTTP
 	client.Timeout = 3 * time.Minute
 	res, e := client.Do(req)
+	if e != nil && strings.Contains(e.Error(), "malformed HTTP response") {
+		cooldown = DocumentCooldown
+		return nil, &store.SourceCooldownError{RetryAfter: cooldown}
+	}
 	if e != nil {
 		return nil, fmt.Errorf("證交所電子資料查詢作業連線失敗")
 	}
 	defer res.Body.Close()
 	if res.StatusCode == http.StatusTooManyRequests {
-		cooldown = store.SourceRetryAfter(res.Header.Get("Retry-After"))
+		cooldown = max(DocumentPause, store.SourceRetryAfter(res.Header.Get("Retry-After")))
 		return nil, &store.SourceCooldownError{RetryAfter: cooldown}
 	}
 	if res.StatusCode != 200 {

@@ -207,6 +207,17 @@ func (w *Worker) mopsFunctionStep(ctx context.Context, j job) error {
 	year, season := end.Year(), int(end.Month())/3
 	w.S.DB.Exec(ctx, "UPDATE jobs SET message=$2,updated_at=now() WHERE id=$1", j.ID, fmt.Sprintf("財報附註功能別費用 · %s %dQ%d", symbol, year, season))
 	lines, name, err := readFunctionExpenses(ctx, provider.NewOfficialWithStore(w.S), symbol, year, season)
+	var cooldown *store.SourceCooldownError
+	if errors.As(err, &cooldown) {
+		// The document server limits downloads: return the quarter and let
+		// the job rest until the server's cooldown is over.
+		if _, err = w.S.DB.Exec(ctx, "UPDATE job_items SET state='pending',attempts=GREATEST(attempts-1,0) WHERE id=$1", id); err != nil {
+			return err
+		}
+		_, err = w.S.DB.Exec(ctx, `UPDATE jobs SET state='queued',lease_until=NULL,next_run=now()+$2*interval '1 second',
+			message='證交所電子資料查詢作業下載過量，稍後繼續',updated_at=now() WHERE id=$1 AND state='running'`, j.ID, cooldown.RetryAfter.Seconds())
+		return err
+	}
 	if err == nil && len(lines) > 0 {
 		err = saveFunctionExpenses(ctx, w.S, symbol, date, name, year, lines)
 	}

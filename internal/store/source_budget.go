@@ -34,7 +34,9 @@ func (s *Store) SourceRequest(ctx context.Context, address string) (func(time.Du
 	}
 	host := u.Hostname()
 	for _, domain := range []string{"twse.com.tw", "tpex.org.tw"} {
-		if host == domain || strings.HasSuffix(host, "."+domain) {
+		// The exchange's document server limits downloads on its own, so it
+		// keeps a budget of its own.
+		if host != "doc.twse.com.tw" && (host == domain || strings.HasSuffix(host, "."+domain)) {
 			host = domain
 		}
 	}
