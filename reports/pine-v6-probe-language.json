@@ -1,0 +1,963 @@
+{
+  "index": "pine-tv-taiwan-v6-language-20261204.json",
+  "index_sha256": "5083a687f108b7874e1cd1af0ab29f9989a6bc49cceb75068f88cb48341a2f21",
+  "program": "pine-tv-taiwan-v6-language-20261204.pine",
+  "source_sha256": "087c6281f2b2f34005e7b1702ad920842fe92555979b8d13eb9a87b1262922b4",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-language-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "OP_sub": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_neg": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_subassign": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_mul": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_mulassign": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_div": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_div_const": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_div_series_int": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_divassign": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_mod": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_mod_negative": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_mod_float": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_modassign": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_add": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_addassign": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_lt": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_le": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_eq": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_ne": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_gt": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_ge": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_ternary": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 623,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_history": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_history_series": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "OP_reassign": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_and": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_or": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_not": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_if": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_for": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_for_step": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_for_in": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_for_in_index": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_while": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_switch": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_switch_value": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_var": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_varip": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_type": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_method": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_enum": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "KW_enum_title": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TY_const_simple": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TY_series": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TY_int": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TY_bool": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TY_string": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TY_color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TY_array": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TY_matrix": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TY_map": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TY_chart_point": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Operators",
+      "name": "-",
+      "columns": [
+        "OP_sub",
+        "OP_neg"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "-=",
+      "columns": [
+        "OP_subassign"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "*",
+      "columns": [
+        "OP_mul"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "*=",
+      "columns": [
+        "OP_mulassign"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "/",
+      "columns": [
+        "OP_div",
+        "OP_div_const",
+        "OP_div_series_int"
+      ],
+      "passed": true,
+      "compared": 4308,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "/=",
+      "columns": [
+        "OP_divassign"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "%",
+      "columns": [
+        "OP_mod",
+        "OP_mod_negative",
+        "OP_mod_float"
+      ],
+      "passed": true,
+      "compared": 4308,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "%=",
+      "columns": [
+        "OP_modassign"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "+",
+      "columns": [
+        "OP_add"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "+=",
+      "columns": [
+        "OP_addassign"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "<",
+      "columns": [
+        "OP_lt"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "<=",
+      "columns": [
+        "OP_le"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "==",
+      "columns": [
+        "OP_eq"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "!=",
+      "columns": [
+        "OP_ne"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": ">",
+      "columns": [
+        "OP_gt"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": ">=",
+      "columns": [
+        "OP_ge"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "?:",
+      "columns": [
+        "OP_ternary"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "[]",
+      "columns": [
+        "OP_history",
+        "OP_history_series"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": ":=",
+      "columns": [
+        "OP_reassign"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "=",
+      "columns": [
+        "OP_sub",
+        "OP_subassign"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Operators",
+      "name": "=>",
+      "columns": [
+        "KW_switch",
+        "KW_switch_value",
+        "KW_method"
+      ],
+      "passed": true,
+      "compared": 4308,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "and",
+      "columns": [
+        "KW_and"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "or",
+      "columns": [
+        "KW_or"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "not",
+      "columns": [
+        "KW_not"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "if",
+      "columns": [
+        "KW_if"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "for",
+      "columns": [
+        "KW_for",
+        "KW_for_step"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "for...in",
+      "columns": [
+        "KW_for_in",
+        "KW_for_in_index"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "while",
+      "columns": [
+        "KW_while"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "switch",
+      "columns": [
+        "KW_switch",
+        "KW_switch_value"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "var",
+      "columns": [
+        "KW_var"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "varip",
+      "columns": [
+        "KW_varip"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "type",
+      "columns": [
+        "KW_type"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "method",
+      "columns": [
+        "KW_method"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "enum",
+      "columns": [
+        "KW_enum",
+        "KW_enum_title"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "const",
+      "columns": [
+        "TY_const_simple"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "simple",
+      "columns": [
+        "TY_const_simple"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "series",
+      "columns": [
+        "TY_series"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "int",
+      "columns": [
+        "TY_int"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "float",
+      "columns": [
+        "TY_series"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "bool",
+      "columns": [
+        "TY_bool"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "string",
+      "columns": [
+        "TY_string"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "color",
+      "columns": [
+        "TY_color"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "array",
+      "columns": [
+        "TY_array"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "matrix",
+      "columns": [
+        "TY_matrix"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "map",
+      "columns": [
+        "TY_map"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "chart.point",
+      "columns": [
+        "TY_chart_point"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

@@ -1,0 +1,2537 @@
+{
+  "index": "pine-tv-taiwan-v6-drawings-20261203.json",
+  "index_sha256": "55d5efc70da5ba36b09973d049f2fef8dbe54111d383d020112b15a1a4e136a1",
+  "program": "pine-tv-taiwan-v6-drawings-20261203.pine",
+  "source_sha256": "76bc5bb2d50a67e6357a5a56ce65104f48766a44289f4e0e96a79c68179f21a3",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-drawings-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "L:get_x1": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "L:get_y1": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "L:get_x2": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "L:get_y2": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "L:get_price": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1197,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "L:copy": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "L:delete": {
+          "compared": 1436,
+          "differences": 1,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-12-03T01:00:00.000Z",
+            "native": 145473.5,
+            "site": 132358.5
+          },
+          "maxRelative": 0.09015387682292651
+        },
+        "LV:all": {
+          "compared": 1436,
+          "differences": 1,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-12-03T01:00:00.000Z",
+            "native": 66,
+            "site": 60
+          },
+          "maxRelative": 0.09090909090909091
+        },
+        "LB:get_x": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LB:get_y": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LB:get_text": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LB:copy": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LB:delete": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LBV:all": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BX:get_left": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BX:get_top": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BX:get_right": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BX:get_bottom": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BX:copy": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BX:delete": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BXV:all": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LF:get_line1": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LF:get_line2": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LFV:all": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PLV:all": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TBV:all": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "@lines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 1,
+          "first": {
+            "native": 68,
+            "site": 62
+          }
+        },
+        "@lines.x1": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.y1": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.x2": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.y2": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.extend": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.style": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.color": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.width": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@labels.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.x": {
+          "compared": 35,
+          "valid": 35,
+          "differences": 0
+        },
+        "@labels.y": {
+          "compared": 35,
+          "valid": 35,
+          "differences": 0
+        },
+        "@labels.yloc": {
+          "compared": 35,
+          "valid": 35,
+          "differences": 0
+        },
+        "@labels.text": {
+          "compared": 35,
+          "valid": 35,
+          "differences": 0
+        },
+        "@labels.style": {
+          "compared": 35,
+          "valid": 35,
+          "differences": 0
+        },
+        "@labels.color": {
+          "compared": 35,
+          "valid": 35,
+          "differences": 0
+        },
+        "@labels.textcolor": {
+          "compared": 35,
+          "valid": 35,
+          "differences": 0
+        },
+        "@labels.size": {
+          "compared": 35,
+          "valid": 35,
+          "differences": 0
+        },
+        "@labels.textalign": {
+          "compared": 35,
+          "valid": 35,
+          "differences": 0
+        },
+        "@labels.tooltip": {
+          "compared": 35,
+          "valid": 35,
+          "differences": 0
+        },
+        "@labels.font": {
+          "compared": 35,
+          "valid": 35,
+          "differences": 0
+        },
+        "@labels.format": {
+          "compared": 35,
+          "valid": 35,
+          "differences": 0
+        },
+        "@boxes.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.left": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.top": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.right": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.bottom": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.extend": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.borderStyle": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.borderWidth": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.borderColor": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.bgColor": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.text": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.textColor": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.textSize": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.hAlign": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.vAlign": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.wrap": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.font": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.format": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@tables.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.position": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@tables.rows": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@tables.columns": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@tables.bgColor": {
+          "compared": 2,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.frameColor": {
+          "compared": 2,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.frameWidth": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@tables.borderColor": {
+          "compared": 2,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.borderWidth": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@cells.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:0:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:0:1].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:1:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:1:1].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:2:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[1:1:1].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.table": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.column": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.row": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.text": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.width": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.height": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.textColor": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.hAlign": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.vAlign": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.textSize": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.bgColor": {
+          "compared": 6,
+          "valid": 2,
+          "differences": 0
+        },
+        "@cells.tooltip": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.font": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.format": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.colspan": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.rowspan": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@linefills.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 1,
+          "first": {
+            "native": 16,
+            "site": 15
+          }
+        },
+        "@linefills.color": {
+          "compared": 15,
+          "valid": 15,
+          "differences": 0
+        },
+        "@linefills.line1": {
+          "compared": 15,
+          "valid": 15,
+          "differences": 0
+        },
+        "@linefills.line2": {
+          "compared": 15,
+          "valid": 15,
+          "differences": 0
+        },
+        "@polylines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.points": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@polylines.curved": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@polylines.closed": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@polylines.lineColor": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@polylines.fillColor": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@polylines.lineWidth": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@polylines.lineStyle": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-drawings-20261203-60.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "L:get_x1": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "L:get_y1": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "L:get_x2": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "L:get_y2": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "L:get_price": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 5984,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "L:copy": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "L:delete": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "LV:all": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "LB:get_x": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "LB:get_y": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "LB:get_text": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "LB:copy": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "LB:delete": {
+          "compared": 7180,
+          "differences": 1,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-12-03T05:00:00.000Z",
+            "native": 7184023519572,
+            "site": 5388282269689
+          },
+          "maxRelative": 0.24996316409470556
+        },
+        "LBV:all": {
+          "compared": 7180,
+          "differences": 1,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-12-03T05:00:00.000Z",
+            "native": 36,
+            "site": 30
+          },
+          "maxRelative": 0.16666666666666666
+        },
+        "BX:get_left": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "BX:get_top": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "BX:get_right": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "BX:get_bottom": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "BX:copy": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "BX:delete": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "BXV:all": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "LF:get_line1": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "LF:get_line2": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "LFV:all": {
+          "compared": 7180,
+          "differences": 1,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-12-03T05:00:00.000Z",
+            "native": 64,
+            "site": 59
+          },
+          "maxRelative": 0.078125
+        },
+        "PLV:all": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "TBV:all": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "@lines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@lines.x1": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.y1": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.x2": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.y2": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.extend": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.style": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.color": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@lines.width": {
+          "compared": 62,
+          "valid": 62,
+          "differences": 0
+        },
+        "@labels.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 1,
+          "first": {
+            "native": 36,
+            "site": 30
+          }
+        },
+        "@labels.x": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@labels.y": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@labels.yloc": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@labels.text": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@labels.style": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@labels.color": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@labels.textcolor": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@labels.size": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@labels.textalign": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@labels.tooltip": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@labels.font": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@labels.format": {
+          "compared": 30,
+          "valid": 30,
+          "differences": 0
+        },
+        "@boxes.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.left": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.top": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.right": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.bottom": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.extend": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.borderStyle": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.borderWidth": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.borderColor": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.bgColor": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.text": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.textColor": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.textSize": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.hAlign": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.vAlign": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.wrap": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.font": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@boxes.format": {
+          "compared": 34,
+          "valid": 34,
+          "differences": 0
+        },
+        "@tables.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.position": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@tables.rows": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@tables.columns": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@tables.bgColor": {
+          "compared": 2,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.frameColor": {
+          "compared": 2,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.frameWidth": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@tables.borderColor": {
+          "compared": 2,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.borderWidth": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@cells.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:0:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:0:1].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:1:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:1:1].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:2:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[1:1:1].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.table": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.column": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.row": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.text": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.width": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.height": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.textColor": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.hAlign": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.vAlign": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.textSize": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.bgColor": {
+          "compared": 6,
+          "valid": 2,
+          "differences": 0
+        },
+        "@cells.tooltip": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.font": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.format": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.colspan": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@cells.rowspan": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@linefills.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@linefills.color": {
+          "compared": 15,
+          "valid": 15,
+          "differences": 0
+        },
+        "@linefills.line1": {
+          "compared": 15,
+          "valid": 15,
+          "differences": 0
+        },
+        "@linefills.line2": {
+          "compared": 15,
+          "valid": 15,
+          "differences": 0
+        },
+        "@polylines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.points": {
+          "compared": 10,
+          "valid": 10,
+          "differences": 0
+        },
+        "@polylines.curved": {
+          "compared": 10,
+          "valid": 10,
+          "differences": 0
+        },
+        "@polylines.closed": {
+          "compared": 10,
+          "valid": 10,
+          "differences": 0
+        },
+        "@polylines.lineColor": {
+          "compared": 10,
+          "valid": 10,
+          "differences": 0
+        },
+        "@polylines.fillColor": {
+          "compared": 10,
+          "valid": 10,
+          "differences": 0
+        },
+        "@polylines.lineWidth": {
+          "compared": 10,
+          "valid": 10,
+          "differences": 0
+        },
+        "@polylines.lineStyle": {
+          "compared": 10,
+          "valid": 10,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "line.get_x1",
+      "columns": [
+        "L:get_x1"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.get_y1",
+      "columns": [
+        "L:get_y1"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.get_x2",
+      "columns": [
+        "L:get_x2"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.get_y2",
+      "columns": [
+        "L:get_y2"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.get_price",
+      "columns": [
+        "L:get_price"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.copy",
+      "columns": [
+        "L:copy",
+        "@lines.y1"
+      ],
+      "passed": true,
+      "compared": 8740,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.delete",
+      "columns": [
+        "L:delete"
+      ],
+      "passed": false,
+      "compared": 8616,
+      "differences": 1
+    },
+    {
+      "kind": "Variables",
+      "name": "line.all",
+      "columns": [
+        "LV:all",
+        "@lines.count"
+      ],
+      "passed": false,
+      "compared": 8618,
+      "differences": 2
+    },
+    {
+      "kind": "Functions",
+      "name": "label.get_x",
+      "columns": [
+        "LB:get_x"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.get_y",
+      "columns": [
+        "LB:get_y"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.get_text",
+      "columns": [
+        "LB:get_text"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.copy",
+      "columns": [
+        "LB:copy",
+        "@labels.y"
+      ],
+      "passed": true,
+      "compared": 8681,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.delete",
+      "columns": [
+        "LB:delete"
+      ],
+      "passed": false,
+      "compared": 8616,
+      "differences": 1
+    },
+    {
+      "kind": "Variables",
+      "name": "label.all",
+      "columns": [
+        "LBV:all",
+        "@labels.count"
+      ],
+      "passed": false,
+      "compared": 8618,
+      "differences": 2
+    },
+    {
+      "kind": "Functions",
+      "name": "box.get_left",
+      "columns": [
+        "BX:get_left"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.get_top",
+      "columns": [
+        "BX:get_top"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.get_right",
+      "columns": [
+        "BX:get_right"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.get_bottom",
+      "columns": [
+        "BX:get_bottom"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.copy",
+      "columns": [
+        "BX:copy",
+        "@boxes.top"
+      ],
+      "passed": true,
+      "compared": 8680,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.delete",
+      "columns": [
+        "BX:delete"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "box.all",
+      "columns": [
+        "BXV:all",
+        "@boxes.count"
+      ],
+      "passed": true,
+      "compared": 8618,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "linefill.get_line1",
+      "columns": [
+        "LF:get_line1"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "linefill.get_line2",
+      "columns": [
+        "LF:get_line2"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "linefill.all",
+      "columns": [
+        "LFV:all",
+        "@linefills.count"
+      ],
+      "passed": false,
+      "compared": 8618,
+      "differences": 2
+    },
+    {
+      "kind": "Variables",
+      "name": "polyline.all",
+      "columns": [
+        "PLV:all",
+        "@polylines.count"
+      ],
+      "passed": true,
+      "compared": 8618,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "table.all",
+      "columns": [
+        "TBV:all"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.new",
+      "columns": [
+        "@lines.x1",
+        "@lines.y1",
+        "@lines.x2",
+        "@lines.y2",
+        "@lines.color",
+        "@lines.width"
+      ],
+      "passed": true,
+      "compared": 744,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_x1",
+      "columns": [
+        "L:get_x1",
+        "@lines.x1"
+      ],
+      "passed": true,
+      "compared": 8740,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_y1",
+      "columns": [
+        "L:get_y1",
+        "@lines.y1"
+      ],
+      "passed": true,
+      "compared": 8740,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_x2",
+      "columns": [
+        "L:get_x2",
+        "@lines.x2"
+      ],
+      "passed": true,
+      "compared": 8740,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_y2",
+      "columns": [
+        "L:get_y2",
+        "@lines.y2"
+      ],
+      "passed": true,
+      "compared": 8740,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_xy1",
+      "columns": [
+        "L:get_x1",
+        "L:get_y1",
+        "@lines.x1",
+        "@lines.y1"
+      ],
+      "passed": true,
+      "compared": 17480,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_xy2",
+      "columns": [
+        "L:get_x2",
+        "L:get_y2",
+        "@lines.x2",
+        "@lines.y2"
+      ],
+      "passed": true,
+      "compared": 17480,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_first_point",
+      "columns": [
+        "L:get_x1",
+        "L:get_y1",
+        "@lines.x1",
+        "@lines.y1"
+      ],
+      "passed": true,
+      "compared": 17480,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_second_point",
+      "columns": [
+        "L:get_x2",
+        "L:get_y2",
+        "@lines.x2",
+        "@lines.y2"
+      ],
+      "passed": true,
+      "compared": 17480,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_xloc",
+      "columns": [
+        "L:get_x1",
+        "L:get_x2",
+        "@lines.x1",
+        "@lines.x2"
+      ],
+      "passed": true,
+      "compared": 17480,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_color",
+      "columns": [
+        "@lines.color"
+      ],
+      "passed": true,
+      "compared": 124,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_style",
+      "columns": [
+        "@lines.style"
+      ],
+      "passed": true,
+      "compared": 124,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_width",
+      "columns": [
+        "@lines.width"
+      ],
+      "passed": true,
+      "compared": 124,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.set_extend",
+      "columns": [
+        "@lines.extend"
+      ],
+      "passed": true,
+      "compared": 124,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.new",
+      "columns": [
+        "@labels.x",
+        "@labels.y",
+        "@labels.text",
+        "@labels.color",
+        "@labels.textcolor",
+        "@labels.style",
+        "@labels.size"
+      ],
+      "passed": true,
+      "compared": 455,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_x",
+      "columns": [
+        "LB:get_x",
+        "@labels.x"
+      ],
+      "passed": true,
+      "compared": 8681,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_y",
+      "columns": [
+        "LB:get_y",
+        "@labels.y"
+      ],
+      "passed": true,
+      "compared": 8681,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_xy",
+      "columns": [
+        "LB:get_x",
+        "LB:get_y",
+        "@labels.x",
+        "@labels.y"
+      ],
+      "passed": true,
+      "compared": 17362,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_point",
+      "columns": [
+        "LB:get_x",
+        "LB:get_y",
+        "@labels.x",
+        "@labels.y"
+      ],
+      "passed": true,
+      "compared": 17362,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_xloc",
+      "columns": [
+        "LB:get_x",
+        "@labels.x"
+      ],
+      "passed": true,
+      "compared": 8681,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_yloc",
+      "columns": [
+        "@labels.yloc"
+      ],
+      "passed": true,
+      "compared": 65,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_text",
+      "columns": [
+        "LB:get_text",
+        "@labels.text"
+      ],
+      "passed": true,
+      "compared": 8681,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_color",
+      "columns": [
+        "@labels.color"
+      ],
+      "passed": true,
+      "compared": 65,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_textcolor",
+      "columns": [
+        "@labels.textcolor"
+      ],
+      "passed": true,
+      "compared": 65,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_style",
+      "columns": [
+        "@labels.style"
+      ],
+      "passed": true,
+      "compared": 65,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_size",
+      "columns": [
+        "@labels.size"
+      ],
+      "passed": true,
+      "compared": 65,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_textalign",
+      "columns": [
+        "@labels.textalign"
+      ],
+      "passed": true,
+      "compared": 65,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_tooltip",
+      "columns": [
+        "@labels.tooltip"
+      ],
+      "passed": true,
+      "compared": 65,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_text_font_family",
+      "columns": [
+        "@labels.font"
+      ],
+      "passed": true,
+      "compared": 65,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.set_text_formatting",
+      "columns": [
+        "@labels.format"
+      ],
+      "passed": true,
+      "compared": 65,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.new",
+      "columns": [
+        "@boxes.left",
+        "@boxes.top",
+        "@boxes.right",
+        "@boxes.bottom",
+        "@boxes.borderColor",
+        "@boxes.bgColor",
+        "@boxes.text",
+        "@boxes.textColor"
+      ],
+      "passed": true,
+      "compared": 512,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_left",
+      "columns": [
+        "BX:get_left",
+        "@boxes.left"
+      ],
+      "passed": true,
+      "compared": 8680,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_top",
+      "columns": [
+        "BX:get_top",
+        "@boxes.top"
+      ],
+      "passed": true,
+      "compared": 8680,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_right",
+      "columns": [
+        "BX:get_right",
+        "@boxes.right"
+      ],
+      "passed": true,
+      "compared": 8680,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_bottom",
+      "columns": [
+        "BX:get_bottom",
+        "@boxes.bottom"
+      ],
+      "passed": true,
+      "compared": 8680,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_lefttop",
+      "columns": [
+        "BX:get_left",
+        "BX:get_top",
+        "@boxes.left",
+        "@boxes.top"
+      ],
+      "passed": true,
+      "compared": 17360,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_rightbottom",
+      "columns": [
+        "BX:get_right",
+        "BX:get_bottom",
+        "@boxes.right",
+        "@boxes.bottom"
+      ],
+      "passed": true,
+      "compared": 17360,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_top_left_point",
+      "columns": [
+        "BX:get_left",
+        "BX:get_top",
+        "@boxes.left",
+        "@boxes.top"
+      ],
+      "passed": true,
+      "compared": 17360,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_bottom_right_point",
+      "columns": [
+        "BX:get_right",
+        "BX:get_bottom",
+        "@boxes.right",
+        "@boxes.bottom"
+      ],
+      "passed": true,
+      "compared": 17360,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_xloc",
+      "columns": [
+        "BX:get_left",
+        "BX:get_right",
+        "@boxes.left",
+        "@boxes.right"
+      ],
+      "passed": true,
+      "compared": 17360,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_bgcolor",
+      "columns": [
+        "@boxes.bgColor"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_border_color",
+      "columns": [
+        "@boxes.borderColor"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_border_style",
+      "columns": [
+        "@boxes.borderStyle"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_border_width",
+      "columns": [
+        "@boxes.borderWidth"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_extend",
+      "columns": [
+        "@boxes.extend"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_text",
+      "columns": [
+        "@boxes.text"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_text_color",
+      "columns": [
+        "@boxes.textColor"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_text_size",
+      "columns": [
+        "@boxes.textSize"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_text_halign",
+      "columns": [
+        "@boxes.hAlign"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_text_valign",
+      "columns": [
+        "@boxes.vAlign"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_text_wrap",
+      "columns": [
+        "@boxes.wrap"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_text_font_family",
+      "columns": [
+        "@boxes.font"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box.set_text_formatting",
+      "columns": [
+        "@boxes.format"
+      ],
+      "passed": true,
+      "compared": 64,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "linefill.new",
+      "columns": [
+        "@linefills.color",
+        "@linefills.line1",
+        "@linefills.line2"
+      ],
+      "passed": true,
+      "compared": 90,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "linefill.set_color",
+      "columns": [
+        "@linefills.color"
+      ],
+      "passed": true,
+      "compared": 30,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "linefill.delete",
+      "columns": [
+        "LFV:all"
+      ],
+      "passed": false,
+      "compared": 8616,
+      "differences": 1
+    },
+    {
+      "kind": "Functions",
+      "name": "polyline.new",
+      "columns": [
+        "@polylines.points",
+        "@polylines.curved",
+        "@polylines.closed",
+        "@polylines.lineColor",
+        "@polylines.fillColor",
+        "@polylines.lineWidth",
+        "@polylines.lineStyle"
+      ],
+      "passed": true,
+      "compared": 126,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "polyline.delete",
+      "columns": [
+        "PLV:all",
+        "@polylines.count"
+      ],
+      "passed": true,
+      "compared": 8618,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.new",
+      "columns": [
+        "@tables.count",
+        "@tables.position",
+        "@tables.rows",
+        "@tables.columns"
+      ],
+      "passed": true,
+      "compared": 14,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.cell",
+      "columns": [
+        "@cells.text",
+        "@cells.width",
+        "@cells.height",
+        "@cells.textColor",
+        "@cells.bgColor",
+        "@cells.textSize",
+        "@cells.tooltip"
+      ],
+      "passed": true,
+      "compared": 84,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.cell_set_text",
+      "columns": [
+        "@cells.text"
+      ],
+      "passed": true,
+      "compared": 12,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.cell_set_text_color",
+      "columns": [
+        "@cells.textColor"
+      ],
+      "passed": true,
+      "compared": 12,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.cell_set_bgcolor",
+      "columns": [
+        "@cells.bgColor"
+      ],
+      "passed": true,
+      "compared": 12,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.cell_set_width",
+      "columns": [
+        "@cells.width"
+      ],
+      "passed": true,
+      "compared": 12,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.cell_set_height",
+      "columns": [
+        "@cells.height"
+      ],
+      "passed": true,
+      "compared": 12,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.cell_set_text_halign",
+      "columns": [
+        "@cells.hAlign"
+      ],
+      "passed": true,
+      "compared": 12,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.cell_set_text_valign",
+      "columns": [
+        "@cells.vAlign"
+      ],
+      "passed": true,
+      "compared": 12,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.cell_set_text_size",
+      "columns": [
+        "@cells.textSize"
+      ],
+      "passed": true,
+      "compared": 12,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.cell_set_tooltip",
+      "columns": [
+        "@cells.tooltip"
+      ],
+      "passed": true,
+      "compared": 12,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.cell_set_text_font_family",
+      "columns": [
+        "@cells.font"
+      ],
+      "passed": true,
+      "compared": 12,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.cell_set_text_formatting",
+      "columns": [
+        "@cells.format"
+      ],
+      "passed": true,
+      "compared": 12,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.merge_cells",
+      "columns": [
+        "@cells.count",
+        "@cells.colspan",
+        "@cells.rowspan"
+      ],
+      "passed": true,
+      "compared": 26,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.clear",
+      "columns": [
+        "@cells.count",
+        "@cells.text"
+      ],
+      "passed": true,
+      "compared": 14,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.delete",
+      "columns": [
+        "@tables.count",
+        "TBV:all"
+      ],
+      "passed": true,
+      "compared": 8618,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.set_position",
+      "columns": [
+        "@tables.position"
+      ],
+      "passed": true,
+      "compared": 4,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.set_bgcolor",
+      "columns": [
+        "@tables.bgColor"
+      ],
+      "passed": true,
+      "compared": 4,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.set_border_color",
+      "columns": [
+        "@tables.borderColor"
+      ],
+      "passed": true,
+      "compared": 4,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.set_border_width",
+      "columns": [
+        "@tables.borderWidth"
+      ],
+      "passed": true,
+      "compared": 4,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.set_frame_color",
+      "columns": [
+        "@tables.frameColor"
+      ],
+      "passed": true,
+      "compared": 4,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table.set_frame_width",
+      "columns": [
+        "@tables.frameWidth"
+      ],
+      "passed": true,
+      "compared": 4,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": false
+}

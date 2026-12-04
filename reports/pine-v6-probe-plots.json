@@ -1,0 +1,622 @@
+{
+  "index": "pine-tv-taiwan-v6-plots-20261204.json",
+  "index_sha256": "064fd1caf7a38829434d0a7a05285a437a2374d25fd3855c67bc24f5ceedb5f8",
+  "program": "pine-tv-taiwan-v6-plots-20261204.pine",
+  "source_sha256": "dac5ba198b853e8b675ced51dde3ca66c1c9682e1be469b0c901bcfce665bfb6",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-plots-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "PL_offset_forward": {
+          "compared": 1434,
+          "differences": 0,
+          "valid": 1434,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "offset": 2
+        },
+        "PL_offset_back": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6420,
+            "differences": 0
+          },
+          "offset": -3
+        },
+        "PL_display_none": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PL_display_data_window": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PL_linebr": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 623,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PL_histogram": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PL_stepline": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PL_circles": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 479,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PS_bool": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PS_absolute": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 623,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PS_offset": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "offset": 1
+        },
+        "PC_bool": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PC_absolute": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 653,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PA_diff": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PA_gaps": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1077,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PCD_candle.open": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PCD_candle.high": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PCD_candle.low": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PCD_candle.close": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PB_bar.open": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PB_bar.high": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PB_bar.low": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PB_bar.close": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PL_stepline#color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "PCD_candle#color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BG_up#color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 623,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BC_above#color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 761,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-plots-20261204-2454-1D.json.gz",
+      "symbol": "TWSE_DLY:2454",
+      "resolution": "1D",
+      "bars": 6219,
+      "status": "model",
+      "columns": {
+        "PL_offset_forward": {
+          "compared": 1434,
+          "differences": 0,
+          "valid": 1434,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          },
+          "offset": 2
+        },
+        "PL_offset_back": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4780,
+            "differences": 0
+          },
+          "offset": -3
+        },
+        "PL_display_none": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PL_display_data_window": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PL_linebr": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 593,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PL_histogram": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PL_stepline": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PL_circles": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 478,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PS_bool": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PS_absolute": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 593,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PS_offset": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          },
+          "offset": 1
+        },
+        "PC_bool": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PC_absolute": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 693,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PA_diff": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PA_gaps": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1077,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PCD_candle.open": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PCD_candle.high": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PCD_candle.low": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PCD_candle.close": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PB_bar.open": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PB_bar.high": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PB_bar.low": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PB_bar.close": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PL_stepline#color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "PCD_candle#color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "BG_up#color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 593,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "BC_above#color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 750,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "plot",
+      "columns": [
+        "PL_offset_forward",
+        "PL_offset_back",
+        "PL_display_none",
+        "PL_display_data_window",
+        "PL_linebr",
+        "PL_histogram",
+        "PL_stepline",
+        "PL_circles",
+        "PL_stepline#color"
+      ],
+      "passed": true,
+      "compared": 25844,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "plotshape",
+      "columns": [
+        "PS_bool",
+        "PS_absolute",
+        "PS_offset"
+      ],
+      "passed": true,
+      "compared": 8614,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "plotchar",
+      "columns": [
+        "PC_bool",
+        "PC_absolute"
+      ],
+      "passed": true,
+      "compared": 5744,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "plotarrow",
+      "columns": [
+        "PA_diff",
+        "PA_gaps"
+      ],
+      "passed": true,
+      "compared": 5744,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "plotcandle",
+      "columns": [
+        "PCD_candle.open",
+        "PCD_candle.high",
+        "PCD_candle.low",
+        "PCD_candle.close",
+        "PCD_candle#color"
+      ],
+      "passed": true,
+      "compared": 14360,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "plotbar",
+      "columns": [
+        "PB_bar.open",
+        "PB_bar.high",
+        "PB_bar.low",
+        "PB_bar.close"
+      ],
+      "passed": true,
+      "compared": 11488,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "bgcolor",
+      "columns": [
+        "BG_up#color"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "barcolor",
+      "columns": [
+        "BC_above#color"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

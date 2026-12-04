@@ -1,0 +1,3444 @@
+{
+  "index": "pine-tv-taiwan-v6-chart-state-20261203.json",
+  "index_sha256": "a1df798cfebe088d9256ce2f67edc822e37a1733c42217598fe3f55dedaebc49",
+  "program": "pine-tv-taiwan-v6-chart-state-20261203.pine",
+  "source_sha256": "6cfe7c1d30d56a68c198923866306f90937f2bf50cd436877ce094eab3e56231",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-chart-state-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "B:isconfirmed": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "B:isfirst": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "B:ishistory": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "B:islast": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "B:islastconfirmedhistory": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "B:isnew": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "B:isrealtime": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar_regular": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "N:islastbar": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "N:islastbar_regular": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "N:ismarket": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "N:ispostmarket": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "N:ispremarket": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:isdaily": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:isdwm": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:isintraday": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:isminutes": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:ismonthly": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:isseconds": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:isticks": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:isweekly": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:main_period": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:multiplier": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:period": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K:change weekly": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K:change quarter": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K:in_seconds chart": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K:in_seconds weekly": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K:from_seconds": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H:is_standard": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H:is_heikinashi": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H:is_kagi": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H:is_linebreak": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H:is_pnf": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H:is_range": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H:is_renko": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Q:from_index index": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Q:from_index price": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Q:from_index time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Q:from_time time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Q:from_time index": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Q:now index": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Q:now time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Q:now price": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Q:copy price": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Q:new time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-chart-state-20261203-5.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "5",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "B:isconfirmed": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isfirst": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:ishistory": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:islast": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:islastconfirmedhistory": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isnew": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isrealtime": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar_regular": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:islastbar": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:islastbar_regular": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ismarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ispostmarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ispremarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isdaily": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isdwm": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isintraday": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isminutes": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:ismonthly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isseconds": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isticks": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isweekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:main_period": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:multiplier": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:period": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:change weekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:change quarter": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:in_seconds chart": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:in_seconds weekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:from_seconds": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_standard": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_heikinashi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_kagi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_linebreak": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_pnf": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_range": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_renko": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_time time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_time index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:copy price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:new time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-chart-state-20261203-60.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "B:isconfirmed": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "B:isfirst": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "B:ishistory": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "B:islast": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "B:islastconfirmedhistory": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "B:isnew": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "B:isrealtime": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar_regular": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "N:islastbar": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "N:islastbar_regular": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "N:ismarket": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "N:ispostmarket": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "N:ispremarket": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:isdaily": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:isdwm": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:isintraday": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:isminutes": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:ismonthly": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:isseconds": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:isticks": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:isweekly": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:main_period": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:multiplier": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:period": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "K:change weekly": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "K:change quarter": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "K:in_seconds chart": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "K:in_seconds weekly": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "K:from_seconds": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "H:is_standard": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "H:is_heikinashi": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "H:is_kagi": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "H:is_linebreak": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "H:is_pnf": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "H:is_range": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "H:is_renko": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "Q:from_index index": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "Q:from_index price": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "Q:from_index time": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "Q:from_time time": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "Q:from_time index": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "Q:now index": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "Q:now time": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "Q:now price": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "Q:copy price": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "Q:new time": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-chart-state-20261203-1.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "B:isconfirmed": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isfirst": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:ishistory": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:islast": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:islastconfirmedhistory": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isnew": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isrealtime": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar_regular": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:islastbar": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:islastbar_regular": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ismarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ispostmarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ispremarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isdaily": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isdwm": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isintraday": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isminutes": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:ismonthly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isseconds": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isticks": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isweekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:main_period": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:multiplier": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:period": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:change weekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:change quarter": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:in_seconds chart": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:in_seconds weekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:from_seconds": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_standard": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_heikinashi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_kagi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_linebreak": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_pnf": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_range": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_renko": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_time time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_time index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:copy price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:new time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-chart-state-20261203-10.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "10",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "B:isconfirmed": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isfirst": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:ishistory": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:islast": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:islastconfirmedhistory": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isnew": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isrealtime": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar_regular": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:islastbar": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:islastbar_regular": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ismarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ispostmarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ispremarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isdaily": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isdwm": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isintraday": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isminutes": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:ismonthly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isseconds": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isticks": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isweekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:main_period": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:multiplier": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:period": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:change weekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:change quarter": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:in_seconds chart": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:in_seconds weekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:from_seconds": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_standard": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_heikinashi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_kagi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_linebreak": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_pnf": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_range": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_renko": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_time time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_time index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:copy price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:new time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-chart-state-20261203-15.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "15",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "B:isconfirmed": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isfirst": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:ishistory": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:islast": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:islastconfirmedhistory": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isnew": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isrealtime": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar_regular": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:islastbar": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:islastbar_regular": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ismarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ispostmarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ispremarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isdaily": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isdwm": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isintraday": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isminutes": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:ismonthly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isseconds": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isticks": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isweekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:main_period": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:multiplier": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:period": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:change weekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:change quarter": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:in_seconds chart": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:in_seconds weekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:from_seconds": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_standard": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_heikinashi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_kagi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_linebreak": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_pnf": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_range": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_renko": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_time time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_time index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:copy price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:new time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-chart-state-20261203-30.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "30",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "B:isconfirmed": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isfirst": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:ishistory": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:islast": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:islastconfirmedhistory": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isnew": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "B:isrealtime": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:isfirstbar_regular": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:islastbar": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:islastbar_regular": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ismarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ispostmarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "N:ispremarket": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isdaily": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isdwm": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isintraday": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isminutes": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:ismonthly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isseconds": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isticks": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:isweekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:main_period": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:multiplier": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "R:period": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:change weekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:change quarter": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:in_seconds chart": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:in_seconds weekly": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "K:from_seconds": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_standard": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_heikinashi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_kagi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_linebreak": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_pnf": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_range": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H:is_renko": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_index time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_time time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:from_time index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:now price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:copy price": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "Q:new time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "barstate.isconfirmed",
+      "columns": [
+        "B:isconfirmed"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "barstate.isfirst",
+      "columns": [
+        "B:isfirst"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "barstate.ishistory",
+      "columns": [
+        "B:ishistory"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "barstate.islast",
+      "columns": [
+        "B:islast"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "barstate.islastconfirmedhistory",
+      "columns": [
+        "B:islastconfirmedhistory"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "barstate.isnew",
+      "columns": [
+        "B:isnew"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "barstate.isrealtime",
+      "columns": [
+        "B:isrealtime"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "session.isfirstbar",
+      "columns": [
+        "N:isfirstbar"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "session.isfirstbar_regular",
+      "columns": [
+        "N:isfirstbar_regular"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "session.islastbar",
+      "columns": [
+        "N:islastbar"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "session.islastbar_regular",
+      "columns": [
+        "N:islastbar_regular"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "session.ismarket",
+      "columns": [
+        "N:ismarket"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "session.ispostmarket",
+      "columns": [
+        "N:ispostmarket"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "session.ispremarket",
+      "columns": [
+        "N:ispremarket"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isdaily",
+      "columns": [
+        "R:isdaily"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isdwm",
+      "columns": [
+        "R:isdwm"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isintraday",
+      "columns": [
+        "R:isintraday"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isminutes",
+      "columns": [
+        "R:isminutes"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.ismonthly",
+      "columns": [
+        "R:ismonthly"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isseconds",
+      "columns": [
+        "R:isseconds"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isticks",
+      "columns": [
+        "R:isticks"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.isweekly",
+      "columns": [
+        "R:isweekly"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.main_period",
+      "columns": [
+        "R:main_period"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.multiplier",
+      "columns": [
+        "R:multiplier"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "timeframe.period",
+      "columns": [
+        "R:period"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "timeframe.change",
+      "columns": [
+        "K:change weekly",
+        "K:change quarter"
+      ],
+      "passed": true,
+      "compared": 117232,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "timeframe.in_seconds",
+      "columns": [
+        "K:in_seconds chart",
+        "K:in_seconds weekly"
+      ],
+      "passed": true,
+      "compared": 117232,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "timeframe.from_seconds",
+      "columns": [
+        "K:from_seconds"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_standard",
+      "columns": [
+        "H:is_standard"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_heikinashi",
+      "columns": [
+        "H:is_heikinashi"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_kagi",
+      "columns": [
+        "H:is_kagi"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_linebreak",
+      "columns": [
+        "H:is_linebreak"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_pnf",
+      "columns": [
+        "H:is_pnf"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_range",
+      "columns": [
+        "H:is_range"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "chart.is_renko",
+      "columns": [
+        "H:is_renko"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "chart.point.from_index",
+      "columns": [
+        "Q:from_index index",
+        "Q:from_index price",
+        "Q:from_index time"
+      ],
+      "passed": true,
+      "compared": 175848,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "chart.point.from_time",
+      "columns": [
+        "Q:from_time time",
+        "Q:from_time index"
+      ],
+      "passed": true,
+      "compared": 117232,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "chart.point.now",
+      "columns": [
+        "Q:now index",
+        "Q:now time",
+        "Q:now price"
+      ],
+      "passed": true,
+      "compared": 175848,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "chart.point.copy",
+      "columns": [
+        "Q:copy price"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "chart.point.new",
+      "columns": [
+        "Q:new time"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

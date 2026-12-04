@@ -1,0 +1,1486 @@
+{
+  "index": "pine-tv-taiwan-v6-ta-variables-20261203.json",
+  "index_sha256": "10322f0f81a843779e848eb109221753be05eb01ab8cf44f93779a9b32aa09d1",
+  "program": "pine-tv-taiwan-v6-ta-variables-20261203.pine",
+  "source_sha256": "fb8941a02027d1fa65329e3b4ab6513246c3f6a46f74017b4f80b33ce3017ecf",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-ta-variables-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "V:accdist": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:iii": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1433,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:nvi": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:obv": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:pvi": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:pvt": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:tr": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:vwap": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:wad": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:wvad": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1433,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg 2": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg 2 offset 1": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg 3": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg 3 offset 1": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg 3 offset 2": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg 4": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg 5": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg 5 offset 2": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg 7": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg 14": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg 14 forward": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg scaled": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg bar_index": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg sqrt": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-ta-variables-20261203-5.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "5",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "V:accdist": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:iii": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9944,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:nvi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:obv": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:pvi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:pvt": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:tr": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:vwap": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:wad": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:wvad": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9944,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 2 offset 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3 offset 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3 offset 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9997,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 5": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9996,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 5 offset 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9996,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 7": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9994,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 14": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 14 forward": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg scaled": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg sqrt": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-ta-variables-20261203-1.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "V:accdist": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:iii": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9464,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:nvi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:obv": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:pvi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:pvt": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:tr": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:vwap": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:wad": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:wvad": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9464,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 2 offset 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3 offset 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3 offset 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9997,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 5": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9996,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 5 offset 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9996,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 7": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9994,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 14": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 14 forward": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg scaled": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg sqrt": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-ta-variables-20261203-10.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "10",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "V:accdist": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:iii": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9973,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:nvi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:obv": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:pvi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:pvt": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:tr": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:vwap": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:wad": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:wvad": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9973,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 2 offset 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3 offset 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3 offset 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9997,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 5": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9996,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 5 offset 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9996,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 7": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9994,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 14": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 14 forward": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg scaled": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg sqrt": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-ta-variables-20261203-15.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "15",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "V:accdist": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:iii": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9946,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:nvi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:obv": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:pvi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:pvt": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:tr": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:vwap": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:wad": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:wvad": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9946,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 2 offset 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3 offset 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3 offset 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9997,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 5": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9996,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 5 offset 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9996,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 7": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9994,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 14": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 14 forward": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg scaled": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg sqrt": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-ta-variables-20261203-30.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "30",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "V:accdist": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:iii": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9973,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:nvi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:obv": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:pvi": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:pvt": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:tr": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:vwap": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:wad": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:wvad": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9973,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 2 offset 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3 offset 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 3 offset 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9997,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 5": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9996,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 5 offset 2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9996,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 7": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9994,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 14": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 14 forward": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg scaled": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg sqrt": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "ta.accdist",
+      "columns": [
+        "V:accdist"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.iii",
+      "columns": [
+        "V:iii"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.nvi",
+      "columns": [
+        "V:nvi"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.obv",
+      "columns": [
+        "V:obv"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.pvi",
+      "columns": [
+        "V:pvi"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.pvt",
+      "columns": [
+        "V:pvt"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.tr",
+      "columns": [
+        "V:tr"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.vwap",
+      "columns": [
+        "V:vwap"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.wad",
+      "columns": [
+        "V:wad"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "ta.wvad",
+      "columns": [
+        "V:wvad"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.linreg",
+      "columns": [
+        "T:linreg 2",
+        "T:linreg 2 offset 1",
+        "T:linreg 3",
+        "T:linreg 3 offset 1",
+        "T:linreg 3 offset 2",
+        "T:linreg 4",
+        "T:linreg 5",
+        "T:linreg 5 offset 2",
+        "T:linreg 7",
+        "T:linreg 14",
+        "T:linreg 14 forward",
+        "T:linreg scaled",
+        "T:linreg bar_index",
+        "T:linreg sqrt"
+      ],
+      "passed": true,
+      "compared": 720104,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

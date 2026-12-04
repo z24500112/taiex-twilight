@@ -1,0 +1,899 @@
+{
+  "index": "pine-tv-taiwan-v6-arrays-20261203.json",
+  "index_sha256": "01639f884185a97784f0ef1552f80cfc6ce6fa220353a3c023a85804d07cd086",
+  "program": "pine-tv-taiwan-v6-arrays-20261203.pine",
+  "source_sha256": "959a780d468cff3214b7274718ce80eba97624667f812c05d8b72af1614c4db8",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-arrays-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "A:size": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:sum": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:avg": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 1
+          }
+        },
+        "A:min": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:max": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:min nth": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:max nth": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:median": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:mode": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:stdev": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:stdev sample": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:variance": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:variance sample": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:range": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:percentile_linear_interpolation": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 7
+          }
+        },
+        "A:percentile_nearest_rank": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:percentrank": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:covariance": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 1
+          }
+        },
+        "A:covariance sample": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 1
+          }
+        },
+        "A:standardize first": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 1
+          }
+        },
+        "A:standardize last": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 1
+          }
+        },
+        "A:abs": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:first": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:last": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:get": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:from": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:sort ascending": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:binary_search": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:binary_search_leftmost": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:binary_search_rightmost": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:sort_indices": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 1
+          }
+        },
+        "A:indexof": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:lastindexof": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:includes": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:reverse": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:slice": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:concat": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:fill": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:insert": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:remove": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:clear": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:join": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:every": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:some": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:new_bool": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:new_int": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:new_string": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:new_color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:new_box": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "array.size",
+      "columns": [
+        "A:size"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.sum",
+      "columns": [
+        "A:sum"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.avg",
+      "columns": [
+        "A:avg"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.min",
+      "columns": [
+        "A:min",
+        "A:min nth"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.max",
+      "columns": [
+        "A:max",
+        "A:max nth"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.median",
+      "columns": [
+        "A:median"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.mode",
+      "columns": [
+        "A:mode"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.stdev",
+      "columns": [
+        "A:stdev",
+        "A:stdev sample"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.variance",
+      "columns": [
+        "A:variance",
+        "A:variance sample"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.range",
+      "columns": [
+        "A:range"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.percentile_linear_interpolation",
+      "columns": [
+        "A:percentile_linear_interpolation"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.percentile_nearest_rank",
+      "columns": [
+        "A:percentile_nearest_rank"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.percentrank",
+      "columns": [
+        "A:percentrank"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.covariance",
+      "columns": [
+        "A:covariance",
+        "A:covariance sample"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.standardize",
+      "columns": [
+        "A:standardize first",
+        "A:standardize last"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.abs",
+      "columns": [
+        "A:abs"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.first",
+      "columns": [
+        "A:first"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.last",
+      "columns": [
+        "A:last"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.get",
+      "columns": [
+        "A:get"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.from",
+      "columns": [
+        "A:from"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.sort",
+      "columns": [
+        "A:sort ascending"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.binary_search",
+      "columns": [
+        "A:binary_search"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.binary_search_leftmost",
+      "columns": [
+        "A:binary_search_leftmost"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.binary_search_rightmost",
+      "columns": [
+        "A:binary_search_rightmost"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.sort_indices",
+      "columns": [
+        "A:sort_indices"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.indexof",
+      "columns": [
+        "A:indexof"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.lastindexof",
+      "columns": [
+        "A:lastindexof"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.includes",
+      "columns": [
+        "A:includes"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.reverse",
+      "columns": [
+        "A:reverse"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.slice",
+      "columns": [
+        "A:slice"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.concat",
+      "columns": [
+        "A:concat"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.fill",
+      "columns": [
+        "A:fill"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.insert",
+      "columns": [
+        "A:insert"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.remove",
+      "columns": [
+        "A:remove"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.clear",
+      "columns": [
+        "A:clear"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.join",
+      "columns": [
+        "A:join"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.every",
+      "columns": [
+        "A:every"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.some",
+      "columns": [
+        "A:some"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_bool",
+      "columns": [
+        "A:new_bool"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_int",
+      "columns": [
+        "A:new_int"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_string",
+      "columns": [
+        "A:new_string"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_color",
+      "columns": [
+        "A:new_color"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_box",
+      "columns": [
+        "A:new_box"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

@@ -1,0 +1,955 @@
+{
+  "index": "pine-tv-taiwan-v6-events-20261204.json",
+  "index_sha256": "413d9709d8654d6d42ddad0d91eed5999791908e8aa4b07d54eb5cfbf4fb1fc4",
+  "program": "pine-tv-taiwan-v6-events-20261204.pine",
+  "source_sha256": "dfb6be8f656bba26f41e46d4be7d134226dde2fd5fd05b4ede753bf8d238166b",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-events-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "EV:earnings.actual": {
+          "compared": 1436,
+          "differences": 110,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 4236
+          },
+          "first": {
+            "time": "2021-01-15T01:00:00.000Z",
+            "native": 5.3,
+            "site": 5.5
+          },
+          "maxRelative": 0.03773584905660381
+        },
+        "EV:earnings.estimate": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 4529
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 4.893325,
+            "site": null
+          }
+        },
+        "EV:earnings.standardized": {
+          "compared": 1436,
+          "differences": 1279,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 4816
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 5.2953,
+            "site": null
+          }
+        },
+        "earnings_actual_gaps": {
+          "compared": 1436,
+          "differences": 3,
+          "valid": 24,
+          "before": {
+            "compared": 6423,
+            "differences": 79
+          },
+          "first": {
+            "time": "2021-01-15T01:00:00.000Z",
+            "native": null,
+            "site": 5.5
+          },
+          "maxRelative": 0.0015600624024960665
+        },
+        "EV:dividends.gross": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 1006
+          }
+        },
+        "EV:dividends.net": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 1470
+          }
+        },
+        "dividends_gross_gaps": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 23,
+          "before": {
+            "compared": 6423,
+            "differences": 4
+          }
+        },
+        "EV:splits.numerator": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 5504
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 251,
+            "site": 201
+          },
+          "maxRelative": 0.199203187250996
+        },
+        "EV:splits.denominator": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 5504
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 250,
+            "site": 200
+          },
+          "maxRelative": 0.2
+        },
+        "currency_USD_TWD": {
+          "compared": 1436,
+          "differences": 1430,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 6423
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 28.088,
+            "site": null
+          },
+          "maxRelative": 0.033885516342559235
+        },
+        "currency_TWD_USD": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3334
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 0.035623,
+            "site": null
+          },
+          "maxRelative": 0.0319258417633513
+        },
+        "currency_JPY_TWD": {
+          "compared": 1436,
+          "differences": 1434,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 5713
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 0.27,
+            "site": null
+          },
+          "maxRelative": 0.03930348258706463
+        },
+        "currency_EUR_USD": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 4569
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1.22156,
+            "site": null
+          },
+          "maxRelative": 0.027431423794262066
+        },
+        "economic_TW_INTR": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 4028
+          }
+        },
+        "economic_TW_CPI": {
+          "compared": 1436,
+          "differences": 279,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 5585
+          },
+          "first": {
+            "time": "2024-04-30T01:00:00.000Z",
+            "native": 107.16,
+            "site": 107.15
+          },
+          "maxRelative": 0.0006398537477148756
+        },
+        "economic_TW_IRYY": {
+          "compared": 1436,
+          "differences": 20,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 5585
+          },
+          "first": {
+            "time": "2026-09-30T01:00:00.000Z",
+            "native": 2.73,
+            "site": 2.74
+          },
+          "maxRelative": 0.0036630036630037476
+        },
+        "economic_TW_UR": {
+          "compared": 1436,
+          "differences": 585,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 6208
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 3.76,
+            "site": 3.74
+          },
+          "maxRelative": 0.008086253369272184
+        },
+        "economic_US_INTR": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 5582
+          }
+        },
+        "economic_US_CPI": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 5585
+          }
+        },
+        "economic_US_NFP": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 5585
+          }
+        },
+        "economic_TW_GDP": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 6423
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 676861129000,
+            "site": null
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-events-20261204-0050-1D.json.gz",
+      "symbol": "TWSE_DLY:0050",
+      "resolution": "1D",
+      "bars": 5213,
+      "status": "model",
+      "columns": {
+        "EV:earnings.actual": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "EV:earnings.estimate": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "EV:earnings.standardized": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "earnings_actual_gaps": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "EV:dividends.gross": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "EV:dividends.net": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 1097,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "dividends_gross_gaps": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 12,
+          "before": {
+            "compared": 3782,
+            "differences": 1
+          }
+        },
+        "EV:splits.numerator": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 357,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "EV:splits.denominator": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 357,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "currency_USD_TWD": {
+          "compared": 1431,
+          "differences": 1425,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 3782
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 28.088,
+            "site": null
+          },
+          "maxRelative": 0.033885516342559235
+        },
+        "currency_TWD_USD": {
+          "compared": 1431,
+          "differences": 1431,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 3334
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 0.035623,
+            "site": null
+          },
+          "maxRelative": 0.0319258417633513
+        },
+        "currency_JPY_TWD": {
+          "compared": 1431,
+          "differences": 1429,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 3782
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 0.27,
+            "site": null
+          },
+          "maxRelative": 0.03930348258706463
+        },
+        "currency_EUR_USD": {
+          "compared": 1431,
+          "differences": 1431,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 3782
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1.22156,
+            "site": null
+          },
+          "maxRelative": 0.027431423794262066
+        },
+        "economic_TW_INTR": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 2917
+          }
+        },
+        "economic_TW_CPI": {
+          "compared": 1431,
+          "differences": 274,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 2944
+          },
+          "first": {
+            "time": "2024-04-30T01:00:00.000Z",
+            "native": 107.16,
+            "site": 107.15
+          },
+          "maxRelative": 0.0006398537477148756
+        },
+        "economic_TW_IRYY": {
+          "compared": 1431,
+          "differences": 20,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 2944
+          },
+          "first": {
+            "time": "2026-09-30T01:00:00.000Z",
+            "native": 2.73,
+            "site": 2.74
+          },
+          "maxRelative": 0.0036630036630037476
+        },
+        "economic_TW_UR": {
+          "compared": 1431,
+          "differences": 585,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 3567
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 3.76,
+            "site": 3.74
+          },
+          "maxRelative": 0.008086253369272184
+        },
+        "economic_US_INTR": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 2941
+          }
+        },
+        "economic_US_CPI": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 2944
+          }
+        },
+        "economic_US_NFP": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 2944
+          }
+        },
+        "economic_TW_GDP": {
+          "compared": 1431,
+          "differences": 1431,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 3782
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 676861129000,
+            "site": null
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-events-20261204-2454-1D.json.gz",
+      "symbol": "TWSE_DLY:2454",
+      "resolution": "1D",
+      "bars": 6219,
+      "status": "model",
+      "columns": {
+        "EV:earnings.actual": {
+          "compared": 1436,
+          "differences": 334,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3750
+          },
+          "first": {
+            "time": "2021-01-28T01:00:00.000Z",
+            "native": 9.35,
+            "site": 9.36
+          },
+          "maxRelative": 0.0017152658662092258
+        },
+        "EV:earnings.estimate": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 4406
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 7.874017,
+            "site": null
+          }
+        },
+        "EV:earnings.standardized": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3048
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 8.3725,
+            "site": null
+          }
+        },
+        "earnings_actual_gaps": {
+          "compared": 1436,
+          "differences": 6,
+          "valid": 24,
+          "before": {
+            "compared": 4783,
+            "differences": 58
+          },
+          "first": {
+            "time": "2021-01-28T01:00:00.000Z",
+            "native": 9.35,
+            "site": 9.36
+          },
+          "maxRelative": 0.0017152658662092258
+        },
+        "EV:dividends.gross": {
+          "compared": 1436,
+          "differences": 496,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 2073
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 10.50085926,
+            "site": 10.5008593
+          },
+          "maxRelative": 9.999129725151687e-8
+        },
+        "EV:dividends.net": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 4783,
+            "differences": 2437
+          }
+        },
+        "dividends_gross_gaps": {
+          "compared": 1436,
+          "differences": 2,
+          "valid": 9,
+          "before": {
+            "compared": 4783,
+            "differences": 9
+          },
+          "first": {
+            "time": "2022-06-24T01:00:00.000Z",
+            "native": 73.00106050000001,
+            "site": 73.0010605
+          },
+          "maxRelative": 9.999129725151687e-8
+        },
+        "EV:splits.numerator": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 1233
+          }
+        },
+        "EV:splits.denominator": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 1233
+          }
+        },
+        "currency_USD_TWD": {
+          "compared": 1436,
+          "differences": 1430,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 4783
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 28.088,
+            "site": null
+          },
+          "maxRelative": 0.033885516342559235
+        },
+        "currency_TWD_USD": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3333
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 0.035623,
+            "site": null
+          },
+          "maxRelative": 0.0319258417633513
+        },
+        "currency_JPY_TWD": {
+          "compared": 1436,
+          "differences": 1434,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 4783
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 0.27,
+            "site": null
+          },
+          "maxRelative": 0.03930348258706463
+        },
+        "currency_EUR_USD": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 4594
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1.22156,
+            "site": null
+          },
+          "maxRelative": 0.027431423794262066
+        },
+        "economic_TW_INTR": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3918
+          }
+        },
+        "economic_TW_CPI": {
+          "compared": 1436,
+          "differences": 279,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3945
+          },
+          "first": {
+            "time": "2024-04-30T01:00:00.000Z",
+            "native": 107.16,
+            "site": 107.15
+          },
+          "maxRelative": 0.0006398537477148756
+        },
+        "economic_TW_IRYY": {
+          "compared": 1436,
+          "differences": 20,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3945
+          },
+          "first": {
+            "time": "2026-09-30T01:00:00.000Z",
+            "native": 2.73,
+            "site": 2.74
+          },
+          "maxRelative": 0.0036630036630037476
+        },
+        "economic_TW_UR": {
+          "compared": 1436,
+          "differences": 585,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 4568
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 3.76,
+            "site": 3.74
+          },
+          "maxRelative": 0.008086253369272184
+        },
+        "economic_US_INTR": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3942
+          }
+        },
+        "economic_US_CPI": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3945
+          }
+        },
+        "economic_US_NFP": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3945
+          }
+        },
+        "economic_TW_GDP": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 4783
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 676861129000,
+            "site": null
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Constants",
+      "name": "earnings.actual",
+      "columns": [
+        "EV:earnings.actual"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 444
+    },
+    {
+      "kind": "Constants",
+      "name": "earnings.estimate",
+      "columns": [
+        "EV:earnings.estimate"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 2872
+    },
+    {
+      "kind": "Constants",
+      "name": "earnings.standardized",
+      "columns": [
+        "EV:earnings.standardized"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 2715
+    },
+    {
+      "kind": "Constants",
+      "name": "dividends.gross",
+      "columns": [
+        "EV:dividends.gross"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 496
+    },
+    {
+      "kind": "Constants",
+      "name": "dividends.net",
+      "columns": [
+        "EV:dividends.net"
+      ],
+      "passed": true,
+      "compared": 4303,
+      "differences": 0
+    },
+    {
+      "kind": "Constants",
+      "name": "splits.numerator",
+      "columns": [
+        "EV:splits.numerator"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 1436
+    },
+    {
+      "kind": "Constants",
+      "name": "splits.denominator",
+      "columns": [
+        "EV:splits.denominator"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 1436
+    },
+    {
+      "kind": "Functions",
+      "name": "request.earnings",
+      "columns": [
+        "EV:earnings.actual",
+        "EV:earnings.estimate",
+        "EV:earnings.standardized",
+        "earnings_actual_gaps"
+      ],
+      "passed": false,
+      "compared": 17212,
+      "differences": 6040
+    },
+    {
+      "kind": "Functions",
+      "name": "request.dividends",
+      "columns": [
+        "EV:dividends.gross",
+        "EV:dividends.net",
+        "dividends_gross_gaps"
+      ],
+      "passed": false,
+      "compared": 12909,
+      "differences": 498
+    },
+    {
+      "kind": "Functions",
+      "name": "request.splits",
+      "columns": [
+        "EV:splits.numerator",
+        "EV:splits.denominator"
+      ],
+      "passed": false,
+      "compared": 8606,
+      "differences": 2872
+    },
+    {
+      "kind": "Functions",
+      "name": "request.currency_rate",
+      "columns": [
+        "currency_USD_TWD",
+        "currency_TWD_USD",
+        "currency_JPY_TWD",
+        "currency_EUR_USD"
+      ],
+      "passed": false,
+      "compared": 17212,
+      "differences": 17188
+    },
+    {
+      "kind": "Functions",
+      "name": "request.economic",
+      "columns": [
+        "economic_TW_INTR",
+        "economic_TW_CPI",
+        "economic_TW_IRYY",
+        "economic_TW_UR",
+        "economic_US_INTR",
+        "economic_US_CPI",
+        "economic_US_NFP"
+      ],
+      "passed": false,
+      "compared": 30121,
+      "differences": 2647
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "site": {
+    "file": "pine-site-taiwan-v6-events-20261204-api.json",
+    "sha256": "2ded574b22446183b772e6b3142ac5a0a6a6870f1e3b59385bf7f8e11deb4da2"
+  },
+  "passed": false
+}

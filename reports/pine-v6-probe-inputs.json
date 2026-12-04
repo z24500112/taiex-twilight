@@ -1,0 +1,1010 @@
+{
+  "index": "pine-tv-taiwan-v6-inputs-20261203.json",
+  "index_sha256": "e5a3edb9a414d5359b875d60f0d72535e9a3f8d7f7ecfdcb14ad261401a01e33",
+  "program": "pine-tv-taiwan-v6-inputs-20261203.pine",
+  "source_sha256": "f1dc8c05563744d0f37c2df95616ce860501bf33e233c2e512ffdfcce893686c",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-inputs-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "I:int": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:int length": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:float": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:bool": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:source": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:string": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:enum": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:enum title": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:price": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:price cross": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:session": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:time after": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:timeframe": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:symbol": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:symbol length": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "I:text_area": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:input source": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:input int": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:input float": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:input bool": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:input string": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:input color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "@lines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.position": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.rows": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.columns": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.bgColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.frameColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.frameWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.borderColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.borderWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:0:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:1:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:2:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:3:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:4:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:5:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:6:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:7:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.table": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.column": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.row": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.text": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.width": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.height": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.textColor": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.hAlign": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.vAlign": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.textSize": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.bgColor": {
+          "compared": 8,
+          "valid": 0,
+          "differences": 0
+        },
+        "@cells.tooltip": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.font": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.format": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.colspan": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.rowspan": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@linefills.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-inputs-20261203-60.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "I:int": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:int length": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:float": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:bool": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:source": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:string": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:color": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:enum": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:enum title": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:price": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:price cross": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:session": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:time": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:time after": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:timeframe": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:symbol": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 2076,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:symbol length": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "I:text_area": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:input source": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:input int": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:input float": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:input bool": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:input string": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:input color": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "@lines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.position": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.rows": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.columns": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.bgColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.frameColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.frameWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.borderColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.borderWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:0:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:1:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:2:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:3:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:4:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:5:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:6:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:7:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.table": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.column": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.row": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.text": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.width": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.height": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.textColor": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.hAlign": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.vAlign": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.textSize": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.bgColor": {
+          "compared": 8,
+          "valid": 0,
+          "differences": 0
+        },
+        "@cells.tooltip": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.font": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.format": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.colspan": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@cells.rowspan": {
+          "compared": 8,
+          "valid": 8,
+          "differences": 0
+        },
+        "@linefills.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "input.int",
+      "columns": [
+        "I:int",
+        "I:int length"
+      ],
+      "passed": true,
+      "compared": 17232,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.float",
+      "columns": [
+        "I:float"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.bool",
+      "columns": [
+        "I:bool"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.source",
+      "columns": [
+        "I:source"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.string",
+      "columns": [
+        "I:string",
+        "@cells.text"
+      ],
+      "passed": true,
+      "compared": 8632,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.color",
+      "columns": [
+        "I:color"
+      ],
+      "passed": true,
+      "compared": 8616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.enum",
+      "columns": [
+        "I:enum",
+        "I:enum title",
+        "@cells.text"
+      ],
+      "passed": true,
+      "compared": 17248,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.price",
+      "columns": [
+        "I:price",
+        "I:price cross"
+      ],
+      "passed": true,
+      "compared": 17232,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.session",
+      "columns": [
+        "I:session",
+        "@cells.text"
+      ],
+      "passed": true,
+      "compared": 8632,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.time",
+      "columns": [
+        "I:time",
+        "I:time after"
+      ],
+      "passed": true,
+      "compared": 17232,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.timeframe",
+      "columns": [
+        "I:timeframe",
+        "@cells.text"
+      ],
+      "passed": true,
+      "compared": 8632,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.symbol",
+      "columns": [
+        "I:symbol",
+        "I:symbol length",
+        "@cells.text"
+      ],
+      "passed": true,
+      "compared": 17248,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.text_area",
+      "columns": [
+        "I:text_area",
+        "@cells.text"
+      ],
+      "passed": true,
+      "compared": 8632,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input",
+      "columns": [
+        "F:input source",
+        "F:input int",
+        "F:input float",
+        "F:input bool",
+        "F:input string",
+        "F:input color",
+        "@cells.text"
+      ],
+      "passed": true,
+      "compared": 51712,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

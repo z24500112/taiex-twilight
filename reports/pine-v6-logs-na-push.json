@@ -1,0 +1,18 @@
+{
+ "evidence": "pine-tv-taiwan-v6-na-push-20261204.json",
+ "evidence_sha256": "0a3c8702ea5a0a600c13a00c89546855da33d9a375c679ea171734d215ee6d99",
+ "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+ "status": "diagnostic",
+ "logs": {
+  "compared": 0,
+  "site": 0,
+  "differences": []
+ },
+ "diagnostics": [],
+ "runtimeError": {
+  "native": "RE10052 · Error on bar 6: Cannot call array methods when id of array is na.（第 5 行）",
+  "site": "RE10052 · Error on bar 6: Cannot call array methods when id of array is na.（第 5 行）",
+  "passed": true
+ },
+ "passed": true
+}

@@ -1,0 +1,175 @@
+{
+  "index": "pine-tv-taiwan-v6-adjustments-20261204.json",
+  "index_sha256": "3c35380961bff35ba799840ce0c93b88ad75fd40efac5292c10f50b7c6012828",
+  "program": "pine-tv-taiwan-v6-adjustments-20261204.pine",
+  "source_sha256": "6c7aa0046a5aeb3e4f87253d49ba4f80983e78ae4478318d4fe4043a46b5d09e",
+  "window_start": "2021-08-01T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-adjustments-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7860,
+      "status": "model",
+      "columns": {
+        "A_divOpen": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 6561
+          }
+        },
+        "A_divHigh": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 6561
+          }
+        },
+        "A_divLow": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 6561
+          }
+        },
+        "A_divClose": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 6561
+          }
+        },
+        "A_divVolume": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 6561
+          }
+        },
+        "A_splitClose": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 6561
+          }
+        },
+        "A_splitVolume": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 6561
+          }
+        },
+        "Z_hourUtc": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 0
+          }
+        },
+        "Z_hourNy": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 0
+          }
+        },
+        "Z_dowFar": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 0
+          }
+        },
+        "Z_inSession": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 0
+          }
+        },
+        "Z_outSession": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 0
+          }
+        },
+        "Z_fmt": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 0
+          }
+        },
+        "Z_tzTime": {
+          "compared": 1299,
+          "differences": 0,
+          "valid": 1299,
+          "before": {
+            "compared": 6561,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "執行語意",
+      "name": "交易時段、調整價與時區",
+      "columns": [
+        "A_divOpen",
+        "A_divHigh",
+        "A_divLow",
+        "A_divClose",
+        "A_divVolume",
+        "A_splitClose",
+        "A_splitVolume",
+        "Z_hourUtc",
+        "Z_hourNy",
+        "Z_dowFar",
+        "Z_inSession",
+        "Z_outSession",
+        "Z_fmt",
+        "Z_tzTime"
+      ],
+      "passed": true,
+      "compared": 18186,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "site": {
+    "file": "pine-site-taiwan-v6-adjustments-20261204.json",
+    "sha256": "8d185126b4af517a92a95cf6dde8443a3037f2cc8beb2ee6e483471732edcf08"
+  },
+  "passed": true
+}

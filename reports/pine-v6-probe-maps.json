@@ -1,0 +1,459 @@
+{
+  "index": "pine-tv-taiwan-v6-maps-20261203.json",
+  "index_sha256": "f4769115a8312365698cb4aedd162d95e3b1f5e576e49f6226983b8563eb2ae4",
+  "program": "pine-tv-taiwan-v6-maps-20261203.pine",
+  "source_sha256": "a3fe12ef7ef06a2e9135709ea03cccc6ed3403867c70aeae7a9426519cd6766d",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-maps-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "M:put": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "M:size": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "M:get": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "M:contains": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "M:remove": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "M:copy": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "M:keys": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "M:values": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "M:put_all": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "M:clear": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "M:new<type,type>": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:push": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:copy": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:pop": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:set": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:shift": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:unshift": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:new_float": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:new<type>": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:new_label": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:new_line": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:new_linefill": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "A:new_table": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "map.put",
+      "columns": [
+        "M:put"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "map.size",
+      "columns": [
+        "M:size"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "map.get",
+      "columns": [
+        "M:get"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "map.contains",
+      "columns": [
+        "M:contains"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "map.remove",
+      "columns": [
+        "M:remove"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "map.copy",
+      "columns": [
+        "M:copy"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "map.keys",
+      "columns": [
+        "M:keys"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "map.values",
+      "columns": [
+        "M:values"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "map.put_all",
+      "columns": [
+        "M:put_all"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "map.clear",
+      "columns": [
+        "M:clear"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "map.new<type,type>",
+      "columns": [
+        "M:new<type,type>"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.push",
+      "columns": [
+        "A:push"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.copy",
+      "columns": [
+        "A:copy"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.pop",
+      "columns": [
+        "A:pop"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.set",
+      "columns": [
+        "A:set"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.shift",
+      "columns": [
+        "A:shift"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.unshift",
+      "columns": [
+        "A:unshift"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_float",
+      "columns": [
+        "A:new_float"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new<type>",
+      "columns": [
+        "A:new<type>"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_label",
+      "columns": [
+        "A:new_label"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_line",
+      "columns": [
+        "A:new_line"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_linefill",
+      "columns": [
+        "A:new_linefill"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "array.new_table",
+      "columns": [
+        "A:new_table"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

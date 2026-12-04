@@ -1,0 +1,708 @@
+{
+  "index": "pine-tv-taiwan-v6-str-color-20261203.json",
+  "index_sha256": "34ac4b6555344179770d9be9073576630fac3ea7a4c17ff7dfff47fababd0fd1",
+  "program": "pine-tv-taiwan-v6-str-color-20261203.pine",
+  "source_sha256": "42738ba0ff719d9d8bdc0bdf6058a63b0305133ab88d5a993e1af89b461d07a8",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-str-color-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "S:tostring close": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tostring ratio": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tostring pattern": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tostring zeros": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tostring mintick": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tostring percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tostring volume": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tostring int": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tostring bool": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tostring large": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tostring small": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:format number": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:format integer": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:format_time taipei": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:format_time default": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:format_time tokens": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:length": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:contains": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:startswith": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:endswith": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:lower": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:upper": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:match": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:pos": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:repeat": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:replace": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:replace_all": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:split size": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:split first": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:substring range": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:substring tail": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tonumber": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tonumber exponent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:tonumber invalid": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:trim": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C:r new": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C:g constant": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C:b new": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C:new t": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C:rgb r": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C:rgb g": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C:rgb b": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C:rgb t": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C:from_gradient r": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C:from_gradient g": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C:from_gradient b": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C:from_gradient t": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "str.tostring",
+      "columns": [
+        "S:tostring close",
+        "S:tostring ratio",
+        "S:tostring pattern",
+        "S:tostring zeros",
+        "S:tostring mintick",
+        "S:tostring percent",
+        "S:tostring volume",
+        "S:tostring int",
+        "S:tostring bool",
+        "S:tostring large",
+        "S:tostring small"
+      ],
+      "passed": true,
+      "compared": 15796,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.format",
+      "columns": [
+        "S:format number",
+        "S:format integer"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.format_time",
+      "columns": [
+        "S:format_time taipei",
+        "S:format_time default",
+        "S:format_time tokens"
+      ],
+      "passed": true,
+      "compared": 4308,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.length",
+      "columns": [
+        "S:length"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.contains",
+      "columns": [
+        "S:contains"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.startswith",
+      "columns": [
+        "S:startswith"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.endswith",
+      "columns": [
+        "S:endswith"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.lower",
+      "columns": [
+        "S:lower"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.upper",
+      "columns": [
+        "S:upper"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.match",
+      "columns": [
+        "S:match"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.pos",
+      "columns": [
+        "S:pos"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.repeat",
+      "columns": [
+        "S:repeat"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.replace",
+      "columns": [
+        "S:replace"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.replace_all",
+      "columns": [
+        "S:replace_all"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.split",
+      "columns": [
+        "S:split size",
+        "S:split first"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.substring",
+      "columns": [
+        "S:substring range",
+        "S:substring tail"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.tonumber",
+      "columns": [
+        "S:tonumber",
+        "S:tonumber exponent",
+        "S:tonumber invalid"
+      ],
+      "passed": true,
+      "compared": 4308,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "str.trim",
+      "columns": [
+        "S:trim"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "color.r",
+      "columns": [
+        "C:r new"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "color.g",
+      "columns": [
+        "C:g constant"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "color.b",
+      "columns": [
+        "C:b new"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "color.new",
+      "columns": [
+        "C:new t"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "color.rgb",
+      "columns": [
+        "C:rgb r",
+        "C:rgb g",
+        "C:rgb b",
+        "C:rgb t"
+      ],
+      "passed": true,
+      "compared": 5744,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "color.from_gradient",
+      "columns": [
+        "C:from_gradient r",
+        "C:from_gradient g",
+        "C:from_gradient b",
+        "C:from_gradient t"
+      ],
+      "passed": true,
+      "compared": 5744,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

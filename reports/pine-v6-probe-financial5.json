@@ -1,0 +1,2444 @@
+{
+  "index": "pine-tv-taiwan-v6-financial5-20261203.json",
+  "index_sha256": "0ef585278d6fb93622a9ab5ea2b9c007abdc8072f85b17f679680f57f1e20a37",
+  "program": "pine-tv-taiwan-v6-financial5-20261203.pine",
+  "source_sha256": "e4f890849e060ecd3df8f5837fdb2e6e2a433f76a3306fc6c3cb8b6be2c21783",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-financial5-20261203-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "FIN:TOTAL_CURRENT_LIABILITIES/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3188
+          }
+        },
+        "FIN:TOTAL_EQUITY/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_EQUITY/FQ": {
+          "compared": 1436,
+          "differences": 64,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 242
+          },
+          "first": {
+            "time": "2022-09-30T01:00:00.000Z",
+            "native": 2743423788000,
+            "site": 2752316159000
+          },
+          "maxRelative": 0.0032413406338809513
+        },
+        "FIN:TOTAL_EQUITY/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3188
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3188
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3188
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FQ": {
+          "compared": 1436,
+          "differences": 64,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 242
+          },
+          "first": {
+            "time": "2022-09-30T01:00:00.000Z",
+            "native": 1899877978000,
+            "site": 1890985607000
+          },
+          "maxRelative": 0.004680495854455343
+        },
+        "FIN:TOTAL_LIABILITIES/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3188
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3188
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FQ": {
+          "compared": 1436,
+          "differences": 64,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 242
+          },
+          "first": {
+            "time": "2022-09-30T01:00:00.000Z",
+            "native": 1092446690999.9999,
+            "site": 1083554320000.0001
+          },
+          "maxRelative": 0.00813986721114958
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3188
+          }
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FQ": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 2858760000,
+            "site": null
+          },
+          "maxRelative": 0.7523903129242245
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FY": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3434
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 15146470999.999998,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/TTM": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 15146471000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FQ": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -204686883000,
+            "site": -204665670000
+          },
+          "maxRelative": 0.0003428249682874984
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FY": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3434
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -773200538000,
+            "site": -773164858000
+          },
+          "maxRelative": 0.0001574460093082423
+        },
+        "FIN:TOTAL_OPER_EXPENSE/TTM": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -773200538000,
+            "site": -773164858000
+          },
+          "maxRelative": 0.00019015796948295086
+        },
+        "FIN:TOTAL_REVENUE/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_REVENUE/FQ": {
+          "compared": 1436,
+          "differences": 299,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 361580556000,
+            "site": 361533057000
+          },
+          "maxRelative": 0.00024721885720575224
+        },
+        "FIN:TOTAL_REVENUE/FY": {
+          "compared": 1436,
+          "differences": 243,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3434
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1339238429000,
+            "site": 1339254811000
+          },
+          "maxRelative": 0.00001223232521204781
+        },
+        "FIN:TOTAL_REVENUE/TTM": {
+          "compared": 1436,
+          "differences": 433,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1339238429000,
+            "site": 1339254811000
+          },
+          "maxRelative": 0.00006004329478224147
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FQ": {
+          "compared": 1436,
+          "differences": 179,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 25930380000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FY": {
+          "compared": 1436,
+          "differences": 243,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3434
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 25930380000,
+            "site": null
+          }
+        },
+        "FIN:TREASURY_STOCK_COMMON/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-financial5-20261203-2454-1D.json.gz",
+      "symbol": "TWSE_DLY:2454",
+      "resolution": "1D",
+      "bars": 6219,
+      "status": "model",
+      "columns": {
+        "FIN:TOTAL_CURRENT_LIABILITIES/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3187
+          }
+        },
+        "FIN:TOTAL_EQUITY/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3807
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 67525530000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_EQUITY/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_EQUITY/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3187
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3807
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 3494063000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3187
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3807
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 76754749000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3187
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3807
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 9229219000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3187
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3807
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 15658320999.999996,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3187
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3807
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 71393999.99999842,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3187
+          }
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3807
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 702547000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FQ": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1475894000,
+            "site": 1518508000
+          },
+          "maxRelative": 0.8957278038681935
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FY": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3433
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 3985923999.9999995,
+            "site": 4363447000
+          },
+          "maxRelative": 0.18640161753682133
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/TTM": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 3985923999.9999995,
+            "site": 4363447000
+          },
+          "maxRelative": 0.2269081454127703
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3807
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -18012731000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FQ": {
+          "compared": 1436,
+          "differences": 1011,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -81024848000,
+            "site": -81032373000
+          },
+          "maxRelative": 0.00045678731983945944
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FY": {
+          "compared": 1436,
+          "differences": 489,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3433
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -278900274000,
+            "site": -278926749000
+          },
+          "maxRelative": 0.00011000644771330789
+        },
+        "FIN:TOTAL_OPER_EXPENSE/TTM": {
+          "compared": 1436,
+          "differences": 1327,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -278900274000,
+            "site": -278926749000
+          },
+          "maxRelative": 0.0001222935320445947
+        },
+        "FIN:TOTAL_REVENUE/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3807
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 31223095000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_REVENUE/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_REVENUE/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3187
+          }
+        },
+        "FIN:TOTAL_REVENUE/TTM": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3807
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1023213142.36197,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FQ": {
+          "compared": 1436,
+          "differences": 466,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 298
+          },
+          "first": {
+            "time": "2021-06-30T01:00:00.000Z",
+            "native": 1582541703,
+            "site": 1582614627
+          },
+          "maxRelative": 0.001374087501666538
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FY": {
+          "compared": 1436,
+          "differences": 466,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3432
+          },
+          "first": {
+            "time": "2024-12-31T01:00:00.000Z",
+            "native": 1591853432,
+            "site": 1593893905
+          },
+          "maxRelative": 0.0012818221571042226
+        },
+        "FIN:TREASURY_STOCK_COMMON/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 3680
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -55970000,
+            "site": null
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-financial5-20261203-2317-1D.json.gz",
+      "symbol": "TWSE_DLY:2317",
+      "resolution": "1D",
+      "bars": 8016,
+      "status": "model",
+      "columns": {
+        "FIN:TOTAL_CURRENT_LIABILITIES/FY": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3181
+          }
+        },
+        "FIN:TOTAL_EQUITY/FH": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_EQUITY/FQ": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_EQUITY/FY": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3181
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FH": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FQ": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FY": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3181
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FH": {
+          "compared": 1435,
+          "differences": 1435,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3801
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 868370856000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FQ": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FY": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3181
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FH": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FQ": {
+          "compared": 1435,
+          "differences": 606,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 2195530665000,
+            "site": null
+          },
+          "maxRelative": 1.1235183614802578e-16
+        },
+        "FIN:TOTAL_LIABILITIES/FY": {
+          "compared": 1435,
+          "differences": 728,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3427
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 2195530665000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FH": {
+          "compared": 1435,
+          "differences": 1435,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3801
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 288480325000.00006,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FQ": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FY": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3181
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FH": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FQ": {
+          "compared": 1435,
+          "differences": 543,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 279273354000.00006,
+            "site": 283871869999.9999
+          },
+          "maxRelative": 0.06828271192623639
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FY": {
+          "compared": 1435,
+          "differences": 728,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3427
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 279273354000.00006,
+            "site": 283871869999.9999
+          },
+          "maxRelative": 0.07156638963563264
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FH": {
+          "compared": 1435,
+          "differences": 1435,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3801
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 5759126000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FQ": {
+          "compared": 1435,
+          "differences": 1255,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 6651243000,
+            "site": null
+          },
+          "maxRelative": 6.190760778499272e-15
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FY": {
+          "compared": 1435,
+          "differences": 1435,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3427
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 26819337000.000004,
+            "site": null
+          },
+          "maxRelative": 0.7810262261542094
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/TTM": {
+          "compared": 1435,
+          "differences": 1435,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 26542728000.000008,
+            "site": null
+          },
+          "maxRelative": 1.7456145835574395
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FH": {
+          "compared": 1435,
+          "differences": 1435,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3801
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -937817155000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FQ": {
+          "compared": 1435,
+          "differences": 179,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 243
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -1957279673000,
+            "site": -1957556282000
+          },
+          "maxRelative": 0.00034476063520869294
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FY": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3181
+          }
+        },
+        "FIN:TOTAL_OPER_EXPENSE/TTM": {
+          "compared": 1435,
+          "differences": 360,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 299
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -5246919008000,
+            "site": -5247195617000
+          },
+          "maxRelative": 0.0001658328200390548
+        },
+        "FIN:TOTAL_REVENUE/FH": {
+          "compared": 1435,
+          "differences": 1435,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3801
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 991406921000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_REVENUE/FQ": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_REVENUE/FY": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3181
+          }
+        },
+        "FIN:TOTAL_REVENUE/TTM": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FH": {
+          "compared": 1435,
+          "differences": 1435,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3801
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 12834690694.2589,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FQ": {
+          "compared": 1435,
+          "differences": 299,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 13861507922,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FY": {
+          "compared": 1435,
+          "differences": 489,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 3427
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 13861507922,
+            "site": null
+          }
+        },
+        "FIN:TREASURY_STOCK_COMMON/FH": {
+          "compared": 1435,
+          "differences": 0,
+          "valid": 1435,
+          "before": {
+            "compared": 6581,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-financial5-20261203-6488-1D.json.gz",
+      "symbol": "TPEX:6488",
+      "resolution": "1D",
+      "bars": 2935,
+      "status": "model",
+      "columns": {
+        "FIN:TOTAL_CURRENT_LIABILITIES/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1253
+          }
+        },
+        "FIN:TOTAL_EQUITY/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_EQUITY/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_EQUITY/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1253
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FH": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FQ": {
+          "compared": 1436,
+          "differences": 914,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 7207731000,
+            "site": null
+          },
+          "maxRelative": 0.016864741874928417
+        },
+        "FIN:TOTAL_INVENTORY/FY": {
+          "compared": 1436,
+          "differences": 728,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 7207731000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 21384763000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1253
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 8183949000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1253
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 11301354000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1253
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 2398453999.9999995,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1253
+          }
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 339269000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FQ": {
+          "compared": 1436,
+          "differences": 648,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1023132000,
+            "site": null
+          },
+          "maxRelative": 2.520920520021597e-16
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FY": {
+          "compared": 1436,
+          "differences": 954,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1328118000,
+            "site": null
+          },
+          "maxRelative": 1.4813447070382154e-16
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/TTM": {
+          "compared": 1436,
+          "differences": 760,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1328118000,
+            "site": null
+          },
+          "maxRelative": 5.6443157682664e-16
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -6932399000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1253
+          }
+        },
+        "FIN:TOTAL_OPER_EXPENSE/TTM": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_REVENUE/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 8179842000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_REVENUE/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_REVENUE/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1253
+          }
+        },
+        "FIN:TOTAL_REVENUE/TTM": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 317500000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FQ": {
+          "compared": 1436,
+          "differences": 299,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 435237000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FY": {
+          "compared": 1436,
+          "differences": 489,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 435237000,
+            "site": null
+          }
+        },
+        "FIN:TREASURY_STOCK_COMMON/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 0,
+            "site": null
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-financial5-20261203-2412-1D.json.gz",
+      "symbol": "TWSE_DLY:2412",
+      "resolution": "1D",
+      "bars": 5168,
+      "status": "model",
+      "columns": {
+        "FIN:TOTAL_CURRENT_LIABILITIES/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3139
+          }
+        },
+        "FIN:TOTAL_EQUITY/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3513
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 317883000000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_EQUITY/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_EQUITY/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3139
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3513
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 4303000000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_INVENTORY/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3139
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3513
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 406234000000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3139
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3513
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 88351000000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_LIABILITIES/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3139
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3513
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 285287000000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FQ": {
+          "compared": 1436,
+          "differences": 1307,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 425226443000,
+            "site": 424574933000
+          },
+          "maxRelative": 0.0020178124166875732
+        },
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FY": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3385
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 425226443000,
+            "site": 424574933000
+          },
+          "maxRelative": 0.0018785314094919698
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3513
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 13869000000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3139
+          }
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3513
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1301863000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FQ": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1262347000,
+            "site": -87232000
+          },
+          "maxRelative": 6.095373160787094
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/FY": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3385
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1821745999.9999998,
+            "site": 469245000
+          },
+          "maxRelative": 8.153455814058852
+        },
+        "FIN:TOTAL_NON_OPER_INCOME/TTM": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 1821745999.9999998,
+            "site": 469245000
+          },
+          "maxRelative": 16.427772724840807
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3513
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -71709727000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_OPER_EXPENSE/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3139
+          }
+        },
+        "FIN:TOTAL_OPER_EXPENSE/TTM": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_REVENUE/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3513
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 101681116000,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_REVENUE/FQ": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_REVENUE/FY": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3139
+          }
+        },
+        "FIN:TOTAL_REVENUE/TTM": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 242
+          }
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3513
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 7817404750.396811,
+            "site": null
+          }
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FQ": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 488
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 7757447000,
+            "site": 7757446545
+          },
+          "maxRelative": 5.865331725759776e-8
+        },
+        "FIN:TOTAL_SHARES_OUTSTANDING/FY": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3385
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 7757447000,
+            "site": 7757446545
+          },
+          "maxRelative": 5.865331725759776e-8
+        },
+        "FIN:TREASURY_STOCK_COMMON/FH": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 3732,
+            "differences": 3513
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -7107000000,
+            "site": null
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_CURRENT_LIABILITIES/FY",
+      "columns": [
+        "FIN:TOTAL_CURRENT_LIABILITIES/FY"
+      ],
+      "passed": true,
+      "compared": 7179,
+      "differences": 0
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_EQUITY/FH",
+      "columns": [
+        "FIN:TOTAL_EQUITY/FH"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 2872
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_EQUITY/FQ",
+      "columns": [
+        "FIN:TOTAL_EQUITY/FQ"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 64
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_EQUITY/FY",
+      "columns": [
+        "FIN:TOTAL_EQUITY/FY"
+      ],
+      "passed": true,
+      "compared": 7179,
+      "differences": 0
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_INVENTORY/FH",
+      "columns": [
+        "FIN:TOTAL_INVENTORY/FH"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 2872
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_INVENTORY/FQ",
+      "columns": [
+        "FIN:TOTAL_INVENTORY/FQ"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 914
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_INVENTORY/FY",
+      "columns": [
+        "FIN:TOTAL_INVENTORY/FY"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 728
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FH",
+      "columns": [
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FH"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 5743
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FQ",
+      "columns": [
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FQ"
+      ],
+      "passed": true,
+      "compared": 7179,
+      "differences": 0
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FY",
+      "columns": [
+        "FIN:TOTAL_LIABILITIES_SHRHLDRS_EQUITY/FY"
+      ],
+      "passed": true,
+      "compared": 7179,
+      "differences": 0
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_LIABILITIES/FH",
+      "columns": [
+        "FIN:TOTAL_LIABILITIES/FH"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 4308
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_LIABILITIES/FQ",
+      "columns": [
+        "FIN:TOTAL_LIABILITIES/FQ"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 670
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_LIABILITIES/FY",
+      "columns": [
+        "FIN:TOTAL_LIABILITIES/FY"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 728
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_CURRENT_ASSETS/FH",
+      "columns": [
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FH"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 5743
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_CURRENT_ASSETS/FQ",
+      "columns": [
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FQ"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 1307
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_CURRENT_ASSETS/FY",
+      "columns": [
+        "FIN:TOTAL_NON_CURRENT_ASSETS/FY"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 1436
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_CURRENT_LIABILITIES/FH",
+      "columns": [
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FH"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 4308
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_CURRENT_LIABILITIES/FQ",
+      "columns": [
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FQ"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 607
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_CURRENT_LIABILITIES/FY",
+      "columns": [
+        "FIN:TOTAL_NON_CURRENT_LIABILITIES/FY"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 728
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_OPER_INCOME/FH",
+      "columns": [
+        "FIN:TOTAL_NON_OPER_INCOME/FH"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 5743
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_OPER_INCOME/FQ",
+      "columns": [
+        "FIN:TOTAL_NON_OPER_INCOME/FQ"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 6211
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_OPER_INCOME/FY",
+      "columns": [
+        "FIN:TOTAL_NON_OPER_INCOME/FY"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 6697
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_NON_OPER_INCOME/TTM",
+      "columns": [
+        "FIN:TOTAL_NON_OPER_INCOME/TTM"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 6503
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_OPER_EXPENSE/FH",
+      "columns": [
+        "FIN:TOTAL_OPER_EXPENSE/FH"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 5743
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_OPER_EXPENSE/FQ",
+      "columns": [
+        "FIN:TOTAL_OPER_EXPENSE/FQ"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 2626
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_OPER_EXPENSE/FY",
+      "columns": [
+        "FIN:TOTAL_OPER_EXPENSE/FY"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 1925
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_OPER_EXPENSE/TTM",
+      "columns": [
+        "FIN:TOTAL_OPER_EXPENSE/TTM"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 3123
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_REVENUE/FH",
+      "columns": [
+        "FIN:TOTAL_REVENUE/FH"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 5743
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_REVENUE/FQ",
+      "columns": [
+        "FIN:TOTAL_REVENUE/FQ"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 299
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_REVENUE/FY",
+      "columns": [
+        "FIN:TOTAL_REVENUE/FY"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 243
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_REVENUE/TTM",
+      "columns": [
+        "FIN:TOTAL_REVENUE/TTM"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 433
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_SHARES_OUTSTANDING/FH",
+      "columns": [
+        "FIN:TOTAL_SHARES_OUTSTANDING/FH"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 5743
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_SHARES_OUTSTANDING/FQ",
+      "columns": [
+        "FIN:TOTAL_SHARES_OUTSTANDING/FQ"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 2679
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TOTAL_SHARES_OUTSTANDING/FY",
+      "columns": [
+        "FIN:TOTAL_SHARES_OUTSTANDING/FY"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 3123
+    },
+    {
+      "kind": "財報欄位與期間",
+      "name": "TREASURY_STOCK_COMMON/FH",
+      "columns": [
+        "FIN:TREASURY_STOCK_COMMON/FH"
+      ],
+      "passed": false,
+      "compared": 7179,
+      "differences": 4308
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "site": {
+    "file": "pine-site-taiwan-v6-financial-20261204-api.json",
+    "sha256": "2517c5b06dd6f60c0a53ac6f62005fca0cae8c13a1c8755aac4fcc7a2ed654c2"
+  },
+  "passed": false
+}

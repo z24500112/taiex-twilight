@@ -1,0 +1,2008 @@
+{
+  "index": "pine-tv-taiwan-v6-syminfo-20261203.json",
+  "index_sha256": "313b3b8111460c8b82ecdd852cad62eb1f40330bade187d3e8d3456b3aabe3e3",
+  "program": "pine-tv-taiwan-v6-syminfo-20261203.pine",
+  "source_sha256": "4f4aa62f1b5a0f871452d29e69aae9a175d4f0b8cda9271c39a8e289c713b259",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-syminfo-20261203-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "S:mincontract": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:minmove": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:mintick": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:pointvalue": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:pricescale": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:employees": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:shareholders": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 6423
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 64891,
+            "site": null
+          }
+        },
+        "S:shares_outstanding_float": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 6423
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 24199804491.2,
+            "site": null
+          }
+        },
+        "S:shares_outstanding_total": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:recommendations_buy": {
+          "compared": 1436,
+          "differences": 7,
+          "valid": 7,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-25T01:00:00.000Z",
+            "native": 6,
+            "site": null
+          }
+        },
+        "S:recommendations_buy_strong": {
+          "compared": 1436,
+          "differences": 7,
+          "valid": 7,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-25T01:00:00.000Z",
+            "native": 35,
+            "site": null
+          }
+        },
+        "S:recommendations_date": {
+          "compared": 1436,
+          "differences": 7,
+          "valid": 7,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-25T01:00:00.000Z",
+            "native": 1795564800000,
+            "site": null
+          }
+        },
+        "S:recommendations_hold": {
+          "compared": 1436,
+          "differences": 7,
+          "valid": 7,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-25T01:00:00.000Z",
+            "native": 1,
+            "site": null
+          }
+        },
+        "S:recommendations_sell": {
+          "compared": 1436,
+          "differences": 7,
+          "valid": 7,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-25T01:00:00.000Z",
+            "native": 0,
+            "site": null
+          }
+        },
+        "S:recommendations_sell_strong": {
+          "compared": 1436,
+          "differences": 7,
+          "valid": 7,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-25T01:00:00.000Z",
+            "native": 0,
+            "site": null
+          }
+        },
+        "S:recommendations_total": {
+          "compared": 1436,
+          "differences": 7,
+          "valid": 7,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-25T01:00:00.000Z",
+            "native": 42,
+            "site": null
+          }
+        },
+        "S:target_price_average": {
+          "compared": 1436,
+          "differences": 17,
+          "valid": 17,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-11T01:00:00.000Z",
+            "native": 3444.21875,
+            "site": null
+          }
+        },
+        "S:target_price_date": {
+          "compared": 1436,
+          "differences": 17,
+          "valid": 17,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-11T01:00:00.000Z",
+            "native": 1794355200000,
+            "site": null
+          }
+        },
+        "S:target_price_estimates": {
+          "compared": 1436,
+          "differences": 17,
+          "valid": 17,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-11T01:00:00.000Z",
+            "native": 32,
+            "site": null
+          }
+        },
+        "S:target_price_high": {
+          "compared": 1436,
+          "differences": 17,
+          "valid": 17,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-11T01:00:00.000Z",
+            "native": 5000,
+            "site": null
+          }
+        },
+        "S:target_price_low": {
+          "compared": 1436,
+          "differences": 17,
+          "valid": 17,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-11T01:00:00.000Z",
+            "native": 2700,
+            "site": null
+          }
+        },
+        "S:target_price_median": {
+          "compared": 1436,
+          "differences": 17,
+          "valid": 17,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-11T01:00:00.000Z",
+            "native": 3339,
+            "site": null
+          }
+        },
+        "S:expiration_date": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "S:mintick steps": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "@lines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.position": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.rows": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.columns": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.bgColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.frameColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.frameWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.borderColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.borderWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:0:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:1:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:2:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:3:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:4:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:5:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:6:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:7:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:8:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:9:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:10:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:11:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:12:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:13:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:14:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:15:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:16:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:17:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:18:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.table": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.column": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.row": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.text": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.width": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.height": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.textColor": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.hAlign": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.vAlign": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.textSize": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.bgColor": {
+          "compared": 19,
+          "valid": 0,
+          "differences": 0
+        },
+        "@cells.tooltip": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.font": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.format": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.colspan": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.rowspan": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@linefills.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-syminfo-20261203-0050-1D.json.gz",
+      "symbol": "TWSE_DLY:0050",
+      "resolution": "1D",
+      "bars": 5213,
+      "status": "model",
+      "columns": {
+        "S:mincontract": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:minmove": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:mintick": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:pointvalue": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:pricescale": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:employees": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:shareholders": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:shares_outstanding_float": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:shares_outstanding_total": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:recommendations_buy": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:recommendations_buy_strong": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:recommendations_date": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:recommendations_hold": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:recommendations_sell": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:recommendations_sell_strong": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:recommendations_total": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:target_price_average": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:target_price_date": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:target_price_estimates": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:target_price_high": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:target_price_low": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:target_price_median": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:expiration_date": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "S:mintick steps": {
+          "compared": 1431,
+          "differences": 0,
+          "valid": 1431,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "@lines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.position": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.rows": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.columns": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.bgColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.frameColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.frameWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.borderColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.borderWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:0:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:1:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:2:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:3:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:4:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:5:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:6:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:7:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:8:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:9:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:10:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:11:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:12:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:13:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:14:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:15:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:16:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:17:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:18:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.table": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.column": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.row": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.text": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.width": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.height": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.textColor": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.hAlign": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.vAlign": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.textSize": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.bgColor": {
+          "compared": 19,
+          "valid": 0,
+          "differences": 0
+        },
+        "@cells.tooltip": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.font": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.format": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.colspan": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.rowspan": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@linefills.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-syminfo-20261203-6488-1D.json.gz",
+      "symbol": "TPEX:6488",
+      "resolution": "1D",
+      "bars": 2935,
+      "status": "model",
+      "columns": {
+        "S:mincontract": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "S:minmove": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "S:mintick": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "S:pointvalue": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "S:pricescale": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "S:employees": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "S:shareholders": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "S:shares_outstanding_float": {
+          "compared": 1436,
+          "differences": 1436,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 1499
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 278784515.11800003,
+            "site": null
+          }
+        },
+        "S:shares_outstanding_total": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "S:recommendations_buy": {
+          "compared": 1436,
+          "differences": 8,
+          "valid": 8,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-24T01:00:00.000Z",
+            "native": 2,
+            "site": null
+          }
+        },
+        "S:recommendations_buy_strong": {
+          "compared": 1436,
+          "differences": 8,
+          "valid": 8,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-24T01:00:00.000Z",
+            "native": 7,
+            "site": null
+          }
+        },
+        "S:recommendations_date": {
+          "compared": 1436,
+          "differences": 8,
+          "valid": 8,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-24T01:00:00.000Z",
+            "native": 1795478400000,
+            "site": null
+          }
+        },
+        "S:recommendations_hold": {
+          "compared": 1436,
+          "differences": 8,
+          "valid": 8,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-24T01:00:00.000Z",
+            "native": 3,
+            "site": null
+          }
+        },
+        "S:recommendations_sell": {
+          "compared": 1436,
+          "differences": 8,
+          "valid": 8,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-24T01:00:00.000Z",
+            "native": 1,
+            "site": null
+          }
+        },
+        "S:recommendations_sell_strong": {
+          "compared": 1436,
+          "differences": 8,
+          "valid": 8,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-24T01:00:00.000Z",
+            "native": 0,
+            "site": null
+          }
+        },
+        "S:recommendations_total": {
+          "compared": 1436,
+          "differences": 8,
+          "valid": 8,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-24T01:00:00.000Z",
+            "native": 13,
+            "site": null
+          }
+        },
+        "S:target_price_average": {
+          "compared": 1436,
+          "differences": 12,
+          "valid": 12,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-18T01:00:00.000Z",
+            "native": 1068.083333,
+            "site": null
+          }
+        },
+        "S:target_price_date": {
+          "compared": 1436,
+          "differences": 12,
+          "valid": 12,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-18T01:00:00.000Z",
+            "native": 1794960000000,
+            "site": null
+          }
+        },
+        "S:target_price_estimates": {
+          "compared": 1436,
+          "differences": 12,
+          "valid": 12,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-18T01:00:00.000Z",
+            "native": 12,
+            "site": null
+          }
+        },
+        "S:target_price_high": {
+          "compared": 1436,
+          "differences": 12,
+          "valid": 12,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-18T01:00:00.000Z",
+            "native": 1800,
+            "site": null
+          }
+        },
+        "S:target_price_low": {
+          "compared": 1436,
+          "differences": 12,
+          "valid": 12,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-18T01:00:00.000Z",
+            "native": 580,
+            "site": null
+          }
+        },
+        "S:target_price_median": {
+          "compared": 1436,
+          "differences": 12,
+          "valid": 12,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          },
+          "first": {
+            "time": "2026-11-18T01:00:00.000Z",
+            "native": 865,
+            "site": null
+          }
+        },
+        "S:expiration_date": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "S:mintick steps": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "@lines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.position": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.rows": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.columns": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.bgColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.frameColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.frameWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.borderColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.borderWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:0:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:1:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:2:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:3:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:4:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:5:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:6:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:7:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:8:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:9:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:10:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:11:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:12:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:13:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:14:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:15:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:16:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:17:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:18:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.table": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.column": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.row": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.text": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.width": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.height": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.textColor": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.hAlign": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.vAlign": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.textSize": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.bgColor": {
+          "compared": 19,
+          "valid": 0,
+          "differences": 0
+        },
+        "@cells.tooltip": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.font": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.format": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.colspan": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@cells.rowspan": {
+          "compared": 19,
+          "valid": 19,
+          "differences": 0
+        },
+        "@linefills.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "syminfo.mincontract",
+      "columns": [
+        "S:mincontract"
+      ],
+      "passed": true,
+      "compared": 4303,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.minmove",
+      "columns": [
+        "S:minmove"
+      ],
+      "passed": true,
+      "compared": 4303,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.mintick",
+      "columns": [
+        "S:mintick",
+        "S:mintick steps"
+      ],
+      "passed": true,
+      "compared": 8606,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.pointvalue",
+      "columns": [
+        "S:pointvalue"
+      ],
+      "passed": true,
+      "compared": 4303,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.pricescale",
+      "columns": [
+        "S:pricescale"
+      ],
+      "passed": true,
+      "compared": 4303,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.employees",
+      "columns": [
+        "S:employees"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.shareholders",
+      "columns": [
+        "S:shareholders"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 1436
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.shares_outstanding_float",
+      "columns": [
+        "S:shares_outstanding_float"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 2872
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.shares_outstanding_total",
+      "columns": [
+        "S:shares_outstanding_total"
+      ],
+      "passed": true,
+      "compared": 4303,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_buy",
+      "columns": [
+        "S:recommendations_buy"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 15
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_buy_strong",
+      "columns": [
+        "S:recommendations_buy_strong"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 15
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_date",
+      "columns": [
+        "S:recommendations_date"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 15
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_hold",
+      "columns": [
+        "S:recommendations_hold"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 15
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_sell",
+      "columns": [
+        "S:recommendations_sell"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 15
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_sell_strong",
+      "columns": [
+        "S:recommendations_sell_strong"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 15
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.recommendations_total",
+      "columns": [
+        "S:recommendations_total"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 15
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.target_price_average",
+      "columns": [
+        "S:target_price_average"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 29
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.target_price_date",
+      "columns": [
+        "S:target_price_date"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 29
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.target_price_estimates",
+      "columns": [
+        "S:target_price_estimates"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 29
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.target_price_high",
+      "columns": [
+        "S:target_price_high"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 29
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.target_price_low",
+      "columns": [
+        "S:target_price_low"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 29
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.target_price_median",
+      "columns": [
+        "S:target_price_median"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 29
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.expiration_date",
+      "columns": [
+        "S:expiration_date"
+      ],
+      "passed": false,
+      "compared": 4303,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.basecurrency",
+      "columns": [
+        "@cells[0:0:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.country",
+      "columns": [
+        "@cells[0:1:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.currency",
+      "columns": [
+        "@cells[0:2:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.current_contract",
+      "columns": [
+        "@cells[0:3:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.description",
+      "columns": [
+        "@cells[0:4:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.industry",
+      "columns": [
+        "@cells[0:5:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.isin",
+      "columns": [
+        "@cells[0:6:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.main_tickerid",
+      "columns": [
+        "@cells[0:7:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.prefix",
+      "columns": [
+        "@cells[0:8:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.root",
+      "columns": [
+        "@cells[0:9:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.sector",
+      "columns": [
+        "@cells[0:10:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.session",
+      "columns": [
+        "@cells[0:11:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.ticker",
+      "columns": [
+        "@cells[0:12:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.tickerid",
+      "columns": [
+        "@cells[0:13:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.timezone",
+      "columns": [
+        "@cells[0:14:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.type",
+      "columns": [
+        "@cells[0:15:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.volumetype",
+      "columns": [
+        "@cells[0:16:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "syminfo.prefix",
+      "columns": [
+        "@cells[0:17:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "syminfo.ticker",
+      "columns": [
+        "@cells[0:18:0].text"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "site": {
+    "file": "pine-site-taiwan-v6-syminfo-20261203-instruments.json",
+    "sha256": "3d641e38e75d3af49367e9d734aa7d3c97b1e6293f86cee6f3f6518ff0518d7c"
+  },
+  "passed": false
+}

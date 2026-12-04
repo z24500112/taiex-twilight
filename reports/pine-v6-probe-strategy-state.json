@@ -1,0 +1,699 @@
+{
+  "index": "pine-tv-taiwan-v6-strategy-state-20261203.json",
+  "index_sha256": "8a7e5bef4560e65560449678867c89de6d4971a97622a1f8700440e62ef25002",
+  "program": "pine-tv-taiwan-v6-strategy-state-20261203.pine",
+  "source_sha256": "4e7ce6a3ce7a72488877ea81056c471c16db5db5b32c1f67f404d8bb10166518",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-strategy-state-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "V:account_currency": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:avg_losing_trade": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:avg_losing_trade_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:avg_trade": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:avg_trade_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:avg_winning_trade": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:avg_winning_trade_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:closedtrades": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:closedtrades.first_index": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:equity": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:eventrades": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:grossloss": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:grossloss_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:grossprofit": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:grossprofit_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:initial_capital": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:losstrades": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:margin_liquidation_price": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:max_contracts_held_all": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:max_contracts_held_long": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:max_contracts_held_short": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:max_drawdown": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 1093
+          }
+        },
+        "V:max_drawdown_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 1093
+          }
+        },
+        "V:max_runup": {
+          "compared": 1436,
+          "differences": 71,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3541
+          },
+          "first": {
+            "time": "2026-02-09T01:00:00.000Z",
+            "native": 1357220.4125,
+            "site": 1357220.4124999996
+          },
+          "maxRelative": 3.430992365123592e-16
+        },
+        "V:max_runup_percent": {
+          "compared": 1436,
+          "differences": 4,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 3541
+          },
+          "first": {
+            "time": "2026-02-09T01:00:00.000Z",
+            "native": 57.67938892173438,
+            "site": 57.679388921734365
+          },
+          "maxRelative": 2.463766517097611e-16
+        },
+        "V:netprofit": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:netprofit_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:openprofit": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:openprofit_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:opentrades": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:opentrades.capital_held": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:position_avg_price": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:position_entry_name": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:position_size": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:wintrades": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "strategy.account_currency",
+      "columns": [
+        "V:account_currency"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.avg_losing_trade",
+      "columns": [
+        "V:avg_losing_trade"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.avg_losing_trade_percent",
+      "columns": [
+        "V:avg_losing_trade_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.avg_trade",
+      "columns": [
+        "V:avg_trade"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.avg_trade_percent",
+      "columns": [
+        "V:avg_trade_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.avg_winning_trade",
+      "columns": [
+        "V:avg_winning_trade"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.avg_winning_trade_percent",
+      "columns": [
+        "V:avg_winning_trade_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.closedtrades",
+      "columns": [
+        "V:closedtrades"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.closedtrades.first_index",
+      "columns": [
+        "V:closedtrades.first_index"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.equity",
+      "columns": [
+        "V:equity"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.eventrades",
+      "columns": [
+        "V:eventrades"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.grossloss",
+      "columns": [
+        "V:grossloss"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.grossloss_percent",
+      "columns": [
+        "V:grossloss_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.grossprofit",
+      "columns": [
+        "V:grossprofit"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.grossprofit_percent",
+      "columns": [
+        "V:grossprofit_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.initial_capital",
+      "columns": [
+        "V:initial_capital"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.losstrades",
+      "columns": [
+        "V:losstrades"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.margin_liquidation_price",
+      "columns": [
+        "V:margin_liquidation_price"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_contracts_held_all",
+      "columns": [
+        "V:max_contracts_held_all"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_contracts_held_long",
+      "columns": [
+        "V:max_contracts_held_long"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_contracts_held_short",
+      "columns": [
+        "V:max_contracts_held_short"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_drawdown",
+      "columns": [
+        "V:max_drawdown"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_drawdown_percent",
+      "columns": [
+        "V:max_drawdown_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_runup",
+      "columns": [
+        "V:max_runup"
+      ],
+      "passed": false,
+      "compared": 1436,
+      "differences": 71
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.max_runup_percent",
+      "columns": [
+        "V:max_runup_percent"
+      ],
+      "passed": false,
+      "compared": 1436,
+      "differences": 4
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.netprofit",
+      "columns": [
+        "V:netprofit"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.netprofit_percent",
+      "columns": [
+        "V:netprofit_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.openprofit",
+      "columns": [
+        "V:openprofit"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.openprofit_percent",
+      "columns": [
+        "V:openprofit_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.opentrades",
+      "columns": [
+        "V:opentrades"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.opentrades.capital_held",
+      "columns": [
+        "V:opentrades.capital_held"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.position_avg_price",
+      "columns": [
+        "V:position_avg_price"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.position_entry_name",
+      "columns": [
+        "V:position_entry_name"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.position_size",
+      "columns": [
+        "V:position_size"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "strategy.wintrades",
+      "columns": [
+        "V:wintrades"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": false
+}

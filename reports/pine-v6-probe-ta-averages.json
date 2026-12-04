@@ -1,0 +1,3205 @@
+{
+  "index": "pine-tv-taiwan-v6-ta-averages-20261203.json",
+  "index_sha256": "341668a4211fbb0950fa0f457d2d9beb80416a9568acfd9c57b86aa8480ecd81",
+  "program": "pine-tv-taiwan-v6-ta-averages-20261203.pine",
+  "source_sha256": "e7eaed4336ae12b7bbe0421584c4ed844df3eaa851a1296ecd2ccc8da3e82c83",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-ta-averages-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "T:sma 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:sma na": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:ema 12": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:ema na": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1305,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:rma 14": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:rma na": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1305,
+          "before": {
+            "compared": 6423,
+            "differences": 1
+          }
+        },
+        "T:wma 10": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 1381
+          }
+        },
+        "T:wma na": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1305,
+          "before": {
+            "compared": 6423,
+            "differences": 893
+          }
+        },
+        "T:vwma 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:hma 16": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 2049
+          }
+        },
+        "T:alma 9": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:alma floor": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:swma": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 1374
+          }
+        },
+        "T:linreg 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:linreg offset": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:stdev 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:stdev sample": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:variance 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:variance sample": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:dev 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:correlation 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:median 15": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:median even": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:mode 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:percentile_linear_interpolation 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:percentile_nearest_rank 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:percentrank 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:highest 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:highest source": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:lowest 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:lowest source": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:highestbars 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:lowestbars 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:max": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:min": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:range 20": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:cum": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:change": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:change 5": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:change na": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1174,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:mom 10": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:roc 10": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:cog 10": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:rising 3": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:falling 3": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:cross": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:crossover": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:crossunder": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:barssince": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:valuewhen 0": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "T:valuewhen 1": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-ta-averages-20261203-5.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "5",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "T:sma 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:sma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9995,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:ema 12": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9989,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:ema na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9083,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rma 14": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9085,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:wma 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:wma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9086,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:vwma 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:hma 16": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9982,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:alma 9": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9992,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:alma floor": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:swma": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9997,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg offset": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:stdev 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:stdev sample": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:variance 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:variance sample": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:dev 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:correlation 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:median 15": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9986,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:median even": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:mode 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentile_linear_interpolation 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentile_nearest_rank 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentrank 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9980,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highest 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highest source": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowest 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowest source": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highestbars 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowestbars 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:max": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:min": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:range 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cum": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change 5": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9995,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 8181,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:mom 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:roc 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cog 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rising 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:falling 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cross": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:crossover": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:crossunder": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:barssince": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:valuewhen 0": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9988,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:valuewhen 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9983,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-ta-averages-20261203-1.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "T:sma 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:sma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9995,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:ema 12": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9989,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:ema na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9083,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rma 14": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9085,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:wma 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:wma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9086,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:vwma 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:hma 16": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9982,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:alma 9": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9992,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:alma floor": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:swma": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9997,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg offset": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:stdev 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:stdev sample": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:variance 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:variance sample": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:dev 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:correlation 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:median 15": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9986,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:median even": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:mode 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentile_linear_interpolation 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentile_nearest_rank 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentrank 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9980,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highest 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highest source": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowest 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowest source": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highestbars 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowestbars 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:max": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:min": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:range 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cum": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change 5": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9995,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 8181,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:mom 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:roc 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cog 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rising 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:falling 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cross": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:crossover": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:crossunder": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:barssince": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:valuewhen 0": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9983,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:valuewhen 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9963,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-ta-averages-20261203-10.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "10",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "T:sma 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:sma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9995,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:ema 12": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9989,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:ema na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9083,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rma 14": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9085,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:wma 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:wma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9086,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:vwma 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:hma 16": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9982,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:alma 9": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9992,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:alma floor": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:swma": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9997,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg offset": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:stdev 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:stdev sample": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:variance 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:variance sample": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:dev 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:correlation 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:median 15": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9986,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:median even": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:mode 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentile_linear_interpolation 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentile_nearest_rank 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentrank 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9980,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highest 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highest source": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowest 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowest source": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highestbars 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowestbars 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:max": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:min": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:range 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cum": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change 5": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9995,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 8181,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:mom 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:roc 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cog 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rising 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:falling 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cross": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:crossover": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:crossunder": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:barssince": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:valuewhen 0": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:valuewhen 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9973,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-ta-averages-20261203-15.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "15",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "T:sma 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:sma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9995,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:ema 12": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9989,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:ema na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9083,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rma 14": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9085,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:wma 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:wma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9086,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:vwma 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:hma 16": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9982,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:alma 9": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9992,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:alma floor": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:swma": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9997,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg offset": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:stdev 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:stdev sample": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:variance 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:variance sample": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:dev 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:correlation 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:median 15": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9986,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:median even": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:mode 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentile_linear_interpolation 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentile_nearest_rank 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentrank 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9980,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highest 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highest source": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowest 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowest source": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highestbars 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowestbars 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:max": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:min": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:range 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cum": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change 5": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9995,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 8181,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:mom 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:roc 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cog 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rising 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:falling 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cross": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:crossover": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:crossunder": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:barssince": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9992,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:valuewhen 0": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:valuewhen 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9961,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-ta-averages-20261203-30.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "30",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "T:sma 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:sma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9995,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:ema 12": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9989,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:ema na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9083,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rma 14": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9085,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:wma 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:wma na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9086,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:vwma 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:hma 16": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9982,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:alma 9": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9992,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:alma floor": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:swma": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9997,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:linreg offset": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:stdev 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:stdev sample": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:variance 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:variance sample": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9987,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:dev 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:correlation 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:median 15": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9986,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:median even": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:mode 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentile_linear_interpolation 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentile_nearest_rank 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:percentrank 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9980,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highest 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highest source": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowest 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowest source": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:highestbars 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:lowestbars 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:max": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:min": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:range 20": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cum": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change 5": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9995,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:change na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 8181,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:mom 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:roc 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cog 10": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9991,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:rising 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:falling 3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:cross": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:crossover": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:crossunder": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:barssince": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9998,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:valuewhen 0": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9986,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "T:valuewhen 1": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9984,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "ta.sma",
+      "columns": [
+        "T:sma 20",
+        "T:sma na"
+      ],
+      "passed": true,
+      "compared": 102872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.ema",
+      "columns": [
+        "T:ema 12",
+        "T:ema na"
+      ],
+      "passed": true,
+      "compared": 102872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.rma",
+      "columns": [
+        "T:rma 14",
+        "T:rma na"
+      ],
+      "passed": true,
+      "compared": 102872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.wma",
+      "columns": [
+        "T:wma 10",
+        "T:wma na"
+      ],
+      "passed": true,
+      "compared": 102872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.vwma",
+      "columns": [
+        "T:vwma 20"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.hma",
+      "columns": [
+        "T:hma 16"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.alma",
+      "columns": [
+        "T:alma 9",
+        "T:alma floor"
+      ],
+      "passed": true,
+      "compared": 102872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.swma",
+      "columns": [
+        "T:swma"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.linreg",
+      "columns": [
+        "T:linreg 20",
+        "T:linreg offset"
+      ],
+      "passed": true,
+      "compared": 102872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.stdev",
+      "columns": [
+        "T:stdev 20",
+        "T:stdev sample"
+      ],
+      "passed": true,
+      "compared": 102872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.variance",
+      "columns": [
+        "T:variance 20",
+        "T:variance sample"
+      ],
+      "passed": true,
+      "compared": 102872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.dev",
+      "columns": [
+        "T:dev 20"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.correlation",
+      "columns": [
+        "T:correlation 20"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.median",
+      "columns": [
+        "T:median 15",
+        "T:median even"
+      ],
+      "passed": true,
+      "compared": 102872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.mode",
+      "columns": [
+        "T:mode 20"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.percentile_linear_interpolation",
+      "columns": [
+        "T:percentile_linear_interpolation 20"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.percentile_nearest_rank",
+      "columns": [
+        "T:percentile_nearest_rank 20"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.percentrank",
+      "columns": [
+        "T:percentrank 20"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.highest",
+      "columns": [
+        "T:highest 20",
+        "T:highest source"
+      ],
+      "passed": true,
+      "compared": 102872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.lowest",
+      "columns": [
+        "T:lowest 20",
+        "T:lowest source"
+      ],
+      "passed": true,
+      "compared": 102872,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.highestbars",
+      "columns": [
+        "T:highestbars 20"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.lowestbars",
+      "columns": [
+        "T:lowestbars 20"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.max",
+      "columns": [
+        "T:max"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.min",
+      "columns": [
+        "T:min"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.range",
+      "columns": [
+        "T:range 20"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.cum",
+      "columns": [
+        "T:cum"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.change",
+      "columns": [
+        "T:change",
+        "T:change 5",
+        "T:change na"
+      ],
+      "passed": true,
+      "compared": 154308,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.mom",
+      "columns": [
+        "T:mom 10"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.roc",
+      "columns": [
+        "T:roc 10"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.cog",
+      "columns": [
+        "T:cog 10"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.rising",
+      "columns": [
+        "T:rising 3"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.falling",
+      "columns": [
+        "T:falling 3"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.cross",
+      "columns": [
+        "T:cross"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.crossover",
+      "columns": [
+        "T:crossover"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.crossunder",
+      "columns": [
+        "T:crossunder"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.barssince",
+      "columns": [
+        "T:barssince"
+      ],
+      "passed": true,
+      "compared": 51436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.valuewhen",
+      "columns": [
+        "T:valuewhen 0",
+        "T:valuewhen 1"
+      ],
+      "passed": true,
+      "compared": 102872,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

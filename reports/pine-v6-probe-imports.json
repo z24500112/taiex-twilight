@@ -1,0 +1,285 @@
+{
+  "index": "pine-tv-taiwan-v6-imports-20261204.json",
+  "index_sha256": "03c0298817c3de2b4da824e15b6dae5a26636d5a19ea5c536b5f192611d687e1",
+  "program": "pine-tv-taiwan-v6-imports-20261204.pine",
+  "source_sha256": "f991b6efee4d04f166bcba226d06e9003642694954b0df354994180876add6fb",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-imports-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "inputs": {
+        "Fast": 7,
+        "Mult": 1.5,
+        "Source": "hl2",
+        "EMA": true
+      },
+      "status": "model",
+      "columns": {
+        "IN_average": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "AN_function": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "AN_enum": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LIB_dema": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LIB_tema": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LIB_t3": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LIB_trima": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LIB_kama": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LIB_ao": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LIB_rms": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LIB_vhf": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LIB_highest_since": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LIB_change_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Annotations",
+      "name": "@description",
+      "columns": [
+        "IN_average"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Annotations",
+      "name": "@variable",
+      "columns": [
+        "IN_average"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Annotations",
+      "name": "@type",
+      "columns": [
+        "AN_function"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Annotations",
+      "name": "@field",
+      "columns": [
+        "AN_function",
+        "AN_enum"
+      ],
+      "passed": true,
+      "compared": 2872,
+      "differences": 0
+    },
+    {
+      "kind": "Annotations",
+      "name": "@enum",
+      "columns": [
+        "AN_enum"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Annotations",
+      "name": "@function",
+      "columns": [
+        "AN_function"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Annotations",
+      "name": "@param",
+      "columns": [
+        "AN_function"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Annotations",
+      "name": "@returns",
+      "columns": [
+        "AN_function"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "import",
+      "columns": [
+        "LIB_dema",
+        "LIB_tema",
+        "LIB_t3",
+        "LIB_trima",
+        "LIB_kama",
+        "LIB_ao",
+        "LIB_rms",
+        "LIB_vhf",
+        "LIB_highest_since",
+        "LIB_change_percent"
+      ],
+      "passed": true,
+      "compared": 14360,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.int",
+      "columns": [
+        "IN_average"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.float",
+      "columns": [
+        "IN_average"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.string",
+      "columns": [
+        "IN_average"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "input.bool",
+      "columns": [
+        "IN_average"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

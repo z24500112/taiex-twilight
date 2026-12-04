@@ -1,0 +1,2978 @@
+{
+  "index": "pine-tv-taiwan-v6-time-functions-20261203.json",
+  "index_sha256": "6256e98a70ad6bd0fda2ae8df9c2236e51e3ca4d92292d0cf0db5b1db4ec7231",
+  "program": "pine-tv-taiwan-v6-time-functions-20261203.pine",
+  "source_sha256": "c200c1b97aefad4b850b2a853c06c0874800f5476137fdb2457e346e195fc7fa",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-time-functions-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "V:bar_index": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:dayofmonth": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:dayofweek": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:hour": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:minute": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:month": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:second": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:time_tradingday": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:weekofyear": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:year": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:hl2": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:hlc3": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:hlcc4": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:ohlc4": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:last_bar_index": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "V:last_bar_time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:dayofmonth utc": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:dayofweek new_york": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:hour offset": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:minute kolkata": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:month utc": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:second": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:weekofyear utc": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:year": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:timestamp exchange": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:timestamp overflow": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:timestamp text": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:time weekly": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 205
+          }
+        },
+        "F:time session": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:time timezone": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:time_close monthly": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 551
+          }
+        },
+        "F:time_close timezone": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1432,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:na": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:nz": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:fixnan": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:int": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:float": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:bool": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-time-functions-20261203-5.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "5",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "V:bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:dayofmonth": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:dayofweek": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hour": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:minute": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:month": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:second": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:time_tradingday": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:weekofyear": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:year": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hl2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hlc3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hlcc4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:ohlc4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:last_bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:last_bar_time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:dayofmonth utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:dayofweek new_york": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:hour offset": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:minute kolkata": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:month utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:second": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:weekofyear utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:year": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp exchange": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp overflow": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp text": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:time weekly": {
+          "compared": 9752,
+          "differences": 0,
+          "valid": 9752,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 248,
+            "through": "2026-03-06T05:20:00.000Z"
+          }
+        },
+        "F:time session": {
+          "compared": 9981,
+          "differences": 0,
+          "valid": 6768,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 19,
+            "through": "2026-03-02T03:55:00.000Z"
+          }
+        },
+        "F:time timezone": {
+          "compared": 9964,
+          "differences": 0,
+          "valid": 9964,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 36,
+            "through": "2026-03-02T05:20:00.000Z"
+          }
+        },
+        "F:time_close monthly": {
+          "compared": 8851,
+          "differences": 0,
+          "valid": 8851,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 1149,
+            "through": "2026-03-31T05:20:00.000Z"
+          }
+        },
+        "F:time_close timezone": {
+          "compared": 9964,
+          "differences": 0,
+          "valid": 9964,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 36,
+            "through": "2026-03-02T05:20:00.000Z"
+          }
+        },
+        "F:na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:nz": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:fixnan": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:int": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:float": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:bool": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-time-functions-20261203-60.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "V:bar_index": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:dayofmonth": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:dayofweek": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:hour": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:minute": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:month": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:second": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:time": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:time_tradingday": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:weekofyear": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:year": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:hl2": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:hlc3": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:hlcc4": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:ohlc4": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:last_bar_index": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "V:last_bar_time": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:dayofmonth utc": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:dayofweek new_york": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:hour offset": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:minute kolkata": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:month utc": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:second": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:weekofyear utc": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:year": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:timestamp exchange": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:timestamp overflow": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:timestamp text": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:time weekly": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 20
+          }
+        },
+        "F:time session": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 4308,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:time timezone": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 5
+          }
+        },
+        "F:time_close monthly": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:time_close timezone": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7160,
+          "before": {
+            "compared": 2820,
+            "differences": 5
+          }
+        },
+        "F:na": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:nz": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:fixnan": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:int": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:float": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "F:bool": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-time-functions-20261203-1.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "V:bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:dayofmonth": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:dayofweek": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hour": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:minute": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:month": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:second": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:time_tradingday": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:weekofyear": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:year": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hl2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hlc3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hlcc4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:ohlc4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:last_bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:last_bar_time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:dayofmonth utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:dayofweek new_york": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:hour offset": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:minute kolkata": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:month utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:second": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:weekofyear utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:year": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp exchange": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp overflow": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp text": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:time weekly": {
+          "compared": 8732,
+          "differences": 0,
+          "valid": 8732,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 1268,
+            "through": "2026-10-16T05:24:00.000Z"
+          }
+        },
+        "F:time session": {
+          "compared": 9877,
+          "differences": 0,
+          "valid": 6647,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 123,
+            "through": "2026-10-12T03:59:00.000Z"
+          }
+        },
+        "F:time timezone": {
+          "compared": 6349,
+          "differences": 0,
+          "valid": 6349,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 3651,
+            "through": "2026-11-02T05:24:00.000Z"
+          }
+        },
+        "F:time_close monthly": {
+          "compared": 6614,
+          "differences": 0,
+          "valid": 6614,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 3386,
+            "through": "2026-10-30T05:24:00.000Z"
+          }
+        },
+        "F:time_close timezone": {
+          "compared": 9792,
+          "differences": 0,
+          "valid": 9792,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 208,
+            "through": "2026-10-12T05:24:00.000Z"
+          }
+        },
+        "F:na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:nz": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:fixnan": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:int": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:float": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:bool": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-time-functions-20261203-10.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "10",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "V:bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:dayofmonth": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:dayofweek": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hour": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:minute": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:month": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:second": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:time_tradingday": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:weekofyear": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:year": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hl2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hlc3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hlcc4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:ohlc4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:last_bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:last_bar_time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:dayofmonth utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:dayofweek new_york": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:hour offset": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:minute kolkata": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:month utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:second": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:weekofyear utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:year": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp exchange": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp overflow": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp text": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:time weekly": {
+          "compared": 9882,
+          "differences": 0,
+          "valid": 9882,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 118,
+            "through": "2025-06-06T05:20:00.000Z"
+          }
+        },
+        "F:time session": {
+          "compared": 9999,
+          "differences": 0,
+          "valid": 6660,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 1,
+            "through": "2025-06-02T03:50:00.000Z"
+          }
+        },
+        "F:time timezone": {
+          "compared": 9990,
+          "differences": 0,
+          "valid": 9990,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 10,
+            "through": "2025-06-02T05:20:00.000Z"
+          }
+        },
+        "F:time_close monthly": {
+          "compared": 9450,
+          "differences": 0,
+          "valid": 9450,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 550,
+            "through": "2025-06-30T05:20:00.000Z"
+          }
+        },
+        "F:time_close timezone": {
+          "compared": 9990,
+          "differences": 0,
+          "valid": 9963,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 10,
+            "through": "2025-06-02T05:20:00.000Z"
+          }
+        },
+        "F:na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:nz": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:fixnan": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:int": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:float": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:bool": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-time-functions-20261203-15.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "15",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "V:bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:dayofmonth": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:dayofweek": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hour": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:minute": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:month": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:second": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:time_tradingday": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:weekofyear": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:year": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hl2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hlc3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hlcc4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:ohlc4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:last_bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:last_bar_time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:dayofmonth utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:dayofweek new_york": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:hour offset": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:minute kolkata": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:month utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:second": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:weekofyear utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:year": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp exchange": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp overflow": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp text": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:time weekly": {
+          "compared": 9954,
+          "differences": 0,
+          "valid": 9954,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 46,
+            "through": "2024-08-23T05:15:00.000Z"
+          }
+        },
+        "F:time session": {
+          "compared": 9996,
+          "differences": 0,
+          "valid": 6660,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 4,
+            "through": "2024-08-21T03:45:00.000Z"
+          }
+        },
+        "F:time timezone": {
+          "compared": 9846,
+          "differences": 0,
+          "valid": 9846,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 154,
+            "through": "2024-09-02T05:15:00.000Z"
+          }
+        },
+        "F:time_close monthly": {
+          "compared": 9864,
+          "differences": 0,
+          "valid": 9864,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 136,
+            "through": "2024-08-30T05:15:00.000Z"
+          }
+        },
+        "F:time_close timezone": {
+          "compared": 9936,
+          "differences": 0,
+          "valid": 9900,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 64,
+            "through": "2024-08-26T05:15:00.000Z"
+          }
+        },
+        "F:na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:nz": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:fixnan": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:int": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:float": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:bool": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-time-functions-20261203-30.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "30",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "V:bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:dayofmonth": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:dayofweek": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hour": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:minute": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:month": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:second": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:time_tradingday": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:weekofyear": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:year": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hl2": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hlc3": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:hlcc4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:ohlc4": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:last_bar_index": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "V:last_bar_time": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:dayofmonth utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:dayofweek new_york": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:hour offset": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:minute kolkata": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:month utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:second": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:weekofyear utc": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:year": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp exchange": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp overflow": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:timestamp text": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:time weekly": {
+          "compared": 9981,
+          "differences": 0,
+          "valid": 9981,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 19,
+            "through": "2022-05-13T05:00:00.000Z"
+          }
+        },
+        "F:time session": {
+          "compared": 9999,
+          "differences": 0,
+          "valid": 6666,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 1,
+            "through": "2022-05-11T05:00:00.000Z"
+          }
+        },
+        "F:time timezone": {
+          "compared": 9864,
+          "differences": 0,
+          "valid": 9864,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 136,
+            "through": "2022-06-01T05:00:00.000Z"
+          }
+        },
+        "F:time_close monthly": {
+          "compared": 9873,
+          "differences": 0,
+          "valid": 9873,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 127,
+            "through": "2022-05-31T05:00:00.000Z"
+          }
+        },
+        "F:time_close timezone": {
+          "compared": 9972,
+          "differences": 0,
+          "valid": 9945,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          },
+          "warmup": {
+            "bars": 28,
+            "through": "2022-05-16T05:00:00.000Z"
+          }
+        },
+        "F:na": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:nz": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:fixnan": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 9999,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:int": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:float": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F:bool": {
+          "compared": 10000,
+          "differences": 0,
+          "valid": 10000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "bar_index",
+      "columns": [
+        "V:bar_index"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "dayofmonth",
+      "columns": [
+        "V:dayofmonth"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "dayofweek",
+      "columns": [
+        "V:dayofweek"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "hour",
+      "columns": [
+        "V:hour"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "minute",
+      "columns": [
+        "V:minute"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "month",
+      "columns": [
+        "V:month"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "second",
+      "columns": [
+        "V:second"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "time",
+      "columns": [
+        "V:time"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "time_tradingday",
+      "columns": [
+        "V:time_tradingday"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "weekofyear",
+      "columns": [
+        "V:weekofyear"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "year",
+      "columns": [
+        "V:year"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "hl2",
+      "columns": [
+        "V:hl2"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "hlc3",
+      "columns": [
+        "V:hlc3"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "hlcc4",
+      "columns": [
+        "V:hlcc4"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "ohlc4",
+      "columns": [
+        "V:ohlc4"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "last_bar_index",
+      "columns": [
+        "V:last_bar_index"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "last_bar_time",
+      "columns": [
+        "V:last_bar_time"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "dayofmonth",
+      "columns": [
+        "F:dayofmonth utc"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "dayofweek",
+      "columns": [
+        "F:dayofweek new_york"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "hour",
+      "columns": [
+        "F:hour offset"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "minute",
+      "columns": [
+        "F:minute kolkata"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "month",
+      "columns": [
+        "F:month utc"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "second",
+      "columns": [
+        "F:second"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "weekofyear",
+      "columns": [
+        "F:weekofyear utc"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "year",
+      "columns": [
+        "F:year"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "timestamp",
+      "columns": [
+        "F:timestamp exchange",
+        "F:timestamp overflow",
+        "F:timestamp text"
+      ],
+      "passed": true,
+      "compared": 175848,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "time",
+      "columns": [
+        "F:time weekly",
+        "F:time session",
+        "F:time timezone"
+      ],
+      "passed": true,
+      "compared": 170014,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "time_close",
+      "columns": [
+        "F:time_close monthly",
+        "F:time_close timezone"
+      ],
+      "passed": true,
+      "compared": 111538,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "na",
+      "columns": [
+        "F:na"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "nz",
+      "columns": [
+        "F:nz"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "fixnan",
+      "columns": [
+        "F:fixnan"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "int",
+      "columns": [
+        "F:int"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "float",
+      "columns": [
+        "F:float"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "bool",
+      "columns": [
+        "F:bool"
+      ],
+      "passed": true,
+      "compared": 58616,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

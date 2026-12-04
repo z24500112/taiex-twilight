@@ -1,0 +1,313 @@
+{
+  "index": "pine-tv-taiwan-v6-conversions-20261204.json",
+  "index_sha256": "dfe824b25e48ee28e98bb96eaecc7d561ab725518864b1378a888a1725270269",
+  "program": "pine-tv-taiwan-v6-conversions-20261204.pine",
+  "source_sha256": "7593568faf95914bc851ed38805886f8ae542559382a08aff94f23334f528cd6",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-conversions-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7860,
+      "status": "model",
+      "columns": {
+        "C_int": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_intNeg": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_float": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_boolNa": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_boolNum": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_strNum": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_strBad": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 719,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_roundNa": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1150,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_intNa": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1150,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_naArith": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1150,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_naCmp": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_tern": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1078,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_strNa": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_colorNa": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_prec1": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_prec2": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_prec3": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_prec4": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_inSma": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_inTf": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_inSrc": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Z_hourUtc": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Z_hourNy": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Z_dowFar": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Z_inSession": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "Z_fmt": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "C_colorNa#color": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 958,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "執行語意",
+      "name": "na 與型別轉換",
+      "columns": [
+        "C_int",
+        "C_intNeg",
+        "C_float",
+        "C_boolNa",
+        "C_boolNum",
+        "C_strNum",
+        "C_strBad",
+        "C_roundNa",
+        "C_intNa",
+        "C_naArith",
+        "C_naCmp",
+        "C_tern",
+        "C_strNa",
+        "C_colorNa#color"
+      ],
+      "passed": true,
+      "compared": 20118,
+      "differences": 0
+    },
+    {
+      "kind": "執行語意",
+      "name": "運算子與優先序",
+      "columns": [
+        "C_prec1",
+        "C_prec2",
+        "C_prec3",
+        "C_prec4"
+      ],
+      "passed": true,
+      "compared": 5748,
+      "differences": 0
+    },
+    {
+      "kind": "執行語意",
+      "name": "腳本輸入",
+      "columns": [
+        "C_inSma",
+        "C_inTf",
+        "C_inSrc"
+      ],
+      "passed": true,
+      "compared": 4311,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

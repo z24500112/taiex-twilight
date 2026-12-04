@@ -1,0 +1,30 @@
+{
+ "evidence": "pine-tv-taiwan-v6-future-events-20261204.json",
+ "evidence_sha256": "6c617d9b66d0682b5c9928dadf86feffba159ee1bb6d4b9201d217ac7967569e",
+ "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+ "status": "fixture-data",
+ "logs": {
+  "compared": 2,
+  "site": 0,
+  "differences": [
+   {
+    "index": 0,
+    "native": {
+     "level": "info",
+     "text": "[2026-12-03T09:00:00.000+08:00]: dividends|7.00000095|2026-12-10 19:59:00|2027-01-07 19:59:00"
+    },
+    "site": null
+   },
+   {
+    "index": 1,
+    "native": {
+     "level": "info",
+     "text": "[2026-12-03T09:00:00.000+08:00]: earnings|33.069399|1712061343893|2027-01-21 20:00:00|2026-12-31 08:00:00"
+    },
+    "site": null
+   }
+  ]
+ },
+ "diagnostics": [],
+ "passed": false
+}

@@ -1,0 +1,182 @@
+{
+  "index": "pine-tv-taiwan-v6-request-options-20261204.json",
+  "index_sha256": "05dda4f2bb27d2c1f2c6b1fe3d1ae3ca3533707e89671f07ee3430d69ab51348",
+  "program": "pine-tv-taiwan-v6-request-options-20261204.pine",
+  "source_sha256": "393f03b7c2a4d00b1ec6f0441f326413d7e7969a2f59ba7f88e797e1f939de08",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-request-options-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "RQ_invalid_symbol": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "RQ_calc_bars": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "RQ_calc_bars_weekly": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "RQ_same_lookahead": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "RQ_same_lookahead_offset": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "RQ_lower_invalid_tf": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "RQ_positional": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-request-options-20261204-2330-1W.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1W",
+      "bars": 1661,
+      "status": "model",
+      "columns": {
+        "RQ_invalid_symbol": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "RQ_calc_bars": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "RQ_calc_bars_weekly": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "RQ_same_lookahead": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "RQ_same_lookahead_offset": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "RQ_lower_invalid_tf": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "RQ_positional": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "request.security",
+      "columns": [
+        "RQ_invalid_symbol",
+        "RQ_calc_bars",
+        "RQ_calc_bars_weekly",
+        "RQ_same_lookahead",
+        "RQ_same_lookahead_offset",
+        "RQ_positional"
+      ],
+      "passed": true,
+      "compared": 10440,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "request.security_lower_tf",
+      "columns": [
+        "RQ_lower_invalid_tf"
+      ],
+      "passed": true,
+      "compared": 1740,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

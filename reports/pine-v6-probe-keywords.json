@@ -1,0 +1,384 @@
+{
+  "index": "pine-tv-taiwan-v6-keywords-20261204.json",
+  "index_sha256": "45c8e2f8f67f4197ccd8f156f8205437ecfb4f9974400916404f1bc5b81fca9a",
+  "program": "pine-tv-taiwan-v6-keywords-20261204.pine",
+  "source_sha256": "26473fada44c987138ac3e73f5b758eafe7a6fcf0db31518c8566d53440f0af9",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-keywords-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7860,
+      "status": "model",
+      "columns": {
+        "K_ema2": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_donchian": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_break": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_continue": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_by": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_down": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_forin": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_else": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_naFloat": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 958,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_naInt": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1078,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_isNa": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_nz": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_naColor": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_div": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_divConst": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_lazy": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_lazyAB": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_mapSize": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_mapSum": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_mapOrder": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_mapBool": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_matAvg": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_matShape": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_matNa": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_matStr": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "K_naColor#color": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 719,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "關鍵字",
+      "name": "as",
+      "columns": [
+        "K_ema2",
+        "K_donchian"
+      ],
+      "passed": true,
+      "compared": 2874,
+      "differences": 0
+    },
+    {
+      "kind": "關鍵字",
+      "name": "break",
+      "columns": [
+        "K_break"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "關鍵字",
+      "name": "continue",
+      "columns": [
+        "K_continue"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "關鍵字",
+      "name": "by",
+      "columns": [
+        "K_by",
+        "K_down"
+      ],
+      "passed": true,
+      "compared": 2874,
+      "differences": 0
+    },
+    {
+      "kind": "關鍵字",
+      "name": "to",
+      "columns": [
+        "K_by",
+        "K_down",
+        "K_break"
+      ],
+      "passed": true,
+      "compared": 4311,
+      "differences": 0
+    },
+    {
+      "kind": "關鍵字",
+      "name": "in",
+      "columns": [
+        "K_forin",
+        "K_mapSum"
+      ],
+      "passed": true,
+      "compared": 2874,
+      "differences": 0
+    },
+    {
+      "kind": "關鍵字",
+      "name": "else",
+      "columns": [
+        "K_else"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "na",
+      "columns": [
+        "K_naFloat",
+        "K_naInt",
+        "K_isNa",
+        "K_nz",
+        "K_naColor#color"
+      ],
+      "passed": true,
+      "compared": 7185,
+      "differences": 0
+    },
+    {
+      "kind": "Annotations",
+      "name": "@version=",
+      "columns": [
+        "K_div",
+        "K_divConst",
+        "K_lazy",
+        "K_lazyAB"
+      ],
+      "passed": true,
+      "compared": 5748,
+      "differences": 0
+    },
+    {
+      "kind": "內建",
+      "name": "map.new",
+      "columns": [
+        "K_mapSize",
+        "K_mapSum",
+        "K_mapOrder",
+        "K_mapBool"
+      ],
+      "passed": true,
+      "compared": 5748,
+      "differences": 0
+    },
+    {
+      "kind": "內建",
+      "name": "matrix.new",
+      "columns": [
+        "K_matAvg",
+        "K_matShape",
+        "K_matNa",
+        "K_matStr"
+      ],
+      "passed": true,
+      "compared": 5748,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

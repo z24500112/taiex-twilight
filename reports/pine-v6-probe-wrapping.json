@@ -1,0 +1,101 @@
+{
+  "index": "pine-tv-taiwan-v6-wrapping-20261204.json",
+  "index_sha256": "4aa3e465ee5ce6ccfad8eebe278664b315c437e49be8d77db6e7b1ab1465a01f",
+  "program": "pine-tv-taiwan-v6-wrapping-20261204.pine",
+  "source_sha256": "c806826464b5967fd2c761095a57b375763806b9a2b2c2cdfb33c1e6ec0c7cd1",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-wrapping-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7860,
+      "status": "model",
+      "columns": {
+        "W_call": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "W_arr": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "W_ternary": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "W_tuple": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "W_nested": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 22
+          }
+        },
+        "W_str": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "W_index": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "語法",
+      "name": "括號內換行",
+      "columns": [
+        "W_call",
+        "W_arr",
+        "W_ternary",
+        "W_tuple",
+        "W_nested",
+        "W_str",
+        "W_index"
+      ],
+      "passed": true,
+      "compared": 10059,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

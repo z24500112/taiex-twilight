@@ -1,0 +1,237 @@
+{
+  "index": "pine-tv-taiwan-v6-hline-fill-20261204.json",
+  "index_sha256": "1bbde956d8a417262de02fc02263d96013bfe23b5f3e517138725912062726b3",
+  "program": "pine-tv-taiwan-v6-hline-fill-20261204.pine",
+  "source_sha256": "c2aa8b78f74ab5f646b0a795fa7401f9870f04e8f79cad5827ccaf069249f2a5",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-hline-fill-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "F_fast": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F_slow": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F_cross#color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H_solid@hline": {
+          "compared": 5,
+          "differences": 0,
+          "valid": 5,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H_dashed@hline": {
+          "compared": 5,
+          "differences": 0,
+          "valid": 5,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H_dotted@hline": {
+          "compared": 5,
+          "differences": 0,
+          "valid": 5,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H_hidden@hline": {
+          "compared": 1,
+          "differences": 0,
+          "valid": 1,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F_hlines@fill": {
+          "compared": 2,
+          "differences": 0,
+          "valid": 2,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F_cross@fill": {
+          "compared": 1,
+          "differences": 0,
+          "valid": 1,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F_flat@fill": {
+          "compared": 1,
+          "differences": 0,
+          "valid": 1,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-hline-fill-20261204-2454-1D.json.gz",
+      "symbol": "TWSE_DLY:2454",
+      "resolution": "1D",
+      "bars": 6219,
+      "status": "model",
+      "columns": {
+        "F_fast": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "F_slow": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "F_cross#color": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 4783,
+            "differences": 0
+          }
+        },
+        "H_solid@hline": {
+          "compared": 5,
+          "differences": 0,
+          "valid": 5,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H_dashed@hline": {
+          "compared": 5,
+          "differences": 0,
+          "valid": 5,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H_dotted@hline": {
+          "compared": 5,
+          "differences": 0,
+          "valid": 5,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "H_hidden@hline": {
+          "compared": 1,
+          "differences": 0,
+          "valid": 1,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F_hlines@fill": {
+          "compared": 2,
+          "differences": 0,
+          "valid": 2,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F_cross@fill": {
+          "compared": 1,
+          "differences": 0,
+          "valid": 1,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "F_flat@fill": {
+          "compared": 1,
+          "differences": 0,
+          "valid": 1,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "hline",
+      "columns": [
+        "H_solid@hline",
+        "H_dashed@hline",
+        "H_dotted@hline",
+        "H_hidden@hline"
+      ],
+      "passed": true,
+      "compared": 32,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "fill",
+      "columns": [
+        "F_hlines@fill",
+        "F_cross@fill",
+        "F_cross#color",
+        "F_flat@fill"
+      ],
+      "passed": true,
+      "compared": 2880,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

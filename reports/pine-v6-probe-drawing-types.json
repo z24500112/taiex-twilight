@@ -1,0 +1,719 @@
+{
+  "index": "pine-tv-taiwan-v6-drawing-types-20261204.json",
+  "index_sha256": "0d8cb8dafd06ba203b7bc90a0e1a47b85f6a16fec5ce2e24077aa87f906fe245",
+  "program": "pine-tv-taiwan-v6-drawing-types-20261204.pine",
+  "source_sha256": "54f35992557cb65b8bc93f1b0ae6516006cf291f51330a542c43131bd8efb25e",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-drawing-types-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7860,
+      "status": "model",
+      "columns": {
+        "DT_line_cast": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DT_label_cast": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DT_box_cast": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DT_linefill_cast": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DT_table_cast": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DT_string_cast": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DT_color_cast": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DT_color_t": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DT_max_bars_back": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DT_submatrix_a": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DT_submatrix_b": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DT_submatrix_shape": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "@lines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@lines.x1": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@lines.y1": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@lines.x2": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@lines.y2": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@lines.extend": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@lines.style": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@lines.color": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@lines.width": {
+          "compared": 2,
+          "valid": 2,
+          "differences": 0
+        },
+        "@labels.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.x": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.y": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.yloc": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.style": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.color": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.textcolor": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.size": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.textalign": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.tooltip": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.font": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.format": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.left": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.top": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.right": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.bottom": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.extend": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.borderStyle": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.borderWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.borderColor": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.bgColor": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 1,
+          "first": {
+            "native": "",
+            "site": null
+          }
+        },
+        "@boxes.textColor": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.textSize": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.hAlign": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.vAlign": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.wrap": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.font": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@boxes.format": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.position": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.rows": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.columns": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.bgColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.frameColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.frameWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.borderColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@tables.borderWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells[0:0:0].text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.table": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.column": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.row": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.text": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.width": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.height": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.textColor": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.hAlign": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.vAlign": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.textSize": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.bgColor": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.tooltip": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.font": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.format": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.colspan": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.rowspan": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@linefills.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@linefills.color": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@linefills.line1": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@linefills.line2": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.points": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.curved": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.closed": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.lineColor": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.fillColor": {
+          "compared": 1,
+          "valid": 0,
+          "differences": 0
+        },
+        "@polylines.lineWidth": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.lineStyle": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Types",
+      "name": "line",
+      "columns": [
+        "@lines.count",
+        "@lines.x1",
+        "@lines.y1",
+        "@lines.color",
+        "@lines.width"
+      ],
+      "passed": true,
+      "compared": 9,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "label",
+      "columns": [
+        "@labels.count",
+        "@labels.x",
+        "@labels.y",
+        "@labels.text",
+        "@labels.color"
+      ],
+      "passed": true,
+      "compared": 5,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "box",
+      "columns": [
+        "@boxes.count",
+        "@boxes.left",
+        "@boxes.top",
+        "@boxes.borderColor"
+      ],
+      "passed": true,
+      "compared": 4,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "linefill",
+      "columns": [
+        "@linefills.count",
+        "@linefills.color"
+      ],
+      "passed": true,
+      "compared": 2,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "polyline",
+      "columns": [
+        "@polylines.count",
+        "@polylines.points",
+        "@polylines.lineColor"
+      ],
+      "passed": true,
+      "compared": 3,
+      "differences": 0
+    },
+    {
+      "kind": "Types",
+      "name": "table",
+      "columns": [
+        "@tables.count",
+        "@cells.text",
+        "@cells.textColor",
+        "@cells.bgColor"
+      ],
+      "passed": true,
+      "compared": 4,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line",
+      "columns": [
+        "DT_line_cast"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label",
+      "columns": [
+        "DT_label_cast"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "box",
+      "columns": [
+        "DT_box_cast"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "linefill",
+      "columns": [
+        "DT_linefill_cast"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "table",
+      "columns": [
+        "DT_table_cast"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "string",
+      "columns": [
+        "DT_string_cast"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "color",
+      "columns": [
+        "DT_color_cast"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "color.t",
+      "columns": [
+        "DT_color_t"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "max_bars_back",
+      "columns": [
+        "DT_max_bars_back"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.set",
+      "columns": [
+        "DT_submatrix_a",
+        "DT_submatrix_b"
+      ],
+      "passed": true,
+      "compared": 2874,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.submatrix",
+      "columns": [
+        "DT_submatrix_a",
+        "DT_submatrix_b",
+        "DT_submatrix_shape"
+      ],
+      "passed": true,
+      "compared": 4311,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

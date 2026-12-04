@@ -1,0 +1,258 @@
+{
+  "index": "pine-tv-taiwan-v6-security-lower-20261203.json",
+  "index_sha256": "37080cb5403fec6a373c1afd00b012d2e3ead6eaf8579d34de19d11bdc14e081",
+  "program": "pine-tv-taiwan-v6-security-lower-20261203.pine",
+  "source_sha256": "5308fd109f05097d485dff6c5af67eafbff133692304e5cc3f11709dc831d7f1",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-security-lower-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "R:security_lower_tf size": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 167
+          }
+        },
+        "R:security_lower_tf first": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 167
+          }
+        },
+        "R:security_lower_tf last": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 167
+          }
+        },
+        "R:security_lower_tf volume": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 167
+          }
+        },
+        "R:security_lower_tf first time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 167
+          }
+        },
+        "R:security_lower_tf last time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 167
+          }
+        },
+        "R:security_lower_tf ignore": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 167
+          }
+        },
+        "R:security_lower_tf hl2": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 167
+          }
+        },
+        "R:security lower close": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 167
+          }
+        },
+        "R:security lower highest": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 167
+          }
+        },
+        "R:security lower time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 167
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-security-lower-20261203-60.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "R:security_lower_tf size": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security_lower_tf first": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security_lower_tf last": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security_lower_tf volume": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security_lower_tf first time": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security_lower_tf last time": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security_lower_tf ignore": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security_lower_tf hl2": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security lower close": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security lower highest": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security lower time": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "request.security_lower_tf",
+      "columns": [
+        "R:security_lower_tf size",
+        "R:security_lower_tf first",
+        "R:security_lower_tf last",
+        "R:security_lower_tf volume",
+        "R:security_lower_tf first time",
+        "R:security_lower_tf last time",
+        "R:security_lower_tf ignore",
+        "R:security_lower_tf hl2"
+      ],
+      "passed": true,
+      "compared": 68928,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "request.security",
+      "columns": [
+        "R:security lower close",
+        "R:security lower highest",
+        "R:security lower time"
+      ],
+      "passed": true,
+      "compared": 25848,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

@@ -1,0 +1,915 @@
+{
+  "index": "pine-tv-taiwan-v6-strategy-orders-20261203.json",
+  "index_sha256": "33f059c64d8608b6ac71ae16e6c1e51e05fce6890e7727094c54ddadc237354b",
+  "program": "pine-tv-taiwan-v6-strategy-orders-20261203.pine",
+  "source_sha256": "7d2d5d7d98b1f6436ba2609e7f22d5269760a3ca6a8affa557e71b4ea3a70f2a",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-strategy-orders-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "F:closedtrades.commission": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.entry_bar_index": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.entry_comment": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.entry_id": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.entry_price": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.entry_time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.exit_bar_index": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.exit_comment": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.exit_id": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.exit_price": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.exit_time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.max_drawdown": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 2
+          }
+        },
+        "F:closedtrades.max_drawdown_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 2
+          }
+        },
+        "F:closedtrades.max_runup": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.max_runup_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.profit": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.profit_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:closedtrades.size": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:opentrades.commission": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:opentrades.entry_bar_index": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:opentrades.entry_comment": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:opentrades.entry_id": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:opentrades.entry_price": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:opentrades.entry_time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:opentrades.max_drawdown": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 10
+          }
+        },
+        "F:opentrades.max_drawdown_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 10
+          }
+        },
+        "F:opentrades.max_runup": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:opentrades.max_runup_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:opentrades.profit": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:opentrades.profit_percent": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:opentrades.size": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 859,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:convert_to_account": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:convert_to_symbol": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:default_entry_qty": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:entry": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:close": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:close_all": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:exit": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:order": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:cancel": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:cancel_all": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:risk.allow_entry_in": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:risk.max_position_size": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:risk.max_drawdown": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:risk.max_cons_loss_days": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:risk.max_intraday_filled_orders": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F:risk.max_intraday_loss": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.commission",
+      "columns": [
+        "F:closedtrades.commission"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.entry_bar_index",
+      "columns": [
+        "F:closedtrades.entry_bar_index"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.entry_comment",
+      "columns": [
+        "F:closedtrades.entry_comment"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.entry_id",
+      "columns": [
+        "F:closedtrades.entry_id"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.entry_price",
+      "columns": [
+        "F:closedtrades.entry_price"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.entry_time",
+      "columns": [
+        "F:closedtrades.entry_time"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.exit_bar_index",
+      "columns": [
+        "F:closedtrades.exit_bar_index"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.exit_comment",
+      "columns": [
+        "F:closedtrades.exit_comment"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.exit_id",
+      "columns": [
+        "F:closedtrades.exit_id"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.exit_price",
+      "columns": [
+        "F:closedtrades.exit_price"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.exit_time",
+      "columns": [
+        "F:closedtrades.exit_time"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.max_drawdown",
+      "columns": [
+        "F:closedtrades.max_drawdown"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.max_drawdown_percent",
+      "columns": [
+        "F:closedtrades.max_drawdown_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.max_runup",
+      "columns": [
+        "F:closedtrades.max_runup"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.max_runup_percent",
+      "columns": [
+        "F:closedtrades.max_runup_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.profit",
+      "columns": [
+        "F:closedtrades.profit"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.profit_percent",
+      "columns": [
+        "F:closedtrades.profit_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.closedtrades.size",
+      "columns": [
+        "F:closedtrades.size"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.commission",
+      "columns": [
+        "F:opentrades.commission"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.entry_bar_index",
+      "columns": [
+        "F:opentrades.entry_bar_index"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.entry_comment",
+      "columns": [
+        "F:opentrades.entry_comment"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.entry_id",
+      "columns": [
+        "F:opentrades.entry_id"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.entry_price",
+      "columns": [
+        "F:opentrades.entry_price"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.entry_time",
+      "columns": [
+        "F:opentrades.entry_time"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.max_drawdown",
+      "columns": [
+        "F:opentrades.max_drawdown"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.max_drawdown_percent",
+      "columns": [
+        "F:opentrades.max_drawdown_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.max_runup",
+      "columns": [
+        "F:opentrades.max_runup"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.max_runup_percent",
+      "columns": [
+        "F:opentrades.max_runup_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.profit",
+      "columns": [
+        "F:opentrades.profit"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.profit_percent",
+      "columns": [
+        "F:opentrades.profit_percent"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.opentrades.size",
+      "columns": [
+        "F:opentrades.size"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.convert_to_account",
+      "columns": [
+        "F:convert_to_account"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.convert_to_symbol",
+      "columns": [
+        "F:convert_to_symbol"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.default_entry_qty",
+      "columns": [
+        "F:default_entry_qty"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.entry",
+      "columns": [
+        "F:entry"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.close",
+      "columns": [
+        "F:close"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.close_all",
+      "columns": [
+        "F:close_all"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.exit",
+      "columns": [
+        "F:exit"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.order",
+      "columns": [
+        "F:order"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.cancel",
+      "columns": [
+        "F:cancel"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.cancel_all",
+      "columns": [
+        "F:cancel_all"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.risk.allow_entry_in",
+      "columns": [
+        "F:risk.allow_entry_in"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.risk.max_position_size",
+      "columns": [
+        "F:risk.max_position_size"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.risk.max_drawdown",
+      "columns": [
+        "F:risk.max_drawdown"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.risk.max_cons_loss_days",
+      "columns": [
+        "F:risk.max_cons_loss_days"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.risk.max_intraday_filled_orders",
+      "columns": [
+        "F:risk.max_intraday_filled_orders"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "strategy.risk.max_intraday_loss",
+      "columns": [
+        "F:risk.max_intraday_loss"
+      ],
+      "passed": true,
+      "compared": 1436,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

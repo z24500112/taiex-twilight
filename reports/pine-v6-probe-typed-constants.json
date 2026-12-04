@@ -1,0 +1,288 @@
+{
+  "index": "pine-tv-taiwan-v6-typed-constants-20261204.json",
+  "index_sha256": "9dc289ddb5555ae72b7f73ea0ac0a71ed778f550715e9edec39e91aa56f65785",
+  "program": "pine-tv-taiwan-v6-typed-constants-20261204.pine",
+  "source_sha256": "35ad78584083751d3ea78869c97db89cc09d6260d3a04c24f0fd307039d6e8e6",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-typed-constants-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7860,
+      "status": "model",
+      "columns": {
+        "TC_asc_first": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TC_asc_last": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TC_desc_first": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TC_desc_last": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TC_asc_index": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TC_desc_index": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "TC_solid@hline": {
+          "compared": 5,
+          "differences": 0,
+          "valid": 5,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "TC_dashed@hline": {
+          "compared": 5,
+          "differences": 0,
+          "valid": 5,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "TC_dotted@hline": {
+          "compared": 5,
+          "differences": 0,
+          "valid": 5,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "@lines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.x": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@labels.y": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@labels.yloc": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@labels.text": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@labels.style": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@labels.color": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@labels.textcolor": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@labels.size": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@labels.textalign": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@labels.tooltip": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@labels.font": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@labels.format": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@boxes.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@linefills.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Constants",
+      "name": "order.ascending",
+      "columns": [
+        "TC_asc_first",
+        "TC_asc_last",
+        "TC_asc_index"
+      ],
+      "passed": true,
+      "compared": 4311,
+      "differences": 0
+    },
+    {
+      "kind": "Constants",
+      "name": "order.descending",
+      "columns": [
+        "TC_desc_first",
+        "TC_desc_last",
+        "TC_desc_index"
+      ],
+      "passed": true,
+      "compared": 4311,
+      "differences": 0
+    },
+    {
+      "kind": "Constants",
+      "name": "hline.style_solid",
+      "columns": [
+        "TC_solid@hline"
+      ],
+      "passed": true,
+      "compared": 5,
+      "differences": 0
+    },
+    {
+      "kind": "Constants",
+      "name": "hline.style_dashed",
+      "columns": [
+        "TC_dashed@hline"
+      ],
+      "passed": true,
+      "compared": 5,
+      "differences": 0
+    },
+    {
+      "kind": "Constants",
+      "name": "hline.style_dotted",
+      "columns": [
+        "TC_dotted@hline"
+      ],
+      "passed": true,
+      "compared": 5,
+      "differences": 0
+    },
+    {
+      "kind": "Constants",
+      "name": "text.format_none",
+      "columns": [
+        "@labels.count",
+        "@labels.text",
+        "@labels.format"
+      ],
+      "passed": true,
+      "compared": 9,
+      "differences": 0
+    },
+    {
+      "kind": "Constants",
+      "name": "text.format_bold",
+      "columns": [
+        "@labels.count",
+        "@labels.text",
+        "@labels.format"
+      ],
+      "passed": true,
+      "compared": 9,
+      "differences": 0
+    },
+    {
+      "kind": "Constants",
+      "name": "text.format_italic",
+      "columns": [
+        "@labels.count",
+        "@labels.text",
+        "@labels.format"
+      ],
+      "passed": true,
+      "compared": 9,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

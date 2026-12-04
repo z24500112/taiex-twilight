@@ -1,0 +1,61 @@
+{
+  "index": "pine-tv-taiwan-v6-once-20261204.json",
+  "index_sha256": "8e94db1a3e70ef2f95af1582b88afc65e4f72b9b72dbbb0170e913b5693743ab",
+  "program": "pine-tv-taiwan-v6-once-20261204.pine",
+  "source_sha256": "96c09bb84853138615795c293b28bc1a67877100bf056fa54fa5a18aa2b5dfd2",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-once-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "ONCE_condition": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "ONCE_bare": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "ONCE_block": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Keywords",
+      "name": "once",
+      "columns": [
+        "ONCE_condition",
+        "ONCE_bare",
+        "ONCE_block"
+      ],
+      "passed": true,
+      "compared": 4308,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

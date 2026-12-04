@@ -1,0 +1,687 @@
+{
+  "index": "pine-tv-taiwan-v6-security-20261203.json",
+  "index_sha256": "921e21a69e528a0e16ea41a7a94e9811aafe754abe859971e0aca5027a501289",
+  "program": "pine-tv-taiwan-v6-security-20261203.pine",
+  "source_sha256": "7e5ebf6501f79e04eae8bca781964df8af59f10b585595655d2ca4a1ea511509",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-security-20261203-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "R:security weekly close": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security weekly lookahead": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security weekly gaps": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 303,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security weekly confirmed": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security weekly sma": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security weekly time": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security weekly time_close": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security weekly bar_index": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security weekly tuple open": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security weekly tuple high": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security monthly high": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security monthly rsi": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security monthly gaps": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 71,
+          "before": {
+            "compared": 6423,
+            "differences": 22
+          }
+        },
+        "R:security daily close": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security daily change": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security daily gaps": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "R:security chart close": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-security-20261203-1W.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1W",
+      "bars": 1661,
+      "status": "model",
+      "columns": {
+        "R:security weekly close": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security weekly lookahead": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security weekly gaps": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security weekly confirmed": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security weekly sma": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security weekly time": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security weekly time_close": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security weekly bar_index": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security weekly tuple open": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security weekly tuple high": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security monthly high": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security monthly rsi": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security monthly gaps": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 71,
+          "before": {
+            "compared": 1357,
+            "differences": 4
+          }
+        },
+        "R:security daily close": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security daily change": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security daily gaps": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "R:security chart close": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-security-20261203-1M.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1M",
+      "bars": 388,
+      "status": "model",
+      "columns": {
+        "R:security weekly close": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security weekly lookahead": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 3
+          }
+        },
+        "R:security weekly gaps": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security weekly confirmed": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 2
+          }
+        },
+        "R:security weekly sma": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security weekly time": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security weekly time_close": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security weekly bar_index": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security weekly tuple open": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security weekly tuple high": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security monthly high": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security monthly rsi": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security monthly gaps": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security daily close": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security daily change": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security daily gaps": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "R:security chart close": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-security-20261203-60.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "R:security weekly close": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 1366,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security weekly lookahead": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 1390,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security weekly gaps": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 58,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security weekly confirmed": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 1365,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security weekly sma": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 1271,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security weekly time": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 1366,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security weekly time_close": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 1366,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security weekly bar_index": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 1366,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security weekly tuple open": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 1366,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security weekly tuple high": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 1366,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security monthly high": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 1111,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security monthly rsi": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 945,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security monthly gaps": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 12,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security daily close": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 2076,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security daily change": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 2071,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security daily gaps": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 416,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        },
+        "R:security chart close": {
+          "compared": 7180,
+          "differences": 0,
+          "valid": 7180,
+          "before": {
+            "compared": 2820,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "request.security",
+      "columns": [
+        "R:security weekly close",
+        "R:security weekly lookahead",
+        "R:security weekly gaps",
+        "R:security weekly confirmed",
+        "R:security weekly sma",
+        "R:security weekly time",
+        "R:security weekly time_close",
+        "R:security weekly bar_index",
+        "R:security weekly tuple open",
+        "R:security weekly tuple high",
+        "R:security monthly high",
+        "R:security monthly rsi",
+        "R:security monthly gaps",
+        "R:security daily close",
+        "R:security daily change",
+        "R:security daily gaps",
+        "R:security chart close"
+      ],
+      "passed": true,
+      "compared": 152864,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

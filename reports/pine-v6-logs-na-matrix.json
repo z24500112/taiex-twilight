@@ -1,0 +1,18 @@
+{
+ "evidence": "pine-tv-taiwan-v6-na-matrix-20261204.json",
+ "evidence_sha256": "d2e33776706b5305d424811a21d46c37cda8ef3fd17b78f52dca86c07f197cc8",
+ "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+ "status": "diagnostic",
+ "logs": {
+  "compared": 0,
+  "site": 0,
+  "differences": []
+ },
+ "diagnostics": [],
+ "runtimeError": {
+  "native": "RE10053 · Error on bar 0: Cannot call matrix methods when id of matrix is na.（第 4 行）",
+  "site": "RE10053 · Error on bar 0: Cannot call matrix methods when id of matrix is na.（第 4 行）",
+  "passed": true
+ },
+ "passed": true
+}

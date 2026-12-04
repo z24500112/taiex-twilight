@@ -1,0 +1,163 @@
+{
+  "index": "pine-tv-taiwan-v6-barmerge-20261204.json",
+  "index_sha256": "7e4670bce740335b3ccae314723e5012105deeb5e2d9f0f5011eaf899bd90699",
+  "program": "pine-tv-taiwan-v6-barmerge-20261204.pine",
+  "source_sha256": "1b64b2e92546263520c7a558be27168fac9f55fe04d5a815b2c1d756a85463b9",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-barmerge-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7860,
+      "status": "model",
+      "columns": {
+        "BM_gaps_on": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BM_gaps_off": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BM_lookahead_on": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BM_lookahead_off": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "BM_both_on": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-barmerge-20261204-2330-1W.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1W",
+      "bars": 1661,
+      "status": "model",
+      "columns": {
+        "BM_gaps_on": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "BM_gaps_off": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "BM_lookahead_on": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "BM_lookahead_off": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "BM_both_on": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Constants",
+      "name": "barmerge.gaps_on",
+      "columns": [
+        "BM_gaps_on",
+        "BM_both_on"
+      ],
+      "passed": true,
+      "compared": 3482,
+      "differences": 0
+    },
+    {
+      "kind": "Constants",
+      "name": "barmerge.gaps_off",
+      "columns": [
+        "BM_gaps_off"
+      ],
+      "passed": true,
+      "compared": 1741,
+      "differences": 0
+    },
+    {
+      "kind": "Constants",
+      "name": "barmerge.lookahead_on",
+      "columns": [
+        "BM_lookahead_on",
+        "BM_both_on"
+      ],
+      "passed": true,
+      "compared": 3482,
+      "differences": 0
+    },
+    {
+      "kind": "Constants",
+      "name": "barmerge.lookahead_off",
+      "columns": [
+        "BM_lookahead_off"
+      ],
+      "passed": true,
+      "compared": 1741,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}

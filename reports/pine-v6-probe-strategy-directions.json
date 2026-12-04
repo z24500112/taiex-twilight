@@ -1,0 +1,73 @@
+{
+  "index": "pine-tv-taiwan-v6-strategy-directions-20261204.json",
+  "index_sha256": "b12c0fc46b7246c1e9998f49cd81f7544e1d9f85038318c76628191cc2b322a3",
+  "program": "pine-tv-taiwan-v6-strategy-directions-20261204.pine",
+  "source_sha256": "6a56a5811415e2c27e0714751928e60dae95501b784b6763492247690cea4cef",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-strategy-directions-20261204-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7859,
+      "status": "model",
+      "columns": {
+        "SD_size": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "SD_avg_price": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "SD_closed": {
+          "compared": 1436,
+          "differences": 0,
+          "valid": 1436,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Constants",
+      "name": "strategy.long",
+      "columns": [
+        "SD_size",
+        "SD_avg_price",
+        "SD_closed"
+      ],
+      "passed": true,
+      "compared": 4308,
+      "differences": 0
+    },
+    {
+      "kind": "Constants",
+      "name": "strategy.short",
+      "columns": [
+        "SD_size",
+        "SD_avg_price",
+        "SD_closed"
+      ],
+      "passed": true,
+      "compared": 4308,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+  "passed": true
+}
