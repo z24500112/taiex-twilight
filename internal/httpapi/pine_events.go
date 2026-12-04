@@ -808,10 +808,12 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 				fail(w, 422, "財報同一期有互相衝突的科目金額")
 				return
 			}
-			fail(w, 422, "除權息資料缺少可區分的每股現金金額")
-			return
+			// An ex-rights-and-dividend day whose cash the provider does not
+			// tell apart (no dividend policy for it: before 2005, or FinMind's
+			// missing 2009 policies) plots na on that bar instead of failing
+			// the whole history.
 		}
-		if negateExpense && *value != 0 {
+		if value != nil && negateExpense && *value != 0 {
 			*value = -*value
 		}
 		// TradingView's standardized statements keep a provider statement's
@@ -820,13 +822,13 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		// plots as 533906327000.00006 on MediaTek's daily chart). Curated
 		// issuers keep their own verified precision.
 		computedInMillions := key.Field == "TOTAL_NON_CURRENT_ASSETS" || key.Field == "TOTAL_NON_CURRENT_LIABILITIES"
-		if balanceInMillions || incomeInMillions || (key.Function == "financial" && (key.Field == "TOTAL_SHARES_OUTSTANDING" ||
-			genericFinancial && unit == "TWD" && !(computedInMillions && key.Period != "FH"))) {
+		if value != nil && (balanceInMillions || incomeInMillions || (key.Function == "financial" && (key.Field == "TOTAL_SHARES_OUTSTANDING" ||
+			genericFinancial && unit == "TWD" && !(computedInMillions && key.Period != "FH")))) {
 			// Keep the precision of the observed financial series in millions.
 			millions := *value / 1_000_000
 			*value = millions * 1_000_000
 		}
-		if key.Function == "dividends" && !pinePayoutCashDates[key.Symbol][stamp.In(realtime.Taipei).Format(time.DateOnly)] {
+		if value != nil && key.Function == "dividends" && !pinePayoutCashDates[key.Symbol][stamp.In(realtime.Taipei).Format(time.DateOnly)] {
 			// The sampled cash event series uses nine significant digits
 			// from the provider's single-precision representation.
 			*value, _ = strconv.ParseFloat(strconv.FormatFloat(*value, 'g', 9, 32), 64)
@@ -836,7 +838,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			open, close := stamp.UnixMilli(), financialClose.UnixMilli()
 			point.OpenTime, point.CloseTime = &open, &close
 		}
-		if balanceRatio || incomeMargin || growth {
+		if value != nil && (balanceRatio || incomeMargin || growth) {
 			switch {
 			case math.IsNaN(*value):
 				// A disclosed but undefined ratio clears the previous value.
