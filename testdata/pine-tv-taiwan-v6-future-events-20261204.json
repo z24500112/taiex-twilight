@@ -1,0 +1,32 @@
+{
+ "tool": "Claude in Chrome",
+ "captured": "2026-12-04",
+ "page": "https://www.tradingview.com/chart/G09bibgs/",
+ "layout": "Pine 相容性驗證",
+ "chart": {
+  "symbol": "TWSE_DLY:2330",
+  "resolution": "1D",
+  "timezone": "Asia/Taipei",
+  "last": "2026-12-03"
+ },
+ "program": "pine-tv-taiwan-v6-future-events-20261204.pine",
+ "source_sha256": "9c27ac80affe562ecd3df3e4902e3e76865ef49a3e0f03e535d3cee2b9e93591",
+ "bars": {
+  "file": "pine-tv-taiwan-v6-plots-20261204-2330-1D.json.gz",
+  "sha256": "cc6ed8011fe682c38794a01b546a0cfc75dc94e6c5fbf8128a32e6930e9c8383",
+  "note": "the same TSMC daily bars from 1994-09-05, bar_index 7858 on the last"
+ },
+ "note": "The upcoming dividend and earnings report as TradingView knew them during the 2026-12-04 session. Every bar from 1994 carries the same values. On the same chart the probe logged for TWSE_DLY:2317 \"dividends|NaN|na|na\" and \"earnings|6.204652|3578667288407|2027-03-17 20:00:00|2026-12-31 08:00:00\"; for TWSE_DLY:0050 \"dividends|NaN|na|na\" and \"earnings|NaN|NaN|na|na\"; for TPEX:6488 \"dividends|6|2026-12-29 19:59:00|2027-01-22 19:59:00\" and \"earnings|3.560425|15691421057|2027-03-16 20:00:00|2026-12-31 08:00:00\". The TWSE ex-dividend preview (TWT48U) of the same day lists 2330 on 115/12/10 with a cash dividend of 7.000001.",
+ "prefix": "[2026-12-03T09:00:00.000+08:00]: ",
+ "logs": [
+  {
+   "level": "info",
+   "text": "dividends|7.00000095|2026-12-10 19:59:00|2027-01-07 19:59:00"
+  },
+  {
+   "level": "info",
+   "text": "earnings|33.069399|1712061343893|2027-01-21 20:00:00|2026-12-31 08:00:00"
+  }
+ ],
+ "rows": []
+}

@@ -1,0 +1,10 @@
+//@version=6
+indicator("P v6 future events")
+f(x) => "|" + str.tostring(x)
+d(x) => "|" + (na(x) ? "na" : str.format_time(x, "yyyy-MM-dd HH:mm:ss", "Asia/Taipei"))
+if barstate.islastconfirmedhistory
+    log.info("dividends" + f(dividends.future_amount) + d(dividends.future_ex_date) + d(dividends.future_pay_date))
+    log.info("earnings" + f(earnings.future_eps) + f(earnings.future_revenue) + d(earnings.future_time) + d(earnings.future_period_end_time))
+plot(dividends.future_amount, "FE_div_amount")
+plot(dividends.future_ex_date, "FE_div_ex")
+plot(earnings.future_time, "FE_earn_time")
