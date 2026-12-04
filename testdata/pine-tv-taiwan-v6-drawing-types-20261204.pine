@@ -1,0 +1,58 @@
+//@version=6
+indicator("P v6 drawing types", overlay=true, precision=16, max_lines_count=20, max_labels_count=20, max_boxes_count=20, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+max_bars_back(close, 300)
+var table tb = table.new(position.top_right, 2, 2)
+if barstate.islast
+    line ln = line.new(bar_index - 10, low, bar_index, high, color = color.red, width = 2)
+    line ln2 = line.new(bar_index - 10, high, bar_index, low, color = color.green)
+    label.new(bar_index, high, str.tostring(close), color = color.blue)
+    box.new(bar_index - 5, high, bar_index, low, border_color = color.orange)
+    linefill.new(ln, ln2, color.new(color.blue, 80))
+    table.cell(tb, 0, 0, "A", text_color = color.white, bgcolor = color.navy)
+    polyline.new(array.from(chart.point.from_index(bar_index - 3, low), chart.point.from_index(bar_index, high)), line_color = color.purple)
+line castLine = line(na)
+label castLabel = label(na)
+box castBox = box(na)
+linefill castFill = linefill(na)
+table castTable = table(na)
+string castString = string(na)
+color castColor = color(na)
+plot(na(castLine) ? 1 : 0, "DT_line_cast")
+plot(na(castLabel) ? 1 : 0, "DT_label_cast")
+plot(na(castBox) ? 1 : 0, "DT_box_cast")
+plot(na(castFill) ? 1 : 0, "DT_linefill_cast")
+plot(na(castTable) ? 1 : 0, "DT_table_cast")
+plot(na(castString) ? 1 : 0, "DT_string_cast")
+plot(na(castColor) ? 1 : 0, "DT_color_cast")
+plot(color.t(color.new(color.red, bar_index % 100)), "DT_color_t")
+plot(ta.sma(close[1], 3), "DT_max_bars_back")
+m = matrix.new<float>(2, 3, 0)
+matrix.set(m, 0, 1, close)
+matrix.set(m, 1, 2, open)
+sub = matrix.submatrix(m, 0, 2, 1, 3)
+plot(matrix.get(sub, 0, 0), "DT_submatrix_a")
+plot(matrix.get(sub, 1, 1), "DT_submatrix_b")
+plot(matrix.rows(sub) * 10 + matrix.columns(sub), "DT_submatrix_shape")
+// @check Types/line @lines.count @lines.x1 @lines.y1 @lines.color @lines.width
+// @check Types/label @labels.count @labels.x @labels.y @labels.text @labels.color
+// @check Types/box @boxes.count @boxes.left @boxes.top @boxes.borderColor
+// @check Types/linefill @linefills.count @linefills.color
+// @check Types/polyline @polylines.count @polylines.points @polylines.lineColor
+// @check Types/table @tables.count @cells.text @cells.textColor @cells.bgColor
+// @check line DT_line_cast
+// @check label DT_label_cast
+// @check box DT_box_cast
+// @check linefill DT_linefill_cast
+// @check table DT_table_cast
+// @check string DT_string_cast
+// @check color DT_color_cast
+// @check color.t DT_color_t
+// @check max_bars_back DT_max_bars_back
+// @check matrix.set DT_submatrix_a DT_submatrix_b
+// @check matrix.submatrix DT_submatrix_a DT_submatrix_b DT_submatrix_shape

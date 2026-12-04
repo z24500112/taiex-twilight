@@ -1,0 +1,166 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,310 ▼ −0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-drawing-types-20261204.pine",
+  "source_sha256": "54f35992557cb65b8bc93f1b0ae6516006cf291f51330a542c43131bd8efb25e",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-drawing-types-20261204-2330-1D.json.gz",
+      "packed_sha256": "d9b39556d162aab04d5edbc6fed882fdd7df740a816e7273aadd26a529126dfb",
+      "json_sha256": "44057de4c4b0a20bff72229fcf7a4a720aa30963e3de9f28da7695e4b7979455",
+      "captured": "2026-12-04T01:39:13.688Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7860,
+      "plots": 18,
+      "first": "1994-09-05",
+      "last": "2026-12-04",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Types",
+      "name": "line",
+      "columns": [
+        "@lines.count",
+        "@lines.x1",
+        "@lines.y1",
+        "@lines.color",
+        "@lines.width"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "label",
+      "columns": [
+        "@labels.count",
+        "@labels.x",
+        "@labels.y",
+        "@labels.text",
+        "@labels.color"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "box",
+      "columns": [
+        "@boxes.count",
+        "@boxes.left",
+        "@boxes.top",
+        "@boxes.borderColor"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "linefill",
+      "columns": [
+        "@linefills.count",
+        "@linefills.color"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "polyline",
+      "columns": [
+        "@polylines.count",
+        "@polylines.points",
+        "@polylines.lineColor"
+      ]
+    },
+    {
+      "kind": "Types",
+      "name": "table",
+      "columns": [
+        "@tables.count",
+        "@cells.text",
+        "@cells.textColor",
+        "@cells.bgColor"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "line",
+      "columns": [
+        "DT_line_cast"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "label",
+      "columns": [
+        "DT_label_cast"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "box",
+      "columns": [
+        "DT_box_cast"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "linefill",
+      "columns": [
+        "DT_linefill_cast"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "table",
+      "columns": [
+        "DT_table_cast"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "string",
+      "columns": [
+        "DT_string_cast"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "color",
+      "columns": [
+        "DT_color_cast"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "color.t",
+      "columns": [
+        "DT_color_t"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "max_bars_back",
+      "columns": [
+        "DT_max_bars_back"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.set",
+      "columns": [
+        "DT_submatrix_a",
+        "DT_submatrix_b"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "matrix.submatrix",
+      "columns": [
+        "DT_submatrix_a",
+        "DT_submatrix_b",
+        "DT_submatrix_shape"
+      ]
+    }
+  ]
+}

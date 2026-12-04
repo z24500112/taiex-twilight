@@ -54,6 +54,8 @@ v6 對 na 的集合 ID 呼叫內建方法時，原生依類型停止：array 為
 
 **待驗證：`ta.rci` 的最後一位。** 震盪指標探針的 `ta.rci(close, 10)` 在台積電日 K 有 295／1,436 根、5 分 K 有 2,292／10,000 根與原生差 1–2 ulp（相對差最多 4.3e-16）；其餘逐棒相同。本站以時間名次與價格名次（同值取平均名次）的共變異除以兩者標準差。窗內沒有同值時 364 根全部一致。原生值只取決於兩個名次和：s＝Σ(時間名次−5.5)(價格名次−5.5)、o＝Σ(價格名次−5.5)²，3,950 組 (s, o) 沒有一組在不同 K 棒得到不同值。分子 s/10×100 兩邊相同；o 為 54、71.5、77、78、81.5 等 12 組時，原生的分母偏離 √8.25×√(o/10) 1–4 ulp。已試過的算法都無法重現：古典 6Σd² 公式、同值修正 Spearman、平方和減平方均值、逐項除以 n、Welford，以及各步驟保留較高精度。這不是可以確認的數值轉換，所以不對齊。
 
+繪圖型別探針（`pine-tv-taiwan-v6-drawing-types-20261204`）在台積電日 K 最後一根建立 line、label、box、linefill、table 儲存格與 polyline，物件數不超過上限，不受最後一根回收規則影響。逐欄比對各型別的數量、座標、文字與顏色，以及 `line(na)` 等七個型別轉換、`color.t`、`max_bars_back`、`matrix.set` 與 `matrix.submatrix`，17 列一致。未指定時，原生 label 文字色為白色、box 文字為空字串；本站模型留空，由繪製端依底色對比選黑或白（藍底為白）。此探針的畫面一致，其他底色待驗證。
+
 語言探針（`pine-tv-taiwan-v6-language-20261204`）在台積電日 K 逐棒輸出 21 個運算子（含 `7 / 2`、序列整數相除、負數取餘數、浮點取餘數、複合指定、`:=`、固定與動態索引的歷史參照）、13 個關鍵字（`and`、`or`、`not`、`if` 運算式、`for` 與倒數步進、`for...in` 與索引、`while`、兩種 `switch`、`var`、`varip`、`type`、`method`、`enum`）與 12 種型別宣告（`const`、`simple`、`series`、基本型別、`color`、`array`、`matrix`、`map`、`chart.point`）。2021 年起 46 列逐棒一致。2026 年 8 月新增的 `once`（區塊只在條件第一次成立的已收盤 K 棒執行，條件可省略）另以 `pine-tv-taiwan-v6-once-20261204` 核對有條件、無條件與多行區塊，逐棒一致。`export`、`import` 屬函式庫（C4），繪圖物件型別見繪圖探針，`footprint`、`volume_row` 待足跡請求探針。
 
 匯入與註解探針（`pine-tv-taiwan-v6-imports-20261204`）原樣 `import TradingView/ta/14`，呼叫其中十個函式（`dema`、`tema`、`t3`、`trima`、`kama`、`ao`、`rms`、`vhf`、`highestSince`、`changePercent`），並帶 `@description`、`@variable`、`@type`、`@field`、`@enum`、`@function`、`@param`、`@returns` 註解。原生在設定中把四個參數改為非預設值（長度 7、倍數 1.5、來源 hl2、改用 EMA）後擷取；擷取另存參數的宣告，重播把與預設不同的值以標題帶入站內，並帶入站內內建的 TradingView 函式庫。2021 年起 13 列在台積電日 K 逐棒一致。`export` 需要在 TradingView 發布函式庫，`@strategy_alert_message` 只影響即時警示，維持待驗證。
