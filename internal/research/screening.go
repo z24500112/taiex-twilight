@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -132,6 +133,31 @@ func ScreenDate(ctx context.Context, s *store.Store, requested string) (string, 
 		return "", fmt.Errorf("指定日期以前沒有交易日資料")
 	}
 	return date, nil
+}
+
+// ScreenRecentDays are the fixed spans a screening can take back from the
+// latest market day: that many trading days, the latest included.
+var ScreenRecentDays = []int{5, 10, 20, 30, 60, 90, 120}
+
+// ScreenRecentDates are the n trading days up to the latest market day with
+// formal prices, oldest first, chosen as ScreenDates chooses a range's days.
+func ScreenRecentDates(ctx context.Context, s *store.Store, n int) ([]string, error) {
+	if !slices.Contains(ScreenRecentDays, n) {
+		return nil, fmt.Errorf("固定天數須為 5、10、20、30、60、90 或 120 個交易日")
+	}
+	rows, err := s.DB.Query(ctx, `SELECT date::text FROM (
+		SELECT date FROM calendar WHERE is_open
+		UNION SELECT date FROM prices p WHERE NOT EXISTS (SELECT 1 FROM calendar c WHERE c.date=p.date)
+	) d WHERE date <= (SELECT max(date) FROM prices) ORDER BY d.date DESC LIMIT $1`, n)
+	if err != nil {
+		return nil, err
+	}
+	dates, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	if err == nil && len(dates) == 0 {
+		return nil, fmt.Errorf("尚無正式行情")
+	}
+	slices.Reverse(dates)
+	return dates, err
 }
 
 type screenQuery interface {
