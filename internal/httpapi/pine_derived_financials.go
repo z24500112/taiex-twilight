@@ -3,9 +3,11 @@ package httpapi
 import (
 	"context"
 	"encoding/json"
+	"math"
 	"net/http"
 	"sort"
 	"strconv"
+	"strings"
 	"time"
 
 	"twstock/internal/realtime"
@@ -26,7 +28,24 @@ const (
 	// pineMOPSIncome terms read an account of the comprehensive income
 	// statements imported from MOPS (jobs.MOPSIncomeDataset) by its code.
 	pineMOPSIncome = "MOPSIncomeStatement"
+	// pineMOPSFunction terms read the report notes of expenses by function
+	// (jobs.MOPSFunctionDataset); the key is "<nature>:<cost|expense|value>".
+	pineMOPSFunction = "MOPSFunctionExpense"
 )
+
+// The depreciation and amortization charged to operating expenses, which
+// FactSet moves into the cost of goods sold. Absent in a quarter without a
+// readable note, where the provider's lines stand alone.
+var pineOperatingDA = []pineTerm{{pineMOPSFunction, "depreciation:expense", 1, true}, {pineMOPSFunction, "amortization:expense", 1, true}}
+
+func pineNegatedTerms(terms []pineTerm) []pineTerm {
+	out := make([]pineTerm, len(terms))
+	for i, term := range terms {
+		term.sign = -term.sign
+		out[i] = term
+	}
+	return out
+}
 
 // pineRounding is how TradingView stores a derived ratio.
 type pineRounding int
@@ -98,6 +117,13 @@ func pineRatioOf(numerator, denominator []pineTerm, scale float64, unit string) 
 // lessee-free issuer does not report.
 var pineGenericFinancialDefinitions = map[string]pineDerivedFinancial{
 	"PPE_TOTAL_NET": pineSumOf(pineLine(pineBalance, "PropertyPlantAndEquipment"), pineOptionalLine(pineBalance, "RightOfUseAsset")),
+	// The cost of goods takes the depreciation and amortization charged to
+	// operating expenses, and gross profit gives them up: MediaTek's native
+	// cost of goods is its MOPS operating costs plus these amounts less its
+	// investment property depreciation on every quarter from 2020, Chunghwa
+	// Telecom's (2024 Q2) the costs plus these amounts.
+	"COST_OF_GOODS": pineSumOf(append([]pineTerm{pineNegatedLine(pineIncome, "CostOfGoodsSold")}, pineNegatedTerms(pineOperatingDA)...)...),
+	"GROSS_PROFIT":  pineSumOf(append([]pineTerm{pineLine(pineIncome, "GrossProfit")}, pineNegatedTerms(pineOperatingDA)...)...),
 }
 
 // pineGenericFieldDefinitions are the financial IDs that TradingView computes
@@ -201,6 +227,15 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 	// of revenue in percent: MediaTek's and TSMC's MOPS statements give the
 	// native amounts (2024 Q3: 33,260,937 and 52,783,826 thousand).
 	"RESEARCH_AND_DEV": pineSumOf(pineTerm{pineMOPSIncome, "6300", -1, false}),
+	// Operating expenses, research included, without the depreciation and
+	// amortization moved into the cost of goods, with an expense sign; the
+	// other selling, general and administrative expenses exclude research.
+	// MediaTek's native amounts on every quarter from 2020 and Chunghwa
+	// Telecom's 2024 Q2 are its MOPS operating expenses less the note's
+	// operating depreciation and amortization.
+	"SELL_GEN_ADMIN_EXP_TOTAL": pineSumOf(append([]pineTerm{{pineMOPSIncome, "6000", -1, false}}, pineOperatingDA...)...),
+	"OPERATING_EXPENSES":       pineSumOf(append([]pineTerm{{pineMOPSIncome, "6000", -1, false}}, pineOperatingDA...)...),
+	"SELL_GEN_ADMIN_EXP_OTHER": pineSumOf(append([]pineTerm{{pineMOPSIncome, "6000", -1, false}, {pineMOPSIncome, "6300", 1, false}}, pineOperatingDA...)...),
 	"RESEARCH_AND_DEVELOP_TO_REVENUE": pineRatioOf([]pineTerm{{pineMOPSIncome, "6300", 1, false}},
 		[]pineTerm{pineFieldOf("TOTAL_REVENUE")}, 100, "percent"),
 	"CASH_FLOW_DEPRECATION_N_AMORTIZATION": pineSumOf(pineOptionalLine(pineCash, "Depreciation"), pineOptionalLine(pineCash, "AmortizationExpense")),
@@ -225,7 +260,7 @@ var pineDerivedFinancials = map[string]pineDerivedFinancial{
 func (s *Server) pineDerivedComponent(ctx context.Context, code, end, exchange string, term pineTerm, period string) (map[string]float64, error) {
 	var query string
 	switch term.dataset {
-	case pineField, pineTrailingField, pineMOPSIncome:
+	case pineField, pineTrailingField, pineMOPSIncome, pineMOPSFunction:
 		return nil, nil // read by pineFieldComponent and pineMOPSIncomeComponent
 	case pineIssuedShares:
 		rows, err := s.S.DB.Query(ctx, `SELECT date::text,(payload->>$3)::float8 FROM dataset_records
@@ -335,7 +370,10 @@ func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, 
 		case pineTrailingField:
 			values, err = s.pineTrailingFieldComponent(r, term.key)
 		case pineMOPSIncome:
-			values, err = s.pineMOPSIncomeComponent(r, code, end, term.key, key.Period)
+			values, err = s.pineMOPSIncomeComponent(r, pineMOPSIncome, code, end, term.key, "value", key.Period)
+		case pineMOPSFunction:
+			nature, column, _ := strings.Cut(term.key, ":")
+			values, err = s.pineMOPSIncomeComponent(r, pineMOPSFunction, code, end, nature, column, key.Period)
 		}
 		if err != nil {
 			return nil, err
@@ -358,6 +396,14 @@ func (s *Server) pineDerivedItems(r *http.Request, key pineSeriesKey, exchange, 
 	for _, date := range ordered {
 		value, ok := pineDerivedSum(derived.numerator, components, date)
 		if !ok {
+			continue
+		}
+		if math.IsNaN(value) {
+			// A period whose operands are known to be unknown clears the
+			// previous period's value.
+			if day, err := time.ParseInLocation(time.DateOnly, date, newYork); err == nil && key.Period != "FH" {
+				items = append(items, pineEventPoint{Time: day.UnixMilli()})
+			}
 			continue
 		}
 		if len(derived.denominator) > 0 {
@@ -474,14 +520,15 @@ func (s *Server) pineFieldPoints(r *http.Request, field, period string) ([]pineE
 	return points, nil
 }
 
-// pineMOPSIncomeComponent is an account of the MOPS income statements for the
-// requested period: a quarter (the fourth is the year less the first three),
-// a fiscal year or a trailing year. Each period takes the date of the site's
-// revenue for that period, so it is visible when the statements are.
-func (s *Server) pineMOPSIncomeComponent(r *http.Request, code, end, account, period string) (map[string]float64, error) {
-	rows, err := s.S.DB.Query(r.Context(), `SELECT date::text,(payload->>'months')::int,(payload->>'value')::float8
+// pineMOPSIncomeComponent is an account of the MOPS income statements, or a
+// column of a nature in the report notes by function, for the requested
+// period: a quarter (the fourth is the year less the first three), a fiscal
+// year or a trailing year. Each period takes the date of the site's revenue
+// for that period, so it is visible when the statements are.
+func (s *Server) pineMOPSIncomeComponent(r *http.Request, dataset, code, end, account, column, period string) (map[string]float64, error) {
+	rows, err := s.S.DB.Query(r.Context(), `SELECT date::text,(payload->>'months')::int,(payload->>$5)::float8
 		FROM dataset_records WHERE dataset=$1 AND symbol=$2 AND payload->>'type'=$3 AND date<$4::date
-		  AND jsonb_typeof(payload->'value')='number'`, pineMOPSIncome, code, account, end)
+		  AND jsonb_typeof(payload->$5)='number'`, dataset, code, account, end, column)
 	if err != nil {
 		return nil, err
 	}
@@ -502,6 +549,34 @@ func (s *Server) pineMOPSIncomeComponent(r *http.Request, code, end, account, pe
 	rows.Close()
 	if err := rows.Err(); err != nil {
 		return nil, err
+	}
+	if dataset == pineMOPSFunction && account == "depreciation" {
+		// A note without depreciation by function (TSMC's lists only employee
+		// benefits) leaves FactSet's reclassification unknown, so the period
+		// has no value; without any note the provider's lines stand alone.
+		notes, err := s.S.DB.Query(r.Context(), `SELECT DISTINCT date::text,(payload->>'months')::int FROM dataset_records
+			WHERE dataset=$1 AND symbol=$2 AND date<$3::date`, dataset, code, end)
+		if err != nil {
+			return nil, err
+		}
+		for notes.Next() {
+			var date string
+			var months int
+			if err := notes.Scan(&date, &months); err != nil {
+				notes.Close()
+				return nil, err
+			}
+			if _, ok := statements[date][months]; !ok {
+				if statements[date] == nil {
+					statements[date] = map[int]float64{}
+				}
+				statements[date][months] = math.NaN()
+			}
+		}
+		notes.Close()
+		if err := notes.Err(); err != nil {
+			return nil, err
+		}
 	}
 	quarter := func(date string) (float64, bool) {
 		day, err := time.Parse(time.DateOnly, date)
