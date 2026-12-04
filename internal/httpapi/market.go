@@ -1,8 +1,10 @@
 package httpapi
 
 import (
+	"context"
 	"fmt"
 	"net/http"
+	"sync"
 	"time"
 	"twstock/internal/analysis"
 	"twstock/internal/research"
@@ -71,7 +73,7 @@ func (s *Server) instruments(w http.ResponseWriter, r *http.Request) {
 	}
 	args := []any{date, profile, rule, user(r).ID, q.Get("q"), q.Get("market"), q.Get("signal"), q.Get("watch") == "true", q.Get("direction"), size, (page - 1) * size, q.Get("group_id"), listing, tiers, q.Get("capital_order")}
 	base := `WITH filtered AS(
- SELECT c.paid_capital,c.capital_date,c.capital_tier,i.symbol,i.name,i.market,i.kind,i.industry,i.delisted_on,p.close,p.change,p.volume,p.amount,p.date AS price_date,
+ SELECT c.paid_capital,c.capital_date,c.capital_tier,i.symbol,i.name,i.market,i.kind,i.industry,i.delisted_on,coalesce(i.listed_on::text,'') AS listed,p.close,p.change,p.volume,p.amount,p.date AS price_date,
  COALESCE(g.list_signal,CASE WHEN i.kind IN ('etf','index','future') THEN 'not_applicable' ELSE 'insufficient' END) list_signal,COALESCE(g.direction,CASE WHEN i.kind IN ('etf','index','future') THEN 'not_applicable' ELSE 'insufficient' END) direction,
  COALESCE(g.status,'missing_data') status,g.metrics,g.missing,g.revision,g.created_at,
  g.evidence->'direction_conditions' AS direction_conditions,
@@ -108,7 +110,59 @@ SELECT to_jsonb(t) FROM(SELECT *,count(*) OVER() total_count FROM filtered ORDER
 	for _, item := range items {
 		item["percent_direction"] = marketPercentDirection(item)
 	}
+	s.marketColumns(r.Context(), items, date)
 	write(w, 200, map[string]any{"items": items, "total": total, "page": page, "page_size": size, "date": date, "profile": profile, "rule_id": rule})
+}
+
+// The market list refreshes every 20 seconds; its columns for a stock and
+// date are read again at most every five minutes.
+type marketColumnEntry struct {
+	values  map[string]any
+	expires time.Time
+}
+
+var marketColumnCache sync.Map
+
+// marketColumns adds the foreign five-day buying over the capital and the
+// weekly change of the 400- and 1,000-lot holders to each listed stock and
+// ETF of the page, as the screening fields of the same names on the list's
+// date. A stock whose data cannot be read keeps the columns empty.
+func (s *Server) marketColumns(ctx context.Context, items []map[string]any, date string) {
+	if date == "" {
+		return
+	}
+	var wg sync.WaitGroup
+	slots := make(chan struct{}, 8)
+	for _, item := range items {
+		kind, _ := item["kind"].(string)
+		if kind != "stock" && kind != "etf" {
+			continue
+		}
+		inst := research.Instrument{}
+		inst.Symbol, _ = item["symbol"].(string)
+		inst.Name, _ = item["name"].(string)
+		inst.Market, _ = item["market"].(string)
+		inst.Kind = kind
+		inst.Listed, _ = item["listed"].(string)
+		wg.Add(1)
+		go func(item map[string]any) {
+			defer wg.Done()
+			key := inst.Symbol + "|" + date
+			if cached, ok := marketColumnCache.Load(key); ok && time.Now().Before(cached.(marketColumnEntry).expires) {
+				item["market_columns"] = cached.(marketColumnEntry).values
+				return
+			}
+			slots <- struct{}{}
+			defer func() { <-slots }()
+			values, err := research.MarketColumns(ctx, s.S, inst, date)
+			if err != nil {
+				return
+			}
+			marketColumnCache.Store(key, marketColumnEntry{values, time.Now().Add(5 * time.Minute)})
+			item["market_columns"] = values
+		}(item)
+	}
+	wg.Wait()
 }
 
 func marketPercentDirection(item map[string]any) analysis.DirectionResult {
