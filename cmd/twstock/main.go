@@ -131,6 +131,18 @@ func main() {
 		}
 		return
 	}
+	if mode == "mops-conferences" {
+		// Every listed and OTC company's investor conferences from MOPS, one
+		// month and market at a time: when each presents its quarterly results.
+		if len(os.Args) != 4 {
+			log.Fatal("usage: twstock mops-conferences FROM TO   (months as YYYY-MM)")
+		}
+		if err := jobs.ImportMOPSConferences(ctx, s, provider.NewOfficialWithStore(s), os.Args[2], os.Args[3], 2*time.Second,
+			func(message string) { log.Println(message) }); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	if mode == "repair-main" {
 		end := store.TaipeiNow().Format("2006-01-02")
 		if len(os.Args) > 2 {
