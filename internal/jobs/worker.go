@@ -178,6 +178,15 @@ func (w *Worker) Run(ctx context.Context) error {
 func (w *Worker) claim(ctx context.Context) (job, error) {
 	return w.claimAt(ctx, time.Now())
 }
+
+// claimClass ranks a job after the post-close grants: release repairs, then
+// the daily pipeline (official checks, recalculation, quality audits, the core
+// and daily chip downloads), then other requests by how targeted they are.
+// The daily pipeline keeps its order; from class 3 on, jobs of one class take
+// turns, least recently served first, so a request of a few items does not
+// wait for a long backfill of the same class to finish.
+const claimClass = `(CASE WHEN params->>'purpose' IN ('release-repair','intraday-recovery') THEN -1 WHEN params->>'purpose'='chip-market-daily' THEN 2 WHEN params->>'purpose'='chip-history' THEN CASE WHEN NULLIF(params->>'end','')::date>=CURRENT_DATE-30 THEN 4 ELSE 6 END WHEN kind='recalculate' THEN 0 WHEN kind='quality_audit' THEN 1 WHEN kind='official' AND pipeline_id IS NOT NULL THEN 0 WHEN kind='daily' OR (kind='datasets' AND stage='core') THEN 1 WHEN kind='datasets' AND params->>'purpose'='main-window' THEN 2 WHEN kind='official' THEN 2 WHEN kind='datasets' AND COALESCE(jsonb_array_length(NULLIF(params->'symbols','null'::jsonb)),0)>0 THEN 3 WHEN kind='datasets' AND NULLIF(params->>'end','')::date-NULLIF(params->>'start','')::date<=10 THEN 4 WHEN kind='datasets' THEN 5 ELSE 4 END)`
+
 func (w *Worker) claimAt(ctx context.Context, at time.Time) (job, error) {
 	var j job
 	var p, c []byte
@@ -196,8 +205,8 @@ func (w *Worker) claimAt(ctx context.Context, at time.Time) (job, error) {
  CASE WHEN params->>'purpose'='current-analysis' THEN params->>'end' END DESC NULLS LAST,
  (`+store.PostcloseParent+`) DESC,
  CASE params->>'purpose' WHEN 'auto-analysis' THEN 3 WHEN 'deferred-quality' THEN 4 ELSE 0 END,
- CASE WHEN params->>'purpose' IN ('release-repair','intraday-recovery') THEN -1 WHEN params->>'purpose'='chip-market-daily' THEN 2 WHEN params->>'purpose'='chip-history' THEN CASE WHEN NULLIF(params->>'end','')::date>=CURRENT_DATE-30 THEN 4 ELSE 6 END WHEN kind='recalculate' THEN 0 WHEN kind='quality_audit' THEN 1 WHEN kind='official' AND pipeline_id IS NOT NULL THEN 0 WHEN kind='daily' OR (kind='datasets' AND stage='core') THEN 1 WHEN kind='datasets' AND params->>'purpose'='main-window' THEN 2 WHEN kind='official' THEN 2 WHEN kind='datasets' AND COALESCE(jsonb_array_length(NULLIF(params->'symbols','null'::jsonb)),0)>0 THEN 3 WHEN kind='datasets' AND NULLIF(params->>'end','')::date-NULLIF(params->>'start','')::date<=10 THEN 4 WHEN kind='datasets' THEN 5 ELSE 4 END,
- CASE WHEN params->>'purpose'='chip-history' THEN updated_at END,id
+ `+claimClass+`,
+ CASE WHEN `+claimClass+`>=3 THEN updated_at END,id
  FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING id,kind,params,checkpoint`, w.Lane, at, backgroundTurn).Scan(&j.ID, &j.Kind, &p, &c)
 	if e != nil {
 		return j, e
