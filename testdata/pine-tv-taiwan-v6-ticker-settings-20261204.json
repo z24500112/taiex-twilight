@@ -1,0 +1,77 @@
+{
+ "tool": "Claude in Chrome",
+ "captured": "2026-12-04",
+ "page": "https://www.tradingview.com/chart/G09bibgs/",
+ "layout": "Pine 相容性驗證",
+ "chart": {
+  "symbol": "TWSE_DLY:2330",
+  "resolution": "1D",
+  "timezone": "Asia/Taipei",
+  "last": "2026-12-03"
+ },
+ "program": "pine-tv-taiwan-v6-ticker-settings-20261204.pine",
+ "source_sha256": "99a6424b521a778305ca694bbc1356d86218ec70b28475ba028fe3048ad6ca2f",
+ "bars": {
+  "file": "pine-tv-taiwan-v6-plots-20261204-2330-1D.json.gz",
+  "sha256": "cc6ed8011fe682c38794a01b546a0cfc75dc94e6c5fbf8128a32e6930e9c8383",
+  "note": "the same TSMC daily bars from 1994-09-05, bar_index 7858 on the last"
+ },
+ "note": "The ticker IDs that ticker.new and ticker.modify build with each backadjustment and settlement_as_close constant, logged on the last confirmed historical bar during the 2026-12-04 session: backadjustment.on is written as \"default\", off and inherit are left out; settlement_as_close.on and off are written as true and false, inherit is left out.",
+ "prefix": "[2026-12-03T09:00:00.000+08:00]: ",
+ "logs": [
+  {
+   "level": "info",
+   "text": "={\"backadjustment\":\"default\",\"symbol\":\"TWSE:2317\"}"
+  },
+  {
+   "level": "info",
+   "text": "TWSE:2317"
+  },
+  {
+   "level": "info",
+   "text": "TWSE:2317"
+  },
+  {
+   "level": "info",
+   "text": "={\"settlement-as-close\":true,\"symbol\":\"TWSE:2317\"}"
+  },
+  {
+   "level": "info",
+   "text": "={\"settlement-as-close\":false,\"symbol\":\"TWSE:2317\"}"
+  },
+  {
+   "level": "info",
+   "text": "TWSE:2317"
+  },
+  {
+   "level": "info",
+   "text": "={\"backadjustment\":\"default\",\"settlement-as-close\":false,\"symbol\":\"TWSE:2317\"}"
+  }
+ ],
+ "rows": [
+  {
+   "kind": "Constants",
+   "name": "backadjustment.on"
+  },
+  {
+   "kind": "Constants",
+   "name": "backadjustment.off"
+  },
+  {
+   "kind": "Constants",
+   "name": "backadjustment.inherit"
+  },
+  {
+   "kind": "Constants",
+   "name": "settlement_as_close.on"
+  },
+  {
+   "kind": "Constants",
+   "name": "settlement_as_close.off"
+  },
+  {
+   "kind": "Constants",
+   "name": "settlement_as_close.inherit"
+  }
+ ]
+}

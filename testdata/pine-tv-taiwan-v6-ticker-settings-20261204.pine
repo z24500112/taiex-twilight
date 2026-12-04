@@ -1,0 +1,11 @@
+//@version=6
+indicator("P v6 ticker settings")
+if barstate.islastconfirmedhistory
+    log.info(ticker.new("TWSE", "2317", backadjustment = backadjustment.on))
+    log.info(ticker.new("TWSE", "2317", backadjustment = backadjustment.off))
+    log.info(ticker.new("TWSE", "2317", backadjustment = backadjustment.inherit))
+    log.info(ticker.new("TWSE", "2317", settlement_as_close = settlement_as_close.on))
+    log.info(ticker.new("TWSE", "2317", settlement_as_close = settlement_as_close.off))
+    log.info(ticker.new("TWSE", "2317", settlement_as_close = settlement_as_close.inherit))
+    log.info(ticker.modify("TWSE:2317", backadjustment = backadjustment.on, settlement_as_close = settlement_as_close.off))
+plot(close)
