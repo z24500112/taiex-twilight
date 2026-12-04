@@ -48,6 +48,10 @@ func TestPineSiteSnapshot(t *testing.T) {
 			t.Fatal(err)
 		}
 		segments := strings.SplitN(strings.TrimPrefix(parsed.Path, "/"), "/", 2)
+		// Minute candles: /realtime/candles/<code>.
+		if len(segments) == 2 && segments[0] == "realtime" && strings.HasPrefix(segments[1], "candles/") {
+			segments = []string{"realtime/candles", strings.TrimPrefix(segments[1], "candles/")}
+		}
 		if len(segments) != 2 {
 			t.Fatalf("unsupported path %s", path)
 		}
@@ -67,6 +71,9 @@ func TestPineSiteSnapshot(t *testing.T) {
 			s.prices(w, r)
 		case "pine-adjustments":
 			s.pineAdjustments(w, r)
+		case "realtime/candles":
+			// A member's view: the recovery notes of an administrator stay out.
+			s.realtimeCandles(w, r.WithContext(context.WithValue(r.Context(), identityKey, identity{Role: "member", Status: "active"})))
 		default:
 			t.Fatalf("unsupported path %s", path)
 		}

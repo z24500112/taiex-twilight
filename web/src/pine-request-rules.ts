@@ -21,8 +21,10 @@ type Scope = {
 type Site = {node:Node; scope:Scope}
 type PineFunction = {node:Node; name:string; sites:Site[]; params:Binding[]; mode:Mode}
 type Fact = {series:boolean; loops:Map<Node,string>; exported:Set<string>}
-type Frame = {parameters:Map<Binding,Fact>; resolving:Set<Binding>; returning:Set<PineFunction>;
-  memo:Map<Binding,Fact>; cycles:{count:number}; fixedArguments?:Map<Binding,Folded>}
+// resolving holds the bindings being read with their depth on that stack;
+// cycles.low is the shallowest of them a read reached (Tarjan's low link).
+type Frame = {parameters:Map<Binding,Fact>; resolving:Map<Binding,number>; returning:Set<PineFunction>;
+  memo:Map<Binding,Fact>; cycles:{low:number}; fixedArguments?:Map<Binding,Folded>}
 
 const empty:Fact={series:false,loops:new Map(),exported:new Set()}
 const series:Fact={...empty,series:true}
@@ -569,24 +571,52 @@ export function validatePineRequestScopes(ast:Node,version:number,fold:Fold,infe
     }
     return {...parent,parameters,memo:new Map(),fixedArguments}
   }
+  // A binding outside every function has the same facts in every frame: it
+  // cannot read a parameter. What a call returns depends only on the facts of
+  // its arguments. Both are kept across frames, so a script whose functions
+  // call one another reads each body once per kind of argument.
+  let factsNeeded=true
+  const globalFacts=new Map<Binding,Fact>()
+  const returnedFacts=new Map<PineFunction,Map<string,Fact>>()
+  const factNodes=new Map<Node,number>()
+  const factKey=(fact:Fact)=>(fact.series?'s':'c')+[...fact.loops].map(([loop,name])=>{
+    let id=factNodes.get(loop)
+    if(id===undefined){id=factNodes.size;factNodes.set(loop,id)}
+    return id+'='+name
+  }).join(',')+'/'+[...fact.exported].join(',')
+  // Facts are unions, so a binding that reads itself through its own writes
+  // (x := x + 1) gets all it ever gets from its other values, and its result
+  // is final. A binding that reaches one being read further up the stack has
+  // only part of that binding's facts and is read again once it is done.
+  function track<T>(frame:Frame,run:()=>T):{value:T;final:boolean} {
+    const depth=frame.resolving.size,outer=frame.cycles.low
+    frame.cycles.low=Infinity
+    const value=run()
+    const low=frame.cycles.low
+    frame.cycles.low=Math.min(outer,low)
+    return {value,final:low>=depth}
+  }
   function read(node:Node|undefined,frame:Frame,index?:number):Fact {
-    if(!node)return empty
+    if(!node||!factsNeeded)return empty
     switch(node.type){
       case 'Identifier':{
         const binding=references.get(node)
         if(!binding)return isSeries(node)?series:empty
         if(binding.parameter)return frame.parameters.get(binding)??empty
-        const cached=frame.memo.get(binding)
+        const memo=binding.functionLocal?frame.memo:globalFacts
+        const cached=memo.get(binding)
         if(cached)return cached
-        if(frame.resolving.has(binding)){frame.cycles.count++;return empty}
-        const before=frame.cycles.count
-        frame.resolving.add(binding)
-        const facts=[binding.initial,...binding.writes].map(v=>v?read(v.node,frame,v.index):empty)
-        frame.resolving.delete(binding)
-        if(binding.loops.size)facts.push({...empty,loops:new Map([...binding.loops].map(loop=>[loop,binding.name]))})
-        const result=merge(facts,binding.loopInput||binding.loops.size>0||/\bseries\b/.test(binding.annotation??'')||
-          (version>=6&&binding.writes.length>0))
-        if(before===frame.cycles.count)frame.memo.set(binding,result)
+        const active=frame.resolving.get(binding)
+        if(active!==undefined){frame.cycles.low=Math.min(frame.cycles.low,active);return empty}
+        const {value:result,final}=track(frame,()=>{
+          frame.resolving.set(binding,frame.resolving.size)
+          const facts=[binding.initial,...binding.writes].map(v=>v?read(v.node,frame,v.index):empty)
+          frame.resolving.delete(binding)
+          if(binding.loops.size)facts.push({...empty,loops:new Map([...binding.loops].map(loop=>[loop,binding.name]))})
+          return merge(facts,binding.loopInput||binding.loops.size>0||/\bseries\b/.test(binding.annotation??'')||
+            (version>=6&&binding.writes.length>0))
+        })
+        if(final)memo.set(binding,result)
         return result
       }
       case 'MemberExpression':{
@@ -610,9 +640,18 @@ export function validatePineRequestScopes(ast:Node,version:number,fold:Fold,infe
       case 'CallExpression':{
         const fn=calledFunction(node)
         if(fn&&!frame.returning.has(fn)){
+          const call=readParameters(fn,node,frame)
+          const key=index+'|'+[...call.parameters.values()].map(factKey).join(';')
+          const known=returnedFacts.get(fn)?.get(key)
+          if(known)return known
           frame.returning.add(fn)
-          const value=read(returned(fn.node.body),readParameters(fn,node,frame),index)
+          const {value,final}=track(frame,()=>read(returned(fn.node.body),call,index))
           frame.returning.delete(fn)
+          if(final){
+            const facts=returnedFacts.get(fn)??new Map<string,Fact>()
+            facts.set(key,value)
+            returnedFacts.set(fn,facts)
+          }
           return value
         }
         const method=nameOf(node.callee)
@@ -641,8 +680,18 @@ export function validatePineRequestScopes(ast:Node,version:number,fold:Fold,infe
       }
     }
   }
+  // With dynamic requests the facts decide only whether an expression depends
+  // on a loop variable around its request or on a parameter of an exported
+  // function, and the qualifier of a lower-timeframe calc_bars_count. A script
+  // without such a request passes those checks whatever the facts are, and
+  // reading them can take long: every call of a function reads its body again
+  // for the facts of its arguments.
+  const requestSites=[...globalSites,...functions.flatMap(fn=>fn.sites)].filter(({node})=>
+    requestMethod(node)||withRequests.has(calledFunction(node)!))
+  factsNeeded=!mode.dynamic||functions.some(fn=>withRequests.has(fn)&&(!fn.mode.dynamic||fn.node.exported))||
+    requestSites.some(({node,scope})=>scope.loops.length>0||node._stockLowerCountError)
   const called=new Set<PineFunction>()
-  const frame:Frame={parameters:new Map(),resolving:new Set(),returning:new Set(),memo:new Map(),cycles:{count:0}}
+  const frame:Frame={parameters:new Map(),resolving:new Map(),returning:new Set(),memo:new Map(),cycles:{low:Infinity}}
   const visited=new Map<PineFunction,Set<string>>()
   const loopIds=new Map<Node,number>()
   function id(loop:Node){

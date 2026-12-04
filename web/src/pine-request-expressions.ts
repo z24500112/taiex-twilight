@@ -125,10 +125,10 @@ export function deferPineRequestExpressions(ast:Node,plans:Record<string,{statel
       define(node.arguments[0],node.arguments[1])
     return false
   })
-  function reachesCall(node:Node,match:(call:Node)=>boolean,seen:WeakSet<Node>):boolean {
+  function reachesCall(node:Node,match:(call:Node)=>boolean,seen:WeakSet<Node>,values=definitions):boolean {
     return someNode(node,child=>{
       const key=name(child)
-      if(key&&(definitions.get(key)??[]).some(value=>value!==child&&reachesCall(value,match,seen)))return true
+      if(key&&(values.get(key)??[]).some(value=>value!==child&&reachesCall(value,match,seen,values)))return true
       if(child.type!=='CallExpression')return false
       if(match(child))return true
       const {callee}=child
@@ -138,10 +138,91 @@ export function deferPineRequestExpressions(ast:Node,plans:Record<string,{statel
       return targets.some(arg=>{
         const target=arg?.type==='CallExpression'&&arg.callee.object?.name==='$'&&arg.callee.property?.name==='get'
           ?arg.arguments[0]:arg
-        return target?.type==='Identifier'&&(functions.get(target.name)??[]).some(body=>reachesCall(body,match,seen))
+        return target?.type==='Identifier'&&(functions.get(target.name)??[]).some(body=>reachesCall(body,match,seen,values))
       })
     },seen)
   }
+  // The requests each request expression needs: the dataset calls its operand
+  // reaches through the variables and functions it reads. A variable also
+  // depends on the conditions under which it is assigned. A secondary context
+  // replays the whole script, and a request its expression does not need
+  // would only open another secondary context for nothing (TradingView
+  // evaluates just the expression's dependencies there).
+  const controlled=new Map<string,Node[]>()
+  function control(node:Node|undefined,tests:Node[]) {
+    if(!node||typeof node.type!=='string')return
+    const assign=(target:Node|undefined,value:Node|undefined)=>{
+      const key=name(target)
+      if(!key)return
+      const entries=controlled.get(key)??[]
+      if(value)entries.push(value)
+      entries.push(...tests)
+      controlled.set(key,entries)
+    }
+    switch(node.type){
+      case 'FunctionDeclaration':control(node.body,[]);return
+      case 'VariableDeclarator':assign(node.id,node.init);break
+      case 'AssignmentExpression':assign(node.left,node.right);break
+      case 'UpdateExpression':assign(node.argument,node.argument);break
+      case 'CallExpression':
+        if(node.callee.object?.name==='$'&&node.callee.property?.name==='set')assign(node.arguments[0],node.arguments[1])
+        break
+      case 'IfStatement':case 'ConditionalExpression':
+        control(node.test,tests)
+        control(node.consequent,[...tests,node.test])
+        control(node.alternate,[...tests,node.test])
+        return
+      case 'LogicalExpression':
+        control(node.left,tests)
+        control(node.right,[...tests,node.left])
+        return
+      case 'WhileStatement':case 'DoWhileStatement':
+        control(node.test,tests)
+        control(node.body,[...tests,node.test])
+        return
+      case 'ForStatement':{
+        const header=[node.init,node.test,node.update].filter(Boolean)
+        for(const part of header)control(part,tests)
+        control(node.body,[...tests,...header])
+        return
+      }
+      case 'ForOfStatement':case 'ForInStatement':
+        assign(node.left?.type==='VariableDeclaration'?node.left.declarations[0]?.id:node.left,node.right)
+        control(node.right,tests)
+        control(node.body,[...tests,node.right])
+        return
+      case 'SwitchStatement':{
+        control(node.discriminant,tests)
+        const arms=[...tests,node.discriminant,...node.cases.map((arm:Node)=>arm.test).filter(Boolean)]
+        for(const arm of node.cases){
+          control(arm.test,tests)
+          for(const statement of arm.consequent)control(statement,arms)
+        }
+        return
+      }
+    }
+    syntaxChildren(node,child=>{control(child,tests);return child})
+  }
+  control(ast,[])
+  const needs:Record<string,string[]|null>=Object.create(null)
+  someNode(ast,node=>{
+    const operand=parameterOperands.get(node),site=operand&&pineRequestSite(node)
+    if(!operand||!site||site in needs)return false
+    const reached=new Set<string>(),seen=new WeakSet<Node>()
+    let opaque=false
+    for(const part of [...operand.statements,node])reachesCall(part,call=>{
+      if(call.callee.object?.name==='$'&&call.callee.property?.name==='callMethod')opaque=true
+      else if(call.callee.object?.name==='request'&&datasetCalls.has(call.callee.property?.name)){
+        const sites=(call.arguments??[]).map((arg:Node)=>pineRequestSite(arg)).filter((s:string|undefined):s is string=>!!s)
+        if(!sites.length)opaque=true
+        for(const reachedSite of sites)reached.add(reachedSite)
+      }
+      return false
+    },seen,controlled)
+    needs[site]=opaque?null:[...reached]
+    return false
+  })
+  ast._stockRequestNeeds=needs
   const guards=new Map<Operand,Node|undefined>()
   const accessesDataset=(call:Node)=>
     call.callee.object?.name==='request'&&datasetCalls.has(call.callee.property?.name)||

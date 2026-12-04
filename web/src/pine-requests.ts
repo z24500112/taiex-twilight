@@ -612,6 +612,15 @@ export function installPineRequests(fetchEvents:EventLookup,clock:ReturnType<typ
     bindSessionClose(ctx,String(info.session??''),String(info.exchangeHours??''))
     info.session=session
     const scope=(this as {requestScope?:RequestScope}).requestScope
+    // Whether this secondary context's expression needs a request's value:
+    // the compiler lists the requests each expression reaches through the
+    // variables, conditions and functions it reads (null when it cannot tell).
+    const reaches=(from:string,to:string)=>{
+      const needs=(ctx.transpiledFn as (Function & {_stockRequestNeeds?:Record<string,string[]|null>})|null)
+        ?._stockRequestNeeds?.[requestSite(from)]
+      return !needs||needs.includes(requestSite(to))
+    }
+    const needsRequest=(expression:string)=>!scope||reaches(scope.expression,expression)
     const count=scope?.count??countUniqueRequests(requestLimit)
     const eventsSeen=scope?.eventsSeen??new Set<string>()
     const footprint=scope?.footprint??{}
@@ -707,8 +716,13 @@ export function installPineRequests(fetchEvents:EventLookup,clock:ReturnType<typ
       },
       stockCapturesRequest:(expression:string)=>scope?.expression===expression,
       stockRequestCaptureKey:()=>scope?.expression,
+      // An enclosing request's operand is replayed here only when it leads to
+      // this context's expression (a nested request site inside it) or this
+      // expression needs its value.
       stockRequestEvaluation:(expression:string,needsStaticBinding:boolean)=>
-        !!scope?.ancestors.includes(expression)||(needsStaticBinding&&!dynamicRequests(ctx,scope)),
+        !!scope?.ancestors.includes(expression)&&(expression===scope.expression||
+          reaches(expression,scope.expression)||reaches(scope.expression,expression))||
+        (needsStaticBinding&&!dynamicRequests(ctx,scope)),
       stockRequestTicker:requestTicker,
       stockPriceSource:(ticker:string)=>stockPriceSource(ctx,ticker),
       // Raw end-of-day feeds already provide their prior bars. Adjusted feeds
@@ -750,7 +764,7 @@ export function installPineRequests(fetchEvents:EventLookup,clock:ReturnType<typ
       stockCalendarLookahead:(secondary:Context,gaps:boolean)=>calendarLookaheadIndex(ctx,secondary,gaps,periodKeys),
       stockChartRequestSource:()=>chartRequestSource(ctx),
       stockChartRequestIndex:(secondary:Context)=>ctx.idx-(ctx.marketData.length-secondary.marketData.length),
-      canNestRequest:(expression:string)=>!!scope&&!isRequestAncestor(scope,expression),
+      canNestRequest:(expression:string)=>!!scope&&!isRequestAncestor(scope,expression)&&needsRequest(expression),
       childRequestScope:(expression:string):RequestScope=>({
         dynamic:dynamicRequests(ctx,scope),
         expression,ancestors:[...scope?.ancestors??[],expression],count,eventsSeen,footprint,

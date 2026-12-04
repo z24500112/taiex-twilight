@@ -389,6 +389,62 @@ plot(a.size())`)
     /Undeclared identifier "missingName"/)
 })
 
+// Multi-day candles of the daily test bars, as a feed answers them.
+const multiDay=Object.fromEntries([2,3].map(length=>[length+'D',bars.flatMap((bar,i)=>{
+  if(i%length!==0)return []
+  const last=bars[Math.min(i+length-1,bars.length-1)]
+  return [{...bar,closeTime:last.closeTime,close:last.close,high:Math.max(...bars.slice(i,i+length).map(b=>b.high))}]
+})]))
+async function requested(source) {
+  const reads=[]
+  const {model}=await run(source,{resources:(kind,[,frame])=>{reads.push(frame);return multiDay[frame]}})
+  return {reads,plotted:values(model)}
+}
+
+test('a secondary context opens only the requests its expression reads',async()=>{
+  const header='//@version=6\nindicator("Separate requests", dynamic_requests=true)\nfa() => close * 2\nfb() => close + 100\n'
+  const a='a = request.security(syminfo.tickerid, "2D", fa())\n', b='b = request.security(syminfo.tickerid, "3D", fb())\n'
+  const both=await requested(header+a+b+'plot(a + b)')
+  // Each context once: the 2D context does not replay the 3D request, nor the reverse.
+  assert.deepEqual(both.reads,['2D','3D'])
+  const [alone,other]=[await requested(header+a+'plot(a)'),await requested(header+b+'plot(b)')]
+  assert.deepEqual(both.plotted,alone.plotted.map((value,i)=>value===null||other.plotted[i]===null?null:value+other.plotted[i]))
+})
+
+test('a request a secondary expression depends on through a condition still runs there',async()=>{
+  const conditional=await requested(`//@version=6
+indicator("Conditional input", dynamic_requests=true)
+x = 0.0
+if request.security(syminfo.tickerid, "2D", close) > 4
+    x := 1.0
+y = request.security(syminfo.tickerid, "3D", x)
+plot(y)`)
+  const enclosed=await requested(`//@version=6
+indicator("Enclosed input", dynamic_requests=true)
+f() =>
+    x = 0.0
+    if request.security(syminfo.tickerid, "2D", close) > 4
+        x := 1.0
+    x
+y = request.security(syminfo.tickerid, "3D", f())
+plot(y)`)
+  assert.ok(conditional.plotted.includes(1))
+  assert.deepEqual(conditional.plotted,enclosed.plotted)
+})
+
+test('a nested request site inside an enclosing request expression is captured in its own context',async()=>{
+  const nested=`//@version=6
+indicator("Nested site", dynamic_requests=true)
+inner() => request.security(syminfo.tickerid, "2D", close * 3)
+outer() => inner() + 1
+z = request.security(syminfo.tickerid, "3D", outer())
+`
+  const plain=await requested(nested+'plot(z)')
+  const unrelated=await requested(nested+'w = request.security(syminfo.tickerid, "2D", high)\nplot(z)\nplot(w, display=display.none)')
+  assert.ok(plain.plotted.some(Number.isFinite))
+  assert.deepEqual(unrelated.plotted,plain.plotted)
+})
+
 test('an unobserved Pine request does not fetch data or create a secondary call site',async()=>{
   const requests=[]
   const {model}=await run(`//@version=6

@@ -435,16 +435,18 @@ export async function workerBundle() {
         contents=contents.replace(compiledSlices,`d._stockFixedRequestCount=stockFixedRequestCount;d._stockPlotCount=stockPlotCount;
           d._stockInvalidFixedHeikinAshi=stockInvalidFixedHeikinAshi;
           d._stockRequestExpressions=n===null?undefined:globalThis.stockRequestExpressionPlans(o);
+          d._stockRequestNeeds=o._stockRequestNeeds;
           const replay=stockReplay&&new Function("", "var _r = "+stockAddStringChecks(stockReplay,n)+"\\n; return _r;")();
           if(replay){
             d._stockRequestReplay=replay;
             replay._pineVersion=n;
             replay._stockRequestExpressions=d._stockRequestExpressions;
+            replay._stockRequestNeeds=d._stockRequestNeeds;
             replay._ltfSlices=f
           }
           if(d._pineVersion=n,f&&Object.keys(f).length>0){
             for(const g of Object.values(f)){
-              g._pineVersion=n;g._stockRequestExpressions=d._stockRequestExpressions;g._ltfSlices=f;
+              g._pineVersion=n;g._stockRequestExpressions=d._stockRequestExpressions;g._stockRequestNeeds=d._stockRequestNeeds;g._ltfSlices=f;
               if(replay)g._stockRequestReplay=replay
             }
             d._ltfSlices=f
