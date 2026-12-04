@@ -12,9 +12,10 @@
 // function math.abs. A prefix mapped to "=" names the row by itself, and a
 // "Kind/" prefix selects the coverage kind (Functions by default).
 import {createHash} from 'node:crypto'
+import {createRequire} from 'node:module'
 import {existsSync, readFileSync, writeFileSync} from 'node:fs'
 import {basename, dirname, resolve} from 'node:path'
-import {fileURLToPath} from 'node:url'
+import {fileURLToPath, pathToFileURL} from 'node:url'
 import {gzipSync} from 'node:zlib'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -43,8 +44,15 @@ writeFileSync(resolve(root, 'testdata', target), packed)
 const reference = JSON.parse(readFileSync(resolve(root, 'web/pine-reference.json'), 'utf8')).versions['6'].groups
 // Financial rows are "<financial_id>/<period>" pairs of the official v6 list.
 const financial = JSON.parse(readFileSync(resolve(root, 'web/pine-data-reference.json'), 'utf8')).versions['6'].financial
+// The executor index (openpinescript) names the 關鍵字 and 內建 rows, the
+// coverage list the 執行語意 rows.
+const {languageSpec} = await import(pathToFileURL(createRequire(resolve(root, 'web/package.json')).resolve('openpinescript')).href)
+const {behaviors} = await import(pathToFileURL(resolve(root, 'web/scripts/pine-coverage.mjs')).href)
+const language = languageSpec(6)
 const known = kind => kind === '財報欄位與期間'
   ? new Set(Object.entries(financial).flatMap(([id, periods]) => periods.map(period => id + '/' + period)))
+  : kind === '關鍵字' ? new Set(language.keywords) : kind === '內建' ? new Set(language.builtins)
+  : kind === '執行語意' ? new Set([...behaviors, 'use_bar_magnifier', 'calc_on_every_history_tick'])
   : new Set(reference[kind] ?? [])
 const namespaces = Object.fromEntries((option('--rows') ?? '').split(',').filter(Boolean).map(pair => pair.split('=')))
 const rows = new Map()
@@ -87,9 +95,10 @@ for (const area of capture.study.filledAreas ?? []) {
   if (area.palette) titles.add(area.title + '#color')
 }
 for (const line of source.split('\n')) {
-  const match = /^\/\/ @check (?:(\w+)\/)?(\S+) (.+)$/.exec(line.trim())
+  // A name with spaces is quoted, as in 執行語意/"na 與型別轉換".
+  const match = /^\/\/ @check (?:([^\s/]+)\/)?("[^"]+"|\S+) (.+)$/.exec(line.trim())
   if (!match) continue
-  const kind = match[1] ?? 'Functions', name = match[2]
+  const kind = match[1] ?? 'Functions', name = match[2].replace(/^"(.*)"$/, '$1')
   if (!known(kind).has(name)) throw Error(`@check names no v6 ${kind} entry: ${name}`)
   const key = `${kind}|${name}`
   if (!rows.has(key)) rows.set(key, {kind, name, columns: []})

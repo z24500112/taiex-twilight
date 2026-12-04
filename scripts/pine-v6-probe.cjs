@@ -43,6 +43,9 @@ function rgba(color) {
   const [r, g, b, a = 1] = match[1].split(',').map(Number)
   return [r, g, b, Math.round(a * 100) / 100]
 }
+// A na color leaves the bar undrawn: TradingView stores no palette entry,
+// the site a fully transparent color. Either way nothing is drawn.
+const drawnColor = color => { const value = rgba(color); return Array.isArray(value) && value[3] === 0 ? null : value }
 
 // Each colorer plot's color by bar. TradingView stores an index into the
 // study's palette; the site the color itself: a plot's point color (else its
@@ -98,7 +101,7 @@ function compareColors(capture, run, offsets, from) {
       const bucket = time >= from ? stats : stats.before
       bucket.compared++
       if (time >= from && native !== null) stats.valid++
-      if (JSON.stringify(rgba(native)) !== JSON.stringify(rgba(site))) {
+      if (JSON.stringify(drawnColor(native)) !== JSON.stringify(drawnColor(site))) {
         bucket.differences++
         if (time >= from && !stats.first) stats.first = {time: new Date(time).toISOString(), native, site}
       }

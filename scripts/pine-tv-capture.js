@@ -87,6 +87,9 @@ window.__pineCapture = {
     if (!title) throw Error('the probe declares no title')
     const before = this.consoleLines().length
     if (!resume) {
+      // A study of the same title would be updated in place, and its earlier
+      // output read before the new one arrives.
+      for (const s of this.chart().getAllStudies().filter(s => s.name === title)) this.chart().removeEntity(s.id)
       this.setSource(source)
       await new Promise(r => setTimeout(r, 400))
       document.querySelector('button[data-qa-id="add-script-to-chart"]').click()

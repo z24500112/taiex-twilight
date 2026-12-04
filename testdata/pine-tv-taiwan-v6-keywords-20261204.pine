@@ -1,0 +1,109 @@
+//@version=6
+import TradingView/ta/14 as TVta
+indicator("P v6 keywords", precision=16, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+// @check 關鍵字/as K_ema2 K_donchian
+// @check 關鍵字/break K_break
+// @check 關鍵字/continue K_continue
+// @check 關鍵字/by K_by K_down
+// @check 關鍵字/to K_by K_down K_break
+// @check 關鍵字/in K_forin K_mapSum
+// @check 關鍵字/else K_else
+// @check Variables/na K_naFloat K_naInt K_isNa K_nz K_naColor#color
+// @check Annotations/@version= K_div K_divConst K_lazy K_lazyAB
+// @check 內建/map.new K_mapSize K_mapSum K_mapOrder K_mapBool
+// @check 內建/matrix.new K_matAvg K_matShape K_matNa K_matStr
+plot(TVta.ema2(close, 5), "K_ema2")
+[dHi, dLo, dMid] = TVta.donchian(4)
+plot(dMid, "K_donchian")
+
+firstUp = -1
+for i = 0 to 9
+    if close[i] > close
+        firstUp := i
+        break
+plot(firstUp, "K_break")
+
+rises = 0
+for i = 0 to 9
+    if close[i] <= close[i + 1]
+        continue
+    rises += 1
+plot(rises, "K_continue")
+
+s3 = 0.0
+for i = 0 to 11 by 3
+    s3 += nz(volume[i])
+plot(s3, "K_by")
+down = 0.0
+for i = 6 to 0 by 2
+    down := down * 10 + i
+plot(down, "K_down")
+
+arr = array.from(open, high, low, close)
+fsum = 0.0
+for [idx, v] in arr
+    fsum += v * (idx + 1)
+plot(fsum, "K_forin")
+
+e = 0
+if close > open
+    e := 1
+else if close < open
+    e := -1
+else
+    e := 0
+plot(e, "K_else")
+
+float nf = bar_index % 3 == 0 ? na : close
+int ni = bar_index % 4 == 0 ? na : bar_index
+plot(nf, "K_naFloat")
+plot(ni, "K_naInt")
+plot(na(nf) ? 1 : 0, "K_isNa")
+plot(nz(nf, -1), "K_nz")
+plot(close, "K_naColor", color = bar_index % 2 == 0 ? na : color.red)
+
+plot(bar_index / 4, "K_div")
+plot(7 / 2, "K_divConst")
+var counter = array.new_int(1, 0)
+bump() =>
+    array.set(counter, 0, array.get(counter, 0) + 1)
+    true
+lazyA = bar_index % 2 == 0 and bump()
+lazyB = bar_index % 3 == 0 or bump()
+plot(array.get(counter, 0), "K_lazy")
+plot((lazyA ? 1 : 0) + (lazyB ? 2 : 0), "K_lazyAB")
+
+var m = map.new<string, float>()
+key = close > open ? "up" : "down"
+m.put(key, nz(m.get(key)) + 1)
+plot(m.size(), "K_mapSize")
+mapSum = 0.0
+for [k, v] in m
+    mapSum += v * (k == "up" ? 1 : -1)
+plot(mapSum, "K_mapSum")
+plot(array.indexof(m.keys(), "up"), "K_mapOrder")
+var mb = map.new<int, bool>()
+mb.put(dayofweek, close > open)
+trues = 0
+for [d, up] in mb
+    trues += up ? d : 0
+plot(trues, "K_mapBool")
+
+mat = matrix.new<float>(2, 3, 0.0)
+for r = 0 to 1
+    for c = 0 to 2
+        mat.set(r, c, nz(close[r * 3 + c]))
+plot(mat.avg(), "K_matAvg")
+plot(mat.rows() * 10 + mat.columns(), "K_matShape")
+mi = matrix.new<int>(2, 2)
+mi.set(1, 1, bar_index)
+plot((na(mi.get(0, 0)) ? 1 : 0) + mi.get(1, 1) * 2, "K_matNa")
+ms = matrix.new<string>(1, 2, "ab")
+ms.set(0, 1, str.tostring(bar_index % 7))
+plot(str.length(ms.get(0, 0) + ms.get(0, 1)), "K_matStr")

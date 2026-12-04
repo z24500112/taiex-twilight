@@ -1,0 +1,122 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,280 ▼ −1.51% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-keywords-20261204.pine",
+  "source_sha256": "26473fada44c987138ac3e73f5b758eafe7a6fcf0db31518c8566d53440f0af9",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-keywords-20261204-2330-1D.json.gz",
+      "packed_sha256": "2eca3e48ed21657ab6144d993b99fc9ad21238b1baf9de6d2092f844eef1c06d",
+      "json_sha256": "3151424b7fdc51dc97469ee163afed3333890336edfdf28dfd84e7c6ea9cbeb1",
+      "captured": "2026-12-04T04:47:47.047Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7860,
+      "plots": 32,
+      "first": "1994-09-05",
+      "last": "2026-12-04",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "關鍵字",
+      "name": "as",
+      "columns": [
+        "K_ema2",
+        "K_donchian"
+      ]
+    },
+    {
+      "kind": "關鍵字",
+      "name": "break",
+      "columns": [
+        "K_break"
+      ]
+    },
+    {
+      "kind": "關鍵字",
+      "name": "continue",
+      "columns": [
+        "K_continue"
+      ]
+    },
+    {
+      "kind": "關鍵字",
+      "name": "by",
+      "columns": [
+        "K_by",
+        "K_down"
+      ]
+    },
+    {
+      "kind": "關鍵字",
+      "name": "to",
+      "columns": [
+        "K_by",
+        "K_down",
+        "K_break"
+      ]
+    },
+    {
+      "kind": "關鍵字",
+      "name": "in",
+      "columns": [
+        "K_forin",
+        "K_mapSum"
+      ]
+    },
+    {
+      "kind": "關鍵字",
+      "name": "else",
+      "columns": [
+        "K_else"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "na",
+      "columns": [
+        "K_naFloat",
+        "K_naInt",
+        "K_isNa",
+        "K_nz",
+        "K_naColor#color"
+      ]
+    },
+    {
+      "kind": "Annotations",
+      "name": "@version=",
+      "columns": [
+        "K_div",
+        "K_divConst",
+        "K_lazy",
+        "K_lazyAB"
+      ]
+    },
+    {
+      "kind": "內建",
+      "name": "map.new",
+      "columns": [
+        "K_mapSize",
+        "K_mapSum",
+        "K_mapOrder",
+        "K_mapBool"
+      ]
+    },
+    {
+      "kind": "內建",
+      "name": "matrix.new",
+      "columns": [
+        "K_matAvg",
+        "K_matShape",
+        "K_matNa",
+        "K_matStr"
+      ]
+    }
+  ]
+}

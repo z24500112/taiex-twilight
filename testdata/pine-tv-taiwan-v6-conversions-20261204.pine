@@ -1,0 +1,48 @@
+//@version=6
+indicator("P v6 conversions", precision=16, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+// @check 執行語意/"na 與型別轉換" C_int C_intNeg C_float C_boolNa C_boolNum C_strNum C_strBad C_roundNa C_intNa C_naArith C_naCmp C_tern C_strNa C_colorNa#color
+// @check 執行語意/運算子與優先序 C_prec1 C_prec2 C_prec3 C_prec4
+// @check 執行語意/腳本輸入 C_inSma C_inTf C_inSrc
+
+x = close / 7
+plot(int(x), "C_int")
+plot(int(-x), "C_intNeg")
+plot(float(bar_index) / 3, "C_float")
+float maybe = bar_index % 5 == 0 ? na : close
+plot(bool(maybe) ? 1 : 0, "C_boolNa")
+plot(bool(bar_index % 3) ? 1 : 0, "C_boolNum")
+plot(str.tonumber(str.tostring(bar_index % 9) + ".5"), "C_strNum")
+plot(str.tonumber((bar_index % 2 == 0 ? "x" : "") + str.tostring(bar_index % 3)), "C_strBad")
+plot(math.round(maybe), "C_roundNa")
+plot(int(maybe), "C_intNa")
+plot(maybe + 1, "C_naArith")
+plot(maybe > close ? 1 : 0, "C_naCmp")
+plot(bar_index % 4 == 0 ? na : int(bar_index / 2), "C_tern")
+string sv = bar_index % 6 == 0 ? na : "ab"
+plot(na(sv) ? -1 : str.length(sv), "C_strNa")
+plot(close, "C_colorNa", color = bar_index % 3 == 0 ? color(na) : color.blue)
+
+plot(bar_index % 5 * 2 + 1, "C_prec1")
+plot(-bar_index % 7 - 3 * 2, "C_prec2")
+plot(close > open and close > close[1] or not (high > low) ? 1 : 0, "C_prec3")
+plot(2 + bar_index * 3 / 4 - 1, "C_prec4")
+
+len = input.int(10, "Length", minval=2)
+useHl = input.bool(false, "Use HL")
+src = input.source(close, "Source")
+tfIn = input.timeframe("", "Timeframe")
+plot(ta.sma(useHl ? hl2 : src, len), "C_inSma")
+plot(timeframe.in_seconds(tfIn), "C_inTf")
+plot(src - close, "C_inSrc")
+
+plot(hour(time, "UTC"), "Z_hourUtc")
+plot(hour(time, "America/New_York") * 100 + minute(time, "America/New_York"), "Z_hourNy")
+plot(dayofweek(time, "UTC+14"), "Z_dowFar")
+plot(na(time(timeframe.period, "0900-1330:23456")) ? 0 : 1, "Z_inSession")
+plot(str.tonumber(str.format_time(time_close, "yyyyMMdd", "UTC-3")), "Z_fmt")

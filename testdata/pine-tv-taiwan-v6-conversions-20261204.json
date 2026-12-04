@@ -1,0 +1,66 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,285 ▼ −1.3% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-conversions-20261204.pine",
+  "source_sha256": "7593568faf95914bc851ed38805886f8ae542559382a08aff94f23334f528cd6",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-conversions-20261204-2330-1D.json.gz",
+      "packed_sha256": "fae157ad1da8d46e4c475d75a5d7b55d6fc17cba032eaea3e98771531fed08ad",
+      "json_sha256": "0fe5b9fd68ff3379919f7e11e3f29f69bdae583926c06ca1e08168db8421d819",
+      "captured": "2026-12-04T04:52:56.016Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7860,
+      "plots": 33,
+      "first": "1994-09-05",
+      "last": "2026-12-04",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "執行語意",
+      "name": "na 與型別轉換",
+      "columns": [
+        "C_int",
+        "C_intNeg",
+        "C_float",
+        "C_boolNa",
+        "C_boolNum",
+        "C_strNum",
+        "C_strBad",
+        "C_roundNa",
+        "C_intNa",
+        "C_naArith",
+        "C_naCmp",
+        "C_tern",
+        "C_strNa",
+        "C_colorNa#color"
+      ]
+    },
+    {
+      "kind": "執行語意",
+      "name": "運算子與優先序",
+      "columns": [
+        "C_prec1",
+        "C_prec2",
+        "C_prec3",
+        "C_prec4"
+      ]
+    },
+    {
+      "kind": "執行語意",
+      "name": "腳本輸入",
+      "columns": [
+        "C_inSma",
+        "C_inTf",
+        "C_inSrc"
+      ]
+    }
+  ]
+}

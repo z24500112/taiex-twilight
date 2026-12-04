@@ -2049,7 +2049,7 @@ function evidenceFor(version, name) {
   return ['待逐項對照', '']
 }
 
-const behaviors = ['歷史逐棒執行', '即時更新與 rollback', 'var 與歷史序列', 'na 與型別轉換', '函式與作用域',
+export const behaviors = ['歷史逐棒執行', '即時更新與 rollback', 'var 與歷史序列', 'na 與型別轉換', '函式與作用域',
   '運算子與優先序', '腳本輸入', '主圖、副圖與繪圖座標', '交易時段、調整價與時區', '跨週期 gaps 與 lookahead',
   '函式庫版本解析', '策略成交模型、滑價、費用與數量', '資料錯誤、缺值與資源限制']
 
