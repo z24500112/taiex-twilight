@@ -185,6 +185,19 @@ func (s *Server) VerifyProvider(ctx context.Context) (map[string]any, error) {
 	return result, nil
 }
 
+// jobOwnerInfo adds to a job row j who started it and, for a screening or a
+// backtest, what it runs, so the data center tells members' tasks apart.
+const jobOwnerInfo = `jsonb_build_object(
+ 'creator',(SELECT COALESCE(NULLIF(u.display_name,''),u.username) FROM users u WHERE u.id=j.created_by),
+ 'subject',CASE j.kind
+  WHEN 'screening' THEN (SELECT jsonb_build_object('date',r.date,'start',r.range_start,'end',r.range_end,
+    'symbols',CASE WHEN jsonb_typeof(r.definition->'symbols')='array' THEN jsonb_array_length(r.definition->'symbols') END)
+    FROM screening_runs r WHERE r.job_id=j.id ORDER BY r.id DESC LIMIT 1)
+  WHEN 'backtest' THEN (SELECT jsonb_build_object('strategy',st.name,'version',v.version,'start',b.start_date,'end',b.end_date)
+    FROM backtests b JOIN strategy_versions v ON v.id=b.version_id JOIN strategies st ON st.id=v.strategy_id
+    WHERE b.job_id=j.id ORDER BY b.id DESC LIMIT 1)
+ END)`
+
 func (s *Server) jobs(w http.ResponseWriter, r *http.Request) {
 	page := boundedInt(r.URL.Query().Get("page"), 1, 1, 100000)
 	size := boundedInt(r.URL.Query().Get("page_size"), 10, 1, 100)
@@ -195,13 +208,23 @@ func (s *Server) jobs(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, "不支援的工作狀態")
 		return
 	}
+	// An administrator sees every member's screenings and backtests along
+	// with the system's jobs, and can list either alone.
+	scope := r.URL.Query().Get("scope")
+	switch scope {
+	case "", "system", "user":
+	default:
+		fail(w, http.StatusBadRequest, "不支援的工作範圍")
+		return
+	}
 	// A single statement keeps counts and page contents in the same database snapshot.
 	rows, e := s.S.JSON(r.Context(), `WITH ranked_jobs AS (
  SELECT jobs.*,CASE state
   WHEN 'running' THEN 0 WHEN 'waiting' THEN 1 WHEN 'paused' THEN 2 WHEN 'queued' THEN 3
   WHEN 'completed' THEN 4 WHEN 'completed_with_errors' THEN 4
   WHEN 'needs_input' THEN 5
-  ELSE 6 END AS status_order FROM jobs WHERE ($7 AND kind NOT IN ('backtest','screening')) OR (kind IN ('backtest','screening') AND created_by=$6)
+  ELSE 6 END AS status_order FROM jobs WHERE ($7 OR (kind IN ('backtest','screening') AND created_by=$6))
+  AND ($8::text='' OR ($8='user')=(kind IN ('backtest','screening')))
 ), filtered_jobs AS (
  SELECT * FROM ranked_jobs WHERE ($3::text='' OR state=$3 OR ($3='completed' AND state='completed_with_errors')
  OR ($3='errors' AND state IN ('needs_input','completed_with_errors') AND resolved_at IS NULL)
@@ -215,12 +238,12 @@ func (s *Server) jobs(w http.ResponseWriter, r *http.Request) {
  LEAST($1::int,GREATEST(1,(total+$2::int-1)/$2::int)) AS page FROM counts
 )
 SELECT jsonb_build_object(
- 'items',(SELECT COALESCE(jsonb_agg(to_jsonb(j)-'status_order' ORDER BY j.status_order,j.id DESC),'[]'::jsonb)
+ 'items',(SELECT COALESCE(jsonb_agg(to_jsonb(j)-'status_order' || `+jobOwnerInfo+` ORDER BY j.status_order,j.id DESC),'[]'::jsonb)
    FROM (SELECT * FROM filtered_jobs ORDER BY status_order,id DESC LIMIT $2 OFFSET (p.page-1)*$2) j),
  'total',p.total,'page',p.page,'page_size',$2::int,'total_pages',p.total_pages,'state',$3::text,'server_time',clock_timestamp(),
  'active_job',(SELECT to_jsonb(j)-'status_order' FROM ranked_jobs j WHERE state IN ('running','needs_input','waiting','queued')
-   ORDER BY status_order,id DESC LIMIT 1)
-) FROM pagination p`, page, size, state, r.URL.Query().Get("kind"), r.URL.Query().Get("q"), user(r).ID, user(r).admin())
+   AND (kind NOT IN ('backtest','screening') OR created_by=$6) ORDER BY status_order,id DESC LIMIT 1)
+) FROM pagination p`, page, size, state, r.URL.Query().Get("kind"), r.URL.Query().Get("q"), user(r).ID, user(r).admin(), scope)
 	if e != nil {
 		s.dbError(w, e)
 		return
@@ -295,7 +318,7 @@ func (s *Server) jobDetail(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, "工作編號不正確")
 		return
 	}
-	rows, e := s.S.JSON(r.Context(), "SELECT to_jsonb(j) FROM jobs j WHERE id=$1 AND (($3 AND kind NOT IN ('backtest','screening')) OR (kind IN ('backtest','screening') AND created_by=$2))", jobID, user(r).ID, user(r).admin())
+	rows, e := s.S.JSON(r.Context(), "SELECT to_jsonb(j) || "+jobOwnerInfo+" FROM jobs j WHERE id=$1 AND ($3 OR (kind IN ('backtest','screening') AND created_by=$2))", jobID, user(r).ID, user(r).admin())
 	if e != nil {
 		s.dbError(w, e)
 		return
@@ -356,7 +379,7 @@ func (s *Server) jobControl(w http.ResponseWriter, r *http.Request) {
 	}
 	defer tx.Rollback(r.Context())
 	var current string
-	if e = tx.QueryRow(r.Context(), "SELECT state FROM jobs WHERE id=$1 AND (($3 AND kind NOT IN ('backtest','screening')) OR (kind IN ('backtest','screening') AND created_by=$2)) FOR UPDATE", jobID, user(r).ID, user(r).admin()).Scan(&current); e != nil {
+	if e = tx.QueryRow(r.Context(), "SELECT state FROM jobs WHERE id=$1 AND ($3 OR (kind IN ('backtest','screening') AND created_by=$2)) FOR UPDATE", jobID, user(r).ID, user(r).admin()).Scan(&current); e != nil {
 		fail(w, 404, "找不到工作")
 		return
 	}

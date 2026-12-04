@@ -475,11 +475,12 @@ func (s *Server) jobSchedules(w http.ResponseWriter, r *http.Request) {
 		}
 		items = append(items, entry)
 	}
-	counts, e := s.S.JSON(r.Context(), `WITH visible AS(SELECT * FROM jobs WHERE kind NOT IN ('backtest','screening') OR created_by=$1)
+	// An administrator's counts include every member's screenings and backtests.
+	counts, e := s.S.JSON(r.Context(), `WITH visible AS(SELECT * FROM jobs)
  SELECT jsonb_build_object('state',CASE WHEN resolved_at IS NOT NULL THEN 'resolved' ELSE state END,'count',count(*))
  FROM visible GROUP BY CASE WHEN resolved_at IS NOT NULL THEN 'resolved' ELSE state END
  UNION ALL SELECT jsonb_build_object('state','data_pending','count',count(*)) FROM visible j
- WHERE EXISTS(SELECT 1 FROM job_items i WHERE i.job_id=j.id AND i.state='pending' AND i.retry_kind IN ('source_missing','publication'))`, user(r).ID)
+ WHERE EXISTS(SELECT 1 FROM job_items i WHERE i.job_id=j.id AND i.state='pending' AND i.retry_kind IN ('source_missing','publication'))`)
 	if e != nil {
 		s.dbError(w, e)
 		return

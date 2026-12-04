@@ -1,0 +1,88 @@
+import type { ReactNode } from 'react'
+import { dateText, fmt, labels, timeText, type Row } from '../api'
+import { publicText } from '../display'
+import { JobRetrySchedule } from './JobRetrySchedule'
+import './JobList.css'
+
+// What a job is for, beside its kind: the scheduler and recovery paths set a
+// purpose that tells two jobs of the same kind apart.
+const purposes: Record<string, string> = {
+  'backtest': '回測資料準備', 'minute-correction': '分鐘校正', 'release-dataset': '發布後更新', 'intraday-recovery': '盤中缺口回補',
+  'chip-history': '主力分點歷史', 'chip-history-core': '主力分點歷史', 'chip-market-daily': '主力每日', 'tracked-branches': '追蹤分點',
+  'main-window': '主要區間', 'daily-gap-retry': '每日缺口重試', 'auto-quality': '自動查核', 'daily-quality': '每日查核',
+  'scheduled-quality': '排程查核', 'deferred-quality': '延後查核', 'auto-analysis': '自動重算', 'current-analysis': '最新日重算',
+  'daily-analysis': '每日重算', 'daily-core': '每日核心', 'history-gaps': '歷史缺口', 'release-daily': '每日發布',
+}
+
+export const userTaskKinds = ['screening', 'backtest']
+
+const range = (start?: string, end?: string) => start && end && start !== end ? `${dateText(start)}～${dateText(end)}` : start || end ? dateText(start || end) : ''
+
+// One line that says what the job works on: the member's screening date or
+// strategy, or the datasets, period and stocks of a download.
+export function jobSubject(job: Row, datasetName: (id: string) => string): string {
+  const s = job.subject, p = job.params || {}
+  if (job.kind === 'screening') {
+    if (!s) return ''
+    return [`選股日 ${dateText(s.date)}`, s.start && s.end ? `區間 ${range(s.start, s.end)}` : '', s.symbols ? `指定 ${fmt(s.symbols)} 檔` : '全市場'].filter(Boolean).join(' · ')
+  }
+  if (job.kind === 'backtest') {
+    if (!s) return ''
+    return [`${s.strategy}${s.version ? ' v' + s.version : ''}`, range(s.start, s.end)].filter(Boolean).join(' · ')
+  }
+  const datasets: string[] = Array.isArray(p.datasets) ? p.datasets : []
+  const names = datasets.slice(0, 2).map(datasetName).join('、') + (datasets.length > 2 ? ` 等 ${datasets.length} 項` : '')
+  const symbols: string[] = Array.isArray(p.symbols) ? p.symbols : []
+  const stocks = symbols.length === 1 ? symbols[0] : symbols.length ? `${fmt(symbols.length)} 檔` : ''
+  return [names, range(p.start, p.end), stocks].filter(Boolean).join(' · ')
+}
+
+type Props = {
+  items: Row[]
+  serverTime?: string
+  selected: number | null
+  onSelect: (id: number | null) => void
+  onControl: (id: number, action: string) => void
+  datasetName: (id: string) => string
+  icon: (name: string, size?: number) => ReactNode
+}
+
+// The data center's job list: one compact row a job, with what it works on,
+// who started a member's task, its state, progress and the next retry.
+export function JobList({ items, serverTime, selected, onSelect, onControl, datasetName, icon }: Props) {
+  return <div className="job-list">{items.map(j => {
+    const user = userTaskKinds.includes(j.kind)
+    const subject = jobSubject(j, datasetName)
+    const purpose = purposes[j.params?.purpose] || ''
+    const percent = j.total ? Math.min(100, j.done / j.total * 100) : 0
+    const state = j.resolved_at ? 'resolved' : j.state
+    return <div className={'job-line' + (selected === j.id ? ' selected' : '') + (user ? ' user-task' : '')} key={j.id}>
+      <div className="job-line-icon" aria-hidden>{icon(user ? (j.kind === 'backtest' ? 'chart' : 'sliders') : j.kind === 'recalculate' ? 'sliders' : 'database', 15)}</div>
+      <div className="job-line-main">
+        <div className="job-line-title">
+          <button className="link-button" aria-expanded={selected === j.id} onClick={() => onSelect(selected === j.id ? null : j.id)}>{labels[j.kind] || j.kind}</button>
+          <small>#{j.id}</small>
+          {purpose && <span className="job-tag">{purpose}</span>}
+          {user && j.creator && <span className="job-tag job-owner" title="建立者">{icon('users', 11)}{j.creator}</span>}
+          <span className={'badge ' + state}>{labels[state] || state}</span>
+        </div>
+        <p className="job-line-detail" title={[subject, publicText(j.resolution || j.message || '')].filter(Boolean).join('\n')}>
+          {subject && <span className="job-subject">{subject}</span>}
+          <span>{publicText(j.resolution || j.message || '等待背景程序處理')}</span>
+        </p>
+        <JobRetrySchedule state={j.state} nextRun={j.next_run} serverTime={serverTime} compact/>
+      </div>
+      <div className="job-line-progress" title={`${fmt(j.done)} / ${fmt(j.total)} 項`}>
+        <div role="progressbar" aria-label="完成進度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={j.total ? Math.round(percent) : undefined}><i style={{ width: percent + '%' }}/></div>
+        <span>{j.total ? `${fmt(j.done)} / ${fmt(j.total)}` : '準備中'}</span>
+      </div>
+      <time className="job-line-time" dateTime={j.updated_at}>{timeText(j.updated_at)}</time>
+      <div className="job-line-actions">
+        {['running', 'queued', 'waiting'].includes(j.state) && <button title="暫停" aria-label={`暫停工作 #${j.id}`} onClick={() => onControl(j.id, 'pause')}>{icon('pause', 13)}</button>}
+        {['paused', 'needs_input'].includes(j.state) && <button title="續跑" onClick={() => onControl(j.id, 'resume')}>{icon('play', 13)}續跑</button>}
+        {!j.resolved_at && ['completed', 'completed_with_errors', 'needs_input', 'waiting'].includes(j.state) && !(user && ['completed', 'completed_with_errors'].includes(j.state)) &&
+          <button title="重試缺口" onClick={() => onControl(j.id, 'retry')}>{icon('refresh', 13)}重試</button>}
+      </div>
+    </div>
+  })}</div>
+}
