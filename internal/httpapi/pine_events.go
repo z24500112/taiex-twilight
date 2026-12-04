@@ -646,7 +646,14 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		if tsmc {
 			switch key.Field {
 			case "actual":
-				writePineTSMCEarnings(w, end, pineTSMCEarnings, "台積電 6-K 盈餘新聞稿與 SEC 受理時間")
+				// Quarters before the 6-K series read the provider's EPS, dated
+				// by TSMC's results conferences as for every issuer.
+				history, err := s.pineEarningsBefore(r.Context(), code, end, pineTSMCEarnings[0].Time)
+				if err != nil {
+					s.dbError(w, err)
+					return
+				}
+				writePineTSMCEarnings(w, end, append(history, pineTSMCEarnings...), "台積電 6-K 盈餘新聞稿與 SEC 受理時間；之前的季度為季 EPS 與公開資訊觀測站法說會")
 				return
 			case "standardized":
 				writePineTSMCEarnings(w, end, pineTSMCStandardizedEarnings, "台積電合併財報稀釋 EPS 附註與 SEC 受理時間")
@@ -659,7 +666,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 		}
 		// Reported quarterly EPS gives the actual earnings of every issuer.
 		// The site holds no diluted EPS or analyst estimates, so those series are empty.
-		dataSQL, dataset, unit = pineGenericEarningsRows, "TaiwanStockFinancialStatements 季 EPS 與法定申報期限", "TWD/share"
+		dataSQL, dataset, unit = pineGenericEarningsRows, "TaiwanStockFinancialStatements 季 EPS、公開資訊觀測站法說會與法定申報期限", "TWD/share"
 		if key.Field != "actual" {
 			dataSQL = pineNoEarningsRows
 		}

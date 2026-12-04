@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"context"
 	_ "embed"
 	"encoding/json"
 	"math"
@@ -126,4 +127,27 @@ func writePineTSMCEarnings(w http.ResponseWriter, end string, points []pineEvent
 		}
 	}
 	write(w, 200, map[string]any{"items": items, "dataset": source, "unit": "TWD/share"})
+}
+
+// pineEarningsBefore is an issuer's quarterly EPS dated as for every issuer
+// (pineGenericEarningsRows), for the quarters announced before a time.
+func (s *Server) pineEarningsBefore(ctx context.Context, code, end string, before int64) ([]pineEventPoint, error) {
+	rows, err := s.S.DB.Query(ctx, pineGenericEarningsRows, code, end)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var points []pineEventPoint
+	for rows.Next() {
+		var stamp time.Time
+		var value float64
+		var day time.Time
+		if err := rows.Scan(&stamp, &value, &day); err != nil {
+			return nil, err
+		}
+		if stamp.UnixMilli() < before {
+			points = append(points, pineEventPoint{Time: stamp.UnixMilli(), Value: &value})
+		}
+	}
+	return points, rows.Err()
 }

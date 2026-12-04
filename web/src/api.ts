@@ -32,7 +32,7 @@ export const labels: Record<string, string> = {
   completed: '已完成', completed_with_errors: '完成，含失敗項目', fetched: '已取得',
   pending: '待處理', failed: '失敗', no_data: '來源無資料', source_missing: '來源缺資料', skipped: '已略過', no_trades: '當日無成交', unavailable: '權限不足', subscription_required: '需付費或補檔',
   prices: '日行情', institutions: '法人買賣', shares: '歷史發行股數', broker: '主力集中度', analysis: 'SOP 分析',
-  market_data:'指數／期貨資料',index_daily:'指數日行情',future_daily:'臺指期日行情',taiex_minute:'加權指數分鐘',tpex_minute:'櫃買指數分鐘',future_minute:'臺指期分鐘',contracts:'期貨合約對照',expiry:'合約到期日',index:'指數',future:'期貨',taifex:'期交所',screening: '多條件快速選股', backtest: '策略回測', quality_audit: '缺漏原因查核', datasets: '擴充資料／分鐘校正', bootstrap: '首次五年匯入', sync: '歷史補抓', daily: '每日盤後更新', recalculate: '分析重算', official: '官方補缺與核對', 'mops-income': '觀測站損益表補抓', MOPSIncomeStatement: '公開資訊觀測站綜合損益表',
+  market_data:'指數／期貨資料',index_daily:'指數日行情',future_daily:'臺指期日行情',taiex_minute:'加權指數分鐘',tpex_minute:'櫃買指數分鐘',future_minute:'臺指期分鐘',contracts:'期貨合約對照',expiry:'合約到期日',index:'指數',future:'期貨',taifex:'期交所',screening: '多條件快速選股', backtest: '策略回測', quality_audit: '缺漏原因查核', datasets: '擴充資料／分鐘校正', bootstrap: '首次五年匯入', sync: '歷史補抓', daily: '每日盤後更新', recalculate: '分析重算', official: '官方補缺與核對', 'mops-income': '觀測站損益表補抓', 'mops-conferences': '觀測站法說會更新', MOPSIncomeStatement: '公開資訊觀測站綜合損益表', MOPSInvestorConference: '公開資訊觀測站法人說明會',
   finmind: '系統籌碼算法・十五分點', excel: 'Excel 原始指標'
 }
 

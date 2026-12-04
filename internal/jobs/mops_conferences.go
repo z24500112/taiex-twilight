@@ -79,6 +79,25 @@ func ImportMOPSConferences(ctx context.Context, s *store.Store, o *provider.Offi
 	return nil
 }
 
+// mopsConferenceStep runs a scheduled conference import: the month before,
+// of and after the job's date, which catches late listings and conferences
+// announced ahead.
+func (w *Worker) mopsConferenceStep(ctx context.Context, j job) error {
+	day, err := time.Parse(time.DateOnly, j.Params.End)
+	if err != nil {
+		day = store.TaipeiNow()
+	}
+	month := time.Date(day.Year(), day.Month(), 1, 0, 0, 0, 0, time.UTC)
+	from, to := month.AddDate(0, -1, 0).Format("2006-01"), month.AddDate(0, 1, 0).Format("2006-01")
+	err = ImportMOPSConferences(ctx, w.S, provider.NewOfficialWithStore(w.S), from, to, 2*time.Second, func(message string) {
+		w.S.DB.Exec(ctx, "UPDATE jobs SET message=$2,updated_at=now() WHERE id=$1", j.ID, "公開資訊觀測站法人說明會 · "+message)
+	})
+	if err != nil {
+		return err
+	}
+	return w.finish(ctx, j)
+}
+
 func saveMOPSConferences(ctx context.Context, s *store.Store, market string, conferences []provider.MOPSConference) error {
 	tx, err := s.DB.Begin(ctx)
 	if err != nil {

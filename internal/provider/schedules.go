@@ -11,6 +11,10 @@ import (
 // (jobs.MOPSIncomeDataset).
 const MOPSIncomeSchedule = "MOPSIncomeStatement"
 
+// MOPSConferenceSchedule is the scheduled dataset of the MOPS investor
+// conference import (jobs.MOPSConferenceDataset).
+const MOPSConferenceSchedule = "MOPSInvestorConference"
+
 type ReleaseSchedule struct {
 	Dataset     string `json:"dataset"`
 	Name        string `json:"name"`
@@ -75,6 +79,11 @@ func ReleaseSchedules() []ReleaseSchedule {
 	out = append(out, ReleaseSchedule{Dataset: MOPSIncomeSchedule, Name: "公開資訊觀測站綜合損益表", Check: "22:00", Timezone: "Asia/Taipei",
 		Basis: "本站檢查時間；補抓 FinMind 季報已到站、尚未有觀測站損益表的股票與季別", Reference: "https://mopsov.twse.com.tw/mops/web/t164sb01",
 		Frequency: "quarterly", Query: "逐股逐季", Weekdays: []int{0, 1, 2, 3, 4, 5, 6}})
+	// Investor conferences, which date the quarters' earnings: every listed and
+	// OTC company of the last, current and next month, two requests a month.
+	out = append(out, ReleaseSchedule{Dataset: MOPSConferenceSchedule, Name: "公開資訊觀測站法人說明會", Check: "20:30", Timezone: "Asia/Taipei",
+		Basis: "本站檢查時間；重新讀取上月至下月的上市、上櫃法說會一覽", Reference: "https://mopsov.twse.com.tw/mops/web/t100sb02_1",
+		Frequency: "daily", Query: "逐月、上市與上櫃各一次", Weekdays: []int{0, 1, 2, 3, 4, 5, 6}})
 	out = append(out, ReleaseSchedule{Dataset: "official-core", Name: "官方行情／法人／股數核對", Check: "21:10", Timezone: "Asia/Taipei", Basis: "本站核對時間（核心來源發布後）", Reference: "https://www.tpex.org.tw/", Frequency: "daily", Query: "市場整批核對", Weekdays: []int{1, 2, 3, 4, 5}, Core: true, TradingDays: true})
 	return out
 }
