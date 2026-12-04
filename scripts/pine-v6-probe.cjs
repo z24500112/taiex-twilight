@@ -334,7 +334,11 @@ async function main() {
         try {
           const dataset = await loadPineDataset(symbol, resolution, site.through, site.read, undefined, {adjustment: mode})
           const bars = dataset.bars.map(b => ({time: b.openTime, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume, closeTime: b.closeTime}))
-          for (const timeframe of timeframes) feeds.push({symbol: ticker, timeframe, bars, adjusted: true})
+          // Once the bars load, the engine also asks for the adjusted
+          // ticker's symbol information, which the stock page's feed derives
+          // from the same instrument.
+          const symbolInfo = await site.symbolInfo(ticker)
+          for (const timeframe of timeframes) feeds.push({symbol: ticker, timeframe, bars, symbolInfo, adjusted: true})
         } catch (error) {
           for (const timeframe of timeframes) feeds.push({symbol: ticker, timeframe, error: {message: error.message, status: error.status}})
         }

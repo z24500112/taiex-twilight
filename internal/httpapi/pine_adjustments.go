@@ -295,17 +295,42 @@ func (s *Server) pineAdjustments(w http.ResponseWriter, r *http.Request) {
 }
 
 // An imported series has explicit provenance, including when its items are empty.
-// Native fallback requires a successful fetch spanning the requested dates. A range
-// whose only evidence is the importer's "no_data" marker is inconclusive.
+// Native fallback requires a fetch spanning the requested dates. A range the
+// provider answered without rows ("no_data") counts as a range without actions
+// only for a listed or OTC stock under the daily price limit, and only when
+// its prices agree: every opening gap beyond the limit (12%) must fall on a
+// recorded ex-rights, split, par value or capital reduction date, since a
+// split or a par value change moves the price far more.
 func actionCoverage(ctx context.Context, tx pgx.Tx, code, dataset, from, end string) error {
-	var complete bool
-	err := tx.QueryRow(ctx, `SELECT COALESCE(range_agg(daterange(start_date,end_date,'[]'))
-		@> daterange($3::date,$4::date,'(]'),false) FROM coverage
-		WHERE symbol IN ('',$1) AND dataset=$2 AND status IN ('fetched','verified')`, code, dataset, from, end).Scan(&complete)
-	if err == nil && !complete {
+	var fetched, answered, limited bool
+	err := tx.QueryRow(ctx, `SELECT
+		COALESCE(range_agg(daterange(start_date,end_date,'[]')) FILTER (WHERE status IN ('fetched','verified'))
+		  @> daterange($3::date,$4::date,'(]'),false),
+		COALESCE(range_agg(daterange(start_date,end_date,'[]')) @> daterange($3::date,$4::date,'(]'),false),
+		EXISTS(SELECT 1 FROM instruments WHERE symbol=$1 AND kind='stock' AND market IN ('twse','tpex'))
+		FROM coverage WHERE symbol IN ('',$1) AND dataset=$2 AND status IN ('fetched','verified','no_data')`,
+		code, dataset, from, end).Scan(&fetched, &answered, &limited)
+	if err != nil || fetched {
+		return err
+	}
+	if !answered || !limited {
 		return adjustmentError("缺少 " + dataset + " 於 " + from + " 至 " + end + " 的企業行動涵蓋證據")
 	}
-	return err
+	var gap *string
+	if err = tx.QueryRow(ctx, `WITH bars AS (
+		  SELECT date,open,lag(close) OVER (ORDER BY date) AS previous FROM prices
+		  WHERE symbol=$1 AND date BETWEEN $2::date-interval '30 days' AND $3::date)
+		SELECT min(b.date)::text FROM bars b WHERE b.date>$2::date AND b.previous>0 AND b.open>0
+		  AND (b.open/b.previous>1.12 OR b.open/b.previous<0.88)
+		  AND NOT EXISTS(SELECT 1 FROM dataset_records d WHERE d.symbol=$1 AND d.date=b.date AND d.dataset IN
+		    ('TaiwanStockDividendResult','TaiwanStockSplitPrice','TaiwanStockParValueChange','TaiwanStockCapitalReductionReferencePrice'))`,
+		code, from, end).Scan(&gap); err != nil {
+		return err
+	}
+	if gap != nil {
+		return adjustmentError(dataset + " 在 " + from + " 至 " + end + " 回報無資料，但 " + *gap + " 的開盤價超出漲跌幅且沒有企業行動紀錄")
+	}
+	return nil
 }
 
 type actionSeries struct {

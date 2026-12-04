@@ -10,7 +10,8 @@
 //
 // A row passes when that report was produced by the build being checked, the
 // index, the captures and the program still have their recorded digests, the
-// comparison covers the verification window from 2021-01-01, and every column
+// comparison covers the verification window from 2021-01-01 (or from the first
+// day of the site's own prices that it reads), and every column
 // of the row was compared with no difference on every capture and on at least
 // one valid bar of some capture.
 import {createHash} from 'node:crypto'
@@ -18,6 +19,23 @@ import {existsSync, readdirSync, readFileSync} from 'node:fs'
 
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 const windowStart = Date.parse('2021-01-01T00:00:00+08:00')
+
+// Where the comparison must start. A probe that builds bars from the site's own
+// daily prices (adjustment.dividends or splits, scripts/pine-v6-probe.cjs)
+// compares from the first day the site holds, as the verification window
+// starts at the first comparable bar of each data source: its index names that
+// day (scripts/pine-tv-ingest.mjs --from) and it must be the first day of every
+// price history in the probe's site snapshot (2330: 2021-08-02).
+function siteWindowStart(index, testdata) {
+  if (!index.from || !index.site) return windowStart
+  let snapshot
+  try { snapshot = JSON.parse(readFileSync(testdata(index.site.file), 'utf8')) } catch { return windowStart }
+  const starts = Object.entries(snapshot.responses ?? {})
+    .filter(([path, answer]) => path.startsWith('/prices/') && answer?.status === 200)
+    .map(([, answer]) => answer.body?.available_from)
+  if (!starts.length || !starts.every(day => /^\d{4}-\d{2}-\d{2}$/.test(day ?? '') && day === index.from)) return windowStart
+  return Math.max(windowStart, Date.parse(index.from + 'T00:00:00+08:00'))
+}
 
 export function probeCertificates(parityDirectory, hash) {
   const certificates = new Map()
@@ -27,7 +45,7 @@ export function probeCertificates(parityDirectory, hash) {
     let report
     try { report = JSON.parse(readFileSync(new URL(file, parityDirectory), 'utf8')) } catch { continue }
     if (!/^[a-f0-9]{64}$/.test(report.runtime_sha256 ?? '') || (hash && report.runtime_sha256 !== hash)) continue
-    if (!(Date.parse(report.window_start) <= windowStart) || !existsSync(testdata(report.index ?? ''))) continue
+    if (!existsSync(testdata(report.index ?? ''))) continue
     const indexBytes = readFileSync(testdata(report.index))
     if (sha256(indexBytes) !== report.index_sha256) continue
     const index = JSON.parse(indexBytes)
@@ -36,6 +54,7 @@ export function probeCertificates(parityDirectory, hash) {
     if (sha256(source) !== index.source_sha256 || report.source_sha256 !== index.source_sha256) continue
     // A site snapshot that the replay read its symbol information from.
     if (index.site && (!existsSync(testdata(index.site.file)) || sha256(readFileSync(testdata(index.site.file))) !== index.site.sha256)) continue
+    if (!(Date.parse(report.window_start) <= siteWindowStart(index, testdata))) continue
     const captures = index.captures ?? []
     // A daily, weekly or monthly capture covers the window from 2021. An
     // intraday capture starts at the first bar the data source still serves.

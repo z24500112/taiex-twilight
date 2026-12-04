@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"fmt"
+	"strings"
 	"testing"
 )
 
@@ -204,5 +205,38 @@ func TestPineAdjustmentRevisionsUseOriginalEffectiveDay(t *testing.T) {
 		if item["volume"] != tc.volume || item["date"] != "2021-01-01" {
 			t.Fatal(item)
 		}
+	}
+}
+
+// A range the provider answered without rows counts as a range without
+// corporate actions for a price-limited stock whose opening gaps beyond the
+// daily limit all fall on recorded actions; an emerging stock still needs a
+// fetch.
+func TestPineExplicitAdjustmentsReadEmptyAnswers(t *testing.T) {
+	f := recoverySetup(t)
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('2330','台積電','twse','stock'),('7799','興櫃股','emerging','stock');
+		INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status,rows)
+		SELECT '',d,s,e,'finmind',st,0 FROM unnest(ARRAY['TaiwanStockSplitPrice','TaiwanStockParValueChange']) d
+		CROSS JOIN (VALUES (date '2021-08-01',date '2021-12-31','fetched'),(date '2022-01-01',date '2022-03-31','no_data')) v(s,e,st);
+		INSERT INTO prices(symbol,date,open,high,low,close,market,source,revision)
+		SELECT s,d::date,100,101,99,100,m,'test',1 FROM (VALUES ('2330','twse'),('7799','emerging')) x(s,m)
+		CROSS JOIN generate_series(date '2021-08-02',date '2022-03-31',interval '1 day') d`)
+	get := func(symbol string) (int, map[string]any) {
+		return otpHTTP(t, f.client, f.srv.URL, "GET", "/pine-adjustments/"+symbol+"?mode=splits&from=2021-08-02&end=2022-03-31", nil)
+	}
+	if status, out := get("TWSE:2330"); status != 200 {
+		t.Fatalf("empty answers without gaps: %d %#v", status, out)
+	}
+	f.sql(t, `UPDATE prices SET open=25,high=25,low=25,close=25 WHERE symbol='2330' AND date>='2022-02-14'`)
+	if status, out := get("TWSE:2330"); status != 422 || !strings.Contains(fmt.Sprint(out["error"]), "2022-02-14") {
+		t.Fatalf("unexplained gap: %d %#v", status, out)
+	}
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+		VALUES('TaiwanStockDividendResult','2330','2022-02-14','r','{"stock_id":"2330"}',1)`)
+	if status, out := get("TWSE:2330"); status != 200 {
+		t.Fatalf("gap on a recorded action: %d %#v", status, out)
+	}
+	if status, out := get("TPEX:7799"); status != 422 {
+		t.Fatalf("emerging stock: %d %#v", status, out)
 	}
 }

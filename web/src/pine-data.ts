@@ -313,7 +313,10 @@ export async function loadPineDataset(ticker: string, timeframe: string, cutoff:
           const cents=Math.round(n*100)
           const price=Number.isSafeInteger(centsPerNewShare) && Number.isSafeInteger(cents) && cents/100===n
             ? cents/centsPerNewShare : n/shareFactor
-          return price*cashFactor
+          // TradingView serves adjusted Taiwan prices to eight decimal places:
+          // 2330's dividend-adjusted 2021-08-02 open is 530.86233894, not
+          // 530.8623389382343 (testdata/pine-tv-taiwan-v6-adjustments-20261204).
+          return Math.round(price*cashFactor*1e8)/1e8
         }
         result[i]={...b,open:scaled(b.open),high:scaled(b.high),low:scaled(b.low),close:scaled(b.close),
           volume:b.volume==null?null:Number.isSafeInteger(shareFactor)?b.volume*shareFactor:b.volume/volumeDivisor}

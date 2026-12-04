@@ -6,9 +6,9 @@
   "captures": [
     {
       "file": "pine-tv-taiwan-v6-adjustments-20261204-2330-1D.json.gz",
-      "packed_sha256": "67c9557b73ee4de7481ff6fe8fbf3c2d9e64c5577fdbaa923cb84feeee7066e6",
-      "json_sha256": "d1bca86d26ebc2c087d699309da25dc95da459720b3d13da259e79e6d6fd4a3f",
-      "captured": "2026-12-04T04:59:09.585Z",
+      "packed_sha256": "d1ac3f39c90bc7dfb4b6c4a3ed6c8c42551d35bedc258f067a739c5db978db40",
+      "json_sha256": "7c2a574890fddb4e4a3d08267d4005c83c72f35705bd992967e7e446514e68aa",
+      "captured": "2026-12-04T19:41:56.346Z",
       "symbol": "TWSE_DLY:2330",
       "resolution": "1D",
       "session": "regular",
@@ -46,7 +46,7 @@
   ],
   "site": {
     "file": "pine-site-taiwan-v6-adjustments-20261204.json",
-    "sha256": "637cce6dc6e3b3fb69dcabe4ab2430e1233ad680b29b3c747de25913267654ea"
+    "sha256": "8d185126b4af517a92a95cf6dde8443a3037f2cc8beb2ee6e483471732edcf08"
   },
   "from": "2021-08-02"
 }
