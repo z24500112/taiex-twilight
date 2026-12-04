@@ -129,6 +129,9 @@ func (s *Server) readPineForecast(w http.ResponseWriter, r *http.Request, key pi
 	write(w, 200, map[string]any{"forecast": fields, "unit": currency, "dataset": source, "items": []pineEventPoint{}})
 }
 
+// FinMind dates a TaiwanStockDividend record by its record date, which falls
+// after the ex-date. A notice is known from its announcement date and from
+// when the site received it, so the record date must not limit the search.
 func (s *Server) forecastDividendNotice(r *http.Request, symbol string, cutoff int64) (map[string]float64, string, string, error) {
 	exchange, code, _ := strings.Cut(symbol, ":")
 	asOf := time.UnixMilli(cutoff).In(realtime.Taipei)
@@ -137,7 +140,7 @@ func (s *Server) forecastDividendNotice(r *http.Request, symbol string, cutoff i
 			AND p.available_at>=p.published_at AND p.source_url<>''
 		LEFT JOIN LATERAL (SELECT market FROM market_periods WHERE symbol=r.symbol AND from_date<=$2::date AND (to_date IS NULL OR to_date>=$2::date)
 			ORDER BY from_date DESC LIMIT 1) mp ON true
-		WHERE r.dataset='TaiwanStockDividend' AND r.symbol=$1 AND r.date<=$2::date
+		WHERE r.dataset='TaiwanStockDividend' AND r.symbol=$1
 		AND COALESCE(p.available_at,r.fetched_at)<=to_timestamp($3::double precision/1000)
 		AND CASE COALESCE(mp.market,i.market) WHEN 'twse' THEN 'TWSE' WHEN 'tpex' THEN 'TPEX' WHEN 'emerging' THEN 'TPEX' END=$4
 		AND r.payload->>'CashExDividendTradingDate'>=$2::text AND r.payload->>'AnnouncementDate'<=$2::text

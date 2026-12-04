@@ -53,11 +53,12 @@ func TestPineTSMCDividendMatchesPublicFactFields(t *testing.T) {
 
 func TestPineForecastsSelectOnlyKnownUpcomingRevisions(t *testing.T) {
 	f := recoverySetup(t)
+	// FinMind dates the record by its record date, after the ex-date.
 	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES ('2330','測試','twse','stock');
 		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision,fetched_at) VALUES
-		('TaiwanStockDividend','2330','2020-06-01','cash','{"AnnouncementDate":"2020-06-01","CashExDividendTradingDate":"2020-06-17","CashDividendPaymentDate":"2020-07-01","CashEarningsDistribution":2.25,"CashStatutorySurplus":0.25}',1,'2021-01-01');
+		('TaiwanStockDividend','2330','2020-06-23','cash','{"AnnouncementDate":"2020-06-01","CashExDividendTradingDate":"2020-06-17","CashDividendPaymentDate":"2020-07-01","CashEarningsDistribution":2.25,"CashStatutorySurplus":0.25}',1,'2021-01-01');
 		INSERT INTO research_publications(dataset,symbol,period,record_key,published_at,available_at,source_url,evidence,revision) VALUES
-		('TaiwanStockDividend','2330','2020-06-01','cash','2020-06-01T10:00:00+08','2020-06-03T09:00:00+08','https://mops.twse.com.tw','{}',1)`)
+		('TaiwanStockDividend','2330','2020-06-23','cash','2020-06-01T10:00:00+08','2020-06-03T09:00:00+08','https://mops.twse.com.tw','{}',1)`)
 	known := func(kind, date string) map[string]any {
 		t.Helper()
 		code, res := otpHTTP(t, f.client, f.srv.URL, "GET", "/pine-data/TWSE:2330?function=forecast&field="+kind+"&end="+date, nil)
@@ -126,7 +127,7 @@ func TestPineForecastsSelectOnlyKnownUpcomingRevisions(t *testing.T) {
 		t.Fatal(e)
 	}
 	a["kind"] = "dividends"
-	a["event_id"] = "TaiwanStockDividend/2020-06-01/cash"
+	a["event_id"] = "TaiwanStockDividend/2020-06-23/cash"
 	a["available_at"] = ms("2020-06-11")
 	send(a, 200)
 	if e := known("dividends", "2020-06-11"); len(e) != 0 {
