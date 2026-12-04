@@ -1,0 +1,19 @@
+//@version=6
+strategy("P v6 strategy directions", overlay=true, precision=16, calc_bars_count=10000, initial_capital=10000000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+fast = ta.sma(close, 10)
+slow = ta.sma(close, 30)
+if ta.crossover(fast, slow)
+    strategy.entry("L", strategy.long, qty = 1000)
+if ta.crossunder(fast, slow)
+    strategy.entry("S", strategy.short, qty = 1000)
+plot(strategy.position_size, "SD_size")
+plot(strategy.position_avg_price, "SD_avg_price")
+plot(strategy.closedtrades, "SD_closed")
+// @check Constants/strategy.long SD_size SD_avg_price SD_closed
+// @check Constants/strategy.short SD_size SD_avg_price SD_closed

@@ -1,0 +1,17 @@
+//@version=6
+indicator("P v6 barmerge", precision=16, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+plot(request.security(syminfo.tickerid, "W", close, gaps = barmerge.gaps_on), "BM_gaps_on")
+plot(request.security(syminfo.tickerid, "W", close, gaps = barmerge.gaps_off), "BM_gaps_off")
+plot(request.security(syminfo.tickerid, "W", close[1], lookahead = barmerge.lookahead_on), "BM_lookahead_on")
+plot(request.security(syminfo.tickerid, "W", close, lookahead = barmerge.lookahead_off), "BM_lookahead_off")
+plot(request.security(syminfo.tickerid, "W", high, gaps = barmerge.gaps_on, lookahead = barmerge.lookahead_on), "BM_both_on")
+// @check Constants/barmerge.gaps_on BM_gaps_on BM_both_on
+// @check Constants/barmerge.gaps_off BM_gaps_off
+// @check Constants/barmerge.lookahead_on BM_lookahead_on BM_both_on
+// @check Constants/barmerge.lookahead_off BM_lookahead_off

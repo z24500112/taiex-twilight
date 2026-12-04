@@ -1,0 +1,74 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,260 ▼ −2.38% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-barmerge-20261204.pine",
+  "source_sha256": "1b64b2e92546263520c7a558be27168fac9f55fe04d5a815b2c1d756a85463b9",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-barmerge-20261204-2330-1D.json.gz",
+      "packed_sha256": "e6c44d3f3f1f7cd240ff956fa045e2106457519c99e290848c38077ef12ddf7b",
+      "json_sha256": "01d5b44cb4434359400b1aeeda6e603f0a54c603f1f2fa527d65797d33e72b05",
+      "captured": "2026-12-04T06:06:56.910Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7860,
+      "plots": 11,
+      "first": "1994-09-05",
+      "last": "2026-12-04",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-barmerge-20261204-2330-1W.json.gz",
+      "packed_sha256": "fdcafb882393b52b86317b25cf02f3eff2a695baea7699c951d7e05c3c7d0a74",
+      "json_sha256": "94ddf9e08361bb8883f2a7c7ddd8fc15ee2e3cc603f611acac2aabde5daf731f",
+      "captured": "2026-12-04T06:07:24.606Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1W",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 1661,
+      "plots": 11,
+      "first": "1994-09-05",
+      "last": "2026-11-30",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Constants",
+      "name": "barmerge.gaps_on",
+      "columns": [
+        "BM_gaps_on",
+        "BM_both_on"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "barmerge.gaps_off",
+      "columns": [
+        "BM_gaps_off"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "barmerge.lookahead_on",
+      "columns": [
+        "BM_lookahead_on",
+        "BM_both_on"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "barmerge.lookahead_off",
+      "columns": [
+        "BM_lookahead_off"
+      ]
+    }
+  ]
+}

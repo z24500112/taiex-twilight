@@ -68,6 +68,10 @@ v6 對 na 的集合 ID 呼叫內建方法時，原生依類型停止：array 為
 
 換行探針（`pine-tv-taiwan-v6-wrapping-20261204`）在圓括號、方括號與函式呼叫內以 1 到 17 格不同縮排換行，包括函式引數、`array.from`、括號內的三元運算、`request.security` 的元組、巢狀呼叫、字串串接與歷史索引，台積電日 K 7 欄逐棒一致（「括號內換行」）。
 
+合併方式探針（`pine-tv-taiwan-v6-barmerge-20261204`）在台積電日 K 與週 K 以 `request.security` 取週 K，分別指定 `barmerge.gaps_on`、`barmerge.gaps_off`、`barmerge.lookahead_on`（搭配 `close[1]`）、`barmerge.lookahead_off`，以及缺口與前視同時開啟。日 K 1,437 根、週 K 304 根逐棒一致，四個常數列通過。策略方向探針（`pine-tv-taiwan-v6-strategy-directions-20261204`）在均線交叉時分別以 `strategy.long`、`strategy.short` 進場，反向進場即反手。台積電日 K 1,436 根的部位、均價與已平倉筆數逐棒一致。
+
+圖表狀態、時間函式與三支 `ta` 探針在 2026 年 12 月 4 日收盤後另擷取台積電 1、10、15、30 分 K，各 10,000 根，1 分 K 從 10 月 12 日起。這些擷取的最後一根都不是即時 K 棒。這四個週期的重播待做。
+
 匯入與註解探針（`pine-tv-taiwan-v6-imports-20261204`）原樣 `import TradingView/ta/14`，呼叫其中十個函式（`dema`、`tema`、`t3`、`trima`、`kama`、`ao`、`rms`、`vhf`、`highestSince`、`changePercent`），並帶 `@description`、`@variable`、`@type`、`@field`、`@enum`、`@function`、`@param`、`@returns` 註解。原生在設定中把四個參數改為非預設值（長度 7、倍數 1.5、來源 hl2、改用 EMA）後擷取；擷取另存參數的宣告，重播把與預設不同的值以標題帶入站內，並帶入站內內建的 TradingView 函式庫。2021 年起 13 列在台積電日 K 逐棒一致。`export` 需要在 TradingView 發布函式庫，`@strategy_alert_message` 只影響即時警示，維持待驗證。
 
 input 探針在台積電日 K 與 60 分 K 用預設值執行全部 13 種 `input.*` 與泛型 `input()` 的多載，含 `options`、列舉標題、時段、時間戳、週期與商品請求。數值逐棒 plot，字串在最後一根寫入表格。14 列都一致。

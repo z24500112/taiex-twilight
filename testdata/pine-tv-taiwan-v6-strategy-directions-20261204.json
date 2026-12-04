@@ -1,0 +1,45 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,260 ▼ −2.38% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-strategy-directions-20261204.pine",
+  "source_sha256": "6a56a5811415e2c27e0714751928e60dae95501b784b6763492247690cea4cef",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-strategy-directions-20261204-2330-1D.json.gz",
+      "packed_sha256": "030939410640a9de4b97f5e920393ff02c51910c16e2d03ef992e42a3a2c19fa",
+      "json_sha256": "d5b4386b5d8499e83b9f95f3db3080d4bb12e1605b35c7ee7c342d43398e4374",
+      "captured": "2026-12-04T06:07:00.688Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 9,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Constants",
+      "name": "strategy.long",
+      "columns": [
+        "SD_size",
+        "SD_avg_price",
+        "SD_closed"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "strategy.short",
+      "columns": [
+        "SD_size",
+        "SD_avg_price",
+        "SD_closed"
+      ]
+    }
+  ]
+}
