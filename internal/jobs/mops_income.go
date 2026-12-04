@@ -140,6 +140,24 @@ var mopsStatementPage = func(ctx context.Context, o *provider.Official, symbol s
 // verification period from 2021 needs the trailing quarters of 2020.
 const MOPSIncomeStart = "2020-03-31"
 
+// mopsReleaseStart is where a nightly update of the MOPS statements and notes
+// starts: six months before its date, the quarter just filed and the one
+// before it, late filers included. The nightly jobs run in the post-close
+// window ahead of other downloads, so the quarters before are left to the
+// backfill imports (twstock mops-income / mops-function) instead of queuing
+// the whole history every night.
+func mopsReleaseStart(date string) string {
+	t, err := time.Parse(time.DateOnly, date)
+	if err != nil {
+		return MOPSIncomeStart
+	}
+	start := t.AddDate(0, -6, 0).Format(time.DateOnly)
+	if start < MOPSIncomeStart {
+		return MOPSIncomeStart
+	}
+	return start
+}
+
 // mopsIncomeStep runs a scheduled MOPS income job. It queues the quarters for
 // which the site already holds the provider's statements of a listed stock
 // but no MOPS income statement, so it reads only filed reports; a quarter whose

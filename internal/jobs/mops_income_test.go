@@ -19,7 +19,9 @@ func TestMOPSIncomeJobReadsFiledQuarters(t *testing.T) {
 		t.Fatal(err)
 	}
 	var asked []string
-	defer func(previous func(context.Context, *provider.Official, string, int, int) ([]byte, error)) { mopsStatementPage = previous }(mopsStatementPage)
+	defer func(previous func(context.Context, *provider.Official, string, int, int) ([]byte, error)) {
+		mopsStatementPage = previous
+	}(mopsStatementPage)
 	mopsStatementPage = func(_ context.Context, _ *provider.Official, symbol string, year, season int) ([]byte, error) {
 		asked = append(asked, symbol)
 		if season != 3 || year != 2024 {
@@ -91,4 +93,18 @@ func TestMOPSIncomeIsScheduled(t *testing.T) {
 		}
 	}
 	t.Fatal("the MOPS income import has no release schedule")
+}
+
+// The nightly MOPS jobs queue the last two quarters, not the history.
+func TestMOPSReleaseStartCoversRecentQuarters(t *testing.T) {
+	for date, want := range map[string]string{
+		"2026-12-04": "2026-06-04", // 2026 Q2 and Q3
+		"2026-04-01": "2025-10-01", // 2025 Q4, the annual report
+		"2020-05-15": MOPSIncomeStart,
+		"bad":        MOPSIncomeStart,
+	} {
+		if got := mopsReleaseStart(date); got != want {
+			t.Errorf("%s: %s, want %s", date, got, want)
+		}
+	}
 }
