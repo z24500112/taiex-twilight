@@ -1,0 +1,30 @@
+{
+ "tool": "Claude in Chrome",
+ "captured": "2026-12-04",
+ "page": "https://www.tradingview.com/chart/G09bibgs/",
+ "layout": "Pine 相容性驗證",
+ "chart": {
+  "symbol": "TWSE_DLY:2330",
+  "resolution": "1D",
+  "timezone": "Asia/Taipei",
+  "last": "2026-12-03"
+ },
+ "program": "pine-tv-taiwan-v6-lower-invalid-tf-20261204.pine",
+ "source_sha256": "b4ee79146c44595fdc0b0dce3909873f58ec7f06b5821aa9f222c1536e52efe9",
+ "bars": {
+  "file": "pine-tv-taiwan-v6-plots-20261204-2330-1D.json.gz",
+  "sha256": "cc6ed8011fe682c38794a01b546a0cfc75dc94e6c5fbf8128a32e6930e9c8383",
+  "note": "the same TSMC daily bars from 1994-09-05, bar_index 7858 on the last"
+ },
+ "note": "request.security_lower_tf with ignore_invalid_timeframe returns an na array id for a higher timeframe; the study's error status (study.status().errorDescription).",
+ "prefix": "[2026-12-03T09:00:00.000+08:00]: ",
+ "logs": [],
+ "runtimeError": {
+  "code": "RE10052",
+  "error": "Error on bar {bar_index}: Cannot call array methods when id of array is na.",
+  "bar_index": 0,
+  "title": "Runtime error",
+  "is_user_defined": false,
+  "line": 3
+ }
+}

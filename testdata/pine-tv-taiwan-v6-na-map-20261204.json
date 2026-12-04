@@ -1,0 +1,30 @@
+{
+ "tool": "Claude in Chrome",
+ "captured": "2026-12-04",
+ "page": "https://www.tradingview.com/chart/G09bibgs/",
+ "layout": "Pine 相容性驗證",
+ "chart": {
+  "symbol": "TWSE_DLY:2330",
+  "resolution": "1D",
+  "timezone": "Asia/Taipei",
+  "last": "2026-12-03"
+ },
+ "program": "pine-tv-taiwan-v6-na-map-20261204.pine",
+ "source_sha256": "81b1195ec4d12d1e5e69dc820dc8fa7ce08a22728172828a4cdfb4a8c03513ef",
+ "bars": {
+  "file": "pine-tv-taiwan-v6-plots-20261204-2330-1D.json.gz",
+  "sha256": "cc6ed8011fe682c38794a01b546a0cfc75dc94e6c5fbf8128a32e6930e9c8383",
+  "note": "the same TSMC daily bars from 1994-09-05, bar_index 7858 on the last"
+ },
+ "note": "map.size() of an na map returns 0 without an error (lines 4-5; a separate run plotted 0); map.get() then fails on line 6. The study's error status (study.status().errorDescription).",
+ "prefix": "[2026-12-03T09:00:00.000+08:00]: ",
+ "logs": [],
+ "runtimeError": {
+  "code": "RE10037",
+  "error": "Error on bar {bar_index}: Cannot call map methods when id of map is na.",
+  "bar_index": 0,
+  "title": "Runtime error",
+  "is_user_defined": false,
+  "line": 6
+ }
+}

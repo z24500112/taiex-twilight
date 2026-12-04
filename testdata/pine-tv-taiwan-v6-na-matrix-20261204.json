@@ -1,0 +1,30 @@
+{
+ "tool": "Claude in Chrome",
+ "captured": "2026-12-04",
+ "page": "https://www.tradingview.com/chart/G09bibgs/",
+ "layout": "Pine 相容性驗證",
+ "chart": {
+  "symbol": "TWSE_DLY:2330",
+  "resolution": "1D",
+  "timezone": "Asia/Taipei",
+  "last": "2026-12-03"
+ },
+ "program": "pine-tv-taiwan-v6-na-matrix-20261204.pine",
+ "source_sha256": "dd29183dc7994c1c68c08b46ddf9556d071b9e571405fb1bb1f90b69ed8518b6",
+ "bars": {
+  "file": "pine-tv-taiwan-v6-plots-20261204-2330-1D.json.gz",
+  "sha256": "cc6ed8011fe682c38794a01b546a0cfc75dc94e6c5fbf8128a32e6930e9c8383",
+  "note": "the same TSMC daily bars from 1994-09-05, bar_index 7858 on the last"
+ },
+ "note": "A built-in method on a matrix whose id is na. The study's error status (study.status().errorDescription).",
+ "prefix": "[2026-12-03T09:00:00.000+08:00]: ",
+ "logs": [],
+ "runtimeError": {
+  "code": "RE10053",
+  "error": "Error on bar {bar_index}: Cannot call matrix methods when id of matrix is na.",
+  "bar_index": 0,
+  "title": "Runtime error",
+  "is_user_defined": false,
+  "line": 4
+ }
+}

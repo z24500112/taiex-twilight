@@ -250,7 +250,7 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
           }
         }
         missing = true
-        send({kind:'data',id:m.id,error:'測試行情未提供此外部資源 ('+m.resource+')'})
+        send({kind:'data',id:m.id,error:'測試行情未提供此外部資源 ('+[m.resource,...(m.args??[]).slice(0,2).map(String)].join(' ')+')'})
       } else if (m.kind === 'logs') {
         if(captureLogs)for(const entry of m.value)logs.push(entry)
       } else if (m.kind === 'model') {

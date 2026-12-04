@@ -1,0 +1,6 @@
+//@version=6
+indicator("P v6 na pushused")
+array<float> a = na
+if bar_index > 5
+    array.push(a, close)
+plot(na(a) ? 1 : 0)

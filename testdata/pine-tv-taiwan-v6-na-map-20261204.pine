@@ -1,0 +1,7 @@
+//@version=6
+indicator("P v6 na mapvals")
+map<string, float> m = na
+plot(m.size(), "size")
+plot(na(m.size()) ? 1 : 0, "sizeNa")
+plot(m.get("a"), "get")
+plot(m.contains("a") ? 1 : 0, "contains")

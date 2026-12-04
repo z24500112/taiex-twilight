@@ -1,0 +1,3 @@
+//@version=6
+indicator("P v6 lower invalid")
+plot(array.size(request.security_lower_tf(syminfo.tickerid, "W", close, ignore_invalid_timeframe = true)))

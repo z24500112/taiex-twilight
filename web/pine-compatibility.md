@@ -48,6 +48,10 @@ log 探針（`pine-tv-taiwan-v6-logs-20261204`）在台積電日 K 最後一根�
 
 代號探針（`pine-tv-taiwan-v6-tickers-20261204`）在最後一根記下 14 個代號字串：`syminfo.tickerid`、`ticker.standard`、`ticker.heikinashi`（`={"inputs":{},"symbol":…,"type":"BarSetHeikenAshi@tv-basicstudies-60!"}`）、`ticker.new` 的時段與調整（`session.regular`、`backadjustment.off`、`settlement_as_close.inherit` 不寫入）、`ticker.modify` 疊在平均 K 線上（時段包進 `symbol`）、`ticker.inherit` 換商品保留圖種與時段。站內逐字一致。
 
+請求選項探針（`pine-tv-taiwan-v6-request-options-20261204`）在台積電日 K 與週 K 比對 7 欄：`ignore_invalid_symbol` 請求不存在的代號、`calc_bars_count`（日、週）、同週期 `lookahead_on`（含 `close[1]`）、依位置傳入 `gaps` 與 `lookahead`，以及 `security_lower_tf` 以 `ignore_invalid_timeframe` 請求較高週期。2021 起日 K 1,436 根、週 K 304 根逐欄一致。較高週期的 `security_lower_tf` 原生回傳 na 陣列 ID，不是空陣列；直接取 `array.size()` 會以 `RE10052` 停止。重播時，本站無法解析的代號以個股頁的 404 錯誤回覆。
+
+v6 對 na 的集合 ID 呼叫內建方法時，原生依類型停止：array 為 `RE10052`、matrix 為 `RE10053`、map 為 `RE10037`，訊息為 `Cannot call <類型> methods when id of <類型> is na.`，並標出呼叫所在行。本站改為相同代碼、訊息與行號（`pine-tv-taiwan-v6-{lower-invalid-tf,na-matrix,na-map,na-push}-20261204` 四則逐字一致）。na map 的 `size()` 原生回傳 0、不報錯，本站相同。原生會略過結果未被使用的程式碼：只 `array.push()` 到之後不再讀取的 na 陣列時不報錯；本站仍會報錯，待驗證。
+
 語言探針（`pine-tv-taiwan-v6-language-20261204`）在台積電日 K 逐棒輸出 21 個運算子（含 `7 / 2`、序列整數相除、負數取餘數、浮點取餘數、複合指定、`:=`、固定與動態索引的歷史參照）、13 個關鍵字（`and`、`or`、`not`、`if` 運算式、`for` 與倒數步進、`for...in` 與索引、`while`、兩種 `switch`、`var`、`varip`、`type`、`method`、`enum`）與 12 種型別宣告（`const`、`simple`、`series`、基本型別、`color`、`array`、`matrix`、`map`、`chart.point`）。2021 年起 46 列逐棒一致。2026 年 8 月新增的 `once`（區塊只在條件第一次成立的已收盤 K 棒執行，條件可省略）另以 `pine-tv-taiwan-v6-once-20261204` 核對有條件、無條件與多行區塊，逐棒一致。`export`、`import` 屬函式庫（C4），繪圖物件型別見繪圖探針，`footprint`、`volume_row` 待足跡請求探針。
 
 匯入與註解探針（`pine-tv-taiwan-v6-imports-20261204`）原樣 `import TradingView/ta/14`，呼叫其中十個函式（`dema`、`tema`、`t3`、`trima`、`kama`、`ao`、`rms`、`vhf`、`highestSince`、`changePercent`），並帶 `@description`、`@variable`、`@type`、`@field`、`@enum`、`@function`、`@param`、`@returns` 註解。原生在設定中把四個參數改為非預設值（長度 7、倍數 1.5、來源 hl2、改用 EMA）後擷取；擷取另存參數的宣告，重播把與預設不同的值以標題帶入站內，並帶入站內內建的 TradingView 函式庫。2021 年起 13 列在台積電日 K 逐棒一致。`export` 需要在 TradingView 發布函式庫，`@strategy_alert_message` 只影響即時警示，維持待驗證。

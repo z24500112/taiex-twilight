@@ -1,0 +1,4 @@
+//@version=6
+indicator("P v6 na matrix")
+matrix<float> m = na
+plot(m.rows())

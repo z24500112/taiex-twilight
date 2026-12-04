@@ -27,13 +27,14 @@ export function adaptPineCollections(source:string) {
           t.arguments.push(stockBuiltinFrameArgument(t._stockCallFrame));
         t.callee.object={type:"CallExpression",
           callee:S.createMemberExpression(S.createContextIdentifier(),S.createIdentifier("stockCollectionReceiver")),
-          arguments:[o,{type:"Literal",value:t.stockCollectionType},{type:"Literal",value:t.callee.property.name}],
+          arguments:[o,{type:"Literal",value:t.stockCollectionType},{type:"Literal",value:t.callee.property.name},
+            ...(t._stockCallFrame?[t._stockCallFrame]:[])],
           _transformed:!0};
         t._transformed=!0;
         return;
       }
       const l=_p(o),c=o?.type==="MemberExpression"`],
-    ['drawingOrNa(e){', 'stockCollectionReceiver(e,kind,method){return stockCollectionReceiver(e,kind,method)}drawingOrNa(e){'],
+    ['drawingOrNa(e){', 'stockCollectionReceiver(e,kind,method,frame){return stockCollectionReceiver(e,kind,method,this,frame)}drawingOrNa(e){'],
     ['this.advance(),this.skipNewlines(!0);const o=this.parseExpression();a==="="&&s.type==="Identifier"',
       `this.advance(),this.skipNewlines(!0);
       if(s.type==="MemberExpression"&&!s.computed&&s.object.type==="CallExpression"){
@@ -170,19 +171,24 @@ export function adaptPineCollections(source:string) {
     if(source.split(site).length!==count+1)throw Error('Revalidate PineTS array bounds at '+site)
     source=source.replaceAll(site,replacement)
   }
-  for(const [kind,params,count] of [['array','V',43],['matrix','R',48]] as const){
+  for(const [kind,params,count] of [['array','V',43],['matrix','R',48],['map','je',10]] as const){
     const wrapper=new RegExp('M\\(\\(i,\\.\\.\\.r\\)=>i\\.([a-z_]+)\\(\\.\\.\\.r\\),'+params+'\\.\\1\\)','g')
     if(Array.from(source.matchAll(wrapper)).length!==count)throw Error('Revalidate PineTS '+kind+' namespace calls')
     source=source.replace(wrapper,(_old,method)=>{
       if(kind==='array'&&method==='set')return `(...args)=>{
         const frame=stockTakeBuiltinFrame(args),[id,index,value]=C(args,V.set);
-        return stockCollectionReceiver(id,"array","set").set(index,value,...(frame?[{$stockBuiltinFrame:frame}]:[]));
+        return stockCollectionReceiver(id,"array","set",this.context,frame).set(index,value,...(frame?[{$stockBuiltinFrame:frame}]:[]));
       }`
       if(kind==='array'&&method==='first')return `(...args)=>{
         const frame=stockTakeBuiltinFrame(args),[id]=C(args,V.first);
-        return stockCollectionReceiver(id,"array","first").first({$stockBuiltinFrame:frame});
+        return stockCollectionReceiver(id,"array","first",this.context,frame).first({$stockBuiltinFrame:frame});
       }`
-      return `M((i,...r)=>stockCollectionReceiver(i,"${kind}","${method}").${method}(...r),${params}.${method})`
+      // The namespace call takes its source line (stockBuiltinFrameArgument)
+      // before PineTS resolves named arguments.
+      return `(...args)=>{
+        const frame=stockTakeBuiltinFrame(args),[i,...r]=C(args,${params}.${method});
+        return stockCollectionReceiver(i,"${kind}","${method}",this.context,frame).${method}(...r);
+      }`
     })
   }
   const arrayMethod=/([a-z_]+)\(\.\.\.e\)\{return this\._\1\(this,\.\.\.C\(e,V\.\1,1\)\)\}/g
@@ -285,12 +291,24 @@ export function adaptPineCollections(source:string) {
       }
     }
     function stockCollectionMethod(kind,method){
-      const params=kind==="array"?V:kind==="matrix"?R:undefined;
+      const params=kind==="array"?V:kind==="matrix"?R:kind==="map"?je:undefined;
       return params!==undefined&&Object.hasOwn(params,method);
     }
-    function stockCollectionReceiver(value,kind,method){
-      if(value==null||Number.isNaN(value))
+    // A v6 collection method on an na id stops the script with the collection's
+    // runtime error at the call's line, as TradingView's RE10052 (array),
+    // RE10053 (matrix) and RE10037 (map). map.size() of an na map is 0 instead
+    // (TradingView, 2026-12-04).
+    const stockNaCollectionErrors={array:"RE10052",matrix:"RE10053",map:"RE10037"};
+    const stockNaMap={size:()=>0};
+    function stockCollectionReceiver(value,kind,method,context,frame){
+      if(value==null||Number.isNaN(value)){
+        if(context?.pineVersion===6){
+          if(kind==="map"&&method==="size")return stockNaMap;
+          throw stockBuiltinRuntimeError(context,stockNaCollectionErrors[kind],
+            "Cannot call "+kind+" methods when id of "+kind+" is na.",kind+"."+method,typeof frame==="string"?frame:undefined);
+        }
         throw new le(kind+"."+method+"() cannot use a "+kind+" ID that is 'na'.",kind+"."+method);
+      }
       return value;
     }
     function stockArraySize(size){

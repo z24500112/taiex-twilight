@@ -435,11 +435,15 @@ plot(removed)`)
 test('built-in collection methods diagnose missing IDs and preserve user-defined methods',async()=>{
   for(const version of [5,6]){
     const header='//@version='+version+'\nindicator("Collection ID")\n'
+    // v6 stops with TradingView's runtime error at the call's line
+    // (testdata/pine-tv-taiwan-v6-na-*-20261204.json).
+    const naArray=version===6?/RE10052 · Error on bar 0: Cannot call array methods when id of array is na\.（第 4 行）$/:/array\.push.*array ID that is 'na'/
+    const naMatrix=version===6?/RE10053 · Error on bar 0: Cannot call matrix methods when id of matrix is na\.（第 4 行）$/:/matrix\.copy.*matrix ID that is 'na'/
     for(const operation of ['array.push(a, 1)','a.push(1)']){
-      await assert.rejects(run(header+'array<int> a = na\n'+operation+'\nplot(array.size(a))'),/array\.push.*array ID that is 'na'/)
+      await assert.rejects(run(header+'array<int> a = na\n'+operation+'\nplot(array.size(a))'),naArray)
     }
     for(const operation of ['m.copy()','matrix.copy(id=m)']){
-      await assert.rejects(run(header+'matrix<int> m = na\ncopy = '+operation+'\nplot(copy.rows())'),/matrix\.copy.*matrix ID that is 'na'/)
+      await assert.rejects(run(header+'matrix<int> m = na\ncopy = '+operation+'\nplot(copy.rows())'),naMatrix)
     }
     const {model}=await run(header+`method emptySize(array<int> a) =>
     na(a) ? 20 : a.size()
@@ -447,8 +451,17 @@ array<int> a = na
 array<int> empty = array.new<int>(0)
 plot(a.emptySize() + empty.size())`)
     assert.deepEqual(values(model),bars.map(()=>20))
-    await assert.rejects(run(header+'array<int> history = array.from(1)\nplot(history[1].size())'),/array\.size.*array ID that is 'na'/)
+    await assert.rejects(run(header+'array<int> history = array.from(1)\nplot(history[1].size())'),
+      version===6?/RE10052 · Error on bar 0: Cannot call array methods when id of array is na\.（第 4 行）$/:/array\.size.*array ID that is 'na'/)
   }
+  // A v6 map: size() of an na map is 0, and its other methods stop the script.
+  const mapHeader='//@version=6\nindicator("Map ID")\nmap<string, float> m = na\n'
+  for(const size of ['m.size()','map.size(m)']){
+    const {model}=await run(mapHeader+'plot('+size+')')
+    assert.deepEqual(values(model),bars.map(()=>0))
+  }
+  for(const operation of ['m.get("a")','map.get(m, "a")'])
+    await assert.rejects(run(mapHeader+'plot('+operation+')'),/RE10037 · Error on bar 0: Cannot call map methods when id of map is na\.（第 4 行）$/)
 })
 
 test('array capacity includes items added through nested slices',async()=>{

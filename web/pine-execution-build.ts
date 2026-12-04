@@ -264,7 +264,7 @@ export function adaptPineExecution(source:string) {
     // object to be last, and would otherwise treat that object as a line.
     ['a=n?jc[n]??s:void 0;if(a)', 'a=n==="line.get_price"?[["id","x"]]:n?jc[n]??s:void 0;if(a)'],
     ['this.preProcessAST(e),this.generateProgram(e);else throw new Error',
-      'this.stockBuiltinFrames=/\\b(?:box|set_left|set_right|set_lefttop|set_rightbottom|set_top_left_point|set_bottom_right_point|set_xloc|get_price|table|cell_set_[a-z_]+|first|set|substring|repeat|in_seconds|runtime|range|percentrank|percentile_nearest_rank|percentile_linear_interpolation|pivot_point_levels|mom|roc|change)\\b/.test(this.sourceCode??""),this.preProcessAST(e),this.generateProgram(e);else throw new Error'],
+      'this.stockBuiltinFrames=/\\b(?:box|set_left|set_right|set_lefttop|set_rightbottom|set_top_left_point|set_bottom_right_point|set_xloc|get_price|table|cell_set_[a-z_]+|first|set|substring|repeat|in_seconds|runtime|range|percentrank|percentile_nearest_rank|percentile_linear_interpolation|pivot_point_levels|mom|roc|change|array|matrix|map)\\b/.test(this.sourceCode??""),this.preProcessAST(e),this.generateProgram(e);else throw new Error'],
     ['this.stringVarScopes.push(c);try{this.generateBlockStatement(e.body,!1)}finally{this.stringVarScopes.pop()}',
       `this.stringVarScopes.push(c);
       const caller=this.stockSourceFunction;
@@ -286,6 +286,7 @@ export function adaptPineExecution(source:string) {
       }
       if(this.stockBuiltinFrames&&(member==="get_price"||member==="first"||member==="set"||stockTableCellOperation(member)||stockBoxCoordinateSetter(member)||
         stockFramedBuiltin(this.calleePath(e.callee))||stockFramedTAOperation(this.calleePath(e.callee))||this.functionParams.has(i)||
+        stockCollectionCall(this.calleePath(e.callee),member)||
         this.methodParams.has(i??member))){
         const line=Number((Ut(e)??Ut(e.callee.property))?.split(":")[0]);
         if(Number.isInteger(line)&&line>0){
@@ -298,7 +299,7 @@ export function adaptPineExecution(source:string) {
       `t.arguments=l;const c=t.callee.property.name,u=o+"."+c;
       if(t._stockCallFrame){
         if(u==="line.get_price")t.arguments.push(t._stockCallFrame);
-        if(o==="table"&&stockTableCellOperation(c)||stockFramedBuiltin(u))
+        if(o==="table"&&stockTableCellOperation(c)||stockFramedBuiltin(u)||stockCollectionCall(u))
           t.arguments.push(stockBuiltinFrameArgument(t._stockCallFrame));
       }`],
     // The TA call identifier must retain its original argument position. Append
@@ -749,6 +750,14 @@ export function adaptPineExecution(source:string) {
     function stockBoxCoordinateSetter(name){
       return name==="set_left"||name==="set_right"||name==="set_lefttop"||name==="set_rightbottom"||
         name==="set_top_left_point"||name==="set_bottom_right_point"||name==="set_xloc";
+    }
+    // A built-in array, matrix or map call, by namespace ("array.size") or
+    // by method name, takes its source line for the na id error.
+    function stockCollectionCall(name,member){
+      const [space,method]=name?.split(".")??[];
+      const params=space==="array"?V:space==="matrix"?R:space==="map"?je:undefined;
+      if(params)return Object.hasOwn(params,method);
+      return member!==undefined&&(Object.hasOwn(V,member)||Object.hasOwn(R,member)||Object.hasOwn(je,member));
     }
     function stockFramedBuiltin(name){
       return name==="array.first"||name==="array.set"||name==="str.substring"||name==="str.repeat"||name==="timeframe.in_seconds"||

@@ -290,6 +290,17 @@ async function main() {
       const resolution = capture.chart.resolution, short = resolution.replace(/^1(?=[DWM]$)/, '')
       return [...new Set([resolution, short])].map(timeframe => ({symbol: capture.chart.symbol, timeframe, bars}))
     })
+    // A literal ticker the site cannot parse fails on the stock page before any
+    // request (parsePineTicker, web/src/pine-data.ts): the replay answers it
+    // with that error at every timeframe.
+    const {parsePineTicker, pineTimeframes} = await import('../web/src/pine-data.ts')
+    for (const [, ticker] of source.matchAll(/request\.security(?:_lower_tf)?\(\s*"([^"]+)"/g)) {
+      try { parsePineTicker(ticker) }
+      catch (error) {
+        for (const timeframe of [...pineTimeframes, 'D', 'W', 'M'])
+          feeds.push({symbol: ticker, timeframe, error: {message: error.message, status: error.status}})
+      }
+    }
     const daily = loaded.find(({capture}) => /^1?D$/.test(capture.chart.resolution))
     const site = await siteData(index)
     if (site) report.site = index.site
@@ -308,7 +319,7 @@ async function main() {
       const overrides = inputOverrides(capture)
       if (overrides) drawn.initialInputs = overrides
       if (capture.study.bands || capture.study.filledAreas) Object.assign(drawn, {priceLevels: true, rendering: true})
-      const run = await executeChart(page, source, bars, market, false, compared, feeds.filter(f => f.symbol === market.symbol), events, 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(days), ...drawn})
+      const run = await executeChart(page, source, bars, market, false, compared, feeds.filter(f => f.symbol === market.symbol || f.error), events, 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(days), ...drawn})
       const summary = {file: ref.file, symbol: market.symbol, resolution: market.timeframe, bars: bars.length,
         ...(overrides && {inputs: overrides}), status: run.status, ...(run.message && {message: run.message}), columns: {}}
       if (run.status === 'model' && dump) {

@@ -1,0 +1,18 @@
+//@version=6
+indicator("P v6 request options", precision=16, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+plot(na(request.security("TWSE:NOSUCH", "D", close, ignore_invalid_symbol = true)) ? 1 : 0, "RQ_invalid_symbol")
+plot(request.security(syminfo.tickerid, "D", close, calc_bars_count = 50), "RQ_calc_bars")
+plot(request.security(syminfo.tickerid, "W", ta.sma(close, 3), calc_bars_count = 30), "RQ_calc_bars_weekly")
+plot(request.security(syminfo.tickerid, "D", close, lookahead = barmerge.lookahead_on), "RQ_same_lookahead")
+plot(request.security(syminfo.tickerid, "D", close[1], lookahead = barmerge.lookahead_on), "RQ_same_lookahead_offset")
+lowerInvalid = request.security_lower_tf(syminfo.tickerid, "W", close, ignore_invalid_timeframe = true)
+plot(na(lowerInvalid) ? -1 : array.size(lowerInvalid), "RQ_lower_invalid_tf")
+plot(request.security(syminfo.tickerid, "W", close, barmerge.gaps_off, barmerge.lookahead_off), "RQ_positional")
+// @check request.security RQ_invalid_symbol RQ_calc_bars RQ_calc_bars_weekly RQ_same_lookahead RQ_same_lookahead_offset RQ_positional
+// @check request.security_lower_tf RQ_lower_invalid_tf
