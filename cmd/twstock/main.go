@@ -131,6 +131,35 @@ func main() {
 		}
 		return
 	}
+	if mode == "mops-function" {
+		// The notes of employee benefits, depreciation and amortization by
+		// function from the financial report PDFs on the TWSE document server,
+		// one company and quarter at a time. Needs poppler's pdftotext.
+		if len(os.Args) != 5 {
+			log.Fatal("usage: twstock mops-function SYMBOL[,SYMBOL...]|all FROM TO   (quarters as YYYYQn)")
+		}
+		symbols := strings.Split(os.Args[2], ",")
+		if os.Args[2] == "all" {
+			rows, err := s.DB.Query(ctx, `SELECT symbol FROM instruments WHERE kind='stock' AND delisted_on IS NULL ORDER BY symbol`)
+			if err != nil {
+				log.Fatal(err)
+			}
+			symbols = nil
+			for rows.Next() {
+				var symbol string
+				if err := rows.Scan(&symbol); err != nil {
+					log.Fatal(err)
+				}
+				symbols = append(symbols, symbol)
+			}
+			rows.Close()
+		}
+		if err := jobs.ImportMOPSFunctionExpenses(ctx, s, provider.NewOfficialWithStore(s), symbols, os.Args[3], os.Args[4], 2*time.Second,
+			func(message string) { log.Println(message) }); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	if mode == "mops-conferences" {
 		// Every listed and OTC company's investor conferences from MOPS, one
 		// month and market at a time: when each presents its quarterly results.

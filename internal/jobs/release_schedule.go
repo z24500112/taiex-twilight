@@ -138,6 +138,9 @@ func (w *Worker) scheduleReleases(ctx context.Context, now time.Time) error {
 		} else if r.Dataset == provider.MOPSConferenceSchedule {
 			e = tx.QueryRow(ctx, `INSERT INTO jobs(kind,params,stage,message) VALUES('mops-conferences',$1,'extension','發布後更新：公開資訊觀測站法人說明會') RETURNING id`,
 				marshal(Params{Purpose: "mops-conferences", Start: r.Date, End: r.Date, Datasets: []string{MOPSConferenceDataset}})).Scan(&jobID)
+		} else if r.Dataset == provider.MOPSFunctionSchedule {
+			e = tx.QueryRow(ctx, `INSERT INTO jobs(kind,params,stage,message) VALUES('mops-function',$1,'extension','發布後更新：財報附註功能別費用') RETURNING id`,
+				marshal(Params{Purpose: "mops-function", Start: MOPSIncomeStart, End: r.Date, Datasets: []string{MOPSFunctionDataset}})).Scan(&jobID)
 		} else if r.Dataset == provider.MOPSIncomeSchedule {
 			e = tx.QueryRow(ctx, `INSERT INTO jobs(kind,params,stage,message) VALUES('mops-income',$1,'extension','發布後更新：公開資訊觀測站綜合損益表') RETURNING id`,
 				marshal(Params{Purpose: "mops-income", Start: MOPSIncomeStart, End: r.Date, Datasets: []string{MOPSIncomeDataset}})).Scan(&jobID)

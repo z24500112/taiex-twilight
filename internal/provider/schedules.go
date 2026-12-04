@@ -11,6 +11,10 @@ import (
 // (jobs.MOPSIncomeDataset).
 const MOPSIncomeSchedule = "MOPSIncomeStatement"
 
+// MOPSFunctionSchedule is the scheduled dataset of the financial report
+// notes of expenses by function (jobs.MOPSFunctionDataset).
+const MOPSFunctionSchedule = "MOPSFunctionExpense"
+
 // MOPSConferenceSchedule is the scheduled dataset of the MOPS investor
 // conference import (jobs.MOPSConferenceDataset).
 const MOPSConferenceSchedule = "MOPSInvestorConference"
@@ -78,6 +82,12 @@ func ReleaseSchedules() []ReleaseSchedule {
 	// already brought in, read one company and quarter at a time.
 	out = append(out, ReleaseSchedule{Dataset: MOPSIncomeSchedule, Name: "公開資訊觀測站綜合損益表", Check: "22:00", Timezone: "Asia/Taipei",
 		Basis: "本站檢查時間；補抓 FinMind 季報已到站、尚未有觀測站損益表的股票與季別", Reference: "https://mopsov.twse.com.tw/mops/web/t164sb01",
+		Frequency: "quarterly", Query: "逐股逐季", Weekdays: []int{0, 1, 2, 3, 4, 5, 6}})
+	// The notes of employee benefits, depreciation and amortization by
+	// function in the financial report PDFs of the same quarters, one report a
+	// step, after the income statements.
+	out = append(out, ReleaseSchedule{Dataset: MOPSFunctionSchedule, Name: "財報附註：員工福利、折舊及攤銷費用功能別", Check: "22:30", Timezone: "Asia/Taipei",
+		Basis: "本站檢查時間；補抓 FinMind 季報已到站、尚未讀取財報 PDF 功能別附註的股票與季別", Reference: "https://doc.twse.com.tw/server-java/t57sb01",
 		Frequency: "quarterly", Query: "逐股逐季", Weekdays: []int{0, 1, 2, 3, 4, 5, 6}})
 	// Investor conferences, which date the quarters' earnings: every listed and
 	// OTC company of the last, current and next month, two requests a month.

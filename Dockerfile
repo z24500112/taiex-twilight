@@ -584,6 +584,8 @@ ENV TEST_WORKBOOK=/src/testdata/sop.xlsx
 CMD ["go","test","./...","-count=1"]
 
 FROM debian:bookworm-slim AS runtime
+# pdftotext reads the notes by function from the financial report PDFs.
+RUN apt-get update && apt-get install -y --no-install-recommends poppler-utils && rm -rf /var/lib/apt/lists/*
 COPY --from=backend /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 WORKDIR /app
 RUN mkdir -p /var/lib/twstock && chown 10001:10001 /var/lib/twstock
