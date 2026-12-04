@@ -1,0 +1,921 @@
+{
+ "tool": "Claude in Chrome",
+ "captured": "2026-12-04",
+ "page": "https://www.tradingview.com/chart/G09bibgs/",
+ "layout": "Pine 相容性驗證",
+ "chart": {
+  "symbol": "TWSE_DLY:2330",
+  "resolution": "1D",
+  "timezone": "Asia/Taipei",
+  "last": "2026-12-03"
+ },
+ "program": "pine-tv-taiwan-v6-constants-20261204.pine",
+ "source_sha256": "702a0206a138c607294ec4d78aa3777935a8775fe878fe31264091af5dd14304",
+ "bars": {
+  "file": "pine-tv-taiwan-v6-plots-20261204-2330-1D.json.gz",
+  "sha256": "cc6ed8011fe682c38794a01b546a0cfc75dc94e6c5fbf8128a32e6930e9c8383",
+  "note": "the same TSMC daily bars from 1994-09-05, bar_index 7858 on the last"
+ },
+ "note": "The values of the built-in constants, as str.tostring writes them (colors as color.r/g/b/t), logged on the last confirmed historical bar during the 2026-12-04 session. TradingView rejects str.tostring for the constants of their own types (backadjustment, barmerge, display, hline, order, plot.linestyle, plot.style, scale, settlement_as_close, strategy.long/short, text.format_*): \"An argument of \\\"const backadjustment\\\" type was used but a \\\"series float\\\" is expected. (CE10123)\"; the probe leaves them out.",
+ "prefix": "[2026-12-03T09:00:00.000+08:00]: ",
+ "logs": [
+  {
+   "level": "info",
+   "text": "adjustment|dividends|none|splits"
+  },
+  {
+   "level": "info",
+   "text": "aggressor|1|2"
+  },
+  {
+   "level": "info",
+   "text": "alert|all|once_per_bar|once_per_bar_close"
+  },
+  {
+   "level": "info",
+   "text": "color|0,188,212,0|54,58,69,0|41,98,255,0|224,64,251,0|120,123,134,0|76,175,80,0|0,230,118,0|136,14,79,0|49,27,146,0|128,128,0,0|255,152,0,0|156,39,176,0|242,54,69,0|178,181,190,0|8,153,129,0|255,255,255,0|253,216,53,0"
+  },
+  {
+   "level": "info",
+   "text": "currency|AED|ARS|AUD|BDT|BHD|BRL|BTC|CAD|CHF|CLP|CNY|COP|CZK|DKK|EGP|ETH|EUR|GBP|HKD|HUF|IDR|ILS|INR|ISK|JPY|KES|KRW|KWD|LKR|MAD|MXN|MYR|NGN|NOK|NONE|NZD|PEN|PHP|PKR|PLN|QAR|RON|RSD|RUB|SAR|SEK|SGD|THB|TND|TRY|TWD|USD|USDT|VES|VND|ZAR"
+  },
+  {
+   "level": "info",
+   "text": "dayofweek|6|2|7|1|5|3|4"
+  },
+  {
+   "level": "info",
+   "text": "dividends|dividends_gross"
+  },
+  {
+   "level": "info",
+   "text": "earnings|earnings_actual|earnings_estimate|earnings_standardized"
+  },
+  {
+   "level": "info",
+   "text": "extend|b|l|n|r"
+  },
+  {
+   "level": "info",
+   "text": "bool|false|true"
+  },
+  {
+   "level": "info",
+   "text": "font|default|monospace"
+  },
+  {
+   "level": "info",
+   "text": "format|inherit|mintick|percent|price|volume"
+  },
+  {
+   "level": "info",
+   "text": "label|adn|aup|cir|cr|dia|flg|lcn|ldn|llf|llwlf|llwrg|lrg|lup|luplf|luprg|n|sq|to|tdn|tup|xcr"
+  },
+  {
+   "level": "info",
+   "text": "line|ab|al|ar|dsh|dot|sol"
+  },
+  {
+   "level": "info",
+   "text": "location|AboveBar|Absolute|BelowBar|Bottom|Top"
+  },
+  {
+   "level": "info",
+   "text": "math|2.7182818285|1.6180339887|3.1415926536|0.6180339887"
+  },
+  {
+   "level": "info",
+   "text": "position|bottom_center|bottom_left|bottom_right|middle_center|middle_left|middle_right|top_center|top_left|top_right"
+  },
+  {
+   "level": "info",
+   "text": "runtime|alert|chart"
+  },
+  {
+   "level": "info",
+   "text": "session|extended|regular"
+  },
+  {
+   "level": "info",
+   "text": "shape|shape_arrow_down|shape_arrow_up|shape_circle|shape_cross|shape_diamond|shape_flag|shape_label_down|shape_label_up|shape_square|shape_triangle_down|shape_triangle_up|shape_xcross"
+  },
+  {
+   "level": "info",
+   "text": "size|auto|huge|large|normal|small|tiny"
+  },
+  {
+   "level": "info",
+   "text": "splits|splits_denominator|splits_numerator"
+  },
+  {
+   "level": "info",
+   "text": "strategy|cash_per_order|cash_per_contract|cash_per_order|percent|all|long|short|fixed|ONE_CANCEL_OTHERS|NONE|REDUCE_SIZE|percent_of_equity"
+  },
+  {
+   "level": "info",
+   "text": "text|bottom|center|left|right|top|auto|none"
+  },
+  {
+   "level": "info",
+   "text": "xloc|bi|bt"
+  },
+  {
+   "level": "info",
+   "text": "yloc|ab|bl|pr"
+  }
+ ],
+ "rows": [
+  {
+   "kind": "Constants",
+   "name": "adjustment.dividends"
+  },
+  {
+   "kind": "Constants",
+   "name": "adjustment.none"
+  },
+  {
+   "kind": "Constants",
+   "name": "adjustment.splits"
+  },
+  {
+   "kind": "Constants",
+   "name": "aggressor.buy"
+  },
+  {
+   "kind": "Constants",
+   "name": "aggressor.sell"
+  },
+  {
+   "kind": "Constants",
+   "name": "alert.freq_all"
+  },
+  {
+   "kind": "Constants",
+   "name": "alert.freq_once_per_bar"
+  },
+  {
+   "kind": "Constants",
+   "name": "alert.freq_once_per_bar_close"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.aqua"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.black"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.blue"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.fuchsia"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.gray"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.green"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.lime"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.maroon"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.navy"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.olive"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.orange"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.purple"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.red"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.silver"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.teal"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.white"
+  },
+  {
+   "kind": "Constants",
+   "name": "color.yellow"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.AED"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.ARS"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.AUD"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.BDT"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.BHD"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.BRL"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.BTC"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.CAD"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.CHF"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.CLP"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.CNY"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.COP"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.CZK"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.DKK"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.EGP"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.ETH"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.EUR"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.GBP"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.HKD"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.HUF"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.IDR"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.ILS"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.INR"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.ISK"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.JPY"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.KES"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.KRW"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.KWD"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.LKR"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.MAD"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.MXN"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.MYR"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.NGN"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.NOK"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.NONE"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.NZD"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.PEN"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.PHP"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.PKR"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.PLN"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.QAR"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.RON"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.RSD"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.RUB"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.SAR"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.SEK"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.SGD"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.THB"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.TND"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.TRY"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.TWD"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.USD"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.USDT"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.VES"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.VND"
+  },
+  {
+   "kind": "Constants",
+   "name": "currency.ZAR"
+  },
+  {
+   "kind": "Constants",
+   "name": "dayofweek.friday"
+  },
+  {
+   "kind": "Constants",
+   "name": "dayofweek.monday"
+  },
+  {
+   "kind": "Constants",
+   "name": "dayofweek.saturday"
+  },
+  {
+   "kind": "Constants",
+   "name": "dayofweek.sunday"
+  },
+  {
+   "kind": "Constants",
+   "name": "dayofweek.thursday"
+  },
+  {
+   "kind": "Constants",
+   "name": "dayofweek.tuesday"
+  },
+  {
+   "kind": "Constants",
+   "name": "dayofweek.wednesday"
+  },
+  {
+   "kind": "Constants",
+   "name": "dividends.gross"
+  },
+  {
+   "kind": "Constants",
+   "name": "earnings.actual"
+  },
+  {
+   "kind": "Constants",
+   "name": "earnings.estimate"
+  },
+  {
+   "kind": "Constants",
+   "name": "earnings.standardized"
+  },
+  {
+   "kind": "Constants",
+   "name": "extend.both"
+  },
+  {
+   "kind": "Constants",
+   "name": "extend.left"
+  },
+  {
+   "kind": "Constants",
+   "name": "extend.none"
+  },
+  {
+   "kind": "Constants",
+   "name": "extend.right"
+  },
+  {
+   "kind": "Constants",
+   "name": "false"
+  },
+  {
+   "kind": "Constants",
+   "name": "true"
+  },
+  {
+   "kind": "Constants",
+   "name": "font.family_default"
+  },
+  {
+   "kind": "Constants",
+   "name": "font.family_monospace"
+  },
+  {
+   "kind": "Constants",
+   "name": "format.inherit"
+  },
+  {
+   "kind": "Constants",
+   "name": "format.mintick"
+  },
+  {
+   "kind": "Constants",
+   "name": "format.percent"
+  },
+  {
+   "kind": "Constants",
+   "name": "format.price"
+  },
+  {
+   "kind": "Constants",
+   "name": "format.volume"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_arrowdown"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_arrowup"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_circle"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_cross"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_diamond"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_flag"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_label_center"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_label_down"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_label_left"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_label_lower_left"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_label_lower_right"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_label_right"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_label_up"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_label_upper_left"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_label_upper_right"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_none"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_square"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_text_outline"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_triangledown"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_triangleup"
+  },
+  {
+   "kind": "Constants",
+   "name": "label.style_xcross"
+  },
+  {
+   "kind": "Constants",
+   "name": "line.style_arrow_both"
+  },
+  {
+   "kind": "Constants",
+   "name": "line.style_arrow_left"
+  },
+  {
+   "kind": "Constants",
+   "name": "line.style_arrow_right"
+  },
+  {
+   "kind": "Constants",
+   "name": "line.style_dashed"
+  },
+  {
+   "kind": "Constants",
+   "name": "line.style_dotted"
+  },
+  {
+   "kind": "Constants",
+   "name": "line.style_solid"
+  },
+  {
+   "kind": "Constants",
+   "name": "location.abovebar"
+  },
+  {
+   "kind": "Constants",
+   "name": "location.absolute"
+  },
+  {
+   "kind": "Constants",
+   "name": "location.belowbar"
+  },
+  {
+   "kind": "Constants",
+   "name": "location.bottom"
+  },
+  {
+   "kind": "Constants",
+   "name": "location.top"
+  },
+  {
+   "kind": "Constants",
+   "name": "math.e"
+  },
+  {
+   "kind": "Constants",
+   "name": "math.phi"
+  },
+  {
+   "kind": "Constants",
+   "name": "math.pi"
+  },
+  {
+   "kind": "Constants",
+   "name": "math.rphi"
+  },
+  {
+   "kind": "Constants",
+   "name": "position.bottom_center"
+  },
+  {
+   "kind": "Constants",
+   "name": "position.bottom_left"
+  },
+  {
+   "kind": "Constants",
+   "name": "position.bottom_right"
+  },
+  {
+   "kind": "Constants",
+   "name": "position.middle_center"
+  },
+  {
+   "kind": "Constants",
+   "name": "position.middle_left"
+  },
+  {
+   "kind": "Constants",
+   "name": "position.middle_right"
+  },
+  {
+   "kind": "Constants",
+   "name": "position.top_center"
+  },
+  {
+   "kind": "Constants",
+   "name": "position.top_left"
+  },
+  {
+   "kind": "Constants",
+   "name": "position.top_right"
+  },
+  {
+   "kind": "Constants",
+   "name": "runtime.calculation.mode.alert"
+  },
+  {
+   "kind": "Constants",
+   "name": "runtime.calculation.mode.chart"
+  },
+  {
+   "kind": "Constants",
+   "name": "session.extended"
+  },
+  {
+   "kind": "Constants",
+   "name": "session.regular"
+  },
+  {
+   "kind": "Constants",
+   "name": "shape.arrowdown"
+  },
+  {
+   "kind": "Constants",
+   "name": "shape.arrowup"
+  },
+  {
+   "kind": "Constants",
+   "name": "shape.circle"
+  },
+  {
+   "kind": "Constants",
+   "name": "shape.cross"
+  },
+  {
+   "kind": "Constants",
+   "name": "shape.diamond"
+  },
+  {
+   "kind": "Constants",
+   "name": "shape.flag"
+  },
+  {
+   "kind": "Constants",
+   "name": "shape.labeldown"
+  },
+  {
+   "kind": "Constants",
+   "name": "shape.labelup"
+  },
+  {
+   "kind": "Constants",
+   "name": "shape.square"
+  },
+  {
+   "kind": "Constants",
+   "name": "shape.triangledown"
+  },
+  {
+   "kind": "Constants",
+   "name": "shape.triangleup"
+  },
+  {
+   "kind": "Constants",
+   "name": "shape.xcross"
+  },
+  {
+   "kind": "Constants",
+   "name": "size.auto"
+  },
+  {
+   "kind": "Constants",
+   "name": "size.huge"
+  },
+  {
+   "kind": "Constants",
+   "name": "size.large"
+  },
+  {
+   "kind": "Constants",
+   "name": "size.normal"
+  },
+  {
+   "kind": "Constants",
+   "name": "size.small"
+  },
+  {
+   "kind": "Constants",
+   "name": "size.tiny"
+  },
+  {
+   "kind": "Constants",
+   "name": "splits.denominator"
+  },
+  {
+   "kind": "Constants",
+   "name": "splits.numerator"
+  },
+  {
+   "kind": "Constants",
+   "name": "strategy.cash"
+  },
+  {
+   "kind": "Constants",
+   "name": "strategy.commission.cash_per_contract"
+  },
+  {
+   "kind": "Constants",
+   "name": "strategy.commission.cash_per_order"
+  },
+  {
+   "kind": "Constants",
+   "name": "strategy.commission.percent"
+  },
+  {
+   "kind": "Constants",
+   "name": "strategy.direction.all"
+  },
+  {
+   "kind": "Constants",
+   "name": "strategy.direction.long"
+  },
+  {
+   "kind": "Constants",
+   "name": "strategy.direction.short"
+  },
+  {
+   "kind": "Constants",
+   "name": "strategy.fixed"
+  },
+  {
+   "kind": "Constants",
+   "name": "strategy.oca.cancel"
+  },
+  {
+   "kind": "Constants",
+   "name": "strategy.oca.none"
+  },
+  {
+   "kind": "Constants",
+   "name": "strategy.oca.reduce"
+  },
+  {
+   "kind": "Constants",
+   "name": "strategy.percent_of_equity"
+  },
+  {
+   "kind": "Constants",
+   "name": "text.align_bottom"
+  },
+  {
+   "kind": "Constants",
+   "name": "text.align_center"
+  },
+  {
+   "kind": "Constants",
+   "name": "text.align_left"
+  },
+  {
+   "kind": "Constants",
+   "name": "text.align_right"
+  },
+  {
+   "kind": "Constants",
+   "name": "text.align_top"
+  },
+  {
+   "kind": "Constants",
+   "name": "text.wrap_auto"
+  },
+  {
+   "kind": "Constants",
+   "name": "text.wrap_none"
+  },
+  {
+   "kind": "Constants",
+   "name": "xloc.bar_index"
+  },
+  {
+   "kind": "Constants",
+   "name": "xloc.bar_time"
+  },
+  {
+   "kind": "Constants",
+   "name": "yloc.abovebar"
+  },
+  {
+   "kind": "Constants",
+   "name": "yloc.belowbar"
+  },
+  {
+   "kind": "Constants",
+   "name": "yloc.price"
+  }
+ ]
+}
