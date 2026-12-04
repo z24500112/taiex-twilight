@@ -84,7 +84,11 @@ func TestPineForecastsSelectOnlyKnownUpcomingRevisions(t *testing.T) {
 	if d := known("dividends", "2020-06-02"); len(d) != 0 {
 		t.Fatal(d)
 	}
-	if d := known("dividends", "2020-06-03"); d["amount"] != 2.5 || d["pay_date"] != float64(ms("2020-07-01")) || d["ex_date"] != float64(ms("2020-06-17")) {
+	day := func(date string) float64 {
+		at, _ := pineEventDay(date)
+		return float64(at.UnixMilli())
+	}
+	if d := known("dividends", "2020-06-03"); d["amount"] != 2.5 || d["pay_date"] != day("2020-07-01") || d["ex_date"] != day("2020-06-17") {
 		t.Fatal(d)
 	}
 	a := map[string]any{"kind": "earnings", "symbol": "TWSE:2330", "event_id": "FY2020-Q2", "source": "authorized test", "currency": "TWD",
@@ -146,5 +150,12 @@ func TestPineAnnouncedCashMatchesTheFeedPrecision(t *testing.T) {
 		if got := pineAnnouncedCash(in); got != want {
 			t.Errorf("%v: %v, want %v", in, got, want)
 		}
+	}
+}
+
+func TestPineEventDayIsTradingViewsStamp(t *testing.T) {
+	at, err := pineEventDay("2026-12-10")
+	if err != nil || at.In(time.FixedZone("Taipei", 8*3600)).Format("2006-01-02 15:04:05") != "2026-12-10 19:59:00" {
+		t.Fatal(at, err)
 	}
 }

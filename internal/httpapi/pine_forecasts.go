@@ -129,6 +129,14 @@ func (s *Server) readPineForecast(w http.ResponseWriter, r *http.Request, key pi
 	write(w, 200, map[string]any{"forecast": fields, "unit": currency, "dataset": source, "items": []pineEventPoint{}})
 }
 
+// pineEventDay is how TradingView stamps the date of an upcoming dividend:
+// 11:59 UTC of the day, 19:59 in Taipei (TSMC's ex-date 2026-12-10 and pay date
+// 2027-01-07, GlobalWafers' 2026-12-29 and 2027-01-22, read on 2026-12-04).
+func pineEventDay(date string) (time.Time, error) {
+	day, err := time.Parse(time.DateOnly, date)
+	return day.Add(11*time.Hour + 59*time.Minute), err
+}
+
 // pineAnnouncedCash is an announced cash dividend as TradingView reports it:
 // the six decimal places of the issuer's notice (TSMC's 7.00000137 is 7.000001,
 // the amount the exchange lists), in the feed's precision (7.00000095).
@@ -175,12 +183,12 @@ func (s *Server) forecastDividendNotice(r *http.Request, symbol string, cutoff i
 		if _, err = time.Parse(time.DateOnly, p.AnnouncementDate); err != nil {
 			continue
 		}
-		ex, e := time.ParseInLocation(time.DateOnly, p.CashExDividendTradingDate, realtime.Taipei)
+		ex, e := pineEventDay(p.CashExDividendTradingDate)
 		if e != nil || ex.UnixMilli() <= cutoff {
 			continue
 		}
 		fields := map[string]float64{"ex_date": float64(ex.UnixMilli())}
-		if pay, e := time.ParseInLocation(time.DateOnly, p.CashDividendPaymentDate, realtime.Taipei); e == nil && !pay.Before(ex) {
+		if pay, e := pineEventDay(p.CashDividendPaymentDate); e == nil && !pay.Before(ex) {
 			fields["pay_date"] = float64(pay.UnixMilli())
 		}
 		unit := "TWD"
