@@ -23,6 +23,12 @@ export function adaptPineMath(source: string) {
     ['const L=Math.exp(-Math.pow(F-N,2)/(2*w*w));T.push(L),k+=L}', 'const L=stockLibm.exp(-((F-N)*(F-N))/(2*w*w));T.push(L),k+=L}'],
     // RMA updates as (previous*(length-1)+value)/length.
     ['const h=1/n,p=o*h+u*(1-h);return a.currentRma=p,t.precision(p)}', 'const p=(u*(n-1)+o)/n;return a.currentRma=p,p}'],
+    // RSI is `down == 0 ? 100 : up == 0 ? 0 : 100 - 100 / (1 + up / down)`
+    // with Pine's 1e-10 equality: on a flat 1-minute stretch the native value
+    // turns 100 on the bar the falling average drops below 1e-10 (2330,
+    // 2026-11-24 12:05, testdata/pine-tv-taiwan-v6-ta-oscillators-20261203-1).
+    ['const g=u===0?100:100-100/(1+c/u);return t.precision(g)', 'const g=Math.abs(u)<=1e-10?100:Math.abs(c)<=1e-10?0:100-100/(1+c/u);return t.precision(g)'],
+    ['const d=u===0?100:100-100/(1+c/u);return t.precision(d)', 'const d=Math.abs(u)<=1e-10?100:Math.abs(c)<=1e-10?0:100-100/(1+c/u);return t.precision(d)'],
     // ROC is 100*(value-previous)/previous.
     ['const u=o.h.at(s),h=(c-u)/u*100;return t.precision(h)}', 'const u=o.h.at(s),h=100*(c-u)/u;return h}'],
     // The final HMA weighting adds the window from its oldest sample.

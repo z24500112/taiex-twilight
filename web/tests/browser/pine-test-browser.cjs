@@ -132,7 +132,7 @@ const replayClock = `{
 function executeChart(page, source, bars, market, trades = false, plotTitles = [], feeds = [], events = [], mode = 'static', props = {}, updates = [],
   {drawings: captureDrawings = false, polylines: capturePolylines = false, tables: captureTables = false, series: captureSeries = false, rendering: captureRendering = false, colors: captureColors = false, inputs: captureInputs = false, reads: captureReads = false,
     seriesTitles: captureSeriesTitles = false, plotStyles = false, priceLevels = false, frames: captureFrames = false, drawingFrames: captureDrawingFrames = false, logs: captureLogs = false, fullDiagnostic = false,
-    queuedUpdates = false, replayStartAt, requestLimit, libraries = [], calendars = {}, initialInputs, inputUpdates = [], hostData = false, plotRange} = {}) {
+    queuedUpdates = false, replayStartAt, requestLimit, libraries = [], calendars = {}, initialInputs, inputUpdates = [], hostData = false, plotRange, timeout: timeoutMs = 30_000} = {}) {
   assert.ok(!inputUpdates.length || mode === 'static' && !trades, 'Input updates require a static indicator replay')
   if (replayStartAt !== undefined) {
     assert.ok(!queuedUpdates && Number.isSafeInteger(replayStartAt) && updates.every(update=>Number.isSafeInteger(update.replayAt)),
@@ -140,7 +140,7 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
   }
   const clockPrelude=replayStartAt===undefined?undefined:replayClock
   return page.evaluate(({source, bars, market, trades, plotTitles, feeds, events, mode, props, updates, captureDrawings,capturePolylines,
-    captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange}) => new Promise(resolve => {
+    captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange,timeoutMs}) => new Promise(resolve => {
     const iframe = document.createElement('iframe')
     iframe.sandbox = 'allow-scripts'
     iframe.src = '/pine-sandbox.html'
@@ -173,7 +173,7 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
       if (missing || !trades) finish(missing?'fixture-data':'model')
       else send({kind:'context',id:2,select:['strategy','trades']})
     }
-    const timeout = setTimeout(() => finish('timeout'), 30_000)
+    const timeout = setTimeout(() => finish('timeout'), timeoutMs)
     channel.port1.onmessage = ({data:m}) => {
       if (m.kind === 'connected') send({kind:'prepare',source,id:1,instanceId:'corpus'})
       else if (m.kind === 'reply' && m.id === 1) {
@@ -328,7 +328,7 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
     const worker=clockPrelude?new Blob([clockPrelude,window.pineWorkerSource],{type:'application/javascript'}):window.pineWorkerSource
     iframe.onload = () => iframe.contentWindow.postMessage(worker, '*', [channel.port2])
     document.body.append(iframe)
-  }),{source,bars,market,trades,plotTitles,feeds,events,mode,props,updates,captureDrawings,capturePolylines,captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange})
+  }),{source,bars,market,trades,plotTitles,feeds,events,mode,props,updates,captureDrawings,capturePolylines,captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange,timeoutMs})
 }
 
 // Replays can run from the workspace or the downloadable client source.

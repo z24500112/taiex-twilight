@@ -185,6 +185,18 @@ function inputOverrides(capture) {
   return Object.keys(overrides).length ? overrides : undefined
 }
 
+// Plots of a higher timeframe's time or close time: time("M"), time_close("W", ...).
+// Their value needs the start of that period, which the chart can have loaded
+// before the captured bars.
+function plotPeriodTimes(source) {
+  const titles = new Set()
+  for (const line of source.split('\n')) {
+    const match = /^\s*plot\(\s*time(?:_close)?\(\s*"[^"]+".*"([^"]+)"\)\s*$/.exec(line)
+    if (match) titles.add(match[1])
+  }
+  return titles
+}
+
 function plotOffsets(source) {
   const offsets = {}
   for (const line of source.split('\n')) {
@@ -335,6 +347,13 @@ async function main() {
       // A colorer plot holds palette indexes of another plot's colors, not values.
       const compared = titles.filter((t, i) => !inputs.includes(t) && !/colorer$/.test(capture.study.plots[i].type))
       const offsets = plotOffsets(source)
+      const periodTimes = plotPeriodTimes(source)
+      // TradingView had loaded bars before the captured ones (seriesBars counts
+      // them) that the replay lacks. A period time is na until a period starts
+      // on a loaded bar, so the two sides share their input only from the first
+      // period boundary inside the capture; the bars before it are recorded as
+      // warm-up and not compared.
+      const earlierBars = (capture.seriesBars ?? 0) > capture.rows.length && capture.rows[0][0] * 1000 >= from
       // A weekly or monthly chart takes its trading days from the daily capture.
       const days = /^\d*[WM]$/.test(market.timeframe) && daily ? daily.bars : bars
       const drawn = capture.drawings ? {drawings: true, tables: true, polylines: true, rendering: true} : {}
@@ -343,7 +362,7 @@ async function main() {
       const overrides = inputOverrides(capture)
       if (overrides) drawn.initialInputs = overrides
       if (capture.study.bands || capture.study.filledAreas) Object.assign(drawn, {priceLevels: true, rendering: true})
-      const run = await executeChart(page, source, bars, market, false, compared, feeds.filter(f => f.symbol === market.symbol || f.error || f.adjusted), events, 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(days), ...drawn})
+      const run = await executeChart(page, source, bars, market, false, compared, feeds.filter(f => f.symbol === market.symbol || f.error || f.adjusted), events, 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(days), timeout: 300_000, ...drawn})
       const summary = {file: ref.file, symbol: market.symbol, resolution: market.timeframe, bars: bars.length,
         ...(overrides && {inputs: overrides}), status: run.status, ...(run.message && {message: run.message}), columns: {}}
       if (run.status === 'model' && dump) {
@@ -360,9 +379,15 @@ async function main() {
           const stats = {compared: 0, differences: 0, valid: 0, before: {compared: 0, differences: 0}}
           const offset = offsets[title] ?? 0
           if (offset) stats.offset = offset
+          let warming = earlierBars && periodTimes.has(title)
           for (const [i, row] of capture.rows.entries()) {
             const drawn = capture.rows[i + offset]
             if (!drawn) continue
+            if (warming && (i === 0 || row[column] === capture.rows[i - 1][column])) {
+              stats.warmup = {bars: (stats.warmup?.bars ?? 0) + 1, through: new Date(row[0] * 1000).toISOString()}
+              continue
+            }
+            warming = false
             const time = row[0] * 1000, native = row[column], site = points.get(drawn[0] * 1000)
             const bucket = time >= from ? stats : stats.before
             bucket.compared++
