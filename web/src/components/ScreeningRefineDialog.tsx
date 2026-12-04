@@ -1,0 +1,112 @@
+import { useEffect, useRef, useState } from 'react'
+import { fmt, labels, post, type Row } from '../api'
+import { applyHornShortcut, clean, describe, fresh, hornFields, hornShortcut, keyed, conditionError, type Condition } from '../conditions'
+import { publicText } from '../display'
+import { capitalTierNames } from './Capital'
+import { ConditionEditor } from './ConditionEditor'
+
+export type RefineSource = { run: number; date: string; matched: number; definition: Row; trigger: HTMLButtonElement }
+
+// A refinement keeps the previous round's stock scope and condition and adds
+// the new conditions to it. The server takes the candidates from the previous
+// round's matched stocks and judges the whole condition again, with revised
+// data where the data changed.
+export function refinedDefinition(previous: Row, added: Condition): Row {
+  return { ...previous, condition: clean({ op: 'and', children: [clean(previous.condition), clean(added)] }) }
+}
+
+// The previous round's condition and the conditions a refinement added, when
+// a run's condition is that combination of its parent's.
+export function splitRefinement(condition?: Condition, parent?: Condition): { inherited: Condition; added: Condition } | undefined {
+  if (!condition || !parent || condition.op !== 'and' || condition.window || condition.children?.length !== 2) return
+  const [inherited, added] = condition.children
+  return JSON.stringify(clean(inherited)) === JSON.stringify(clean(parent)) ? { inherited, added } : undefined
+}
+
+export function scopeText(definition: Row): string {
+  const parts: string[] = []
+  if (definition.symbols?.length) parts.push('指定 ' + definition.symbols.join('、'))
+  else parts.push((definition.markets || []).map((m: string) => labels[m] || m).join('、') || '—')
+  if (definition.include_etf) parts.push('含 ETF')
+  if (definition.watch_only) parts.push(definition.watch_group_ids ? '指定自選群組' : '僅自選股')
+  if (definition.capital_tiers?.length) parts.push(definition.capital_tiers.map((t: string) => capitalTierNames[t] || t).join('、'))
+  return parts.join(' · ')
+}
+
+// Refines a finished screening: the user sees what the previous round already
+// applied, adds only the new conditions, and gets a new result list while the
+// previous one stays available.
+export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
+  source: RefineSource; fields: Row[]; onClose: () => void; onStarted: (run: number, job: number) => void
+}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  // No condition to start with: a prefilled one looks like the previous
+  // round's (the default is the same close above SMA 20).
+  const [added, setAdded] = useState<Condition>(() => keyed({ op: 'and', children: [] }))
+  const empty = !added.children?.length
+  const [busy, setBusy] = useState(false), [error, setError] = useState('')
+  const { run, date, matched, definition, trigger } = source
+
+  useEffect(() => {
+    const el = dialog.current!
+    el.showModal()
+    return () => {
+      el.close()
+      if (trigger.isConnected) trigger.focus({ preventScroll: true })
+    }
+  }, [trigger])
+
+  const problem = conditionError(added, fields as any)
+  const submit = async () => {
+    setBusy(true); setError('')
+    try {
+      const r = await post('/screening-runs', { date, parent_run_id: run, definition: refinedDefinition(definition, added) })
+      onStarted(r.id, r.job_id)
+    } catch (e) { setError(publicText((e as Error).message)) }
+    finally { setBusy(false) }
+  }
+
+  return <dialog ref={dialog} className="screening-detail screening-refine" aria-labelledby="screening-refine-title"
+    onCancel={e => { e.preventDefault(); if (!busy) onClose() }}>
+    <header>
+      <div><h2 id="screening-refine-title">二次篩選</h2>
+        <small>在選股 #{run}（分析日 {date}）符合的 {fmt(matched)} 檔中，再加條件找出更少的股票</small></div>
+      <button type="button" disabled={busy} onClick={onClose}>取消</button>
+    </header>
+    <div className="screening-detail-body">
+      <ol className="refine-steps" aria-label="二次篩選步驟">
+        <li className="done"><b>上一輪結果</b><span>#{run} · 符合 {fmt(matched)} 檔</span></li>
+        <li aria-current="step"><b>加上新條件</b><span>只在這 {fmt(matched)} 檔中判斷</span></li>
+        <li><b>產生新清單</b><span>原清單保留，可隨時返回</span></li>
+      </ol>
+      <section className="refine-section refine-inherited" aria-labelledby="refine-inherited-title">
+        <h3 id="refine-inherited-title">沿用上一輪（自動套用，不需重設）</h3>
+        <p className="condition-summary">{describe(definition.condition, fields as any)}</p>
+        <p className="small-note">股票範圍：{scopeText(definition)} · 分析日 {date}</p>
+      </section>
+      <section className="refine-section refine-added" aria-labelledby="refine-added-title">
+        <h3 id="refine-added-title">本輪新增條件</h3>
+        <p className="small-note">新清單只保留同時符合上一輪條件與以下條件的股票。</p>
+        <div className="horn-shortcuts" role="group" aria-label="布林喇叭一鍵條件">
+          {hornFields.map(field => <button key={field} type="button" disabled={busy || !fields.some(f => f.id === field)}
+            aria-pressed={hornShortcut(added)?.left?.field === field}
+            onClick={() => setAdded(applyHornShortcut(added, field, false))}>
+            {field === 'boll_bull_horn' ? '布林多喇叭' : '布林空喇叭'}</button>)}
+          {hornShortcut(added) && definition.horn_lookback && <small>P2 喇叭回看 {definition.horn_lookback} 根（沿用上一輪）</small>}
+        </div>
+        {empty ? <div className="refine-empty">
+          <p>尚未新增條件。可用上方一鍵條件，或自行新增比較條件。</p>
+          <button type="button" disabled={busy} onClick={() => setAdded({ ...added, children: [fresh()] })}>＋新增條件</button>
+        </div> : <ConditionEditor value={added} onChange={setAdded} fields={fields} />}
+        {!problem && <p className="condition-summary">{describe(added, fields as any)}</p>}
+      </section>
+      {error && <p className="notice error" role="alert">{error}</p>}
+    </div>
+    <footer>
+      {empty && <span className="small-note">請先新增至少一條條件</span>}
+      <button type="button" disabled={busy} onClick={onClose}>取消</button>
+      <button type="button" className="primary" disabled={busy || !!problem} onClick={() => void submit()}>
+        {busy ? '建立中…' : `執行二次篩選（${fmt(matched)} 檔候選）`}</button>
+    </footer>
+  </dialog>
+}

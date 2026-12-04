@@ -6,6 +6,7 @@ const tiers = [
   ['mid_small', '中小型股', '超過 10 億至 20 億元'],
   ['small', '小型股', '10 億元以下'],
 ]
+export const capitalTierNames: Record<string, string> = Object.fromEntries(tiers.map(([id, name]) => [id, name]))
 
 export function CapitalFilter({value, onChange}: {value: string[]; onChange: (tiers: string[]) => void}) {
   return <fieldset className="capital-filter"><legend>股本級距</legend>
