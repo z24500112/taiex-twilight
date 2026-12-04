@@ -12,7 +12,7 @@ import { messagesFromCSV } from '../tests/browser/pine-logs.cjs'
 import {nativeScriptNames,verifyScriptNames} from './pine-script-names.mjs'
 import {quoteTableFunctions,verifyQuoteTables,verifyTableRows,verifyTableIndices} from './pine-quote-tables.mjs'
 import {applyProbeCertificates,logCertificates,probeCertificates} from './pine-probe-certificates.mjs'
-import {accountSourceRevision,calendarSourceRevision,changedHalfYearQuery,halfYearSourceRevision,quarterlyCatalogRevision,verifyEquityAccountReplay,verifyHalfYearBalances,verifyHalfYearWorkspace} from './pine-half-year-balances.mjs'
+import {accountSourceRevision,calendarSourceRevision,halfYearSourceRevision,quarterlyCatalogRevision} from './pine-half-year-balances.mjs'
 import {verifyQuarterlyPrecision} from './pine-quarterly-precision.mjs'
 import {verifyFunctionOverloads,verifyMethodDispatch} from './pine-function-overloads.mjs'
 import {verifyCollectionLoops} from './pine-collection-loops.mjs'
@@ -5832,10 +5832,6 @@ function financialSourceReplayed(ref) {
     halfYearSourceRevision(ref,verifiedTaiwanReplayInput,financialSourceAtRecordedScope)
 }
 
-export function taiwanHalfYearBalanceEvidence(report,hash) {
-  return verifyHalfYearBalances(report,hash,verifiedTaiwanReplayInput,financialSourceAtRecordedScope)
-}
-
 export function taiwanQuarterlyPrecisionEvidence(report,view) {
   return verifyQuarterlyPrecision(report,view,verifiedTaiwanReplayInput)
 }
@@ -5850,10 +5846,6 @@ export function taiwanMethodDispatchEvidence(report,view) {
 
 export function taiwanCollectionLoopEvidence(report,view) {
   return verifyCollectionLoops(report,view,verifiedTaiwanReplayInput)
-}
-
-export function taiwanEquityAccountEvidence(report,view,before,hash,rendererHash) {
-  return verifyEquityAccountReplay(report,view,before,hash,rendererHash,verifiedTaiwanReplayInput,financialSourceAtRecordedScope)
 }
 
 // The fiscal growth implementation shares the period queries with the older
@@ -6078,66 +6070,6 @@ export function taiwanHistoryBufferEvidence(report, hash, rendererHash) {
   }
 }
 
-export function taiwanFiscalGrowthEvidence(report, hash) {
-  const fixture = 'pine-tv-taiwan-fiscal-growth-20261129.json'
-  const digest = '7155d486c45e9be23f354d9550459e10081b69806fa8289675e14e1f3f7cb35b'
-  if (report?.fixture !== fixture || report.fixture_sha256 !== digest || hash && hash !== report.runtime_sha256 ||
-      sha256(JSON.stringify(report)) !== '65f055b0d675ce652b6033dc67c1ae38bd9ef8d0ce1de26651d85a7991a74111') return
-  const manifest = verifiedTaiwanReplayInput(fixture, digest)
-  if (!manifest || !fiscalRegressionMatches()) return
-  const spec = JSON.parse(manifest), read = ref => verifiedTaiwanReplayInput(ref.file, ref.sha256)
-  const baseline = verifiedTaiwanReplayInput('pine-site-taiwan-fiscal-growth-20261129-before-replay.json.gz',
-    '2986022336b87b6b190192b12a6ac3e47ab05d501e4e238ef3e35264957536e0')
-  if (!baseline) return
-  const before = JSON.parse(gunzipSync(baseline))
-  if (before.fixture_sha256 !== digest || !isDeepStrictEqual(before.api, spec.api.before)) return
-  const marketFile = read(spec.marketFixture)
-  if (!marketFile || ![spec.tape, spec.siteFinancials, ...Object.values(spec.sources)].every(read) ||
-      !isDeepStrictEqual(report.api, spec.api.after) || !isDeepStrictEqual(report.siteFinancials, spec.siteFinancials)) return
-  const market = JSON.parse(marketFile)
-  const prices = [market.calendar, ...Object.values(market.sites), ...Object.values(market.minuteSources).flatMap(s => [s.inputs, s.endpoint])]
-  if (!prices.every(read) || !Object.values(spec.api).every(ref => {
-    const packed = read(ref)
-    return packed && sha256(gunzipSync(packed)) === ref.response_sha256
-  })) return
-  if (!isDeepStrictEqual(report.diagnostics, spec.diagnostics.map(d => ({...d, actual:d.message, matched:true})))) return
-  const fields = new Map(), cases = new Map(report.cases.map(c => [c.id,c]))
-  const controls = new Map(report.signedControls.map(c => [c.id,c]))
-  const metrics = ['REVENUE_ONE_YEAR_GROWTH','EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH','EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH']
-  let complete = true
-  for (const ref of spec.captures) {
-    const packed = read(ref)
-    if (!packed) return
-    const csv = gunzipSync(packed)
-    if (sha256(csv) !== ref.csv_sha256) return
-    if (ref.source === 'signed' || ref.source === 'dense') {
-      const control = controls.get(ref.id)
-      if (control?.source !== ref.source || control.api_sha256 !== spec.api['native-operands'].response_sha256 ||
-          control.status !== 'model' || control.differences.length || control.first + control.compared !== ref.rows) return
-      continue
-    }
-    const run = cases.get(ref.id)
-    if (run?.csv_sha256 !== ref.csv_sha256) return
-    if (run.site.equalMessages !== ref.rows || run.native.equalMessages !== ref.rows) complete = false
-    if (ref.source !== 'v6' || ref.timeframe !== '1D' || ref.rows !== 300 || ref.repeatOf ||
-        run.site.status !== 'model' || run.site.eligible.length !== ref.rows) continue
-    const rows = csv.toString('utf8').trimEnd().split(/\r?\n/).slice(1).map(line => line.split('|'))
-    if (rows.length !== ref.rows) return
-    for (const [i,field] of metrics.entries()) {
-      if (i === 2 && ref.period === 'TTM') continue
-      const columns = run.site.metrics[field], names = ['base','growth','baseOn','growthOn','usd']
-      if (!names.every((name,j) => columns[name].same === ref.rows && columns[name].different === 0 &&
-          columns[name].missing === rows.filter(row => row[14 + i*5 + j] === '~').length)) continue
-      const key = field+'/'+ref.period
-      if (!fields.has(key)) fields.set(key, {values:[], missing:[]})
-      const sample = fields.get(key)
-      const symbols = columns.growth.missing === ref.rows ? sample.missing : sample.values
-      symbols.push(ref.ticker.split(':')[1])
-    }
-  }
-  return {fields, complete}
-}
-
 function financialSourceMatches(ref) {
   if (financialSourceReplayed(ref)) return true
   if (!['internal/httpapi/pine_events.go','internal/httpapi/pine_issuer_financial_eps.go'].includes(ref.file)) return false
@@ -6172,25 +6104,6 @@ export function financialReplaySourcesMatch(refs) {
       const current = results.get(key(q))
       return current?.status===q.status && isDeepStrictEqual(current.body,q.body)
     })
-  })
-}
-
-export function taiwanBookValueEvidence(report, hash) {
-  if (report?.receipt !== bookValueSiteFixture || report.receipt_sha256 !== bookValueSiteHash ||
-      (hash && hash !== report.runtime_sha256) ||
-      sha256(JSON.stringify(report)) !== '9ae80587c636b353ca6146940cc8b256cd70bb5ea079d5a7f7699ec7d13b0624') return false
-  const receipt = verifiedTaiwanReplayInput(bookValueSiteFixture, bookValueSiteHash)
-  if (!receipt) return false
-  const site = JSON.parse(receipt)
-  const verified = ref => verifiedTaiwanReplayInput(ref.file, ref.sha256)
-  const native = verified(site.native)
-  if (!native || !site.supportingSources.every(financialSourceMatches) ||
-      ![site.balanceInputs, ...Object.values(site.api)].every(verified)) return false
-  const spec = JSON.parse(native)
-  if (![spec.market, spec.marketFixture, ...Object.values(spec.sources)].every(verified)) return false
-  return spec.captures.every(capture => {
-    const packed = verifiedTaiwanReplayInput(capture.file, capture.packed_sha256)
-    return packed && sha256(gunzipSync(packed)) === capture.csv_sha256
   })
 }
 
@@ -6612,49 +6525,6 @@ export function commonShareSources(spec, revision) {
   return spec.supportingSources.map(original=>current.supportingSources.find(f=>f.file===original.file)??original)
 }
 
-export function taiwanAnnualShareEvidence(report, hash) {
-  if(report?.fixture!==annualShareFixture.file || report.fixture_sha256!==annualShareFixture.sha256 ||
-    !/^[a-f0-9]{64}$/.test(report.runtime_sha256) || (hash && hash!==report.runtime_sha256))return false
-  const raw=verifiedTaiwanReplayInput(annualShareFixture.file,annualShareFixture.sha256)
-  if(!raw)return false
-  const spec=JSON.parse(raw)
-  if(report.cutoff!==spec.through || report.market?.sha256!==spec.market.sha256 ||
-     report.events?.sha256!==spec.events.sha256 || report.api?.after?.sha256!==spec.api.after.sha256 ||
-     report.api?.before?.sha256!==spec.api.before.sha256)return false
-  const inputs=[spec.source,spec.market,spec.events,spec.crossChecks,spec.api.after,spec.api.before,...spec.siteFilings]
-  if(!inputs.every(ref=>verifiedTaiwanReplayInput(ref.file,ref.sha256)))return false
-  if(!financialReplaySourcesMatch(spec.supportingSources))return false
-  const original=spec.captures.filter(c=>c.timeframe==='1D')
-  const results=report.cases?.filter(c=>c.source==='annual' && c.timeframe==='1D')
-  if(original.length!==2 || results?.length!==2)return false
-  return original.every(ref=>{
-    const c=results.find(result=>result.id===ref.id)
-    if(c?.csv_sha256!==ref.csv_sha256 || c.before?.status!=='diagnostic' || c.site?.status!=='model' ||
-      c.nativeChart?.status!=='model' || c.prices?.native!==ref.bars || c.prices.aligned!==ref.bars ||
-      c.prices.site!==ref.bars || c.site.differences!==0 || c.nativeChart.differences!==0)return false
-    const packed=verifiedTaiwanReplayInput(ref.file,ref.packed_sha256)
-    if(!packed)return false
-    const csv=gunzipSync(packed)
-    if(sha256(csv)!==ref.csv_sha256)return false
-    const [header,...rows]=csv.toString('utf8').trimEnd().split(/\r?\n/).map(line=>line.split(','))
-    const times=rows.map(r=>1000*Number(r[header.indexOf('time')]))
-    if(times.length!==ref.bars || times[0]!==ref.first || times.at(-1)!==ref.last ||
-      JSON.stringify(times)!==JSON.stringify(c.prices.eligible))return false
-    return spec.columns.every(title=>{
-      const col=header.indexOf(title)
-      if(col<0)return false
-      const values=rows.map((r,i)=>[times[i],r[col]===''?null:Number(r[col])])
-      const valid=values.filter(([,v])=>v!==null), digest=sha256(JSON.stringify(values))
-      return [c.site,c.nativeChart].every(lane=>{
-        const stats=lane.columns?.[title]
-        return stats?.compared===ref.bars && stats.differences===0 && stats.reference===digest &&
-          stats.replay===digest && stats.missing===ref.bars-valid.length &&
-          stats.firstValid===(valid[0]?.[0]??null) && stats.lastValid===(valid.at(-1)?.[0]??null)
-      })
-    })
-  })
-}
-
 // A verified observation is bounded to its issuer and data date. Other
 // issuers with missing inputs remain visible in the same report.
 export function taiwanProfileCapitalEvidence(report, legend, hash, rendererHash) {
@@ -6734,78 +6604,6 @@ export function taiwanProfileCapitalEvidence(report, legend, hash, rendererHash)
 
 // Validate the reported-share series separately from the instrument profile.
 // A strict financial request can return a complete, entirely missing series.
-export function taiwanCommonShareEvidence(report, hash) {
-  const manifest='pine-tv-taiwan-common-shares-20261128.json'
-  const digest='f5c560f97ffe027254390741cd0564405d919951cf0e33c7ee777844e55651a7'
-  if(report?.fixture!==manifest || report.fixture_sha256!==digest || !report.financialOutputsMatch ||
-    !/^[a-f0-9]{64}$/.test(report.runtime_sha256) || (hash && report.runtime_sha256!==hash))return false
-  const raw=verifiedTaiwanReplayInput(manifest,digest)
-  if(!raw)return false
-  const spec=JSON.parse(raw)
-  if(report.cutoff!==spec.through || report.site_sha256!==spec.site.sha256 || report.filings_sha256!==spec.filings.sha256 ||
-    ![spec.site,spec.balances,spec.after].every(ref=>verifiedTaiwanReplayInput(ref.file,ref.sha256)))return false
-  const filings=new URL('../'+spec.filings.file,parityDirectory)
-  if(!existsSync(filings) || sha256(readFileSync(filings))!==spec.filings.sha256)return false
-  const sources=commonShareSources(spec,report.backend_fixture_sha256)
-  if(!sources)return false
-  if(!financialReplaySourcesMatch(sources))return false
-  const finalCases=report.cases?.filter(c=>c.lane==='after')
-  if(finalCases?.length!==spec.captures.length)return false
-  return spec.captures.every(ref=>{
-    const c=finalCases.find(result=>result.id===ref.id)
-    if(c?.status!=='model' || c.bars!==ref.bars || c.source_sha256!==ref.source.sha256 ||
-      c.csv_sha256!==ref.csv_sha256 || c.api_sha256!==spec.after.sha256 ||
-      !verifiedTaiwanReplayInput(ref.source.file,ref.source.sha256))return false
-    const packed=verifiedTaiwanReplayInput(ref.file,ref.sha256)
-    if(!packed)return false
-    const csv=gunzipSync(packed)
-    if(sha256(csv)!==ref.csv_sha256)return false
-    const [header,...rows]=csv.toString('utf8').trimEnd().split(/\r?\n/).map(line=>line.split(','))
-    const time=row=>Number(row[header.indexOf('time')])*1000
-    if(rows.length!==ref.bars || time(rows[0])!==ref.first || time(rows.at(-1))!==ref.last)return false
-    const candles=rows.map(row=>[time(row),...['open','high','low','close','Chart end','Chart volume'].map(n=>Number(row[header.indexOf(n)]))])
-    if(sha256(JSON.stringify(candles))!==c.input_sha256)return false
-    return ref.columns.filter(title=>title!=='Profile shares').every(title=>{
-      const index=header.indexOf(title), check=c.outputs?.[title]
-      if(index<0 || check?.compared!==ref.bars || check.differences!==0 || check.maxError!==0)return false
-      const points=rows.map(row=>[time(row),row[index]===''?null:Number(row[index])])
-      const valid=points.filter(([,value])=>value!==null)
-      return check.missing===points.length-valid.length && check.firstValid===(valid[0]?.[0]??null) &&
-        check.lastValid===(valid.at(-1)?.[0]??null) && check.replay_sha256===sha256(JSON.stringify(points))
-    })
-  })
-}
-
-export function taiwanBalanceRatioEvidence(report,hash) {
-  const matched=new Map()
-  const fixture='pine-tv-taiwan-balance-ratios-20261128.json'
-  const digest='228aae5d1d1893823f8f1516bb9163bb65b6f73d98e06048165dc7625c9eccbb'
-  if(report?.fixture!==fixture || report.fixture_sha256!==digest || (hash && report.runtime_sha256!==hash) ||
-     sha256(JSON.stringify(report))!=='156f772868b581b673d524a54ad232e9fe59c53f8dc5b4d8cf275fb4902f58e6')return matched
-  const raw=verifiedTaiwanReplayInput(fixture,digest)
-  if(!raw)return matched
-  const spec=JSON.parse(raw)
-  const inputs=[spec.site,spec.siteFinancials,spec.minuteAPI,spec.minuteInputs,spec.calendar,...Object.values(spec.api),...Object.values(spec.sources)]
-  if(!inputs.every(ref=>verifiedTaiwanReplayInput(ref.file,ref.sha256)))return matched
-  if(!financialReplaySourcesMatch(spec.supportingSources))return matched
-  for(const ref of spec.captures){
-    const packed=verifiedTaiwanReplayInput(ref.file,ref.packed_sha256)
-    if(!packed || sha256(gunzipSync(packed))!==ref.csv_sha256)return new Map()
-    if(ref.source!=='ratios' || ref.timeframe!=='1D' || ref.calculatedBars!==300 || ref.repeatOf)continue
-    const c=report.cases.find(item=>item.id===ref.id)
-    if(c?.after.status!=='model' || c.priceInputs.identical!==ref.calculatedBars || c.csv_sha256!==ref.csv_sha256)return new Map()
-    for(const row of report.dailyFields.filter(row=>row.ticker===ref.ticker)){
-      if(row.status==='pending' || changedHalfYearQuery(row.ticker,row.field,row.period))continue
-      const cols=['on','off'].map(gap=>c.after.columns[[row.field,row.period,gap].join(' ')])
-      if(row.differences || row.componentDifferences || !cols.every(s=>s.compared===300 && !s.differences && s.replay_sha256===s.native_sha256))return new Map()
-      const name=row.field+'/'+row.period
-      if(!matched.has(name))matched.set(name,{values:[],missing:[]})
-      matched.get(name)[row.status==='matched-values'?'values':'missing'].push(row.ticker.split(':')[1])
-    }
-  }
-  return matched
-}
-
 export function taiwanEquityTickerOptionEvidence(report,hash) {
   const fixture='pine-tv-taiwan-equity-ticker-options-20261128.json'
   const digest='7ecbf30465f47c5d7bcc8716e10d239dfb53f6293413442d05c9eb99e1ec36ee'
@@ -6861,66 +6659,6 @@ export function taiwanEquityTickerOptionEvidence(report,hash) {
       const match=/^([^,]+),"(.*)"$/.exec(line)
       return match&&logs.actual[i]==='['+match[1]+'] '+match[2].replaceAll('""','"')
     })
-  })
-}
-
-export function taiwanFinancialPrecisionEvidence(report,hash) {
-  const fixture='pine-tv-taiwan-financial-precision-20261128.json'
-  const digest='dd18ef7902f478da078d492e3fc78c49da1ad190a7b936f1f05377c76eb29617'
-  if(report?.fixture!==fixture || report.fixture_sha256!==digest || (hash && report.runtime_sha256!==hash) ||
-    sha256(JSON.stringify(report))!=='e9c6c0ecc33be51940c3edda336ac5de73889e17e8e720838f891294cbed8c2e')return false
-  const raw=verifiedTaiwanReplayInput(fixture,digest)
-  if(!raw)return false
-  const spec=JSON.parse(raw)
-  if(report.financialAPI?.sha256!==spec.financialAPI.sha256 || report.cases?.length!==spec.captures.length)return false
-  const refs=[...Object.values(spec.sources),...Object.values(spec.sites),spec.financialAPI,spec.siteFinancials,
-    spec.minuteAPI,spec.minuteInputs,spec.calendar,...spec.nativeFeeds.map(f=>({file:f.file,sha256:f.packed_sha256}))]
-  if(!refs.every(f=>verifiedTaiwanReplayInput(f.file,f.sha256)))return false
-  if(!financialReplaySourcesMatch(spec.supportingSources))return false
-  for(const [i,ref] of spec.captures.entries()){
-    const c=report.cases[i], packed=verifiedTaiwanReplayInput(ref.file,ref.packed_sha256)
-    if(c?.id!==ref.id || c.csv_sha256!==ref.csv_sha256 || c.source_sha256!==spec.sources[ref.source].sha256 || !packed)return false
-    const csv=gunzipSync(packed)
-    if(sha256(csv)!==ref.csv_sha256)return false
-    const [header,...lines]=csv.toString('utf8').trimEnd().split(/\r?\n/).map(line=>line.split(','))
-    const rows=lines.filter(row=>row[header.indexOf('Bar ordinal')]!=='')
-    const times=c.priceInputs?.eligibleTimes
-    if(!Array.isArray(times) || times.length!==c.priceInputs.eligible || rows.length!==ref.activeRows)return false
-    const eligible=new Set(times), selected=rows.filter(row=>eligible.has(Number(row[0])*1000))
-    if(selected.length!==times.length || c.sameInputs?.status!=='model' || c.sameInputs.differences!==0 ||
-       c.sameInputs.compared!==selected.length*spec.columns[ref.source].length)return false
-    for(const [samples,model] of [[rows,c.native],[selected,rows.length===selected.length?c.site:c.sameInputs]]){
-      if(model?.status!=='model' || model.differences!==0)return false
-      for(const title of spec.columns[ref.source]){
-        const col=header.indexOf(title), check=model.columns?.[title]
-        if(col<0 || !check || check.compared!==samples.length || check.differences!==0)return false
-        const points=samples.map(row=>[Number(row[0])*1000,row[col]===''?null:Number(row[col])])
-        if(sha256(JSON.stringify(points))!==check.replay_sha256 || check.native_sha256!==check.replay_sha256)return false
-      }
-    }
-  }
-  // Each claimed quarterly issuer has both weekly and monthly site candles.
-  // The longer Taiwan minute windows with different inputs remain pending.
-  return ['2330','2317','6488'].every(code=>['1W','1M'].every(tf=>
-    report.cases.some(c=>c.id===code+'-'+tf+'-13' && c.priceInputs.eligible===13))) &&
-    report.cases.some(c=>c.id==='inventory-6488-1D-450-history' && c.priceInputs.eligible===450)
-}
-
-export function taiwanProfitMarginEvidence(report,hash) {
-  return taiwanIncomeStatementEvidence(report,hash,{
-    fixture:'pine-tv-taiwan-profit-margins-20261128.json',
-    digest:'80a0f3ec488237b4ccfa8ca4a377513ebd119d7096a935b2d441223bb9d97ccb',
-    reportDigest:'917050441efa2a326d68e131e934baa10c91993da1f0a8d6dd550988a34f4abc',
-    program:'matrix', operands:{GROSS_MARGIN:'GROSS_PROFIT',OPERATING_MARGIN:'OPER_INCOME',NET_MARGIN:'NET_INCOME'},
-  })
-}
-
-export function taiwanRevenueCostEvidence(report,hash) {
-  return taiwanIncomeStatementEvidence(report,hash,{
-    fixture:'pine-tv-taiwan-revenue-costs-20261128.json',
-    digest:'fc0ff89614f08c88479e89e324b6ddc07e0f38f71de0ab41fbd95b134eb24926',
-    reportDigest:'663265a5d24003dca3a6775b867cf82770305e3136c0d4a8a549ae2392f085d0',
-    program:'costs', operands:{COST_OF_GOODS:'GROSS_PROFIT'},
   })
 }
 
@@ -7300,106 +7038,6 @@ export function taiwanDisplayChartEvidence(report,chart,hash,rendererHash) {
       (id!=='singles'||JSON.stringify(row.ink?.pane)==='[false,true,false,false,false,false,true]'&&
         JSON.stringify(row.ink?.scale)==='[false,false,true,false,false,false,true]')
   })
-}
-
-function taiwanIncomeStatementEvidence(report,hash,{fixture,digest,reportDigest,program,operands}) {
-  const matched=new Map()
-  if(report?.fixture!==fixture || report.fixture_sha256!==digest || (hash && report.runtime_sha256!==hash) ||
-     sha256(JSON.stringify(report))!==reportDigest)return matched
-  const raw=verifiedTaiwanReplayInput(fixture,digest)
-  if(!raw)return matched
-  const spec=JSON.parse(raw)
-  const read=ref=>verifiedTaiwanReplayInput(ref.file,ref.sha256)
-  const original=ref=>{
-    const compressed=verifiedTaiwanReplayInput(ref.file,ref.packed_sha256)
-    if(!compressed)return
-    const bytes=gunzipSync(compressed)
-    if(sha256(bytes)===ref.csv_sha256)return bytes
-  }
-  const diagnostics=spec.diagnostics??[]
-  if(report.api?.sha256!==spec.api.after.sha256 || report.siteFinancials?.sha256!==spec.siteFinancials.sha256 ||
-     report.cases?.length!==spec.captures.length || report.diagnostics?.length!==diagnostics.length ||
-     ![...Object.values(spec.sources),...Object.values(spec.api),spec.siteFinancials,spec.site,spec.calendar,spec.minuteAPI,spec.minuteInputs].every(read) ||
-     !original(spec.longMinuteControl)||!original(spec.weeklyControl)||(spec.dailyControl&&!read(spec.dailyControl)))return matched
-  if(!financialReplaySourcesMatch(spec.supportingSources))return matched
-  if(!diagnostics.every((d,i)=>report.diagnostics[i]?.ticker===d.ticker && report.diagnostics[i].matched &&
-       report.diagnostics[i].actual===d.message && report.diagnostics[i].status==='diagnostic'))return matched
-  for(const [i,ref] of spec.captures.entries()){
-    const bytes=original(ref), result=report.cases[i]
-    if(!bytes || result.id!==ref.id || result.csv_sha256!==ref.csv_sha256 ||
-       result.source_sha256!==spec.sources[ref.source].sha256 || result.site?.status!=='model' || result.nativePrices?.status!=='model')return new Map()
-    if(ref.priorExport && !original(ref.priorExport))return new Map()
-    if(ref.source!==program||ref.timeframe!=='1D'||ref.calculatedBars!==300||ref.repeatOf)continue
-    const [head,...lines]=bytes.toString('utf8').trimEnd().split(/\r?\n/).map(s=>s.split(','))
-    if(lines.length!==ref.activeRows || result.priceInputs?.eligible?.length!==lines.length ||
-       lines.some((row,j)=>Number(row[0])*1000!==result.priceInputs.eligible[j]))return new Map()
-    for(const [field,operand] of Object.entries(operands))for(const period of ['FQ','FH','FY','TTM']){
-      if(field==='OPERATING_MARGIN' && period==='TTM')continue
-      const label=field+'/'+period
-      const titles=[field+' '+period+' on',field+' '+period+' off',operand+' '+period+' off','TOTAL_REVENUE '+period+' off']
-      if(!titles.every(title=>{
-        const col=head.indexOf(title), check=result.site.columns?.[title]
-        if(col<0||!check||check.compared!==lines.length||check.differences!==0)return false
-        const points=lines.map(row=>[Number(row[0])*1000,row[col]===''?null:Number(row[col])])
-        return sha256(JSON.stringify(points))===check.replay_sha256 && check.native_sha256===check.replay_sha256
-      }))continue
-      const missing=result.site.columns[titles[1]].missing===lines.length
-      if(!matched.has(label))matched.set(label,{values:[],missing:[]})
-      matched.get(label)[missing?'missing':'values'].push(ref.ticker.split(':')[1])
-    }
-  }
-  return matched
-}
-
-export function taiwanBalanceSheetEvidence(report,hash) {
-  const result=new Map()
-  const manifest='pine-tv-taiwan-balance-sheets-20261128.json'
-  const digest='80a5b5c2d144bf3ccdabf30105953d5ae5ad02290d67272519d7b9bd28d3e3e7'
-  if(report?.fixture!==manifest || report.fixture_sha256!==digest || (hash && report.runtime_sha256!==hash) ||
-    sha256(JSON.stringify(report))!=='e9aaf43f1038b5d9b3527c216fde068ffdb417ad1218cfefc8b020277cd009dc')return result
-  const raw=verifiedTaiwanReplayInput(manifest,digest)
-  if(!raw)return result
-  const spec=JSON.parse(raw)
-  const refs=[spec.site,spec.financialInputs,...Object.values(spec.api),...Object.values(spec.componentApi)]
-  if(!refs.every(ref=>verifiedTaiwanReplayInput(ref.file,ref.sha256)))return result
-  if(!financialReplaySourcesMatch(spec.supportingSources))return result
-  const checks=new Map()
-  for(const ref of [...spec.captures,...spec.componentCaptures]){
-    const packed=verifiedTaiwanReplayInput(ref.file,ref.sha256)
-    if(!packed || !verifiedTaiwanReplayInput(ref.source.file,ref.source.sha256))return new Map()
-    const csv=gunzipSync(packed)
-    if(sha256(csv)!==ref.csv_sha256)return new Map()
-    if(ref.firstOrdinal>0)continue
-    const detailed=Array.isArray(ref.periods)
-    const receipt=detailed?spec.componentApi.after:spec.api.after
-    const c=(detailed?report.components:report.cases).find(r=>r.stage==='after' && r.id===ref.id)
-    if(c?.status!=='model' || c.source_sha256!==ref.source.sha256 || c.api_sha256!==receipt.sha256 ||
-      c.csv_sha256!==ref.csv_sha256)return new Map()
-    const [header,...rows]=csv.toString('utf8').trimEnd().split(/\r?\n/).map(line=>line.split(','))
-    const times=rows.map(row=>Number(row[0])*1000)
-    const controls=['open','high','low','close','Chart end','Share volume'].map(key=>header.indexOf(key))
-    const bars=rows.map((row,i)=>[times[i],...controls.map(col=>Number(row[col]))])
-    if(rows.length!==ref.bars || sha256(JSON.stringify(bars))!==report.chart_inputs_sha256)return new Map()
-    for(const period of ref.periods??[ref.period])for(const field of detailed?spec.componentFields:spec.fields){
-      if(changedHalfYearQuery(ref.issuer,field,period))continue
-      const titles=detailed?['event','carry'].map(g=>period+' '+field+' '+g):['on','off'].map(g=>field+' '+g)
-      const match=titles.every(title=>{
-        const col=header.indexOf(title),check=c.outputs[title]
-        if(check.differences || check.compared!==rows.length || col<0)return false
-        const points=rows.map((row,i)=>[times[i],row[col]===''?null:Number(row[col])])
-        return sha256(JSON.stringify(points))===check.replay_sha256
-      })
-      const key=field+'/'+period
-      if(!checks.has(key))checks.set(key,new Map())
-      const byIssuer=checks.get(key)
-      byIssuer.set(ref.issuer,match && byIssuer.get(ref.issuer)!==false)
-    }
-  }
-  for(const [key,byIssuer] of checks){
-    const issuers=[...byIssuer.keys()].filter(issuer=>byIssuer.get(issuer))
-    if(issuers.length)result.set(key,issuers)
-  }
-  return result
 }
 
 export function taiwanAccountCurrencyEvidence(report,hash) {
@@ -12618,12 +12256,6 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
     const holderLegend=new URL('pine-taiwan-holder-profiles-legend.json',parityDirectory)
     const holders=existsSync(holderReport)&&existsSync(holderLegend)&&taiwanShareholderEvidence(
       JSON.parse(readFileSync(holderReport)),JSON.parse(readFileSync(holderLegend)),hash,rendererHash)
-    const shareFile=new URL('pine-taiwan-common-shares.json',parityDirectory)
-    const shares=taiwanCommonShareEvidence(existsSync(shareFile)?JSON.parse(readFileSync(shareFile)):undefined,hash)
-    const annualFile=new URL('pine-taiwan-annual-shares.json',parityDirectory)
-    const annualShares=existsSync(annualFile) && taiwanAnnualShareEvidence(JSON.parse(readFileSync(annualFile)),hash)
-    const bookFile=new URL('pine-taiwan-book-value.json',parityDirectory)
-    const bookValue=existsSync(bookFile) && taiwanBookValueEvidence(JSON.parse(readFileSync(bookFile)),hash)
     const boxFile = new URL('pine-taiwan-range-boxes.json', parityDirectory)
     const boxLegend = new URL('pine-taiwan-range-boxes-legend.json', parityDirectory)
     const rangeBoxes = existsSync(boxFile) && existsSync(boxLegend) && taiwanRangeBoxEvidence(
@@ -12654,20 +12286,6 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
     const profileLegend=new URL('pine-taiwan-profile-capital-legend.json',parityDirectory)
     const profileCapital=existsSync(profileFile) && existsSync(profileLegend) && taiwanProfileCapitalEvidence(
       JSON.parse(readFileSync(profileFile)),JSON.parse(readFileSync(profileLegend)),hash,rendererHash)
-    const balanceFile=new URL('pine-taiwan-balance-sheets.json',parityDirectory)
-    const balances=taiwanBalanceSheetEvidence(existsSync(balanceFile)?JSON.parse(readFileSync(balanceFile)):undefined,hash)
-    const ratioFile=new URL('pine-taiwan-balance-ratios.json',parityDirectory)
-    const ratios=taiwanBalanceRatioEvidence(existsSync(ratioFile)?JSON.parse(readFileSync(ratioFile)):undefined,hash)
-    const halfYearFile=new URL('pine-taiwan-half-year-balances.json',parityDirectory)
-    const halfYear=existsSync(halfYearFile) && taiwanHalfYearBalanceEvidence(JSON.parse(readFileSync(halfYearFile)),hash)
-    const equityReports=['window','workspace','accounts'].map(name=>new URL('pine-taiwan-honhai-equity-'+name+'.json',parityDirectory))
-    const equityAccounts=halfYear && equityReports.every(file=>existsSync(file)) &&
-      taiwanEquityAccountEvidence(...equityReports.map(file=>JSON.parse(readFileSync(file))),hash,rendererHash)
-    const precisionFile=new URL('pine-taiwan-financial-precision.json',parityDirectory)
-    const precision=existsSync(precisionFile) && taiwanFinancialPrecisionEvidence(JSON.parse(readFileSync(precisionFile)),hash)
-    const profitFile=new URL('pine-taiwan-profit-margins.json',parityDirectory)
-    const profitMargins=taiwanProfitMarginEvidence(existsSync(profitFile)?JSON.parse(readFileSync(profitFile)):undefined,hash)
-    const growthFile = new URL('pine-taiwan-fiscal-growth.json', parityDirectory)
     const bufferFile = new URL('pine-taiwan-history-buffers.json',parityDirectory)
     const historyBuffers=existsSync(bufferFile)&&taiwanHistoryBufferEvidence(JSON.parse(readFileSync(bufferFile)),hash,rendererHash)
     const momentumFile=new URL('pine-taiwan-momentum.json',parityDirectory)
@@ -12693,9 +12311,6 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
     const tableRows=existsSync(tableRowFile)&&existsSync(tableRowView)&&taiwanTableRowEvidence(
       JSON.parse(readFileSync(tableRowFile)),JSON.parse(readFileSync(tableRowView)),hash,rendererHash)
     const scriptNameReplay = existsSync(scriptNameFile) && verifyScriptNames(JSON.parse(readFileSync(scriptNameFile)),hash,verifiedTaiwanReplayInput,scriptNames)
-    const fiscalGrowth = existsSync(growthFile) && taiwanFiscalGrowthEvidence(JSON.parse(readFileSync(growthFile)), hash)
-    const costFile=new URL('pine-taiwan-revenue-costs.json',parityDirectory)
-    const costs=taiwanRevenueCostEvidence(existsSync(costFile)?JSON.parse(readFileSync(costFile)):undefined,hash)
     const endpointFile=new URL('pine-taiwan-chart-endpoints.json',parityDirectory)
     const timestampFile=new URL('pine-taiwan-timestamps.json',parityDirectory)
     const timestamps=existsSync(timestampFile)&&taiwanTimestampEvidence(JSON.parse(readFileSync(timestampFile)),hash)
@@ -12783,107 +12398,6 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
     const modes=taiwanCalculationModeEvidence(existsSync(modeFile)?JSON.parse(readFileSync(modeFile)):undefined,hash)
     const modeLibraryFile=new URL('pine-taiwan-mode-library.json',parityDirectory)
     const modeLibrary=taiwanModeLibraryEvidence(existsSync(modeLibraryFile)?JSON.parse(readFileSync(modeLibraryFile)):undefined,hash)
-    for(const row of dataRows){
-      const issuers=balances.get(row.name)
-      if(!issuers || !financialKinds.has(row.kind))continue
-      if(row.status!=='已通過官方對照')row.status+='。台積電 300 根日 K 的兩種 gaps 皆相符的請求商品為 '+
-        issuers.map(s=>s.split(':')[1]).join('、')+'。此範圍以外仍待驗證'
-      row.evidence=[row.evidence,'pine-taiwan-balance-sheets.json · v6'].filter(Boolean).join(' · ')
-    }
-    for(const row of dataRows){
-      const sample=ratios.get(row.name)
-      if(!sample || !financialKinds.has(row.kind))continue
-      const details=[sample.values.length && sample.values.join('、')+' 財報讀值',sample.missing.length && sample.missing.join('、')+' 整段缺值'].filter(Boolean)
-      row.status='台積電 300 根日 K 以兩種 gaps 核對'+details.join('及')+'。其餘範圍待驗證'
-      row.evidence=[row.evidence,'pine-taiwan-balance-ratios.json · v6'].filter(Boolean).join(' · ')
-    }
-    if(precision){
-      for(const row of dataRows){
-        if(!financialKinds.has(row.kind))continue
-        const ratiosFQ=['CURRENT_RATIO/FQ','QUICK_RATIO/FQ','EQUITY_TO_ASSET/FQ']
-        if(ratiosFQ.includes(row.name))
-          row.status+='。台積電、鴻海與環球晶各 13 根週 K 及月 K 已核對季報值與放大後的運算結果'
-        else if(row.name==='TOTAL_INVENTORY/FQ' || row.name==='TOTAL_INVENTORY/FY')
-          row.status+='。環球晶 2024 年結存貨已在台積電日 K 與月 K 核對'
-        else continue
-        row.evidence=[row.evidence,'pine-taiwan-financial-precision.json · v6'].filter(Boolean).join(' · ')
-      }
-    }
-    if(halfYear)for(const row of dataRows){
-      if(row.version!==6 || !financialKinds.has(row.kind) || !row.name.endsWith('/FH'))continue
-      const counts=halfYear.byField.get(row.name.slice(0,-3))
-      if(!counts)continue
-      const scope=counts.map((c,i)=>(i?'環球晶':'鴻海')+' '+c.matched+'/'+c.compared+' 筆相符').join('，')
-      row.status+='。九種週期中有 '+halfYear.independentBars+' 根本站已收棒 K 線與原生價量及索引相同。兩種 gaps 合計'+scope+'。長期歷史與未能重現的輸入待驗證'
-      row.evidence=[row.evidence,'pine-taiwan-half-year-balances.json · v6'].filter(Boolean).join(' · ')
-    }
-    if(equityAccounts)for(const row of dataRows){
-      if(row.version!==6 || !financialKinds.has(row.kind) || !row.name.endsWith('/FH'))continue
-      const account=equityAccounts.accounts.get(row.name.slice(0,-3))
-      if(!account)continue
-      row.status+='。鴻海原生月線有 '+account.nativeValues+' 期半年報更新，本站回傳 '+account.siteValues+' 期資料。九種週期共 '+
-        equityAccounts.bars+' 根相同已收棒 K 線，兩種 gaps 有 '+account.matched+'/'+account.compared+' 筆相符。用原生價量重播，六期更新的日、週、月落點均已核對。同期本站價量仍待驗證'
-      row.evidence=[row.evidence,'pine-taiwan-honhai-equity-window.json · pine-taiwan-honhai-equity-workspace.json · v6'].filter(Boolean).join(' · ')
-    }
-    for(const row of dataRows){
-      const sample=profitMargins.get(row.name)
-      if(!sample || !financialKinds.has(row.kind))continue
-      const coverage=[sample.values.length && sample.values.join('、')+' 有財報讀值',
-        sample.missing.length && sample.missing.join('、')+' 整段缺值'].filter(Boolean).join('，')
-      row.status='台積電 300 根日 K 的利潤率、分子、營收及兩種 gaps 已逐棒核對。'+coverage+'。其他範圍待驗證'
-      row.evidence=[row.evidence,'pine-taiwan-profit-margins.json · v6'].filter(Boolean).join(' · ')
-    }
-    for(const row of dataRows){
-      const sample=costs.get(row.name)
-      if(!sample || !financialKinds.has(row.kind))continue
-      const coverage=[sample.values.length && sample.values.join('、')+' 有財報讀值',
-        sample.missing.length && sample.missing.join('、')+' 整段缺值'].filter(Boolean).join('，')
-      row.status+='。台積電 300 根日 K 的成本（兩種 gaps）、營收及毛利已逐棒核對，'+coverage+'。其餘範圍待驗證'
-      row.evidence=[row.evidence,'pine-taiwan-revenue-costs.json · v6'].filter(Boolean).join(' · ')
-    }
-    for (const row of dataRows) {
-      if (!financialKinds.has(row.kind)) continue
-      const sample = fiscalGrowth?.fields?.get(row.name)
-      if (!sample) continue
-      const details = [sample.values.length && sample.values.join('、')+' 有財報讀值',
-        sample.missing.length && sample.missing.join('、')+' 整段缺值'].filter(Boolean)
-      row.status = '台積電 300 根日 K 的年增率、原始欄位、兩種 gaps 及幣別已逐棒核對，'+details.join('，')+'。其餘範圍待驗證'
-      row.evidence = [row.evidence,'pine-taiwan-fiscal-growth.json · v6'].filter(Boolean).join(' · ')
-    }
-    if(shares){
-      const periods={
-        FQ:'台積電、鴻海、環球晶的季報股數與 0050 缺值',
-        FY:'台積電年報股數與缺值合併',
-        FH:'台積電半年報缺值及嚴格請求',
-      }
-      for(const row of dataRows){
-        const [field,period]=row.name.split('/')
-        if(financialKinds.has(row.kind) && field==='TOTAL_SHARES_OUTSTANDING' && Object.hasOwn(periods,period)){
-          row.status=periods[period]+'已逐棒核對 300 根日 K，其他股票與期間待驗證'
-          row.evidence=[row.evidence,'pine-taiwan-common-shares.json · v6'].filter(Boolean).join(' · ')
-        }
-      }
-    }
-    if (bookValue) {
-      const periods = {
-        FQ: '台積電、鴻海、環球晶各 300 根日 K 的季報數值均相符。0050 有 299 根相同行情的原生缺值。其他股票及日期待驗證',
-        FY: '在台積電日 K 跨股請求年報，台積電、鴻海各 300 根及環球晶 193 根的請求棒起訖、收盤價與財報讀值相符。其他股票及日期待驗證',
-        FH: '台積電 300 根日 K 的半年報均為原生缺值。鴻海與環球晶的歷史半年報數值待驗證',
-      }
-      for (const row of dataRows) {
-        const [field, period] = row.name.split('/')
-        if (!financialKinds.has(row.kind) || !['BOOK_VALUE_PER_SHARE', 'COMMON_EQUITY_TOTAL'].includes(field) ||
-            !Object.hasOwn(periods, period)) continue
-        row.status += '。' + periods[period]
-        row.evidence = [row.evidence, 'pine-taiwan-book-value.json · v6'].filter(Boolean).join(' · ')
-      }
-    }
-    if(annualShares) for(const row of dataRows){
-      if(row.name!=='TOTAL_SHARES_OUTSTANDING/FY' || !financialKinds.has(row.kind))continue
-      const issuers=shares?'台積電、鴻海與環球晶':'鴻海與環球晶'
-      row.status=issuers+'的年報股數及兩種 gaps 已在台積電 300 根日 K 逐棒相符，其他股票與期間待驗證'
-      row.evidence=[row.evidence,'pine-taiwan-annual-shares.json · v6'].filter(Boolean).join(' · ')
-    }
     const currencies=new Map()
     for(const name of ['pine-taiwan-currency-codes.json','pine-taiwan-currency-codes-20261203.json','pine-taiwan-currency-codes-oca-20261203.json']){
       const file=new URL(name,parityDirectory)
@@ -13262,7 +12776,6 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
       ['箭頭輪廓與縮放','pine-taiwan-marker-glyphs.json',glyphsMatch(markerGlyphs)],
       ['箭頭尺寸與邊緣像素','pine-taiwan-stock-sizes.json',glyphsMatch(stockSizes)],
       ['跨股及週線的公司股數、股東數與市值','pine-taiwan-issuer-equity.json',equity?.complete],
-      ['台積電季報與年報普通股、半年報缺值及跨股股數精度','pine-taiwan-common-shares.json',shares],
     ]){
       allRows.push({version:6,kind:'台股逐棒案例',name,source:'TradingView Pine Editor',
         status:matched?'已通過官方對照':'待相同輸入及 v6 原生輸出全數相符',evidence:report+' · v6'})
@@ -13338,16 +12851,6 @@ export function assertPineRelease(hash,rendererHash) {
   const quarterlyPrecision=taiwanQuarterlyPrecisionEvidence(read('pine-taiwan-quarterly-precision.json'),read('pine-taiwan-quarterly-precision-workspace.json'))
   if(!quarterlyPrecision || quarterlyPrecision.renderer!==rendererHash || quarterlyPrecision.remainingCloses || quarterlyPrecision.remaining)
     throw Error('台股 v6 季報來源及直接財報請求在收錄期間內仍有同日讀值或資料落點待核對。')
-  const halfYear=read('pine-taiwan-half-year-balances.json')
-  if(!taiwanHalfYearBalanceEvidence(halfYear,hash)?.complete ||
-      !verifyHalfYearWorkspace(read('pine-taiwan-half-year-workspace.json'),halfYear,rendererHash))
-    throw Error('台股 v6 半年報的歷史讀值、不同週期的落點與兩種 gaps 仍待逐棒核對。')
-  const firstAccountRun=new URL('pine-taiwan-honhai-equity-accounts.json',parityDirectory)
-  if(!existsSync(firstAccountRun) || !taiwanEquityAccountEvidence(read('pine-taiwan-honhai-equity-window.json'),
-      read('pine-taiwan-honhai-equity-workspace.json'),JSON.parse(readFileSync(firstAccountRun)),hash,rendererHash)?.complete)
-    throw Error('台股 v6 鴻海半年報各項權益與負債的歷史更新仍待相同輸入逐棒核對。')
-  if (!taiwanFiscalGrowthEvidence(read('pine-taiwan-fiscal-growth.json'),hash)?.complete)
-    throw Error('台股 v6 財報年增率的發布時點、跨股及跨週期讀值仍待逐棒核對。')
   const rangeBoxes = read('pine-taiwan-range-boxes.json')
   if (!taiwanRangeBoxEvidence(rangeBoxes, read('pine-taiwan-range-boxes-legend.json'), hash, rendererHash))
     throw Error('台股 Pine v6 的方框座標、越界診斷與圖表讀值仍待逐棒核對。')

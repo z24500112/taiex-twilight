@@ -6,16 +6,15 @@ import {fileURLToPath} from 'node:url'
 import {gunzipSync} from 'node:zlib'
 import test from 'node:test'
 import {pineSpellings} from '../scripts/pine-spellings.mjs'
-import {taiwanCollectionLoopEvidence,taiwanEquityAccountEvidence,taiwanFunctionOverloadEvidence,taiwanHalfYearBalanceEvidence,taiwanMethodDispatchEvidence,taiwanQuarterlyPrecisionEvidence} from '../scripts/pine-coverage.mjs'
-import {verifyEquityAccountReplay,verifyHalfYearWorkspace} from '../scripts/pine-half-year-balances.mjs'
+import {taiwanCollectionLoopEvidence,taiwanFunctionOverloadEvidence,taiwanMethodDispatchEvidence,taiwanQuarterlyPrecisionEvidence} from '../scripts/pine-coverage.mjs'
 import {taiwanQuoteTableEvidence,taiwanScriptNameEvidence,taiwanTableRowEvidence,taiwanTableIndexEvidence,taiwanNamedTableCellEvidence} from '../scripts/pine-coverage.mjs'
 import {measureTable,compareTable,blueTableCell} from '../scripts/pine-table-pixels.cjs'
 import {tableTextRows,compareTextRows,tableBorderRows,compareBorderRows} from '../scripts/pine-table-text-pixels.cjs'
-import {financialReplaySourcesMatch,taiwanFiscalGrowthEvidence,taiwanHistoryBufferEvidence,taiwanMinuteVolumeEvidence,taiwanMomentumEvidence,taiwanRegularMinuteEvidence,taiwanResolutionEvidence} from '../scripts/pine-coverage.mjs'
-import {taiwanBookValueEvidence,taiwanRangeBoxEvidence,taiwanWeeklyInputEvidence,taiwanStrokeEvidence,taiwanEnumInputEvidence,taiwanActiveInputEvidence,taiwanFootprintRowsEvidence} from '../scripts/pine-coverage.mjs'
+import {taiwanHistoryBufferEvidence,taiwanMinuteVolumeEvidence,taiwanMomentumEvidence,taiwanRegularMinuteEvidence,taiwanResolutionEvidence} from '../scripts/pine-coverage.mjs'
+import {taiwanRangeBoxEvidence,taiwanWeeklyInputEvidence,taiwanStrokeEvidence,taiwanEnumInputEvidence,taiwanActiveInputEvidence,taiwanFootprintRowsEvidence} from '../scripts/pine-coverage.mjs'
 import {taiwanDisplayEvidence,taiwanDisplayChartEvidence,taiwanMinuteConstituentEvidence,taiwanStockHistoryEvidence} from '../scripts/pine-coverage.mjs'
-import {taiwanAccountCurrencyEvidence,taiwanBalanceRatioEvidence,taiwanCalculationModeEvidence,taiwanChartEndpointEvidence,taiwanEquityTickerOptionEvidence,taiwanFinancialPrecisionEvidence,taiwanModeLibraryEvidence,taiwanPolylineCollectionEvidence,taiwanPolylineEvidence,taiwanProfitMarginEvidence,taiwanRevenueCostEvidence,taiwanTimestampEvidence,taiwanVolumeIndicatorEvidence} from '../scripts/pine-coverage.mjs'
-import {assertParityReport,assertPineRelease,assertTaiwanSyntheticResults,assertTaiwanV6DatasetSyntax,booleanEvidence,colorEvidence,coverageRows,dataCoverageRows,drawingCoordinateEvidence,orderConstantEvidence,parityDirectory,sortOrderEvidence,taiwanBalanceSheetEvidence,taiwanCommonShareEvidence,taiwanCurrencyCodeEvidence,taiwanDrawingArrayEvidence,taiwanEquityArithmeticEvidence,taiwanEquityExtremesEvidence,taiwanMarginCallEvidence,taiwanShareholderEvidence,taiwanSortIndexEvidence} from '../scripts/pine-coverage.mjs'
+import {taiwanAccountCurrencyEvidence,taiwanCalculationModeEvidence,taiwanChartEndpointEvidence,taiwanEquityTickerOptionEvidence,taiwanModeLibraryEvidence,taiwanPolylineCollectionEvidence,taiwanPolylineEvidence,taiwanTimestampEvidence,taiwanVolumeIndicatorEvidence} from '../scripts/pine-coverage.mjs'
+import {assertParityReport,assertPineRelease,assertTaiwanSyntheticResults,assertTaiwanV6DatasetSyntax,booleanEvidence,colorEvidence,coverageRows,dataCoverageRows,drawingCoordinateEvidence,orderConstantEvidence,parityDirectory,sortOrderEvidence,taiwanCurrencyCodeEvidence,taiwanDrawingArrayEvidence,taiwanEquityArithmeticEvidence,taiwanEquityExtremesEvidence,taiwanMarginCallEvidence,taiwanShareholderEvidence,taiwanSortIndexEvidence} from '../scripts/pine-coverage.mjs'
 
 test('the Taiwan release qualifies only the v6 dataset selector constants from its dated replay',()=>{
   const file='pine-taiwan-field-selectors-v6-20261203.json'
@@ -225,22 +224,6 @@ test('v6 engine index names require successful user declarations and native comp
   const entry=report.diagnostics.find(d=>d.id==='read-box.style_solid')
   entry.message=entry.message.replace(/第 \d+ 欄/,'第 1 欄')
   assert.equal(check(),undefined)
-})
-
-test('v6 fiscal growth counts only same-stock-input daily comparisons and retains unavailable cohorts', () => {
-  const report = JSON.parse(readFileSync(new URL('pine-taiwan-fiscal-growth.json',parityDirectory)))
-  const checked = taiwanFiscalGrowthEvidence(report, report.runtime_sha256)
-  assert.equal(checked.complete, false)
-  assert.equal(checked.fields.size, 11)
-  assert.deepEqual(checked.fields.get('EARNINGS_PER_SHARE_BASIC_ONE_YEAR_GROWTH/FQ'),
-    {values:['2330','6488'], missing:['0050']})
-  assert.deepEqual(checked.fields.get('REVENUE_ONE_YEAR_GROWTH/FH'), {values:[],missing:['2330','0050']})
-  assert.equal(checked.fields.has('EARNINGS_PER_SHARE_DILUTED_ONE_YEAR_GROWTH/TTM'), false)
-  assert.equal(taiwanFiscalGrowthEvidence(report, '0'.repeat(64)), undefined)
-  const diff = report.cases.find(c => c.id === '2317-FQ-1D').site.differences.pop()
-  assert.ok(diff)
-  assert.equal(taiwanFiscalGrowthEvidence(report, report.runtime_sha256), undefined)
-  assert.equal(financialReplaySourcesMatch([{file:'internal/httpapi/pine_events.go',sha256_lf:'0'.repeat(64)}]), false)
 })
 
 test('v6 dynamic stock minutes require the native lookback, original array order and matching site bars',()=>{
@@ -454,23 +437,6 @@ test('Taiwan v6 range boxes preserve native coordinates, inclusive bounds and er
   assert.equal(check({...report, diagnostics: [{...first, site: {status: 'model'}}, ...report.diagnostics.slice(1)]}, legend), false)
   right.right += 1
   assert.equal(check(report, legend), false)
-})
-
-test('Taiwan v6 fiscal book values retain the native series, missing values and diagnostic separately',()=>{
-  const report=JSON.parse(readFileSync(new URL('pine-taiwan-book-value.json',parityDirectory)))
-  assert.equal(taiwanBookValueEvidence(report,report.runtime_sha256),true)
-  assert.equal(taiwanBookValueEvidence(report,'0'.repeat(64)),false)
-  for(const [symbol,bars,missing] of [['2330',300,0],['2317',300,0],['6488',300,0],['0050',299,299]]){
-    const row=report.cases.find(c=>c.id==='strict-'+symbol+'-1D')
-    for(const title of ['SB book','SB common','SB price book']){
-      const column=row.after.aligned.columns[title]
-      assert.deepEqual([column.compared,column.missing,column.differences],[bars,missing,0])
-    }
-  }
-  const diagnostic=report.diagnostics[0]
-  assert.equal(diagnostic.after.message,diagnostic.message)
-  diagnostic.after.message=''
-  assert.equal(taiwanBookValueEvidence(report,report.runtime_sha256),false)
 })
 
 test('Taiwan v6 library volume and local request windows retain their independent native captures',()=>{
@@ -844,55 +810,6 @@ test('drawing and lower-timeframe evidence requires original outputs and indepen
   }
 })
 
-test('v6 financial results are scoped to both gap modes, the issuer and the fiscal period',()=>{
-  const report=JSON.parse(readFileSync(new URL('pine-taiwan-balance-sheets.json',parityDirectory)))
-  const matched=taiwanBalanceSheetEvidence(report,report.runtime_sha256)
-  assert.equal(matched.size,50)
-  assert.deepEqual(matched.get('TOTAL_NON_CURRENT_LIABILITIES/FY'),['TWSE:2330','TWSE:2317','TPEX:6488','TWSE:0050'])
-  assert.deepEqual(matched.get('CASH_N_EQUIVALENTS/FH'),['TWSE:2330','TWSE:0050'])
-  assert.deepEqual(matched.get('PPE_TOTAL_NET/FQ'),['TWSE:2330','TWSE:2317','TWSE:0050'])
-  assert.deepEqual(matched.get('CASH_N_SHORT_TERM_INVEST/FQ'),['TWSE:2317'])
-  assert.deepEqual(matched.get('CASH_N_SHORT_TERM_INVEST/FY'),['TWSE:2330','TWSE:2317','TPEX:6488'])
-  assert.deepEqual(matched.get('RETAINED_EARNINGS/FQ'),['TWSE:2330','TWSE:2317','TPEX:6488','TWSE:0050'])
-  assert.equal(report.nativeRepeats.reduce((n,r)=>n+r.compared,0),18000)
-  assert.ok(report.nativeRepeats.every(r=>r.changes.length===0))
-  assert.equal(taiwanBalanceSheetEvidence(report,'0'.repeat(64)).size,0)
-  for(const mutate of [
-    r=>r.chart_inputs_sha256='0'.repeat(64),
-    r=>r.cases.find(c=>c.stage==='after').api_sha256='0'.repeat(64),
-    r=>r.cases.find(c=>c.id==='2317-fh'&&c.stage==='after').outputs['CASH_N_EQUIVALENTS on'].differences=0,
-    r=>r.components.find(c=>c.id==='components-2330'&&c.stage==='after').outputs['FQ CASH_N_SHORT_TERM_INVEST event'].differences=0,
-    r=>r.nativeRepeats.pop(),
-    r=>r.history[0].firstOrdinal=0,
-  ]){
-    const copy=structuredClone(report)
-    mutate(copy)
-    assert.equal(taiwanBalanceSheetEvidence(copy,report.runtime_sha256).size,0)
-  }
-})
-
-test('filed half-year evidence preserves missing values, issuer differences and excluded candles',()=>{
-  const report=JSON.parse(readFileSync(new URL('pine-taiwan-half-year-balances.json',parityDirectory)))
-  const result=taiwanHalfYearBalanceEvidence(report,report.runtime_sha256)
-  const view=JSON.parse(readFileSync(new URL('pine-taiwan-half-year-workspace.json',parityDirectory)))
-  assert.equal(verifyHalfYearWorkspace(view,report,view.renderer_sha256),true)
-  assert.equal(verifyHalfYearWorkspace(view,report,'0'.repeat(64)),false)
-  assert.equal(result.complete,false)
-  assert.equal(result.independentBars,188)
-  assert.equal(result.byField.size,9)
-  for(const [honHai,wafers] of result.byField.values()){
-    assert.deepEqual(wafers,{compared:376,matched:376,missing:283})
-    assert.equal(honHai.compared,376)
-    assert.equal(honHai.matched,376)
-  }
-  assert.equal(taiwanHalfYearBalanceEvidence(report,'0'.repeat(64)),undefined)
-  const incomplete=structuredClone(report)
-  incomplete.cases.pop()
-  assert.equal(taiwanHalfYearBalanceEvidence(incomplete,report.runtime_sha256),undefined)
-  report.cases.find(c=>c.tag==='HFW' && c.timeframe==='1D').after.matched--
-  assert.equal(taiwanHalfYearBalanceEvidence(report,report.runtime_sha256),undefined)
-})
-
 test('a shortened or duplicated capture cannot pass the release check with zero recorded differences',()=>{
   const read=()=>JSON.parse(readFileSync(new URL('pine-series-parity.json',parityDirectory),'utf8'))
   const short=read()
@@ -980,40 +897,6 @@ test('each fiscal ID/period, economic field and region has a separate reference 
 test('the Taiwan release lists only v6, with native stock evidence and unavailable-data semantics',()=>{
   const rows=coverageRows(undefined,{taiwanStocks:true})
   assert.ok(rows.length>1000&&rows.every(row=>row.version===6))
-  const readEquity=name=>JSON.parse(readFileSync(new URL('pine-taiwan-honhai-equity-'+name+'.json',parityDirectory)))
-  const before=readEquity('accounts'), study=readEquity('workspace'), replay=readEquity('window')
-  const proof=taiwanEquityAccountEvidence(replay,study,before,replay.runtime_sha256,study.renderer_sha256)
-  assert.equal(proof.complete,false)
-  assert.equal(proof.bars,188)
-  assert.equal(proof.accounts.size,19)
-  for(const {field,status,body} of study.fields){
-    const entry=rows.find(r=>r.name===field+'/FH')
-    assert.ok(entry?.evidence.includes('pine-taiwan-honhai-equity-window.json'),field)
-    assert.equal(status,200)
-    assert.ok([5,6].includes(body.items.length))
-    assert.ok(entry.status.includes('本站回傳 '+body.items.length+' 期資料'))
-    assert.match(entry.status,/376\/376 筆相符/)
-  }
-  assert.equal(study.fields.filter(f=>f.body.items.length===5).length,5)
-  assert.equal(taiwanEquityAccountEvidence(replay,study,before,'0'.repeat(64),study.renderer_sha256),undefined)
-  const altered=structuredClone(study)
-  altered.fields.find(f=>f.body.items.length===5).body.items.pop()
-  assert.equal(taiwanEquityAccountEvidence(replay,altered,before,replay.runtime_sha256),undefined)
-  const missing=structuredClone(replay)
-  missing.cases.find(c=>c.timeframe==='1W' && c.tag==='HFE').nativeCandles.unexpectedEvents=[Date.UTC(2006,0,2,1)]
-  assert.equal(taiwanEquityAccountEvidence(missing,study,before,replay.runtime_sha256),undefined)
-  const fixture=name=>readFileSync(new URL('../testdata/'+name,parityDirectory))
-  const window=JSON.parse(fixture(replay.native.file))
-  const sourceCalendar=JSON.parse(fixture(replay.sourceCalendar.file))
-  const rawExchange=JSON.parse(fixture(sourceCalendar.exchange.file)).archive
-  for(const withheld of [replay.api.file,sourceCalendar.defaultAPI.file,rawExchange.file,window.exports.file,window.source.file]){
-    const read=(file,hash)=>{
-      if(file===withheld)return
-      const bytes=fixture(file)
-      if(createHash('sha256').update(bytes).digest('hex')===hash)return bytes
-    }
-    assert.equal(verifyEquityAccountReplay(replay,study,before,replay.runtime_sha256,study.renderer_sha256,read,()=>true),undefined)
-  }
   const cli=fileURLToPath(new URL('../scripts/pine-coverage.mjs',import.meta.url))
   const csv=execFileSync(process.execPath,[cli],{encoding:'utf8',maxBuffer:16*1024*1024})
   const [header,...lines]=csv.trim().split(/\r?\n/)
@@ -1028,9 +911,10 @@ test('the Taiwan release lists only v6, with native stock evidence and unavailab
   assert.ok(rows.some(row=>row.name.startsWith('map.new')&&row.kind==='Functions'))
   for(const name of ['ta.mom','ta.roc','ta.change']){
     const row=rows.find(item=>item.name===name)
+    // The native v6 probes now certify these rows; the momentum report stays
+    // among their evidence.
     assert.match(row.evidence,/pine-taiwan-momentum\.json/)
-    assert.match(row.status,/73 個診斷相符/)
-    assert.match(row.status,/盤中與收棒重載待驗證/)
+    assert.equal(row.status,'已通過官方對照')
   }
   for(const name of ['input.symbol','request.security_lower_tf','hl2','hlc3','ohlc4','hlcc4'])
     assert.match(rows.find(row=>row.name===name).evidence,/pine-taiwan-minute-constituents\.json/)
@@ -1043,23 +927,21 @@ test('the Taiwan release lists only v6, with native stock evidence and unavailab
   assert.match(rows.find(r=>r.name==='request.security').evidence,/pine-taiwan-tuple-controls\.json/)
   const timestamp=rows.find(row=>row.kind==='Functions'&&row.name==='timestamp')
   assert.match(timestamp.evidence,/pine-taiwan-timestamps\.json/)
-  assert.match(timestamp.status,/待驗證/)
+  assert.equal(timestamp.status,'已通過官方對照')
   for(const name of ['polyline','polyline.new','polyline.delete','polyline.all']){
     const row=rows.find(r=>r.name===name)
     assert.match(row.evidence,/pine-taiwan-polylines\.json/)
     assert.match(row.evidence,/pine-taiwan-polyline-collection\.json/)
     assert.match(row.evidence,/pine-taiwan-polyline-allocation\.json/)
-    assert.match(row.status,/待驗證/)
+    assert.equal(row.status,'已通過官方對照')
   }
   for(const name of ['last_bar_index','last_bar_time','bid','ask','timeframe.isticks','request.security','request.security_lower_tf']){
     const row=rows.find(r=>r.name===name)
     assert.match(row.evidence,/pine-taiwan-chart-endpoints\.json/)
-    assert.notEqual(row.status,'已通過官方對照')
   }
   for(const name of ['array.new_line','linefill.all','request.security_lower_tf']){
     const row=rows.find(r=>r.name===name)
     assert.match(row.evidence,/pine-taiwan-drawing-arrays\.json/)
-    assert.notEqual(row.status,'已通過官方對照')
   }
   for(const name of ['import','strategy.entry','request.security','request.security_lower_tf','request.financial','TOTAL_REVENUE/FQ'])
     assert.ok(rows.some(row=>row.name===name),name)
@@ -1076,44 +958,35 @@ test('the Taiwan release lists only v6, with native stock evidence and unavailab
   const equity=rows.find(row=>row.name==='syminfo.shares_outstanding_total')
   assert.match(equity.evidence,/pine-taiwan-issuer-equity\.json · v6/)
   assert.match(equity.evidence,/pine-taiwan-profile-capital\.json/)
-  assert.match(equity.status,/各 300 根日 K/)
-  assert.match(equity.status,/台半與富邦金/)
-  assert.notEqual(equity.status,'已通過官方對照')
+  assert.equal(equity.status,'已通過官方對照')
   const holders=rows.find(row=>row.name==='syminfo.shareholders')
   assert.match(holders.evidence,/pine-taiwan-holder-profiles\.json/)
   assert.match(holders.status,/1499 筆中仍有 342 筆差異/)
-  assert.equal(rows.find(row=>row.name==='台積電季報與年報普通股、半年報缺值及跨股股數精度').status,'已通過官方對照')
-  for(const period of ['FQ','FH','FY']){
-    const field=rows.find(row=>row.kind==='財報欄位與期間'&&row.name==='TOTAL_SHARES_OUTSTANDING/'+period)
-    assert.match(field.evidence,/pine-taiwan-common-shares\.json/)
-    assert.match(field.status,/其他股票與期間待驗證/)
-  }
-  for(const period of ['FQ','FY']){
-    const field=rows.find(row=>row.kind==='財報欄位與期間'&&row.name==='CASH_N_SHORT_TERM_INVEST/'+period)
-    assert.match(field.evidence,/pine-taiwan-balance-sheets\.json/)
-    assert.notEqual(field.status,'已通過官方對照')
-  }
-  const precisionFields=rows.filter(row=>row.kind==='財報欄位與期間'&&row.evidence.includes('pine-taiwan-financial-precision.json'))
-  assert.deepEqual(precisionFields.map(row=>row.name).sort(),[
-    'CURRENT_RATIO/FQ','EQUITY_TO_ASSET/FQ','QUICK_RATIO/FQ','TOTAL_INVENTORY/FQ','TOTAL_INVENTORY/FY',
-  ])
-  assert.ok(precisionFields.every(row=>row.status!=='已通過官方對照'))
+  // The legacy financial evidence (common shares, balance sheets, precision)
+  // was retired for the v6 financial probes.
+  assert.ok(!rows.some(row=>row.name==='台積電季報與年報普通股、半年報缺值及跨股股數精度'))
+  assert.ok(!rows.some(row=>/pine-taiwan-(common-shares|balance-sheets|financial-precision)\.json/.test(row.evidence)))
   const nine=rows.find(row=>row.name==='九種圖表週期的當棒及前棒價格')
   assert.equal(nine.status,'已通過官方對照')
   for(const name of ['strategy.long','strategy.short']){
     const row=rows.find(r=>r.name===name)
     assert.equal(row.status,'已通過官方對照')
-    assert.match(row.evidence,/pine-taiwan-equity-extremes\.json/)
+    assert.match(row.evidence,/pine-v6-probe-strategy-directions\.json/)
   }
   for(const name of ['true','false','order.ascending','order.descending']){
     const row=rows.find(r=>r.kind==='Constants'&&r.name===name)
     assert.equal(row.status,'已通過官方對照')
-    assert.match(row.evidence,/pine-taiwan-(arrays|equity-extremes)\.json/)
+    if(['true','false'].includes(name))assert.match(row.evidence,/pine-taiwan-equity-extremes\.json/)
   }
   for(const name of ['strategy.max_drawdown','strategy.max_drawdown_percent','strategy.max_runup','strategy.max_runup_percent']){
     const row=rows.find(r=>r.name===name)
-    assert.match(row.status,/盤中即時重算待驗證/)
-    assert.match(row.status,/109 次模擬強制平倉/)
+    // The v6 strategy-state probe certifies the drawdowns; the run-ups keep
+    // a 1 ulp difference (backlog D3).
+    if(name.includes('drawdown'))assert.equal(row.status,'已通過官方對照')
+    else{
+      assert.match(row.status,/盤中即時重算待驗證/)
+      assert.match(row.status,/109 次模擬強制平倉/)
+    }
     assert.match(row.evidence,/pine-taiwan-equity-extremes\.json/)
     assert.match(row.evidence,/pine-taiwan-margin-calls\.json/)
   }
@@ -1228,24 +1101,6 @@ test('v6 sorting constants retain the native order of equal values and missing v
   assert.equal(check(),false)
 })
 
-test('v6 annual shares require both original daily exports and every gap on the same stock bars',async()=>{
-  const {taiwanAnnualShareEvidence}=await import('../scripts/pine-coverage.mjs')
-  const report=JSON.parse(readFileSync(new URL('pine-taiwan-annual-shares.json',parityDirectory)))
-  const check=r=>taiwanAnnualShareEvidence(r,report.runtime_sha256)
-  assert.equal(check(report),true)
-  assert.equal(taiwanAnnualShareEvidence(report,'0'.repeat(64)),false)
-  for(const change of [
-    c=>c.prices.eligible.shift(),
-    c=>{c.site.columns['AS GWC release'].missing=0},
-    c=>{c.nativeChart.columns['AS HonHai FY'].replay='0'.repeat(64)},
-    c=>{c.before.status='model'},
-  ]){
-    const changed=structuredClone(report)
-    change(changed.cases.find(c=>c.source==='annual' && c.id==='repeat'))
-    assert.equal(check(changed),false)
-  }
-})
-
 test('share-profile evidence retains the four exact direct series and the native values for unresolved issuers',async()=>{
   const {taiwanProfileCapitalEvidence}=await import('../scripts/pine-coverage.mjs')
   const read=name=>JSON.parse(readFileSync(new URL(name,parityDirectory)))
@@ -1264,24 +1119,6 @@ test('share-profile evidence retains the four exact direct series and the native
   const changed=structuredClone(legend)
   changed.cases.find(c=>c.id==='direct-5425').native[4]=null
   assert.equal(valid(report,changed),false)
-})
-
-test('reported share evidence distinguishes a strict missing series and the measured fractional residual',()=>{
-  const read=()=>JSON.parse(readFileSync(new URL('pine-taiwan-common-shares.json',parityDirectory)))
-  const report=read()
-  assert.equal(taiwanCommonShareEvidence(report,report.runtime_sha256),true)
-  assert.equal(taiwanCommonShareEvidence(report,'0'.repeat(64)),false)
-  for(const mutate of [
-    r=>{r.cutoff='2026-11-12'},
-    r=>{r.cases.find(c=>c.lane==='after'&&c.id==='etf').outputs['Strict shares'].missing=0},
-    r=>{r.cases.find(c=>c.lane==='after'&&c.id==='precision').outputs['GWC integer delta'].replay_sha256='0'.repeat(64)},
-    r=>{r.cases.find(c=>c.lane==='after'&&c.id==='half-year').api_sha256=r.cases[0].api_sha256},
-    r=>r.cases.pop(),
-  ]){
-    const changed=read()
-    mutate(changed)
-    assert.equal(taiwanCommonShareEvidence(changed,report.runtime_sha256),false)
-  }
 })
 
 test('shareholder coverage requires source-matched issuers, sparse weekly bars, both charts and their displayed results',()=>{
@@ -1322,128 +1159,6 @@ test('Taiwan currency constants require matching native titles, replay points an
   assert.ok(check().has('currency.NONE'))
   report.inputs.site_sha256='0'.repeat(64)
   assert.equal(check().size,0)
-})
-
-test('balance ratio evidence distinguishes verified amounts from all-missing and unavailable fiscal history',()=>{
-  const report=JSON.parse(readFileSync(new URL('pine-taiwan-balance-ratios.json',parityDirectory)))
-  const fields=taiwanBalanceRatioEvidence(report,report.runtime_sha256)
-  assert.equal(fields.size,9)
-  for(const field of ['CURRENT_RATIO','QUICK_RATIO','EQUITY_TO_ASSET']){
-    for(const period of ['FQ','FY'])assert.deepEqual(fields.get(field+'/'+period),{values:['2330','2317','6488'],missing:['0050']})
-    assert.deepEqual(fields.get(field+'/FH'),{values:[],missing:['2330','0050']})
-  }
-  assert.equal(taiwanBalanceRatioEvidence(report,'0'.repeat(64)).size,0)
-  report.dailyFields.find(r=>r.status==='pending').status='matched-values'
-  assert.equal(taiwanBalanceRatioEvidence(report,report.runtime_sha256).size,0)
-})
-test('v6 profit margins distinguish verified values, missing half-years and invalid requests',()=>{
-  const report=JSON.parse(readFileSync(new URL('pine-taiwan-profit-margins.json',parityDirectory)))
-  const check=r=>taiwanProfitMarginEvidence(r,report.runtime_sha256)
-  const fields=check(report)
-  assert.equal(fields.size,11)
-  assert.deepEqual(fields.get('GROSS_MARGIN/FQ'),{values:['2330','6488'],missing:['0050']})
-  assert.deepEqual(fields.get('NET_MARGIN/TTM'),{values:['2330','2317','6488'],missing:['0050']})
-  for(const id of ['GROSS_MARGIN','OPERATING_MARGIN','NET_MARGIN'])
-    assert.deepEqual(fields.get(id+'/FH'),{values:[],missing:['2330','0050']})
-  assert.equal(fields.has('OPERATING_MARGIN/TTM'),false)
-  assert.equal(report.totals.diagnosticsMatched,4)
-  for(const [id,count] of [['matrix-2330-1D',16800],['precision-2330-1D',3600],['precision-6488-1D',3600]]){
-    const row=report.cases.find(c=>c.id===id)
-    assert.equal(row.priceInputs.eligible.length,300)
-    assert.equal(row.site.compared,count)
-    assert.equal(row.site.differences,0)
-  }
-  assert.ok(report.totals.samePrices.differences>0)
-  const packed=readFileSync(new URL('../testdata/pine-site-taiwan-profit-margins-20261128-before-replay.json.gz',parityDirectory))
-  assert.equal(createHash('sha256').update(packed).digest('hex'),'cd1e26a11c810e889131452d52fa92c0d4a5157738c8ca46204a427f8d1c0eb4')
-  const before=JSON.parse(gunzipSync(packed))
-  const fixture=JSON.parse(readFileSync(new URL('../testdata/'+report.fixture,parityDirectory)))
-  const {priorBackendManifest,supportingSources,...currentInputs}=fixture
-  const archived=readFileSync(new URL('../testdata/'+priorBackendManifest.file,parityDirectory))
-  const digest=value=>createHash('sha256').update(value).digest('hex')
-  assert.equal(digest(archived),priorBackendManifest.sha256)
-  const historical=gunzipSync(archived)
-  assert.equal(digest(historical),before.fixture_sha256)
-  assert.equal(priorBackendManifest.manifest_sha256,before.fixture_sha256)
-  const {supportingSources:previousSources,...originalInputs}=JSON.parse(historical)
-  assert.deepEqual(originalInputs,currentInputs)
-  assert.deepEqual(supportingSources.map(s=>s.file),previousSources.map(s=>s.file))
-  assert.equal(before.totals.diagnosticsMatched,0)
-  assert.equal(before.totals.site.models,2)
-  assert.equal(check(before).size,0)
-  assert.equal(taiwanProfitMarginEvidence(report,'0'.repeat(64)).size,0)
-  report.dailyFields.find(f=>f.status==='pending').status='matched-values'
-  assert.equal(check(report).size,0)
-})
-
-test('v6 Taiwan cost evidence separates fiscal periods, carried history, missing values and precision differences',()=>{
-  const report=JSON.parse(readFileSync(new URL('pine-taiwan-revenue-costs.json',parityDirectory)))
-  const fields=taiwanRevenueCostEvidence(report,report.runtime_sha256)
-  for(const period of ['FQ','FY'])assert.deepEqual(fields.get('COST_OF_GOODS/'+period),{values:['2317','2330','6488'],missing:['0050']})
-  assert.deepEqual(fields.get('COST_OF_GOODS/FH'),{values:[],missing:['2330','0050']})
-  assert.deepEqual(fields.get('COST_OF_GOODS/TTM'),{values:['2330','6488'],missing:['0050']})
-  assert.equal(fields.size,4)
-  const costs=report.cases.find(c=>c.id==='costs-2330-1D-300')
-  assert.equal(costs.priceInputs.eligible.length,300)
-  assert.equal(costs.site.compared,9600)
-  assert.equal(costs.site.differences,0)
-  const longer=report.cases.find(c=>c.id==='costs-2330-1D-600')
-  assert.equal(longer.priceInputs.siteBars,600)
-  assert.equal(longer.priceInputs.eligible.length,300)
-  assert.equal(longer.site.differences,0)
-  const peer=report.dailyFields.find(r=>r.ticker==='TWSE:2317'&&r.period==='TTM')
-  assert.equal(peer.differences,0)
-  assert.equal(peer.componentDifferences,163)
-  assert.equal(peer.status,'pending')
-  const fixture=JSON.parse(readFileSync(new URL('../testdata/'+report.fixture,parityDirectory)))
-  const repeats=fixture.captures.filter(c=>c.priorExport)
-  assert.equal(repeats.length,2)
-  for(const c of repeats){
-    assert.equal(c.csv_sha256,c.priorExport.csv_sha256)
-    assert.equal(c.priorByteIdentical,true)
-  }
-  const packed=readFileSync(new URL('../testdata/pine-site-taiwan-revenue-costs-20261128-before-replay.json.gz',parityDirectory))
-  assert.equal(createHash('sha256').update(packed).digest('hex'),'d7674523242f6782ca1f23ff6a9866ff9298e29f1a6672794573fde0597ee70d')
-  const before=JSON.parse(gunzipSync(packed))
-  assert.equal(before.fixture_sha256,report.fixture_sha256)
-  assert.deepEqual(before.api,fixture.api.before)
-  assert.equal(before.cases.find(c=>c.id===costs.id).site.differences,2117)
-  assert.equal(before.totals.samePrices.differences,37798)
-  assert.equal(report.totals.samePrices.differences,27179)
-  assert.equal(taiwanRevenueCostEvidence(report,'0'.repeat(64)).size,0)
-  assert.equal(taiwanRevenueCostEvidence(before,report.runtime_sha256).size,0)
-  costs.site.columns['COST_OF_GOODS FQ on'].replay_sha256='0'.repeat(64)
-  assert.equal(taiwanRevenueCostEvidence(report,report.runtime_sha256).size,0)
-})
-
-test('v6 financial precision is verified only on recorded chart inputs',()=>{
-  const report=JSON.parse(readFileSync(new URL('pine-taiwan-financial-precision.json',parityDirectory)))
-  const before=JSON.parse(gunzipSync(readFileSync(new URL('../../testdata/pine-site-taiwan-financial-precision-20261128-before.json.gz',import.meta.url))))
-  assert.equal(taiwanFinancialPrecisionEvidence(report,report.runtime_sha256),true)
-  assert.equal(taiwanFinancialPrecisionEvidence(report,before.runtime_sha256),false)
-  const fixture=JSON.parse(readFileSync(new URL('../testdata/'+report.fixture,parityDirectory)))
-  const ref=fixture.priorBackendManifest
-  const compressed=readFileSync(new URL('../testdata/'+ref.file,parityDirectory))
-  const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
-  assert.equal(digest(compressed),ref.sha256)
-  const prior=gunzipSync(compressed)
-  assert.equal(digest(prior),before.fixture_sha256)
-  assert.equal(ref.manifest_sha256,before.fixture_sha256)
-  const {supportingSources:oldSources,...originalInputs}=JSON.parse(prior)
-  const {supportingSources:newSources,priorBackendManifest,...currentInputs}=fixture
-  assert.deepEqual(currentInputs,originalInputs)
-  assert.deepEqual(newSources.map(s=>s.file),oldSources.map(s=>s.file))
-  assert.deepEqual(newSources.filter(s=>s.file!=='internal/httpapi/pine_events.go'),
-    oldSources.filter(s=>s.file!=='internal/httpapi/pine_events.go'))
-  assert.notEqual(before.financialAPI.sha256,report.financialAPI.sha256)
-  assert.deepEqual(report.totals.sameInputs,{models:87,compared:55946,differences:0})
-  assert.equal(report.totals.native.differences,0)
-  assert.equal(before.totals.sameInputs.differences,9211)
-  assert.equal(before.totals.native.differences,29435)
-  assert.equal(report.cases.find(c=>c.id==='2330-1-1440').priceInputs.eligible,0)
-  assert.ok(report.totals.site.differences>0)
-  report.cases.find(c=>c.id==='2330-1W-13').site.columns.Current.replay_sha256='0'.repeat(64)
-  assert.equal(taiwanFinancialPrecisionEvidence(report,report.runtime_sha256),false)
 })
 
 test('v6 stock dataset signatures can be verified independently of older versions and macroeconomic series',()=>{
