@@ -65,3 +65,33 @@
 @media (max-width: 480px) {
   .screening-detail .condition-group { padding: 7px; }
 }
+
+/* Refinement: a dialog of its own instead of the template editor, and the
+   rounds a refined list came from. */
+.screening-refine { width: min(920px, calc(100% - 24px)); }
+.refine-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 16px; padding: 0; list-style: none; counter-reset: refine-step; }
+.refine-steps li { counter-increment: refine-step; display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: 13px; }
+.refine-steps li b { color: inherit; font-weight: 600; }
+.refine-steps li b::before { content: counter(refine-step) ". "; }
+.refine-steps li.done { border-color: #3d5a45; color: #9fc7a8; }
+.refine-steps li[aria-current="step"] { border-color: var(--accent); color: var(--text, #e8eef6); background: rgb(217 183 121 / 8%); }
+.refine-section { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; }
+.refine-section h3 { margin: 0 0 6px; font-size: 14px; }
+.refine-inherited { background: rgb(255 255 255 / 3%); }
+.refine-inherited .condition-summary { margin: 0 0 4px; }
+.refine-added { border-color: var(--accent); }
+.refine-lineage { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; }
+.refine-lineage > span { color: var(--muted); }
+.refine-lineage ol { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.refine-lineage li + li::before { content: "›"; margin-right: 6px; color: var(--muted); }
+.refine-lineage li[aria-current="page"] b { color: var(--accent); }
+.refine-summary .condition-summary { margin: 4px 0; }
+.refine-tag { display: inline-block; margin-right: 8px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 11px; line-height: 18px; color: var(--muted); }
+.refine-tag.added { border-color: var(--accent); color: var(--accent); }
+.refine-actions { align-items: center; }
+@media (max-width: 640px) {
+  .refine-steps { grid-template-columns: 1fr; }
+}
+.refine-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 14px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); }
+.refine-empty p { margin: 0; }
+.screening-refine > footer { align-items: center; }

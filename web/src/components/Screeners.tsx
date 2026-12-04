@@ -4,15 +4,35 @@ import { AdminOnly } from './AdminOnly'
 import {formatConditionValue,fieldEvidenceText} from '../conditions'
 import {publicText} from '../display'
 import {useEffect,useRef,useState} from 'react'
-import {post,fmt,pct,today,labels,type Row} from '../api'
+import {api,post,fmt,pct,today,labels,type Row} from '../api'
 import {useResource} from './DataHooks'
 import {useManageData} from './Membership'
 import {ConditionEditor,OperandEditor} from './ConditionEditor'
 import { ScreeningDetailDialog, type ScreeningSelection } from './ScreeningDetailDialog'
+import { ScreeningRefineDialog, splitRefinement, type RefineSource } from './ScreeningRefineDialog'
 import './Screeners.css'
 import {GroupChoices} from './WatchGroups'
 import {applyHornShortcut,hornFields,hornShortcut,groupRoot,clean,describe,operandText,conditionError,type Condition} from '../conditions'
 function editable(d:Row){return {horn_lookback:60,...d,condition:groupRoot(d.condition)}}
+// The earlier rounds of a refined screening, oldest first, read from each
+// run's parent_run_id.
+function useLineage(run:number,parent?:number){
+ const [chain,setChain]=useState<{run:number;data:Row}[]>([])
+ useEffect(()=>{
+   let alive=true
+   if(!parent){setChain([]);return}
+   void (async()=>{
+     const rounds:{run:number;data:Row}[]=[]
+     for(let next:number|undefined=parent;next&&rounds.length<20;){
+       const data:Row=await api<Row>(`/screening-runs/${next}`)
+       rounds.unshift({run:next,data});next=data.parent_run_id||undefined
+     }
+     if(alive)setChain(rounds)
+   })().catch(()=>{if(alive)setChain([])})
+   return()=>{alive=false}
+ },[run,parent])
+ return chain
+}
 function wire(d:Row){const {_prefilled,...definition}=d;return {...definition,condition:clean(d.condition)}}
 const display=formatConditionValue
 export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:string,date:string,hornLookback?:60|120)=>void;notify:(s:string)=>void;onStrategy:(id:number)=>void}){
@@ -25,10 +45,11 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const [finishedRun,setFinishedRun]=useState(0)
  const editor=useRef<HTMLElement>(null)
  const groups=useResource(d?.watch_only?'/watchlist-groups':null)
- const [refinement,setRefinement]=useState<{run:number;date:string;count:number;previous:{draft:Row;id:number;name:string}}|null>(null)
+ const [refineSource,setRefineSource]=useState<RefineSource|null>(null)
  const [exporting,setExporting]=useState(false),[exportError,setExportError]=useState('')
  const versions=useResource(source?`/strategies/${source}/versions`:null)
  const progress=useResource(run?`/screening-runs/${run}`:null,run===finishedRun?30000:2500)
+ const lineage=useLineage(run,progress.data?.parent_run_id||undefined)
  useEffect(()=>{if(progress.data?.state==='completed'&&progress.data.completed_at)setFinishedRun(run)},[run,progress.data?.state,progress.data?.completed_at])
  const days:Row[]=progress.data?.days||[]
  const day=days.find(item=>item.date===selectedDate)||days.at(-1)
@@ -59,37 +80,26 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const counts=day||{}
  const matched=Number(counts.matched||0)
  const refineReason=!dayComplete?'當日選股完成後可再篩選':matched===0?'當日沒有符合的股票':''
- const dateError=refinement||dateMode==='latest'?'':dateMode==='single'?
+ const dateError=dateMode==='latest'?'':dateMode==='single'?
    (!date?'請選擇分析日期':date>today()?'分析日期不可晚於今天':''):
    !start||!end?'請選擇起日與迄日':start>end?'起日須早於或等於迄日':end>today()?'迄日不可晚於今天':''
  const rangeExport=rangeRun&&exportScope==='range'
  const exportCount=rangeExport?days.reduce((sum,item)=>sum+Number(item[status||'done']||0),0):Number(counts[status||'done']||0)
- const cancelRefinement=()=>{
-   if(!refinement)return
-   const previous=refinement.previous
-   load(previous.draft,previous.draft._prefilled);setId(previous.id);setName(previous.name);setRefinement(null);setMessage('')
- }
  const updateURL=(next:number,date:string)=>{
    const q=new URLSearchParams(location.search);q.set('screen_run',String(next))
    if(date)q.set('screen_date',date);else q.delete('screen_date')
    history.replaceState(null,'',location.pathname+'?'+q)
  }
  const changeResultDate=(date:string)=>{
-   cancelRefinement();setSelectedDate(date);setPage(1);setDetail(null);setExportError('');updateURL(run,date)
+   setRefineSource(null);setSelectedDate(date);setPage(1);setDetail(null);setExportError('');updateURL(run,date)
  }
  const selectRun=(next:number,date='')=>{
-   cancelRefinement()
+   setRefineSource(null)
    setRun(next);setStatus('matched');setPage(1);setSort('sort_value');setDirection('');setDetail(null);setExportError('')
    setSelectedDate(date);setExportScope('day');updateURL(next,date)
  }
- const beginRefinement=()=>{
-   if(refineReason||refinement)return
-   setRefinement({run,date:resultDate,count:matched,previous:{draft:d,id,name}})
-   load(progress.data.definition);setId(0);setName('選股 #'+run+' 再篩選');setMessage('')
-   editor.current?.focus()
- }
  const screenRequest=()=>({
-   ...(refinement?{date:refinement.date,parent_run_id:refinement.run}:dateMode==='range'?{start,end}:dateMode==='single'?{date}:{}),
+   ...(dateMode==='range'?{start,end}:dateMode==='single'?{date}:{}),
    definition:wire(d)
  })
  const startRun=()=>act(async()=>{
@@ -117,16 +127,15 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  }
  const save=(copy=false)=>act(async()=>{const r=await post(id&&!copy?`/screeners/${id}`:'/screeners',{name,definition:wire(d)},id&&!copy?'PUT':'POST');setId(r.id);templates.reload();setMessage('選股範本已保存')})
  return <><div className="strategy-layout"><aside className="strategy-list panel"><button onClick={()=>{setId(0);setName('新的選股範本');setDateMode('latest');load(catalog.data.screening_defaults,true)}}>＋新增選股範本</button>{templates.data?.items?.map((s:Row)=><button key={s.id} className={id===s.id?'selected':''} onClick={()=>{setId(s.id);setName(s.name);load(s.definition)}}>{s.name}</button>)}</aside><section className="screener-editor panel" ref={editor} tabIndex={-1} aria-label="選股條件編輯器">
- {refinement&&<div className="refinement-context"><strong>二次篩選 · 來源 #{refinement.run}</strong><span>候選為上一輪符合的 {refinement.count} 檔</span><button disabled={busy} onClick={cancelRefinement}>取消二次篩選</button></div>}
  <AdminOnly><p className="research-readonly">正式日線選股 · 使用已匯入資料。缺少公告證據的財報、營收及未完成資料列為未知。</p></AdminOnly><div className="strategy-fields"><label>範本名稱<input value={name} maxLength={100} onChange={e=>setName(e.target.value)}/></label>
- {refinement?<label>分析日期（沿用上一輪）<input type="date" disabled value={refinement.date}/></label>:<>
+ <>
    <label>日期模式<select value={dateMode} onChange={e=>setDateMode(e.target.value as typeof dateMode)}>
      <option value="latest">最新正式資料日</option><option value="single">指定單日</option><option value="range">日期區間</option>
    </select></label>
    {dateMode==='single'&&<label>分析日期<input type="date" value={date} max={today()} onChange={e=>setDate(e.target.value)}/></label>}
    {dateMode==='range'&&<><label>選股起日<input type="date" value={start} max={end||today()} onChange={e=>setStart(e.target.value)}/></label>
    <label>選股迄日<input type="date" value={end} min={start} max={today()} onChange={e=>setEnd(e.target.value)}/></label></>}
- </>}
+ </>
  <label>指定代號（逗號或空格分隔）<input value={symbolText} onChange={e=>{setSymbolText(e.target.value);setD({...d,symbols:e.target.value.split(/[,，\s]+/).filter(Boolean)})}}/></label></div><div className="condition-scope">{['twse','tpex','emerging'].map(m=><label key={m}><input type="checkbox" checked={d.markets.includes(m)} onChange={e=>setD({...d,markets:e.target.checked?[...d.markets,m]:d.markets.filter((x:string)=>x!==m)})}/>{labels[m]}</label>)}<label><input type="checkbox" checked={d.include_etf||false} onChange={e=>setD({...d,include_etf:e.target.checked})}/>包含 ETF</label><label><input type="checkbox" checked={d.watch_only||false} onChange={e=>setD({...d,watch_only:e.target.checked,watch_group_ids:undefined})}/>僅自選股</label></div>
  {d.watch_only&&<div className="screener-watch-scope">
    <div className="condition-scope" role="radiogroup" aria-label="自選股範圍">
@@ -156,16 +165,32 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  </div>
  <AdminOnly><p className="small-note">大戶比例輸入百分比，週增減輸入百分點；五期均量百分比 150% 代表當根量為含當根均5的 1.5 倍；成交量均5／均20以張輸入。原「前20根均量」條件不含當根。大戶週資料依統計日對齊，未驗證歷史發布時間，僅供研究選股；前 N 期及期間運算依日 K 根數。</p></AdminOnly><ConditionEditor value={d.condition} onChange={condition=>setD({...d,_prefilled:false,condition})} fields={fields}/><p className="condition-summary">{describe(d.condition,fields as any)}</p><h3>預設排序</h3><select aria-label="預設排序依據" value={d.sort_capital?"capital":"operand"} onChange={e=>setD({...d,sort_capital:e.target.value==="capital"})}><option value="operand">條件欄位</option><option value="capital">股本</option></select>{!d.sort_capital&&<OperandEditor value={d.sort} onChange={sort=>setD({...d,sort})} fields={fields}/>}<select aria-label="選股排序方向" value={String(d.descending)} onChange={e=>setD({...d,descending:e.target.value==='true'})}><option value="true">由大到小</option><option value="false">由小到大</option></select>
  {dateError&&<p role="status" className="small-note">{dateError}</p>}
- <div className="screener-actions"><button disabled={busy||!!error} onClick={()=>save()}>保存範本</button><button disabled={busy||!!error} onClick={()=>save(true)}>另存新範本</button><button className="primary" disabled={busy||!!error||!!dateError||!d.markets.length} onClick={startRun}>{refinement?'執行二次篩選':'開始選股'}</button></div>
- <details><summary>與策略研究互通</summary><div className="strategy-fields"><label>來源策略<select value={source} onChange={e=>{setSource(Number(e.target.value));setVersion(0)}}><option value="0">請選擇</option>{strategies.data?.items?.map((s:Row)=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><label>內容版本<select value={version} onChange={e=>setVersion(Number(e.target.value))}><option value="0">目前草稿</option>{versions.data?.items?.map((v:Row)=><option key={v.id} value={v.id}>版本 {v.version}</option>)}</select></label></div><div className="screener-actions"><button disabled={!source||busy} onClick={()=>{const s=version?versions.data?.items?.find((v:Row)=>v.id===version)?.definition:strategies.data?.items?.find((s:Row)=>s.id===source)?.draft;if(!s)return;if(s.type==='intraday'){setMessage('分鐘策略不能直接套用日線選股，請選擇日線策略');return};load({horn_lookback:s.horn_lookback??60,markets:s.markets,symbols:s.symbols,include_etf:s.include_etf,condition:s.entry,sort:s.sort,descending:s.descending});setMessage('已載入策略入場條件；未修改來源策略')}}>載入入場條件</button><button disabled={busy||!!error} onClick={()=>act(async()=>{if(d.sort_capital||d.capital_tiers?.length)throw new Error('請先移除股本級距與股本排序，再轉為策略草稿');if([...currentFields].some(k=>fields.find(f=>f.id===k)?.screen_only)||fields.find(f=>f.id===d.sort?.field)?.screen_only)throw new Error('大戶週資料尚未驗證歷史發布時間，請移除這些條件後再轉為交易策略');if(d.markets.includes('emerging'))throw new Error('交易回測不支援興櫃，請先明確取消興櫃市場');let symbols=d.symbols||[];if(d.watch_only||refinement){const scope=await post('/screening-universe',screenRequest());symbols=scope.symbols;if(!symbols.length)throw new Error('目前選股範圍內沒有可複製的股票')}const definition={...catalog.data.defaults,...(hornFields.some(field=>currentFields.has(field))?{horn_lookback:d.horn_lookback??60}:{}),markets:d.markets,symbols,include_etf:d.include_etf,entry:clean(d.condition),sort:d.sort,descending:d.descending};const r=await post('/strategies',{name:name+'（選股轉策略）',definition});notify('已建立策略草稿；請檢查預設出場條件、資金與成本');onStrategy(r.id)})}>複製成策略草稿</button></div></details>{message&&<p role="status" className="strategy-status">{message}</p>}</section></div>
- {run>0&&<section className="screening-result panel"><div className="panel-header"><h2>選股結果 #{run}</h2><span>{labels[progress.data?.state]||progress.data?.state} · {progress.data?.done||0}／{progress.data?.total||0}</span></div><div className="panel-body">{rangeRun?<div className="task-toolbar"><span>選股區間 {progress.data.range_start} ～ {progress.data.range_end} · {days.length} 個交易日</span>
+ <div className="screener-actions"><button disabled={busy||!!error} onClick={()=>save()}>保存範本</button><button disabled={busy||!!error} onClick={()=>save(true)}>另存新範本</button><button className="primary" disabled={busy||!!error||!!dateError||!d.markets.length} onClick={startRun}>開始選股</button></div>
+ <details><summary>與策略研究互通</summary><div className="strategy-fields"><label>來源策略<select value={source} onChange={e=>{setSource(Number(e.target.value));setVersion(0)}}><option value="0">請選擇</option>{strategies.data?.items?.map((s:Row)=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><label>內容版本<select value={version} onChange={e=>setVersion(Number(e.target.value))}><option value="0">目前草稿</option>{versions.data?.items?.map((v:Row)=><option key={v.id} value={v.id}>版本 {v.version}</option>)}</select></label></div><div className="screener-actions"><button disabled={!source||busy} onClick={()=>{const s=version?versions.data?.items?.find((v:Row)=>v.id===version)?.definition:strategies.data?.items?.find((s:Row)=>s.id===source)?.draft;if(!s)return;if(s.type==='intraday'){setMessage('分鐘策略不能直接套用日線選股，請選擇日線策略');return};load({horn_lookback:s.horn_lookback??60,markets:s.markets,symbols:s.symbols,include_etf:s.include_etf,condition:s.entry,sort:s.sort,descending:s.descending});setMessage('已載入策略入場條件；未修改來源策略')}}>載入入場條件</button><button disabled={busy||!!error} onClick={()=>act(async()=>{if(d.sort_capital||d.capital_tiers?.length)throw new Error('請先移除股本級距與股本排序，再轉為策略草稿');if([...currentFields].some(k=>fields.find(f=>f.id===k)?.screen_only)||fields.find(f=>f.id===d.sort?.field)?.screen_only)throw new Error('大戶週資料尚未驗證歷史發布時間，請移除這些條件後再轉為交易策略');if(d.markets.includes('emerging'))throw new Error('交易回測不支援興櫃，請先明確取消興櫃市場');let symbols=d.symbols||[];if(d.watch_only){const scope=await post('/screening-universe',screenRequest());symbols=scope.symbols;if(!symbols.length)throw new Error('目前選股範圍內沒有可複製的股票')}const definition={...catalog.data.defaults,...(hornFields.some(field=>currentFields.has(field))?{horn_lookback:d.horn_lookback??60}:{}),markets:d.markets,symbols,include_etf:d.include_etf,entry:clean(d.condition),sort:d.sort,descending:d.descending};const r=await post('/strategies',{name:name+'（選股轉策略）',definition});notify('已建立策略草稿；請檢查預設出場條件、資金與成本');onStrategy(r.id)})}>複製成策略草稿</button></div></details>{message&&<p role="status" className="strategy-status">{message}</p>}</section></div>
+ {run>0&&<section className="screening-result panel"><div className="panel-header"><h2>{progress.data?.parent_run_id?'二次篩選結果':'選股結果'} #{run}</h2><span>{labels[progress.data?.state]||progress.data?.state} · {progress.data?.done||0}／{progress.data?.total||0}</span></div><div className="panel-body">
+ {lineage.length>0&&<nav className="refine-lineage" aria-label="篩選歷程"><span>篩選歷程</span><ol>
+   {lineage.map(({run:id,data:r})=><li key={id}><button className="link-button" disabled={busy||exporting} onClick={()=>selectRun(id,resultDate)}>
+     #{id} {r.parent_run_id?'二次篩選':'選股'} · 符合 {(r.days||[]).find((x:Row)=>x.date===resultDate)?.matched??'—'} 檔</button></li>)}
+   <li aria-current="page"><b>#{run} 二次篩選 · 符合 {matched} 檔</b></li>
+ </ol></nav>}
+ {rangeRun?<div className="task-toolbar"><span>選股區間 {progress.data.range_start} ～ {progress.data.range_end} · {days.length} 個交易日</span>
    <label>查看交易日<select value={resultDate} disabled={busy||exporting} onChange={e=>changeResultDate(e.target.value)}>
      {days.map(item=><option key={item.date} value={item.date}>{item.date} · 符合 {item.matched} 檔{item.completed_at?'':'（未完成）'}</option>)}
-   </select></label></div>:<p>分析日期 {progress.data?.date} {progress.data?.requested_date!==progress.data?.date&&`（原指定 ${progress.data?.requested_date}，採前一市場交易日）`}</p>}<p className="condition-summary">{progress.data?.definition&&describe(progress.data.definition.condition,fields as any)}{resultLookback && ` · P2 喇叭回看 ${resultLookback} 根`}</p>{progress.data?.data_updated&&<p className="notice">行情資料已有修訂。此清單保留原執行結果，再篩選時會用修訂後的資料判斷。</p>}<p>{publicText(progress.data?.message)}</p>{canManage&&!['completed','completed_with_errors'].includes(progress.data?.state)&&<button onClick={()=>act(async()=>{await post(`/jobs/${progress.data.job_id}/control`,{action:progress.data.state==='running'||progress.data.state==='queued'?'pause':'resume'});progress.reload()})}>{['running','queued'].includes(progress.data?.state)?'暫停':'續跑／重試'}</button>}
- <div className="screener-actions">
-   {progress.data?.parent_run_id&&<button disabled={busy||exporting} onClick={()=>selectRun(progress.data.parent_run_id,progress.data.date)}>返回上一輪 #{progress.data.parent_run_id}</button>}
-   <button disabled={busy||!!refineReason||!!refinement} onClick={beginRefinement}>從符合的 {matched} 檔再篩選</button>
-   {refineReason&&<span className="small-note">{refineReason}</span>}
+   </select></label></div>:<p>分析日期 {progress.data?.date} {progress.data?.requested_date!==progress.data?.date&&`（原指定 ${progress.data?.requested_date}，採前一市場交易日）`}</p>}{(()=>{
+   const definition=progress.data?.definition
+   if(!definition)return null
+   const tail=resultLookback?` · P2 喇叭回看 ${resultLookback} 根`:''
+   const split=splitRefinement(definition.condition,lineage.at(-1)?.data?.definition?.condition)
+   return split?<div className="refine-summary">
+     <p className="condition-summary"><span className="refine-tag">沿用 #{progress.data.parent_run_id}</span>{describe(split.inherited,fields as any)}</p>
+     <p className="condition-summary"><span className="refine-tag added">本輪新增</span>{describe(split.added,fields as any)}{tail}</p>
+   </div>:<p className="condition-summary">{describe(definition.condition,fields as any)}{tail}</p>
+ })()}{progress.data?.data_updated&&<p className="notice">行情資料已有修訂。此清單保留原執行結果，再篩選時會用修訂後的資料判斷。</p>}<p>{publicText(progress.data?.message)}</p>{canManage&&!['completed','completed_with_errors'].includes(progress.data?.state)&&<button onClick={()=>act(async()=>{await post(`/jobs/${progress.data.job_id}/control`,{action:progress.data.state==='running'||progress.data.state==='queued'?'pause':'resume'});progress.reload()})}>{['running','queued'].includes(progress.data?.state)?'暫停':'續跑／重試'}</button>}
+ <div className="screener-actions refine-actions">
+   {progress.data?.parent_run_id&&!lineage.length&&<button disabled={busy||exporting} onClick={()=>selectRun(progress.data.parent_run_id,progress.data.date)}>返回上一輪 #{progress.data.parent_run_id}</button>}
+   <button className="primary" disabled={busy||exporting||!!refineReason} onClick={e=>setRefineSource({run,date:resultDate,matched,definition:progress.data.definition,trigger:e.currentTarget})}>
+     二次篩選：從符合的 {matched} 檔再加條件</button>
+   <span className="small-note">{refineReason||'會產生一份新的結果清單；這份清單保留在篩選歷程中，可隨時返回。'}</span>
  </div>
  <div className="screening-counts">{[['matched','符合'],['unmatched','未符合'],['unknown','未知'],['','全部']].map(([key,label])=><button key={key} className={status===key?'selected':''} onClick={()=>{setStatus(key);setPage(1)}}>{label} · {counts[key||'done']||0}</button>)}</div><div className="task-toolbar"><label>每頁<select value={size} onChange={e=>{setSize(Number(e.target.value));setPage(1)}}>{[25,50,100].map(n=><option key={n}>{n}</option>)}</select></label><label>結果排序<select aria-label="結果排序" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}}>{[['sort_value','範本預設'],['paid_capital','股本'],['symbol','股票代號'],['close','收盤價'],['change_rate','漲跌幅'],['volume_lots','成交張數'],['amount','成交金額']].map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label><label>排序方向<select aria-label="結果排序方向" value={direction} onChange={e=>{setDirection(e.target.value);setPage(1)}}><option value="">範本預設</option><option value="desc">由大到小</option><option value="asc">由小到大</option></select></label></div>
  {(dayComplete||rangeRun)&&<div className="screener-actions screening-export" aria-label="匯出選股結果" role="group">
@@ -203,5 +228,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  </div></section>}
  {detail&&<ScreeningDetailDialog run={run} selection={detail} condition={progress.data?.definition?.condition}
    fields={fields} onClose={()=>setDetail(null)} openStock={openResultStock}/>}
+ {refineSource&&<ScreeningRefineDialog source={refineSource} fields={fields} onClose={()=>setRefineSource(null)}
+   onStarted={(next,job)=>{selectRun(next,refineSource.date);notify(`二次篩選 #${next} 已排入工作 #${job}`)}}/>}
  </>
 }

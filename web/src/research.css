@@ -48,6 +48,5 @@
 .capital-filter legend{font-size:.85em}.capital-filter label{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}
 .capital-filter input[type=checkbox]{width:auto}.capital-heading{display:grid;gap:.15rem}.capital-heading small{font-size:.73rem;font-weight:normal}
 .strategy-date{display:grid;gap:.3rem;margin-bottom:.75rem}.strategy-date input{max-width:100%}
-.refinement-context,.screening-export{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-.refinement-context{padding:12px 0 16px;border-bottom:1px solid #384b65;margin-bottom:14px}
-.refinement-context span,.screening-export span{font-size:14px}
+.screening-export{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.screening-export span{font-size:14px}
