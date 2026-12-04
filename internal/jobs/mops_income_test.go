@@ -108,3 +108,23 @@ func TestMOPSReleaseStartCoversRecentQuarters(t *testing.T) {
 		}
 	}
 }
+
+// The MOPS and document lanes claim their own jobs beside the FinMind
+// downloads, which no longer wait behind them.
+func TestSourceLanesClaimTheirOwnJobs(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	if _, err := s.DB.Exec(ctx, `INSERT INTO jobs(id,kind,params,state,next_run) VALUES
+		(901,'mops-income','{"purpose":"mops-income"}','queued',now()),
+		(902,'mops-function','{"purpose":"mops-function"}','queued',now()),
+		(903,'datasets','{"datasets":["TaiwanStockDividend"],"symbols":["2330"]}','queued',now())`); err != nil {
+		t.Fatal(err)
+	}
+	for lane, want := range map[string]int64{"download": 903, "mops": 901, "document": 902} {
+		w := Worker{S: s, Lane: lane}
+		j, err := w.claim(ctx)
+		if err != nil || j.ID != want {
+			t.Errorf("%s lane claimed %d, want %d: %v", lane, j.ID, want, err)
+		}
+	}
+}

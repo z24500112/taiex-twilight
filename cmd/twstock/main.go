@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 	_ "time/tzdata"
@@ -257,9 +258,24 @@ func main() {
 		log.Print("background worker started; timezone=Asia/Taipei")
 		concurrency, _ := strconv.Atoi(env("DOWNLOAD_CONCURRENCY", "4"))
 		w := jobs.Worker{S: s, Redis: cache, Vault: vault, Bootstrap: env("AUTO_IMPORT", "true") == "true", Concurrency: concurrency, Calculation: mode == "analysis-worker", Minutes: mode == "minute-worker"}
+		var lanes sync.WaitGroup
+		if mode == "worker" {
+			// MOPS and the TWSE document server run beside the FinMind downloads.
+			for lane := range jobs.SourceLanes {
+				lanes.Add(1)
+				go func(lane string) {
+					defer lanes.Done()
+					source := jobs.Worker{S: s, Redis: cache, Vault: vault, Lane: lane}
+					if e := source.Run(ctx); e != nil && ctx.Err() == nil {
+						log.Printf("%s lane stopped: %v", lane, e)
+					}
+				}(lane)
+			}
+		}
 		if e = w.Run(ctx); e != nil && ctx.Err() == nil {
 			log.Fatal(e)
 		}
+		lanes.Wait()
 		return
 	}
 	if mode == "realtime" {

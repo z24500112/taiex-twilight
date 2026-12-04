@@ -31,10 +31,19 @@ type Worker struct {
 
 // Each service recovers and claims only its own jobs. Mixed dataset requests
 // remain with the download coordinator; pure minute corrections are independent.
+// The MOPS pages and the TWSE document server are sources of their own, each
+// with its own request pacing, so their jobs have lanes beside the FinMind
+// downloads instead of queuing behind them.
 const workerLaneSQL = `($1='' OR ($1='calculation' AND kind IN ('recalculate','quality_audit'))
  OR ($1='minute' AND kind='datasets' AND params->'datasets'='["TaiwanStockKBar"]'::jsonb)
- OR ($1='download' AND kind NOT IN ('recalculate','quality_audit')
+ OR ($1='mops' AND kind IN ('mops-income','mops-conferences'))
+ OR ($1='document' AND kind='mops-function')
+ OR ($1='download' AND kind NOT IN ('recalculate','quality_audit','mops-income','mops-conferences','mops-function')
  AND NOT COALESCE(kind='datasets' AND params->'datasets'='["TaiwanStockKBar"]'::jsonb,false)))`
+
+// SourceLanes run beside the download lane in the worker service: the MOPS
+// statements and conferences, and the financial report PDFs.
+var SourceLanes = map[string]int64{"mops": 7712322, "document": 7712323}
 
 type Params struct {
 	Purpose  string   `json:"purpose,omitempty"`
@@ -62,7 +71,11 @@ func (w *Worker) Run(ctx context.Context) error {
 	}
 	defer conn.Release()
 	lockID := int64(7712302)
-	w.Lane = "download"
+	if id, ok := SourceLanes[w.Lane]; ok {
+		lockID = id
+	} else {
+		w.Lane = "download"
+	}
 	if w.Calculation {
 		lockID = 7712320
 		w.Lane = "calculation"
