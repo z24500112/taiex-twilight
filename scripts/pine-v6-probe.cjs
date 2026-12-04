@@ -244,6 +244,7 @@ async function siteData(index) {
   }
   const feed = createPineFeed(snapshot.through, siteRead)
   return {
+    read: siteRead, through: snapshot.through,
     symbolInfo: symbol => feed.lookupSymbolInfo(symbol),
     // The data requests the probe makes with literal arguments on its own
     // symbol, answered as the stock page answers them (web/src/pine-events.ts).
@@ -268,9 +269,10 @@ async function main() {
   assert.ok(preview && indexName && output)
   const dumpIndex = process.argv.indexOf('--dump'), dump = dumpIndex < 0 ? undefined : process.argv[dumpIndex + 1]
   const fromIndex = process.argv.indexOf('--from')
-  const from = Date.parse((fromIndex < 0 ? '2021-01-01' : process.argv[fromIndex + 1]) + 'T00:00:00+08:00')
   const indexBytes = readFileSync(path.join(testdata, path.basename(indexName)))
   const index = JSON.parse(indexBytes)
+  // An index may start later when the site's data for a request starts later.
+  const from = Date.parse((fromIndex < 0 ? index.from ?? '2021-01-01' : process.argv[fromIndex + 1]) + 'T00:00:00+08:00')
   const source = readFileSync(path.join(testdata, index.program), 'utf8').replaceAll('\r\n', '\n')
   assert.equal(sha(source), index.source_sha256)
   const report = {index: path.basename(indexName), index_sha256: sha(indexBytes), program: index.program,
@@ -307,6 +309,25 @@ async function main() {
     const daily = loaded.find(({capture}) => /^1?D$/.test(capture.chart.resolution))
     const site = await siteData(index)
     if (site) report.site = index.site
+    // ticker.new(syminfo.prefix, syminfo.ticker, ..., adjustment.dividends or
+    // adjustment.splits) reads the site's own daily prices and corporate actions
+    // from its snapshot, built into bars as the stock page builds them.
+    const modes = [...new Set([...source.matchAll(/\badjustment\.(dividends|splits)\b/g)].map(m => m[1]))]
+    if (modes.length && site) {
+      const {loadPineDataset} = await import('../web/src/pine-data.ts')
+      for (const {capture} of loaded) for (const mode of modes) {
+        const symbol = capture.chart.symbol, resolution = capture.chart.resolution
+        const ticker = '=' + JSON.stringify({adjustment: mode, symbol})
+        const timeframes = [...new Set([resolution, resolution.replace(/^1(?=[DWM]$)/, '')])]
+        try {
+          const dataset = await loadPineDataset(symbol, resolution, site.through, site.read, undefined, {adjustment: mode})
+          const bars = dataset.bars.map(b => ({time: b.openTime, open: b.open, high: b.high, low: b.low, close: b.close, volume: b.volume, closeTime: b.closeTime}))
+          for (const timeframe of timeframes) feeds.push({symbol: ticker, timeframe, bars, adjusted: true})
+        } catch (error) {
+          for (const timeframe of timeframes) feeds.push({symbol: ticker, timeframe, error: {message: error.message, status: error.status}})
+        }
+      }
+    }
     for (const {ref, capture, titles, bars} of loaded) {
       const market = {symbol: capture.chart.symbol, session: capture.chart.sessionId ?? 'regular',
         timeframe: capture.chart.resolution, symbolInfo: site ? await site.symbolInfo(capture.chart.symbol) : symbolInfo(capture.chart)}
@@ -322,7 +343,7 @@ async function main() {
       const overrides = inputOverrides(capture)
       if (overrides) drawn.initialInputs = overrides
       if (capture.study.bands || capture.study.filledAreas) Object.assign(drawn, {priceLevels: true, rendering: true})
-      const run = await executeChart(page, source, bars, market, false, compared, feeds.filter(f => f.symbol === market.symbol || f.error), events, 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(days), ...drawn})
+      const run = await executeChart(page, source, bars, market, false, compared, feeds.filter(f => f.symbol === market.symbol || f.error || f.adjusted), events, 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(days), ...drawn})
       const summary = {file: ref.file, symbol: market.symbol, resolution: market.timeframe, bars: bars.length,
         ...(overrides && {inputs: overrides}), status: run.status, ...(run.message && {message: run.message}), columns: {}}
       if (run.status === 'model' && dump) {

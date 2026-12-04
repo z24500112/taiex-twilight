@@ -1,4 +1,4 @@
-// Usage: node scripts/pine-v6-site-paths.mjs <through> <ticker,...> <probe.pine,...> > paths.json
+// Usage: node scripts/pine-v6-site-paths.mjs <through> <ticker,...> <probe.pine,...> [first price date] > paths.json
 // Lists the site API paths a native v6 probe replay reads for its symbols:
 // /instruments/<code> for the symbol information and /pine-data/<ticker> for
 // each data request with literal arguments (scripts/pine-v6-requests.mjs),
@@ -17,6 +17,20 @@ for (const ticker of tickers.split(',')) {
     if (request.period !== undefined) query.set('period', request.period)
     if (request.kind === 'financial' && request.period === 'FH') query.set('source_bars', '1')
     paths.push('/pine-data/' + encodeURIComponent(request.key) + '?' + query)
+  }
+}
+// A probe that requests its own symbol with adjustment.dividends or
+// adjustment.splits reads the daily prices and the corporate actions from the
+// first stored price date (the fourth argument), as loadPineDataset does.
+const modes = [...new Set(sources.flatMap(source => [...source.matchAll(/\badjustment\.(dividends|splits)\b/g)].map(m => m[1])))]
+if (modes.length) {
+  const first = process.argv[5]
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(first ?? '')) { process.stderr.write('adjusted requests need the first price date as the fourth argument\n'); process.exit(2) }
+  for (const ticker of tickers.split(',')) {
+    const [prefix, code] = ticker.includes(':') ? ticker.split(':') : ['TWSE', ticker]
+    paths.push('/prices/' + code + '?history=all&end=' + through + '&volume_basis=twse_non_block')
+    for (const mode of modes)
+      paths.push('/pine-adjustments/' + encodeURIComponent(prefix.replace(/_DLY$/, '') + ':' + code) + '?' + new URLSearchParams({mode, from: first, end: through}))
   }
 }
 process.stdout.write(JSON.stringify([...new Set(paths)]) + '\n')

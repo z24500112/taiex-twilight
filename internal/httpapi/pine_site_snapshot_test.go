@@ -52,13 +52,21 @@ func TestPineSiteSnapshot(t *testing.T) {
 			t.Fatalf("unsupported path %s", path)
 		}
 		r := httptest.NewRequest("GET", "/api/v1"+path, nil)
-		r.SetPathValue("symbol", segments[1])
+		symbol, err := url.PathUnescape(segments[1])
+		if err != nil {
+			t.Fatal(err)
+		}
+		r.SetPathValue("symbol", symbol)
 		w := httptest.NewRecorder()
 		switch segments[0] {
 		case "instruments":
 			s.instrument(w, r)
 		case "pine-data":
 			s.pineEventSeries(w, r)
+		case "prices":
+			s.prices(w, r)
+		case "pine-adjustments":
+			s.pineAdjustments(w, r)
 		default:
 			t.Fatalf("unsupported path %s", path)
 		}

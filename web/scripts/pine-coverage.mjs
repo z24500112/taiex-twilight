@@ -2052,6 +2052,8 @@ function evidenceFor(version, name) {
 export const behaviors = ['歷史逐棒執行', '即時更新與 rollback', 'var 與歷史序列', 'na 與型別轉換', '函式與作用域',
   '運算子與優先序', '腳本輸入', '主圖、副圖與繪圖座標', '交易時段、調整價與時區', '跨週期 gaps 與 lookahead',
   '函式庫版本解析', '策略成交模型、滑價、費用與數量', '資料錯誤、缺值與資源限制']
+// The Pine syntax rows checked from v5 on.
+export const syntaxRows = ['括號內換行']
 
 /** Optional deployed series are the function, symbol, field, period, unit and
  * source columns from pine_data_series. Registration is scoped to the exact
@@ -10627,7 +10629,7 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
     if(taiwanDollar&&version<4)entries.set('syminfo.currency',['此版本未宣告','TradingView 同版瀏覽器診斷'])
     for (const item of behaviors) entries.set(item, ['執行語意', '官方使用手冊，逐版本核對'])
     if(version>=5)entries.set('use_bar_magnifier',['執行語意','官方策略手冊'])
-    if(version>=5)entries.set('括號內換行',['語法','官方 Pine 語法手冊'])
+    if(version>=5)for(const name of syntaxRows)entries.set(name,['語法','官方 Pine 語法手冊'])
     if(version===6)entries.set('calc_on_every_history_tick',['執行語意','官方策略手冊'])
     const reference = Object.entries(official.versions?.[version]?.groups || {})
       .flatMap(([kind, names]) => names.map(name => [name, [kind, '官方參考手冊']]))

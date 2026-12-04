@@ -1,0 +1,36 @@
+//@version=6
+indicator("P v6 wrapping", precision=16, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+// @check 語法/括號內換行 W_call W_arr W_ternary W_tuple W_nested W_str W_index
+a = math.max(close,
+     open,
+         high - low)
+plot(a, "W_call")
+arr = array.from(close,
+  open,
+    volume / 1000)
+plot(array.sum(arr), "W_arr")
+t = (close > open ?
+         1 :
+     -1)
+plot(t, "W_ternary")
+[x, y] = request.security(syminfo.tickerid, timeframe.period,
+ [close * 2,
+        open / 2])
+plot(x + y, "W_tuple")
+n = math.round(math.avg(
+    close,
+    open), 2)
+plot(n, "W_nested")
+s = str.length(str.tostring(close) +
+   str.tostring(
+                 open))
+plot(s, "W_str")
+i = close[
+  bar_index % 3]
+plot(i, "W_index")

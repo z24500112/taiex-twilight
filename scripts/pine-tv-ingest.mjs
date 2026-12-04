@@ -1,4 +1,4 @@
-// Usage: node scripts/pine-tv-ingest.mjs <downloaded capture.json> [--rows <prefix=namespace,...>] [--site <snapshot.json>] [--by-symbol]
+// Usage: node scripts/pine-tv-ingest.mjs <downloaded capture.json> [--rows <prefix=namespace,...>] [--site <snapshot.json>] [--from YYYY-MM-DD] [--by-symbol]
 // Stores a native TradingView capture saved by scripts/pine-tv-capture.js in
 // testdata. The capture's source must equal the probe program
 // testdata/<base>.pine, where <base> is the capture name without .json. The
@@ -45,14 +45,15 @@ const reference = JSON.parse(readFileSync(resolve(root, 'web/pine-reference.json
 // Financial rows are "<financial_id>/<period>" pairs of the official v6 list.
 const financial = JSON.parse(readFileSync(resolve(root, 'web/pine-data-reference.json'), 'utf8')).versions['6'].financial
 // The executor index (openpinescript) names the 關鍵字 and 內建 rows, the
-// coverage list the 執行語意 rows.
+// coverage list the 執行語意 and 語法 rows.
 const {languageSpec} = await import(pathToFileURL(createRequire(resolve(root, 'web/package.json')).resolve('openpinescript')).href)
-const {behaviors} = await import(pathToFileURL(resolve(root, 'web/scripts/pine-coverage.mjs')).href)
+const {behaviors, syntaxRows} = await import(pathToFileURL(resolve(root, 'web/scripts/pine-coverage.mjs')).href)
 const language = languageSpec(6)
 const known = kind => kind === '財報欄位與期間'
   ? new Set(Object.entries(financial).flatMap(([id, periods]) => periods.map(period => id + '/' + period)))
   : kind === '關鍵字' ? new Set(language.keywords) : kind === '內建' ? new Set(language.builtins)
   : kind === '執行語意' ? new Set([...behaviors, 'use_bar_magnifier', 'calc_on_every_history_tick'])
+  : kind === '語法' ? new Set(syntaxRows)
   : new Set(reference[kind] ?? [])
 const namespaces = Object.fromEntries((option('--rows') ?? '').split(',').filter(Boolean).map(pair => pair.split('=')))
 const rows = new Map()
@@ -129,6 +130,13 @@ const site = option('--site')
 if (site) {
   if (!existsSync(resolve(root, 'testdata', site))) throw Error(`missing site snapshot testdata/${site}`)
   index.site = {file: site, sha256: sha(readFileSync(resolve(root, 'testdata', site)))}
+}
+// --from starts the comparison later than 2021-01-01, where the site's own
+// data for a request starts later (scripts/pine-v6-probe.cjs).
+const from = option('--from')
+if (from) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(from)) throw Error('--from takes YYYY-MM-DD')
+  index.from = from
 }
 index.rows = [...rows.values()]
 writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n')

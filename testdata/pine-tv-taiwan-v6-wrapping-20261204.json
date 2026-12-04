@@ -1,0 +1,40 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,280 ▼ −1.51% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-wrapping-20261204.pine",
+  "source_sha256": "c806826464b5967fd2c761095a57b375763806b9a2b2c2cdfb33c1e6ec0c7cd1",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-wrapping-20261204-2330-1D.json.gz",
+      "packed_sha256": "e0902386f2580383d5d96acc34697b018b9f3fac608b5a574b97eca331230ecc",
+      "json_sha256": "7d4730bac90f28c2b498501588bcd28b89869547fca68b71204b9cf1e6dac8a7",
+      "captured": "2026-12-04T05:01:57.984Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7860,
+      "plots": 13,
+      "first": "1994-09-05",
+      "last": "2026-12-04",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "語法",
+      "name": "括號內換行",
+      "columns": [
+        "W_call",
+        "W_arr",
+        "W_ternary",
+        "W_tuple",
+        "W_nested",
+        "W_str",
+        "W_index"
+      ]
+    }
+  ]
+}
