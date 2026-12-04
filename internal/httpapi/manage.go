@@ -218,13 +218,14 @@ func (s *Server) jobs(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// A single statement keeps counts and page contents in the same database snapshot.
-	rows, e := s.S.JSON(r.Context(), `WITH ranked_jobs AS (
+	rows, e := s.S.JSON(r.Context(), `WITH visible_jobs AS (
  SELECT jobs.*,CASE state
   WHEN 'running' THEN 0 WHEN 'waiting' THEN 1 WHEN 'paused' THEN 2 WHEN 'queued' THEN 3
   WHEN 'completed' THEN 4 WHEN 'completed_with_errors' THEN 4
   WHEN 'needs_input' THEN 5
   ELSE 6 END AS status_order FROM jobs WHERE ($7 OR (kind IN ('backtest','screening') AND created_by=$6))
-  AND ($8::text='' OR ($8='user')=(kind IN ('backtest','screening')))
+), ranked_jobs AS (
+ SELECT * FROM visible_jobs WHERE $8::text='' OR ($8='user')=(kind IN ('backtest','screening'))
 ), filtered_jobs AS (
  SELECT * FROM ranked_jobs WHERE ($3::text='' OR state=$3 OR ($3='completed' AND state='completed_with_errors')
  OR ($3='errors' AND state IN ('needs_input','completed_with_errors') AND resolved_at IS NULL)
@@ -241,7 +242,7 @@ SELECT jsonb_build_object(
  'items',(SELECT COALESCE(jsonb_agg(to_jsonb(j)-'status_order' || `+jobOwnerInfo+` ORDER BY j.status_order,j.id DESC),'[]'::jsonb)
    FROM (SELECT * FROM filtered_jobs ORDER BY status_order,id DESC LIMIT $2 OFFSET (p.page-1)*$2) j),
  'total',p.total,'page',p.page,'page_size',$2::int,'total_pages',p.total_pages,'state',$3::text,'server_time',clock_timestamp(),
- 'active_job',(SELECT to_jsonb(j)-'status_order' FROM ranked_jobs j WHERE state IN ('running','needs_input','waiting','queued')
+ 'active_job',(SELECT to_jsonb(j)-'status_order' FROM visible_jobs j WHERE state IN ('running','needs_input','waiting','queued')
    AND (kind NOT IN ('backtest','screening') OR created_by=$6) ORDER BY status_order,id DESC LIMIT 1)
 ) FROM pagination p`, page, size, state, r.URL.Query().Get("kind"), r.URL.Query().Get("q"), user(r).ID, user(r).admin(), scope)
 	if e != nil {

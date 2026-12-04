@@ -40,3 +40,4 @@
  .job-list .job-line{padding:11px 12px;gap:10px}
  .job-line-detail{white-space:normal}
 }
+.data-center .task-toolbar input[aria-label="搜尋工作"]{flex:1}
