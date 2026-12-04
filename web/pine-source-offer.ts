@@ -690,12 +690,19 @@ function clientSources() {
     'pine-tv-twse-2330-0958-20261123.json','pine-binance-twse-0958-replay-20261123.json',
     'pine-tv-twse-2330-0958-20261123-cross.csv','pine-tv-twse-2330-0958-20261123-1m.csv',
     'pine-tv-twse-2330-0958-20261123-2m.csv']
+  // Native v6 probes (testdata/pine-tv-taiwan-v6-*, with the site responses
+  // pine-site-taiwan-v6-*) and the reports scripts/pine-v6-reports.mjs replays
+  // them into, which certify coverage rows for the build that wrote them.
+  const v6Inputs=readdirSync(resolve(reportRoot,'testdata')).filter(name=>/^pine-(?:tv|site)-taiwan-v6-[\w-]+\.(?:pine|json|json\.gz)$/.test(name))
+  const v6Reports=existsSync(parityDirectory)?readdirSync(parityDirectory).filter(name=>/^pine-v6-(?:probe|logs)-[\w-]+\.json$/.test(name)):[]
   const directory = relative(webRoot, reportRoot) || '.'
   const tarVersion = execFileSync('tar', ['--version'], { encoding: 'utf8' })
   const changeDirectory = /^bsdtar\b/i.test(tarVersion) ? ['-C', directory] : [`-C ${directory}`]
   const archiveFiles = [...entries, ...replayScripts, 'tests/pine-drawing-limits.mjs', 'tests/pine-data-reference.test.mjs', 'tests/pine-worker.test.mjs', 'tests/pine-adjusted-weeks.test.mjs',
     'tests/pine-events.test.mjs', 'tests/pine-financial-source.test.mjs', ...changeDirectory,
     ...reports.map(name=>'reports/'+name), ...replayInputs.map(name=>'testdata/'+name),
+    ...v6Reports.map(name=>'reports/'+name), ...v6Inputs.map(name=>'testdata/'+name),
+    'scripts/pine-v6-probe.cjs','scripts/pine-v6-logs.cjs','scripts/pine-v6-reports.mjs','scripts/pine-tv-capture.js','scripts/pine-tv-ingest.mjs',
     'internal/httpapi/pine_libraries/RelativeValue-3-compat.pine',
     'internal/httpapi/pine_tsmc_earnings_releases.json','internal/httpapi/pine_tsmc_earnings_observations.json',
     'internal/httpapi/pine_tsmc_diluted_eps.json','internal/httpapi/pine_tsmc_financial_eps.json','internal/httpapi/pine_tsmc_filings.json',

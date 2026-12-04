@@ -4,6 +4,8 @@
 data
 backups
 reports/*
+!reports/pine-v6-probe-*.json
+!reports/pine-v6-logs-*.json
 !reports/pine-series-parity.json
 !reports/pine-strategy-parity.json
 !reports/pine-language-parity.json

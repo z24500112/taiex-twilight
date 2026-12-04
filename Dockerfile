@@ -565,6 +565,9 @@ COPY internal/httpapi/pine_tsmc_earnings_releases.json internal/httpapi/pine_tsm
      internal/httpapi/pine_twse_dividend_notices.json internal/httpapi/pine_dividend_revisions.json internal/httpapi/pine_share_dividends.json \
      internal/httpapi/pine_equity_actions.json internal/httpapi/pine_equity_revisions.json /internal/httpapi/
 ARG WEB_BUILD_MODE=production
+COPY reports/pine-v6-*.json /reports/
+COPY testdata/pine-tv-taiwan-v6-* testdata/pine-site-taiwan-v6-* /testdata/
+COPY scripts/pine-v6-probe.cjs scripts/pine-v6-logs.cjs scripts/pine-v6-reports.mjs scripts/pine-tv-capture.js scripts/pine-tv-ingest.mjs /scripts/
 RUN npm run build -- --mode "${WEB_BUILD_MODE}"
 
 FROM golang:1.27.3-bookworm AS backend
