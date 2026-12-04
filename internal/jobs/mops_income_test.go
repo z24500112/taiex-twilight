@@ -53,6 +53,10 @@ func TestMOPSIncomeJobReadsFiledQuarters(t *testing.T) {
 		t.Fatalf("queued %d items, want the stock's 2024 Q3 and Q4", items)
 	}
 	j.Prepared = true
+	// A worker restarted while it read Q3: the item was left running.
+	if _, err = s.DB.Exec(ctx, `UPDATE job_items SET state='running',attempts=1 WHERE job_id=$1 AND start_date='2024-09-30'`, id); err != nil {
+		t.Fatal(err)
+	}
 	for range 3 {
 		s.DB.Exec(ctx, "UPDATE jobs SET state='running' WHERE id=$1", id)
 		if err = w.mopsIncomeStep(ctx, j); err != nil {

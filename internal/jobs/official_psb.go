@@ -37,7 +37,7 @@ func (w *Worker) officialPSBStep(ctx context.Context, j job) error {
 	var id int64
 	var date string
 	var attempts int
-	err := w.S.DB.QueryRow(ctx, `SELECT id,start_date::text,attempts FROM job_items WHERE job_id=$1 AND state='pending' ORDER BY start_date,id LIMIT 1`, j.ID).Scan(&id, &date, &attempts)
+	err := w.S.DB.QueryRow(ctx, `SELECT id,start_date::text,attempts FROM job_items WHERE job_id=$1 AND state IN `+sequentialItemStates+` ORDER BY start_date,id LIMIT 1`, j.ID).Scan(&id, &date, &attempts)
 	if err == pgx.ErrNoRows {
 		return w.finish(ctx, j)
 	}

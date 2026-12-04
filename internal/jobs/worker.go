@@ -495,6 +495,15 @@ func (w *Worker) itemSourceResult(ctx context.Context, j job, itemID int64, symb
 	_, e = w.S.DB.Exec(ctx, "UPDATE jobs SET state='queued',lease_until=NULL,updated_at=now() WHERE id=$1 AND state='running'", j.ID)
 	return e
 }
+
+// sequentialItemStates are the item states a sequential step (MOPS income and
+// notes, official history, PSB) picks from. Such a step marks its one item
+// running and settles it before it returns, and only one worker holds the job,
+// so an item still running when the next step starts was left by a worker that
+// restarted mid-item; without taking it up again it would stay running after
+// the job completes and keep later scheduled jobs from queuing its quarter.
+const sequentialItemStates = `('pending','running')`
+
 func (w *Worker) finish(ctx context.Context, j job) error {
 	report, e := w.S.JSON(ctx, `SELECT jsonb_build_object('dataset',dataset,'status',state,'items',count(*),'rows',sum(row_count)) FROM job_items WHERE job_id=$1 GROUP BY dataset,state ORDER BY dataset,state`, j.ID)
 	if e != nil {

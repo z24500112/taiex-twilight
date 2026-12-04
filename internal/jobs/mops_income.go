@@ -192,7 +192,9 @@ func (w *Worker) mopsIncomeStep(ctx context.Context, j job) error {
 	var id int64
 	var symbol, date string
 	var attempts int
-	err := w.S.DB.QueryRow(ctx, `SELECT id,symbol,start_date::text,attempts FROM job_items WHERE job_id=$1 AND state='pending'
+	// One step reads one quarter, so an item still running here was cut off
+	// by a restart: take it up again (see sequentialItemStates).
+	err := w.S.DB.QueryRow(ctx, `SELECT id,symbol,start_date::text,attempts FROM job_items WHERE job_id=$1 AND state IN `+sequentialItemStates+`
 		ORDER BY start_date DESC,symbol LIMIT 1`, j.ID).Scan(&id, &symbol, &date, &attempts)
 	if err == pgx.ErrNoRows {
 		return w.finish(ctx, j)
