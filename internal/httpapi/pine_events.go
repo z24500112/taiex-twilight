@@ -204,6 +204,14 @@ func pineTSMCObservedFinancialClock(field, period string) bool {
 	}
 }
 
+// pineCashDividend is a cash dividend as the Pine feed carries it, in the
+// event series and in the next dividend alike: the provider's single-precision
+// value written with nine significant digits (7.000001 is 7.00000095).
+func pineCashDividend(v float64) float64 {
+	v, _ = strconv.ParseFloat(strconv.FormatFloat(v, 'g', 9, 32), 64)
+	return v
+}
+
 func pineTSMCNeedsDisclosedHalfYear(field string) bool {
 	switch field {
 	case "TOTAL_REVENUE", "GROSS_PROFIT", "OPER_INCOME", "PRETAX_INCOME", "NET_INCOME", "RETAINED_EARNINGS":
@@ -836,9 +844,7 @@ func (s *Server) pineEventSeries(w http.ResponseWriter, r *http.Request) {
 			*value = millions * 1_000_000
 		}
 		if value != nil && key.Function == "dividends" && !pinePayoutCashDates[key.Symbol][stamp.In(realtime.Taipei).Format(time.DateOnly)] {
-			// The sampled cash event series uses nine significant digits
-			// from the provider's single-precision representation.
-			*value, _ = strconv.ParseFloat(strconv.FormatFloat(*value, 'g', 9, 32), 64)
+			*value = pineCashDividend(*value)
 		}
 		point := pineEventPoint{Time: stamp.UnixMilli(), Value: value}
 		if financialClose != nil {

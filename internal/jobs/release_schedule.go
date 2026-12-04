@@ -162,6 +162,11 @@ func (w *Worker) scheduleReleases(ctx context.Context, now time.Time) error {
 				stage = "core"
 			}
 			params := Params{Purpose: "release-dataset", Start: r.Start, End: r.Date, Datasets: []string{r.Dataset}}
+			if d.AheadDays > 0 {
+				// Announced dividends are dated by their future record date.
+				t, _ := time.Parse(time.DateOnly, r.Date)
+				params.End = t.AddDate(0, 0, d.AheadDays).Format(time.DateOnly)
+			}
 			if r.Dataset == "TaiwanStockTradingDailyReport" {
 				params.Purpose = "tracked-branches"
 				rows, err := tx.Query(ctx, `SELECT DISTINCT symbol FROM (SELECT w.symbol FROM watchlists w JOIN users u ON u.id=w.user_id WHERE u.role='admin' AND u.status='active' UNION SELECT i.symbol FROM research_interest i JOIN users u ON u.id=i.user_id WHERE u.role='admin' AND u.status='active' AND i.viewed_at >= $1::timestamptz - interval '7 days') t WHERE EXISTS(SELECT 1 FROM instruments ins WHERE ins.symbol=t.symbol AND ins.kind IN ('stock','etf')) ORDER BY symbol`, now)

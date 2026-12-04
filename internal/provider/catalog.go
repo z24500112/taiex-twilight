@@ -11,28 +11,32 @@ import (
 // Dataset is the reviewed whitelist. The original units are retained in payloads;
 // only canonical price/volume models convert to shares and TWD.
 type Dataset struct {
-	ID             string   `json:"id"`
-	Name           string   `json:"name"`
-	Group          string   `json:"group"`
-	Tier           string   `json:"tier"`
-	Frequency      string   `json:"frequency"`
-	Endpoint       string   `json:"endpoint"`
-	Keys           []string `json:"keys"`
-	Units          string   `json:"units"`
-	Note           string   `json:"note"`
-	Since          string   `json:"since,omitempty"`
-	OnDemand       bool     `json:"on_demand"`
-	Global         bool     `json:"global"`
-	MarketWide     bool     `json:"market_wide"`
-	Batch          bool     `json:"batch"`
-	StockOnly      bool     `json:"stock_only"`
-	ETFOnly        bool     `json:"etf_only"`
-	Columns        string   `json:"columns"`
+	ID         string   `json:"id"`
+	Name       string   `json:"name"`
+	Group      string   `json:"group"`
+	Tier       string   `json:"tier"`
+	Frequency  string   `json:"frequency"`
+	Endpoint   string   `json:"endpoint"`
+	Keys       []string `json:"keys"`
+	Units      string   `json:"units"`
+	Note       string   `json:"note"`
+	Since      string   `json:"since,omitempty"`
+	OnDemand   bool     `json:"on_demand"`
+	Global     bool     `json:"global"`
+	MarketWide bool     `json:"market_wide"`
+	Batch      bool     `json:"batch"`
+	StockOnly  bool     `json:"stock_only"`
+	ETFOnly    bool     `json:"etf_only"`
+	Columns    string   `json:"columns"`
 	// DataIDs lists the data_id values a global dataset is requested by.
-	DataIDs []string `json:"data_ids,omitempty"`
+	DataIDs        []string `json:"data_ids,omitempty"`
 	UpdateSchedule string   `json:"update_schedule"`
-	Core           string   `json:"core,omitempty"`
-	Display        any      `json:"display"`
+	// AheadDays reaches past the release date: a record dated by a future
+	// event (a dividend's record date) is published when it is announced, so
+	// the nightly update also asks for the days ahead.
+	AheadDays int    `json:"ahead_days,omitempty"`
+	Core      string `json:"core,omitempty"`
+	Display   any    `json:"display"`
 }
 
 var Catalog = []Dataset{
@@ -41,7 +45,7 @@ var Catalog = []Dataset{
 	{ID: "TaiwanStockTotalReturnIndex", Name: "加權／櫃買報酬指數", Group: "大盤資料", Global: true, MarketWide: true, DataIDs: []string{"TAIEX", "TPEx"}, Units: "price：指數點", Note: "大盤整體數據，非此個股；TAIEX 與 TPEx 分別保存"},
 	{ID: "TaiwanExchangeRate", Name: "臺灣銀行牌告匯率", Group: "大盤資料", Global: true, MarketWide: true,
 		DataIDs: []string{"USD", "JPY", "EUR", "CNY", "HKD", "GBP", "AUD", "CAD", "SGD", "CHF", "KRW", "ZAR", "SEK", "NZD", "THB", "PHP", "IDR", "MYR", "VND"},
-		Units: "cash_buy、cash_sell、spot_buy、spot_sell：新台幣／每單位外幣", Note: "依幣別分列；本站 Pine request.currency_rate() 使用即期買賣中價"},
+		Units:   "cash_buy、cash_sell、spot_buy、spot_sell：新台幣／每單位外幣", Note: "依幣別分列；本站 Pine request.currency_rate() 使用即期買賣中價"},
 	{ID: "TaiwanStockTotalMarginPurchaseShortSale", Name: "市場融資融券", Group: "大盤資料", Global: true, MarketWide: true, Keys: []string{"name"}, Units: "融資金額及融資融券股數依 name 項目原始單位，不跨項目加總"},
 	{ID: "TaiwanStockTotalInstitutionalInvestors", Name: "市場三大法人", Group: "大盤資料", Global: true, MarketWide: true, Keys: []string{"name"}, Units: "buy、sell：新台幣元"},
 	{ID: "TaiwanTotalExchangeMarginMaintenance", Name: "大盤融資維持率", Group: "大盤資料", Global: true, MarketWide: true, Tier: "backer", Units: "TotalExchangeMarginMaintenance：百分點"},
@@ -79,7 +83,7 @@ var Catalog = []Dataset{
 	{ID: "TaiwanStockFinancialStatements", Name: "綜合損益表", Group: "財務與營收", Frequency: "quarterly", StockOnly: true, Keys: []string{"type", "origin_name"}, Units: "value：新台幣元；EPS：每股元", Batch: true, Note: "來源金額為單季，半年報公司依實際報表期間；期末日不代表公告日"},
 	{ID: "TaiwanStockBalanceSheet", Name: "資產負債表", Group: "財務與營收", Frequency: "quarterly", StockOnly: true, Keys: []string{"type", "origin_name"}, Units: "value：新台幣元", Batch: true, Note: "期末餘額；期末日不代表公告日"},
 	{ID: "TaiwanStockCashFlowsStatement", Name: "現金流量表", Group: "財務與營收", Frequency: "quarterly", StockOnly: true, Keys: []string{"type", "origin_name"}, Units: "value：新台幣元", Batch: true, Note: "來源為年初至當季累計，不當作單季；期末日不代表公告日"},
-	{ID: "TaiwanStockDividend", Name: "股利政策", Group: "股利與事件", Frequency: "event", Keys: []string{"year", "CashExDividendTradingDate", "StockExDividendTradingDate"}, Units: "每股股利：元", Batch: true},
+	{ID: "TaiwanStockDividend", Name: "股利政策", Group: "股利與事件", Frequency: "event", Keys: []string{"year", "CashExDividendTradingDate", "StockExDividendTradingDate"}, Units: "每股股利：元", Batch: true, AheadDays: 120},
 	{ID: "TaiwanStockDividendResult", Name: "除權息結果", Group: "股利與事件", Frequency: "event", Units: "價格：元", Batch: true},
 	{ID: "TaiwanStockCapitalReductionReferencePrice", Name: "減資參考價", Group: "股利與事件", Frequency: "event", Global: true, Units: "價格：元"},
 	{ID: "TaiwanStockSplitPrice", Name: "分割參考價", Group: "股利與事件", Frequency: "event", Global: true, Units: "價格：元"},

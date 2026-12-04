@@ -188,7 +188,7 @@ func (s *Server) forecastDividendNotice(r *http.Request, symbol string, cutoff i
 			if p.CashStatutorySurplus != nil {
 				amount += *p.CashStatutorySurplus
 			}
-			fields["amount"] = amount
+			fields["amount"] = pineCashDividend(amount)
 		}
 		return fields, unit, "TaiwanStockDividend", nil
 	}
