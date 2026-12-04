@@ -56,6 +56,35 @@ export function probeCertificates(parityDirectory, hash) {
   return certificates
 }
 
+// A Pine Logs probe (scripts/pine-v6-logs.cjs) compares the messages, the
+// compile diagnostics and the runtime error of a v6 script with the native
+// ones recorded in testdata/pine-tv-taiwan-v6-<topic>-<date>.json, whose
+// "rows" name the coverage rows it exercises. Its report
+// reports/pine-v6-logs-<topic>.json certifies them when that build produced it,
+// the evidence and the program still have their recorded digests, and every
+// message, diagnostic and the runtime error matched.
+export function logCertificates(parityDirectory, hash, certificates = new Map()) {
+  const testdata = name => new URL('../testdata/' + name, parityDirectory)
+  if (!existsSync(parityDirectory)) return certificates
+  for (const file of readdirSync(parityDirectory).filter(name => /^pine-v6-logs-[\w-]+\.json$/.test(name))) {
+    let report
+    try { report = JSON.parse(readFileSync(new URL(file, parityDirectory), 'utf8')) } catch { continue }
+    if (!/^[a-f0-9]{64}$/.test(report.runtime_sha256 ?? '') || (hash && report.runtime_sha256 !== hash)) continue
+    if (report.passed !== true || !/^[\w.-]+\.json$/.test(report.evidence ?? '') || !existsSync(testdata(report.evidence))) continue
+    const evidenceBytes = readFileSync(testdata(report.evidence))
+    if (sha256(evidenceBytes) !== report.evidence_sha256) continue
+    const evidence = JSON.parse(evidenceBytes)
+    if (!existsSync(testdata(evidence.program ?? ''))) continue
+    const source = readFileSync(testdata(evidence.program), 'utf8').replaceAll('\r\n', '\n')
+    if (sha256(source) !== evidence.source_sha256) continue
+    for (const row of evidence.rows ?? []) {
+      const key = row.kind + '|' + row.name
+      certificates.set(key, [certificates.get(key), file + ' · ' + evidence.program].filter(Boolean).join(' · '))
+    }
+  }
+  return certificates
+}
+
 // Marks the v6 rows that a probe certificate covers as passed.
 export function applyProbeCertificates(rows, certificates) {
   for (const row of rows) {

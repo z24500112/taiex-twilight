@@ -26,5 +26,11 @@
   "title": "User-defined error",
   "is_user_defined": true,
   "line": 4
- }
+ },
+ "rows": [
+  {
+   "kind": "Functions",
+   "name": "runtime.error"
+  }
+ ]
 }

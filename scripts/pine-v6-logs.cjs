@@ -7,6 +7,9 @@
 // by entry, timestamp included. Each native compile diagnostic of a variant
 // of the source must also stop the site's script at the same line and column,
 // and a native runtime.error stop must stop the site's with the same message.
+// The evidence's "rows" name the coverage rows it exercises: a report written
+// as reports/pine-v6-logs-<topic>.json by the release build certifies them
+// (web/scripts/pine-probe-certificates.mjs).
 const assert = require('node:assert/strict')
 const {createHash} = require('node:crypto')
 const {readFileSync, writeFileSync} = require('node:fs')

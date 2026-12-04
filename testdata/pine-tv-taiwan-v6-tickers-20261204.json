@@ -75,5 +75,27 @@
    "level": "info",
    "text": "TWSE:2317"
   }
+ ],
+ "rows": [
+  {
+   "kind": "Functions",
+   "name": "ticker.new"
+  },
+  {
+   "kind": "Functions",
+   "name": "ticker.modify"
+  },
+  {
+   "kind": "Functions",
+   "name": "ticker.inherit"
+  },
+  {
+   "kind": "Functions",
+   "name": "ticker.standard"
+  },
+  {
+   "kind": "Functions",
+   "name": "ticker.heikinashi"
+  }
  ]
 }

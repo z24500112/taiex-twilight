@@ -97,5 +97,19 @@
    "change": "log.info(\"{0}\", float(na)) written log.info(\"{0}\", na)",
    "native": "Error at 8:5 Wrong type name: \"na\""
   }
+ ],
+ "rows": [
+  {
+   "kind": "Functions",
+   "name": "log.info"
+  },
+  {
+   "kind": "Functions",
+   "name": "log.warning"
+  },
+  {
+   "kind": "Functions",
+   "name": "log.error"
+  }
  ]
 }
