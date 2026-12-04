@@ -81,6 +81,37 @@ func TestParseFunctionExpenses(t *testing.T) {
 			{FunctionEmployeeBenefit, 3, 43538300, 36856926, 80395226},
 			{FunctionEmployeeBenefit, 9, 115999386, 97087469, 213086855},
 		}},
+		// A matrix with a non-operating column, and employee benefits only by kind.
+		{"report-1301-2026Q3.txt", 3, []want{
+			{FunctionEmployeeBenefit, 3, 1808174 + 140881 + 87557 + 75423, 1140348 + 18809 + 38184 + 2460 + 24217, 2948522 + 159690 + 125741 + 2460 + 99640},
+			{FunctionDepreciation, 3, 2153763, 253766, 2407558},
+			{FunctionAmortization, 3, 185929, 709, 189992},
+			{FunctionEmployeeBenefit, 9, 4859984 + 426134 + 267946 + 248108, 2881677 + 218069 + 114358 + 7130 + 58886, 7741661 + 644203 + 382304 + 7130 + 306994},
+			{FunctionDepreciation, 9, 6842030, 698307, 7540424},
+			{FunctionAmortization, 9, 591388, 1996, 603674},
+		}},
+		// One matrix a period, its functions named once, costs and expenses
+		// split into continuing and discontinued operations, "--" for none:
+		// the continuing ones are kept, and last year's matrices are skipped.
+		{"report-1314-2026Q3.txt", 3, []want{
+			{FunctionEmployeeBenefit, 3, 178303 + 15169 + 6797 + 6701, 59235 + 268 + 2710 + 9629, 237538 + 15437 + 9507 + 16330},
+			{FunctionDepreciation, 3, 252506, 88051, 342623},
+			{FunctionAmortization, 3, 60, 1826, 1886},
+			{FunctionEmployeeBenefit, 9, 533626 + 49267 + 22018 + 23021, 242065 + 24550 + 10685 + 21371, 775691 + 73817 + 32703 + 44392},
+			{FunctionDepreciation, 9, 749785, 280957, 1036964},
+			{FunctionAmortization, 9, 249, 5582, 5831},
+		}},
+		// One table a period with the functions as columns, amounts after dollar
+		// signs on the next lines, period labels after the tables, three kinds of
+		// depreciation, then employee benefits by kind that repeat the totals.
+		{"report-1216-2026Q3.txt", 3, []want{
+			{FunctionEmployeeBenefit, 3, 6778762, 15711722, 22490484},
+			{FunctionDepreciation, 3, 2611899 + 494746, 3365594 + 4728176 + 35259, 5977493 + 5222922 + 35259},
+			{FunctionAmortization, 3, 23777, 365067, 388844},
+			{FunctionEmployeeBenefit, 9, 19777986, 46965861, 66743847},
+			{FunctionDepreciation, 9, 7739185 + 1473452, 10045870 + 14167926 + 97854, 17785055 + 15641378 + 97854},
+			{FunctionAmortization, 9, 69612, 1087706, 1157318},
+		}},
 	} {
 		text, err := os.ReadFile("testdata/" + c.file)
 		if err != nil {

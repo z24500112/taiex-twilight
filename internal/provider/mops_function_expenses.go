@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -42,7 +43,7 @@ const (
 
 var (
 	functionHan       = regexp.MustCompile(`([\p{Han}（）()、，])[ \t]+([\p{Han}（）()、，])`)
-	functionNumber    = regexp.MustCompile(`\(\s*[\d,]+(?:\.\d+)?\s*\)|[\d,]*\d(?:\.\d+)?|[-－—]`)
+	functionNumber    = regexp.MustCompile(`\(\s*[\d,]+(?:\.\d+)?\s*\)|[\d,]*\d(?:\.\d+)?|[-－—]+`)
 	functionRowLabel  = regexp.MustCompile(`^([^\d$(\-－—]*?)\s*((?:[$＄]?\s*(?:\(\s*[\d,]+\s*\)|[\d,]*\d|[-－—])\s*)+)$`)
 	functionPeriod    = regexp.MustCompile(`\d{2,3}\s*年\s*(度|第\s*([一二三四1-4])\s*季|前\s*([二三2-3])\s*季|上半年度|(\d{1,2})\s*月\s*(?:1\s*日\s*)?至\s*(\d{1,2})\s*月(?:\s*\d{1,2}\s*日)?)`)
 	functionPageNoise = regexp.MustCompile(`^(?:[-－~〜]\s*\d+\s*[-－~〜]|[（(]\s*[接承][次前]頁\s*[）)]|\d{2,3}\s*年.*|至\s*\d{1,2}\s*月\s*\d{1,2}\s*日|屬於營業|成本者|費用者|合計|性質別|功能別)$`)
@@ -50,10 +51,13 @@ var (
 
 // ParseFunctionExpenses reads the note of employee benefits, depreciation and
 // amortization by function from a report's text in content order (pdftotext
-// -raw). It reads both layouts the auditors use: a matrix of natures by
-// function for each period, and one small table per nature whose rows are the
-// functions and whose columns are the periods. Each row must add up to its
-// total; a note it cannot read yields no lines.
+// -raw). It reads the layouts the auditors use: a matrix of natures by
+// function for each period (with or without non-operating or discontinued
+// columns), one small table per nature whose rows are the functions and whose
+// columns are the periods, and one small table per period whose columns are
+// the functions. Each row must add up to its total; a note it cannot read
+// yields no lines. Many quarterly reports list the natures without functions;
+// they have none to read.
 func ParseFunctionExpenses(text string, season int) ([]FunctionExpense, error) {
 	if season < 1 || season > 4 {
 		return nil, fmt.Errorf("季別應為 1 至 4：%d", season)
@@ -74,11 +78,17 @@ func ParseFunctionExpenses(text string, season int) ([]FunctionExpense, error) {
 		e.Expense += expense * unit
 		e.Total += total * unit
 	}
+	has := func(nature string, months int) bool {
+		return totals[nature+"/"+strconv.Itoa(months)] != nil
+	}
+	year := 0 // the year of the first matrix, which is the report's
 	for i := 0; i < len(lines); i++ {
 		if strings.Contains(lines[i], "依功能別彙總") && !strings.Contains(lines[i], "表") && !strings.Contains(lines[i], "如下") {
 			i = parseFunctionTable(lines, i, season, add)
-		} else if strings.Contains(lines[i], "功能別") {
-			i = parseFunctionMatrix(lines, i, season, add)
+		} else if strings.Contains(lines[i], "功能別") || functionPeriodHeading(lines, i) {
+			i = parseFunctionMatrix(lines, i, season, &year, add)
+		} else if functionColumnHeading(lines[i]) {
+			i = parseFunctionColumns(lines, i, season, has, add)
 		}
 	}
 	out := make([]FunctionExpense, 0, len(order))
@@ -115,7 +125,7 @@ func functionLines(text string) []string {
 		_, isFunction := functionKind(cur)
 		wrapped := functionHanStart(next) && strings.Contains(joined, "依功能別彙總") && !strings.Contains(cur, "依功能別彙總") ||
 			// A label that wraps: 其他員工福 / 利費用.
-			functionHanStart(next) && functionNature(cur) == "" && !isFunction && functionNature(functionLabel(joined)) != "" ||
+			functionHanStart(cur) && functionHanStart(next) && functionNature(cur) == "" && !isFunction && functionNature(functionLabel(joined)) != "" ||
 			// A label whose amounts, or their dollar sign, come on the next line.
 			!strings.Contains(cur, "功能別") && (functionNature(cur) != "" || isFunction || strings.TrimRight(cur, "$＄ ") == "") && functionAmountsOnly(next)
 		if wrapped {
@@ -158,7 +168,7 @@ func functionRow(line string) (string, []float64, bool) {
 	var amounts []float64
 	for _, token := range functionNumber.FindAllString(m[2], -1) {
 		switch {
-		case token == "-" || token == "－" || token == "—":
+		case strings.Trim(token, "-－—") == "":
 			amounts = append(amounts, 0)
 		case strings.HasPrefix(token, "("):
 			v, err := strconv.ParseFloat(strings.Trim(strings.ReplaceAll(strings.ReplaceAll(token, ",", ""), " ", ""), "()"), 64)
@@ -252,21 +262,38 @@ func functionMonths(label string) int {
 }
 
 // parseFunctionMatrix reads one period of a matrix note from the line that
-// names its functions: period labels, then a row per nature with the cost,
-// expense and total of the current period followed by the prior period's.
-func parseFunctionMatrix(lines []string, start, season int, add func(string, int, float64, float64, float64)) int {
-	months := 0
+// names its functions or the period: period labels, then a row per nature with
+// the cost, expense and total of the current period, possibly followed by the
+// prior period's. A matrix whose headings add a non-operating column has four
+// amounts a period; one that splits costs and expenses into continuing and
+// discontinued operations has five, and keeps the continuing ones. A matrix of
+// a year before the report's is read but not kept.
+func parseFunctionMatrix(lines []string, start, season int, year *int, add func(string, int, float64, float64, float64)) int {
+	months, labelYear := 0, 0
 	i := start
-	for ; i < len(lines) && i < start+16; i++ {
+	var heading strings.Builder
+	labelAt := -1
+	for ; i < len(lines) && i < start+24; i++ {
 		if months == 0 {
-			months = functionMonths(lines[i])
+			months, labelYear, labelAt = functionMonths(lines[i]), functionYear(lines[i]), i
+		} else if i != labelAt && functionPeriodHeading(lines, i) {
+			// The next period's matrix starts before any row of this one.
+			return start
 		}
 		if label, amounts, ok := functionRow(lines[i]); ok && functionNature(label) != "" && len(amounts) >= 3 {
 			break
 		}
+		heading.WriteString(strings.ReplaceAll(lines[i], " ", ""))
 	}
-	if i >= len(lines) || i >= start+16 {
+	if i >= len(lines) || i >= start+24 {
 		return start
+	}
+	width := 3
+	switch {
+	case strings.Contains(heading.String(), "停業單位"):
+		width = 5
+	case strings.Contains(heading.String(), "營業外"):
+		width = 4
 	}
 	if months == 0 {
 		months = map[int]int{1: 3, 4: 12}[season]
@@ -274,24 +301,33 @@ func parseFunctionMatrix(lines []string, start, season int, add func(string, int
 	if months == 0 {
 		return start
 	}
+	if *year != 0 && labelYear != 0 && labelYear < *year {
+		add = func(string, int, float64, float64, float64) {}
+	}
 	kinds := map[string][3]float64{}
 	explicit := false
 	rows := 0
 	for ; i < len(lines); i++ {
 		label, amounts, ok := functionRow(lines[i])
 		if !ok {
+			if functionPeriodHeading(lines, i) {
+				break
+			}
 			if functionNature(lines[i]) != "" || functionPageNoise.MatchString(lines[i]) && !strings.Contains(lines[i], "功能別") {
 				continue
 			}
 			break
 		}
 		nature := functionNature(label)
-		if nature == "" || len(amounts) < 3 || len(amounts)%3 != 0 {
+		if nature == "" || len(amounts) < width || len(amounts)%width != 0 {
 			break
 		}
-		cost, expense, total := amounts[0], amounts[1], amounts[2]
-		if !functionAdds(total, cost, expense) {
+		if !functionAdds(amounts[width-1], amounts[:width-1]...) {
 			continue
+		}
+		cost, expense, total := amounts[0], amounts[1], amounts[width-1]
+		if width == 5 {
+			expense = amounts[2]
 		}
 		rows++
 		switch nature {
@@ -311,7 +347,28 @@ func parseFunctionMatrix(lines []string, start, season int, add func(string, int
 	if rows == 0 {
 		return start
 	}
+	if *year == 0 {
+		*year = labelYear
+	}
 	return i - 1
+}
+
+// functionPeriodHeading tells a period label followed by a heading of the
+// functions without amounts, which starts the next matrix of a note that
+// names its functions only once.
+func functionPeriodHeading(lines []string, i int) bool {
+	return i+1 < len(lines) && functionMonths(lines[i]) != 0 && strings.Contains(strings.ReplaceAll(lines[i+1], " ", ""), "成本者") &&
+		!strings.ContainsAny(lines[i+1], "0123456789") && !functionColumnHeading(lines[i+1])
+}
+
+// functionYear is the year of a period label, 0 without one.
+func functionYear(label string) int {
+	m := functionPeriod.FindString(label)
+	if m == "" {
+		return 0
+	}
+	year, _ := strconv.Atoi(strings.TrimSpace(m[:strings.Index(m, "年")]))
+	return year
 }
 
 // parseFunctionTable reads a per-nature table from its heading: rows of
@@ -407,6 +464,135 @@ func parseFunctionTable(lines []string, start, season int, add func(string, int,
 		}
 	}
 	return i
+}
+
+// functionColumnHeading tells the heading of a table whose columns are the
+// functions: 屬於營業成本者 屬於營業費用者 合計, with or without a non-operating
+// column.
+func functionColumnHeading(line string) bool {
+	s := strings.ReplaceAll(line, " ", "")
+	return strings.Contains(s, "成本者") && strings.Contains(s, "費用者") && (strings.HasSuffix(s, "合計") || strings.HasSuffix(s, "總計"))
+}
+
+// parseFunctionColumns reads a run of small tables, one a period, whose
+// columns are the functions and whose rows are natures (the auditor of Uni-
+// President, for example). pdftotext puts their period labels after the
+// tables, so the periods come from the order every report uses: this year's
+// quarter, last year's, then the year to date of each; a first or fourth
+// quarter report has two tables. A run's tables list the same natures: a later
+// run of employee benefits by kind counts only for a period without their
+// total. Amounts may wrap onto the next lines after a dollar sign.
+func parseFunctionColumns(lines []string, start, season int, has func(string, int) bool, add func(string, int, float64, float64, float64)) int {
+	type table struct {
+		at      int
+		rows    map[string][3]float64
+		natures string
+	}
+	var run []table
+	i := start
+	for i < len(lines) && functionColumnHeading(lines[i]) {
+		width := 3
+		if strings.Contains(lines[i], "營業外") {
+			width = 4
+		}
+		rows := map[string][3]float64{}
+		prefix, label := "", ""
+		var amounts []float64
+		valid := true
+		j := i + 1
+		for ; j < len(lines) && valid; j++ {
+			line := lines[j]
+			if functionColumnHeading(line) {
+				break
+			}
+			if strings.TrimSpace(line) == "$" || strings.TrimSpace(line) == "＄" || functionPageNoise.MatchString(line) {
+				continue
+			}
+			text, values, ok := functionRow(line)
+			switch {
+			case ok && text == "" && label != "":
+				amounts = append(amounts, values...)
+			case ok && text != "" && label == "":
+				label, amounts = text, values
+				if functionNature(prefix+text) != "" {
+					label = prefix + text
+				}
+				prefix = ""
+			case ok && label == "":
+				// The table's total, without a label.
+				label, amounts = "合計", values
+			case !ok && !strings.ContainsAny(line, "0123456789") && label == "" && len([]rune(line)) <= 20:
+				// A label that wraps (不動產、廠房及設備 / 折舊費用) or a heading
+				// between tables.
+				prefix = line
+				continue
+			default:
+				valid = false
+				continue
+			}
+			if len(amounts) > width {
+				valid = false
+			} else if len(amounts) == width {
+				nature := functionNature(label)
+				if nature != "" && functionAdds(amounts[width-1], amounts[:width-1]...) {
+					sum := rows[nature]
+					rows[nature] = [3]float64{sum[0] + amounts[0], sum[1] + amounts[1], sum[2] + amounts[width-1]}
+				}
+				label, amounts = "", nil
+			}
+		}
+		if !valid || label != "" || len(rows) == 0 {
+			break
+		}
+		names := make([]string, 0, len(rows))
+		for nature := range rows {
+			names = append(names, nature)
+		}
+		sort.Strings(names)
+		run = append(run, table{i, rows, strings.Join(names, ",")})
+		i = j
+	}
+	if len(run) == 0 {
+		return start
+	}
+	// The run ends where the natures change; reading goes on at the next
+	// table, or where it stopped.
+	n := 1
+	for n < len(run) && run[n].natures == run[0].natures {
+		n++
+	}
+	next := i
+	if n < len(run) {
+		next = run[n].at
+	}
+	var months []int
+	switch {
+	case n == 2 && season == 1:
+		months = []int{3, 0}
+	case n == 2 && season == 4:
+		months = []int{12, 0}
+	case n == 4 && (season == 2 || season == 3):
+		months = []int{3, 0, 3 * season, 0}
+	default:
+		return start
+	}
+	for k, m := range months {
+		if m == 0 {
+			continue
+		}
+		rows := run[k].rows
+		for _, nature := range strings.Split(run[k].natures, ",") {
+			v := rows[nature]
+			if nature == FunctionEmployeeBenefit+":kind" {
+				if _, explicit := rows[FunctionEmployeeBenefit]; explicit || has(FunctionEmployeeBenefit, m) {
+					continue
+				}
+				nature = FunctionEmployeeBenefit
+			}
+			add(nature, m, v[0], v[1], v[2])
+		}
+	}
+	return next - 1
 }
 
 // functionAdds checks that the parts add up to the total, allowing one
