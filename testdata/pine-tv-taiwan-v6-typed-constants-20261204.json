@@ -1,0 +1,93 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,275 ▼ −1.73% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-typed-constants-20261204.pine",
+  "source_sha256": "35ad78584083751d3ea78869c97db89cc09d6260d3a04c24f0fd307039d6e8e6",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-typed-constants-20261204-2330-1D.json.gz",
+      "packed_sha256": "923df46a4d21aa04dfc8d942f901817fb0e8036c4fc238b5aad113406973adb0",
+      "json_sha256": "e1b57ca8a6c8c4c89709c9e84c2b2245ae20400900a99b82972cfa641e69b07a",
+      "captured": "2026-12-04T03:18:25.250Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7860,
+      "plots": 12,
+      "first": "1994-09-05",
+      "last": "2026-12-04",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Constants",
+      "name": "order.ascending",
+      "columns": [
+        "TC_asc_first",
+        "TC_asc_last",
+        "TC_asc_index"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "order.descending",
+      "columns": [
+        "TC_desc_first",
+        "TC_desc_last",
+        "TC_desc_index"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "hline.style_solid",
+      "columns": [
+        "TC_solid@hline"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "hline.style_dashed",
+      "columns": [
+        "TC_dashed@hline"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "hline.style_dotted",
+      "columns": [
+        "TC_dotted@hline"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "text.format_none",
+      "columns": [
+        "@labels.count",
+        "@labels.text",
+        "@labels.format"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "text.format_bold",
+      "columns": [
+        "@labels.count",
+        "@labels.text",
+        "@labels.format"
+      ]
+    },
+    {
+      "kind": "Constants",
+      "name": "text.format_italic",
+      "columns": [
+        "@labels.count",
+        "@labels.text",
+        "@labels.format"
+      ]
+    }
+  ]
+}

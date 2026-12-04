@@ -1,0 +1,35 @@
+//@version=6
+indicator("P v6 typed constants", overlay=true, precision=16, calc_bars_count=10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+a = array.from(close, open, high, low, close[1])
+asc = array.copy(a)
+desc = array.copy(a)
+array.sort(asc, order.ascending)
+array.sort(desc, order.descending)
+plot(array.get(asc, 0), "TC_asc_first")
+plot(array.get(asc, 4), "TC_asc_last")
+plot(array.get(desc, 0), "TC_desc_first")
+plot(array.get(desc, 4), "TC_desc_last")
+plot(array.get(array.sort_indices(a, order.ascending), 0), "TC_asc_index")
+plot(array.get(array.sort_indices(a, order.descending), 0), "TC_desc_index")
+hline(2000, "TC_solid", linestyle = hline.style_solid)
+hline(1800, "TC_dashed", linestyle = hline.style_dashed)
+hline(1600, "TC_dotted", linestyle = hline.style_dotted)
+if barstate.islast
+    label.new(bar_index, 2000, "none", text_formatting = text.format_none)
+    label.new(bar_index - 5, 2000, "bold", text_formatting = text.format_bold)
+    label.new(bar_index - 10, 2000, "italic", text_formatting = text.format_italic)
+    label.new(bar_index - 15, 2000, "both", text_formatting = text.format_bold + text.format_italic)
+// @check Constants/order.ascending TC_asc_first TC_asc_last TC_asc_index
+// @check Constants/order.descending TC_desc_first TC_desc_last TC_desc_index
+// @check Constants/hline.style_solid TC_solid@hline
+// @check Constants/hline.style_dashed TC_dashed@hline
+// @check Constants/hline.style_dotted TC_dotted@hline
+// @check Constants/text.format_none @labels.count @labels.text @labels.format
+// @check Constants/text.format_bold @labels.count @labels.text @labels.format
+// @check Constants/text.format_italic @labels.count @labels.text @labels.format

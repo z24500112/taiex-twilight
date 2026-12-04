@@ -69,8 +69,13 @@ export function adaptPineDrawingValues(source:string) {
   // lists it), but the chart has no line to fill from and draws nothing.
   source=replace(source,'const i=this._linefills.map(s=>s.toPlotData())',
     'const i=this._linefills.filter(s=>this.context.pineVersion!==6||!s.line1?._deleted&&!s.line2?._deleted).map(s=>s.toPlotData())')
-  // v6 defaults of the native drawings: box text is white, and a table cell
+  // v6 defaults of the native drawings: a label without color or textcolor is
+  // #2962FF with white text, whatever its style or background (2026-12-04,
+  // TWSE_DLY:2330: yellow, white and black labels, style_none and
+  // style_text_outline all keep white text); box text is white, and a table cell
   // without text_color or text_size uses color.black (#363A45) at size.auto.
+  source=replace(source,'_createLabel(e,i,r="",n="bi",s="pr",a="",o="style_label_down",l="",',
+    '_createLabel(e,i,r="",n="bi",s="pr",a=this.context.pineVersion===6?"#2962ff":"",o="style_label_down",l=this.context.pineVersion===6?"#ffffff":"",')
   source=replace(source,'_createBox(e,i,r,n,s="bi",a="none",o="#2962ff",l="style_solid",c=1,u="#2962ff",h="",p="#000000"',
     '_createBox(e,i,r,n,s="bi",a="none",o="#2962ff",l="style_solid",c=1,u="#2962ff",h="",p=this.context.pineVersion===6?"#ffffff":"#000000"')
   source=replace(source,',l=e[6]??l,c=e[7]??c,u=e[8]??u,h=e[9]??h,p=e[10]??p,',
