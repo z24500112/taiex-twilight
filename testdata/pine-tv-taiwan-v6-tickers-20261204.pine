@@ -1,0 +1,18 @@
+//@version=6
+indicator("P v6 tickers")
+if barstate.islast
+    log.info(syminfo.tickerid)
+    log.info(ticker.standard(syminfo.tickerid))
+    log.info(ticker.heikinashi(syminfo.tickerid))
+    log.info(ticker.standard(ticker.heikinashi(syminfo.tickerid)))
+    log.info(ticker.new("TWSE", "2317"))
+    log.info(ticker.new("TWSE", "2317", session.extended))
+    log.info(ticker.new("TWSE", "2317", session.regular, adjustment.dividends))
+    log.info(ticker.new("TWSE", "2317", session.regular, adjustment.none, backadjustment.off, settlement_as_close.inherit))
+    log.info(ticker.modify(syminfo.tickerid, session.extended))
+    log.info(ticker.modify(syminfo.tickerid, adjustment = adjustment.splits))
+    log.info(ticker.modify(ticker.heikinashi(syminfo.tickerid), session.extended))
+    log.info(ticker.inherit(ticker.heikinashi(syminfo.tickerid), "TWSE:2317"))
+    log.info(ticker.inherit(ticker.modify(syminfo.tickerid, session.extended), "TPEX:6488"))
+    log.info(ticker.standard("TWSE:2317"))
+plot(close)

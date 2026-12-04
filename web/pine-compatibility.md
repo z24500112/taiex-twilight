@@ -46,6 +46,8 @@ log 探針（`pine-tv-taiwan-v6-logs-20261204`）在台積電日 K 最後一根�
 
 `runtime.error` 探針（`pine-tv-taiwan-v6-runtime-error-20261204`）在第 100 根停止，原生為 `RE10142`、`Error on bar 100: 停止 6.42507`、第 4 行，站內訊息相同。`alert()` 與 `alertcondition()` 只在即時 K 棒觸發，歷史資料沒有原生紀錄可比，維持待驗證。
 
+代號探針（`pine-tv-taiwan-v6-tickers-20261204`）在最後一根記下 14 個代號字串：`syminfo.tickerid`、`ticker.standard`、`ticker.heikinashi`（`={"inputs":{},"symbol":…,"type":"BarSetHeikenAshi@tv-basicstudies-60!"}`）、`ticker.new` 的時段與調整（`session.regular`、`backadjustment.off`、`settlement_as_close.inherit` 不寫入）、`ticker.modify` 疊在平均 K 線上（時段包進 `symbol`）、`ticker.inherit` 換商品保留圖種與時段。站內逐字一致。
+
 語言探針（`pine-tv-taiwan-v6-language-20261204`）在台積電日 K 逐棒輸出 21 個運算子（含 `7 / 2`、序列整數相除、負數取餘數、浮點取餘數、複合指定、`:=`、固定與動態索引的歷史參照）、13 個關鍵字（`and`、`or`、`not`、`if` 運算式、`for` 與倒數步進、`for...in` 與索引、`while`、兩種 `switch`、`var`、`varip`、`type`、`method`、`enum`）與 12 種型別宣告（`const`、`simple`、`series`、基本型別、`color`、`array`、`matrix`、`map`、`chart.point`）。2021 年起 46 列逐棒一致。2026 年 8 月新增的 `once`（區塊只在條件第一次成立的已收盤 K 棒執行，條件可省略）另以 `pine-tv-taiwan-v6-once-20261204` 核對有條件、無條件與多行區塊，逐棒一致。`export`、`import` 屬函式庫（C4），繪圖物件型別見繪圖探針，`footprint`、`volume_row` 待足跡請求探針。
 
 匯入與註解探針（`pine-tv-taiwan-v6-imports-20261204`）原樣 `import TradingView/ta/14`，呼叫其中十個函式（`dema`、`tema`、`t3`、`trima`、`kama`、`ao`、`rms`、`vhf`、`highestSince`、`changePercent`），並帶 `@description`、`@variable`、`@type`、`@field`、`@enum`、`@function`、`@param`、`@returns` 註解。原生在設定中把四個參數改為非預設值（長度 7、倍數 1.5、來源 hl2、改用 EMA）後擷取；擷取另存參數的宣告，重播把與預設不同的值以標題帶入站內，並帶入站內內建的 TradingView 函式庫。2021 年起 13 列在台積電日 K 逐棒一致。`export` 需要在 TradingView 發布函式庫，`@strategy_alert_message` 只影響即時警示，維持待驗證。

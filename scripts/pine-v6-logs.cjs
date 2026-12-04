@@ -27,8 +27,14 @@ const capture = JSON.parse(gunzipSync(packed))
 const titles = capture.study.plots.map(p => p.title), at = t => titles.indexOf(t) + 1
 const bars = capture.rows.map(r => ({time: r[0] * 1000, open: r[at('P:open')], high: r[at('P:high')], low: r[at('P:low')],
   close: r[at('P:close')], volume: r[at('P:volume')], closeTime: r[at('P:time_close')]}))
+// The chart's symbol as scripts/pine-v6-probe.cjs gives it to the site.
+const [prefix, root] = capture.chart.symbol.split(':'), info = capture.chart.symbolInfo
 const market = {symbol: capture.chart.symbol, timeframe: capture.chart.resolution, session: capture.chart.sessionId ?? 'regular',
-  symbolInfo: {...capture.chart.symbolInfo, timezone: evidence.chart.timezone}}
+  symbolInfo: {ticker: root, tickerid: capture.chart.symbol, prefix, root, description: info.description ?? root, type: info.type,
+    currency: info.currency_code ?? info.currency_id ?? 'TWD', timezone: evidence.chart.timezone ?? info.timezone, session: info.session,
+    session_extended: info.session_extended ?? info.session, pricescale: info.pricescale, minmove: info.minmov,
+    mintick: info.minmov / info.pricescale, pointvalue: info.pointvalue ?? 1, mincontract: 1, country: 'TW', volumetype: 'n/a',
+    timeframes: {finest: '1S', default: capture.chart.resolution}}}
 const levels = {log: 'info', warn: 'warning', error: 'error'}
 
 withPineBrowser(preview, async (page, hash) => {

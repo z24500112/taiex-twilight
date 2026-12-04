@@ -1,0 +1,79 @@
+{
+ "tool": "Claude in Chrome",
+ "captured": "2026-12-04",
+ "page": "https://www.tradingview.com/chart/G09bibgs/",
+ "layout": "Pine 相容性驗證",
+ "chart": {
+  "symbol": "TWSE_DLY:2330",
+  "resolution": "1D",
+  "timezone": "Asia/Taipei",
+  "last": "2026-12-03"
+ },
+ "program": "pine-tv-taiwan-v6-tickers-20261204.pine",
+ "source_sha256": "50fa8e0fd4dde24be8ae1d3b4d35a78423f480ea69ab7b96827621c25244c244",
+ "bars": {
+  "file": "pine-tv-taiwan-v6-plots-20261204-2330-1D.json.gz",
+  "sha256": "cc6ed8011fe682c38794a01b546a0cfc75dc94e6c5fbf8128a32e6930e9c8383",
+  "note": "the same TSMC daily bars from 1994-09-05, bar_index 7858 on the last"
+ },
+ "note": "The ticker identifiers the probe logs on the last bar, as the Pine Logs panel lists them.",
+ "prefix": "[2026-12-03T09:00:00.000+08:00]: ",
+ "logs": [
+  {
+   "level": "info",
+   "text": "TWSE_DLY:2330"
+  },
+  {
+   "level": "info",
+   "text": "TWSE_DLY:2330"
+  },
+  {
+   "level": "info",
+   "text": "={\"inputs\":{},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}"
+  },
+  {
+   "level": "info",
+   "text": "TWSE_DLY:2330"
+  },
+  {
+   "level": "info",
+   "text": "TWSE:2317"
+  },
+  {
+   "level": "info",
+   "text": "={\"session\":\"extended\",\"symbol\":\"TWSE:2317\"}"
+  },
+  {
+   "level": "info",
+   "text": "={\"adjustment\":\"dividends\",\"symbol\":\"TWSE:2317\"}"
+  },
+  {
+   "level": "info",
+   "text": "={\"adjustment\":\"none\",\"symbol\":\"TWSE:2317\"}"
+  },
+  {
+   "level": "info",
+   "text": "={\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"}"
+  },
+  {
+   "level": "info",
+   "text": "={\"adjustment\":\"splits\",\"symbol\":\"TWSE_DLY:2330\"}"
+  },
+  {
+   "level": "info",
+   "text": "={\"inputs\":{},\"symbol\":{\"session\":\"extended\",\"symbol\":\"TWSE_DLY:2330\"},\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}"
+  },
+  {
+   "level": "info",
+   "text": "={\"inputs\":{},\"symbol\":\"TWSE:2317\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"}"
+  },
+  {
+   "level": "info",
+   "text": "={\"session\":\"extended\",\"symbol\":\"TPEX:6488\"}"
+  },
+  {
+   "level": "info",
+   "text": "TWSE:2317"
+  }
+ ]
+}
