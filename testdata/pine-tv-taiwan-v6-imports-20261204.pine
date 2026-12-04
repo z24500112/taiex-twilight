@@ -1,0 +1,59 @@
+//@version=6
+// @description Probe of v6 annotations, a TradingView library and overridden inputs.
+indicator("P v6 imports", precision=16, calc_bars_count=10000)
+import TradingView/ta/14 as tvta
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+// @variable The averaging length.
+int fastLen = input.int(10, "Fast", minval = 1)
+float mult = input.float(2.0, "Mult", step = 0.5)
+string srcName = input.string("close", "Source", options = ["close", "hl2"])
+bool useEma = input.bool(false, "EMA")
+// @type A pair of prices.
+// @field a The first price.
+// @field b The second price, 1 when unset.
+type Pair
+    float a
+    float b = 1
+// @enum A direction.
+// @field up Rising.
+// @field down Falling.
+enum Dir
+    up
+    down
+// @function Adds both prices of a pair.
+// @param p The pair.
+// @returns Their sum.
+sumOf(Pair p) => p.a + p.b
+price = srcName == "hl2" ? hl2 : close
+avg = useEma ? ta.ema(price, fastLen) : ta.sma(price, fastLen)
+plot(avg * mult, "IN_average")
+plot(sumOf(Pair.new(price, avg)), "AN_function")
+plot((close > open ? Dir.up : Dir.down) == Dir.up ? 1 : 0, "AN_enum")
+plot(tvta.dema(price, fastLen), "LIB_dema")
+plot(tvta.tema(price, fastLen), "LIB_tema")
+plot(tvta.t3(price, fastLen), "LIB_t3")
+plot(tvta.trima(price, fastLen), "LIB_trima")
+plot(tvta.kama(price, fastLen, 2, 30), "LIB_kama")
+plot(tvta.ao(), "LIB_ao")
+plot(tvta.rms(price, fastLen), "LIB_rms")
+plot(tvta.vhf(price, fastLen), "LIB_vhf")
+plot(tvta.highestSince(close > open), "LIB_highest_since")
+plot(tvta.changePercent(close, open), "LIB_change_percent")
+// @check Annotations/@description IN_average
+// @check Annotations/@variable IN_average
+// @check Annotations/@type AN_function
+// @check Annotations/@field AN_function AN_enum
+// @check Annotations/@enum AN_enum
+// @check Annotations/@function AN_function
+// @check Annotations/@param AN_function
+// @check Annotations/@returns AN_function
+// @check Keywords/import LIB_dema LIB_tema LIB_t3 LIB_trima LIB_kama LIB_ao LIB_rms LIB_vhf LIB_highest_since LIB_change_percent
+// @check input.int IN_average
+// @check input.float IN_average
+// @check input.string IN_average
+// @check input.bool IN_average

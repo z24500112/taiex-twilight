@@ -112,6 +112,8 @@ window.__pineCapture = {
     const capture = {tool: 'pine-tv-capture', name, captured: new Date().toISOString(), page: location.origin + location.pathname,
       layout: document.title, chart: {symbol: this.chart().symbol(), resolution: this.chart().resolution(), ...series, bars: undefined},
       seriesBars: series.bars.length, study: {title, id: study._study.id?.(), inputs: study.getInputValues(), plots,
+        // The script's inputs as declared (id, title, type, default), to tell an override from a default.
+        inputsMeta: (meta.inputs ?? []).map(({id, name, type, defval}) => ({id, name, type, defval})),
         pine: meta.pine ?? null, shortDescription: meta.shortDescription ?? null,
         ...(meta.palettes && {palettes: meta.palettes, paletteColors: meta.defaults?.palettes ?? null}),
         // hline() and fill() have no values by bar: their settings are the

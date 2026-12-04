@@ -1,0 +1,128 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,315 ▲ +0.22% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-imports-20261204.pine",
+  "source_sha256": "f991b6efee4d04f166bcba226d06e9003642694954b0df354994180876add6fb",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-imports-20261204-2330-1D.json.gz",
+      "packed_sha256": "ac300d60342fee92e9d42f268b7c7ac1041e066a5cf60ed910ae6179dbdd3274",
+      "json_sha256": "7ce96bacfb7aec61438b88e82fcd3ca422f5bccba787f697d9188f0c231aa893",
+      "captured": "2026-12-04T00:04:25.550Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7859,
+      "plots": 19,
+      "first": "1994-09-05",
+      "last": "2026-12-03",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Annotations",
+      "name": "@description",
+      "columns": [
+        "IN_average"
+      ]
+    },
+    {
+      "kind": "Annotations",
+      "name": "@variable",
+      "columns": [
+        "IN_average"
+      ]
+    },
+    {
+      "kind": "Annotations",
+      "name": "@type",
+      "columns": [
+        "AN_function"
+      ]
+    },
+    {
+      "kind": "Annotations",
+      "name": "@field",
+      "columns": [
+        "AN_function",
+        "AN_enum"
+      ]
+    },
+    {
+      "kind": "Annotations",
+      "name": "@enum",
+      "columns": [
+        "AN_enum"
+      ]
+    },
+    {
+      "kind": "Annotations",
+      "name": "@function",
+      "columns": [
+        "AN_function"
+      ]
+    },
+    {
+      "kind": "Annotations",
+      "name": "@param",
+      "columns": [
+        "AN_function"
+      ]
+    },
+    {
+      "kind": "Annotations",
+      "name": "@returns",
+      "columns": [
+        "AN_function"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "import",
+      "columns": [
+        "LIB_dema",
+        "LIB_tema",
+        "LIB_t3",
+        "LIB_trima",
+        "LIB_kama",
+        "LIB_ao",
+        "LIB_rms",
+        "LIB_vhf",
+        "LIB_highest_since",
+        "LIB_change_percent"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.int",
+      "columns": [
+        "IN_average"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.float",
+      "columns": [
+        "IN_average"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.string",
+      "columns": [
+        "IN_average"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "input.bool",
+      "columns": [
+        "IN_average"
+      ]
+    }
+  ]
+}

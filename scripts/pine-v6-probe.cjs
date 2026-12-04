@@ -160,6 +160,28 @@ function compareBandsAndFills(capture, run) {
   return columns
 }
 
+// The TradingView libraries the site bundles (internal/httpapi/pine_libraries),
+// as "import TradingView/<name>/<version>" reads them.
+function bundledLibraries() {
+  const folder = path.resolve(__dirname, '..', 'internal', 'httpapi', 'pine_libraries')
+  return require('node:fs').readdirSync(folder).flatMap(file => {
+    const match = /^(.+)-(\d+)(?:-compat)?\.pine$/.exec(file)
+    return match ? [{author: 'TradingView', name: match[1], version: Number(match[2]), source: readFileSync(path.join(folder, file), 'utf8')}] : []
+  })
+}
+
+// The inputs the native chart ran with that differ from their defaults, by
+// title, as the site's engine takes overrides.
+function inputOverrides(capture) {
+  const values = new Map((capture.study.inputs ?? []).map(({id, value}) => [id, value]))
+  const overrides = {}
+  for (const {id, name, defval} of capture.study.inputsMeta ?? []) {
+    if (!/^in_\d+$/.test(id) || !values.has(id) || values.get(id) === defval) continue
+    overrides[name] = values.get(id)
+  }
+  return Object.keys(overrides).length ? overrides : undefined
+}
+
 function plotOffsets(source) {
   const offsets = {}
   for (const line of source.split('\n')) {
@@ -282,10 +304,13 @@ async function main() {
       const days = /^\d*[WM]$/.test(market.timeframe) && daily ? daily.bars : bars
       const drawn = capture.drawings ? {drawings: true, tables: true, polylines: true, rendering: true} : {}
       if (capture.study.paletteColors) drawn.colors = true
+      if (/^\s*import\s+TradingView\//m.test(source)) drawn.libraries = bundledLibraries()
+      const overrides = inputOverrides(capture)
+      if (overrides) drawn.initialInputs = overrides
       if (capture.study.bands || capture.study.filledAreas) Object.assign(drawn, {priceLevels: true, rendering: true})
       const run = await executeChart(page, source, bars, market, false, compared, feeds.filter(f => f.symbol === market.symbol), events, 'static', {}, [], {fullDiagnostic: true, calendars: tradingCalendars(days), ...drawn})
       const summary = {file: ref.file, symbol: market.symbol, resolution: market.timeframe, bars: bars.length,
-        status: run.status, ...(run.message && {message: run.message}), columns: {}}
+        ...(overrides && {inputs: overrides}), status: run.status, ...(run.message && {message: run.message}), columns: {}}
       if (run.status === 'model' && dump) {
         // Every compared column of the site run, for investigating a difference.
         const zlib = require('node:zlib')
