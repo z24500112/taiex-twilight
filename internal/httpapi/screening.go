@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/http"
 	"net/url"
+	"strconv"
 	"strings"
 
 	"github.com/jackc/pgx/v5"
@@ -95,14 +96,28 @@ func (s *Server) screeners(w http.ResponseWriter, r *http.Request) {
 }
 
 type screeningRequest struct {
-	ParentRunID *int64                    `json:"parent_run_id"`
-	Date        string                    `json:"date"`
-	Start       *string                   `json:"start"`
-	End         *string                   `json:"end"`
-	Definition  research.ScreenDefinition `json:"definition"`
+	ParentRunID *int64 `json:"parent_run_id"`
+	// Recent takes that many trading days back from the latest market day.
+	Recent     *int                      `json:"recent"`
+	Date       string                    `json:"date"`
+	Start      *string                   `json:"start"`
+	End        *string                   `json:"end"`
+	Definition research.ScreenDefinition `json:"definition"`
 }
 
 func (s *Server) screeningDates(w http.ResponseWriter, r *http.Request, b screeningRequest) []string {
+	if b.Recent != nil {
+		if b.Start != nil || b.End != nil || b.Date != "" || b.ParentRunID != nil {
+			fail(w, 400, "固定天數不能與分析日期、區間或二次篩選同時使用")
+			return nil
+		}
+		dates, err := research.ScreenRecentDates(r.Context(), s.S, *b.Recent)
+		if err != nil {
+			fail(w, 400, err.Error())
+			return nil
+		}
+		return dates
+	}
 	if b.Start != nil || b.End != nil {
 		if b.Start == nil || b.End == nil || b.Date != "" || b.ParentRunID != nil {
 			fail(w, 400, "區間選股須同時填寫起迄日；指定單日及二次篩選請使用分析日期")
@@ -161,6 +176,10 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	last := dates[len(dates)-1]
+	if b.Recent != nil {
+		// A fixed span is a range screening over its trading days.
+		b.Start, b.End = &dates[0], &last
+	}
 	tx, err := s.S.DB.BeginTx(r.Context(), pgx.TxOptions{IsoLevel: pgx.RepeatableRead})
 	if err != nil {
 		s.dbError(w, err)
@@ -226,6 +245,22 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 	}
 	write(w, 202, map[string]any{"id": rid, "job_id": jid, "date": last, "total": total})
 }
+
+// screeningRecentDates previews a fixed span: its first and last trading day.
+func (s *Server) screeningRecentDates(w http.ResponseWriter, r *http.Request) {
+	n, err := strconv.Atoi(r.URL.Query().Get("recent"))
+	if err != nil {
+		fail(w, 400, "請指定固定天數")
+		return
+	}
+	dates, err := research.ScreenRecentDates(r.Context(), s.S, n)
+	if err != nil {
+		fail(w, 400, err.Error())
+		return
+	}
+	write(w, 200, map[string]any{"start": dates[0], "end": dates[len(dates)-1], "count": len(dates)})
+}
+
 func (s *Server) screeningResult(w http.ResponseWriter, r *http.Request) {
 	rid := r.PathValue("id")
 	rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(s)||jsonb_build_object('state',j.state,'done',j.done,'total',j.total,'message',j.message,

@@ -95,3 +95,6 @@
 .refine-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 14px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); }
 .refine-empty p { margin: 0; }
 .screening-refine > footer { align-items: center; }
+
+/* The trading days a fixed span covers, beside its selector. */
+.strategy-fields .recent-span { align-self: end; margin: 0 0 10px; }

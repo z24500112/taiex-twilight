@@ -39,7 +39,10 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const canManage=useManageData(),administrator=useIsAdministrator()
  const catalog=useResource('/rule-fields'),templates=useResource('/screeners'),strategies=useResource('/strategies')
  const [d,setD]=useState<Row|null>(null),[id,setId]=useState(0),[name,setName]=useState('我的選股條件'),[date,setDate]=useState(''),[run,setRun]=useState(Number(new URLSearchParams(location.search).get('screen_run'))||0),[page,setPage]=useState(1),[size,setSize]=useState(50),[status,setStatus]=useState('matched'),[sort,setSort]=useState('sort_value'),[direction,setDirection]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[detail,setDetail]=useState<ScreeningSelection|null>(null),[symbolText,setSymbolText]=useState(''),[source,setSource]=useState(0),[version,setVersion]=useState(0)
- const [dateMode,setDateMode]=useState<'latest'|'single'|'range'>('latest'),[start,setStart]=useState(''),[end,setEnd]=useState('')
+ const [dateMode,setDateMode]=useState<'latest'|'single'|'range'|'recent'>('latest'),[start,setStart]=useState(''),[end,setEnd]=useState('')
+ // A fixed span: that many trading days back from the latest market day.
+ const [recentDays,setRecentDays]=useState(20)
+ const recentSpan=useResource(dateMode==='recent'?`/screening-dates?recent=${recentDays}`:null)
  const [selectedDate,setSelectedDate]=useState(new URLSearchParams(location.search).get('screen_date')||'')
  const [exportScope,setExportScope]=useState<'day'|'range'>('day')
  const [finishedRun,setFinishedRun]=useState(0)
@@ -80,7 +83,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const counts=day||{}
  const matched=Number(counts.matched||0)
  const refineReason=!dayComplete?'當日選股完成後可再篩選':matched===0?'當日沒有符合的股票':''
- const dateError=dateMode==='latest'?'':dateMode==='single'?
+ const dateError=dateMode==='latest'||dateMode==='recent'?'':dateMode==='single'?
    (!date?'請選擇分析日期':date>today()?'分析日期不可晚於今天':''):
    !start||!end?'請選擇起日與迄日':start>end?'起日須早於或等於迄日':end>today()?'迄日不可晚於今天':''
  const rangeExport=rangeRun&&exportScope==='range'
@@ -99,7 +102,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
    setSelectedDate(date);setExportScope('day');updateURL(next,date)
  }
  const screenRequest=()=>({
-   ...(dateMode==='range'?{start,end}:dateMode==='single'?{date}:{}),
+   ...(dateMode==='range'?{start,end}:dateMode==='single'?{date}:dateMode==='recent'?{recent:recentDays}:{}),
    definition:wire(d)
  })
  const startRun=()=>act(async()=>{
@@ -130,9 +133,13 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  <AdminOnly><p className="research-readonly">正式日線選股 · 使用已匯入資料。缺少公告證據的財報、營收及未完成資料列為未知。</p></AdminOnly><div className="strategy-fields"><label>範本名稱<input value={name} maxLength={100} onChange={e=>setName(e.target.value)}/></label>
  <>
    <label>日期模式<select value={dateMode} onChange={e=>setDateMode(e.target.value as typeof dateMode)}>
-     <option value="latest">最新正式資料日</option><option value="single">指定單日</option><option value="range">日期區間</option>
+     <option value="latest">最新正式資料日</option><option value="single">指定單日</option><option value="range">日期區間</option><option value="recent">固定天數（最後開盤日往前）</option>
    </select></label>
    {dateMode==='single'&&<label>分析日期<input type="date" value={date} max={today()} onChange={e=>setDate(e.target.value)}/></label>}
+   {dateMode==='recent'&&<><label>天數<select value={recentDays} onChange={e=>setRecentDays(Number(e.target.value))}>
+     {[5,10,20,30,60,90,120].map(n=><option key={n} value={n}>{n} 個交易日</option>)}
+   </select></label>
+   <p className="small-note recent-span" role="status">{recentSpan.data?`${recentSpan.data.start} ～ ${recentSpan.data.end} · ${recentSpan.data.count} 個交易日`:recentSpan.error||'計算日期中…'}</p></>}
    {dateMode==='range'&&<><label>選股起日<input type="date" value={start} max={end||today()} onChange={e=>setStart(e.target.value)}/></label>
    <label>選股迄日<input type="date" value={end} min={start} max={today()} onChange={e=>setEnd(e.target.value)}/></label></>}
  </>
