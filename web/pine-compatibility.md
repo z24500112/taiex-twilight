@@ -74,7 +74,7 @@ v6 對 na 的集合 ID 呼叫內建方法時，原生依類型停止：array 為
 
 - **週期時間的暖機：** TradingView 圖上載入的 K 棒比擷取多（`seriesBars`：15 分 K 多 260 根、30 分 K 多 737 根），`time("M", "", "UTC")`、`time_close("W", "", "America/New_York")` 在擷取的第一根就有值；重播只有擷取的 10,000 根，第一天是 na，從第二個交易日起一致。依前期輸入不同的規則，`scripts/pine-v6-probe.cjs` 對帶週期的 `time()`／`time_close()` 在擷取早於圖上第一根且晚於核對起點時，從原生值第一次變動的 K 棒起比對，之前的根數記在報告欄位的 `warmup`，屬待驗證。
 - **1 分 K 重播逾時：** 1 分 K 的時間函式超過瀏覽器測試工具原本 30 秒的上限，`executeChart` 改為可設定逾時，探針重播用 5 分鐘。
-- **`ta.rsi` 的零值容差：** `ta.rsi(gappy, 7)` 在 1 分 K 有 71 根不同。2026 年 11 月 24 日收盤長時間停在 2,230 元，漲跌兩條均線以相同比例衰減，下跌均線在 12:05 那根降到 1e-10 以下（9.13e-11）時，原生由 60.74 變成 100，表示內建的 `down == 0 ? 100 : up == 0 ? 0 : …` 使用 Pine 的 1e-10 相等容差。`web/pine-math-build.ts` 改用同樣的容差，另行建置重播後六個週期的 `ta.rsi` 都一致，下次重建開發版生效。
+- **`ta.rsi` 的零值容差：** `ta.rsi(gappy, 7)` 在 1 分 K 有 71 根不同。2026 年 11 月 24 日收盤長時間停在 2,230 元，漲跌兩條均線以相同比例衰減，下跌均線在 12:05 那根降到 1e-10 以下（9.13e-11）時，原生由 60.74 變成 100，表示內建的 `down == 0 ? 100 : up == 0 ? 0 : …` 使用 Pine 的 1e-10 相等容差。`web/pine-math-build.ts` 改用同樣的容差，開發版重建後六個週期的 `ta.rsi` 都一致。重建後 48 支探針逐一重播，開發版未通過列由 284 降為 283。
 - **待驗證：** `ta.dmi` 的 ADX 在 10、15、30 分 K 各有 8、3、2 根差 1 ulp（相對差最多 3.7e-16），都在擷取開頭幾天。`ta.rci` 在新週期同樣差 1–2 ulp，原因見上方 `ta.rci` 一節。
 
 匯入與註解探針（`pine-tv-taiwan-v6-imports-20261204`）原樣 `import TradingView/ta/14`，呼叫其中十個函式（`dema`、`tema`、`t3`、`trima`、`kama`、`ao`、`rms`、`vhf`、`highestSince`、`changePercent`），並帶 `@description`、`@variable`、`@type`、`@field`、`@enum`、`@function`、`@param`、`@returns` 註解。原生在設定中把四個參數改為非預設值（長度 7、倍數 1.5、來源 hl2、改用 EMA）後擷取；擷取另存參數的宣告，重播把與預設不同的值以標題帶入站內，並帶入站內內建的 TradingView 函式庫。2021 年起 13 列在台積電日 K 逐棒一致。`export` 需要在 TradingView 發布函式庫，`@strategy_alert_message` 只影響即時警示，維持待驗證。
