@@ -37,6 +37,30 @@ func TestPineProfileShares(t *testing.T) {
 	for _, symbol := range []string{"0050", "2881"} {
 		check(symbol, day, nil)
 	}
+	// The float takes the insiders' latest holdings published by the analysis
+	// date out of the total, with the float ratio at six decimal places; a
+	// report over four months old is not used.
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,revision,payload) VALUES
+		('MOPSInsiderHoldings','6488','2026-10-31','holdings',1,'{"held":225862683,"published_on":"2026-11-20"}'),
+		('MOPSInsiderHoldings','6488','2026-11-30','holdings',1,'{"held":1,"published_on":"2026-12-20"}'),
+		('MOPSInsiderHoldings','2412','2026-06-30','holdings',1,'{"held":1,"published_on":"2026-07-20"}')`)
+	float := func(symbol, date string) any {
+		t.Helper()
+		status, body := otpHTTP(t, f.client, f.srv.URL, "GET", "/instruments/"+symbol+"?date="+date, nil)
+		if status != 200 {
+			t.Fatalf("%s on %s: status %d", symbol, date, status)
+		}
+		return body["pine_shares_outstanding_float"]
+	}
+	total, ratio := 528114000.00000006, 0.572322
+	if got := float("6488", day); got != total*ratio {
+		t.Fatalf("6488 float %v, want %v", got, total*ratio)
+	}
+	for _, symbol := range []string{"2412", "2330", "0050"} {
+		if got := float(symbol, day); got != nil {
+			t.Fatalf("%s float %v", symbol, got)
+		}
+	}
 	// An issuer without a registered disclosure reads its latest visible
 	// balance sheet. TradingView's 247,716,000 for 5425 keeps the 2,999,750
 	// shares held by the issuer, which the registered series subtract.

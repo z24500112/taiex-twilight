@@ -67,6 +67,7 @@ function symbolInfo(data: PineInstrument): SymbolInfo {
     ...data.issuerProfile,
     ...(data.shareholders===undefined?{}:{shareholders:data.shareholders}),
     ...(data.sharesOutstandingTotal===undefined?{}:{shares_outstanding_total:data.sharesOutstandingTotal}),
+    ...(data.sharesOutstandingFloat===undefined?{}:{shares_outstanding_float:data.sharesOutstandingFloat}),
     ...(data.currency === 'TWD' ? taiwanPriceGrid(emerging?0:data.referencePrice??0,fund) : {}),
     session: emerging ? '0900-1500' : '0900-1325', session_extended: emerging ? '0900-1500' : '0900-1431',
     timeframes: { finest: '1S', default: '1D' },

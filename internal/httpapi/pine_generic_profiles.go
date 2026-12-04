@@ -48,3 +48,22 @@ const pineIndustryCategory = `(
 	WHERE r.dataset='TaiwanStockInfo' AND r.symbol=i.symbol AND COALESCE(r.payload->>'industry_category','')<>''
 		AND r.payload->>'industry_category' NOT IN ('電子工業','其他')
 	ORDER BY r.date DESC, r.revision DESC LIMIT 1)`
+
+// pineInsiderFloat is syminfo.shares_outstanding_float: the total shares
+// outstanding less what the issuer's insiders hold with their related parties
+// (directors, supervisors, managers, major shareholders and the
+// representatives of juristic directors, each person counted once) in the
+// latest monthly report published by the analysis date and at most four
+// months old. TradingView multiplies the total by a float ratio rounded to six
+// decimal places (2330: 0.933188), so the ratio is rounded alike. Its ratios
+// come from FactSet and may lag a capital change: GlobalWafers' 47.2113%
+// closely held is its insiders' share of the 478,113,725 shares before the
+// 2026-10-14 increase. sh.total is the instrument's shares outstanding total.
+const pineInsiderFloat = `(
+	SELECT sh.total*round(1-(r.payload->>'held')::numeric/sh.total::numeric,6)::float8
+	FROM dataset_records r
+	WHERE r.dataset='MOPSInsiderHoldings' AND r.symbol=i.symbol AND i.kind='stock' AND r.record_key='holdings'
+		AND sh.total>0 AND jsonb_typeof(r.payload->'held')='number' AND (r.payload->>'held')::numeric<=sh.total::numeric
+		AND (r.payload->>'published_on')::date<=NULLIF($2,'')::date
+		AND r.date>=NULLIF($2,'')::date-interval '4 months'
+	ORDER BY r.date DESC, r.revision DESC LIMIT 1)`

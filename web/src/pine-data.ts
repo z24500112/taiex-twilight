@@ -46,6 +46,7 @@ export interface PineDataset {
   issuerProfile?: NonNullable<ReturnType<typeof pineIssuerProfile>> | {sector: string}
   shareholders?: number
   sharesOutstandingTotal?: number
+  sharesOutstandingFloat?: number
   timeframe: PineTimeframe
   bars: PineBar[]
 }
@@ -60,6 +61,7 @@ interface Instrument {
   pine_reference_price?: number | null
   pine_shareholders?: number | null
   pine_shares_outstanding_total?: number | null
+  pine_shares_outstanding_float?: number | null
   pine_split_history?: boolean
   pine_industry_category?: string | null
   market_periods?: { market: string; from_date: string; to_date: string | null }[]
@@ -186,6 +188,11 @@ export async function loadPineInstrument(ticker: string, cutoff: string, read: P
     ...(stock.kind==='stock' && market===stock.market && typeof stock.pine_shares_outstanding_total==='number' &&
       stock.pine_shares_outstanding_total>0 && stock.pine_shares_outstanding_total<=Number.MAX_SAFE_INTEGER
       ? {sharesOutstandingTotal:stock.pine_shares_outstanding_total} : {}),
+    // The total less the insiders' and their related parties' holdings
+    // (internal/httpapi/pine_generic_profiles.go, pineInsiderFloat).
+    ...(stock.kind==='stock' && market===stock.market && typeof stock.pine_shares_outstanding_float==='number' &&
+      stock.pine_shares_outstanding_float>0 && stock.pine_shares_outstanding_float<=Number.MAX_SAFE_INTEGER
+      ? {sharesOutstandingFloat:stock.pine_shares_outstanding_float} : {}),
     ...(typeof stock.isin==='string' && /^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(stock.isin) ? {isin:stock.isin} : {}),
     referencePrice:typeof stock.pine_reference_price==='number' && stock.pine_reference_price>0 && Number.isFinite(stock.pine_reference_price)
       ? stock.pine_reference_price : undefined,

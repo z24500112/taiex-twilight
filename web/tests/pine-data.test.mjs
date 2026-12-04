@@ -205,6 +205,22 @@ test('secondary metadata resolves the requested exchange through the dated instr
   feed.destroy()
 })
 
+test('the float and total shares outstanding come from the dated instrument and only for its own market', async () => {
+  const stock = {symbol:'6488', name:'環球晶', market:'tpex', kind:'stock',
+    pine_shares_outstanding_total:528114000.00000006, pine_shares_outstanding_float:302251260.708}
+  const {read} = provider({stock})
+  const feed = createPineFeed('2026-12-04', read)
+  const info = await feed.lookupSymbolInfo('TPEX:6488')
+  assert.equal(info.shares_outstanding_total, 528114000.00000006)
+  assert.equal(info.shares_outstanding_float, 302251260.708)
+  feed.destroy()
+  for (const change of [{pine_shares_outstanding_float:null}, {pine_shares_outstanding_float:0}, {kind:'etf'}]) {
+    const other = createPineFeed('2026-12-04', provider({stock:{...stock, ...change}}).read)
+    assert.equal((await other.lookupSymbolInfo('TPEX:6488')).shares_outstanding_float, undefined, JSON.stringify(change))
+    other.destroy()
+  }
+})
+
 test('issuer metadata follows the analysis date and security identity across feed lookups and chart loads', async () => {
   const stock = {symbol:'2330', name:'台積電', market:'twse', kind:'stock', listed_on:'1994-09-05'}
   const isin = 'TW0002330008'

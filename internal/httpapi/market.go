@@ -138,9 +138,11 @@ func (s *Server) instrument(w http.ResponseWriter, r *http.Request) {
 	rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(i)||jsonb_build_object('paid_capital',c.paid_capital,'capital_tier',c.capital_tier,'capital_date',c.capital_date)
     ||jsonb_build_object('pine_split_history',`+pineSplitHistory+`,'pine_reference_price',`+pineReferencePrice+`)
     ||jsonb_strip_nulls(jsonb_build_object('pine_shareholders',COALESCE(`+pineReportedShareholders+`,`+pineGenericShareholders+`),
-      'pine_shares_outstanding_total',COALESCE(`+pineProfileShares+`,`+pineGenericProfileShares+`),
+      'pine_shares_outstanding_total',sh.total,'pine_shares_outstanding_float',`+pineInsiderFloat+`,
       'pine_industry_category',`+pineIndustryCategory+`))
-    FROM instruments i LEFT JOIN LATERAL capital_at(i.symbol,i.kind,NULLIF($2,'')::date) c ON true WHERE i.symbol=$1`,
+    FROM instruments i LEFT JOIN LATERAL capital_at(i.symbol,i.kind,NULLIF($2,'')::date) c ON true
+    LEFT JOIN LATERAL (SELECT COALESCE(`+pineProfileShares+`,`+pineGenericProfileShares+`) AS total) sh ON true
+    WHERE i.symbol=$1`,
 		symbol, date, hasDatedSplitNotice(symbol, date), pineShareholderDisclosures, pineProfileShareDisclosures)
 	if e != nil {
 		s.dbError(w, e)
