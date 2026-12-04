@@ -30,3 +30,27 @@ func TestPineDividendWithoutPolicyCashIsNa(t *testing.T) {
 		t.Fatalf("2010-07-06 is not 3: %v", items)
 	}
 }
+
+// A stock dividend's split ratio is whole shares per thousand, rounded down,
+// as TradingView states it: TSMC's 2007 distribution of 0.0199966992 TWD from
+// earnings and 0.0299950488 TWD from capital surplus is 1004/1000 (251/250).
+func TestPineStockDividendSplitPerThousand(t *testing.T) {
+	f := recoverySetup(t)
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('2330','台積電','twse','stock')`)
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES
+		('TaiwanStockDividend','2330','2007-06-16','p1','{"stock_id":"2330","StockExDividendTradingDate":"2007-06-08","AnnouncementDate":"2007-05-25","StockEarningsDistribution":0.0199966992,"StockStatutorySurplus":0.0299950488}',1)`)
+	for field, want := range map[string]float64{"numerator": 251, "denominator": 250} {
+		status, body := otpHTTP(t, f.client, f.srv.URL, "GET", "/pine-data/TWSE_DLY:2330?function=splits&field="+field+"&end=2026-11-26", nil)
+		items, _ := body["items"].([]any)
+		found := false
+		for _, item := range items {
+			point := item.(map[string]any)
+			if point["time"] == float64(1181264400000) {
+				found = point["value"] == want
+			}
+		}
+		if status != 200 || !found {
+			t.Fatalf("%s: %d %v", field, status, body)
+		}
+	}
+}

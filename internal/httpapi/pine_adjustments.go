@@ -191,10 +191,13 @@ const pineSplitRows = `
 		FROM dataset_records WHERE symbol=$1 AND date<=$2::date AND dataset='TaiwanStockParValueChange'
 	), stock_dividends AS (
 		-- A stock distribution of s TWD per NT$10 share issues s/10 new shares.
+		-- TradingView states the ratio in whole shares per thousand, rounded
+		-- down: TSMC's 0.0499917 TWD of 2007 is 1004/1000 (251/250), its
+		-- 0.499971 of 2005 1049/1000, MediaTek's 0.0199984 of 2010 1001/1000.
 		SELECT DISTINCT ON (payload->>'StockExDividendTradingDate')
 			(payload->>'StockExDividendTradingDate')::date AS date,
-			round((COALESCE((payload->>'StockEarningsDistribution')::numeric,0)
-				+COALESCE((payload->>'StockStatutorySurplus')::numeric,0))*10000)::bigint AS free
+			floor((COALESCE((payload->>'StockEarningsDistribution')::numeric,0)
+				+COALESCE((payload->>'StockStatutorySurplus')::numeric,0))*100)::bigint AS free
 		FROM dataset_records WHERE symbol=$1 AND dataset='TaiwanStockDividend'
 			AND payload->>'StockExDividendTradingDate' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
 			AND (payload->>'StockExDividendTradingDate')::date<=$2::date
@@ -208,7 +211,7 @@ const pineSplitRows = `
 			     WHEN ratio<1 AND abs(1/ratio-round(1/ratio))<=0.02/ratio THEN round(1/ratio)::int END AS denominator
 		FROM exchange_splits WHERE ratio>0
 		UNION ALL
-		SELECT date,date,((100000+free)/gcd(100000,free))::int,(100000/gcd(100000,free))::int
+		SELECT date,date,((1000+free)/gcd(1000,free))::int,(1000/gcd(1000,free))::int
 		FROM stock_dividends WHERE free>0
 	), notices AS (
 		SELECT date,observed,numerator,denominator FROM registered
