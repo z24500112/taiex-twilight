@@ -1,15 +1,19 @@
-type WilderState = { count: number; sum: number; value: number }
+type WilderState = { count: number; sum: number; compensation: number; value: number }
 
 function wilder(previous: WilderState | undefined, sample: number, length: number): WilderState {
-  const state = previous ?? { count: 0, sum: 0, value: NaN }
+  const state = previous ?? { count: 0, sum: 0, compensation: 0, value: NaN }
   if (Number.isNaN(sample)) return state
   const count = state.count + 1
   if (count <= length) {
-    const sum = state.sum + sample
-    return { count, sum, value: count === length ? sum / length : NaN }
+    // The first average is a compensated (Kahan) sum over length: ADX's first
+    // value on fractional samples matches it, and a plain sum is 1 ulp off on
+    // 10, 15 and 30 minute captures. Price-step samples sum exactly either way.
+    const corrected = sample - state.compensation
+    const sum = state.sum + corrected
+    return { count, sum, compensation: (sum - state.sum) - corrected, value: count === length ? sum / length : NaN }
   }
   // TradingView's v6 RMA: (previous * (length - 1) + sample) / length.
-  return { count, sum: state.sum, value: (state.value * (length - 1) + sample) / length }
+  return { ...state, count, value: (state.value * (length - 1) + sample) / length }
 }
 
 function trueRange(high: number, low: number, previousClose: number): number {
