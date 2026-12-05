@@ -322,8 +322,10 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       let ownInputs=JSON.stringify(scriptInputs(execution.inputs)??{}), ownProps=JSON.stringify(execution.props??{})
       const dress=(model:Parameters<ExecutionHandlers['onModel']>[0])=>withLegendPricescale(withStyleSettings(model,styles,execution.market.timeframe),Number(execution.market.symbolInfo?.pricescale) || undefined)
       // A finished static calculation is kept with what it answered, for the
-      // next time the same script is applied to the same bars.
-      let currentInputs=execution.inputs, currentProps=execution.props
+      // next time the same script is applied to the same bars. One that read
+      // the clock (timenow, or forecasts as published when it started) is
+      // not: applied again, it reads what has been published since.
+      let currentInputs=execution.inputs, currentProps=execution.props, readsClock=/\btimenow\b/.test(source)
       let warnings:KeptWarning[]=[], logs:PineLog[]=[], contexts=new Map<string,EngineContextSnapshot|null>()
       let target=handlers, logInstance=instanceId, parked=false, released=false
       const owner:KeptOwner={
@@ -342,13 +344,13 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         onAlert(alert){if(!parked)target.onAlert?.(alert)},
         onError(error){if(!parked)target.onError?.(error)},
         onDone(){
-          if(request.mode==='static'&&lastModel)keepResult({key:resultKey(source,request,currentInputs,currentProps),
+          if(request.mode==='static'&&lastModel&&!readsClock)keepResult({key:resultKey(source,request,currentInputs,currentProps),
             bars:barsKey(getBars?.()??request.bars),model:structuredClone(lastModel),warnings:structuredClone(warnings),
             logs:logs.slice(-keptLogLimit),contexts,at:Date.now(),owner})
           warnings=[]
           if(!parked)target.onDone?.()
         }}
-      const worker = spawn(styled,tracked?.fetch??seriesLookup??fetchSeries,()=>initialCalculation,()=>logInstance,
+      const worker = spawn(styled,tracked?.fetch??seriesLookup??fetchSeries,()=>{readsClock=true;return initialCalculation},()=>logInstance,
         (batch,replace)=>{logs=replace?batch.slice():logs.concat(batch)})
       // The stock page opens a chart by its local code (e.g. 2330). Pine
       // identifies that same chart by the exchange ID returned by the feed.
