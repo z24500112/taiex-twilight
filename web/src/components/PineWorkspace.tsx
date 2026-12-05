@@ -174,6 +174,9 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     // visible attribution on the same screen: the "圖表由 Vela™ 提供" link in
     // the chart toolbar, which the full-screen chart keeps.
     instance.renderer.set('attribution', false)
+    // Vela shows times in UTC by default; Taiwan stocks trade on Taipei time,
+    // which TradingView's chart shows for TWSE and TPEx symbols.
+    instance.renderer.set('timezone', 'Asia/Taipei')
     const panel = new DataWindow(chartFrame.current!, instance.i18n)
     applyTheme(panel.el, pineTheme)
     panel.el.id = 'pine-data-window'
