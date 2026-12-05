@@ -51,6 +51,10 @@ func TestPineSiteSnapshot(t *testing.T) {
 		// Minute candles: /realtime/candles/<code>.
 		if len(segments) == 2 && segments[0] == "realtime" && strings.HasPrefix(segments[1], "candles/") {
 			segments = []string{"realtime/candles", strings.TrimPrefix(segments[1], "candles/")}
+			// The preceding day with minutes: /realtime/candles/<code>/date.
+			if code, ok := strings.CutSuffix(segments[1], "/date"); ok {
+				segments = []string{"realtime/candles/date", code}
+			}
 		}
 		if len(segments) != 2 {
 			t.Fatalf("unsupported path %s", path)
@@ -74,6 +78,8 @@ func TestPineSiteSnapshot(t *testing.T) {
 		case "realtime/candles":
 			// A member's view: the recovery notes of an administrator stay out.
 			s.realtimeCandles(w, r.WithContext(context.WithValue(r.Context(), identityKey, identity{Role: "member", Status: "active"})))
+		case "realtime/candles/date":
+			s.candleDate(w, r)
 		default:
 			t.Fatalf("unsupported path %s", path)
 		}
