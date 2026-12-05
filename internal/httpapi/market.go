@@ -123,6 +123,31 @@ type marketColumnEntry struct {
 
 var marketColumnCache sync.Map
 
+// Expired entries are removed at most every five minutes, so the cache holds
+// only the stocks and dates read in the last few minutes.
+var marketColumnSweep struct {
+	sync.Mutex
+	next time.Time
+}
+
+func sweepMarketColumns(now time.Time) {
+	marketColumnSweep.Lock()
+	due := !now.Before(marketColumnSweep.next)
+	if due {
+		marketColumnSweep.next = now.Add(5 * time.Minute)
+	}
+	marketColumnSweep.Unlock()
+	if !due {
+		return
+	}
+	marketColumnCache.Range(func(key, value any) bool {
+		if !now.Before(value.(marketColumnEntry).expires) {
+			marketColumnCache.Delete(key)
+		}
+		return true
+	})
+}
+
 // marketColumns adds the foreign five-day buying over the capital and the
 // weekly change of the 400- and 1,000-lot holders to each listed stock and
 // ETF of the page, as the screening fields of the same names on the list's
@@ -131,6 +156,7 @@ func (s *Server) marketColumns(ctx context.Context, items []map[string]any, date
 	if date == "" {
 		return
 	}
+	sweepMarketColumns(time.Now())
 	var wg sync.WaitGroup
 	slots := make(chan struct{}, 8)
 	for _, item := range items {
