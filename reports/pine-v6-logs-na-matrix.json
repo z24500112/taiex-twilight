@@ -1,7 +1,7 @@
 {
  "evidence": "pine-tv-taiwan-v6-na-matrix-20261204.json",
  "evidence_sha256": "d2e33776706b5305d424811a21d46c37cda8ef3fd17b78f52dca86c07f197cc8",
- "runtime_sha256": "291e7636107280a2d832fc60e51713c3d34216e8d323d763dd86fb5624893a04",
+ "runtime_sha256": "0feb6866c7fc4069f6de7e03ac7c69fb332fa23980013416bd85e8062c0c8aa6",
  "status": "diagnostic",
  "logs": {
   "compared": 0,
