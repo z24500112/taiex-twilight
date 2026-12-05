@@ -175,6 +175,19 @@
   {"version": 6, "kind": "Variables", "name": "earnings.future_eps", "reason": "財報與盈餘：本站沒有可與 TradingView 逐項對照的盈餘預估、公告日與財報資料"},
   {"version": 6, "kind": "Variables", "name": "earnings.future_period_end_time", "reason": "財報與盈餘：本站沒有可與 TradingView 逐項對照的盈餘預估、公告日與財報資料"},
   {"version": 6, "kind": "Variables", "name": "earnings.future_revenue", "reason": "財報與盈餘：本站沒有可與 TradingView 逐項對照的盈餘預估、公告日與財報資料"},
-  {"version": 6, "kind": "Variables", "name": "earnings.future_time", "reason": "財報與盈餘：本站沒有可與 TradingView 逐項對照的盈餘預估、公告日與財報資料"}
+  {"version": 6, "kind": "Variables", "name": "earnings.future_time", "reason": "財報與盈餘：本站沒有可與 TradingView 逐項對照的盈餘預估、公告日與財報資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.recommendations_buy", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.recommendations_buy_strong", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.recommendations_date", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.recommendations_hold", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.recommendations_sell", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.recommendations_sell_strong", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.recommendations_total", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.target_price_average", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.target_price_date", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.target_price_estimates", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.target_price_high", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.target_price_low", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.target_price_median", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"}
  ]
 }

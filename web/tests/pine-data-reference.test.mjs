@@ -998,16 +998,20 @@ test('the Taiwan release lists only v6, with native stock evidence and unavailab
   assert.throws(assertPineRelease,new RegExp('台股 Pine v6 清單共 '+rows.length+' 項，仍有 '+outstanding.length+' 項待核對（另有 '+listed.size+' 項明列待驗證）'))
 })
 
-test('the release leaves pending only the listed financial rows, each in the v6 list with its reason',()=>{
+test('the release leaves pending only the listed financial and analyst rows, each in the v6 list with its reason',()=>{
   const listed=releasePending(), rows=coverageRows(undefined,{taiwanStocks:true})
   const keys=new Set(rows.map(row=>row.version+'|'+row.kind+'|'+row.name))
   assert.ok(listed.size>100)
   for(const [key,row] of listed){
     assert.ok(keys.has(key),key)
-    assert.match(row.reason,/^財報/)
+    assert.match(row.reason,/^(財報|分析師)/)
     assert.ok(['財報欄位與期間','官方範例財報欄位','Functions','Variables'].includes(row.kind),key)
   }
   assert.deepEqual([...listed.values()].filter(row=>row.kind==='Functions').map(row=>row.name).sort(),['request.earnings','request.financial'])
+  // Neither the site nor FinMind has analyst ratings or price targets.
+  const analyst=[...listed.values()].filter(row=>row.reason.startsWith('分析師'))
+  assert.equal(analyst.length,13)
+  assert.ok(analyst.every(row=>row.kind==='Variables'&&/^syminfo\.(recommendations|target_price)_/.test(row.name)))
   // Each listed row names its version, kind, name and reason, once.
   const directory=mkdtempSync(join(tmpdir(),'pine-pending-')), file=join(directory,'pending.json')
   const entry={version:6,kind:'財報欄位與期間',name:'TOTAL_REVENUE/FQ',reason:'財報：本站沒有資料'}
