@@ -272,6 +272,16 @@ func (w *Worker) step(ctx context.Context, j job) error {
 		if j.Params.Market == "psb" {
 			return w.officialPSBStep(ctx, j)
 		}
+		// The exchanges publish nothing for a closed day and answer with
+		// another date, so the check would be retried every minute forever.
+		closed, e := w.minuteSessionClosed(ctx, j.Params.End)
+		if e != nil {
+			return e
+		}
+		if closed {
+			_, e = w.S.DB.Exec(ctx, "UPDATE jobs SET state='completed',message=$2,lease_until=NULL,updated_at=now() WHERE id=$1", j.ID, closedOfficialMessage)
+			return e
+		}
 		reports := []map[string]any{}
 		for _, market := range []string{"twse", "tpex"} {
 			if j.Params.Market != "" && market != j.Params.Market {
@@ -314,7 +324,7 @@ func (w *Worker) step(ctx context.Context, j job) error {
 			}
 			reports = append(reports, r)
 		}
-		_, e := w.S.DB.Exec(ctx, "UPDATE jobs SET state='completed',report=$2,message='官方補缺與交叉核對完成',updated_at=now() WHERE id=$1", j.ID, marshal(reports))
+		_, e = w.S.DB.Exec(ctx, "UPDATE jobs SET state='completed',report=$2,message='官方補缺與交叉核對完成',updated_at=now() WHERE id=$1", j.ID, marshal(reports))
 		return e
 	}
 	if j.Kind == "recalculate" {
@@ -542,7 +552,10 @@ func (w *Worker) finish(ctx context.Context, j job) error {
 	if e != nil || updated.RowsAffected() == 0 {
 		return e
 	}
-	if j.Kind != "quality_audit" && j.Kind != "recalculate" && j.Kind != "daily" && j.Kind != "datasets" && j.Kind != "official" {
+	// Imports of market data are cross-checked against the exchanges' own
+	// quotes. The MOPS imports read company filings, not market data.
+	if j.Kind != "quality_audit" && j.Kind != "recalculate" && j.Kind != "daily" && j.Kind != "datasets" && j.Kind != "official" &&
+		j.Kind != "mops-income" && j.Kind != "mops-function" && j.Kind != "mops-conferences" {
 		_, e = tx.Exec(ctx, `INSERT INTO jobs(kind,params) VALUES('official',$1)`, marshal(Params{End: j.Params.End}))
 	}
 	if !j.Grouped && j.Kind == "recalculate" && (j.Params.Purpose == "auto-analysis" || j.Params.Purpose == "current-analysis") {

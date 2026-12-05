@@ -7,6 +7,7 @@ import (
 )
 
 const closedMinuteMessage = "休市日，無分鐘行情；依交易日曆略過本次下載與重試"
+const closedOfficialMessage = "休市日，交易所沒有當日行情可補缺或核對；依交易日曆略過"
 
 // An absent weekday is unknown, not evidence of a holiday. Explicit open
 // sessions take precedence over the usual weekend rule (historical Saturdays).
