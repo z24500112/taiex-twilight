@@ -35,7 +35,7 @@ export function adaptPineRisk(upstream:string){
       `if(n.max_intraday_filled_orders&&s.dayFills>=Number(n.max_intraday_filled_orders.count)&&s.blockedDay!==s.day){
         stockBlockRiskSession(t,s);
         const at=t._pathAt??0;
-        if(at>=3)s.stockRiskNextOpen=t.idx+1;
+        if(at>=stockPathEnd(t))s.stockRiskNextOpen=t.idx+1;
         else s.stockRiskAtPoint={at,price:e};
         return;
       }`],

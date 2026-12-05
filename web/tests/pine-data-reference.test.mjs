@@ -998,20 +998,23 @@ test('the Taiwan release lists only v6, with native stock evidence and unavailab
   assert.throws(assertPineRelease,new RegExp('台股 Pine v6 清單共 '+rows.length+' 項，仍有 '+outstanding.length+' 項待核對（另有 '+listed.size+' 項明列待驗證）'))
 })
 
-test('the release leaves pending only the listed financial and analyst rows, each in the v6 list with its reason',()=>{
+test('the release leaves pending only the listed financial, analyst and decided rows, each in the v6 list with its reason',()=>{
   const listed=releasePending(), rows=coverageRows(undefined,{taiwanStocks:true})
   const keys=new Set(rows.map(row=>row.version+'|'+row.kind+'|'+row.name))
   assert.ok(listed.size>100)
   for(const [key,row] of listed){
     assert.ok(keys.has(key),key)
-    assert.match(row.reason,/^(財報|分析師)/)
-    assert.ok(['財報欄位與期間','官方範例財報欄位','Functions','Variables'].includes(row.kind),key)
+    assert.match(row.reason,/^(財報|分析師|使用者決定)/)
+    assert.ok(['財報欄位與期間','官方範例財報欄位','Functions','Variables','執行語意'].includes(row.kind),key)
   }
   assert.deepEqual([...listed.values()].filter(row=>row.kind==='Functions').map(row=>row.name).sort(),['request.earnings','request.financial'])
   // Neither the site nor FinMind has analyst ratings or price targets.
   const analyst=[...listed.values()].filter(row=>row.reason.startsWith('分析師'))
   assert.equal(analyst.length,13)
   assert.ok(analyst.every(row=>row.kind==='Variables'&&/^syminfo\.(recommendations|target_price)_/.test(row.name)))
+  // The site runs the bar magnifier without a TradingView comparison.
+  assert.deepEqual([...listed.values()].filter(row=>row.reason.startsWith('使用者決定')).map(row=>row.kind+' '+row.name),
+    ['執行語意 use_bar_magnifier'])
   // Each listed row names its version, kind, name and reason, once.
   const directory=mkdtempSync(join(tmpdir(),'pine-pending-')), file=join(directory,'pending.json')
   const entry={version:6,kind:'財報欄位與期間',name:'TOTAL_REVENUE/FQ',reason:'財報：本站沒有資料'}
@@ -1752,14 +1755,16 @@ test('strategy parity verifies pending orders and fills at the newly observed hi
   assert.throws(check,/成交回呼的新低成交價/)
 })
 
-test('historical conditional orders require both native captures and keep magnifier execution pending',()=>{
+test('historical conditional orders require both native captures and the magnifier runs on the site without a native comparison',()=>{
   const report=JSON.parse(readFileSync(new URL('pine-strategy-parity.json',parityDirectory),'utf8'))
   const check=()=>assertParityReport('strategy',report,report.runtime_sha256)
   assert.doesNotThrow(check)
   const rows=coverageRows(report.runtime_sha256)
   const magnifier=rows.filter(row=>row.name==='use_bar_magnifier')
   assert.deepEqual(magnifier.map(row=>row.version),[5,6])
-  assert.ok(magnifier.every(row=>row.status.includes('待實作')&&row.status!=='已通過官方對照'))
+  assert.ok(magnifier.every(row=>row.status!=='已通過官方對照'))
+  assert.match(magnifier[0].status,/待實作/)
+  assert.match(magnifier[1].status,/本站以低週期 K 棒模擬成交.*不與 TradingView 逐棒核對/)
   assert.match(magnifier[1].evidence,/magnifierRestriction/)
   const replay=report.nativeConditionalOrders
   replay.captures[0].checks.lower.compared--
@@ -1769,8 +1774,13 @@ test('historical conditional orders require both native captures and keep magnif
   cancelled.fill={id:'CancelShort',time:cancelled.probe,price:cancelled.limit,quantity:-0.01}
   assert.throws(check,/互斥委託/)
   cancelled.fill=null
-  replay.localMagnifier.status='model'
+  // Builds before 2026-12-06 reported the magnifier unimplemented; later ones run it.
+  const recorded=replay.localMagnifier
+  replay.localMagnifier={status:'model'}
+  assert.doesNotThrow(check)
+  replay.localMagnifier={status:'diagnostic',message:'Script error'}
   assert.throws(check,/放大 K 棒/)
+  replay.localMagnifier=recorded
 })
 
 test('browser captures verify each modern palette and merge constant and both v1 diagnostics',()=>{

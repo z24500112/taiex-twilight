@@ -95,11 +95,21 @@ export function adaptPineRealtime(upstream:string) {
     ['fe.type==="market"&&fe.bar<t.idx', 'fe.type==="market"&&stockOrderIsReady(t,fe)'],
     // The pinned broker lacks the historical tick-feed execution mode.
     ['function sx(t,e){const i={title:', `function sx(t,e){
-      if((t._propOverrides?.use_bar_magnifier??e.use_bar_magnifier)===true)
-        throw Error("本站尚未實作 use_bar_magnifier=true 的低週期成交模擬：本站未收錄歷史逐筆成交，官方分鐘 K 只涵蓋部分商品與期間");
       if((t._propOverrides?.calc_on_every_history_tick??e.calc_on_every_history_tick)===true)
         throw Error("本站尚未實作 calc_on_every_history_tick=true 的每個歷史 tick 執行：本站未收錄歷史逐筆成交");
       const i={title:`],
+    // With the bar magnifier a bar's price path runs through its lower
+    // timeframe bars, so the close is the path's last point instead of the
+    // fourth one of open, high, low and close.
+    ['async _processBarWithOrderFills(e,i,r){', 'async _processBarWithOrderFills(e,i,r,stockPath){'],
+    ['u=ni(o.open,o.high,o.low,o.close);', 'u=stockPath??ni(o.open,o.high,o.low,o.close);'],
+    ['s=t._fillOnVertex??(r===0||r===3)', 's=t._fillOnVertex??(r===0||r===stockPathEnd(t))'],
+    ['(t._pathAt??0)>0&&(t._pathAt??0)<3', '(t._pathAt??0)>0&&(t._pathAt??0)<stockPathEnd(t)'],
+    ['function Hb(t,e,i,r,n){let s=t._pathAt??3;', 'function Hb(t,e,i,r,n){let s=t._pathAt??stockPathEnd(t);'],
+    ['n&&Na(t,s,a,s._obsFrom??-.5,3,!0),s._obsFrom=3',
+      'n&&Na(t,s,a,s._obsFrom??-.5,stockPathEnd(t),!0),s._obsFrom=stockPathEnd(t)'],
+    ['n&&Na(t,s,s._dir??Math.sign(e.position_size),s._obsFrom??-.5,3,!0),s._obsFrom=3',
+      'n&&Na(t,s,s._dir??Math.sign(e.position_size),s._obsFrom??-.5,stockPathEnd(t),!0),s._obsFrom=stockPathEnd(t)'],
     // A regular close order waits for a later price update. The declaration
     // option can fill on an actual close, while immediately=true uses this tick.
     ['function Ob(t){const e=t.strategy;', 'function Ob(t,intrabarPrice){const e=t.strategy;'],
@@ -138,7 +148,10 @@ export function adaptPineRealtime(upstream:string) {
         }
         else{
           rh(e);qb(e);Qb(e);
-          if(e.strategy.config?.calc_on_order_fills)await this._processBarWithOrderFills(e,i,snapped);
+          const stockPath=await this.stockMagnifiedPath(e,a);
+          if(stockPath)e._exc.path=stockPath;
+          if(e.strategy.config?.calc_on_order_fills)await this._processBarWithOrderFills(e,i,snapped,stockPath);
+          else if(stockPath)this.stockProcessMagnifiedBar(e,stockPath);
           else zl(e);
         }
         ex(e);
@@ -160,7 +173,50 @@ export function adaptPineRealtime(upstream:string) {
         await this._executeIterations(n,r.fn,a-1,a);
       }return n`],
     ['async updateTail(e){if(this.data.length===0||Array.isArray(this.source))return!1;',
-      `stockProcessBrokerTick(context){
+      `// The bar magnifier reads the chart symbol's lower timeframe bars once
+      // and fills orders along their prices. Bars without them, or whose lower
+      // timeframe bars miss the chart bar's high or low, keep the usual path.
+      async stockMagnifiedPath(context,index){
+        if(context.isSecondaryContext||context.strategy?.config?.use_bar_magnifier!==true)return;
+        if(this.stockIntrabars===undefined){
+          this.stockIntrabars=null;
+          const lower=stockMagnifierTimeframe(this.timeframe);
+          if(lower&&!Array.isArray(this.source)&&this.data.length){
+            const first=this.data[0],last=this.data[this.data.length-1];
+            try{
+              const rows=await this.source.getMarketData(this.tickerId,lower,undefined,first.openTime,last.closeTime??last.openTime);
+              this.stockIntrabars=stockGroupIntrabars(this.data,rows??[]);
+            }catch{
+              // Without lower timeframe data each bar keeps the usual path.
+            }
+          }
+        }
+        const rows=this.stockIntrabars?.get(index);
+        if(!rows)return;
+        const read=key=>y.from(context.data[key]).get(0);
+        const mintick=this._fillsOnTickGrid?context.pine?.syminfo?.mintick:undefined;
+        return stockIntrabarPath({open:read("open"),high:read("high"),low:read("low"),close:read("close")},rows,mintick);
+      }
+      // As with calc_on_order_fills, each leg of the path is processed in turn,
+      // without executing the script between them.
+      stockProcessMagnifiedBar(context,path){
+        const read=key=>y.from(context.data[key]).get(0);
+        const bar={open:read("open"),high:read("high"),low:read("low"),close:read("close")};
+        try{
+          for(let p=0;p<path.length;p++){
+            const from=p===0?path[0]:path[p-1],to=path[p];
+            this._setBar(context,{open:from,high:Math.max(from,to),low:Math.min(from,to),close:to});
+            context._excSeg=p===0?{offset:0,scale:0}:{offset:p-1,scale:1/3};
+            zl(context);
+            context._excSeg=void 0;
+            for(const trade of context.strategy.opentrades)if(trade._intrabarEntry?.bar===context.idx)trade._intrabarEntry=void 0;
+          }
+        }finally{
+          context._excSeg=void 0;
+          this._setBar(context,bar);
+        }
+      }
+      stockProcessBrokerTick(context){
         const read=key=>y.from(context.data[key]).get(0);
         const bar={open:read("open"),high:read("high"),low:read("low"),close:read("close")};
         const price=bar[context.stockChartTick.priceField];
@@ -222,5 +278,51 @@ export function adaptPineRealtime(upstream:string) {
   }
   return `function stockOrderIsReady(context,order){
     return order.bar<context.idx || context.stockBrokerTick===true;
+  }
+  // The position of the bar's close on its price path.
+  function stockPathEnd(context){
+    const path=context._exc?.bar===context.idx?context._exc.path:undefined;
+    return path?path.length-1:3;
+  }
+  // The site holds minute bars and daily bars: weekly and monthly charts read
+  // daily bars, daily and multi-minute charts read one-minute bars.
+  function stockMagnifierTimeframe(timeframe){
+    const tf=String(timeframe).toUpperCase(), period=/^\\d*([DWM])$/.exec(tf);
+    if(period)return period[1]==="D"?"1":"D";
+    const minutes=/^\\d+$/.test(tf)?Number(tf):NaN;
+    return minutes>1?"1":undefined;
+  }
+  // Like TradingView, read at most 200,000 lower timeframe bars, the latest.
+  function stockGroupIntrabars(bars,rows){
+    const sorted=rows.filter(row=>Number.isFinite(row?.openTime)&&[row.open,row.high,row.low,row.close].every(Number.isFinite))
+      .sort((a,b)=>a.openTime-b.openTime).slice(-200000);
+    const groups=new Map();
+    let next=0;
+    for(let index=0;index<bars.length;index++){
+      const start=bars[index].openTime,end=bars[index+1]?.openTime??Infinity,list=[];
+      while(next<sorted.length&&sorted[next].openTime<start)next++;
+      while(next<sorted.length&&sorted[next].openTime<end)list.push(sorted[next++]);
+      if(list.length)groups.set(index,list);
+    }
+    return groups;
+  }
+  // Each lower timeframe bar moves like a chart bar: open, the nearer
+  // extreme, the other one, close. Prices passed on the way between two
+  // turning points are dropped. The path starts at the chart bar's open and
+  // ends at its close, and must reach its high and low.
+  function stockIntrabarPath(bar,rows,mintick){
+    const points=[bar.open];
+    for(const row of rows)for(const price of ni(row.open,row.high,row.low,row.close))
+      points.push(mintick>0?Ri(price,mintick):price);
+    points.push(bar.close);
+    if(Math.max(...points)!==bar.high||Math.min(...points)!==bar.low)return;
+    const path=[];
+    for(const price of points){
+      const last=path.length-1;
+      if(last>=0&&path[last]===price)continue;
+      if(last>=1&&(path[last]-path[last-1])*(price-path[last])>0)path[last]=price;
+      else path.push(price);
+    }
+    return path.length>1?path:undefined;
   }\n`+upstream
 }

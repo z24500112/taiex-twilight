@@ -137,10 +137,16 @@ async function replayNativeConditionalOrders(page) {
     comparisons:metrics.reduce((sum,check)=>sum+check.compared,0),differences:metrics.reduce((sum,check)=>sum+check.differences,0)}
 }
 
+// TradingView's plan restriction stops the original with the magnifier on.
+// The site runs it since 2026-12-06; earlier builds reported it unimplemented.
+function localMagnifierRan(result) {
+  return result?.status==='model' ||
+    result?.status==='diagnostic' && result.message?.includes('尚未實作 use_bar_magnifier=true')
+}
+
 function conditionalOrdersSucceeded(report) {
   return report.differences===0 && report.captures.every(item=>item.status==='model' && item.logged===item.capture.rows &&
-    item.orderDifferences.length===0) && report.localMagnifier.status==='diagnostic' &&
-    report.localMagnifier.message?.includes('尚未實作 use_bar_magnifier=true')
+    item.orderDifferences.length===0) && localMagnifierRan(report.localMagnifier)
 }
 
 async function main(){

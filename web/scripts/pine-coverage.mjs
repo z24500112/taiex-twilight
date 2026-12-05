@@ -1355,7 +1355,8 @@ function nativeConditionalOrdersEvidence(replay){
   const {magnifierRestriction,localMagnifier}=replay
   if(JSON.stringify(magnifierRestriction)!==JSON.stringify(fixture.magnifierRestriction) ||
      !recordedPineCSVMatches(magnifierRestriction.program,fixture.magnifierRestriction.program) ||
-     localMagnifier?.status!=='diagnostic' || !localMagnifier.message?.includes('尚未實作 use_bar_magnifier=true'))return false
+     !(localMagnifier?.status==='model' ||
+       localMagnifier?.status==='diagnostic' && localMagnifier.message?.includes('尚未實作 use_bar_magnifier=true')))return false
   const count={chart:721,lower:3708,orders:1648,plots:206,ledger:99}
   return fixture.captures.every((expected,i)=>{
     const c=replay.captures[i]
@@ -10652,6 +10653,9 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
       }
       if(version>=5 && name==='use_bar_magnifier'){
         status='低週期成交模擬待實作與逐棒驗收'
+        // Decided 2026-12-06: implemented on the site's lower timeframe bars,
+        // without a TradingView comparison (the option needs a Premium plan).
+        if(version===6)status='本站以低週期 K 棒模擬成交：週 K、月 K 讀日 K，日 K 與多分鐘 K 讀一分 K；缺低週期資料的 K 棒沿用一般路徑。依使用者決定不與 TradingView 逐棒核對'
         if(version===6 && nativeConditionalOrders){
           status='已直接核對 TradingView 的方案限制。'+status
           evidence='pine-strategy-parity.json · nativeConditionalOrders · magnifierRestriction'

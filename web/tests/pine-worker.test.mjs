@@ -861,6 +861,46 @@ test('v6 numeric timestamps handle missing dates and resolve each DST overlap to
   await assert.rejects(run(prefix+'plot(timestamp("Not/A_Zone",2026,11,27))'),/RE10133.*Error on bar 0.*Not\/A_Zone/)
 })
 
+test('the bar magnifier fills a bracket in the order of the lower timeframe bars',async()=>{
+  const chart=[[100,101,99,100],[100,101,99,100],[100,106,90,100],[100,101,99,100]]
+    .map(([open,high,low,close],i)=>({...bars[i],open,high,low,close}))
+  const minute=60_000, start=chart[2].time
+  // The chart bar reaches its high first by the usual rule; its minutes fall first.
+  const minutes=[[100,100,90,90],[90,106,90,106],[106,106,100,100]]
+    .map(([open,high,low,close],i)=>({time:start+i*minute,closeTime:start+(i+1)*minute,open,high,low,close,volume:1}))
+  const requests=[], market={symbol:'TWSE:2330',symbolInfo:{ticker:'2330',tickerid:'TWSE:2330',mintick:0.01,timezone:'Asia/Taipei',currency:'TWD',session:'0900-1330'}}
+  const exitPrice=async(declaration,rows=minutes,timeframe='1D',lower='1')=>{
+    const {context}=await run(`//@version=6
+strategy("Magnifier"${declaration})
+if bar_index==0
+    strategy.entry("L", strategy.long)
+strategy.exit("X", "L", stop=95, limit=105)
+plot(strategy.position_size)`,{options:{bars:chart,market:{...market,timeframe}},resources:(kind,args)=>{
+      requests.push(args.slice(0,2))
+      if(args[1]!==lower)throw Error('unexpected timeframe '+args[1])
+      return rows
+    }})
+    assert.equal(context.trades.length,1)
+    assert.equal(context.trades[0].entry.price,100)
+    assert.equal(context.trades[0].exit.time,chart[2].time)
+    return context.trades[0].exit.price
+  }
+  assert.equal(await exitPrice(''),105)
+  assert.equal(requests.length,0)
+  assert.equal(await exitPrice(', use_bar_magnifier=true'),95)
+  assert.deepEqual(requests,[['TWSE:2330','1']])
+  assert.equal(await exitPrice(', use_bar_magnifier=true, calc_on_order_fills=true'),95)
+  // Minutes that miss the chart bar's high do not describe it.
+  const partial=minutes.map(row=>({...row,open:Math.min(row.open,104),high:Math.min(row.high,104),close:Math.min(row.close,104)}))
+  assert.equal(await exitPrice(', use_bar_magnifier=true',partial),105)
+  // Without lower timeframe data the usual path applies.
+  assert.equal(await exitPrice(', use_bar_magnifier=true',[]),105)
+  // Weekly bars read daily bars.
+  requests.length=0
+  assert.equal(await exitPrice(', use_bar_magnifier=true',minutes,'1W','D'),95)
+  assert.deepEqual(requests,[['TWSE:2330','D']])
+})
+
 test('a close-tick price fill cancels or reduces its OCA peers in broker order',async()=>{
   const chart=[[100,101,99,100],[100,101,99,100],[100,101,96,100],[100,101,99,100]]
     .map(([open,high,low,close],i)=>({...bars[i],open,high,low,close}))

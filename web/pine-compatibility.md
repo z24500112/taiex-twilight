@@ -10,7 +10,7 @@
 
 台股 v6 的逐項清單與正式建置使用同一個範圍。每項須在 TradingView Pine Editor 執行原稿，再以本站相同輸入逐棒重播。下列跨版本紀錄保留各次原生匯出，v1 至 v5 的結果只供查閱。
 
-**明列待驗證（2026-12-06 決定）：** 本站沒有可與 TradingView 逐項對照的資料時，該列寫入 `web/pine-release-pending.json`，每筆記下版本、類別、名稱與原因，不再擋住 `--check-release` 與 `pine-release` 建置。目前列入兩類，共 187 列。財報 174 列：167 個「財報欄位與期間」、官方範例的 `EARNINGS_PER_SHARE/TTM`、`request.financial`、`request.earnings` 及四個 `earnings.future_*` 變數。分析師 13 列：七個 `syminfo.recommendations_*` 與六個 `syminfo.target_price_*`，本站與 FinMind 都沒有分析師評等及目標價資料。其餘每一列仍須通過；清單上的列一旦通過或不在台股 v6 清單，發布檢查會要求移除。發布檢查通過時印出通過與明列待驗證的列數。
+**明列待驗證（2026-12-06 決定）：** 本站沒有可與 TradingView 逐項對照的資料時，該列寫入 `web/pine-release-pending.json`，每筆記下版本、類別、名稱與原因，不再擋住 `--check-release` 與 `pine-release` 建置。目前共 188 列。財報 174 列：167 個「財報欄位與期間」、官方範例的 `EARNINGS_PER_SHARE/TTM`、`request.financial`、`request.earnings` 及四個 `earnings.future_*` 變數。分析師 13 列：七個 `syminfo.recommendations_*` 與六個 `syminfo.target_price_*`，本站與 FinMind 都沒有分析師評等及目標價資料。另有使用者決定不核對的 `use_bar_magnifier` 1 列：本站已實作，但 TradingView 需 Premium 方案才能執行。其餘每一列仍須通過；清單上的列一旦通過或不在台股 v6 清單，發布檢查會要求移除。發布檢查通過時印出通過與明列待驗證的列數。
 
 逐棒數值驗收以被核對 K 棒的台灣交易日為準，從 **2021 年 1 月 1 日（含）至選定分析日（含）**。個股、週期或資料源較晚開始收錄時，從實際收錄日起核對。2021 年以前的 K 棒保留作歷史參考。若區間內的輸出依賴前收、均線暖機或上期財報，須確認兩邊有相同的前期輸入。缺少時將受影響的日期和輸出列為待驗證。
 
@@ -1454,7 +1454,7 @@ TradingView 網頁的另一組 BTCUSDT 一分 K 測試使用 v5 收棒策略及 
 
 2026 年 11 月 24 日在 TradingView 網頁執行兩個版本的 BTCUSDT 五分 K 策略。v5、v6 各測 16 個限價、停損、停損限價及互斥委託案例，錄得各 14 筆平倉。每版的 103 根五分 K 與 `request.security_lower_tf()` 回傳的 515 根一分 K 都與獨立 Binance 資料相符。四種停損限價單案例在觸發前碰到限價，其中兩種維持待成交至取消，另兩種在下一根棒成交。另有兩個互斥委託由先達到成交條件的一方成交。本站修正後重播兩支原始碼，12,764 個日誌、繪圖及交易紀錄欄位相符。這批樣本使用標準歷史 K 棒的價格路徑，成交後重算、限價成交的驗證跳數與即時條件單仍待同窗驗收。[TradingView 停損限價規格](https://www.tradingview.com/pine-script-docs/concepts/strategies/#stop-and-stop-limit-orders)
 
-同一支 v6 策略開啟 `use_bar_magnifier` 時，TradingView 的 Plus 帳號顯示需要 Premium。本站的執行診斷標示低週期成交模擬尚待實作。此選項已列入 v5、v6 的逐項發布清單。[v5 放大 K 棒規格](https://www.tradingview.com/pine-script-docs/v5/concepts/strategies/#bar-magnifier) · [v6 K 棒精細度](https://www.tradingview.com/pine-script-docs/concepts/strategies/#adjusting-historical-bar-detail)
+同一支 v6 策略開啟 `use_bar_magnifier` 時，TradingView 的 Plus 帳號顯示需要 Premium。自 2026 年 12 月 6 日起，本站以圖表商品的低週期 K 棒模擬歷史成交：週 K、月 K 讀日 K，日 K 與多分鐘 K 讀一分 K，最多讀最近 200,000 根。每根低週期 K 棒照一般規則走開盤、較近的極值、另一個極值、收盤，依序處理掛單，不在其間重新執行腳本；同時開啟 `calc_on_order_fills` 時，成交後的重新執行也沿這條路徑。沒有低週期資料，或低週期 K 棒未觸及圖表 K 棒高低點的 K 棒，沿用一般路徑。一分 K 目前只有 113 檔、2026 年 3 月 2 日起的資料，更早的日 K 均沿用一般路徑。依使用者決定，此項不與 TradingView 逐棒核對，列入明列待驗證。[v5 放大 K 棒規格](https://www.tradingview.com/pine-script-docs/v5/concepts/strategies/#bar-magnifier) · [v6 K 棒精細度](https://www.tradingview.com/pine-script-docs/concepts/strategies/#adjusting-historical-bar-detail)
 
 同日另在 TradingView 的 BTCUSDT 一分 K 上核對三支開啟 `calc_on_order_fills` 的原始策略。v5 關閉每次更新時，次一價位的市價成交仍能讓腳本在開棒和棒內執行，普通 `var` 回到上一根已確認數值，`varip` 保留當棒進度。v5 開啟收盤成交時，進場價以訊號棒的收盤價和滑價計算，腳本在下一根收棒時讀到部位。v6 同時開啟每次更新和收盤成交，在下一棒開盤讀到收盤成交的新部位，並按腳本指定立即平倉。[成交後重新計算](https://www.tradingview.com/pine-script-docs/concepts/strategies/#calc_on_order_fills) · [收盤成交](https://www.tradingview.com/pine-script-docs/concepts/strategies/#process_orders_on_close)
 

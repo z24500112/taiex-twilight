@@ -188,6 +188,7 @@
   {"version": 6, "kind": "Variables", "name": "syminfo.target_price_estimates", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
   {"version": 6, "kind": "Variables", "name": "syminfo.target_price_high", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
   {"version": 6, "kind": "Variables", "name": "syminfo.target_price_low", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
-  {"version": 6, "kind": "Variables", "name": "syminfo.target_price_median", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"}
+  {"version": 6, "kind": "Variables", "name": "syminfo.target_price_median", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
+  {"version": 6, "kind": "執行語意", "name": "use_bar_magnifier", "reason": "使用者決定：本站以低週期 K 棒實作 K 棒放大鏡，不與 TradingView 逐棒核對（TradingView 需 Premium 方案才能執行）"}
  ]
 }
