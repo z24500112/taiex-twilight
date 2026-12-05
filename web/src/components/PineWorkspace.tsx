@@ -91,6 +91,14 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   // Bar replay (TradingView's Bar Replay): the chart rewinds to a past bar and
   // reveals the next ones by hand or on a timer; scripts see them as new bars.
   const [replayOpen, setReplayOpen] = useState(false)
+  // The editor can be hidden to give the chart the full width; the choice is
+  // remembered on this device.
+  const [editorOpen, setEditorOpen] = useState(() => { try { return localStorage.getItem('pine-editor-hidden') !== '1' } catch { return true } })
+  const toggleEditor = () => {
+    const open = !editorOpen
+    setEditorOpen(open)
+    try { if (open) localStorage.removeItem('pine-editor-hidden'); else localStorage.setItem('pine-editor-hidden', '1') } catch { /* private mode */ }
+  }
   const [replay, setReplay] = useState<{active: boolean; playing: boolean; cursorTime: number | null; remaining: number}>({active: false, playing: false, cursorTime: null, remaining: 0})
   const [replayFrom, setReplayFrom] = useState(() => { const d = new Date(date + 'T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() - 3); return d.toISOString().slice(0, 10) })
   const [replaySpeed, setReplaySpeed] = useState(1000)
@@ -263,7 +271,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
       <b>{symbol}</b><span>分析截止 {date}</span>
       <a className="pine-status" href="/pine-compatibility.txt" target="_blank" rel="noreferrer">台股 Pine v6 相容性驗證中</a>
     </header>
-    <div className="pine-grid">
+    <div className={editorOpen ? 'pine-grid' : 'pine-grid pine-editor-hidden'}>
       <section className="pine-market">
         <div className="pine-chart-tools"><nav aria-label="K 線週期">{periods.map(([value, label]) => <button key={value} aria-pressed={timeframe === value}
           onClick={() => void changeMarket({timeframe:value})}>{label}</button>)}</nav>
@@ -282,9 +290,13 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
             <button aria-expanded={readoutOpen} aria-controls="pine-data-window" onClick={() => readout.current?.toggle()}>資料視窗</button>
             <button aria-pressed={fullscreen} onClick={() => document.fullscreenElement ? void document.exitFullscreen()
               : void chartFrame.current?.closest('.pine-market')?.requestFullscreen()}>{fullscreen ? '結束全螢幕' : '全螢幕'}</button>
+            <button aria-expanded={editorOpen} aria-controls="pine-editor" onClick={toggleEditor}>{editorOpen ? '隱藏編輯器' : 'Pine 編輯器'}</button>
             <a className="pine-attribution" href="https://velacharts.dev" target="_blank" rel="noreferrer">圖表由 Vela™ 提供</a>
           </div>
         </div>
+        {!editorOpen && (running || error) && <p className="pine-editor-notice" role="status">
+          {running ? '腳本執行中…' : '腳本有錯誤訊息'}
+          {error && <button onClick={toggleEditor}>開啟編輯器查看</button>}</p>}
         {replayOpen && <div id="pine-replay" className="pine-replay" role="group" aria-label="K 棒回放">
           <label>起點<input type="date" value={replayFrom} max={date} onChange={e => setReplayFrom(e.target.value)}/></label>
           <button onClick={() => void chart.current?.replay.start({from: Date.parse(replayFrom + 'T00:00:00+08:00')})}>{replay.active ? '重設起點' : '開始回放'}</button>
@@ -307,8 +319,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
         {Object.values(runs).filter(run => run.kind === 'strategy').map(run => <StrategyTester key={run.id} run={run} handle={handles.find(item => item.id === run.id)}
           symbol={chartTicker || symbol} timeframe={periods.find(([id]) => id === timeframe)?.[1] ?? timeframe}/>)}
       </section>
-      <aside className="pine-editor">
-        <h3>Pine 編輯器</h3>
+      <aside id="pine-editor" className="pine-editor" hidden={!editorOpen}>
+        <div className="pine-editor-title"><h3>Pine 編輯器</h3><button onClick={toggleEditor} aria-controls="pine-editor" aria-expanded={editorOpen}>隱藏</button></div>
         <small id="pine-version-hint">請貼上含 <code>//@version=6</code> 的原稿。Pine v1 至 v5 暫緩支援。</small>
         <PineCodeEditor label="Pine Script 原始碼" describedBy="pine-version-hint" placeholder="貼上台股 TradingView Pine Script v6 原始碼"
           value={draft.source} onChange={source => setDraft({ ...draft, source })} errorLine={error ? diagnosticLine(error, draft.source) : undefined} />

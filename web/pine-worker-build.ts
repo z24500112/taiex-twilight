@@ -61,6 +61,36 @@ export async function workerBundle() {
       })
       builder.onLoad({filter:/[\\/]vela-pinets[\\/]dist[\\/]index\.js$/},async ({path})=>{
         let upstream=await readFile(path,'utf8')
+        // A static session started a full calculation on every bar change
+        // without waiting for the one in progress. Bar replay reveals a bar
+        // a second, so a large script ran dozens of calculations at once and
+        // none finished before the time limit: nothing was drawn. A change
+        // that arrives during a calculation now runs once after it, on the
+        // bars and inputs of that moment, and an error no longer leaves the
+        // session marked as running.
+        const staticRun=`    const runOnce = async () => {
+      if (stopped) return;
+      running = true;
+      try {`
+        const staticEnd=`      } catch (err) {
+        handlers.onError?.(err instanceof Error ? err : new Error(String(err)));
+      }
+    };
+    if (!deferred) void runOnce();`
+        if(upstream.split(staticRun).length!==2||upstream.split(staticEnd).length!==2)throw Error('Revalidate the vela-pinets static calculation queue')
+        upstream=upstream.replace(staticRun,()=>`    let again = false;
+    const runOnce = async () => {
+      if (stopped) return;
+      if (running) { again = true; return; }
+      running = true;
+      try {`).replace(staticEnd,()=>`      } catch (err) {
+        handlers.onError?.(err instanceof Error ? err : new Error(String(err)));
+      } finally {
+        running = false;
+        if (again && !stopped) { again = false; void runOnce(); }
+      }
+    };
+    if (!deferred) void runOnce();`)
         for (const [site,replacement] of [
           ['getFootprintData: (symbol, timeframe, limit, sDate, eDate) => source(plainSymbol(symbol ?? chartSymbol()), timeframe ?? chartTimeframe(), { from: sDate, to: eDate, limit })',
            'getFootprintData: (symbol, timeframe, limit, sDate, eDate, ticksPerRow) => source(plainSymbol(symbol ?? chartSymbol()), timeframe ?? chartTimeframe(), { from: sDate, to: eDate, limit, ticksPerRow })'],
@@ -209,6 +239,13 @@ export async function workerBundle() {
         if(upstream.split(firstGap).length!==2)throw Error('Revalidate the PineTS first HTF sample adapter')
         const boundary = 'if(!Q&&T)t.cache[P]=Tt;return Array.isArray(Os)?[Os]:Os'
         let contents=adaptPineDisplay(adaptPineDrawingValues(adaptPineStrings(upstream.replace(strip,'$1').replace(firstGap,boundary))))
+        // Every series value passed to a function builds a Series. Its two
+        // class fields went through Object.defineProperty, about a sixth of a
+        // multi-timeframe script's run; plain assignments give the same own,
+        // enumerable, writable properties in the same order.
+        const seriesFields=/(class \w+\{constructor\(e,i=0\)\{this\.data=e,this\.offset=i),(\w+)\(this,"beforeStart",NaN\),\2\(this,"varip"\)\}/g
+        if(Array.from(contents.matchAll(seriesFields)).length!==1)throw Error('Revalidate the PineTS Series fields')
+        contents=contents.replace(seriesFields,'$1,this.beforeStart=NaN,this.varip=void 0}')
         // Match the order of floating-point additions in each OHLC source
         // for initial loads, direct requests, appends and forming-bar updates.
         for(const bar of ['t','N','i','e']){

@@ -18,7 +18,10 @@ export type PineLog = {level:'log'|'warn'|'error';text:string}
 export type PineLogListener = (logs:PineLog[], replace:boolean, instance:string)=>void
 export type PineBarChangeReason = Parameters<ExecutionSession['notifyBars']>[0] | 'secondary'
 type EventData = {kind:string; [key:string]:any}
-const executionLimit = 30_000
+// The script's own calculation time. A multi-timeframe script on a stock with
+// minute candles from March 2026 (about 50,000 one-minute bars, the history
+// TradingView itself requests) needs about a minute in this engine.
+const executionLimit = 120_000
 const scriptCurrency = '依腳本設定'
 let runtime: Promise<Blob> | undefined
 function workerSource() {
