@@ -222,6 +222,55 @@ export async function workerBundle() {
           if(upstream.split(site).length!==2)throw Error('Revalidate the Vela PineTS market-data adapter against the installed version')
           upstream=upstream.replace(site,replacement)
         }
+        // Bar replay reveals one bar after another. A static session ran the
+        // whole history again for each; it now continues its last calculation
+        // on the bars appended since, through the same chart update a live
+        // session uses (stockApplyChartUpdate), as TradingView's replay runs
+        // each revealed bar as a new bar. A requested timeframe extends only
+        // to the chart's last bar. Replay's start and end calculate afresh.
+        for(const [site,replacement] of [
+          ['  const klines = toKlines(bars, market.timeframe, market.symbolInfo);\n  const source = {\n    getMarketData: (sym, tf, limit, sDate, eDate) => isChartSeries(sym, tf, market) ? Promise.resolve(klines) : secondaryKlines(fetchSeries, sym, tf, limit, sDate, eDate, syminfoForSymbol(market, sym)),',
+            '  const klines = toKlines(bars, market.timeframe, market.symbolInfo);\n  const holder = { klines, tail: void 0 };\n  const chartEnd = () => holder.klines.at(-1)?.closeTime;\n  const source = {\n'+
+            '    getMarketData: (sym, tf, limit, sDate, eDate) => isChartSeries(sym, tf, market) ? Promise.resolve(holder.tail !== void 0 && sDate === holder.tail ? holder.klines.filter((k) => k.openTime > sDate) : holder.klines) : secondaryKlines(fetchSeries, sym, tf, limit, sDate, eDate ?? chartEnd(), syminfoForSymbol(market, sym)),'],
+          ['    reactsToViewport,\n    ctx\n', '    reactsToViewport,\n    ctx,\n    stockContinuation: { pine, ctx, holder, alerts: (ctx.alerts ?? []).length, warnings: (ctx.warnings ?? []).length }\n'],
+          ['    let deferred = req.historyState === "backfill";\n    let lastCtx = null;\n    let running = false;\n',
+            '    let deferred = req.historyState === "backfill";\n    let lastCtx = null;\n    let running = false;\n    let continuation = null, continuedBars = null, continuedRange = void 0;\n'],
+          ['      try {\n        const outcome = await runPineStatic({',
+            '      try {\n        const nextBars = getBars();\n        let outcome = continuation && continuedRange === visibleRange && globalThis.stockExtendsChartBars?.(continuedBars, nextBars)\n'+
+            '          ? await continuePineStatic(continuation, nextBars, req.market, req.prepared, token.instanceId, inputs, props, req.alignPlots) : null;\n'+
+            '        if (!outcome) outcome = await runPineStatic({'],
+          ['        if (stopped) return;\n        lastCtx = outcome.ctx;\n        running = false;\n',
+            '        if (stopped) return;\n        continuation = outcome.stockContinuation ?? continuation;\n        continuedBars = nextBars;\n        continuedRange = visibleRange;\n        lastCtx = outcome.ctx;\n        running = false;\n'],
+          ['      update: (next, nextProps) => {\n        inputs = { ...inputs, ...next };\n        if (nextProps) props = { ...props, ...nextProps };\n        if (!deferred) void runOnce();',
+            '      update: (next, nextProps) => {\n        inputs = { ...inputs, ...next };\n        if (nextProps) props = { ...props, ...nextProps };\n        continuation = null;\n        if (!deferred) void runOnce();'],
+          ['      notifyBars: (reason) => {\n        if (reason === "backfill") return;\n        if (reason === "complete") deferred = false;\n        if (!deferred) void runOnce();',
+            '      notifyBars: (reason) => {\n        if (reason === "backfill") return;\n        if (reason === "complete") deferred = false;\n        if (reason === "complete" || reason === "stockReset") continuation = null;\n        if (!deferred) void runOnce();'],
+          ['function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, alignPlots) {',
+            `async function continuePineStatic(state, bars, market, prepared, instanceId, inputs, props, alignPlots) {
+  state.holder.klines = toKlines(bars, market.timeframe, market.symbolInfo);
+  state.holder.tail = state.pine.data.at(-1)?.openTime;
+  let applied;
+  try { applied = await state.pine.stockApplyChartUpdate(state.ctx, false); }
+  finally { state.holder.tail = void 0; }
+  if (applied === "reload") return null;
+  const ctx = state.ctx, alerts = ctx.alerts ?? [], warnings = ctx.warnings ?? [];
+  const outcome = {
+    model: declarationExecuted(ctx) ? pineCtxToModel(ctx, instanceId, prepared, inputs, props ?? {}, bars[0]?.time, alignPlots) : null,
+    alerts: alerts.slice(state.alerts).map(mapAlert),
+    warnings: warnings.slice(state.warnings).map(mapWarning),
+    reactsToViewport: typeof state.pine.usesVisibleRange === "function" ? state.pine.usesVisibleRange() : false,
+    ctx,
+    stockContinuation: state
+  };
+  state.alerts = alerts.length;
+  state.warnings = warnings.length;
+  return outcome;
+}
+function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, alignPlots) {`],
+        ]){
+          if(upstream.split(site).length!==2)throw Error('Revalidate the vela-pinets static continuation')
+          upstream=upstream.replace(site,()=>replacement)
+        }
         return {contents:'import {stockOpenTradeProfit,stockOpenTradeRows} from "pinets";\n'+adaptVelaDisplay(adaptVelaDrawingValues(adaptVelaRealtime(upstream))),loader:'js'}
       })
       // The pinned npm distribution only ships compiled JS and source maps. In

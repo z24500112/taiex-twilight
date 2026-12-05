@@ -353,6 +353,24 @@ plot(edge, "edge")`
   assert.equal(frames[1].series[0].points.length,5)
 })
 
+test('bars revealed after a calculation continue it as new bars, as bar replay does on TradingView', async()=>{
+  const source=`//@version=6
+indicator("Replay continuation")
+var float total = 0
+total += close
+if barstate.islast
+    label.new(bar_index, high, str.tostring(total))
+plot(total)`
+  const {frames}=await run(source,{updates:[bars.slice(0,5),bars.slice(0,6),bars.slice(0,7),bars]})
+  const totals=n=>bars.slice(0,n).reduce((sum,bar)=>[...sum,(sum.at(-1)??0)+bar.close],[])
+  // The plotted history is the same as a calculation from the first bar.
+  for(const [frame,n] of [[2,6],[3,7],[4,8]])assert.deepEqual(values(frames[frame]),totals(n))
+  // A cut-short history starts over; each revealed bar then runs as the new
+  // last bar, and the labels drawn on the bars that were last stay.
+  assert.deepEqual(frames[1].labels.map(l=>l.text),[String(totals(5)[4])])
+  assert.deepEqual(frames[4].labels.map(l=>l.text),[5,6,7,8].map(n=>String(totals(n)[n-1])))
+})
+
 test('Pine v5 and v6 omit unused reads but still evaluate reads used by plots',async()=>{
   for(const version of [5,6]){
     const header='//@version='+version+'\nindicator("Array result dependencies")\n'

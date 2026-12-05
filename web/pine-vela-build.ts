@@ -142,7 +142,7 @@ export function pineVelaCompatibility(): Plugin {
           ['  reexecuteIndicators() {\n    for (const record of this.registry.all()) {\n      if (record.hidden || !record.session) continue;\n',
             '  reexecuteIndicators(keepStatic = false) {\n    for (const record of this.registry.all()) {\n      if (record.hidden || !record.session) continue;\n' +
             '      if (keepStatic && record.stockSessionMode === "static") {\n        record.pendingStructural = true;\n        record.pendingCause = "market";\n' +
-            '        this.setLoading(record, true);\n        record.session.notifyBars();\n        continue;\n      }\n'],
+            '        this.setLoading(record, true);\n        record.session.notifyBars("stockReset");\n        continue;\n      }\n'],
           ['    this.restartChartTypeEngine();\n    this.reexecuteIndicators();\n  }', '    this.restartChartTypeEngine();\n    this.reexecuteIndicators(opts.stockReplay === true);\n  }'],
           ['    this.setBarSeries(tape.slice(0, cut));\n    this.restartBarConsumers({ blank: true });',
             '    this.setBarSeries(tape.slice(0, cut));\n    this.restartBarConsumers({ blank: true, stockReplay: true });'],

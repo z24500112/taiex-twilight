@@ -100,6 +100,13 @@ Object.assign(globalThis,{stockProjectTimeTupleRequest:projectTimeTupleRequest})
 Object.assign(globalThis,{stockRequestExpressionPlans:requestExpressionPlans})
 Object.assign(globalThis,{stockRunDirectSecurity:runDirectSecurity})
 Object.assign(globalThis,{stockKeptRequest:keptRequest,stockKeepRequest:keepRequest})
+// Whether the chart's bars only gained bars at the end since the last
+// calculation (bar replay revealing the next one): every earlier bar is the
+// same, so that calculation can continue instead of starting over.
+const chartBarFields=['time','closeTime','open','high','low','close','volume','forming'] as const
+Object.assign(globalThis,{stockExtendsChartBars:(previous:StudyBar[]|null,next:StudyBar[])=>
+  !!previous && previous.length>0 && next.length>=previous.length &&
+  previous.every((bar,i)=>chartBarFields.every(field=>Object.is((bar as unknown as Record<string,unknown>)[field],(next[i] as unknown as Record<string,unknown>)[field])))})
 Object.assign(globalThis,{stockValidateRequestScopes:validatePineRequestScopes})
 Object.assign(globalThis,{
   stockTransformRequestExpression:transformPineRequestExpression,stockRecordRequestHoist:recordPineRequestHoist,
