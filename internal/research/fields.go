@@ -40,6 +40,8 @@ func init() {
 	add("價格與量能", "張", "正式行情／官方分鐘資料", "bar", 20, "volume_sma20_lots", "成交量均20（含當根，張）")
 	add("技術指標", "元", "未還原正式價格", "bar", 20, "sma", "簡單移動平均線 SMA", "ema", "指數移動平均線 EMA", "boll_upper", "布林上軌", "boll_middle", "布林中軌", "boll_lower", "布林下軌", "atr", "平均真實波幅 ATR")
 	add("技術指標", "小數比例", "未還原正式價格", "bar", 20, "bias", "價格乖離率", "bandwidth", "布林帶寬")
+	add("技術指標", "位階", "未還原正式價格", "bar", 20, "boll_position", "布林位階")
+	add("技術指標", "小數比例", "未還原正式價格", "bar", 21, "ma20_slope", "月線斜率")
 	add("技術指標", "布林值", "未還原正式價格", "bar", 139, "squeeze", "布林帶寬壓縮")
 	add("技術指標", "布林值", "未還原正式價格", "bar", 81, "boll_bull_horn", "布林多喇叭", "boll_bear_horn", "布林空喇叭")
 	add("技術指標", "0～100", "未還原正式價格", "bar", 9, "k", "隨機指標 K", "d", "隨機指標 D", "rsv", "未成熟隨機值 RSV", "rsi", "相對強弱指標 RSI")
@@ -112,6 +114,12 @@ func init() {
 		}
 		if f.ID == "roe" || f.ID == "roa" {
 			f.Availability += "；單季淨利／期初與期末平均權益或資產，不年化"
+		}
+		if f.ID == "boll_position" {
+			f.Availability = "布林 20 期、2 倍標準差：月線（中軌）為 0，上軌為 10，下軌為 -10，依收盤價線性換算；收盤在通道外時超過 ±10。需 20 根有效 K 棒"
+		}
+		if f.ID == "ma20_slope" {
+			f.Availability = "月線（20 期簡單均線）今日／昨日 − 1，以 % 表示。需 21 根有效 K 棒"
 		}
 		if f.ID == "m10" {
 			f.Warmup = 10

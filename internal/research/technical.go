@@ -246,6 +246,16 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool) {
 			m["boll_middle"] = mid
 			upper, lower := mid+2*dev, mid-2*dev
 			m["boll_upper"], m["boll_lower"] = upper, lower
+			// The middle band is 0 and the upper and lower bands are 10 and -10.
+			m["boll_position"] = 0.
+			if dev > 0 {
+				m["boll_position"] = (b.Close - mid) / (2 * dev) * 10
+			}
+			if len(closes) >= 21 {
+				if previous := mean(closes[len(closes)-21 : len(closes)-1]); previous > 0 {
+					m["ma20_slope"] = mid/previous - 1
+				}
+			}
 			if includeHorns && !b.Forming {
 				if havePreviousBands {
 					opening := upper > previousUpper && lower < previousLower
