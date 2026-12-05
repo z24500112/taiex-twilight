@@ -1,7 +1,7 @@
 {
  "evidence": "pine-tv-taiwan-v6-tickers-20261204.json",
  "evidence_sha256": "98577392916034cf4304f971b5ca8f47bfb3ec20805bb572d60a9f3aa94b87bb",
- "runtime_sha256": "d941a24b945df0100babc442d384fb5cfa0eeec3deab45d832ac6217e5b9ff1f",
+ "runtime_sha256": "291e7636107280a2d832fc60e51713c3d34216e8d323d763dd86fb5624893a04",
  "status": "model",
  "logs": {
   "compared": 14,

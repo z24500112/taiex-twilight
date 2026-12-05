@@ -1,7 +1,7 @@
 {
   "fixture": "pine-tv-taiwan-plot-budget-20261126.json",
   "method": "stock-plot-limit-and-chart-replay",
-  "runtime_sha256": "d941a24b945df0100babc442d384fb5cfa0eeec3deab45d832ac6217e5b9ff1f",
+  "runtime_sha256": "291e7636107280a2d832fc60e51713c3d34216e8d323d763dd86fb5624893a04",
   "inputs": {
     "native": "9e325b068b5f6cf0244b259db2c230e12b0debeb380122e2fd263e2d6c0aa0af",
     "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",

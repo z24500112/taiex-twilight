@@ -1,7 +1,7 @@
 {
  "evidence": "pine-tv-taiwan-v6-future-events-20261204.json",
  "evidence_sha256": "6c617d9b66d0682b5c9928dadf86feffba159ee1bb6d4b9201d217ac7967569e",
- "runtime_sha256": "d941a24b945df0100babc442d384fb5cfa0eeec3deab45d832ac6217e5b9ff1f",
+ "runtime_sha256": "291e7636107280a2d832fc60e51713c3d34216e8d323d763dd86fb5624893a04",
  "status": "fixture-data",
  "logs": {
   "compared": 2,
