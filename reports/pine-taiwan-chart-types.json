@@ -1613,30 +1613,30 @@
         ],
         [
           "bars",
-          "={\"inputs\":{\"boxSize\":45,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+          "={\"inputs\":{\"boxSize\":45.0,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
           "1D"
         ],
         [
           "symbol",
-          "={\"inputs\":{\"boxSize\":45,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+          "={\"inputs\":{\"boxSize\":45.0,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
         ],
         [
           "bars",
-          "={\"inputs\":{\"reversalAmount\":45},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetKagi@tv-prostudies-73!\"}",
+          "={\"inputs\":{\"reversalAmount\":45.0},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetKagi@tv-prostudies-73!\"}",
           "1D"
         ],
         [
           "symbol",
-          "={\"inputs\":{\"reversalAmount\":45},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetKagi@tv-prostudies-73!\"}"
+          "={\"inputs\":{\"reversalAmount\":45.0},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetKagi@tv-prostudies-73!\"}"
         ],
         [
           "bars",
-          "={\"inputs\":{\"reversalAmount\":3,\"boxSize\":45,\"sources\":\"HL\",\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetPnF@tv-prostudies-73!\"}",
+          "={\"inputs\":{\"reversalAmount\":3,\"boxSize\":45.0,\"sources\":\"HL\",\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetPnF@tv-prostudies-73!\"}",
           "1D"
         ],
         [
           "symbol",
-          "={\"inputs\":{\"reversalAmount\":3,\"boxSize\":45,\"sources\":\"HL\",\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetPnF@tv-prostudies-73!\"}"
+          "={\"inputs\":{\"reversalAmount\":3,\"boxSize\":45.0,\"sources\":\"HL\",\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetPnF@tv-prostudies-73!\"}"
         ],
         [
           "bars",
@@ -1761,30 +1761,30 @@
         ],
         [
           "bars",
-          "={\"inputs\":{\"boxSize\":45,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
+          "={\"inputs\":{\"boxSize\":45.0,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}",
           "D"
         ],
         [
           "symbol",
-          "={\"inputs\":{\"boxSize\":45,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
+          "={\"inputs\":{\"boxSize\":45.0,\"sources\":\"Close\",\"wicks\":false,\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetRenko@tv-prostudies-73!\"}"
         ],
         [
           "bars",
-          "={\"inputs\":{\"reversalAmount\":45},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetKagi@tv-prostudies-73!\"}",
+          "={\"inputs\":{\"reversalAmount\":45.0},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetKagi@tv-prostudies-73!\"}",
           "D"
         ],
         [
           "symbol",
-          "={\"inputs\":{\"reversalAmount\":45},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetKagi@tv-prostudies-73!\"}"
+          "={\"inputs\":{\"reversalAmount\":45.0},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetKagi@tv-prostudies-73!\"}"
         ],
         [
           "bars",
-          "={\"inputs\":{\"reversalAmount\":3,\"boxSize\":45,\"sources\":\"HL\",\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetPnF@tv-prostudies-73!\"}",
+          "={\"inputs\":{\"reversalAmount\":3,\"boxSize\":45.0,\"sources\":\"HL\",\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetPnF@tv-prostudies-73!\"}",
           "D"
         ],
         [
           "symbol",
-          "={\"inputs\":{\"reversalAmount\":3,\"boxSize\":45,\"sources\":\"HL\",\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetPnF@tv-prostudies-73!\"}"
+          "={\"inputs\":{\"reversalAmount\":3,\"boxSize\":45.0,\"sources\":\"HL\",\"style\":\"Traditional\"},\"symbol\":\"TWSE_DLY:2330\",\"type\":\"BarSetPnF@tv-prostudies-73!\"}"
         ],
         [
           "bars",
@@ -1990,6 +1990,6 @@
       "reason": "No verified matching site chart construction, trading span and raw inputs for this capture."
     }
   ],
-  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
   "passed": true
 }

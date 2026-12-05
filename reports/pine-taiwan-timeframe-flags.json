@@ -40260,7 +40260,7 @@
       }
     }
   ],
-  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
   "diagnostic": {
     "status": "diagnostic",
     "message": "第 11 行，第 6 欄：Pine Script v4 Error at @L11:C5: Undeclared identifier 'timeframe.isticks';",

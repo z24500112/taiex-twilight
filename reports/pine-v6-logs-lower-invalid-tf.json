@@ -1,7 +1,7 @@
 {
  "evidence": "pine-tv-taiwan-v6-lower-invalid-tf-20261204.json",
  "evidence_sha256": "b9a522348412bd66a259fc548b9c3bb2343e96fbe4a64d20979f132cf41040a6",
- "runtime_sha256": "0feb6866c7fc4069f6de7e03ac7c69fb332fa23980013416bd85e8062c0c8aa6",
+ "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
  "status": "diagnostic",
  "logs": {
   "compared": 0,

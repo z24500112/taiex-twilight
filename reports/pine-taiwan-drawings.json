@@ -1,7 +1,7 @@
 {
   "fixture": "pine-tv-taiwan-drawings-20261126.json",
   "method": "stock-drawing-geometry-and-diagnostic-replay",
-  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
   "inputs": {
     "native": "de5b087105d98b06b1cbfc783ae9a3b398ce3778661a2d6e701768ad590b77df",
     "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",

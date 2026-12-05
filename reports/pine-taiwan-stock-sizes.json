@@ -2631,11 +2631,11 @@
       ]
     }
   ],
-  "runtime_sha256": "291e7636107280a2d832fc60e51713c3d34216e8d323d763dd86fb5624893a04",
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
   "passed": true,
   "renderer": {
     "src/pine-marker-geometry.ts": "3c522130c2f46d15701c95a3e1ae9b763e30674c52dc82e9c807f6d2bd470a4a",
-    "pine-vela-build.ts": "6bd184e186bc4d8b42b5c2c565cabe09950e97082bf2920bfdb66d39758d57de"
+    "pine-vela-build.ts": "09e16239aeece471b7f68be46f6105399fd9cc47677970335356de55d4f91a68"
   },
   "seriesAndMarkersMatched": true,
   "outlines": {

@@ -2,7 +2,7 @@
   "fixture": "pine-tv-taiwan-loop-data-20261126.json",
   "symbol": "TWSE_DLY:2330",
   "timeframe": "1D",
-  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
   "passed": false,
   "inputs": {
     "fixture": "8bb3640edd9ec5dd37dccafc24c33a32a2e25b7bc8a8efd678ea98343316bdb7",
@@ -278,237 +278,12 @@
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
           ],
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
           ],
           [
             "bars",
@@ -762,237 +537,12 @@
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
           ],
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
           ],
           [
             "bars",
@@ -1424,237 +974,12 @@
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
           ],
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
           ],
           [
             "bars",
@@ -1908,237 +1233,12 @@
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
           ],
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
           ],
           [
             "bars",
@@ -8136,7 +7236,7 @@
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
+            "1D"
           ],
           [
             "bars",
@@ -8146,37 +7246,12 @@
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
           ],
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1D"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
           ],
           [
             "bars",
@@ -8406,7 +7481,7 @@
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
+            "1D"
           ],
           [
             "bars",
@@ -8416,37 +7491,12 @@
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
           ],
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1D"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
           ],
           [
             "bars",
@@ -8854,7 +7904,7 @@
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
+            "1D"
           ],
           [
             "bars",
@@ -8864,37 +7914,12 @@
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
           ],
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1D"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
           ],
           [
             "bars",
@@ -9124,7 +8149,7 @@
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
+            "1D"
           ],
           [
             "bars",
@@ -9134,37 +8159,12 @@
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
           ],
           [
             "bars",
             "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
             "1D"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1D"
-          ],
-          [
-            "bars",
-            "={\"adjustment\":\"none\",\"symbol\":\"TWSE:3321\"}",
-            "1W"
           ],
           [
             "bars",

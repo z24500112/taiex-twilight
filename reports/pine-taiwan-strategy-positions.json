@@ -4798,7 +4798,7 @@
       }
     }
   ],
-  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
   "diagnostics": [
     {
       "program": "pine-tv-taiwan-strategy-positions-20261127-history-v3.pine",

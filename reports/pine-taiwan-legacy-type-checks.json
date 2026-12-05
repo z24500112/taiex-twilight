@@ -1,5 +1,5 @@
 {
-  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
   "fixture": "pine-tv-taiwan-legacy-type-checks-20261126.json",
   "symbol": "TWSE_DLY:2330",
   "timeframe": "1D",

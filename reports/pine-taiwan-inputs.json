@@ -6,7 +6,7 @@
     "daily": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
     "higher": "8dde313d4415bd7d573c0e5e28714383dbf04b035e192085a2c968822dab22fa"
   },
-  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
   "method": "static-parameter-updates",
   "referenceDecimals": 10,
   "inputSchemas": {
@@ -16,6 +16,7 @@
         "title": "Length",
         "type": "int",
         "defval": 3,
+        "pineDisplay": "all",
         "min": 1,
         "max": 9,
         "step": 2
@@ -25,6 +26,7 @@
         "title": "Multiplier",
         "type": "float",
         "defval": 1.25,
+        "pineDisplay": "all",
         "min": 0.25,
         "max": 4,
         "step": 0.25
@@ -33,25 +35,29 @@
         "key": "enabled",
         "title": "Enable",
         "type": "bool",
-        "defval": true
+        "defval": true,
+        "pineDisplay": "none"
       },
       {
         "key": "trigger",
         "title": "Trigger price",
         "type": "price",
-        "defval": 2325
+        "defval": 2325,
+        "pineDisplay": "all"
       },
       {
         "key": "start",
         "title": "Start time",
         "type": "time",
-        "defval": 1793581200000
+        "defval": 1793581200000,
+        "pineDisplay": "none"
       },
       {
         "key": "source",
         "title": "Main source",
         "type": "source",
         "defval": "close",
+        "pineDisplay": "all",
         "options": [
           "open",
           "high",
@@ -68,6 +74,7 @@
         "title": "Reference timeframe",
         "type": "timeframe",
         "defval": "M",
+        "pineDisplay": "all",
         "options": [
           "W",
           "M"
@@ -77,19 +84,22 @@
         "key": "symbol",
         "title": "Reference symbol",
         "type": "symbol",
-        "defval": "TPEX:6488"
+        "defval": "TPEX:6488",
+        "pineDisplay": "all"
       },
       {
         "key": "sessionText",
         "title": "Session",
         "type": "session",
-        "defval": "0900-1330"
+        "defval": "0900-1330",
+        "pineDisplay": "all"
       },
       {
         "key": "rule",
         "title": "Rule",
         "type": "string",
         "defval": "ema",
+        "pineDisplay": "all",
         "options": [
           "ema",
           "sma"
@@ -99,19 +109,22 @@
         "key": "memo",
         "title": "Memo",
         "type": "text_area",
-        "defval": "TW review"
+        "defval": "TW review",
+        "pineDisplay": "none"
       },
       {
         "key": "accent",
         "title": "Accent",
         "type": "color",
-        "defval": "#1796F0CC"
+        "defval": "#1796F0CC",
+        "pineDisplay": "none"
       },
       {
         "key": "mode",
         "title": "Mode",
         "type": "string",
         "defval": "Spread",
+        "pineDisplay": "all",
         "options": [
           "Spread",
           "Reference"
@@ -121,7 +134,8 @@
         "key": "bias",
         "title": "Bias",
         "type": "int",
-        "defval": 2
+        "defval": 2,
+        "pineDisplay": "all"
       }
     ],
     "v5": [
@@ -130,6 +144,7 @@
         "title": "Length",
         "type": "int",
         "defval": 3,
+        "pineDisplay": "all",
         "min": 1,
         "max": 9,
         "step": 2
@@ -139,6 +154,7 @@
         "title": "Multiplier",
         "type": "float",
         "defval": 1.25,
+        "pineDisplay": "all",
         "min": 0.25,
         "max": 4,
         "step": 0.25
@@ -147,25 +163,29 @@
         "key": "enabled",
         "title": "Enable",
         "type": "bool",
-        "defval": true
+        "defval": true,
+        "pineDisplay": "none"
       },
       {
         "key": "trigger",
         "title": "Trigger price",
         "type": "price",
-        "defval": 2325
+        "defval": 2325,
+        "pineDisplay": "all"
       },
       {
         "key": "start",
         "title": "Start time",
         "type": "time",
-        "defval": 1793581200000
+        "defval": 1793581200000,
+        "pineDisplay": "none"
       },
       {
         "key": "source",
         "title": "Main source",
         "type": "source",
         "defval": "close",
+        "pineDisplay": "all",
         "options": [
           "open",
           "high",
@@ -182,6 +202,7 @@
         "title": "Reference timeframe",
         "type": "timeframe",
         "defval": "M",
+        "pineDisplay": "all",
         "options": [
           "W",
           "M"
@@ -191,19 +212,22 @@
         "key": "symbol",
         "title": "Reference symbol",
         "type": "symbol",
-        "defval": "TPEX:6488"
+        "defval": "TPEX:6488",
+        "pineDisplay": "all"
       },
       {
         "key": "sessionText",
         "title": "Session",
         "type": "session",
-        "defval": "0900-1330"
+        "defval": "0900-1330",
+        "pineDisplay": "all"
       },
       {
         "key": "rule",
         "title": "Rule",
         "type": "string",
         "defval": "ema",
+        "pineDisplay": "all",
         "options": [
           "ema",
           "sma"
@@ -213,19 +237,22 @@
         "key": "memo",
         "title": "Memo",
         "type": "text_area",
-        "defval": "TW review"
+        "defval": "TW review",
+        "pineDisplay": "none"
       },
       {
         "key": "accent",
         "title": "Accent",
         "type": "color",
-        "defval": "#1796F0CC"
+        "defval": "#1796F0CC",
+        "pineDisplay": "none"
       },
       {
         "key": "mode",
         "title": "Mode",
         "type": "string",
         "defval": "Spread",
+        "pineDisplay": "all",
         "options": [
           "Spread",
           "Reference"
@@ -235,7 +262,8 @@
         "key": "bias",
         "title": "Bias",
         "type": "int",
-        "defval": 2
+        "defval": 2,
+        "pineDisplay": "all"
       }
     ]
   },

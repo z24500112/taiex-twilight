@@ -1,5 +1,5 @@
 {
-  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
   "inputs": "96 synthetic daily bars. The v5 earnings-map example receives two synthetic EPS disclosures on bars 10 and 72. Old-source security requests and the five ATR examples use the listed secondary feeds.",
   "renderCalendarSHA256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5",
   "oldSourceInputs": {
@@ -959,7 +959,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "第 3 行，第 5 欄：測試行情未提供此外部資源 (bars)",
+      "message": "第 3 行，第 5 欄：測試行情未提供此外部資源 (bars TWSE:2330 60)",
       "source_sha256": "8699ad3191a63a8b6ebcf7317d646a68540dd4ce310aa225c7c6b7cf50f5e71e",
       "spellings": [
         "=",
@@ -3579,7 +3579,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "第 3 行，第 10 欄：測試行情未提供此外部資源 (bars)",
+      "message": "第 3 行，第 10 欄：測試行情未提供此外部資源 (bars NYSE:IBM 15)",
       "source_sha256": "ec377efa661f024303d55cf99e3e30b7f67a00d9e14025595a9f5377ef746cb7",
       "spellings": [
         "=",
@@ -4311,7 +4311,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "第 3 行，第 6 欄：測試行情未提供此外部資源 (bars)",
+      "message": "第 3 行，第 6 欄：測試行情未提供此外部資源 (bars BATS:AAPL 1D)",
       "source_sha256": "1216094e5d22d7c3fc8d70e8917fda09ec102855a60e76e8181899e8e011423e",
       "spellings": [
         "=",
@@ -4335,7 +4335,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "第 4 行，第 6 欄：測試行情未提供此外部資源 (bars)",
+      "message": "第 4 行，第 6 欄：測試行情未提供此外部資源 (bars BATS:AAPL 1D)",
       "source_sha256": "c7629aa763a1de97d43cd414addf2b5bd9d36586e021b71f86e7bd0f0a9696b6",
       "spellings": [
         "=",
@@ -4362,7 +4362,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "第 4 行，第 6 欄：測試行情未提供此外部資源 (bars)",
+      "message": "第 4 行，第 6 欄：測試行情未提供此外部資源 (bars ={\"symbol\":\"BATS:AAPL\",\"session\":\"regular\"} 1D)",
       "source_sha256": "7b309971a34e588c3893574e7762c2a24363f93f24b7e04ce99a7b5d0214416a",
       "spellings": [
         "=",
@@ -4389,7 +4389,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "第 4 行，第 10 欄：測試行情未提供此外部資源 (bars)",
+      "message": "第 4 行，第 10 欄：測試行情未提供此外部資源 (bars heikinashi:TWSE:2330 1D)",
       "source_sha256": "b9e813547770400ae07d9b6a61dc75e31b68e139068898785434eef3e87e7c3a",
       "spellings": [
         "=",
@@ -4415,7 +4415,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "第 5 行，第 10 欄：測試行情未提供此外部資源 (bars)",
+      "message": "第 5 行，第 10 欄：測試行情未提供此外部資源 (bars heikinashi:={\"symbol\":\"TWSE:2330\",\"session\":\"regular\"} 1D)",
       "source_sha256": "5585a9bbe6f46020f6fcfd013cbc20b7dc894064219d9d4b77ec39e1186a9b96",
       "spellings": [
         "=",
@@ -4449,7 +4449,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "第 4 行，第 11 欄：測試行情未提供此外部資源 (bars)",
+      "message": "第 4 行，第 11 欄：測試行情未提供此外部資源 (bars heikinashi:TWSE:2330 1D)",
       "source_sha256": "e707e8fd1c7dc8d742bd313e9f8460603ea0852c57ef0583777fb0a050dc6c73",
       "spellings": [
         ":",
@@ -4511,7 +4511,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "第 4 行，第 12 欄：測試行情未提供此外部資源 (bars)",
+      "message": "第 4 行，第 12 欄：測試行情未提供此外部資源 (bars ={\"inputs\":{\"lb\":3},\"symbol\":\"TWSE:2330\",\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"} 1D)",
       "source_sha256": "c527069423cc02ce8bb703178cd7abf1791076da06fd7b089ab392efc3a17498",
       "spellings": [
         "=",
@@ -4537,7 +4537,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "第 4 行，第 14 欄：測試行情未提供此外部資源 (bars)",
+      "message": "第 4 行，第 14 欄：測試行情未提供此外部資源 (bars ={\"inputs\":{\"reversalAmount\":1.0},\"symbol\":\"TWSE:2330\",\"type\":\"BarSetKagi@tv-prostudies-73!\"} 1D)",
       "source_sha256": "223f506cff72d0b6356bce6e5c84bc32ff884db271752db1692bf0428a5adc7b",
       "spellings": [
         "=",
@@ -8315,7 +8315,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (library)",
+      "message": "測試行情未提供此外部資源 (library userName Point)",
       "source_sha256": "639a91c7f3b46bf5230b780dcc5d93f849566d2b520d19c55ff98d56639300ea",
       "spellings": [
         "/",
@@ -8434,7 +8434,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (library)",
+      "message": "測試行情未提供此外部資源 (library TradingView PivotLabels)",
       "source_sha256": "9123f1a861f87fb313351483209007e57f68cbea6e3d389fafadac33778a2bac",
       "spellings": [
         "/",
@@ -8477,7 +8477,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (library)",
+      "message": "測試行情未提供此外部資源 (library userName Signal)",
       "source_sha256": "66da6fd89bbfc4cae7828a5d29219c6801e28132c8398bc17cd45713d807148b",
       "spellings": [
         "*",
@@ -8526,7 +8526,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (library)",
+      "message": "測試行情未提供此外部資源 (library PineCoders AllTimeHighLow)",
       "source_sha256": "ee5fd190b8368f8eecd410a92019c36234aa4b7d48e23c83159e8439c5c7ce7f",
       "spellings": [
         "/",
@@ -9710,7 +9710,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars ={\"inputs\":{},\"symbol\":\"TWSE:2330\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"} D)",
       "source_sha256": "f5014da04c00a49b8ed09c11d77f35b4364daf66519c235a0496bf094dc584d5",
       "spellings": [
         "=",
@@ -9736,7 +9736,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars ={\"inputs\":{},\"symbol\":\"2330\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"} D)",
       "source_sha256": "0827d922a0931aead0b9201cfc8d46e06a785e5462c4845c26d110bdd1c48bb9",
       "spellings": [
         "=",
@@ -9769,7 +9769,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars ={\"inputs\":{},\"symbol\":\"TWSE:2330\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"} D)",
       "source_sha256": "2a35555bfe69a02dc22ea3468980cd405f96aeaff6364802f0edc01aaaddfa0c",
       "spellings": [
         ":",
@@ -9832,7 +9832,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars ={\"inputs\":{\"lb\":3},\"symbol\":\"TWSE:2330\",\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"} D)",
       "source_sha256": "9a472b8b423a5bd060e3eca831a196ca7fc960ad808e9915b8c88cb430af24a9",
       "spellings": [
         "=",
@@ -9857,7 +9857,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars ={\"inputs\":{\"lb\":3},\"symbol\":\"TWSE:2330\",\"type\":\"BarSetPriceBreak@tv-prostudies-34!\"} D)",
       "source_sha256": "572653066d56bac7ea8c035b615af102e2d0691ed8e7fe99f4699735462fa2ae",
       "spellings": [
         "=",
@@ -9912,7 +9912,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars AMEX:SPY 1D)",
       "source_sha256": "05f5d3ab3a0382f91675e41fe62dc17b5c9eea172f0167a055f02f8d6e70335a",
       "spellings": [
         "-",
@@ -9943,7 +9943,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (events)",
+      "message": "測試行情未提供此外部資源 (events financial TWSE:2330)",
       "source_sha256": "a8d641cd84419eb17563e8d7d6610605e760ca985a7176dc874fd5f3a9175100",
       "spellings": [
         "=",
@@ -9968,7 +9968,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 60)",
       "source_sha256": "8fe51cf561690c9ec060e3f1bb8748417b8ad0ddd0cb53a3530a1db30114d3e1",
       "spellings": [
         ":",
@@ -10007,7 +10007,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (events)",
+      "message": "測試行情未提供此外部資源 (events financial TSX:SHOP)",
       "source_sha256": "3b29e70be3eba9d060118d56cc5a6d5e9926e4c6d48ebfa3d7c2c117e39e71b9",
       "spellings": [
         "*",
@@ -10070,7 +10070,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 30)",
       "source_sha256": "67fa88784bbe646cf625a8eff03ff909967e531266d777c54b1b520be8a33fc4",
       "spellings": [
         ":",
@@ -10113,7 +10113,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars AMEX:SPY D)",
       "source_sha256": "d92254221484ec71c82b5ed4a491cebe0751ff2b96af317e23f7c6b01a25f65a",
       "spellings": [
         "!=",
@@ -10151,7 +10151,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars AMEX:SPY D)",
       "source_sha256": "4ae50f3b15cc730bf0c90492c10ed85013b2f0076539467dd52ccdcefa86aaa9",
       "spellings": [
         "!=",
@@ -10192,7 +10192,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars OANDA:EURUSD D)",
       "source_sha256": "b01e884dbf565b1380017796fd645ed9b4e460b7644a293f0df7a7139bcd6d4e",
       "spellings": [
         "+",
@@ -10330,7 +10330,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars NASDAQ:AAPL 240)",
       "source_sha256": "edf962708e00208184b573079eb606d99923547e5c97e3c39c805fc565e59ca0",
       "spellings": [
         "+",
@@ -10358,7 +10358,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars NASDAQ:AAPL 240)",
       "source_sha256": "82e3897a3ff05335738d0e73a8bade8541845350d4d12b561f4f001b40c3dda1",
       "spellings": [
         "+",
@@ -10384,7 +10384,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 240)",
       "source_sha256": "0efaf15e99901148ac41aa0cd9a9de968bcbdc6eef04f5a2aa86c08587065eb8",
       "spellings": [
         "=",
@@ -10450,7 +10450,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 360)",
       "source_sha256": "8c875a191216f0b49acbfbbcf9ef310c72da948d8e978a67986cfa0c385ddc66",
       "spellings": [
         "/",
@@ -10493,7 +10493,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 2D)",
       "source_sha256": "51ed75307fbfa0394e9ef75e4d45fb64e09884a4ba1cdd2261b55adbec5541d0",
       "spellings": [
         "*",
@@ -10543,7 +10543,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars SPY D)",
       "source_sha256": "9df1b34260dc40da35881e7bed127d34451c39bb4b3050474fceab66a4dbb7fe",
       "spellings": [
         "-",
@@ -10583,7 +10583,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 240)",
       "source_sha256": "7de64ce3854e159b560ba9aa6c13e0cf5d951286597e680c143c2c020b3ea491",
       "spellings": [
         ":",
@@ -10628,7 +10628,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 480)",
       "source_sha256": "210cf5a056d7509534a7913738c723b293c3a4c55e3d47880622a2de15ae9ada",
       "spellings": [
         "*",
@@ -10735,7 +10735,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 30)",
       "source_sha256": "8948d69e35bcffa6f0eef7a5934c4815623978881de982f25157b330de9728bf",
       "spellings": [
         "-",
@@ -10787,7 +10787,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars NASDAQ:AAPL D)",
       "source_sha256": "05d147c57b72ac5ec43695c45c34eccf8a58b7095db822ee602fbf83e82ac418",
       "spellings": [
         ":",
@@ -10862,7 +10862,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 1)",
       "source_sha256": "e405dacb573f841be953ee9e72c1d21070f352b09f539dbe3bd11a4e480062f2",
       "spellings": [
         "+",
@@ -10910,7 +10910,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 72)",
       "source_sha256": "8eed40ca863a2ed7ecd5b7426083c36a4ea3823e3235aa9dfa091a2584806447",
       "spellings": [
         "+",
@@ -10995,7 +10995,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 1)",
       "source_sha256": "1123aa3253db89bd3a868e706cca7348897cae28e5eb71a96a4948ffcb3ff0be",
       "spellings": [
         ":",
@@ -11047,7 +11047,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars ={\"adjustment\":\"dividends\",\"symbol\":\"TWSE:2330\"} D)",
       "source_sha256": "d1f0636202d61457b65bc5246f9dbcae98e3df71065ff22e1a2d90b5743e235c",
       "spellings": [
         "!=",
@@ -11093,7 +11093,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars NYSE:PFE D)",
       "source_sha256": "972b391e85a0cd1bdb9c74de64f9c253f54bcc37068aabe46b0f4d24211276a1",
       "spellings": [
         "!=",
@@ -11231,7 +11231,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 10D)",
       "source_sha256": "5936b3c8cc7cce26b3959104d6dfdb5e244fa0a173855735a73317c8d97016c6",
       "spellings": [
         "*",
@@ -11274,7 +11274,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 10D)",
       "source_sha256": "f910343055d959f257964bc360a8b96e16d5328608c050beb587a69efaf4c761",
       "spellings": [
         "*",
@@ -11319,7 +11319,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 1)",
       "source_sha256": "ecc55739a30d4bf48d8d675c8414b6fe9f3b5afd60a25a5ed4d4ee619834cc7e",
       "spellings": [
         ":",
@@ -11357,7 +11357,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 1)",
       "source_sha256": "99f06dd7d51ed301a5a70a59803ba478e66c585cbb1925d02504ad5c4b99ea01",
       "spellings": [
         ":",
@@ -11399,7 +11399,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TRYUSD * USDKRW 1D)",
       "source_sha256": "ae6323a0fa5afdb77911341afd4ebe1531ebd2050d9f519070d279123ac68fc0",
       "spellings": [
         "=",
@@ -11435,7 +11435,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (events)",
+      "message": "測試行情未提供此外部資源 (events dividends TWSE:2330)",
       "source_sha256": "f61c983d22d228a5b40b1a8e0b69dd7c538c8c57bcfff784c714c8ddcd6f6244",
       "spellings": [
         "=",
@@ -11498,7 +11498,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (events)",
+      "message": "測試行情未提供此外部資源 (events quandl BCHAIN/HRATE)",
       "source_sha256": "8fb933b8b863aa634a22e04217f3b3ffabf5726e0d4edd3ec344c40df0982c87",
       "spellings": [
         "*",
@@ -11534,7 +11534,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (events)",
+      "message": "測試行情未提供此外部資源 (events financial TWSE:2330)",
       "source_sha256": "aa97f8d8043ccc9472fd7d00619d89bccfc03ec160c33f52958aaf934b941445",
       "spellings": [
         ":",
@@ -11573,7 +11573,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (events)",
+      "message": "測試行情未提供此外部資源 (events financial TWSE:2330)",
       "source_sha256": "770c5106680571aa5d3519cfb9b788f4b52e73beef70636feb033e148db50778",
       "spellings": [
         "*",
@@ -11620,7 +11620,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (events)",
+      "message": "測試行情未提供此外部資源 (events economic US)",
       "source_sha256": "aca981e3aaf743cd6c2758f7cfa49472ed302203eff7b70d4e4fb1955ed4c25c",
       "spellings": [
         "=",
@@ -11655,7 +11655,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (seed)",
+      "message": "測試行情未提供此外部資源 (seed seed_crypto_santiment BTC_SENTIMENT_POSITIVE_TOTAL)",
       "source_sha256": "0bdf6e9244efdf47d64600cb9649364a423fe13c3c613f200885d8dd8f572a49",
       "spellings": [
         "=",
@@ -12434,7 +12434,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars NASDAQ:AAPL D)",
       "source_sha256": "418585a09e9a5e1a6b5683d654e14aaf0a0cc855393120a2f03a35ef4c0c18c1",
       "spellings": [
         "=",
@@ -12458,7 +12458,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars ={\"session\":\"extended\",\"symbol\":\"NASDAQ:AAPL\"} D)",
       "source_sha256": "8e73338208baf033f26bb6db4ac2434a778a2930bb20ae103d1b226a4eddda6d",
       "spellings": [
         "=",
@@ -12485,7 +12485,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars NASDAQ:AAPL D)",
       "source_sha256": "c4c4876389d9ef36d87ae142b82db033d0338f5b9e594b1215b95ac404142389",
       "spellings": [
         "=",
@@ -12512,7 +12512,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars NASDAQ:AAPL D)",
       "source_sha256": "85300f2c1cbc4a840ddcb0ef2c572ccfc57de08da06eaefafcb527f0048f8295",
       "spellings": [
         "=",
@@ -14205,7 +14205,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (events)",
+      "message": "測試行情未提供此外部資源 (events currency_rate TWD)",
       "source_sha256": "87311de067e0949a518f14e47b23d980b315784ca5b2af4df09cbb51138238ea",
       "spellings": [
         "-",
@@ -16083,7 +16083,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars NSE:BANKNIFTY 1D)",
       "source_sha256": "46b7aa5cb289551977db0ad073e760a63ccc5f84236afef5506a0cef2f2e0301",
       "spellings": [
         "+",
@@ -16813,7 +16813,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 42)",
       "source_sha256": "94b3e4a6e13b2deda7620bffcd5af9546cae07615dca0bd2b851a6bdbe9daa31",
       "spellings": [
         "+",
@@ -17357,7 +17357,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (library)",
+      "message": "測試行情未提供此外部資源 (library TradingView ta)",
       "source_sha256": "d9cb3d5b5730d828579658c14c8ba38c213185f5ff329e6070ed2e9e00a2468d",
       "spellings": [
         "!=",
@@ -17502,7 +17502,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars BINANCE:ETHUSDT 1D)",
       "source_sha256": "ae4548a4fdc6274f1f6538d9894c75b485938747678fc759492b6ca4136d7fd9",
       "spellings": [
         "!=",
@@ -17616,7 +17616,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (library)",
+      "message": "測試行情未提供此外部資源 (library PineCoders Time)",
       "source_sha256": "42eec8b4c1215de03f4792679ec987ce706b33775b95218b7e953517f764e8e3",
       "spellings": [
         "*",
@@ -17754,7 +17754,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (library)",
+      "message": "測試行情未提供此外部資源 (library TradingView ta)",
       "source_sha256": "aa2c9861ed8bc7217384bd3f86007609cc7cdb3c843f8cc16955590e31674363",
       "spellings": [
         "/",
@@ -18526,7 +18526,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (library)",
+      "message": "測試行情未提供此外部資源 (library PineCoders getSeries)",
       "source_sha256": "f483df29f5e74e8fb8d49ab80782f8f157ce67e5ae219c055e5920c15989da23",
       "spellings": [
         "+",
@@ -18897,7 +18897,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (library)",
+      "message": "測試行情未提供此外部資源 (library PineCoders ConditionalAverages)",
       "source_sha256": "de92b1db6baded23ea056ee591b59ea3a579c9bd3c244af209cd1d72012c8fed",
       "spellings": [
         "/",
@@ -19006,7 +19006,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (library)",
+      "message": "測試行情未提供此外部資源 (library PineCoders VisibleChart)",
       "source_sha256": "78c60bdb8795f3effea1cdfad3c477d75c735ef15f32598837680ed022a35fec",
       "spellings": [
         "*",
@@ -19278,7 +19278,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 4D)",
       "source_sha256": "a970f8ea34b5781ed383f667caa20943a9f486c748b01ab67065322e6a4c8fba",
       "spellings": [
         "*",
@@ -19364,7 +19364,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 60)",
       "source_sha256": "0363d31e508a3a87b7491e30046cfa6361af1106e43f3004e4ab515e1b998f4d",
       "spellings": [
         "=",
@@ -19389,7 +19389,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 60)",
       "source_sha256": "bb76d34bf200d0ee5175efe497c70ea52224780ccc306d470c674089bbfb1c6c",
       "spellings": [
         ":",
@@ -19723,7 +19723,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 1)",
       "source_sha256": "7f0a8fc9b3f94bd23dcebc3fe09d668c951ab3729a571bec7ad386760334809c",
       "spellings": [
         "+",
@@ -19768,7 +19768,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 1)",
       "source_sha256": "87b27aa3f41377592da7cf3f9ebfbdb564ea8109d9d6884ee8e84b2679a23955",
       "spellings": [
         "+",
@@ -19806,7 +19806,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 1)",
       "source_sha256": "1797ecf6d801c8e6d0010891dda07048587ed016d5028e8439ae774239a9dc01",
       "spellings": [
         "+",
@@ -20722,7 +20722,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars BINANCE:BTCUSD D)",
       "source_sha256": "bbf83445c8f1136e5e680c587580a164213699918f24dbebb63f15a4aef5bbef",
       "spellings": [
         "+",
@@ -21516,7 +21516,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 144)",
       "source_sha256": "6528c4cef150da5686a7db906dd2b85dcbe3f514c467ee4dcfa2e3c913a06738",
       "spellings": [
         "+=",
@@ -22552,7 +22552,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars EURUSD D)",
       "source_sha256": "79d6e679dd4e89f460f41514dca0adbe0f73e6143f1b1412cd51dc62800ae87c",
       "spellings": [
         "+=",
@@ -24054,7 +24054,7 @@
       ],
       "documentedValues": {
         "x0": {
-          "expected": 1,
+          "expected": 1.0000000000000002,
           "compared": 96,
           "differences": 0
         },
@@ -24064,7 +24064,7 @@
           "differences": 0
         },
         "x2": {
-          "expected": 3,
+          "expected": 2.999999999999999,
           "compared": 96,
           "differences": 0
         }
@@ -25449,7 +25449,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars AAPL D)",
       "source_sha256": "0b1bab14de7b6d4bebb0bcc78ffa4ad309c172fdfc3c1049a8644ccd6eb96743",
       "spellings": [
         "=",
@@ -25912,7 +25912,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars BATS:AAPL 1D)",
       "source_sha256": "448ee5e6337816c3e868157c92b162c36c19a5960dfeac4bd46635950a802167",
       "spellings": [
         "+",
@@ -26229,7 +26229,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (events)",
+      "message": "測試行情未提供此外部資源 (events financial AMEX:SPY)",
       "source_sha256": "7834b10e9fb081734d2f227c35e6c0a0f7193c981f7c2bcf118c6b3c866c569b",
       "spellings": [
         "=",
@@ -28219,7 +28219,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars TWSE:2330 1)",
       "source_sha256": "62aaf0ab067a4cb1be5d47c9360a75dad9d9a40fb6e1b86ce8e0c9a5571d41ff",
       "spellings": [
         "+=",
@@ -28729,7 +28729,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars ={\"inputs\":{},\"symbol\":\"TWSE:2330\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"} D)",
       "source_sha256": "46e9265e0034d802eccf0243366cd87e54cd4b3847dc3568b6c77aaad27dda3c",
       "spellings": [
         "*",
@@ -28766,7 +28766,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars ={\"inputs\":{},\"symbol\":\"TWSE:2330\",\"type\":\"BarSetHeikenAshi@tv-basicstudies-60!\"} D)",
       "source_sha256": "653a45155d3f6dc01d58862d69c90c50c6401ac32891b192262f76ff32a62b19",
       "spellings": [
         "*",
@@ -29196,7 +29196,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars BINANCE:BTCUSDT D)",
       "source_sha256": "67f3ad815ab8c58e6f19646ece461e3080f7bf3ae476bb4c7fe2874270e8cd11",
       "spellings": [
         "=",
@@ -29230,7 +29230,7 @@
       "rendered": false,
       "warnings": 0,
       "status": "fixture-data",
-      "message": "測試行情未提供此外部資源 (bars)",
+      "message": "測試行情未提供此外部資源 (bars BINANCE:BTCUSDT D)",
       "source_sha256": "a2220c3329ddf5405eaed64d14d26f13bb31b28923a2440abe06219fbae71269",
       "spellings": [
         "=",
