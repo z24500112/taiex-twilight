@@ -6952,7 +6952,7 @@ export function taiwanStockHistoryEvidence(report,hash){
 export function taiwanMinuteConstituentEvidence(report,hash) {
   if(report?.fixture!==minuteConstituentFixture||report.bindingFixture!==minuteBindingFixture||
     !/^[a-f0-9]{64}$/.test(report.runtime_sha256)||(hash&&report.runtime_sha256!==hash)||
-    sha256(JSON.stringify(report))!=='ce602bd7246f3f17d7243d2e6251abb82a16f19674f03821648b5a6fa51cdd18')return false
+    sha256(JSON.stringify(report))!=='9e59d3c9c5a06b4cc11095ec039de251fe58ee1e365d2d39e095cf7372b30e4b')return false
   const fixture=verifiedTaiwanReplayInput(minuteConstituentFixture,'76873836b5927b4c140ae9e02260e647256db66b085daedc02b4683e564eeee1')
   const binding=verifiedTaiwanReplayInput(minuteBindingFixture,'0127cebdca81f31346eafee5205cffc715828b2e5febb14a3de85e774597091c')
   if(!fixture||!binding||sha256(fixture)!==report.fixture_sha256||sha256(binding)!==report.binding_sha256)return false
@@ -7130,7 +7130,7 @@ export function taiwanCalculationModeEvidence(report,hash) {
   const fixture='pine-tv-taiwan-calculation-modes-20261128.json'
   const digest='6c472881cf05db1a0a8759a1eed1375a9a59cc8cb32a0aeed596b6c18a465609'
   if(report?.fixture!==fixture||report.fixture_sha256!==digest||(hash&&report.runtime_sha256!==hash)||
-    sha256(JSON.stringify(report))!=='96c2277d865c195c37bc87a6de3d80221976f5eaaaace800b974dc4d8ecf90ab')return
+    sha256(JSON.stringify(report))!=='44f375a99cf321a9f20de61731515fcdf4318dc7b06489157d8de09ba61b0131')return
   const raw=verifiedTaiwanReplayInput(fixture,digest)
   if(!raw)return
   const spec=JSON.parse(raw)

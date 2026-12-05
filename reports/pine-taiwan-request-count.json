@@ -1,5 +1,5 @@
 {
-  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
   "fixture": "pine-tv-taiwan-request-count-20261125.json",
   "fixture_sha256": "86245110e4e2ea99714c3afebc30026f62eeb41435e367341de790d4da80a2c8",
   "inputs": "pine-tv-taiwan-atr-windows-20261125.json",
@@ -13,6 +13,15 @@
     "site_sha256": "a83923ab5d85d96b18d7011d92d60b37c4a20f52074f2e843a970885cc413d4d",
     "calendar": "pine-site-calendar-multiples-20261124.json",
     "calendar_sha256": "2f99a55f5bdbb092869fa898f0fe03744fc674f3a77c8fc6238ce0c2fb0ff6b5"
+  },
+  "baseline": {
+    "runtime_sha256": "a86f5aeebf94d6d4fbfb566c99fdb68fdb816e65cb5d7e28e2dc9c8fe3f0d326",
+    "summary": {
+      "diagnostics": 24,
+      "diagnosticsMatched": 8,
+      "values": 9,
+      "valuesMatched": 7
+    }
   },
   "diagnostics": [
     {
@@ -712,14 +721,5 @@
     "diagnosticsMatched": 24,
     "values": 9,
     "valuesMatched": 9
-  },
-  "baseline": {
-    "runtime_sha256": "a86f5aeebf94d6d4fbfb566c99fdb68fdb816e65cb5d7e28e2dc9c8fe3f0d326",
-    "summary": {
-      "diagnostics": 24,
-      "diagnosticsMatched": 8,
-      "values": 9,
-      "valuesMatched": 7
-    }
   }
 }
