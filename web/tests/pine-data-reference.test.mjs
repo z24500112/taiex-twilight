@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
-import {readFileSync} from 'node:fs'
+import {mkdtempSync,readFileSync,writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {gunzipSync} from 'node:zlib'
 import test from 'node:test'
 import {pineSpellings} from '../scripts/pine-spellings.mjs'
+import {releasePending,releasePendingFile} from '../scripts/pine-coverage.mjs'
 import {taiwanCollectionLoopEvidence,taiwanFunctionOverloadEvidence,taiwanMethodDispatchEvidence,taiwanQuarterlyPrecisionEvidence} from '../scripts/pine-coverage.mjs'
 import {taiwanQuoteTableEvidence,taiwanScriptNameEvidence,taiwanTableRowEvidence,taiwanTableIndexEvidence,taiwanNamedTableCellEvidence} from '../scripts/pine-coverage.mjs'
 import {measureTable,compareTable,blueTableCell} from '../scripts/pine-table-pixels.cjs'
@@ -990,8 +993,31 @@ test('the Taiwan release lists only v6, with native stock evidence and unavailab
     assert.match(row.evidence,/pine-taiwan-equity-extremes\.json/)
     assert.match(row.evidence,/pine-taiwan-margin-calls\.json/)
   }
-  const outstanding=rows.filter(row=>row.status!=='已通過官方對照'||!row.evidence)
-  assert.throws(assertPineRelease,new RegExp('台股 Pine v6 清單共 '+rows.length+' 項，仍有 '+outstanding.length+' 項'))
+  const listed=releasePending(), key=row=>row.version+'|'+row.kind+'|'+row.name
+  const outstanding=rows.filter(row=>(row.status!=='已通過官方對照'||!row.evidence)&&!listed.has(key(row)))
+  assert.throws(assertPineRelease,new RegExp('台股 Pine v6 清單共 '+rows.length+' 項，仍有 '+outstanding.length+' 項待核對（另有 '+listed.size+' 項明列待驗證）'))
+})
+
+test('the release leaves pending only the listed financial rows, each in the v6 list with its reason',()=>{
+  const listed=releasePending(), rows=coverageRows(undefined,{taiwanStocks:true})
+  const keys=new Set(rows.map(row=>row.version+'|'+row.kind+'|'+row.name))
+  assert.ok(listed.size>100)
+  for(const [key,row] of listed){
+    assert.ok(keys.has(key),key)
+    assert.match(row.reason,/^財報/)
+    assert.ok(['財報欄位與期間','官方範例財報欄位','Functions','Variables'].includes(row.kind),key)
+  }
+  assert.deepEqual([...listed.values()].filter(row=>row.kind==='Functions').map(row=>row.name).sort(),['request.earnings','request.financial'])
+  // Each listed row names its version, kind, name and reason, once.
+  const directory=mkdtempSync(join(tmpdir(),'pine-pending-')), file=join(directory,'pending.json')
+  const entry={version:6,kind:'財報欄位與期間',name:'TOTAL_REVENUE/FQ',reason:'財報：本站沒有資料'}
+  for(const [rows,error] of [[[{...entry,reason:' '}],/原因/],[[{...entry,version:5}],/v6/],[[entry,entry],/重複/]]){
+    writeFileSync(file,JSON.stringify({rows}))
+    assert.throws(()=>releasePending(file),error)
+  }
+  writeFileSync(file,JSON.stringify({rows:[entry]}))
+  assert.equal(releasePending(file).size,1)
+  assert.equal(releasePendingFile.pathname.endsWith('/web/pine-release-pending.json'),true)
 })
 
 test('strategy equity requires each native chart, same-input candles, fee timing and the paired trade ledger',()=>{

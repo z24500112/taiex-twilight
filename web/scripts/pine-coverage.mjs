@@ -12818,11 +12818,36 @@ export function assertTaiwanSyntheticResults(grids,version) {
     throw Error('完整 Pine 相容驗收未完成，台股百分比格距的資料合併與即時差異仍待通過。')
 }
 
-export function assertPineRelease(hash,rendererHash) {
-  const items=coverageRows(hash,{...taiwanPineReleaseScope,rendererHash})
-  const outstanding=items.filter(item=>item.status!=='已通過官方對照'||!item.evidence)
+// The release names the rows it leaves pending, each with its reason: the
+// site has no data to compare them with TradingView (financial statements
+// above all). Every other row has to pass, and a listed row that passes or
+// is no longer in the list has to leave it.
+export const releasePendingFile = new URL('../pine-release-pending.json',import.meta.url)
+const releaseRowKey=row=>row.version+'|'+row.kind+'|'+row.name
+export function releasePending(file=releasePendingFile) {
+  const rows=JSON.parse(readFileSync(file,'utf8')).rows
+  if(!Array.isArray(rows))throw Error('明列待驗證清單格式錯誤')
+  const listed=new Map()
+  for(const row of rows){
+    if(row?.version!==6||typeof row.kind!=='string'||typeof row.name!=='string'||typeof row.reason!=='string'||!row.reason.trim())
+      throw Error('明列待驗證項目須有 v6 版本、類別、名稱與原因 · '+JSON.stringify(row))
+    if(listed.has(releaseRowKey(row)))throw Error('明列待驗證項目重複 · '+row.kind+' '+row.name)
+    listed.set(releaseRowKey(row),row)
+  }
+  return listed
+}
+
+export function assertPineRelease(hash,rendererHash,pendingFile=releasePendingFile) {
+  const items=coverageRows(hash,{...taiwanPineReleaseScope,rendererHash}), listed=releasePending(pendingFile)
+  const passed=item=>item.status==='已通過官方對照'&&item.evidence
+  const outstanding=items.filter(item=>!passed(item)&&!listed.has(releaseRowKey(item)))
   if(!items.length||outstanding.length)
-    throw Error('完整 Pine 相容驗收未完成，台股 Pine v6 清單共 '+items.length+' 項，仍有 '+outstanding.length+' 項待核對。')
+    throw Error('完整 Pine 相容驗收未完成，台股 Pine v6 清單共 '+items.length+' 項，仍有 '+outstanding.length+' 項待核對'+
+      (listed.size?'（另有 '+listed.size+' 項明列待驗證）':'')+'。')
+  const byKey=new Map(items.map(item=>[releaseRowKey(item),item]))
+  const stale=[...listed.values()].filter(row=>!byKey.has(releaseRowKey(row))||passed(byKey.get(releaseRowKey(row))))
+  if(stale.length)
+    throw Error('明列待驗證清單有 '+stale.length+' 項已通過或不在台股 Pine v6 清單，請移除 · '+stale.slice(0,5).map(row=>row.kind+' '+row.name).join('、'))
   const read=name=>{
     const file=new URL(name,parityDirectory)
     const report=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):undefined
@@ -12920,6 +12945,7 @@ export function assertPineRelease(hash,rendererHash) {
     c.version===6&&c.id===id&&replayed(c.native)&&replayed(c.independent)))||
      !['replay-current','replay-april','replay-august'].every(id=>renko.replayChecks?.replay?.some(c=>c.id===id&&replayed(c.withSiteWidth))))
     throw Error('台股 Pine v6 的合成商品、ATR 格距與不同截止日的回放仍待核對。')
+  return {rows:items.length,passed:items.length-listed.size,pending:listed.size}
 }
 
 function assertAllVersionsRelease(hash, rendererHash) {
@@ -13133,7 +13159,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   if (checking) {
     if(historical) assertAllVersionsRelease()
-    else assertPineRelease(runtimeHash,rendererHash)
+    else {
+      const {rows,passed,pending}=assertPineRelease(runtimeHash,rendererHash)
+      process.stdout.write('台股 Pine v6 清單共 '+rows+' 項：'+passed+' 項通過，'+pending+' 項明列待驗證。\n')
+    }
   } else {
     process.stdout.write(coverageCSV(runtimeHash,{taiwanStocks,allVersions:historical,rendererHash}))
   }
