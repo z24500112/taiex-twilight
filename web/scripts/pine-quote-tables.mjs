@@ -5,7 +5,7 @@ import {messagesFromCSV} from '../tests/browser/pine-logs.cjs'
 
 const fixture='pine-tv-taiwan-table-cells-20261202.json'
 const fixtureHash='a5bd74039fe2ff63f6dbe700c38681611c92a5b8779ab96290c156a317209ca1'
-const oracleHash='44fdbbf51f8c58488967f0c8d13acdb21babd9bf5d2b77f54c84026ad8a1e79c'
+const oracleHash='8f2d724b2c8c4eb6e02d4e82ddcd110022891646a5ae864fd67722eb7710224c'
 const beforeHash='5c04c60abcea1f620fe49f7238d2dbda3ebcb56fecd35019ca85dddfb9ceb7e2'
 const digest=value=>createHash('sha256').update(value).digest('hex')
 const validHash=value=>/^[a-f0-9]{64}$/.test(value)
@@ -59,7 +59,7 @@ export function verifyTableRows(run,view,runtime,renderer,read) {
       runtime && runtime!==run.runtime_sha256 || !validHash(view.renderer_sha256) ||
       renderer && renderer!==view.renderer_sha256) return
   if (digest(JSON.stringify([run.cases,run.repeated]))!=='1c4f1e3b7a19596754ec3406b592cc596daecf311eab880f2d544dc08d5f3c14' ||
-      digest(JSON.stringify([view.charts,view.borders]))!=='e4a8e6edfe696a9d8e225364602bea6aa01149afa81e2e12edd9c4c3c7479e93') return
+      digest(JSON.stringify([view.charts,view.borders]))!=='9ccaec8d2a0542bcfe47793c4d5cd46d4e44416bab42a921c75219c704d2acf5') return
   const raw=read(name,hash)
   const before=read('pine-site-taiwan-table-row-metrics-20261202-before.json.gz',
     '6699b53226976757704e9e6320b1932fae846ddb8ccbcf9ff770068fc1f8f884')
@@ -87,7 +87,7 @@ export function verifyTableIndices(run,view,runtime,renderer,read) {
       !validHash(run.runtime_sha256) || run.runtime_sha256!==view.runtime_sha256 ||
       runtime && runtime!==run.runtime_sha256 || !validHash(view.renderer_sha256) ||
       renderer && renderer!==view.renderer_sha256 || !Array.isArray(view.charts) ||
-      digest(JSON.stringify(view.charts))!=='40ce572d12cfb7a2884e1f582a5932781b37432753bf983aa60c8b7f2e7e1c52') return
+      digest(JSON.stringify(view.charts))!=='f5708e1d0007d61564f7a47458b05f818a3da927a1a87a5379103e6a1c9052a5') return
   const raw=read(name,hash)
   if (!raw) return
   const spec=JSON.parse(raw),artifact=ref=>read(ref.file,ref.sha256)

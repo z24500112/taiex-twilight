@@ -392,8 +392,8 @@ test('Taiwan v6 monthly peer prices use independently captured weekly inputs and
   const early=box.trace.find(t=>t.title==='PX peer low' && t.site===98.1)
   assert.equal(early.native,98.099998)
   const weeks=report.cases.filter(c=>c.id.startsWith('weekly-')&&c.id.endsWith('-1W'))
-  assert.equal(weeks.reduce((n,c)=>n+c.inputs.matchedCandles.length,0),868)
-  assert.equal(weeks.reduce((n,c)=>n+c.aligned.compared,0),53816)
+  assert.equal(weeks.reduce((n,c)=>n+c.inputs.matchedCandles.length,0),869)
+  assert.equal(weeks.reduce((n,c)=>n+c.aligned.compared,0),53878)
   for (const series of Object.values(report.directDaily)) assert.deepEqual([series.direct,series.same],[300,300])
   const field=box.nativePeerOnly.columns['PX peer low'], replay=field.replay
   field.replay=box.site.columns['PX peer low'].replay

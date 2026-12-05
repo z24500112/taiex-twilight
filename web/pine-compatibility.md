@@ -470,7 +470,7 @@ node --experimental-strip-types web/tests/browser/pine-taiwan-resolution-units.c
 
 13 個方框與價格差異都能追溯至鴻海的四根週 K，起始交易日為 2022-12-26、2023-01-16、2023-10-23 與 2024-01-22。例如 2023-01-16 當週，本站最低價與收盤價均為 98.1 元。TradingView 在鴻海週 K、組成該週的日 K 及台積電跨股請求均讀到 98.099998 元，在 Pine 算式內也能讀出這個差值。固定本站台積電月 K、原稿與交易時段，只換入從鴻海獨立匯出的週 K，17 欄 × 48 棒共 816 個讀值全部相符。兩邊主圖的時間與開高低收量均已核對，11 月末棒保留匯出時尚未收月的狀態。使用本站原行情的 13 筆差異及各自的對應週已列入報告。[本站行情與獨立週行情的逐棒重播](../reports/pine-taiwan-weekly-inputs.json)
 
-在鴻海、台積電、富邦金、0050 與台半的週 K 上，用同一份原稿呼叫 `request.security_lower_tf()` 取得成分日 K。共有 868 根已收週 K 的主圖與全部日 K 輸入逐筆相同，62 欄共 53,816 個當期讀值一致，含開高低收、時間、成交量及超過該週交易天數時的缺值。週 K 匯出有 300 棒，本站封存行情的起點較晚，`bar_index` 另按實際歷史長度核對。鴻海與台半各自獨立匯出的 300 根日 K 也和對應週線內的日 K 行情一致。[原生匯出與兩種資料來源的重播報告](../reports/pine-taiwan-weekly-inputs.json)
+在鴻海、台積電、富邦金、0050 與台半的週 K 上，用同一份原稿呼叫 `request.security_lower_tf()` 取得成分日 K。共有 869 根已收週 K 的主圖與全部日 K 輸入逐筆相同，62 欄共 53,878 個當期讀值一致，含開高低收、時間、成交量及超過該週交易天數時的缺值。週 K 匯出有 300 棒，本站封存行情的起點較晚，`bar_index` 另按實際歷史長度核對。鴻海與台半各自獨立匯出的 300 根日 K 也和對應週線內的日 K 行情一致。[原生匯出與兩種資料來源的重播報告](../reports/pine-taiwan-weekly-inputs.json)
 
 重播指令為 `node --experimental-strip-types web/tests/browser/pine-taiwan-weekly-inputs.cjs web/dist/pine-preview reports/pine-taiwan-weekly-inputs.json`。
 
