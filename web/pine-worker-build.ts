@@ -228,23 +228,26 @@ export async function workerBundle() {
         // session uses (stockApplyChartUpdate), as TradingView's replay runs
         // each revealed bar as a new bar. A requested timeframe extends only
         // to the chart's last bar. Replay's start and end calculate afresh.
+        // New inputs or a reset can arrive while a calculation runs: that
+        // calculation is then not continued, and the one queued after it
+        // starts over with them.
         for(const [site,replacement] of [
           ['  const klines = toKlines(bars, market.timeframe, market.symbolInfo);\n  const source = {\n    getMarketData: (sym, tf, limit, sDate, eDate) => isChartSeries(sym, tf, market) ? Promise.resolve(klines) : secondaryKlines(fetchSeries, sym, tf, limit, sDate, eDate, syminfoForSymbol(market, sym)),',
             '  const klines = toKlines(bars, market.timeframe, market.symbolInfo);\n  const holder = { klines, tail: void 0 };\n  const chartEnd = () => holder.klines.at(-1)?.closeTime;\n  const source = {\n'+
             '    getMarketData: (sym, tf, limit, sDate, eDate) => isChartSeries(sym, tf, market) ? Promise.resolve(holder.tail !== void 0 && sDate === holder.tail ? holder.klines.filter((k) => k.openTime > sDate) : holder.klines) : secondaryKlines(fetchSeries, sym, tf, limit, sDate, eDate ?? chartEnd(), syminfoForSymbol(market, sym)),'],
           ['    reactsToViewport,\n    ctx\n', '    reactsToViewport,\n    ctx,\n    stockContinuation: { pine, ctx, holder, alerts: (ctx.alerts ?? []).length, warnings: (ctx.warnings ?? []).length }\n'],
           ['    let deferred = req.historyState === "backfill";\n    let lastCtx = null;\n    let running = false;\n',
-            '    let deferred = req.historyState === "backfill";\n    let lastCtx = null;\n    let running = false;\n    let continuation = null, continuedBars = null, continuedRange = void 0;\n'],
+            '    let deferred = req.historyState === "backfill";\n    let lastCtx = null;\n    let running = false;\n    let continuation = null, continuedBars = null, continuedRange = void 0, era = 0;\n'],
           ['      try {\n        const outcome = await runPineStatic({',
-            '      try {\n        const nextBars = getBars();\n        let outcome = continuation && continuedRange === visibleRange && globalThis.stockExtendsChartBars?.(continuedBars, nextBars)\n'+
+            '      try {\n        const nextBars = getBars(), started = era;\n        let outcome = continuation && continuedRange === visibleRange && globalThis.stockExtendsChartBars?.(continuedBars, nextBars)\n'+
             '          ? await continuePineStatic(continuation, nextBars, req.market, req.prepared, token.instanceId, inputs, props, req.alignPlots) : null;\n'+
             '        if (!outcome) outcome = await runPineStatic({'],
           ['        if (stopped) return;\n        lastCtx = outcome.ctx;\n        running = false;\n',
-            '        if (stopped) return;\n        continuation = outcome.stockContinuation ?? continuation;\n        continuedBars = nextBars;\n        continuedRange = visibleRange;\n        lastCtx = outcome.ctx;\n        running = false;\n'],
+            '        if (stopped) return;\n        continuation = started === era ? outcome.stockContinuation ?? continuation : null;\n        continuedBars = nextBars;\n        continuedRange = visibleRange;\n        lastCtx = outcome.ctx;\n        running = false;\n'],
           ['      update: (next, nextProps) => {\n        inputs = { ...inputs, ...next };\n        if (nextProps) props = { ...props, ...nextProps };\n        if (!deferred) void runOnce();',
-            '      update: (next, nextProps) => {\n        inputs = { ...inputs, ...next };\n        if (nextProps) props = { ...props, ...nextProps };\n        continuation = null;\n        if (!deferred) void runOnce();'],
+            '      update: (next, nextProps) => {\n        inputs = { ...inputs, ...next };\n        if (nextProps) props = { ...props, ...nextProps };\n        continuation = null;\n        era++;\n        if (!deferred) void runOnce();'],
           ['      notifyBars: (reason) => {\n        if (reason === "backfill") return;\n        if (reason === "complete") deferred = false;\n        if (!deferred) void runOnce();',
-            '      notifyBars: (reason) => {\n        if (reason === "backfill") return;\n        if (reason === "complete") deferred = false;\n        if (reason === "complete" || reason === "stockReset") continuation = null;\n        if (!deferred) void runOnce();'],
+            '      notifyBars: (reason) => {\n        if (reason === "backfill") return;\n        if (reason === "complete") deferred = false;\n        if (reason === "complete" || reason === "stockReset") { continuation = null; era++; }\n        if (!deferred) void runOnce();'],
           ['function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, alignPlots) {',
             `async function continuePineStatic(state, bars, market, prepared, instanceId, inputs, props, alignPlots) {
   state.holder.klines = toKlines(bars, market.timeframe, market.symbolInfo);

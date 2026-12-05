@@ -34,7 +34,9 @@ function run(source,{resources=()=>{throw Error('unexpected data request')},opti
         if(updates){
           frames.push(model)
           const tick=updates[frames.length-1]
-          if(tick)worker.postMessage(Array.isArray(tick)?{kind:'bars',bars:tick}:tick)
+          // Several messages at once arrive while the first is calculated.
+          if(tick?.messages)for(const message of tick.messages)worker.postMessage(message)
+          else if(tick)worker.postMessage(Array.isArray(tick)?{kind:'bars',bars:tick}:tick)
           else finish(null,{model,frames})
         }
       }
@@ -369,6 +371,29 @@ plot(total)`
   // last bar, and the labels drawn on the bars that were last stay.
   assert.deepEqual(frames[1].labels.map(l=>l.text),[String(totals(5)[4])])
   assert.deepEqual(frames[4].labels.map(l=>l.text),[5,6,7,8].map(n=>String(totals(n)[n-1])))
+})
+
+test('inputs changed during a calculation calculate afresh instead of continuing the one before', async()=>{
+  // The requested context reads barstate.islast, so each calculation waits
+  // for the requested bars; the new input arrives meanwhile.
+  const hourly=bars.flatMap((bar,i)=>Array.from({length:4},(_,h)=>({
+    time:bar.time+h*3600_000,closeTime:bar.time+(h+1)*3600_000,
+    open:i*10+h,high:i*10+h+2,low:i*10+h-1,close:i*10+h+1,volume:100+h
+  })))
+  const source=`//@version=6
+indicator("Input during a calculation")
+k = input.int(1, "Multiplier")
+peer = request.security(syminfo.tickerid, "60", barstate.islast ? close : close)
+plot(close * k + peer * 0)`
+  const resources=(kind,[symbol,frame,range])=>
+    hourly.filter(b=>(range?.from==null||b.time>=range.from)&&(range?.to==null||b.time<=range.to))
+  const shorter=bars.slice(0,7)
+  const {frames}=await run(source,{resources,updates:[
+    {messages:[{kind:'bars',bars:shorter},{kind:'update',inputs:{Multiplier:3}}]},{messages:[]}]})
+  // The calculation on the shorter history shows the first input; the one
+  // after it shows the new input on every bar.
+  assert.deepEqual(values(frames[1]),shorter.map(bar=>bar.close))
+  assert.deepEqual(values(frames[2]),shorter.map(bar=>bar.close*3))
 })
 
 test('Pine v5 and v6 omit unused reads but still evaluate reads used by plots',async()=>{
