@@ -47,81 +47,46 @@ func (s *Server) overview(w http.ResponseWriter, r *http.Request) {
 	})
 }
 func (s *Server) instruments(w http.ResponseWriter, r *http.Request) {
-	date, profile, rule := s.selection(r.Context(), r)
-	q := r.URL.Query()
-	page, size := boundedInt(q.Get("page"), 1, 1, 100000), boundedInt(q.Get("page_size"), 50, 1, 200)
-	listing := q.Get("listing")
-	if listing != "" && listing != "current" && listing != "historical" && listing != "upcoming" {
-		fail(w, 400, "不支援的掛牌狀態")
+	m, msg := s.marketList(r, true)
+	if msg != "" {
+		fail(w, 400, msg)
 		return
 	}
-	tiers := q["capital_tier"]
-	if !research.ValidCapitalTiers(tiers) {
-		fail(w, 400, "股本級距無效")
-		return
-	}
-	order := "watched DESC,(price_date IS NULL),CASE WHEN kind='stock' THEN 0 ELSE 1 END,symbol"
-	switch q.Get("capital_order") {
-	case "asc":
-		order = "paid_capital ASC NULLS LAST,symbol"
-	case "desc":
-		order = "paid_capital DESC NULLS LAST,symbol"
-	case "":
-	default:
-		fail(w, 400, "股本排序方向無效")
-		return
-	}
-	args := []any{date, profile, rule, user(r).ID, q.Get("q"), q.Get("market"), q.Get("signal"), q.Get("watch") == "true", q.Get("direction"), size, (page - 1) * size, q.Get("group_id"), listing, tiers, q.Get("capital_order")}
-	base := `WITH filtered AS(
- SELECT c.paid_capital,c.capital_date,c.capital_tier,i.symbol,i.name,i.market,i.kind,i.industry,i.delisted_on,coalesce(i.listed_on::text,'') AS listed,p.close,p.change,p.volume,p.amount,p.date AS price_date,
- COALESCE(g.list_signal,CASE WHEN i.kind IN ('etf','index','future') THEN 'not_applicable' ELSE 'insufficient' END) list_signal,COALESCE(g.direction,CASE WHEN i.kind IN ('etf','index','future') THEN 'not_applicable' ELSE 'insufficient' END) direction,
- COALESCE(g.status,'missing_data') status,g.metrics,g.missing,g.revision,g.created_at,
- g.evidence->'direction_conditions' AS direction_conditions,
- g.evidence->>'direction_basis' AS direction_basis,
- COALESCE(g.evidence#>'{thresholds,direction_trust_min}',
- (SELECT params->'direction_trust_min' FROM rules WHERE id=$3)) AS direction_trust_min,
- (watch.symbol IS NOT NULL) watched
- FROM instruments i
- LEFT JOIN LATERAL capital_at(i.symbol,i.kind,NULLIF($1,'')::date) c ON true
- LEFT JOIN prices p ON p.symbol=i.symbol AND p.date=NULLIF($1,'')::date
- LEFT JOIN LATERAL(SELECT * FROM signals WHERE symbol=i.symbol AND date=NULLIF($1,'')::date AND profile=$2 AND rule_id=$3 ORDER BY revision DESC LIMIT 1) g ON true
- LEFT JOIN watchlists watch ON watch.symbol=i.symbol AND watch.user_id=$4
- WHERE (i.kind IN ('stock','etf') OR $8 OR $5<>'') AND ($5='' OR i.symbol ILIKE '%'||$5||'%' OR i.name ILIKE '%'||$5||'%')
- AND ($6='' OR i.market=$6 OR ($6='etf' AND i.kind='etf'))
- AND ($7='' OR g.list_signal=$7 OR ($7='insufficient' AND (g.list_signal IS NULL OR g.list_signal='insufficient')))
- AND ($15::text='' OR c.paid_capital IS NOT NULL)
- AND (coalesce(cardinality($14::text[]),0)=0 OR c.capital_tier=ANY($14))
- AND (NOT $8 OR watch.symbol IS NOT NULL)
- AND ($9='' OR g.direction=$9) AND ($12='' OR EXISTS(SELECT 1 FROM watchlist_group_members gm WHERE gm.user_id=$4 AND gm.symbol=i.symbol AND gm.group_id::text=$12))
- AND ($13='' OR ($13='current' AND (i.listed_on IS NULL OR i.listed_on<=CURRENT_DATE) AND (i.delisted_on IS NULL OR i.delisted_on>CURRENT_DATE))
- OR ($13='historical' AND i.delisted_on<=CURRENT_DATE)
- OR ($13='upcoming' AND i.listed_on>CURRENT_DATE AND (i.delisted_on IS NULL OR i.delisted_on>CURRENT_DATE)))
-)
-SELECT to_jsonb(t) FROM(SELECT *,count(*) OVER() total_count FROM filtered ORDER BY ` + order + ` LIMIT $10 OFFSET $11)t`
-	items, e := s.S.JSON(r.Context(), base, args...)
+	items, total, e := s.marketListItems(r.Context(), m, true)
 	if e != nil {
 		s.dbError(w, e)
 		return
 	}
-	total := float64(0)
-	if len(items) > 0 {
-		total, _ = items[0]["total_count"].(float64)
-	}
-	for _, item := range items {
-		item["percent_direction"] = marketPercentDirection(item)
-	}
-	s.marketColumns(r.Context(), items, date)
-	write(w, 200, map[string]any{"items": items, "total": total, "page": page, "page_size": size, "date": date, "profile": profile, "rule_id": rule})
+	s.warmMarketColumns(m.date)
+	write(w, 200, map[string]any{"items": items, "total": float64(total), "page": m.page, "page_size": m.size, "date": m.date, "profile": m.profile, "rule_id": m.rule})
 }
 
 // The market list refreshes every 20 seconds; its columns for a stock and
-// date are read again at most every five minutes.
+// date are read again at most every five minutes. An older value is shown
+// while it is read again in the background, for up to an hour.
 type marketColumnEntry struct {
 	values  map[string]any
 	expires time.Time
 }
 
 var marketColumnCache sync.Map
+
+// marketColumnStale is how long after expiring a value is still shown while
+// it is read again; marketColumnRefresh holds the keys being read again.
+const marketColumnStale = 55 * time.Minute
+
+var marketColumnRefresh sync.Map
+
+// marketColumnCalls holds the stocks being read for the first time.
+type marketColumnCall struct {
+	done   chan struct{}
+	values map[string]any
+}
+
+var marketColumnCalls sync.Map
+
+// At most four stale stocks are read again at once, beside the list's own.
+var marketColumnRefreshSlots = make(chan struct{}, 4)
 
 // Expired entries are removed at most every five minutes, so the cache holds
 // only the stocks and dates read in the last few minutes.
@@ -141,7 +106,7 @@ func sweepMarketColumns(now time.Time) {
 		return
 	}
 	marketColumnCache.Range(func(key, value any) bool {
-		if !now.Before(value.(marketColumnEntry).expires) {
+		if !now.Before(value.(marketColumnEntry).expires.Add(marketColumnStale)) {
 			marketColumnCache.Delete(key)
 		}
 		return true
@@ -174,16 +139,47 @@ func (s *Server) marketColumns(ctx context.Context, items []map[string]any, date
 		go func(item map[string]any) {
 			defer wg.Done()
 			key := inst.Symbol + "|" + date
-			if cached, ok := marketColumnCache.Load(key); ok && time.Now().Before(cached.(marketColumnEntry).expires) {
-				item["market_columns"] = cached.(marketColumnEntry).values
+			if cached, ok := marketColumnCache.Load(key); ok {
+				entry := cached.(marketColumnEntry)
+				item["market_columns"] = entry.values
+				if time.Now().Before(entry.expires) {
+					return
+				}
+				if _, busy := marketColumnRefresh.LoadOrStore(key, true); !busy {
+					go func() {
+						defer marketColumnRefresh.Delete(key)
+						marketColumnRefreshSlots <- struct{}{}
+						defer func() { <-marketColumnRefreshSlots }()
+						ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+						defer cancel()
+						if values, err := research.MarketColumns(ctx, s.S, inst, date); err == nil {
+							marketColumnCache.Store(key, marketColumnEntry{values, time.Now().Add(5 * time.Minute)})
+						}
+					}()
+				}
 				return
 			}
+			// A stock being read for another request (the background warm-up
+			// or another page) is waited for, not read twice.
+			call := &marketColumnCall{done: make(chan struct{})}
+			if other, busy := marketColumnCalls.LoadOrStore(key, call); busy {
+				select {
+				case <-other.(*marketColumnCall).done:
+					if values := other.(*marketColumnCall).values; values != nil {
+						item["market_columns"] = values
+					}
+				case <-ctx.Done():
+				}
+				return
+			}
+			defer func() { marketColumnCalls.Delete(key); close(call.done) }()
 			slots <- struct{}{}
 			defer func() { <-slots }()
 			values, err := research.MarketColumns(ctx, s.S, inst, date)
 			if err != nil {
 				return
 			}
+			call.values = values
 			marketColumnCache.Store(key, marketColumnEntry{values, time.Now().Add(5 * time.Minute)})
 			item["market_columns"] = values
 		}(item)

@@ -147,3 +147,4 @@ label{display:block;font-size:12px;color:#aab9cb;margin-bottom:17px}input,select
 @media(max-width:680px){.metrics-grid.listing-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .stock-header-actions{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap}
+.sort-header{background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap}.sort-header span{font-size:9px;color:#56677e}.sort-header:hover,.sort-header.active{color:#d7bd8c}.sort-header.active span{color:#d7bd8c}.market-export{display:flex;align-items:center;gap:6px;font-size:11px;color:#7d8ea4}.market-export button{font-size:11px;padding:5px 10px}.market-export .notice{margin:0;padding:6px 10px}
