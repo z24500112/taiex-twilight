@@ -1,0 +1,110 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,260 ▼ −2.38% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-all-delete-20261206.pine",
+  "source_sha256": "8edfaac7651e2284eed80aff72ed6c688f028432a6a5651288557a97d4a7789c",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-all-delete-20261206-1D.json.gz",
+      "packed_sha256": "3ca66495e4a0b54bd5f6b9c0560f97888b4de74835628c45fc3e20a6c8d2f783",
+      "json_sha256": "7e10913c16f40ce25fc77044ed9fa6b8ccf8079402475f69e25a6f3d8eb404ff",
+      "captured": "2026-12-05T23:42:10.375Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7860,
+      "plots": 20,
+      "first": "1994-09-05",
+      "last": "2026-12-04",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-all-delete-20261206-60.json.gz",
+      "packed_sha256": "943ef90ba8b558fcf8b4501cd4416cad0828a8abc86ca75549cd61e1a9d7cd2f",
+      "json_sha256": "35556b90780ef8aa2c8453011a1b419f3426918ad781b416e29a34be9f17f5dd",
+      "captured": "2026-12-05T23:42:43.255Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 10000,
+      "plots": 20,
+      "first": "2018-09-12",
+      "last": "2026-12-04",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "line.all",
+      "columns": [
+        "DA_lineAll",
+        "DA_lineAfter",
+        "DA_lineFirst"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "label.all",
+      "columns": [
+        "DA_labelAll",
+        "DA_labelAfter",
+        "DA_labelFirst"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "linefill.all",
+      "columns": [
+        "DA_fillAll",
+        "DA_fillAfter",
+        "DA_fillLines"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "line.delete",
+      "columns": [
+        "DA_lineAfter",
+        "DA_fillLines"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "label.delete",
+      "columns": [
+        "DA_labelAfter"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "linefill.delete",
+      "columns": [
+        "DA_fillAfter"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.rci",
+      "columns": [
+        "RC_close10",
+        "RC_close30",
+        "RC_hl25",
+        "RC_vol9"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.expiration_date",
+      "columns": [
+        "SX_expNa"
+      ]
+    }
+  ]
+}

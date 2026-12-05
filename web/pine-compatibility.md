@@ -74,6 +74,8 @@ v6 對 na 的集合 ID 呼叫內建方法時，原生依類型停止：array 為
 
 合併方式探針（`pine-tv-taiwan-v6-barmerge-20261204`）在台積電日 K 與週 K 以 `request.security` 取週 K，分別指定 `barmerge.gaps_on`、`barmerge.gaps_off`、`barmerge.lookahead_on`（搭配 `close[1]`）、`barmerge.lookahead_off`，以及缺口與前視同時開啟。日 K 1,437 根、週 K 304 根逐棒一致，四個常數列通過。策略方向探針（`pine-tv-taiwan-v6-strategy-directions-20261204`）在均線交叉時分別以 `strategy.long`、`strategy.short` 進場，反向進場即反手。台積電日 K 1,436 根的部位、均價與已平倉筆數逐棒一致。
 
+繪圖集合探針（`pine-tv-taiwan-v6-all-delete-20261206`）於 2026 年 12 月 6 日在台積電日 K（7,860 根）與 60 分 K（10,000 根）執行：每根畫兩條線、一個標籤及兩線間的填色，線與標籤上限各 12，每 4 根刪一次填色、每 3 根刪一次線與標籤，逐棒記錄 `line.all`、`label.all`、`linefill.all` 的數量與最舊物件的座標。自 2021 年起日 K 1,437 根、60 分 K 7,185 根的 9 欄逐棒相符，含刪除線後連帶消失的填色，`line.all`、`label.all`、`linefill.all`、`line.delete`、`label.delete`、`linefill.delete` 通過。股票的 `syminfo.expiration_date` 兩邊均為缺值。`ta.rci`（收盤 10 與 30、hl2 5、成交量 9）的值在最後一兩位有效數字不同，相對差小於 1e-15：以整數排名算出的皮爾森係數，試過置中與未置中、母體與樣本、平方根拆分、乘 100 的位置等 70 多種運算順序，最多只有約 43% 的 K 棒逐位相同，原生值也不是精確值的正確捨入，`ta.rci` 保留待驗證。[原生擷取](../testdata/pine-tv-taiwan-v6-all-delete-20261206.json) · [本站重播](../reports/pine-v6-probe-all-delete.json)
+
 圖表狀態、時間函式與三支 `ta` 探針在 2026 年 12 月 4 日收盤後另擷取台積電 1、10、15、30 分 K，各 10,000 根，1 分 K 從 10 月 12 日起。這些擷取的最後一根都不是即時 K 棒。逐一重播後，圖表狀態 40 列、`ta` 均線 37 列、`ta` 變數 11 列、時間函式 34 列在日 K、60 分 K 與 1、5、10、15、30 分 K 全部一致。
 
 - **週期時間的暖機：** TradingView 圖上載入的 K 棒比擷取多（`seriesBars`：15 分 K 多 260 根、30 分 K 多 737 根），`time("M", "", "UTC")`、`time_close("W", "", "America/New_York")` 在擷取的第一根就有值；重播只有擷取的 10,000 根，第一天是 na，從第二個交易日起一致。依前期輸入不同的規則，`scripts/pine-v6-probe.cjs` 對帶週期的 `time()`／`time_close()` 在擷取早於圖上第一根且晚於核對起點時，從原生值第一次變動的 K 棒起比對，之前的根數記在報告欄位的 `warmup`，屬待驗證。

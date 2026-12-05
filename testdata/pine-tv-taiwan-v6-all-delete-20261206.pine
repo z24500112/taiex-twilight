@@ -1,0 +1,39 @@
+//@version=6
+indicator("P v6 all and delete", overlay=true, precision=10, calc_bars_count=10000, max_lines_count=12, max_labels_count=12)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+ln = line.new(bar_index - 1, low, bar_index, high)
+ln2 = line.new(bar_index - 1, high, bar_index, low)
+lb = label.new(bar_index, high, str.tostring(bar_index))
+lf = linefill.new(ln, ln2, color.new(color.blue, 80))
+plot(array.size(line.all), "DA_lineAll")
+plot(array.size(label.all), "DA_labelAll")
+plot(array.size(linefill.all), "DA_fillAll")
+plot(line.get_x1(array.first(line.all)), "DA_lineFirst")
+plot(label.get_x(array.first(label.all)), "DA_labelFirst")
+if bar_index % 4 == 0
+    linefill.delete(lf)
+plot(array.size(linefill.all), "DA_fillAfter")
+if bar_index % 3 == 0
+    line.delete(ln)
+    label.delete(lb)
+plot(array.size(line.all), "DA_lineAfter")
+plot(array.size(label.all), "DA_labelAfter")
+plot(array.size(linefill.all), "DA_fillLines")
+plot(ta.rci(close, 10), "RC_close10")
+plot(ta.rci(close, 30), "RC_close30")
+plot(ta.rci(hl2, 5), "RC_hl25")
+plot(ta.rci(volume, 9), "RC_vol9")
+plot(na(syminfo.expiration_date) ? 1 : 0, "SX_expNa")
+// @check Variables/line.all DA_lineAll DA_lineAfter DA_lineFirst
+// @check Variables/label.all DA_labelAll DA_labelAfter DA_labelFirst
+// @check Variables/linefill.all DA_fillAll DA_fillAfter DA_fillLines
+// @check line.delete DA_lineAfter DA_fillLines
+// @check label.delete DA_labelAfter
+// @check linefill.delete DA_fillAfter
+// @check ta.rci RC_close10 RC_close30 RC_hl25 RC_vol9
+// @check Variables/syminfo.expiration_date SX_expNa

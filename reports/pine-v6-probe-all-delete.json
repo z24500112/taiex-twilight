@@ -1,0 +1,729 @@
+{
+  "index": "pine-tv-taiwan-v6-all-delete-20261206.json",
+  "index_sha256": "f412279c57d05e9ab2a17771b57db50eec7d55d5b2d5932e86156bdfbed8575b",
+  "program": "pine-tv-taiwan-v6-all-delete-20261206.pine",
+  "source_sha256": "8edfaac7651e2284eed80aff72ed6c688f028432a6a5651288557a97d4a7789c",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-all-delete-20261206-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7860,
+      "status": "model",
+      "columns": {
+        "DA_lineAll": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DA_labelAll": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DA_fillAll": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DA_lineFirst": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DA_labelFirst": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DA_fillAfter": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DA_lineAfter": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DA_labelAfter": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DA_fillLines": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "RC_close10": {
+          "compared": 1437,
+          "differences": 295,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 1665
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 73.78185943161161,
+            "site": 73.7818594316116
+          },
+          "maxRelative": 3.8842280785230567e-16
+        },
+        "RC_close30": {
+          "compared": 1437,
+          "differences": 1027,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 4494
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 75.85441465917668,
+            "site": 75.8544146591767
+          },
+          "maxRelative": 7.370777940505258e-16
+        },
+        "RC_hl25": {
+          "compared": 1437,
+          "differences": 238,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 1059
+          },
+          "first": {
+            "time": "2021-02-05T01:00:00.000Z",
+            "native": 61.55870112510924,
+            "site": 61.558701125109245
+          },
+          "maxRelative": 2.1309273595851188e-16
+        },
+        "RC_vol9": {
+          "compared": 1437,
+          "differences": 1419,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 6336
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 63.333333333333314,
+            "site": 63.33333333333334
+          },
+          "maxRelative": 5.329070518200754e-16
+        },
+        "SX_expNa": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "@lines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@lines.x1": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@lines.y1": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@lines.x2": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@lines.y2": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@lines.extend": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@lines.style": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@lines.color": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 14,
+          "first": {
+            "native": "2962FFFF",
+            "site": null
+          }
+        },
+        "@lines.width": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@labels.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.x": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@labels.y": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@labels.yloc": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@labels.text": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@labels.style": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@labels.color": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@labels.textcolor": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@labels.size": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@labels.textalign": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@labels.tooltip": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@labels.font": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@labels.format": {
+          "compared": 14,
+          "valid": 14,
+          "differences": 0
+        },
+        "@boxes.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@linefills.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@linefills.color": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@linefills.line1": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@linefills.line2": {
+          "compared": 4,
+          "valid": 4,
+          "differences": 0
+        },
+        "@polylines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-all-delete-20261206-60.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "DA_lineAll": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "DA_labelAll": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "DA_fillAll": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "DA_lineFirst": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "DA_labelFirst": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "DA_fillAfter": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "DA_lineAfter": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "DA_labelAfter": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "DA_fillLines": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "RC_close10": {
+          "compared": 7185,
+          "differences": 2288,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 867
+          },
+          "first": {
+            "time": "2021-01-04T02:00:00.000Z",
+            "native": 93.47251667455527,
+            "site": 93.47251667455525
+          },
+          "maxRelative": 4.1692952666064e-16
+        },
+        "RC_close30": {
+          "compared": 7185,
+          "differences": 5391,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 2079
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 96.12127585575637,
+            "site": 96.1212758557564
+          },
+          "maxRelative": 7.179188252109261e-16
+        },
+        "RC_hl25": {
+          "compared": 7185,
+          "differences": 2478,
+          "valid": 7170,
+          "before": {
+            "compared": 2815,
+            "differences": 886
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": 89.44271909999159,
+            "site": 89.44271909999158
+          },
+          "maxRelative": 2.1309273595851188e-16
+        },
+        "RC_vol9": {
+          "compared": 7185,
+          "differences": 7072,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 2759
+          },
+          "first": {
+            "time": "2021-01-04T01:00:00.000Z",
+            "native": -34.99999999999999,
+            "site": -35.00000000000001
+          },
+          "maxRelative": 5.329070518200754e-16
+        },
+        "SX_expNa": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "@lines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@lines.x1": {
+          "compared": 16,
+          "valid": 16,
+          "differences": 0
+        },
+        "@lines.y1": {
+          "compared": 16,
+          "valid": 16,
+          "differences": 0
+        },
+        "@lines.x2": {
+          "compared": 16,
+          "valid": 16,
+          "differences": 0
+        },
+        "@lines.y2": {
+          "compared": 16,
+          "valid": 16,
+          "differences": 0
+        },
+        "@lines.extend": {
+          "compared": 16,
+          "valid": 16,
+          "differences": 0
+        },
+        "@lines.style": {
+          "compared": 16,
+          "valid": 16,
+          "differences": 0
+        },
+        "@lines.color": {
+          "compared": 16,
+          "valid": 16,
+          "differences": 16,
+          "first": {
+            "native": "2962FFFF",
+            "site": null
+          }
+        },
+        "@lines.width": {
+          "compared": 16,
+          "valid": 16,
+          "differences": 0
+        },
+        "@labels.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.x": {
+          "compared": 12,
+          "valid": 12,
+          "differences": 0
+        },
+        "@labels.y": {
+          "compared": 12,
+          "valid": 12,
+          "differences": 0
+        },
+        "@labels.yloc": {
+          "compared": 12,
+          "valid": 12,
+          "differences": 0
+        },
+        "@labels.text": {
+          "compared": 12,
+          "valid": 12,
+          "differences": 0
+        },
+        "@labels.style": {
+          "compared": 12,
+          "valid": 12,
+          "differences": 0
+        },
+        "@labels.color": {
+          "compared": 12,
+          "valid": 12,
+          "differences": 0
+        },
+        "@labels.textcolor": {
+          "compared": 12,
+          "valid": 12,
+          "differences": 0
+        },
+        "@labels.size": {
+          "compared": 12,
+          "valid": 12,
+          "differences": 0
+        },
+        "@labels.textalign": {
+          "compared": 12,
+          "valid": 12,
+          "differences": 0
+        },
+        "@labels.tooltip": {
+          "compared": 12,
+          "valid": 12,
+          "differences": 0
+        },
+        "@labels.font": {
+          "compared": 12,
+          "valid": 12,
+          "differences": 0
+        },
+        "@labels.format": {
+          "compared": 12,
+          "valid": 12,
+          "differences": 0
+        },
+        "@boxes.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@linefills.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@linefills.color": {
+          "compared": 5,
+          "valid": 5,
+          "differences": 0
+        },
+        "@linefills.line1": {
+          "compared": 5,
+          "valid": 5,
+          "differences": 0
+        },
+        "@linefills.line2": {
+          "compared": 5,
+          "valid": 5,
+          "differences": 0
+        },
+        "@polylines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "line.all",
+      "columns": [
+        "DA_lineAll",
+        "DA_lineAfter",
+        "DA_lineFirst"
+      ],
+      "passed": true,
+      "compared": 25866,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "label.all",
+      "columns": [
+        "DA_labelAll",
+        "DA_labelAfter",
+        "DA_labelFirst"
+      ],
+      "passed": true,
+      "compared": 25866,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "linefill.all",
+      "columns": [
+        "DA_fillAll",
+        "DA_fillAfter",
+        "DA_fillLines"
+      ],
+      "passed": true,
+      "compared": 25866,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "line.delete",
+      "columns": [
+        "DA_lineAfter",
+        "DA_fillLines"
+      ],
+      "passed": true,
+      "compared": 17244,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "label.delete",
+      "columns": [
+        "DA_labelAfter"
+      ],
+      "passed": true,
+      "compared": 8622,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "linefill.delete",
+      "columns": [
+        "DA_fillAfter"
+      ],
+      "passed": true,
+      "compared": 8622,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "ta.rci",
+      "columns": [
+        "RC_close10",
+        "RC_close30",
+        "RC_hl25",
+        "RC_vol9"
+      ],
+      "passed": false,
+      "compared": 34488,
+      "differences": 20208
+    },
+    {
+      "kind": "Variables",
+      "name": "syminfo.expiration_date",
+      "columns": [
+        "SX_expNa"
+      ],
+      "passed": true,
+      "compared": 8622,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
+  "passed": false
+}
