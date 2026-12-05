@@ -472,18 +472,18 @@ export async function workerBundle() {
         contents=contents.replace(compiledSlices,`d._stockFixedRequestCount=stockFixedRequestCount;d._stockPlotCount=stockPlotCount;
           d._stockInvalidFixedHeikinAshi=stockInvalidFixedHeikinAshi;
           d._stockRequestExpressions=n===null?undefined:globalThis.stockRequestExpressionPlans(o);
-          d._stockRequestNeeds=o._stockRequestNeeds;
+          d._stockRequestNeeds=o._stockRequestNeeds;d._stockRequestLastBar=o._stockRequestLastBar;
           const replay=stockReplay&&new Function("", "var _r = "+stockAddStringChecks(stockReplay,n)+"\\n; return _r;")();
           if(replay){
             d._stockRequestReplay=replay;
             replay._pineVersion=n;
             replay._stockRequestExpressions=d._stockRequestExpressions;
-            replay._stockRequestNeeds=d._stockRequestNeeds;
+            replay._stockRequestNeeds=d._stockRequestNeeds;replay._stockRequestLastBar=d._stockRequestLastBar;
             replay._ltfSlices=f
           }
           if(d._pineVersion=n,f&&Object.keys(f).length>0){
             for(const g of Object.values(f)){
-              g._pineVersion=n;g._stockRequestExpressions=d._stockRequestExpressions;g._stockRequestNeeds=d._stockRequestNeeds;g._ltfSlices=f;
+              g._pineVersion=n;g._stockRequestExpressions=d._stockRequestExpressions;g._stockRequestNeeds=d._stockRequestNeeds;g._stockRequestLastBar=d._stockRequestLastBar;g._ltfSlices=f;
               if(replay)g._stockRequestReplay=replay
             }
             d._ltfSlices=f
@@ -807,6 +807,21 @@ export async function workerBundle() {
         ]) {
           if(contents.split(site).length!==2)throw Error('Revalidate PineTS dynamic request scope against the installed version')
           contents=contents.replace(site,replacement)
+        }
+        // request.security() replays the script on the requested timeframe in
+        // a new secondary context for every calculation. Read one kept from an
+        // earlier calculation of this session when it still applies
+        // (src/pine-request-reuse.ts), and keep a new one.
+        for(const [site,replacement] of [
+          ['du(t,"request.security");const cr=new tl(t.source,g,_,L,Yt,Ki);',
+            'du(t,"request.security");const stockKept=!L&&!k?globalThis.stockKeptRequest?.(t,fe,E,Yt,Ki):void 0;const cr=stockKept?stockKept.pineTS:new tl(t.source,g,_,L,Yt,Ki);'],
+          ['vt=await (expr&&expr.kind!=="udt"?globalThis.stockRunDirectSecurity(cr,t,E,expr):Lu(t,cr,E))',
+            'vt=stockKept?stockKept.context:await (expr&&expr.kind!=="udt"?globalThis.stockRunDirectSecurity(cr,t,E,expr):Lu(t,cr,E))'],
+          ['t.cache[fe]={pineTS:cr,context:vt,dataVersion:t.dataVersion};',
+            'if(!stockKept&&!L&&!k)globalThis.stockKeepRequest?.(t,fe,E,Yt,Ki,cr,vt);t.cache[fe]={pineTS:cr,context:vt,dataVersion:t.dataVersion};'],
+        ]) {
+          if(contents.split(site).length!==2)throw Error('Revalidate the PineTS secondary context reuse')
+          contents=contents.replace(site,()=>replacement)
         }
         // Taiwanese footprint rows only cover price intervals present in the
         // source. Auction wicks and price gaps do not create empty rows.

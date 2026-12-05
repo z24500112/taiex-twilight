@@ -130,6 +130,29 @@ export function pineVelaCompatibility(): Plugin {
     transform(code, id) {
       const file = id.split('?', 1)[0]
       if (!/[\\/]@luxalgo[\\/]vela[\\/]dist[\\/]chunk-[^/\\]+\.js$/.test(file)) return
+      // Bar replay restarted every script session when it began and ended, so
+      // a script calculated its whole requested history again in a new worker.
+      // A static session now keeps its worker and recalculates on the bars of
+      // the replay, reusing the secondary contexts it kept
+      // (src/pine-request-reuse.ts); a live session still restarts.
+      if (code.includes('  reexecuteIndicators() {')) {
+        for (const [site, replacement] of [
+          ['const mode = this.config.live && !record.prepared.reactsToViewport && record.engine.capabilities.streaming ? "live" : "static";',
+            'const mode = this.config.live && !record.prepared.reactsToViewport && record.engine.capabilities.streaming ? "live" : "static";\n    record.stockSessionMode = mode;'],
+          ['  reexecuteIndicators() {\n    for (const record of this.registry.all()) {\n      if (record.hidden || !record.session) continue;\n',
+            '  reexecuteIndicators(keepStatic = false) {\n    for (const record of this.registry.all()) {\n      if (record.hidden || !record.session) continue;\n' +
+            '      if (keepStatic && record.stockSessionMode === "static") {\n        record.pendingStructural = true;\n        record.pendingCause = "market";\n' +
+            '        this.setLoading(record, true);\n        record.session.notifyBars();\n        continue;\n      }\n'],
+          ['    this.restartChartTypeEngine();\n    this.reexecuteIndicators();\n  }', '    this.restartChartTypeEngine();\n    this.reexecuteIndicators(opts.stockReplay === true);\n  }'],
+          ['    this.setBarSeries(tape.slice(0, cut));\n    this.restartBarConsumers({ blank: true });',
+            '    this.setBarSeries(tape.slice(0, cut));\n    this.restartBarConsumers({ blank: true, stockReplay: true });'],
+          ['        this.setBarSeries(full.length > keep ? full.slice(full.length - keep) : full);\n        this.restartBarConsumers({ blank: false });',
+            '        this.setBarSeries(full.length > keep ? full.slice(full.length - keep) : full);\n        this.restartBarConsumers({ blank: false, stockReplay: true });'],
+        ]) {
+          if (code.split(site).length !== 2) throw Error('Revalidate the Vela replay session reuse')
+          code = code.replace(site, () => replacement)
+        }
+      }
       const tables = code.includes('function mergeRenderPlan(')
       const labelRenderer=code.includes('  drawLabels(ctx, W, H, xOf, yOf) {')
       const indicatorReadouts=code.includes('  readoutRowsFor(model, idx, pricePane, surface) {')

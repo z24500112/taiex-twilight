@@ -20,6 +20,7 @@ import {lowerPineSeeds,parseSeedTicker} from './pine-seed'
 import {finitePineNumber,pineLog,pineMultiply,pinePlotNumber,pineSumResidual} from './pine-numbers'
 import {requirePinePlotLimit} from './pine-plot-budget'
 import type {PineBarChangeReason,PineLog,PineRequestLimit,SeedBar} from './pine-engine'
+import {clearKeptRequests,keepRequest,keptRequest} from './pine-request-reuse'
 
 type Message={kind:string;[key:string]:any}
 type PineExecutionSession=Omit<ExecutionSession,'notifyBars'> & {notifyBars(reason?:PineBarChangeReason):void}
@@ -98,6 +99,7 @@ Object.assign(globalThis,{stockProjectPineRequestCapture:projectPineRequestCaptu
 Object.assign(globalThis,{stockProjectTimeTupleRequest:projectTimeTupleRequest})
 Object.assign(globalThis,{stockRequestExpressionPlans:requestExpressionPlans})
 Object.assign(globalThis,{stockRunDirectSecurity:runDirectSecurity})
+Object.assign(globalThis,{stockKeptRequest:keptRequest,stockKeepRequest:keepRequest})
 Object.assign(globalThis,{stockValidateRequestScopes:validatePineRequestScopes})
 Object.assign(globalThis,{
   stockTransformRequestExpression:transformPineRequestExpression,stockRecordRequestHoist:recordPineRequestHoist,
@@ -323,14 +325,17 @@ async function dispatch(m:Message) {
         if(m.kind==='prepare') respond({kind:'reply',id:m.id,value:{...prepared,token:null}})
         else {
           restoreStrategyProperties(m.request.props)
+          clearKeptRequests()
           execute(m.request,version)
           if(m.request.historyState==='backfill') respond({kind:'deferred'})
         }
         break
       }
       case 'context': respond({kind:'reply',id:m.id,value:(await execution?.getContext?.(m.select))??null}); break
-      case 'update': execution?.update(m.inputs,restoreStrategyProperties(m.props)); break
-      case 'bars': bars=m.bars;execution?.notifyBars(m.reason);break
+      case 'update': clearKeptRequests(); execution?.update(m.inputs,restoreStrategyProperties(m.props)); break
+      // Kept secondary contexts serve a history cut short (bar replay); a
+      // backfilled or completed history may have revised its bars.
+      case 'bars': if(m.reason==='backfill'||m.reason==='complete')clearKeptRequests(); bars=m.bars;execution?.notifyBars(m.reason);break
       case 'range': execution?.setVisibleRange(m.range);break
     }
   } catch(error){

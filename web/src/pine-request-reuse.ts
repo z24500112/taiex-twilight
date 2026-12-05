@@ -1,0 +1,53 @@
+// Secondary contexts of request.security() kept across the calculations of
+// one script session in a worker. A calculation that ends at an earlier bar
+// (bar replay) reads a kept context instead of replaying the script again on
+// the requested timeframe: an expression that reads nothing about the last
+// bar (see _stockRequestLastBar in pine-request-expressions.ts) has the same
+// values on every requested bar up to that point, and without lookahead or
+// calc_bars_count the lookups of the chart's bars never reach past it. Its
+// first bar must be fixed by time, not counted back from its last one.
+
+type Context = {
+  isSecondaryContext?: boolean
+  tickerId?: unknown
+  timeframe?: unknown
+  chartStyle?: unknown
+  transpiledFn?: {_stockRequestLastBar?: Record<string, boolean>} | null
+}
+type Kept = {start: number | undefined; end: number; pineTS: unknown; context: unknown}
+
+const kept = new Map<string, Kept>()
+const requestSite = (id: string) => id.match(/p\d+$/)?.[0] ?? id
+
+// A request without a fixed first bar loads a number of bars back from its
+// last one: a shorter history would start later and warm up differently.
+function reusable(ctx: Context, expression: string, start: number | undefined) {
+  if (ctx.isSecondaryContext || start === undefined) return false
+  return ctx.transpiledFn?._stockRequestLastBar?.[requestSite(expression)] === false
+}
+
+function keyOf(ctx: Context, key: string) {
+  return JSON.stringify([ctx.tickerId, ctx.timeframe, ctx.chartStyle ?? null, key])
+}
+
+/** The kept context of this request when it covers the history the current
+ *  calculation needs: the same start, and an end at or after this one. */
+export function keptRequest(ctx: Context, key: string, expression: string, start: number | undefined, end: number) {
+  if (!reusable(ctx, expression, start)) return undefined
+  const entry = kept.get(keyOf(ctx, key))
+  return entry && entry.start === start && end <= entry.end ? entry : undefined
+}
+
+/** Keeps a newly calculated context, unless a longer one is already kept. */
+export function keepRequest(ctx: Context, key: string, expression: string, start: number | undefined, end: number,
+  pineTS: unknown, context: unknown) {
+  if (!reusable(ctx, expression, start)) return
+  const name = keyOf(ctx, key), entry = kept.get(name)
+  if (entry && entry.start === start && entry.end >= end) return
+  kept.set(name, {start, end, pineTS, context})
+}
+
+/** New inputs, properties or history make every kept context stale. */
+export function clearKeptRequests() {
+  kept.clear()
+}

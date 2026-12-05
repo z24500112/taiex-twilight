@@ -325,6 +325,34 @@ plot(b - a + c + d + e + f)`
   }
 })
 
+test('a recalculation on a shorter history reuses requests that read nothing about the last bar', async()=>{
+  // Four hourly bars inside each daily session.
+  const hourly=bars.flatMap((bar,i)=>Array.from({length:4},(_,h)=>({
+    time:bar.time+h*3600_000,closeTime:bar.time+(h+1)*3600_000,
+    open:i*10+h,high:i*10+h+2,low:i*10+h-1,close:i*10+h+1,volume:100+h
+  })))
+  const source=`//@version=6
+indicator("Kept requests")
+steady = request.security(syminfo.tickerid, "60", ta.sma(close, 3))
+edge = request.security(syminfo.tickerid, "60", barstate.islast ? close * 2 : close)
+plot(steady, "steady")
+plot(edge, "edge")`
+  const reads=[]
+  const resources=(kind,[symbol,frame,range])=>{
+    assert.equal(kind,'bars')
+    reads.push(frame)
+    return hourly.filter(b=>(range?.from==null||b.time>=range.from)&&(range?.to==null||b.time<=range.to))
+  }
+  const shorter=bars.slice(0,5)
+  const {frames}=await run(source,{resources,updates:[shorter]})
+  // The first calculation opens both secondary contexts; the second reopens
+  // only the one that reads barstate.islast.
+  assert.deepEqual(reads,['60','60','60'])
+  const fresh=(await run(source,{resources:(kind,args)=>resources(kind,args),options:{bars:shorter}})).model
+  assert.deepEqual(frames[1].series.map(s=>s.points),fresh.series.map(s=>s.points))
+  assert.equal(frames[1].series[0].points.length,5)
+})
+
 test('Pine v5 and v6 omit unused reads but still evaluate reads used by plots',async()=>{
   for(const version of [5,6]){
     const header='//@version='+version+'\nindicator("Array result dependencies")\n'

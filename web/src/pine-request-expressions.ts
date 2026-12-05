@@ -223,6 +223,48 @@ export function deferPineRequestExpressions(ast:Node,plans:Record<string,{statel
     return false
   })
   ast._stockRequestNeeds=needs
+  // Whether each request expression can depend on which bar is the last one:
+  // the last-bar states, last_bar_index, last_bar_time and timenow, through
+  // the variables, conditions and functions it reads, or a log or alert it
+  // raises. An expression that cannot gives the same values on a history that
+  // ends earlier, so its secondary context can serve a later calculation of
+  // this script that stops at an earlier bar (bar replay).
+  const lastBarStates=new Set(['islast','islastconfirmedhistory','isrealtime','isnew','isconfirmed','ishistory'])
+  const lastBarValues=new Set(['last_bar_index','last_bar_time','timenow'])
+  const readsLastBar=(child:Node)=>{
+    if(child.type==='Identifier')return lastBarValues.has(child.name)
+    if(child.type==='MemberExpression'&&child.object?.type==='Identifier')
+      return child.object.name==='barstate'&&lastBarStates.has(child.property?.name)||child.object.name==='log'
+    if(child.type==='CallExpression'){
+      const {callee}=child
+      return callee.type==='Identifier'&&(callee.name==='alert'||callee.name==='alertcondition')||
+        callee.object?.name==='$'&&callee.property?.name==='callMethod'
+    }
+    return false
+  }
+  function reachesNode(node:Node,match:(child:Node)=>boolean,seen:WeakSet<Node>):boolean {
+    return someNode(node,child=>{
+      if(match(child))return true
+      const key=name(child)
+      if(key&&(controlled.get(key)??[]).some(value=>value!==child&&reachesNode(value,match,seen)))return true
+      if(child.type!=='CallExpression')return false
+      const {callee}=child
+      const dispatcher=callee.object?.name==='$'?callee.property?.name:undefined
+      const target=dispatcher==='call'?child.arguments[0]:callee
+      const body=target?.type==='CallExpression'&&target.callee.object?.name==='$'&&target.callee.property?.name==='get'
+        ?target.arguments[0]:target
+      return body?.type==='Identifier'&&(functions.get(body.name)??[]).some(fn=>reachesNode(fn,match,seen))
+    },seen)
+  }
+  const lastBar:Record<string,boolean>=Object.create(null)
+  someNode(ast,node=>{
+    const operand=parameterOperands.get(node),site=operand&&pineRequestSite(node)
+    if(!operand||!site||site in lastBar)return false
+    const seen=new WeakSet<Node>()
+    lastBar[site]=[...operand.statements,node].some(part=>reachesNode(part,readsLastBar,seen))
+    return false
+  })
+  ast._stockRequestLastBar=lastBar
   const guards=new Map<Operand,Node|undefined>()
   const accessesDataset=(call:Node)=>
     call.callee.object?.name==='request'&&datasetCalls.has(call.callee.property?.name)||
