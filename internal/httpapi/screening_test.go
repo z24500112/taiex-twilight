@@ -148,14 +148,20 @@ func testScreeningAPI(t *testing.T, s *store.Store, request testRequest) {
 	var other int64
 	s.DB.QueryRow(ctx, `SELECT id FROM users WHERE username='screen-other'`).Scan(&other)
 	exec(fmt.Sprintf(`UPDATE screeners SET user_id=%d WHERE id=%d;UPDATE screening_runs SET user_id=%d WHERE id=%d;UPDATE jobs SET created_by=%d WHERE id=%d`, other, sid, other, rid, other, jid))
-	for _, path := range []string{fmt.Sprintf("/screeners/%d", sid), fmt.Sprintf("/screening-runs/%d", rid), fmt.Sprintf("/screening-runs/%d/results", rid), fmt.Sprintf("/screening-runs/%d/results/9781", rid), fmt.Sprintf("/jobs/%d", jid)} {
+	for _, path := range []string{fmt.Sprintf("/screeners/%d", sid), fmt.Sprintf("/screening-runs/%d", rid), fmt.Sprintf("/screening-runs/%d/results", rid), fmt.Sprintf("/screening-runs/%d/results/9781", rid)} {
 		code, _ = request("GET", path, nil, false, "")
 		if code != 404 {
 			t.Fatal("ownership", path, code)
 		}
 	}
+	// The data center is the administrators' page: it lists and controls every
+	// member's jobs, while the screening itself stays its owner's.
+	code, _ = request("GET", fmt.Sprintf("/jobs/%d", jid), nil, false, "")
+	if code != 200 {
+		t.Fatal("administrator job view", code)
+	}
 	code, _ = request("POST", fmt.Sprintf("/jobs/%d/control", jid), map[string]any{"action": "resume"}, true, "")
-	if code != 404 {
-		t.Fatal("job control ownership", code)
+	if code == 404 {
+		t.Fatal("administrator job control", code)
 	}
 }

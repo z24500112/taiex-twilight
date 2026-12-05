@@ -127,13 +127,14 @@ func testResearchAPI(t *testing.T, s *store.Store, request testRequest) {
 	if code != 404 {
 		t.Fatal("run ownership", code)
 	}
+	// The data center lists and controls every member's jobs for an administrator.
 	code, _ = request("GET", fmt.Sprintf("/jobs/%d", foreignJob), nil, false, "")
-	if code != 404 {
-		t.Fatal("job ownership", code)
+	if code != 200 {
+		t.Fatal("administrator job view", code)
 	}
 	code, _ = request("POST", fmt.Sprintf("/jobs/%d/control", foreignJob), map[string]any{"action": "pause"}, true, "")
-	if code != 404 {
-		t.Fatal("job control ownership", code)
+	if code == 404 {
+		t.Fatal("administrator job control", code)
 	}
 	exec(fmt.Sprintf(`UPDATE jobs SET state='paused' WHERE id=%d`, foreignJob))
 	code, out = request("GET", "/jobs?kind=backtest&q=private", nil, false, "")

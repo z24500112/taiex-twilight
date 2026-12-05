@@ -190,8 +190,9 @@ func TestMembershipApprovalIsolationAndReset(t *testing.T) {
 		}
 	}
 	adminJobs := request(admin, "GET", "/jobs", nil, 200)
-	if adminJobs["total"].(float64) != 4 {
-		t.Fatal("admin must retain global jobs and their own research", adminJobs)
+	// The data center shows an administrator every member's research beside the global jobs.
+	if adminJobs["total"].(float64) != 8 {
+		t.Fatal("admin must see the global jobs and every member's research", adminJobs)
 	}
 	request(admin, "GET", fmt.Sprintf("/jobs/%d", jobID("global")), nil, 200)
 	request(admin, "POST", fmt.Sprintf("/jobs/%d/control", jobID("global")), map[string]any{"action": "pause"}, 200)
