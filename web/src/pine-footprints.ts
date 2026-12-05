@@ -141,7 +141,11 @@ export function matchTapeToBars(bars: (OHLCV & { closeTime?: number })[], rows: 
   return result
 }
 
-export function footprintSource(cutoff: string, feed: FootprintFeed, read: PineRead, signal: AbortSignal): FootprintSource {
+/** A FinMind tape download the site queued for days without one. */
+export type TapeDownload = {job: number; days: number; from: string; to: string}
+
+export function footprintSource(cutoff: string, feed: FootprintFeed, read: PineRead, signal: AbortSignal,
+  onDownload?: (symbol: string, download: TapeDownload) => void): FootprintSource {
   return async (symbol, timeframe, request) => {
     const {ticksPerRow=1,...range}=request as FootprintRange & {ticksPerRow?:number}
     const {unit,multiplier} = parsePineTimeframe(timeframe)
@@ -166,7 +170,10 @@ export function footprintSource(cutoff: string, feed: FootprintFeed, read: PineR
     const first = taipeiDate(bars[0].time)
     const last = taipeiDate((bars.at(-1) as OHLCV & {closeTime?: number}).closeTime ?? bars.at(-1)!.time)
     const end = last < cutoff ? last : cutoff
-    const dates = await read<{items:{date:string}[]}>(path+'?'+new URLSearchParams({from:first,to:end,group:'dates'}), { signal })
+    const dates = await read<{items:{date:string}[];pending?:TapeDownload|null}>(path+'?'+new URLSearchParams({from:first,to:end,group:'dates'}), { signal })
+    // Days still downloading stay without a footprint (na), as on a chart
+    // without tape data; the page tells the user to apply the script again.
+    if (dates.pending) onDownload?.(code, dates.pending)
     const rows: TapeLevel[] = []
     for (const {date} of dates.items || []) {
       if (date < first || date > end) continue

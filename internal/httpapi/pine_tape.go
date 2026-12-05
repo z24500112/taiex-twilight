@@ -1,10 +1,14 @@
 package httpapi
 
 import (
+	"encoding/json"
+	"errors"
 	"net/http"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/jackc/pgx/v5"
 )
 
 // The tape retains repeated trades. Aggregate only after choosing the venue and
@@ -88,7 +92,56 @@ func (s *Server) pineTape(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, err)
 		return
 	}
-	write(w, http.StatusOK, map[string]any{"items": rows})
+	if group != "dates" {
+		write(w, http.StatusOK, map[string]any{"items": rows})
+		return
+	}
+	pending, err := s.queuePineTape(r, ticker, exchange, from, to)
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	write(w, http.StatusOK, map[string]any{"items": rows, "pending": pending})
+}
+
+// pineTapeOnDemandDays caps the trading days one footprint request downloads.
+const pineTapeOnDemandDays = 60
+
+// queuePineTape downloads the FinMind tape of the most recent trading days in
+// the range that have none, for a script's footprint, unless a download of
+// this stock is already queued or running. Days that FinMind answered before,
+// with or without trades, are not asked again. It returns the download in
+// progress, or nil when every trading day has its tape.
+func (s *Server) queuePineTape(r *http.Request, ticker, exchange string, from, to time.Time) (map[string]any, error) {
+	ctx := r.Context()
+	var missing []string
+	err := s.S.DB.QueryRow(ctx, `SELECT COALESCE(array_agg(date::text ORDER BY date),'{}') FROM (
+		SELECT p.date FROM prices p JOIN instruments i ON i.symbol=p.symbol
+		WHERE p.symbol=$1 AND p.date BETWEEN greatest($2::date,'2018-12-07') AND $3 AND p.volume>0
+			AND (($4='TWSE' AND COALESCE(NULLIF(p.market,''),i.market)='twse') OR
+				($4='TPEX' AND COALESCE(NULLIF(p.market,''),i.market) IN ('tpex','emerging')))
+			AND NOT EXISTS (SELECT 1 FROM dataset_records d WHERE d.dataset='TaiwanStockPriceTick' AND d.symbol=p.symbol AND d.date=p.date)
+			AND NOT EXISTS (SELECT 1 FROM job_items t WHERE t.dataset='TaiwanStockPriceTick' AND t.symbol=p.symbol
+				AND t.start_date=p.date AND t.state IN ('fetched','no_data','no_trades'))
+		ORDER BY p.date DESC LIMIT $5) m`,
+		ticker, from.Format(time.DateOnly), to.Format(time.DateOnly), exchange, pineTapeOnDemandDays).Scan(&missing)
+	if err != nil || len(missing) == 0 {
+		return nil, err
+	}
+	var job int64
+	err = s.S.DB.QueryRow(ctx, `SELECT id FROM jobs WHERE kind='datasets' AND state IN ('queued','running','waiting')
+		AND params->'datasets'='["TaiwanStockPriceTick"]'::jsonb AND params->'symbols' ? $1 ORDER BY id DESC LIMIT 1`, ticker).Scan(&job)
+	if errors.Is(err, pgx.ErrNoRows) {
+		params, _ := json.Marshal(map[string]any{"start": missing[0], "end": missing[len(missing)-1],
+			"symbols": []string{ticker}, "datasets": []string{"TaiwanStockPriceTick"}, "purpose": "pine-footprint"})
+		id := user(r).ID
+		err = s.S.DB.QueryRow(ctx, `INSERT INTO jobs(kind,params,created_by,message) VALUES('datasets',$1,$2,'進階分析 Footprint 逐筆成交')
+			RETURNING id`, params, &id).Scan(&job)
+	}
+	if err != nil {
+		return nil, err
+	}
+	return map[string]any{"job": job, "days": len(missing), "from": missing[0], "to": missing[len(missing)-1]}, nil
 }
 
 // record_key is the numeric, per-instrument daily source array position written

@@ -420,6 +420,8 @@ node --experimental-strip-types web/tests/browser/pine-taiwan-resolution-units.c
 
 本站的 `request.footprint()` 日線先取一分 K，週線和月線取一小時 K。分鐘圖先讀本站秒 K，有缺再讀分鐘資料。買賣方向由子 K 的開收盤價及前一根方向判定，分配成交量時直接依腳本的 `ticks_per_row` 計算。價格跳空、收盤集合競價的影線、價格位於列邊界，以及買量恰為下列賣量三倍，都有原生個案可核對。[TradingView 成交量足跡計算方式](https://www.tradingview.com/support/solutions/43000726164-volume-footprint-charts-a-complete-guide/)
 
+秒 K、逐筆 K 與分鐘圖足跡所用的逐筆成交來自 FinMind 歷史逐筆成交（`TaiwanStockPriceTick`，2018-12-07 起）。圖表或腳本查詢某段期間時，`/api/v1/pine-tape/{symbol}?group=dates` 會為區間內最近 60 個尚無逐筆成交的交易日排入下載工作；同一檔股票已有下載進行中就不重複排入，FinMind 回覆過「無資料」的日子也不再查詢（`internal/httpapi/pine_tape.go`）。下載期間這些日子的足跡為 na，個股頁的進階分析會提示下載的工作編號與日期，完成後重新套用即可。2026-12-04 台積電的 9,025 筆成交中，價格上漲的成交有 1,436 筆標為 `TickType` 1、6 筆為 2，下跌的成交有 1,449 筆為 2、7 筆為 1：FinMind 的 1 是外盤（買方主動），2 是內盤（賣方主動），與永豐 Shioaji 的編號相反。
+
 匯出去重後有 30,456 個圖表讀值。固定使用同一份一跳日誌時，修正前有 2,097 個差異，修正後剩 437 個。三跳原生列在子 K 分量時會取整，一跳列加總後無法還原所有三跳列的股數。改用獨立匯出的對應列寬，30,456 個讀值全數吻合。另有台積電十分 K 的 100 跳案例，以一跳日誌重新分組也吻合。[修正前的逐棒紀錄](../testdata/pine-site-taiwan-footprint-rows-20261129-before.json.gz) · [每個價位、缺值、成交量與跨股輸出](../reports/pine-taiwan-footprint-rows.json)
 
 從獨立保存的 TradingView 分鐘行情重算一跳與三跳的分價列，台積電、鴻海各有 33 根日 K 兩種列寬都逐價吻合。加上可核對的小時行情與跨股請求，共 7,771 個圖表讀值一致。換成本站行情，台積電三十分 K 的 11 根、一小時 K 的 5 根同時有相同主圖行情與完整分價列，兩種列寬共 864 個讀值全部相同。[原始分鐘行情與本站資料來源](../testdata/pine-tv-taiwan-signed-volume-20261128.json) · [逐棒重播報告](../reports/pine-taiwan-footprint-rows.json)

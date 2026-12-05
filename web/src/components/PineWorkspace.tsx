@@ -11,7 +11,7 @@ import { createPineEngine, type PineLog, type PineRequestLimit } from '../pine-e
 import { createPineFeed } from '../pine-feed'
 import { indexSymbolInfo } from '../pine-index-symbols'
 import { loadPineEventDataset, loadPineSeedBars } from '../pine-events'
-import { footprintSource } from '../pine-footprints'
+import { footprintSource, type TapeDownload } from '../pine-footprints'
 import type {SessionDate} from '../pine-periods'
 import { PineLibrary, initialPineDraft } from './PineLibrary'
 import './PineWorkspace.css'
@@ -117,6 +117,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const [running, setRunning] = useState(false)
   const [logs, setLogs] = useState<Record<string, PineLog[]>>({})
   const [alerts, setAlerts] = useState<PineAlert[]>([])
+  // FinMind tape downloads queued for request.footprint(), by stock.
+  const [tapeDownloads, setTapeDownloads] = useState<Record<string, TapeDownload>>({})
   const noteDirty = useCallback((value: boolean) => setDirty(value), [])
   useEffect(() => {
     const change = () => { setFullscreen(!!document.fullscreenElement); chart.current?.resize() }
@@ -151,7 +153,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
       const result = await api<{ source: string }>('/pine-libraries/' + path, { signal: scope.signal })
       return result.source
     }, (kind, ticker, field, period, asOf) => loadPineEventDataset(kind, ticker, field, period, date, api, scope.signal, asOf),
-    async ticker => indexSymbolInfo(ticker) ?? feed.lookupSymbolInfo(ticker), footprintSource(date, feed, api, scope.signal),
+    async ticker => indexSymbolInfo(ticker) ?? feed.lookupSymbolInfo(ticker), footprintSource(date, feed, api, scope.signal, (code, download) => setTapeDownloads(current => ({...current, [code]: download}))),
     (source, ticker) => loadPineSeedBars(source, ticker, date, api, scope.signal),
     (ticker, timeframe, range) => feed.loadRange!({symbol:ticker,timeframe},range),
     async year => (await api<{items:SessionDate[]}>('/pine-calendar?from='+year+'-01-01&to='+year+'-12-31',{signal:scope.signal})).items,
@@ -247,6 +249,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     const generation = ++serial.current
     setRunning(true)
     setError('')
+    setTapeDownloads({})
     try {
       const old = instance.indicators().find(item => item.id === target)
       // Keep the previous drawing and its ledger until the new code succeeds.
@@ -334,6 +337,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
           {running ? '執行中…' : '套用到圖表'}</button>
         {error && <pre className="pine-error" role="alert">{error}</pre>}
         {Object.values(runs).flatMap(run => run.warnings.map((warn, i) => <p className="pine-warning" key={run.id + i}>{run.title} · {warn.message}</p>))}
+        {Object.entries(tapeDownloads).map(([code, d]) => <p className="pine-warning" key={'tape-' + code}>
+          Footprint · {code} 有 {d.days} 個交易日（{d.from}～{d.to}）尚無逐筆成交，已向 FinMind 下載（工作 #{d.job}）。下載期間這些日子的 Footprint 為 na，完成後重新套用即可顯示。</p>)}
         {alerts.length > 0 && <PineAlerts alerts={alerts} onClear={() => setAlerts([])}/>}
         {Object.keys(logs).length > 0 && <PineLogs logs={Object.values(logs).flat()} onClear={() => setLogs({})}/>}
         <PineLibrary draft={draft} setDraft={setDraft} onDirty={noteDirty}/>
