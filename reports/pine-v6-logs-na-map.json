@@ -1,7 +1,7 @@
 {
  "evidence": "pine-tv-taiwan-v6-na-map-20261204.json",
  "evidence_sha256": "0d6beb239223f9c34c40c4db78be042a84d15cd6972f073c570a6889be076129",
- "runtime_sha256": "5263e5db526ec95a08e970b0b208a17e5ee2141f41e241ce672f288f0e12c218",
+ "runtime_sha256": "d941a24b945df0100babc442d384fb5cfa0eeec3deab45d832ac6217e5b9ff1f",
  "status": "diagnostic",
  "logs": {
   "compared": 0,
