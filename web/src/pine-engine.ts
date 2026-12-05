@@ -22,6 +22,31 @@ type EventData = {kind:string; [key:string]:any}
 // minute candles from March 2026 (about 50,000 one-minute bars, the history
 // TradingView itself requests) needs about a minute in this engine.
 const executionLimit = 120_000
+type KeptModel = Parameters<ExecutionHandlers['onModel']>[0]
+type KeptWarning = Parameters<NonNullable<ExecutionHandlers['onWarning']>>[0]
+type KeptResult = {key:string; bars:string; model:KeptModel; warnings:KeptWarning[]; logs:PineLog[]
+  contexts:Map<string,EngineContextSnapshot|null>; at:number; owner:KeptOwner}
+// The calculation behind a kept result. When its chart study is removed (the
+// script applied again in its place) its worker stays parked, with the
+// secondary contexts it kept, until a replayed result needs to calculate.
+type KeptOwner = {parked:boolean; adopt:(handlers:ExecutionHandlers,instanceId:string)=>ExecutionSession; release:()=>void}
+// The last results of three scripts, for a quarter of an hour: requested
+// data the chart's bars do not show (a later import) is read again after it.
+const keptResultLimit = 3, keptResultTtl = 15*60_000, keptLogLimit = 10_000
+const barFields = ['time','open','high','low','close','volume','closeTime','forming'] as const
+/** Two FNV-1a hashes of every bar, with the count and the edges. */
+function barsKey(bars:ExecutionRequest['bars']) {
+  let a = 0x811c9dc5, b = 0x01000193
+  for (const bar of bars) for (const field of barFields) {
+    const text = String((bar as unknown as Record<string,unknown>)[field])
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i)
+      a = Math.imul(a ^ code, 0x01000193)
+      b = Math.imul(b + code, 0x5bd1e995) ^ (b >>> 15)
+    }
+  }
+  return [bars.length, bars[0]?.time, bars.at(-1)?.time, (a >>> 0).toString(16), (b >>> 0).toString(16)].join(':')
+}
 const scriptCurrency = '依腳本設定'
 let runtime: Promise<Blob> | undefined
 function workerSource() {
@@ -115,8 +140,10 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
   footprints?:FootprintSource, seeds?:SeedLookup, seriesLookup?:ExecutionRequest['fetchSeries'], calendar?:(year:number)=>Promise<SessionDate[]>,
   getRequestLimit?:()=>PineRequestLimit, watchSeries?:WatchPineSeries, onLogs?:PineLogListener): ScriptingEngine & {terminate():void} {
   const workers = new Set<ReturnType<typeof channel>>()
+  const keptResults:KeptResult[] = []
   let disposed = false
-  function spawn(handlers:ExecutionHandlers, fetchSeries?:ExecutionRequest['fetchSeries'], forecastAsOf?:()=>number, logInstance='') {
+  function spawn(handlers:ExecutionHandlers, fetchSeries?:ExecutionRequest['fetchSeries'], forecastAsOf?:()=>number, logInstance:string|(()=>string)='',
+    tapLogs?:(logs:PineLog[],replace:boolean)=>void) {
     if (disposed) throw Error('進階分析已關閉')
     const endpoint = channel(message=>{
       switch (message.kind) {
@@ -130,7 +157,8 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         case 'logs': {
           const logs = message.value as PineLog[]
           for(const {level,text} of logs)console[level](text)
-          onLogs?.(logs,message.replace===true,logInstance)
+          tapLogs?.(logs,message.replace===true)
+          onLogs?.(logs,message.replace===true,typeof logInstance==='function'?logInstance():logInstance)
           break
         }
         case 'error': handlers.onError?.(Error(message.message)); break
@@ -181,6 +209,94 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       } finally {close(worker)}
     },
     execute(request,handlers): ExecutionSession {
+      const {source} = request.prepared.token as {source:string,instanceId:string}
+      const hit=request.mode==='static'&&request.historyState!=='backfill'
+        ? keptResult(resultKey(source,request,request.inputs,request.props),barsKey(request.getBars?.()??request.bars)) : undefined
+      return hit?replayKept(request,handlers,hit):calculate(request,handlers)
+    },
+    terminate() {disposed=true; keptResults.length=0; for (const worker of workers) close(worker)}
+  }
+
+  // The script's result on this chart, as calculated before: the chart, its
+  // bars, the source, its inputs and properties and the request limit all
+  // match. Applying the same script again shows it at once.
+  function resultKey(source:string,request:ExecutionRequest,inputs:ExecutionRequest['inputs'],props:ExecutionRequest['props']) {
+    const {market}=request
+    return JSON.stringify([source,scriptInputs(inputs)??{},props??{},market.symbol,market.timeframe,
+      market.chartStyle??null,market.session??null,getRequestLimit?.()??null])
+  }
+  function keptResult(key:string,bars:string) {
+    const now=Date.now()
+    for(let i=keptResults.length-1;i>=0;i--)if(now-keptResults[i].at>keptResultTtl)keptResults.splice(i,1)[0].owner.release()
+    return keptResults.find(kept=>kept.key===key&&kept.bars===bars)
+  }
+  function keepResult(kept:KeptResult) {
+    const same=keptResults.findIndex(entry=>entry.key===kept.key)
+    if(same>=0){const [previous]=keptResults.splice(same,1);if(previous.owner!==kept.owner)previous.owner.release()}
+    keptResults.push(kept)
+    while(keptResults.length>keptResultLimit)keptResults.shift()!.owner.release()
+    // One parked worker at most: each holds a script's whole requested history.
+    for(const entry of keptResults.slice(0,-1))if(entry.owner.parked&&entry.owner!==kept.owner)entry.owner.release()
+  }
+
+  // A session that shows a kept result and hands over to a calculation when
+  // the bars, the script's own inputs or properties, or a viewport the script
+  // reads change, or when a context it never answered is asked for.
+  function replayKept(request:ExecutionRequest,handlers:ExecutionHandlers,kept:KeptResult): ExecutionSession {
+    const {instanceId} = request.prepared.token as {source:string,instanceId:string}
+    let real:ExecutionSession|undefined, adopted=false, stopped=false
+    let inputs=request.inputs, props=request.props, range=request.visibleRange, styles=styleInputs(inputs)
+    const ownInputs=JSON.stringify(scriptInputs(inputs)??{}), ownProps=JSON.stringify(props??{})
+    const dress=(model:KeptModel)=>withLegendPricescale(withStyleSettings(structuredClone(model),styles,request.market.timeframe),
+      Number(request.market.symbolInfo?.pricescale) || undefined)
+    const takeOver=()=>{
+      if(real)return real
+      if(kept.owner.parked){
+        real=kept.owner.adopt(handlers,instanceId);adopted=true
+        if(JSON.stringify(scriptInputs(inputs)??{})!==ownInputs||JSON.stringify(props??{})!==ownProps)real.update(inputs??{},props)
+        if(range!==request.visibleRange&&range)real.setVisibleRange(range)
+        return real
+      }
+      return real=calculate({...request,inputs,props,visibleRange:range},handlers)
+    }
+    queueMicrotask(()=>{
+      if(real||stopped)return
+      for(const warning of kept.warnings)handlers.onWarning?.(structuredClone(warning))
+      handlers.onModel(dress(kept.model))
+      handlers.onDone?.()
+      onLogs?.(kept.logs.slice(),true,instanceId)
+    })
+    return {
+      stop:()=>{stopped=true;if(real)real.stop();else onLogs?.([],true,instanceId)},
+      getContext:(select?:ContextSelect)=>{
+        if(real)return real.getContext!(select)
+        const key=JSON.stringify(select??null)
+        return kept.contexts.has(key)?Promise.resolve(structuredClone(kept.contexts.get(key)??null)):takeOver().getContext!(select)
+      },
+      update:(next,nextProps)=>{
+        if(real)return real.update(next,nextProps)
+        styles=styleInputs(next)
+        if(JSON.stringify(scriptInputs(next)??{})===ownInputs&&JSON.stringify(nextProps??{})===ownProps){handlers.onModel(dress(kept.model));return}
+        inputs=next;props=nextProps
+        takeOver()
+      },
+      setVisibleRange:next=>{
+        range=next
+        if(real)real.setVisibleRange(next)
+        else if(request.prepared.reactsToViewport)takeOver()
+      },
+      notifyBars:reason=>{
+        if(real)return real.notifyBars(reason)
+        if(reason==='backfill'||barsKey(request.getBars?.()??request.bars)===kept.bars)return
+        // A new calculation reads the bars it starts with; an adopted one has
+        // to hear about them.
+        const session=takeOver()
+        if(adopted)session.notifyBars(reason)
+      },
+    }
+  }
+
+  function calculate(request:ExecutionRequest,handlers:ExecutionHandlers): ExecutionSession {
       const {source,instanceId} = request.prepared.token as {source:string,instanceId:string}
       let initialCalculation=Date.now()
       const {getBars,fetchSeries,prepared,...execution} = request
@@ -205,8 +321,35 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       let styles=styleInputs(execution.inputs), lastModel:Parameters<ExecutionHandlers['onModel']>[0]|undefined
       let ownInputs=JSON.stringify(scriptInputs(execution.inputs)??{}), ownProps=JSON.stringify(execution.props??{})
       const dress=(model:Parameters<ExecutionHandlers['onModel']>[0])=>withLegendPricescale(withStyleSettings(model,styles,execution.market.timeframe),Number(execution.market.symbolInfo?.pricescale) || undefined)
-      const styled:ExecutionHandlers={...handlers,onModel(model){lastModel=model;handlers.onModel(dress(model))}}
-      const worker = spawn(styled,tracked?.fetch??seriesLookup??fetchSeries,()=>initialCalculation,instanceId)
+      // A finished static calculation is kept with what it answered, for the
+      // next time the same script is applied to the same bars.
+      let currentInputs=execution.inputs, currentProps=execution.props
+      let warnings:KeptWarning[]=[], logs:PineLog[]=[], contexts=new Map<string,EngineContextSnapshot|null>()
+      let target=handlers, logInstance=instanceId, parked=false, released=false
+      const owner:KeptOwner={
+        get parked(){return parked&&!released},
+        adopt:(next,instance)=>{
+          // The replayed session already shows this result.
+          parked=false;target=next;logInstance=instance
+          onLogs?.(logs.slice(),true,instance)
+          return session
+        },
+        release:()=>{if(parked&&!released){released=true;tracked?.stop();close(worker)}},
+      }
+      const styled:ExecutionHandlers={
+        onModel(model){lastModel=model;contexts=new Map();if(!parked)target.onModel(dress(model))},
+        onWarning(warning){warnings.push(warning);if(!parked)target.onWarning?.(warning)},
+        onAlert(alert){if(!parked)target.onAlert?.(alert)},
+        onError(error){if(!parked)target.onError?.(error)},
+        onDone(){
+          if(request.mode==='static'&&lastModel)keepResult({key:resultKey(source,request,currentInputs,currentProps),
+            bars:barsKey(getBars?.()??request.bars),model:structuredClone(lastModel),warnings:structuredClone(warnings),
+            logs:logs.slice(-keptLogLimit),contexts,at:Date.now(),owner})
+          warnings=[]
+          if(!parked)target.onDone?.()
+        }}
+      const worker = spawn(styled,tracked?.fetch??seriesLookup??fetchSeries,()=>initialCalculation,()=>logInstance,
+        (batch,replace)=>{logs=replace?batch.slice():logs.concat(batch)})
       // The stock page opens a chart by its local code (e.g. 2330). Pine
       // identifies that same chart by the exchange ID returned by the feed.
       const {market}=execution
@@ -214,20 +357,29 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       const chartMarket=info?.ticker===market.symbol && typeof info.tickerid==='string' && /^(?:TWSE|TPEX):/.test(info.tickerid)
         ? {...market,symbol:info.tickerid} : market
       worker.send({kind:'execute',source,instanceId,request:{...execution,inputs:scriptInputs(execution.inputs),market:chartMarket,props:scriptProps(execution.props),requestLimit:getRequestLimit?.()}})
-      return {
-        stop:()=>{tracked?.stop();close(worker);onLogs?.([],true,instanceId)},
-        getContext:(select?:ContextSelect)=>worker.call<EngineContextSnapshot|null>({kind:'context',select}),
+      const session:ExecutionSession={
+        stop:()=>{
+          onLogs?.([],true,logInstance)
+          // Its result is kept: park the worker for the next application.
+          if(keptResults.some(entry=>entry.owner===owner)&&!released){parked=true;return}
+          released=true;tracked?.stop();close(worker)
+        },
+        getContext:(select?:ContextSelect)=>{
+          const answers=contexts,key=JSON.stringify(select??null)
+          const answer=worker.call<EngineContextSnapshot|null>({kind:'context',select})
+          answer.then(value=>{answers.set(key,structuredClone(value))},()=>{})
+          return answer
+        },
         update:(inputs,props)=>{
-          styles=styleInputs(inputs)
+          styles=styleInputs(inputs);currentInputs=inputs;currentProps=props
           const own=JSON.stringify(scriptInputs(inputs)??{}), declared=JSON.stringify(props??{})
-          if(own===ownInputs&&declared===ownProps){if(lastModel)handlers.onModel(dress(lastModel));return}
+          if(own===ownInputs&&declared===ownProps){if(lastModel)target.onModel(dress(lastModel));return}
           ownInputs=own;ownProps=declared
           initialCalculation=Date.now();worker.arm();worker.send({kind:'update',inputs:scriptInputs(inputs),props:scriptProps(props)})
         },
         setVisibleRange:range=>{if (prepared.reactsToViewport) {worker.arm();worker.send({kind:'range',range})}},
         notifyBars,
       }
-    },
-    terminate() {disposed=true; for (const worker of workers) close(worker)}
+      return session
   }
 }
