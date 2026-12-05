@@ -488,6 +488,32 @@ plot(removed)`)
   await assert.rejects(run('//@version=6\n'+start+'plot(a.get(-4))'),/Index -4 is out of bounds, array size is 3/)
 })
 
+test('v6 user methods named after a drawing method leave drawing receivers to the built-in method',async()=>{
+  // testdata/pine-tv-taiwan-runtime-locations-20261126-v6-control.pine: on
+  // TradingView sample.get_price(bar_index) is line.get_price, both
+  // positional and named, while the UDT receiver takes the user method.
+  const {model}=await run(`//@version=6
+indicator("Drawing method names")
+type Sample
+    float value
+method get_price(Sample self, float extra) =>
+    self.value + extra
+probe = Sample.new(close)
+sample = line.new(bar_index - 1, open, bar_index + 1, close)
+copied = sample.copy()
+plot(sample.get_price(bar_index), "positional")
+plot(sample.get_price(x=bar_index), "named")
+plot(copied.get_price(bar_index), "copied")
+plot(probe.get_price(5.0), "custom")
+line.delete(sample)
+line.delete(copied)`)
+  const series=Object.fromEntries(model.series.map(s=>[s.title,s.points.map(p=>p.value)]))
+  assert.deepEqual(series.positional,bars.map(bar=>(bar.open+bar.close)/2))
+  assert.deepEqual(series.named,series.positional)
+  assert.deepEqual(series.copied,series.positional)
+  assert.deepEqual(series.custom,bars.map(bar=>bar.close+5))
+})
+
 test('built-in collection methods diagnose missing IDs and preserve user-defined methods',async()=>{
   for(const version of [5,6]){
     const header='//@version='+version+'\nindicator("Collection ID")\n'

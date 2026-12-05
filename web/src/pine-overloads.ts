@@ -14,6 +14,7 @@ const rank:Record<Qualifier,number>={const:0,input:1,simple:2,series:3}
 export const inputTypes:Record<string,string>={int:'int',float:'float',bool:'bool',string:'string',timeframe:'string',
   session:'string',symbol:'string',text_area:'string',time:'int',color:'color',source:'float'}
 const numeric=new Set(['int','float'])
+const drawingTypes=new Set(['line','label','box','table','polyline','linefill'])
 const comparisons=new Set(['==','===','!=','!==','<','<=','>','>=','&&','||','!'])
 
 function joinedScalar(left:Qualified|undefined,right:Qualified|undefined):Qualified|undefined {
@@ -207,6 +208,20 @@ export function resolvePineOverloads(ast:Node,version:number,infer:Infer,builtin
       }
       if(version===6 && (receiver==='array'||receiver==='matrix') && !scope.has(receiver) && method?.startsWith('new_'))
         return {type:receiver+'<'+method.slice(4)+'>',qual:'series'}
+      // A drawing's constructor gives its type, so a user method sharing a
+      // built-in drawing method's name (method get_price(Sample self, ...))
+      // does not take a line receiver: line.get_price applies, as on
+      // TradingView (testdata/pine-tv-taiwan-runtime-locations-20261126.json).
+      if(version===6 && drawingTypes.has(receiver) && !scope.has(receiver) && (method==='new'||method==='copy'))
+        return {type:receiver,qual:'series'}
+      if(version===6 && method==='copy' && callee.type==='MemberExpression' && !callee.computed){
+        const owner=valueType(callee.object,scope)
+        if(owner&&drawingTypes.has(owner.type))return {type:owner.type,qual:'series'}
+      }
+      if(version===6 && callee.object?.type==='MemberExpression' && !callee.object.computed &&
+         callee.object.object?.name==='chart' && callee.object.property?.name==='point' && !scope.has('chart') &&
+         ['new','from_index','from_time','now','copy'].includes(method))
+        return {type:'chart.point',qual:'series'}
       const defs=byName.get(callee.name)
       const variant=selected.get(node)??defs?.at(-1)
       if(variant){
