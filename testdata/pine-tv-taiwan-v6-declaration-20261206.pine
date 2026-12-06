@@ -1,0 +1,25 @@
+//@version=6
+strategy("P v6 declaration", "PV6D", true, calc_bars_count = 2000, initial_capital = 500000, default_qty_type = strategy.fixed, default_qty_value = 2, pyramiding = 2, commission_type = strategy.commission.percent, commission_value = 0.1425, currency = currency.TWD)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+fast = ta.sma(close, 5)
+slow = ta.sma(close, 20)
+if ta.crossover(fast, slow)
+    strategy.entry("L", strategy.long)
+if ta.crossunder(fast, slow)
+    strategy.close("L")
+plot(strategy.position_size, "SD_pos")
+plot(strategy.equity, "SD_equity")
+plot(strategy.netprofit, "SD_net")
+plot(strategy.opentrades, "SD_open")
+plot(strategy.closedtrades, "SD_closed")
+plot(time_close, "TC_var")
+plot(time_close - time, "TC_span")
+plot(timenow >= time_close ? 1 : 0, "TN_after")
+// @check strategy SD_pos SD_equity SD_net SD_open SD_closed
+// @check Variables/time_close TC_var TC_span
+// @check Variables/timenow TN_after

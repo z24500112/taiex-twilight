@@ -1,0 +1,291 @@
+{
+  "index": "pine-tv-taiwan-v6-declaration-20261206.json",
+  "index_sha256": "d6bb8037c508e10ac91e3b0e77f023624acc0ed7cf7d1e38da4f1cf3f547fcf0",
+  "program": "pine-tv-taiwan-v6-declaration-20261206.pine",
+  "source_sha256": "815bfca59be0b785476ca8dc36ee69c913296004867639e223977bed16fdf3b9",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-declaration-20261206-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 2000,
+      "status": "model",
+      "columns": {
+        "SD_pos": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 563,
+            "differences": 0
+          }
+        },
+        "SD_equity": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 563,
+            "differences": 0
+          }
+        },
+        "SD_net": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 563,
+            "differences": 0
+          }
+        },
+        "SD_open": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 563,
+            "differences": 0
+          }
+        },
+        "SD_closed": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 563,
+            "differences": 0
+          }
+        },
+        "TC_var": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 563,
+            "differences": 0
+          }
+        },
+        "TC_span": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 563,
+            "differences": 0
+          }
+        },
+        "TN_after": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 563,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-declaration-20261206-1W.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1W",
+      "bars": 1661,
+      "status": "model",
+      "columns": {
+        "SD_pos": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "SD_equity": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "SD_net": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "SD_open": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "SD_closed": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "TC_var": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "TC_span": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "TN_after": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-declaration-20261206-60.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "bars": 2000,
+      "status": "model",
+      "columns": {
+        "SD_pos": {
+          "compared": 2000,
+          "differences": 0,
+          "valid": 2000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "SD_equity": {
+          "compared": 2000,
+          "differences": 0,
+          "valid": 2000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "SD_net": {
+          "compared": 2000,
+          "differences": 0,
+          "valid": 2000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "SD_open": {
+          "compared": 2000,
+          "differences": 0,
+          "valid": 2000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "SD_closed": {
+          "compared": 2000,
+          "differences": 0,
+          "valid": 2000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "TC_var": {
+          "compared": 2000,
+          "differences": 0,
+          "valid": 2000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "TC_span": {
+          "compared": 2000,
+          "differences": 0,
+          "valid": 2000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "TN_after": {
+          "compared": 2000,
+          "differences": 0,
+          "valid": 2000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "strategy",
+      "columns": [
+        "SD_pos",
+        "SD_equity",
+        "SD_net",
+        "SD_open",
+        "SD_closed"
+      ],
+      "passed": true,
+      "compared": 18705,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "time_close",
+      "columns": [
+        "TC_var",
+        "TC_span"
+      ],
+      "passed": true,
+      "compared": 7482,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "timenow",
+      "columns": [
+        "TN_after"
+      ],
+      "passed": true,
+      "compared": 3741,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
+  "passed": true
+}
