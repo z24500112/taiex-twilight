@@ -1,5 +1,5 @@
 {
-  "runtime_sha256": "fcc71714ad2e60a3a2a28fc88b9fc480eb57221ef42ecb40179c4cdeac2a0032",
+  "runtime_sha256": "915424d06832f5e933f622c48a25236cf165129f1e2856b8bfb5a6464d9be7a2",
   "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e/conformance",
   "tolerance": 0.000001,
   "comparisons": 101223,
@@ -2734,8 +2734,7 @@
       "message": "升級至Premium方案，即可取得更高的K線精細度，並在計算中使用更多tick數據。"
     },
     "localMagnifier": {
-      "status": "diagnostic",
-      "message": "本站尚未實作 use_bar_magnifier=true 的低週期成交模擬"
+      "status": "model"
     },
     "comparisons": 12764,
     "differences": 0
@@ -4416,7 +4415,7 @@
       "status": "diagnostic",
       "prepared": true,
       "rendered": false,
-      "message": "本站尚未實作 calc_on_every_history_tick=true 的每個歷史 tick 執行"
+      "message": "本站尚未實作 calc_on_every_history_tick=true 的每個歷史 tick 執行：本站未收錄歷史逐筆成交"
     },
     "comparisons": 14512,
     "differences": 0

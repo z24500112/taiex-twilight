@@ -1,5 +1,5 @@
 {
-  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
+  "runtime_sha256": "915424d06832f5e933f622c48a25236cf165129f1e2856b8bfb5a6464d9be7a2",
   "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e/conformance",
   "mainBars": 5464,
   "minuteBars": 27316,

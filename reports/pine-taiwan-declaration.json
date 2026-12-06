@@ -1,7 +1,7 @@
 {
   "fixture": "pine-tv-taiwan-declaration-20261126.json",
   "method": "declared-timeframe-stock-replay",
-  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
+  "runtime_sha256": "915424d06832f5e933f622c48a25236cf165129f1e2856b8bfb5a6464d9be7a2",
   "inputs": {
     "native": "89fc7624165061e596eab5039cc13f52a732db7802a793d39a549dd70c917945",
     "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",

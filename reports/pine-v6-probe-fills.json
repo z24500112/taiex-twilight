@@ -1,0 +1,173 @@
+{
+  "index": "pine-tv-taiwan-v6-fills-20261206.json",
+  "index_sha256": "2f51458caeb25c5c485877890c9ce98851c01bae134341716a99297846f58bda",
+  "program": "pine-tv-taiwan-v6-fills-20261206.pine",
+  "source_sha256": "96efb67064e9570f37829ee9cdb1d1373b2131eb393cbc2be1cdbfdc5e33cced",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-fills-20261206-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 3000,
+      "status": "model",
+      "columns": {
+        "S_pos": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 1563,
+            "differences": 0
+          }
+        },
+        "S_avg": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 904,
+          "before": {
+            "compared": 1563,
+            "differences": 0
+          }
+        },
+        "S_equity": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 1563,
+            "differences": 0
+          }
+        },
+        "S_net": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 1563,
+            "differences": 0
+          }
+        },
+        "S_closed": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 1563,
+            "differences": 0
+          }
+        },
+        "S_gp": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 1563,
+            "differences": 0
+          }
+        },
+        "S_gl": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 1563,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-fills-20261206-60.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "bars": 3000,
+      "status": "model",
+      "columns": {
+        "S_pos": {
+          "compared": 3000,
+          "differences": 0,
+          "valid": 3000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "S_avg": {
+          "compared": 3000,
+          "differences": 0,
+          "valid": 1808,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "S_equity": {
+          "compared": 3000,
+          "differences": 0,
+          "valid": 3000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "S_net": {
+          "compared": 3000,
+          "differences": 0,
+          "valid": 3000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "S_closed": {
+          "compared": 3000,
+          "differences": 0,
+          "valid": 3000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "S_gp": {
+          "compared": 3000,
+          "differences": 0,
+          "valid": 3000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        },
+        "S_gl": {
+          "compared": 3000,
+          "differences": 0,
+          "valid": 3000,
+          "before": {
+            "compared": 0,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "執行語意",
+      "name": "策略成交模型、滑價、費用與數量",
+      "columns": [
+        "S_pos",
+        "S_avg",
+        "S_equity",
+        "S_net",
+        "S_closed",
+        "S_gp",
+        "S_gl"
+      ],
+      "passed": true,
+      "compared": 31059,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "915424d06832f5e933f622c48a25236cf165129f1e2856b8bfb5a6464d9be7a2",
+  "passed": true
+}

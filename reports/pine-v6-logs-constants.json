@@ -1,7 +1,7 @@
 {
  "evidence": "pine-tv-taiwan-v6-constants-20261204.json",
  "evidence_sha256": "1145302b90b032ce4a8402cb04d7dfe185c32e61146eedbf0296ae5ca41ac0b7",
- "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
+ "runtime_sha256": "915424d06832f5e933f622c48a25236cf165129f1e2856b8bfb5a6464d9be7a2",
  "status": "model",
  "logs": {
   "compared": 26,
