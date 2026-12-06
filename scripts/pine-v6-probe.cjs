@@ -363,6 +363,10 @@ async function main() {
       const drawn = capture.drawings ? {drawings: true, tables: true, polylines: true, rendering: true} : {}
       if (capture.study.paletteColors) drawn.colors = true
       if (/^\s*import\s+TradingView\//m.test(source)) drawn.libraries = bundledLibraries()
+      // A probe of its own library lists the published versions' sources,
+      // as the stock page reads them from the member's script library.
+      if (index.libraries) drawn.libraries = [...drawn.libraries ?? [], ...index.libraries.map(lib =>
+        ({author: lib.author, name: lib.name, version: lib.version, source: read(lib.file, lib.sha256).toString('utf8')}))]
       const overrides = inputOverrides(capture)
       if (overrides) drawn.initialInputs = overrides
       if (capture.study.bands || capture.study.filledAreas) Object.assign(drawn, {priceLevels: true, rendering: true})

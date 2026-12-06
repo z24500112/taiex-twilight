@@ -1,0 +1,89 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,260 ▼ −2.38% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-library-20261206.pine",
+  "source_sha256": "817f40b89c7a369b4ce29c54b9a0f70d2dd9c77331ef411c5772a35806d9caf2",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-library-20261206-1D.json.gz",
+      "packed_sha256": "953086b0510cc9e6e60fa5b17be82b15c5c0776b711ff1adbbe8b9b784ac8f99",
+      "json_sha256": "25d36e55a547823af94d4268ea0617eb1299a422e1abe4f2178310462e620673",
+      "captured": "2026-12-06T02:08:02.105Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7860,
+      "plots": 11,
+      "first": "1994-09-05",
+      "last": "2026-12-04",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-library-20261206-60.json.gz",
+      "packed_sha256": "1a7fb6ce55d22c2653376d9647e6835bb4bea6b17a4b8df8150fbca56166d1c3",
+      "json_sha256": "cb8d7f50c78a8453a1b9ff1641b54dd97ec34e8c7675cb11093de05ef4372913",
+      "captured": "2026-12-06T02:08:22.114Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 10000,
+      "plots": 11,
+      "first": "2018-09-12",
+      "last": "2026-12-04",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "library",
+      "columns": [
+        "LB_diff1",
+        "LB_span",
+        "LB_side",
+        "LB_mom"
+      ]
+    },
+    {
+      "kind": "Keywords",
+      "name": "export",
+      "columns": [
+        "LB_diff1",
+        "LB_span",
+        "LB_side",
+        "LB_mom"
+      ]
+    },
+    {
+      "kind": "執行語意",
+      "name": "函式庫版本解析",
+      "columns": [
+        "LB_diff1",
+        "LB_diff2"
+      ]
+    }
+  ],
+  "libraries": [
+    {
+      "author": "SiteUser",
+      "name": "StockProbeLib",
+      "version": 1,
+      "file": "pine-tv-taiwan-v6-library-20261206-StockProbeLib-1.pine",
+      "sha256": "73791b68e2c95a169e42466bc0bbd2b70082c75b10978f1ce73e5ab8f41f55f5"
+    },
+    {
+      "author": "SiteUser",
+      "name": "StockProbeLib",
+      "version": 2,
+      "file": "pine-tv-taiwan-v6-library-20261206-StockProbeLib-2.pine",
+      "sha256": "af3fb8dbc18df353d31d98ee91486f23c78be466809a3e05acc612b7a49f2b70"
+    }
+  ],
+  "note": "The import paths name the publishing TradingView account; it is replaced by SiteUser here and in the captures. The library was published privately in two versions on 2026-12-06."
+}

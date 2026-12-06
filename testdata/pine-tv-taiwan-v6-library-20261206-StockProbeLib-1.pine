@@ -1,0 +1,40 @@
+//@version=6
+// @description Probe library for comparing the site's Pine v6 engine with TradingView.
+library("StockProbeLib", overlay = true)
+
+// @function Scaled difference of two values.
+// @param a The first value.
+// @param b The second value.
+// @returns The difference times two.
+export diff(float a, float b) => (a - b) * 2
+
+// @type A pair of prices.
+// @field hi The higher price.
+// @field lo The lower price.
+export type Pair
+    float hi
+    float lo
+
+// @function The distance between the two prices of a pair.
+// @param p The pair.
+// @returns The higher price less the lower price.
+export method span(Pair p) => p.hi - p.lo
+
+// @enum The direction of a bar.
+// @field up A bar that closed at or above its open.
+// @field down A bar that closed below its open.
+export enum Side
+    up = "Up"
+    down = "Down"
+
+// @function The direction of a bar.
+// @param o The open.
+// @param c The close.
+// @returns Side.up or Side.down.
+export side(float o, float c) => c >= o ? Side.up : Side.down
+
+// @function The change of a series over a number of bars.
+// @param src The series.
+// @param len The number of bars.
+// @returns src less its value len bars ago.
+export momentum(float src, int len) => src - src[len]

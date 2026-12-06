@@ -1,0 +1,158 @@
+{
+  "index": "pine-tv-taiwan-v6-library-20261206.json",
+  "index_sha256": "a68f3f3f0606b1ba6cb74a7a22332516937732fab6b3a76936fb80438fc1006b",
+  "program": "pine-tv-taiwan-v6-library-20261206.pine",
+  "source_sha256": "817f40b89c7a369b4ce29c54b9a0f70d2dd9c77331ef411c5772a35806d9caf2",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-library-20261206-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7860,
+      "status": "model",
+      "columns": {
+        "LB_diff1": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LB_diff2": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LB_span": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LB_side": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "LB_mom": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-library-20261206-60.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "LB_diff1": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "LB_diff2": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "LB_span": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "LB_side": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "LB_mom": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "library",
+      "columns": [
+        "LB_diff1",
+        "LB_span",
+        "LB_side",
+        "LB_mom"
+      ],
+      "passed": true,
+      "compared": 34488,
+      "differences": 0
+    },
+    {
+      "kind": "Keywords",
+      "name": "export",
+      "columns": [
+        "LB_diff1",
+        "LB_span",
+        "LB_side",
+        "LB_mom"
+      ],
+      "passed": true,
+      "compared": 34488,
+      "differences": 0
+    },
+    {
+      "kind": "執行語意",
+      "name": "函式庫版本解析",
+      "columns": [
+        "LB_diff1",
+        "LB_diff2"
+      ],
+      "passed": true,
+      "compared": 17244,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
+  "passed": true
+}

@@ -1,0 +1,19 @@
+//@version=6
+indicator("P v6 library", precision=10, calc_bars_count=10000)
+import SiteUser/StockProbeLib/1 as v1
+import SiteUser/StockProbeLib/2 as v2
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+plot(v1.diff(close, open), "LB_diff1")
+plot(v2.diff(close, open), "LB_diff2")
+v1.Pair p = v1.Pair.new(high, low)
+plot(p.span(), "LB_span")
+plot(v1.side(open, close) == v1.Side.up ? 1 : 0, "LB_side")
+plot(v2.momentum(close, 5), "LB_mom")
+// @check Functions/library LB_diff1 LB_span LB_side LB_mom
+// @check Keywords/export LB_diff1 LB_span LB_side LB_mom
+// @check 執行語意/函式庫版本解析 LB_diff1 LB_diff2
