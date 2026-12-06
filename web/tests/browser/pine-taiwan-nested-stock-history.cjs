@@ -39,7 +39,7 @@ async function execute(page,state,ref,lane){
     ...signed.feeds.get(volume.key(ref.requested,frame)),bars:barsFor(ref.requested,frame),
   }))
   return executeChart(page,sources[ref.source],barsFor(ref.symbol,ref.timeframe),market,false,
-    spec.titles[ref.titles],feeds,[],'static',{},[],{libraries:signed.libs,calendars:signed.calendars,reads:true,seriesTitles:true,fullDiagnostic:true,
+    spec.titles[ref.titles],feeds,[],'static',{},[],{libraries:signed.libs,calendars:signed.calendars,reads:true,seriesTitles:true,fullDiagnostic:true,timeout:120_000,
       plotRange:[ref.first,ref.last]})
 }
 

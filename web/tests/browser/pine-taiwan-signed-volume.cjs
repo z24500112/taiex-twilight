@@ -161,7 +161,7 @@ async function execute(page,state,ref,lane) {
       primary:nativeMarkets.get(key(ref.requested,frame))}:feed)
   }
   return executeChart(page,sources[ref.source],primary,market,false,spec.titles,requests,[],'static',{},[],
-    {libraries:libs,calendars,reads:true,seriesTitles:true,fullDiagnostic:true,plotRange:[ref.first,ref.last]})
+    {libraries:libs,calendars,reads:true,seriesTitles:true,fullDiagnostic:true,plotRange:[ref.first,ref.last],timeout:120_000})
 }
 
 function compare(run,titles,rows,selection) {
