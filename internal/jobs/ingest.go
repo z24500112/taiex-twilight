@@ -66,27 +66,12 @@ func (w *Worker) syncMaster(ctx context.Context, c *provider.Client, start, end 
 		if e = tx.QueryRow(ctx, "SELECT EXISTS(SELECT 1 FROM official_listing_state WHERE symbol=$1)", symbol).Scan(&official); e != nil {
 			return e
 		}
-		from := "1900-01-01"
-		for i, r := range rs {
-			if official {
-				break
-			}
-			var until *string
-			if i < len(rs)-1 {
-				v := provider.S(r, "date")
-				if v != "" {
-					until = &v
-				}
-			}
-			_, e = tx.Exec(ctx, `INSERT INTO market_periods(symbol,market,from_date,to_date,source) VALUES($1,$2,$3,$4,'finmind')
-   ON CONFLICT(symbol,market,from_date) DO UPDATE SET to_date=excluded.to_date`, symbol, provider.S(r, "type"), from, until)
-			if e != nil {
-				return e
-			}
-			if until != nil {
-				d, err := time.Parse("2006-01-02", *until)
-				if err == nil {
-					from = d.AddDate(0, 0, 1).Format("2006-01-02")
+		if !official {
+			for _, p := range finmindMarketPeriods(rs) {
+				_, e = tx.Exec(ctx, `INSERT INTO market_periods(symbol,market,from_date,to_date,source) VALUES($1,$2,$3,$4,'finmind')
+   ON CONFLICT(symbol,market,from_date) DO UPDATE SET to_date=excluded.to_date`, symbol, p.market, p.from, p.until)
+				if e != nil {
+					return e
 				}
 			}
 		}
@@ -240,3 +225,46 @@ func (w *Worker) saveDataset(ctx context.Context, symbol, dataset string, rows [
 	return tx.Commit(ctx)
 }
 func marshal(v any) []byte { b, _ := json.Marshal(v); return b }
+
+// marketPeriod is one listing period of a symbol in FinMind's stock list; a
+// nil until leaves it open.
+type marketPeriod struct {
+	market, from string
+	until        *string
+}
+
+// finmindMarketPeriods turns a symbol's TaiwanStockInfo rows, sorted by date,
+// into listing periods. Each row is dated with the last day of its listing:
+// an earlier market ends on its row's date and the next begins the day after.
+// FinMind also lists a stock once per industry category, every row dated with
+// the snapshot day. Rows of the same day and market are one listing; counted
+// as successive periods they ended the first on the snapshot day and opened
+// another the next day, so every daily sync added an open period.
+func finmindMarketPeriods(rows []map[string]any) []marketPeriod {
+	kept := make([]map[string]any, 0, len(rows))
+	seen := map[string]bool{}
+	for _, r := range rows {
+		key := provider.S(r, "date") + "|" + provider.S(r, "type")
+		if !seen[key] {
+			seen[key] = true
+			kept = append(kept, r)
+		}
+	}
+	from := "1900-01-01"
+	periods := make([]marketPeriod, 0, len(kept))
+	for i, r := range kept {
+		var until *string
+		if i < len(kept)-1 {
+			if v := provider.S(r, "date"); v != "" {
+				until = &v
+			}
+		}
+		periods = append(periods, marketPeriod{market: provider.S(r, "type"), from: from, until: until})
+		if until != nil {
+			if d, err := time.Parse("2006-01-02", *until); err == nil {
+				from = d.AddDate(0, 0, 1).Format("2006-01-02")
+			}
+		}
+	}
+	return periods
+}
