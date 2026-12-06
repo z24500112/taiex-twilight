@@ -2635,7 +2635,7 @@
   "passed": true,
   "renderer": {
     "src/pine-marker-geometry.ts": "3c522130c2f46d15701c95a3e1ae9b763e30674c52dc82e9c807f6d2bd470a4a",
-    "pine-vela-build.ts": "2f9648f290cd6b4d1d56eaa4e6214959ee0a81d4b0e918aeb795f87eb5b7136c"
+    "pine-vela-build.ts": "8232db081cfc3bec5c3b46cfced8e9fa5105cb7081755c2ac039ecc672f17a57"
   },
   "seriesAndMarkersMatched": true,
   "outlines": {

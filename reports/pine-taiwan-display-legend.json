@@ -1,6 +1,6 @@
 {
   "runtime_sha256": "63fe314f37c0d795e336500b893854c5eaaa716118c5713bfe1c238c2aac1728",
-  "renderer_sha256": "e201c6cb5cf18a06ac88a38db437fc6f02ce42637307342b0d3b1cfdf8a6691b",
+  "renderer_sha256": "dc912f364c810e957daaf5488be057f6aa2cc0480b4b927a87adc0c8b5483420",
   "fixture": "pine-tv-taiwan-display-20261128.json",
   "fixture_sha256": "29b38986dfa9c84b6a4d847ae6bbc3d55d1740226eb6ca231237c212acdbe021",
   "cutoff": "2026-11-27",

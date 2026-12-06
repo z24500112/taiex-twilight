@@ -200,6 +200,24 @@ export function pineVelaCompatibility(): Plugin {
         const axes='this.drawMergedScaleColumns(ctx, scene, coords, dataW);'
         if(code.split(axes).length!==2)throw Error('Revalidate the Vela Pine price labels')
         code=code.replace(axes,axes+'\n    stockPlotPriceLabels(ctx, scene, coords, theme, dataW, pricePane, this.axisTextColor, surface?.background ?? theme.background);')
+        // The price scales of the Pine workspace write numbers as TradingView
+        // does: digit grouping, and as many decimals as the symbol's tick
+        // (none for 2330's 5) or a study pane's declared precision. Legends
+        // and the Data Window keep their own format.
+        const patchFormat=(from:string,to:string,count=1)=>{
+          if(code.split(from).length!==count+1)throw Error('Revalidate the Vela price scale format: '+from)
+          code=code.split(from).join(to)
+        }
+        patchFormat(`  const decimals = wideLog ? valueD === 0 ? 2 : valueD : axisDecimals(scale, heightPx, mintick);
+  return fmt.price(value, { decimals, mintick, mode: "price", surface });`,`  const stockScale = surface === "priceAxis" || surface === "lastPrice" || surface === "crosshair";
+  const decimals = wideLog ? valueD === 0 ? 2 : valueD : stockScale && mintick != null && mintick > 0 ? tickDecimals(mintick) : axisDecimals(scale, heightPx, mintick);
+  return fmt.price(value, { decimals, mintick, mode: "price", surface, ...stockScale ? { grouping: true } : {} });`)
+        patchFormat('scene.priceMintick, pane.axisFormat, scene.format, "crosshair")','stockPaneMintick(scene, pane), pane.axisFormat, scene.format, "crosshair")',2)
+        {
+          const start=code.indexOf('  ticksFor(scene, pane, coords) {'), end=code.indexOf('      mintick: scene.priceMintick,\n',start)
+          if(start<0||end<0||code.slice(start,end+40).split('scene.priceMintick').length!==5)throw Error('Revalidate the Vela axis ticks')
+          code=code.slice(0,start)+code.slice(start,end+40).replaceAll('scene.priceMintick','stockPaneMintick(scene, pane)')+code.slice(end+40)
+        }
         // An overlay declared with scale.left or scale.none keeps a scale of
         // its own without a column on the right: scale.left gets a column on
         // the left of the plot, scale.none none at all.
@@ -353,7 +371,7 @@ function stockPlotPriceLabels(ctx, scene, coords, theme, dataW, pricePane, axisT
         scene.stockRightColumnsForPane(pane.id).findIndex((m) => m.id === model.id) + 1 : 0;
       const percent = percentScaleFor(scene, pane);
       const text = (!percent && stockIndicatorReadout(model, s, value, "priceAxis", scene.format)) ||
-        formatAxisValue(scale, pane.bounds.height, value, percent, scene.priceMintick, undefined, scene.format, "priceAxis");
+        formatAxisValue(scale, pane.bounds.height, value, percent, stockLabelMintick(scene), undefined, scene.format, "priceAxis");
       add(pane, column, { y, order, text, color });
     }
   }
@@ -385,6 +403,21 @@ function stockPlotPriceLabels(ctx, scene, coords, theme, dataW, pricePane, axisT
     }
   }
   ctx.restore();
+}
+// A plot's price label without a declared precision keeps two decimals at least.
+function stockLabelMintick(scene) {
+  const mintick = scene.priceMintick;
+  return mintick != null && mintick > 0 && tickDecimals(mintick) === 0 ? 0.01 : mintick;
+}
+// The tick a pane's scale counts in: the symbol's on the price pane, a
+// study's declared precision on its own pane, else two decimals at least.
+function stockPaneMintick(scene, pane) {
+  const mintick = scene.priceMintick;
+  if (!pane || pane.kind === "price") return mintick;
+  const master = scene.orderedIndicatorsForPane(pane.id).find((m) => m.ownScale !== true);
+  const decimals = master?.precision;
+  if (Number.isInteger(decimals) && decimals >= 0 && decimals <= 16) return 10 ** -decimals;
+  return stockLabelMintick(scene);
 }
 function stockIndicatorReadout(model, series, value, surface, format) {
   const decimals = series.precision ?? model.precision;

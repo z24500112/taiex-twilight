@@ -59,7 +59,7 @@ export function verifyTableRows(run,view,runtime,renderer,read) {
       runtime && runtime!==run.runtime_sha256 || !validHash(view.renderer_sha256) ||
       renderer && renderer!==view.renderer_sha256) return
   if (digest(JSON.stringify([run.cases,run.repeated]))!=='1c4f1e3b7a19596754ec3406b592cc596daecf311eab880f2d544dc08d5f3c14' ||
-      digest(JSON.stringify([view.charts,view.borders]))!=='9ccaec8d2a0542bcfe47793c4d5cd46d4e44416bab42a921c75219c704d2acf5') return
+      digest(JSON.stringify([view.charts,view.borders]))!=='7f213c08cf6cba05129dd45d0611749cf0947b9c26e773d9c20cb96cce812f11') return
   const raw=read(name,hash)
   const before=read('pine-site-taiwan-table-row-metrics-20261202-before.json.gz',
     '6699b53226976757704e9e6320b1932fae846ddb8ccbcf9ff770068fc1f8f884')
@@ -87,7 +87,7 @@ export function verifyTableIndices(run,view,runtime,renderer,read) {
       !validHash(run.runtime_sha256) || run.runtime_sha256!==view.runtime_sha256 ||
       runtime && runtime!==run.runtime_sha256 || !validHash(view.renderer_sha256) ||
       renderer && renderer!==view.renderer_sha256 || !Array.isArray(view.charts) ||
-      digest(JSON.stringify(view.charts))!=='f5708e1d0007d61564f7a47458b05f818a3da927a1a87a5379103e6a1c9052a5') return
+      digest(JSON.stringify(view.charts))!=='d377770ca6dc533dbf6912712077cc1af96300b0c0c1949e2d7f68b8cd9ef179') return
   const raw=read(name,hash)
   if (!raw) return
   const spec=JSON.parse(raw),artifact=ref=>read(ref.file,ref.sha256)

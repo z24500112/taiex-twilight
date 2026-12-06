@@ -7,7 +7,7 @@
   },
   "renderer": {
     "src/pine-plot-geometry.ts": "3b0da68903d0bbcb8832d8f38853cf7a07301f7b091ad396c47a91f027f03e4d",
-    "pine-vela-build.ts": "2f9648f290cd6b4d1d56eaa4e6214959ee0a81d4b0e918aeb795f87eb5b7136c"
+    "pine-vela-build.ts": "8232db081cfc3bec5c3b46cfced8e9fa5105cb7081755c2ac039ecc672f17a57"
   },
   "cutoff": "2026-11-26",
   "cases": [
@@ -1361,7 +1361,7 @@
       ]
     }
   ],
-  "renderer_sha256": "e201c6cb5cf18a06ac88a38db437fc6f02ce42637307342b0d3b1cfdf8a6691b",
+  "renderer_sha256": "dc912f364c810e957daaf5488be057f6aa2cc0480b4b927a87adc0c8b5483420",
   "runtime_sha256": "63fe314f37c0d795e336500b893854c5eaaa716118c5713bfe1c238c2aac1728",
   "geometrySamplesMatched": true,
   "strokeOpacityDifferences": [],

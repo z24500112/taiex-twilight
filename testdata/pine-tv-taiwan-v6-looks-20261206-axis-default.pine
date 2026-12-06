@@ -1,0 +1,4 @@
+//@version=6
+indicator("P looks axis default")
+plot(close - open, "move", color.blue, 2)
+plot(volume / 1000000, "volume m", color.orange, 2)

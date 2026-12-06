@@ -310,6 +310,27 @@
    ]
   },
   {
+   "id": "axis-default",
+   "title": "P looks axis default",
+   "rows": [],
+   "program": "pine-tv-taiwan-v6-looks-20261206-axis-default.pine",
+   "source_sha256": "eb8e69cea2e3abc24ccfc6dab044d78528887cdebd8e68a15f82cb4d54baf9a0",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-axis-default.json.gz",
+   "packed_sha256": "c6889e1caf027edb65d2ce4d12637125a3f56f6dc8c20eb8e4a086d455360255",
+   "capture_sha256": "e3f34b5bc68456fe272566ce88117e5de021801ae7421882c3299ad14da470d0",
+   "capturedAt": "2026-12-06T14:09:42.007Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-axis-default.png",
+     "sha256": "2047499b1ab8b5eb9fc930536622465b0aa7d9c480dc3f604f024ef5e9ab39c5",
+     "width": 1379,
+     "height": 1207
+    }
+   ]
+  },
+  {
    "id": "scale-default",
    "title": "P looks scale default",
    "rows": [],
