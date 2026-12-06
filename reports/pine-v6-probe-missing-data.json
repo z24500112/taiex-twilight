@@ -1,0 +1,83 @@
+{
+  "index": "pine-tv-taiwan-v6-missing-data-20261206.json",
+  "index_sha256": "9e25851699290adf146df005dceee6d6abcc2b8e1e1b1d372ed31db0e320464e",
+  "program": "pine-tv-taiwan-v6-missing-data-20261206.pine",
+  "source_sha256": "1c6b7a00cbea6fbf2911c4b4bb5911a93441097c2f5686f9715b716a0fe7ed29",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-missing-data-20261206-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7860,
+      "status": "model",
+      "columns": {
+        "MD_economic": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "MD_quandl": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "MD_seed": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "request.economic",
+      "columns": [
+        "MD_economic"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "request.quandl",
+      "columns": [
+        "MD_quandl"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    },
+    {
+      "kind": "Functions",
+      "name": "request.seed",
+      "columns": [
+        "MD_seed"
+      ],
+      "passed": true,
+      "compared": 1437,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
+  "site": {
+    "file": "pine-site-taiwan-v6-missing-data-20261206-api.json",
+    "sha256": "108caead54110822320e0a8bb01921d0a43ac846dd76d783309fe1765c8ae3bb"
+  },
+  "passed": true
+}

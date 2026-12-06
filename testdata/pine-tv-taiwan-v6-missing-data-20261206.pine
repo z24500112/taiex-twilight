@@ -1,0 +1,14 @@
+//@version=6
+indicator("P v6 missing data", precision = 10, calc_bars_count = 10000)
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+plot(na(request.economic("TW", "NOSUCHFIELD", ignore_invalid_symbol = true)) ? 1 : 0, "MD_economic")
+plot(na(request.quandl("NOSUCH/NOSUCH", barmerge.gaps_off, 0, ignore_invalid_symbol = true)) ? 1 : 0, "MD_quandl")
+plot(na(request.seed("seed_nosuch_repo", "NOSUCH", close, ignore_invalid_symbol = true)) ? 1 : 0, "MD_seed")
+// @check request.economic MD_economic
+// @check request.quandl MD_quandl
+// @check request.seed MD_seed

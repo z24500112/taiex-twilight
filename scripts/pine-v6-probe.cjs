@@ -247,7 +247,7 @@ async function siteData(index) {
   if (!index.site) return undefined
   const snapshot = JSON.parse(read(index.site.file, index.site.sha256))
   const {createPineFeed} = await import('../web/src/pine-feed.ts')
-  const {loadPineEventDataset} = await import('../web/src/pine-events.ts')
+  const {loadPineEventDataset, loadPineSeedBars} = await import('../web/src/pine-events.ts')
   const siteRead = async requestPath => {
     const hit = snapshot.responses[requestPath]
     if (!hit) throw Object.assign(Error('the site snapshot has no ' + requestPath), {status: 404})
@@ -264,7 +264,10 @@ async function siteData(index) {
       const {probeRequests} = await import('./pine-v6-requests.mjs')
       return Promise.all(probeRequests(source, ticker).map(async ({kind, ticker, field, period}) => {
         const request = {kind, ticker, field, period}
-        try { return {...request, dataset: await loadPineEventDataset(kind, ticker, field, period, snapshot.through, siteRead)} }
+        try {
+          if (kind === 'seed') return {...request, dataset: await loadPineSeedBars(ticker, field, snapshot.through, siteRead)}
+          return {...request, dataset: await loadPineEventDataset(kind, ticker, field, period, snapshot.through, siteRead)}
+        }
         catch (error) { return {...request, error: {message: error.message, status: error.status}} }
       }))
     },

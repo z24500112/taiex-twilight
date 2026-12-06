@@ -1,0 +1,52 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,260 ▼ −2.38% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-missing-data-20261206.pine",
+  "source_sha256": "1c6b7a00cbea6fbf2911c4b4bb5911a93441097c2f5686f9715b716a0fe7ed29",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-missing-data-20261206-1D.json.gz",
+      "packed_sha256": "bd03871ebdc6f37e7ac1fa76ed8a89456aa4327d7a7801f942f753fe8a909108",
+      "json_sha256": "148d090a138a91265a75c9bca267a12259bfc1da423ad52c1756409ac7b23a14",
+      "captured": "2026-12-06T03:06:34.040Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7860,
+      "plots": 9,
+      "first": "1994-09-05",
+      "last": "2026-12-04",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Functions",
+      "name": "request.economic",
+      "columns": [
+        "MD_economic"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "request.quandl",
+      "columns": [
+        "MD_quandl"
+      ]
+    },
+    {
+      "kind": "Functions",
+      "name": "request.seed",
+      "columns": [
+        "MD_seed"
+      ]
+    }
+  ],
+  "site": {
+    "file": "pine-site-taiwan-v6-missing-data-20261206-api.json",
+    "sha256": "108caead54110822320e0a8bb01921d0a43ac846dd76d783309fe1765c8ae3bb"
+  }
+}

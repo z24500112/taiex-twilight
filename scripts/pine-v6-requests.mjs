@@ -12,6 +12,11 @@ export function probeRequests(source, ticker) {
     requests.push({kind: 'currency_rate', ticker: from, key: from, field: to})
   for (const [, country, field] of source.matchAll(/request\.economic\("([A-Z]+)", "([A-Z0-9]+)"/g))
     requests.push({kind: 'economic', ticker: country, key: country, field})
+  for (const [, name, column] of source.matchAll(/request\.quandl\("([^"]+)", barmerge\.\w+, (\d+)/g))
+    requests.push({kind: 'quandl', ticker: name, key: name, field: column})
+  // Pine Seeds read the site's own published sources (web/src/pine-events.ts).
+  for (const [, from, symbol] of source.matchAll(/request\.seed\("([^"]+)", "([^"]+)"/g))
+    requests.push({kind: 'seed', ticker: from, key: from, field: symbol})
   const seen = new Set()
   return requests.filter(r => { const id = [r.kind, r.ticker, r.field, r.period].join('|'); return !seen.has(id) && seen.add(id) })
 }

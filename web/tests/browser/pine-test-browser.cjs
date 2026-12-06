@@ -208,6 +208,16 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
           }
           if(feed){send({kind:'data',id:m.id,value:feed.footprints});return}
         }
+        // Pine Seeds come from their own resource, answered like events.
+        if (m.resource === 'seed') {
+          const [from,symbol] = m.args
+          const found = events.find(e=>e.kind==='seed' && e.ticker===from && e.field===symbol)
+          if (found) {
+            if(found.error)send({kind:'data',id:m.id,error:found.error.message,status:found.error.status})
+            else send({kind:'data',id:m.id,value:found.dataset})
+            return
+          }
+        }
         if (m.resource === 'events') {
           const [kind,ticker,field,period] = m.args
           const matches = (e,symbol) => e.kind===kind && e.ticker===symbol && e.field===field && e.period===period

@@ -949,7 +949,11 @@ test('the Taiwan release lists only v6, with native stock evidence and unavailab
   for(const name of ['import','strategy.entry','request.security','request.security_lower_tf','request.financial','TOTAL_REVENUE/FQ'])
     assert.ok(rows.some(row=>row.name===name),name)
   assert.ok(!rows.some(row=>row.kind.includes('經濟')||row.name==='financial()'))
-  assert.match(rows.find(row=>row.name==='request.economic').status,/缺值及錯誤/)
+  // An unknown series with ignore_invalid_symbol plots na on both sides, the
+  // missing-data handling AGENTS.md asks for when the site lacks a series.
+  const economic=rows.find(row=>row.name==='request.economic')
+  assert.equal(economic.status,'已通過官方對照')
+  assert.match(economic.evidence,/pine-v6-probe-missing-data\.json/)
   assert.ok(!rows.some(row=>row.status==='已通過官方對照'&&row.evidence.includes('nativeCurrencyRates · constants')))
   const currencies=rows.filter(row=>row.kind==='Constants'&&row.name.startsWith('currency.'))
   const options=rows.filter(row=>row.kind==='Constants'&&/^(?:backadjustment|settlement_as_close)\./.test(row.name))

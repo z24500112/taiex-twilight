@@ -1,0 +1,149 @@
+{
+  "base": "/api/v1",
+  "captured": "2026-12-06T03:07:59.633Z",
+  "origin": "stock page API at localhost:8080",
+  "through": "2026-12-04",
+  "responses": {
+    "/pine-data/TW?function=economic&field=NOSUCHFIELD&end=2026-12-04": {
+      "status": 404,
+      "body": {
+        "error": "Invalid symbol: ECONOMICS:TWNOSUCHFIELD"
+      }
+    },
+    "/pine-data/NOSUCH%2FNOSUCH?function=quandl&field=0&end=2026-12-04": {
+      "status": 404,
+      "body": {
+        "error": "本站尚未登錄此資料集、欄序或 Pine Seeds 商品"
+      }
+    },
+    "/pine-data/seed_nosuch_repo?function=seed&field=NOSUCH&end=2026-12-04": {
+      "status": 404,
+      "body": {
+        "error": "本站尚未登錄此資料集、欄序或 Pine Seeds 商品"
+      }
+    },
+    "/instruments/2330?date=2026-12-04": {
+      "status": 200,
+      "body": {
+        "capital_date": "2026-12-04",
+        "capital_tier": "large",
+        "delisted_on": null,
+        "industry": "電子工業",
+        "isin": "TW0002330008",
+        "kind": "stock",
+        "listed_on": "1994-09-05",
+        "market": "twse",
+        "market_periods": [
+          {
+            "from_date": "1900-01-01",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": "2026-11-13"
+          },
+          {
+            "from_date": "2026-10-29",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          },
+          {
+            "from_date": "2026-10-30",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          },
+          {
+            "from_date": "2026-10-31",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          },
+          {
+            "from_date": "2026-11-03",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          },
+          {
+            "from_date": "2026-11-04",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          },
+          {
+            "from_date": "2026-11-05",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          },
+          {
+            "from_date": "2026-11-06",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          },
+          {
+            "from_date": "2026-11-07",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          },
+          {
+            "from_date": "2026-11-10",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          },
+          {
+            "from_date": "2026-11-11",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          },
+          {
+            "from_date": "2026-11-12",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          },
+          {
+            "from_date": "2026-11-13",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          },
+          {
+            "from_date": "2026-11-14",
+            "market": "twse",
+            "source": "finmind",
+            "symbol": "2330",
+            "to_date": null
+          }
+        ],
+        "name": "台積電",
+        "paid_capital": 259323649700,
+        "pine_industry_category": "半導體業",
+        "pine_reference_price": 2315,
+        "pine_shareholders": 3343339,
+        "pine_shares_outstanding_float": 24207324887.2,
+        "pine_shares_outstanding_total": 25932400000,
+        "pine_split_history": false,
+        "symbol": "2330",
+        "updated_at": "2026-12-06T06:01:59.013812+08:00"
+      }
+    }
+  }
+}
