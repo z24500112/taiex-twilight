@@ -1,0 +1,32 @@
+//@version=6
+indicator("P screener filters", overlay = false)
+// Each TW50 stock gets one of seven cases from its code, so one scan with one
+// filter shows which cases the filter counts.
+len = input.int(3, "Length")
+int k = math.round(str.tonumber(syminfo.ticker)) % 7
+lastBar = bar_index == last_bar_index
+prevBar = bar_index == last_bar_index - 1
+// Crosses against the value 0:
+// 0 crosses up on the last bar; 1 touches 0 from below; 2 leaves 0 upward;
+// 3 crossed up one bar earlier; 4 crosses down; 5 comes from na; 6 ends na.
+float pattern = switch k
+    0 => lastBar ? 1 : -1
+    1 => lastBar ? 0 : -1
+    2 => lastBar ? 1 : prevBar ? 0 : -1
+    3 => lastBar or prevBar ? 1 : -1
+    4 => lastBar ? -1 : 1
+    5 => lastBar ? 1 : prevBar ? na : -1
+    => lastBar ? na : -1
+plot(pattern, "pattern")
+plot(k, "case")
+// Percentage operators: k percent above the close.
+plot(close * (1 + k / 100), "ratio")
+// Missing values.
+plot(na, "always na")
+plot(lastBar ? na : 1, "na last")
+// Inputs edited in the screener.
+plot(len, "length input")
+plot(ta.sma(close, len), "sma length")
+// A script error on one stock.
+if syminfo.ticker == "2330" and lastBar
+    runtime.error("probe error on 2330")
