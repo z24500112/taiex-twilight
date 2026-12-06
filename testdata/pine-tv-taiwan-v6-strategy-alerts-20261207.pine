@@ -1,0 +1,10 @@
+//@version=6
+// @strategy_alert_message fill|{{strategy.order.action}}|{{strategy.order.contracts}}|{{strategy.order.price}}|{{strategy.position_size}}|{{strategy.order.id}}
+strategy("P v6 strategy alerts", overlay = true)
+fast = ta.sma(close, 3)
+slow = ta.sma(close, 8)
+if ta.crossover(fast, slow)
+    strategy.entry("L", strategy.long, qty = 2)
+if ta.crossunder(fast, slow)
+    strategy.close("L")
+plot(strategy.position_size, "S_pos")

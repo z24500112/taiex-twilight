@@ -1,0 +1,7 @@
+//@version=6
+indicator("P v6 alerts", overlay = true)
+mode = runtime.calculation.mode == runtime.calculation.mode.alert ? "alert" : "chart"
+if barstate.isconfirmed
+    alert("close|" + str.tostring(time) + "|" + str.tostring(close) + "|" + str.tostring(volume) + "|" + mode, alert.freq_once_per_bar_close)
+alertcondition(close < open, "Down bar", "down|{{time}}|{{close}}|{{volume}}")
+plot(close, "P:close")
