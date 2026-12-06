@@ -115,7 +115,7 @@ export default function PineScreener({ openStock }: { openStock: (symbol: string
       <label>分析日期（空白為最新交易日）<input type="date" value={date} max={today()} onChange={e => setDate(e.target.value)} /></label>
       <button className="primary" disabled={!script || busy || running} onClick={scan}>{running ? '掃描中…' : '掃描'}</button>
     </div>
-    <p className="small-note">每檔計算最近 500 根 K 棒，讀最後一根的輸出{scope === 'tw50' && `；台灣 50 成分股依 TradingView 在 ${taiwan50.asOf} 的清單`}{minuteFrame && '；分鐘週期只有 113 檔有分鐘 K（2026 年 3 月起），其他股票會列為錯誤'}。</p>
+    <p className="small-note">每檔計算最近 500 根 K 棒，讀最後一根的輸出{scope === 'tw50' && `；台灣 50 成分股依 TradingView 在 ${taiwan50.asOf} 的清單`}{minuteFrame && '；分鐘 K 多數股票只有 2026 年 11 月起的盤中取樣資料，113 檔另有 3 月起的官方分鐘 K'}。</p>
     {message && <p className="notice" role="alert">{message}</p>}
     {progress.data && <div className="pine-screener-status" role="status">
       {running ? <span>掃描中 {progress.data.done}／{progress.data.total}</span>
