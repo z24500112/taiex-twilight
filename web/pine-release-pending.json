@@ -191,6 +191,13 @@
   {"version": 6, "kind": "Variables", "name": "syminfo.target_price_median", "reason": "分析師：本站與 FinMind 都沒有可與 TradingView 逐項對照的分析師評等與目標價資料"},
   {"version": 6, "kind": "執行語意", "name": "use_bar_magnifier", "reason": "使用者決定：本站以低週期 K 棒實作 K 棒放大鏡，不與 TradingView 逐棒核對（TradingView 需 Premium 方案才能執行）"},
   {"version": 6, "kind": "Variables", "name": "chart.bg_color", "reason": "使用者決定：chart.bg_color 與 chart.fg_color 使用本站圖表配色，不與 TradingView 使用者的主題核對"},
-  {"version": 6, "kind": "Variables", "name": "chart.fg_color", "reason": "使用者決定：chart.bg_color 與 chart.fg_color 使用本站圖表配色，不與 TradingView 使用者的主題核對"}
+  {"version": 6, "kind": "Variables", "name": "chart.fg_color", "reason": "使用者決定：chart.bg_color 與 chart.fg_color 使用本站圖表配色，不與 TradingView 使用者的主題核對"},
+  {"version": 6, "kind": "Variables", "name": "chart.left_visible_bar_time", "reason": "使用者決定：chart.left_visible_bar_time 與 chart.right_visible_bar_time 取決於使用者捲動與縮放後的可見範圍，兩邊預設顯示的 K 棒數不同，不與 TradingView 逐棒核對"},
+  {"version": 6, "kind": "Variables", "name": "chart.right_visible_bar_time", "reason": "使用者決定：chart.left_visible_bar_time 與 chart.right_visible_bar_time 取決於使用者捲動與縮放後的可見範圍，兩邊預設顯示的 K 棒數不同，不與 TradingView 逐棒核對"},
+  {"version": 6, "kind": "執行語意", "name": "calc_on_every_history_tick", "reason": "使用者決定：本站尚未實作每個歷史 tick 的執行；TradingView 需 Premium 或 Ultimate 方案才能執行，沒有原生輸出可對照"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.employees", "reason": "使用者決定：FinMind 只有員工酬勞與員工股利金額，沒有員工人數；TradingView 在台積電、鴻海與環球晶的原生值也都是 na"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.shareholders", "reason": "使用者決定：本站取集保每週股權分散表的總人數（三檔另有年報人數），TradingView 用年報人數，兩者在年報之間不同"},
+  {"version": 6, "kind": "Variables", "name": "syminfo.shares_outstanding_float", "reason": "使用者決定：本站以證交所與櫃買中心每月內部人持股計算，TradingView 的比例來自 FactSet，持股時點與股本基準不同，以本站資料為準"},
+  {"version": 6, "kind": "台股逐棒案例", "name": "跨股及週線的公司股數、股東數與市值", "reason": "使用者決定：跨股與週線請求的公司流通股數、自由流通股數、股東人數及由股數計算的市值，兩邊的資料來源與時點不同，以本站資料為準"}
  ]
 }

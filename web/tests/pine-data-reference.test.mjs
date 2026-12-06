@@ -1009,7 +1009,7 @@ test('the release leaves pending only the listed financial, analyst and decided 
   for(const [key,row] of listed){
     assert.ok(keys.has(key),key)
     assert.match(row.reason,/^(財報|分析師|使用者決定)/)
-    assert.ok(['財報欄位與期間','官方範例財報欄位','Functions','Variables','執行語意'].includes(row.kind),key)
+    assert.ok(['財報欄位與期間','官方範例財報欄位','Functions','Variables','執行語意','台股逐棒案例'].includes(row.kind),key)
   }
   assert.deepEqual([...listed.values()].filter(row=>row.kind==='Functions').map(row=>row.name).sort(),['request.earnings','request.financial'])
   // Neither the site nor FinMind has analyst ratings or price targets.
@@ -1017,9 +1017,14 @@ test('the release leaves pending only the listed financial, analyst and decided 
   assert.equal(analyst.length,13)
   assert.ok(analyst.every(row=>row.kind==='Variables'&&/^syminfo\.(recommendations|target_price)_/.test(row.name)))
   // The site runs the bar magnifier without a TradingView comparison, and
-  // the chart colours are the stock chart's own.
+  // the chart colours are the stock chart's own. The visible range depends on
+  // scrolling, TradingView runs history ticks only on Premium, and the
+  // company counts keep the site's own sources.
   assert.deepEqual([...listed.values()].filter(row=>row.reason.startsWith('使用者決定')).map(row=>row.kind+' '+row.name),
-    ['執行語意 use_bar_magnifier','Variables chart.bg_color','Variables chart.fg_color'])
+    ['執行語意 use_bar_magnifier','Variables chart.bg_color','Variables chart.fg_color',
+      'Variables chart.left_visible_bar_time','Variables chart.right_visible_bar_time','執行語意 calc_on_every_history_tick',
+      'Variables syminfo.employees','Variables syminfo.shareholders','Variables syminfo.shares_outstanding_float',
+      '台股逐棒案例 跨股及週線的公司股數、股東數與市值'])
   // Each listed row names its version, kind, name and reason, once.
   const directory=mkdtempSync(join(tmpdir(),'pine-pending-')), file=join(directory,'pending.json')
   const entry={version:6,kind:'財報欄位與期間',name:'TOTAL_REVENUE/FQ',reason:'財報：本站沒有資料'}

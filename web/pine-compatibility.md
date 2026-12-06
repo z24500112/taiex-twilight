@@ -10,7 +10,7 @@
 
 台股 v6 的逐項清單與正式建置使用同一個範圍。每項須在 TradingView Pine Editor 執行原稿，再以本站相同輸入逐棒重播。下列跨版本紀錄保留各次原生匯出，v1 至 v5 的結果只供查閱。
 
-**明列待驗證（2026-12-06 決定）：** 本站沒有可與 TradingView 逐項對照的資料時，該列寫入 `web/pine-release-pending.json`，每筆記下版本、類別、名稱與原因，不再擋住 `--check-release` 與 `pine-release` 建置。目前共 190 列。財報 174 列：167 個「財報欄位與期間」、官方範例的 `EARNINGS_PER_SHARE/TTM`、`request.financial`、`request.earnings` 及四個 `earnings.future_*` 變數。分析師 13 列：七個 `syminfo.recommendations_*` 與六個 `syminfo.target_price_*`，本站與 FinMind 都沒有分析師評等及目標價資料。另有使用者決定不核對的 3 列：`use_bar_magnifier` 本站已實作，但 TradingView 需 Premium 方案才能執行；`chart.bg_color` 與 `chart.fg_color` 回傳個股頁圖表 Vela 深色主題的背景 `#151619` 與文字色 `#b2b5be`，使用本站配色。其餘每一列仍須通過；清單上的列一旦通過或不在台股 v6 清單，發布檢查會要求移除。發布檢查通過時印出通過與明列待驗證的列數。
+**明列待驗證（2026-12-06 決定）：** 本站沒有可與 TradingView 逐項對照的資料時，該列寫入 `web/pine-release-pending.json`，每筆記下版本、類別、名稱與原因，不再擋住 `--check-release` 與 `pine-release` 建置。目前共 197 列。財報 174 列：167 個「財報欄位與期間」、官方範例的 `EARNINGS_PER_SHARE/TTM`、`request.financial`、`request.earnings` 及四個 `earnings.future_*` 變數。分析師 13 列：七個 `syminfo.recommendations_*` 與六個 `syminfo.target_price_*`，本站與 FinMind 都沒有分析師評等及目標價資料。另有使用者決定不核對的 10 列：`use_bar_magnifier` 本站已實作，但 TradingView 需 Premium 方案才能執行；`chart.bg_color` 與 `chart.fg_color` 回傳個股頁圖表 Vela 深色主題的背景 `#151619` 與文字色 `#b2b5be`，使用本站配色；`chart.left_visible_bar_time` 與 `chart.right_visible_bar_time` 取決於捲動與縮放後的可見範圍，兩邊預設顯示的 K 棒數不同；`calc_on_every_history_tick` 本站尚未實作，TradingView 需 Premium 或 Ultimate 方案才能執行；`syminfo.employees`、`syminfo.shareholders`、`syminfo.shares_outstanding_float` 及「跨股及週線的公司股數、股東數與市值」兩邊的資料來源與時點不同，以本站資料為準。其餘每一列仍須通過；清單上的列一旦通過或不在台股 v6 清單，發布檢查會要求移除。發布檢查通過時印出通過與明列待驗證的列數。
 
 逐棒數值驗收以被核對 K 棒的台灣交易日為準，從 **2021 年 1 月 1 日（含）至選定分析日（含）**。個股、週期或資料源較晚開始收錄時，從實際收錄日起核對。2021 年以前的 K 棒保留作歷史參考。若區間內的輸出依賴前收、均線暖機或上期財報，須確認兩邊有相同的前期輸入。缺少時將受影響的日期和輸出列為待驗證。
 
@@ -1478,7 +1478,7 @@ TradingView 網頁的另一組 BTCUSDT 一分 K 測試使用 v5 收棒策略及 
 
 TradingView 網頁的另一組 v5、v6 日誌核對歷史成交回呼。四支原始策略各執行 79 根已收棒的 BTCUSDT 一分 K，依原碼切換次一價位與收盤成交，共記錄 328 次執行。重播比對完整 OHLCV、K 棒狀態、變數回滾、指標值與十筆模擬平倉。歷史回呼中的立即平倉依當次模擬價位加計滑價。連同三支指標對初次載入的日誌，共核對 14,512 個值，差異為零。初次載入形成中 K 棒時，指標視其為尚未確認的歷史棒，收到新行情後轉為即時棒。未限制根數的 v6 指標只匯出最後兩個時間點，重播省略該樣本的絕對棒索引。
 
-TradingView 在 v5 編譯時拒絕 `calc_on_every_history_tick`。v6 接受該具名參數，測試帳號啟用時出現 Premium 或 Ultimate 的方案限制。本站已讓 v5 的編譯結果相符，v6 每個歷史 tick 的執行仍待實作與核對。開啟該選項時，本站顯示未實作訊息。[歷史 tick 執行規格](https://www.tradingview.com/pine-script-docs/concepts/strategies/#calc_on_every_history_tick)
+TradingView 在 v5 編譯時拒絕 `calc_on_every_history_tick`。v6 接受該具名參數，測試帳號啟用時出現 Premium 或 Ultimate 的方案限制。本站已讓 v5 的編譯結果相符，v6 每個歷史 tick 的執行仍待實作與核對。開啟該選項時，本站顯示未實作訊息。依使用者 12 月 6 日決定，此項列入明列待驗證。[歷史 tick 執行規格](https://www.tradingview.com/pine-script-docs/concepts/strategies/#calc_on_every_history_tick)
 
 本站的 Renko 與點數圖以所請求期間普通 K 棒的已確認 ATR 設定格距，按商品已知的最小跳動取整。`gridAtr` 對照 BTCUSDT 的 2,475 根原始日 K，包含前 13 根暖機缺值。TradingView 網頁另匯出 BTCUSDT 與 00981A 的七組 ATR 期數。底層 ATR 相符，原生成磚格距仍有差異。00981A 的 14 期格距為 0.70，本站為 1.49。TradingView 原生的 ATR 與 0.70 固定格距輸出逐棒一致，差異出在本站格距的選擇。深層歷史取樣與即時重算仍待驗收。[Renko ATR 規格](https://www.tradingview.com/support/solutions/43000502284-understanding-renko-charts/) · [點數圖 ATR 規格](https://www.tradingview.com/support/solutions/43000502276-learn-using-point-and-figure-charts/)
 
