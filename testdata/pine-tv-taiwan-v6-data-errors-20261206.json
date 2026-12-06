@@ -1,0 +1,45 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,260 ▼ −2.38% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-data-errors-20261206.pine",
+  "source_sha256": "f9587771ec4f80d0c2eb1a2b8926eebf1285a9d1c25e460c2a0cd894bf7e5f66",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-data-errors-20261206-1D.json.gz",
+      "packed_sha256": "9e6b16d3b71d7cad7fbdf463241106caafad6c33f8c84d290513a0ebf5a34b96",
+      "json_sha256": "e8c4ecd97fd45428110dc71c89a80fde54ed0fba5f566a74b47999880a876137",
+      "captured": "2026-12-06T02:30:40.954Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7860,
+      "plots": 18,
+      "first": "1994-09-05",
+      "last": "2026-12-04",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "執行語意",
+      "name": "資料錯誤、缺值與資源限制",
+      "columns": [
+        "DE_beyond",
+        "DE_before",
+        "DE_symbol",
+        "DE_divzero",
+        "DE_tonumber",
+        "DE_naadd",
+        "DE_nacmp",
+        "DE_namax",
+        "DE_nz",
+        "DE_fixnan",
+        "DE_labels",
+        "DE_oldest"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "index": "pine-tv-taiwan-v6-data-errors-20261206.json",
+  "index_sha256": "c35047d552e9f93c12ebaf7d3e8817d3459691e74e8c9676a9a38c7d606b4a7c",
+  "program": "pine-tv-taiwan-v6-data-errors-20261206.pine",
+  "source_sha256": "f9587771ec4f80d0c2eb1a2b8926eebf1285a9d1c25e460c2a0cd894bf7e5f66",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-data-errors-20261206-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7860,
+      "status": "model",
+      "columns": {
+        "DE_beyond": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DE_before": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DE_symbol": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DE_divzero": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DE_tonumber": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DE_naadd": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 958,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DE_nacmp": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DE_namax": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 958,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DE_nz": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DE_fixnan": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DE_labels": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "DE_oldest": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "@lines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@labels.x": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@labels.y": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@labels.yloc": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@labels.text": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@labels.style": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@labels.color": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@labels.textcolor": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@labels.size": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@labels.textalign": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@labels.tooltip": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@labels.font": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@labels.format": {
+          "compared": 6,
+          "valid": 6,
+          "differences": 0
+        },
+        "@boxes.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@tables.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@cells.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@linefills.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        },
+        "@polylines.count": {
+          "compared": 1,
+          "valid": 1,
+          "differences": 0
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "執行語意",
+      "name": "資料錯誤、缺值與資源限制",
+      "columns": [
+        "DE_beyond",
+        "DE_before",
+        "DE_symbol",
+        "DE_divzero",
+        "DE_tonumber",
+        "DE_naadd",
+        "DE_nacmp",
+        "DE_namax",
+        "DE_nz",
+        "DE_fixnan",
+        "DE_labels",
+        "DE_oldest"
+      ],
+      "passed": true,
+      "compared": 17244,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
+  "passed": true
+}
