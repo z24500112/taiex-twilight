@@ -134,7 +134,7 @@ export default function PineNotify({notify,openStock}:{notify:(text:string)=>voi
   return <>
     <div className="notice notify-intro"><div>
       <p>把 TradingView Pine Script v6 指標放進來，選好股票範圍與要通知的標記文字。每天盤後資料匯入後，本站用日 K 逐檔執行腳本，把最新一根 K 棒上出現這些文字的股票整理成 Excel 寄給你。</p>
-      <p>台股 Pine v6 相容性仍在驗收，結果以本站引擎計算為準，僅供參考。本站只有部分股票有分鐘 K：腳本若請求 1、5、15 分 K，其餘股票以缺值計算，依賴分鐘 K 的文字不會出現，Excel 會另外列出這些股票。</p>
+      <p>台股 Pine v6 相容性仍在驗收，結果以本站引擎計算為準，僅供參考。分鐘 K 多數股票只有 2026 年 11 月起的盤中取樣資料，與 TradingView 的分鐘 K 可能不同；113 檔另有 3 月起的官方分鐘 K。腳本請求的分鐘 K 沒有資料時，該股以缺值計算，依賴分鐘 K 的文字不會出現，Excel 會另外列出這些股票。</p>
     </div></div>
     {service&&!service.alive&&<p className="notice error" role="status">通知服務目前沒有回應：腳本不會被剖析，排程與立即執行都會停在排隊中。請確認伺服器的 Pine 腳本通知服務已啟動。</p>}
     {service?.alive&&!service.engine&&<p className="notice error" role="status">通知服務沒有安裝 Pine 引擎，無法剖析與執行腳本。</p>}
