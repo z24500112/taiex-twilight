@@ -439,3 +439,5 @@ testdata/pine-tv-taiwan-nested-history-20261128.json text eol=lf
 testdata/pine-tv-taiwan-weekly-monthly-20261124.json text eol=lf
 testdata/pine-tv-taiwan-v6-library-20261206*.pine text eol=lf
 testdata/pine-tv-taiwan-v6-library-20261206.json text eol=lf
+testdata/pine-tv-taiwan-v6-missing-data-20261206.json text eol=lf
+testdata/pine-site-taiwan-v6-missing-data-20261206-api.json text eol=lf
