@@ -7,7 +7,13 @@ import { pineVelaLegend } from './pine-vela-legend-build'
 
 const api = 'http://localhost:8080'
 
-export default defineConfig({plugins:[react(),pineWorkerAssets(),pineSourceOffer(),pineVelaCompatibility(),pineVelaLegend()],server:{proxy:{'/api':{
+// The Pine workspace's own chunk is the chart renderer that the compatibility
+// reports bind (PineWorkspace-*.js, exactly one). The code editor and its
+// styles, shared with the Pine script notifications, get a chunk of their own.
+const sharedPineEditor = /[\\/]src[\\/]components[\\/](?:PineCodeEditor\.tsx|PineWorkspace\.css)$/
+
+export default defineConfig({build:{rollupOptions:{output:{manualChunks:id=>sharedPineEditor.test(id)?'pine-code-editor':undefined}}},
+  plugins:[react(),pineWorkerAssets(),pineSourceOffer(),pineVelaCompatibility(),pineVelaLegend()],server:{proxy:{'/api':{
   target: api, changeOrigin: true,
   // The API accepts writes only from its own origin ("請求來源不符"). The dev
   // server stands in for it: a request from the dev server's own pages
