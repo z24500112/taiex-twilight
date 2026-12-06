@@ -593,6 +593,8 @@ WORKDIR /app
 RUN mkdir -p /var/lib/twstock && chown 10001:10001 /var/lib/twstock
 COPY --from=backend /out/twstock /app/twstock
 COPY --from=frontend /src/dist /app/web/dist
+# The Pine Screener runs the Pine engine in Node (web builds with Pine only).
+COPY --from=frontend /usr/local/bin/node /usr/local/bin/node
 USER 10001:10001
 ENV DATA_DIR=/var/lib/twstock WEB_DIR=/app/web/dist
 EXPOSE 8080

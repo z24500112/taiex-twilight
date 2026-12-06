@@ -1,0 +1,93 @@
+package httpapi
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"regexp"
+
+	"github.com/jackc/pgx/v5"
+	"twstock/internal/pinescreen"
+	"twstock/internal/research"
+)
+
+// PineScreenReader answers the Pine Screener host's data reads with the same
+// GET routes the stock page's Pine engine reads, as the run's owner.
+func (s *Server) PineScreenReader() func(ctx context.Context, owner int64) (pinescreen.Reader, error) {
+	mux := http.NewServeMux()
+	for pattern, handler := range map[string]http.HandlerFunc{
+		"GET /api/v1/prices/{symbol}":                          s.prices,
+		"GET /api/v1/instruments/{symbol}":                     s.instrument,
+		"GET /api/v1/pine-index/{symbol}":                      s.pineIndexBars,
+		"GET /api/v1/realtime/quotes":                          s.realtimeQuotes,
+		"GET /api/v1/realtime/candles/{symbol}/date":           s.candleDate,
+		"GET /api/v1/realtime/candles/{symbol}":                s.realtimeCandles,
+		"GET /api/v1/pine-tape/{symbol}":                       s.pineTape,
+		"GET /api/v1/pine-adjustments/{symbol}":                s.pineAdjustments,
+		"GET /api/v1/pine-calendar":                            s.pineCalendar,
+		"GET /api/v1/pine-data/{symbol}":                       s.pineEventSeries,
+		"GET /api/v1/pine-libraries/{author}/{name}/{version}": s.getPineScript,
+	} {
+		mux.HandleFunc(pattern, handler)
+	}
+	return func(ctx context.Context, owner int64) (pinescreen.Reader, error) {
+		var u identity
+		err := s.S.DB.QueryRow(ctx, `SELECT id,username,display_name,role,status,otp_status,auth_version,created_at
+			FROM users WHERE id=$1 AND status='active'`, owner).Scan(&u.ID, &u.Username, &u.DisplayName, &u.Role, &u.Status, &u.OTPStatus, &u.AuthVersion, &u.CreatedAt)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return nil, fmt.Errorf("選股的帳號已停用")
+		}
+		if err != nil {
+			return nil, err
+		}
+		return func(ctx context.Context, path string) (int, []byte) {
+			r, err := http.NewRequestWithContext(context.WithValue(ctx, identityKey, u), "GET", "http://pine-screener/api/v1"+path, nil)
+			if err != nil {
+				return 400, []byte(`{"error":"資料請求格式不正確"}`)
+			}
+			w := httptest.NewRecorder()
+			mux.ServeHTTP(w, r)
+			return w.Code, w.Body.Bytes()
+		}, nil
+	}
+}
+
+var (
+	pineVersionSix   = regexp.MustCompile(`(?m)^\s*//\s*@version\s*=\s*6\s*$`)
+	pineNotIndicator = regexp.MustCompile(`(?m)^\s*(?:strategy|library)\s*\(`)
+)
+
+// preparePineScreen copies the member's saved indicator into the run, as the
+// run's own record of what it computed.
+func (s *Server) preparePineScreen(w http.ResponseWriter, r *http.Request, q pgx.Tx, pine *research.PineScreen) (string, bool) {
+	runtime, err := os.ReadFile(filepath.Join(s.WebDir, "pine-runtime.js"))
+	if err != nil {
+		fail(w, 404, "這個版本沒有進階分析，無法使用 Pine 選股器")
+		return "", false
+	}
+	err = q.QueryRow(r.Context(), `SELECT name,source FROM pine_scripts WHERE id=$1 AND user_id=$2`, pine.ScriptID, user(r).ID).Scan(&pine.Name, &pine.Source)
+	if errors.Is(err, pgx.ErrNoRows) {
+		fail(w, 404, "找不到這份腳本")
+		return "", false
+	}
+	if err != nil {
+		s.dbError(w, err)
+		return "", false
+	}
+	if !pineVersionSix.MatchString(pine.Source) {
+		fail(w, 400, "Pine 選股器只接受 //@version=6 的指標")
+		return "", false
+	}
+	if pineNotIndicator.MatchString(pine.Source) {
+		fail(w, 400, "Pine 選股器只接受指標，不接受策略與函式庫")
+		return "", false
+	}
+	sum := sha256.Sum256(runtime)
+	return "pine:" + hex.EncodeToString(sum[:]), true
+}

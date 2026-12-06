@@ -36,6 +36,27 @@ function publishPineLogs(){
   if(freshLogs){freshLogs=false;respond({kind:'logs',value:pineLogs.splice(0),replace:true})}
   else if(pineLogs.length)respond({kind:'logs',value:pineLogs.splice(0)})
 }
+// What TradingView's Pine Screener reads from the script (pine-screener-build.ts):
+// each plot's display option, and each alertcondition() on its last two bars.
+type ScreenerAlert={title:string;bar:number;value:boolean;previous?:boolean}
+const screenerPlots=new Map<string,{title:string;display:unknown}>()
+const screenerAlerts=new Map<string,ScreenerAlert>()
+Object.assign(globalThis,{
+  stockScreenerPlot:(id:string,title:string,display:unknown)=>{screenerPlots.set(id,{title,display})},
+  stockAlertCondition:(id:string,title:string,condition:unknown,bar:number)=>{
+    const value=!!condition&&!(typeof condition==='number'&&Number.isNaN(condition)), kept=screenerAlerts.get(id)
+    // A bar calculated again (the forming bar) replaces its value; a new pass
+    // over the history starts again.
+    if(kept&&bar===kept.bar)kept.value=value
+    else screenerAlerts.set(id,{title,bar,value,...(kept&&kept.bar===bar-1?{previous:kept.value}:{})})
+  },
+})
+// Plots show in the screener by default unless display leaves it out.
+const inScreener=(display:unknown)=>typeof display!=='string'||display==='all'||display.includes('pine_screener')
+function screenerView(){
+  return {plots:[...screenerPlots].map(([id,{title,display}])=>({id,title,screener:inScreener(display)})),
+    alerts:[...screenerAlerts].map(([id,alert])=>({id,...alert}))}
+}
 let sequence=0
 const reads=new Map<number,{resolve:(value:any)=>void,reject:(error:Error)=>void}>()
 let waitingSince:number|undefined, readWait=0
@@ -327,6 +348,7 @@ async function dispatch(m:Message) {
       case 'prepare':
       case 'execute': {
         engineSource=m.source;instance=m.instanceId
+        screenerPlots.clear();screenerAlerts.clear()
         const version=detectVersion(engineSource)
         prepared=await prepare(engineSource,instance,version)
         if(m.kind==='prepare') respond({kind:'reply',id:m.id,value:{...prepared,token:null}})
@@ -339,7 +361,8 @@ async function dispatch(m:Message) {
         break
       }
       case 'context': respond({kind:'reply',id:m.id,value:(await execution?.getContext?.(m.select))??null}); break
-      case 'update': clearKeptRequests(); execution?.update(m.inputs,restoreStrategyProperties(m.props)); break
+      case 'screener': respond({kind:'reply',id:m.id,value:screenerView()}); break
+      case 'update': clearKeptRequests(); screenerPlots.clear();screenerAlerts.clear(); execution?.update(m.inputs,restoreStrategyProperties(m.props)); break
       // Kept secondary contexts serve a history cut short (bar replay); a
       // backfilled or completed history may have revised its bars.
       case 'bars': if(m.reason==='backfill'||m.reason==='complete')clearKeptRequests(); bars=m.bars;execution?.notifyBars(m.reason);break

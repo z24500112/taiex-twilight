@@ -37,12 +37,22 @@
 3. **結果**：每檔一列，記錄每個輸出在最後一根的值與前一根的值（給「穿越」類條件用），以及每個 `alertcondition` 是否成立。可排序、匯出 CSV；點代號開個股頁並套用同一份腳本。每位使用者只看得到自己的結果。
 4. **資料限制**：日、週、月 K 可以掃全部上市櫃。分鐘 K 目前只有 113 檔、從 2026 年 3 月 2 日開始，分鐘週期只能掃這些股票，介面上標明。
 
+## 伺服器端執行（階段 B）
+
+- **建立**：沿用 `POST /api/v1/screening-runs`，選股定義多一段 `pine`：`script_id`、`timeframe`（上述 10 種）、`bars`（固定 500）、`inputs`。範圍欄位與現有選股相同。伺服器把會員腳本庫裡的原始碼複製進這次選股，之後改腳本不影響這次結果。只收 `//@version=6` 的指標；策略與函式庫、區間或多日選股都拒絕。`engine_version` 記為 `pine:` 加 `pine-runtime.js` 的 sha256。
+- **執行**：本機選股服務（`screening-worker`）在 Pine 建置（`pine-preview`、`pine-release`）裡找到 `pine-screen-host.cjs` 時，啟動一個 Node 程序，逐檔執行。這支程式（`web/src/pine-screen-host.ts`）用個股頁同一套 `createPineFeed` 與資料請求取最近 500 根 K 棒，交給同一份 `pine-runtime.js` 計算。資料請求由選股服務以選股者的身分，直接呼叫個股頁讀取的同一組 API 路徑回答（`PineScreenReader`），不經過網路與登入。
+- **選股器專用的讀值**：`pine-screener-build.ts` 在引擎裡加兩個掛鉤，只回報給選股器，圖表模型不變：每條輸出的 `display` 是否含 `display.pine_screener`，以及每個 `alertcondition()` 在最後兩根 K 棒的真假。TradingView 的 `alertcondition()` 只在即時 K 棒觸發，所以引擎原本不會留下歷史 K 棒的值。
+- **結果**：每檔一列存進 `screening_results`。算得出來的是 `matched`，腳本錯誤或查無股票是 `unknown`，錯誤訊息放在 `error`。`payload` 記錄 `ticker`、最後一根的 `time`、`bars`，以及每個輸出的 `title`、`screener`、`precision`、`format`、`value` 與前一根的 `previous`，和每個 `alertcondition` 的 `title`、`value`、`previous`。輸出值取腳本算出的原值，不受 `offset`、`show_last` 影響。
+- **進度與權限**：與現有選股相同，可暫停、續跑，結果只有本人看得到。
+- **Docker**：執行映像加入 Node。一般（production）建置沒有進階分析，也不產生選股器程式，選股服務就不提供 Pine 選股。
+- **測試**：`web/tests/pine-screener.test.mjs` 核對兩個掛鉤；`TestPineScreenerRun`（需 `TEST_DATABASE_URL` 與含兩支程式的 `PINE_SCREEN_DIST`）從儲存腳本、建立選股到讀結果整段跑一次。
+
 ## 分階段
 
 | 階段 | 內容 | 狀態 |
 |---|---|---|
 | A | 在 TradingView 實測文件沒寫的行為 | 12 月 6 日完成主要項目，「仍待實測」四項待補 |
-| B | 後端執行器、工作排程與結果資料表 | |
+| B | 後端執行器、工作排程與結果資料表 | 12 月 6 日完成執行與儲存；篩選條件與「台灣 50」名單移到 C |
 | C | 前端分頁、結果表、篩選、排序與匯出 | |
 | D | 同一份腳本、同一份清單，兩邊逐股逐欄比對；`display.pine_screener` 一列依此通過 | |
 | E | 選股器項目加入相容性清單與發布門檻 | |

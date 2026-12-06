@@ -34,7 +34,18 @@ func ScreenDatasets(d Definition) []string {
 	return out
 }
 
-type ScreenWorker struct{ S *store.Store }
+// PineScreener computes one stock of a Pine Screener run as the run's owner
+// (internal/pinescreen). An error stops the run; a script that fails on a
+// stock reports its status and diagnostic in the payload instead.
+type PineScreener interface {
+	Screen(ctx context.Context, owner int64, pine PineScreen, inst Instrument, date string) (status string, payload map[string]any, err error)
+}
+
+type ScreenWorker struct {
+	S *store.Store
+	// Pine is nil where the Pine engine is not installed.
+	Pine PineScreener
+}
 
 // A finite window needs only its dependency span. Recursive indicators and
 // signed streaks retain the same 2000-day seed history as strategy preview.
@@ -123,8 +134,12 @@ func (w ScreenWorker) Run(ctx context.Context) error {
 func (w ScreenWorker) Step(ctx context.Context, jid, rid int64) error {
 	var d ScreenDefinition
 	var version string
-	if err := w.S.DB.QueryRow(ctx, `SELECT definition,engine_version FROM screening_runs WHERE id=$1 AND job_id=$2 AND completed_at IS NULL`, rid, jid).Scan(&d, &version); err != nil {
+	var owner int64
+	if err := w.S.DB.QueryRow(ctx, `SELECT definition,engine_version,user_id FROM screening_runs WHERE id=$1 AND job_id=$2 AND completed_at IS NULL`, rid, jid).Scan(&d, &version, &owner); err != nil {
 		return err
+	}
+	if d.Pine != nil && w.Pine == nil {
+		return fmt.Errorf("本機選股服務未安裝 Pine 執行環境")
 	}
 	rows, err := w.S.DB.Query(ctx, `SELECT date::text FROM screening_run_days WHERE run_id=$1 AND completed_at IS NULL ORDER BY date`, rid)
 	if err != nil {
@@ -148,14 +163,26 @@ func (w ScreenWorker) Step(ctx context.Context, jid, rid int64) error {
 			return err
 		}
 		for _, inst := range stocks {
-			input := Input{Engine: version, Instrument: inst, Daily: []Bar{}, Sources: []map[string]any{}}
-			if inst.Market != "unknown" {
-				input, err = LoadScreenVersion(ctx, w.S, definition, inst, date, version)
-				if err != nil {
-					return err
+			var result map[string]any
+			if d.Pine != nil {
+				status := "unknown"
+				result = map[string]any{"symbol": inst.Symbol, "name": inst.Name, "market": inst.Market, "error": "查無此股票"}
+				if inst.Market != "unknown" {
+					if status, result, err = w.Pine.Screen(ctx, owner, *d.Pine, inst, date); err != nil {
+						return err
+					}
 				}
+				result["status"], result["sort_value"] = status, nil
+			} else {
+				input := Input{Engine: version, Instrument: inst, Daily: []Bar{}, Sources: []map[string]any{}}
+				if inst.Market != "unknown" {
+					input, err = LoadScreenVersion(ctx, w.S, definition, inst, date, version)
+					if err != nil {
+						return err
+					}
+				}
+				result = ScreenEvaluate(d, input, date)
 			}
-			result := ScreenEvaluate(d, input, date)
 			tag, err := w.S.DB.Exec(ctx, `WITH active AS (
 				SELECT id FROM jobs WHERE id=$1 AND state='running' FOR UPDATE
 			), saved AS (

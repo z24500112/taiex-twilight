@@ -20,6 +20,7 @@ import (
 	"twstock/internal/httpapi"
 	"twstock/internal/jobs"
 	"twstock/internal/marketdata"
+	"twstock/internal/pinescreen"
 	"twstock/internal/provider"
 	"twstock/internal/realtime"
 	"twstock/internal/research"
@@ -212,6 +213,15 @@ func main() {
 	}
 	if mode == "screening-worker" {
 		w := research.ScreenWorker{S: s}
+		// The Pine Screener runs where the web build carries the Pine engine
+		// and Node is installed (PINE_NODE, default node).
+		webDir := env("WEB_DIR", "web/dist")
+		if script := filepath.Join(webDir, "pine-screen-host.cjs"); fileExists(script) {
+			app := &httpapi.Server{S: s, Redis: cache, Vault: vault, WebDir: webDir}
+			host := &pinescreen.Host{Node: env("PINE_NODE", "node"), Script: script}
+			defer host.Close()
+			w.Pine = pinescreen.Screener{Host: host, Read: app.PineScreenReader()}
+		}
 		if e = w.Run(ctx); e != nil && ctx.Err() == nil {
 			log.Fatal(e)
 		}
@@ -307,4 +317,9 @@ func main() {
 	if e = server.ListenAndServe(); e != nil && e != http.ErrServerClosed {
 		log.Fatal(e)
 	}
+}
+
+func fileExists(path string) bool {
+	info, err := os.Stat(path)
+	return err == nil && !info.IsDir()
 }

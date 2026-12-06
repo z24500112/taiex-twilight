@@ -1,0 +1,225 @@
+// Package pinescreen runs the Pine Screener: a member's v6 indicator on each
+// stock of a screening run, as TradingView's Pine Screener does. The script
+// runs in Node with the stock page's Pine worker (web/src/pine-screen-host.ts),
+// which reads its candles and events through the site's own API routes,
+// answered here in process as the run's owner.
+package pinescreen
+
+import (
+	"bufio"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"os/exec"
+	"sync"
+	"time"
+)
+
+// Reader answers one GET under /api/v1 (path without that prefix).
+type Reader func(ctx context.Context, path string) (status int, body []byte)
+
+type Job struct {
+	Source       string         `json:"source"`
+	Symbol       string         `json:"symbol"`
+	Timeframe    string         `json:"timeframe"`
+	Date         string         `json:"date"`
+	Bars         int            `json:"bars"`
+	Inputs       map[string]any `json:"inputs,omitempty"`
+	RequestLimit int            `json:"requestLimit,omitempty"`
+}
+
+type Plot struct {
+	ID        string   `json:"id"`
+	Title     string   `json:"title"`
+	Screener  bool     `json:"screener"`
+	Precision *int     `json:"precision,omitempty"`
+	Format    string   `json:"format,omitempty"`
+	Value     *float64 `json:"value"`
+	Previous  *float64 `json:"previous"`
+}
+
+type Alert struct {
+	Title    string `json:"title"`
+	Value    bool   `json:"value"`
+	Previous *bool  `json:"previous"`
+}
+
+// Result is one stock's calculation: its last bar, or the script's error.
+type Result struct {
+	MS     int             `json:"ms"`
+	Error  string          `json:"error,omitempty"`
+	Ticker string          `json:"ticker,omitempty"`
+	Time   int64           `json:"time,omitempty"`
+	Bars   int             `json:"bars,omitempty"`
+	Format json.RawMessage `json:"format,omitempty"`
+	Plots  []Plot          `json:"plots,omitempty"`
+	Alerts []Alert         `json:"alerts,omitempty"`
+}
+
+type message struct {
+	Kind    string `json:"kind"`
+	ID      int64  `json:"id"`
+	Path    string `json:"path"`
+	Runtime string `json:"runtime"`
+	Result
+}
+
+// Host is one Node process running pine-screen-host.cjs, started on first
+// use and again after it stops. It calculates one stock at a time.
+type Host struct {
+	Node, Script string
+	// The longest one stock may take, its data reads included.
+	Limit time.Duration
+
+	mu      sync.Mutex
+	cmd     *exec.Cmd
+	in      io.WriteCloser
+	lines   chan []byte
+	runtime string
+	seq     int64
+}
+
+var ErrStopped = errors.New("Pine 選股執行環境已停止")
+
+func (h *Host) start() error {
+	cmd := exec.Command(h.Node, h.Script)
+	cmd.Stderr = os.Stderr
+	in, err := cmd.StdinPipe()
+	if err != nil {
+		return err
+	}
+	out, err := cmd.StdoutPipe()
+	if err != nil {
+		return err
+	}
+	if err = cmd.Start(); err != nil {
+		return fmt.Errorf("無法啟動 Pine 選股執行環境：%w", err)
+	}
+	lines := make(chan []byte, 16)
+	go func() {
+		defer close(lines)
+		reader := bufio.NewReaderSize(out, 1<<20)
+		for {
+			line, err := reader.ReadBytes('\n')
+			if len(line) > 1 {
+				lines <- line
+			}
+			if err != nil {
+				cmd.Wait()
+				return
+			}
+		}
+	}()
+	h.cmd, h.in, h.lines = cmd, in, lines
+	select {
+	case line, ok := <-lines:
+		var ready message
+		if ok && json.Unmarshal(line, &ready) == nil && ready.Kind == "ready" {
+			h.runtime = ready.Runtime
+			return nil
+		}
+	case <-time.After(time.Minute):
+	}
+	h.stop()
+	return fmt.Errorf("Pine 選股執行環境沒有回應")
+}
+
+func (h *Host) stop() {
+	if h.cmd != nil && h.cmd.Process != nil {
+		h.cmd.Process.Kill()
+	}
+	if h.in != nil {
+		h.in.Close()
+	}
+	h.cmd, h.in, h.lines = nil, nil, nil
+}
+
+// Close stops the Node process.
+func (h *Host) Close() {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	h.stop()
+}
+
+// Runtime is the sha256 of the pine-runtime.js the process loaded.
+func (h *Host) Runtime() string {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	return h.runtime
+}
+
+func (h *Host) send(v any) error {
+	line, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	_, err = h.in.Write(append(line, '\n'))
+	return err
+}
+
+// Run calculates one stock. The error is about the process; the script's own
+// diagnostic is in Result.Error.
+func (h *Host) Run(ctx context.Context, job Job, read Reader) (Result, error) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	if h.cmd == nil {
+		if err := h.start(); err != nil {
+			return Result{}, err
+		}
+	}
+	limit := h.Limit
+	if limit <= 0 {
+		limit = 3 * time.Minute
+	}
+	deadline := time.NewTimer(limit)
+	defer deadline.Stop()
+	h.seq++
+	id := h.seq
+	if err := h.send(struct {
+		Kind string `json:"kind"`
+		ID   int64  `json:"id"`
+		Job
+	}{"run", id, job}); err != nil {
+		h.stop()
+		return Result{}, ErrStopped
+	}
+	for {
+		select {
+		case <-ctx.Done():
+			// The process may still be reading for this stock: start afresh.
+			h.stop()
+			return Result{}, ctx.Err()
+		case <-deadline.C:
+			h.stop()
+			return Result{Error: "Pine 執行逾時，已停止該腳本"}, nil
+		case line, ok := <-h.lines:
+			if !ok {
+				h.stop()
+				return Result{}, ErrStopped
+			}
+			var m message
+			if err := json.Unmarshal(line, &m); err != nil {
+				h.stop()
+				return Result{}, fmt.Errorf("Pine 選股執行環境回應格式異常：%w", err)
+			}
+			switch m.Kind {
+			case "read":
+				status, body := read(ctx, m.Path)
+				if !json.Valid(body) {
+					status, body = 502, []byte(`{"error":"資料回應格式異常"}`)
+				}
+				if err := h.send(map[string]any{"kind": "data", "id": m.ID, "status": status, "body": json.RawMessage(body)}); err != nil {
+					h.stop()
+					return Result{}, ErrStopped
+				}
+			case "result":
+				if m.ID == id {
+					return m.Result, nil
+				}
+			}
+		}
+	}
+}

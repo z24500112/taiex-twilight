@@ -171,6 +171,10 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, err.Error())
 		return
 	}
+	if b.Definition.Pine != nil && (b.Recent != nil || b.Start != nil || b.End != nil) {
+		fail(w, 400, "Pine 選股器計算一個分析日期，請改用分析日期")
+		return
+	}
 	dates := s.screeningDates(w, r, b)
 	if len(dates) == 0 {
 		return
@@ -202,6 +206,13 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 		write(w, 200, map[string]any{"symbols": symbols, "date": last})
 		return
 	}
+	version := research.EngineVersion
+	if b.Definition.Pine != nil {
+		var ok bool
+		if version, ok = s.preparePineScreen(w, r, tx, b.Definition.Pine); !ok {
+			return
+		}
+	}
 	requested := b.Date
 	if b.End != nil {
 		requested = *b.End
@@ -211,7 +222,7 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 	var rid, jid int64
 	err = tx.QueryRow(r.Context(), `INSERT INTO screening_runs(user_id,requested_date,date,range_start,range_end,definition,engine_version,revision,parent_run_id)
 		VALUES($1,$2,$3,$4,$5,$6,$7,(SELECT last_value FROM data_revision_seq),$8) RETURNING id`,
-		user(r).ID, requested, last, b.Start, b.End, b.Definition, research.EngineVersion, b.ParentRunID).Scan(&rid)
+		user(r).ID, requested, last, b.Start, b.End, b.Definition, version, b.ParentRunID).Scan(&rid)
 	if err != nil {
 		s.dbError(w, err)
 		return

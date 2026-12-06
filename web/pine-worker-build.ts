@@ -20,6 +20,7 @@ import { adaptPineWindows } from './pine-window-build.ts'
 import { adaptLegacyStrings,adaptPineStrings } from './pine-strings-build.ts'
 import { adaptLegacyDrawingValues,adaptPineDrawingValues,adaptVelaDrawingValues } from './pine-drawing-build.ts'
 import { adaptPineDisplay,adaptVelaDisplay } from './pine-display-build.ts'
+import { adaptPineScreener,adaptVelaScreener } from './pine-screener-build.ts'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 const bootstrap = `addEventListener('message', event => {
@@ -289,7 +290,7 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
           if(upstream.split(site).length!==2)throw Error('Revalidate the vela-pinets static continuation')
           upstream=upstream.replace(site,()=>replacement)
         }
-        return {contents:'import {stockOpenTradeProfit,stockOpenTradeRows} from "pinets";\n'+adaptVelaDisplay(adaptVelaDrawingValues(adaptVelaRealtime(upstream))),loader:'js'}
+        return {contents:'import {stockOpenTradeProfit,stockOpenTradeRows} from "pinets";\n'+adaptVelaScreener(adaptVelaDisplay(adaptVelaDrawingValues(adaptVelaRealtime(upstream)))),loader:'js'}
       })
       // The pinned npm distribution only ships compiled JS and source maps. In
       // request/security.ts and security_lower_tf.ts the upstream provider drops
@@ -305,7 +306,7 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
         const firstGap = 'return!Q&&T?(t.cache[P]=Tt,NaN):Array.isArray(Os)?[Os]:Os'
         if(upstream.split(firstGap).length!==2)throw Error('Revalidate the PineTS first HTF sample adapter')
         const boundary = 'if(!Q&&T)t.cache[P]=Tt;return Array.isArray(Os)?[Os]:Os'
-        let contents=adaptPineDisplay(adaptPineDrawingValues(adaptPineStrings(upstream.replace(strip,'$1').replace(firstGap,boundary))))
+        let contents=adaptPineScreener(adaptPineDisplay(adaptPineDrawingValues(adaptPineStrings(upstream.replace(strip,'$1').replace(firstGap,boundary)))))
         // Every series value passed to a function builds a Series. Its two
         // class fields went through Object.defineProperty, about a sixth of a
         // multi-timeframe script's run; plain assignments give the same own,
@@ -1095,6 +1096,14 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
   return result.outputFiles[0].contents
 }
 
+/** The Pine Screener's host for the server (src/pine-screen-host.ts): Node
+ *  runs it next to pine-runtime.js, with the stock page's data reads. */
+export async function screenHostBundle() {
+  const result = await build({entryPoints:[join(root,'src/pine-screen-host.ts')], bundle:true,
+    format:'cjs', platform:'node', target:'node22', minify:true, write:false, legalComments:'inline'})
+  return result.outputFiles[0].contents
+}
+
 /** Both servers deliver a self-contained worker. Its opaque origin cannot import chunks. */
 export function pineWorkerAssets(): Plugin {
   const files = new Map<string, string | Uint8Array>()
@@ -1102,6 +1111,7 @@ export function pineWorkerAssets(): Plugin {
   const prepare = async () => {
     files.set('pine-sandbox.html', frame)
     files.set('pine-runtime.js', await workerBundle())
+    files.set('pine-screen-host.cjs', await screenHostBundle())
     for (const [name, pkg] of Object.entries(licenses))
       files.set('pine-licenses/' + name + '.txt', await readFile(join(root,'node_modules',pkg,'LICENSE')))
   }

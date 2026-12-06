@@ -23,6 +23,40 @@ type ScreenDefinition struct {
 	Condition     Condition `json:"condition"`
 	Sort          Operand   `json:"sort"`
 	Descending    bool      `json:"descending"`
+	// A Pine Screener run computes a member's v6 indicator on each stock of
+	// the scope instead of the rule condition (internal/pinescreen).
+	Pine *PineScreen `json:"pine,omitempty"`
+}
+
+// PineScreen is the indicator a Pine Screener run computes, as saved when the
+// run started: later edits to the member's script do not change the run.
+type PineScreen struct {
+	ScriptID  int64          `json:"script_id"`
+	Name      string         `json:"name"`
+	Source    string         `json:"source"`
+	Timeframe string         `json:"timeframe"`
+	Inputs    map[string]any `json:"inputs,omitempty"`
+	// TradingView's Pine Screener calculates the last 500 bars of each symbol.
+	Bars int `json:"bars"`
+}
+
+// PineScreenTimeframes are the Pine Screener's timeframes on TradingView.
+var PineScreenTimeframes = []string{"1", "5", "15", "30", "60", "120", "240", "1D", "1W", "1M"}
+
+func (p PineScreen) Validate() error {
+	if p.ScriptID <= 0 {
+		return fmt.Errorf("請從我的腳本庫選擇指標")
+	}
+	if !slices.Contains(PineScreenTimeframes, p.Timeframe) {
+		return fmt.Errorf("Pine 選股器的週期須為 1、5、15、30 分，1、2、4 小時，日、週或月")
+	}
+	if p.Bars != 500 {
+		return fmt.Errorf("Pine 選股器計算每檔最近 500 根 K 棒")
+	}
+	if len(p.Inputs) > 200 {
+		return fmt.Errorf("腳本參數過多")
+	}
+	return nil
 }
 
 func DefaultScreen() ScreenDefinition {
@@ -88,6 +122,9 @@ func (d ScreenDefinition) Validate() error {
 		if len(s) == 0 || len(s) > 12 {
 			return fmt.Errorf("股票代號不正確")
 		}
+	}
+	if d.Pine != nil {
+		return d.Pine.Validate()
 	}
 	n := 0
 	if e := validateCondition(d.Condition, 0, &n); e != nil {
