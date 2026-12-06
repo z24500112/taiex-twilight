@@ -139,6 +139,24 @@ services:
       api:
         condition: service_healthy
     restart: unless-stopped
+  # Pine script notifications: after each day's import a member's indicator
+  # runs on a stock scope, one stock to a Node process at a time. A heavy
+  # multi-timeframe script takes most of a gigabyte in each process.
+  pine:
+    image: twstock-local:latest
+    pull_policy: never
+    command: ["pine-notify-worker"]
+    environment:
+      <<: *app_environment
+      PINE_NOTIFY_PARALLEL: ${PINE_NOTIFY_PARALLEL:-4}
+      GOMEMLIMIT: 512MiB
+    mem_limit: ${PINE_NOTIFY_MEMORY:-6g}
+    volumes:
+      - app_secrets:/var/lib/twstock
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
   test:
     profiles: ["test"]
     build:

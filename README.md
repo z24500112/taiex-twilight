@@ -274,6 +274,13 @@ Docker Compose 的 `backtest` 服務獨立處理回測，單工作執行，逐�
 回測合約：`docs/research-api.md`；完整 API 清單：`docs/sponsor.openapi.json`。
 
 
+## Pine 腳本通知
+
+左側選單「Pine 腳本通知」讓會員把一份 Pine Script v6 指標、一個股票範圍和要留意的標記文字存成通知。
+每個交易日盤後資料匯入後，Docker Compose 的 `pine` 服務用日 K 逐檔執行腳本，把最新一根 K 棒上出現這些文字的股票整理成 Excel，寄到會員已驗證的 Email。
+儲存腳本時會先剖析它可能畫在 K 線上的文字供勾選；也可以抽樣試跑或立即執行整個範圍。
+設計、限制與測試方式見 [web/pine-notify.md](web/pine-notify.md)。
+
 ## 會員、權限與中文資料（2026-11-06）
 
 - 註冊需帳號、顯示名稱、Email、密碼與確認密碼；先完成信箱驗證，再由管理者於「管理與設定 → 會員管理」核准。帳號不分大小寫，密碼沿用至少 12 字元要求。核准後須完成 OTP 綁定才能進入工作台。

@@ -2,7 +2,7 @@ export type NavigationItem = { id: string; icon: string; label: string }
 export type NavigationGroup = { id: string; label: string; items: NavigationItem[] }
 export const navigationGroups: NavigationGroup[] = [
  {id:'intraday',label:'盤中即時',items:[{id:'realtime',icon:'bolt',label:'即時看盤'},{id:'heatmap',icon:'grid',label:'熱力圖'},{id:'marketdata',icon:'chart',label:'指數／期貨'}]},
- {id:'afterhours',label:'盤後研究',items:[{id:'overview',icon:'grid',label:'盤後總覽'},{id:'market',icon:'chart',label:'市場篩選'},{id:'research',icon:'chart',label:'個股研究'},{id:'watch',icon:'star',label:'自選股'},{id:'screeners',icon:'filter',label:'快速選股'},{id:'strategies',icon:'sliders',label:'策略研究'},{id:'rules',icon:'sliders',label:'Excel 分析規則'},{id:'backtests',icon:'chart',label:'回測結果'}]},
+ {id:'afterhours',label:'盤後研究',items:[{id:'overview',icon:'grid',label:'盤後總覽'},{id:'market',icon:'chart',label:'市場篩選'},{id:'research',icon:'chart',label:'個股研究'},{id:'watch',icon:'star',label:'自選股'},{id:'screeners',icon:'filter',label:'快速選股'},{id:'pine-notify',icon:'bell',label:'Pine 腳本通知'},{id:'strategies',icon:'sliders',label:'策略研究'},{id:'rules',icon:'sliders',label:'Excel 分析規則'},{id:'backtests',icon:'chart',label:'回測結果'}]},
  {id:'management',label:'管理與設定',items:[{id:'data',icon:'database',label:'資料中心'},{id:'members',icon:'users',label:'會員管理'},{id:'settings',icon:'settings',label:'設定'}]}
 ]
 

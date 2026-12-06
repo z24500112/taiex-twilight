@@ -1132,7 +1132,13 @@ export function pineWorkerAssets(): Plugin {
       enabled=serving||['pine-preview','pine-release'].includes(config.mode)
     },
     async buildStart() {
-      if(!enabled)return
+      if(!enabled){
+        // The server runs the engine though the pages do not: its licences
+        // are still the site's to show (see pineServerOffer).
+        if(!serving&&process.env.PINE_SERVER_OFFER==='1')for(const [name,pkg] of Object.entries(licenses))
+          this.emitFile({type:'asset',fileName:'pine-licenses/'+name+'.txt',source:await readFile(join(root,'node_modules',pkg,'LICENSE'))})
+        return
+      }
       await prepare()
       if (serving) return
       for (const [fileName, source] of files) this.emitFile({type:'asset',fileName,source})

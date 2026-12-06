@@ -749,8 +749,14 @@ function clientSources() {
   }
 }
 
+/** A build for a site whose server runs the Pine engine: the Pine script
+ *  notification service calculates members' scripts whatever the pages
+ *  offer, so the build carries the engine's source and licences even where
+ *  its pages do not include the Pine workspace. The image build sets it. */
+export const pineServerOffer = () => process.env.PINE_SERVER_OFFER === '1'
+
 export function pineSourceOffer(): Plugin {
-  let preview = false, release = false
+  let preview = false, release = false, server = false
   const notes = () => readFileSync(resolve(webRoot, 'pine-compatibility.md'))
   const scope = taiwanPineReleaseScope
   return {
@@ -758,6 +764,7 @@ export function pineSourceOffer(): Plugin {
     configResolved(config) {
       release = config.mode === 'pine-release'
       preview = ['pine-preview', 'pine-release'].includes(config.mode)
+      server = !preview && config.command === 'build' && pineServerOffer()
     },
     transformIndexHtml() {
       return [{tag:'meta',attrs:{name:'pine-chart-version',content:String(scope.version)}}]
@@ -778,6 +785,11 @@ export function pineSourceOffer(): Plugin {
       // Fingerprint the final JS bytes that the stock page actually requests.
       order:'post',
       handler(_options,bundle) {
+        if (server) {
+          // No Pine page to certify: only what the engine's licences ask for.
+          this.emitFile({ type: 'asset', fileName: 'pine-source.tgz', source: clientSources() })
+          this.emitFile({ type: 'asset', fileName: 'pine-sources.txt', source: readFileSync(resolve(webRoot, 'pine-sources.md')) })
+        }
         if (!preview) return
         const runtime = bundle['pine-runtime.js']
         if (runtime?.type !== 'asset') throw Error('缺少已編譯 Pine 引擎')

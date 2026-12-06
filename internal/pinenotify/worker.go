@@ -47,6 +47,9 @@ type Worker struct {
 	Mail Mailer
 	// Origin is the site's address, for the mail's link.
 	Origin string
+	// One mail at a time: the loops that finish runs and the one that tries
+	// again must not both send the same run.
+	mailing sync.Mutex
 }
 
 // Run works until ctx ends. One worker serves a database.
@@ -89,8 +92,21 @@ func (w *Worker) Run(ctx context.Context) error {
 			}
 		}()
 	}
-	loop(time.Second, w.QuickStep)
-	loop(2*time.Second, w.BatchStep)
+	// A finished run is mailed at once; the slower loop below tries again
+	// what the mail service did not take.
+	mailed := func(step func(context.Context) (bool, error)) func(context.Context) (bool, error) {
+		return func(ctx context.Context) (bool, error) {
+			worked, err := step(ctx)
+			for sent := worked && err == nil; sent; {
+				if sent, err = w.MailStep(ctx); err != nil {
+					return worked, err
+				}
+			}
+			return worked, err
+		}
+	}
+	loop(time.Second, mailed(w.QuickStep))
+	loop(2*time.Second, mailed(w.BatchStep))
 	pruned := time.Time{}
 	loop(20*time.Second, func(ctx context.Context) (bool, error) {
 		if err := w.Beat(ctx); err != nil {
@@ -393,6 +409,8 @@ func (w *Worker) record(ctx context.Context, run Run, out outcome) error {
 
 // MailStep mails one finished run that waits for it.
 func (w *Worker) MailStep(ctx context.Context) (bool, error) {
+	w.mailing.Lock()
+	defer w.mailing.Unlock()
 	var id int64
 	err := w.S.DB.QueryRow(ctx, `SELECT id FROM pine_notify_runs WHERE state IN ('completed','failed') AND mail_state='pending'
 		AND coalesce(mail_next,now())<=now() ORDER BY id LIMIT 1`).Scan(&id)
