@@ -897,6 +897,29 @@ plot(strategy.position_size)`,{options:{bars:chart}})
     [['A',chart[1].time,100],['C',chart[2].time,100],['B',chart[3].time,90]])
 })
 
+// The native fills probe splits one exit order's fee over the trades it
+// closes at ten significant digits, and reports net profit as gross profit
+// less gross loss, the latter holding the closed losses and the open fees.
+test('a fixed fee per order is split over the trades one exit closes at ten significant digits',async()=>{
+  const chart=bars.slice(0,6).map(bar=>({...bar,open:100,high:100,low:100,close:100}))
+  const {model,context}=await run(`//@version=6
+strategy("Fee split", pyramiding=2, commission_type=strategy.commission.cash_per_order, commission_value=20)
+if bar_index==0
+    strategy.entry("A", strategy.long, qty=1)
+if bar_index==1
+    strategy.entry("B", strategy.long, qty=2)
+if bar_index==3
+    strategy.close_all()
+plot(strategy.netprofit)
+plot(strategy.grossloss)`,{options:{bars:chart}})
+  assert.deepEqual(context.trades.map(t=>[t.entry.id,t.qty]),[['A',1],['B',2]])
+  const loss=(20+6.666666667)+(20+13.33333333)
+  const last=model.series.map(series=>series.points.at(-1).value)
+  assert.deepEqual(last,[0-loss,loss])
+  // While B is open its entry fee is part of the gross loss.
+  assert.deepEqual(model.series.map(series=>series.points[2].value),[-40,40])
+})
+
 test('the bar magnifier fills a bracket in the order of the lower timeframe bars',async()=>{
   const chart=[[100,101,99,100],[100,101,99,100],[100,106,90,100],[100,101,99,100]]
     .map(([open,high,low,close],i)=>({...bars[i],open,high,low,close}))

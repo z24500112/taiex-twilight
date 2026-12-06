@@ -103,6 +103,10 @@ export function adaptPineBroker(upstream: string): string {
     ['commission:L.commission+q,_entry_commission:L.commission',
       'commission:reportedEntryFee+q,_entry_commission:s.config.commission_type==="cash_per_order"?reportedEntryFee:L.commission'],
     ['profit:A-L.commission-q', 'profit:A-reportedEntryFee-q'],
+    // One exit order that closes several trades splits its fixed fee by
+    // quantity, each share at ten significant digits (native fills probe,
+    // 2330 daily: 9.983193277 of 20 for 297 of 595 shares).
+    ['T=N?Ea(t,s,e,i)*(e>0?E/e:1):Ea(t,s,E,i)', 'T=N?pineExitFeeShare(Ea(t,s,e,i),E,e):Ea(t,s,E,i)'],
     // For a partially closed entry with a fixed per-order fee, Pine reports
     // the allocated fee and currency excursions at ten significant digits.
     // They retain this precision when the script uses them in arithmetic.
@@ -287,10 +291,13 @@ export function adaptPineBroker(upstream: string): string {
       return;
     }
     if(context.pineVersion!==6 || !strategy.config.commission_value ||
-      (!pineForeignAccount(context) && (strategy.config.commission_type??"percent")!=="percent"))return;
+      (!pineForeignAccount(context) && !["percent","cash_per_order"].includes(strategy.config.commission_type??"percent")))return;
     // Debit the full fee at entry and release each trade's allocated share at
     // exit. Independently rounded slices can leave a small cash balance after
-    // liquidation, even once the position is flat.
+    // liquidation, even once the position is flat. A fixed fee per order is
+    // kept the same way: the native fills probe (2330 daily) reports gross
+    // loss as the closed losses plus the open entries' fees, and net profit as
+    // gross profit less gross loss.
     strategy._pineOutstandingFees=(strategy._pineOutstandingFees??0)+paid;
     strategy.grossloss=strategy.losstrades_total_loss+strategy._pineOutstandingFees;
     strategy.netprofit=strategy.grossprofit-strategy.grossloss;
@@ -325,6 +332,9 @@ export function adaptPineBroker(upstream: string): string {
   function pineSliceCash(entry, qty, commissionType, amount) {
     return commissionType === "cash_per_order" && qty < entry?._pineInitialQty
       ? Number(amount.toPrecision(10)) : amount;
+  }
+  function pineExitFeeShare(fee, qty, total) {
+    return total > 0 && qty < total ? Number((fee * qty / total).toPrecision(10)) : fee;
   }
   function pineOpenEntryFee(entry, type, version) {
     if (version===6 && type==="percent" && entry.qty<entry._pineInitialQty) {
