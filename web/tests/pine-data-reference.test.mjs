@@ -1012,9 +1012,10 @@ test('the release leaves pending only the listed financial, analyst and decided 
   const analyst=[...listed.values()].filter(row=>row.reason.startsWith('分析師'))
   assert.equal(analyst.length,13)
   assert.ok(analyst.every(row=>row.kind==='Variables'&&/^syminfo\.(recommendations|target_price)_/.test(row.name)))
-  // The site runs the bar magnifier without a TradingView comparison.
+  // The site runs the bar magnifier without a TradingView comparison, and
+  // the chart colours are the stock chart's own.
   assert.deepEqual([...listed.values()].filter(row=>row.reason.startsWith('使用者決定')).map(row=>row.kind+' '+row.name),
-    ['執行語意 use_bar_magnifier'])
+    ['執行語意 use_bar_magnifier','Variables chart.bg_color','Variables chart.fg_color'])
   // Each listed row names its version, kind, name and reason, once.
   const directory=mkdtempSync(join(tmpdir(),'pine-pending-')), file=join(directory,'pending.json')
   const entry={version:6,kind:'財報欄位與期間',name:'TOTAL_REVENUE/FQ',reason:'財報：本站沒有資料'}

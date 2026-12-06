@@ -967,6 +967,10 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
           }`],
           ['is_linebreak(){return!1}', 'is_linebreak(){return this.context?.chartStyle?.startsWith("linebreak-")??false}'],
           ['n.chartStyle=s==="heikinashi"?"heikinashi":"standard"', 'n.chartStyle=s??"standard"'],
+          // chart.bg_color and chart.fg_color give the stock page chart's own
+          // colours, Vela's dark theme (decided 2026-12-06: the site's palette,
+          // not a TradingView user's theme).
+          ['bg_color(){return"#1e293b"}fg_color(){return"#d1d4dc"}', 'bg_color(){return"#151619"}fg_color(){return"#b2b5be"}'],
           // A sparse feed may have no candle spanning the chart bar. For
           // gaps_off, Pine carries its last published expression until the next
           // source edge. With gaps_on the edge must fall inside the chart bar.

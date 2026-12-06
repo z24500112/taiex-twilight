@@ -10,7 +10,7 @@
 
 台股 v6 的逐項清單與正式建置使用同一個範圍。每項須在 TradingView Pine Editor 執行原稿，再以本站相同輸入逐棒重播。下列跨版本紀錄保留各次原生匯出，v1 至 v5 的結果只供查閱。
 
-**明列待驗證（2026-12-06 決定）：** 本站沒有可與 TradingView 逐項對照的資料時，該列寫入 `web/pine-release-pending.json`，每筆記下版本、類別、名稱與原因，不再擋住 `--check-release` 與 `pine-release` 建置。目前共 188 列。財報 174 列：167 個「財報欄位與期間」、官方範例的 `EARNINGS_PER_SHARE/TTM`、`request.financial`、`request.earnings` 及四個 `earnings.future_*` 變數。分析師 13 列：七個 `syminfo.recommendations_*` 與六個 `syminfo.target_price_*`，本站與 FinMind 都沒有分析師評等及目標價資料。另有使用者決定不核對的 `use_bar_magnifier` 1 列：本站已實作，但 TradingView 需 Premium 方案才能執行。其餘每一列仍須通過；清單上的列一旦通過或不在台股 v6 清單，發布檢查會要求移除。發布檢查通過時印出通過與明列待驗證的列數。
+**明列待驗證（2026-12-06 決定）：** 本站沒有可與 TradingView 逐項對照的資料時，該列寫入 `web/pine-release-pending.json`，每筆記下版本、類別、名稱與原因，不再擋住 `--check-release` 與 `pine-release` 建置。目前共 190 列。財報 174 列：167 個「財報欄位與期間」、官方範例的 `EARNINGS_PER_SHARE/TTM`、`request.financial`、`request.earnings` 及四個 `earnings.future_*` 變數。分析師 13 列：七個 `syminfo.recommendations_*` 與六個 `syminfo.target_price_*`，本站與 FinMind 都沒有分析師評等及目標價資料。另有使用者決定不核對的 3 列：`use_bar_magnifier` 本站已實作，但 TradingView 需 Premium 方案才能執行；`chart.bg_color` 與 `chart.fg_color` 回傳個股頁圖表 Vela 深色主題的背景 `#151619` 與文字色 `#b2b5be`，使用本站配色。其餘每一列仍須通過；清單上的列一旦通過或不在台股 v6 清單，發布檢查會要求移除。發布檢查通過時印出通過與明列待驗證的列數。
 
 逐棒數值驗收以被核對 K 棒的台灣交易日為準，從 **2021 年 1 月 1 日（含）至選定分析日（含）**。個股、週期或資料源較晚開始收錄時，從實際收錄日起核對。2021 年以前的 K 棒保留作歷史參考。若區間內的輸出依賴前收、均線暖機或上期財報，須確認兩邊有相同的前期輸入。缺少時將受影響的日期和輸出列為待驗證。
 
