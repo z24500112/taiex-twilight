@@ -33,6 +33,9 @@ type Job struct {
 	// Labels asks for the texts on the last closed bar (Result.Labels) and
 	// the bars each request for other candles returned (Result.Requests).
 	Labels bool `json:"labels,omitempty"`
+	// Limit is the seconds the script may take on this stock, in place of the
+	// stock page's 120. Host.Limit must allow for it.
+	Limit int `json:"limit,omitempty"`
 }
 
 // Label is a text the chart shows on the last bar or to its right: a

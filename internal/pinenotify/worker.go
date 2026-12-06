@@ -45,8 +45,6 @@ type Worker struct {
 	// Read answers a runner's data reads as the notification's owner.
 	Read func(ctx context.Context, owner int64) (pinescreen.Reader, error)
 	Mail Mailer
-	// Origin is the site's address, for the mail's link.
-	Origin string
 	// One mail at a time: the loops that finish runs and the one that tries
 	// again must not both send the same run.
 	mailing sync.Mutex
@@ -328,7 +326,7 @@ func calculate(ctx context.Context, runner Runner, run Run, target Target, read 
 		out.failure = "查無此股票"
 		return out
 	}
-	job := pinescreen.Job{Source: run.Source, Symbol: target.Symbol, Timeframe: Timeframe, Date: run.Date, Bars: run.Bars, Labels: true}
+	job := pinescreen.Job{Source: run.Source, Symbol: target.Symbol, Timeframe: Timeframe, Date: run.Date, Bars: run.Bars, Labels: true, Limit: StockSeconds}
 	result, err := runner.Run(ctx, job, read)
 	if err != nil && ctx.Err() == nil {
 		// The process stopped under this stock: it starts again for one more try.
@@ -432,7 +430,7 @@ func (w *Worker) MailStep(ctx context.Context) (bool, error) {
 		_, err = w.S.DB.Exec(ctx, `UPDATE pine_notify_runs SET mail_state='skipped' WHERE id=$1 AND mail_state='pending'`, id)
 		return true, err
 	}
-	title, body := Letter(run, rows, w.Origin)
+	title, body := Letter(run, rows)
 	var files []mailer.Attachment
 	if run.State == "completed" {
 		book, err := Workbook(run, rows)

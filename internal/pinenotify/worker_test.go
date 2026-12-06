@@ -238,7 +238,7 @@ func (p *postbox) send(_ context.Context, owner int64, title, body string, files
 }
 
 func (f fixture) worker(batch []Runner, quick Runner, box *postbox) *Worker {
-	return &Worker{S: f.s, Batch: batch, Quick: quick, Mail: box.send, Origin: "https://stock.example",
+	return &Worker{S: f.s, Batch: batch, Quick: quick, Mail: box.send,
 		Read: func(ctx context.Context, owner int64) (pinescreen.Reader, error) {
 			var active bool
 			if err := f.s.DB.QueryRow(ctx, `SELECT status='active' FROM users WHERE id=$1`, owner).Scan(&active); err != nil || !active {
@@ -352,7 +352,8 @@ func TestWorkerCalculatesAScopeAndMailsItsWorkbook(t *testing.T) {
 		t.Fatalf("%q", got)
 	}
 	job := append(first.jobs, second.jobs...)[0]
-	if job.Source != script || job.Timeframe != "1D" || job.Date != day || job.Bars != 500 || !job.Labels {
+	// A stock may take longer than the stock page allows one chart.
+	if job.Source != script || job.Timeframe != "1D" || job.Date != day || job.Bars != 500 || !job.Labels || job.Limit != StockSeconds || StockSeconds <= 120 {
 		t.Fatalf("%+v", job)
 	}
 	rows, err := LoadRows(ctx, f.s.DB, run)
@@ -387,8 +388,10 @@ func TestWorkerCalculatesAScopeAndMailsItsWorkbook(t *testing.T) {
 		t.Fatal(len(box.letters))
 	}
 	sent := box.letters[0]
-	if sent.owner != f.owner || sent.title != "Pine 腳本通知｜墓盤｜2026-12-04：2 檔符合" || !strings.Contains(sent.body, "2330 台積電：帶量主攻") ||
-		!strings.Contains(sent.body, "https://stock.example") || len(sent.files) != 1 || sent.files[0].Name != fmt.Sprintf("pine-notify-20261204-%d.xlsx", run.RuleID) ||
+	// The mail outlines the run; the stocks themselves are in the workbook.
+	if sent.owner != f.owner || sent.title != "Pine 腳本通知｜墓盤｜2026-12-04：2 檔符合" ||
+		sent.body != "「墓盤」2026-12-04 日 K 計算完成。\n\n範圍 4 檔，2 檔符合。\n出現最多的標記文字：爆量停利 1 檔、帶量主攻 1 檔。\n另有 1 檔執行失敗、1 檔沒有當日 K 棒、1 檔缺分鐘 K。\n\n完整清單請看附件 Excel。" ||
+		strings.Contains(sent.body, "台積電") || len(sent.files) != 1 || sent.files[0].Name != fmt.Sprintf("pine-notify-20261204-%d.xlsx", run.RuleID) ||
 		sent.files[0].Type != WorkbookType {
 		t.Fatalf("%+v", sent)
 	}

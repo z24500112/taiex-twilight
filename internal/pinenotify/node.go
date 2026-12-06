@@ -35,3 +35,8 @@ func NodeArgs(ctx context.Context, node, dir string) []string {
 	}
 	return args
 }
+
+// HostLimit is how long a notification's Node process may take over one
+// stock before it is stopped and started afresh: the script's own limit and
+// a minute for the process to say so itself.
+const HostLimit = (StockSeconds + 60) * time.Second

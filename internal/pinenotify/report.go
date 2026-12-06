@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -383,57 +384,67 @@ func copysign(magnitude, sign float64) float64 {
 	return magnitude
 }
 
-// Letter is the notification's mail: its subject line and its text.
-func Letter(run Run, rows []Row, origin string) (title, body string) {
+// Letter is the notification's mail: its subject line and its text. The text
+// is an outline, a few lines long: how many stocks, and the phrases seen most.
+// Which stocks is the workbook's to say.
+func Letter(run Run, rows []Row) (title, body string) {
 	if run.State == "failed" {
 		// A script that stopped working must not look like a day without signals.
 		title = fmt.Sprintf("Pine 腳本通知｜%s｜%s：執行失敗", run.Name, run.Date)
-		body = fmt.Sprintf("「%s」在 %s 沒有算出結果，今天不會有通知清單。\n\n原因：%s\n\n請到網站的「Pine 腳本通知」檢查腳本與股票範圍；修正後可以按「立即執行」重跑這一天。", run.Name, run.Date, run.Error)
-		if origin != "" {
-			body += "\n" + origin
-		}
+		body = fmt.Sprintf("「%s」%s 沒有算出結果，今天沒有通知清單。\n\n原因：%s\n\n請到網站的「Pine 腳本通知」檢查腳本與股票範圍，修正後可以按「立即執行」重跑這一天。", run.Name, run.Date, run.Error)
 		return title, body
 	}
 	s := Summarize(rows)
 	title = fmt.Sprintf("Pine 腳本通知｜%s｜%s：%d 檔符合", run.Name, run.Date, s.Listed)
-	var b strings.Builder
-	fmt.Fprintf(&b, "「%s」在 %s 的日 K 計算完成：範圍 %d 檔，%d 檔的 K 線上出現你要通知的標記文字。\n", run.Name, run.Date, run.Total, s.Listed)
-	if s.Failed > 0 || s.Stale > 0 || s.MissingMinutes > 0 {
-		notes := []string{}
-		if s.Failed > 0 {
-			notes = append(notes, fmt.Sprintf("%d 檔執行失敗", s.Failed))
-		}
-		if s.Stale > 0 {
-			notes = append(notes, fmt.Sprintf("%d 檔沒有當日 K 棒", s.Stale))
-		}
-		if s.MissingMinutes > 0 {
-			notes = append(notes, fmt.Sprintf("%d 檔缺分鐘 K（依賴分鐘 K 的文字不會出現）", s.MissingMinutes))
-		}
-		b.WriteString("另有" + strings.Join(notes, "、") + "，明細在附件的「未完成與備註」。\n")
+	lines := []string{fmt.Sprintf("「%s」%s 日 K 計算完成。", run.Name, run.Date), "",
+		fmt.Sprintf("範圍 %d 檔，%d 檔符合。", run.Total, s.Listed)}
+	if most := mostSeen(rows, 5); most != "" {
+		lines = append(lines, "出現最多的標記文字："+most+"。")
 	}
-	const shown = 30
-	n := 0
+	notes := []string{}
+	if s.Failed > 0 {
+		notes = append(notes, fmt.Sprintf("%d 檔執行失敗", s.Failed))
+	}
+	if s.Stale > 0 {
+		notes = append(notes, fmt.Sprintf("%d 檔沒有當日 K 棒", s.Stale))
+	}
+	if s.MissingMinutes > 0 {
+		notes = append(notes, fmt.Sprintf("%d 檔缺分鐘 K", s.MissingMinutes))
+	}
+	if len(notes) > 0 {
+		lines = append(lines, "另有 "+strings.Join(notes, "、")+"。")
+	}
+	lines = append(lines, "", "完整清單請看附件 Excel。")
+	return title, strings.Join(lines, "\n")
+}
+
+// mostSeen names the phrases that listed the most stocks, with their counts:
+// "加空 4 檔、帶量主攻 3 檔". Phrases with the same count keep the order in
+// which the stocks first showed them.
+func mostSeen(rows []Row, limit int) string {
+	counts, order := map[string]int{}, []string{}
 	for _, row := range rows {
-		if len(row.Matched) == 0 {
-			continue
+		for _, phrase := range row.Matched {
+			if counts[phrase] == 0 {
+				order = append(order, phrase)
+			}
+			counts[phrase]++
 		}
-		if n == 0 {
-			b.WriteString("\n符合的股票：\n")
+	}
+	sort.SliceStable(order, func(a, b int) bool { return counts[order[a]] > counts[order[b]] })
+	if len(order) > limit {
+		order = order[:limit]
+	}
+	parts := make([]string, 0, len(order))
+	for _, phrase := range order {
+		// A whole line of a label can be long; the outline names its start.
+		shown := phrase
+		if text := []rune(phrase); len(text) > 24 {
+			shown = string(text[:24]) + "…"
 		}
-		if n++; n > shown {
-			continue
-		}
-		fmt.Fprintf(&b, "%s %s：%s\n", row.Symbol, row.Name, strings.Join(row.Matched, "、"))
+		parts = append(parts, fmt.Sprintf("%s %d 檔", shown, counts[phrase]))
 	}
-	if n > shown {
-		fmt.Fprintf(&b, "……其餘 %d 檔請看附件。\n", n-shown)
-	}
-	b.WriteString("\n完整清單在附件 Excel。")
-	if origin != "" {
-		b.WriteString("也可以到網站的「Pine 腳本通知」查看執行紀錄：" + origin)
-	}
-	b.WriteString("\n\n這份結果由本站的 Pine v6 引擎計算，台股 v6 相容性仍在驗收，僅供參考。")
-	return title, b.String()
+	return strings.Join(parts, "、")
 }
 
 // FileName is the workbook's name in the mail and on download: plain ASCII,

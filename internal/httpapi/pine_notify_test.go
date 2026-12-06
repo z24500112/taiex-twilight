@@ -76,7 +76,7 @@ func TestPineNotifyRulesAndRuns(t *testing.T) {
 			"2330": {Time: bar, Labels: []pinescreen.Label{{Text: "收紅\n量增", Tooltip: "收盤高於開盤"}}},
 			"2317": {Time: bar, Labels: []pinescreen.Label{{Text: "收黑"}}, Requests: []pinescreen.Request{{Symbol: "TWSE:2317", Timeframe: "5", Rows: 0}}},
 		}}
-	worker := &pinenotify.Worker{S: f.app.S, Batch: []pinenotify.Runner{host}, Quick: host, Read: f.app.PineScreenReader(), Mail: f.app.PineNotifyMailer(), Origin: f.app.PublicOrigin}
+	worker := &pinenotify.Worker{S: f.app.S, Batch: []pinenotify.Runner{host}, Quick: host, Read: f.app.PineScreenReader(), Mail: f.app.PineNotifyMailer()}
 	step := func(name string, step func(context.Context) (bool, error)) {
 		t.Helper()
 		if worked, err := step(ctx); !worked || err != nil {
@@ -236,7 +236,8 @@ func TestPineNotifyRulesAndRuns(t *testing.T) {
 	call("POST", runPath+"/mail", nil, 409)
 	step("mail", worker.MailStep)
 	if len(f.messages) != 1 || f.messages[0].To != "recovery@example.com" || f.messages[0].Subject != "暮盤｜Pine 腳本通知｜收紅｜2026-03-02：2 檔符合" ||
-		len(f.messages[0].Attachments) != 1 || !strings.Contains(f.messages[0].Text, "2330 台積電：收紅") || !strings.Contains(f.messages[0].Text, f.app.PublicOrigin) {
+		len(f.messages[0].Attachments) != 1 || !strings.Contains(f.messages[0].Text, "範圍 2 檔，2 檔符合。\n出現最多的標記文字：收黑 1 檔、收紅 1 檔。") ||
+		strings.Contains(f.messages[0].Text, "台積電") {
 		t.Fatalf("%+v", f.messages)
 	}
 	if sent := call("GET", runPath, nil, 200)["run"].(map[string]any); sent["mail_state"] != "sent" || sent["mailed_to"] != "recovery@example.com" {

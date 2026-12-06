@@ -71,7 +71,12 @@ func TestHostProcess(t *testing.T) {
 		say(map[string]any{"kind": "read", "id": 7, "path": "/prices/" + symbol})
 		data := next()
 		body, _ := json.Marshal(data["body"])
-		result := map[string]any{"kind": "result", "id": run["id"], "ms": 5, "bars": 500,
+		// The time allowed for the stock comes back as the time taken.
+		taken := 5.
+		if limit, asked := run["limit"].(float64); asked {
+			taken = limit
+		}
+		result := map[string]any{"kind": "result", "id": run["id"], "ms": taken, "bars": 500,
 			// What the process can see of the worker's environment.
 			"ticker": os.Getenv("DATABASE_URL") + "|" + os.Getenv("PINE_TEST_KEPT")}
 		if run["labels"] == true {
@@ -96,9 +101,13 @@ func TestHostRunReportsTheLastBarLabels(t *testing.T) {
 		paths = append(paths, path)
 		return 200, []byte(`{"items":[1]}`)
 	}
-	result, err := host.Run(context.Background(), Job{Source: "//@version=6", Symbol: "2330", Timeframe: "1D", Date: "2026-12-04", Bars: 500, Labels: true}, read)
+	result, err := host.Run(context.Background(), Job{Source: "//@version=6", Symbol: "2330", Timeframe: "1D", Date: "2026-12-04", Bars: 500, Labels: true, Limit: 360}, read)
 	if err != nil || result.Error != "" {
 		t.Fatal(err, result.Error)
+	}
+	// A longer limit for the stock reaches the process; without one it keeps its own.
+	if result.MS != 360 {
+		t.Fatalf("limit not passed: %d", result.MS)
 	}
 	if len(paths) != 1 || paths[0] != "/prices/2330" {
 		t.Fatalf("reads %v", paths)

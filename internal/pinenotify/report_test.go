@@ -2,6 +2,7 @@ package pinenotify
 
 import (
 	"bytes"
+	"fmt"
 	"reflect"
 	"strings"
 	"testing"
@@ -228,31 +229,58 @@ func TestWorkbookOfADayWithoutListedStocksAndOfEveryText(t *testing.T) {
 	}
 }
 
-func TestLetterSaysWhatWasFoundAndWhatWasNot(t *testing.T) {
+// The mail is an outline: how many stocks and the phrases seen most. Which
+// stocks is the workbook's to say.
+func TestLetterIsAnOutlineOfTheRun(t *testing.T) {
 	run, rows := sampleRun()
-	title, body := Letter(run, rows, "https://stock.example")
+	title, body := Letter(run, rows)
 	if title != "Pine 腳本通知｜墓盤 日線｜2026-12-04：2 檔符合" {
 		t.Fatal(title)
 	}
-	for _, want := range []string{"範圍 5 檔，2 檔的 K 線上出現你要通知的標記文字", "1 檔執行失敗、1 檔沒有當日 K 棒、1 檔缺分鐘 K",
-		"2317 鴻海：爆量停利\n2330 台積電：帶量主攻、進多\n", "https://stock.example", "僅供參考"} {
-		if !strings.Contains(body, want) {
-			t.Fatalf("missing %q in\n%s", want, body)
-		}
+	if want := "「墓盤 日線」2026-12-04 日 K 計算完成。\n\n範圍 5 檔，2 檔符合。\n出現最多的標記文字：爆量停利 1 檔、帶量主攻 1 檔、進多 1 檔。\n" +
+		"另有 1 檔執行失敗、1 檔沒有當日 K 棒、1 檔缺分鐘 K。\n\n完整清單請看附件 Excel。"; body != want {
+		t.Fatalf("%s", body)
 	}
-	// The mail names thirty stocks; the workbook has them all.
+	// No stock is named, however many there are.
 	many := []Row{}
 	for i := 0; i < 45; i++ {
-		many = append(many, Row{Symbol: "1" + strings.Repeat("0", 2) + string(rune('0'+i%10)), Name: "股票", Status: "ok", Matched: []string{"進多"}})
+		row := Row{Symbol: fmt.Sprintf("%04d", 1101+i), Name: "股票", Status: "ok", Matched: []string{"進多"}}
+		if i%3 == 0 {
+			row.Matched = append(row.Matched, "帶量主攻")
+		}
+		if i == 7 {
+			row.Matched = []string{"【綜合】進多｜▲首次級距 分:25.0 這一行比二十四個字還要長很多很多"}
+		}
+		many = append(many, row)
 	}
-	_, body = Letter(run, many, "")
-	if strings.Count(body, "：進多\n") != 30 || !strings.Contains(body, "其餘 15 檔請看附件") || strings.Contains(body, "查看執行紀錄") {
-		t.Fatal(body)
+	run.Total = 2354
+	_, body = Letter(run, many)
+	// A phrase that is a whole long line is named by its start.
+	if want := "「墓盤 日線」2026-12-04 日 K 計算完成。\n\n範圍 2354 檔，45 檔符合。\n" +
+		"出現最多的標記文字：進多 44 檔、帶量主攻 15 檔、【綜合】進多｜▲首次級距 分:25.0 這一行比… 1 檔。\n\n完整清單請看附件 Excel。"; body != want {
+		t.Fatalf("%s", body)
 	}
-	// A failed run says why, in place of a list.
+	if strings.Contains(body, "1101") || strings.Contains(body, "股票：") || len(strings.Split(body, "\n")) != 6 {
+		t.Fatalf("%s", body)
+	}
+	// Only the five phrases seen most are named.
+	varied := []Row{}
+	for i, phrase := range []string{"甲", "乙", "丙", "丁", "戊", "己", "庚"} {
+		for n := 0; n <= i; n++ {
+			varied = append(varied, Row{Symbol: fmt.Sprintf("%d%d", i, n), Status: "ok", Matched: []string{phrase}})
+		}
+	}
+	if _, body = Letter(run, varied); !strings.Contains(body, "出現最多的標記文字：庚 7 檔、己 6 檔、戊 5 檔、丁 4 檔、丙 3 檔。") {
+		t.Fatalf("%s", body)
+	}
+	// A day without listed stocks has no phrases to name.
+	if _, body = Letter(run, nil); body != "「墓盤 日線」2026-12-04 日 K 計算完成。\n\n範圍 2354 檔，0 檔符合。\n\n完整清單請看附件 Excel。" {
+		t.Fatalf("%s", body)
+	}
+	// A failed run says why, in place of an outline.
 	run.State, run.Error = "failed", "第 3 行：語法錯誤"
-	title, body = Letter(run, nil, "")
-	if title != "Pine 腳本通知｜墓盤 日線｜2026-12-04：執行失敗" || !strings.Contains(body, "第 3 行：語法錯誤") || strings.Contains(body, "附件") {
+	title, body = Letter(run, nil)
+	if title != "Pine 腳本通知｜墓盤 日線｜2026-12-04：執行失敗" || !strings.Contains(body, "原因：第 3 行：語法錯誤") || strings.Contains(body, "附件") {
 		t.Fatal(title, body)
 	}
 }

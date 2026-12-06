@@ -4,7 +4,7 @@
 // stock page's worker (pine-runtime.js, next to this file) and the stock
 // page's data reads; the screening worker answers each read from the site's
 // own API. Messages are JSON lines on stdin and stdout:
-//   in:  {kind:'run',id,source,symbol,timeframe,date,bars,inputs?,requestLimit?,labels?}
+//   in:  {kind:'run',id,source,symbol,timeframe,date,bars,inputs?,requestLimit?,labels?,limit?}
 //        {kind:'data',id,status,body}            (the answer to a read)
 //   out: {kind:'ready',runtime}                 (sha256 of pine-runtime.js)
 //        {kind:'read',id,path}
@@ -33,7 +33,7 @@ import type {MarkerAnalysis} from './pine-markers.ts'
 type Analyze = {kind:'analyze';id:number;source:string}
 export type AnalysisResult = {kind:'analysis';id:number;ms:number;error?:string;title?:string} & Partial<MarkerAnalysis>
 type Run ={kind:'run';id:number;source:string;symbol:string;timeframe:string;date:string;bars:number
-  inputs?:Record<string,unknown>;requestLimit?:40|64;labels?:boolean}
+  inputs?:Record<string,unknown>;requestLimit?:40|64;labels?:boolean;limit?:number}
 type Value = number|null
 type Candle = {time:number;open:Value;high:Value;low:Value;close:Value;volume:Value}
 export type ScreenPlot = {id:string;title:string;screener:boolean;precision?:number;format?:string;value:Value;previous:Value}
@@ -42,8 +42,12 @@ export type ScreenResult = {kind:'result';id:number;ms:number;error?:string;tick
   labels?:LastLabel[];requests?:{symbol:string;timeframe:string;rows:number}[]}
 
 // The stock page's limit on a script's own calculation; data reads count too
-// here, as one stock's reads come from the same machine.
+// here, as one stock's reads come from the same machine. A run may ask for
+// longer (limit, in seconds): a notification calculates several stocks side
+// by side, each slower for it, and a script reading months of minute candles
+// then needs more than the page allows one chart.
 const runLimit = 120_000
+const limitOf = (job:Run) => job.limit ? Math.min(Math.max(job.limit,10),900)*1000 : runLimit
 const runtime = readFileSync(join(__dirname,'pine-runtime.js'),'utf8')
 // The reading of a script's texts (src/pine-markers-addon.ts), where installed.
 const markersPath = join(__dirname,'pine-markers-addon.js')
@@ -136,7 +140,7 @@ async function screen(job:Run): Promise<ScreenResult> {
       inputs:job.inputs??{},requestLimit:job.requestLimit??40}})
     let timer: ReturnType<typeof setTimeout> | undefined
     const {model} = await Promise.race([calculated,new Promise<never>((_,reject)=>{
-      timer = setTimeout(()=>reject(Error('Pine 執行逾時，已停止該腳本')),runLimit)
+      timer = setTimeout(()=>reject(Error('Pine 執行逾時，已停止該腳本')),limitOf(job))
     })]).finally(()=>clearTimeout(timer))
     if (!model) throw Error('腳本沒有輸出')
     const view = await ask<{plots:{id:string;title:string;screener:boolean}[];alerts:{title:string;bar:number;value:boolean;previous?:boolean}[]}>({kind:'screener'})

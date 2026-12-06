@@ -51,7 +51,7 @@ func TestPineNotifyPreview(t *testing.T) {
 		return &pinescreen.Host{Node: "node", Script: filepath.Join(dist, "pine-screen-host.cjs"), Args: pinenotify.NodeArgs(ctx, "node", dist)}
 	}
 	batch, quick := host(), host()
-	worker := &pinenotify.Worker{S: f.app.S, Batch: []pinenotify.Runner{batch}, Quick: quick, Read: f.app.PineScreenReader(), Mail: f.app.PineNotifyMailer(), Origin: "http://127.0.0.1:8081"}
+	worker := &pinenotify.Worker{S: f.app.S, Batch: []pinenotify.Runner{batch}, Quick: quick, Read: f.app.PineScreenReader(), Mail: f.app.PineNotifyMailer()}
 	stopped := make(chan error, 1)
 	go func() { stopped <- worker.Run(ctx) }()
 	defer func() { cancel(); <-stopped; batch.Close(); quick.Close() }()

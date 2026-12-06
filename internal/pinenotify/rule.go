@@ -30,6 +30,11 @@ const (
 	MaxTrial    = 50
 	// DefaultBars is what TradingView's Pine Screener calculates per symbol.
 	DefaultBars = 500
+	// StockSeconds is how long a script may take on one stock. The stock page
+	// allows a chart 120 seconds; here several stocks are calculated side by
+	// side and each runs slower, and a stock with months of minute candles
+	// took 89 seconds alone and over 120 beside seven others.
+	StockSeconds = 360
 )
 
 // Universe is the stocks a notification runs on, chosen as a screening's

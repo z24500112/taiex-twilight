@@ -238,11 +238,11 @@ func main() {
 		webDir := env("WEB_DIR", "web/dist")
 		dir := env("PINE_DIR", webDir)
 		app := &httpapi.Server{S: s, Redis: cache, Vault: vault, WebDir: webDir, PublicOrigin: env("PUBLIC_ORIGIN", "")}
-		w := &pinenotify.Worker{S: s, Read: app.PineScreenReader(), Mail: app.PineNotifyMailer(), Origin: app.PublicOrigin}
+		w := &pinenotify.Worker{S: s, Read: app.PineScreenReader(), Mail: app.PineNotifyMailer()}
 		if script := filepath.Join(dir, "pine-screen-host.cjs"); fileExists(script) {
 			node := env("PINE_NODE", "node")
 			host := func() *pinescreen.Host {
-				return &pinescreen.Host{Node: node, Script: script, Args: pinenotify.NodeArgs(ctx, node, dir)}
+				return &pinescreen.Host{Node: node, Script: script, Args: pinenotify.NodeArgs(ctx, node, dir), Limit: pinenotify.HostLimit}
 			}
 			parallel, _ := strconv.Atoi(env("PINE_NOTIFY_PARALLEL", "4"))
 			for range min(max(parallel, 1), 16) {

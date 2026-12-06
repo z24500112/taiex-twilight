@@ -99,7 +99,9 @@ plotshape(close < open, "黑K", shape.triangledown, text="收黑")`;
   const mail=await (await page.request.get(base+'/__qa/mail')).json();
   assert.equal(mail.items.length,1);
   assert.equal(mail.items[0].subject,'暮盤｜Pine 腳本通知｜收紅收黑｜2026-03-02：2 檔符合');
-  assert.match(mail.items[0].text,/2330 台積電：收紅/);
+  // The mail is an outline; the stocks are in the workbook.
+  assert.match(mail.items[0].text,/範圍 2 檔，2 檔符合。\n出現最多的標記文字：收黑 1 檔、收紅 1 檔。/);
+  assert.doesNotMatch(mail.items[0].text,/台積電/);
   assert.equal(mail.items[0].files.length,1);
   assert.match(mail.items[0].files[0],/^pine-notify-20260302-\d+\.xlsx$/);
   // The workbook the mail carried is the one the page downloads.
