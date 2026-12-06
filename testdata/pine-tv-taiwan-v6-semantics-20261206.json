@@ -1,0 +1,113 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,260 ▼ −2.38% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-semantics-20261206.pine",
+  "source_sha256": "137cb78e0a41b49988304d83b660f4afc7a7a2d9b132a55c3587f9ce2acc23ab",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-semantics-20261206-1D.json.gz",
+      "packed_sha256": "285687a2f2c8a3d9bae63196b586b59f136e2ea791b4cc1d3f6bcb95dc56fa05",
+      "json_sha256": "6765c89dfa84d7a656d106773ae8c96bc68f81eeff56c7a4bfbb1a0566440479",
+      "captured": "2026-12-06T01:06:57.599Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7860,
+      "plots": 23,
+      "first": "1994-09-05",
+      "last": "2026-12-04",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-semantics-20261206-60.json.gz",
+      "packed_sha256": "a280be196782b25cd0c0f82c66e17b6b705aa12cb5002d247bb692bf46733020",
+      "json_sha256": "3dc00f81a1bdd5cf6e489c2e5dbf82a26c4953a92ee1cd1bbe82533d0ca951c1",
+      "captured": "2026-12-06T01:07:25.846Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 10000,
+      "plots": 23,
+      "first": "2018-09-12",
+      "last": "2026-12-04",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-semantics-20261206-1W.json.gz",
+      "packed_sha256": "32d144b8cd000a05c64fe743a74fc2aac60fdeec0e09095a0e4910f83a080de0",
+      "json_sha256": "21ba4f3add9a52edb14acc538323479ac1c4faa82855d9d43f45209397969b44",
+      "captured": "2026-12-06T01:08:26.596Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1W",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 1661,
+      "plots": 23,
+      "first": "1994-09-05",
+      "last": "2026-11-30",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-semantics-20261206-1M.json.gz",
+      "packed_sha256": "85bb64b26354d1240655dc68e9737b2de6a370b29ae12ae72445a2d902102739",
+      "json_sha256": "6f7601028b4aa9bd2c9ef74d7461269db6f83dec5661b9c92525a125cf40e909",
+      "captured": "2026-12-06T01:08:45.008Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1M",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 388,
+      "plots": 23,
+      "first": "1994-09-01",
+      "last": "2026-12-01",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "執行語意",
+      "name": "歷史逐棒執行",
+      "columns": [
+        "H_count",
+        "H_peak",
+        "H_prev",
+        "H_back3",
+        "H_since",
+        "H_index"
+      ]
+    },
+    {
+      "kind": "執行語意",
+      "name": "函式與作用域",
+      "columns": [
+        "F_sum",
+        "F_calls",
+        "F_calls2",
+        "F_outer",
+        "F_method",
+        "F_local"
+      ]
+    },
+    {
+      "kind": "執行語意",
+      "name": "跨週期 gaps 與 lookahead",
+      "columns": [
+        "X_w_off",
+        "X_w_gaps",
+        "X_w_la",
+        "X_m_off",
+        "X_m_time"
+      ]
+    }
+  ]
+}

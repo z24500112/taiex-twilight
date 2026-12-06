@@ -1,0 +1,705 @@
+{
+  "index": "pine-tv-taiwan-v6-semantics-20261206.json",
+  "index_sha256": "d9bf365663d1b3511d817079b19e18fff85c197842016606371c521ab5c5e3b6",
+  "program": "pine-tv-taiwan-v6-semantics-20261206.pine",
+  "source_sha256": "137cb78e0a41b49988304d83b660f4afc7a7a2d9b132a55c3587f9ce2acc23ab",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-semantics-20261206-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7860,
+      "status": "model",
+      "columns": {
+        "H_count": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H_peak": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H_prev": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H_back3": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H_since": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "H_index": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F_sum": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F_calls": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F_calls2": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 718,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F_outer": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F_method": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "F_local": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 623,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "X_w_off": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "X_w_gaps": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "X_w_la": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "X_m_off": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 1437,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "X_m_time": {
+          "compared": 1437,
+          "differences": 0,
+          "valid": 71,
+          "before": {
+            "compared": 6423,
+            "differences": 22
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-semantics-20261206-60.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "bars": 10000,
+      "status": "model",
+      "columns": {
+        "H_count": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "H_peak": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "H_prev": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "H_back3": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "H_since": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "H_index": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "F_sum": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "F_calls": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "F_calls2": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 3592,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "F_outer": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "F_method": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 7185,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "F_local": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 2535,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "X_w_off": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 1371,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "X_w_gaps": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 59,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "X_w_la": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 1370,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "X_m_off": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 1116,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        },
+        "X_m_time": {
+          "compared": 7185,
+          "differences": 0,
+          "valid": 12,
+          "before": {
+            "compared": 2815,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-semantics-20261206-1W.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1W",
+      "bars": 1661,
+      "status": "model",
+      "columns": {
+        "H_count": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "H_peak": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "H_prev": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "H_back3": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "H_since": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "H_index": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "F_sum": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "F_calls": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "F_calls2": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 152,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "F_outer": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "F_method": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "F_local": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 164,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "X_w_off": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "X_w_gaps": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "X_w_la": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "X_m_off": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 304,
+          "before": {
+            "compared": 1357,
+            "differences": 0
+          }
+        },
+        "X_m_time": {
+          "compared": 304,
+          "differences": 0,
+          "valid": 71,
+          "before": {
+            "compared": 1357,
+            "differences": 4
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-semantics-20261206-1M.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1M",
+      "bars": 388,
+      "status": "model",
+      "columns": {
+        "H_count": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "H_peak": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "H_prev": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "H_back3": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "H_since": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "H_index": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "F_sum": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "F_calls": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "F_calls2": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 36,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "F_outer": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "F_method": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "F_local": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 42,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "X_w_off": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "X_w_gaps": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "X_w_la": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 2
+          }
+        },
+        "X_m_off": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        },
+        "X_m_time": {
+          "compared": 72,
+          "differences": 0,
+          "valid": 72,
+          "before": {
+            "compared": 316,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "執行語意",
+      "name": "歷史逐棒執行",
+      "columns": [
+        "H_count",
+        "H_peak",
+        "H_prev",
+        "H_back3",
+        "H_since",
+        "H_index"
+      ],
+      "passed": true,
+      "compared": 53988,
+      "differences": 0
+    },
+    {
+      "kind": "執行語意",
+      "name": "函式與作用域",
+      "columns": [
+        "F_sum",
+        "F_calls",
+        "F_calls2",
+        "F_outer",
+        "F_method",
+        "F_local"
+      ],
+      "passed": true,
+      "compared": 53988,
+      "differences": 0
+    },
+    {
+      "kind": "執行語意",
+      "name": "跨週期 gaps 與 lookahead",
+      "columns": [
+        "X_w_off",
+        "X_w_gaps",
+        "X_w_la",
+        "X_m_off",
+        "X_m_time"
+      ],
+      "passed": true,
+      "compared": 44990,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "3a6e3ec1f4c88b65599b07e7e6ddbca62fbb24eab13570572153445cd5fb6051",
+  "passed": true
+}
