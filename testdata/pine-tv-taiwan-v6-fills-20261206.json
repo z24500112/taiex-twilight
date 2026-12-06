@@ -1,0 +1,57 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,260 ▼ −2.38% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-fills-20261206.pine",
+  "source_sha256": "96efb67064e9570f37829ee9cdb1d1373b2131eb393cbc2be1cdbfdc5e33cced",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-fills-20261206-1D.json.gz",
+      "packed_sha256": "55cdb3f887b80bc639927713cd32a334c0e46b7ffd61cee43730a4fffadb122d",
+      "json_sha256": "be3a74f8afa8199d2a89af2e78509ad44ca7656226c60665bd934543cea1c0e1",
+      "captured": "2026-12-06T01:07:05.255Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 3000,
+      "plots": 13,
+      "first": "2014-08-05",
+      "last": "2026-12-04",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-fills-20261206-60.json.gz",
+      "packed_sha256": "8dd14d6314d15b3bd600ea915c83cb45ef6c0ab23fe2a986d1c1b436f596c43e",
+      "json_sha256": "c15b062396e0d4a70f887333655d80a1a611bed90770484a690a7035be8cb573",
+      "captured": "2026-12-06T01:07:31.109Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "60",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 3000,
+      "plots": 13,
+      "first": "2024-06-18",
+      "last": "2026-12-04",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "執行語意",
+      "name": "策略成交模型、滑價、費用與數量",
+      "columns": [
+        "S_pos",
+        "S_avg",
+        "S_equity",
+        "S_net",
+        "S_closed",
+        "S_gp",
+        "S_gl"
+      ]
+    }
+  ]
+}

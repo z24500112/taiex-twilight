@@ -92,10 +92,12 @@ export function adaptPineMath(source: string) {
       'function $n(t){return pineMatrixInverse(t)??t.map(l=>l.map(()=>NaN))}'],
     // Market buys fill before sells at the open. An entry that reverses a
     // position still pending on the bar keeps the quantity fixed when it was
-    // placed, and fills without a second pyramiding check: the native probe
-    // buys 700 for "Add" ahead of the 1,700-share "Short" reversal.
+    // placed: the native probe buys 700 for "Add" ahead of the 1,700-share
+    // "Short" reversal. Pyramiding is checked when an entry is placed, not
+    // again when it fills: the native fills probe (2330 daily, 2021-07) fills
+    // a fourth "L" placed while two entries were open, with pyramiding 3.
     ['if(e.category==="entry"&&Math.sign(s.position_size)===$e(e.direction)&&Xu(s,$e(e.direction))){e.status="cancelled";return}',
-      'if(e.category==="entry"&&!e._reversesPending&&Math.sign(s.position_size)===$e(e.direction)&&Xu(s,$e(e.direction))){e.status="cancelled";return}'],
+      'if(!1){e.status="cancelled";return}'],
     // A market entry is rejected when it is placed if the quantity it adds to
     // the position held at the time, at the bar's close, needs more margin than
     // the equity. The native "A" buy of 400 at 2,440 against 975,240 never

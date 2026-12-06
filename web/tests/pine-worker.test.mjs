@@ -878,6 +878,25 @@ test('v6 numeric timestamps handle missing dates and resolve each DST overlap to
   await assert.rejects(run(prefix+'plot(timestamp("Not/A_Zone",2026,11,27))'),/RE10133.*Error on bar 0.*Not\/A_Zone/)
 })
 
+// The native fills probe (2330 daily, 2021-07) holds L, L2, L2 and then fills
+// a fourth entry "L" placed while two were open, although pyramiding is 3.
+test('pyramiding limits entries when they are placed, not when a pending entry fills',async()=>{
+  const chart=[[100,101,99,100],[100,101,99,100],[100,101,99,100],[100,101,89,95],[95,96,94,95],[95,96,94,95]]
+    .map(([open,high,low,close],i)=>({...bars[i],open,high,low,close}))
+  const {context}=await run(`//@version=6
+strategy("Pyramiding at placement", pyramiding=2)
+if bar_index==0
+    strategy.entry("A", strategy.long, qty=1)
+if bar_index==1
+    strategy.entry("B", strategy.long, qty=1, limit=90)
+    strategy.entry("C", strategy.long, qty=1)
+if bar_index==3
+    strategy.entry("D", strategy.long, qty=1)
+plot(strategy.position_size)`,{options:{bars:chart}})
+  assert.deepEqual(context.trades.map(t=>[t.entry.id,t.entry.time,t.entry.price]),
+    [['A',chart[1].time,100],['C',chart[2].time,100],['B',chart[3].time,90]])
+})
+
 test('the bar magnifier fills a bracket in the order of the lower timeframe bars',async()=>{
   const chart=[[100,101,99,100],[100,101,99,100],[100,106,90,100],[100,101,99,100]]
     .map(([open,high,low,close],i)=>({...bars[i],open,high,low,close}))
