@@ -151,3 +151,28 @@ export function paintPinePlot(series:Series,first:number,last:number,offset:numb
   // Vela paints the actual circles and crosses after the optional joins.
   return !markers
 }
+
+// TradingView draws plot.style_cross as a plus of five t-by-t device-pixel
+// squares, t = floor(linewidth * dpr): each arm spans 3t and is t thick
+// (6 by 18 pixels for width 4 at 1.5 dpr). Returns the horizontal and the
+// vertical bar as [x, y, width, height] in CSS pixels.
+export function pineCrossRects(x:number,y:number,width:number,dpr:number):[number,number,number,number][] {
+  const t=Math.max(1,Math.floor(width*dpr)),span=3*t
+  const cx=Math.round(x*dpr),cy=Math.round(y*dpr),outer=Math.floor(span/2),inner=Math.floor(t/2)
+  return [[cx-outer,cy-inner,span,t],[cx-inner,cy-outer,t,span]].map(r=>r.map(v=>v/dpr) as [number,number,number,number])
+}
+
+// TradingView fills each bar's slot with its column and leaves one device
+// pixel between neighbours at every zoom. Returns [left, width] in CSS pixels.
+export function pineColumnSpan(x:number,spacing:number,dpr:number):[number,number] {
+  const left=Math.round((x-spacing/2)*dpr),right=Math.round((x+spacing/2)*dpr)-1
+  return [left/dpr,Math.max(1,right-left)/dpr]
+}
+
+// TradingView centres plot.style_circles on a device pixel with a radius of
+// max(2, floor(linewidth * dpr)) pixels beyond it: 13 pixels across for width
+// 4 at 1.5 dpr. Returns the centre and radius in CSS pixels.
+export function pineCircle(x:number,y:number,width:number,dpr:number):[number,number,number] {
+  const r=Math.max(2,Math.floor(width*dpr))
+  return [(Math.round(x*dpr-0.5)+0.5)/dpr,(Math.round(y*dpr-0.5)+0.5)/dpr,(r+0.5)/dpr]
+}

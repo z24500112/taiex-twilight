@@ -1,0 +1,6 @@
+//@version=6
+indicator("P looks steps", precision=2)
+move = dayofweek == dayofweek.wednesday ? na : close - open
+plot(move, "stepline", color.purple, 2, plot.style_stepline)
+plot(move + 80, "steplinebr", color.teal, 2, plot.style_steplinebr)
+plot(move + 160, "stepline_diamond", color.red, 2, plot.style_stepline_diamond)

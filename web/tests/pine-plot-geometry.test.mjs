@@ -97,3 +97,38 @@ test('point markers keep their Vela glyph and draw a one-pixel line only for joi
   assert.equal(render('histogram','histogram',[1,2]).handled,false)
   assert.equal(render('step','line',[1,2]).handled,false)
 })
+
+test('crosses and columns keep the device-pixel sizes of TradingView',async()=>{
+  const {pineCrossRects,pineColumnSpan}=await import('../src/pine-plot-geometry.ts')
+  // Measured on TradingView at 1.5 dpr: thickness and span by linewidth.
+  for(const [width,thick,span] of [[1,1,3],[2,3,9],[3,4,12],[4,6,18],[6,9,27],[10,15,45]]){
+    const [h,v]=pineCrossRects(100,50,width,1.5).map(r=>r.map(n=>n*1.5))
+    assert.deepEqual([h[2],h[3],v[2],v[3]],[span,thick,thick,span],'width '+width)
+    // Both bars share the centre pixel.
+    assert.equal(h[0]+Math.floor(span/2),v[0]+Math.floor(thick/2))
+    assert.equal(v[1]+Math.floor(span/2),h[1]+Math.floor(thick/2))
+  }
+  // A column fills its slot less one pixel: 13 or 14 pixels at 14.84,
+  // 41 or 42 at 42.05 and 5 or 6 at 6.31, always one pixel apart.
+  for(const [spacing,widths] of [[9.894,[13,14]],[28.033,[41,42]],[4.205,[5,6]]]){
+    let previous
+    for(let i=0;i<50;i++){
+      const [left,width]=pineColumnSpan(20+i*spacing,spacing,1.5).map(n=>Math.round(n*1.5))
+      assert.ok(widths.includes(width),spacing+' '+width)
+      if(previous!==undefined)assert.equal(left-previous,1)
+      previous=left+width
+    }
+  }
+})
+
+test('circles keep the device-pixel diameters of TradingView',async()=>{
+  const {pineCircle}=await import('../src/pine-plot-geometry.ts')
+  // Measured on TradingView at 1.5 dpr: diameter by linewidth.
+  for(const [width,across] of [[1,5],[2,7],[3,9],[4,13],[6,19],[10,31]]){
+    const [x,y,r]=pineCircle(100.2,50.7,width,1.5)
+    assert.equal(Math.round(2*r*1.5),across,'width '+width)
+    // The centre sits on a device pixel's centre.
+    assert.equal((x*1.5)%1,0.5)
+    assert.equal((y*1.5)%1,0.5)
+  }
+})

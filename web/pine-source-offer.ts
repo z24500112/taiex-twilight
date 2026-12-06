@@ -35,7 +35,7 @@ function clientSources() {
     'pine-taiwan-calendar-transitions.json','pine-taiwan-legacy-calendar-deltas.json',
     'pine-taiwan-declared-main-period.json',
     'pine-taiwan-nested-ticker.json','pine-taiwan-exchange-volume.json','pine-taiwan-price-arrows.json','pine-tsmc-filing-shares.json','pine-taiwan-trade-records.json','pine-taiwan-trade-values.json',
-    'pine-taiwan-issuer-equity.json','pine-taiwan-currency-codes.json','pine-taiwan-candle-paths-v6.json','pine-taiwan-candle-paths-v6-legend.json',
+    'pine-taiwan-issuer-equity.json','pine-taiwan-currency-codes.json','pine-taiwan-candle-paths-v6.json','pine-taiwan-candle-paths-v6-legend.json','pine-taiwan-v6-looks-legend.json',
     'pine-taiwan-common-shares.json','pine-taiwan-annual-shares.json','pine-taiwan-profile-capital.json','pine-taiwan-profile-capital-legend.json',
     'pine-taiwan-book-value.json',
     'pine-taiwan-range-boxes.json', 'pine-taiwan-range-boxes-legend.json',
@@ -692,8 +692,10 @@ function clientSources() {
     'pine-tv-twse-2330-0958-20261123-2m.csv']
   // Native v6 probes (testdata/pine-tv-taiwan-v6-*, with the site responses
   // pine-site-taiwan-v6-*) and the reports scripts/pine-v6-reports.mjs replays
-  // them into, which certify coverage rows for the build that wrote them.
-  const v6Inputs=readdirSync(resolve(reportRoot,'testdata')).filter(name=>/^pine-(?:tv|site)-taiwan-v6-[\w-]+\.(?:pine|json|json\.gz)$/.test(name))
+  // them into, which certify coverage rows for the build that wrote them. The
+  // side-by-side review of chart looks keeps both sides' charts.
+  const v6Inputs=readdirSync(resolve(reportRoot,'testdata')).filter(name=>/^pine-(?:tv|site)-taiwan-v6-[\w-]+\.(?:pine|json|json\.gz|png)$/.test(name)||
+    name==='pine-taiwan-v6-looks-20261206-verdicts.json')
   const v6Reports=existsSync(parityDirectory)?readdirSync(parityDirectory).filter(name=>/^pine-v6-(?:probe|logs)-[\w-]+\.json$/.test(name)):[]
   const directory = relative(webRoot, reportRoot) || '.'
   const tarVersion = execFileSync('tar', ['--version'], { encoding: 'utf8' })

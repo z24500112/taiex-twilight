@@ -1,0 +1,472 @@
+{
+ "captured": "2026-12-06",
+ "through": "2026-12-04",
+ "layout": "https://www.tradingview.com/chart/G09bibgs/",
+ "layoutName": "Pine 相容性驗證",
+ "chart": "TWSE_DLY:2330",
+ "timeframe": "1D",
+ "timezone": "Asia/Taipei",
+ "session": "regular",
+ "adjustForDividends": false,
+ "devicePixelRatio": 1.5,
+ "screenshot": "TradingView chart snapshot (clientSnapshot) of the chart area; the first 40 pixel rows, which name the account, were removed",
+ "market": {
+  "file": "pine-site-taiwan-v6-looks-20261206-prices.json.gz",
+  "sha256": "d46f8088768439bf433199ccbe36c3a0e0478d7429db77b9917d3f638fb9367c"
+ },
+ "captures": [
+  {
+   "id": "lines",
+   "title": "P looks lines",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "plot.style_line"
+    },
+    {
+     "kind": "Constants",
+     "name": "plot.style_linebr"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-lines.pine",
+   "source_sha256": "934f5cc459762387be53bc537dcf726d621797ef92279caed5a104903a28ef22",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-lines.json.gz",
+   "packed_sha256": "44cb65f4abea86b3a32bcad4c91e6ebf559583f6f1c36ebfc7c5a25b641bcab1",
+   "capture_sha256": "902fb3cb566dddf8ab05b57f22064032c9c29f4998b0fdf929426f706ad3c5b7",
+   "capturedAt": "2026-12-06T11:22:05.500Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-lines.png",
+     "sha256": "40f2e85e8e0c6d52a7c54ceb19e1a6be3fb04d0643a0ed378df2b6f6cf13c33a",
+     "width": 1379,
+     "height": 1123
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "title": "P looks steps",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "plot.style_stepline"
+    },
+    {
+     "kind": "Constants",
+     "name": "plot.style_steplinebr"
+    },
+    {
+     "kind": "Constants",
+     "name": "plot.style_stepline_diamond"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-steps.pine",
+   "source_sha256": "0c70eb1ef8062e2b6b617ad478814b438fbd13c20caee0767c0d2ffdad9b6c5c",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-steps.json.gz",
+   "packed_sha256": "89ebed8b1e013a6e6ef1475788691b443563c23ec2d40fe3a2f518eba71c3913",
+   "capture_sha256": "deda2663d3c58728907910c9a010064c3dc18edb9159634c88a9c3f7ef0be6a8",
+   "capturedAt": "2026-12-06T11:32:25.164Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-steps.png",
+     "sha256": "4b629327295a7fc951a20a733b7ab9087f6ab7053493502ad95e830e2b92c019",
+     "width": 1379,
+     "height": 1123
+    }
+   ]
+  },
+  {
+   "id": "area",
+   "title": "P looks area",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "plot.style_area"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-area.pine",
+   "source_sha256": "f349136ceef31621a4da5b889cbd5550647c5f271f3877f84d400777c4b597fb",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-area.json.gz",
+   "packed_sha256": "ea7c6e92db8e0a3d05597b1c8ac14d45c71abe5a3f12c1e99e8d4cff547b7fcd",
+   "capture_sha256": "5124e420d493b08188fc100d0d44df66dabddc1611d77a7901c5d2db72e91e45",
+   "capturedAt": "2026-12-06T11:32:28.335Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-area.png",
+     "sha256": "535ed4752095a251da2a67d3c2dd107f1ccbf76af35e3f6946d14f8c48b355de",
+     "width": 1379,
+     "height": 1123
+    }
+   ]
+  },
+  {
+   "id": "areabr",
+   "title": "P looks areabr",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "plot.style_areabr"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-areabr.pine",
+   "source_sha256": "96f8f2e9bb66b3c99f72db4201bed6a539d6b4b97b5edaba514eb344b42bb6b5",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-areabr.json.gz",
+   "packed_sha256": "2acb805dbc383a2c443ce38cd50ef3d192f5dde3c90007ec94a8a8f97ae495a6",
+   "capture_sha256": "f88a50ab5d22ba14ac2d448536e2aeab82f8bd2b9b401f7d4841c1713708df5e",
+   "capturedAt": "2026-12-06T11:32:31.651Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-areabr.png",
+     "sha256": "94e2735b21ad7a05b1ae01a0b8d008fb13e1eb7fa53011626018e9f7f418a9a6",
+     "width": 1379,
+     "height": 1123
+    }
+   ]
+  },
+  {
+   "id": "columns",
+   "title": "P looks columns",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "plot.style_columns"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-columns.pine",
+   "source_sha256": "f0474922ed98742ec23e21e746d632620765f7afa65a03e83bfdf3bceff3352c",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-columns.json.gz",
+   "packed_sha256": "82d95b32b35c5b686935656f787332d433b1af060fc49e13c4fc842d047d1808",
+   "capture_sha256": "3de2ef251acf5f80d340620a5013022ec8bc83fe38c0914782dca77999e69e88",
+   "capturedAt": "2026-12-06T11:32:40.545Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-columns.png",
+     "sha256": "d36fd6f7090e7bc9dbb280721c404f87f9d2cf1574f6bd10f8d470202bc79bb6",
+     "width": 1379,
+     "height": 1123
+    }
+   ]
+  },
+  {
+   "id": "column-widths",
+   "title": "P looks column widths",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "plot.style_columns"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-column-widths.pine",
+   "source_sha256": "c84672ca9625b5b145a17e35494011c37628353b860660cef42c5209ae0e0926",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-column-widths.json.gz",
+   "packed_sha256": "3a91fd354628f92e0639e4173eabd0f51ce4ba9b5691cc23e829a1e2ab879001",
+   "capture_sha256": "b4661d6e721317f99338260b17431946ebb5d97df74720185af907784c7b5dc6",
+   "capturedAt": "2026-12-06T12:01:27.657Z",
+   "images": [
+    {
+     "bars": 30,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-column-widths-30.png",
+     "sha256": "a2a149ae776845794379c3fd7037a6977fed103e1cfb9262da2c10575b9eaa9b",
+     "width": 1379,
+     "height": 1207,
+     "region": {
+      "x0": 20,
+      "x1": 1270,
+      "y0": 430,
+      "y1": 1070
+     }
+    },
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-column-widths-85.png",
+     "sha256": "0024312d96f981358268657299e4a0ee73e4ee1c1af5e419e7015219852d4fc1",
+     "width": 1379,
+     "height": 1207,
+     "region": {
+      "x0": 20,
+      "x1": 1270,
+      "y0": 430,
+      "y1": 1070
+     }
+    },
+    {
+     "bars": 200,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-column-widths-200.png",
+     "sha256": "7dfdfdd76dc23f07fb9784b9b9c5b6911231095f399e547a7011fe38fdf6fdd6",
+     "width": 1379,
+     "height": 1207,
+     "region": {
+      "x0": 20,
+      "x1": 1270,
+      "y0": 430,
+      "y1": 1070
+     }
+    }
+   ]
+  },
+  {
+   "id": "histogram",
+   "title": "P looks histogram",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "plot.style_histogram"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-histogram.pine",
+   "source_sha256": "db78f54a251ab4486ce0a18ace7438a33025fef98428e660721f2382df408771",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-histogram.json.gz",
+   "packed_sha256": "013cdf3ba87b0f687d11f9281666c258b9e834cb57235ddd6e7db156fe774493",
+   "capture_sha256": "e1b716eee9f0bf75e6b31ce6721845fe708a61b7084b5c80ed25836fa388628a",
+   "capturedAt": "2026-12-06T11:32:45.044Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-histogram.png",
+     "sha256": "6c2683adfe3dc2bb5bb263b9f5679342c7d850bf768a683d96140fa98bfd938e",
+     "width": 1379,
+     "height": 1123
+    }
+   ]
+  },
+  {
+   "id": "markers",
+   "title": "P looks markers",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "plot.style_circles"
+    },
+    {
+     "kind": "Constants",
+     "name": "plot.style_cross"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-markers.pine",
+   "source_sha256": "23980428682bc383c712a1a069ba06d5d04160a70831b70addd5d307def513ea",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-markers.json.gz",
+   "packed_sha256": "dd37ab8aaa9d4d06d38b7c6a2436575986f2269f6db85f5de8ea2fffcbbfa411",
+   "capture_sha256": "ae645c2ed5f33ec94c04a76904dadde6476a79f208e4d953e80b340eff3298fe",
+   "capturedAt": "2026-12-06T11:32:49.180Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-markers.png",
+     "sha256": "62b95988e43dcedc8f0b4431201aeae551cffe558c28d808b12a0b978627a8e8",
+     "width": 1379,
+     "height": 1123
+    }
+   ]
+  },
+  {
+   "id": "marker-widths",
+   "title": "P looks marker widths",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "plot.style_circles"
+    },
+    {
+     "kind": "Constants",
+     "name": "plot.style_cross"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-marker-widths.pine",
+   "source_sha256": "504f2e042db90d4c0def1e04882e402fdf1c9e7302285a3134b6d3d0230d5dda",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-marker-widths.json.gz",
+   "packed_sha256": "b3575a6486ed5d44de71bf407ed42cc2a6e375a36cd485a06314012eb6ebee5d",
+   "capture_sha256": "21bddd25995dea6511736bceb6314e744c4a40804a399a789d3e32234f6d90d6",
+   "capturedAt": "2026-12-06T12:00:31.868Z",
+   "images": [
+    {
+     "bars": 30,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-marker-widths.png",
+     "sha256": "6496575187775cfdc390ac3dd7645ffc5280732180202f5e087b26384effe17f",
+     "width": 1379,
+     "height": 1207,
+     "region": {
+      "x0": 20,
+      "x1": 1270,
+      "y0": 450,
+      "y1": 1060
+     }
+    }
+   ]
+  },
+  {
+   "id": "scale-default",
+   "title": "P looks scale default",
+   "rows": [],
+   "program": "pine-tv-taiwan-v6-looks-20261206-scale-default.pine",
+   "source_sha256": "8319f4ab13b2266f34034c094b43aed3bf573f10d6f62a344e83bc7ee6d53616",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-scale-default.json.gz",
+   "packed_sha256": "e911d77c5bc602bf20a5a35eebed910ab4e55db5f1669d04be6e968e6da0bc05",
+   "capture_sha256": "2222146085d6f382c1a80b7289167ede9a975c1ec925c2fb9426fa0104fc0600",
+   "capturedAt": "2026-12-06T12:06:40.647Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-scale-default.png",
+     "sha256": "3ccc3da3eff7fc4192c760e18540e68507c01fd8934edb6eff957b4f2553a5f6",
+     "width": 1379,
+     "height": 1207
+    }
+   ]
+  },
+  {
+   "id": "scale-left",
+   "title": "P looks scale left",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "scale.left"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-scale-left.pine",
+   "source_sha256": "1e8a235b9f385958c604927fdeee44056b3a4e87238da9cf8b4d6e69bcece2b5",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-scale-left.json.gz",
+   "packed_sha256": "21b6fd03f34e59ac08d59ce52a1d5dd497048b34e83ae1641f8a8a80116ce8dd",
+   "capture_sha256": "bb0b53ffb4cbc9b72fdc395cf3efdf1e734ec9239c46e8289f4fc961a38f7945",
+   "capturedAt": "2026-12-06T11:32:58.862Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-scale-left.png",
+     "sha256": "b13c9331f3d6d958c46cad5a950030f11e024db69e90fabf1192ac27e2275d21",
+     "width": 1379,
+     "height": 1123
+    }
+   ]
+  },
+  {
+   "id": "scale-right",
+   "title": "P looks scale right",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "scale.right"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-scale-right.pine",
+   "source_sha256": "7ca0a2be43277302d6694768391b7e9a898abbda1a9823f7cdffcbda3339add2",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-scale-right.json.gz",
+   "packed_sha256": "57a1f394d77ee6d2bd2f0c3cb81d7a578dbfe28e6c2a1cc47d69717fbf77bc91",
+   "capture_sha256": "f99dcb6c2f4eb53815155985dbd92e8b8a7be260a75076d9bd625ec8802c29b4",
+   "capturedAt": "2026-12-06T11:33:05.428Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-scale-right.png",
+     "sha256": "ea6a3995402452af5dd5714e26b5e955703af70ab45de71d17642369a3e87d1c",
+     "width": 1379,
+     "height": 1123
+    }
+   ]
+  },
+  {
+   "id": "scale-none",
+   "title": "P looks scale none",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "scale.none"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-scale-none.pine",
+   "source_sha256": "3df1863f8cb617f6f26f4586e3de5a9784d21c3b7f7547b37748bd3bdc26396e",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-scale-none.json.gz",
+   "packed_sha256": "aecae08a5dec285248af20b89325a080866d669e2065b7a1a7e6944ab223e54c",
+   "capture_sha256": "d1c2983e6dadcc1dbd7a5e37d4d2cfc1bedf974b74a13c158d82897a651b6143",
+   "capturedAt": "2026-12-06T11:33:10.243Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-scale-none.png",
+     "sha256": "07653c7fdf02945fafca237d6c07434f50f214b6ff27763e814a5941b944fca4",
+     "width": 1379,
+     "height": 1123
+    }
+   ]
+  },
+  {
+   "id": "display",
+   "title": "P looks display",
+   "rows": [
+    {
+     "kind": "Constants",
+     "name": "display.all"
+    },
+    {
+     "kind": "Constants",
+     "name": "display.price_scale"
+    },
+    {
+     "kind": "Constants",
+     "name": "display.pine_screener"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-display.pine",
+   "source_sha256": "1f459e94d3cd0af38494ef1e5724b045fa1651b5faf4bb8a466feb97c8685b01",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-display.json.gz",
+   "packed_sha256": "d33bcf045c5ece53398a6e463fe26d8dde18f9ba453d0c22d54d90defc621c65",
+   "capture_sha256": "290ee7cce6104ee976c53902fd98e809f11373e6c4a5e74e61a0c17d3ee84d5d",
+   "capturedAt": "2026-12-06T11:33:20.132Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-display.png",
+     "sha256": "a3171dca8f2688e860bb7eb63d0895b50ce1d490fc9a8aafe93dd6ad7b79e1cb",
+     "width": 1379,
+     "height": 1123
+    }
+   ]
+  },
+  {
+   "id": "panes",
+   "title": "P looks panes",
+   "rows": [
+    {
+     "kind": "執行語意",
+     "name": "主圖、副圖與繪圖座標"
+    }
+   ],
+   "program": "pine-tv-taiwan-v6-looks-20261206-panes.pine",
+   "source_sha256": "358ba15478b0b87013956be59071579a368f152620457bea51268da45c51b05b",
+   "capture": "pine-tv-taiwan-v6-looks-20261206-panes.json.gz",
+   "packed_sha256": "1f01aacf4c464452d12d9319c8670a30f1968c2f401c8a15469b29b9a60a88c0",
+   "capture_sha256": "48b37945baa28f8793e76d192c15e4d4bf1e951f4e5bf7bf06291724e5cba272",
+   "capturedAt": "2026-12-06T11:33:24.421Z",
+   "images": [
+    {
+     "bars": 85,
+     "last": "2026-12-04",
+     "file": "pine-tv-taiwan-v6-looks-20261206-panes.png",
+     "sha256": "f6ba066d91834d39e0658a0af5e05606af8054231d1e438e46a9270872748ab8",
+     "width": 1379,
+     "height": 1123
+    }
+   ]
+  }
+ ]
+}

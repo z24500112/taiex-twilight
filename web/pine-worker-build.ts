@@ -110,6 +110,21 @@ export async function workerBundle() {
   if (named) return named;
   const words = name.replace(/_/g, " ");`],
           ['toStrategyTrades(root.strategy) : void 0','toStrategyTrades(root.strategy, root) : void 0'],
+          // TradingView pins an overlay to the symbol's scale unless the
+          // declaration names one: scale.right then opens a second right
+          // scale, scale.left a left one and scale.none fits the plot to the
+          // pane with no scale of its own. A user's setting overrides it.
+          ['const token = { source, instanceId, ...declaredOverlay !== void 0 ? { declaredOverlay } : {},',
+           'const declaredScale = (scanned._ensurePropsScanned(), scanned._sourcePropArgs.scale);\n  const token = { source, instanceId, ...declaredOverlay !== void 0 ? { declaredOverlay } : {}, ...typeof declaredScale === "string" ? { declaredScale } : {},'],
+          ['    model.paneHint = overlay ? "price" : "new";\n  }\n  model.inputs = prepared.inputs;',`    model.paneHint = overlay ? "price" : "new";
+  }
+  const declaredScale = prepared.token.declaredScale;
+  const pineScale = typeof props.scale === "string" && props.scale !== (declaredScale ?? "right") ? props.scale : declaredScale;
+  if (model.overlay && (pineScale === "left" || pineScale === "right" || pineScale === "none")) {
+    model.ownScale = true;
+    model.pineScale = pineScale;
+  }
+  model.inputs = prepared.inputs;`],
           ['...Array.isArray(s.opentrades) ? s.opentrades : []]', '...stockOpenTradeRows(context)]'],
           ['...optNum("pnl", t.profit),',`...optNum("pnl", t.status === "closed" ? t.profit :
         stockOpenTradeProfit(context, t, currentValue(context.data?.close))),`],

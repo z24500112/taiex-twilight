@@ -567,6 +567,8 @@ COPY internal/httpapi/pine_tsmc_earnings_releases.json internal/httpapi/pine_tsm
 ARG WEB_BUILD_MODE=production
 COPY reports/pine-v6-*.json /reports/
 COPY testdata/pine-tv-taiwan-v6-* testdata/pine-site-taiwan-v6-* /testdata/
+COPY testdata/pine-taiwan-v6-looks-20261206-verdicts.json /testdata/
+COPY reports/pine-taiwan-v6-looks-legend.json /reports/
 COPY scripts/pine-v6-probe.cjs scripts/pine-v6-logs.cjs scripts/pine-v6-reports.mjs scripts/pine-tv-capture.js scripts/pine-tv-ingest.mjs /scripts/
 RUN npm run build -- --mode "${WEB_BUILD_MODE}"
 

@@ -1,7 +1,7 @@
 {
   "fixture": "pine-tv-taiwan-bar-states-20261126.json",
   "method": "weekly-stock-bar-state-replay",
-  "runtime_sha256": "915424d06832f5e933f622c48a25236cf165129f1e2856b8bfb5a6464d9be7a2",
+  "runtime_sha256": "63fe314f37c0d795e336500b893854c5eaaa716118c5713bfe1c238c2aac1728",
   "inputs": {
     "native": "a50eb6998c6d5f08802477694ddc0a6b9308a1078acfd200d4292948772a6735",
     "site": "a83923ab5d85d96b18d7011d92d60b37c4a20f52074f2e843a970885cc413d4d",

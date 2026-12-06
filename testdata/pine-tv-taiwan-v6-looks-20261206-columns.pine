@@ -1,0 +1,4 @@
+//@version=6
+indicator("P looks columns", precision=2)
+move = dayofweek == dayofweek.wednesday ? na : close - open
+plot(move, "columns", move >= 0 ? color.green : color.red, style = plot.style_columns)

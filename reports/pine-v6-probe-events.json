@@ -946,7 +946,7 @@
       "differences": 2647
     }
   ],
-  "runtime_sha256": "915424d06832f5e933f622c48a25236cf165129f1e2856b8bfb5a6464d9be7a2",
+  "runtime_sha256": "63fe314f37c0d795e336500b893854c5eaaa716118c5713bfe1c238c2aac1728",
   "site": {
     "file": "pine-site-taiwan-v6-events-20261204-api.json",
     "sha256": "2ded574b22446183b772e6b3142ac5a0a6a6870f1e3b59385bf7f8e11deb4da2"

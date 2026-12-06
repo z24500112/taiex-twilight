@@ -1,0 +1,4 @@
+//@version=6
+indicator("P looks areabr", precision=2)
+move = dayofweek == dayofweek.wednesday ? na : close - open
+plot(move, "areabr", color.teal, 2, plot.style_areabr)

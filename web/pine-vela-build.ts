@@ -67,6 +67,44 @@ function pineSeriesRenderer(code:string) {
   const width='(s.kind === "columns" ? 0.7 : 0.8) * spacing'
   if(code.split(width).length!==3)throw Error('Revalidate Vela histogram widths')
   code=code.replaceAll(width,'s.style.pinePlotStyle === "histogram" && s.kind === "histogram" ? s.style.width : '+width)
+  // Pine crosses and columns keep TradingView's device-pixel sizes.
+  const patch=(from:string,to:string)=>{
+    if(code.split(from).length!==2)throw Error('Revalidate Vela plot markers: '+from)
+    code=code.replace(from,()=>to)
+  }
+  patch(`      if (s.kind === "cross") {
+        b.seg(x - r, y, x + r, y, 1, c);`,`      if (s.kind === "cross" && s.style.pinePlotStyle === "cross") {
+        for (const [rx, ry, rw, rh] of pineCrossRects(x, y, s.style.width, coords.dpr)) b.rect(rx, ry, rw, rh, c);
+      } else if (s.kind === "cross") {
+        b.seg(x - r, y, x + r, y, 1, c);`)
+  patch(`      if (s.kind === "cross") {
+        ctx.lineWidth = 1;`,`      if (s.kind === "cross" && s.style.pinePlotStyle === "cross") {
+        for (const [rx, ry, rw, rh] of pineCrossRects(x, y, s.style.width, coords.dpr)) ctx.fillRect(rx, ry, rw, rh);
+      } else if (s.kind === "cross") {
+        ctx.lineWidth = 1;`)
+  patch('        b.circle(x, y, r, c, Math.max(16, Math.ceil(r * 2)));',`        const [cx, cy, cr] = s.style.pinePlotStyle === "circles" ? pineCircle(x, y, s.style.width, coords.dpr) : [x, y, r];
+        b.circle(cx, cy, cr, c, Math.max(16, Math.ceil(cr * 2)));`)
+  patch(`      } else {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  drawPlotCandles(`,`      } else {
+        const [cx, cy, cr] = s.style.pinePlotStyle === "circles" ? pineCircle(x, y, s.style.width, coords.dpr) : [x, y, r];
+        ctx.beginPath();
+        ctx.arc(cx, cy, cr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+  drawPlotCandles(`)
+  const column='s.style.pinePlotStyle === "columns" && s.kind === "columns" ? pineColumnSpan(x, spacing, coords.dpr) : [x - half, w]'
+  patch('      b.rect(x - half, Math.min(baseY, y), w, Math.max(1, Math.abs(y - baseY)), parseColor(p.color ?? s.style.color));',
+    '      const [left, width] = '+column+';\n      b.rect(left, Math.min(baseY, y), width, Math.max(1, Math.abs(y - baseY)), parseColor(p.color ?? s.style.color));')
+  patch('      ctx.fillRect(x - half, Math.min(baseY, y), w, Math.max(1, Math.abs(y - baseY)));',
+    '      const [left, width] = '+column+';\n      ctx.fillRect(left, Math.min(baseY, y), width, Math.max(1, Math.abs(y - baseY)));')
   const base='if (s.kind === "histogram" || s.kind === "columns") consider(s.style?.base ?? 0);\n    else if (s.style?.base != null) consider(s.style.base);'
   if(code.split(base).length!==2)throw Error('Revalidate Vela plot autoscale')
   code=code.replace(base,`if (s.kind === "histogram" || s.kind === "columns" || (s.kind === "area" && s.style?.pinePlotStyle === "area")) consider(s.style?.base ?? 0);
@@ -88,7 +126,7 @@ function pineSeriesRenderer(code:string) {
       }
       return;
     }`)
-  return `import {paintPinePlot,paintPineStepDiamond,pineDiamondContour,pineStrokePattern,visitPineDashes} from "/src/pine-plot-geometry.ts";
+  return `import {paintPinePlot,paintPineStepDiamond,pineCircle,pineColumnSpan,pineCrossRects,pineDiamondContour,pineStrokePattern,visitPineDashes} from "/src/pine-plot-geometry.ts";
 function stockPineLevel(pl,pane,coords) {
   const dpr=coords.dpr, pixels=Math.max(1,Math.floor((pl.width ?? 1)*dpr)), width=pixels/dpr;
   const y=(Math.round(coords.priceToY(pl.price,pane.scale,pane.bounds)*dpr)+(pixels%2)/2)/dpr;
@@ -161,7 +199,74 @@ export function pineVelaCompatibility(): Plugin {
       if(indicatorReadouts){
         const axes='this.drawMergedScaleColumns(ctx, scene, coords, dataW);'
         if(code.split(axes).length!==2)throw Error('Revalidate the Vela Pine price labels')
-        code=code.replace(axes,axes+'\n    stockPlotPriceLabels(ctx, scene, coords, theme, dataW, pricePane);')
+        code=code.replace(axes,axes+'\n    stockPlotPriceLabels(ctx, scene, coords, theme, dataW, pricePane, this.axisTextColor, surface?.background ?? theme.background);')
+        // An overlay declared with scale.left or scale.none keeps a scale of
+        // its own without a column on the right: scale.left gets a column on
+        // the left of the plot, scale.none none at all.
+        const patchScales=(from:string,to:string)=>{
+          if(code.split(from).length!==2)throw Error('Revalidate the Vela indicator scales: '+from)
+          code=code.replace(from,()=>to)
+        }
+        patchScales(`  ownScaleIndicatorsForPane(paneId) {
+    return this.orderedIndicatorsForPane(paneId).filter((m) => m.ownScale === true);
+  }`,`  ownScaleIndicatorsForPane(paneId) {
+    return this.orderedIndicatorsForPane(paneId).filter((m) => m.ownScale === true);
+  }
+  stockRightColumnsForPane(paneId) {
+    return this.ownScaleIndicatorsForPane(paneId).filter((m) => m.pineScale !== "left" && m.pineScale !== "none");
+  }
+  stockLeftScaleIndicator(paneId) {
+    return this.ownScaleIndicatorsForPane(paneId).find((m) => m.pineScale === "left");
+  }`)
+        // An indicator's own scale labels its ticks in the indicator's format.
+        patchScales('ctx.fillText(t9.label, x + 5, y);','ctx.fillText(stockIndicatorReadout(model, {}, t9.price, "priceAxis", scene.format) ?? t9.label, x + 5, y);')
+        patchScales('const n = this.scene.ownScaleIndicatorsForPane(pane.id).length;','const n = this.scene.stockRightColumnsForPane(pane.id).length;')
+        patchScales('const merged = scene.ownScaleIndicatorsForPane(pane.id);','const merged = scene.stockRightColumnsForPane(pane.id);')
+        patchScales('const merged = this.scene.ownScaleIndicatorsForPane(pane.id);','const merged = this.scene.stockRightColumnsForPane(pane.id);')
+        patchScales(`  refreshAxisWidth() {
+    const w = RIGHT_AXIS_W + AXIS_COL_W * this.maxOwnScaleColumns();`,`  refreshAxisWidth() {
+    const left = [...this.scene.panes.values()].some((p) => this.scene.stockLeftScaleIndicator(p.id)) ? AXIS_MASTER_W : 0;
+    if (left !== (this.stockLeftAxisW ?? 0)) {
+      this.stockLeftAxisW = left;
+      this.publishGutters();
+      if (this.coords.width > 0) this.syncSize();
+    }
+    const w = RIGHT_AXIS_W + AXIS_COL_W * this.maxOwnScaleColumns();`)
+        patchScales('this.mountContainer?.style.setProperty("--vela-toolbar-gutter", `${this.toolbarGutter}px`);',
+          'this.mountContainer?.style.setProperty("--vela-toolbar-gutter", `${this.toolbarGutter + (this.stockLeftAxisW ?? 0)}px`);')
+        patchScales('    this.plot.style.left = `${this.toolbarGutter}px`;',`    const stockLeft = this.stockLeftAxisW ?? 0;
+    this.plot.style.left = \`\${this.toolbarGutter + stockLeft}px\`;
+    if (stockLeft && !this.stockLeftCanvas) {
+      this.stockLeftCanvas = document.createElement("canvas");
+      this.stockLeftCanvas.className = "pine-left-scale";
+      Object.assign(this.stockLeftCanvas.style, { position: "absolute", top: "0", pointerEvents: "none" });
+      this.wrapper.append(this.stockLeftCanvas);
+      this.scene.stockLeftCanvas = this.stockLeftCanvas;
+    }
+    if (this.stockLeftCanvas) {
+      const leftCanvas = this.stockLeftCanvas;
+      leftCanvas.style.display = stockLeft ? "" : "none";
+      leftCanvas.style.left = \`\${this.toolbarGutter}px\`;
+      leftCanvas.style.width = \`\${stockLeft}px\`;
+      leftCanvas.style.height = \`\${h}px\`;
+      leftCanvas.width = Math.max(1, Math.round(stockLeft * dpr));
+      leftCanvas.height = Math.max(1, Math.round(h * dpr));
+    }`)
+        // The symbol's price label joins the stack of plot labels.
+        patchScales(`    const text = showLabel ? priceText : cdText ?? "";
+    const w = ctx.measureText(text).width + PAD;
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y - 8, w, 16);
+    ctx.fillStyle = textColor;
+    ctx.textAlign = "center";
+    ctx.fillText(text, x + w / 2, y);`,`    const text = showLabel ? priceText : cdText ?? "";
+    const w = ctx.measureText(text).width + PAD;
+    const chipY = showLabel && scene.stockPriceChipY != null ? scene.stockPriceChipY : y;
+    ctx.fillStyle = color;
+    ctx.fillRect(x, chipY - 8, w, 16);
+    ctx.fillStyle = textColor;
+    ctx.textAlign = "center";
+    ctx.fillText(text, x + w / 2, chipY);`)
         // A forward-shifted marker's closing legend shows its most recent
         // calculation. Hover and the Data Window still follow the selected bar.
         const readPoint='        value = s.points[idx - off]?.value;\n        color = s.points[idx - off]?.color ?? s.style.color;'
@@ -186,14 +291,55 @@ export function pineVelaCompatibility(): Plugin {
         if(code.split(format).length!==2)throw Error('Revalidate the Vela indicator readout formatter')
         code=code.replace(format,'stockIndicatorReadout(model, s, value, surface, this.scene.format) ?? '+format)
         code=`import {formatPineVolume} from "/src/pine-volume-format.ts";
-function stockPlotPriceLabels(ctx, scene, coords, theme, dataW, pricePane) {
+import {stackPineAxisLabels} from "/src/pine-axis-labels.ts";
+function stockLeftScale(lctx, canvas, scene, coords, theme, textColor, background) {
+  const dpr = coords.dpr, w = canvas.width / dpr, h = canvas.height / dpr;
+  lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  lctx.clearRect(0, 0, w, h);
+  lctx.fillStyle = background;
+  lctx.fillRect(0, 0, w, h);
+  lctx.strokeStyle = scene.style.borderColor ?? theme.borderColor;
+  lctx.lineWidth = 1;
+  lctx.beginPath(); lctx.moveTo(w - 0.5, 0); lctx.lineTo(w - 0.5, coords.height); lctx.stroke();
+  if (!scene.showAxisLabels) return;
+  lctx.font = scene.style.fontSize + "px " + theme.fontFamily;
+  lctx.textBaseline = "middle";
+  lctx.textAlign = "right";
+  lctx.fillStyle = textColor;
+  for (const pane of scene.orderedPanes()) {
+    if (pane.collapsed) continue;
+    const model = scene.stockLeftScaleIndicator(pane.id);
+    const sc = model && scene.indicatorScales.get(model.id)?.scale;
+    if (!sc) continue;
+    for (const t9 of paneAxisTicks(sc, pane.bounds.height, void 0, scene.priceMintick, void 0, scene.format)) {
+      const y = coords.priceToY(t9.price, sc, pane.bounds);
+      if (y < pane.bounds.top + 6 || y > pane.bounds.top + pane.bounds.height - 4) continue;
+      lctx.fillText(stockIndicatorReadout(model, {}, t9.price, "priceAxis", scene.format) ?? t9.label, w - 6, y);
+    }
+  }
+}
+function stockPlotPriceLabels(ctx, scene, coords, theme, dataW, pricePane, axisText, axisBackground) {
+  scene.stockPriceChipY = null;
+  const left = scene.stockLeftCanvas;
+  const leftCtx = left && left.style.display !== "none" ? left.getContext("2d") : null;
+  if (leftCtx) stockLeftScale(leftCtx, left, scene, coords, theme, axisText ?? theme.textColor, axisBackground ?? theme.background);
   if (!scene.showAxisLabels || !scene.showPriceLabel) return;
-  ctx.save();
-  ctx.textAlign = "left";
+  const groups = new Map();
+  const add = (pane, column, item) => {
+    const key = pane.id + "|" + column;
+    if (!groups.has(key)) groups.set(key, { pane, column, items: [] });
+    groups.get(key).items.push(item);
+  };
+  if (pricePane && !pricePane.collapsed && !scene.candlesHidden && scene.bars.length) {
+    const y = coords.priceToY(scene.bars[scene.bars.length - 1].close, pricePane.scale, pricePane.bounds);
+    if (y >= pricePane.bounds.top && y <= pricePane.bounds.top + pricePane.bounds.height) add(pricePane, 0, { y, order: -1, price: true });
+  }
+  let order = 0;
   for (const model of scene.indicators.values()) {
     const last = scene.bars.length - 1 - scene.offsetOf(model.id);
     const ownPane = scene.panes.get(model.paneId) ?? pricePane;
     for (const s of model.series) {
+      order += 1;
       if (!s.style?.pinePlotStyle || !s.display?.priceScale) continue;
       const point = s.points?.[last];
       const value = point?.value, color = point?.color ?? s.style.color;
@@ -202,16 +348,40 @@ function stockPlotPriceLabels(ctx, scene, coords, theme, dataW, pricePane) {
       const scale = s.overlay ? pane.scale : scene.scaleFor(model, pane);
       const y = coords.priceToY(value, scale, pane.bounds);
       if (y < pane.bounds.top + 8 || y > pane.bounds.top + pane.bounds.height - 8) continue;
-      const ownColumn = !s.overlay && model.ownScale ?
-        scene.ownScaleIndicatorsForPane(pane.id).findIndex(m => m.id === model.id) + 1 : 0;
-      const x = axisColumnX(dataW, ownColumn) + 1;
+      const own = !s.overlay && model.ownScale;
+      const column = own && model.pineScale === "left" ? "left" : own && model.pineScale !== "none" ?
+        scene.stockRightColumnsForPane(pane.id).findIndex((m) => m.id === model.id) + 1 : 0;
       const percent = percentScaleFor(scene, pane);
       const text = (!percent && stockIndicatorReadout(model, s, value, "priceAxis", scene.format)) ||
         formatAxisValue(scale, pane.bounds.height, value, percent, scene.priceMintick, undefined, scene.format, "priceAxis");
-      ctx.fillStyle = color;
-      ctx.fillRect(x, Math.round(y)-8, ctx.measureText(text).width+8, 16);
-      ctx.fillStyle = tagTextColor(color, theme.background);
-      ctx.fillText(text, x+4, Math.round(y));
+      add(pane, column, { y, order, text, color });
+    }
+  }
+  ctx.save();
+  ctx.textAlign = "left";
+  for (const { pane, column, items } of groups.values()) {
+    stackPineAxisLabels(items, 17, pane.bounds.top, pane.bounds.top + pane.bounds.height);
+    const moved = items.length > 1;
+    const target = column === "left" ? leftCtx : ctx;
+    for (const item of items) {
+      const cy = moved ? item.top + 8.5 : item.y;
+      if (item.price) {
+        if (moved) scene.stockPriceChipY = cy;
+        continue;
+      }
+      if (!target) continue;
+      const y = Math.round(cy);
+      target.save();
+      target.font = ctx.font;
+      target.textBaseline = "middle";
+      target.textAlign = "left";
+      const x = column === "left" ? 0 : axisColumnX(dataW, column) + 1;
+      const w = column === "left" ? left.width / coords.dpr - 1 : target.measureText(item.text).width + 8;
+      target.fillStyle = item.color;
+      target.fillRect(x, y - 8, w, 16);
+      target.fillStyle = tagTextColor(item.color, theme.background);
+      target.fillText(item.text, x + 4, y);
+      target.restore();
     }
   }
   ctx.restore();

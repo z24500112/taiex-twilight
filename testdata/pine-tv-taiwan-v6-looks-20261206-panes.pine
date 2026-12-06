@@ -1,0 +1,8 @@
+//@version=6
+indicator("P looks panes", precision=2)
+move = close - open
+plot(move, "pane move", color.blue, 2)
+plot(close, "forced close", color.orange, 2, force_overlay = true)
+if barstate.islast
+    line.new(bar_index - 30, high[30], bar_index, high, color = color.red, width = 2, force_overlay = true)
+    label.new(bar_index - 10, move, "pane label", color = color.yellow)

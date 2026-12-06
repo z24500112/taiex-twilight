@@ -2201,6 +2201,10 @@ async function main() {
       await require('./pine-enum-workspace.cjs').verifyEnumWorkspace(browser,base,cookie,renderedPineBuild)
       return
     }
+    if(process.env.PINE_QA_SCOPE==='taiwan-v6-looks'){
+      await require('./pine-looks-workspace.cjs').verifyLooksWorkspace(browser,base,cookie,renderedPineBuild)
+      return
+    }
     if(process.env.PINE_QA_SCOPE==='taiwan-v6-strokes'){
       await require('./pine-stroke-workspace.cjs').verifyStrokeWorkspace(browser,base,cookie,renderedPineBuild)
       return
@@ -2214,6 +2218,7 @@ async function main() {
       await require('./pine-quote-workspace.cjs').verifyQuoteWorkspace(browser,base,cookie,renderedPineBuild)
       await require('./pine-table-row-workspace.cjs').verifyTableRowWorkspace(browser,base,cookie,renderedPineBuild)
       await require('./pine-quote-workspace.cjs').verifyTableIndexWorkspace(browser,base,cookie,renderedPineBuild)
+      await require('./pine-looks-workspace.cjs').verifyLooksWorkspace(browser,base,cookie,renderedPineBuild)
       // Stage the chart comparisons first. A subsequent full v6 run also
       // checks the coverage CSV embedded in the newly packaged build.
       if(process.env.PINE_QA_SCOPE==='taiwan-v6-charts')return

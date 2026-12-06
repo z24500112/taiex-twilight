@@ -1689,6 +1689,20 @@ v2 至 v4 的 `hline()` 已核對可變色值與各版型別訊息。v4 另核�
 node --experimental-strip-types scripts/pine-taiwan-legacy-colors.cjs web/dist/pine-preview reports/pine-taiwan-legacy-colors.json
 ```
 
+### 台股繪圖樣式、價格座標與顯示位置
+
+12 月 6 日用 15 份 v6 探針，在 TradingView 與本站個股頁以相同的台積電日 K（截至 12 月 4 日）和相同的可見 K 棒數截圖並排比對，範圍是十一種 `plot.style_*`、三種 `scale.*`、`display.all` 與 `display.price_scale`，以及主圖、副圖與繪圖座標。配色依使用者決定沿用本站主題，不列入比較。比對發現下列差異，均已修正：
+
+- `plot.style_cross`：TradingView 的十字由五個 t × t 裝置像素的方塊組成，t = floor(linewidth × 裝置像素比)，臂長 3t。本站原本畫 1 像素的細線。
+- `plot.style_circles`：直徑為 2 × max(2, t) + 1 個裝置像素，圓心對齊像素中心。
+- `plot.style_columns`：柱子填滿每根 K 棒的間距，相鄰柱子之間只留 1 個裝置像素。本站原本只佔間距的 70%。
+- `scale.left`、`scale.right`、`scale.none`：宣告了 `scale` 的疊加指標使用自己的座標，分別是左側一欄、右側附加一欄，或不顯示座標並填滿窗格。K 線維持原本的座標與高度。沒有宣告 `scale` 時與 K 線共用座標，和 TradingView 相同。獨立座標的刻度依指標的精確度加上千分位。
+- 價格標籤：數值相近的標籤依數值上下錯開，每串以原本位置的平均值為中心，主圖價格標籤也一起排列；數值相同時，後畫的標籤在上。
+
+本站在 WebGL2 與 Canvas 2D 兩種圖表後端各畫 17 張。十字與圓點的六種 linewidth，以及柱子在 30、85、200 根 K 棒下的像素量測，都與 TradingView 截圖相同。並排檢查的結論逐列記在檢查檔，綁定兩邊每張圖的 SHA-256 與本站建置；其中 17 列已通過。`display.pine_screener` 在圖表上兩邊都不顯示，Pine Screener 的欄位要等本站選股器完成後才能比對。TradingView 截圖最上方印有帳號名稱的一行已裁掉。[探針與 TradingView 截圖](../testdata/pine-tv-taiwan-v6-looks-20261206.json) · [並排檢查結論](../testdata/pine-taiwan-v6-looks-20261206-verdicts.json) · [本站截圖與量測](../reports/pine-taiwan-v6-looks-legend.json)
+
+重做本站截圖時，設定 `PINE_WEB_DIST`、`TEST_DATABASE_URL`、`PINE_QA_SCOPE=taiwan-v6-looks` 和 `PINE_LOOKS_RECEIPT=<輸出檔>`，執行 `go test -run '^TestPineWorkspaceBrowser$' ./internal/httpapi`。逐張看過後，再以 `node scripts/pine-look-review.mjs <輸出檔>` 保存。
+
 ### 台股動態配色與透明度
 
 2026 年 11 月 26 日在 TradingView 台積電日 K 原樣執行 v4、v5、v6 的 19 支色彩與顯示腳本。每支保留 300 根原生量價與圖層匯出，以本站同一交易時段的 297 根歷史棒逐棒重播。90,288 個對照欄位和 891 個圖層顏色全數相符。修正前的 25,862 個差異，以及第一次修正後留下的 1,485 個差異，均已在同一批行情與參數上消除。三根缺少同一確認行情的最新日 K 保留在原生匯出。[原始碼與圖表匯出](../testdata/pine-tv-taiwan-color-series-20261126.json) · [逐棒報告](../reports/pine-taiwan-color-series.json)

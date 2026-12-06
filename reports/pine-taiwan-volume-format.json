@@ -1816,7 +1816,7 @@
       }
     }
   ],
-  "runtime_sha256": "915424d06832f5e933f622c48a25236cf165129f1e2856b8bfb5a6464d9be7a2",
+  "runtime_sha256": "63fe314f37c0d795e336500b893854c5eaaa716118c5713bfe1c238c2aac1728",
   "peer": {
     "program": "pine-tv-taiwan-volume-format-20261127-v4-default.pine",
     "symbol": "TWSE_DLY:00981A",

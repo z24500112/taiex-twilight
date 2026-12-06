@@ -87,7 +87,7 @@ export function verifyTableIndices(run,view,runtime,renderer,read) {
       !validHash(run.runtime_sha256) || run.runtime_sha256!==view.runtime_sha256 ||
       runtime && runtime!==run.runtime_sha256 || !validHash(view.renderer_sha256) ||
       renderer && renderer!==view.renderer_sha256 || !Array.isArray(view.charts) ||
-      digest(JSON.stringify(view.charts))!=='7b849fbabf8eb51a2b8340449fba048f171a279ce57aa4418b9d20bc8171fa6f') return
+      digest(JSON.stringify(view.charts))!=='f5708e1d0007d61564f7a47458b05f818a3da927a1a87a5379103e6a1c9052a5') return
   const raw=read(name,hash)
   if (!raw) return
   const spec=JSON.parse(raw),artifact=ref=>read(ref.file,ref.sha256)

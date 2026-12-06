@@ -1,0 +1,4 @@
+//@version=6
+indicator("P looks column widths", precision=0)
+plot(bar_index % 2 == 0 ? 100 : 80, "columns", color.green, style = plot.style_columns)
+plot(bar_index % 2 == 0 ? -100 : -80, "histogram 1", color.blue, 1, plot.style_histogram)

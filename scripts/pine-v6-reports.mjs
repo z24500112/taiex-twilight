@@ -28,6 +28,9 @@ for (const file of readdirSync(resolve(root, 'testdata')).sort()) {
   const match = /^pine-tv-taiwan-v6-([a-z0-9-]+?)-\d{8}\.json$/.exec(file)
   if (!match || (only && !only.test(match[1]))) continue
   const json = JSON.parse(readFileSync(resolve(root, 'testdata', file), 'utf8'))
+  // A looks index (snapshots with "images") is reviewed side by side, not
+  // replayed: web/tests/browser/pine-looks-workspace.cjs draws its probes.
+  if (Array.isArray(json.captures) && json.captures.some(capture => capture.images)) continue
   if (Array.isArray(json.captures)) probes.push({topic: match[1], script: 'scripts/pine-v6-probe.cjs', input: 'testdata/' + file,
     report: `${out}/pine-v6-probe-${match[1]}.json`})
   else if (Array.isArray(json.logs) && json.program) probes.push({topic: match[1], script: 'scripts/pine-v6-logs.cjs', input: 'testdata/' + file,

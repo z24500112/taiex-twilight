@@ -1,0 +1,5 @@
+//@version=6
+indicator("P looks histogram", precision=2)
+move = dayofweek == dayofweek.wednesday ? na : close - open
+plot(move, "histogram", color.blue, 4, plot.style_histogram)
+plot(move, "histogram base 20", color.orange, 1, plot.style_histogram, histbase = 20)

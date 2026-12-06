@@ -1,0 +1,7 @@
+//@version=6
+indicator("P looks display", precision=2)
+move = close - open
+plot(move, "all", color.blue, 2, display = display.all)
+plot(move + 1, "all near", color.orange, 2, display = display.all)
+plot(move + 40, "price scale only", color.red, 2, display = display.price_scale)
+plot(move + 80, "screener only", color.green, 2, display = display.pine_screener)

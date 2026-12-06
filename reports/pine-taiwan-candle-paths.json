@@ -6,8 +6,8 @@
     "sha256": "dfded1087ac9f544335f2b50aa3e90f1c3e4bfe4ac32ef8d1aa3a6b2932f8449"
   },
   "renderer": {
-    "src/pine-plot-geometry.ts": "35e3407196f9fc663a3f6ac30be531b841613dd3bded36ad9bbe640d83403612",
-    "pine-vela-build.ts": "09e16239aeece471b7f68be46f6105399fd9cc47677970335356de55d4f91a68"
+    "src/pine-plot-geometry.ts": "3b0da68903d0bbcb8832d8f38853cf7a07301f7b091ad396c47a91f027f03e4d",
+    "pine-vela-build.ts": "2f9648f290cd6b4d1d56eaa4e6214959ee0a81d4b0e918aeb795f87eb5b7136c"
   },
   "cutoff": "2026-11-26",
   "cases": [
@@ -1361,8 +1361,8 @@
       ]
     }
   ],
-  "renderer_sha256": "4928522e6e480b5219ebe30cb921c32babfee607af1b5f030ca0da835a042cb6",
-  "runtime_sha256": "915424d06832f5e933f622c48a25236cf165129f1e2856b8bfb5a6464d9be7a2",
+  "renderer_sha256": "e201c6cb5cf18a06ac88a38db437fc6f02ce42637307342b0d3b1cfdf8a6691b",
+  "runtime_sha256": "63fe314f37c0d795e336500b893854c5eaaa716118c5713bfe1c238c2aac1728",
   "geometrySamplesMatched": true,
   "strokeOpacityDifferences": [],
   "passed": true

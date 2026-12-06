@@ -1,0 +1,3 @@
+//@version=6
+indicator("P looks scale default", overlay = true, precision = 0)
+plot(volume / 1000, "volume k", color.purple, 2)

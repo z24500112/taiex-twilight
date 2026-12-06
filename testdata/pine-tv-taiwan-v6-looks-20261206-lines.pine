@@ -1,0 +1,5 @@
+//@version=6
+indicator("P looks lines", precision=2)
+move = dayofweek == dayofweek.wednesday ? na : close - open
+plot(move, "line", color.blue, 2, plot.style_line)
+plot(move + 80, "linebr", color.orange, 2, plot.style_linebr)

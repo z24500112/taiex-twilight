@@ -1,0 +1,5 @@
+//@version=6
+indicator("P looks markers", precision=2)
+move = dayofweek == dayofweek.wednesday ? na : close - open
+plot(move, "circles", color.blue, 4, plot.style_circles)
+plot(move + 80, "cross", color.red, 4, plot.style_cross)
