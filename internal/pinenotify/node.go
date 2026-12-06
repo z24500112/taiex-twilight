@@ -19,7 +19,9 @@ var (
 // processes and no native add-ons. A Node that does not know the flags
 // (before 22.13) runs without them, and the log says so.
 func NodeArgs(ctx context.Context, node, dir string) []string {
-	args := []string{"--permission", "--allow-fs-read=" + dir, "--allow-worker"}
+	// The engine runs each script in a worker thread; Node's warning about
+	// allowing them would otherwise repeat in the log at every start.
+	args := []string{"--permission", "--allow-fs-read=" + dir, "--allow-worker", "--disable-warning=SecurityWarning"}
 	permissionOnce.Do(func() {
 		probe, cancel := context.WithTimeout(ctx, 20*time.Second)
 		defer cancel()

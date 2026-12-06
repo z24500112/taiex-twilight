@@ -93,6 +93,9 @@ func (w *Worker) Run(ctx context.Context) error {
 	loop(2*time.Second, w.BatchStep)
 	pruned := time.Time{}
 	loop(20*time.Second, func(ctx context.Context) (bool, error) {
+		if err := w.Beat(ctx); err != nil {
+			return false, err
+		}
 		if _, err := Plan(ctx, w.S); err != nil {
 			return false, err
 		}
@@ -106,6 +109,14 @@ func (w *Worker) Run(ctx context.Context) error {
 	})
 	wg.Wait()
 	return nil
+}
+
+// Beat records that the worker is up and whether it has the Pine engine, so
+// the page can tell a member why a script is not read or a run does not start.
+func (w *Worker) Beat(ctx context.Context) error {
+	_, err := w.S.DB.Exec(ctx, `INSERT INTO settings(key,value) VALUES('pine-notify-worker',jsonb_build_object('engine',$1::boolean,'parallel',$2::int))
+		ON CONFLICT (key) DO UPDATE SET value=excluded.value,updated_at=now()`, w.Quick != nil && len(w.Batch) > 0, len(w.Batch))
+	return err
 }
 
 // QuickStep reads the texts of one script that waits for it, or else
