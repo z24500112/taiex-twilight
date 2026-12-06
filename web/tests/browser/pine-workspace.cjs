@@ -340,16 +340,21 @@ async function verify(browser, mobile) {
 
     const name = mobile ? '手機策略' : '桌面策略'
     await dialog.getByLabel('腳本名稱').fill(name)
-    await dialog.getByRole('button', { name: '儲存腳本' }).click()
-    await dialog.getByText('已儲存到我的腳本庫', { exact: true }).waitFor()
+    await dialog.getByRole('button', { name: '儲存為新腳本' }).click()
+    await dialog.getByText('已另存為新腳本，儲存在我的腳本庫', { exact: true }).waitFor()
     await dialog.getByRole('button', { name: '週 K', exact: true }).click()
     assert.equal(await dialog.getByRole('button', { name: '週 K', exact: true }).getAttribute('aria-pressed'), 'true')
     await dialog.getByRole('button', { name: '返回個股', exact: false }).click()
     await open.waitFor()
     assert.equal(await page.getByLabel('研究分析日期').inputValue(), '2026-03-02')
     await open.click()
-    await dialog.getByLabel('開啟已儲存的腳本').selectOption({ label: name })
+    // The library lists every saved script by name in a lightbox.
+    await dialog.getByRole('button', { name: /^我的腳本庫（\d+）$/ }).click()
+    const library = page.getByRole('dialog', { name: /^我的腳本庫/ })
+    await library.getByRole('button', { name: '開啟 ' + name, exact: true }).click()
+    await library.waitFor({ state: 'detached' })
     await page.waitForFunction(expected => document.querySelector('[aria-label="Pine Script 原始碼"]')?.value === expected, strategy)
+    assert.match(await dialog.getByText(/^目前開啟：/).textContent(), new RegExp(name))
     // Check the calculated cents through the legend's price formatting.
     await editor.fill('//@version=6\nindicator("逐筆與預告")\n[p,v]=request.security_lower_tf(syminfo.tickerid,"1T",[close,volume])\ntotal=array.size(p)*100+array.sum(p)+array.sum(v)/1000+dividends.future_amount\nplot(total*100)')
     await apply.click()

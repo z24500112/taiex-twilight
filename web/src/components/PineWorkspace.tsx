@@ -13,7 +13,7 @@ import { indexSymbolInfo } from '../pine-index-symbols'
 import { loadPineEventDataset, loadPineSeedBars } from '../pine-events'
 import { footprintSource, type TapeDownload } from '../pine-footprints'
 import type {SessionDate} from '../pine-periods'
-import { PineLibrary, initialPineDraft } from './PineLibrary'
+import { PineLibraryDialog, PineSaveBar, initialPineDraft, usePineLibrary } from './PineLibrary'
 import './PineWorkspace.css'
 
 registerLocale(zhHant)
@@ -120,6 +120,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   // FinMind tape downloads queued for request.footprint(), by stock.
   const [tapeDownloads, setTapeDownloads] = useState<Record<string, TapeDownload>>({})
   const noteDirty = useCallback((value: boolean) => setDirty(value), [])
+  const library = usePineLibrary(draft, setDraft, noteDirty)
+  const [libraryOpen, setLibraryOpen] = useState(false)
   useEffect(() => {
     const change = () => { setFullscreen(!!document.fullscreenElement); chart.current?.resize() }
     document.addEventListener('fullscreenchange', change)
@@ -246,18 +248,20 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     catch (e) { if (serial.current === generation) setError((e as Error).message) }
   }
 
-  async function apply() {
+  // A script chosen in the library is added to the chart beside the others;
+  // the editor's own code goes where the「套用位置」choice says.
+  async function apply(source = draft.source, beside = false) {
     const instance = chart.current
-    if (!instance || running || !draft.source.trim()) return
+    if (!instance || running || !source.trim()) return
     const generation = ++serial.current
     setRunning(true)
     setError('')
     setTapeDownloads({})
     try {
-      const old = instance.indicators().find(item => item.id === target)
+      const old = beside ? undefined : instance.indicators().find(item => item.id === target)
       // Keep the previous drawing and its ledger until the new code succeeds.
-      const sameSource=old?.source===draft.source
-      const result = await instance.runIndicator(draft.source, {language:'pine',inputs:sameSource?old.inputValues():undefined,
+      const sameSource=old?.source===source
+      const result = await instance.runIndicator(source, {language:'pine',inputs:sameSource?old.inputValues():undefined,
         props:sameSource?old.propValues():undefined})
       if (serial.current !== generation) { result.handle?.remove(); return }
       if (!result.ok || !result.handle) { setError(result.error?.message || '腳本無法執行'); return }
@@ -296,6 +300,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
             <button aria-expanded={readoutOpen} aria-controls="pine-data-window" onClick={() => readout.current?.toggle()}>資料視窗</button>
             <button aria-pressed={fullscreen} onClick={() => document.fullscreenElement ? void document.exitFullscreen()
               : void chartFrame.current?.closest('.pine-market')?.requestFullscreen()}>{fullscreen ? '結束全螢幕' : '全螢幕'}</button>
+            <button aria-haspopup="dialog" onClick={() => setLibraryOpen(true)}>我的腳本庫</button>
             <button aria-expanded={editorOpen} aria-controls="pine-editor" onClick={toggleEditor}>{editorOpen ? '隱藏編輯器' : 'Pine 編輯器'}</button>
             <a className="pine-attribution" href="https://velacharts.dev" target="_blank" rel="noreferrer">圖表由 Vela™ 提供</a>
           </div>
@@ -326,7 +331,9 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
           symbol={chartTicker || symbol} timeframe={periods.find(([id]) => id === timeframe)?.[1] ?? timeframe}/>)}
       </section>
       <aside id="pine-editor" className="pine-editor" hidden={!editorOpen}>
-        <div className="pine-editor-title"><h3>Pine 編輯器</h3><button onClick={toggleEditor} aria-controls="pine-editor" aria-expanded={editorOpen}>隱藏</button></div>
+        <div className="pine-editor-title"><h3>Pine 編輯器</h3>
+          <button aria-haspopup="dialog" onClick={() => setLibraryOpen(true)}>我的腳本庫（{library.items.length}）</button>
+          <button onClick={toggleEditor} aria-controls="pine-editor" aria-expanded={editorOpen}>隱藏</button></div>
         <small id="pine-version-hint">請貼上含 <code>//@version=6</code> 的原稿。Pine v1 至 v5 暫緩支援。</small>
         <PineCodeEditor label="Pine Script 原始碼" describedBy="pine-version-hint" placeholder="貼上台股 TradingView Pine Script v6 原始碼"
           value={draft.source} onChange={source => setDraft({ ...draft, source })} errorLine={error ? diagnosticLine(error, draft.source) : undefined} />
@@ -339,14 +346,15 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
         <button className="primary" disabled={running || !!dataStatus || !draft.source.trim()} onClick={() => void apply()}>
           {running ? '執行中…' : '套用到圖表'}</button>
         {error && <pre className="pine-error" role="alert">{error}</pre>}
+        <PineSaveBar library={library} draft={draft} setDraft={setDraft} onBrowse={() => setLibraryOpen(true)}/>
         {Object.values(runs).flatMap(run => run.warnings.map((warn, i) => <p className="pine-warning" key={run.id + i}>{run.title} · {warn.message}</p>))}
         {Object.entries(tapeDownloads).map(([code, d]) => <p className="pine-warning" key={'tape-' + code}>
           Footprint · {code} 有 {d.days} 個交易日（{d.from}～{d.to}）尚無逐筆成交，已向 FinMind 下載（工作 #{d.job}）。下載期間這些日子的 Footprint 為 na，完成後重新套用即可顯示。</p>)}
         {alerts.length > 0 && <PineAlerts alerts={alerts} onClear={() => setAlerts([])}/>}
         {Object.keys(logs).length > 0 && <PineLogs logs={Object.values(logs).flat()} onClear={() => setLogs({})}/>}
-        <PineLibrary draft={draft} setDraft={setDraft} onDirty={noteDirty}/>
         <footer><a href="/pine-coverage.csv" download>相容性清單</a><a href="/pine-source.tgz" download>本站對應原始碼</a><a href="/pine-licenses/pinets.txt" target="_blank" rel="noreferrer">引擎授權</a></footer>
       </aside>
     </div>
+    {libraryOpen && <PineLibraryDialog library={library} onClose={() => setLibraryOpen(false)} onApply={source => void apply(source, true)}/>}
   </dialog>
 }
