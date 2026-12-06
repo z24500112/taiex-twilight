@@ -6,13 +6,16 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"regexp"
+	"time"
 
 	"github.com/jackc/pgx/v5"
+	"twstock/internal/pinenotify"
 	"twstock/internal/pinescreen"
 	"twstock/internal/research"
 )
@@ -133,4 +136,57 @@ func (s *Server) pineScreenResults(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	write(w, 200, map[string]any{"run": runs[0], "items": items})
+}
+
+// pineScriptInputs lists a saved indicator's inputs for the Pine Screener's
+// settings. The Pine engine on the server compiles the script, so the page
+// does not need the engine: it works in builds without the Pine workspace.
+func (s *Server) pineScriptInputs(w http.ResponseWriter, r *http.Request) {
+	var source string
+	err := s.S.DB.QueryRow(r.Context(), `SELECT source FROM pine_scripts WHERE id::text=$1 AND user_id=$2`, r.PathValue("id"), user(r).ID).Scan(&source)
+	if errors.Is(err, pgx.ErrNoRows) {
+		fail(w, 404, "找不到這份腳本")
+		return
+	}
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	s.pineInputsOnce.Do(func() {
+		dir := s.PineDir
+		if dir == "" {
+			dir = s.WebDir
+		}
+		script := filepath.Join(dir, "pine-screen-host.cjs")
+		if _, err := os.Stat(script); err != nil {
+			return
+		}
+		node := os.Getenv("PINE_NODE")
+		if node == "" {
+			node = "node"
+		}
+		s.pineInputs = &pinescreen.Host{Node: node, Script: script, Limit: time.Minute,
+			Args: pinenotify.NodeArgs(context.Background(), node, dir)}
+		s.pineInputsRead = s.PineScreenReader()
+	})
+	if s.pineInputs == nil {
+		fail(w, 404, "這個版本沒有 Pine 執行引擎，無法讀取腳本參數")
+		return
+	}
+	read, err := s.pineInputsRead(r.Context(), user(r).ID)
+	if err != nil {
+		fail(w, 403, err.Error())
+		return
+	}
+	prepared, err := s.pineInputs.Prepare(r.Context(), source, read)
+	if err != nil {
+		log.Printf("pine inputs: %v", err)
+		fail(w, 503, "Pine 執行環境暫時無法使用，請稍後再試")
+		return
+	}
+	if prepared.Error != "" {
+		fail(w, 422, prepared.Error)
+		return
+	}
+	write(w, 200, map[string]any{"inputs": prepared.Inputs})
 }

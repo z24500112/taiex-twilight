@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { PreparedScript } from '@luxalgo/vela/plugin'
 import { api, post, today } from '../api'
 import { useResource } from './DataHooks'
 import {
@@ -12,7 +11,7 @@ import './PineScreener.css'
 type Script = { id: number; name: string; import_path: string; updated_at: string }
 type Run = { id: number; date: string; pine: { script_id: number; name: string; timeframe: string; inputs?: Record<string, unknown> }
   state: string; done: number; total: number; message?: string; completed_at?: string }
-type InputDef = PreparedScript['inputs'][number]
+type InputDef = { key: string; title?: string; type: string; defval?: unknown; options?: unknown[] }
 type Scope = 'tw50' | 'twse' | 'tpex' | 'listed' | 'watch' | 'symbols'
 const scopes: [Scope, string][] = [['tw50', '台灣 50'], ['listed', '上市＋上櫃'], ['twse', '上市'], ['tpex', '上櫃'], ['watch', '我的自選股'], ['symbols', '指定代號']]
 // TradingView's Pine Screener uses the default of these inputs.
@@ -262,20 +261,13 @@ function InputsDialog({ script, values, onClose, onApply }: { script: number; va
   const [error, setError] = useState('')
   const [draft, setDraft] = useState(values)
   useEffect(() => { ref.current?.showModal(); return () => ref.current?.close() }, [])
+  // The server's Pine engine compiles the script and lists its inputs, so
+  // this page needs no engine of its own.
   useEffect(() => {
     let cancelled = false
-    void (async () => {
-      try {
-        const { source } = await api<{ source: string }>('/pine-scripts/' + script)
-        const { createPineEngine } = await import('../pine-engine')
-        const engine = createPineEngine(async (author, name, version) =>
-          (await api<{ source: string }>('/pine-libraries/' + [author, name, String(version)].map(encodeURIComponent).join('/'))).source)
-        try {
-          const prepared = await engine.prepare(source, 'pine-screener-inputs')
-          if (!cancelled) setDefs(prepared.inputs.filter(input => input.type !== 'color'))
-        } finally { engine.terminate() }
-      } catch (e) { if (!cancelled) setError((e as Error).message) }
-    })()
+    api<{ inputs: InputDef[] }>('/pine-scripts/' + script + '/inputs')
+      .then(found => { if (!cancelled) setDefs(found.inputs.filter(input => input.type !== 'color')) },
+        e => { if (!cancelled) setError((e as Error).message) })
     return () => { cancelled = true }
   }, [script])
   return <dialog ref={ref} className="pine-screener-inputs" aria-labelledby="pine-screener-inputs-title" onCancel={e => { e.preventDefault(); onClose() }}>

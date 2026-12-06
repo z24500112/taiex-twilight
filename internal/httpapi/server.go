@@ -16,6 +16,7 @@ import (
 	"time"
 	"twstock/internal/analysis"
 	"twstock/internal/mailer"
+	"twstock/internal/pinescreen"
 	"twstock/internal/security"
 	"twstock/internal/store"
 )
@@ -29,7 +30,12 @@ type Server struct {
 	WebDir     string
 	// PineDir holds the Pine engine's server files (PINE_DIR, /app/pine in
 	// the image); empty means a web build with Pine in WebDir.
-	PineDir           string
+	PineDir string
+	// The Node process that reads a script's inputs for the Pine Screener,
+	// started on first use.
+	pineInputsOnce    sync.Once
+	pineInputs        *pinescreen.Host
+	pineInputsRead    func(context.Context, int64) (pinescreen.Reader, error)
 	PublicOrigin      string
 	AdditionalOrigins []string
 	mu                sync.Mutex
@@ -66,6 +72,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/screening-runs/{id}/results", s.protect(s.screeningResult))
 	mux.HandleFunc("GET /api/v1/screening-runs/{id}/export", s.protect(s.screeningResult))
 	mux.HandleFunc("GET /api/v1/screening-runs/{id}/results/{symbol}", s.protect(s.screeningResult))
+	mux.HandleFunc("GET /api/v1/pine-scripts/{id}/inputs", s.protect(s.pineScriptInputs))
 	mux.HandleFunc("GET /api/v1/pine-screening-runs", s.protect(s.pineScreenRuns))
 	mux.HandleFunc("GET /api/v1/pine-screening-runs/{id}", s.protect(s.pineScreenResults))
 	mux.HandleFunc("GET /api/v1/strategies", s.protect(s.strategies))

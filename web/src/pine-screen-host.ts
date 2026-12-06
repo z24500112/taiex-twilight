@@ -14,6 +14,7 @@
 // request for other candles returned. The notification also asks, before any
 // run, which texts a script can draw on candles:
 //   in:  {kind:'analyze',id,source}
+//   in:  {kind:'prepare',id,source}            (the script's inputs, for the screener's settings)
 //   out: {kind:'analysis',id,...}                (see AnalysisResult)
 import {Worker} from 'node:worker_threads'
 import {existsSync,readFileSync} from 'node:fs'
@@ -31,6 +32,7 @@ import {lastBarLabels,type LastLabel} from './pine-last-labels.ts'
 import type {MarkerAnalysis} from './pine-markers.ts'
 
 type Analyze = {kind:'analyze';id:number;source:string}
+type Prepare = {kind:'prepare';id:number;source:string}
 export type AnalysisResult = {kind:'analysis';id:number;ms:number;error?:string;title?:string} & Partial<MarkerAnalysis>
 type Run ={kind:'run';id:number;source:string;symbol:string;timeframe:string;date:string;bars:number
   inputs?:Record<string,unknown>;requestLimit?:40|64;labels?:boolean;limit?:number}
@@ -225,6 +227,47 @@ async function analyze(job:Analyze): Promise<AnalysisResult> {
   }
 }
 
+/** A script's inputs as its settings list them. The worker prepares the
+ *  script, reading only the libraries it imports; nothing is calculated. */
+async function prepareInputs(job:Prepare) {
+  const started = performance.now(), scope = new AbortController()
+  let worker: Worker | undefined
+  try {
+    const live = new Worker(shim+runtime,{eval:true})
+    worker = live
+    const inputs = new Promise<unknown[]>((resolve,reject) => {
+      live.on('error',reject)
+      live.on('message',message => {
+        switch (message.kind) {
+          case 'reply': if (message.error) reject(Error(message.error)); else resolve(message.value?.inputs ?? []); break
+          case 'error': case 'fatal': reject(Error(message.message)); break
+          case 'read': {
+            const [a,b,c] = message.args
+            const data = message.resource==='library'
+              ? read<{source:string}>('/pine-libraries/'+[a,b,String(c)].map(encodeURIComponent).join('/'),{signal:scope.signal}).then(found=>found.source)
+              : Promise.reject(Error('讀取參數時不讀取行情資料'))
+            void data.then(value=>live.postMessage({kind:'data',id:message.id,value}),
+              error=>live.postMessage({kind:'data',id:message.id,error:String(error?.message??error),status:error?.status}))
+            break
+          }
+        }
+      })
+    })
+    live.postMessage({kind:'prepare',source:job.source,instanceId:'screener',id:1})
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const found = await Promise.race([inputs,new Promise<never>((_,reject)=>{
+      timer = setTimeout(()=>reject(Error('讀取腳本參數逾時')),runLimit)
+    })]).finally(()=>clearTimeout(timer))
+    return {kind:'prepared',id:job.id,ms:Math.round(performance.now()-started),inputs:found}
+  } catch (error) {
+    return {kind:'prepared',id:job.id,ms:Math.round(performance.now()-started),error:error instanceof Error?error.message:String(error)}
+  } finally {
+    scope.abort()
+    void worker?.terminate()
+    for (const [id,slot] of reads) {reads.delete(id);slot.reject(Error('已停止'))}
+  }
+}
+
 // One stock at a time, in the order the runs arrive.
 let queue = Promise.resolve()
 createInterface({input:process.stdin}).on('line',line => {
@@ -233,5 +276,6 @@ createInterface({input:process.stdin}).on('line',line => {
   if (message.kind === 'data') answer(message)
   else if (message.kind === 'run') queue = queue.then(async () => {send(await screen(message))})
   else if (message.kind === 'analyze') queue = queue.then(async () => {send(await analyze(message))})
+  else if (message.kind === 'prepare') queue = queue.then(async () => {send(await prepareInputs(message))})
 }).on('close',()=>process.exit(0))
 send({kind:'ready',runtime:createHash('sha256').update(runtime).digest('hex')})

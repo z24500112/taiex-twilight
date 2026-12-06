@@ -54,13 +54,13 @@
 
 ## 選股頁（階段 C）
 
-- 「快速選股」頁在 Pine 建置多一個「Pine 選股器」分頁（`web/src/components/PineScreener.tsx`）。範圍有台灣 50、上市＋上櫃、上市、上櫃、我的自選股、指定代號；指標從我的腳本庫選（函式庫不列）；週期同 TradingView 的 10 種；分析日期空白為最新交易日。
-- 「參數設定」在瀏覽器解析腳本，列出 `input`（顏色除外）。`input.timeframe`、`input.symbol`、`input.time` 與 TradingView 一樣只用預設值。改了指標或參數會提示重新掃描。
+- 「快速選股」頁有「Pine 選股器」分頁（`web/src/components/PineScreener.tsx`）。範圍有台灣 50、上市＋上櫃、上市、上櫃、我的自選股、指定代號；指標從我的腳本庫選（函式庫不列）；週期同 TradingView 的 10 種；分析日期空白為最新交易日。
+- 「參數設定」向伺服器讀取腳本的 `input`（顏色除外）。`input.timeframe`、`input.symbol`、`input.time` 與 TradingView 一樣只用預設值。改了指標或參數會提示重新掃描。
 - 表格的預設欄位、篩選範本、數值格式、12 種條件與錯誤列都照上面的實測（`web/src/pine-screener.ts`）。`web/tests/pine-screener-filters.test.mjs` 用 12 月 7 日的探針情況重算，篩選結果與 TradingView 的五次掃描逐檔相同。
 - 與 TradingView 不同處：改篩選條件立即重算表格，不必重新掃描；掃描只在改了指標、參數、週期、範圍或日期時才需要。結果來自同一批已算好的值，與重新掃描相同。
 - 「台灣 50」的成分股暫用 TradingView 在 2026-12-06 的 TW50 清單，富時每季調整成分股後要更新。
 - 結果可依任一欄排序（缺值排最後）、匯出 CSV、點代號開個股頁；「之前的掃描」可重開最近 20 次。
-- 選股器分頁目前只在含進階分析的建置（開發站與驗證版）顯示，因為「參數設定」在瀏覽器解析腳本；掃描本身在伺服器端執行，正式站的 api 與選股服務都能處理。
+- 選股器分頁在所有建置都顯示，包含正式站（使用者 2026-12-07 決定）。掃描與「參數設定」都由伺服器的 Pine 引擎處理：`GET /api/v1/pine-scripts/{id}/inputs` 由 api 容器裡的 Node 編譯腳本並列出 `input`，頁面本身不載入引擎。
 
 ## 分階段
 

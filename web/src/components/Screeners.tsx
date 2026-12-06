@@ -4,8 +4,8 @@ import { AdminOnly } from './AdminOnly'
 import {formatConditionValue,fieldEvidenceText} from '../conditions'
 import {publicText} from '../display'
 import React,{useEffect,useRef,useState} from 'react'
-import {pinePreviewEnabled} from '../pine-release'
-const PineScreener=pinePreviewEnabled?React.lazy(()=>import('./PineScreener')):()=>null
+// The Pine Screener calculates on the server, so every build offers it.
+const PineScreener=React.lazy(()=>import('./PineScreener'))
 import {api,post,fmt,pct,today,labels,type Row} from '../api'
 import {useResource} from './DataHooks'
 import {useManageData} from './Membership'
@@ -67,8 +67,8 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const load=(value:Row,prefilled=false)=>{setD({...editable(value),_prefilled:prefilled});setSymbolText((value.symbols||[]).join(', '))}
  const fields:Row[]=catalog.data?.items||[]
  const act=async(f:()=>Promise<void>)=>{setBusy(true);setMessage('');try{await f()}catch(e){setMessage((e as Error).message);if(d?.watch_group_ids)groups.reload()}finally{setBusy(false)}}
- const [mode,setMode]=useState<'rules'|'pine'>(()=>pinePreviewEnabled&&new URLSearchParams(location.search).get('screen_mode')==='pine'?'pine':'rules')
- const modes=pinePreviewEnabled&&<div className="research-tabs screener-mode" role="tablist" aria-label="選股方式">{([['rules','條件選股'],['pine','Pine 選股器']] as const).map(([id,label])=><button key={id} role="tab" aria-selected={mode===id} className={mode===id?'active':''} onClick={()=>setMode(id)}>{label}</button>)}</div>
+ const [mode,setMode]=useState<'rules'|'pine'>(()=>new URLSearchParams(location.search).get('screen_mode')==='pine'?'pine':'rules')
+ const modes=<div className="research-tabs screener-mode" role="tablist" aria-label="選股方式">{([['rules','條件選股'],['pine','Pine 選股器']] as const).map(([id,label])=><button key={id} role="tab" aria-selected={mode===id} className={mode===id?'active':''} onClick={()=>setMode(id)}>{label}</button>)}</div>
  if(mode==='pine')return <>{modes}<React.Suspense fallback={<div className="loading-row" role="status">載入 Pine 選股器…</div>}><PineScreener openStock={(symbol,date)=>openStock(symbol,date)}/></React.Suspense></>
  if(!d)return <>{modes}<p>{catalog.error||'載入選股欄位…'}</p></>
  const groupIds:number[]|undefined=d.watch_group_ids??undefined

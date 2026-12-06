@@ -309,6 +309,38 @@ func (h *Host) Run(ctx context.Context, job Job, read Reader) (Result, error) {
 	return m.Result, nil
 }
 
+// Prepared is a script's inputs as its settings list them, or the reason it
+// does not compile.
+type Prepared struct {
+	MS     int               `json:"ms"`
+	Error  string            `json:"error,omitempty"`
+	Inputs []json.RawMessage `json:"inputs"`
+}
+
+// Prepare reads a script's inputs. The script is compiled, not calculated:
+// the reads are for the libraries it imports.
+func (h *Host) Prepare(ctx context.Context, source string, read Reader) (Prepared, error) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	line, err := h.exchange(ctx, func(id int64) any {
+		return map[string]any{"kind": "prepare", "id": id, "source": source}
+	}, "prepared", read)
+	if errors.Is(err, errLimit) {
+		return Prepared{Error: "讀取腳本參數逾時"}, nil
+	}
+	if err != nil {
+		return Prepared{}, err
+	}
+	var prepared Prepared
+	if err = json.Unmarshal(line, &prepared); err != nil {
+		return Prepared{}, fmt.Errorf("Pine 選股執行環境回應格式異常：%w", err)
+	}
+	if prepared.Inputs == nil {
+		prepared.Inputs = []json.RawMessage{}
+	}
+	return prepared, nil
+}
+
 // Candidate is a phrase a script can draw on candles: a line, or part of a
 // line, of a label's text or of a plotshape() or plotchar() marker.
 type Candidate struct {

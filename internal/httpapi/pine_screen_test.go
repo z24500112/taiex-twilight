@@ -34,8 +34,9 @@ func TestPineScreenerRun(t *testing.T) {
 			WHERE is_open AND date BETWEEN '2025-12-01' AND '2026-03-02') days, (VALUES('2330'),('2317')) symbols(s);`)
 	status, saved := otpHTTP(t, f.client, f.srv.URL, "POST", "/pine-scripts", map[string]any{"name": "篩選", "source": `//@version=6
 indicator("篩選")
+len = input.int(3, "Length", minval = 1)
 plot(close, "close")
-plot(ta.sma(close, 3), "sma 3", display = display.data_window)
+plot(ta.sma(close, len), "sma 3", display = display.data_window)
 plot(close / 3, "third", precision = 4)
 plot(volume, "volume", format = format.volume)
 alertcondition(close > open, "Up", "up")`})
@@ -129,6 +130,36 @@ alertcondition(close > open, "Up", "up")`})
 	status, list := otpHTTP(t, f.client, f.srv.URL, "GET", "/pine-screening-runs", nil)
 	if status != 200 || len(list["items"].([]any)) != 1 || list["items"].([]any)[0].(map[string]any)["state"] != "completed" {
 		t.Fatal(status, list)
+	}
+	// The settings list the script's inputs, read by the server's engine, and
+	// a run with an edited input calculates with it.
+	status, settings := otpHTTP(t, f.client, f.srv.URL, "GET", fmt.Sprintf("/pine-scripts/%d/inputs", script), nil)
+	if status != 200 || len(settings["inputs"].([]any)) != 1 {
+		t.Fatal(status, settings)
+	}
+	input := settings["inputs"].([]any)[0].(map[string]any)
+	if input["key"] != "len" || input["title"] != "Length" || input["type"] != "int" || input["defval"] != 3. {
+		t.Fatal(input)
+	}
+	edited := map[string]any{"markets": []string{"twse"}, "symbols": []string{"2330"}, "include_etf": false, "watch_only": false,
+		"pine": map[string]any{"script_id": script, "timeframe": "1D", "bars": 500, "inputs": map[string]any{"len": 1}}}
+	status, second := otpHTTP(t, f.client, f.srv.URL, "POST", "/screening-runs", map[string]any{"date": "2026-03-02", "definition": edited})
+	if status != 202 {
+		t.Fatal(status, second)
+	}
+	rid2, jid2 := int64(second["id"].(float64)), int64(second["job_id"].(float64))
+	f.sql(t, `UPDATE jobs SET state='running' WHERE id=$1`, jid2)
+	if err := worker.Step(context.Background(), jid2, rid2); err != nil {
+		t.Fatal(err)
+	}
+	status, all = otpHTTP(t, f.client, f.srv.URL, "GET", fmt.Sprintf("/pine-screening-runs/%d", rid2), nil)
+	if status != 200 {
+		t.Fatal(status, all)
+	}
+	for _, p := range all["items"].([]any)[0].(map[string]any)["plots"].([]any) {
+		if plot := p.(map[string]any); plot["title"] == "sma 3" && plot["value"] != float64(102+days) {
+			t.Fatal("the edited length was not used:", plot)
+		}
 	}
 	var version string
 	if err := f.app.S.DB.QueryRow(context.Background(), `SELECT engine_version FROM screening_runs WHERE id=$1`, rid).Scan(&version); err != nil || version != "pine:"+host.Runtime() {
