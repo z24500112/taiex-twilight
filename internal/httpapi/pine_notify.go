@@ -36,8 +36,9 @@ type pineNotifyInput struct {
 
 func (in *pineNotifyInput) validate() error {
 	in.Name = strings.TrimSpace(in.Name)
-	if n := utf8.RuneCountInString(in.Name); n < 1 || n > 60 {
-		return fmt.Errorf("請填寫通知名稱，最多 60 個字")
+	// The name is the mail's subject line.
+	if n := utf8.RuneCountInString(in.Name); n < 1 || n > 60 || strings.ContainsAny(in.Name, "\r\n\t") {
+		return fmt.Errorf("請填寫通知名稱：單行，最多 60 個字")
 	}
 	if err := pinenotify.CheckSource(in.Source); err != nil {
 		return err

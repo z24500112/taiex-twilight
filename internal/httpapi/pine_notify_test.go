@@ -102,6 +102,7 @@ func TestPineNotifyRulesAndRuns(t *testing.T) {
 		"a v5 script":        rule(map[string]any{"source": "//@version=5\nindicator(\"x\")"}),
 		"a strategy":         rule(map[string]any{"source": "//@version=6\nstrategy(\"x\")"}),
 		"no name":            rule(map[string]any{"name": "  "}),
+		"a two-line name":    rule(map[string]any{"name": "收紅\n收黑"}),
 		"no market":          rule(map[string]any{"universe": map[string]any{"markets": []string{}, "symbols": []string{}}}),
 		"too few bars":       rule(map[string]any{"bars": 50}),
 		"no timing":          rule(map[string]any{"trigger_mode": "noon"}),
