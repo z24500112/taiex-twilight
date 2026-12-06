@@ -82,8 +82,44 @@ func messageBytes(config Config, m Message) ([]byte, error) {
 	if err = alt.Close(); err != nil {
 		return nil, err
 	}
+	contentType, content := mime.FormatMediaType("multipart/alternative", map[string]string{"boundary": alt.Boundary()}), body.Bytes()
+	if len(m.Attachments) > 0 {
+		// The branded message stays as it is, as the first part beside the files.
+		var mixed bytes.Buffer
+		mix := multipart.NewWriter(&mixed)
+		if p, err = mix.CreatePart(textproto.MIMEHeader{"Content-Type": {contentType}}); err != nil {
+			return nil, err
+		}
+		if _, err = p.Write(content); err != nil {
+			return nil, err
+		}
+		size := 0
+		for _, a := range m.Attachments {
+			kind := a.Type
+			if kind == "" {
+				kind = "application/octet-stream"
+			}
+			disposition := mime.FormatMediaType("attachment", map[string]string{"filename": a.Name})
+			if a.Name == "" || strings.ContainsAny(a.Name, "\r\n/\\") || disposition == "" || strings.ContainsAny(kind, "\r\n") || len(a.Data) == 0 {
+				return nil, fmt.Errorf("invalid attachment")
+			}
+			if size += len(a.Data); size > MaxAttachmentBytes {
+				return nil, fmt.Errorf("attachments too large")
+			}
+			if p, err = mix.CreatePart(textproto.MIMEHeader{"Content-Type": {kind}, "Content-Transfer-Encoding": {"base64"}, "Content-Disposition": {disposition}}); err != nil {
+				return nil, err
+			}
+			if err = writeEncoded(p, a.Data); err != nil {
+				return nil, err
+			}
+		}
+		if err = mix.Close(); err != nil {
+			return nil, err
+		}
+		contentType, content = mime.FormatMediaType("multipart/mixed", map[string]string{"boundary": mix.Boundary()}), mixed.Bytes()
+	}
 	var out bytes.Buffer
-	fmt.Fprintf(&out, "From: %s\r\nTo: <%s>\r\nSubject: %s\r\nDate: %s\r\nMIME-Version: 1.0\r\nContent-Type: %s\r\n\r\n", (&mail.Address{Name: config.FromName, Address: config.FromEmail}).String(), m.To, mime.QEncoding.Encode("UTF-8", m.Subject), time.Now().Format(time.RFC1123Z), mime.FormatMediaType("multipart/alternative", map[string]string{"boundary": alt.Boundary()}))
-	out.Write(body.Bytes())
+	fmt.Fprintf(&out, "From: %s\r\nTo: <%s>\r\nSubject: %s\r\nDate: %s\r\nMIME-Version: 1.0\r\nContent-Type: %s\r\n\r\n", (&mail.Address{Name: config.FromName, Address: config.FromEmail}).String(), m.To, mime.QEncoding.Encode("UTF-8", m.Subject), time.Now().Format(time.RFC1123Z), contentType)
+	out.Write(content)
 	return out.Bytes(), nil
 }
