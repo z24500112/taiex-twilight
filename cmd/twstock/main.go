@@ -20,6 +20,7 @@ import (
 	"twstock/internal/httpapi"
 	"twstock/internal/jobs"
 	"twstock/internal/marketdata"
+	"twstock/internal/pinenotify"
 	"twstock/internal/pinescreen"
 	"twstock/internal/provider"
 	"twstock/internal/realtime"
@@ -221,6 +222,37 @@ func main() {
 			host := &pinescreen.Host{Node: env("PINE_NODE", "node"), Script: script}
 			defer host.Close()
 			w.Pine = pinescreen.Screener{Host: host, Read: app.PineScreenReader()}
+		}
+		if e = w.Run(ctx); e != nil && ctx.Err() == nil {
+			log.Fatal(e)
+		}
+		return
+	}
+	if mode == "pine-notify-worker" {
+		// The Pine script notifications: after each day's import a member's
+		// indicator runs on a stock scope and its texts are mailed. The Pine
+		// engine's server files are in PINE_DIR, or in a web build with Pine.
+		webDir := env("WEB_DIR", "web/dist")
+		dir := env("PINE_DIR", webDir)
+		app := &httpapi.Server{S: s, Redis: cache, Vault: vault, WebDir: webDir, PublicOrigin: env("PUBLIC_ORIGIN", "")}
+		w := &pinenotify.Worker{S: s, Read: app.PineScreenReader(), Mail: app.PineNotifyMailer(), Origin: app.PublicOrigin}
+		if script := filepath.Join(dir, "pine-screen-host.cjs"); fileExists(script) {
+			node := env("PINE_NODE", "node")
+			host := func() *pinescreen.Host {
+				return &pinescreen.Host{Node: node, Script: script, Args: pinenotify.NodeArgs(ctx, node, dir)}
+			}
+			parallel, _ := strconv.Atoi(env("PINE_NOTIFY_PARALLEL", "4"))
+			for range min(max(parallel, 1), 16) {
+				batch := host()
+				defer batch.Close()
+				w.Batch = append(w.Batch, batch)
+			}
+			quick := host()
+			defer quick.Close()
+			w.Quick = quick
+		} else {
+			// The worker stays up: runs fail saying so, and the page can tell the member.
+			log.Printf("pine notify: no Pine engine in %s", dir)
 		}
 		if e = w.Run(ctx); e != nil && ctx.Err() == nil {
 			log.Fatal(e)

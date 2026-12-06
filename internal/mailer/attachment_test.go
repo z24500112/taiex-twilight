@@ -121,3 +121,32 @@ func TestAttachmentsAreChecked(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// A Pine script notification is the member's own: the inbox line is what was
+// found, and the note says where to stop it, not how to verify an account.
+func TestPineNotificationMessage(t *testing.T) {
+	m, err := Render(TemplateData{Template: "pine_notify", To: "member@example.com", Name: "阿明", Code: "000042",
+		Title: "Pine 腳本通知｜墓盤｜2026-12-04：2 檔符合", Body: "「墓盤」在 2026-12-04 的日 K 計算完成：範圍 5 檔，2 檔符合。\n\n2330 台積電：帶量主攻 <b>"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if m.Subject != "暮盤｜Pine 腳本通知｜墓盤｜2026-12-04：2 檔符合" || m.To != "member@example.com" {
+		t.Fatal(m.Subject, m.To)
+	}
+	for _, want := range []string{"「墓盤」在 2026-12-04 的日 K 計算完成", "阿明，你好", "2330 台積電：帶量主攻 <b>", "停用這個通知"} {
+		if !strings.Contains(m.Text, want) {
+			t.Fatalf("text lacks %q", want)
+		}
+	}
+	// The first line of the result leads the plain text, as the inbox summary.
+	if !strings.HasPrefix(m.Text, "「墓盤」在 2026-12-04 的日 K 計算完成：範圍 5 檔，2 檔符合。\n") {
+		t.Fatal(m.Text[:80])
+	}
+	if strings.Contains(m.Text, "000042") || strings.Contains(m.Text, "驗證碼") || strings.Contains(m.HTML, "000042") || strings.Contains(m.HTML, "帶量主攻 <b>") ||
+		!strings.Contains(m.HTML, "帶量主攻 &lt;b&gt;") {
+		t.Fatal("a notification carries no code, and its text is escaped")
+	}
+	if untitled, _ := Render(TemplateData{Template: "pine_notify", Body: "內容"}); untitled.Subject != "暮盤｜Pine 腳本通知" {
+		t.Fatal(untitled.Subject)
+	}
+}
