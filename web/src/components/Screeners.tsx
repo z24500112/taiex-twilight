@@ -3,7 +3,9 @@ import { CapitalFilter,CapitalValue } from './Capital'
 import { AdminOnly } from './AdminOnly'
 import {formatConditionValue,fieldEvidenceText} from '../conditions'
 import {publicText} from '../display'
-import {useEffect,useRef,useState} from 'react'
+import React,{useEffect,useRef,useState} from 'react'
+import {pinePreviewEnabled} from '../pine-release'
+const PineScreener=pinePreviewEnabled?React.lazy(()=>import('./PineScreener')):()=>null
 import {api,post,fmt,pct,today,labels,type Row} from '../api'
 import {useResource} from './DataHooks'
 import {useManageData} from './Membership'
@@ -65,7 +67,10 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const load=(value:Row,prefilled=false)=>{setD({...editable(value),_prefilled:prefilled});setSymbolText((value.symbols||[]).join(', '))}
  const fields:Row[]=catalog.data?.items||[]
  const act=async(f:()=>Promise<void>)=>{setBusy(true);setMessage('');try{await f()}catch(e){setMessage((e as Error).message);if(d?.watch_group_ids)groups.reload()}finally{setBusy(false)}}
- if(!d)return <p>{catalog.error||'載入選股欄位…'}</p>
+ const [mode,setMode]=useState<'rules'|'pine'>(()=>pinePreviewEnabled&&new URLSearchParams(location.search).get('screen_mode')==='pine'?'pine':'rules')
+ const modes=pinePreviewEnabled&&<div className="research-tabs screener-mode" role="tablist" aria-label="選股方式">{([['rules','條件選股'],['pine','Pine 選股器']] as const).map(([id,label])=><button key={id} role="tab" aria-selected={mode===id} className={mode===id?'active':''} onClick={()=>setMode(id)}>{label}</button>)}</div>
+ if(mode==='pine')return <>{modes}<React.Suspense fallback={<div className="loading-row" role="status">載入 Pine 選股器…</div>}><PineScreener openStock={(symbol,date)=>openStock(symbol,date)}/></React.Suspense></>
+ if(!d)return <>{modes}<p>{catalog.error||'載入選股欄位…'}</p></>
  const groupIds:number[]|undefined=d.watch_group_ids??undefined
  const groupItems:Row[]=groups.data?.items||[]
  const missingGroups=groupIds?.filter(id=>!groupItems.some(group=>group.id===id))||[]
@@ -129,7 +134,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
    finally{setExporting(false)}
  }
  const save=(copy=false)=>act(async()=>{const r=await post(id&&!copy?`/screeners/${id}`:'/screeners',{name,definition:wire(d)},id&&!copy?'PUT':'POST');setId(r.id);templates.reload();setMessage('選股範本已保存')})
- return <><div className="strategy-layout"><aside className="strategy-list panel"><button onClick={()=>{setId(0);setName('新的選股範本');setDateMode('latest');load(catalog.data.screening_defaults,true)}}>＋新增選股範本</button>{templates.data?.items?.map((s:Row)=><button key={s.id} className={id===s.id?'selected':''} onClick={()=>{setId(s.id);setName(s.name);load(s.definition)}}>{s.name}</button>)}</aside><section className="screener-editor panel" ref={editor} tabIndex={-1} aria-label="選股條件編輯器">
+ return <>{modes}<div className="strategy-layout"><aside className="strategy-list panel"><button onClick={()=>{setId(0);setName('新的選股範本');setDateMode('latest');load(catalog.data.screening_defaults,true)}}>＋新增選股範本</button>{templates.data?.items?.map((s:Row)=><button key={s.id} className={id===s.id?'selected':''} onClick={()=>{setId(s.id);setName(s.name);load(s.definition)}}>{s.name}</button>)}</aside><section className="screener-editor panel" ref={editor} tabIndex={-1} aria-label="選股條件編輯器">
  <AdminOnly><p className="research-readonly">正式日線選股 · 使用已匯入資料。缺少公告證據的財報、營收及未完成資料列為未知。</p></AdminOnly><div className="strategy-fields"><label>範本名稱<input value={name} maxLength={100} onChange={e=>setName(e.target.value)}/></label>
  <>
    <label>日期模式<select value={dateMode} onChange={e=>setDateMode(e.target.value as typeof dateMode)}>

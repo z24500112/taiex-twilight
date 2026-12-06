@@ -107,6 +107,29 @@ alertcondition(close > open, "Up", "up")`})
 	if f.count(t, `SELECT count(*) FROM jobs WHERE id=$1 AND state='completed' AND done=3`, jid) != 1 {
 		t.Fatal("job not completed")
 	}
+	// The page reads a run's every stock at once, with the last two bars.
+	status, all := otpHTTP(t, f.client, f.srv.URL, "GET", fmt.Sprintf("/pine-screening-runs/%d", rid), nil)
+	if status != 200 || len(all["items"].([]any)) != 3 {
+		t.Fatal(status, all)
+	}
+	pine := all["run"].(map[string]any)["pine"].(map[string]any)
+	if pine["name"] != "篩選" || pine["source"] != nil || pine["timeframe"] != "1D" {
+		t.Fatal(pine)
+	}
+	for _, item := range all["items"].([]any) {
+		row := item.(map[string]any)
+		if row["symbol"] != "2330" {
+			continue
+		}
+		bar, previous := row["bar"].(map[string]any), row["previous_bar"].(map[string]any)
+		if bar["close"] != float64(102+days) || previous["close"] != float64(101+days) || bar["open"] != float64(100+days) {
+			t.Fatal(bar, previous)
+		}
+	}
+	status, list := otpHTTP(t, f.client, f.srv.URL, "GET", "/pine-screening-runs", nil)
+	if status != 200 || len(list["items"].([]any)) != 1 || list["items"].([]any)[0].(map[string]any)["state"] != "completed" {
+		t.Fatal(status, list)
+	}
 	var version string
 	if err := f.app.S.DB.QueryRow(context.Background(), `SELECT engine_version FROM screening_runs WHERE id=$1`, rid).Scan(&version); err != nil || version != "pine:"+host.Runtime() {
 		t.Fatal(version, host.Runtime(), err)

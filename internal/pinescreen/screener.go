@@ -32,6 +32,7 @@ func (s Screener) Screen(ctx context.Context, owner int64, pine research.PineScr
 	}
 	payload["ticker"], payload["time"], payload["bars"] = result.Ticker, result.Time, result.Bars
 	payload["plots"], payload["alerts"] = result.Plots, result.Alerts
+	payload["bar"], payload["previous_bar"] = result.Bar, result.PreviousBar
 	if len(result.Format) > 0 {
 		payload["format"] = result.Format
 	}

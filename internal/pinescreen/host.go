@@ -47,6 +47,16 @@ type Alert struct {
 	Previous *bool  `json:"previous"`
 }
 
+// Candle is one of the last bars the screener compares outputs with.
+type Candle struct {
+	Time   int64    `json:"time"`
+	Open   *float64 `json:"open"`
+	High   *float64 `json:"high"`
+	Low    *float64 `json:"low"`
+	Close  *float64 `json:"close"`
+	Volume *float64 `json:"volume"`
+}
+
 // Result is one stock's calculation: its last bar, or the script's error.
 type Result struct {
 	MS     int             `json:"ms"`
@@ -55,8 +65,11 @@ type Result struct {
 	Time   int64           `json:"time,omitempty"`
 	Bars   int             `json:"bars,omitempty"`
 	Format json.RawMessage `json:"format,omitempty"`
-	Plots  []Plot          `json:"plots,omitempty"`
-	Alerts []Alert         `json:"alerts,omitempty"`
+	Bar    *Candle         `json:"bar,omitempty"`
+	// The bar before, for the crossing filters.
+	PreviousBar *Candle `json:"previous_bar,omitempty"`
+	Plots       []Plot  `json:"plots,omitempty"`
+	Alerts      []Alert `json:"alerts,omitempty"`
 }
 
 type message struct {

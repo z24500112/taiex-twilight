@@ -25,9 +25,10 @@ import type {SessionDate} from './pine-periods.ts'
 type Run = {kind:'run';id:number;source:string;symbol:string;timeframe:string;date:string;bars:number
   inputs?:Record<string,unknown>;requestLimit?:40|64}
 type Value = number|null
+type Candle = {time:number;open:Value;high:Value;low:Value;close:Value;volume:Value}
 export type ScreenPlot = {id:string;title:string;screener:boolean;precision?:number;format?:string;value:Value;previous:Value}
 export type ScreenResult = {kind:'result';id:number;ms:number;error?:string;ticker?:string;time?:number;bars?:number
-  format?:unknown;plots?:ScreenPlot[];alerts?:{title:string;value:boolean;previous:boolean|null}[]}
+  format?:unknown;bar?:Candle;previous_bar?:Candle;plots?:ScreenPlot[];alerts?:{title:string;value:boolean;previous:boolean|null}[]}
 
 // The stock page's limit on a script's own calculation; data reads count too
 // here, as one stock's reads come from the same machine.
@@ -130,8 +131,11 @@ async function screen(job:Run): Promise<ScreenResult> {
         ...(shown?.format===undefined?{}:{format:shown.format}),value:at(last),previous:at(before)}
     })
     const alerts = view.alerts.map(({title,value,previous}) => ({title,value,previous:previous??null}))
+    // The screener compares outputs with the last bars' prices.
+    const candle = (bar:typeof bars[number]|undefined):Candle|undefined => bar && {time:bar.time,open:finite(bar.open),
+      high:finite(bar.high),low:finite(bar.low),close:finite(bar.close),volume:finite(bar.volume)}
     return {kind:'result',id:job.id,ms:Math.round(performance.now()-started),ticker,time:last,bars:bars.length,
-      format:model.format,plots,alerts}
+      format:model.format,bar:candle(bars.at(-1)),previous_bar:candle(bars.at(-2)),plots,alerts}
   } catch (error) {
     return {kind:'result',id:job.id,ms:Math.round(performance.now()-started),error:error instanceof Error?error.message:String(error)}
   } finally {

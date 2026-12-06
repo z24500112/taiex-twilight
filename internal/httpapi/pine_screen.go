@@ -91,3 +91,42 @@ func (s *Server) preparePineScreen(w http.ResponseWriter, r *http.Request, q pgx
 	sum := sha256.Sum256(runtime)
 	return "pine:" + hex.EncodeToString(sum[:]), true
 }
+
+// pineScreenRuns lists the member's recent Pine Screener runs, newest first.
+func (s *Server) pineScreenRuns(w http.ResponseWriter, r *http.Request) {
+	items, err := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',s.id,'date',s.date,'created_at',s.created_at,
+		'name',s.definition->'pine'->>'name','timeframe',s.definition->'pine'->>'timeframe','state',j.state,'done',j.done,'total',j.total)
+		FROM screening_runs s LEFT JOIN jobs j ON j.id=s.job_id
+		WHERE s.user_id=$1 AND s.definition ? 'pine' ORDER BY s.id DESC LIMIT 20`, user(r).ID)
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	write(w, 200, map[string]any{"items": items})
+}
+
+// pineScreenResults returns every stock of one Pine Screener run at once: the
+// page filters, sorts and exports them, as TradingView's Pine Screener does
+// with the symbols it scanned.
+func (s *Server) pineScreenResults(w http.ResponseWriter, r *http.Request) {
+	runs, err := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',s.id,'date',s.date,'requested_date',s.requested_date,
+		'engine_version',s.engine_version,'completed_at',s.completed_at,'created_at',s.created_at,
+		'pine',(s.definition->'pine')-'source','scope',s.definition-'pine'-'condition'-'sort'-'descending',
+		'job_id',j.id,'state',j.state,'done',j.done,'total',j.total,'message',j.message)
+		FROM screening_runs s LEFT JOIN jobs j ON j.id=s.job_id
+		WHERE s.id::text=$1 AND s.user_id=$2 AND s.definition ? 'pine'`, r.PathValue("id"), user(r).ID)
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	if len(runs) == 0 {
+		fail(w, 404, "找不到這次 Pine 選股")
+		return
+	}
+	items, err := s.S.JSON(r.Context(), `SELECT payload FROM screening_results WHERE run_id=$1::text::bigint ORDER BY symbol`, r.PathValue("id"))
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	write(w, 200, map[string]any{"run": runs[0], "items": items})
+}
