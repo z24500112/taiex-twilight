@@ -21,12 +21,15 @@ import (
 )
 
 type Server struct {
-	OTPNow            func() time.Time
-	MailSender        func(context.Context, mailer.Config, mailer.Message) error
-	S                 *store.Store
-	Redis             *redis.Client
-	Vault             *security.Vault
-	WebDir            string
+	OTPNow     func() time.Time
+	MailSender func(context.Context, mailer.Config, mailer.Message) error
+	S          *store.Store
+	Redis      *redis.Client
+	Vault      *security.Vault
+	WebDir     string
+	// PineDir holds the Pine engine's server files (PINE_DIR, /app/pine in
+	// the image); empty means a web build with Pine in WebDir.
+	PineDir           string
 	PublicOrigin      string
 	AdditionalOrigins []string
 	mu                sync.Mutex

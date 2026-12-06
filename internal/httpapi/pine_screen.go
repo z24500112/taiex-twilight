@@ -66,9 +66,13 @@ var (
 // preparePineScreen copies the member's saved indicator into the run, as the
 // run's own record of what it computed.
 func (s *Server) preparePineScreen(w http.ResponseWriter, r *http.Request, q pgx.Tx, pine *research.PineScreen) (string, bool) {
-	runtime, err := os.ReadFile(filepath.Join(s.WebDir, "pine-runtime.js"))
+	dir := s.PineDir
+	if dir == "" {
+		dir = s.WebDir
+	}
+	runtime, err := os.ReadFile(filepath.Join(dir, "pine-runtime.js"))
 	if err != nil {
-		fail(w, 404, "這個版本沒有進階分析，無法使用 Pine 選股器")
+		fail(w, 404, "這個版本沒有 Pine 執行引擎，無法使用 Pine 選股器")
 		return "", false
 	}
 	err = q.QueryRow(r.Context(), `SELECT name,source FROM pine_scripts WHERE id=$1 AND user_id=$2`, pine.ScriptID, user(r).ID).Scan(&pine.Name, &pine.Source)

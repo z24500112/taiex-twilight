@@ -49,7 +49,7 @@
 - **選股器專用的讀值**：`pine-screener-build.ts` 在引擎裡加兩個掛鉤，只回報給選股器，圖表模型不變：每條輸出的 `display` 是否含 `display.pine_screener`，以及每個 `alertcondition()` 在最後兩根 K 棒的真假。TradingView 的 `alertcondition()` 只在即時 K 棒觸發，所以引擎原本不會留下歷史 K 棒的值。
 - **結果**：每檔一列存進 `screening_results`。算得出來的是 `matched`，腳本錯誤或查無股票是 `unknown`，錯誤訊息放在 `error`。`payload` 記錄 `ticker`、最後一根的 `time`、`bars`，以及每個輸出的 `title`、`screener`、`precision`、`format`、`value` 與前一根的 `previous`，和每個 `alertcondition` 的 `title`、`value`、`previous`。輸出值取腳本算出的原值，不受 `offset`、`show_last` 影響。
 - **進度與權限**：與現有選股相同，可暫停、續跑，結果只有本人看得到。
-- **Docker**：執行映像加入 Node。一般（production）建置沒有進階分析，也不產生選股器程式，選股服務就不提供 Pine 選股。
+- **Docker**：執行映像加入 Node，Pine 引擎的伺服器檔放在 `/app/pine`（`PINE_DIR`，由 `web/scripts/pine-server-build.mjs` 產生，與網頁建置模式無關），與 Pine 腳本通知共用。選股服務以 Node 的 permission model 執行，只能讀引擎目錄，也拿不到資料庫位址。
 - **測試**：`web/tests/pine-screener.test.mjs` 核對兩個掛鉤；`TestPineScreenerRun`（需 `TEST_DATABASE_URL` 與含兩支程式的 `PINE_SCREEN_DIST`）從儲存腳本、建立選股到讀結果整段跑一次。
 
 ## 選股頁（階段 C）
@@ -60,7 +60,7 @@
 - 與 TradingView 不同處：改篩選條件立即重算表格，不必重新掃描；掃描只在改了指標、參數、週期、範圍或日期時才需要。結果來自同一批已算好的值，與重新掃描相同。
 - 「台灣 50」的成分股暫用 TradingView 在 2026-12-06 的 TW50 清單，富時每季調整成分股後要更新。
 - 結果可依任一欄排序（缺值排最後）、匯出 CSV、點代號開個股頁；「之前的掃描」可重開最近 20 次。
-- 需要 api 與選股服務（含 Node）一起更新才能使用，部署前先確認。
+- 選股器分頁目前只在含進階分析的建置（開發站與驗證版）顯示，因為「參數設定」在瀏覽器解析腳本；掃描本身在伺服器端執行，正式站的 api 與選股服務都能處理。
 
 ## 分階段
 

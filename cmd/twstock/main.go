@@ -214,12 +214,15 @@ func main() {
 	}
 	if mode == "screening-worker" {
 		w := research.ScreenWorker{S: s}
-		// The Pine Screener runs where the web build carries the Pine engine
-		// and Node is installed (PINE_NODE, default node).
+		// The Pine Screener runs the Pine engine's server files from PINE_DIR
+		// (or a web build with Pine) in Node (PINE_NODE, default node), with
+		// the notifications' file restrictions.
 		webDir := env("WEB_DIR", "web/dist")
-		if script := filepath.Join(webDir, "pine-screen-host.cjs"); fileExists(script) {
-			app := &httpapi.Server{S: s, Redis: cache, Vault: vault, WebDir: webDir}
-			host := &pinescreen.Host{Node: env("PINE_NODE", "node"), Script: script}
+		dir := env("PINE_DIR", webDir)
+		if script := filepath.Join(dir, "pine-screen-host.cjs"); fileExists(script) {
+			app := &httpapi.Server{S: s, Redis: cache, Vault: vault, WebDir: webDir, PineDir: dir}
+			node := env("PINE_NODE", "node")
+			host := &pinescreen.Host{Node: node, Script: script, Args: pinenotify.NodeArgs(ctx, node, dir)}
 			defer host.Close()
 			w.Pine = pinescreen.Screener{Host: host, Read: app.PineScreenReader()}
 		}
@@ -330,7 +333,7 @@ func main() {
 	if mode != "api" {
 		log.Fatal("usage: twstock [api|worker|healthcheck]")
 	}
-	app := &httpapi.Server{S: s, Redis: cache, Vault: vault, WebDir: env("WEB_DIR", "web/dist"), PublicOrigin: env("PUBLIC_ORIGIN", "")}
+	app := &httpapi.Server{S: s, Redis: cache, Vault: vault, WebDir: env("WEB_DIR", "web/dist"), PineDir: env("PINE_DIR", ""), PublicOrigin: env("PUBLIC_ORIGIN", "")}
 	if extras := env("ADDITIONAL_ORIGINS", ""); extras != "" {
 		app.AdditionalOrigins = strings.Split(extras, ",")
 	}

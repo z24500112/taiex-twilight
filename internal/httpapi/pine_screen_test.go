@@ -22,7 +22,7 @@ func TestPineScreenerRun(t *testing.T) {
 		t.Skip("set PINE_SCREEN_DIST (pine-runtime.js and pine-screen-host.cjs) and TEST_DATABASE_URL")
 	}
 	f := recoverySetup(t)
-	f.app.WebDir = dist
+	f.app.PineDir = dist
 	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind,listed_on) VALUES
 			('2330','台積電','twse','stock','2000-01-01'),('2317','鴻海','twse','stock','2000-01-01');
 		INSERT INTO calendar(market,date,is_open,source)
