@@ -14,6 +14,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"strings"
 	"sync"
 	"time"
 )
@@ -29,6 +30,25 @@ type Job struct {
 	Bars         int            `json:"bars"`
 	Inputs       map[string]any `json:"inputs,omitempty"`
 	RequestLimit int            `json:"requestLimit,omitempty"`
+	// Labels asks for the texts on the last closed bar (Result.Labels) and
+	// the bars each request for other candles returned (Result.Requests).
+	Labels bool `json:"labels,omitempty"`
+}
+
+// Label is a text the chart shows on the last bar or to its right: a
+// label.new() label, or the marker of a plotshape() or plotchar().
+type Label struct {
+	Text    string  `json:"text"`
+	Tooltip string  `json:"tooltip,omitempty"`
+	XLoc    string  `json:"xloc"`
+	X       float64 `json:"x"`
+}
+
+// Request is the bars a script received for another symbol or timeframe.
+type Request struct {
+	Symbol    string `json:"symbol"`
+	Timeframe string `json:"timeframe"`
+	Rows      int    `json:"rows"`
 }
 
 type Plot struct {
@@ -70,6 +90,9 @@ type Result struct {
 	PreviousBar *Candle `json:"previous_bar,omitempty"`
 	Plots       []Plot  `json:"plots,omitempty"`
 	Alerts      []Alert `json:"alerts,omitempty"`
+	// Set for a Job with Labels.
+	Labels   []Label   `json:"labels,omitempty"`
+	Requests []Request `json:"requests,omitempty"`
 }
 
 type message struct {
@@ -84,6 +107,12 @@ type message struct {
 // use and again after it stops. It calculates one stock at a time.
 type Host struct {
 	Node, Script string
+	// Args go to Node before the script, such as its permission flags.
+	Args []string
+	// Env is the process's environment. Nil passes only what Node needs to
+	// start: a member's script runs in the process, which must not inherit the
+	// database address or any other secret of the worker.
+	Env []string
 	// The longest one stock may take, its data reads included.
 	Limit time.Duration
 
@@ -97,8 +126,26 @@ type Host struct {
 
 var ErrStopped = errors.New("Pine 選股執行環境已停止")
 
+// hostEnv is the worker's environment a Node process needs: where programs
+// and temporary files are, the time zone and the locale.
+func hostEnv() []string {
+	env := []string{}
+	for _, entry := range os.Environ() {
+		name, _, _ := strings.Cut(entry, "=")
+		switch strings.ToUpper(name) {
+		case "PATH", "TZ", "LANG", "LC_ALL", "HOME", "TMPDIR", "TEMP", "TMP", "SYSTEMROOT", "WINDIR":
+			env = append(env, entry)
+		}
+	}
+	return env
+}
+
 func (h *Host) start() error {
-	cmd := exec.Command(h.Node, h.Script)
+	cmd := exec.Command(h.Node, append(append([]string{}, h.Args...), h.Script)...)
+	cmd.Env = h.Env
+	if cmd.Env == nil {
+		cmd.Env = hostEnv()
+	}
 	cmd.Stderr = os.Stderr
 	in, err := cmd.StdinPipe()
 	if err != nil {

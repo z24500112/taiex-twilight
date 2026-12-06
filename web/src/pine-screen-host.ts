@@ -4,11 +4,14 @@
 // stock page's worker (pine-runtime.js, next to this file) and the stock
 // page's data reads; the screening worker answers each read from the site's
 // own API. Messages are JSON lines on stdin and stdout:
-//   in:  {kind:'run',id,source,symbol,timeframe,date,bars,inputs?,requestLimit?}
+//   in:  {kind:'run',id,source,symbol,timeframe,date,bars,inputs?,requestLimit?,labels?}
 //        {kind:'data',id,status,body}            (the answer to a read)
 //   out: {kind:'ready',runtime}                 (sha256 of pine-runtime.js)
 //        {kind:'read',id,path}
 //        {kind:'result',id,...}                  (see ScreenResult)
+// A run with labels:true is the Pine script notification's: it also reports
+// the texts the chart shows on the last closed bar, and how many bars each
+// request for other candles returned.
 import {Worker} from 'node:worker_threads'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
@@ -21,14 +24,16 @@ import {loadPineEventDataset,loadPineSeedBars} from './pine-events.ts'
 import {indexSymbolInfo} from './pine-index-symbols.ts'
 import {footprintSource} from './pine-footprints.ts'
 import type {SessionDate} from './pine-periods.ts'
+import {lastBarLabels,type LastLabel} from './pine-last-labels.ts'
 
 type Run = {kind:'run';id:number;source:string;symbol:string;timeframe:string;date:string;bars:number
-  inputs?:Record<string,unknown>;requestLimit?:40|64}
+  inputs?:Record<string,unknown>;requestLimit?:40|64;labels?:boolean}
 type Value = number|null
 type Candle = {time:number;open:Value;high:Value;low:Value;close:Value;volume:Value}
 export type ScreenPlot = {id:string;title:string;screener:boolean;precision?:number;format?:string;value:Value;previous:Value}
 export type ScreenResult = {kind:'result';id:number;ms:number;error?:string;ticker?:string;time?:number;bars?:number
-  format?:unknown;bar?:Candle;previous_bar?:Candle;plots?:ScreenPlot[];alerts?:{title:string;value:boolean;previous:boolean|null}[]}
+  format?:unknown;bar?:Candle;previous_bar?:Candle;plots?:ScreenPlot[];alerts?:{title:string;value:boolean;previous:boolean|null}[]
+  labels?:LastLabel[];requests?:{symbol:string;timeframe:string;rows:number}[]}
 
 // The stock page's limit on a script's own calculation; data reads count too
 // here, as one stock's reads come from the same machine.
@@ -63,8 +68,18 @@ async function screen(job:Run): Promise<ScreenResult> {
   let worker: Worker | undefined
   try {
     const info = indexSymbolInfo(job.symbol) ?? await feed.lookupSymbolInfo(job.symbol)
-    const bars = await feed.load!({symbol:job.symbol,timeframe:job.timeframe,bars:job.bars} as never)
+    let bars = await feed.load!({symbol:job.symbol,timeframe:job.timeframe,bars:job.bars} as never)
+    // A notification reports closed bars only: today's bar of a stock whose
+    // day is not imported yet would come from the live quote, still forming.
+    if (job.labels) while ((bars.at(-1) as {forming?:boolean}|undefined)?.forming) bars = bars.slice(0,-1)
     if (!bars.length) throw Error('沒有 K 棒')
+    const requests = new Map<string,{symbol:string;timeframe:string;rows:number}>()
+    const requested = <T extends {length:number}>(symbol:string,timeframe:string,rows:T) => {
+      const key = symbol+' '+timeframe, entry = requests.get(key) ?? {symbol,timeframe,rows:0}
+      entry.rows += rows.length
+      requests.set(key,entry)
+      return rows
+    }
     const symbolInfo = (feed.symbolInfo?.({symbol:job.symbol} as never) ?? info) as SymbolInfo
     const ticker = typeof symbolInfo.tickerid==='string' ? symbolInfo.tickerid : job.symbol
     const footprints = footprintSource(job.date, feed, read, scope.signal)
@@ -92,7 +107,7 @@ async function screen(job:Run): Promise<ScreenResult> {
               switch (message.resource) {
                 case 'calendar': return (await read<{items:SessionDate[]}>('/pine-calendar?from='+a+'-01-01&to='+a+'-12-31',{signal:scope.signal})).items
                 case 'library': return (await read<{source:string}>('/pine-libraries/'+[a,b,String(c)].map(encodeURIComponent).join('/'),{signal:scope.signal})).source
-                case 'bars': return feed.loadRange!({symbol:a,timeframe:b},c)
+                case 'bars': return requested(a,b,await feed.loadRange!({symbol:a,timeframe:b},c))
                 case 'events': return loadPineEventDataset(a,b,c,d,job.date,read,scope.signal,a==='forecast'?Date.now():undefined)
                 case 'symbol': return indexSymbolInfo(a) ?? feed.lookupSymbolInfo(a)
                 case 'footprints': return footprints(a,b,c)
@@ -135,7 +150,8 @@ async function screen(job:Run): Promise<ScreenResult> {
     const candle = (bar:typeof bars[number]|undefined):Candle|undefined => bar && {time:bar.time,open:finite(bar.open),
       high:finite(bar.high),low:finite(bar.low),close:finite(bar.close),volume:finite(bar.volume)}
     return {kind:'result',id:job.id,ms:Math.round(performance.now()-started),ticker,time:last,bars:bars.length,
-      format:model.format,bar:candle(bars.at(-1)),previous_bar:candle(bars.at(-2)),plots,alerts}
+      format:model.format,bar:candle(bars.at(-1)),previous_bar:candle(bars.at(-2)),plots,alerts,
+      ...(job.labels?{labels:lastBarLabels(model,bars),requests:[...requests.values()]}:{})}
   } catch (error) {
     return {kind:'result',id:job.id,ms:Math.round(performance.now()-started),error:error instanceof Error?error.message:String(error)}
   } finally {
