@@ -1,0 +1,116 @@
+//@version=6
+indicator("通知剖析範例", overlay=true, max_labels_count=500)
+// A synthetic indicator for the marker analysis: its label texts are built the
+// way multi-signal scripts build them, from captions passed through helper
+// functions, joined line by line.
+show_sub = input.bool(true, "顯示次要條件")
+mode = input.string("完整", "顯示模式", options=["完整", "重點"])
+prefix = input.string("訊號", "標籤前綴", options=["訊號", "提醒"])
+compact = mode == "重點"
+
+type Note
+    string caption
+    int level = 0
+
+f_has(int mask, int bit) =>
+    bit > 0 and math.floor(mask / bit) % 2 == 1
+
+f_line(int mask, int previous, int bit, string caption, bool fresh_only, bool changed = false) =>
+    f_has(mask, bit) and (not fresh_only or not f_has(previous, bit) or changed) ? caption + "\n" : ""
+
+f_event_name(int code) =>
+    switch code
+        1 => "多方進場"
+        -1 => "空方進場"
+        3 => "多方加碼"
+        => "尚無事件"
+
+f_state(float value) =>
+    if value > 1.05
+        "乖離過大"
+    else if value < 0.95
+        "乖離過小"
+    else
+        string normal = "乖離正常"
+        normal
+
+f_trim(string value) =>
+    str.length(value) > 0 ? str.substring(value, 0, str.length(value) - 1) : ""
+
+f_pair() =>
+    ["上軌", "下軌"]
+
+method describe(Note self) =>
+    self.caption + "級"
+
+ma5 = ta.sma(close, 5)
+ma20 = ta.sma(close, 20)
+vol20 = ta.sma(volume, 20)
+int bull_m = (close > ma5 ? 1 : 0) + (volume > vol20 * 1.5 ? 2 : 0) + (ta.crossover(ma5, ma20) ? 4 : 0)
+int event = ta.crossover(close, ma20) ? 1 : ta.crossunder(close, ma20) ? -1 : 0
+string grade = volume > vol20 * 3 ? "(極強)" : volume > vol20 * 2 ? "(強勢)" : "(轉強)"
+string source_name = timeframe.isdaily ? "D" : timeframe.period + "分"
+
+f_bull(bool fresh_only) =>
+    string result = ""
+    result += f_line(bull_m, nz(bull_m[1]), 1, "站上5MA", fresh_only)
+    result += f_line(bull_m, nz(bull_m[1]), 2, "帶量主攻", fresh_only)
+    string cross_name = volume > vol20 ? "帶量黃金交叉" : "黃金交叉"
+    result += f_line(bull_m, nz(bull_m[1]), 4, cross_name + grade, fresh_only, true)
+    if show_sub and barstate.isconfirmed
+        if close > high[1]
+            result += "過前高\n"
+    result
+
+string bull_events = ""
+if event == 1 or event == 3
+    bull_events += "【" + source_name + "】" + f_event_name(event) + "\n"
+string bull_txt = bull_events + f_bull(false)
+string score_line = "分數:" + str.tostring(close / ma20, "0.00")
+if bull_txt != ""
+    string visible = compact ? f_trim(bull_events) : f_trim(bull_txt)
+    label.new(bar_index, low, visible + (compact ? "" : "\n" + score_line), yloc=yloc.price, style=label.style_label_up, tooltip="完整條件：" + bull_txt)
+
+bear_text = event == -1 ? "空方進場" : close < ma5 ? "跌破5MA" : ""
+if bear_text != ""
+    label.new(x=bar_index, y=high, text=prefix + "｜" + bear_text, style=label.style_label_down)
+
+var label status = label.new(bar_index, high, "狀態")
+if barstate.islast
+    status.set_text(close > ma20 ? "多頭排列" : "空頭排列")
+    label.set_text(status, f_state(close / ma20) + "・" + str.format("{0}日線", 20))
+
+var string[] temps = array.from("過熱", "過冷")
+temps.push("沸騰")
+rsv = ta.stoch(close, high, low, 9)
+if rsv > 90
+    label.new(bar_index, high, array.get(temps, 0))
+else if rsv < 10
+    label.new(bar_index, low, temps.get(1))
+
+[upper_name, lower_name] = f_pair()
+Note note = Note.new("警戒", 2)
+note.caption := "注意"
+if close > ta.highest(high, 20)[1]
+    label.new(chart.point.now(high), upper_name + "突破")
+if close < ta.lowest(low, 20)[1]
+    label.new(bar_index, low, lower_name + "跌破\n" + note.describe())
+
+for i = 0 to 1
+    if bar_index % 50 == i
+        label.new(bar_index, high, "▲")
+
+var box zone = box.new(bar_index, high, bar_index + 1, low, text="區間")
+if barstate.islast
+    zone.set_text("箱型文字")
+
+plotshape(ta.crossover(ma5, ma20), "黃金交叉標記", shape.triangleup, location.belowbar, text="金叉")
+plotshape(ta.crossunder(ma5, ma20), title="死亡交叉標記", style=shape.triangledown, text="死叉")
+plotchar(volume > vol20 * 3, "爆量", "爆", location.abovebar, text="量增")
+plotchar(close > open, char="★")
+
+alertcondition(event == 1, title="多方進場警示", message="{{ticker}} 多方進場通知")
+var table panel = table.new(position.top_right, 1, 1)
+if barstate.islast
+    table.cell(panel, 0, 0, "表格文字")
+plot(ma20, "20MA")

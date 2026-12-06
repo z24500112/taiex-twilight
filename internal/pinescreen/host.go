@@ -220,14 +220,15 @@ func (h *Host) send(v any) error {
 	return err
 }
 
-// Run calculates one stock. The error is about the process; the script's own
-// diagnostic is in Result.Error.
-func (h *Host) Run(ctx context.Context, job Job, read Reader) (Result, error) {
-	h.mu.Lock()
-	defer h.mu.Unlock()
+// errLimit ends an exchange the process did not answer within Limit.
+var errLimit = errors.New("Pine 執行逾時")
+
+// exchange sends one request and answers the process's reads until its reply
+// of the given kind arrives. The caller holds the lock.
+func (h *Host) exchange(ctx context.Context, request func(id int64) any, reply string, read Reader) ([]byte, error) {
 	if h.cmd == nil {
 		if err := h.start(); err != nil {
-			return Result{}, err
+			return nil, err
 		}
 	}
 	limit := h.Limit
@@ -238,32 +239,28 @@ func (h *Host) Run(ctx context.Context, job Job, read Reader) (Result, error) {
 	defer deadline.Stop()
 	h.seq++
 	id := h.seq
-	if err := h.send(struct {
-		Kind string `json:"kind"`
-		ID   int64  `json:"id"`
-		Job
-	}{"run", id, job}); err != nil {
+	if err := h.send(request(id)); err != nil {
 		h.stop()
-		return Result{}, ErrStopped
+		return nil, ErrStopped
 	}
 	for {
 		select {
 		case <-ctx.Done():
 			// The process may still be reading for this stock: start afresh.
 			h.stop()
-			return Result{}, ctx.Err()
+			return nil, ctx.Err()
 		case <-deadline.C:
 			h.stop()
-			return Result{Error: "Pine 執行逾時，已停止該腳本"}, nil
+			return nil, errLimit
 		case line, ok := <-h.lines:
 			if !ok {
 				h.stop()
-				return Result{}, ErrStopped
+				return nil, ErrStopped
 			}
 			var m message
 			if err := json.Unmarshal(line, &m); err != nil {
 				h.stop()
-				return Result{}, fmt.Errorf("Pine 選股執行環境回應格式異常：%w", err)
+				return nil, fmt.Errorf("Pine 選股執行環境回應格式異常：%w", err)
 			}
 			switch m.Kind {
 			case "read":
@@ -273,13 +270,90 @@ func (h *Host) Run(ctx context.Context, job Job, read Reader) (Result, error) {
 				}
 				if err := h.send(map[string]any{"kind": "data", "id": m.ID, "status": status, "body": json.RawMessage(body)}); err != nil {
 					h.stop()
-					return Result{}, ErrStopped
+					return nil, ErrStopped
 				}
-			case "result":
+			case reply:
 				if m.ID == id {
-					return m.Result, nil
+					return line, nil
 				}
 			}
 		}
 	}
+}
+
+// Run calculates one stock. The error is about the process; the script's own
+// diagnostic is in Result.Error.
+func (h *Host) Run(ctx context.Context, job Job, read Reader) (Result, error) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	line, err := h.exchange(ctx, func(id int64) any {
+		return struct {
+			Kind string `json:"kind"`
+			ID   int64  `json:"id"`
+			Job
+		}{"run", id, job}
+	}, "result", read)
+	if errors.Is(err, errLimit) {
+		return Result{Error: "Pine 執行逾時，已停止該腳本"}, nil
+	}
+	if err != nil {
+		return Result{}, err
+	}
+	var m message
+	if err = json.Unmarshal(line, &m); err != nil {
+		return Result{}, fmt.Errorf("Pine 選股執行環境回應格式異常：%w", err)
+	}
+	return m.Result, nil
+}
+
+// Candidate is a phrase a script can draw on candles: a line, or part of a
+// line, of a label's text or of a plotshape() or plotchar() marker.
+type Candidate struct {
+	Text string `json:"text"`
+	// label, shape or char.
+	Kinds []string `json:"kinds"`
+	// The source lines that spell the phrase.
+	Lines []int `json:"lines"`
+	// The chart shows a number or other computed text next to the phrase.
+	Dynamic bool `json:"dynamic"`
+}
+
+// Analysis is what a script can draw on candles, read from its syntax tree
+// without running it (web/src/pine-markers.ts).
+type Analysis struct {
+	MS    int    `json:"ms"`
+	Error string `json:"error,omitempty"`
+	Title string `json:"title,omitempty"`
+	// Empty for a script that draws no text.
+	Candidates []Candidate `json:"candidates"`
+	// The calls that draw text on candles.
+	Sinks int `json:"sinks"`
+	// Some text comes from where no literal can be read, so the chart can
+	// show texts Candidates lacks.
+	Dynamic bool `json:"dynamic"`
+}
+
+// Analyze reads the texts a script can draw on candles. The script is parsed,
+// not calculated: the reads are for the libraries it imports. A script that
+// does not compile reports its diagnostic in Analysis.Error.
+func (h *Host) Analyze(ctx context.Context, source string, read Reader) (Analysis, error) {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	line, err := h.exchange(ctx, func(id int64) any {
+		return map[string]any{"kind": "analyze", "id": id, "source": source}
+	}, "analysis", read)
+	if errors.Is(err, errLimit) {
+		return Analysis{Error: "剖析腳本逾時"}, nil
+	}
+	if err != nil {
+		return Analysis{}, err
+	}
+	var analysis Analysis
+	if err = json.Unmarshal(line, &analysis); err != nil {
+		return Analysis{}, fmt.Errorf("Pine 選股執行環境回應格式異常：%w", err)
+	}
+	if analysis.Candidates == nil {
+		analysis.Candidates = []Candidate{}
+	}
+	return analysis, nil
 }

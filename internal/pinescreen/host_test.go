@@ -40,6 +40,24 @@ func TestHostProcess(t *testing.T) {
 	}
 	for {
 		run := next()
+		if run["kind"] == "analyze" {
+			source, _ := run["source"].(string)
+			analysis := map[string]any{"kind": "analysis", "id": run["id"], "ms": 3}
+			switch {
+			case strings.Contains(source, "broken"):
+				analysis["error"] = "第 3 行：語法錯誤"
+			case strings.Contains(source, "import"):
+				say(map[string]any{"kind": "read", "id": 9, "path": "/pine-libraries/TradingView/ta/14"})
+				library, _ := json.Marshal(next()["body"])
+				analysis["title"], analysis["sinks"], analysis["dynamic"] = string(library), 2, true
+				analysis["candidates"] = []map[string]any{{"text": "帶量主攻", "kinds": []string{"label"}, "lines": []int{12, 30}, "dynamic": false},
+					{"text": "分數:", "kinds": []string{"label", "shape"}, "lines": []int{40}, "dynamic": true}}
+			default:
+				analysis["sinks"], analysis["dynamic"] = 0, false
+			}
+			say(analysis)
+			continue
+		}
 		if run["kind"] != "run" {
 			continue
 		}
@@ -130,5 +148,42 @@ func TestHostStartsAgainAfterATimeoutOrAnExit(t *testing.T) {
 	again, err := host.Run(context.Background(), Job{Symbol: "2330"}, read)
 	if err != nil || again.Error != "" || again.Bars != 500 {
 		t.Fatal(err, fmt.Sprintf("%+v", again))
+	}
+}
+
+func TestHostAnalyzeReadsWhatAScriptCanDraw(t *testing.T) {
+	host := helperHost(nil)
+	defer host.Close()
+	var paths []string
+	read := func(_ context.Context, path string) (int, []byte) {
+		paths = append(paths, path)
+		return 200, []byte(`{"source":"library"}`)
+	}
+	found, err := host.Analyze(context.Background(), "//@version=6\nimport TradingView/ta/14", read)
+	if err != nil || found.Error != "" {
+		t.Fatal(err, found.Error)
+	}
+	if len(paths) != 1 || paths[0] != "/pine-libraries/TradingView/ta/14" || found.Title != `{"source":"library"}` {
+		t.Fatalf("reads %v title %q", paths, found.Title)
+	}
+	if found.Sinks != 2 || !found.Dynamic || len(found.Candidates) != 2 || found.Candidates[0].Text != "帶量主攻" ||
+		len(found.Candidates[0].Lines) != 2 || found.Candidates[0].Lines[1] != 30 || found.Candidates[0].Dynamic ||
+		len(found.Candidates[1].Kinds) != 2 || !found.Candidates[1].Dynamic {
+		t.Fatalf("%+v", found)
+	}
+	// A script that does not compile is the script's matter, not the process's.
+	broken, err := host.Analyze(context.Background(), "broken", read)
+	if err != nil || broken.Error != "第 3 行：語法錯誤" {
+		t.Fatal(err, broken)
+	}
+	// A script without texts has an empty list, not a missing one.
+	plain, err := host.Analyze(context.Background(), "plot(close)", read)
+	if err != nil || plain.Error != "" || plain.Candidates == nil || len(plain.Candidates) != 0 || plain.Sinks != 0 {
+		t.Fatal(err, plain)
+	}
+	// The same process goes on to calculate stocks.
+	result, err := host.Run(context.Background(), Job{Symbol: "2330", Labels: true}, read)
+	if err != nil || len(result.Labels) != 2 {
+		t.Fatal(err, result)
 	}
 }

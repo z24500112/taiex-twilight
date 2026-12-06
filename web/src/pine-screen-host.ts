@@ -11,9 +11,12 @@
 //        {kind:'result',id,...}                  (see ScreenResult)
 // A run with labels:true is the Pine script notification's: it also reports
 // the texts the chart shows on the last closed bar, and how many bars each
-// request for other candles returned.
+// request for other candles returned. The notification also asks, before any
+// run, which texts a script can draw on candles:
+//   in:  {kind:'analyze',id,source}
+//   out: {kind:'analysis',id,...}                (see AnalysisResult)
 import {Worker} from 'node:worker_threads'
-import {readFileSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {createInterface} from 'node:readline'
 import {join} from 'node:path'
@@ -25,8 +28,11 @@ import {indexSymbolInfo} from './pine-index-symbols.ts'
 import {footprintSource} from './pine-footprints.ts'
 import type {SessionDate} from './pine-periods.ts'
 import {lastBarLabels,type LastLabel} from './pine-last-labels.ts'
+import type {MarkerAnalysis} from './pine-markers.ts'
 
-type Run = {kind:'run';id:number;source:string;symbol:string;timeframe:string;date:string;bars:number
+type Analyze = {kind:'analyze';id:number;source:string}
+export type AnalysisResult = {kind:'analysis';id:number;ms:number;error?:string;title?:string} & Partial<MarkerAnalysis>
+type Run ={kind:'run';id:number;source:string;symbol:string;timeframe:string;date:string;bars:number
   inputs?:Record<string,unknown>;requestLimit?:40|64;labels?:boolean}
 type Value = number|null
 type Candle = {time:number;open:Value;high:Value;low:Value;close:Value;volume:Value}
@@ -39,6 +45,9 @@ export type ScreenResult = {kind:'result';id:number;ms:number;error?:string;tick
 // here, as one stock's reads come from the same machine.
 const runLimit = 120_000
 const runtime = readFileSync(join(__dirname,'pine-runtime.js'),'utf8')
+// The reading of a script's texts (src/pine-markers-addon.ts), where installed.
+const markersPath = join(__dirname,'pine-markers-addon.js')
+const markersAddon = existsSync(markersPath) ? readFileSync(markersPath,'utf8') : undefined
 const shim = `const {parentPort}=require('node:worker_threads');global.self=global;
 self.postMessage=m=>parentPort.postMessage(m);parentPort.on('message',data=>self.onmessage({data}));`
 const send = (message:object) => process.stdout.write(JSON.stringify(message)+'\n')
@@ -162,6 +171,56 @@ async function screen(job:Run): Promise<ScreenResult> {
   }
 }
 
+/** The texts a script can draw on candles, read from its syntax tree as the
+ *  worker prepares it. Nothing is calculated and no candles are read. */
+async function analyze(job:Analyze): Promise<AnalysisResult> {
+  const started = performance.now(), scope = new AbortController()
+  let worker: Worker | undefined
+  try {
+    if (!markersAddon) throw Error('這個版本沒有安裝 Pine 標記文字的剖析')
+    const live = new Worker(shim+runtime+'\n'+markersAddon,{eval:true})
+    worker = live
+    const prepared = new Promise<{markers?:MarkerAnalysis;failed?:string;title?:string}>((resolve,reject) => {
+      let markers: MarkerAnalysis | undefined, failed: string | undefined
+      live.on('error',reject)
+      live.on('message',message => {
+        switch (message.kind) {
+          // A script is parsed more than once; each tree is the same script.
+          case 'markers': markers = message.value; failed = message.error; break
+          case 'reply':
+            if (message.error) reject(Error(message.error))
+            else resolve({markers,failed,title:typeof message.value?.meta?.title==='string'?message.value.meta.title:undefined})
+            break
+          case 'error': case 'fatal': reject(Error(message.message)); break
+          case 'read': {
+            // Preparing reads only the libraries the script imports.
+            const [a,b,c] = message.args
+            const data = message.resource==='library'
+              ? read<{source:string}>('/pine-libraries/'+[a,b,String(c)].map(encodeURIComponent).join('/'),{signal:scope.signal}).then(found=>found.source)
+              : Promise.reject(Error('剖析腳本時不讀取行情資料'))
+            void data.then(value=>live.postMessage({kind:'data',id:message.id,value}),
+              error=>live.postMessage({kind:'data',id:message.id,error:String(error?.message??error),status:error?.status}))
+            break
+          }
+        }
+      })
+    })
+    live.postMessage({kind:'prepare',source:job.source,instanceId:'notify',id:1})
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const {markers,failed,title} = await Promise.race([prepared,new Promise<never>((_,reject)=>{
+      timer = setTimeout(()=>reject(Error('剖析腳本逾時')),runLimit)
+    })]).finally(()=>clearTimeout(timer))
+    if (!markers) throw Error(failed || '無法讀取這份腳本的語法樹')
+    return {kind:'analysis',id:job.id,ms:Math.round(performance.now()-started),...(title===undefined?{}:{title}),...markers}
+  } catch (error) {
+    return {kind:'analysis',id:job.id,ms:Math.round(performance.now()-started),error:error instanceof Error?error.message:String(error)}
+  } finally {
+    scope.abort()
+    void worker?.terminate()
+    for (const [id,slot] of reads) {reads.delete(id);slot.reject(Error('已停止'))}
+  }
+}
+
 // One stock at a time, in the order the runs arrive.
 let queue = Promise.resolve()
 createInterface({input:process.stdin}).on('line',line => {
@@ -169,5 +228,6 @@ createInterface({input:process.stdin}).on('line',line => {
   const message = JSON.parse(line)
   if (message.kind === 'data') answer(message)
   else if (message.kind === 'run') queue = queue.then(async () => {send(await screen(message))})
+  else if (message.kind === 'analyze') queue = queue.then(async () => {send(await analyze(message))})
 }).on('close',()=>process.exit(0))
 send({kind:'ready',runtime:createHash('sha256').update(runtime).digest('hex')})
