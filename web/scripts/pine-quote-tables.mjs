@@ -59,7 +59,7 @@ export function verifyTableRows(run,view,runtime,renderer,read) {
       runtime && runtime!==run.runtime_sha256 || !validHash(view.renderer_sha256) ||
       renderer && renderer!==view.renderer_sha256) return
   if (digest(JSON.stringify([run.cases,run.repeated]))!=='1c4f1e3b7a19596754ec3406b592cc596daecf311eab880f2d544dc08d5f3c14' ||
-      digest(JSON.stringify([view.charts,view.borders]))!=='7f213c08cf6cba05129dd45d0611749cf0947b9c26e773d9c20cb96cce812f11') return
+      digest(JSON.stringify([view.charts,view.borders]))!=='5a848d70e6379948803df5499aa72e4dece44f526dfaf07cd8e0a493a512957a') return
   const raw=read(name,hash)
   const before=read('pine-site-taiwan-table-row-metrics-20261202-before.json.gz',
     '6699b53226976757704e9e6320b1932fae846ddb8ccbcf9ff770068fc1f8f884')

@@ -9217,7 +9217,7 @@
     "events_db_sha256": "27c1d218771e7d7898a127c07953e0630cf09b8319c2558882241193a0afd6e5",
     "official_block_sha256": "2605c535505b262c5424503206a2c0402ce2c33964cb335440805fed410632dd"
   },
-  "runtime_sha256": "63fe314f37c0d795e336500b893854c5eaaa716118c5713bfe1c238c2aac1728",
+  "runtime_sha256": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
   "dividendHistory": [
     {
       "id": "v4-1D",
