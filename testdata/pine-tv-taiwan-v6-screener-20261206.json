@@ -1,0 +1,68 @@
+{
+ "captured": "2026-12-06",
+ "through": "2026-12-04",
+ "page": "https://www.tradingview.com/pine-screener/",
+ "indicator": {
+  "title": "P screener probe",
+  "saved": "private script in the user's TradingView account",
+  "program": "pine-tv-taiwan-v6-screener-20261206.pine",
+  "source_sha256": "9d1190c15c02e7f1a5b9fa17a0ca5e6c34035d8558a1337e760ceb3a1166273f"
+ },
+ "scans": [
+  {
+   "id": "tw50-1d",
+   "source": "FTSE TWSE Taiwan 50 (TW50)",
+   "timeframe": "1D",
+   "filters": [],
+   "file": "pine-tv-taiwan-v6-screener-20261206-tw50-1d.json",
+   "sha256": "ba8405805b48e23ab0da0af438324caa1aec37add56c11c49c7d3e54544f0cb2",
+   "rows": 50,
+   "note": "Columns close data window and up shape were switched on by hand after the scan"
+  },
+  {
+   "id": "tw50-1d-filtered",
+   "source": "FTSE TWSE Taiwan 50 (TW50)",
+   "timeframe": "1D",
+   "filters": [
+    "close all Above Value 500",
+    "Up bar True"
+   ],
+   "file": "pine-tv-taiwan-v6-screener-20261206-tw50-1d-filtered.json",
+   "sha256": "c1290bedbad37b5f8ab86b0c06eaf4dd064eaa340d39b6c01cc2112a2e57f1bf",
+   "rows": 1
+  }
+ ],
+ "observed": {
+  "filterTemplates": "first 10 plots in source order, whatever their display, then the first 2 alertcondition() calls",
+  "defaultColumns": "first 10 plots whose display includes display.pine_screener (display.all or display.pine_screener)",
+  "otherColumns": "every plot, plotshape and plotchar can be switched on; values are computed regardless of display; alertcondition() is not a column",
+  "numbers": "two decimals with digit grouping by default; a plot precision sets the decimals; format.volume abbreviates (K, M); plotshape/plotchar read 1.00 or 0.00",
+  "bars": "bar_index of the row is 499: the last 500 bars are computed",
+  "row": "the last closed daily bar (2026-12-04 on a Sunday), barstate.isconfirmed true",
+  "operators": [
+   "Above",
+   "Above or equal",
+   "Below",
+   "Below or equal",
+   "Above %",
+   "Below %",
+   "Crosses",
+   "Crosses up",
+   "Crosses down",
+   "Between",
+   "Outside",
+   "Equal"
+  ],
+  "operands": [
+   "Value",
+   "Price",
+   "High",
+   "Low",
+   "Open",
+   "any other plot"
+  ],
+  "alertFilter": "True only",
+  "combination": "all filters must hold (AND)",
+  "rescan": "changing a filter shows \"Rescan to update the results\""
+ }
+}
