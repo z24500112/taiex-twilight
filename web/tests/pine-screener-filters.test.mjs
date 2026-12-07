@@ -54,12 +54,15 @@ test('columns, templates and numbers follow the Pine Screener', () => {
   const {columns,alerts} = screenColumns([{symbol:'1',name:'',market:'',status:'matched',plots,alerts:[{title:'A'},{title:'B'},{title:'C'}]}])
   assert.deepEqual(defaultColumns(columns), ['plot_0','plot_2','plot_3','plot_4','plot_5','plot_6','plot_7','plot_8','plot_9','plot_10'])
   assert.deepEqual(filterTemplates(columns, alerts), {plots: plots.slice(0,10).map(p=>p.id), alerts: ['A','B']})
-  // Measured on 2026-12-06: 977.00, 1,200.00, 8.2333, 21.87M, 814.08K; −1.00 and — on 2026-12-07.
+  // Measured on 2026-12-06: 977.00, 1,200.00, 8.2333, 21.87 M, 814.08 K; −1.00 and — on 2026-12-07.
   assert.equal(formatScreenValue(977, {}), '977.00')
   assert.equal(formatScreenValue(1200, {}), '1,200.00')
   assert.equal(formatScreenValue(8.23333, {precision:4}), '8.2333')
-  assert.equal(formatScreenValue(21_870_000, {format:'volume'}), '21.87M')
-  assert.equal(formatScreenValue(814_080, {format:'volume'}), '814.08K')
+  assert.equal(formatScreenValue(21_870_000, {format:'volume'}), '21.87 M')
+  assert.equal(formatScreenValue(814_080, {format:'volume'}), '814.08 K')
+  // Trailing zeros go, as in 14.5 M (2002) and 3.2 M (2379) on 2026-12-06.
+  assert.equal(formatScreenValue(14_499_711, {format:'volume'}), '14.5 M')
+  assert.equal(formatScreenValue(3_000_000, {format:'volume'}), '3 M')
   assert.equal(formatScreenValue(-1, {}), '\u22121.00')
   assert.equal(formatScreenValue(null, {}), '—')
 })

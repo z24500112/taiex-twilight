@@ -31,17 +31,18 @@ export function filterTemplates(columns: ScreenColumn[], alerts: string[]) {
   return {plots: columns.slice(0, 10).map(column => column.id), alerts: alerts.slice(0, 2)}
 }
 
-const grouped = (value: number, digits: number) => value.toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits})
+const grouped = (value: number, digits: number, least = digits) => value.toLocaleString('en-US', {minimumFractionDigits: least, maximumFractionDigits: digits})
 const sign = (text: string) => text.replace(/^-/, '−')
 
 /** A cell as the Pine Screener writes it: two decimals with grouping, a
- *  declared precision, K and M for format.volume, and — for na. */
+ *  declared precision, K and M for format.volume (up to two decimals, then a
+ *  space), and — for na. */
 export function formatScreenValue(value: Value | undefined, column: Pick<ScreenColumn,'precision'|'format'>) {
   if (value == null || !Number.isFinite(value)) return '—'
   if (column.format === 'volume') {
     const size = Math.abs(value)
     for (const [unit, scale] of [['B', 1e9], ['M', 1e6], ['K', 1e3]] as const)
-      if (size >= scale) return sign(grouped(value / scale, 2)) + unit
+      if (size >= scale) return sign(grouped(value / scale, 2, 0)) + ' ' + unit
   }
   if (column.format === 'percent') return sign(grouped(value, column.precision ?? 2)) + '%'
   return sign(grouped(value, column.precision ?? 2))
