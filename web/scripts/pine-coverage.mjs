@@ -5571,6 +5571,29 @@ function verifiedTaiwanReplayInput(name,digest) {
   if(sha256(bytes)===digest)return bytes
 }
 
+// Phase D of web/pine-screener.md: the site's Pine Screener scans of TW50 on
+// 2026-12-04, run on this runtime, against TradingView's scan of the same
+// probe. The default columns are the first ten outputs whose display includes
+// display.pine_screener, as TradingView listed them, and the output shown only
+// in the screener reads the same on every stock (two decimals with grouping).
+function taiwanScreenerEvidence(hash) {
+  const site=verifiedTaiwanReplayInput('pine-site-taiwan-v6-screener-20261204-runs.json','404bc784393156ddf3603c9e9ff28e8d41240c91fd11dd6a189cacbd4cb5eee8')
+  const scan=verifiedTaiwanReplayInput('pine-tv-taiwan-v6-screener-20261206-tw50-1d.json','ba8405805b48e23ab0da0af438324caa1aec37add56c11c49c7d3e54544f0cb2')
+  if(!hash||!site||!scan)return false
+  const runs=JSON.parse(site).runs, tradingView=JSON.parse(scan)
+  if(!runs.every(run=>run.runtime_sha256===hash))return false
+  const run=runs.find(run=>run.program==='pine-tv-taiwan-v6-screener-20261206.pine')
+  const plots=run?.rows.find(row=>row.plots)?.plots
+  const header=tradingView.header.slice(1).filter(Boolean)
+  if(!plots||JSON.stringify(plots.filter(plot=>plot.screener).slice(0,10).map(plot=>plot.title))!==JSON.stringify(header))return false
+  const column=header.indexOf('close screener only')+1
+  const written=value=>value==null?'—':value.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+  return column>0&&tradingView.rows.length===50&&tradingView.rows.every(cells=>{
+    const row=run.rows.find(row=>row.symbol===cells[0].split(' ')[0])
+    return row?.status==='matched'&&written(row.plots.find(plot=>plot.title==='close screener only')?.value)===cells[column]
+  })
+}
+
 function taiwanHourlyArrayEvidence(hash, rendererHash) {
   const file = new URL('pine-taiwan-hourly-arrays.json',parityDirectory)
   if (!existsSync(file)) return
@@ -12342,6 +12365,8 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
       'display.pine_screener':'已核對台股圖表上的顯示位置與集合運算。原生 Pine Screener 欄位待驗證',
     }
     const verifiedDisplayNames=new Set(['display.none','display.pane','display.status_line','display.data_window',...Object.keys(pendingDisplay)])
+    const screenerVerified=taiwanScreenerEvidence(hash)
+    if(screenerVerified)delete pendingDisplay['display.pine_screener']
     const polylines=existsSync(polylineFile)&&taiwanPolylineEvidence(JSON.parse(readFileSync(polylineFile)),hash)
     const collectionFile=new URL('pine-taiwan-polyline-collection.json',parityDirectory)
     const collection=existsSync(collectionFile)&&taiwanPolylineCollectionEvidence(JSON.parse(readFileSync(collectionFile)),hash)
@@ -12544,7 +12569,8 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
       }
       if(displayVerified&&row.kind==='Constants'&&verifiedDisplayNames.has(row.name)){
         row.status=displayRendered?(pendingDisplay[row.name]??'已通過官方對照'):'已核對台股 v6 原生顯示位置運算，個股頁畫面待核對'
-        row.evidence=[row.evidence,'pine-taiwan-display.json · v6',displayRendered&&'pine-taiwan-display-legend.json'].filter(Boolean).join(' · ')
+        row.evidence=[row.evidence,'pine-taiwan-display.json · v6',displayRendered&&'pine-taiwan-display-legend.json',
+          screenerVerified&&row.name==='display.pine_screener'&&'pine-site-taiwan-v6-screener-20261204-runs.json · TradingView Pine Screener'].filter(Boolean).join(' · ')
       }
       const polylineScope=polylines&&polylineScopes.get(row.name)
       if(polylineScope){

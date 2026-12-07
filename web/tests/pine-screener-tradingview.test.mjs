@@ -22,6 +22,14 @@ const pending = new Set([
   '78 2801 2025-03','78 2801 2025-06','78 2801 2025-09','78 5880 2026-03',
 ])
 
+test('the default columns are the ones TradingView listed', () => {
+  // The first ten outputs whose display includes display.pine_screener.
+  const run = site.runs.find(run => run.program === 'pine-tv-taiwan-v6-screener-20261206.pine')
+  const plots = run.rows.find(row => row.plots).plots
+  assert.deepEqual(plots.filter(plot => plot.screener).slice(0, 10).map(plot => plot.title),
+    testdata(run.tradingview).header.slice(1).filter(Boolean))
+})
+
 test('the site scans read as TradingView scanned the same scripts', () => {
   let compared = 0
   const differing = []

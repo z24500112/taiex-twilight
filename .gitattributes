@@ -444,3 +444,4 @@ testdata/pine-site-taiwan-v6-missing-data-20261206-api.json text eol=lf
 testdata/pine-tv-taiwan-v6-screener-*.pine text eol=lf
 testdata/pine-tv-taiwan-v6-screener-*.json text eol=lf
 internal/httpapi/pine_libraries/*.pine text eol=lf
+testdata/pine-site-taiwan-v6-screener-*.json text eol=lf

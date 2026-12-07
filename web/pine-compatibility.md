@@ -627,7 +627,7 @@ node --experimental-strip-types web/tests/browser/pine-taiwan-minute-constituent
 
 原生 v6 可以區分五個具名顯示位置的聯集和 `display.all`。對 64 種可區分的集合，八支原稿逐一核對了 4,096 組運算元的聯集、兩個方向的差集與相等判斷。修正前有 6,909 個同輸入數值不同。修正後 21,595 個同輸入數值均逐棒吻合，七個診斷也對上原生訊息、代碼與位置。使用完整本站行情時，仍有 395 個數值差異。例如台灣時間 2026 年 11 月 27 日 09:55 的台積電五分鐘 K，TradingView 記錄 107,000 股，本站記錄 219,000 股。報告保留了兩邊的輸入。[修正前報告](../testdata/pine-site-taiwan-display-20261128-before.json.gz) · [逐棒報告](../reports/pine-taiwan-display.json)
 
-透過個股頁實際套用八支原稿，狀態列與資料視窗均對上 TradingView 的日 K 讀值。七個常數分別傳入 `plot` 時，已用兩站截圖逐色核對圖線和價格標籤出現的位置。密集價格標籤的排列、Pine Screener 欄位，以及缺少相同分鐘行情的區段均保留待驗證。[個股頁核對結果](../reports/pine-taiwan-display-legend.json)
+透過個股頁實際套用八支原稿，狀態列與資料視窗均對上 TradingView 的日 K 讀值。七個常數分別傳入 `plot` 時，已用兩站截圖逐色核對圖線和價格標籤出現的位置。密集價格標籤的排列，以及缺少相同分鐘行情的區段均保留待驗證。Pine Screener 欄位已在 2026 年 12 月 7 日以選股器比對通過，見[選股器的兩邊對照](pine-screener.md#兩邊對照階段-d)。[個股頁核對結果](../reports/pine-taiwan-display-legend.json)
 
 ```sh
 node --experimental-strip-types web/tests/browser/pine-taiwan-display.cjs web/dist/pine-preview reports/pine-taiwan-display.json
@@ -1700,7 +1700,7 @@ node --experimental-strip-types scripts/pine-taiwan-legacy-colors.cjs web/dist/p
 - 價格標籤：數值相近的標籤依數值上下錯開，每串以原本位置的平均值為中心，主圖價格標籤也一起排列；數值相同時，後畫的標籤在上。
 - 座標數字：依使用者決定，只在進階分析的圖表採用 TradingView 的寫法。主圖座標、最新價與十字游標的價格加上千分位，小數位數依股價跳動單位，例如台積電跳動 5 元時顯示「2,600」，不再補成「2600.00」。宣告了 `precision` 的副圖依宣告的位數。圖例與資料視窗維持原格式。沒有宣告 `precision` 的副圖，TradingView 依數值的有效位數混用一位與兩位小數，例如「125.0」與「50.00」；本站維持兩位小數，這個差異列在索引的 axis-default 截圖。
 
-本站在 WebGL2 與 Canvas 2D 兩種圖表後端各畫 17 張。十字與圓點的六種 linewidth，以及柱子在 30、85、200 根 K 棒下的像素量測，都與 TradingView 截圖相同。並排檢查的結論逐列記在檢查檔，綁定兩邊每張圖的 SHA-256 與本站建置；其中 17 列已通過。`display.pine_screener` 在圖表上兩邊都不顯示，Pine Screener 的欄位要等本站選股器完成後才能比對。TradingView 截圖最上方印有帳號名稱的一行已裁掉。[探針與 TradingView 截圖](../testdata/pine-tv-taiwan-v6-looks-20261206.json) · [並排檢查結論](../testdata/pine-taiwan-v6-looks-20261206-verdicts.json) · [本站截圖與量測](../reports/pine-taiwan-v6-looks-legend.json)
+本站在 WebGL2 與 Canvas 2D 兩種圖表後端各畫 17 張。十字與圓點的六種 linewidth，以及柱子在 30、85、200 根 K 棒下的像素量測，都與 TradingView 截圖相同。並排檢查的結論逐列記在檢查檔，綁定兩邊每張圖的 SHA-256 與本站建置；其中 17 列已通過。`display.pine_screener` 在圖表上兩邊都不顯示。Pine Screener 的欄位改由本站選股器與 TradingView 逐格比對。TradingView 截圖最上方印有帳號名稱的一行已裁掉。[探針與 TradingView 截圖](../testdata/pine-tv-taiwan-v6-looks-20261206.json) · [並排檢查結論](../testdata/pine-taiwan-v6-looks-20261206-verdicts.json) · [本站截圖與量測](../reports/pine-taiwan-v6-looks-legend.json)
 
 重做本站截圖時，設定 `PINE_WEB_DIST`、`TEST_DATABASE_URL`、`PINE_QA_SCOPE=taiwan-v6-looks` 和 `PINE_LOOKS_RECEIPT=<輸出檔>`，執行 `go test -run '^TestPineWorkspaceBrowser$' ./internal/httpapi`。逐張看過後，再以 `node scripts/pine-look-review.mjs <輸出檔>` 保存。
 
