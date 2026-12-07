@@ -10,15 +10,10 @@ import {formatScreenValue} from '../src/pine-screener.ts'
 const testdata = file => JSON.parse(readFileSync(new URL('../../testdata/'+file, import.meta.url), 'utf8'))
 const site = testdata('pine-site-taiwan-v6-screener-20261204-runs.json')
 
-// The cells that still differ, all pending in web/pine-screener.md: 1605's
+// The cells that still differ, pending in web/pine-screener.md: 1605's
 // rights issue of 2025-06-04, which TradingView prices from the close of the
-// ex-rights day itself, and stock dividend ratios a hair off TradingView's in
-// the fourth decimal.
-const pending = new Set([
-  ...['2024-12','2025-03','2025-06'].map(month => `85 1605 ${month}`),
-  '85 2884 2024-12','85 2884 2025-03','85 2884 2025-06','85 2892 2024-12','85 2892 2025-03',
-  '85 2801 2025-03','85 2801 2025-06','85 2801 2025-09','85 5880 2026-03',
-])
+// ex-rights day itself.
+const pending = new Set(['2024-12','2025-03','2025-06'].map(month => `89 1605 ${month}`))
 
 test('the default columns are the ones TradingView listed', () => {
   // The first ten outputs whose display includes display.pine_screener.

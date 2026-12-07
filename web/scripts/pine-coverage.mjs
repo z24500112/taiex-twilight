@@ -5577,7 +5577,7 @@ function verifiedTaiwanReplayInput(name,digest) {
 // display.pine_screener, as TradingView listed them, and the output shown only
 // in the screener reads the same on every stock (two decimals with grouping).
 function taiwanScreenerEvidence(hash) {
-  const site=verifiedTaiwanReplayInput('pine-site-taiwan-v6-screener-20261204-runs.json','a28a590596bbd51f128f311a67d8d1c8771b04375f9d9bd6c7e18428b6ab6d99')
+  const site=verifiedTaiwanReplayInput('pine-site-taiwan-v6-screener-20261204-runs.json','459a4302fbb287575e3b0553d1a8e36c493a7637fb1c002efd755d17fae94d23')
   const scan=verifiedTaiwanReplayInput('pine-tv-taiwan-v6-screener-20261206-tw50-1d.json','ba8405805b48e23ab0da0af438324caa1aec37add56c11c49c7d3e54544f0cb2')
   if(!hash||!site||!scan)return false
   const runs=JSON.parse(site).runs, tradingView=JSON.parse(scan)
