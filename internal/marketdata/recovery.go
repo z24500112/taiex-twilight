@@ -10,6 +10,9 @@ func (w *Worker) recoverIntraday(ctx context.Context, now time.Time) error {
 	if e := w.S.DiscoverRecoveryGaps(ctx, now); e != nil {
 		return e
 	}
+	if e := w.S.AuditStockSessions(ctx, now); e != nil {
+		return e
+	}
 	if e := w.S.RefreshRecoveries(ctx, now); e != nil {
 		return e
 	}

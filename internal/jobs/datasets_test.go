@@ -112,8 +112,10 @@ func TestSponsorStorageAndCollector(t *testing.T) {
 	if e := s.DB.QueryRow(ctx, `SELECT open,high,low,close,volume FROM sampled_minutes WHERE symbol='0050'`).Scan(&o, &h, &l, &close, &volume); e != nil {
 		t.Fatal(e)
 	}
-	if o != 100 || h != 102 || l != 100 || close != 102 || volume != nil {
-		t.Fatalf("sampled extrema/unknown initial volume: %v %v %v %v %v", o, h, l, close, volume)
+	// The day's first snapshot falls in the opening minute, so its cumulative
+	// 10 lots and the next 2 are that minute's volume.
+	if o != 100 || h != 102 || l != 100 || close != 102 || volume == nil || *volume != 12000 {
+		t.Fatalf("sampled extrema/opening volume: %v %v %v %v %v", o, h, l, close, volume)
 	}
 	// A replay and an older snapshot must not add another observation.
 	if _, e := c.Save(ctx, rows, now.Add(10*time.Second)); e != nil {

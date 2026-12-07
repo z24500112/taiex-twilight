@@ -2,6 +2,10 @@ package jobs
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"sort"
+	"strings"
 	"twstock/internal/provider"
 	"twstock/internal/store"
 )
@@ -28,18 +32,40 @@ func (w *Worker) scheduleMinuteCorrections(ctx context.Context, published string
 	if err != nil {
 		return err
 	}
+	// Gaps without a job: one stock gets its own urgent job as before. The
+	// whole-market audit can find thousands on a day the hourly limit cut the
+	// session, so they share one job per day, behind the daily imports.
+	unscheduled := map[[2]string][]store.RecoveryTarget{}
 	for _, t := range targets {
 		id, err := w.S.RecoveryJob(ctx, t, now)
 		if err != nil {
 			return err
 		}
 		if id == 0 {
-			id, err = w.scheduleDatasetOnce(ctx, store.RecoveryKey(t, now), Params{Purpose: "intraday-recovery", Start: t.Date, End: t.Date, Symbols: []string{t.Symbol}, Datasets: []string{t.Dataset}})
-			if err != nil {
-				return err
-			}
+			unscheduled[[2]string{t.Date, t.Dataset}] = append(unscheduled[[2]string{t.Date, t.Dataset}], t)
+			continue
 		}
-		if id != 0 {
+		if err = w.S.LinkRecovery(ctx, t, id, now); err != nil {
+			return err
+		}
+	}
+	for scope, group := range unscheduled {
+		key, p := store.RecoveryKey(group[0], now), Params{Purpose: "intraday-recovery", Start: scope[0], End: scope[0], Symbols: []string{group[0].Symbol}, Datasets: []string{scope[1]}}
+		if len(group) > 1 {
+			symbols := make([]string, len(group))
+			for i, t := range group {
+				symbols[i] = t.Symbol
+			}
+			sort.Strings(symbols)
+			sum := sha256.Sum256([]byte(strings.Join(symbols, ",")))
+			key = "intraday-recovery-audit:" + scope[1] + ":" + scope[0] + ":" + hex.EncodeToString(sum[:8])
+			p.Purpose, p.Symbols = "intraday-recovery-audit", symbols
+		}
+		id, err := w.scheduleDatasetOnce(ctx, key, p)
+		if err != nil {
+			return err
+		}
+		for _, t := range group {
 			if err = w.S.LinkRecovery(ctx, t, id, now); err != nil {
 				return err
 			}

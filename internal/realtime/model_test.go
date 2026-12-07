@@ -282,8 +282,20 @@ func TestSnapshotUnitsAndVolumeGaps(t *testing.T) {
 	if !ok || *q.TotalVolume != 10000 || *q.ChangeRate != 1.5 {
 		t.Fatalf("quote: %+v", q)
 	}
-	if v, missing := VolumeDelta(nil, q); v != nil || !missing {
-		t.Fatal("first observation invented volume")
+	// Inside the opening minute the day's first cumulative volume is the
+	// minute's volume; a first snapshot later in the session knows none.
+	if v, missing := VolumeDelta(nil, q); missing || v == nil || *v != 10000 {
+		t.Fatal("opening minute lost its volume", v, missing)
+	}
+	yesterday := q
+	yesterday.TradingDate = "2026-11-03"
+	if v, missing := VolumeDelta(&yesterday, q); missing || v == nil || *v != 10000 {
+		t.Fatal("previous day's quote hid the opening volume", v, missing)
+	}
+	late := q
+	late.FetchedAt = at("09:01:00")
+	if v, missing := VolumeDelta(nil, late); v != nil || !missing {
+		t.Fatal("first observation after the opening minute invented volume")
 	}
 	prev := q
 	q.FetchedAt = at("09:00:20")

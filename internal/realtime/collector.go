@@ -182,7 +182,16 @@ func InSession(t time.Time, market string) bool {
 	}
 	return (m >= 540 && m <= 815) || (m >= 870 && m <= 871)
 }
+
+// VolumeDelta is the volume a snapshot adds to its minute. The day's first
+// snapshot has nothing to subtract from; inside the opening minute its
+// cumulative volume is all traded since the open, the opening auction
+// included, so it is that minute's volume. Later, it is unknown.
 func VolumeDelta(previous *Quote, q Quote) (*int64, bool) {
+	if (previous == nil || previous.TradingDate != q.TradingDate) && q.TotalVolume != nil && openingMinute(q.FetchedAt) {
+		v := *q.TotalVolume
+		return &v, false
+	}
 	if previous == nil || previous.TradingDate != q.TradingDate || q.TotalVolume == nil || previous.TotalVolume == nil {
 		return nil, true
 	}
@@ -191,6 +200,12 @@ func VolumeDelta(previous *Quote, q Quote) (*int64, bool) {
 		return nil, true
 	}
 	return &delta, false
+}
+
+// openingMinute is 09:00 in Taipei, when every market's session opens.
+func openingMinute(t time.Time) bool {
+	t = t.In(Taipei)
+	return t.Hour() == 9 && t.Minute() == 0
 }
 func (c *Collector) Save(ctx context.Context, rows []map[string]any, now time.Time) (int, error) {
 	infos, e := c.S.JSON(ctx, `SELECT jsonb_build_object('symbol',symbol,'name',name,'market',market,'kind',kind,'industry',industry) FROM instruments`)

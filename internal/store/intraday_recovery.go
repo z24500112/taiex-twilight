@@ -131,7 +131,12 @@ func (s *Store) RefreshRecoveries(ctx context.Context, now time.Time) error {
 type RecoveryTarget struct{ Kind, Symbol, Dataset, Date string }
 
 func (s *Store) RecoveryTargets(ctx context.Context, kind string, now time.Time) ([]RecoveryTarget, error) {
-	rows, e := s.DB.Query(ctx, `SELECT DISTINCT kind,symbol,dataset,query_date::text FROM intraday_recovery WHERE kind=$1 AND due_at<=$2 AND state NOT IN ('complete','no_trades','paused') ORDER BY query_date DESC,symbol`, kind, now)
+	// A gap already linked to a job still in progress needs nothing until that
+	// job ends; this keeps a whole-market audit from re-reading thousands of
+	// gaps every minute.
+	rows, e := s.DB.Query(ctx, `SELECT DISTINCT kind,symbol,dataset,query_date::text FROM intraday_recovery r WHERE kind=$1 AND due_at<=$2 AND state NOT IN ('complete','no_trades','paused')
+ AND NOT EXISTS(SELECT 1 FROM jobs j WHERE j.id=r.job_id AND j.state IN ('queued','waiting','running','needs_input'))
+ ORDER BY query_date DESC,symbol`, kind, now)
 	if e != nil {
 		return nil, e
 	}
