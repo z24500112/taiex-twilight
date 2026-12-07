@@ -1009,9 +1009,14 @@ test('the release leaves pending only the listed financial, analyst and decided 
   for(const [key,row] of listed){
     assert.ok(keys.has(key),key)
     assert.match(row.reason,/^(財報|分析師|使用者決定)/)
-    assert.ok(['財報欄位與期間','官方範例財報欄位','Functions','Variables','執行語意','台股逐棒案例'].includes(row.kind),key)
+    assert.ok(['財報欄位與期間','官方範例財報欄位','Annotations','Types','Functions','Variables','執行語意','台股逐棒案例'].includes(row.kind),key)
   }
-  assert.deepEqual([...listed.values()].filter(row=>row.kind==='Functions').map(row=>row.name).sort(),['request.earnings','request.financial'])
+  // Decided on 2026-12-07: no alerts on the site, the footprint and tick
+  // quotes without same-source data, and three requests verified after release.
+  const footprint=['buy_volume','delta','get_row_by_price','poc','rows','sell_volume','total_volume','vah','val'].map(name=>'footprint.'+name)
+  const rows_=['buy_volume','delta','down_price','has_buy_imbalance','has_sell_imbalance','sell_volume','total_volume','up_price'].map(name=>'volume_row.'+name)
+  assert.deepEqual([...listed.values()].filter(row=>row.kind==='Functions').map(row=>row.name).sort(),
+    ['alert','alertcondition',...footprint,'request.currency_rate','request.dividends','request.earnings','request.financial','request.footprint','request.splits',...rows_].sort())
   // Neither the site nor FinMind has analyst ratings or price targets.
   const analyst=[...listed.values()].filter(row=>row.reason.startsWith('分析師'))
   assert.equal(analyst.length,13)
@@ -1024,7 +1029,11 @@ test('the release leaves pending only the listed financial, analyst and decided 
     ['執行語意 use_bar_magnifier','Variables chart.bg_color','Variables chart.fg_color',
       'Variables chart.left_visible_bar_time','Variables chart.right_visible_bar_time','執行語意 calc_on_every_history_tick',
       'Variables syminfo.employees','Variables syminfo.shareholders','Variables syminfo.shares_outstanding_float',
-      '台股逐棒案例 跨股及週線的公司股數、股東數與市值'])
+      '台股逐棒案例 跨股及週線的公司股數、股東數與市值',
+      'Annotations @strategy_alert_message','Variables aggressor_side','Functions alert','Functions alertcondition','Variables ask','Variables bid',
+      'Variables dividends.future_amount','Variables dividends.future_ex_date','Variables dividends.future_pay_date','Types footprint',
+      ...footprint.map(name=>'Functions '+name),'Functions request.currency_rate','Functions request.dividends','Functions request.footprint',
+      'Functions request.splits','Variables runtime.calculation.mode','Types volume_row',...rows_.map(name=>'Functions '+name)])
   // Each listed row names its version, kind, name and reason, once.
   const directory=mkdtempSync(join(tmpdir(),'pine-pending-')), file=join(directory,'pending.json')
   const entry={version:6,kind:'財報欄位與期間',name:'TOTAL_REVENUE/FQ',reason:'財報：本站沒有資料'}
