@@ -1,0 +1,21 @@
+//@version=6
+indicator("P screener prices", overlay = false)
+// The close on the first trading day of ten months inside the screener's
+// 500 daily bars. Against the exchange's unadjusted closes, the ratio shows
+// how the feed adjusts each stock for stock dividends, splits and cash
+// dividends, and from when.
+firstClose(y, m) =>
+    var float v = na
+    if year == y and month == m and na(v)
+        v := close
+    v
+plot(firstClose(2024, 12), "2024-12", precision = 4)
+plot(firstClose(2025, 3), "2025-03", precision = 4)
+plot(firstClose(2025, 6), "2025-06", precision = 4)
+plot(firstClose(2025, 9), "2025-09", precision = 4)
+plot(firstClose(2025, 12), "2025-12", precision = 4)
+plot(firstClose(2026, 3), "2026-03", precision = 4)
+plot(firstClose(2026, 6), "2026-06", precision = 4)
+plot(firstClose(2026, 8), "2026-08", precision = 4)
+plot(firstClose(2026, 9), "2026-09", precision = 4)
+plot(firstClose(2026, 11), "2026-11", precision = 4)

@@ -154,7 +154,8 @@ func hasDatedSplitNotice(code, end string) bool {
 
 const pineSplitHistory = `$3::boolean OR EXISTS(SELECT 1 FROM dataset_records WHERE symbol=$1
 	AND dataset IN ('TaiwanStockSplitPrice','TaiwanStockParValueChange') AND date<=NULLIF($2,'')::date)
-	OR EXISTS(SELECT 1 FROM pine_data_series WHERE function_name='splits' AND symbol IN ('TWSE:'||$1,'TPEX:'||$1))`
+	OR EXISTS(SELECT 1 FROM pine_data_series WHERE function_name='splits' AND symbol IN ('TWSE:'||$1,'TPEX:'||$1))
+	OR (i.kind='stock' AND ` + pineStockDividendHistory + `)`
 
 // TradingView's cross-symbol series puts the 00662 event on the first
 // suspension day. The issuer announced both dates and the 5:1 ratio on
@@ -495,6 +496,11 @@ func loadPineFactors(ctx context.Context, tx pgx.Tx, symbol, code, venue, kind, 
 		rows.Close()
 		if err != nil {
 			return nil, err
+		}
+		if mode == "default" && kind == "stock" {
+			if err = addStockDividendFactors(ctx, tx, code, from, end, cutoff, factors); err != nil {
+				return nil, err
+			}
 		}
 	}
 	for _, event := range archived {
