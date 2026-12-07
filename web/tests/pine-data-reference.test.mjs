@@ -104,6 +104,12 @@ test('v6 quarterly share precision evidence requires the measured residuals, sto
   const report=load('pine-taiwan-quarterly-precision.json'),view=load('pine-taiwan-quarterly-precision-workspace.json')
   const result=taiwanQuarterlyPrecisionEvidence(report,view)
   assert.deepEqual([result.quarters,result.frames,result.remainingCloses,result.remaining],[9,9,15,true])
+  // The view comes from a later stock page build than the financial
+  // regressions; the receipt ties the two by the bodies without build hashes.
+  const receipt=JSON.parse(readFileSync(new URL('../testdata/pine-site-taiwan-quarterly-precision-20261203.json',parityDirectory)))
+  assert.equal(receipt.rebound.renderer_sha256,view.renderer_sha256)
+  assert.notEqual(receipt.rebound.previous_renderer_sha256,view.renderer_sha256)
+  assert.equal(taiwanQuarterlyPrecisionEvidence(report,{...view,renderer_sha256:receipt.rebound.previous_renderer_sha256}),undefined)
   const chart=structuredClone(view)
   chart.charts[0].normalizedLogs_sha256='0'.repeat(64)
   assert.equal(taiwanQuarterlyPrecisionEvidence(report,chart),undefined)

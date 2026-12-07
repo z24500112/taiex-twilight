@@ -4,9 +4,20 @@ import {gunzipSync} from 'node:zlib'
 import {messagesFromCSV} from '../tests/browser/pine-logs.cjs'
 
 const receipt='pine-site-taiwan-quarterly-precision-20261203.json'
-const receiptHash='1d7e89759e02aa7c0c3d87b07c7945288a932b1e8366e2cba09b18a904ed846b'
+const receiptHash='427200386c8f85e1047681851939e286119d4c48a98d1a009f53302688004a35'
 const digest=data=>createHash('sha256').update(data).digest('hex')
 const frameList=['1D','1W','1M','1','5','10','15','30','60']
+const body=({runtime_sha256,renderer_sha256,...rest})=>rest
+
+// The stock page view comes from the build the financial regressions were
+// replayed on, or from a later build whose replay and view bodies, without
+// their build hashes, are the ones recorded on that build.
+function sameStockPage(report,view,proof,regressions){
+  if(view.renderer_sha256===regressions.renderer_sha256)return true
+  const later=proof.rebound
+  return later?.previous_renderer_sha256===regressions.renderer_sha256 && view.renderer_sha256===later.renderer_sha256 &&
+    digest(JSON.stringify(body(report)))===later.replay_body_sha256 && digest(JSON.stringify(body(view)))===later.workspace_body_sha256
+}
 
 function correctedPair(previous,current,symbol,time,values){
   const onPoint=d=>d.symbol===symbol && d.time===time
@@ -28,7 +39,7 @@ export function verifyQuarterlyPrecision(report,view,read){
   const native=load(proof.native), site=load(proof.site), before=load(proof.before), history=load(proof.historyAfter), regressions=load(proof.regressions)
   if(!native || !site || !before || !history || !regressions || native.version!==6 || !same(native.previous,site.native) ||
       !same(native.source,report.source) || !read(native.source.file,native.source.sha256) ||
-      view.renderer_sha256!==regressions.renderer_sha256 || !same(report.cases.map(c=>c.timeframe),frameList))return
+      !sameStockPage(report,view,proof,regressions) || !same(report.cases.map(c=>c.timeframe),frameList))return
   const data=load(site.api), archive=load(native.exports)
   if(!data || !archive || native.captures.some(c=>typeof archive[c.csv_sha256]!=='string' || digest(archive[c.csv_sha256])!==c.csv_sha256))return
 

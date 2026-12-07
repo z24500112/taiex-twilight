@@ -16,8 +16,8 @@
   "verificationStart": "2021-01-01",
   "nativeChart": "TWSE_DLY:2330",
   "siteChart": "TWSE:2330",
-  "runtime_sha256": "9bc455738ca167ea7d522e67ae8c5c62863d9665c47bd4c5b75961195d7789d4",
-  "renderer_sha256": "1256cb60bc4de0f27fd0505e8dcdc6e63364a4ab15c2d247b4b3c56a37293cea",
+  "runtime_sha256": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+  "renderer_sha256": "49da3f575966eaea17c4837f080ca9ace92cec34269a14a080b1465278995d5c",
   "charts": [
     {
       "timeframe": "1D",
