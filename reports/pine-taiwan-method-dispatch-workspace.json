@@ -9,8 +9,8 @@
   "verificationStart": "2021-01-01",
   "siteChart": "TWSE:2330",
   "nativeChart": "TWSE_DLY:2330",
-  "runtime_sha256": "8b97e162b267488833126439f207fecbd845e1dc8bf0327e227dd3a51a8bc65a",
-  "renderer_sha256": "1256cb60bc4de0f27fd0505e8dcdc6e63364a4ab15c2d247b4b3c56a37293cea",
+  "runtime_sha256": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+  "renderer_sha256": "49da3f575966eaea17c4837f080ca9ace92cec34269a14a080b1465278995d5c",
   "charts": [
     {
       "tag": "MOD",
