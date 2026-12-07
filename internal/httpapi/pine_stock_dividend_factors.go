@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"math"
 
 	"github.com/jackc/pgx/v5"
 )
@@ -11,9 +12,14 @@ import (
 // multiplied by it. The Pine Screener scan of 2026-12-07
 // (testdata/pine-tv-taiwan-v6-screener-prices-20261207) shows it for eleven
 // TW50 stocks, for example Yuanta's 0.4 TWD of 2026-08-18 as 1040/1000 and
-// its 0.3 TWD of 2025-08-12 as 1030/1000. The ratio is the request.splits()
-// one (pineSplitRows): s TWD per NT$10 share is floor(100·s) new shares per
-// thousand.
+// its 0.3 TWD of 2025-08-12 as 1030/1000. Unlike request.splits()
+// (pineSplitRows), the feed takes s TWD per NT$10 share as 100·s new shares
+// per thousand without rounding them down, E.SUN's 0.10015129 TWD of
+// 2025-07-22 as 1.010015, and rounds each inverse ratio to six decimals:
+// First Financial's 0.25 TWD of 2025-08-07 is 0.975610, where the
+// registered distributions' truncation gives 0.975609 and the fourth decimal
+// of a close of 27.30 differs. With them every close of the probe's eleven
+// stocks and of 3037 matches, through two compounded ratios.
 //
 // A cash capital increase with subscription by the shareholders is adjusted
 // too, by the theoretical ex-rights ratio of the registered rights issues
@@ -43,7 +49,8 @@ const pineStockDividendHistory = `EXISTS(SELECT 1 FROM dataset_records WHERE sym
 		AND COALESCE(NULLIF(payload->>'CashIncreaseSubscriptionpRrice','')::numeric,0)>0))`
 
 // pineStockDividendRows lists each ex-rights day after $2 and through $3 with
-// its new shares per thousand, its subscription rate per hundred shares and
+// its new shares per thousand, at least one whole share for the day to count
+// as in pineStockDividendHistory, its subscription rate per hundred shares and
 // price, from the latest announcement visible by $3, and the last close
 // before the day.
 const pineStockDividendRows = `SELECT date::text,free,rate,price,
@@ -52,8 +59,8 @@ const pineStockDividendRows = `SELECT date::text,free,rate,price,
 	FROM (
 	SELECT DISTINCT ON (payload->>'StockExDividendTradingDate')
 		(payload->>'StockExDividendTradingDate')::date AS date,
-		floor((COALESCE((payload->>'StockEarningsDistribution')::numeric,0)
-			+COALESCE((payload->>'StockStatutorySurplus')::numeric,0))*100)::bigint AS free,
+		((COALESCE((payload->>'StockEarningsDistribution')::numeric,0)
+			+COALESCE((payload->>'StockStatutorySurplus')::numeric,0))*100)::float8 AS free,
 		COALESCE(NULLIF(payload->>'CashIncreaseSubscriptionRate','')::numeric,0)::float8 AS rate,
 		COALESCE(NULLIF(payload->>'CashIncreaseSubscriptionpRrice','')::numeric,0)::float8 AS price
 	FROM dataset_records WHERE symbol=$1 AND dataset='TaiwanStockDividend'
@@ -63,12 +70,13 @@ const pineStockDividendRows = `SELECT date::text,free,rate,price,
 		AND COALESCE(NULLIF(payload->>'AnnouncementDate',''),payload->>'StockExDividendTradingDate')<=to_char($3::date,'YYYY-MM-DD')
 	ORDER BY payload->>'StockExDividendTradingDate',payload->>'AnnouncementDate' DESC,
 		payload->>'AnnouncementTime' DESC NULLS LAST,revision DESC
-) latest WHERE free>0 OR rate>0 AND price>0 ORDER BY date`
+) latest WHERE free>=1 OR rate>0 AND price>0 ORDER BY date`
 
 // addStockDividendFactors adds the stock dividends and rights issues of the
 // default basis that no registered action already covers on the same day.
-// The price factors are the ones of the verified share actions
-// (pineShareAction).
+// A rights issue's price factor is the one of the verified share actions
+// (pineShareAction); a stock dividend's is rounded where theirs is
+// truncated.
 func addStockDividendFactors(ctx context.Context, tx pgx.Tx, code, from, end string, cutoff int64, factors map[string]pineFactor) error {
 	rows, err := tx.Query(ctx, pineStockDividendRows, code, from, end)
 	if err != nil {
@@ -77,8 +85,7 @@ func addStockDividendFactors(ctx context.Context, tx pgx.Tx, code, from, end str
 	defer rows.Close()
 	for rows.Next() {
 		var day string
-		var free int64
-		var rate, issue, before float64
+		var free, rate, issue, before float64
 		if err = rows.Scan(&day, &free, &rate, &issue, &before); err != nil {
 			return err
 		}
@@ -86,8 +93,8 @@ func addStockDividendFactors(ctx context.Context, tx pgx.Tx, code, from, end str
 			continue
 		}
 		price := 1.0
-		if free > 0 {
-			price = pineShareAction{BaseShares: 1000, FreeShares: float64(free)}.priceFactor()
+		if free >= 1 {
+			price = math.Round(1e6*1000/(1000+free)) / 1e6
 		}
 		if rate > 0 && issue > 0 && before > 0 {
 			price *= pineShareAction{PaidPerThousand: rate * 10, IssuePrice: issue, BeforeClose: before}.priceFactor()

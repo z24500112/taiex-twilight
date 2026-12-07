@@ -20,7 +20,7 @@ func TestPineDefaultBasisAdjustsStockDividends(t *testing.T) {
 		('TaiwanStockDividend','2885','2025-08-18','stock','{"StockEarningsDistribution":0.3,"StockStatutorySurplus":0,"StockExDividendTradingDate":"2025-08-12","AnnouncementDate":"2025-07-28","AnnouncementTime":"16:21:09"}',2),
 		('TaiwanStockDividend','2885','2026-08-24','draft','{"StockEarningsDistribution":0.5,"StockExDividendTradingDate":"2026-08-18","AnnouncementDate":"2026-07-01","AnnouncementTime":"09:00:00"}',3),
 		('TaiwanStockDividend','2885','2026-08-24','stock','{"StockEarningsDistribution":0.4,"StockExDividendTradingDate":"2026-08-18","AnnouncementDate":"2026-08-03","AnnouncementTime":"09:10:49"}',4),
-		('TaiwanStockDividend','2884','2025-07-28','stock','{"StockEarningsDistribution":0.10000194,"StockExDividendTradingDate":"2025-07-22","AnnouncementDate":"2025-07-01"}',5),
+		('TaiwanStockDividend','2884','2025-07-28','stock','{"StockEarningsDistribution":0.10015129,"StockExDividendTradingDate":"2025-07-22","AnnouncementDate":"2025-07-01"}',5),
 		('TaiwanStockDividend','00940','2025-07-28','stock','{"StockEarningsDistribution":0.5,"StockExDividendTradingDate":"2025-07-22","AnnouncementDate":"2025-07-01"}',6),
 		('TaiwanStockDividend','3037','2025-11-22','rights','{"CashIncreaseSubscriptionRate":2.255491341,"CashIncreaseSubscriptionpRrice":116,"StockEarningsDistribution":0,"StockStatutorySurplus":0,"StockExDividendTradingDate":"2025-11-14","AnnouncementDate":"2025-11-07"}',7),
 		('TaiwanStockDividend','2614','2026-10-12','rights','{"CashIncreaseSubscriptionRate":30.556282065,"CashIncreaseSubscriptionpRrice":12.8,"StockEarningsDistribution":0.8,"StockStatutorySurplus":0,"CashEarningsDistribution":0.4,"CashExDividendTradingDate":"2026-10-06","StockExDividendTradingDate":"2026-10-06","AnnouncementDate":"2026-09-25"}',8),
@@ -53,18 +53,19 @@ func TestPineDefaultBasisAdjustsStockDividends(t *testing.T) {
 		symbol, mode, from, end string
 		want                    []factor
 	}{
-		// floor(1e6·1000/1030)/1e6 and floor(1e6·1000/1040)/1e6, as for the registered distributions.
-		{"TWSE:2885", "default", "2024-11-01", "2026-12-04", []factor{{"2025-08-12", 0.970873}, {"2026-08-18", 0.961538}}},
+		// 1000/1030 and 1000/1040 rounded to six decimals, where the
+		// registered distributions truncate 0.97087379 to 0.970873.
+		{"TWSE:2885", "default", "2024-11-01", "2026-12-04", []factor{{"2025-08-12", 0.970874}, {"2026-08-18", 0.961538}}},
 		{"TWSE:2885", "default", "2025-08-12", "2026-08-17", nil},
 		{"TWSE:2885", "default", "2026-01-02", "2026-08-18", []factor{{"2026-08-18", 0.961538}}},
-		// 0.10000194 TWD is 10 shares per thousand.
-		{"TWSE:2884", "default", "2024-11-01", "2026-12-04", []factor{{"2025-07-22", 0.990099}}},
+		// 0.10015129 TWD is 10.015129 shares per thousand: TradingView's 1.010015.
+		{"TWSE:2884", "default", "2024-11-01", "2026-12-04", []factor{{"2025-07-22", 0.990084}}},
 		// Unimicron's rights issue of 2025-11-14 (2.255491341 shares per hundred
 		// at 116 TWD) from the last close before it, 178.5: TradingView's 1.007783.
 		{"TWSE:3037", "default", "2024-11-01", "2026-12-04", []factor{{"2025-11-14", 0.992277}}},
 		// Eastern Media's stock dividend and rights issue of the same day
 		// compound: TradingView's 1.17035.
-		{"TWSE:2614", "default", "2024-11-01", "2026-12-04", []factor{{"2026-10-06", 0.925925 * 0.922801}}},
+		{"TWSE:2614", "default", "2024-11-01", "2026-12-04", []factor{{"2026-10-06", 0.925926 * 0.922801}}},
 		// A rights issue without a subscription price is left out.
 		{"TWSE:9999", "default", "2024-11-01", "2026-12-04", nil},
 		// ETFs and explicit modes are left as they were.
