@@ -1,0 +1,30 @@
+{
+ "tool": "Claude in Chrome",
+ "captured": "2026-12-07",
+ "page": "https://www.tradingview.com/chart/G09bibgs/",
+ "layout": "Pine 相容性驗證",
+ "chart": {
+  "symbol": "TWSE_DLY:2330",
+  "resolution": "1D",
+  "timezone": "Asia/Taipei",
+  "last": "2026-12-07",
+  "read": "2026-12-07T14:03+08:00, after the close; the day's bar was still the realtime bar, so barstate.islastconfirmedhistory fell on 2026-12-04"
+ },
+ "program": "pine-tv-taiwan-v6-future-events-20261204.pine",
+ "source_sha256": "9c27ac80affe562ecd3df3e4902e3e76865ef49a3e0f03e535d3cee2b9e93591",
+ "saved": "private script \"P v6 future events\" in the user's TradingView account, created for this capture",
+ "previous": "pine-tv-taiwan-v6-future-events-20261204.json",
+ "note": "The same upcoming dividend and earnings report as on 2026-12-04, three days later and three days before the ex-dividend day. All 7,861 bars from 1994-09-05 to 2026-12-07 plot the same 7.00000095, 1796903940000 and 1800532800000.",
+ "prefix": "[2026-12-04T09:00:00.000+08:00]: ",
+ "logs": [
+  {
+   "level": "info",
+   "text": "dividends|7.00000095|2026-12-10 19:59:00|2027-01-07 19:59:00"
+  },
+  {
+   "level": "info",
+   "text": "earnings|33.069399|1712061343893|2027-01-21 20:00:00|2026-12-31 08:00:00"
+  }
+ ],
+ "rows": []
+}
