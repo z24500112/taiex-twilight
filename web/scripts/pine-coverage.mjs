@@ -17,8 +17,8 @@ import {accountSourceRevision,calendarSourceRevision,halfYearSourceRevision,quar
 import {verifyQuarterlyPrecision} from './pine-quarterly-precision.mjs'
 import {verifyFunctionOverloads,verifyMethodDispatch} from './pine-function-overloads.mjs'
 import {verifyCollectionLoops} from './pine-collection-loops.mjs'
-import {verifyAdjustedWeeks} from './pine-adjusted-weeks.mjs'
-import {verifyWeekReplay} from './pine-week-replay.mjs'
+import {currentCaptures,verifyAdjustedWeeks} from './pine-adjusted-weeks.mjs'
+import {currentReplayFiles,verifyWeekReplay} from './pine-week-replay.mjs'
 import {verifyClosedWindows} from './pine-closed-windows.mjs'
 import {verifyTradeMinutes} from './pine-trade-minutes.mjs'
 import {verifiedColorChannels} from './pine-color-channels.mjs'
@@ -12904,11 +12904,15 @@ export function assertPineRelease(hash,rendererHash,pendingFile=releasePendingFi
     throw Error('台股 v6 的集合迴圈仍缺本次個股頁的逐棒讀值與越界診斷對照。')
   const weeklyFile=new URL('pine-taiwan-adjusted-weeks.json',parityDirectory)
   const weekly=existsSync(weeklyFile) && verifyAdjustedWeeks(JSON.parse(readFileSync(weeklyFile)),verifiedTaiwanReplayInput)
-  // The replay receipt binds every original stock-page log and both series to
-  // the new build, preserving the resumption check from the earlier build.
-  const replayWeeks=verifyWeekReplay(read('pine-taiwan-week-replay.json'),verifiedTaiwanReplayInput)
-  if(!weekly || !replayWeeks || weekly.runtime!==replayWeeks.priorRuntime ||
-      weekly.renderer!==rendererHash || replayWeeks.renderer!==rendererHash)
+  // The 2026-12-03 reports keep the run before the fix and the resumption
+  // check on their own builds. This build is measured again on its own stock
+  // page capture and worker replay, against the same native exports.
+  const replayFile=new URL('pine-taiwan-week-replay.json',parityDirectory)
+  const replayWeeks=existsSync(replayFile) && verifyWeekReplay(JSON.parse(readFileSync(replayFile)),verifiedTaiwanReplayInput)
+  const currentWeeks=verifyAdjustedWeeks(read('pine-taiwan-adjusted-weeks-current.json'),verifiedTaiwanReplayInput,currentCaptures)
+  const currentReplay=verifyWeekReplay(read('pine-taiwan-week-replay-current.json'),verifiedTaiwanReplayInput,currentReplayFiles)
+  if(!weekly || !replayWeeks || weekly.runtime!==replayWeeks.priorRuntime || !currentWeeks || !currentReplay ||
+      currentReplay.priorRuntime!==weekly.runtime || currentWeeks.renderer!==rendererHash || currentReplay.renderer!==rendererHash)
     throw Error('台股 v6 的跨股 20 週均線、復牌收棒、分鐘圖來源期間與字串缺值仍缺本次個股頁的同輸入對照。')
   const quarterlyPrecision=taiwanQuarterlyPrecisionEvidence(read('pine-taiwan-quarterly-precision.json'),read('pine-taiwan-quarterly-precision-workspace.json'))
   if(!quarterlyPrecision || quarterlyPrecision.renderer!==rendererHash || quarterlyPrecision.remainingCloses || quarterlyPrecision.remaining)

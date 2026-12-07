@@ -102,7 +102,8 @@ async function captureWorkspace(browser,base,cookies,renderedBuild,out,closedWin
   }
   const serialized=JSON.stringify(record)
   if(boundsOut){
-    const prior=JSON.parse(gunzipSync(await input('pine-site-taiwan-adjusted-weeks-20261203-workspace.json.gz')))
+    // The request bounds are read on the stock page the current build measured.
+    const prior=JSON.parse(gunzipSync(await input('pine-site-taiwan-adjusted-weeks-20261207-workspace.json.gz')))
     for(const [key,chart] of Object.entries(record.charts)){
       assert.equal(sha(JSON.stringify(chart)),sha(JSON.stringify(prior.charts[key])),key+' stock-page inputs and values')
     }

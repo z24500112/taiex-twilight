@@ -217,15 +217,21 @@ function measure(spec,cases,site,before,after) {
 }
 
 const unpack=b=>JSON.parse(gunzipSync(b))
-const packed=name=>'pine-site-taiwan-adjusted-weeks-20261203-'+name+'.json.gz'
+const packed=(name,date='20261203')=>'pine-site-taiwan-adjusted-weeks-'+date+'-'+name+'.json.gz'
 const captures={
-  workspace:'e4b6c2b91e404733e937d6c8998974a74681b79fa30430a176ac349c81af08c9',
-  before:'b5a25361cc8836f6074c980a086e659c9519c1892be97f76d1257f661135a3cc',
-  after:'6a31c4d45628fc911e8363252acb4a116024dfe129466b23c7bb6f2cdab907e2',
+  workspace:{file:packed('workspace'),sha256:'e4b6c2b91e404733e937d6c8998974a74681b79fa30430a176ac349c81af08c9'},
+  before:{file:packed('before'),sha256:'b5a25361cc8836f6074c980a086e659c9519c1892be97f76d1257f661135a3cc'},
+  after:{file:packed('after'),sha256:'6a31c4d45628fc911e8363252acb4a116024dfe129466b23c7bb6f2cdab907e2'},
+}
+// The current build is measured on a new stock page capture and worker
+// replay. The run before the fix, on the 2026-12-03 capture, stays history.
+export const currentCaptures={...captures,
+  workspace:{file:packed('workspace','20261207'),sha256:'43246d422e0209c9d09a72582f3c6b50f4f494949849f10d22163e41e3b80a31'},
+  after:{file:packed('after','20261207'),sha256:'6eba99347dbcab3975dd36b2e458ec57d10e23a1463fd7c9c2e94b3d277a0d71'},
 }
 const packaged=new URL('../testdata/',import.meta.url)
 const root=fileURLToPath(existsSync(packaged)?packaged:new URL('../../testdata/',import.meta.url))
-export function weekReport(read) {
+export function weekReport(read,set=captures) {
   const get=(file,hash)=>{
     const data=read(file,hash)
     const actual=sha(data)
@@ -237,13 +243,14 @@ export function weekReport(read) {
   get(spec.site.calendar.file,spec.site.calendar.sha256)
   get(spec.source.file,spec.source.sha256)
   const refs={},runs={}
-  for(const [name,hash] of Object.entries(captures)){
-    const {data,ref}=get(packed(name),hash)
+  for(const [name,{file,sha256}] of Object.entries(set)){
+    const {data,ref}=get(file,sha256)
     refs[name]=ref
     runs[name]=unpack(data)
     assert.equal(runs[name].fixture_sha256,fixtureHash)
   }
-  for(const run of [runs.before,runs.after])assert.deepEqual(run.workspace,refs.workspace)
+  assert.deepEqual(runs.after.workspace,refs.workspace)
+  assert.deepEqual(runs.before.workspace,captures.workspace)
   const cases=nativeCases(spec,unpack(get(spec.exports.file,spec.exports.sha256).data))
   assert.deepEqual(runs.workspace.inputs,spec.siteInputs)
   assert.equal(runs.workspace.build.runtime_sha256,runs.after.runtime_sha256)
@@ -253,17 +260,19 @@ export function weekReport(read) {
 }
 
 const measured=new WeakMap()
-export function verifyAdjustedWeeks(report,read) {
+export function verifyAdjustedWeeks(report,read,set=captures) {
   if(report?.fixture!==fixture || report.fixture_sha256!==fixtureHash)return
   try{
     const spec=JSON.parse(read(fixture,fixtureHash))
-    for(const r of [spec.siteInputs,spec.site.calendar,spec.source,spec.exports,...Object.entries(captures).map(([name,hash])=>({file:packed(name),sha256:hash}))])
+    for(const r of [spec.siteInputs,spec.site.calendar,spec.source,spec.exports,...Object.values(set)])
       if(!read(r.file,r.sha256))return
-    let observed=measured.get(read)
+    const byRead=measured.get(read)??new Map()
+    measured.set(read,byRead)
+    let observed=byRead.get(set)
     if(!observed){
-      const full=weekReport(read)
+      const full=weekReport(read,set)
       observed={digest:sha(JSON.stringify(full)),runtime:full.runtime_sha256,renderer:full.renderer_sha256,totals:full.totals}
-      measured.set(read,observed)
+      byRead.set(set,observed)
     }
     if(sha(JSON.stringify(report))!==observed.digest || observed.totals.emptyStringDifferences ||
       observed.totals.tsmcDifferences || observed.totals.rawDifferences || observed.totals.adjustedDifferences)return
@@ -272,8 +281,9 @@ export function verifyAdjustedWeeks(report,read) {
 }
 
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
-  const report=weekReport(name=>readFileSync(resolve(root,basename(name))))
-  const out=process.argv[2]
+  // --current measures the current build's capture and replay.
+  const report=weekReport(name=>readFileSync(resolve(root,basename(name))),process.argv.includes('--current')?currentCaptures:captures)
+  const out=process.argv.slice(2).find(arg=>!arg.startsWith('--'))
   if(out)writeFileSync(out,JSON.stringify(report,null,2)+'\n')
   console.log(JSON.stringify({totals:report.totals,resumption:report.resumption}))
 }

@@ -15,6 +15,15 @@ const workerFiles={
   after:['pine-site-taiwan-week-replay-20261203-after.json','f054ad5ba39339e911d611803180a3c79285515fa772fb6f915fefa4acb3929f'],
 }
 const workspaceProof={file:'pine-site-taiwan-week-replay-20261203-workspace.json',sha256:'37a05605e5633e83d053f66d46ad88a7c607794a7ea79f1b9c6d5f2dfe79f909'}
+const history={...workerFiles,view:workspaceProof,
+  plots:['pine-site-taiwan-adjusted-weeks-20261203-after.json.gz','6a31c4d45628fc911e8363252acb4a116024dfe129466b23c7bb6f2cdab907e2']}
+// The current build repeats the replay on its own stock page capture and
+// worker run. The run before the fix stays the 2026-12-03 one, verified with
+// that capture by the history report.
+export const currentReplayFiles={before:workerFiles.before,
+  after:['pine-site-taiwan-week-replay-20261207-after.json','cc88d653043f75d2272059963cc895d5aa40de531afc07ba6be1ca4fb8174d23'],
+  view:{file:'pine-site-taiwan-week-replay-20261207-workspace.json',sha256:'bb768677f89bcb599facd2d9d1f77db703affe44434bde87734e8dd6f04e5529'},
+  plots:['pine-site-taiwan-adjusted-weeks-20261207-after.json.gz','6eba99347dbcab3975dd36b2e458ec57d10e23a1463fd7c9c2e94b3d277a0d71']}
 const digest=data=>createHash('sha256').update(data).digest('hex')
 const editorHashes={
   values:'0985c019c71b745613d71724b748a3d234d7c104c519c2f48c1c528f698dc29f',
@@ -159,7 +168,7 @@ function measureChart({id,c,rows,original,site,plots,nativeBounds,localBounds,be
     futureNativeSourceEnds:native.windows.flatMap((w,i)=>w && day(w[1])>spec.through?[i]:[]),coverage,checks,strings}
 }
 
-export function weekReplayReport(read){
+export function weekReplayReport(read,files=history){
   function bytes(file,sha){
     const data=read(file,sha)
     assert.ok(data,file);assert.equal(digest(data),sha,file)
@@ -174,13 +183,16 @@ export function weekReplayReport(read){
   for(const [kind,ref] of Object.entries(spec.sources))replayEditorText(bytes(ref.file,ref.sha256),kind,spec)
   for(const ref of [prior.siteInputs,prior.site.calendar])bytes(ref.file,ref.sha256)
   const {values,diagnostics}=nativeReplays(spec,get(spec.exports)),markets=nativeSources(values)
-  const before=json(...workerFiles.before),after=json(...workerFiles.after)
-  const view=get(workspaceProof)
+  const before=json(...files.before),after=json(...files.after)
+  const view=get(files.view)
   const saved=get(after.workspace)
+  const sameCapture=files===history
   assert.equal(saved.fixture_sha256,fixtureHash)
   assert.deepEqual(saved.inputs,prior.siteInputs)
-  assert.deepEqual(before.workspace,after.workspace)
-  assert.equal(before.runtime_sha256,saved.build.runtime_sha256)
+  if(sameCapture){
+    assert.deepEqual(before.workspace,after.workspace)
+    assert.equal(before.runtime_sha256,saved.build.runtime_sha256)
+  }
   for(const r of [before,after,view]){
     assert.equal(r.fixture_sha256,hash)
     assert.deepEqual(r.editor_sha256,editorHashes)
@@ -188,7 +200,7 @@ export function weekReplayReport(read){
   assert.equal(view.runtime_sha256,after.runtime_sha256)
   assert.equal(view.renderer_sha256,saved.build.renderer_sha256)
   assert.deepEqual(Object.keys(view.charts).sort(),[...values.keys()].sort())
-  const plotCapture=json('pine-site-taiwan-adjusted-weeks-20261203-after.json.gz','6a31c4d45628fc911e8363252acb4a116024dfe129466b23c7bb6f2cdab907e2')
+  const plotCapture=json(...files.plots)
   assert.deepEqual(plotCapture.workspace,after.workspace)
   const priorNative=get(prior.exports),cases=[],totals={nativeBars:0,minuteBars:0,matchedMinuteHosts:0,minuteMeans:{tsmc:0,raw:0,adjusted:0},
     differences:0,strings:0,beforeStringDifferences:0,afterStringDifferences:0}
@@ -200,7 +212,7 @@ export function weekReplayReport(read){
   for(const [id,{c,rows}] of values){
     const chart=saved.charts[id],plots=plotCapture.outputs[id].site.plots
     const logsDigest=digest(JSON.stringify(chart.logs)),plotsDigest=digest(JSON.stringify(plots))
-    for(const entry of [after.charts[id],before.charts[id]]){
+    for(const entry of sameCapture?[after.charts[id],before.charts[id]]:[after.charts[id]]){
       assert.deepEqual([entry.rows,entry.logs_sha256,entry.plots_sha256],[chart.logs.length,logsDigest,plotsDigest])
     }
     assert.deepEqual(view.charts[id],{bounds:after.charts[id].bounds,rows:chart.logs.length,logs_sha256:logsDigest})
@@ -223,14 +235,16 @@ export function weekReplayReport(read){
   }
   return {fixture,fixture_sha256:hash,verificationStart:spec.verificationStart,through:spec.through,
     runtime_sha256:after.runtime_sha256,renderer_sha256:view.renderer_sha256,prior_runtime_sha256:before.runtime_sha256,
-    workspace:workspaceProof,editor_sha256:editorHashes,totals,cases}
+    workspace:files.view,editor_sha256:editorHashes,totals,cases}
 }
 
 const cached=new WeakMap()
-export function verifyWeekReplay(report,read){
+export function verifyWeekReplay(report,read,set=history){
   if(report?.fixture!==fixture || report.fixture_sha256!==hash)return
   try{
-    let verified=cached.get(read)
+    const bySet=cached.get(read)??new Map()
+    cached.set(read,bySet)
+    let verified=bySet.get(set)
     if(verified){
       for(const [file,checksum] of verified.files){
         const data=read(file,checksum)
@@ -238,12 +252,12 @@ export function verifyWeekReplay(report,read){
       }
     }else{
       const files=new Map()
-      const measured=weekReplayReport((file,checksum)=>{files.set(file,checksum);return read(file,checksum)}),t=measured.totals
+      const measured=weekReplayReport((file,checksum)=>{files.set(file,checksum);return read(file,checksum)},set),t=measured.totals
       if(t.differences || t.afterStringDifferences || !t.strings || t.beforeStringDifferences!==t.strings ||
         !targets.every(({name})=>t.minuteMeans[name]>0))return
       verified={digest:digest(JSON.stringify(measured)),runtime:measured.runtime_sha256,renderer:measured.renderer_sha256,
         priorRuntime:measured.prior_runtime_sha256,totals:t,files}
-      cached.set(read,verified)
+      bySet.set(set,verified)
     }
     if(digest(JSON.stringify(report))===verified.digest)return verified
   }catch{return}
@@ -252,7 +266,9 @@ export function verifyWeekReplay(report,read){
 if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const packaged=new URL('../testdata/',import.meta.url)
   const dir=fileURLToPath(existsSync(packaged)?packaged:new URL('../../testdata/',import.meta.url))
-  const report=weekReplayReport(file=>readFileSync(resolve(dir,file)))
-  if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(report,null,2)+'\n')
+  // --current measures the current build's capture and replay.
+  const report=weekReplayReport(file=>readFileSync(resolve(dir,file)),process.argv.includes('--current')?currentReplayFiles:history)
+  const out=process.argv.slice(2).find(arg=>!arg.startsWith('--'))
+  if(out)writeFileSync(out,JSON.stringify(report,null,2)+'\n')
   console.log(JSON.stringify(report.totals))
 }

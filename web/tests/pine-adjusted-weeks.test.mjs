@@ -4,8 +4,8 @@ import {existsSync,readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
-import {day,verifyAdjustedWeeks,weekReport} from '../scripts/pine-adjusted-weeks.mjs'
-import {verifyWeekReplay,weekReplayReport} from '../scripts/pine-week-replay.mjs'
+import {currentCaptures,day,verifyAdjustedWeeks,weekReport} from '../scripts/pine-adjusted-weeks.mjs'
+import {currentReplayFiles,verifyWeekReplay,weekReplayReport} from '../scripts/pine-week-replay.mjs'
 import {closedWindowsReport,verifyClosedWindows} from '../scripts/pine-closed-windows.mjs'
 import {tradeMinutesReport} from '../scripts/pine-trade-minutes.mjs'
 import {colorChannelsReport,verifiedColorChannels} from '../scripts/pine-color-channels.mjs'
@@ -82,6 +82,29 @@ test('replay qualifies minute SMAs only after both measured request windows cont
   assert.equal(verifyWeekReplay(report,read).totals.differences,0)
   chart('3321/1').sameEnd=true
   assert.equal(verifyWeekReplay(report,read),undefined)
+})
+
+test('the current build is measured again on its own stock page against the same native exports',()=>{
+  const load=name=>JSON.parse(readFileSync(new URL('../reports/'+name,inputs)))
+  const history=verifyAdjustedWeeks(load('pine-taiwan-adjusted-weeks.json'),read)
+  const weekly=load('pine-taiwan-adjusted-weeks-current.json'),replay=load('pine-taiwan-week-replay-current.json')
+  const current=verifyAdjustedWeeks(weekly,read,currentCaptures)
+  const t=current.totals
+  assert.deepEqual([t.tsmcDifferences,t.rawDifferences,t.adjustedDifferences,t.emptyStringDifferences],[0,0,0,0])
+  assert.ok(t.sameTSMCWindows && t.sameRawWindows && t.sameAdjustedWindows)
+  // The run before the fix stays the 2026-12-03 one, on its own capture.
+  assert.equal(weekly.prior_runtime_sha256,load('pine-taiwan-adjusted-weeks.json').prior_runtime_sha256)
+  assert.notEqual(weekly.evidence.workspace.file,weekly.evidence.before.file)
+  const replayed=verifyWeekReplay(replay,read,currentReplayFiles)
+  assert.equal(replayed.runtime,current.runtime)
+  assert.equal(replayed.renderer,current.renderer)
+  assert.equal(replayed.priorRuntime,history.runtime)
+  assert.deepEqual([replayed.totals.differences,replayed.totals.afterStringDifferences],[0,0])
+  // Neither report verifies as the other capture set, nor once its counts change.
+  assert.equal(verifyAdjustedWeeks(weekly,read),undefined)
+  assert.equal(verifyWeekReplay(replay,read),undefined)
+  weekly.totals.sameAdjustedWindows++
+  assert.equal(verifyAdjustedWeeks(weekly,read,currentCaptures),undefined)
 })
 
 test('closed sessions qualify typed tuple gaps only on independently matched chart and request windows',()=>{

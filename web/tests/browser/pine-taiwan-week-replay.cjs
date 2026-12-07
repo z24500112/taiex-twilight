@@ -6,7 +6,9 @@ const {chartBar, workerFeeds} = require('./pine-taiwan-adjusted-weeks.cjs')
 const {executeChart, withPineBrowser} = require('./pine-test-browser.cjs')
 const {pineMessages} = require('./pine-logs.cjs')
 
-async function replay(dist, output) {
+// The capture date names the stock page capture and worker replay of the
+// adjusted weeks this replay repeats: 20261207 for the current build.
+async function replay(dist, output, capture = '20261207') {
   assert.ok(dist && output, 'Expected the preview build directory and output JSON path')
   const name = 'pine-tv-taiwan-week-replay-20261203.json'
   const bytes = await input(name), spec = JSON.parse(bytes)
@@ -15,7 +17,7 @@ async function replay(dist, output) {
   const values = replayEditorText(await verified(spec.sources.values),'values',spec)
   const bounds = replayEditorText(await verified(spec.sources.bounds),'bounds',spec)
   assert.deepEqual(spec.sources.values, original.source)
-  const prior = 'pine-site-taiwan-adjusted-weeks-20261203-'
+  const prior = 'pine-site-taiwan-adjusted-weeks-' + capture + '-'
   const workspaceBytes = await input(prior + 'workspace.json.gz')
   const workspace = JSON.parse(gunzipSync(workspaceBytes))
   const priorResult = JSON.parse(gunzipSync(await input(prior + 'after.json.gz')))
