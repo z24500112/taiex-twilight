@@ -57,13 +57,13 @@ log 探針（`pine-tv-taiwan-v6-logs-20261204`）在台積電日 K 最後一根�
 - **還原輸入**：以圖表的開盤價加上警報印出的收盤價與成交量重組當天的 K 棒，6 次策略成交（都在交叉後下一根的開盤價）和「Down bar」的 15 次都算得出來。只有 09:00 那根照重組會多觸發一次「Down bar」：警報收盤 2215 低於圖表開盤 2220（開盤撮合價），TradingView 卻沒有觸發，所以警報伺服器讀到的這根開盤價不得而知，這根待驗證。
 - **佔位字**：`{{time}}` 寫成 `2026-12-07T01:05:00Z`，`str.tostring(time)` 寫成 `1796620800000`。`{{strategy.order.action}}` 是 `buy`、`sell`。`strategy.close("L")` 的 `{{strategy.order.id}}` 是 `Close entry(s) order strategy.close_0`。
 
-本站用同樣的輸入逐根即時重播（`scripts/pine-taiwan-v6-alerts.cjs`），看個股頁「警示紀錄」會收到什麼：
+本站用同樣的輸入逐根即時重播（`scripts/pine-taiwan-v6-alerts.cjs`），看當時個股頁的「警示紀錄」會收到什麼：
 
-- `alert()` 53 根都觸發，時間、收盤價、成交量的寫法逐字相同；只有結尾是 `chart`，因為本站的警示紀錄來自圖表本身的執行，不是另一份警報模式的執行。
-- `alertcondition` 觸發的 K 棒與 TradingView 相同（09:00 那根同上）。但訊息原樣顯示 `down|{{time}}|{{close}}|{{volume}}`，本站沒有代換佔位字。
-- 策略的 6 次成交，時間、價格、口數都相同。但本站不產生成交警報，`@strategy_alert_message` 沒有作用。
+- `alert()` 53 根都觸發，時間、收盤價、成交量的寫法逐字相同；只有結尾是 `chart`，因為警示紀錄來自圖表本身的執行，不是另一份警報模式的執行。
+- `alertcondition` 觸發的 K 棒與 TradingView 相同（09:00 那根同上）。但訊息原樣顯示 `down|{{time}}|{{close}}|{{volume}}`，沒有代換佔位字。
+- 策略的 6 次成交，時間、價格、口數都相同。但沒有成交警報，`@strategy_alert_message` 沒有作用。
 
-所以 `alert`、`alertcondition`、`@strategy_alert_message`、`runtime.calculation.mode` 四項仍待驗證。要讓警示紀錄和 TradingView 一致，需要代換佔位字、加上策略成交警報，並以警報模式另行執行腳本。[TradingView 警報紀錄與 K 棒](../testdata/pine-tv-taiwan-v6-alerts-20261207.json) · [本站重播](../reports/pine-taiwan-v6-alerts.json)
+**本站不提供警報（12 月 7 日決定）。** 你看過上面的比對後決定刪除警報功能，個股頁的「警示紀錄」已移除。腳本裡的 `alert()`、`alertcondition()`、`@strategy_alert_message` 照常編譯與執行，但不產生任何紀錄或通知；`runtime.calculation.mode` 在本站一律是圖表模式。TradingView 上的三個探針警報也已刪除。這四項沒有可對照的本站功能，保留待驗證。[TradingView 警報紀錄與 K 棒](../testdata/pine-tv-taiwan-v6-alerts-20261207.json) · [本站重播](../reports/pine-taiwan-v6-alerts.json)
 
 代號探針（`pine-tv-taiwan-v6-tickers-20261204`）在最後一根記下 14 個代號字串：`syminfo.tickerid`、`ticker.standard`、`ticker.heikinashi`（`={"inputs":{},"symbol":…,"type":"BarSetHeikenAshi@tv-basicstudies-60!"}`）、`ticker.new` 的時段與調整（`session.regular`、`backadjustment.off`、`settlement_as_close.inherit` 不寫入）、`ticker.modify` 疊在平均 K 線上（時段包進 `symbol`）、`ticker.inherit` 換商品保留圖種與時段。站內逐字一致。
 
