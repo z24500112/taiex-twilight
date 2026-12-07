@@ -10,16 +10,14 @@ import {formatScreenValue} from '../src/pine-screener.ts'
 const testdata = file => JSON.parse(readFileSync(new URL('../../testdata/'+file, import.meta.url), 'utf8'))
 const site = testdata('pine-site-taiwan-v6-screener-20261204-runs.json')
 
-// The cells that still differ, all pending in web/pine-screener.md: three
-// rights issues TradingView adjusts and the site does not (1605 2025-06-04,
-// 3037 2025-11-14, 2890 2026-10-07), and stock dividend ratios a hair off
-// TradingView's in the fourth decimal.
+// The cells that still differ, all pending in web/pine-screener.md: 1605's
+// rights issue of 2025-06-04, which TradingView prices from the close of the
+// ex-rights day itself, and stock dividend ratios a hair off TradingView's in
+// the fourth decimal.
 const pending = new Set([
-  '77 2890 rsi length',
-  ...['2024-12','2025-03','2025-06'].flatMap(month => [`78 1605 ${month}`, `78 3037 ${month}`]), '78 3037 2025-09',
-  ...['2024-12','2025-03','2025-06','2025-09','2025-12','2026-03','2026-06','2026-08','2026-09'].map(month => `78 2890 ${month}`),
-  '78 2884 2024-12','78 2884 2025-03','78 2884 2025-06','78 2892 2024-12','78 2892 2025-03',
-  '78 2801 2025-03','78 2801 2025-06','78 2801 2025-09','78 5880 2026-03',
+  ...['2024-12','2025-03','2025-06'].map(month => `85 1605 ${month}`),
+  '85 2884 2024-12','85 2884 2025-03','85 2884 2025-06','85 2892 2024-12','85 2892 2025-03',
+  '85 2801 2025-03','85 2801 2025-06','85 2801 2025-09','85 5880 2026-03',
 ])
 
 test('the default columns are the ones TradingView listed', () => {
