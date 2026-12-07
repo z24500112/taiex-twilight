@@ -4,6 +4,7 @@ import {barChoices,draftError,draftOf,kindNames,mailState,newDraft,phraseRows,ru
   type NotifyDraft,type NotifyRule,type NotifyRun,type SeenPhrase} from '../pine-notify'
 import {useResource} from './DataHooks'
 import PineCodeEditor from './PineCodeEditor'
+import {useConfirm} from './ConfirmDialog'
 import {UniversePicker} from './UniversePicker'
 // The Pine editor's styles live with the workspace that first used it.
 import './PineWorkspace.css'
@@ -27,6 +28,7 @@ export default function PineNotify({notify,openStock}:{notify:(text:string)=>voi
   const [seen,setSeen]=useState<SeenPhrase[]>([])
   const [busy,setBusy]=useState(false),[error,setError]=useState('')
   const [counted,setCounted]=useState<Counted|null>(null)
+  const [ask,confirmDialog]=useConfirm()
   const [filter,setFilter]=useState(''),[keyword,setKeyword]=useState('')
   const [scripts,setScripts]=useState<Row[]|null>(null),[scriptID,setScriptID]=useState(0)
   const current=useRef<number|null>(null)
@@ -107,14 +109,16 @@ export default function PineNotify({notify,openStock}:{notify:(text:string)=>voi
     setSelected(next.id);setRule(next);setDraft(draftOf(next));list.reload()
     notify(next.analysis_state==='pending'?'已儲存，正在剖析腳本的標記文字':'已儲存')
   })
-  const remove=() => {
-    if (!selected||!confirm(`刪除「${rule?.name}」？它的執行紀錄也會一併刪除。`)) return
+  const remove=async () => {
+    if (!selected||!await ask({title:`刪除「${rule?.name}」？`,message:'它的執行紀錄也會一併刪除，刪除後無法復原。',confirm:'刪除',danger:true})) return
     // The list is read again before another notification is opened from it.
     void act(async () => {await api('/pine-notify/rules/'+selected,{method:'DELETE'});await list.reload();setSelected(null)})
   }
-  const start=(sample:number,mail:boolean) => {
+  const start=async (sample:number,mail:boolean) => {
     if (!selected) return
-    if (!sample&&!confirm(`要對整個股票範圍${counted?`（${counted.total} 檔）`:''}計算 ${dateText(list.data?.date)} 的日 K 嗎？${mail?'完成後會寄信。':'這次不寄信。'}\n檔數多、腳本複雜時需要較長時間，可以離開這個頁面。`)) return
+    if (!sample&&!await ask({title:mail?'執行整個範圍並寄信？':'執行整個範圍？',
+      message:<>對整個股票範圍{counted?`（${counted.total} 檔）`:''}計算 <strong>{dateText(list.data?.date)}</strong> 的日 K。{mail?'完成後會寄信。':'這次不寄信。'}{'\n'}檔數多、腳本複雜時需要較長時間，可以離開這個頁面。</>,
+      confirm:mail?'執行並寄信':'執行'})) return
     void act(async () => {
       const queued=await post('/pine-notify/rules/'+selected+'/runs',{mail,sample})
       await refresh(selected)
@@ -132,6 +136,7 @@ export default function PineNotify({notify,openStock}:{notify:(text:string)=>voi
   if (!list.data) return <p className={list.error?'notice error':'loading-row'} role="status">{list.error||'載入 Pine 腳本通知…'}</p>
   const enabledCount=list.data.items.filter((item:Row)=>item.enabled).length
   return <>
+    {confirmDialog}
     <div className="notice notify-intro"><div>
       <p>把 TradingView Pine Script v6 指標放進來，選好股票範圍與要通知的標記文字。每天盤後資料匯入後，本站用日 K 逐檔執行腳本，把最新一根 K 棒上出現這些文字的股票整理成 Excel 寄給你。</p>
       <p>台股 Pine v6 相容性仍在驗收，結果以本站引擎計算為準，僅供參考。分鐘 K 多數股票只有 2026 年 11 月起的盤中取樣資料，與 TradingView 的分鐘 K 可能不同；113 檔另有 3 月起的官方分鐘 K。腳本請求的分鐘 K 沒有資料時，該股以缺值計算，依賴分鐘 K 的文字不會出現，Excel 會另外列出這些股票。</p>

@@ -92,10 +92,12 @@ plotshape(close < open, "黑K", shape.triangledown, text="收黑")`;
   assert.match(await editor.locator('.notify-actions').innerText(),/從下一次盤後匯入完成開始寄送/);
   assert.match(await page.locator('.strategy-list').innerText(),/已啟用 1／3 個/);
 
-  // The whole scope with mail: the page asks first, then follows the run.
+  // The whole scope with mail: the page asks first in its own dialog, then follows the run.
   await editor.getByRole('button',{name:'執行整個範圍並寄信',exact:true}).click();
+  const ask=page.getByRole('dialog',{name:'執行整個範圍並寄信？'});
+  assert.match(await ask.innerText(),/對整個股票範圍（2 檔）計算 2026\/03\/02 的日 K。完成後會寄信。/);
+  await ask.getByRole('button',{name:'執行並寄信',exact:true}).click();
   await editor.locator('.notify-runs tbody tr').first().getByText('已寄到 recovery@example.com').waitFor({timeout:120_000});
-  assert.match(report.dialogs.at(-1),/要對整個股票範圍（2 檔）計算 2026\/03\/02 的日 K 嗎？完成後會寄信。/);
   const mail=await (await page.request.get(base+'/__qa/mail')).json();
   assert.equal(mail.items.length,1);
   assert.equal(mail.items[0].subject,'暮盤｜Pine 腳本通知｜收紅收黑｜2026-03-02：2 檔符合');
@@ -125,7 +127,10 @@ plotshape(close < open, "黑K", shape.triangledown, text="收黑")`;
   await page.getByRole('dialog',{name:'個股研究工作台'}).waitFor();
   await page.getByRole('button',{name:'← 返回',exact:true}).click();
   await editor.getByRole('button',{name:'刪除',exact:true}).click();
+  await page.getByRole('dialog',{name:/^刪除「.*」？$/}).getByRole('button',{name:'刪除',exact:true}).click();
   await editor.getByRole('button',{name:'建立通知',exact:true}).waitFor();
+  // Every confirmation used the site's dialog, never the browser's.
+  assert.equal(report.dialogs,undefined);
   assert.match(await page.locator('.strategy-list').innerText(),/已啟用 0／3 個/);
 
   assert.deepEqual(errors,[]);report.errors=errors;
