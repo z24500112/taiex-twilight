@@ -1,0 +1,19 @@
+//@version=6
+indicator("P screener session", overlay = false)
+// Scanned during the Taiwan session: which bar a row reads, whether it is
+// still forming, and how a stock whose script runs too long is listed.
+work = input.int(300000, "Loop size on 2330")
+plot(close, "close")
+plot(volume, "volume", format = format.volume)
+plot(bar_index, "bar index")
+plot(time / 1000, "bar time")
+plot(timenow / 1000, "scan time")
+plot(barstate.isconfirmed ? 1 : 0, "confirmed")
+plot(barstate.isrealtime ? 1 : 0, "realtime")
+plot(barstate.islast ? 1 : 0, "last")
+// Only 2330 does heavy work on every bar, to run past the time limit.
+float spin = 0
+if syminfo.ticker == "2330"
+    for i = 0 to work
+        spin += math.sin(i)
+plot(spin, "spin")
