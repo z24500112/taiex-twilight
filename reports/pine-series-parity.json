@@ -1,5 +1,5 @@
 {
-  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
+  "runtime_sha256": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
   "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e/conformance",
   "absoluteTolerance": 1e-9,
   "relativeTolerance": 1e-8,
@@ -12989,7 +12989,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 1.3415046851150692e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 2": {
               "compared": 299,
@@ -13011,7 +13011,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 4.956746124662459e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 3": {
               "compared": 299,
@@ -13033,7 +13033,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 4": {
               "compared": 299,
@@ -13055,7 +13055,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 5": {
               "compared": 299,
@@ -13077,7 +13077,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 4.979483492206782e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 6": {
               "compared": 299,
@@ -13099,7 +13099,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 7": {
               "compared": 299,
@@ -13121,7 +13121,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 8": {
               "compared": 299,
@@ -13143,7 +13143,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 9": {
               "compared": 299,
@@ -13165,7 +13165,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 10": {
               "compared": 299,
@@ -13187,7 +13187,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 12": {
               "compared": 299,
@@ -13209,7 +13209,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 13": {
               "compared": 299,
@@ -13231,7 +13231,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 14": {
               "compared": 299,
@@ -13253,7 +13253,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.0249582272954285e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 15": {
               "compared": 299,
@@ -13275,7 +13275,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 16": {
               "compared": 299,
@@ -13297,7 +13297,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 20": {
               "compared": 299,
@@ -13319,7 +13319,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 28": {
               "compared": 299,
@@ -13341,7 +13341,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 34": {
               "compared": 299,
@@ -13363,7 +13363,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 50": {
               "compared": 299,
@@ -13385,7 +13385,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 75": {
               "compared": 299,
@@ -13407,7 +13407,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 5.002220859751105e-11
+              "maxError": 0
             },
             "Grid atr-confirmed-btc width 100": {
               "compared": 299,
@@ -13429,7 +13429,7 @@
               "missing": 0,
               "firstValid": 1769558400000,
               "lastValid": 1795305600000,
-              "maxError": 4.956746124662459e-11
+              "maxError": 0
             }
           }
         },
