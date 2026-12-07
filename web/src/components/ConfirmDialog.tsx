@@ -35,9 +35,12 @@ function ConfirmDialog({ title, message, confirm = '確定', cancel = '取消', 
     }
   }, [])
   return <dialog ref={ref} className="confirm-dialog" aria-labelledby={id + '-title'} aria-describedby={message ? id + '-message' : undefined}
-    onCancel={e => { e.preventDefault(); onClose(false) }}
-    onClick={e => { if (e.target === e.currentTarget) onClose(false) }}>
-    <form className="confirm-surface" onSubmit={e => { e.preventDefault(); onClose(true) }}>
+    // React passes events up the component tree, not the DOM tree: keep Esc,
+    // clicks and the submit from reaching a dialog this one is opened from.
+    onCancel={e => { e.preventDefault(); e.stopPropagation(); onClose(false) }}
+    onKeyDown={e => e.stopPropagation()}
+    onClick={e => { e.stopPropagation(); if (e.target === e.currentTarget) onClose(false) }}>
+    <form className="confirm-surface" onSubmit={e => { e.preventDefault(); e.stopPropagation(); onClose(true) }}>
       <h2 id={id + '-title'}>{title}</h2>
       {message && <div id={id + '-message'} className="confirm-message">{message}</div>}
       <div className="confirm-actions">

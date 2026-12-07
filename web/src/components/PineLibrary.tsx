@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
 import { useResource } from './DataHooks'
+import type { ConfirmRequest } from './ConfirmDialog'
 
 export interface PineDraft {
   name: string
@@ -19,7 +20,8 @@ export const initialPineDraft: PineDraft = {
 /** The script library of the signed-in member: what the editor holds, and
  *  every saved script. Saving never renames a script by surprise: a script
  *  whose name was changed is saved as a new one unless renaming is asked. */
-export function usePineLibrary(draft: PineDraft, setDraft: (draft: PineDraft) => void, onDirty: (dirty: boolean) => void) {
+export function usePineLibrary(draft: PineDraft, setDraft: (draft: PineDraft) => void, onDirty: (dirty: boolean) => void,
+  ask: (request: ConfirmRequest) => Promise<boolean>) {
   const [saved, setSaved] = useState<SavedScript | null>(null)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
@@ -48,7 +50,7 @@ export function usePineLibrary(draft: PineDraft, setDraft: (draft: PineDraft) =>
   /** Opens a saved script, or a new draft for null, in the editor. Resolves
    *  to the opened source, or undefined when the member keeps the edits. */
   async function open(id: number | null): Promise<string | undefined> {
-    if (dirty && !window.confirm('編輯器有尚未儲存的修改，要捨棄嗎？')) return undefined
+    if (dirty && !await ask({ title: '捨棄尚未儲存的修改？', message: '編輯器有尚未儲存的修改，開啟後會遺失。', confirm: '捨棄並開啟', danger: true })) return undefined
     let source: string | undefined
     const done = await action(async signal => {
       const script = id ? await api<SavedScript>('/pine-scripts/' + id, { signal }) : null
@@ -77,8 +79,8 @@ export function usePineLibrary(draft: PineDraft, setDraft: (draft: PineDraft) =>
     })
   }
 
-  function remove(item: ListedScript) {
-    if (!window.confirm('刪除「' + item.name + '」？刪除後無法復原。')) return
+  async function remove(item: ListedScript) {
+    if (!await ask({ title: '刪除「' + item.name + '」？', message: '刪除後無法復原。', confirm: '刪除', danger: true })) return
     void action(async signal => {
       await api('/pine-scripts/' + item.id, { method: 'DELETE', signal })
       if (saved?.id === item.id) {

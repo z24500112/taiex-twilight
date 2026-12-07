@@ -14,6 +14,7 @@ import { loadPineEventDataset, loadPineSeedBars } from '../pine-events'
 import { footprintSource, type TapeDownload } from '../pine-footprints'
 import type {SessionDate} from '../pine-periods'
 import { PineLibraryDialog, PineSaveBar, initialPineDraft, usePineLibrary } from './PineLibrary'
+import { useConfirm } from './ConfirmDialog'
 import './PineWorkspace.css'
 
 registerLocale(zhHant)
@@ -98,7 +99,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   // FinMind tape downloads queued for request.footprint(), by stock.
   const [tapeDownloads, setTapeDownloads] = useState<Record<string, TapeDownload>>({})
   const noteDirty = useCallback((value: boolean) => setDirty(value), [])
-  const library = usePineLibrary(draft, setDraft, noteDirty)
+  const [ask, confirmDialog] = useConfirm()
+  const library = usePineLibrary(draft, setDraft, noteDirty, ask)
   const [libraryOpen, setLibraryOpen] = useState(false)
   useEffect(() => {
     const change = () => { setFullscreen(!!document.fullscreenElement); chart.current?.resize() }
@@ -106,7 +108,9 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     return () => document.removeEventListener('fullscreenchange', change)
   }, [])
   const serial = useRef(0)
-  const close = () => { if (!dirty || window.confirm('捨棄尚未儲存的編輯並返回個股？')) onClose() }
+  const close = async () => {
+    if (!dirty || await ask({ title: '捨棄尚未儲存的編輯？', message: '返回個股後，編輯器內尚未儲存的修改會遺失。', confirm: '捨棄並返回', danger: true })) onClose()
+  }
 
   useEffect(() => {
     const element = dialog.current!
@@ -251,9 +255,9 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const listedTicker = /^TWSE(?:_DLY)?:/.test(chartTicker) ? chartTicker.replace(/^TWSE(?:_DLY)?:/, '') : ''
   return <dialog ref={dialog} className="pine-workspace" aria-labelledby="pine-title"
     onKeyDown={e => { if (e.key === 'Escape') e.stopPropagation() }}
-    onCancel={e => { e.preventDefault(); close() }}>
+    onCancel={e => { e.preventDefault(); void close() }}>
     <header className="pine-header">
-      <button onClick={close}>← 返回個股</button><h2 id="pine-title">進階分析</h2>
+      <button onClick={() => void close()}>← 返回個股</button><h2 id="pine-title">進階分析</h2>
       <b>{symbol}</b><span>分析截止 {date}</span>
       <a className="pine-status" href="/pine-compatibility.txt" target="_blank" rel="noreferrer">台股 Pine v6 相容性驗證中</a>
     </header>
@@ -331,5 +335,6 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
       </aside>
     </div>
     {libraryOpen && <PineLibraryDialog library={library} onClose={() => setLibraryOpen(false)} onApply={source => void apply(source, true)}/>}
+    {confirmDialog}
   </dialog>
 }
