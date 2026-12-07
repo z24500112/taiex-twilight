@@ -1,14 +1,16 @@
 name: twstock
 services:
   postgres:
-    image: postgres:17-bookworm
+    image: postgres:18-bookworm
     environment:
       POSTGRES_USER: twstock
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/start.ps1 first}
       POSTGRES_DB: twstock
       TZ: Asia/Taipei
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      # PostgreSQL 18 keeps its cluster under /var/lib/postgresql/18/docker.
+      # postgres_data still holds the PostgreSQL 17 cluster it was upgraded from.
+      - postgres18_data:/var/lib/postgresql/18/docker
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U twstock -d twstock"]
       interval: 5s
@@ -169,5 +171,6 @@ services:
         condition: service_healthy
 volumes:
   postgres_data:
+  postgres18_data:
   app_secrets:
 
