@@ -12,7 +12,9 @@ import (
 // whole market. A gap is any part of 09:00–13:25 without a sampled minute of
 // known volume, so the start and end of the session, a whole unsampled day of
 // a stock that traded, and minutes whose volume the snapshots could not
-// split count too. Each gap becomes an intraday_recovery row that the minute
+// split count too. A stock traded when its daily volume is positive, or,
+// before the daily prices arrive, when the snapshots saw volume; the
+// collector samples every listed stock, traded or not. Each gap becomes an intraday_recovery row that the minute
 // corrections fill from TaiwanStockKBar. A day is audited once after 15:10,
 // when the collector has stopped writing the session, and once more after
 // its daily prices arrive, which name the stocks that traded without a
@@ -70,8 +72,8 @@ func (s *Store) auditStockSession(ctx context.Context, date string, now time.Tim
  SELECT ($1::date+time '09:00') AT TIME ZONE 'Asia/Taipei' opens,($1::date+time '13:25') AT TIME ZONE 'Asia/Taipei' closes
  ), traded AS (
  SELECT i.symbol FROM instruments i WHERE i.kind IN ('stock','etf') AND i.market IN ('twse','tpex')
- AND (EXISTS(SELECT 1 FROM prices p WHERE p.symbol=i.symbol AND p.date=$1::date AND p.volume>0)
- OR EXISTS(SELECT 1 FROM sampled_minutes m WHERE m.date=$1::date AND m.symbol=i.symbol))
+ AND COALESCE((SELECT p.volume>0 FROM prices p WHERE p.symbol=i.symbol AND p.date=$1::date),
+ EXISTS(SELECT 1 FROM sampled_minutes m WHERE m.date=$1::date AND m.symbol=i.symbol AND m.last_total>0))
  ), known AS (
  SELECT t.symbol,m.minute FROM traded t JOIN sampled_minutes m ON m.date=$1::date AND m.symbol=t.symbol AND m.session='regular' AND m.volume IS NOT NULL, bounds b
  WHERE m.minute>=b.opens AND m.minute<b.closes

@@ -104,7 +104,9 @@ func (s *Store) RefreshRecoveries(ctx context.Context, now time.Time) error {
  (SELECT DISTINCT r.symbol,r.contract,r.trading_date,r.session,r.query_date FROM intraday_recovery r JOIN coverage c USING(id)
  WHERE r.kind='market' AND NOT c.covered)k
  ), assessed AS (
-	 SELECT r.id,CASE WHEN c.covered THEN 'complete' 
+	 SELECT r.id,CASE WHEN c.covered THEN 'complete'
+	 -- No daily volume at all: no minute of the day traded.
+	 WHEN r.kind='stock' AND EXISTS(SELECT 1 FROM prices p WHERE p.symbol=r.symbol AND p.date=r.trading_date AND p.volume=0) THEN 'no_trades'
 	 WHEN CASE WHEN r.kind='stock' THEN stock_gap_volume_verified(r.symbol,r.trading_date,r.session,r.gap_end)
 	 ELSE s.verified END THEN 'no_trades'
 	 ELSE CASE WHEN r.due_at>$1 THEN 'waiting_publication' ELSE 'source_missing' END END state
