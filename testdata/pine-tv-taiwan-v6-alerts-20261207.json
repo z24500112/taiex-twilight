@@ -1,0 +1,48 @@
+{
+ "captured": "2026-12-07",
+ "through": "2026-12-07",
+ "layout": "Pine 相容性驗證",
+ "chart": "https://www.tradingview.com/chart/G09bibgs/",
+ "symbol": "TWSE_DLY:2330",
+ "timeframe": "5",
+ "session": "regular",
+ "adjustment": "splits",
+ "feed": "TradingView's delayed TWSE feed of the user's account",
+ "alerts_created": "2026-12-06 with the user's consent; notifications were toasts only (no app push, no email)",
+ "programs": [
+  {
+   "title": "P v6 alerts",
+   "file": "pine-tv-taiwan-v6-alerts-20261207.pine",
+   "sha256": "4e363db12141214428a111de6f274fcb3373aa4f7b2b06d3eb21d76928da8b9b",
+   "alerts": [
+    {"alert_id": 6224069673, "condition": "Any alert() function call", "frequency": "the script's own (alert.freq_once_per_bar_close)"},
+    {"alert_id": 6224070298, "condition": "alertcondition Down bar", "frequency": "once per bar close", "message": "down|{{time}}|{{close}}|{{volume}}"}
+   ]
+  },
+  {
+   "title": "P v6 strategy alerts",
+   "file": "pine-tv-taiwan-v6-strategy-alerts-20261207.pine",
+   "sha256": "596e65bc6f740e88ca8615707554891f75da281a5cc69089fbb0d15889ca8207",
+   "alerts": [
+    {"alert_id": 6224070473, "condition": "order fills", "message": "the script's @strategy_alert_message"}
+   ]
+  }
+ ],
+ "log": {
+  "file": "pine-tv-taiwan-v6-alerts-20261207-log.json",
+  "sha256": "2809319ac94ac623af940ff6b041959ed3dc1ae6734358ed563e21d0f43f4ec6",
+  "read": "2026-12-07T13:50+08:00 from the alert list and the alert log (Log tab), after the last fire of 13:41",
+  "fires": 74
+ },
+ "bars": {
+  "file": "pine-tv-taiwan-v6-alerts-20261207-bars-5m.json",
+  "sha256": "a6169ed93b86fb18c53d62ffa400ee1e2aeced966f539ec9ddc2ff18fb0eac4c",
+  "read": "2026-12-07T13:53+08:00, the chart's 300 loaded 5-minute bars after the close, 2026-11-30 10:30 to 2026-12-07 13:20"
+ },
+ "observations": [
+  "alert() fired once on each of the session's 53 bars, 09:00 to 13:20; no bar was formed for the closing auction. Every message ends in 'alert': runtime.calculation.mode is alert on the alert server.",
+  "Each fire came 21 minutes after the bar's open, while the delayed feed ran about 20 minutes behind: the close and volume each alert read are those of about the first minute of the bar (09:05: 2190 and 178,000 shares; the chart's bar after the close: 2185 and 1,217,000).",
+  "The bars the alerts read, rebuilt from the chart's opens and the alert() closes and volumes, reproduce all six order fills (each at the open of the bar after the cross) and 15 of the 16 'Down bar' fires. The 09:00 bar is the exception: its alert close 2215 is under the chart's open 2220, which is the opening auction price, yet no 'Down bar' fired, so the open the alert server read for that bar is not known.",
+  "{{time}} is written as 2026-12-07T01:05:00Z, str.tostring(time) as 1796620800000; {{strategy.order.action}} is buy or sell, {{strategy.order.id}} of strategy.close(\"L\") is 'Close entry(s) order strategy.close_0'."
+ ]
+}

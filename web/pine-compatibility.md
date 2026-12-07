@@ -50,6 +50,21 @@ log 探針（`pine-tv-taiwan-v6-logs-20261204`）在台積電日 K 最後一根�
 
 `runtime.error` 探針（`pine-tv-taiwan-v6-runtime-error-20261204`）在第 100 根停止，原生為 `RE10142`、`Error on bar 100: 停止 6.42507`、第 4 行，站內訊息相同。`alert()` 與 `alertcondition()` 只在即時 K 棒觸發，歷史資料沒有原生紀錄可比，維持待驗證。
 
+**TradingView 警報（2026 年 12 月 7 日）。** 12 月 6 日經你同意，在台積電五分 K 上建立三個 TradingView 警報：`alert()` 的任何呼叫、`alertcondition` 的「Down bar」（每根 K 棒收盤一次）、策略的成交。12 月 7 日收盤後讀回警報紀錄：
+
+- **觸發次數**：`alert()` 在 09:00 到 13:20 共 53 根 K 棒各觸發一次，收盤撮合不另成一根。訊息結尾都是 `alert`，也就是警報伺服器上的 `runtime.calculation.mode` 是警報模式。「Down bar」觸發 15 次，策略成交 6 次。
+- **每根只有開頭約一分鐘**：每次觸發都在該根開盤後 21 分鐘，延遲行情約落後 20 分鐘，所以警報讀到的收盤價與成交量只有該根開頭約一分鐘。例如 09:05 那根，警報是 2190 元、178,000 股，收盤後圖表上是 2185 元、1,217,000 股。這是 TradingView 延遲行情的時間差，本站不跟隨。
+- **還原輸入**：以圖表的開盤價加上警報印出的收盤價與成交量重組當天的 K 棒，6 次策略成交（都在交叉後下一根的開盤價）和「Down bar」的 15 次都算得出來。只有 09:00 那根照重組會多觸發一次「Down bar」：警報收盤 2215 低於圖表開盤 2220（開盤撮合價），TradingView 卻沒有觸發，所以警報伺服器讀到的這根開盤價不得而知，這根待驗證。
+- **佔位字**：`{{time}}` 寫成 `2026-12-07T01:05:00Z`，`str.tostring(time)` 寫成 `1796620800000`。`{{strategy.order.action}}` 是 `buy`、`sell`。`strategy.close("L")` 的 `{{strategy.order.id}}` 是 `Close entry(s) order strategy.close_0`。
+
+本站用同樣的輸入逐根即時重播（`scripts/pine-taiwan-v6-alerts.cjs`），看個股頁「警示紀錄」會收到什麼：
+
+- `alert()` 53 根都觸發，時間、收盤價、成交量的寫法逐字相同；只有結尾是 `chart`，因為本站的警示紀錄來自圖表本身的執行，不是另一份警報模式的執行。
+- `alertcondition` 觸發的 K 棒與 TradingView 相同（09:00 那根同上）。但訊息原樣顯示 `down|{{time}}|{{close}}|{{volume}}`，本站沒有代換佔位字。
+- 策略的 6 次成交，時間、價格、口數都相同。但本站不產生成交警報，`@strategy_alert_message` 沒有作用。
+
+所以 `alert`、`alertcondition`、`@strategy_alert_message`、`runtime.calculation.mode` 四項仍待驗證。要讓警示紀錄和 TradingView 一致，需要代換佔位字、加上策略成交警報，並以警報模式另行執行腳本。[TradingView 警報紀錄與 K 棒](../testdata/pine-tv-taiwan-v6-alerts-20261207.json) · [本站重播](../reports/pine-taiwan-v6-alerts.json)
+
 代號探針（`pine-tv-taiwan-v6-tickers-20261204`）在最後一根記下 14 個代號字串：`syminfo.tickerid`、`ticker.standard`、`ticker.heikinashi`（`={"inputs":{},"symbol":…,"type":"BarSetHeikenAshi@tv-basicstudies-60!"}`）、`ticker.new` 的時段與調整（`session.regular`、`backadjustment.off`、`settlement_as_close.inherit` 不寫入）、`ticker.modify` 疊在平均 K 線上（時段包進 `symbol`）、`ticker.inherit` 換商品保留圖種與時段。站內逐字一致。
 
 圖種代號探針（`pine-tv-taiwan-v6-chart-tickers-20261204`）於 2026-12-04 盤中執行，以 `barstate.islastconfirmedhistory` 在 2026-12-03 那根記下 `ticker.renko`（ATR、Traditional 含影線與 OHLC）、`ticker.linebreak`、`ticker.kagi`、`ticker.pointfigure`（hl／Traditional、close／ATR）共 6 個代號字串。浮點輸入即使是整數也帶小數點：磚格 `"boxSize":50.0`、Kagi 反轉 `"reversalAmount":3.0`；整數輸入維持整數（`lb`、`atrLength`、點數圖的 `reversalAmount`）。本站原本寫成 `50`、`3`，已改為相同格式，6 個字串逐字一致。`PercentageLTP` 的 `percentageLTP` 是否也帶小數點尚無原生證據，待驗證。

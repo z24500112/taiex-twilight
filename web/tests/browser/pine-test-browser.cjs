@@ -132,7 +132,7 @@ const replayClock = `{
 function executeChart(page, source, bars, market, trades = false, plotTitles = [], feeds = [], events = [], mode = 'static', props = {}, updates = [],
   {drawings: captureDrawings = false, polylines: capturePolylines = false, tables: captureTables = false, series: captureSeries = false, rendering: captureRendering = false, colors: captureColors = false, inputs: captureInputs = false, reads: captureReads = false,
     seriesTitles: captureSeriesTitles = false, plotStyles = false, priceLevels = false, frames: captureFrames = false, drawingFrames: captureDrawingFrames = false, logs: captureLogs = false, fullDiagnostic = false,
-    queuedUpdates = false, replayStartAt, requestLimit, libraries = [], calendars = {}, initialInputs, inputUpdates = [], hostData = false, plotRange, timeout: timeoutMs = 30_000} = {}) {
+    queuedUpdates = false, replayStartAt, requestLimit, libraries = [], calendars = {}, initialInputs, inputUpdates = [], hostData = false, plotRange, alerts: captureAlerts = false, timeout: timeoutMs = 30_000} = {}) {
   assert.ok(!inputUpdates.length || mode === 'static' && !trades, 'Input updates require a static indicator replay')
   if (replayStartAt !== undefined) {
     assert.ok(!queuedUpdates && Number.isSafeInteger(replayStartAt) && updates.every(update=>Number.isSafeInteger(update.replayAt)),
@@ -140,14 +140,14 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
   }
   const clockPrelude=replayStartAt===undefined?undefined:replayClock
   return page.evaluate(({source, bars, market, trades, plotTitles, feeds, events, mode, props, updates, captureDrawings,capturePolylines,
-    captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange,timeoutMs}) => new Promise(resolve => {
+    captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange,captureAlerts,timeoutMs}) => new Promise(resolve => {
     const iframe = document.createElement('iframe')
     iframe.sandbox = 'allow-scripts'
     iframe.src = '/pine-sandbox.html'
     const channel = new MessageChannel()
-    let prepared = false, rendered = false, warnings = 0, missing = false, settled = false
+    let prepared = false, rendered = false, warnings = 0, missing = false, settled = false, alertsDrained = false
     const plots = {}
-    const reads = [], frames = [], drawingFrames = [], logs = [], logFrames = [], inputFrames = []
+    const reads = [], frames = [], drawingFrames = [], logs = [], logFrames = [], inputFrames = [], alerts = []
     const captureInputFrames = inputUpdates.length > 0
     let model, firstLog = 0, firstRead = 0
     const expectedLiveModels=updates.length+1
@@ -167,9 +167,11 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
         ...(fills && {fills}), ...(plotTitles.length && {plots}), ...(drawings && {drawings}), ...(capturePolylines && {polylines}),
         ...(tables && {tables}), ...(series && {series}), ...(seriesTitles && {seriesTitles}), ...(rendering && {rendering}), ...(colors && {colors}), ...(inputs && {inputs}), ...(captureReads && {reads}), ...(captureFrames && {frames}),
         ...(captureDrawingFrames && {drawingFrames}), ...(plotStyles && {styles}), ...(priceLevels && {levels}),
-        ...(captureLogs && {logs,logFrames}), ...(captureInputFrames && {inputFrames})})
+        ...(captureLogs && {logs,logFrames}), ...(captureInputFrames && {inputFrames}), ...(captureAlerts && {alerts})})
     }
     const finishModel = () => {
+      // The worker posts a bar's alerts after the model of its execution.
+      if (captureAlerts && !settled && !alertsDrained) { alertsDrained = true; setTimeout(finishModel, 1000); return }
       if (missing || !trades) finish(missing?'fixture-data':'model')
       else send({kind:'context',id:2,select:['strategy','trades']})
     }
@@ -313,6 +315,8 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
         }
       }
       else if (m.kind === 'warning') warnings++
+      // What the chart's alerts log lists: alert() and alertcondition() on live bars.
+      else if (m.kind === 'alert') { if (captureAlerts) alerts.push(m.value) }
       else if (m.kind === 'done') {
         // The legacy worker acknowledges each delivered snapshot with "done".
         // For a live replay the final model, after all updates, owns completion.
@@ -338,7 +342,7 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
     const worker=clockPrelude?new Blob([clockPrelude,window.pineWorkerSource],{type:'application/javascript'}):window.pineWorkerSource
     iframe.onload = () => iframe.contentWindow.postMessage(worker, '*', [channel.port2])
     document.body.append(iframe)
-  }),{source,bars,market,trades,plotTitles,feeds,events,mode,props,updates,captureDrawings,capturePolylines,captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange,timeoutMs})
+  }),{source,bars,market,trades,plotTitles,feeds,events,mode,props,updates,captureDrawings,capturePolylines,captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange,captureAlerts,timeoutMs})
 }
 
 // Replays can run from the workspace or the downloadable client source.

@@ -1,0 +1,1187 @@
+{
+ "captured_at": "2026-12-07T05:50:04.291Z",
+ "source": "TradingView alert log (pricealerts list_fires) and alert list (list_alerts)",
+ "alerts": [
+  {
+   "alert_id": 6224070473,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "type": "strategy",
+   "condition": {
+    "type": "strategy",
+    "frequency": "60",
+    "series": [
+     {
+      "type": "study",
+      "study": "StrategyScript@tv-scripting-101",
+      "pine_id": "USER;112e8b9026684a6fb2984a49fac4eb7c",
+      "pine_version": "1.0",
+      "inputs": {
+       "__profile": false,
+       "in_0": 1,
+       "in_1": false,
+       "in_10": 0,
+       "in_11": false,
+       "in_12": "FIFO",
+       "in_13": 100,
+       "in_14": 100,
+       "in_15": 2,
+       "in_16": false,
+       "in_17": false,
+       "in_18": "BACKTEST",
+       "in_19": "",
+       "in_2": false,
+       "in_20": "order_fills",
+       "in_21": "",
+       "in_22": true,
+       "in_23": "",
+       "in_24": false,
+       "in_3": 0,
+       "in_4": "percent_of_equity",
+       "in_5": 100,
+       "in_6": 100000,
+       "in_7": "NONE",
+       "in_8": 0,
+       "in_9": "percent",
+       "pineFeatures": "{\"strategy\":1,\"plot\":1,\"ta\":1}"
+      }
+     }
+    ],
+    "strategy_mode": "strategy",
+    "cross_interval": false,
+    "resolution": "5"
+   },
+   "message": "fill|{{strategy.order.action}}|{{strategy.order.contracts}}|{{strategy.order.price}}|{{strategy.position_size}}|{{strategy.order.id}}",
+   "create_time": "2026-12-06T02:18:19Z",
+   "expiration": "2027-01-06T02:18:01Z",
+   "active": true,
+   "last_fire_bar_time": "2026-12-07T05:20:00Z",
+   "last_fire_time": "2026-12-07T05:40:02Z",
+   "last_error": null,
+   "last_stop_reason": null,
+   "kinds": [
+    "regular"
+   ]
+  },
+  {
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "type": "indicator",
+   "condition": {
+    "type": "alert_cond",
+    "frequency": "on_bar_close",
+    "series": [
+     {
+      "type": "study",
+      "study": "Script@tv-scripting-101",
+      "pine_id": "USER;98a8c863bdf74aa382dbd911a93ded55",
+      "pine_version": "1.0",
+      "inputs": {
+       "__fast_calc": false,
+       "__profile": false,
+       "pineFeatures": "{\"indicator\":1,\"plot\":1,\"str\":1,\"alert\":1,\"alertcondition\":1}"
+      },
+      "offsets_by_plot": {
+       "plot_1": 0
+      }
+     }
+    ],
+    "alert_cond_id": "plot_0",
+    "cross_interval": false,
+    "resolution": "5"
+   },
+   "message": "down|{{time}}|{{close}}|{{volume}}",
+   "create_time": "2026-12-06T02:17:49Z",
+   "expiration": "2027-01-06T02:16:59Z",
+   "active": true,
+   "last_fire_bar_time": "2026-12-07T05:20:00Z",
+   "last_fire_time": "2026-12-07T05:41:00Z",
+   "last_error": null,
+   "last_stop_reason": null,
+   "kinds": [
+    "regular"
+   ]
+  },
+  {
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "type": "indicator",
+   "condition": {
+    "type": "pine_alert",
+    "frequency": "60",
+    "series": [
+     {
+      "type": "study",
+      "study": "Script@tv-scripting-101",
+      "pine_id": "USER;98a8c863bdf74aa382dbd911a93ded55",
+      "pine_version": "1.0",
+      "inputs": {
+       "__fast_calc": false,
+       "__profile": false,
+       "pineFeatures": "{\"indicator\":1,\"plot\":1,\"str\":1,\"alert\":1,\"alertcondition\":1}"
+      },
+      "offsets_by_plot": {
+       "plot_1": 0
+      }
+     }
+    ],
+    "cross_interval": false,
+    "resolution": "5"
+   },
+   "message": "",
+   "create_time": "2026-12-06T02:16:45Z",
+   "expiration": "2027-01-06T02:15:46Z",
+   "active": true,
+   "last_fire_bar_time": "2026-12-07T05:20:00Z",
+   "last_fire_time": "2026-12-07T05:41:00Z",
+   "last_error": null,
+   "last_stop_reason": null,
+   "kinds": [
+    "regular"
+   ]
+  }
+ ],
+ "fires": [
+  {
+   "fire_id": 61397700477,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:00:00Z",
+   "fire_time": "2026-12-07T01:21:00Z",
+   "message": "close|1796605200000|2215|2861352|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61397893469,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:05:00Z",
+   "fire_time": "2026-12-07T01:26:00Z",
+   "message": "close|1796605500000|2190|178000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61397892925,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:05:00Z",
+   "fire_time": "2026-12-07T01:26:00Z",
+   "message": "down|2026-12-07T01:05:00Z|2190|178000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61398129784,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:10:00Z",
+   "fire_time": "2026-12-07T01:31:00Z",
+   "message": "close|1796605800000|2175|663000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61398128395,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:10:00Z",
+   "fire_time": "2026-12-07T01:31:00Z",
+   "message": "down|2026-12-07T01:10:00Z|2175|663000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61398349400,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:15:00Z",
+   "fire_time": "2026-12-07T01:36:00Z",
+   "message": "close|1796606100000|2175|291000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61398559522,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:20:00Z",
+   "fire_time": "2026-12-07T01:41:00Z",
+   "message": "close|1796606400000|2185|186000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61398785704,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:25:00Z",
+   "fire_time": "2026-12-07T01:46:00Z",
+   "message": "close|1796606700000|2170|237000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61398976905,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:30:00Z",
+   "fire_time": "2026-12-07T01:51:00Z",
+   "message": "close|1796607000000|2185|280000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61399178817,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:35:00Z",
+   "fire_time": "2026-12-07T01:56:00Z",
+   "message": "close|1796607300000|2190|109000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61399178296,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:35:00Z",
+   "fire_time": "2026-12-07T01:56:00Z",
+   "message": "down|2026-12-07T01:35:00Z|2190|109000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61399501316,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:40:00Z",
+   "fire_time": "2026-12-07T02:01:00Z",
+   "message": "close|1796607600000|2195|201000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61399758765,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:45:00Z",
+   "fire_time": "2026-12-07T02:06:00Z",
+   "message": "close|1796607900000|2185|128000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61399758017,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:45:00Z",
+   "fire_time": "2026-12-07T02:06:00Z",
+   "message": "down|2026-12-07T01:45:00Z|2185|128000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61399712055,
+   "alert_id": 6224070473,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:45:00Z",
+   "fire_time": "2026-12-07T02:05:00Z",
+   "message": "fill|buy|2|2190|2|L",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61399965333,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:50:00Z",
+   "fire_time": "2026-12-07T02:11:00Z",
+   "message": "close|1796608200000|2185|32000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61400197540,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T01:55:00Z",
+   "fire_time": "2026-12-07T02:16:00Z",
+   "message": "close|1796608500000|2185|46000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61400396461,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:00:00Z",
+   "fire_time": "2026-12-07T02:21:00Z",
+   "message": "close|1796608800000|2195|74000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61400583960,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:05:00Z",
+   "fire_time": "2026-12-07T02:26:00Z",
+   "message": "close|1796609100000|2195|74000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61400807175,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:10:00Z",
+   "fire_time": "2026-12-07T02:31:00Z",
+   "message": "close|1796609400000|2200|138000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61400998855,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:15:00Z",
+   "fire_time": "2026-12-07T02:36:00Z",
+   "message": "close|1796609700000|2200|23000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61401192844,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:20:00Z",
+   "fire_time": "2026-12-07T02:41:00Z",
+   "message": "close|1796610000000|2205|17000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61401390523,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:25:00Z",
+   "fire_time": "2026-12-07T02:46:00Z",
+   "message": "close|1796610300000|2205|6000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61401577470,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:30:00Z",
+   "fire_time": "2026-12-07T02:51:00Z",
+   "message": "close|1796610600000|2205|39000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61401754055,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:35:00Z",
+   "fire_time": "2026-12-07T02:56:00Z",
+   "message": "close|1796610900000|2190|6000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61401753541,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:35:00Z",
+   "fire_time": "2026-12-07T02:56:00Z",
+   "message": "down|2026-12-07T02:35:00Z|2190|6000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61402032898,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:40:00Z",
+   "fire_time": "2026-12-07T03:01:00Z",
+   "message": "close|1796611200000|2185|84000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61402032575,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:40:00Z",
+   "fire_time": "2026-12-07T03:01:00Z",
+   "message": "down|2026-12-07T02:40:00Z|2185|84000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61402264465,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:45:00Z",
+   "fire_time": "2026-12-07T03:06:00Z",
+   "message": "close|1796611500000|2180|19000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61402263781,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:45:00Z",
+   "fire_time": "2026-12-07T03:06:00Z",
+   "message": "down|2026-12-07T02:45:00Z|2180|19000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61402222200,
+   "alert_id": 6224070473,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:45:00Z",
+   "fire_time": "2026-12-07T03:05:00Z",
+   "message": "fill|sell|2|2185|0|Close entry(s) order strategy.close_0",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61402462221,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:50:00Z",
+   "fire_time": "2026-12-07T03:11:00Z",
+   "message": "close|1796611800000|2180|9000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61402461281,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:50:00Z",
+   "fire_time": "2026-12-07T03:11:00Z",
+   "message": "down|2026-12-07T02:50:00Z|2180|9000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61402669850,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T02:55:00Z",
+   "fire_time": "2026-12-07T03:16:00Z",
+   "message": "close|1796612100000|2185|23000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61402862245,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:00:00Z",
+   "fire_time": "2026-12-07T03:21:00Z",
+   "message": "close|1796612400000|2190|43000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61403043622,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:05:00Z",
+   "fire_time": "2026-12-07T03:26:00Z",
+   "message": "close|1796612700000|2195|18000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61403264507,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:10:00Z",
+   "fire_time": "2026-12-07T03:31:00Z",
+   "message": "close|1796613000000|2185|27000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61403189216,
+   "alert_id": 6224070473,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:10:00Z",
+   "fire_time": "2026-12-07T03:30:00Z",
+   "message": "fill|buy|2|2185|2|L",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61403452155,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:15:00Z",
+   "fire_time": "2026-12-07T03:36:00Z",
+   "message": "close|1796613300000|2190|78000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61403650542,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:20:00Z",
+   "fire_time": "2026-12-07T03:41:00Z",
+   "message": "close|1796613600000|2190|10000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61403896772,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:25:00Z",
+   "fire_time": "2026-12-07T03:46:00Z",
+   "message": "close|1796613900000|2190|5000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61404137932,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:30:00Z",
+   "fire_time": "2026-12-07T03:51:00Z",
+   "message": "close|1796614200000|2185|63000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61404362729,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:35:00Z",
+   "fire_time": "2026-12-07T03:56:00Z",
+   "message": "close|1796614500000|2185|28000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61404312699,
+   "alert_id": 6224070473,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:35:00Z",
+   "fire_time": "2026-12-07T03:55:00Z",
+   "message": "fill|sell|2|2185|0|Close entry(s) order strategy.close_0",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61404661572,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:40:00Z",
+   "fire_time": "2026-12-07T04:01:00Z",
+   "message": "close|1796614800000|2180|7000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61404657107,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:40:00Z",
+   "fire_time": "2026-12-07T04:01:00Z",
+   "message": "down|2026-12-07T03:40:00Z|2180|7000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61404884441,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:45:00Z",
+   "fire_time": "2026-12-07T04:06:00Z",
+   "message": "close|1796615100000|2180|19000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61405099276,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:50:00Z",
+   "fire_time": "2026-12-07T04:11:00Z",
+   "message": "close|1796615400000|2185|58000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61405098760,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:50:00Z",
+   "fire_time": "2026-12-07T04:11:00Z",
+   "message": "down|2026-12-07T03:50:00Z|2185|58000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61405348116,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T03:55:00Z",
+   "fire_time": "2026-12-07T04:16:00Z",
+   "message": "close|1796615700000|2180|11000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61405561587,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:00:00Z",
+   "fire_time": "2026-12-07T04:21:00Z",
+   "message": "close|1796616000000|2180|28000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61405783612,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:05:00Z",
+   "fire_time": "2026-12-07T04:26:00Z",
+   "message": "close|1796616300000|2175|94000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61406036397,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:10:00Z",
+   "fire_time": "2026-12-07T04:31:00Z",
+   "message": "close|1796616600000|2170|35000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61406256441,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:15:00Z",
+   "fire_time": "2026-12-07T04:36:00Z",
+   "message": "close|1796616900000|2170|39000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61406463908,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:20:00Z",
+   "fire_time": "2026-12-07T04:41:00Z",
+   "message": "close|1796617200000|2170|64000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61406709676,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:25:00Z",
+   "fire_time": "2026-12-07T04:46:00Z",
+   "message": "close|1796617500000|2160|47000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61406937457,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:30:00Z",
+   "fire_time": "2026-12-07T04:51:00Z",
+   "message": "close|1796617800000|2155|174000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61406936048,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:30:00Z",
+   "fire_time": "2026-12-07T04:51:00Z",
+   "message": "down|2026-12-07T04:30:00Z|2155|174000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61407140388,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:35:00Z",
+   "fire_time": "2026-12-07T04:56:00Z",
+   "message": "close|1796618100000|2155|385000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61407425556,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:40:00Z",
+   "fire_time": "2026-12-07T05:01:00Z",
+   "message": "close|1796618400000|2155|45000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61407421181,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:40:00Z",
+   "fire_time": "2026-12-07T05:01:00Z",
+   "message": "down|2026-12-07T04:40:00Z|2155|45000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61407649899,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:45:00Z",
+   "fire_time": "2026-12-07T05:06:00Z",
+   "message": "close|1796618700000|2155|79000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61407873171,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:50:00Z",
+   "fire_time": "2026-12-07T05:11:00Z",
+   "message": "close|1796619000000|2165|25000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61408123332,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T04:55:00Z",
+   "fire_time": "2026-12-07T05:16:00Z",
+   "message": "close|1796619300000|2165|32000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61408354622,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T05:00:00Z",
+   "fire_time": "2026-12-07T05:21:00Z",
+   "message": "close|1796619600000|2170|51000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61408311023,
+   "alert_id": 6224070473,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T05:00:00Z",
+   "fire_time": "2026-12-07T05:20:00Z",
+   "message": "fill|buy|2|2170|2|L",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61408564497,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T05:05:00Z",
+   "fire_time": "2026-12-07T05:26:00Z",
+   "message": "close|1796619900000|2155|92000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61408563554,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T05:05:00Z",
+   "fire_time": "2026-12-07T05:26:00Z",
+   "message": "down|2026-12-07T05:05:00Z|2155|92000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61408825047,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T05:10:00Z",
+   "fire_time": "2026-12-07T05:31:00Z",
+   "message": "close|1796620200000|2160|322000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61409050647,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T05:15:00Z",
+   "fire_time": "2026-12-07T05:36:00Z",
+   "message": "close|1796620500000|2150|125000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61409049906,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T05:15:00Z",
+   "fire_time": "2026-12-07T05:36:00Z",
+   "message": "down|2026-12-07T05:15:00Z|2150|125000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61409277534,
+   "alert_id": 6224069673,
+   "name": "P v6 alerts: Any alert() function call",
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T05:20:00Z",
+   "fire_time": "2026-12-07T05:41:00Z",
+   "message": "close|1796620800000|2155|112000|alert",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61409277144,
+   "alert_id": 6224070298,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T05:20:00Z",
+   "fire_time": "2026-12-07T05:41:00Z",
+   "message": "down|2026-12-07T05:20:00Z|2155|112000",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  },
+  {
+   "fire_id": 61409240181,
+   "alert_id": 6224070473,
+   "name": null,
+   "symbol": "={\"symbol\":\"TWSE_DLY:2330\",\"adjustment\":\"splits\",\"session\":\"regular\",\"currency-id\":\"TWD\"}",
+   "resolution": "5",
+   "bar_time": "2026-12-07T05:20:00Z",
+   "fire_time": "2026-12-07T05:40:02Z",
+   "message": "fill|sell|2|2160|0|Close entry(s) order strategy.close_0",
+   "kinds": [
+    "regular"
+   ],
+   "cross_interval": false
+  }
+ ]
+}

@@ -1,0 +1,1228 @@
+{
+ "fixture": "pine-tv-taiwan-v6-alerts-20261207.json",
+ "fixture_sha256": "958da67d213f19548b2ee1311075afdc38fe90620d70a3f2884a403e69620eea",
+ "programs": [
+  {
+   "file": "pine-tv-taiwan-v6-alerts-20261207.pine",
+   "status": "model",
+   "site": [
+    {
+     "time": 1796605200000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796605200000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796605200000|2215|2861352|chart"
+    },
+    {
+     "time": 1796605500000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796605500000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796605500000|2190|178000|chart"
+    },
+    {
+     "time": 1796605800000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796605800000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796605800000|2175|663000|chart"
+    },
+    {
+     "time": 1796606100000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796606100000|2175|291000|chart"
+    },
+    {
+     "time": 1796606400000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796606400000|2185|186000|chart"
+    },
+    {
+     "time": 1796606700000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796606700000|2170|237000|chart"
+    },
+    {
+     "time": 1796607000000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796607000000|2185|280000|chart"
+    },
+    {
+     "time": 1796607300000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796607300000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796607300000|2190|109000|chart"
+    },
+    {
+     "time": 1796607600000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796607600000|2195|201000|chart"
+    },
+    {
+     "time": 1796607900000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796607900000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796607900000|2185|128000|chart"
+    },
+    {
+     "time": 1796608200000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796608200000|2185|32000|chart"
+    },
+    {
+     "time": 1796608500000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796608500000|2185|46000|chart"
+    },
+    {
+     "time": 1796608800000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796608800000|2195|74000|chart"
+    },
+    {
+     "time": 1796609100000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796609100000|2195|74000|chart"
+    },
+    {
+     "time": 1796609400000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796609400000|2200|138000|chart"
+    },
+    {
+     "time": 1796609700000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796609700000|2200|23000|chart"
+    },
+    {
+     "time": 1796610000000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796610000000|2205|17000|chart"
+    },
+    {
+     "time": 1796610300000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796610300000|2205|6000|chart"
+    },
+    {
+     "time": 1796610600000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796610600000|2205|39000|chart"
+    },
+    {
+     "time": 1796610900000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796610900000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796610900000|2190|6000|chart"
+    },
+    {
+     "time": 1796611200000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796611200000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796611200000|2185|84000|chart"
+    },
+    {
+     "time": 1796611500000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796611500000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796611500000|2180|19000|chart"
+    },
+    {
+     "time": 1796611800000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796611800000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796611800000|2180|9000|chart"
+    },
+    {
+     "time": 1796612100000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796612100000|2185|23000|chart"
+    },
+    {
+     "time": 1796612400000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796612400000|2190|43000|chart"
+    },
+    {
+     "time": 1796612700000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796612700000|2195|18000|chart"
+    },
+    {
+     "time": 1796613000000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796613000000|2185|27000|chart"
+    },
+    {
+     "time": 1796613300000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796613300000|2190|78000|chart"
+    },
+    {
+     "time": 1796613600000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796613600000|2190|10000|chart"
+    },
+    {
+     "time": 1796613900000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796613900000|2190|5000|chart"
+    },
+    {
+     "time": 1796614200000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796614200000|2185|63000|chart"
+    },
+    {
+     "time": 1796614500000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796614500000|2185|28000|chart"
+    },
+    {
+     "time": 1796614800000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796614800000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796614800000|2180|7000|chart"
+    },
+    {
+     "time": 1796615100000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796615100000|2180|19000|chart"
+    },
+    {
+     "time": 1796615400000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796615400000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796615400000|2185|58000|chart"
+    },
+    {
+     "time": 1796615700000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796615700000|2180|11000|chart"
+    },
+    {
+     "time": 1796616000000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796616000000|2180|28000|chart"
+    },
+    {
+     "time": 1796616300000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796616300000|2175|94000|chart"
+    },
+    {
+     "time": 1796616600000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796616600000|2170|35000|chart"
+    },
+    {
+     "time": 1796616900000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796616900000|2170|39000|chart"
+    },
+    {
+     "time": 1796617200000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796617200000|2170|64000|chart"
+    },
+    {
+     "time": 1796617500000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796617500000|2160|47000|chart"
+    },
+    {
+     "time": 1796617800000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796617800000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796617800000|2155|174000|chart"
+    },
+    {
+     "time": 1796618100000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796618100000|2155|385000|chart"
+    },
+    {
+     "time": 1796618400000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796618400000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796618400000|2155|45000|chart"
+    },
+    {
+     "time": 1796618700000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796618700000|2155|79000|chart"
+    },
+    {
+     "time": 1796619000000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796619000000|2165|25000|chart"
+    },
+    {
+     "time": 1796619300000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796619300000|2165|32000|chart"
+    },
+    {
+     "time": 1796619600000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796619600000|2170|51000|chart"
+    },
+    {
+     "time": 1796619900000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796619900000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796619900000|2155|92000|chart"
+    },
+    {
+     "time": 1796620200000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796620200000|2160|322000|chart"
+    },
+    {
+     "time": 1796620500000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796620500000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796620500000|2150|125000|chart"
+    },
+    {
+     "time": 1796620800000,
+     "id": "alertcondition_0",
+     "title": "Down bar",
+     "message": "down|{{time}}|{{close}}|{{volume}}"
+    },
+    {
+     "time": 1796620800000,
+     "id": "alert_0",
+     "freq": "once_per_bar_close",
+     "message": "close|1796620800000|2155|112000|chart"
+    }
+   ],
+   "native": [
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796605200000,
+     "message": "close|1796605200000|2215|2861352|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796605500000,
+     "message": "close|1796605500000|2190|178000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796605500000,
+     "message": "down|2026-12-07T01:05:00Z|2190|178000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796605800000,
+     "message": "close|1796605800000|2175|663000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796605800000,
+     "message": "down|2026-12-07T01:10:00Z|2175|663000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796606100000,
+     "message": "close|1796606100000|2175|291000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796606400000,
+     "message": "close|1796606400000|2185|186000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796606700000,
+     "message": "close|1796606700000|2170|237000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796607000000,
+     "message": "close|1796607000000|2185|280000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796607300000,
+     "message": "close|1796607300000|2190|109000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796607300000,
+     "message": "down|2026-12-07T01:35:00Z|2190|109000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796607600000,
+     "message": "close|1796607600000|2195|201000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796607900000,
+     "message": "close|1796607900000|2185|128000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796607900000,
+     "message": "down|2026-12-07T01:45:00Z|2185|128000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796608200000,
+     "message": "close|1796608200000|2185|32000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796608500000,
+     "message": "close|1796608500000|2185|46000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796608800000,
+     "message": "close|1796608800000|2195|74000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796609100000,
+     "message": "close|1796609100000|2195|74000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796609400000,
+     "message": "close|1796609400000|2200|138000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796609700000,
+     "message": "close|1796609700000|2200|23000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796610000000,
+     "message": "close|1796610000000|2205|17000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796610300000,
+     "message": "close|1796610300000|2205|6000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796610600000,
+     "message": "close|1796610600000|2205|39000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796610900000,
+     "message": "close|1796610900000|2190|6000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796610900000,
+     "message": "down|2026-12-07T02:35:00Z|2190|6000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796611200000,
+     "message": "close|1796611200000|2185|84000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796611200000,
+     "message": "down|2026-12-07T02:40:00Z|2185|84000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796611500000,
+     "message": "close|1796611500000|2180|19000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796611500000,
+     "message": "down|2026-12-07T02:45:00Z|2180|19000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796611800000,
+     "message": "close|1796611800000|2180|9000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796611800000,
+     "message": "down|2026-12-07T02:50:00Z|2180|9000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796612100000,
+     "message": "close|1796612100000|2185|23000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796612400000,
+     "message": "close|1796612400000|2190|43000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796612700000,
+     "message": "close|1796612700000|2195|18000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796613000000,
+     "message": "close|1796613000000|2185|27000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796613300000,
+     "message": "close|1796613300000|2190|78000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796613600000,
+     "message": "close|1796613600000|2190|10000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796613900000,
+     "message": "close|1796613900000|2190|5000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796614200000,
+     "message": "close|1796614200000|2185|63000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796614500000,
+     "message": "close|1796614500000|2185|28000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796614800000,
+     "message": "close|1796614800000|2180|7000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796614800000,
+     "message": "down|2026-12-07T03:40:00Z|2180|7000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796615100000,
+     "message": "close|1796615100000|2180|19000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796615400000,
+     "message": "close|1796615400000|2185|58000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796615400000,
+     "message": "down|2026-12-07T03:50:00Z|2185|58000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796615700000,
+     "message": "close|1796615700000|2180|11000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796616000000,
+     "message": "close|1796616000000|2180|28000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796616300000,
+     "message": "close|1796616300000|2175|94000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796616600000,
+     "message": "close|1796616600000|2170|35000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796616900000,
+     "message": "close|1796616900000|2170|39000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796617200000,
+     "message": "close|1796617200000|2170|64000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796617500000,
+     "message": "close|1796617500000|2160|47000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796617800000,
+     "message": "close|1796617800000|2155|174000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796617800000,
+     "message": "down|2026-12-07T04:30:00Z|2155|174000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796618100000,
+     "message": "close|1796618100000|2155|385000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796618400000,
+     "message": "close|1796618400000|2155|45000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796618400000,
+     "message": "down|2026-12-07T04:40:00Z|2155|45000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796618700000,
+     "message": "close|1796618700000|2155|79000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796619000000,
+     "message": "close|1796619000000|2165|25000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796619300000,
+     "message": "close|1796619300000|2165|32000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796619600000,
+     "message": "close|1796619600000|2170|51000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796619900000,
+     "message": "close|1796619900000|2155|92000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796619900000,
+     "message": "down|2026-12-07T05:05:00Z|2155|92000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796620200000,
+     "message": "close|1796620200000|2160|322000|alert"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796620500000,
+     "message": "close|1796620500000|2150|125000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796620500000,
+     "message": "down|2026-12-07T05:15:00Z|2150|125000"
+    },
+    {
+     "alert_id": 6224069673,
+     "bar_time": 1796620800000,
+     "message": "close|1796620800000|2155|112000|alert"
+    },
+    {
+     "alert_id": 6224070298,
+     "bar_time": 1796620800000,
+     "message": "down|2026-12-07T05:20:00Z|2155|112000"
+    }
+   ]
+  },
+  {
+   "file": "pine-tv-taiwan-v6-strategy-alerts-20261207.pine",
+   "status": "model",
+   "site": [],
+   "native": [
+    {
+     "alert_id": 6224070473,
+     "bar_time": 1796607900000,
+     "message": "fill|buy|2|2190|2|L"
+    },
+    {
+     "alert_id": 6224070473,
+     "bar_time": 1796611500000,
+     "message": "fill|sell|2|2185|0|Close entry(s) order strategy.close_0"
+    },
+    {
+     "alert_id": 6224070473,
+     "bar_time": 1796613000000,
+     "message": "fill|buy|2|2185|2|L"
+    },
+    {
+     "alert_id": 6224070473,
+     "bar_time": 1796614500000,
+     "message": "fill|sell|2|2185|0|Close entry(s) order strategy.close_0"
+    },
+    {
+     "alert_id": 6224070473,
+     "bar_time": 1796619600000,
+     "message": "fill|buy|2|2170|2|L"
+    },
+    {
+     "alert_id": 6224070473,
+     "bar_time": 1796620800000,
+     "message": "fill|sell|2|2160|0|Close entry(s) order strategy.close_0"
+    }
+   ],
+   "trades": [
+    {
+     "id": "trade_1",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796087700000,
+      "price": 2280,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796095500000,
+      "price": 2315
+     },
+     "open": false,
+     "pnl": 70,
+     "commission": 0,
+     "maxDrawdown": 10,
+     "maxRunup": 110
+    },
+    {
+     "id": "trade_2",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796097900000,
+      "price": 2305,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796099100000,
+      "price": 2295
+     },
+     "open": false,
+     "pnl": -20,
+     "commission": 0,
+     "maxDrawdown": 20,
+     "maxRunup": 10
+    },
+    {
+     "id": "trade_3",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796100000000,
+      "price": 2320,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796101200000,
+      "price": 2310
+     },
+     "open": false,
+     "pnl": -20,
+     "commission": 0,
+     "maxDrawdown": 30,
+     "maxRunup": 0
+    },
+    {
+     "id": "trade_4",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796173500000,
+      "price": 2335,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796175300000,
+      "price": 2310
+     },
+     "open": false,
+     "pnl": -50,
+     "commission": 0,
+     "maxDrawdown": 50,
+     "maxRunup": 10
+    },
+    {
+     "id": "trade_5",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796176200000,
+      "price": 2330,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796177700000,
+      "price": 2310
+     },
+     "open": false,
+     "pnl": -40,
+     "commission": 0,
+     "maxDrawdown": 40,
+     "maxRunup": 0
+    },
+    {
+     "id": "trade_6",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796179800000,
+      "price": 2315,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796180700000,
+      "price": 2305
+     },
+     "open": false,
+     "pnl": -20,
+     "commission": 0,
+     "maxDrawdown": 30,
+     "maxRunup": 0
+    },
+    {
+     "id": "trade_7",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796183700000,
+      "price": 2305,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796185500000,
+      "price": 2300
+     },
+     "open": false,
+     "pnl": -10,
+     "commission": 0,
+     "maxDrawdown": 20,
+     "maxRunup": 10
+    },
+    {
+     "id": "trade_8",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796188500000,
+      "price": 2300,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796259900000,
+      "price": 2295
+     },
+     "open": false,
+     "pnl": -10,
+     "commission": 0,
+     "maxDrawdown": 40,
+     "maxRunup": 10
+    },
+    {
+     "id": "trade_9",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796260800000,
+      "price": 2295,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796264700000,
+      "price": 2305
+     },
+     "open": false,
+     "pnl": 20,
+     "commission": 0,
+     "maxDrawdown": 0,
+     "maxRunup": 40
+    },
+    {
+     "id": "trade_10",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796266500000,
+      "price": 2305,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796267100000,
+      "price": 2305
+     },
+     "open": false,
+     "pnl": 0,
+     "commission": 0,
+     "maxDrawdown": 0,
+     "maxRunup": 10
+    },
+    {
+     "id": "trade_11",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796267400000,
+      "price": 2305,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796270700000,
+      "price": 2315
+     },
+     "open": false,
+     "pnl": 20,
+     "commission": 0,
+     "maxDrawdown": 0,
+     "maxRunup": 40
+    },
+    {
+     "id": "trade_12",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796271300000,
+      "price": 2315,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796274600000,
+      "price": 2320
+     },
+     "open": false,
+     "pnl": 10,
+     "commission": 0,
+     "maxDrawdown": 0,
+     "maxRunup": 30
+    },
+    {
+     "id": "trade_13",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796346000000,
+      "price": 2330,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796346600000,
+      "price": 2320
+     },
+     "open": false,
+     "pnl": -20,
+     "commission": 0,
+     "maxDrawdown": 20,
+     "maxRunup": 10
+    },
+    {
+     "id": "trade_14",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796349300000,
+      "price": 2315,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796350500000,
+      "price": 2305
+     },
+     "open": false,
+     "pnl": -20,
+     "commission": 0,
+     "maxDrawdown": 20,
+     "maxRunup": 10
+    },
+    {
+     "id": "trade_15",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796354100000,
+      "price": 2285,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796355000000,
+      "price": 2275
+     },
+     "open": false,
+     "pnl": -20,
+     "commission": 0,
+     "maxDrawdown": 30,
+     "maxRunup": 0
+    },
+    {
+     "id": "trade_16",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796355300000,
+      "price": 2280,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796356800000,
+      "price": 2280
+     },
+     "open": false,
+     "pnl": 0,
+     "commission": 0,
+     "maxDrawdown": 10,
+     "maxRunup": 20
+    },
+    {
+     "id": "trade_17",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796358900000,
+      "price": 2275,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796360400000,
+      "price": 2275
+     },
+     "open": false,
+     "pnl": 0,
+     "commission": 0,
+     "maxDrawdown": 10,
+     "maxRunup": 10
+    },
+    {
+     "id": "trade_18",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796607900000,
+      "price": 2190,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796611500000,
+      "price": 2185
+     },
+     "open": false,
+     "pnl": -10,
+     "commission": 0,
+     "maxDrawdown": 10,
+     "maxRunup": 30
+    },
+    {
+     "id": "trade_19",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796613000000,
+      "price": 2185,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796614500000,
+      "price": 2185
+     },
+     "open": false,
+     "pnl": 0,
+     "commission": 0,
+     "maxDrawdown": 0,
+     "maxRunup": 10
+    },
+    {
+     "id": "trade_20",
+     "side": "long",
+     "qty": 2,
+     "entry": {
+      "id": "L",
+      "time": 1796619600000,
+      "price": 2170,
+      "comment": "L"
+     },
+     "exit": {
+      "id": "Close entry(s) order L",
+      "time": 1796620800000,
+      "price": 2160
+     },
+     "open": false,
+     "pnl": -20,
+     "commission": 0,
+     "maxDrawdown": 40,
+     "maxRunup": 0
+    }
+   ]
+  }
+ ],
+ "runtime_sha256": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186"
+}
