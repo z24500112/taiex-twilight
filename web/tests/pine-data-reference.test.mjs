@@ -17,6 +17,7 @@ import {taiwanHistoryBufferEvidence,taiwanMinuteVolumeEvidence,taiwanMomentumEvi
 import {taiwanRangeBoxEvidence,taiwanWeeklyInputEvidence,taiwanStrokeEvidence,taiwanEnumInputEvidence,taiwanActiveInputEvidence,taiwanFootprintRowsEvidence} from '../scripts/pine-coverage.mjs'
 import {taiwanDisplayEvidence,taiwanDisplayChartEvidence,taiwanMinuteConstituentEvidence,taiwanStockHistoryEvidence} from '../scripts/pine-coverage.mjs'
 import {taiwanAccountCurrencyEvidence,taiwanCalculationModeEvidence,taiwanChartEndpointEvidence,taiwanEquityTickerOptionEvidence,taiwanModeLibraryEvidence,taiwanPolylineCollectionEvidence,taiwanPolylineEvidence,taiwanTimestampEvidence,taiwanVolumeIndicatorEvidence} from '../scripts/pine-coverage.mjs'
+import {assertQuarterlyRemaining,assertTaiwanRenkoCases,releaseExceptions} from '../scripts/pine-coverage.mjs'
 import {assertParityReport,assertPineRelease,assertTaiwanSyntheticResults,assertTaiwanV6DatasetSyntax,booleanEvidence,colorEvidence,coverageRows,dataCoverageRows,drawingCoordinateEvidence,orderConstantEvidence,parityDirectory,sortOrderEvidence,taiwanCurrencyCodeEvidence,taiwanDrawingArrayEvidence,taiwanEquityArithmeticEvidence,taiwanEquityExtremesEvidence,taiwanMarginCallEvidence,taiwanShareholderEvidence,taiwanSortIndexEvidence} from '../scripts/pine-coverage.mjs'
 
 test('the Taiwan release qualifies only the v6 dataset selector constants from its dated replay',()=>{
@@ -1047,7 +1048,15 @@ test('the release leaves pending only the listed financial, analyst and decided 
     writeFileSync(file,JSON.stringify({rows}))
     assert.throws(()=>releasePending(file),error)
   }
+  // Accepted evidence failures name a known check, the user's decision and its date, once.
+  const decided={decided:'2026-12-07',reason:'使用者決定：依記錄接受'}
+  for(const [exceptions,error] of [[[{id:'unknown',...decided}],/已知代號/],[[{id:'renko-atr-box',decided:'2026-12-07',reason:'原因'}],/使用者決定/],
+    [[{id:'renko-atr-box',reason:'使用者決定：依記錄接受'}],/日期/],[[{id:'renko-atr-box',...decided},{id:'renko-atr-box',...decided}],/重複/]]){
+    writeFileSync(file,JSON.stringify({rows:[entry],exceptions}))
+    assert.throws(()=>releaseExceptions(file),error)
+  }
   writeFileSync(file,JSON.stringify({rows:[entry]}))
+  assert.equal(releaseExceptions(file).size,0)
   assert.equal(releasePending(file).size,1)
   assert.equal(releasePendingFile.pathname.endsWith('/web/pine-release-pending.json'),true)
 })
@@ -1494,6 +1503,71 @@ test('Taiwan synthetic release checks Taiwan results and retains Taiwan differen
   const tw=grids.captures.find(c=>c.id==='taiwan-v4')
   tw.differences=1
   assert.throws(()=>assertTaiwanSyntheticResults(grids),/台股合成行情/)
+})
+
+test('the release accepts only the exact failures the user listed as exceptions, and drops stale ones',()=>{
+  const exceptions=releaseExceptions()
+  assert.deepEqual([...exceptions.keys()].sort(),['quarterly-precision','renko-atr-box','renko-ticker-order'])
+  assert.ok([...exceptions.values()].every(e=>e.reason.startsWith('使用者決定：')&&e.decided==='2026-12-07'))
+  const load=name=>JSON.parse(readFileSync(new URL(name,parityDirectory),'utf8'))
+  const message='quarterly differences'
+  // Quarterly sources: exactly the 15 recorded closes and per-chart differences.
+  const quarterly=()=>taiwanQuarterlyPrecisionEvidence(load('pine-taiwan-quarterly-precision.json'),load('pine-taiwan-quarterly-precision-workspace.json'))
+  const listed=exceptions.get('quarterly-precision')
+  assert.equal(listed.closes.length,15)
+  assert.doesNotThrow(()=>assertQuarterlyRemaining(quarterly(),listed,message))
+  assert.throws(()=>assertQuarterlyRemaining(quarterly(),undefined,message),/quarterly differences/)
+  const changed=quarterly()
+  changed.closeDifferences[0]={...changed.closeDifferences[0],site:'13890220000'}
+  assert.throws(()=>assertQuarterlyRemaining(changed,listed,message),/quarterly differences/)
+  const added=quarterly()
+  added.remainingCases[0].sources=[...added.remainingCases[0].sources,{symbol:'new',field:'value'}]
+  assert.throws(()=>assertQuarterlyRemaining(added,listed,message),/quarterly differences/)
+  assert.throws(()=>assertQuarterlyRemaining({remainingCloses:0,remaining:false},listed,message),/已不再發生.*quarterly-precision/)
+  // Renko box: only the listed ATR box choices, percentage column and replays.
+  const series=()=>load('pine-series-parity.json').nativeSyntheticCharts
+  assert.doesNotThrow(()=>assertTaiwanSyntheticResults(series(),6,exceptions))
+  let grids=series()
+  grids.renkoModes.captures.find(c=>c.id==='taiwan-v6').widths.confirmedATR[0].localBox=1.93
+  assert.throws(()=>assertTaiwanSyntheticResults(grids,6,exceptions),/台股 Renko 格距/)
+  grids=series()
+  grids.renkoModes.captures.find(c=>c.id==='taiwan-v6').closedBricks.differences=1
+  assert.throws(()=>assertTaiwanSyntheticResults(grids,6,exceptions),/台股 Renko 格距/)
+  grids=series()
+  grids.priceSizes.pairs.find(c=>c.version===6&&c.symbol.startsWith('TWSE_DLY:')).history.td.differences=1
+  assert.throws(()=>assertTaiwanSyntheticResults(grids,6,exceptions),/台股百分比格距/)
+  grids=series()
+  for(const width of grids.renkoModes.captures.find(c=>c.id==='taiwan-v6').widths.confirmedATR)width.boxMatched=true
+  assert.throws(()=>assertTaiwanSyntheticResults(grids,6,exceptions),/已不再發生.*renko-atr-box/)
+  // Replays: TradingView's box must match; the site's box only as recorded.
+  const renko=()=>load('pine-taiwan-renko.json')
+  assert.doesNotThrow(()=>assertTaiwanRenkoCases(renko(),exceptions))
+  assert.throws(()=>assertTaiwanRenkoCases(renko()),/回放仍待核對/)
+  let report=renko()
+  report.replayChecks.replay.find(c=>c.id==='replay-april').withObservedWidth.totals.differences=1
+  assert.throws(()=>assertTaiwanRenkoCases(report,exceptions),/回放仍待核對/)
+  report=renko()
+  report.replayChecks.replay.find(c=>c.id==='replay-april').withSiteWidth.totals.differences=543
+  assert.throws(()=>assertTaiwanRenkoCases(report,exceptions),/回放仍待核對/)
+  report=renko()
+  report.replayChecks.replay.find(c=>c.id==='replay-august').withSiteWidth.totals.differences=0
+  assert.throws(()=>assertTaiwanRenkoCases(report,exceptions),/已不再發生.*replay-august/)
+  // Ticker strings: only the key order of the two listed strings.
+  report=renko()
+  const ticker=report.cases.find(c=>c.version===6&&c.id==='ticker-v6')
+  ticker.native.checks.renkoInherit.examples[0].actual=ticker.native.checks.renkoInherit.examples[0].actual.replace('0.75','0.8')
+  assert.throws(()=>assertTaiwanRenkoCases(report,exceptions),/回放仍待核對/)
+  report=renko()
+  const other=report.cases.find(c=>c.version===6&&c.id==='ticker-v6').native
+  other.checks.renkoFixed.differences=1;other.totals.differences++
+  assert.throws(()=>assertTaiwanRenkoCases(report,exceptions),/回放仍待核對/)
+  report=renko()
+  for(const side of ['native','independent']){
+    const row=report.cases.find(c=>c.version===6&&c.id==='ticker-v6')[side]
+    for(const check of Object.values(row.checks))check.differences=0
+    row.totals.differences=0
+  }
+  assert.throws(()=>assertTaiwanRenkoCases(report,exceptions),/已不再發生.*ticker-v6/)
 })
 
 test('a release color requires the pinned source, both RGBA observations and the exact runtime',()=>{

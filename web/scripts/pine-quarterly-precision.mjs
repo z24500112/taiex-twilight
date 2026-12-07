@@ -83,5 +83,10 @@ export function verifyQuarterlyPrecision(report,view,read){
   return {quarters:quarters.length,frames:report.cases.length,runtime:report.runtime_sha256,renderer:view.renderer_sha256,
     remainingCloses:closes.differences.filter(d=>d.field==='close').reduce((n,d)=>n+d.dates.length,0),
     remaining:report.cases.some(c=>c.sources.differences.length || c.sources.series.some(s=>s.missing.length||s.extra.length) ||
-      c.financial.differences.length || c.financial.missing.length || c.financial.extra.length)}
+      c.financial.differences.length || c.financial.missing.length || c.financial.extra.length),
+    // What remains, exactly, for a release exception to name.
+    closeDifferences:closes.differences.filter(d=>d.field==='close').map(({id,native,site,dates})=>({id,native,site,dates})),
+    remainingCases:report.cases.map(c=>({timeframe:c.timeframe,sources:c.sources.differences,
+      sourceGaps:c.sources.series.filter(s=>s.missing.length||s.extra.length),
+      financial:{differences:c.financial.differences,missing:c.financial.missing,extra:c.financial.extra}}))}
 }

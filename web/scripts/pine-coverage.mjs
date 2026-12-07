@@ -12836,7 +12836,7 @@ export function coverageCSV(hash,options) {
   return '\uFEFF' + [fields.join(','), ...coverageRows(hash,options).map(row => fields.map(key => quote(row[key])).join(','))].join('\r\n') + '\r\n'
 }
 
-export function assertTaiwanSyntheticResults(grids,version) {
+export function assertTaiwanSyntheticResults(grids,version,exceptions=new Map()) {
   const stockCaptures=(captures=[])=>captures.filter(c=>taiwanTicker(c.symbol)&&(!version||c.version===version))
   const charts=stockCaptures(grids?.captures)
   if(!charts.length||charts.some(c=>c.status!=='model'||c.differences!==0) ||
@@ -12844,15 +12844,24 @@ export function assertTaiwanSyntheticResults(grids,version) {
        !grids.diagnostics?.length||grids.diagnostics.some(c=>c.status!=='diagnostic')))
     throw Error('完整 Pine 相容驗收未完成，台股合成行情及編譯診斷仍待通過。')
   const renko=stockCaptures(grids.renkoModes?.captures)
+  // The listed ATR box choices may differ; their raw ATR must still match.
+  const box=exceptions.get('renko-atr-box')
+  const unmatched=renko.flatMap(c=>c.widths.confirmedATR.filter(row=>!row.boxMatched).map(row=>
+    ({capture:c.id,symbol:c.symbol,length:row.length,rawMatched:row.rawMatched,localBox:row.localBox,expectedBox:row.expectedBox})))
   if(!renko.length||renko.some(c=>c.absentBrickIndices.length||
-     ['closedBricks','openBricks','closedMerge','openMerge'].some(key=>c[key].differences!==0)||
-     c.widths.confirmedATR.some(row=>!row.boxMatched)))
+     ['closedBricks','openBricks','closedMerge','openMerge'].some(key=>c[key].differences!==0))||
+     unmatched.length&&!isDeepStrictEqual(unmatched,box?.widths))
     throw Error('完整 Pine 相容驗收未完成，台股 Renko 格距、歷史序列與即時資料仍待通過。')
+  if(box?.widths?.length&&!unmatched.length)throw staleException(box.id,'widths')
   const widths=stockCaptures(grids.priceSizes?.widths)
   const pairs=stockCaptures(grids.priceSizes?.pairs)
+  const pairDifferences=pairs.flatMap(c=>[['history',c.history],['forming',c.forming]].flatMap(([group,series])=>
+    Object.entries(series).filter(([,s])=>s.differences).map(([column,s])=>
+      ({capture:c.id,symbol:c.symbol,group,column,compared:s.compared,differences:s.differences}))))
   if(!widths.length||!pairs.length||widths.some(c=>c.frames.some(frame=>frame.pct.differences||frame.fixed.differences))||
-     pairs.some(c=>[...Object.values(c.history),...Object.values(c.forming)].some(series=>series.differences)))
+     pairDifferences.length&&!isDeepStrictEqual(pairDifferences,box?.pairs))
     throw Error('完整 Pine 相容驗收未完成，台股百分比格距的資料合併與即時差異仍待通過。')
+  if(box?.pairs?.length&&!pairDifferences.length)throw staleException(box.id,'pairs')
 }
 
 // The release names the rows it leaves pending, each with its reason: the
@@ -12874,8 +12883,79 @@ export function releasePending(file=releasePendingFile) {
   return listed
 }
 
+// Failures of the evidence checks the user accepted for the release, each
+// naming the exact difference recorded. A failure that differs from the
+// record still blocks; a record whose failure is gone has to leave the list.
+const releaseExceptionIds=['quarterly-precision','renko-atr-box','renko-ticker-order']
+export function releaseExceptions(file=releasePendingFile) {
+  const entries=JSON.parse(readFileSync(file,'utf8')).exceptions??[]
+  if(!Array.isArray(entries))throw Error('明列例外的格式錯誤')
+  const listed=new Map()
+  for(const entry of entries){
+    if(!releaseExceptionIds.includes(entry?.id)||!/^使用者決定：\S/.test(entry.reason??'')||!/^\d{4}-\d{2}-\d{2}$/.test(entry.decided??''))
+      throw Error('明列例外須有已知代號、使用者決定的原因與日期 · '+JSON.stringify(entry).slice(0,120))
+    if(listed.has(entry.id))throw Error('明列例外重複 · '+entry.id)
+    listed.set(entry.id,entry)
+  }
+  return listed
+}
+const staleException=(id,what)=>Error('明列例外已不再發生，請從清單移除 · '+id+(what?' · '+what:''))
+
+// Quarterly sources: only the recorded same-day closes and the recorded
+// per-chart differences may remain.
+export function assertQuarterlyRemaining(evidence,exception,message) {
+  if(!evidence.remainingCloses&&!evidence.remaining){
+    if(exception)throw staleException(exception.id)
+    return
+  }
+  const cases=sha256(JSON.stringify(evidence.remainingCases))
+  if(!exception||!isDeepStrictEqual(evidence.closeDifferences,exception.closes)||cases!==exception.cases_sha256)
+    throw Error(message)
+}
+
+// A Renko ticker string that differs only in the order of its keys.
+function reorderedTicker(example){
+  const parse=text=>typeof text==='string'&&text.startsWith('=')?JSON.parse(text.slice(1)):undefined
+  try{
+    return typeof example?.expected==='string'&&example.expected!==example.actual&&
+      isDeepStrictEqual(parse(example.expected),parse(example.actual))
+  }catch{return false}
+}
+
+// Synthetic Renko tickers and replays at three cutoff dates. The listed ticker
+// cases may differ only in the key order of the listed strings, and the
+// replays only with the site's own ATR box; with TradingView's box they match.
+export function assertTaiwanRenkoCases(renko,exceptions=new Map()) {
+  const message='台股 Pine v6 的合成商品、ATR 格距與不同截止日的回放仍待核對。'
+  const order=exceptions.get('renko-ticker-order'), box=exceptions.get('renko-atr-box')
+  const replayed=row=>row?.totals?.compared>0&&row.totals.differences===0
+  const reordered=(row,keys)=>{
+    const differing=Object.entries(row?.checks??{}).filter(([,check])=>check.differences)
+    return row?.totals?.compared>0&&differing.length===keys.length&&row.totals.differences===keys.length&&
+      differing.every(([key,check])=>keys.includes(key)&&check.differences===1&&reorderedTicker(check.examples?.[0]))
+  }
+  for(const id of ['ticker-v6','ticker-v6-repeat','modifier-v6']){
+    const c=renko.cases?.find(c=>c.version===6&&c.id===id), listed=order?.cases?.find(x=>x.id===id)
+    if(!c||!['native','independent'].every(side=>replayed(c[side])||listed&&reordered(c[side],listed.keys)))throw Error(message)
+    if(listed&&['native','independent'].every(side=>replayed(c[side])))throw staleException(order.id,id)
+  }
+  for(const listed of order?.cases??[])
+    if(!['ticker-v6','ticker-v6-repeat','modifier-v6'].includes(listed.id))throw staleException(order.id,listed.id)
+  for(const id of ['replay-current','replay-april','replay-august']){
+    const c=renko.replayChecks?.replay?.find(c=>c.id===id), listed=box?.replays?.find(x=>x.id===id)
+    if(!c||!replayed(c.withObservedWidth))throw Error(message)
+    if(replayed(c.withSiteWidth)){
+      if(listed)throw staleException(box.id,id)
+      continue
+    }
+    if(!listed||c.localBox!==listed.localBox||c.width!==listed.width||
+       c.withSiteWidth?.totals?.compared!==listed.compared||c.withSiteWidth.totals.differences!==listed.differences)throw Error(message)
+  }
+}
+
 export function assertPineRelease(hash,rendererHash,pendingFile=releasePendingFile) {
   const items=coverageRows(hash,{...taiwanPineReleaseScope,rendererHash}), listed=releasePending(pendingFile)
+  const exceptions=releaseExceptions(pendingFile)
   const passed=item=>item.status==='已通過官方對照'&&item.evidence
   const outstanding=items.filter(item=>!passed(item)&&!listed.has(releaseRowKey(item)))
   if(!items.length||outstanding.length)
@@ -12915,8 +12995,9 @@ export function assertPineRelease(hash,rendererHash,pendingFile=releasePendingFi
       currentReplay.priorRuntime!==weekly.runtime || currentWeeks.renderer!==rendererHash || currentReplay.renderer!==rendererHash)
     throw Error('台股 v6 的跨股 20 週均線、復牌收棒、分鐘圖來源期間與字串缺值仍缺本次個股頁的同輸入對照。')
   const quarterlyPrecision=taiwanQuarterlyPrecisionEvidence(read('pine-taiwan-quarterly-precision.json'),read('pine-taiwan-quarterly-precision-workspace.json'))
-  if(!quarterlyPrecision || quarterlyPrecision.renderer!==rendererHash || quarterlyPrecision.remainingCloses || quarterlyPrecision.remaining)
-    throw Error('台股 v6 季報來源及直接財報請求在收錄期間內仍有同日讀值或資料落點待核對。')
+  const quarterlyMessage='台股 v6 季報來源及直接財報請求在收錄期間內仍有同日讀值或資料落點待核對。'
+  if(!quarterlyPrecision || quarterlyPrecision.renderer!==rendererHash)throw Error(quarterlyMessage)
+  assertQuarterlyRemaining(quarterlyPrecision,exceptions.get('quarterly-precision'),quarterlyMessage)
   const rangeBoxes = read('pine-taiwan-range-boxes.json')
   if (!taiwanRangeBoxEvidence(rangeBoxes, read('pine-taiwan-range-boxes-legend.json'), hash, rendererHash))
     throw Error('台股 Pine v6 的方框座標、越界診斷與圖表讀值仍待逐棒核對。')
@@ -12979,13 +13060,8 @@ export function assertPineRelease(hash,rendererHash,pendingFile=releasePendingFi
     earnings.some(c=>c.timeframe===frame&&c.status==='model'&&c.bars===bars&&recordedPineCSVMatches(c,{file:c.file,sha256:c.sha256})&&
      ['on_on','off_on','on_off','off_off'].every(key=>c.checks?.[key]?.compared===c.bars&&c.checks[key].differences===0))))
     throw Error('台股 Pine v6 的實際盈餘落點及四種資料合併仍待逐棒核對。')
-  assertTaiwanSyntheticResults(read('pine-series-parity.json').nativeSyntheticCharts,6)
-  const renko=read('pine-taiwan-renko.json')
-  const replayed=row=>row?.totals?.compared>0&&row.totals.differences===0
-  if(!['ticker-v6','ticker-v6-repeat','modifier-v6'].every(id=>renko.cases?.some(c=>
-    c.version===6&&c.id===id&&replayed(c.native)&&replayed(c.independent)))||
-     !['replay-current','replay-april','replay-august'].every(id=>renko.replayChecks?.replay?.some(c=>c.id===id&&replayed(c.withSiteWidth))))
-    throw Error('台股 Pine v6 的合成商品、ATR 格距與不同截止日的回放仍待核對。')
+  assertTaiwanSyntheticResults(read('pine-series-parity.json').nativeSyntheticCharts,6,exceptions)
+  assertTaiwanRenkoCases(read('pine-taiwan-renko.json'),exceptions)
   return {rows:items.length,passed:items.length-listed.size,pending:listed.size}
 }
 

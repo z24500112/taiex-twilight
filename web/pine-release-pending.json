@@ -233,4 +233,245 @@
   {"version": 6, "kind": "Functions", "name": "volume_row.total_volume", "reason": "使用者決定：先列為待驗證（2026-12-07）。分價量的算法已用 TradingView 自己的分鐘 K 逐價核對；TradingView 以收到資料的時間切分鐘，約 1% 的分鐘在交界處的成交與交易所時間不同，視為 TradingView 的資料差異，不跟隨"},
   {"version": 6, "kind": "Functions", "name": "volume_row.up_price", "reason": "使用者決定：先列為待驗證（2026-12-07）。分價量的算法已用 TradingView 自己的分鐘 K 逐價核對；TradingView 以收到資料的時間切分鐘，約 1% 的分鐘在交界處的成交與交易所時間不同，視為 TradingView 的資料差異，不跟隨"}
  ]
+,
+ "exceptions": [
+  {
+   "id": "quarterly-precision",
+   "decided": "2026-12-07",
+   "reason": "使用者決定：先發布（2026-12-07）。季報來源剩下的 15 筆同日收盤值差異（鴻海毛利 5 筆為 TradingView 的浮點殘值，鴻海與環球晶的加權股數、EPS 為後期財報的比較期數字，環球晶現金及短期投資、不動產廠房設備淨額 4 筆），以及九種週期中同一批財報欄位的值與殘值差異、分鐘圖最新一季財報的落點時間，都屬 TradingView／FactSet 的資料，不跟隨",
+   "closes": [
+    {
+     "id": "FUND:TWSE;2317;BASIC_SHARES_OUTSTANDING_FQ",
+     "native": "13861508000",
+     "site": "13890219000",
+     "dates": [
+      1743393600000
+     ]
+    },
+    {
+     "id": "FUND:TWSE;2317;DILUTED_SHARES_OUTSTANDING_FQ",
+     "native": "14057720000",
+     "site": "14132159000",
+     "dates": [
+      1743393600000
+     ]
+    },
+    {
+     "id": "FUND:TWSE;2317;EARNINGS_PER_SHARE_BASIC_FQ",
+     "native": "3.0378",
+     "site": "3.0315",
+     "dates": [
+      1743393600000
+     ]
+    },
+    {
+     "id": "FUND:TWSE;2317;EARNINGS_PER_SHARE_DILUTED_FQ",
+     "native": "2.9954",
+     "site": "2.9796",
+     "dates": [
+      1743393600000
+     ]
+    },
+    {
+     "id": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+     "native": "99506623000.00009",
+     "site": "99506623000",
+     "dates": [
+      1719547200000
+     ]
+    },
+    {
+     "id": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+     "native": "83662240000.0002",
+     "site": "83662240000",
+     "dates": [
+      1711684800000
+     ]
+    },
+    {
+     "id": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+     "native": "83577184000.00009",
+     "site": "83577184000",
+     "dates": [
+      1688097600000
+     ]
+    },
+    {
+     "id": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+     "native": "88334454999.9999",
+     "site": "88334455000",
+     "dates": [
+      1680235200000
+     ]
+    },
+    {
+     "id": "FUND:TWSE;2317;GROSS_PROFIT_FQ",
+     "native": "84765677999.9998",
+     "site": "84765678000",
+     "dates": [
+      1648699200000
+     ]
+    },
+    {
+     "id": "FUND:TPEX;6488;CASH_N_SHORT_TERM_INVEST_FQ",
+     "native": "45279713000",
+     "site": "42343107000",
+     "dates": [
+      1759204800000
+     ]
+    },
+    {
+     "id": "FUND:TPEX;6488;PPE_TOTAL_NET_FQ",
+     "native": "108967136000",
+     "site": "108589458000",
+     "dates": [
+      1782792000000
+     ]
+    },
+    {
+     "id": "FUND:TPEX;6488;PPE_TOTAL_NET_FQ",
+     "native": "110803097000",
+     "site": "109629142000",
+     "dates": [
+      1774929600000
+     ]
+    },
+    {
+     "id": "FUND:TPEX;6488;PPE_TOTAL_NET_FQ",
+     "native": "117663896000",
+     "site": "115320514000",
+     "dates": [
+      1751256000000
+     ]
+    },
+    {
+     "id": "FUND:TPEX;6488;DILUTED_SHARES_OUTSTANDING_FQ",
+     "native": "435237000",
+     "site": "435847000",
+     "dates": [
+      1648699200000
+     ]
+    },
+    {
+     "id": "FUND:TPEX;6488;EARNINGS_PER_SHARE_DILUTED_FQ",
+     "native": "4.0112",
+     "site": "4.0056",
+     "dates": [
+      1648699200000
+     ]
+    }
+   ],
+   "cases_sha256": "f1480116d99254653be1ec66c0e0e6df2e1d6a96b61f38d81342e82f596f03ee"
+  },
+  {
+   "id": "renko-atr-box",
+   "decided": "2026-12-07",
+   "reason": "使用者決定：先發布（2026-12-07），發布後研究。00981A 日 K 的 ATR 原始值與 TradingView 相同，但 TradingView 依 ATR 選格距的規則未知（ATR 14 時為 0.70，本站取 1.49）；以 TradingView 的 0.70 格距重播三個截止日的回放全部相同",
+   "widths": [
+    {
+     "capture": "taiwan-v6",
+     "symbol": "TWSE_DLY:00981A",
+     "length": 1,
+     "rawMatched": true,
+     "localBox": 1.92,
+     "expectedBox": 2
+    },
+    {
+     "capture": "taiwan-v6",
+     "symbol": "TWSE_DLY:00981A",
+     "length": 2,
+     "rawMatched": true,
+     "localBox": 1.81,
+     "expectedBox": 1.5
+    },
+    {
+     "capture": "taiwan-v6",
+     "symbol": "TWSE_DLY:00981A",
+     "length": 3,
+     "rawMatched": true,
+     "localBox": 1.76,
+     "expectedBox": 1.5
+    },
+    {
+     "capture": "taiwan-v6",
+     "symbol": "TWSE_DLY:00981A",
+     "length": 7,
+     "rawMatched": true,
+     "localBox": 1.67,
+     "expectedBox": 1.5
+    },
+    {
+     "capture": "taiwan-v6",
+     "symbol": "TWSE_DLY:00981A",
+     "length": 14,
+     "rawMatched": true,
+     "localBox": 1.49,
+     "expectedBox": 0.7
+    },
+    {
+     "capture": "taiwan-v6",
+     "symbol": "TWSE_DLY:00981A",
+     "length": 28,
+     "rawMatched": true,
+     "localBox": 1.28,
+     "expectedBox": 1.5
+    },
+    {
+     "capture": "taiwan-v6",
+     "symbol": "TWSE_DLY:00981A",
+     "length": 50,
+     "rawMatched": true,
+     "localBox": 1.15,
+     "expectedBox": 1
+    }
+   ],
+   "pairs": [
+    {
+     "capture": "taiwan-v6",
+     "symbol": "TWSE_DLY:00981A",
+     "group": "history",
+     "column": "ad",
+     "compared": 2920,
+     "differences": 2489
+    }
+   ],
+   "replays": [
+    {
+     "id": "replay-current",
+     "localBox": 1.57,
+     "width": 0.7,
+     "compared": 1200,
+     "differences": 1200
+    },
+    {
+     "id": "replay-april",
+     "localBox": 0.79,
+     "width": 0.7,
+     "compared": 844,
+     "differences": 542
+    },
+    {
+     "id": "replay-august",
+     "localBox": 1.09,
+     "width": 0.7,
+     "compared": 1200,
+     "differences": 999
+    }
+   ]
+  },
+  {
+   "id": "renko-ticker-order",
+   "decided": "2026-12-07",
+   "reason": "使用者決定：TradingView 同一腳本兩次執行回傳的百分比 Renko 代號字串，inputs 鍵的順序不同（2026-12-07）；本站與重跑結果一致，只接受這兩個字串的鍵順序差異",
+   "cases": [
+    {
+     "id": "ticker-v6",
+     "keys": [
+      "renkoInherit",
+      "renkoModify"
+     ]
+    }
+   ]
+  }
+ ]
 }
