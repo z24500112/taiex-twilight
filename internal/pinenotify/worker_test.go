@@ -321,6 +321,38 @@ func TestPlanQueuesEachDueNotificationOnceForItsTradingDay(t *testing.T) {
 	plan(3)
 }
 
+// A notification also waits for the day's minutes: the after-close audit with
+// the day's prices, and no gap still waiting for or in its download. A gap
+// whose source came back empty is not waited for, nor anything after 22:00.
+func TestPlanWaitsForTheDaysMinutes(t *testing.T) {
+	f := setup(t)
+	ctx := context.Background()
+	at := func(clock string) time.Time { v, _ := time.Parse(time.RFC3339, day+"T"+clock+":00+08:00"); return v }
+	plan := func(now string, want int) {
+		t.Helper()
+		if n, err := PlanAt(ctx, f.s, at(now)); err != nil || n != want {
+			t.Fatalf("at %s planned %d, want %d: %v", now, n, want, err)
+		}
+	}
+	f.rule(ruleOptions{name: "價量", enabled: true, armed: day + " 17:00+08"})
+	f.sql(`INSERT INTO dataset_schedule_runs(dataset,target_date,due_at,state,finished_at) VALUES('TaiwanStockPrice',$1,$2,'completed',$2)`, day, day+" 17:41+08")
+	// The prices are in, but the minutes have not been audited.
+	plan("17:45", 0)
+	f.sql(`INSERT INTO settings(key,value) VALUES('stock-session-audit:'||$1::text,'{"priced":true}')`, day)
+	f.sql(`INSERT INTO intraday_recovery(kind,symbol,contract,session,trading_date,query_date,dataset,gap_start,gap_end,due_at,state)
+ VALUES('stock','2330','','regular',$1,$1,'TaiwanStockKBar',$2,$3,$4,'recovering'),('stock','2317','','regular',$1,$1,'TaiwanStockKBar',$2,$3,$4,'source_missing')`,
+		day, day+" 09:00+08", day+" 09:05+08", day+" 16:00+08")
+	plan("17:50", 0)
+	// The source came back empty: the next attempt is not waited for.
+	f.sql(`UPDATE intraday_recovery SET state='waiting_retry' WHERE symbol='2330'`)
+	plan("17:55", 1)
+	// A download that never finishes stops holding the day back at 22:00.
+	f.sql(`DELETE FROM pine_notify_runs`)
+	f.sql(`UPDATE intraday_recovery SET state='queued' WHERE symbol='2330'`)
+	plan("21:59", 0)
+	plan("22:00", 1)
+}
+
 func TestWorkerCalculatesAScopeAndMailsItsWorkbook(t *testing.T) {
 	f := setup(t)
 	ctx := context.Background()
