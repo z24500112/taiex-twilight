@@ -286,13 +286,16 @@ func (s *Server) prices(w http.ResponseWriter, r *http.Request) {
 		cte += pineVolumeCTEs
 		fields, joins = pineVolumeFields, pineVolumeJoins
 	}
+	// The broker view is filtered by the stock before the join: joined on the
+	// symbol, Postgres built it for every stock, about 0.3 s per request.
 	prefix := cte + ` SELECT to_jsonb(t)-'previous_date' FROM(SELECT p.*,` + fields + `
  (i.trust_buy-i.trust_sell) trust_net,(i.foreign_buy-i.foreign_sell) foreign_net,(b.top_buy-b.top_sell) broker_net,
  COALESCE(b.confirmed_no_trades,false) confirmed_no_trades,
  EXISTS(SELECT 1 FROM calendar c WHERE c.is_open AND c.date>p.previous_date AND c.date<p.date
  AND NOT EXISTS(SELECT 1 FROM instrument_events ev WHERE ev.symbol=p.symbol AND ev.kind='suspension'
  AND ev.start_date<=c.date AND (ev.resume_date IS NULL OR c.date<ev.resume_date))) gap_before
- FROM price_rows p LEFT JOIN institutional i USING(symbol,date) LEFT JOIN effective_broker_daily b USING(symbol,date)` + joins
+ FROM price_rows p LEFT JOIN institutional i USING(symbol,date)
+ LEFT JOIN (SELECT * FROM effective_broker_daily WHERE symbol=$1) b ON b.date=p.date` + joins
 	query := prefix + ` WHERE ($2::date IS NULL OR p.date >= $2) AND p.date <= $3 ORDER BY p.date`
 	args := []any{symbol, start, end}
 	key := "prices:v2:range:" + symbol + ":" + start + ":" + end
