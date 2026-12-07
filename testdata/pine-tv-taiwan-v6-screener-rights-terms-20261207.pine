@@ -1,0 +1,54 @@
+//@version=6
+indicator("P screener rights terms", overlay = false)
+// One rights issue per stock (FinMind TaiwanStockDividend): the close and
+// volume of the last trading day before the ex-rights day and of the
+// ex-rights day. Against the exchange's closes, the ratio of the two days'
+// adjustments is the feed's factor for that rights issue alone. Rights with
+// a cash dividend on the same day: 1605 3260 2464 5284 8112 6569 6721 4749
+// 6191 2027 2545. With a stock dividend: 2614 1529 7610 8104 2845 6825.
+// Rights only: 3037 2890 2345 3706 4562 6924 5434 5475.
+exDay = switch syminfo.ticker
+    "1605" => 20250604
+    "3260" => 20260921
+    "2464" => 20260902
+    "5284" => 20260709
+    "8112" => 20260706
+    "6569" => 20260630
+    "6721" => 20260618
+    "4749" => 20260611
+    "6191" => 20250718
+    "2027" => 20250711
+    "2545" => 20250617
+    "2614" => 20261006
+    "1529" => 20260721
+    "7610" => 20260713
+    "8104" => 20250916
+    "2845" => 20250902
+    "6825" => 20250811
+    "3037" => 20251114
+    "2890" => 20261007
+    "2345" => 20261204
+    "3706" => 20261127
+    "4562" => 20261120
+    "6924" => 20261119
+    "5434" => 20261118
+    "5475" => 20261116
+    => 0
+day = year * 10000 + month * 100 + dayofmonth
+var float beforeDay = na
+var float beforeClose = na
+var float beforeVolume = na
+var float exClose = na
+var float exVolume = na
+if day == exDay and na(exClose)
+    beforeDay := day[1]
+    beforeClose := close[1]
+    beforeVolume := volume[1]
+    exClose := close
+    exVolume := volume
+plot(exDay, "ex day", precision = 0)
+plot(beforeDay, "before day", precision = 0)
+plot(beforeClose, "before close", precision = 4)
+plot(exClose, "ex close", precision = 4)
+plot(beforeVolume, "before volume", precision = 0)
+plot(exVolume, "ex volume", precision = 0)

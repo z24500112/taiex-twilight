@@ -1,0 +1,17 @@
+//@version=6
+indicator("P screener rights", overlay = false)
+// The close on the trading days around the three rights issues TradingView
+// adjusts (1605 2025-06-04, 3037 2025-11-14, 2890 2026-10-07): against the
+// exchange's closes, the ratios show from which day each adjustment starts.
+closeOn(y, m, d) =>
+    var float v = na
+    if year == y and month == m and dayofmonth == d
+        v := close
+    v
+plot(closeOn(2025, 6, 3), "2025-06-03", precision = 4)
+plot(closeOn(2025, 6, 4), "2025-06-04", precision = 4)
+plot(closeOn(2025, 6, 5), "2025-06-05", precision = 4)
+plot(closeOn(2025, 11, 13), "2025-11-13", precision = 4)
+plot(closeOn(2025, 11, 14), "2025-11-14", precision = 4)
+plot(closeOn(2026, 10, 6), "2026-10-06", precision = 4)
+plot(closeOn(2026, 10, 7), "2026-10-07", precision = 4)

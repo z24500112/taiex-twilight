@@ -1,0 +1,18 @@
+//@version=6
+indicator("P screener volume", overlay = false)
+// The volume on the last trading day before an adjusted corporate action:
+// against the exchange's volume, whether the feed scales volume with the
+// price factor. Rights issues: 1605 2025-06-04, 3037 2025-11-14, 2890
+// 2026-10-07. Stock dividend: 2885 2025-08-12. Par value change: 2327
+// 2025-08-25 (suspended 2025-08-14 to 22).
+volumeOn(y, m, d) =>
+    var float v = na
+    if year == y and month == m and dayofmonth == d
+        v := volume
+    v
+plot(volumeOn(2025, 6, 3), "2025-06-03", precision = 0)
+plot(volumeOn(2025, 11, 13), "2025-11-13", precision = 0)
+plot(volumeOn(2026, 10, 6), "2026-10-06", precision = 0)
+plot(volumeOn(2025, 8, 11), "2025-08-11", precision = 0)
+plot(volumeOn(2025, 8, 13), "2025-08-13", precision = 0)
+plot(volumeOn(2026, 12, 4), "2026-12-04", precision = 0)

@@ -1,0 +1,58 @@
+{
+ "captured": "2026-12-07",
+ "through": "2026-12-07",
+ "page": "https://www.tradingview.com/pine-screener/",
+ "indicator": {
+  "title": "P screener rights terms",
+  "saved": "private script in the user's TradingView account",
+  "program": "pine-tv-taiwan-v6-screener-rights-terms-20261207.pine",
+  "source_sha256": "e8d014a2964b6b2848831c2e7430e3d452c5eb3ea1d464b824dc25ca18ba588b"
+ },
+ "purpose": "one rights issue per stock from the dividend policy (TaiwanStockDividend), 2025-06 to 2026-12: the close of the last trading day before the ex-rights day and of the ex-rights day; with the exchange closes, (before close / adjusted before close) / (ex close / adjusted ex close) is the feed factor of that rights issue alone",
+ "scans": [
+  {
+   "id": "watchlist-1d",
+   "started": "2026-12-07T11:19:40+08:00",
+   "source": "watchlist \"P rights probe\" created for this probe in the user's TradingView account",
+   "timeframe": "1D",
+   "filters": [],
+   "inputs": {},
+   "file": "pine-tv-taiwan-v6-screener-rights-terms-20261207-watchlist-1d.json",
+   "sha256": "55065dd0b4b6ad91ba32d9e9708c17c67c4c4f3aa91a8623c539bf986af7e7f0",
+   "rows": 25,
+   "symbols": [
+    "1529",
+    "1605",
+    "2027",
+    "2345",
+    "2464",
+    "2545",
+    "2614",
+    "2845",
+    "2890",
+    "3037",
+    "3260",
+    "3706",
+    "4562",
+    "4749",
+    "5284",
+    "5434",
+    "5475",
+    "6191",
+    "6569",
+    "6721",
+    "6825",
+    "6924",
+    "7610",
+    "8104",
+    "8112"
+   ]
+  }
+ ],
+ "observed": {
+  "formula": "factor = P(1+r)/(P+rS): r the subscription rate / 100, S the subscription price, P the last close before the ex-rights day",
+  "rightsOnly": "all eight fit: 2345 3706 4562 6924 5434 5475 3037 2890",
+  "withCashDividend": "nine of eleven fit (2027 2464 2545 3260 4749 6191 6569 6721 8112); 1605 fits only with P = 21.2, the close of the ex-rights day itself; 5284 is not adjusted at all (factor 1)",
+  "withStockDividend": "2614 fits the stock dividend ratio times the rights factor (1.17035); 1529 1.152601, 2845 1.064987, 6825 1.377091, 7610 1.20006 and 8104 1.03882 match no formula of these terms (the product would give 1.097068, 1.041117, 1.34968, 1.217195, 1.02949)"
+ }
+}
