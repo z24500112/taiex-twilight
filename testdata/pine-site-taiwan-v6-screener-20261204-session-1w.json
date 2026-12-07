@@ -1,0 +1,4862 @@
+{
+    "run": 81,
+    "date": "2026-12-04",
+    "items": [
+        {
+            "ms": 1192,
+            "bar": {
+                "low": 24.65,
+                "high": 25.8,
+                "open": 25.4,
+                "time": 1796000400000,
+                "close": 24.7,
+                "volume": 87066763
+            },
+            "bars": 275,
+            "name": "台泥",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 24.7,
+                    "previous": 25.05,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 87066763,
+                    "format": "volume",
+                    "previous": 144198793,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612600.282,
+                    "previous": 1796612600.282,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "1101",
+            "ticker": "TWSE:1101",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 24,
+                "high": 26,
+                "open": 24.35,
+                "time": 1795395600000,
+                "close": 25.05,
+                "volume": 144198793
+            }
+        },
+        {
+            "ms": 1180,
+            "bar": {
+                "low": 75.2,
+                "high": 78.5,
+                "open": 78,
+                "time": 1796000400000,
+                "close": 75.7,
+                "volume": 67725868
+            },
+            "bars": 275,
+            "name": "統一",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 75.7,
+                    "previous": 77.9,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 67725868,
+                    "format": "volume",
+                    "previous": 118611458,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612601.464,
+                    "previous": 1796612601.464,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "1216",
+            "ticker": "TWSE:1216",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 75.4,
+                "high": 80,
+                "open": 78.7,
+                "time": 1795395600000,
+                "close": 77.9,
+                "volume": 118611458
+            }
+        },
+        {
+            "ms": 1171,
+            "bar": {
+                "low": 60.9,
+                "high": 65,
+                "open": 61.5,
+                "time": 1796000400000,
+                "close": 61.4,
+                "volume": 90503733
+            },
+            "bars": 275,
+            "name": "台塑",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 61.4,
+                    "previous": 60.1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 90503733,
+                    "format": "volume",
+                    "previous": 137033878,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612602.638,
+                    "previous": 1796612602.638,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "1301",
+            "ticker": "TWSE:1301",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 54.3,
+                "high": 62.4,
+                "open": 56.1,
+                "time": 1795395600000,
+                "close": 60.1,
+                "volume": 137033878
+            }
+        },
+        {
+            "ms": 1221,
+            "bar": {
+                "low": 245,
+                "high": 283,
+                "open": 256.5,
+                "time": 1796000400000,
+                "close": 263,
+                "volume": 469353999
+            },
+            "bars": 275,
+            "name": "南亞",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 263,
+                    "previous": 241,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 469353999,
+                    "format": "volume",
+                    "previous": 408834602,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612603.866,
+                    "previous": 1796612603.866,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "1303",
+            "ticker": "TWSE:1303",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 196,
+                "high": 251,
+                "open": 196,
+                "time": 1795395600000,
+                "close": 241,
+                "volume": 408834602
+            }
+        },
+        {
+            "ms": 1068,
+            "bar": {
+                "low": 64,
+                "high": 69.9,
+                "open": 64.1,
+                "time": 1796000400000,
+                "close": 64.3,
+                "volume": 70063600
+            },
+            "bars": 275,
+            "name": "台化",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 64.3,
+                    "previous": 62.3,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 70063600,
+                    "format": "volume",
+                    "previous": 88746921,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612604.938,
+                    "previous": 1796612604.938,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "1326",
+            "ticker": "TWSE:1326",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 56,
+                "high": 64.3,
+                "open": 57.3,
+                "time": 1795395600000,
+                "close": 62.3,
+                "volume": 88746921
+            }
+        },
+        {
+            "ms": 1017,
+            "bar": {
+                "low": 25.7,
+                "high": 26.7,
+                "open": 26.7,
+                "time": 1796000400000,
+                "close": 26,
+                "volume": 43860242
+            },
+            "bars": 275,
+            "name": "遠東新",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 26,
+                    "previous": 26.35,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 43860242,
+                    "format": "volume",
+                    "previous": 44039759,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612605.957,
+                    "previous": 1796612605.957,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "1402",
+            "ticker": "TWSE:1402",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 25.6,
+                "high": 27.2,
+                "open": 25.7,
+                "time": 1795395600000,
+                "close": 26.35,
+                "volume": 44039759
+            }
+        },
+        {
+            "ms": 1081,
+            "bar": {
+                "low": 958,
+                "high": 1055,
+                "open": 1005,
+                "time": 1796000400000,
+                "close": 977,
+                "volume": 4994932
+            },
+            "bars": 275,
+            "name": "亞德客-KY",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 977,
+                    "previous": 985,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 4994932,
+                    "format": "volume",
+                    "previous": 3402026,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612607.042,
+                    "previous": 1796612607.042,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "1590",
+            "ticker": "TWSE:1590",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 856,
+                "high": 1035,
+                "open": 947,
+                "time": 1795395600000,
+                "close": 985,
+                "volume": 3402026
+            }
+        },
+        {
+            "ms": 1019,
+            "bar": {
+                "low": 29.6,
+                "high": 31.45,
+                "open": 29.75,
+                "time": 1796000400000,
+                "close": 29.65,
+                "volume": 73580365
+            },
+            "bars": 275,
+            "name": "華新",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 29.65,
+                    "previous": 28.95,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 73580365,
+                    "format": "volume",
+                    "previous": 112721848,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612608.064,
+                    "previous": 1796612608.064,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "1605",
+            "ticker": "TWSE:1605",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 26.85,
+                "high": 30.9,
+                "open": 26.95,
+                "time": 1795395600000,
+                "close": 28.95,
+                "volume": 112721848
+            }
+        },
+        {
+            "ms": 1059,
+            "bar": {
+                "low": 17.35,
+                "high": 18.45,
+                "open": 17.5,
+                "time": 1796000400000,
+                "close": 17.4,
+                "volume": 175558989
+            },
+            "bars": 275,
+            "name": "中鋼",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 17.4,
+                    "previous": 17.25,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 175558989,
+                    "format": "volume",
+                    "previous": 194617992,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612609.126,
+                    "previous": 1796612609.126,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2002",
+            "ticker": "TWSE:2002",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 16.85,
+                "high": 17.9,
+                "open": 17,
+                "time": 1795395600000,
+                "close": 17.25,
+                "volume": 194617992
+            }
+        },
+        {
+            "ms": 1087,
+            "bar": {
+                "low": 511,
+                "high": 562,
+                "open": 543,
+                "time": 1796000400000,
+                "close": 515,
+                "volume": 2667342
+            },
+            "bars": 275,
+            "name": "和泰車",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 515,
+                    "previous": 533,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 2667342,
+                    "format": "volume",
+                    "previous": 2231516,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612610.216,
+                    "previous": 1796612610.216,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2207",
+            "ticker": "TWSE:2207",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 500,
+                "high": 544,
+                "open": 519,
+                "time": 1795395600000,
+                "close": 533,
+                "volume": 2231516
+            }
+        },
+        {
+            "ms": 1044,
+            "bar": {
+                "low": 90,
+                "high": 99.2,
+                "open": 90.2,
+                "time": 1796000400000,
+                "close": 91.5,
+                "volume": 644135557
+            },
+            "bars": 275,
+            "name": "聯電",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 91.5,
+                    "previous": 87.5,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 644135557,
+                    "format": "volume",
+                    "previous": 864150900,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612611.264,
+                    "previous": 1796612611.264,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2303",
+            "ticker": "TWSE:2303",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 83.5,
+                "high": 97.1,
+                "open": 83.7,
+                "time": 1795395600000,
+                "close": 87.5,
+                "volume": 864150900
+            }
+        },
+        {
+            "ms": 1230,
+            "bar": {
+                "low": 1110,
+                "high": 1305,
+                "open": 1180,
+                "time": 1796000400000,
+                "close": 1200,
+                "volume": 103362560
+            },
+            "bars": 275,
+            "name": "台達電",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 1200,
+                    "previous": 1125,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 103362560,
+                    "format": "volume",
+                    "previous": 107760426,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612612.495,
+                    "previous": 1796612612.494,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2308",
+            "ticker": "TWSE:2308",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 864,
+                "high": 1140,
+                "open": 864,
+                "time": 1795395600000,
+                "close": 1125,
+                "volume": 107760426
+            }
+        },
+        {
+            "ms": 1133,
+            "bar": {
+                "low": 219.5,
+                "high": 235,
+                "open": 225,
+                "time": 1796000400000,
+                "close": 223,
+                "volume": 189273514
+            },
+            "bars": 275,
+            "name": "鴻海",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 223,
+                    "previous": 219,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 189273514,
+                    "format": "volume",
+                    "previous": 268344586,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612613.631,
+                    "previous": 1796612613.63,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2317",
+            "ticker": "TWSE:2317",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 204,
+                "high": 226.5,
+                "open": 205,
+                "time": 1795395600000,
+                "close": 219,
+                "volume": 268344586
+            }
+        },
+        {
+            "ms": 1150,
+            "bar": {
+                "low": 354,
+                "high": 416,
+                "open": 360.5,
+                "time": 1796000400000,
+                "close": 384,
+                "volume": 239795993
+            },
+            "bars": 273,
+            "name": "國巨*",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 384,
+                    "previous": 344,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 239795993,
+                    "format": "volume",
+                    "previous": 192015284,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 272,
+                    "previous": 271,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612614.784,
+                    "previous": 1796612614.784,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2327",
+            "ticker": "TWSE:2327",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 288.5,
+                "high": 356,
+                "open": 296,
+                "time": 1795395600000,
+                "close": 344,
+                "volume": 192015284
+            }
+        },
+        {
+            "ms": 1024,
+            "bar": {
+                "low": 2205,
+                "high": 2350,
+                "open": 2225,
+                "time": 1796000400000,
+                "close": 2260,
+                "volume": 182922487
+            },
+            "bars": 275,
+            "name": "台積電",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 2260,
+                    "previous": 2180,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 182922487,
+                    "format": "volume",
+                    "previous": 247952600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612615.809,
+                    "previous": 1796612615.809,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2330",
+            "ticker": "TWSE:2330",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 1970,
+                "high": 2230,
+                "open": 1990,
+                "time": 1795395600000,
+                "close": 2180,
+                "volume": 247952600
+            }
+        },
+        {
+            "ms": 1146,
+            "bar": {
+                "low": 788,
+                "high": 821,
+                "open": 819,
+                "time": 1796000400000,
+                "close": 798,
+                "volume": 18575973
+            },
+            "bars": 275,
+            "name": "華碩",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 798,
+                    "previous": 799,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 18575973,
+                    "format": "volume",
+                    "previous": 22828822,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612616.958,
+                    "previous": 1796612616.958,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2357",
+            "ticker": "TWSE:2357",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 742,
+                "high": 833,
+                "open": 750,
+                "time": 1795395600000,
+                "close": 799,
+                "volume": 22828822
+            }
+        },
+        {
+            "ms": 1239,
+            "bar": {
+                "low": 694,
+                "high": 765,
+                "open": 758,
+                "time": 1796000400000,
+                "close": 696,
+                "volume": 22731976
+            },
+            "bars": 275,
+            "name": "瑞昱",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 696,
+                    "previous": 755,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 22731976,
+                    "format": "volume",
+                    "previous": 22816882,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612618.198,
+                    "previous": 1796612618.198,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2379",
+            "ticker": "TWSE:2379",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 656,
+                "high": 755,
+                "open": 660,
+                "time": 1795395600000,
+                "close": 755,
+                "volume": 22816882
+            }
+        },
+        {
+            "ms": 1151,
+            "bar": {
+                "low": 270,
+                "high": 284.5,
+                "open": 283.5,
+                "time": 1796000400000,
+                "close": 270,
+                "volume": 51892163
+            },
+            "bars": 275,
+            "name": "廣達",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 270,
+                    "previous": 278,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 51892163,
+                    "format": "volume",
+                    "previous": 87629239,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612619.354,
+                    "previous": 1796612619.354,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2382",
+            "ticker": "TWSE:2382",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 249.5,
+                "high": 284,
+                "open": 253.5,
+                "time": 1795395600000,
+                "close": 278,
+                "volume": 87629239
+            }
+        },
+        {
+            "ms": 1138,
+            "bar": {
+                "low": 598,
+                "high": 645,
+                "open": 618,
+                "time": 1796000400000,
+                "close": 616,
+                "volume": 12673237
+            },
+            "bars": 275,
+            "name": "研華",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 616,
+                    "previous": 601,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 12673237,
+                    "format": "volume",
+                    "previous": 10795076,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612620.495,
+                    "previous": 1796612620.495,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2395",
+            "ticker": "TWSE:2395",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 511,
+                "high": 607,
+                "open": 522,
+                "time": 1795395600000,
+                "close": 601,
+                "volume": 10795076
+            }
+        },
+        {
+            "ms": 1112,
+            "bar": {
+                "low": 327.5,
+                "high": 391,
+                "open": 332,
+                "time": 1796000400000,
+                "close": 358.5,
+                "volume": 230203212
+            },
+            "bars": 275,
+            "name": "南亞科",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 358.5,
+                    "previous": 308,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 230203212,
+                    "format": "volume",
+                    "previous": 195934173,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612621.608,
+                    "previous": 1796612621.608,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2408",
+            "ticker": "TWSE:2408",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 255.5,
+                "high": 312,
+                "open": 257.5,
+                "time": 1795395600000,
+                "close": 308,
+                "volume": 195934173
+            }
+        },
+        {
+            "ms": 1114,
+            "bar": {
+                "low": 157.5,
+                "high": 170.5,
+                "open": 167,
+                "time": 1796000400000,
+                "close": 161,
+                "volume": 158229063
+            },
+            "bars": 275,
+            "name": "中華電",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 161,
+                    "previous": 165.5,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 158229063,
+                    "format": "volume",
+                    "previous": 255731173,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612622.726,
+                    "previous": 1796612622.726,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2412",
+            "ticker": "TWSE:2412",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 160.5,
+                "high": 170.5,
+                "open": 161.5,
+                "time": 1795395600000,
+                "close": 165.5,
+                "volume": 255731173
+            }
+        },
+        {
+            "ms": 1143,
+            "bar": {
+                "low": 3805,
+                "high": 4300,
+                "open": 3880,
+                "time": 1796000400000,
+                "close": 3850,
+                "volume": 60563943
+            },
+            "bars": 275,
+            "name": "聯發科",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 3850,
+                    "previous": 3680,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 60563943,
+                    "format": "volume",
+                    "previous": 67151056,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612623.871,
+                    "previous": 1796612623.87,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2454",
+            "ticker": "TWSE:2454",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 3350,
+                "high": 4050,
+                "open": 3355,
+                "time": 1795395600000,
+                "close": 3680,
+                "volume": 67151056
+            }
+        },
+        {
+            "ms": 1085,
+            "bar": {
+                "low": 248,
+                "high": 271,
+                "open": 249,
+                "time": 1796000400000,
+                "close": 266.5,
+                "volume": 136864888
+            },
+            "bars": 274,
+            "name": "長榮",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 266.5,
+                    "previous": 249,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 136864888,
+                    "format": "volume",
+                    "previous": 151508591,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 273,
+                    "previous": 272,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612624.959,
+                    "previous": 1796612624.959,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2603",
+            "ticker": "TWSE:2603",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 230,
+                "high": 258.5,
+                "open": 233,
+                "time": 1795395600000,
+                "close": 249,
+                "volume": 151508591
+            }
+        },
+        {
+            "ms": 989,
+            "bar": {
+                "low": 55.3,
+                "high": 58.8,
+                "open": 56,
+                "time": 1796000400000,
+                "close": 57.7,
+                "volume": 53706075
+            },
+            "bars": 275,
+            "name": "陽明",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 57.7,
+                    "previous": 55.4,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 53706075,
+                    "format": "volume",
+                    "previous": 90712669,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612625.95,
+                    "previous": 1796612625.95,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2609",
+            "ticker": "TWSE:2609",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 52.1,
+                "high": 58.4,
+                "open": 53,
+                "time": 1795395600000,
+                "close": 55.4,
+                "volume": 90712669
+            }
+        },
+        {
+            "ms": 1067,
+            "bar": {
+                "low": 96.8,
+                "high": 108,
+                "open": 101.5,
+                "time": 1796000400000,
+                "close": 104,
+                "volume": 170624815
+            },
+            "bars": 275,
+            "name": "萬海",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 104,
+                    "previous": 99,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 170624815,
+                    "format": "volume",
+                    "previous": 87454980,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612627.017,
+                    "previous": 1796612627.017,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2615",
+            "ticker": "TWSE:2615",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 91.4,
+                "high": 104,
+                "open": 94.2,
+                "time": 1795395600000,
+                "close": 99,
+                "volume": 87454980
+            }
+        },
+        {
+            "ms": 1102,
+            "bar": {
+                "low": 25.4,
+                "high": 26.25,
+                "open": 26,
+                "time": 1796000400000,
+                "close": 25.7,
+                "volume": 103522466
+            },
+            "bars": 275,
+            "name": "彰銀",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 25.7,
+                    "previous": 25.55,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 103522466,
+                    "format": "volume",
+                    "previous": 112401850,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612628.122,
+                    "previous": 1796612628.122,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2801",
+            "ticker": "TWSE:2801",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 24.6,
+                "high": 27.1,
+                "open": 25.5,
+                "time": 1795395600000,
+                "close": 25.55,
+                "volume": 112401850
+            }
+        },
+        {
+            "ms": 1124,
+            "bar": {
+                "low": 41,
+                "high": 45.3,
+                "open": 42.9,
+                "time": 1796000400000,
+                "close": 41.95,
+                "volume": 134526492
+            },
+            "bars": 275,
+            "name": "華南金",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 41.95,
+                    "previous": 42.15,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 134526492,
+                    "format": "volume",
+                    "previous": 144869726,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612629.251,
+                    "previous": 1796612629.25,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2880",
+            "ticker": "TWSE:2880",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 41.25,
+                "high": 49.15,
+                "open": 47.2,
+                "time": 1795395600000,
+                "close": 42.15,
+                "volume": 144869726
+            }
+        },
+        {
+            "ms": 1253,
+            "bar": {
+                "low": 130,
+                "high": 144,
+                "open": 143,
+                "time": 1796000400000,
+                "close": 130.5,
+                "volume": 134427358
+            },
+            "bars": 275,
+            "name": "富邦金",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 130.5,
+                    "previous": 140,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 134427358,
+                    "format": "volume",
+                    "previous": 143153643,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612630.506,
+                    "previous": 1796612630.506,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2881",
+            "ticker": "TWSE:2881",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 125,
+                "high": 143.5,
+                "open": 134,
+                "time": 1795395600000,
+                "close": 140,
+                "volume": 143153643
+            }
+        },
+        {
+            "ms": 1301,
+            "bar": {
+                "low": 96.2,
+                "high": 106.5,
+                "open": 104,
+                "time": 1796000400000,
+                "close": 96.6,
+                "volume": 358152912
+            },
+            "bars": 275,
+            "name": "國泰金",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 96.6,
+                    "previous": 102,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 358152912,
+                    "format": "volume",
+                    "previous": 271270860,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612631.81,
+                    "previous": 1796612631.81,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2882",
+            "ticker": "TWSE:2882",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 91.5,
+                "high": 105,
+                "open": 97.3,
+                "time": 1795395600000,
+                "close": 102,
+                "volume": 271270860
+            }
+        },
+        {
+            "ms": 1336,
+            "bar": {
+                "low": 29.55,
+                "high": 31.15,
+                "open": 31,
+                "time": 1796000400000,
+                "close": 29.65,
+                "volume": 248415120
+            },
+            "bars": 275,
+            "name": "凱基金",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 29.65,
+                    "previous": 29.95,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 248415120,
+                    "format": "volume",
+                    "previous": 213988590,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612633.146,
+                    "previous": 1796612633.146,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2883",
+            "ticker": "TWSE:2883",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 28.1,
+                "high": 32.5,
+                "open": 29.9,
+                "time": 1795395600000,
+                "close": 29.95,
+                "volume": 213988590
+            }
+        },
+        {
+            "ms": 1304,
+            "bar": {
+                "low": 38,
+                "high": 41.1,
+                "open": 41.1,
+                "time": 1796000400000,
+                "close": 39.8,
+                "volume": 206272712
+            },
+            "bars": 275,
+            "name": "玉山金",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 39.8,
+                    "previous": 40.5,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 206272712,
+                    "format": "volume",
+                    "previous": 234617357,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612634.45,
+                    "previous": 1796612634.449,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2884",
+            "ticker": "TWSE:2884",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 37.5,
+                "high": 41.5,
+                "open": 39.85,
+                "time": 1795395600000,
+                "close": 40.5,
+                "volume": 234617357
+            }
+        },
+        {
+            "ms": 1166,
+            "bar": {
+                "low": 63.2,
+                "high": 66.6,
+                "open": 64.2,
+                "time": 1796000400000,
+                "close": 63.7,
+                "volume": 177137756
+            },
+            "bars": 275,
+            "name": "元大金",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 63.7,
+                    "previous": 63.2,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 177137756,
+                    "format": "volume",
+                    "previous": 142551073,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612635.624,
+                    "previous": 1796612635.624,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2885",
+            "ticker": "TWSE:2885",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 56.5,
+                "high": 64.5,
+                "open": 59.5,
+                "time": 1795395600000,
+                "close": 63.2,
+                "volume": 142551073
+            }
+        },
+        {
+            "ms": 1067,
+            "bar": {
+                "low": 47.25,
+                "high": 51.1,
+                "open": 47.25,
+                "time": 1796000400000,
+                "close": 47.45,
+                "volume": 336482377
+            },
+            "bars": 275,
+            "name": "兆豐金",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 47.45,
+                    "previous": 47.05,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 336482377,
+                    "format": "volume",
+                    "previous": 425247388,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612636.694,
+                    "previous": 1796612636.694,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2886",
+            "ticker": "TWSE:2886",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 47.05,
+                "high": 55,
+                "open": 53.4,
+                "time": 1795395600000,
+                "close": 47.05,
+                "volume": 425247388
+            }
+        },
+        {
+            "ms": 1052,
+            "bar": {
+                "low": 33.15,
+                "high": 35.65,
+                "open": 35.6,
+                "time": 1796000400000,
+                "close": 33.45,
+                "volume": 423005756
+            },
+            "bars": 275,
+            "name": "台新新光金",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 33.45,
+                    "previous": 34.7,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 423005756,
+                    "format": "volume",
+                    "previous": 436270211,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612637.748,
+                    "previous": 1796612637.747,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2887",
+            "ticker": "TWSE:2887",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 31.15,
+                "high": 36.3,
+                "open": 33.95,
+                "time": 1795395600000,
+                "close": 34.7,
+                "volume": 436270211
+            }
+        },
+        {
+            "ms": 1079,
+            "bar": {
+                "low": 35.15,
+                "high": 41.05,
+                "open": 35.95,
+                "time": 1796000400000,
+                "close": 40,
+                "volume": 560736338
+            },
+            "bars": 275,
+            "name": "永豐金",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 40,
+                    "previous": 35.05,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 560736338,
+                    "format": "volume",
+                    "previous": 489046988,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612638.83,
+                    "previous": 1796612638.83,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2890",
+            "ticker": "TWSE:2890",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 34.5,
+                "high": 40.35,
+                "open": 36,
+                "time": 1795395600000,
+                "close": 35.05,
+                "volume": 489046988
+            }
+        },
+        {
+            "ms": 1108,
+            "bar": {
+                "low": 63.6,
+                "high": 70.5,
+                "open": 70.5,
+                "time": 1796000400000,
+                "close": 63.6,
+                "volume": 378426088
+            },
+            "bars": 275,
+            "name": "中信金",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 63.6,
+                    "previous": 68.9,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 378426088,
+                    "format": "volume",
+                    "previous": 352777362,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612639.94,
+                    "previous": 1796612639.939,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2891",
+            "ticker": "TWSE:2891",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 61.5,
+                "high": 70.1,
+                "open": 63.8,
+                "time": 1795395600000,
+                "close": 68.9,
+                "volume": 352777362
+            }
+        },
+        {
+            "ms": 1148,
+            "bar": {
+                "low": 35.35,
+                "high": 39.6,
+                "open": 36.1,
+                "time": 1796000400000,
+                "close": 38,
+                "volume": 497820142
+            },
+            "bars": 275,
+            "name": "第一金",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 38,
+                    "previous": 35.7,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 497820142,
+                    "format": "volume",
+                    "previous": 451430889,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612641.091,
+                    "previous": 1796612641.091,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2892",
+            "ticker": "TWSE:2892",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 35.7,
+                "high": 41.4,
+                "open": 38.5,
+                "time": 1795395600000,
+                "close": 35.7,
+                "volume": 451430889
+            }
+        },
+        {
+            "ms": 1123,
+            "bar": {
+                "low": 200,
+                "high": 209,
+                "open": 209,
+                "time": 1796000400000,
+                "close": 201,
+                "volume": 14751856
+            },
+            "bars": 275,
+            "name": "統一超",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 201,
+                    "previous": 207.5,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 14751856,
+                    "format": "volume",
+                    "previous": 22944497,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612642.217,
+                    "previous": 1796612642.216,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "2912",
+            "ticker": "TWSE:2912",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 199,
+                "high": 208.5,
+                "open": 203,
+                "time": 1795395600000,
+                "close": 207.5,
+                "volume": 22944497
+            }
+        },
+        {
+            "ms": 1140,
+            "bar": {
+                "low": 4360,
+                "high": 4930,
+                "open": 4500,
+                "time": 1796000400000,
+                "close": 4425,
+                "volume": 10200461
+            },
+            "bars": 275,
+            "name": "大立光",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 4425,
+                    "previous": 4235,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 10200461,
+                    "format": "volume",
+                    "previous": 12813400,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612643.361,
+                    "previous": 1796612643.36,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "3008",
+            "ticker": "TWSE:3008",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 3400,
+                "high": 4465,
+                "open": 3695,
+                "time": 1795395600000,
+                "close": 4235,
+                "volume": 12813400
+            }
+        },
+        {
+            "ms": 1208,
+            "bar": {
+                "low": 437.5,
+                "high": 464,
+                "open": 453,
+                "time": 1796000400000,
+                "close": 449,
+                "volume": 18265247
+            },
+            "bars": 275,
+            "name": "聯詠",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 449,
+                    "previous": 443,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 18265247,
+                    "format": "volume",
+                    "previous": 26098395,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612644.571,
+                    "previous": 1796612644.571,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "3034",
+            "ticker": "TWSE:3034",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 406,
+                "high": 469,
+                "open": 419,
+                "time": 1795395600000,
+                "close": 443,
+                "volume": 26098395
+            }
+        },
+        {
+            "ms": 1158,
+            "bar": {
+                "low": 684,
+                "high": 858,
+                "open": 710,
+                "time": 1796000400000,
+                "close": 788,
+                "volume": 183239541
+            },
+            "bars": 275,
+            "name": "欣興",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 788,
+                    "previous": 646,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 183239541,
+                    "format": "volume",
+                    "previous": 160263124,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612645.729,
+                    "previous": 1796612645.728,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "3037",
+            "ticker": "TWSE:3037",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 484.5,
+                "high": 661,
+                "open": 506,
+                "time": 1795395600000,
+                "close": 646,
+                "volume": 160263124
+            }
+        },
+        {
+            "ms": 1141,
+            "bar": {
+                "low": 120.5,
+                "high": 130.5,
+                "open": 125.5,
+                "time": 1796000400000,
+                "close": 122,
+                "volume": 74533863
+            },
+            "bars": 275,
+            "name": "台灣大",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 122,
+                    "previous": 123.5,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 74533863,
+                    "format": "volume",
+                    "previous": 59334284,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612646.875,
+                    "previous": 1796612646.874,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "3045",
+            "ticker": "TWSE:3045",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 122,
+                "high": 130,
+                "open": 124,
+                "time": 1795395600000,
+                "close": 123.5,
+                "volume": 59334284
+            }
+        },
+        {
+            "ms": 1299,
+            "bar": {
+                "low": 539,
+                "high": 619,
+                "open": 539,
+                "time": 1796000400000,
+                "close": 579,
+                "volume": 130152436
+            },
+            "bars": 275,
+            "name": "日月光投控",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 579,
+                    "previous": 514,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 130152436,
+                    "format": "volume",
+                    "previous": 128326074,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612648.176,
+                    "previous": 1796612648.176,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "3711",
+            "ticker": "TWSE:3711",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 451,
+                "high": 530,
+                "open": 455,
+                "time": 1795395600000,
+                "close": 514,
+                "volume": 128326074
+            }
+        },
+        {
+            "ms": 1115,
+            "bar": {
+                "low": 101,
+                "high": 106.5,
+                "open": 105.5,
+                "time": 1796000400000,
+                "close": 103,
+                "volume": 41780709
+            },
+            "bars": 275,
+            "name": "遠傳",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 103,
+                    "previous": 104,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 41780709,
+                    "format": "volume",
+                    "previous": 38775254,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612649.293,
+                    "previous": 1796612649.293,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "4904",
+            "ticker": "TWSE:4904",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 103,
+                "high": 109,
+                "open": 103.5,
+                "time": 1795395600000,
+                "close": 104,
+                "volume": 38775254
+            }
+        },
+        {
+            "ms": 1163,
+            "bar": {
+                "low": 84,
+                "high": 87.3,
+                "open": 86.6,
+                "time": 1796000400000,
+                "close": 84.2,
+                "volume": 34475410
+            },
+            "bars": 275,
+            "name": "和碩",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 84.2,
+                    "previous": 84.4,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 34475410,
+                    "format": "volume",
+                    "previous": 48876790,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612650.459,
+                    "previous": 1796612650.459,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "4938",
+            "ticker": "TWSE:4938",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 76.7,
+                "high": 87,
+                "open": 78.1,
+                "time": 1795395600000,
+                "close": 84.4,
+                "volume": 48876790
+            }
+        },
+        {
+            "ms": 1129,
+            "bar": {
+                "low": 95.1,
+                "high": 101.5,
+                "open": 100,
+                "time": 1796000400000,
+                "close": 96.5,
+                "volume": 294024838
+            },
+            "bars": 275,
+            "name": "中租-KY",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 96.5,
+                    "previous": 99.7,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 294024838,
+                    "format": "volume",
+                    "previous": 117070727,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612651.591,
+                    "previous": 1796612651.591,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "5871",
+            "ticker": "TWSE:5871",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 94.4,
+                "high": 103.5,
+                "open": 94.4,
+                "time": 1795395600000,
+                "close": 99.7,
+                "volume": 117070727
+            }
+        },
+        {
+            "ms": 1093,
+            "bar": {
+                "low": 49.55,
+                "high": 53.1,
+                "open": 50.9,
+                "time": 1796000400000,
+                "close": 51.4,
+                "volume": 65499965
+            },
+            "bars": 275,
+            "name": "上海商銀",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 51.4,
+                    "previous": 49.8,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 65499965,
+                    "format": "volume",
+                    "previous": 87406931,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612652.684,
+                    "previous": 1796612652.683,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "5876",
+            "ticker": "TWSE:5876",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 48.65,
+                "high": 52.7,
+                "open": 49.95,
+                "time": 1795395600000,
+                "close": 49.8,
+                "volume": 87406931
+            }
+        },
+        {
+            "ms": 1023,
+            "bar": {
+                "low": 26.05,
+                "high": 27.05,
+                "open": 26.9,
+                "time": 1796000400000,
+                "close": 26.25,
+                "volume": 100403768
+            },
+            "bars": 275,
+            "name": "合庫金",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 26.25,
+                    "previous": 26.3,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 100403768,
+                    "format": "volume",
+                    "previous": 87775255,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612653.712,
+                    "previous": 1796612653.712,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "5880",
+            "ticker": "TWSE:5880",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 25.65,
+                "high": 27.7,
+                "open": 26.4,
+                "time": 1795395600000,
+                "close": 26.3,
+                "volume": 87775255
+            }
+        },
+        {
+            "ms": 1048,
+            "bar": {
+                "low": 85,
+                "high": 93.3,
+                "open": 88.1,
+                "time": 1796000400000,
+                "close": 85.9,
+                "volume": 52709410
+            },
+            "bars": 275,
+            "name": "台塑化",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 85.9,
+                    "previous": 86.3,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 52709410,
+                    "format": "volume",
+                    "previous": 174114754,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612654.763,
+                    "previous": 1796612654.762,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "6505",
+            "ticker": "TWSE:6505",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 77.4,
+                "high": 89.6,
+                "open": 81.1,
+                "time": 1795395600000,
+                "close": 86.3,
+                "volume": 174114754
+            }
+        },
+        {
+            "ms": 1023,
+            "bar": {
+                "low": 52.3,
+                "high": 59.4,
+                "open": 55.3,
+                "time": 1796000400000,
+                "close": 55.4,
+                "volume": 21058086
+            },
+            "bars": 275,
+            "name": "豐泰",
+            "time": 1796000400000,
+            "plots": [
+                {
+                    "id": "screener:line:close#0",
+                    "title": "close",
+                    "value": 55.4,
+                    "previous": 55.4,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:volume#0",
+                    "title": "volume",
+                    "value": 21058086,
+                    "format": "volume",
+                    "previous": 14341195,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-index#0",
+                    "title": "bar index",
+                    "value": 274,
+                    "previous": 273,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:bar-time#0",
+                    "title": "bar time",
+                    "value": 1796000400,
+                    "previous": 1795395600,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:scan-time#0",
+                    "title": "scan time",
+                    "value": 1796612655.789,
+                    "previous": 1796612655.789,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:confirmed#0",
+                    "title": "confirmed",
+                    "value": 1,
+                    "previous": 1,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:realtime#0",
+                    "title": "realtime",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:last#0",
+                    "title": "last",
+                    "value": 1,
+                    "previous": 0,
+                    "screener": true
+                },
+                {
+                    "id": "screener:line:spin#0",
+                    "title": "spin",
+                    "value": 0,
+                    "previous": 0,
+                    "screener": true
+                }
+            ],
+            "alerts": [
+            ],
+            "format": "inherit",
+            "market": "twse",
+            "status": "matched",
+            "symbol": "9910",
+            "ticker": "TWSE:9910",
+            "runtime": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+            "sort_value": null,
+            "previous_bar": {
+                "low": 53.5,
+                "high": 59.3,
+                "open": 58.3,
+                "time": 1795395600000,
+                "close": 55.4,
+                "volume": 14341195
+            }
+        }
+    ],
+    "inputs": {
+        "work": 0
+    },
+    "script": "P screener session",
+    "timeframe": "1W",
+    "engine_version": "pine:bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186"
+}
