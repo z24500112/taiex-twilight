@@ -163,6 +163,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/instruments/{symbol}/datasets", s.protect(s.instrumentDatasets))
 	mux.HandleFunc("GET /api/v1/stock-data/{symbol}/{dataset}", s.protect(s.stockData))
 	mux.HandleFunc("GET /api/v1/realtime/status", s.protect(s.realtimeStatus))
+	mux.HandleFunc("GET /api/v1/market-session", s.protect(s.marketSession))
 	mux.HandleFunc("GET /api/v1/realtime/quotes", s.protect(s.realtimeQuotes))
 	mux.HandleFunc("GET /api/v1/realtime/heatmap", s.protect(s.realtimeHeatmap))
 	mux.HandleFunc("GET /api/v1/pine-calendar", s.protect(s.pineCalendar))

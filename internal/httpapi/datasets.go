@@ -159,6 +159,19 @@ func currentQuoteRows(rows []map[string]any, date string) ([]map[string]any, int
 	}
 	return items, len(rows) - len(items)
 }
+
+// marketSession tells the stock page whether TWSE's regular session is under
+// way, so that it opens on today's minute candles while the market trades.
+func (s *Server) marketSession(w http.ResponseWriter, r *http.Request) {
+	now := store.TaipeiNow()
+	open, err := s.S.RegularSessionOpen(r.Context(), now)
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	write(w, 200, map[string]any{"open": open, "date": now.Format("2006-01-02"), "server_time": now})
+}
+
 func (s *Server) realtimeStatus(w http.ResponseWriter, r *http.Request) {
 	now := store.TaipeiNow()
 	date := now.Format("2006-01-02")
