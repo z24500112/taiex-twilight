@@ -569,7 +569,7 @@ COPY reports/pine-v6-*.json /reports/
 COPY testdata/pine-tv-taiwan-v6-* testdata/pine-site-taiwan-v6-* /testdata/
 COPY testdata/pine-taiwan-v6-looks-20261206-verdicts.json /testdata/
 COPY reports/pine-taiwan-v6-looks-legend.json /reports/
-COPY scripts/pine-v6-probe.cjs scripts/pine-v6-logs.cjs scripts/pine-v6-reports.mjs scripts/pine-tv-capture.js scripts/pine-tv-ingest.mjs /scripts/
+COPY scripts/pine-v6-probe.cjs scripts/pine-v6-logs.cjs scripts/pine-v6-reports.mjs scripts/pine-tv-capture.js scripts/pine-tv-ingest.mjs scripts/pine-taiwan-v6-realtime.cjs /scripts/
 # The Pine script notification service runs the Pine engine on the server
 # whatever the pages offer: the engine's server files are built apart from the
 # web build, and a web build without the Pine workspace still carries the

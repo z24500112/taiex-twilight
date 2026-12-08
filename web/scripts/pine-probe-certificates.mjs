@@ -104,6 +104,46 @@ export function logCertificates(parityDirectory, hash, certificates = new Map())
   return certificates
 }
 
+// A live probe (scripts/pine-taiwan-v6-realtime.cjs) replays TradingView's
+// real-time executions on a Taiwan stock's one-minute chart, and the same bars
+// reloaded as history, from the Pine Logs exports that
+// testdata/pine-tv-taiwan-v6-realtime-<date>.json lists with the v6 source of each
+// probe. Its report reports/pine-v6-realtime-<topic>.json certifies the rows
+// each probe names when that build produced it, the evidence, the sources and
+// the exports still have their recorded digests, and every logged value of
+// both exports matched TradingView's in the same order.
+export function realtimeCertificates(parityDirectory, hash, certificates = new Map()) {
+  const testdata = name => new URL('../testdata/' + name, parityDirectory)
+  const intact = ref => /^[\w.-]+$/.test(ref?.file ?? '') && existsSync(testdata(ref.file)) && sha256(readFileSync(testdata(ref.file))) === ref.sha256
+  if (!existsSync(parityDirectory)) return certificates
+  for (const file of readdirSync(parityDirectory).filter(name => /^pine-v6-realtime-[\w-]+\.json$/.test(name))) {
+    let report
+    try { report = JSON.parse(readFileSync(new URL(file, parityDirectory), 'utf8')) } catch { continue }
+    if (!/^[a-f0-9]{64}$/.test(report.runtime_sha256 ?? '') || (hash && report.runtime_sha256 !== hash)) continue
+    if (report.passed !== true || report.differences !== 0 || !(report.comparisons > 0)) continue
+    if (!/^[\w.-]+\.json$/.test(report.evidence ?? '') || !existsSync(testdata(report.evidence))) continue
+    const evidenceBytes = readFileSync(testdata(report.evidence))
+    if (sha256(evidenceBytes) !== report.evidence_sha256) continue
+    const captures = JSON.parse(evidenceBytes).captures ?? []
+    if (!captures.length || report.captures?.length !== captures.length) continue
+    const matched = captures.every((capture, i) => {
+      const run = report.captures[i]
+      if (!/^[\w.-]+\.pine$/.test(capture.program ?? '') || !existsSync(testdata(capture.program))) return false
+      const source = readFileSync(testdata(capture.program), 'utf8').replaceAll('\r\n', '\n')
+      return sha256(source) === capture.source_sha256 && run.source_sha256 === capture.source_sha256 && run.kind === capture.kind &&
+        intact(capture.live) && intact(capture.reload) && run.live?.sha256 === capture.live.sha256 && run.reload?.sha256 === capture.reload.sha256 &&
+        run.passed === true && run.liveStatus === 'model' && run.historyStatus === 'model' &&
+        [run.liveLogs, run.historyLogs].every(logs => logs?.compared > 0 && logs.differences === 0 && logs.orderExact === true)
+    })
+    if (!matched) continue
+    for (const capture of captures) for (const row of capture.rows ?? []) {
+      const key = row.kind + '|' + row.name
+      certificates.set(key, [certificates.get(key), file + ' · ' + capture.program].filter(Boolean).join(' · '))
+    }
+  }
+  return certificates
+}
+
 // Marks the v6 rows that a probe certificate covers as passed.
 export function applyProbeCertificates(rows, certificates) {
   for (const row of rows) {

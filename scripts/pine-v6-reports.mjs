@@ -3,7 +3,9 @@
 // each probe index (testdata/pine-tv-taiwan-v6-<topic>-<date>.json with
 // "captures") with scripts/pine-v6-probe.cjs into <dir>/pine-v6-probe-<topic>.json,
 // and each Pine Logs evidence file (with "logs") with scripts/pine-v6-logs.cjs
-// into <dir>/pine-v6-logs-<topic>.json. <dir> defaults to reports/, where
+// into <dir>/pine-v6-logs-<topic>.json, and each live one-minute probe (captures
+// with "live" and "reload") with scripts/pine-taiwan-v6-realtime.cjs into
+// <dir>/pine-v6-realtime-<topic>.json. <dir> defaults to reports/, where
 // web/scripts/pine-probe-certificates.mjs reads them for the build that wrote
 // them. Prints one line per probe and exits non-zero if a replay failed to run.
 import {spawn} from 'node:child_process'
@@ -31,7 +33,12 @@ for (const file of readdirSync(resolve(root, 'testdata')).sort()) {
   // A looks index (snapshots with "images") is reviewed side by side, not
   // replayed: web/tests/browser/pine-looks-workspace.cjs draws its probes.
   if (Array.isArray(json.captures) && json.captures.some(capture => capture.images)) continue
-  if (Array.isArray(json.captures)) probes.push({topic: match[1], script: 'scripts/pine-v6-probe.cjs', input: 'testdata/' + file,
+  // Live one-minute probes (Pine Logs of real-time executions and of the
+  // reload) are replayed tick by tick.
+  if (Array.isArray(json.captures) && json.captures.length && json.captures.every(capture => capture.live && capture.reload))
+    probes.push({topic: match[1], script: 'scripts/pine-taiwan-v6-realtime.cjs', input: 'testdata/' + file,
+      report: `${out}/pine-v6-realtime-${match[1]}.json`})
+  else if (Array.isArray(json.captures)) probes.push({topic: match[1], script: 'scripts/pine-v6-probe.cjs', input: 'testdata/' + file,
     report: `${out}/pine-v6-probe-${match[1]}.json`})
   else if (Array.isArray(json.logs) && json.program) probes.push({topic: match[1], script: 'scripts/pine-v6-logs.cjs', input: 'testdata/' + file,
     report: `${out}/pine-v6-logs-${match[1]}.json`})

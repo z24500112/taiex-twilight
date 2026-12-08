@@ -11,7 +11,7 @@ import { assertResolutionEvidence } from './pine-resolution-units.mjs'
 import { messagesFromCSV } from '../tests/browser/pine-logs.cjs'
 import {nativeScriptNames,verifyScriptNames} from './pine-script-names.mjs'
 import {quoteTableFunctions,verifyQuoteTables,verifyTableRows,verifyTableIndices} from './pine-quote-tables.mjs'
-import {applyProbeCertificates,logCertificates,probeCertificates} from './pine-probe-certificates.mjs'
+import {applyProbeCertificates,logCertificates,probeCertificates,realtimeCertificates} from './pine-probe-certificates.mjs'
 import {lookCertificates} from './pine-look-verdicts.mjs'
 import {accountSourceRevision,calendarSourceRevision,halfYearSourceRevision,quarterlyCatalogRevision} from './pine-half-year-balances.mjs'
 import {verifyQuarterlyPrecision} from './pine-quarterly-precision.mjs'
@@ -12816,7 +12816,9 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
     }
   }
   // Rows exercised by the native v6 probes (pine-probe-certificates.mjs).
-  if(taiwanV6)applyProbeCertificates(allRows,logCertificates(parityDirectory,hash,probeCertificates(parityDirectory,hash)))
+  // The live one-minute probes on a Taiwan stock (scripts/pine-taiwan-v6-realtime.cjs).
+  if(taiwanV6)applyProbeCertificates(allRows,realtimeCertificates(parityDirectory,hash,
+    logCertificates(parityDirectory,hash,probeCertificates(parityDirectory,hash))))
   // Plot styles, price scales, displays and panes reviewed side by side
   // with TradingView's charts (pine-look-verdicts.mjs).
   if(taiwanV6)applyProbeCertificates(allRows,lookCertificates(parityDirectory,hash,rendererHash))

@@ -1,0 +1,24 @@
+//@version=6
+strategy("P TW realtime strategy v6", calc_on_every_tick = true, initial_capital = 1000000, default_qty_type = strategy.fixed, default_qty_value = 1000, commission_value = 0)
+// Live 2330 one-minute bars on TradingView's delayed TWSE feed, 10:00 to
+// 10:03 of 2026-12-08: a long position opened at 10:00 and closed at 10:03,
+// with the run-up and draw-down recalculated on every live execution, then
+// the same bars once they are history.
+const int begin = 1796695200000
+const int finish = 1796695380000
+fmt(float n) => str.tostring(n, "0.##########")
+f(bool b) => b ? 1 : 0
+if time == begin - 60000 and barstate.isconfirmed and strategy.position_size == 0
+    strategy.entry("L", strategy.long)
+if time == finish - 60000 and barstate.isconfirmed
+    strategy.close("L")
+int state = f(barstate.isnew) + 2 * f(barstate.isconfirmed) + 4 * f(barstate.ishistory) + 8 * f(barstate.isrealtime) + 16 * f(barstate.islast) + 32 * f(barstate.islastconfirmedhistory)
+string barRow = fmt(time) + "," + fmt(time_close) + "," + fmt(open) + "," + fmt(high) + "," + fmt(low) + "," + fmt(close) + "," + fmt(volume)
+string row = barRow + "," + fmt(state) + "," + fmt(strategy.position_size) + "," + fmt(strategy.max_runup) + "," + fmt(strategy.max_runup_percent) + "," + fmt(strategy.max_drawdown) + "," + fmt(strategy.openprofit) + "," + fmt(strategy.netprofit)
+if barstate.islastconfirmedhistory
+    log.info("SEDGE6|" + barRow)
+if time >= begin - 300000 and time < finish + 180000
+    log.info((barstate.isrealtime ? "SLIVE6|" : "SHIST6|") + row)
+plot(strategy.max_runup, "max_runup")
+plot(strategy.max_runup_percent, "max_runup_percent")
+plot(strategy.position_size, "position")

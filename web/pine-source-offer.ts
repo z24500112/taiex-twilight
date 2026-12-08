@@ -694,9 +694,9 @@ function clientSources() {
   // pine-site-taiwan-v6-*) and the reports scripts/pine-v6-reports.mjs replays
   // them into, which certify coverage rows for the build that wrote them. The
   // side-by-side review of chart looks keeps both sides' charts.
-  const v6Inputs=readdirSync(resolve(reportRoot,'testdata')).filter(name=>/^pine-(?:tv|site)-taiwan-v6-[\w-]+\.(?:pine|json|json\.gz|png)$/.test(name)||
+  const v6Inputs=readdirSync(resolve(reportRoot,'testdata')).filter(name=>/^pine-(?:tv|site)-taiwan-v6-[\w-]+\.(?:pine|json|json\.gz|png|csv)$/.test(name)||
     name==='pine-taiwan-v6-looks-20261206-verdicts.json')
-  const v6Reports=existsSync(parityDirectory)?readdirSync(parityDirectory).filter(name=>/^pine-v6-(?:probe|logs)-[\w-]+\.json$/.test(name)):[]
+  const v6Reports=existsSync(parityDirectory)?readdirSync(parityDirectory).filter(name=>/^pine-v6-(?:probe|logs|realtime)-[\w-]+\.json$/.test(name)):[]
   const directory = relative(webRoot, reportRoot) || '.'
   const tarVersion = execFileSync('tar', ['--version'], { encoding: 'utf8' })
   const changeDirectory = /^bsdtar\b/i.test(tarVersion) ? ['-C', directory] : [`-C ${directory}`]
@@ -705,6 +705,7 @@ function clientSources() {
     ...reports.map(name=>'reports/'+name), ...replayInputs.map(name=>'testdata/'+name),
     ...v6Reports.map(name=>'reports/'+name), ...v6Inputs.map(name=>'testdata/'+name),
     'scripts/pine-v6-probe.cjs','scripts/pine-v6-logs.cjs','scripts/pine-v6-reports.mjs','scripts/pine-tv-capture.js','scripts/pine-tv-ingest.mjs',
+    'scripts/pine-taiwan-v6-realtime.cjs',
     'internal/httpapi/pine_libraries/RelativeValue-3-compat.pine',
     'internal/httpapi/pine_tsmc_earnings_releases.json','internal/httpapi/pine_tsmc_earnings_observations.json',
     'internal/httpapi/pine_tsmc_diluted_eps.json','internal/httpapi/pine_tsmc_financial_eps.json','internal/httpapi/pine_tsmc_filings.json',

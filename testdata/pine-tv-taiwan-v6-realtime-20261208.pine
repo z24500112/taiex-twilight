@@ -1,0 +1,57 @@
+//@version=6
+indicator("P TW realtime v6", precision=10)
+// Live 2330 one-minute bars on TradingView's delayed TWSE feed, 10:00 to
+// 10:03 of 2026-12-08: every execution of each forming and confirming bar,
+// with var and varip state, rolled-back series, and ta.rci, then the same
+// bars once they are history.
+const int begin = 1796695200000
+const int finish = 1796695380000
+fmt(float n) => str.tostring(n, "0.##########")
+f(bool b) => b ? 1 : 0
+bool active = time >= begin and time < finish
+var int ordinary = 0
+varip int intrabar = 0
+varip int tick = 0
+varip string chunk = ""
+var float accumulated = 0.0
+if barstate.isnew
+    tick := 0
+    chunk := ""
+if active
+    ordinary += 1
+    intrabar += 1
+    tick += 1
+    accumulated += close
+float sample = active ? close : na
+float avg = ta.ema(sample, 3)
+float mean = ta.sma(sample, 2)
+float sum = ta.cum(sample)
+float highestTwo = ta.highest(sample, 2)
+float rci = ta.rci(close, 3)
+int state = f(barstate.isnew) + 2 * f(barstate.isconfirmed) + 4 * f(barstate.ishistory) + 8 * f(barstate.isrealtime) + 16 * f(barstate.islast) + 32 * f(barstate.islastconfirmedhistory) + 64 * f(barstate.isfirst)
+string barRow = fmt(time) + "," + fmt(time_close) + "," + fmt(open) + "," + fmt(high) + "," + fmt(low) + "," + fmt(close) + "," + fmt(volume)
+if barstate.islastconfirmedhistory
+    log.info("EDGE6|" + barRow)
+if not active and time >= begin - 300000 and time < finish + 180000 and barstate.isconfirmed
+    log.info("BASE6|" + barRow + "," + fmt(state))
+if active
+    string row = barRow + "," + fmt(state) + "," + fmt(ordinary) + "," + fmt(intrabar) + "," + fmt(tick) + "," + fmt(accumulated) + "," + fmt(intrabar[1]) + "," + fmt(close[1]) + "," + fmt(avg) + "," + fmt(mean) + "," + fmt(sum) + "," + fmt(highestTwo) + "," + fmt(rci)
+    if barstate.ishistory
+        log.info("HIST6|" + row)
+    else if barstate.isrealtime
+        chunk += (str.length(chunk) == 0 ? "" : ";") + row
+        if tick % 6 == 0 or barstate.isconfirmed
+            log.info("LIVE6|" + chunk)
+            chunk := ""
+plot(active ? state : na, "state")
+plot(active ? ordinary : na, "ordinary")
+plot(active ? intrabar : na, "intrabar")
+plot(active ? tick : na, "tick")
+plot(active ? accumulated : na, "accumulated")
+plot(active ? intrabar[1] : na, "previousIntrabar")
+plot(active ? close[1] : na, "previousClose")
+plot(avg, "ema")
+plot(mean, "sma")
+plot(sum, "cumulative")
+plot(highestTwo, "highest")
+plot(rci, "rci")
