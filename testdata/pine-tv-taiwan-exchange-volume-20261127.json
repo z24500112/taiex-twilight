@@ -85,7 +85,7 @@
   },
   "priceTerms": {
     "file": "pine_share_dividends.json",
-    "sha256": "63a3b67c462a35f041462eea298aaeb462180506b5d05c46a2979f345227e180"
+    "sha256": "6891fa37359b1a48c96fa4690bb94d2b5dda52fa2642575d4f3dd79a67989c37"
   },
   "exchangeDays": {
     "file": "pine_exchange_block_days.json.gz",

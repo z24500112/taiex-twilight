@@ -79,8 +79,10 @@ func TestPineDataRequestsUseEventEvidence(t *testing.T) {
 	if len(net) != 2 || net[0].(map[string]any)["value"] != nil || net[1].(map[string]any)["value"] != nil {
 		t.Fatal("net dividends without a later share action", net)
 	}
-	if splits := query("TWSE:2330?function=splits&field=numerator&end=2020-07-01", 200); len(splits) != 0 {
-		t.Fatal("no recorded share action", splits)
+	// The only share action is the registered 2009 distribution of 5 per 1,000.
+	if splits := query("TWSE:2330?function=splits&field=numerator&end=2020-07-01", 200); len(splits) != 1 ||
+		splits[0].(map[string]any)["value"] != 201. || splits[0].(map[string]any)["time"] != 1247619600000. {
+		t.Fatal("registered share action", splits)
 	}
 	for _, ticker := range []string{"TWSE:2330", "TWSE_DLY:2330"} {
 		if points := query(ticker+"?function=earnings&field=actual&end=2020-07-01", 200); len(points) != 0 {

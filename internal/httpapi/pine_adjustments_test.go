@@ -68,7 +68,9 @@ func TestPineDefaultSplitBasisAndExchangeCoverage(t *testing.T) {
 		{"/instruments/0050?date=2025-06-17", false},
 		{"/instruments/0050?date=2025-06-18", true},
 		{"/instruments/00662?date=2026-11-24", true},
-		{"/instruments/2330?date=2026-11-24", false},
+		// The exchange's 2009 free-share distribution, which FinMind lacks.
+		{"/instruments/2330?date=2009-07-14", false},
+		{"/instruments/2330?date=2009-07-15", true},
 	} {
 		status, out := otpHTTP(t, f.client, f.srv.URL, "GET", tc.path, nil)
 		if status != 200 || out["pine_split_history"] != tc.want {

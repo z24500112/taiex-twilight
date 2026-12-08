@@ -146,5 +146,14 @@
     "split_numerator": 11,
     "split_denominator": 10,
     "split_source": "testdata/pine-tv-taiwan-exchange-volume-20261127-splits-v6.csv.gz"
+  },
+  {
+    "symbol": "TWSE:2330",
+    "date": "2009-07-15",
+    "published": "2009-07-15",
+    "free_shares": 5,
+    "base_shares": 1000,
+    "cash": 2.999892,
+    "source": "https://www.twse.com.tw/rwd/zh/exRight/TWT49UDetail?STK_NO=2330&T1=20090715&response=json"
   }
 ]

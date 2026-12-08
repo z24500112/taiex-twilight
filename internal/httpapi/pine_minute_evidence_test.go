@@ -60,7 +60,22 @@ func pineVolumeEvidenceResponses(t *testing.T, f *recoveryFixture, digest string
 				from[bars[0].(map[string]any)["date"].(string)] = true
 			}
 		}
-		if instrument["pine_split_history"] == true {
+		split := instrument["pine_split_history"] == true
+		if split && code == "2330" {
+			// The capture predates the 2009 free-share distribution registered
+			// on 2026-12-09 (pine_share_dividends.json), which gives 2330 a split
+			// history. Its adjustment windows from 2026 are empty: compare the
+			// answers as they were captured.
+			for date := range from {
+				path := "/pine-adjustments/" + stock.venue + "%3A" + code + "?mode=default&from=" + date + "&end=" + end
+				if items := get(path)["items"].([]any); len(items) != 0 {
+					t.Fatal(path, items)
+				}
+				delete(responses, path)
+			}
+			instrument["pine_split_history"], split = false, false
+		}
+		if split {
 			for date := range from {
 				get("/pine-adjustments/" + stock.venue + "%3A" + code + "?mode=default&from=" + date + "&end=" + end)
 			}

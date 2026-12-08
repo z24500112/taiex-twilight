@@ -4967,7 +4967,7 @@ export function exchangeDaysMatch(ref,archive,through) {
 
 function taiwanExchangeVolumeEvidence(hash) {
   const manifest='pine-tv-taiwan-exchange-volume-20261127.json'
-  const digest='81322e6bb381a2a0375721ca4befa86c88901c5d3426fe5848a620a7f4fcf1a0'
+  const digest='8d50815338e66d9870d3baff3fbd36f54cfdb8102ba9fb6fed2881ad5ef408aa'
   const raw=verifiedTaiwanReplayInput(manifest,digest), file=new URL('pine-taiwan-exchange-volume.json',parityDirectory)
   if(!raw||!existsSync(file))return false
   const spec=JSON.parse(raw), r=JSON.parse(readFileSync(file))
