@@ -131,7 +131,9 @@ func (w *Worker) Run(ctx context.Context) error {
 		go func() { defer close(checksDone); w.runTradingGapChecks(scheduleCtx) }()
 		evidenceDone := make(chan struct{})
 		go func() { defer close(evidenceDone); w.runMinuteEvidence(scheduleCtx) }()
-		defer func() { stop(); <-done; <-checksDone; <-evidenceDone }()
+		usageDone := make(chan struct{})
+		go func() { defer close(usageDone); w.runUsageSync(scheduleCtx) }()
+		defer func() { stop(); <-done; <-checksDone; <-evidenceDone; <-usageDone }()
 	}
 	lastRefresh := time.Time{}
 	for ctx.Err() == nil {

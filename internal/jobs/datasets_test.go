@@ -37,7 +37,7 @@ func TestDatasetPriorityAndSharedBudget(t *testing.T) {
 	if e != nil || j.ID != backfill {
 		t.Fatal("recent global updates must precede historical backfill", j.ID, e)
 	}
-	_, e = s.DB.Exec(ctx, `UPDATE providers SET enabled=true,sponsor_verified=true,requests_per_hour=6000,official_limit=6000; INSERT INTO provider_budget(id,hour,used) VALUES('finmind',date_trunc('hour',now()),4800)`)
+	_, e = s.DB.Exec(ctx, `UPDATE providers SET enabled=true,sponsor_verified=true,requests_per_hour=6000,official_limit=6000; INSERT INTO provider_usage(id,minute,background) VALUES('finmind',date_trunc('minute',now())-interval '30 minutes',5300)`)
 	if e != nil {
 		t.Fatal(e)
 	}

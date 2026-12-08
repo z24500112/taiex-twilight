@@ -121,7 +121,7 @@ func TestRecoveryNightPhysicalDaysAndFeedPersistence(t *testing.T) {
 func TestRecoveryBudgetReservationNeverBlocksLive(t *testing.T) {
 	s := testStore(t)
 	ctx := context.Background()
-	_, e := s.DB.Exec(ctx, `UPDATE providers SET enabled=true,sponsor_verified=true,requests_per_hour=6000,official_limit=6000;INSERT INTO provider_budget(id,hour,used) VALUES('finmind',date_trunc('hour',now()),4800)`)
+	_, e := s.DB.Exec(ctx, `UPDATE providers SET enabled=true,sponsor_verified=true,requests_per_hour=6000,official_limit=6000;INSERT INTO provider_usage(id,minute,background) VALUES('finmind',date_trunc('minute',now())-interval '30 minutes',5300)`)
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -142,14 +142,15 @@ func TestRecoveryBudgetReservationNeverBlocksLive(t *testing.T) {
 	if !after.Equal(deadline) {
 		t.Fatal("same cooldown extended")
 	}
-	s.DB.Exec(ctx, `UPDATE provider_budget SET used=5400,blocked_until=now()-interval '1 second'`)
+	s.DB.Exec(ctx, `UPDATE provider_usage SET background=5400 WHERE background=5300; UPDATE provider_budget SET blocked_until=now()-interval '1 second'`)
 	e = provider.WaitBudget(ctx, s, true)
 	if !errors.As(e, &pe) || pe.Kind != "total_budget" {
 		t.Fatal(e)
 	}
-	s.DB.Exec(ctx, `UPDATE provider_budget SET hour=now()-interval '1 hour'`)
+	// The requests leave the count once they are more than an hour old.
+	s.DB.Exec(ctx, `UPDATE provider_usage SET minute=minute-interval '35 minutes' WHERE background=5400`)
 	if e = provider.WaitBudget(ctx, s, true); e != nil {
-		t.Fatal("reset did not resume", e)
+		t.Fatal("aged requests still counted", e)
 	}
 	e = provider.WaitBudget(ctx, s, false)
 	if !errors.As(e, &pe) || pe.Kind != "background_budget" || pe.RetryAfter > 35*time.Second {

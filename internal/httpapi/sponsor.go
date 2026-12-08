@@ -49,7 +49,7 @@ func (s *Server) testSponsor(ctx context.Context, c *provider.Client, paid bool,
 			officialLimit = int(*n)
 		}
 		if n := provider.N(usage, "used"); n != nil {
-			s.S.DB.Exec(ctx, `UPDATE provider_budget SET used=GREATEST(used,$1) WHERE id='finmind' AND hour=date_trunc('hour',now())`, int(*n))
+			provider.SyncUsage(ctx, s.S, int(*n))
 		}
 	}
 	result["sponsor_verified"] = verified

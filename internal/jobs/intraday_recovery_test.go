@@ -250,7 +250,7 @@ func TestBackgroundWorkerPreservesRealtimeReserve(t *testing.T) {
 	}
 	enc, _ := vault.Encrypt("test")
 	s.DB.Exec(ctx, `UPDATE providers SET enabled=true,sponsor_verified=true,requests_per_hour=6000,official_limit=6000,encrypted_token=$1`, enc)
-	s.DB.Exec(ctx, `INSERT INTO provider_budget(id,hour,used) VALUES('finmind',date_trunc('hour',now()),4800)`)
+	s.DB.Exec(ctx, `INSERT INTO provider_usage(id,minute,background) VALUES('finmind',date_trunc('minute',now())-interval '30 minutes',5300)`)
 	hits := 0
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { hits++ }))
 	defer srv.Close()
