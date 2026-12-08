@@ -37,7 +37,7 @@ func TestRecoveryMigrationPreservesFailuresAndDeduplicates(t *testing.T) {
 	}
 	// Apply the previous schema, then exercise the actual embedded upgrade SQL.
 	_, e = legacy.Exec(ctx, `CREATE TABLE schema_migrations(name text PRIMARY KEY,applied_at timestamptz DEFAULT now());
- INSERT INTO schema_migrations(name) VALUES('025_recovery_evidence.sql'),('027_market_activity_dedupe.sql'),('030_futures_tick_evidence.sql'),('032_historical_minute_ticks.sql'),('043_postclose_progress.sql'),('044_broker_absences.sql'),('047_job_groups.sql'),('048_trading_gap_checks.sql');`)
+ INSERT INTO schema_migrations(name) VALUES('025_recovery_evidence.sql'),('027_market_activity_dedupe.sql'),('030_futures_tick_evidence.sql'),('032_historical_minute_ticks.sql'),('043_postclose_progress.sql'),('044_broker_absences.sql'),('047_job_groups.sql'),('048_trading_gap_checks.sql'),('054_zero_cumulative_gaps.sql');`)
 	legacy.Close()
 	if e != nil {
 		t.Fatal(e)

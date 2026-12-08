@@ -255,3 +255,44 @@ func TestMinuteHistoryRunsNewestMonthFirst(t *testing.T) {
 		t.Fatal("items not newest day first", order)
 	}
 }
+
+// A stock that traded only odd lots has daily volume but no board-lot trade:
+// its official minute file is empty, and a gap the snapshots left at the
+// opening stays unknown unless the regular-session total, still zero after
+// it, shows nothing traded (job 170037: 28 stocks on 2026-12-07).
+func TestZeroCumulativeVolumeClosesAGap(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	_, e := s.DB.Exec(ctx, `CREATE TABLE zero_samples PARTITION OF sampled_minutes DEFAULT;
+ INSERT INTO instruments(symbol,name,market,kind) VALUES('1264','odd lots only','tpex','stock'),('3064','board lots later','tpex','stock');
+ INSERT INTO prices(symbol,date,volume,market,source,revision) VALUES('1264','2026-12-07',1509,'tpex','official',1),('3064','2026-12-07',2001,'tpex','official',1);
+ INSERT INTO sampled_minutes(date,symbol,minute,session,open,high,low,close,volume,last_total,first_at,last_at)
+ SELECT '2026-12-07',s,t,'regular',20,20,20,20,CASE WHEN t='2026-12-07 09:00+08' THEN NULL ELSE 0 END,
+ CASE WHEN s='3064' AND t>='2026-12-07 10:00+08' THEN 2000 ELSE 0 END,t,t
+ FROM unnest(ARRAY['1264','3064']) s CROSS JOIN generate_series('2026-12-07 09:00+08'::timestamptz,'2026-12-07 13:24+08','1 minute') t;
+ INSERT INTO intraday_recovery(kind,symbol,session,trading_date,query_date,dataset,gap_start,gap_end,due_at)
+ SELECT 'stock',s,'regular','2026-12-07','2026-12-07','TaiwanStockKBar',g[1]::timestamptz,g[2]::timestamptz,'2026-12-07 16:00+08'
+ FROM (VALUES ('1264',ARRAY['2026-12-07 09:00+08','2026-12-07 09:01+08']),('3064',ARRAY['2026-12-07 09:00+08','2026-12-07 09:01+08']),
+  ('3064',ARRAY['2026-12-07 09:59+08','2026-12-07 10:30+08'])) v(s,g)`)
+	if e != nil {
+		t.Fatal(e)
+	}
+	now, _ := time.Parse(time.RFC3339, "2026-12-09T01:00:00+08:00")
+	if e = s.RefreshRecoveries(ctx, now); e != nil {
+		t.Fatal(e)
+	}
+	got, e := s.JSON(ctx, `SELECT jsonb_build_object('gap',symbol||' '||to_char(gap_start AT TIME ZONE 'Asia/Taipei','HH24:MI'),'state',state) FROM intraday_recovery ORDER BY symbol,gap_start`)
+	if e != nil {
+		t.Fatal(e)
+	}
+	// The board lots traded after 09:59 keep that gap open.
+	closed := map[string]bool{"1264 09:00": true, "3064 09:00": true, "3064 09:59": false}
+	if len(got) != len(closed) {
+		t.Fatal(got)
+	}
+	for _, row := range got {
+		if closed[row["gap"].(string)] != (row["state"] == "no_trades") {
+			t.Fatal("gap states", got)
+		}
+	}
+}
