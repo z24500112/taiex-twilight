@@ -3181,21 +3181,21 @@
             "missing": 0,
             "differences": 0,
             "firstValid": 867718800000,
-            "maxAbsoluteError": 1.0658141036401503e-14
+            "maxAbsoluteError": 0
           },
           "TR5_allow": {
             "compared": 352,
             "missing": 0,
             "differences": 0,
             "firstValid": 867718800000,
-            "maxAbsoluteError": 1.0658141036401503e-14
+            "maxAbsoluteError": 0
           },
           "TR5_strict": {
             "compared": 352,
             "missing": 0,
             "differences": 0,
             "firstValid": 867718800000,
-            "maxAbsoluteError": 1.0658141036401503e-14
+            "maxAbsoluteError": 0
           },
           "TR5_previous_close": {
             "compared": 352,
@@ -3209,21 +3209,21 @@
             "missing": 0,
             "differences": 0,
             "firstValid": 870397200000,
-            "maxAbsoluteError": 1.0658141036401503e-14
+            "maxAbsoluteError": 0
           },
           "TR5_allow_prior": {
             "compared": 351,
             "missing": 0,
             "differences": 0,
             "firstValid": 870397200000,
-            "maxAbsoluteError": 1.0658141036401503e-14
+            "maxAbsoluteError": 0
           },
           "TR5_strict_prior": {
             "compared": 351,
             "missing": 0,
             "differences": 0,
             "firstValid": 870397200000,
-            "maxAbsoluteError": 1.0658141036401503e-14
+            "maxAbsoluteError": 0
           }
         },
         "excluded": {
@@ -3345,21 +3345,21 @@
             "missing": 0,
             "differences": 0,
             "firstValid": 867718800000,
-            "maxAbsoluteError": 1.0658141036401503e-14
+            "maxAbsoluteError": 0
           },
           "TR6_allow": {
             "compared": 352,
             "missing": 0,
             "differences": 0,
             "firstValid": 867718800000,
-            "maxAbsoluteError": 1.0658141036401503e-14
+            "maxAbsoluteError": 0
           },
           "TR6_strict": {
             "compared": 352,
             "missing": 0,
             "differences": 0,
             "firstValid": 867718800000,
-            "maxAbsoluteError": 1.0658141036401503e-14
+            "maxAbsoluteError": 0
           },
           "TR6_previous_close": {
             "compared": 352,
@@ -3373,21 +3373,21 @@
             "missing": 0,
             "differences": 0,
             "firstValid": 870397200000,
-            "maxAbsoluteError": 1.0658141036401503e-14
+            "maxAbsoluteError": 0
           },
           "TR6_allow_prior": {
             "compared": 351,
             "missing": 0,
             "differences": 0,
             "firstValid": 870397200000,
-            "maxAbsoluteError": 1.0658141036401503e-14
+            "maxAbsoluteError": 0
           },
           "TR6_strict_prior": {
             "compared": 351,
             "missing": 0,
             "differences": 0,
             "firstValid": 870397200000,
-            "maxAbsoluteError": 1.0658141036401503e-14
+            "maxAbsoluteError": 0
           }
         },
         "excluded": {
@@ -12057,21 +12057,21 @@
             "missing": 0,
             "differences": 0,
             "firstValid": 1750208400000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR5_allow": {
             "compared": 353,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750208400000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR5_strict": {
             "compared": 353,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750208400000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR5_previous_close": {
             "compared": 353,
@@ -12085,21 +12085,21 @@
             "missing": 0,
             "differences": 0,
             "firstValid": 1750294800000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR5_allow_prior": {
             "compared": 352,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750294800000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR5_strict_prior": {
             "compared": 352,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750294800000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           }
         },
         "excluded": {
@@ -12131,21 +12131,21 @@
             "missing": 0,
             "differences": 0,
             "firstValid": 1750208400000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR5_allow": {
             "compared": 340,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750208400000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR5_strict": {
             "compared": 340,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750208400000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR5_previous_close": {
             "compared": 340,
@@ -12159,21 +12159,21 @@
             "missing": 0,
             "differences": 0,
             "firstValid": 1750294800000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR5_allow_prior": {
             "compared": 333,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750294800000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR5_strict_prior": {
             "compared": 333,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750294800000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           }
         },
         "excluded": {
@@ -12220,21 +12220,21 @@
             "missing": 0,
             "differences": 0,
             "firstValid": 1750208400000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR6_allow": {
             "compared": 353,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750208400000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR6_strict": {
             "compared": 353,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750208400000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR6_previous_close": {
             "compared": 353,
@@ -12248,21 +12248,21 @@
             "missing": 0,
             "differences": 0,
             "firstValid": 1750294800000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR6_allow_prior": {
             "compared": 352,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750294800000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR6_strict_prior": {
             "compared": 352,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750294800000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           }
         },
         "excluded": {
@@ -12301,21 +12301,21 @@
             "missing": 0,
             "differences": 0,
             "firstValid": 1750208400000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR6_allow": {
             "compared": 340,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750208400000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR6_strict": {
             "compared": 340,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750208400000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR6_previous_close": {
             "compared": 340,
@@ -12329,21 +12329,21 @@
             "missing": 0,
             "differences": 0,
             "firstValid": 1750294800000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR6_allow_prior": {
             "compared": 333,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750294800000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           },
           "TR6_strict_prior": {
             "compared": 333,
             "missing": 0,
             "differences": 0,
             "firstValid": 1750294800000,
-            "maxAbsoluteError": 4.551914400963142e-15
+            "maxAbsoluteError": 0
           }
         },
         "excluded": {
@@ -12376,42 +12376,42 @@
             "missing": 1,
             "differences": 0,
             "firstValid": 1791853200000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_prior": {
             "compared": 32,
             "missing": 2,
             "differences": 0,
             "firstValid": 1791939600000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_allow": {
             "compared": 32,
             "missing": 0,
             "differences": 0,
             "firstValid": 1791766800000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_strict": {
             "compared": 32,
             "missing": 1,
             "differences": 0,
             "firstValid": 1791853200000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_allow_prior": {
             "compared": 32,
             "missing": 1,
             "differences": 0,
             "firstValid": 1791853200000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_strict_prior": {
             "compared": 32,
             "missing": 2,
             "differences": 0,
             "firstValid": 1791939600000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_previous_close": {
             "compared": 32,
@@ -12448,42 +12448,42 @@
             "missing": 1,
             "differences": 0,
             "firstValid": 1791853200000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_prior": {
             "compared": 31,
             "missing": 2,
             "differences": 0,
             "firstValid": 1791939600000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_allow": {
             "compared": 31,
             "missing": 0,
             "differences": 0,
             "firstValid": 1791766800000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_strict": {
             "compared": 31,
             "missing": 1,
             "differences": 0,
             "firstValid": 1791853200000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_allow_prior": {
             "compared": 31,
             "missing": 1,
             "differences": 0,
             "firstValid": 1791853200000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_strict_prior": {
             "compared": 31,
             "missing": 2,
             "differences": 0,
             "firstValid": 1791939600000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_previous_close": {
             "compared": 31,
@@ -12528,42 +12528,42 @@
             "missing": 1,
             "differences": 0,
             "firstValid": 1791853200000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_prior": {
             "compared": 32,
             "missing": 2,
             "differences": 0,
             "firstValid": 1791939600000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_allow": {
             "compared": 32,
             "missing": 0,
             "differences": 0,
             "firstValid": 1791766800000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_strict": {
             "compared": 32,
             "missing": 1,
             "differences": 0,
             "firstValid": 1791853200000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_allow_prior": {
             "compared": 32,
             "missing": 1,
             "differences": 0,
             "firstValid": 1791853200000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_strict_prior": {
             "compared": 32,
             "missing": 2,
             "differences": 0,
             "firstValid": 1791939600000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_previous_close": {
             "compared": 32,
@@ -12607,42 +12607,42 @@
             "missing": 1,
             "differences": 0,
             "firstValid": 1791853200000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_prior": {
             "compared": 31,
             "missing": 2,
             "differences": 0,
             "firstValid": 1791939600000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_allow": {
             "compared": 31,
             "missing": 0,
             "differences": 0,
             "firstValid": 1791766800000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_strict": {
             "compared": 31,
             "missing": 1,
             "differences": 0,
             "firstValid": 1791853200000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_allow_prior": {
             "compared": 31,
             "missing": 1,
             "differences": 0,
             "firstValid": 1791853200000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_strict_prior": {
             "compared": 31,
             "missing": 2,
             "differences": 0,
             "firstValid": 1791939600000,
-            "maxAbsoluteError": 2.6645352591003757e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_previous_close": {
             "compared": 31,
@@ -13318,42 +13318,42 @@
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR5_prior": {
             "compared": 18,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR5_allow": {
             "compared": 18,
             "missing": 0,
             "differences": 0,
             "firstValid": 1746147600000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR5_strict": {
             "compared": 18,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR5_allow_prior": {
             "compared": 18,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR5_strict_prior": {
             "compared": 18,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR5_previous_close": {
             "compared": 18,
@@ -13392,42 +13392,42 @@
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 3.1086244689504383e-15
+            "maxAbsoluteError": 0
           },
           "TR5_prior": {
             "compared": 13,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 2.220446049250313e-15
+            "maxAbsoluteError": 0
           },
           "TR5_allow": {
             "compared": 14,
             "missing": 0,
             "differences": 0,
             "firstValid": 1746147600000,
-            "maxAbsoluteError": 3.1086244689504383e-15
+            "maxAbsoluteError": 0
           },
           "TR5_strict": {
             "compared": 14,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 3.1086244689504383e-15
+            "maxAbsoluteError": 0
           },
           "TR5_allow_prior": {
             "compared": 13,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 2.220446049250313e-15
+            "maxAbsoluteError": 0
           },
           "TR5_strict_prior": {
             "compared": 13,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 2.220446049250313e-15
+            "maxAbsoluteError": 0
           },
           "TR5_previous_close": {
             "compared": 14,
@@ -13474,42 +13474,42 @@
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR6_prior": {
             "compared": 18,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR6_allow": {
             "compared": 18,
             "missing": 0,
             "differences": 0,
             "firstValid": 1746147600000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR6_strict": {
             "compared": 18,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR6_allow_prior": {
             "compared": 18,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR6_strict_prior": {
             "compared": 18,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR6_previous_close": {
             "compared": 18,
@@ -13555,42 +13555,42 @@
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 3.1086244689504383e-15
+            "maxAbsoluteError": 0
           },
           "TR6_prior": {
             "compared": 13,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 2.220446049250313e-15
+            "maxAbsoluteError": 0
           },
           "TR6_allow": {
             "compared": 14,
             "missing": 0,
             "differences": 0,
             "firstValid": 1746147600000,
-            "maxAbsoluteError": 3.1086244689504383e-15
+            "maxAbsoluteError": 0
           },
           "TR6_strict": {
             "compared": 14,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 3.1086244689504383e-15
+            "maxAbsoluteError": 0
           },
           "TR6_allow_prior": {
             "compared": 13,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 2.220446049250313e-15
+            "maxAbsoluteError": 0
           },
           "TR6_strict_prior": {
             "compared": 13,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 2.220446049250313e-15
+            "maxAbsoluteError": 0
           },
           "TR6_previous_close": {
             "compared": 14,
@@ -13644,42 +13644,42 @@
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_prior": {
             "compared": 18,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_allow": {
             "compared": 18,
             "missing": 0,
             "differences": 0,
             "firstValid": 1746147600000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_strict": {
             "compared": 18,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_allow_prior": {
             "compared": 18,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_strict_prior": {
             "compared": 18,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_previous_close": {
             "compared": 18,
@@ -13718,42 +13718,42 @@
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 3.1086244689504383e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_prior": {
             "compared": 13,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 2.220446049250313e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_allow": {
             "compared": 14,
             "missing": 0,
             "differences": 0,
             "firstValid": 1746147600000,
-            "maxAbsoluteError": 3.1086244689504383e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_strict": {
             "compared": 14,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 3.1086244689504383e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_allow_prior": {
             "compared": 13,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 2.220446049250313e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_strict_prior": {
             "compared": 13,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 2.220446049250313e-15
+            "maxAbsoluteError": 0
           },
           "TR5C_previous_close": {
             "compared": 14,
@@ -13800,42 +13800,42 @@
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_prior": {
             "compared": 18,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_allow": {
             "compared": 18,
             "missing": 0,
             "differences": 0,
             "firstValid": 1746147600000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_strict": {
             "compared": 18,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_allow_prior": {
             "compared": 18,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_strict_prior": {
             "compared": 18,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 4.440892098500626e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_previous_close": {
             "compared": 18,
@@ -13881,42 +13881,42 @@
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 3.1086244689504383e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_prior": {
             "compared": 13,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 2.220446049250313e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_allow": {
             "compared": 14,
             "missing": 0,
             "differences": 0,
             "firstValid": 1746147600000,
-            "maxAbsoluteError": 3.1086244689504383e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_strict": {
             "compared": 14,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 3.1086244689504383e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_allow_prior": {
             "compared": 13,
             "missing": 1,
             "differences": 0,
             "firstValid": 1748826000000,
-            "maxAbsoluteError": 2.220446049250313e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_strict_prior": {
             "compared": 13,
             "missing": 2,
             "differences": 0,
             "firstValid": 1751331600000,
-            "maxAbsoluteError": 2.220446049250313e-15
+            "maxAbsoluteError": 0
           },
           "TR6C_previous_close": {
             "compared": 14,
@@ -16571,7 +16571,7 @@
       "expected": "Cannot call `tr` with arguments (literal__bool); available overloads: tr(bool) => series;"
     }
   ],
-  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
+  "runtime_sha256": "42fe10954b510faa6866a2e8bcd51598498e121c10c3cc5ba15126ea872754bc",
   "summary": {
     "native": {
       "models": 100,

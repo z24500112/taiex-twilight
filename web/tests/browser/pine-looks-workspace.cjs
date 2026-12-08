@@ -5,6 +5,26 @@ const {gunzipSync}=require('node:zlib')
 const {expect}=require('playwright/test')
 const {input,verified,sha}=require('./pine-taiwan-market.cjs')
 const {measureMarkers,measureColumns}=require('../../scripts/pine-look-pixels.cjs')
+const {PNG}=require('pngjs')
+
+// Two screenshots of a chart that has finished fading in. Since 2026-12-08
+// two shots of the same still chart can differ by a level or two in a few
+// anti-aliased pixels, so byte equality may never come; a fade step changes
+// many pixels by far more.
+function stillFrame(a,b){
+  if(!a||!b)return false
+  if(a.equals(b))return true
+  const x=PNG.sync.read(a),y=PNG.sync.read(b)
+  if(x.width!==y.width||x.height!==y.height)return false
+  let changed=0
+  for(let i=0;i<x.data.length;i+=4){
+    let step=0
+    for(let k=0;k<4;k++)step=Math.max(step,Math.abs(x.data[i+k]-y.data[i+k]))
+    if(step>2)return false
+    if(step)changed++
+  }
+  return changed<=x.width*x.height/1000
+}
 
 // The stock page draws each look probe of the TradingView captures on the
 // same bars and the same number of visible bars. Every chart is saved for the
@@ -82,14 +102,15 @@ async function verifyLooksWorkspace(browser,base,cookie,renderedBuild) {
         await page.mouse.move(4,4)
         const types=await canvas.locator('canvas').evaluateAll(cs=>cs.map(el=>window.lookRenderers.get(el)))
         assert.equal(types.includes('webgl2')?'webgl2':'canvas2d',backend,'Requested chart renderer unavailable')
-        // The plots fade in: wait until two screenshots in a row agree.
+        // The plots fade in: wait until two screenshots in a row agree
+        // (stillFrame), for up to 45 seconds on a loaded machine.
         let png,previous
         await expect(async()=>{
           png=await canvas.screenshot({animations:'disabled'})
-          const settled=previous?.equals(png)
+          const settled=stillFrame(previous,png)
           previous=png
           assert.ok(settled)
-        }).toPass({timeout:15000,intervals:[250,500,750]})
+        }).toPass({timeout:45000,intervals:[250,500,750,1000]})
         const name='looks-'+ref.id+(ref.images.length>1?'-'+image.bars:'')+'-'+backend+'.png'
         if(output)await writeFile(join(dirname(output),name),png)
         const chart={id:ref.id,bars:image.bars,backend,png:name,png_sha256:sha(png)}

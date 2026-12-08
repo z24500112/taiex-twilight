@@ -1,0 +1,191 @@
+{
+  "index": "pine-tv-taiwan-v6-future-dividends-20261208.json",
+  "index_sha256": "81f5d26436b7047b5d1aa9edfb97ed629e8eb87cccbcc007a5da76058cd8092e",
+  "program": "pine-tv-taiwan-v6-future-dividends-20261208.pine",
+  "source_sha256": "2243d618b9555cd73dafed888a76e34e54b6b9f4bd50de30c0e47e6f0a0ebee9",
+  "window_start": "2020-12-31T16:00:00.000Z",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-future-dividends-20261208-2330-1D.json.gz",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "bars": 7862,
+      "status": "model",
+      "columns": {
+        "fd_amount": {
+          "compared": 1439,
+          "differences": 0,
+          "valid": 1439,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "fd_ex_date": {
+          "compared": 1439,
+          "differences": 0,
+          "valid": 1439,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        },
+        "fd_pay_date": {
+          "compared": 1439,
+          "differences": 0,
+          "valid": 1439,
+          "before": {
+            "compared": 6423,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-future-dividends-20261208-6488-1D.json.gz",
+      "symbol": "TPEX:6488",
+      "resolution": "1D",
+      "bars": 2938,
+      "status": "model",
+      "columns": {
+        "fd_amount": {
+          "compared": 1439,
+          "differences": 0,
+          "valid": 1439,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "fd_ex_date": {
+          "compared": 1439,
+          "differences": 0,
+          "valid": 1439,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        },
+        "fd_pay_date": {
+          "compared": 1439,
+          "differences": 0,
+          "valid": 1439,
+          "before": {
+            "compared": 1499,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-future-dividends-20261208-2317-1D.json.gz",
+      "symbol": "TWSE_DLY:2317",
+      "resolution": "1D",
+      "bars": 8019,
+      "status": "model",
+      "columns": {
+        "fd_amount": {
+          "compared": 1438,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6581,
+            "differences": 0
+          }
+        },
+        "fd_ex_date": {
+          "compared": 1438,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6581,
+            "differences": 0
+          }
+        },
+        "fd_pay_date": {
+          "compared": 1438,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 6581,
+            "differences": 0
+          }
+        }
+      }
+    },
+    {
+      "file": "pine-tv-taiwan-v6-future-dividends-20261208-0050-1D.json.gz",
+      "symbol": "TWSE_DLY:0050",
+      "resolution": "1D",
+      "bars": 5216,
+      "status": "model",
+      "columns": {
+        "fd_amount": {
+          "compared": 1434,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "fd_ex_date": {
+          "compared": 1434,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        },
+        "fd_pay_date": {
+          "compared": 1434,
+          "differences": 0,
+          "valid": 0,
+          "before": {
+            "compared": 3782,
+            "differences": 0
+          }
+        }
+      }
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "dividends.future_amount",
+      "columns": [
+        "fd_amount"
+      ],
+      "passed": true,
+      "compared": 5750,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "dividends.future_ex_date",
+      "columns": [
+        "fd_ex_date"
+      ],
+      "passed": true,
+      "compared": 5750,
+      "differences": 0
+    },
+    {
+      "kind": "Variables",
+      "name": "dividends.future_pay_date",
+      "columns": [
+        "fd_pay_date"
+      ],
+      "passed": true,
+      "compared": 5750,
+      "differences": 0
+    }
+  ],
+  "runtime_sha256": "42fe10954b510faa6866a2e8bcd51598498e121c10c3cc5ba15126ea872754bc",
+  "site": {
+    "file": "pine-site-taiwan-v6-future-dividends-20261208-api.json",
+    "sha256": "5720b5acc1be79bf58b6a5151ea0116d9b147ad9ab7d6f88d6df3ea4cc588393"
+  },
+  "passed": true
+}

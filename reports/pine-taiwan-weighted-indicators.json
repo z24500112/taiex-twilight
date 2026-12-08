@@ -1,7 +1,7 @@
 {
   "fixture": "pine-tv-taiwan-weighted-indicators-20261126.json",
   "method": "stock-weighted-indicators-and-dataset-replay",
-  "runtime_sha256": "21d7368347fba3075404df89f97dcabf857a62211d8b345018302b1846dc640e",
+  "runtime_sha256": "42fe10954b510faa6866a2e8bcd51598498e121c10c3cc5ba15126ea872754bc",
   "inputs": {
     "native": "f015ba842b29eb8ea9fcf5514b27d21277e9cecfce426eecf914079530a8c7e6",
     "halts": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
@@ -93,7 +93,7 @@
           "missing": 29,
           "firstValid": 1760403600000,
           "lastValid": 1795136400000,
-          "maxError": 4.9743320573725214e-11
+          "maxError": 0
         },
         "WWAlmaMissing": {
           "compared": 297,
@@ -101,7 +101,7 @@
           "missing": 295,
           "firstValid": 1793149200000,
           "lastValid": 1793235600000,
-          "maxError": 2.311928426479426e-11
+          "maxError": 0
         },
         "WWAlmaLength": {
           "compared": 297,
@@ -109,7 +109,7 @@
           "missing": 29,
           "firstValid": 1760403600000,
           "lastValid": 1795136400000,
-          "maxError": 4.980282852784512e-11
+          "maxError": 0
         },
         "WWAlmaSingle": {
           "compared": 297,
@@ -125,7 +125,7 @@
           "missing": 29,
           "firstValid": 1760403600000,
           "lastValid": 1795136400000,
-          "maxError": 4.962474875469525e-11
+          "maxError": 0
         },
         "WWAlmaGated": {
           "compared": 297,
@@ -133,7 +133,7 @@
           "missing": 118,
           "firstValid": 1760403600000,
           "lastValid": 1795136400000,
-          "maxError": 4.9952930680774443e-11
+          "maxError": 0
         },
         "WWCogBase": {
           "compared": 297,
@@ -189,7 +189,7 @@
           "missing": 28,
           "firstValid": 1760317200000,
           "lastValid": 1795136400000,
-          "maxError": 3.33386651618639e-11
+          "maxError": 0
         },
         "WWSwmaMissing": {
           "compared": 297,
@@ -197,7 +197,7 @@
           "missing": 273,
           "firstValid": 1761094800000,
           "lastValid": 1793235600000,
-          "maxError": 3.33333360913457e-11
+          "maxError": 0
         },
         "WWSwmaConstant": {
           "compared": 297,
@@ -213,7 +213,7 @@
           "missing": 117,
           "firstValid": 1760317200000,
           "lastValid": 1795136400000,
-          "maxError": 3.33386651618639e-11
+          "maxError": 0
         },
         "WWTsiBase": {
           "compared": 297,
@@ -221,7 +221,7 @@
           "missing": 32,
           "firstValid": 1760662800000,
           "lastValid": 1795136400000,
-          "maxError": 4.998668146072305e-11
+          "maxError": 0
         },
         "WWTsiMissing": {
           "compared": 297,
@@ -229,7 +229,7 @@
           "missing": 189,
           "firstValid": 1761613200000,
           "lastValid": 1794963600000,
-          "maxError": 4.9600323848153494e-11
+          "maxError": 0
         },
         "WWTsiReverse": {
           "compared": 297,
@@ -237,7 +237,7 @@
           "missing": 32,
           "firstValid": 1760662800000,
           "lastValid": 1795136400000,
-          "maxError": 4.9997263273926507e-11
+          "maxError": 0
         },
         "WWTsiSingle": {
           "compared": 297,
@@ -261,7 +261,7 @@
           "missing": 122,
           "firstValid": 1761094800000,
           "lastValid": 1795136400000,
-          "maxError": 4.982730894553811e-11
+          "maxError": 0
         },
         "WWWprBase": {
           "compared": 297,
@@ -269,7 +269,7 @@
           "missing": 0,
           "firstValid": 1756429200000,
           "lastValid": 1795136400000,
-          "maxError": 4.838796030526282e-11
+          "maxError": 0
         },
         "WWWprLength": {
           "compared": 297,
@@ -277,7 +277,7 @@
           "missing": 0,
           "firstValid": 1756429200000,
           "lastValid": 1795136400000,
-          "maxError": 4.8771653382573277e-11
+          "maxError": 0
         },
         "WWWprSingle": {
           "compared": 297,
@@ -285,7 +285,7 @@
           "missing": 0,
           "firstValid": 1756429200000,
           "lastValid": 1795136400000,
-          "maxError": 4.4444448121794267e-11
+          "maxError": 0
         },
         "WWWprGated": {
           "compared": 297,
@@ -293,7 +293,7 @@
           "missing": 115,
           "firstValid": 1759798800000,
           "lastValid": 1795136400000,
-          "maxError": 4.8771653382573277e-11
+          "maxError": 0
         },
         "WWRciBase": {
           "compared": 297,
@@ -301,7 +301,7 @@
           "missing": 25,
           "firstValid": 1759798800000,
           "lastValid": 1795136400000,
-          "maxError": 4.846079093567823e-11
+          "maxError": 1.4210854715202004e-14
         },
         "WWRciMissing": {
           "compared": 297,
@@ -309,7 +309,7 @@
           "missing": 25,
           "firstValid": 1759798800000,
           "lastValid": 1795136400000,
-          "maxError": 4.846079093567823e-11
+          "maxError": 1.4210854715202004e-14
         },
         "WWRciTies": {
           "compared": 297,
@@ -317,7 +317,7 @@
           "missing": 71,
           "firstValid": 1759798800000,
           "lastValid": 1794963600000,
-          "maxError": 4.3854697651113383e-11
+          "maxError": 0
         },
         "WWRciLong": {
           "compared": 297,
@@ -325,7 +325,7 @@
           "missing": 25,
           "firstValid": 1759798800000,
           "lastValid": 1795136400000,
-          "maxError": 4.9190873596671736e-11
+          "maxError": 0
         },
         "WWRciConstant": {
           "compared": 297,
@@ -341,7 +341,7 @@
           "missing": 115,
           "firstValid": 1759798800000,
           "lastValid": 1795136400000,
-          "maxError": 4.846079093567823e-11
+          "maxError": 1.4210854715202004e-14
         },
         "WWAlmaFloor": {
           "compared": 297,
@@ -349,7 +349,7 @@
           "missing": 29,
           "firstValid": 1760403600000,
           "lastValid": 1795136400000,
-          "maxError": 4.9268145119185647e-11
+          "maxError": 0
         },
         "WWAlmaNamed": {
           "compared": 297,
@@ -357,7 +357,7 @@
           "missing": 295,
           "firstValid": 1793149200000,
           "lastValid": 1793235600000,
-          "maxError": 2.311928426479426e-11
+          "maxError": 0
         }
       },
       "totals": {
@@ -426,7 +426,7 @@
           "missing": 29,
           "firstValid": 1760403600000,
           "lastValid": 1795136400000,
-          "maxError": 4.9743320573725214e-11
+          "maxError": 0
         },
         "WWAlmaMissing": {
           "compared": 297,
@@ -434,7 +434,7 @@
           "missing": 295,
           "firstValid": 1793149200000,
           "lastValid": 1793235600000,
-          "maxError": 2.311928426479426e-11
+          "maxError": 0
         },
         "WWAlmaLength": {
           "compared": 297,
@@ -442,7 +442,7 @@
           "missing": 29,
           "firstValid": 1760403600000,
           "lastValid": 1795136400000,
-          "maxError": 4.980282852784512e-11
+          "maxError": 0
         },
         "WWAlmaSingle": {
           "compared": 297,
@@ -458,7 +458,7 @@
           "missing": 29,
           "firstValid": 1760403600000,
           "lastValid": 1795136400000,
-          "maxError": 4.962474875469525e-11
+          "maxError": 0
         },
         "WWAlmaGated": {
           "compared": 297,
@@ -466,7 +466,7 @@
           "missing": 118,
           "firstValid": 1760403600000,
           "lastValid": 1795136400000,
-          "maxError": 4.9952930680774443e-11
+          "maxError": 0
         },
         "WWCogBase": {
           "compared": 297,
@@ -522,7 +522,7 @@
           "missing": 28,
           "firstValid": 1760317200000,
           "lastValid": 1795136400000,
-          "maxError": 3.33386651618639e-11
+          "maxError": 0
         },
         "WWSwmaMissing": {
           "compared": 297,
@@ -530,7 +530,7 @@
           "missing": 273,
           "firstValid": 1761094800000,
           "lastValid": 1793235600000,
-          "maxError": 3.33333360913457e-11
+          "maxError": 0
         },
         "WWSwmaConstant": {
           "compared": 297,
@@ -546,7 +546,7 @@
           "missing": 117,
           "firstValid": 1760317200000,
           "lastValid": 1795136400000,
-          "maxError": 3.33386651618639e-11
+          "maxError": 0
         },
         "WWTsiBase": {
           "compared": 297,
@@ -554,7 +554,7 @@
           "missing": 32,
           "firstValid": 1760662800000,
           "lastValid": 1795136400000,
-          "maxError": 4.998668146072305e-11
+          "maxError": 0
         },
         "WWTsiMissing": {
           "compared": 297,
@@ -562,7 +562,7 @@
           "missing": 189,
           "firstValid": 1761613200000,
           "lastValid": 1794963600000,
-          "maxError": 4.9600323848153494e-11
+          "maxError": 0
         },
         "WWTsiReverse": {
           "compared": 297,
@@ -570,7 +570,7 @@
           "missing": 32,
           "firstValid": 1760662800000,
           "lastValid": 1795136400000,
-          "maxError": 4.9997263273926507e-11
+          "maxError": 0
         },
         "WWTsiSingle": {
           "compared": 297,
@@ -594,7 +594,7 @@
           "missing": 122,
           "firstValid": 1761094800000,
           "lastValid": 1795136400000,
-          "maxError": 4.982730894553811e-11
+          "maxError": 0
         },
         "WWWprBase": {
           "compared": 297,
@@ -602,7 +602,7 @@
           "missing": 0,
           "firstValid": 1756429200000,
           "lastValid": 1795136400000,
-          "maxError": 4.838796030526282e-11
+          "maxError": 0
         },
         "WWWprLength": {
           "compared": 297,
@@ -610,7 +610,7 @@
           "missing": 0,
           "firstValid": 1756429200000,
           "lastValid": 1795136400000,
-          "maxError": 4.8771653382573277e-11
+          "maxError": 0
         },
         "WWWprSingle": {
           "compared": 297,
@@ -618,7 +618,7 @@
           "missing": 0,
           "firstValid": 1756429200000,
           "lastValid": 1795136400000,
-          "maxError": 4.4444448121794267e-11
+          "maxError": 0
         },
         "WWWprGated": {
           "compared": 297,
@@ -626,7 +626,7 @@
           "missing": 115,
           "firstValid": 1759798800000,
           "lastValid": 1795136400000,
-          "maxError": 4.8771653382573277e-11
+          "maxError": 0
         },
         "WWAlmaFloor": {
           "compared": 297,
@@ -634,7 +634,7 @@
           "missing": 29,
           "firstValid": 1760403600000,
           "lastValid": 1795136400000,
-          "maxError": 4.9268145119185647e-11
+          "maxError": 0
         },
         "WWAlmaNamed": {
           "compared": 297,
@@ -642,7 +642,7 @@
           "missing": 295,
           "firstValid": 1793149200000,
           "lastValid": 1793235600000,
-          "maxError": 2.311928426479426e-11
+          "maxError": 0
         }
       },
       "totals": {
@@ -2191,7 +2191,7 @@
           "missing": 46,
           "firstValid": 1762477200000,
           "lastValid": 1795136400000,
-          "maxError": 4.950673204717759e-11
+          "maxError": 0
         },
         "WRWeekCog": {
           "compared": 297,
@@ -2207,7 +2207,7 @@
           "missing": 139,
           "firstValid": 1761872400000,
           "lastValid": 1791334800000,
-          "maxError": 3.333479325906552e-11
+          "maxError": 0
         },
         "WRWeekTsi": {
           "compared": 297,
@@ -2215,7 +2215,7 @@
           "missing": 150,
           "firstValid": 1764291600000,
           "lastValid": 1791334800000,
-          "maxError": 4.96852281539617e-11
+          "maxError": 0
         },
         "WRWeekWpr": {
           "compared": 297,
@@ -2223,7 +2223,7 @@
           "missing": 0,
           "firstValid": 1756429200000,
           "lastValid": 1795136400000,
-          "maxError": 4.9101611665491873e-11
+          "maxError": 0
         },
         "WRWeekRci": {
           "compared": 297,
@@ -2231,7 +2231,7 @@
           "missing": 27,
           "firstValid": 1759971600000,
           "lastValid": 1795136400000,
-          "maxError": 4.526157226791838e-11
+          "maxError": 3.552713678800501e-15
         },
         "WREarlyTime": {
           "compared": 297,
@@ -2295,7 +2295,7 @@
           "missing": 243,
           "firstValid": 1762131600000,
           "lastValid": 1794790800000,
-          "maxError": 4.950673204717759e-11
+          "maxError": 0
         },
         "WREarlyCog": {
           "compared": 297,
@@ -2311,7 +2311,7 @@
           "missing": 264,
           "firstValid": 1761526800000,
           "lastValid": 1790643600000,
-          "maxError": 3.333479325906552e-11
+          "maxError": 0
         },
         "WREarlyTsi": {
           "compared": 297,
@@ -2319,7 +2319,7 @@
           "missing": 266,
           "firstValid": 1763946000000,
           "lastValid": 1790643600000,
-          "maxError": 4.96852281539617e-11
+          "maxError": 0
         },
         "WREarlyWpr": {
           "compared": 297,
@@ -2327,7 +2327,7 @@
           "missing": 234,
           "firstValid": 1756688400000,
           "lastValid": 1794790800000,
-          "maxError": 4.9101611665491873e-11
+          "maxError": 0
         },
         "WREarlyRci": {
           "compared": 297,
@@ -2335,7 +2335,7 @@
           "missing": 239,
           "firstValid": 1759798800000,
           "lastValid": 1794790800000,
-          "maxError": 4.526157226791838e-11
+          "maxError": 3.552713678800501e-15
         },
         "WRDayTime": {
           "compared": 297,
@@ -2399,7 +2399,7 @@
           "missing": 29,
           "firstValid": 1760403600000,
           "lastValid": 1795136400000,
-          "maxError": 4.9873140339773414e-11
+          "maxError": 0
         },
         "WRDayCog": {
           "compared": 297,
@@ -2415,7 +2415,7 @@
           "missing": 273,
           "firstValid": 1761094800000,
           "lastValid": 1793235600000,
-          "maxError": 3.333471693123258e-11
+          "maxError": 0
         },
         "WRDayTsi": {
           "compared": 297,
@@ -2423,7 +2423,7 @@
           "missing": 189,
           "firstValid": 1761613200000,
           "lastValid": 1794963600000,
-          "maxError": 4.984684887077151e-11
+          "maxError": 0
         },
         "WRDayWpr": {
           "compared": 297,
@@ -2431,7 +2431,7 @@
           "missing": 0,
           "firstValid": 1756429200000,
           "lastValid": 1795136400000,
-          "maxError": 4.8771653382573277e-11
+          "maxError": 0
         },
         "WRDayRci": {
           "compared": 297,
@@ -2439,7 +2439,7 @@
           "missing": 25,
           "firstValid": 1759798800000,
           "lastValid": 1795136400000,
-          "maxError": 4.846079093567823e-11
+          "maxError": 1.4210854715202004e-14
         }
       },
       "totals": {

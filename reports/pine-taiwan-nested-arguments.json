@@ -1,7 +1,7 @@
 {
   "fixture": "pine-tv-taiwan-nested-arguments-20261126.json",
   "method": "nested-symbol-timeframe-function-replay",
-  "runtime_sha256": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
+  "runtime_sha256": "42fe10954b510faa6866a2e8bcd51598498e121c10c3cc5ba15126ea872754bc",
   "inputs": {
     "native": "a643f42cab18ffdc8c9224322a7659d72ba6283135f1e19962743253f05063f7",
     "tape": "a4070f3954322d1968384a59bf28beefc2a1a7bf6a494a278e3f05c0a35f60b9",

@@ -66,11 +66,11 @@
   ],
   "replay": {
     "file": "pine-taiwan-quarterly-precision.json",
-    "observation_sha256": "74b2cf1d98d154518451f714b38d43d7b3a5749b2f07435609cfabd8468103b6"
+    "observation_sha256": "09852a017c0a467dae18e3357dfa2150f2addbe2e0f11335a8757156ee780a68"
   },
   "workspace": {
     "file": "pine-taiwan-quarterly-precision-workspace.json",
-    "observation_sha256": "8912317456567a5c9dd41349616c3c282eec8181020690fb9cf5154981e5ae36"
+    "observation_sha256": "c6fbad18307a27a8e4e8eaa55a84479d586fcf960b8d783f83fcfc6a202979d1"
   },
   "rebound": {
     "previous_renderer_sha256": "1256cb60bc4de0f27fd0505e8dcdc6e63364a4ab15c2d247b4b3c56a37293cea",

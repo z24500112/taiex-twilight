@@ -1023,7 +1023,7 @@ test('the release leaves pending only the listed financial, analyst and decided 
   const footprint=['buy_volume','delta','get_row_by_price','poc','rows','sell_volume','total_volume','vah','val'].map(name=>'footprint.'+name)
   const rows_=['buy_volume','delta','down_price','has_buy_imbalance','has_sell_imbalance','sell_volume','total_volume','up_price'].map(name=>'volume_row.'+name)
   assert.deepEqual([...listed.values()].filter(row=>row.kind==='Functions').map(row=>row.name).sort(),
-    ['alert','alertcondition',...footprint,'indicator','request.currency_rate','request.dividends','request.earnings','request.financial','request.footprint','request.splits',...rows_,'ta.rci'].sort())
+    ['alert','alertcondition',...footprint,'request.currency_rate','request.dividends','request.earnings','request.financial','request.footprint','request.splits',...rows_].sort())
   // Neither the site nor FinMind has analyst ratings or price targets.
   const analyst=[...listed.values()].filter(row=>row.reason.startsWith('分析師'))
   assert.equal(analyst.length,13)
@@ -1038,13 +1038,13 @@ test('the release leaves pending only the listed financial, analyst and decided 
       'Variables syminfo.employees','Variables syminfo.shareholders','Variables syminfo.shares_outstanding_float',
       '台股逐棒案例 跨股及週線的公司股數、股東數與市值',
       'Annotations @strategy_alert_message','Variables aggressor_side','Functions alert','Functions alertcondition','Variables ask','Variables bid',
-      'Variables dividends.future_amount','Variables dividends.future_ex_date','Variables dividends.future_pay_date','Types footprint',
+      'Types footprint',
       ...footprint.map(name=>'Functions '+name),'Functions request.currency_rate','Functions request.dividends','Functions request.footprint',
       'Functions request.splits','Variables runtime.calculation.mode','Types volume_row',...rows_.map(name=>'Functions '+name),
-      // Decided on 2026-12-08 (plan B): the live one-minute rows of TradingView's
-      // delayed TWSE feed, and strategies, which the site need not compare.
-      ...['open','high','low','close','volume'].map(name=>'Variables '+name),'Functions ta.rci','Functions indicator',
-      '執行語意 var 與歷史序列','執行語意 即時更新與 rollback','Variables strategy.max_runup','Variables strategy.max_runup_percent'])
+      // Decided on 2026-12-08 (plan B): strategies, which the site need not
+      // compare. The live one-minute rows of TradingView's delayed TWSE feed
+      // and the next dividend passed on runtime 42fe1095.
+      'Variables strategy.max_runup','Variables strategy.max_runup_percent'])
   // Each listed row names its version, kind, name and reason, once.
   const directory=mkdtempSync(join(tmpdir(),'pine-pending-')), file=join(directory,'pending.json')
   const entry={version:6,kind:'財報欄位與期間',name:'TOTAL_REVENUE/FQ',reason:'財報：本站沒有資料'}
