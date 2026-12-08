@@ -2763,9 +2763,14 @@ function taiwanPriceSourceEvidence(hash,versionFilter) {
   if(!fixture||!/^[a-f0-9]{64}$/.test(report.runtime_sha256)||hash&&report.runtime_sha256!==hash||
     report.cutoff!==fixture.cutoff||report.cases?.filter(c=>versions.includes(c.version)).length!==9*versions.length||
     !versionFilter&&report.repeats?.length!==fixture.preliminary.length)return false
+  // A JSON file pinned from a Windows checkout (CRLF) is the same file in a
+  // Linux build's LF export.
   const matches=(name,digest)=>{
     const file=new URL('../'+name,parityDirectory)
-    return existsSync(file)&&sha256(readFileSync(file))===digest
+    if(!existsSync(file))return false
+    const bytes=readFileSync(file)
+    return sha256(bytes)===digest||name.endsWith('.json')&&
+      sha256(Buffer.from(bytes.toString('utf8').replace(/\r?\n/g,'\r\n')))===digest
   }
   const site={stock:'testdata/pine-site-taiwan-corporate-calendar-20261124.json.gz',etf:'testdata/pine-site-taiwan-halts-20261124.json.gz',
     calendar:'testdata/pine-site-calendar-multiples-20261124.json',splits:'internal/httpapi/pine_split_notices.json'}
