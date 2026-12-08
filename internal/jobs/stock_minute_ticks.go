@@ -29,7 +29,9 @@ func listedRegularTicks(rows []map[string]any, symbol, day string) (store.Minute
 		if hm == "1430" {
 			continue
 		}
-		if hm < "0900" || hm > "1330" {
+		// A volatile closing call auction may be extended to 13:33, and the
+		// official minute file then closes at 13:33 too.
+		if hm < "0900" || hm > "1333" {
 			return nil, fmt.Errorf("個股逐筆超出一般交易時段")
 		}
 		lots, err := strconv.ParseInt(provider.S(r, "volume"), 10, 64)

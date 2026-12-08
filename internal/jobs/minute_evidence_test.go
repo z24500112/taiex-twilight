@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"twstock/internal/security"
+	"twstock/internal/store"
 )
 
 // A limit-locked day prints no official bar for the minutes nobody traded.
@@ -187,5 +188,24 @@ func TestMinuteHistoryYieldsToDailyImports(t *testing.T) {
 	}
 	if state, message := run(); state != "waiting" || message != "讓出來源額度給每日匯入，稍後續抓分鐘歷史" {
 		t.Fatal("did not yield to the daily import", state, message)
+	}
+}
+
+// A volatile close extends the call auction to 13:33 (1519 on 2026-07-31,
+// 5274 on 2026-11-04, 6223 on 2026-01-30), and the tape then trades at 13:33.
+func TestListedTapeKeepsAnExtendedClose(t *testing.T) {
+	row := func(clock string) map[string]any {
+		return map[string]any{"date": "2026-07-31", "stock_id": "1519", "Time": clock, "volume": 3}
+	}
+	ticks, err := listedRegularTicks([]map[string]any{row("13:24:59"), row("13:33:00"), row("14:30:00")}, "1519", "2026-07-31")
+	if err != nil {
+		t.Fatal(err)
+	}
+	minutes := ticks[store.TickSlice{TradingDay: "2026-07-31", Session: "regular"}]
+	if len(minutes) != 2 || minutes["202607311333"] != 3000 {
+		t.Fatal(minutes)
+	}
+	if _, err = listedRegularTicks([]map[string]any{row("13:34:00")}, "1519", "2026-07-31"); err == nil {
+		t.Fatal("accepted a trade after the latest close")
 	}
 }
