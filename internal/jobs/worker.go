@@ -208,6 +208,7 @@ func (w *Worker) claimAt(ctx context.Context, at time.Time) (job, error) {
  (`+store.PostcloseParent+`) DESC,
  CASE params->>'purpose' WHEN 'auto-analysis' THEN 3 WHEN 'deferred-quality' THEN 4 ELSE 0 END,
  `+claimClass+`,
+ CASE WHEN params->>'purpose'='minute-history' THEN params->>'end' END DESC NULLS LAST,
  CASE WHEN `+claimClass+`>=3 THEN updated_at END,id
  FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING id,kind,params,checkpoint`, w.Lane, at, backgroundTurn).Scan(&j.ID, &j.Kind, &p, &c)
 	if e != nil {

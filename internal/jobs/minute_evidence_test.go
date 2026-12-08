@@ -209,3 +209,49 @@ func TestListedTapeKeepsAnExtendedClose(t *testing.T) {
 		t.Fatal("accepted a trade after the latest close")
 	}
 }
+
+// The 2026 minute history goes from the newest month back (user, 2026-12-09):
+// the stock page sees the corrected recent months first. Within a month the
+// newest trading day comes first for every stock.
+func TestMinuteHistoryRunsNewestMonthFirst(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s, Lane: "minute"}
+	ids := map[string]int64{}
+	for _, month := range [][2]string{{"2026-11-01", "2026-11-30"}, {"2026-12-01", "2026-12-08"}, {"2026-10-01", "2026-10-31"}} {
+		id, e := s.Queue(ctx, "datasets", Params{Purpose: "minute-history", Start: month[0], End: month[1], Symbols: []string{"1303", "2330"}, Datasets: []string{"TaiwanStockKBar"}}, nil)
+		if e != nil {
+			t.Fatal(e)
+		}
+		ids[month[1]] = id
+	}
+	// The round-robin of long background work would otherwise pick the job
+	// served longest ago.
+	s.DB.Exec(ctx, `UPDATE jobs SET updated_at=now()-interval '1 hour' WHERE id=$1`, ids["2026-10-31"])
+	for _, end := range []string{"2026-12-08", "2026-11-30", "2026-10-31"} {
+		j, e := w.claim(ctx)
+		if e != nil || j.ID != ids[end] {
+			t.Fatal("claimed", j.ID, "for", end, e)
+		}
+		s.DB.Exec(ctx, `UPDATE jobs SET state='completed' WHERE id=$1`, j.ID)
+	}
+	p := Params{Purpose: "minute-history", Start: "2026-12-01", End: "2026-12-08", Symbols: []string{"1303", "2330"}, Datasets: []string{"TaiwanStockKBar"}}
+	id := ids["2026-12-08"]
+	s.DB.Exec(ctx, `UPDATE jobs SET state='running',checkpoint='{"prepared":true}' WHERE id=$1`, id)
+	for _, symbol := range p.Symbols {
+		for _, day := range []string{"2026-12-08", "2026-12-07", "2026-12-04"} {
+			s.DB.Exec(ctx, `INSERT INTO job_items(job_id,symbol,dataset,start_date,end_date) VALUES($1,$2,'TaiwanStockKBar',$3,$3)`, id, symbol, day)
+		}
+	}
+	var order []string
+	for range 4 {
+		it, e := w.claimItem(ctx, job{ID: id, Kind: "datasets", Params: p})
+		if e != nil {
+			t.Fatal(e)
+		}
+		order = append(order, it.Start)
+	}
+	if order[0] != "2026-12-08" || order[1] != "2026-12-08" || order[2] != "2026-12-07" || order[3] != "2026-12-07" {
+		t.Fatal("items not newest day first", order)
+	}
+}
