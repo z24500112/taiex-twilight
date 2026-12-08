@@ -1,3 +1,4 @@
+import {tone} from './theme-colors.ts'
 export interface MinuteBar {
   start: string; end: string; date: string; session: string
   open: number; high: number; low: number; close: number; volume: number | null
@@ -49,9 +50,9 @@ export function timeIndex(rows: MinuteBar[], timestamp: string, right = false): 
   return right && new Date(rows[i].start).getTime() > t ? Math.max(0, i - 1) : i
 }
 export function heatColor(change: unknown): string {
-  if (change == null || change === '' || !Number.isFinite(Number(change))) return '#39475b'
+  if (change == null || change === '' || !Number.isFinite(Number(change))) return tone('#39475b')
   const n = Number(change)
-  if (n === 0) return '#4b5668'
+  if (n === 0) return tone('#4b5668')
   const intensity = Math.min(Math.abs(n) / 10, 1)
   return n > 0 ? `rgb(${Math.round(105 + 115 * intensity)},${Math.round(55 - 17 * intensity)},${Math.round(62 - 15 * intensity)})` : `rgb(${Math.round(38 - 12 * intensity)},${Math.round(90 + 65 * intensity)},${Math.round(73 + 15 * intensity)})`
 }

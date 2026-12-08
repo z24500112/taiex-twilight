@@ -14,10 +14,10 @@
   border-radius: 12px;
   background: var(--panel);
   color: inherit;
-  box-shadow: 0 20px 72px #0008;
+  box-shadow: 0 20px 72px var(--shade-00-a53);
   overscroll-behavior: contain;
 }
-.direction-dialog::backdrop { background: rgb(3 8 15 / 72%); }
+.direction-dialog::backdrop { background: var(--shade-13-a72); }
 .direction-surface { padding: 22px 24px; border: 1px solid var(--line); border-radius: inherit; }
 .direction-surface header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
 .direction-surface h2 { margin: 0; font-size: 1.25rem; }

@@ -1,3 +1,4 @@
+import {themed} from './theme-colors.ts'
 import { finiteNumber, formatPrice, type NullableNumber } from './chart.ts'
 
 export interface ExtremaCandle {
@@ -32,7 +33,8 @@ export function visibleExtrema(rows: readonly (ExtremaCandle | null)[], start = 
 }
 
 export const EXTREMA_FONT = 'Consolas, "SFMono-Regular", monospace'
-export const EXTREMA_STYLE = { high: '#ee7f87', low: '#62c7aa', background: '#0b1521', text: '#eef3fa' }
+// Read in the current colour theme (theme-colors.ts); the values are the dark theme's.
+export const EXTREMA_STYLE = themed({ high: '#ee7f87', low: '#62c7aa', background: '#0b1521', text: '#eef3fa' })
 export interface ExtremaAnchor extends CandleExtremum { x: number; y: number }
 export interface ExtremaRect { x: number; y: number; width: number; height: number }
 export interface ExtremaLabel extends ExtremaAnchor {

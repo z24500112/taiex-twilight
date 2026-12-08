@@ -1,3 +1,4 @@
+import {tone} from '../theme-colors'
 import type {KeyboardEvent, MouseEvent, PointerEvent} from 'react'
 import {formatLots,formatPrice} from '../chart'
 import {volumeColors,volumeRatioMax,type VolumePoint} from '../volume'
@@ -5,7 +6,7 @@ import {linePath} from './TechnicalPanels'
 import {volumeBarLabels,type VolumeLabelValue} from '../volume-labels'
 
 export function VolumeLabels({values,selectedKey,left,right,top,bottom,maximum}:{values:VolumeLabelValue[];selectedKey:string;left:number;right:number;top:number;bottom:number;maximum:number}) {
-  return <g data-testid="volume-percent-labels" pointerEvents="none" aria-label="五期均量百分比整數標示">{volumeBarLabels(values,selectedKey,{left,right,top,bottom},maximum).map(p=><text key={p.key} data-date={p.key} data-selected={p.key===selectedKey?'true':'false'} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" fill="#fff" stroke="#10202b" strokeWidth="2" paintOrder="stroke" fontSize="11" fontFamily="sans-serif">{p.text}</text>)}</g>
+  return <g data-testid="volume-percent-labels" pointerEvents="none" aria-label="五期均量百分比整數標示">{volumeBarLabels(values,selectedKey,{left,right,top,bottom},maximum).map(p=><text key={p.key} data-date={p.key} data-selected={p.key===selectedKey?'true':'false'} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" fill={tone('#fff')} stroke={tone('#10202b')} strokeWidth="2" paintOrder="stroke" fontSize="11" fontFamily="sans-serif">{p.text}</text>)}</g>
 }
 
 export function volumeTooltip(point?:VolumePoint){
@@ -33,10 +34,10 @@ export function VolumePlot({keys,points,selectedKey,width,height,left,right,insp
   const list=keys.map(key=>points.get(key)),max=Math.max(1,...list.flatMap(p=>[p?.volume??0,p?.volumeMean??0,p?.volumeMean20??0]))*1.12
   const top=12,bottom=20,step=(width-left-right)/keys.length,x=(i:number)=>left+(i+.5)*step,y=(v:number)=>top+(1-v/max)*(height-top-bottom),selected=keys.indexOf(selectedKey)
   return <svg viewBox={`0 0 ${width} ${height}`} className="combined-volume-plot" data-testid="volume-plot" role="img" tabIndex={0} aria-label="成交量（張），均5與均20；與K線同步，左右鍵選取" onPointerMove={onHover} onPointerLeave={onLeave} onClick={onPin} onKeyDown={onKeyboard}>
-    {[0,.5,1].map(f=><g key={f}><line x1={left} x2={width-right} y1={y(max*f)} y2={y(max*f)} stroke="#243248"/><text x={width-right+7} y={y(max*f)+4} fill="#8da1bb" fontSize="10">{(max*f/1000).toLocaleString('zh-TW',{maximumFractionDigits:1,notation:'compact'})}</text></g>)}
+    {[0,.5,1].map(f=><g key={f}><line x1={left} x2={width-right} y1={y(max*f)} y2={y(max*f)} stroke={tone('#243248')}/><text x={width-right+7} y={y(max*f)+4} fill={tone('#8da1bb')} fontSize="10">{(max*f/1000).toLocaleString('zh-TW',{maximumFractionDigits:1,notation:'compact'})}</text></g>)}
     {list.map((p,i)=>p?.volume!=null?<rect key={keys[i]} data-date={keys[i]} data-tone={p.volumeTone} x={x(i)-step*.35} y={y(p.volume)} width={Math.max(.35,step*.7)} height={Math.max(.5,y(0)-y(p.volume))} fill={volumeColors[p.volumeTone]} opacity=".75"/>:null)}
     {(['volumeMean','volumeMean20'] as const).map((key,i)=><path key={key} data-testid={i?'volume-ma20':'volume-ma5'} d={linePath(list.map(p=>p?.[key]??null),x,y)} fill="none" stroke={i?volumeColors.mean20:volumeColors.mean5} strokeWidth="1.5" pointerEvents="none"/>)}
     <VolumeLabels values={keys.map((key,i)=>({key,volume:list[i]?.volume,ratio:list[i]?.volumeRatio}))} selectedKey={selectedKey} left={left} right={width-right} top={top} bottom={height-bottom} maximum={max}/>
-    {inspecting&&selected>=0&&<line x1={x(selected)} x2={x(selected)} y1={top} y2={height-bottom} stroke="#9aabc5" strokeDasharray="3 4" pointerEvents="none"/>}
+    {inspecting&&selected>=0&&<line x1={x(selected)} x2={x(selected)} y1={top} y2={height-bottom} stroke={tone('#9aabc5')} strokeDasharray="3 4" pointerEvents="none"/>}
   </svg>
 }

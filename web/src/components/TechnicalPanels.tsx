@@ -1,3 +1,4 @@
+import {tone} from '../theme-colors'
 import { SubchartTooltip, subchartPoint, type TooltipPoint } from './SubchartTooltip'
 import { AdminOnly } from './AdminOnly'
 import {holderCoverage,weeklyStepPath,holderChangeSegments,layoutHolderChangeLabels,holderChangeTooltip,formatHolderChange} from "../holder-chart"
@@ -13,7 +14,7 @@ export function BollingerLines({keys,points,x,y}:{keys:string[];points:Map<strin
  const bands=keys.map(key=>points.get(key));const regions:string[]=[];let segment:number[]=[]
  function finish(){if(segment.length){regions.push(segment.map((i,j)=>`${j?'L':'M'}${x(i)},${y(bands[i]!.upper!)}`).join(' ')+[...segment].reverse().map(i=>`L${x(i)},${y(bands[i]!.lower!)}`).join(' ')+'Z');segment=[]}}
  bands.forEach((p,i)=>{if(p?.upper!=null&&p.lower!=null)segment.push(i);else finish()});finish()
- return <g aria-label="布林軌道" pointerEvents="none">{regions.map((d,i)=><path key={i} d={d} fill="#81a9dc" opacity=".07"/>)}{(['upper','middle','lower'] as const).map(k=><path key={k} d={linePath(bands.map(p=>p?.[k]??null),x,y)} fill="none" stroke={k==='middle'?'#acbbd6':'#7b9dcc'} strokeDasharray={k==='middle'?'4 3':undefined} strokeWidth="1.2"/>)}</g>
+ return <g aria-label="布林軌道" pointerEvents="none">{regions.map((d,i)=><path key={i} d={d} fill={tone('#81a9dc')} opacity=".07"/>)}{(['upper','middle','lower'] as const).map(k=><path key={k} d={linePath(bands.map(p=>p?.[k]??null),x,y)} fill="none" stroke={k==='middle'?tone('#acbbd6'):tone('#7b9dcc')} strokeDasharray={k==='middle'?'4 3':undefined} strokeWidth="1.2"/>)}</g>
 }
 export function TechnicalPanels({keys,points,settings,onHornLookbackChange,selectedKey,plotLeft=12,plotRight=65,inspecting=true,onHover,onLeave,onPin,onKeyboard}:{keys:string[];points:Map<string,TechnicalPoint>;settings:TechnicalSettings;onHornLookbackChange?:(value:TechnicalSettings['hornLookback'])=>void;selectedKey:string;plotLeft?:number;plotRight?:number;inspecting?:boolean;onHover:(key:string)=>void;onLeave:()=>void;onPin:(key:string)=>void;onKeyboard:(e:KeyboardEvent<SVGSVGElement>)=>void}){
  const layout=usePanelLayout()
@@ -25,7 +26,7 @@ export function TechnicalPanels({keys,points,settings,onHornLookbackChange,selec
  const x=(i:number)=>left+(i+.5)*step
  const hornSize=Math.min(5,step*.44)
  const holderSegments=settings.showHolders?holderChangeSegments(list):[]
- const panels=[...(settings.showHolders?[{id:'holders',name:'大戶持股比例（週）',lines:['holder400','holder1000'] as const,colors:['#edbd77','#83bafa']}]:[]),...(settings.showBandwidth?[{id:'bandwidth',name:'布林帶寬／壓縮',lines:['bandwidth','threshold'] as const,colors:['#b99eeb','#647996']}]:[]),...(settings.showKD?[{id:'kd',name:'KD',lines:['k','d','rsv'] as const,colors:['#edbd77','#83bafa','#b99eeb']}]:[]),...(settings.showMACD?[{id:'macd',name:'MACD',lines:['dif','signal'] as const,colors:['#edbd77','#83bafa']}]:[])]
+ const panels=[...(settings.showHolders?[{id:'holders',name:'大戶持股比例（週）',lines:['holder400','holder1000'] as const,colors:[tone('#edbd77'),tone('#83bafa')]}]:[]),...(settings.showBandwidth?[{id:'bandwidth',name:'布林帶寬／壓縮',lines:['bandwidth','threshold'] as const,colors:[tone('#b99eeb'),tone('#647996')]}]:[]),...(settings.showKD?[{id:'kd',name:'KD',lines:['k','d','rsv'] as const,colors:[tone('#edbd77'),tone('#83bafa'),tone('#b99eeb')]}]:[]),...(settings.showMACD?[{id:'macd',name:'MACD',lines:['dif','signal'] as const,colors:[tone('#edbd77'),tone('#83bafa')]}]:[])]
  function keyAt(event:React.PointerEvent<SVGSVGElement>|React.MouseEvent<SVGSVGElement>, plotOnly=false) {
    const rect=event.currentTarget.getBoundingClientRect()
    const px=(event.clientX-rect.left)/rect.width*width, py=(event.clientY-rect.top)/rect.height*height
@@ -62,10 +63,10 @@ export function TechnicalPanels({keys,points,settings,onHornLookbackChange,selec
    </div>}
    {panel.id==='holders'&&<small>可見區間 {weekly.count} 週{weekly.count>0?`（${weekly.from} — ${weekly.to}）`:''}{weekly.count===1?' · 此區間只有一週，請擴大 K 線範圍查看趨勢':''} · 統計日 {selected?.holderDate||'—'} · 400張 {selected?.holder400People??'—'}戶／週增減 {formatHolderChange(selected?.holder400Change)} · 1,000張 {selected?.holder1000People??'—'}戶／週增減 {formatHolderChange(selected?.holder1000Change)} · {selected?.holderReason||(!selected?.holderDate?'未取得週統計':'週資料')}<AdminOnly>，歷史發布時間未驗證</AdminOnly></small>}</div>
    <svg viewBox={`0 0 ${width} ${height}`} role="img" tabIndex={0} aria-label={`${panel.name}，與K線同步；左右鍵選取`} onPointerMove={e=>move(e,panel.id)} onPointerLeave={()=>{setActive(null);onLeave()}} onClick={e=>{const key=keyAt(e);if(key)onPin(key)}} onKeyDown={onKeyboard}>
-   {[0,.5,1].map(t=><g key={t}><line x1={left} x2={width-right} y1={y(min+(max-min)*t)} y2={y(min+(max-min)*t)} stroke="#243248"/><text x={width-right+7} y={y(min+(max-min)*t)+4} fill="#8da1bb" fontSize="10">{formatPrice(min+(max-min)*t)}</text></g>)}
-   {panel.id==='kd'&&[20,80].map(v=><line key={v} x1={left} x2={width-right} y1={y(v)} y2={y(v)} stroke="#697c99" strokeDasharray="4 4"/>)}
-   {panel.id==='bandwidth'&&list.map((p,i)=>p?.squeeze?<rect key={keys[i]} x={x(i)-step/2} y={top} width={step} height={height-top-bottom} fill="#a37ce1" opacity=".15"/>:null)}
-   {panel.id==='macd'&&list.map((p,i)=>p?.osc!=null?<rect key={keys[i]} x={x(i)-Math.min(step*.7,12)/2} y={Math.min(y(0),y(p.osc))} width={Math.min(step*.7,12)} height={Math.max(.6,Math.abs(y(p.osc)-y(0)))} fill={p.osc>=0?'#db6778':'#4fb58b'}/>:null)}
+   {[0,.5,1].map(t=><g key={t}><line x1={left} x2={width-right} y1={y(min+(max-min)*t)} y2={y(min+(max-min)*t)} stroke={tone('#243248')}/><text x={width-right+7} y={y(min+(max-min)*t)+4} fill={tone('#8da1bb')} fontSize="10">{formatPrice(min+(max-min)*t)}</text></g>)}
+   {panel.id==='kd'&&[20,80].map(v=><line key={v} x1={left} x2={width-right} y1={y(v)} y2={y(v)} stroke={tone('#697c99')} strokeDasharray="4 4"/>)}
+   {panel.id==='bandwidth'&&list.map((p,i)=>p?.squeeze?<rect key={keys[i]} x={x(i)-step/2} y={top} width={step} height={height-top-bottom} fill={tone('#a37ce1')} opacity=".15"/>:null)}
+   {panel.id==='macd'&&list.map((p,i)=>p?.osc!=null?<rect key={keys[i]} x={x(i)-Math.min(step*.7,12)/2} y={Math.min(y(0),y(p.osc))} width={Math.min(step*.7,12)} height={Math.max(.6,Math.abs(y(p.osc)-y(0)))} fill={p.osc>=0?tone('#db6778'):tone('#4fb58b')}/>:null)}
    {panel.lines.map((key,i)=><path key={key} d={(panel.id==='holders'?weeklyStepPath:linePath)(list.map(p=>p?.[key]??null),x,y)} fill="none" stroke={panel.colors[i]} strokeWidth="1.4"/>)}
    {panel.id==='bandwidth'&&list.map((p,i)=>{
      if(!p || (p.horn!=='bull' && p.horn!=='bear'))return null
@@ -76,8 +77,8 @@ export function TechnicalPanels({keys,points,settings,onHornLookbackChange,selec
    })}
    {panel.id==='holders'&&panel.lines.map((key,k)=>list.map((p,i)=>p?.[key]!=null&&(i===0||p.holderDate!==list[i-1]?.holderDate)?<circle key={`${key}-${i}`} cx={x(i)} cy={y(p[key]!)} r="2.5" fill={panel.colors[k]} pointerEvents="none"/>:null))}
    {changeLabels.map(label=><text key={`${label.series}-${label.toDate}`} className={`holder-change-label ${label.tone}`} x={label.x} y={label.y} textAnchor="middle" fontSize="11" pointerEvents="none" aria-label={`${label.series==='holder400'?'400張以上':'1,000張以上'} ${label.fromDate} 至 ${label.toDate}，${label.text}`}><title>{`${label.fromDate} → ${label.toDate}`}</title>{label.text}</text>)}
-   {inspecting&&index>=0&&<line x1={x(index)} x2={x(index)} y1={top} y2={height-bottom} stroke="#9aabc5" strokeDasharray="3 4"/>}
-   <text x={left} y={height-5} fill="#7f93ae" fontSize="10">{keys[0].replace('T',' ').slice(0,16)}</text><text x={width-right} y={height-5} textAnchor="end" fill="#7f93ae" fontSize="10">{keys.at(-1)?.replace('T',' ').slice(0,16)}</text>
+   {inspecting&&index>=0&&<line x1={x(index)} x2={x(index)} y1={top} y2={height-bottom} stroke={tone('#9aabc5')} strokeDasharray="3 4"/>}
+   <text x={left} y={height-5} fill={tone('#7f93ae')} fontSize="10">{keys[0].replace('T',' ').slice(0,16)}</text><text x={width-right} y={height-5} textAnchor="end" fill={tone('#7f93ae')} fontSize="10">{keys.at(-1)?.replace('T',' ').slice(0,16)}</text>
    </svg>{active?.panel===panel.id&&<SubchartTooltip point={active.point}>{selectedKey.replace('T',' ').slice(0,16)} · {panel.name}{'\n'}{panel.lines.map(k=>`${({volumeMean:'五期均量（張）',volumeRatio:'量比%',holder400:'400張以上%',holder1000:'1,000張以上%',bandwidth:'帶寬%',threshold:'壓縮門檻%',k:'K',d:'D',rsv:'RSV',dif:'DIF',signal:'訊號線'} as Record<string,string>)[k]}: ${formatPrice(selected?.[k]==null?null:selected[k])}`).join(' · ')}{panel.id==='holders'?'\n'+holderChangeTooltip(selected):''}{panel.id==='macd'?` · OSC: ${formatPrice(selected?.osc)}`:''}{panel.id==='bandwidth'?` · ${selected?.squeeze==null?'壓縮判定資料不足':selected.squeeze?'壓縮':'未壓縮'} · ${hornReadout(selected)}`:''}{!selected?' · 此區間資料缺漏':''}</SubchartTooltip>}</section>
  })}</div>
 }

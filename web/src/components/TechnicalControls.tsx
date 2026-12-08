@@ -1,3 +1,4 @@
+import {tone} from '../theme-colors'
 import { AdminOnly } from './AdminOnly'
 import { Term, GlossaryText } from './Glossary'
 import { useEffect, useRef, useState } from 'react'
@@ -30,7 +31,7 @@ export function TechnicalControls({settings}:{settings:ReturnType<typeof useTech
 export function TechnicalReadout({point,settings}:{point?:TechnicalPoint;settings:TechnicalSettings}){
  if(!point)return null
  return <div className="technical-readout" aria-label="所選K棒技術指標">
- {settings.showVolumeRatio&&<span className="volume-ratio-legend" style={{color:'#c5a2ec'}}>五期均量百分比 {formatPrice(point.volumeRatio)}{point.volumeRatio==null?' · '+point.volumeReason:'%'} · 左軸{point.volumeEstimated?' · 含估算':''}{point.forming?' · 未完成':''}</span>}
+ {settings.showVolumeRatio&&<span className="volume-ratio-legend" style={{color:tone('#c5a2ec')}}>五期均量百分比 {formatPrice(point.volumeRatio)}{point.volumeRatio==null?' · '+point.volumeReason:'%'} · 左軸{point.volumeEstimated?' · 含估算':''}{point.forming?' · 未完成':''}</span>}
  {settings.showBoll&&<span>布林 上 {formatPrice(point.upper)}／中 {formatPrice(point.middle)}／下 {formatPrice(point.lower)}</span>}
  {settings.showBandwidth&&<span>帶寬 {formatPrice(point.bandwidth)}% <b className={point.squeeze?'squeeze-badge':''}>{point.squeeze==null?'壓縮判定資料不足':point.squeeze?'壓縮':'未壓縮'}</b> · {hornReadout(point)}</span>}
  {settings.showKD&&<span><Term term="K"/> {formatPrice(point.k)} · <Term term="D"/> {formatPrice(point.d)} · <Term term="RSV"/> {formatPrice(point.rsv)}</span>}

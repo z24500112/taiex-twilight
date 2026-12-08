@@ -1,0 +1,136 @@
+// Whole-site layout audit: every page, tab and main dialog in both colour
+// themes at four widths, with a screenshot each and the checks of
+// layout-checks.cjs. Serve the fixture first: SITE_PREVIEW=1
+// PREVIEW_WEB_DIR=<vite build> go test -run '^TestSitePreview$' ./internal/httpapi
+// (127.0.0.1:8081).
+// node tests/browser/layout-audit.cjs <out dir> [--themes dark,light] [--widths 1440,390] [--only 自選股,個股頁] [--no-checks]
+const {chromium} = require('playwright')
+const fs = require('node:fs')
+const path = require('node:path')
+const {layoutIssues} = require('./layout-checks.cjs')
+
+const args = process.argv.slice(2)
+const option = (name, fallback) => { const i = args.indexOf('--' + name); return i < 0 ? fallback : args[i + 1].split(',') }
+const out = args[0] && !args[0].startsWith('--') ? args[0] : 'reports/layout-audit'
+const themes = option('themes', ['dark', 'light'])
+const widths = option('widths', ['1440', '1024', '820', '390']).map(Number)
+const only = option('only', null)
+const checks = !args.includes('--no-checks')
+const base = 'http://127.0.0.1:8081'
+const exact = name => ({name, exact: true})
+
+async function openPage(page, label) {
+  // A narrow screen shows the sidebar as an icon rail: open it, pick, and it closes.
+  if (await page.evaluate(() => innerWidth <= 960)) {
+    const rail = page.locator('aside.sidebar .sidebar-toggle, aside.sidebar [aria-label*="展開"]').first()
+    if (await rail.isVisible().catch(() => false)) await rail.click()
+  }
+  for (const group of await page.locator('aside.sidebar [aria-expanded="false"]').all()) await group.click().catch(() => {})
+  await page.locator('aside.sidebar').getByRole('button', exact(label)).first().click()
+  await page.keyboard.press('Escape').catch(() => {})
+  await settle(page)
+}
+async function settle(page) {
+  await page.waitForLoadState('networkidle').catch(() => {})
+  await page.waitForTimeout(500)
+}
+async function openStock(page) {
+  // The address opens a stock's workbench, as a shared link does.
+  await page.goto(base + '/?symbol=2330&mode=daily')
+  await page.locator('.workbench').waitFor()
+  await settle(page)
+}
+async function tab(page, name) {
+  const target = page.getByRole('tab', exact(name)).or(page.getByRole('button', exact(name))).first()
+  await target.click()
+  await settle(page)
+}
+
+// Each scene starts from a fresh page load.
+const scenes = [
+  ...['即時看盤', '熱力圖', '指數／期貨', '盤後總覽', '市場篩選', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '設定']
+    .map(label => ({name: label, open: page => openPage(page, label)})),
+  {name: '快速選股-Pine 選股器', open: async page => { await openPage(page, '快速選股'); await tab(page, 'Pine 選股器') }},
+  ...['缺漏追蹤', '資料覆蓋', '資料目錄'].map(name => ({name: '資料中心-' + name, open: async page => { await openPage(page, '資料中心'); await tab(page, name) }})),
+  {name: '個股頁', open: openStock},
+  ...['主力／分點', '財務營收', '行情估值', '股利事件', '更多資料', '歷史訊號', '資料缺口']
+    .map(name => ({name: '個股頁-' + name, open: async page => { await openStock(page); await tab(page, name) }})),
+  {name: '個股頁-進階分析', island: true, open: async page => { await openStock(page); await page.getByRole('button', exact('進階分析')).click(); await page.waitForTimeout(4000); await settle(page) }},
+  {name: '對話框-加入自選', open: async page => { await openStock(page); await page.getByRole('button', exact('加入自選')).click(); await page.getByRole('dialog', {name: '自選群組選擇'}).waitFor() }},
+  {name: '對話框-批次加入', open: async page => { await openPage(page, '自選股'); await page.getByRole('button', exact('批次加入')).click(); await settle(page) }},
+  {name: '對話框-我的帳號', open: async page => { await page.getByRole('button', {name: /我的帳號/}).first().click(); await settle(page) }},
+  {name: '選單-樣式', open: async page => { await page.locator('.topbar .theme-more').click(); await page.getByRole('menu', {name: '樣式'}).waitFor() }},
+  {name: '登入頁', signedOut: true, open: async page => { await page.locator('.auth-shell').waitFor(); await settle(page) }},
+]
+
+;(async () => {
+  fs.mkdirSync(out, {recursive: true})
+  const browser = await chromium.launch({headless: true, executablePath: process.env.CHART_QA_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe'})
+  const report = []
+  try {
+    for (const theme of themes) {
+      for (const width of widths) {
+        const context = await browser.newContext({viewport: {width, height: width <= 430 ? 844 : 900}, deviceScaleFactor: 1})
+        await context.addInitScript(t => { try { localStorage.setItem('twstock:theme', t) } catch {} }, theme)
+        const page = await context.newPage()
+        const errors = []
+        page.on('pageerror', e => errors.push(e.message))
+        await page.goto(base + '/__qa/enter')
+        await page.locator('.topbar').waitFor()
+        // The account keeps the member's theme and wins over the device: pick
+        // it with the switch, as a member would, which saves both.
+        // A build from before the themes (for the dark-theme comparison) has
+        // no switch and is always dark.
+        const want = {dark: '深色', light: '明亮', system: '跟隨系統'}[theme]
+        if (await page.locator('.topbar .theme-more').count()) {
+          await page.locator('.topbar .theme-more').click()
+          await page.getByRole('menuitemradio', {name: want}).click()
+          await page.waitForFunction(t => document.documentElement.dataset.theme === t, theme)
+        }
+        await settle(page)
+        for (const scene of scenes) {
+          if (only && !only.some(o => scene.name.startsWith(o))) continue
+          const name = `${theme}-${width}-${scene.name.replace(/[／\s]/g, '_')}`
+          let target = page, signedOut
+          try {
+            if (scene.signedOut) {
+              signedOut = await browser.newContext({viewport: {width, height: width <= 430 ? 844 : 900}, deviceScaleFactor: 1})
+              await signedOut.addInitScript(t => { try { localStorage.setItem('twstock:theme', t) } catch {} }, theme)
+              target = await signedOut.newPage()
+              target.on('pageerror', e => errors.push(e.message))
+            }
+            await target.goto(base + '/')
+            if (!scene.signedOut) await target.locator('.topbar').waitFor()
+            await scene.open(target)
+            // The stock workbench is a fixed overlay that scrolls inside: grow
+            // the window to its full height so that one picture holds it all.
+            const inner = await target.evaluate(() => {
+              const w = document.querySelector('.workbench')
+              if (!w) return 0
+              const scrollers = [w, ...w.querySelectorAll('*')].filter(e => e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY))
+              return Math.max(0, ...scrollers.map(e => e.scrollHeight - e.clientHeight)) + innerHeight
+            })
+            const viewport = target.viewportSize()
+            if (inner > viewport.height) await target.setViewportSize({width: viewport.width, height: Math.min(inner, 6000)})
+            await target.screenshot({path: path.join(out, name + '.png'), fullPage: !inner})
+            const issues = checks ? await target.evaluate(layoutIssues, {theme}) : []
+            if (inner > viewport.height) await target.setViewportSize(viewport)
+            report.push({theme, width, scene: scene.name, issues, errors: errors.splice(0)})
+            const counted = issues.filter(i => !i.island).length
+            console.log(name, counted ? counted + ' issues' : 'ok', issues.length > counted ? `(+${issues.length - counted} in the Pine workspace)` : '')
+          } catch (e) {
+            await target.screenshot({path: path.join(out, name + '-failed.png')}).catch(() => {})
+            report.push({theme, width, scene: scene.name, failed: String(e.message || e).split('\n')[0]})
+            console.log(name, 'FAILED', String(e.message || e).split('\n')[0])
+          } finally {
+            await signedOut?.close()
+          }
+        }
+        await context.close()
+      }
+    }
+  } finally {
+    fs.writeFileSync(path.join(out, 'layout-audit.json'), JSON.stringify(report, null, 1))
+    await browser.close()
+  }
+})()

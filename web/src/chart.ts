@@ -1,3 +1,4 @@
+import {tone} from './theme-colors.ts'
 export function movingAverage(values: (number | null)[], period: number): (number | null)[] {
   if (!Number.isInteger(period) || period < 1) return values.map(() => null)
   const valid = (value: number | null): value is number => value != null && Number.isFinite(value)
@@ -17,14 +18,15 @@ export function movingAverage(values: (number | null)[], period: number): (numbe
   return result
 }
 
-export const MOVING_AVERAGES = [
+// Each colour reads in the current theme (theme-colors.ts); the values are the dark theme's.
+export const MOVING_AVERAGES = ([
   { period: 5, color: '#8fc8ff' },
   { period: 10, color: '#bba0ee' },
   { period: 20, color: '#dec18c' },
   { period: 60, color: '#79cfb0' },
   { period: 120, color: '#ed9db0' },
   { period: 240, color: '#eaa871' },
-] as const
+] as const).map(({period, color}) => ({period, get color() { return tone(color) }}))
 
 
 export type NullableNumber = number | string | null | undefined

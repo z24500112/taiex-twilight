@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"strconv"
 	"sync"
 	"testing"
 	"time"
@@ -50,7 +51,11 @@ func TestSitePreview(t *testing.T) {
 	FROM calendar c CROSS JOIN (SELECT symbol,market,30+(row_number() OVER (ORDER BY symbol))*25 b FROM instruments) i;
 	INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,source,revision) SELECT symbol,date,100,2100,1100,100,'test',2 FROM prices;
 	INSERT INTO broker_daily(symbol,date,top_buy,top_sell,top_k,source,revision) SELECT symbol,date,2000,1000,15,'test',2 FROM prices;
-	INSERT INTO shares(symbol,date,issued,source,revision) SELECT symbol,current_date-600,10000000,'test',3 FROM instruments;`)
+	INSERT INTO shares(symbol,date,issued,source,revision) SELECT symbol,current_date-600,10000000,'test',3 FROM instruments;
+	INSERT INTO official_minutes(symbol,date,minute,session,open,high,low,close,volume,revision) SELECT '2330',d::date,d+interval '9 hour'+m*interval '1 minute','regular',150+sin(m/5.0),152+sin(m/5.0),148+sin(m/5.0),151+sin(m/5.0),1000+m*10,1 FROM generate_series(current_date-4,current_date,'1 day')d CROSS JOIN generate_series(0,270)m WHERE m NOT BETWEEN 50 AND 54;
+	INSERT INTO official_minute_days(symbol,date,row_count,revision) SELECT '2330',d,266,1 FROM generate_series(current_date-4,current_date,'1 day')d;`)
+	// Index and futures bars for the 指數／期貨 page.
+	seedMarket(t, f)
 	// A finished Pine Screener scan: two stocks pass, one failed to run.
 	f.sql(t, `WITH job AS (INSERT INTO jobs(kind,state,done,total) VALUES('screening','completed',3,3) RETURNING id),
 	run AS (INSERT INTO screening_runs(user_id,job_id,requested_date,date,definition,engine_version,revision,completed_at)
@@ -84,9 +89,14 @@ func TestSitePreview(t *testing.T) {
 		}
 	}()
 	t.Log("Site preview ready on http://127.0.0.1:8081/__qa/enter")
+	// PREVIEW_MINUTES keeps the server up longer for a long audit (default 60).
+	minutes := 60
+	if n, e := strconv.Atoi(os.Getenv("PREVIEW_MINUTES")); e == nil && n > 0 {
+		minutes = n
+	}
 	select {
 	case <-done:
-	case <-time.After(60 * time.Minute):
+	case <-time.After(time.Duration(minutes) * time.Minute):
 	}
 	server.Shutdown(context.Background())
 }

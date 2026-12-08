@@ -1,3 +1,4 @@
+import {tone,toneTheme} from '../theme-colors'
 import {dateAdjustment,useStrategyChartDate,type StrategyChartLink} from './StrategyChartDate'
 import {chartHorizontalBounds} from '../volume'
 import {VolumeReadout,VolumePlot,VolumeRatioOverlay,volumeTooltip} from './VolumeChart'
@@ -63,7 +64,7 @@ export function PriceChart({ strategyLink,symbol,initialHornLookback, rows, visi
   // Include every source closing price, even when that day's high/low cannot be plotted.
   const averages = useMemo(() => new Map<number, Map<string, number | null>>(
     MOVING_AVERAGES.map(({ period }) => [period, candleAverages(rows, period)]),
-  ), [rows])
+  ), [rows,toneTheme()])
   if (!valid.length) return <div className="empty"><h3>行情尚未匯入</h3><p>可在資料中心查看這檔股票的下載狀態。</p></div>
   return <>{holders.error&&settings.value.showHolders&&<p className="notice error">大戶週資料讀取失敗：{holders.error}</p>}{holders.loading&&settings.value.showHolders&&<p className="small-note">載入大戶歷史週資料…</p>}<InteractivePriceChart strategyLink={strategyLink} technical={technical} settings={settings} rows={valid} averages={averages} visibleCount={span}
     availableFrom={availableFrom ?? rows[0]?.date} availableTo={availableTo ?? rows.at(-1)?.date} total={total ?? rows.length}
@@ -120,7 +121,7 @@ function InteractivePriceChart({ strategyLink,technical, settings, rows: allRows
   const extrema = useMemo(() => visibleExtrema(rows), [rows])
   const visibleAverages = useMemo(() => MOVING_AVERAGES.filter(ma => enabledAverages.has(ma.period)).map(ma => ({
     ...ma, values: rows.map(row => averages.get(ma.period)?.get(row.date) ?? null),
-  })), [rows, averages, enabledAverages])
+  })), [rows, averages, enabledAverages,toneTheme()])
   const plot = { width, height: 300, ...chartHorizontalBounds(settings.value.showVolumeRatio), top: 20, bottom: 28 }
   const selectedIndex = selectedCandleIndex(rows, selection)
   const selected = rows[selectedIndex]
@@ -240,13 +241,13 @@ function InteractivePriceChart({ strategyLink,technical, settings, rows: allRows
       {settings.value.showBoll && <BollingerLines keys={rows.map(r=>r.date)} points={technical} x={x} y={y}/>}
       {[0, 1, 2, 3, 4].map(i => {
         const value = bounds.min + (bounds.max - bounds.min) / 4 * i
-        return <g key={i}><line x1={left} x2={width - right} y1={y(value)} y2={y(value)} stroke="#202b3a" strokeDasharray="3 4"/><text x={width - right + 10} y={y(value) + 4} fill="#7e8da2" fontSize="11">{fmt(value, 1)}</text></g>
+        return <g key={i}><line x1={left} x2={width - right} y1={y(value)} y2={y(value)} stroke={tone('#202b3a')} strokeDasharray="3 4"/><text x={width - right + 10} y={y(value) + 4} fill={tone('#7e8da2')} fontSize="11">{fmt(value, 1)}</text></g>
       })}
       {rows.map((row, i) => {
         const open = row.market === 'emerging' ? null : finiteNumber(row.open)
         const change = finiteNumber(row.change)
         const direction = open == null ? change : row.close - open
-        const color = direction == null || direction === 0 ? '#9aa7b8' : direction > 0 ? '#ee7f87' : '#62c7aa'
+        const color = direction == null || direction === 0 ? tone('#9aa7b8') : direction > 0 ? tone('#ee7f87') : tone('#62c7aa')
         return <g key={row.date}>
           <line x1={x(i)} x2={x(i)} y1={y(row.high)} y2={y(row.low)} stroke={color} strokeWidth={Math.min(1.2, Math.max(.3, step * .6))}/>
           {open != null
@@ -258,9 +259,9 @@ function InteractivePriceChart({ strategyLink,technical, settings, rows: allRows
       {settings.value.showVolumeRatio && <VolumeRatioOverlay values={rows.map(r=>technical.get(r.date)?.volumeRatio??null)} x={x} plot={plot}/>}
       <ExtremaMarks anchors={extrema.map(e => ({ ...e, x: x(e.index), y: y(e.price) }))}
         plot={{ x: left, y: top, width: width - left - right, height: chartHeight - top - bottom }}/>
-      {[...new Set([0, Math.floor(rows.length / 2), rows.length - 1])].map(i => <text key={i} x={x(i)} y={chartHeight - 5} textAnchor={i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle'} fill="#7e8da2" fontSize="11">{dateText(rows[i].date)}</text>)}
+      {[...new Set([0, Math.floor(rows.length / 2), rows.length - 1])].map(i => <text key={i} x={x(i)} y={chartHeight - 5} textAnchor={i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle'} fill={tone('#7e8da2')} fontSize="11">{dateText(rows[i].date)}</text>)}
     </>
-  }, [rows, width, bounds, visibleAverages, technical, settings.value.showBoll, settings.value.showVolumeRatio, extrema])
+  }, [rows, width, bounds, visibleAverages, technical, settings.value.showBoll, settings.value.showVolumeRatio, extrema,toneTheme()])
 
   function clearSelection() {
     userScrollPending.current = false
@@ -402,9 +403,9 @@ function InteractivePriceChart({ strategyLink,technical, settings, rows: allRows
         onPointerMove={move} onPointerLeave={() => setActivePanel(null)} onClick={pin} onKeyDown={keyboard}>
         {drawing}
         {inspecting && <g className="candle-crosshair" pointerEvents="none">
-          <line x1={x(selectedIndex)} x2={x(selectedIndex)} y1={plot.top} y2={plot.height - plot.bottom} stroke="#91a6be" strokeDasharray="3 4"/>
-          <line x1={plot.left} x2={width - plot.right} y1={crossY} y2={crossY} stroke="#91a6be" strokeDasharray="3 4" opacity=".55"/>
-          <circle cx={x(selectedIndex)} cy={y(selected.close)} r="3" fill="#dec18c" stroke="#121a25"/>
+          <line x1={x(selectedIndex)} x2={x(selectedIndex)} y1={plot.top} y2={plot.height - plot.bottom} stroke={tone('#91a6be')} strokeDasharray="3 4"/>
+          <line x1={plot.left} x2={width - plot.right} y1={crossY} y2={crossY} stroke={tone('#91a6be')} strokeDasharray="3 4" opacity=".55"/>
+          <circle cx={x(selectedIndex)} cy={y(selected.close)} r="3" fill={tone('#dec18c')} stroke={tone('#121a25')}/>
         </g>}
       </svg>
       {showPriceTooltip && <div ref={tooltipRef} id={tooltipId} role="tooltip" className="candle-tooltip" data-testid="candle-tooltip"
@@ -475,7 +476,7 @@ function InteractivePriceChart({ strategyLink,technical, settings, rows: allRows
         {activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {volumeTooltip(technical.get(selected.date))}</SubchartTooltip>}
       </section>
       return <section className="volume-strip" key={field} data-panel={field} data-selected-date={selected.date}><div className="volume-readout"><b>{label}（{unit}）</b><time>{dateText(selected.date)}</time><strong className={v==null||v===0?'muted':v>0?'up':'down'}>{quantity}{isCount?' 家':''}</strong>{detail&&<span>{detail}</span>}{reason&&<small>{reason}</small>}</div>{!isCount&&<ChipReadout rounding={field==='broker_net'?(brokerMethod==='interval'?brokerRounding:'exact'):field==='foreign_net'?institutionRounding?.foreign:institutionRounding?.trust} onRounding={field==='broker_net'?(brokerMethod==='interval'?onBrokerRounding:undefined):onInstitutionRounding?(mode)=>onInstitutionRounding(field==='foreign_net'?'foreign':'trust',mode):undefined} symbol={chips?.symbol} method={brokerMethod} onMethod={onBrokerMethod} point={chipDates.get(selected.date)} participant={field==='foreign_net'?'foreign':field==='trust_net'?'trust':'broker'} provisional={selected.provisional} loading={chipsLoading} error={chipsError} kind={chips?.kind}/>}<svg viewBox={`0 0 ${width} ${h}`} role="img" aria-label={label+'，與K線同步'} tabIndex={0} onPointerMove={hoverSubchart} onPointerLeave={()=>setActivePanel(null)} onClick={e=>{const i=at(e);if(i!=null){e.currentTarget.focus({preventScroll:true});togglePin(rows[i].date)}}} onKeyDown={keyboard}>
-      {rows.map((r,i)=>{const n=valueAt(r);if(n==null)return null;if(isCount && n===0)return <line key={r.date} x1={x(i)-step*.325} x2={x(i)+step*.325} y1={base} y2={base} stroke="#91a6be" strokeWidth="2"/>;const bh=Math.abs(n)/max*25;return <rect key={r.date} x={x(i)-step*.325} y={n>=0?base-bh:base} width={Math.max(.5,step*.65)} height={bh} fill={n>=0?'#ee7f87':'#62c7aa'}/>})}<line x1={plot.left} x2={width-plot.right} y1={base} y2={base} stroke="#243044"/>{inspecting&&<line x1={x(selectedIndex)} x2={x(selectedIndex)} y1="0" y2={h} stroke="#91a6be" strokeDasharray="3 4"/>}</svg>{activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {label} {quantity} {unit}{detail&&' · '+detail}{reason&&' · '+reason}</SubchartTooltip>}</section>
+      {rows.map((r,i)=>{const n=valueAt(r);if(n==null)return null;if(isCount && n===0)return <line key={r.date} x1={x(i)-step*.325} x2={x(i)+step*.325} y1={base} y2={base} stroke={tone('#91a6be')} strokeWidth="2"/>;const bh=Math.abs(n)/max*25;return <rect key={r.date} x={x(i)-step*.325} y={n>=0?base-bh:base} width={Math.max(.5,step*.65)} height={bh} fill={n>=0?tone('#ee7f87'):tone('#62c7aa')}/>})}<line x1={plot.left} x2={width-plot.right} y1={base} y2={base} stroke={tone('#243044')}/>{inspecting&&<line x1={x(selectedIndex)} x2={x(selectedIndex)} y1="0" y2={h} stroke={tone('#91a6be')} strokeDasharray="3 4"/>}</svg>{activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {label} {quantity} {unit}{detail&&' · '+detail}{reason&&' · '+reason}</SubchartTooltip>}</section>
     })}
     <TechnicalPanels onHornLookbackChange={settings.setHornLookback} plotLeft={plot.left} plotRight={plot.right} keys={rows.map(r=>r.date)} points={technical} settings={settings.value} selectedKey={selected.date} inspecting={inspecting} onHover={date=>{setActivePanel("technical");const index=rows.findIndex(r=>r.date===date);if(index>=0&&!pinned)setPointer({x:x(index),y:y(rows[index].close)});dispatch({type:"hover",date})}} onLeave={()=>setActivePanel(null)} onPin={togglePin} onKeyboard={keyboard}/>
     <p id={helpId} className="candle-help">按住 K 線水平拖曳框選時間；Escape 取消框選。按住 Ctrl 並向上滾動可放大，向下滾動可縮小。單獨滾動可捲動頁面。點擊固定日期。籌碼累計以選取日期為截止日，均線使用完整歷史。固定日期後，右側 SOP 會顯示該日的分析。</p>

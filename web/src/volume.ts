@@ -1,3 +1,4 @@
+import {themed} from './theme-colors.ts'
 /** Chart volume; research chart-volume-inclusive-v1 shares fixed parity fixtures. Legacy prior-period ratios retain their own formula. */
 export interface VolumeBar { key:string; volume?:number|null; session?:string; reset?:boolean; estimated?:boolean; forming?:boolean }
 export interface VolumePoint {
@@ -5,7 +6,8 @@ export interface VolumePoint {
   volumeReason:string; volumeMean20Reason:string; volumeComparisonReason:string
   volumeTone:'up'|'down'|'flat'; volumeEstimated:boolean; forming:boolean
 }
-export const volumeColors = {up:'#ee7f87',down:'#62c7aa',flat:'#8996a8',mean5:'#dec18c',mean20:'#83bafa',ratio:'#c5a2ec'}
+// Read in the current colour theme (theme-colors.ts); the values are the dark theme's.
+export const volumeColors = themed({up:'#ee7f87',down:'#62c7aa',flat:'#8996a8',mean5:'#dec18c',mean20:'#83bafa',ratio:'#c5a2ec'})
 export function emptyVolume():VolumePoint {
   return {volume:null,volumeMean:null,volumeMean20:null,volumeRatio:null,volumeReason:'未滿5根有效成交量',volumeMean20Reason:'未滿20根有效成交量',volumeComparisonReason:'前一根成交量資料不足',volumeTone:'flat',volumeEstimated:false,forming:false}
 }

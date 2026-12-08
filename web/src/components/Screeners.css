@@ -44,10 +44,10 @@
 .screening-detail {
   width: min(720px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px);
   padding: 0; overflow: hidden; background: var(--panel); color: inherit;
-  border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 20px 72px #0008;
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 20px 72px var(--shade-00-a53);
 }
 .screening-detail[open] { display: flex; flex-direction: column; }
-.screening-detail::backdrop { background: rgb(3 8 15 / 72%); }
+.screening-detail::backdrop { background: var(--shade-13-a72); }
 .screening-detail > header, .screening-detail > footer {
   flex: none; display: flex; align-items: flex-start; justify-content: space-between;
   gap: 12px; padding: 14px clamp(12px, 3vw, 22px);
@@ -73,11 +73,11 @@
 .refine-steps li { counter-increment: refine-step; display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: 13px; }
 .refine-steps li b { color: inherit; font-weight: 600; }
 .refine-steps li b::before { content: counter(refine-step) ". "; }
-.refine-steps li.done { border-color: #3d5a45; color: #9fc7a8; }
-.refine-steps li[aria-current="step"] { border-color: var(--accent); color: var(--text, #e8eef6); background: rgb(217 183 121 / 8%); }
+.refine-steps li.done { border-color: var(--green-44); color: var(--green-79b); }
+.refine-steps li[aria-current="step"] { border-color: var(--accent); color: var(--text, var(--n-95)); background: var(--tint-80-a8); }
 .refine-section { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; }
 .refine-section h3 { margin: 0 0 6px; font-size: 14px; }
-.refine-inherited { background: rgb(255 255 255 / 3%); }
+.refine-inherited { background: var(--glow-100-a3); }
 .refine-inherited .condition-summary { margin: 0 0 4px; }
 .refine-added { border-color: var(--accent); }
 .refine-lineage { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; }
