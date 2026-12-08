@@ -449,3 +449,5 @@ testdata/pine-site-taiwan-v6-screener-*.json text eol=lf
 internal/provider/testdata/twse_home_values_*.json binary
 testdata/pine-site-taiwan-week-replay-20261208-*.json text eol=lf
 testdata/pine-tv-taiwan-v6-realtime-20261208* text eol=lf
+testdata/pine-tv-taiwan-v6-future-dividends-20261208* text eol=lf
+testdata/pine-site-taiwan-v6-future-dividends-20261208-api.json text eol=lf
