@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"strings"
 	"testing"
 	"time"
 )
@@ -45,6 +46,13 @@ func TestPineTSMCDividendMatchesPublicFactFields(t *testing.T) {
 		t.Fatal(status, res)
 	}
 	values := res["forecast"].(map[string]any)
+	// The delayed ticker TradingView charts TSMC on reads the same dividend.
+	if exchange, code, ok := strings.Cut(v.Symbol, ":"); ok && exchange == "TWSE" {
+		if status, delayed := otpHTTP(t, f.client, f.srv.URL, "GET", "/pine-data/TWSE_DLY:"+code+"?function=forecast&field=dividends&end="+v.AsOf, nil); status != 200 ||
+			fmt.Sprint(delayed["forecast"]) != fmt.Sprint(values) {
+			t.Fatal("TWSE_DLY:"+code, status, delayed)
+		}
+	}
 	ex := time.UnixMilli(int64(values["ex_date"].(float64))).In(time.FixedZone("Taipei", 8*3600))
 	if values["amount"] != v.TradingView.NextAmount || res["unit"] != v.TradingView.Currency || ex.Format("01-02") != v.TradingView.BuyBeforeMonthDay {
 		t.Fatal(res)

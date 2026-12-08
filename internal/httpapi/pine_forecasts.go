@@ -89,6 +89,11 @@ func (s *Server) importPineForecast(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) readPineForecast(w http.ResponseWriter, r *http.Request, key pineSeriesKey, end string) {
+	// TradingView's delayed TWSE ticker names the same company: a chart on
+	// TWSE_DLY:2330 reads TSMC's next dividend as TWSE:2330 does.
+	if exchange, code, ok := strings.Cut(key.Symbol, ":"); ok && exchange == "TWSE_DLY" {
+		key.Symbol = "TWSE:" + code
+	}
 	day, _ := time.ParseInLocation(time.DateOnly, end, realtime.Taipei)
 	cutoff := min(day.AddDate(0, 0, 1).UnixMilli()-1, time.Now().UnixMilli())
 	if stamp := r.URL.Query().Get("as_of"); stamp != "" {
