@@ -147,6 +147,30 @@ func validateHornLookback(n int) error {
 	}
 	return nil
 }
+
+// PineScreenDate is ScreenDate for a Pine screen, which may also scan the
+// current trading day from 09:00 (user, 2026-12-08: intraday Pine screening).
+// The day's daily bar is then the forming one built from the live quotes
+// (web/src/pine-data.ts), and minute requests read the day's sampled bars.
+// Screens on official data keep waiting for the day's official update.
+func PineScreenDate(ctx context.Context, s *store.Store, requested string, now time.Time) (string, error) {
+	now = now.In(store.TaipeiNow().Location())
+	today := now.Format("2006-01-02")
+	if requested != today || now.Hour() < 9 {
+		return ScreenDate(ctx, s, requested)
+	}
+	var closed bool
+	if e := s.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM market_holidays WHERE date=$1::date)
+ OR EXISTS(SELECT 1 FROM calendar WHERE date=$1::date AND market='all' AND NOT is_open)
+ OR (EXTRACT(ISODOW FROM $1::date)>=6 AND NOT EXISTS(SELECT 1 FROM calendar WHERE date=$1::date AND is_open))`, today).Scan(&closed); e != nil {
+		return "", e
+	}
+	if closed {
+		return "", fmt.Errorf("今天休市，沒有盤中行情可以掃描")
+	}
+	return today, nil
+}
+
 func ScreenDate(ctx context.Context, s *store.Store, requested string) (string, error) {
 	var date string
 	if requested == "" {

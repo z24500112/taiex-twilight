@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -10,6 +11,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"twstock/internal/research"
+	"twstock/internal/store"
 )
 
 func (s *Server) validateScreenGroups(w http.ResponseWriter, r *http.Request, tx pgx.Tx, d *research.ScreenDefinition) bool {
@@ -131,7 +133,13 @@ func (s *Server) screeningDates(w http.ResponseWriter, r *http.Request, b screen
 		return dates
 	}
 	if b.ParentRunID == nil {
-		date, err := research.ScreenDate(r.Context(), s.S, b.Date)
+		screenDate := research.ScreenDate
+		if b.Definition.Pine != nil {
+			screenDate = func(ctx context.Context, s *store.Store, requested string) (string, error) {
+				return research.PineScreenDate(ctx, s, requested, store.TaipeiNow())
+			}
+		}
+		date, err := screenDate(r.Context(), s.S, b.Date)
 		if err != nil {
 			fail(w, 400, err.Error())
 			return nil
