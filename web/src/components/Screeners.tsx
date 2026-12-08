@@ -12,6 +12,7 @@ import {useManageData} from './Membership'
 import {ConditionEditor,OperandEditor} from './ConditionEditor'
 import { ScreeningDetailDialog, type ScreeningSelection } from './ScreeningDetailDialog'
 import { ScreeningRefineDialog, splitRefinement, type RefineSource } from './ScreeningRefineDialog'
+import { ScreeningWatchDialog, type ScreeningWatchSource } from './ScreeningWatchDialog'
 import './Screeners.css'
 import {GroupChoices} from './WatchGroups'
 import {applyHornShortcut,hornFields,hornShortcut,groupRoot,clean,describe,operandText,conditionError,type Condition} from '../conditions'
@@ -50,7 +51,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const [finishedRun,setFinishedRun]=useState(0)
  const editor=useRef<HTMLElement>(null)
  const groups=useResource(d?.watch_only?'/watchlist-groups':null)
- const [refineSource,setRefineSource]=useState<RefineSource|null>(null)
+ const [refineSource,setRefineSource]=useState<RefineSource|null>(null),[watchSource,setWatchSource]=useState<ScreeningWatchSource|null>(null)
  const [exporting,setExporting]=useState(false),[exportError,setExportError]=useState('')
  const versions=useResource(source?`/strategies/${source}/versions`:null)
  const progress=useResource(run?`/screening-runs/${run}`:null,run===finishedRun?30000:2500)
@@ -88,6 +89,9 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const counts=day||{}
  const matched=Number(counts.matched||0)
  const refineReason=!dayComplete?'當日選股完成後可再篩選':matched===0?'當日沒有符合的股票':''
+ const rangeMatched=days.reduce((sum,item)=>sum+Number(item.matched||0),0)
+ // A range run whose day on screen matched nothing can still add the other days.
+ const watchReady=dayComplete&&(matched>0||rangeRun&&complete&&rangeMatched>0)
  const dateError=dateMode==='latest'||dateMode==='recent'?'':dateMode==='single'?
    (!date?'請選擇分析日期':date>today()?'分析日期不可晚於今天':''):
    !start||!end?'請選擇起日與迄日':start>end?'起日須早於或等於迄日':end>today()?'迄日不可晚於今天':''
@@ -99,10 +103,10 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
    history.replaceState(null,'',location.pathname+'?'+q)
  }
  const changeResultDate=(date:string)=>{
-   setRefineSource(null);setSelectedDate(date);setPage(1);setDetail(null);setExportError('');updateURL(run,date)
+   setRefineSource(null);setWatchSource(null);setSelectedDate(date);setPage(1);setDetail(null);setExportError('');updateURL(run,date)
  }
  const selectRun=(next:number,date='')=>{
-   setRefineSource(null)
+   setRefineSource(null);setWatchSource(null)
    setRun(next);setStatus('matched');setPage(1);setSort('sort_value');setDirection('');setDetail(null);setExportError('')
    setSelectedDate(date);setExportScope('day');updateURL(next,date)
  }
@@ -202,6 +206,9 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
    {progress.data?.parent_run_id&&!lineage.length&&<button disabled={busy||exporting} onClick={()=>selectRun(progress.data.parent_run_id,progress.data.date)}>返回上一輪 #{progress.data.parent_run_id}</button>}
    <button className="primary" disabled={busy||exporting||!!refineReason} onClick={e=>setRefineSource({run,date:resultDate,matched,definition:progress.data.definition,trigger:e.currentTarget})}>
      二次篩選：從符合的 {matched} 檔再加條件</button>
+   <button disabled={busy||exporting||!watchReady} aria-haspopup="dialog" onClick={()=>setWatchSource({run,kind:progress.data.parent_run_id?'refine':'rules',date:resultDate,count:matched,
+     range:rangeRun?{start:progress.data.range_start,end:progress.data.range_end,matched:rangeMatched}:undefined})}>
+     加入自選群組（{matched} 檔）</button>
    <span className="small-note">{refineReason||'會產生一份新的結果清單；這份清單保留在篩選歷程中，可隨時返回。'}</span>
  </div>
  <div className="screening-counts">{[['matched','符合'],['unmatched','未符合'],['unknown','未知'],['','全部']].map(([key,label])=><button key={key} className={status===key?'selected':''} onClick={()=>{setStatus(key);setPage(1)}}>{label} · {counts[key||'done']||0}</button>)}</div><div className="task-toolbar"><label>每頁<select value={size} onChange={e=>{setSize(Number(e.target.value));setPage(1)}}>{[25,50,100].map(n=><option key={n}>{n}</option>)}</select></label><label>結果排序<select aria-label="結果排序" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}}>{[['sort_value','範本預設'],['paid_capital','股本'],['symbol','股票代號'],['close','收盤價'],['change_rate','漲跌幅'],['volume_lots','成交張數'],['amount','成交金額']].map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label><label>排序方向<select aria-label="結果排序方向" value={direction} onChange={e=>{setDirection(e.target.value);setPage(1)}}><option value="">範本預設</option><option value="desc">由大到小</option><option value="asc">由小到大</option></select></label></div>
@@ -242,5 +249,6 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
    fields={fields} onClose={()=>setDetail(null)} openStock={openResultStock}/>}
  {refineSource&&<ScreeningRefineDialog source={refineSource} fields={fields} onClose={()=>setRefineSource(null)}
    onStarted={(next,job)=>{selectRun(next,refineSource.date);notify(`二次篩選 #${next} 已排入工作 #${job}`)}}/>}
+ {watchSource&&<ScreeningWatchDialog source={watchSource} onClose={()=>setWatchSource(null)} onDone={notify}/>}
  </>
 }

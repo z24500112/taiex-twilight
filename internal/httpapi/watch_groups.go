@@ -47,6 +47,42 @@ func watchGroupsFor(ctx context.Context, tx pgx.Tx, uid int64, ids []int64) ([]i
 	}
 	return valid, nil
 }
+
+var errWatchGroupLimit = errors.New("每位會員最多50個群組")
+
+// watchGroupName trims a group name and reports whether it fits the 1–50
+// characters the table allows.
+func watchGroupName(name string) (string, bool) {
+	name = strings.TrimSpace(name)
+	n := utf8.RuneCountInString(name)
+	return name, n >= 1 && n <= 50
+}
+
+// createWatchGroup adds one of the member's groups inside a transaction that
+// already holds lockWatch. A taken name fails the insert, which aborts the
+// transaction: the caller answers and rolls back.
+func createWatchGroup(ctx context.Context, tx pgx.Tx, uid int64, name string, position int) (int64, error) {
+	var n int
+	if e := tx.QueryRow(ctx, "SELECT count(*) FROM watchlist_groups WHERE user_id=$1", uid).Scan(&n); e != nil {
+		return 0, e
+	}
+	if n >= 50 {
+		return 0, errWatchGroupLimit
+	}
+	var id int64
+	e := tx.QueryRow(ctx, "INSERT INTO watchlist_groups(user_id,name,position) VALUES($1,$2,$3) RETURNING id", uid, name, position).Scan(&id)
+	return id, e
+}
+
+// addWatchMembers puts every symbol in every group and keeps what is already
+// there: nothing is removed. It returns how many symbols were new to at least
+// one of the groups.
+func addWatchMembers(ctx context.Context, tx pgx.Tx, uid int64, groups []int64, symbols []string) (int, error) {
+	var added int
+	e := tx.QueryRow(ctx, `WITH ins AS(INSERT INTO watchlist_group_members(user_id,group_id,symbol) SELECT $1,g,s FROM unnest($2::bigint[])g CROSS JOIN unnest($3::text[])s ON CONFLICT DO NOTHING RETURNING symbol) SELECT count(DISTINCT symbol) FROM ins`, uid, groups, symbols).Scan(&added)
+	return added, e
+}
+
 func (s *Server) watchGroups(w http.ResponseWriter, r *http.Request) {
 	uid := user(r).ID
 	if r.Method == "GET" {
@@ -66,8 +102,8 @@ func (s *Server) watchGroups(w http.ResponseWriter, r *http.Request) {
 		if !decode(w, r, &b) {
 			return
 		}
-		b.Name = strings.TrimSpace(b.Name)
-		if utf8.RuneCountInString(b.Name) < 1 || utf8.RuneCountInString(b.Name) > 50 || b.Position < 0 || b.Position > 10000 {
+		var ok bool
+		if b.Name, ok = watchGroupName(b.Name); !ok || b.Position < 0 || b.Position > 10000 {
 			fail(w, 400, "名稱限1～50字，順序限0～10000")
 			return
 		}
@@ -84,13 +120,11 @@ func (s *Server) watchGroups(w http.ResponseWriter, r *http.Request) {
 	}
 	id, _ := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	if r.Method == "POST" {
-		var n int
-		tx.QueryRow(r.Context(), "SELECT count(*) FROM watchlist_groups WHERE user_id=$1", uid).Scan(&n)
-		if n >= 50 {
-			fail(w, 400, "每位會員最多50個群組")
+		id, e = createWatchGroup(r.Context(), tx, uid, b.Name, b.Position)
+		if errors.Is(e, errWatchGroupLimit) {
+			fail(w, 400, e.Error())
 			return
 		}
-		e = tx.QueryRow(r.Context(), "INSERT INTO watchlist_groups(user_id,name,position) VALUES($1,$2,$3) RETURNING id", uid, b.Name, b.Position).Scan(&id)
 	} else {
 		var def bool
 		e = tx.QueryRow(r.Context(), "SELECT is_default FROM watchlist_groups WHERE user_id=$1 AND id=$2 FOR UPDATE", uid, id).Scan(&def)

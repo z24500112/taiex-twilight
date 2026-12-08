@@ -6,6 +6,7 @@ import {
   screenColumns, screenCSV, screenOperators, screenRows, screenTimeframes, sortScreenRows, taiwan50,
   type ScreenColumn, type ScreenFilter, type ScreenOperand, type ScreenOperator, type ScreenRow,
 } from '../pine-screener'
+import { ScreeningWatchDialog } from './ScreeningWatchDialog'
 import './PineScreener.css'
 
 type Script = { id: number; name: string; import_path: string; updated_at: string }
@@ -50,6 +51,7 @@ export default function PineScreener({ openStock }: { openStock: (symbol: string
   const [runId, setRunId] = useState(0)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const [watchOpen, setWatchOpen] = useState(false)
   const runs = useResource<{ items: (Omit<Run, 'pine'> & { name: string; timeframe: string })[] }>('/pine-screening-runs')
   useEffect(() => { if (!runId && runs.data?.items[0]) setRunId(runs.data.items[0].id) }, [runs.data, runId])
   useEffect(() => { if (!script && indicators[0]) setScript(indicators[0].id) }, [indicators, script])
@@ -73,6 +75,8 @@ export default function PineScreener({ openStock }: { openStock: (symbol: string
   useEffect(() => { setShown(defaultColumns(columns)); setFilters(current => current.filter(f => f.kind === 'alert' ? alerts.includes(f.alert) : columns.some(c => c.id === f.plot))) }, [signature]) // eslint-disable-line react-hooks/exhaustive-deps
   const visible = shown.map(id => columns.find(c => c.id === id)).filter((c): c is ScreenColumn => !!c)
   const passing = useMemo(() => sortScreenRows(screenRows(rows, filters), sort.column, sort.descending), [rows, filters, sort])
+  // A row whose script failed passes no filter on its own merits: it is never added to a watchlist.
+  const passingSymbols = useMemo(() => passing.filter(row => row.status === 'matched').map(row => row.symbol), [passing])
   const changed = !!run && (run.pine.script_id !== script || run.pine.timeframe !== timeframe ||
     JSON.stringify(run.pine.inputs ?? {}) !== JSON.stringify(inputs))
 
@@ -142,6 +146,7 @@ export default function PineScreener({ openStock }: { openStock: (symbol: string
         <span className="spacer" />
         <ColumnMenu columns={columns} shown={shown} onChange={setShown} />
         <button onClick={exportCSV} disabled={!passing.length}>匯出 CSV</button>
+        <button onClick={() => setWatchOpen(true)} disabled={!passingSymbols.length} aria-haspopup="dialog">加入自選群組（{passingSymbols.length} 檔）</button>
       </div>
       <div className="table-scroll"><table className="pine-screener-table">
         <thead><tr>
@@ -158,6 +163,7 @@ export default function PineScreener({ openStock }: { openStock: (symbol: string
       {!passing.length && <p className="small-note">沒有符合全部條件的股票。</p>}
     </>}
     {finished && !rows.length && <p className="small-note">這次掃描沒有股票。</p>}
+    {watchOpen && run && <ScreeningWatchDialog source={{ run: run.id, kind: 'pine', date: run.date, count: passingSymbols.length, symbols: passingSymbols }} onClose={() => setWatchOpen(false)} />}
     {settingsOpen && <InputsDialog script={script} values={inputs} onClose={() => setSettingsOpen(false)} onApply={next => { setInputs(next); setSettingsOpen(false) }} />}
   </section>
 }

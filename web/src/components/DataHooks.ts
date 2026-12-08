@@ -12,7 +12,11 @@ export function useResource<T = any>(path: string | null, interval = 0, scope = 
     catch (e) { if (id === generation.current) setError((e as Error).message) }
     finally { if (id === generation.current) { setLoading(false); setSettledPath(key) } }
   }, [path, key])
-  useEffect(() => { setResource(null); setError(''); setLoading(!!path); reload(); const timer = interval ? window.setInterval(reload, interval) : 0; return () => { generation.current++; clearInterval(timer) } }, [reload, interval, path])
+  // Only a new resource clears the old one. A changed polling interval (a run
+  // that has just finished polls less often) refreshes the same data in place,
+  // without a moment of no data in between.
+  useEffect(() => { setResource(null); setError(''); setLoading(!!path) }, [key]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { reload(); const timer = interval ? window.setInterval(reload, interval) : 0; return () => { generation.current++; clearInterval(timer) } }, [reload, interval])
   // A changed URL must never briefly label the previous interval's candles as
   // the new period before the effect clears them. User-scoped resources also
   // drop the previous account's data immediately. Same-key refresh keeps data.

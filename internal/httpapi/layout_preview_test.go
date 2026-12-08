@@ -1,0 +1,92 @@
+package httpapi
+
+import (
+	"context"
+	"net/http"
+	"net/url"
+	"os"
+	"sync"
+	"testing"
+	"time"
+	"twstock/internal/research"
+)
+
+// TestSitePreview serves a vite build of the site on 127.0.0.1:8081 with
+// fixture data, for browser acceptance of whole pages: quick screening into
+// watchlist groups, the colour themes and the layout audit. It is opt-in
+// (SITE_PREVIEW=1, PREVIEW_WEB_DIR=<build output>), uses a disposable schema
+// and fixture identities, and never reads production data or tokens.
+// /__qa/enter signs the browser in as the fixture administrator; POST
+// /__qa/finish ends the test.
+func TestSitePreview(t *testing.T) {
+	if os.Getenv("SITE_PREVIEW") != "1" {
+		t.Skip("opt-in site browser acceptance")
+	}
+	dir := os.Getenv("PREVIEW_WEB_DIR")
+	if dir == "" {
+		t.Fatal("PREVIEW_WEB_DIR names the vite build to serve")
+	}
+	f := recoverySetup(t)
+	workerContext, cancelWorker := context.WithCancel(context.Background())
+	workerDone := make(chan error, 1)
+	go func() { workerDone <- (research.ScreenWorker{S: f.app.S}).Run(workerContext) }()
+	defer func() { cancelWorker(); <-workerDone }()
+	f.app.WebDir = dir
+	f.app.AdditionalOrigins = append(f.app.AdditionalOrigins, "http://127.0.0.1:8081", "http://localhost:8081")
+	f.sql(t, `UPDATE users SET display_name='驗收管理員' WHERE id=$1`, f.uid)
+	// Ten stocks and an ETF, each with its own price level, so that a
+	// threshold on the close matches some of them.
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind,listed_on) VALUES
+	('2330','驗收台積','twse','stock','2000-01-01'),('2317','驗收鴻海','twse','stock','2000-01-01'),
+	('1101','驗收台泥','twse','stock','2000-01-01'),('1102','驗收亞泥','twse','stock','2000-01-01'),
+	('2603','驗收長榮','twse','stock','2000-01-01'),('2882','驗收國泰金','twse','stock','2000-01-01'),
+	('3008','驗收大立光','twse','stock','2000-01-01'),('6488','驗收環球晶','tpex','stock','2000-01-01'),
+	('8069','驗收元太','tpex','stock','2000-01-01'),('5483','驗收中美晶','tpex','stock','2000-01-01'),
+	('0050','驗收ETF','twse','etf','2000-01-01');
+	INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d,true,'test' FROM generate_series(current_date-600,current_date,'1 day')d WHERE extract(isodow from d)<6;
+	INSERT INTO prices(symbol,date,open,high,low,close,volume,amount,change,market,source,revision)
+	SELECT i.symbol,c.date,b+20*sin(extract(doy from c.date)/12),b+4+20*sin(extract(doy from c.date)/12),b-4+20*sin(extract(doy from c.date)/12),b+2+20*sin(extract(doy from c.date)/12),
+	1000123,100000000,2,i.market,'test',1
+	FROM calendar c CROSS JOIN (SELECT symbol,market,30+(row_number() OVER (ORDER BY symbol))*25 b FROM instruments) i;
+	INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,source,revision) SELECT symbol,date,100,2100,1100,100,'test',2 FROM prices;
+	INSERT INTO broker_daily(symbol,date,top_buy,top_sell,top_k,source,revision) SELECT symbol,date,2000,1000,15,'test',2 FROM prices;
+	INSERT INTO shares(symbol,date,issued,source,revision) SELECT symbol,current_date-600,10000000,'test',3 FROM instruments;`)
+	// A finished Pine Screener scan: two stocks pass, one failed to run.
+	f.sql(t, `WITH job AS (INSERT INTO jobs(kind,state,done,total) VALUES('screening','completed',3,3) RETURNING id),
+	run AS (INSERT INTO screening_runs(user_id,job_id,requested_date,date,definition,engine_version,revision,completed_at)
+		SELECT $1,id,current_date,current_date,'{"markets":["twse"],"pine":{"script_id":0,"name":"驗收指標","timeframe":"1D","bars":500}}','test',1,now() FROM job RETURNING id),
+	day AS (INSERT INTO screening_run_days(run_id,date,universe,completed_at) SELECT id,current_date,'["2330","2317","1101"]',now() FROM run)
+	INSERT INTO screening_results(run_id,date,symbol,status,payload)
+	SELECT run.id,current_date,r.symbol,r.status,jsonb_build_object('symbol',r.symbol,'name',r.name,'market','twse','status',r.status,'error',r.error,
+		'plots',CASE WHEN r.status='matched' THEN jsonb_build_array(jsonb_build_object('id','plot_0','title','收盤','screener',true,'value',r.value,'previous',r.value-1)) END)
+	FROM run CROSS JOIN (VALUES('2330','驗收台積','matched',NULL,102.0),('2317','驗收鴻海','matched',NULL,77.0),('1101','驗收台泥','unknown','指標執行錯誤',NULL)) r(symbol,name,status,error,value)`, f.uid)
+	mux := http.NewServeMux()
+	mux.Handle("/", f.app.Handler())
+	base, _ := url.Parse(f.srv.URL)
+	mux.HandleFunc("GET /__qa/enter", func(w http.ResponseWriter, r *http.Request) {
+		for _, cookie := range f.client.client.Jar.Cookies(base) {
+			c := *cookie
+			c.Path = "/"
+			c.HttpOnly = true
+			c.SameSite = http.SameSiteStrictMode
+			http.SetCookie(w, &c)
+		}
+		http.Redirect(w, r, "/", http.StatusSeeOther)
+	})
+	done := make(chan struct{})
+	var once sync.Once
+	mux.HandleFunc("POST /__qa/finish", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(204); once.Do(func() { close(done) }) })
+	server := &http.Server{Addr: "127.0.0.1:8081", Handler: mux, ReadHeaderTimeout: 5 * time.Second}
+	go func() {
+		if err := server.ListenAndServe(); err != http.ErrServerClosed {
+			t.Log(err)
+			once.Do(func() { close(done) })
+		}
+	}()
+	t.Log("Site preview ready on http://127.0.0.1:8081/__qa/enter")
+	select {
+	case <-done:
+	case <-time.After(60 * time.Minute):
+	}
+	server.Shutdown(context.Background())
+}

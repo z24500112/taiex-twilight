@@ -307,8 +307,7 @@ func (s *Server) watchImport(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, e.Error())
 		return
 	}
-	var added int
-	e = tx.QueryRow(r.Context(), `WITH ins AS(INSERT INTO watchlist_group_members(user_id,group_id,symbol) SELECT $1,g,s FROM unnest($2::bigint[])g CROSS JOIN unnest($3::text[])s ON CONFLICT DO NOTHING RETURNING symbol) SELECT count(DISTINCT symbol) FROM ins`, user(r).ID, ids, syms).Scan(&added)
+	added, e := addWatchMembers(r.Context(), tx, user(r).ID, ids, syms)
 	if e != nil {
 		s.dbError(w, e)
 		return
