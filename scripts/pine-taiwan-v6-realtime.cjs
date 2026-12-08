@@ -171,6 +171,8 @@ async function replay(page, evidence, capture, market) {
     historyBars: history.bars.length, historyEdge: history.edge.bar.time,
     liveStatus: liveRun.status, liveMessage: liveRun.message ?? null, historyStatus: historyRun.status, historyMessage: historyRun.message ?? null,
     liveLogs, historyLogs, closedBars, compared: liveLogs.compared + historyLogs.compared,
+    // What the site logged, for a reader of a failed comparison.
+    siteLive: pineMessages(liveRun.logs, /./).slice(0, 40), siteHistory: pineMessages(historyRun.logs, /./).slice(0, 40),
     differences: liveLogs.differences + historyLogs.differences, passed}
 }
 
