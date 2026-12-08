@@ -96,6 +96,24 @@ func (w *Worker) prepareDatasets(ctx context.Context, j job) error {
 		trading = append(trading, d)
 	}
 	dates.Close()
+	// A session dataset has nothing on a day the market is closed: a range
+	// with trading days gets no item for it. Unknown weekdays stay (see
+	// minuteSessionClosed), and a request for closed days only keeps its
+	// items, which end with the closure as the job's answer.
+	closedDays := map[string]bool{}
+	closed, e := tx.Query(ctx, `SELECT d::date::text FROM generate_series($1::date,$2::date,interval '1 day') d
+ WHERE EXISTS(SELECT 1 FROM market_holidays WHERE date=d::date)
+ OR EXISTS(SELECT 1 FROM calendar WHERE date=d::date AND market='all' AND NOT is_open)
+ OR (EXTRACT(ISODOW FROM d)>=6 AND NOT EXISTS(SELECT 1 FROM calendar WHERE date=d::date AND is_open))`, j.Params.Start, j.Params.End)
+	if e != nil {
+		return e
+	}
+	for closed.Next() {
+		var d string
+		closed.Scan(&d)
+		closedDays[d] = true
+	}
+	closed.Close()
 	completeBranches := map[string]bool{}
 	if j.Params.Purpose == "tracked-branches" && len(trading) > 5 {
 		rows, err := tx.Query(ctx, "SELECT symbol,date::text FROM broker_branch_days WHERE date BETWEEN $1 AND $2", j.Params.Start, trading[5])
@@ -159,6 +177,12 @@ func (w *Worker) prepareDatasets(ctx context.Context, j job) error {
 			add("", id, j.Params.End, j.Params.End)
 			continue
 		}
+		skipClosed := false
+		if sessionDataset(d.ID) {
+			for day := end; !day.Before(dsStart) && !skipClosed; day = day.AddDate(0, 0, -1) {
+				skipClosed = !closedDays[day.Format("2006-01-02")]
+			}
+		}
 		if (d.Batch && len(filter) == 0) || (d.Global && d.Frequency == "day") {
 			batchDays := trading
 			if d.Frequency != "daily" && d.Frequency != "day" {
@@ -216,6 +240,9 @@ func (w *Worker) prepareDatasets(ctx context.Context, j job) error {
 			if d.Frequency == "day" {
 				for day := end; !day.Before(dsStart); day = day.AddDate(0, 0, -1) {
 					date := day.Format("2006-01-02")
+					if skipClosed && closedDays[date] {
+						continue
+					}
 					add(symbol, id, date, date)
 				}
 				continue

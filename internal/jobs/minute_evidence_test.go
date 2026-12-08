@@ -296,3 +296,97 @@ func TestZeroCumulativeVolumeClosesAGap(t *testing.T) {
 		}
 	}
 }
+
+// A closed day has no minute bars and no tape: a history job creates no item
+// for it, so it costs no request and no retry, and an item left from an
+// older job ends without one. News keeps every calendar day.
+func TestSessionDatasetsSkipClosedDays(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	vault, e := security.OpenVault(filepath.Join(t.TempDir(), "master.key"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	encrypted, _ := vault.Encrypt("test-token")
+	// Friday 12-04 and Monday 12-07 trade; 12-08 is a holiday on a weekday.
+	if _, e = s.DB.Exec(ctx, `UPDATE providers SET encrypted_token=$1,enabled=true,sponsor_verified=true,paid_enabled=true,requests_per_hour=6000,official_limit=6000`, encrypted); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('1303','test','twse','stock')`); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = s.DB.Exec(ctx, `INSERT INTO calendar(market,date,is_open,source) VALUES('all','2026-12-04',true,'test'),('all','2026-12-07',true,'test'),('all','2026-12-08',false,'test')`); e != nil {
+		t.Fatal(e)
+	}
+	hits := 0
+	srv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+		hits++
+		rw.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(rw).Encode(map[string]any{"status": 200, "msg": "success", "data": []map[string]any{}})
+	}))
+	defer srv.Close()
+	t.Setenv("FINMIND_BASE_URL", srv.URL+"/api/v4/data")
+	w := Worker{S: s, Vault: vault}
+	p := Params{Purpose: "minute-history", Start: "2026-12-04", End: "2026-12-08", Symbols: []string{"1303"}, Datasets: []string{"TaiwanStockKBar", "TaiwanStockPriceTick", "TaiwanStockNews"}}
+	id, e := QueueDatasets(ctx, s, p, nil)
+	if e != nil {
+		t.Fatal(e)
+	}
+	s.DB.Exec(ctx, `UPDATE jobs SET state='running' WHERE id=$1`, id)
+	if e = w.prepareDatasets(ctx, job{ID: id, Kind: "datasets", Params: p}); e != nil {
+		t.Fatal(e)
+	}
+	days := func(dataset string) string {
+		var out string
+		s.DB.QueryRow(ctx, `SELECT coalesce(string_agg(to_char(start_date,'MM-DD'),' ' ORDER BY start_date),'') FROM job_items WHERE job_id=$1 AND dataset=$2`, id, dataset).Scan(&out)
+		return out
+	}
+	if days("TaiwanStockKBar") != "12-04 12-07" || days("TaiwanStockPriceTick") != "12-04 12-07" || days("TaiwanStockNews") != "12-04 12-05 12-06 12-07 12-08" {
+		t.Fatal("items", days("TaiwanStockKBar"), "|", days("TaiwanStockPriceTick"), "|", days("TaiwanStockNews"))
+	}
+	// An item an older job made for the holiday ends without a request.
+	s.DB.Exec(ctx, `DELETE FROM job_items WHERE job_id=$1`, id)
+	s.DB.Exec(ctx, `INSERT INTO job_items(job_id,symbol,dataset,start_date,end_date) VALUES($1,'1303','TaiwanStockPriceTick','2026-12-08','2026-12-08'),($1,'1303','TaiwanStockKBar','2026-12-06','2026-12-06')`, id)
+	s.DB.Exec(ctx, `UPDATE jobs SET state='running' WHERE id=$1`, id)
+	j := job{ID: id, Kind: "datasets", Params: p}
+	for range 2 {
+		it, e := w.claimItem(ctx, j)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if e = w.downloadItem(ctx, j, it); e != nil {
+			t.Fatal(it.Dataset, e)
+		}
+	}
+	var closed int
+	s.DB.QueryRow(ctx, `SELECT count(*) FROM job_items WHERE job_id=$1 AND state='no_data' AND message LIKE '休市日%'`, id).Scan(&closed)
+	if closed != 2 || hits != 0 {
+		t.Fatal("closed days asked the source", closed, hits)
+	}
+	// A trading day on which the exchange reports no volume has no bars either;
+	// a day with volume is asked.
+	s.DB.Exec(ctx, `INSERT INTO prices(symbol,date,volume,market,source,revision) VALUES('1303','2026-12-04',0,'twse','official',1),('1303','2026-12-07',5000,'twse','official',1)`)
+	s.DB.Exec(ctx, `INSERT INTO job_items(job_id,symbol,dataset,start_date,end_date) VALUES($1,'1303','TaiwanStockKBar','2026-12-04','2026-12-04')`, id)
+	s.DB.Exec(ctx, `UPDATE jobs SET state='running' WHERE id=$1`, id)
+	it, e := w.claimItem(ctx, j)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if e = w.downloadItem(ctx, j, it); e != nil {
+		t.Fatal(e)
+	}
+	var message string
+	s.DB.QueryRow(ctx, `SELECT message FROM job_items WHERE id=$1`, it.ID).Scan(&message)
+	if message != idleSessionMessage || hits != 0 {
+		t.Fatal("zero-volume day asked the source", message, hits)
+	}
+	s.DB.Exec(ctx, `INSERT INTO job_items(job_id,symbol,dataset,start_date,end_date) VALUES($1,'1303','TaiwanStockKBar','2026-12-07','2026-12-07')`, id)
+	s.DB.Exec(ctx, `UPDATE jobs SET state='running' WHERE id=$1`, id)
+	if it, e = w.claimItem(ctx, j); e != nil {
+		t.Fatal(e)
+	}
+	w.downloadItem(ctx, j, it)
+	if hits != 1 {
+		t.Fatal("a traded day was not asked", hits)
+	}
+}

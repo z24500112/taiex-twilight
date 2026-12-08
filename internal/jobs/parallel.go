@@ -194,13 +194,26 @@ func (w *Worker) downloadItem(ctx context.Context, j job, it downloadItem) error
 	if j.Kind == "datasets" && !extended {
 		return w.completeDownload(ctx, j, it, "failed", nil, "資料集不在允許清單", 0, nil)
 	}
-	if extended && d.ID == "TaiwanStockKBar" {
+	if extended && sessionDataset(d.ID) && it.Start == it.End {
 		closed, e := w.minuteSessionClosed(ctx, it.Start)
 		if e != nil {
 			return e
 		}
 		if closed {
-			return w.completeDownload(ctx, j, it, "no_data", nil, closedMinuteMessage, 0, nil)
+			message := closedMinuteMessage
+			if d.ID == "TaiwanStockPriceTick" {
+				message = closedTickMessage
+			}
+			return w.completeDownload(ctx, j, it, "no_data", nil, message, 0, nil)
+		}
+		// The exchange's daily row with zero volume says no trade of any size
+		// happened that day (RefreshRecoveries closes gaps on the same rule).
+		var idle bool
+		if e = w.S.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM prices WHERE symbol=$1 AND date=$2::date AND volume=0)`, it.Symbol, it.Start).Scan(&idle); e != nil {
+			return e
+		}
+		if idle {
+			return w.completeDownload(ctx, j, it, "no_data", nil, idleSessionMessage, 0, nil)
 		}
 	}
 	c, _, e := w.client(ctx)

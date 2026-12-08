@@ -12,6 +12,15 @@ import (
 
 const closedMinuteMessage = "休市日，無分鐘行情；依交易日曆略過本次下載與重試"
 const closedOfficialMessage = "休市日，交易所沒有當日行情可補缺或核對；依交易日曆略過"
+const closedTickMessage = "休市日，無逐筆成交；依交易日曆略過本次下載與重試"
+const idleSessionMessage = "當日成交量為零，沒有分鐘行情與逐筆成交；依日行情略過本次下載"
+
+// sessionDataset reports a per-stock dataset that exists only on trading
+// days: the official minute bars and the tick tape. News and the other
+// per-day datasets keep every calendar day.
+func sessionDataset(id string) bool {
+	return id == "TaiwanStockKBar" || id == "TaiwanStockPriceTick"
+}
 
 // An absent weekday is unknown, not evidence of a holiday. Explicit open
 // sessions take precedence over the usual weekend rule (historical Saturdays).
