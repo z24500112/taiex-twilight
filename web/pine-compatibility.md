@@ -16,6 +16,8 @@
 
 12 月 8 日盤中實測後，使用者選擇方案 B，這 11 列也寫入清單，共 241 列。台積電一分 K 在 10:00 至 10:02 以 TradingView 的延遲行情即時執行（`testdata/pine-tv-taiwan-v6-realtime-20261208.json`，`scripts/pine-taiwan-v6-realtime.cjs`）：延遲行情的每根 K 棒都是整根一次送達，開高低收都是該分鐘第一筆成交，同一根 K 棒沒有盤中更新與還原可以實測。本站用同樣的 K 棒重播，var、varip、EMA、SMA、累計、最高值與 `ta.rci` 的數值全部相同，重載後的歷史 112 個值也全部相同；不同的是 K 棒狀態：TradingView 把整根送達的新 K 棒當成即時 K 棒（`barstate.isnew`、`isconfirmed`、`isrealtime` 同時成立），本站當成歷史 K 棒。改成與 TradingView 相同只需改一行即時更新程式，試算後 169 個值全部相同，但會改變引擎雜湊，須重跑全部引擎報告，所以先列待驗證（`reports/pine-v6-realtime-realtime.json` 記下目前的差異）。同日使用者決定本站進階分析不需要對照 TradingView 的策略，`strategy.max_runup` 與 `strategy.max_runup_percent` 的盤中重算不再實測。其餘每一列仍須通過；清單上的列一旦通過或不在台股 v6 清單，發布檢查會要求移除。發布檢查通過時印出通過與明列待驗證的列數。
 
+**匯率（2026-12-08 決定）：** `request.currency_rate` 採用臺灣銀行牌告即期買賣中價（FinMind `TaiwanExchangeRate`），不與 TradingView 對照。TradingView 用 ICE（`FX_IDC`）報價，兩者來源不同。
+
 **明列待驗證的資料問題（2026-12-08 決定）：** 下列問題不是 Pine 清單的列，記在這裡待資料補齊後再驗。
 
 - 6531 愛普＊ 2021 年 10 月 18 日分割：本站只有分割參考價，缺少原股數與新股數，需要股數的腳本在該檔回報「本站只有分割參考價，缺少原新股數」（12 月 8 日 Pine 腳本通知執行 #11 的唯一錯誤）。
