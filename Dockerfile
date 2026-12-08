@@ -119,9 +119,9 @@ COPY testdata/pine-tv-taiwan-method-dispatch-20261203* testdata/pine-site-taiwan
 COPY reports/pine-taiwan-method-dispatch.json reports/pine-taiwan-method-dispatch-workspace.json /reports/
 COPY testdata/pine-tv-taiwan-collection-loops-20261203* testdata/pine-site-taiwan-collection-loops-20261203* /testdata/
 COPY reports/pine-taiwan-collection-loops.json reports/pine-taiwan-collection-loops-workspace.json /reports/
-COPY testdata/pine-tv-taiwan-adjusted-weeks-20261203* testdata/pine-site-taiwan-adjusted-weeks-20261203* /testdata/
-COPY testdata/pine-tv-taiwan-week-replay-20261203* testdata/pine-site-taiwan-week-replay-20261203* testdata/pine-tv-taiwan-request-bounds-20261203.pine /testdata/
-COPY reports/pine-taiwan-adjusted-weeks.json reports/pine-taiwan-week-replay.json /reports/
+COPY testdata/pine-tv-taiwan-adjusted-weeks-20261203* testdata/pine-site-taiwan-adjusted-weeks-20261203* testdata/pine-site-taiwan-adjusted-weeks-20261208* /testdata/
+COPY testdata/pine-tv-taiwan-week-replay-20261203* testdata/pine-site-taiwan-week-replay-20261203* testdata/pine-site-taiwan-week-replay-20261208* testdata/pine-tv-taiwan-request-bounds-20261203.pine /testdata/
+COPY reports/pine-taiwan-adjusted-weeks.json reports/pine-taiwan-week-replay.json reports/pine-taiwan-adjusted-weeks-current.json reports/pine-taiwan-week-replay-current.json /reports/
 COPY testdata/pine-tv-taiwan-closed-windows-20261203* testdata/pine-site-taiwan-closed-windows-20261203* testdata/pine-official-taiwan-equity-followup-20261202.json.gz /testdata/
 COPY testdata/pine-tv-taiwan-trade-minutes-20261203* testdata/pine-site-taiwan-trade-minutes-20261203* testdata/pine-tv-taiwan-minute-request-depth-20261203* /testdata/
 COPY reports/pine-taiwan-closed-windows.json reports/pine-taiwan-trade-minutes.json /reports/

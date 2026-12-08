@@ -5,19 +5,19 @@
   "through": "2026-11-24",
   "prior_runtime_sha256": "cd5d15b6dda0e1ea67a4dd76174be9e72412d1e179fed92783d05721eb2b39bb",
   "runtime_sha256": "bdfa1ad7162a1266039cde19f544f9ba27fc1b762056ec9cab23afaeb9c86186",
-  "renderer_sha256": "49da3f575966eaea17c4837f080ca9ace92cec34269a14a080b1465278995d5c",
+  "renderer_sha256": "3a2dbe860879b7659b11b3f80988baed6496726c1de3eba8d55dfc4bb6020d5b",
   "evidence": {
     "workspace": {
-      "file": "pine-site-taiwan-adjusted-weeks-20261207-workspace.json.gz",
-      "sha256": "43246d422e0209c9d09a72582f3c6b50f4f494949849f10d22163e41e3b80a31"
+      "file": "pine-site-taiwan-adjusted-weeks-20261208-workspace.json.gz",
+      "sha256": "1eb63540ad8b37e7063817cac59bb353d9e83180a9ae68d99c67f59b258a7659"
     },
     "before": {
       "file": "pine-site-taiwan-adjusted-weeks-20261203-before.json.gz",
       "sha256": "b5a25361cc8836f6074c980a086e659c9519c1892be97f76d1257f661135a3cc"
     },
     "after": {
-      "file": "pine-site-taiwan-adjusted-weeks-20261207-after.json.gz",
-      "sha256": "6eba99347dbcab3975dd36b2e458ec57d10e23a1463fd7c9c2e94b3d277a0d71"
+      "file": "pine-site-taiwan-adjusted-weeks-20261208-after.json.gz",
+      "sha256": "335696a49165d7382450b6e124265bc017be8e36f0ce80c5c376c19f0183f879"
     }
   },
   "totals": {

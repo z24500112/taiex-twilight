@@ -7,8 +7,8 @@ const {executeChart, withPineBrowser} = require('./pine-test-browser.cjs')
 const {pineMessages} = require('./pine-logs.cjs')
 
 // The capture date names the stock page capture and worker replay of the
-// adjusted weeks this replay repeats: 20261207 for the current build.
-async function replay(dist, output, capture = '20261207') {
+// adjusted weeks this replay repeats: 20261208 for the current build.
+async function replay(dist, output, capture = '20261208') {
   assert.ok(dist && output, 'Expected the preview build directory and output JSON path')
   const name = 'pine-tv-taiwan-week-replay-20261203.json'
   const bytes = await input(name), spec = JSON.parse(bytes)

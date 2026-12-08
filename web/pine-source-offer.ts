@@ -57,7 +57,7 @@ function clientSources() {
     'pine-taiwan-function-overloads.json','pine-taiwan-function-overloads-workspace.json',
     'pine-taiwan-method-dispatch.json','pine-taiwan-method-dispatch-workspace.json',
     'pine-taiwan-collection-loops.json','pine-taiwan-collection-loops-workspace.json',
-    'pine-taiwan-adjusted-weeks.json','pine-taiwan-week-replay.json','pine-taiwan-closed-windows.json','pine-taiwan-trade-minutes.json',
+    'pine-taiwan-adjusted-weeks.json','pine-taiwan-week-replay.json','pine-taiwan-adjusted-weeks-current.json','pine-taiwan-week-replay-current.json','pine-taiwan-closed-windows.json','pine-taiwan-trade-minutes.json',
     'pine-taiwan-color-channels.json','pine-taiwan-named-palette-20261203.json','pine-taiwan-currency-codes-20261203.json',
     'pine-taiwan-oca-fills.json','pine-taiwan-mixed-oca-20261203.json','pine-taiwan-strategy-constants-20261203.json',
     'pine-taiwan-cross-market-fills.json','pine-taiwan-field-selectors-v6-20261203.json','pine-taiwan-hourly-arrays.json',
@@ -236,10 +236,10 @@ function clientSources() {
     name==='pine-site-taiwan-closed-windows-20261203-financial-regressions.json.gz'||
     /^pine-site-taiwan-trade-minutes-20261203-(?:exchange\.json|momentum-sources\.json|(?:exchange(?:-without-evidence)?-api|momentum-api|previous-(?:volume|momentum)-report)\.json\.gz)$/.test(name)||
     name==='pine-official-taiwan-equity-followup-20261202.json.gz'||
-    /^pine-site-taiwan-adjusted-weeks-20261203-(?:inputs|workspace|before|after|financial-regressions)\.json\.gz$/.test(name)||
+    /^pine-site-taiwan-adjusted-weeks-2026120[38]-(?:inputs|workspace|before|after|financial-regressions)\.json\.gz$/.test(name)||
     /^pine-tv-taiwan-week-replay-20261203(?:\.json|-logs\.json\.gz)$/.test(name)||
     name==='pine-tv-taiwan-request-bounds-20261203.pine'||
-    /^pine-site-taiwan-week-replay-20261203(?:\.json|-(?:after|workspace)\.json|-financial-regressions\.json\.gz)$/.test(name)||
+    /^pine-site-taiwan-week-replay-2026120[38](?:\.json|-(?:after|workspace)\.json|-financial-regressions\.json\.gz)$/.test(name)||
     /^pine-site-taiwan-filed-source-20261203(?:\.json|-(?:before|quarter|regressions|series-before)\.json\.gz)$/.test(name)||
     /^pine-site-taiwan-fh-source-calendar-20261203(?:\.json|-(?:api|default|before)\.json\.gz)$/.test(name)||
     /^pine-twse-taiwan-fh-sessions-20261203(?:\.json|-raw\.json\.gz)$/.test(name)||
