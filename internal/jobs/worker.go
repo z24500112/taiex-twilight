@@ -129,7 +129,9 @@ func (w *Worker) Run(ctx context.Context) error {
 		go func() { defer close(done); w.runSchedules(scheduleCtx) }()
 		checksDone := make(chan struct{})
 		go func() { defer close(checksDone); w.runTradingGapChecks(scheduleCtx) }()
-		defer func() { stop(); <-done; <-checksDone }()
+		evidenceDone := make(chan struct{})
+		go func() { defer close(evidenceDone); w.runMinuteEvidence(scheduleCtx) }()
+		defer func() { stop(); <-done; <-checksDone; <-evidenceDone }()
 	}
 	lastRefresh := time.Time{}
 	for ctx.Err() == nil {
@@ -185,7 +187,7 @@ func (w *Worker) claim(ctx context.Context) (job, error) {
 // The daily pipeline keeps its order; from class 3 on, jobs of one class take
 // turns, least recently served first, so a request of a few items does not
 // wait for a long backfill of the same class to finish.
-const claimClass = `(CASE WHEN params->>'purpose' IN ('release-repair','intraday-recovery') THEN -1 WHEN params->>'purpose'='chip-market-daily' THEN 2 WHEN params->>'purpose'='chip-history' THEN CASE WHEN NULLIF(params->>'end','')::date>=CURRENT_DATE-30 THEN 4 ELSE 6 END WHEN kind='recalculate' THEN 0 WHEN kind='quality_audit' THEN 1 WHEN kind='official' AND pipeline_id IS NOT NULL THEN 0 WHEN kind='daily' OR (kind='datasets' AND stage='core') THEN 1 WHEN kind='datasets' AND params->>'purpose'='main-window' THEN 2 WHEN kind='official' THEN 2 WHEN kind='datasets' AND COALESCE(jsonb_array_length(NULLIF(params->'symbols','null'::jsonb)),0)>0 THEN 3 WHEN kind='datasets' AND NULLIF(params->>'end','')::date-NULLIF(params->>'start','')::date<=10 THEN 4 WHEN kind='datasets' THEN 5 ELSE 4 END)`
+const claimClass = `(CASE WHEN params->>'purpose' IN ('release-repair','intraday-recovery') THEN -1 WHEN params->>'purpose'='minute-history' THEN 5 WHEN params->>'purpose'='chip-market-daily' THEN 2 WHEN params->>'purpose'='chip-history' THEN CASE WHEN NULLIF(params->>'end','')::date>=CURRENT_DATE-30 THEN 4 ELSE 6 END WHEN kind='recalculate' THEN 0 WHEN kind='quality_audit' THEN 1 WHEN kind='official' AND pipeline_id IS NOT NULL THEN 0 WHEN kind='daily' OR (kind='datasets' AND stage='core') THEN 1 WHEN kind='datasets' AND params->>'purpose'='main-window' THEN 2 WHEN kind='official' THEN 2 WHEN kind='datasets' AND COALESCE(jsonb_array_length(NULLIF(params->'symbols','null'::jsonb)),0)>0 THEN 3 WHEN kind='datasets' AND NULLIF(params->>'end','')::date-NULLIF(params->>'start','')::date<=10 THEN 4 WHEN kind='datasets' THEN 5 ELSE 4 END)`
 
 func (w *Worker) claimAt(ctx context.Context, at time.Time) (job, error) {
 	var j job

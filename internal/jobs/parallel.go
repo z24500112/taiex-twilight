@@ -56,6 +56,20 @@ func (w *Worker) claimItemAt(ctx context.Context, j job, at time.Time) (download
 	return it, e
 }
 func (w *Worker) downloadBatch(ctx context.Context, j job) error {
+	if j.Params.Purpose == "minute-history" {
+		// The minute lane shares the FinMind budget with the download lane: the
+		// long history waits while another lane's daily work is ready to run.
+		var busy bool
+		if e := w.S.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM jobs WHERE id<>$1 AND state IN ('queued','running') AND (next_run IS NULL OR next_run<=now())
+ AND kind NOT IN ('recalculate','quality_audit','mops-income','mops-conferences','mops-function','backtest','screening')
+ AND NOT COALESCE(kind='datasets' AND params->'datasets'='["TaiwanStockKBar"]'::jsonb,false) AND `+claimClass+`<=2)`, j.ID).Scan(&busy); e != nil {
+			return e
+		}
+		if busy {
+			_, e := w.S.DB.Exec(ctx, `UPDATE jobs SET state='waiting',next_run=now()+interval '2 minutes',message='讓出來源額度給每日匯入，稍後續抓分鐘歷史',lease_until=NULL,updated_at=now() WHERE id=$1 AND state='running'`, j.ID)
+			return e
+		}
+	}
 	n := w.parallelism()
 	w.S.DB.Exec(ctx, `UPDATE jobs SET parallelism=$2,started_at=COALESCE(started_at,now()),lease_until=now()+interval '5 minutes' WHERE id=$1`, j.ID, n)
 	var wg sync.WaitGroup
@@ -310,6 +324,13 @@ func (w *Worker) downloadItem(ctx context.Context, j job, it downloadItem) error
 			return w.completeDownload(ctx, j, it, "failed", nil, "資料保存失敗，保留前次資料", ms, nil)
 		}
 		return w.retryItem(ctx, it, e)
+	}
+	if e == nil && it.Dataset == "TaiwanStockKBar" && it.Start == it.End && len(rows) > 0 {
+		// The saved file's quiet minutes need the exchange tape unless the
+		// snapshots certify them; a failure is left to runMinuteEvidence.
+		if _, err := w.checkMinuteEvidence(ctx, c, it.Symbol, it.Start); err != nil {
+			w.minuteEvidenceFailed(ctx, it.Symbol, it.Start, err)
+		}
 	}
 	return e
 }

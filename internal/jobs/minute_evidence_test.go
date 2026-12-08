@@ -1,0 +1,191 @@
+package jobs
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"path/filepath"
+	"sync"
+	"testing"
+	"time"
+
+	"twstock/internal/security"
+)
+
+// A limit-locked day prints no official bar for the minutes nobody traded.
+// Without intraday snapshots, only the exchange tape shows those minutes were
+// quiet; otherwise the 5/15-minute candles holding them lose their volume.
+// Synthetic source responses only.
+func TestMinuteDownloadFetchesTheTapeForQuietMinutes(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	vault, e := security.OpenVault(filepath.Join(t.TempDir(), "master.key"))
+	if e != nil {
+		t.Fatal(e)
+	}
+	encrypted, _ := vault.Encrypt("test-token")
+	if _, e = s.DB.Exec(ctx, `UPDATE providers SET encrypted_token=$1,enabled=true,sponsor_verified=true,paid_enabled=true,requests_per_hour=6000,official_limit=6000`, encrypted); e != nil {
+		t.Fatal(e)
+	}
+	day := "2026-11-24"
+	// 1303 is quiet at 10:45 and 11:06; 2002's tape disagrees with its file;
+	// 2330 traded every minute; 0050 is an ETF, whose tape units are unchecked.
+	quiet := map[string]bool{"10:45": true, "11:06": true}
+	if _, e = s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('1303','quiet','twse','stock'),('2002','disagrees','twse','stock'),('2330','busy','twse','stock'),('0050','etf','twse','etf')`); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = s.DB.Exec(ctx, `INSERT INTO prices(symbol,date,volume,market,source,revision) SELECT symbol,$1::date,1000000,'twse','official',1 FROM instruments`, day); e != nil {
+		t.Fatal(e)
+	}
+	var mu sync.Mutex
+	requests := map[string]int{}
+	srv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		symbol, dataset := q.Get("data_id"), q.Get("dataset")
+		mu.Lock()
+		requests[dataset+" "+symbol]++
+		mu.Unlock()
+		rows := []map[string]any{}
+		for m := 9 * 60; m <= 13*60+30; m++ {
+			clock := fmt.Sprintf("%02d:%02d", m/60, m%60)
+			if (m > 13*60+24 && m < 13*60+30) || (symbol != "2330" && quiet[clock]) {
+				continue
+			}
+			lots := 2
+			if dataset == "TaiwanStockPriceTick" {
+				if symbol == "2002" && clock == "12:00" {
+					lots = 3
+				}
+				// Two trades in the minute.
+				rows = append(rows, map[string]any{"date": day, "stock_id": symbol, "Time": clock + ":01.250", "volume": 1, "deal_price": 249},
+					map[string]any{"date": day, "stock_id": symbol, "Time": clock + ":40", "volume": lots - 1, "deal_price": 249})
+				continue
+			}
+			rows = append(rows, map[string]any{"date": day, "minute": clock + ":00", "stock_id": symbol, "open": 249, "high": 249, "low": 249, "close": 249, "volume": lots})
+		}
+		rw.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(rw).Encode(map[string]any{"status": 200, "msg": "success", "data": rows})
+	}))
+	defer srv.Close()
+	t.Setenv("FINMIND_BASE_URL", srv.URL+"/api/v4/data")
+
+	p := Params{Purpose: "minute-history", Start: day, End: day, Symbols: []string{"1303", "2002", "2330", "0050"}, Datasets: []string{"TaiwanStockKBar"}}
+	id, e := s.Queue(ctx, "datasets", p, nil)
+	if e != nil {
+		t.Fatal(e)
+	}
+	s.DB.Exec(ctx, `UPDATE jobs SET state='running',checkpoint='{"prepared":true}' WHERE id=$1`, id)
+	for _, symbol := range p.Symbols {
+		s.DB.Exec(ctx, `INSERT INTO job_items(job_id,symbol,dataset,start_date,end_date) VALUES($1,$2,'TaiwanStockKBar',$3,$3)`, id, symbol, day)
+	}
+	w := Worker{S: s, Vault: vault}
+	j := job{ID: id, Kind: "datasets", Params: p}
+	for range p.Symbols {
+		it, e := w.claimItem(ctx, j)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if e = w.downloadItem(ctx, j, it); e != nil {
+			t.Fatal(it.Symbol, e)
+		}
+	}
+	status := func(symbol string) (string, bool) {
+		var state string
+		var again bool
+		if e := s.DB.QueryRow(ctx, `SELECT status,next_check IS NOT NULL FROM minute_evidence_checks WHERE symbol=$1 AND date=$2`, symbol, day).Scan(&state, &again); e != nil {
+			t.Fatal(symbol, e)
+		}
+		return state, again
+	}
+	verifiedTo := func(symbol string) string {
+		var until *time.Time
+		s.DB.QueryRow(ctx, `SELECT stock_continuous_verified_until($1,$2::date)`, symbol, day).Scan(&until)
+		if until == nil {
+			return ""
+		}
+		return until.In(time.FixedZone("Taipei", 8*3600)).Format("15:04")
+	}
+	if state, again := status("1303"); state != "verified" || again || verifiedTo("1303") != "13:25" {
+		t.Fatal("quiet minutes left unknown", state, again, verifiedTo("1303"))
+	}
+	if state, again := status("2002"); state != "mismatch" || !again || verifiedTo("2002") != "" {
+		t.Fatal("a disagreeing tape certified quiet minutes", state, again, verifiedTo("2002"))
+	}
+	if state, _ := status("2330"); state != "not_needed" {
+		t.Fatal("busy day", state)
+	}
+	if state, _ := status("0050"); state != "not_applicable" {
+		t.Fatal("ETF", state)
+	}
+	for _, symbol := range []string{"1303", "2002"} {
+		if requests["TaiwanStockKBar "+symbol] != 1 || requests["TaiwanStockPriceTick "+symbol] != 1 {
+			t.Fatal("requests", requests)
+		}
+	}
+	if requests["TaiwanStockPriceTick 2330"] != 0 || requests["TaiwanStockPriceTick 0050"] != 0 {
+		t.Fatal("fetched a tape nothing needed", requests)
+	}
+
+	// A file saved before the check existed is found by the sweep, once.
+	if _, e = s.DB.Exec(ctx, `DELETE FROM minute_evidence_checks WHERE symbol='1303'; DELETE FROM finmind_minute_ticks WHERE symbol='1303'`); e != nil {
+		t.Fatal(e)
+	}
+	if verifiedTo("1303") != "" {
+		t.Fatal("verified without evidence")
+	}
+	n, e := w.sweepMinuteEvidence(ctx)
+	if e != nil || n != 1 {
+		t.Fatal("sweep", n, e)
+	}
+	if state, _ := status("1303"); state != "verified" || requests["TaiwanStockPriceTick 1303"] != 2 {
+		t.Fatal("sweep did not certify", state, requests)
+	}
+	if n, e = w.sweepMinuteEvidence(ctx); e != nil || n != 0 {
+		t.Fatal("sweep repeated finished checks", n, e)
+	}
+	// The disagreeing tape is looked at again once its week has passed.
+	s.DB.Exec(ctx, `UPDATE minute_evidence_checks SET next_check=now()-interval '1 second' WHERE symbol='2002'`)
+	if n, e = w.sweepMinuteEvidence(ctx); e != nil || n != 1 || requests["TaiwanStockPriceTick 2002"] != 2 {
+		t.Fatal("mismatch was not rechecked", n, e, requests)
+	}
+}
+
+// The minute history shares the FinMind budget with the download lane: it
+// waits while a daily import there is ready, but not behind another long
+// historical queue.
+func TestMinuteHistoryYieldsToDailyImports(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	p := Params{Purpose: "minute-history", Start: "2026-01-05", End: "2026-01-05", Symbols: []string{"1303"}, Datasets: []string{"TaiwanStockKBar"}}
+	id, e := s.Queue(ctx, "datasets", p, nil)
+	if e != nil {
+		t.Fatal(e)
+	}
+	run := func() (string, string) {
+		t.Helper()
+		if _, e := s.DB.Exec(ctx, `UPDATE jobs SET state='running',checkpoint='{"prepared":true}' WHERE id=$1`, id); e != nil {
+			t.Fatal(e)
+		}
+		if e := w.downloadBatch(ctx, job{ID: id, Kind: "datasets", Params: p, Prepared: true}); e != nil {
+			t.Fatal(e)
+		}
+		var state, message string
+		s.DB.QueryRow(ctx, `SELECT state,message FROM jobs WHERE id=$1`, id).Scan(&state, &message)
+		return state, message
+	}
+	if _, e = s.Queue(ctx, "datasets", Params{Purpose: "chip-history", Start: "2021-10-04", End: "2021-10-31", Datasets: []string{"TaiwanStockTradingDailyReport"}}, nil); e != nil {
+		t.Fatal(e)
+	}
+	if state, message := run(); state == "waiting" {
+		t.Fatal("waited behind the chip history", message)
+	}
+	if _, e = s.DB.Exec(ctx, `INSERT INTO jobs(kind,params,state,next_run) VALUES('daily','{}','queued',now())`); e != nil {
+		t.Fatal(e)
+	}
+	if state, message := run(); state != "waiting" || message != "讓出來源額度給每日匯入，稍後續抓分鐘歷史" {
+		t.Fatal("did not yield to the daily import", state, message)
+	}
+}
