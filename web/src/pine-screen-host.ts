@@ -79,7 +79,20 @@ const finite = (value:unknown):Value => typeof value==='number' && Number.isFini
 
 async function screen(job:Run): Promise<ScreenResult> {
   const started = performance.now(), scope = new AbortController()
-  const feed = createPineFeed(job.date, read, scope.signal)
+  // One stock's run reads each path once. A script requesting one timeframe
+  // with different windows reads the same source pages (a 91-day page of
+  // one-minute candles is about 5 MB); each reader gets its own copy.
+  const pages = new Map<string,Promise<unknown>>()
+  const once: PineRead = <T>(path:string, options?:RequestInit) => {
+    let page = pages.get(path)
+    if (!page) {
+      const pending: Promise<unknown> = read<unknown>(path, options)
+      pages.set(path, page = pending)
+      pending.catch(() => { if (pages.get(path) === pending) pages.delete(path) })
+    }
+    return page.then(value => structuredClone(value) as T)
+  }
+  const feed = createPineFeed(job.date, once, scope.signal)
   let worker: Worker | undefined
   try {
     const info = indexSymbolInfo(job.symbol) ?? await feed.lookupSymbolInfo(job.symbol)
@@ -97,7 +110,7 @@ async function screen(job:Run): Promise<ScreenResult> {
     }
     const symbolInfo = (feed.symbolInfo?.({symbol:job.symbol} as never) ?? info) as SymbolInfo
     const ticker = typeof symbolInfo.tickerid==='string' ? symbolInfo.tickerid : job.symbol
-    const footprints = footprintSource(job.date, feed, read, scope.signal)
+    const footprints = footprintSource(job.date, feed, once, scope.signal)
     const live = new Worker(shim+runtime,{eval:true})
     worker = live
     let call = 0
@@ -120,13 +133,13 @@ async function screen(job:Run): Promise<ScreenResult> {
             const [a,b,c,d] = message.args
             const data = async () => {
               switch (message.resource) {
-                case 'calendar': return (await read<{items:SessionDate[]}>('/pine-calendar?from='+a+'-01-01&to='+a+'-12-31',{signal:scope.signal})).items
+                case 'calendar': return (await once<{items:SessionDate[]}>('/pine-calendar?from='+a+'-01-01&to='+a+'-12-31',{signal:scope.signal})).items
                 case 'library': return (await read<{source:string}>('/pine-libraries/'+[a,b,String(c)].map(encodeURIComponent).join('/'),{signal:scope.signal})).source
                 case 'bars': return requested(a,b,await feed.loadRange!({symbol:a,timeframe:b},c))
-                case 'events': return loadPineEventDataset(a,b,c,d,job.date,read,scope.signal,a==='forecast'?Date.now():undefined)
+                case 'events': return loadPineEventDataset(a,b,c,d,job.date,once,scope.signal,a==='forecast'?Date.now():undefined)
                 case 'symbol': return indexSymbolInfo(a) ?? feed.lookupSymbolInfo(a)
                 case 'footprints': return footprints(a,b,c)
-                case 'seed': return loadPineSeedBars(a,b,job.date,read,scope.signal)
+                case 'seed': return loadPineSeedBars(a,b,job.date,once,scope.signal)
               }
               throw Error('本站尚未提供這項 Pine 資料請求')
             }
