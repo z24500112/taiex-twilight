@@ -22,6 +22,7 @@ type Worker struct {
 	Vault      *security.Vault
 	calendarMu sync.RWMutex
 	archiveMu  sync.Mutex
+	r4         r4State
 }
 type Schedule struct {
 	Dataset   string `json:"dataset"`
@@ -499,6 +500,7 @@ func (w *Worker) Run(ctx context.Context) error {
 			log.Printf("market recovery: %v", e)
 		}
 		w.progress(ctx)
+		w.r4Tick(ctx, time.Now().In(Taipei))
 		select {
 		case <-ctx.Done():
 			return nil

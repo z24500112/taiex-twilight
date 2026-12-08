@@ -154,6 +154,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/market-data/{symbol}/history", s.protect(s.marketHistory))
 	mux.HandleFunc("GET /api/v1/market-data/{symbol}/quotes", s.protect(s.marketQuotes))
 	mux.HandleFunc("GET /api/v1/market-data/{symbol}/contracts", s.protect(s.marketContracts))
+	mux.HandleFunc("GET /api/v1/market-data/r4", s.protect(s.r4Reading))
 	mux.HandleFunc("POST /api/v1/market-data/import", s.admin(s.marketImport))
 	mux.HandleFunc("GET /api/v1/instruments", s.protect(s.instruments))
 	mux.HandleFunc("GET /api/v1/instruments/export", s.protect(s.marketListExport))

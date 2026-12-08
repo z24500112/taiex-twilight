@@ -13,3 +13,5 @@
 /.claude/settings.local.json
 /reports/20261107-supplementary-coverage-audit*.json
 /.probe-check/
+# The user's R4 handoff material (engine package, workbook, white paper).
+/R4/

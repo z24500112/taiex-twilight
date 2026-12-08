@@ -23,6 +23,7 @@ import (
 	"twstock/internal/pinenotify"
 	"twstock/internal/pinescreen"
 	"twstock/internal/provider"
+	"twstock/internal/r4"
 	"twstock/internal/realtime"
 	"twstock/internal/research"
 	"twstock/internal/security"
@@ -91,6 +92,56 @@ func main() {
 		}
 		origin := env("PUBLIC_ORIGIN", "http://localhost:8080")
 		json.NewEncoder(os.Stdout).Encode(map[string]any{"url": origin + "/#reset-otp=" + token, "expires_at": expires, "message": "僅限交給該管理者本人；仍需原密碼及重新綁定驗證器"})
+		return
+	}
+	if mode == "r4-import" {
+		// Loads the accepted R4 history (2010-01-04..2026-12-04) and the
+		// workbook's C/F wording from the user's handoff package, which is not
+		// in the repository, then publishes every day's reading.
+		if len(os.Args) != 3 {
+			log.Fatal("usage: twstock r4-import 暮盤_R4_工程師程式碼.zip")
+		}
+		f, err := os.Open(os.Args[2])
+		if err != nil {
+			log.Fatal(err)
+		}
+		defer f.Close()
+		st, err := f.Stat()
+		if err != nil {
+			log.Fatal(err)
+		}
+		h, err := r4.ReadHandoff(f, st.Size())
+		if err != nil {
+			log.Fatal(err)
+		}
+		n, err := r4.Repo{DB: s.DB}.Import(ctx, h)
+		if err != nil {
+			log.Fatal(err)
+		}
+		json.NewEncoder(os.Stdout).Encode(map[string]any{"input_days": len(h.Rows), "published_readings": n, "engine": r4.EngineVersion})
+		return
+	}
+	if mode == "r4-market-cap" {
+		// Records a listed market cap (NTD 100 million) the TWSE homepage no
+		// longer shows, e.g. from its weekly report, for a day still waiting.
+		if len(os.Args) != 4 {
+			log.Fatal("usage: twstock r4-market-cap YYYY-MM-DD 億元")
+		}
+		value, err := strconv.ParseFloat(os.Args[3], 64)
+		if err != nil || value <= 0 {
+			log.Fatal("上市總市值須為正數（億元）")
+		}
+		if _, err = time.Parse("2006-01-02", os.Args[2]); err != nil {
+			log.Fatal("日期格式須為 YYYY-MM-DD")
+		}
+		saved, err := r4.Repo{DB: s.DB}.SaveMarketCap(ctx, os.Args[2], value, "manual", "", "")
+		if err != nil {
+			log.Fatal(err)
+		}
+		if !saved {
+			log.Fatal("此日判讀已使用另一個上市總市值，不覆寫")
+		}
+		json.NewEncoder(os.Stdout).Encode(map[string]any{"date": os.Args[2], "market_cap_yi": value})
 		return
 	}
 	if mode == "repair-evidence" {
