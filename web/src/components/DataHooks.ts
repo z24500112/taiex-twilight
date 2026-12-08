@@ -19,6 +19,12 @@ export function useResource<T = any>(path: string | null, interval = 0, scope = 
   return { data: resource?.key === key ? resource.value : null, error: settledPath === key ? error : '', loading: loading || (!!path && settledPath !== key), reload }
 }
 
+// Whether TWSE's regular session (09:00 to 13:30 on a trading day) is under
+// way, by the server's clock and trading calendar; checked every minute.
+export function useMarketSession(enabled = true) {
+ return useResource<{ open: boolean; date: string }>(enabled ? '/market-session' : null, 60000)
+}
+
 // A tab kept open across midnight must drop the old day even if a refresh fails.
 export function useTaipeiDate(){
  const [date,setDate]=useState(today)
