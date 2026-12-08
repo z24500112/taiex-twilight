@@ -6,6 +6,10 @@ backups
 reports/*
 !reports/pine-v6-probe-*.json
 !reports/pine-v6-logs-*.json
+!reports/pine-v6-realtime-*.json
+!reports/pine-taiwan-v6-looks-legend.json
+!reports/pine-taiwan-adjusted-weeks-current.json
+!reports/pine-taiwan-week-replay-current.json
 !reports/pine-series-parity.json
 !reports/pine-strategy-parity.json
 !reports/pine-language-parity.json
