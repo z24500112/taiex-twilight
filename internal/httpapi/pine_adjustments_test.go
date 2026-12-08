@@ -211,12 +211,13 @@ func TestPineAdjustmentRevisionsUseOriginalEffectiveDay(t *testing.T) {
 // A range the provider answered without rows counts as a range without
 // corporate actions for a price-limited stock whose opening gaps beyond the
 // daily limit all fall on recorded actions; an emerging stock still needs a
-// fetch.
+// fetch. Splits include stock dividends, so the ex-rights results need the
+// same evidence as splits and par value changes.
 func TestPineExplicitAdjustmentsReadEmptyAnswers(t *testing.T) {
 	f := recoverySetup(t)
 	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('2330','台積電','twse','stock'),('7799','興櫃股','emerging','stock');
 		INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status,rows)
-		SELECT '',d,s,e,'finmind',st,0 FROM unnest(ARRAY['TaiwanStockSplitPrice','TaiwanStockParValueChange']) d
+		SELECT '',d,s,e,'finmind',st,0 FROM unnest(ARRAY['TaiwanStockSplitPrice','TaiwanStockParValueChange','TaiwanStockDividendResult']) d
 		CROSS JOIN (VALUES (date '2021-08-01',date '2021-12-31','fetched'),(date '2022-01-01',date '2022-03-31','no_data')) v(s,e,st);
 		INSERT INTO prices(symbol,date,open,high,low,close,market,source,revision)
 		SELECT s,d::date,100,101,99,100,m,'test',1 FROM (VALUES ('2330','twse'),('7799','emerging')) x(s,m)
@@ -232,7 +233,7 @@ func TestPineExplicitAdjustmentsReadEmptyAnswers(t *testing.T) {
 		t.Fatalf("unexplained gap: %d %#v", status, out)
 	}
 	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
-		VALUES('TaiwanStockDividendResult','2330','2022-02-14','r','{"stock_id":"2330"}',1)`)
+		VALUES('TaiwanStockDividendResult','2330','2022-02-14','r','{"stock_id":"2330","stock_or_cache_dividend":"除息"}',1)`)
 	if status, out := get("TWSE:2330"); status != 200 {
 		t.Fatalf("gap on a recorded action: %d %#v", status, out)
 	}
