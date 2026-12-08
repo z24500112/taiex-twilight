@@ -1129,7 +1129,7 @@ export function pineWorkerAssets(): Plugin {
     name:'stock-pine-worker',
     configResolved(config) {
       serving=config.command==='serve'
-      enabled=serving||['pine-preview','pine-release'].includes(config.mode)
+      enabled=serving||['pine-preview','pine-release','production'].includes(config.mode)
     },
     async buildStart() {
       if(!enabled){

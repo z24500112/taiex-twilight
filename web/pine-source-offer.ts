@@ -763,8 +763,9 @@ export function pineSourceOffer(): Plugin {
   return {
     name: 'pine-source-offer',
     configResolved(config) {
-      release = config.mode === 'pine-release'
-      preview = ['pine-preview', 'pine-release'].includes(config.mode)
+      // Since the 2026-12-08 release the production build is the release build.
+      release = ['pine-release', 'production'].includes(config.mode)
+      preview = ['pine-preview', 'pine-release', 'production'].includes(config.mode)
       server = !preview && config.command === 'build' && pineServerOffer()
     },
     transformIndexHtml() {

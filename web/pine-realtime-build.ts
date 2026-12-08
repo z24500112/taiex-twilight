@@ -264,10 +264,13 @@ export function adaptPineRealtime(upstream:string) {
           context.rollbackDrawings(previousIndex);
           await this.stockExecuteChartTick(context,previousIndex,false,confirmed,onlySecondary,priceField);
         }
+        // A bar that arrives after the chart went live is a real-time bar, even
+        // when its first update already closes it: TradingView's delayed TWSE
+        // feed delivers each minute that way (new, confirmed and real-time in
+        // one execution; testdata/pine-tv-taiwan-v6-realtime-20261208.json).
         for(let index=previousIndex+1;index<this.data.length;index++){
           context._varSnapshot=this._snapshotVarState(context);
-          if(this.data[index].forming)await this.stockExecuteChartTick(context,index,true,false);
-          else await this._executeIterations(context,this._transpiledCode,index,index+1);
+          await this.stockExecuteChartTick(context,index,true,!this.data[index].forming);
         }
       }
       async updateTail(e){if(this.data.length===0||Array.isArray(this.source))return!1;`],
