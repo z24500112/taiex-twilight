@@ -14,6 +14,10 @@ export function probeRequests(source, ticker) {
     requests.push({kind: 'economic', ticker: country, key: country, field})
   for (const [, name, column] of source.matchAll(/request\.quandl\("([^"]+)", barmerge\.\w+, (\d+)/g))
     requests.push({kind: 'quandl', ticker: name, key: name, field: column})
+  // dividends.future_* and earnings.future_* read the company's next event,
+  // as the Pine runtime asks for it: ['forecast', symbol, 'dividends'].
+  for (const [, field] of source.matchAll(/\b(dividends|earnings)\.future_\w+/g))
+    requests.push({kind: 'forecast', ticker, key: ticker.toUpperCase(), field})
   // Pine Seeds read the site's own published sources (web/src/pine-events.ts).
   for (const [, from, symbol] of source.matchAll(/request\.seed\("([^"]+)", "([^"]+)"/g))
     requests.push({kind: 'seed', ticker: from, key: from, field: symbol})

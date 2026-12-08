@@ -1,0 +1,103 @@
+{
+  "layout": "https://www.tradingview.com/chart/G09bibgs/",
+  "chart": "2330 2,130 ▼ −0.47% Pine 相容性驗證",
+  "program": "pine-tv-taiwan-v6-future-dividends-20261208.pine",
+  "source_sha256": "2243d618b9555cd73dafed888a76e34e54b6b9f4bd50de30c0e47e6f0a0ebee9",
+  "captures": [
+    {
+      "file": "pine-tv-taiwan-v6-future-dividends-20261208-2330-1D.json.gz",
+      "packed_sha256": "aaa1815e0541542e73f95d4543aa37a6fff1281cfb2e456447f5f3385237d0a8",
+      "json_sha256": "fe3d6547e0235689de7b87a3ba8b1afa327dd2ab86afb32a754eff2eef61eb48",
+      "captured": "2026-12-08T12:12:33.943Z",
+      "symbol": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 7862,
+      "plots": 9,
+      "first": "1994-09-05",
+      "last": "2026-12-08",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-future-dividends-20261208-6488-1D.json.gz",
+      "packed_sha256": "78a2aa904be60ba4eb85cdfb8f52e69c2e9051385de466410df8bb52699dc6fc",
+      "json_sha256": "73b52445efcea56a174204b1d77868b63f6e1c4aa4097c59ace4db97465c52c4",
+      "captured": "2026-12-08T12:13:20.968Z",
+      "symbol": "TPEX:6488",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 2938,
+      "plots": 9,
+      "first": "2014-10-28",
+      "last": "2026-12-08",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-future-dividends-20261208-2317-1D.json.gz",
+      "packed_sha256": "ffe3eacbeabfa4787f931ef5ad7b01ccab415edd7141c13c37d0987f6b71542e",
+      "json_sha256": "618e1fe1939224254025c6779395a6273a2b40373b334d7584761bb84edce6e7",
+      "captured": "2026-12-08T12:13:49.427Z",
+      "symbol": "TWSE_DLY:2317",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 8019,
+      "plots": 9,
+      "first": "1994-02-14",
+      "last": "2026-12-08",
+      "console": []
+    },
+    {
+      "file": "pine-tv-taiwan-v6-future-dividends-20261208-0050-1D.json.gz",
+      "packed_sha256": "554660e247a0f246f58a95ca9fe650431f75dcc2db2265f450bf34e3f6e43914",
+      "json_sha256": "375899f79d0d7e5d1f0fee722a2b55c51204ecd3ab097a060083ef5e0235e4bc",
+      "captured": "2026-12-08T12:14:15.008Z",
+      "symbol": "TWSE_DLY:0050",
+      "resolution": "1D",
+      "session": "regular",
+      "dividendsAdjustment": false,
+      "backAdjustment": false,
+      "timezone": "Asia/Taipei",
+      "rows": 5216,
+      "plots": 9,
+      "first": "2005-06-30",
+      "last": "2026-12-08",
+      "console": []
+    }
+  ],
+  "rows": [
+    {
+      "kind": "Variables",
+      "name": "dividends.future_amount",
+      "columns": [
+        "fd_amount"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "dividends.future_ex_date",
+      "columns": [
+        "fd_ex_date"
+      ]
+    },
+    {
+      "kind": "Variables",
+      "name": "dividends.future_pay_date",
+      "columns": [
+        "fd_pay_date"
+      ]
+    }
+  ],
+  "site": {
+    "file": "pine-site-taiwan-v6-future-dividends-20261208-api.json",
+    "sha256": "5720b5acc1be79bf58b6a5151ea0116d9b147ad9ab7d6f88d6df3ea4cc588393"
+  }
+}

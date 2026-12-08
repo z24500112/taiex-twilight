@@ -1,0 +1,17 @@
+//@version=6
+indicator("P v6 future dividends", precision=16, calc_bars_count=10000)
+// The next cash dividend as TradingView knows it on 2026-12-08 after the
+// close: TSMC's 7.000001 on 2026-12-10 and GlobalWafers' on 2026-12-29, Hon Hai
+// and 0050 with none announced. Every bar carries the same values.
+plot(open, "P:open")
+plot(high, "P:high")
+plot(low, "P:low")
+plot(close, "P:close")
+plot(volume, "P:volume")
+plot(time_close, "P:time_close")
+plot(dividends.future_amount, "fd_amount")
+plot(dividends.future_ex_date, "fd_ex_date")
+plot(dividends.future_pay_date, "fd_pay_date")
+// @check Variables/dividends.future_amount fd_amount
+// @check Variables/dividends.future_ex_date fd_ex_date
+// @check Variables/dividends.future_pay_date fd_pay_date
