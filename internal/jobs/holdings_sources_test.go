@@ -206,8 +206,8 @@ func TestMopsInsiderBackfill(t *testing.T) {
 	if status != "no_data" {
 		t.Fatal("no report", status)
 	}
-	// A page of neither kind is MOPS asking to wait: the item is not counted
-	// as tried and the job waits.
+	// A page of neither kind is MOPS asking to wait: the job waits, and the
+	// company-month fails on its fifth such page.
 	s.DB.Exec(ctx, `UPDATE instruments SET market='twse' WHERE symbol='7777'`)
 	id, _ = QueueInsiderHistory(ctx, s, []string{"7777"}, "2026-09", "2026-09")
 	s.DB.Exec(ctx, `UPDATE jobs SET next_run=now()-interval '1 minute' WHERE id=$1`, id)
@@ -223,8 +223,24 @@ func TestMopsInsiderBackfill(t *testing.T) {
 	var attempts int
 	var wait bool
 	s.DB.QueryRow(ctx, `SELECT j.state,j.next_run>now()+interval '5 minutes',i.attempts FROM jobs j JOIN job_items i ON i.job_id=j.id WHERE j.id=$1`, id).Scan(&state, &wait, &attempts)
-	if state != "waiting" || !wait || attempts != 0 {
+	if state != "waiting" || !wait || attempts != 1 {
 		t.Fatal("throttled", state, wait, attempts)
+	}
+	tries := len(asked)
+	for range 8 {
+		s.DB.Exec(ctx, `UPDATE jobs SET next_run=now()-interval '1 minute' WHERE id=$1 AND state='waiting'`, id)
+		j, err := w.claim(ctx)
+		if err != nil {
+			break
+		}
+		if err = w.step(ctx, j); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var item string
+	s.DB.QueryRow(ctx, `SELECT j.state,i.state FROM jobs j JOIN job_items i ON i.job_id=j.id WHERE j.id=$1`, id).Scan(&state, &item)
+	if item != "failed" || state != "completed_with_errors" || len(asked)-tries != insiderPageTries-1 {
+		t.Fatal("unreadable page", state, item, len(asked)-tries)
 	}
 }
 

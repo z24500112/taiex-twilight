@@ -87,6 +87,10 @@ func TestParseInsiderHistory(t *testing.T) {
 	if _, err := ParseInsiderHistory([]byte("<html><body>僅提供86年11月之後資料</body></html>"), "6182", "1996-01-31"); err != ErrNoInsiderReport {
 		t.Fatal("empty page", err)
 	}
+	// A company that has left public offering has no page for any month.
+	if _, err := ParseInsiderHistory([]byte("<html><body><div id=\"div01\"><center><h3>該 8183 公開發行公司不繼續公開發行！</h3></div></body></html>"), "8183", "2026-09-30"); err != ErrNoInsiderReport {
+		t.Fatal("left public offering", err)
+	}
 	if _, err := ParseInsiderHistory([]byte("<html><body>Please try again later</body></html>"), "6182", "2026-09-30"); err == nil || err == ErrNoInsiderReport {
 		t.Fatal("unknown page taken as no report", err)
 	}

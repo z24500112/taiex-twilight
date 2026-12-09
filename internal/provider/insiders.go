@@ -164,7 +164,9 @@ var ErrNoInsiderReport = errors.New("觀測站查無該月董監事持股申報"
 var (
 	insiderHistoryMonth = regexp.MustCompile(`資料年月[:：]\s*(\d{5})`)
 	insiderHistoryRow   = regexp.MustCompile(`(?is)<tr class='(?:odd|even)'[^>]*>(.*?)</tr>`)
-	insiderHistoryEmpty = []string{"查無", "僅提供", "無此公司", "不存在", "尚未申報", "無應揭露"}
+	// "不繼續公開發行": a company that has left public offering (8183 精星
+	// on 2026-12-10) has no page for any month.
+	insiderHistoryEmpty = []string{"查無", "僅提供", "無此公司", "不存在", "尚未申報", "無應揭露", "不繼續公開發行"}
 )
 
 // ParseInsiderHistory reads a stapap1 page of symbol for the month ending on

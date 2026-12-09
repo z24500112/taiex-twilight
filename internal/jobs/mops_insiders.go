@@ -64,6 +64,10 @@ func (w *Worker) scheduleInsiderHistory(ctx context.Context) error {
 }
 
 // insiderHistoryPage reads one company's report of a month; tests replace it.
+// insiderPageTries is how many unreadable MOPS pages one company-month may
+// get before it fails.
+const insiderPageTries = 5
+
 var insiderHistoryPage = func(ctx context.Context, o *provider.Official, symbol string, year int, month time.Month) ([]byte, error) {
 	return o.InsiderHistoryPage(ctx, symbol, year, month)
 }
@@ -170,14 +174,20 @@ func (w *Worker) mopsInsiderStep(ctx context.Context, j job) error {
 	}
 	var cooldown *store.SourceCooldownError
 	if errors.As(err, &cooldown) || err != nil && page != nil {
-		// The exchange asked to wait, or MOPS answered with a page of neither
-		// kind (it does when it is queried too often): the item is not
-		// counted as tried, and the job waits.
+		// The exchange asked to wait (the item is not counted as tried), or
+		// MOPS answered with a page of neither kind, as it does when queried
+		// too often: the job waits. A company whose page stays unreadable
+		// fails on its fifth try, so that one page cannot hold the job.
 		delay := 10 * time.Minute
 		if cooldown != nil {
 			delay = max(cooldown.RetryAfter, time.Minute)
+			w.S.DB.Exec(ctx, "UPDATE job_items SET state='pending',attempts=attempts-1 WHERE id=$1", id)
+		} else if attempts >= insiderPageTries-1 {
+			return w.itemSourceResult(ctx, j, id, symbol, InsiderHoldingsDataset, date, date, "failed", 0,
+				fmt.Sprintf("觀測站連續 %d 次回覆無法辨識的頁面：%v", insiderPageTries, err), "mops")
+		} else {
+			w.S.DB.Exec(ctx, "UPDATE job_items SET state='pending' WHERE id=$1", id)
 		}
-		w.S.DB.Exec(ctx, "UPDATE job_items SET state='pending',attempts=attempts-1 WHERE id=$1", id)
 		_, saveErr := w.S.DB.Exec(ctx, `UPDATE jobs SET state='waiting',next_run=now()+$2*interval '1 second',message=$3,lease_until=NULL,updated_at=now() WHERE id=$1 AND state='running'`,
 			j.ID, delay.Seconds(), "觀測站要求暫緩："+err.Error())
 		return saveErr
