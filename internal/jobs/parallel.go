@@ -70,6 +70,20 @@ func (w *Worker) downloadBatch(ctx context.Context, j job) error {
 			return e
 		}
 	}
+	if j.Params.Purpose == chipHistoryPurpose {
+		// The 2026 minute history goes before the old chip history (user,
+		// 2026-12-09): a chip-history range older than a month waits while a
+		// minute-history job is ready to run. Recent ranges are not held back.
+		var yield bool
+		if e := w.S.DB.QueryRow(ctx, `SELECT NULLIF($1,'')::date<CURRENT_DATE-30 AND EXISTS(SELECT 1 FROM jobs WHERE params->>'purpose'='minute-history'
+ AND (state IN ('queued','running') OR state='waiting' AND (next_run IS NULL OR next_run<=now())))`, j.Params.End).Scan(&yield); e != nil {
+			return e
+		}
+		if yield {
+			_, e := w.S.DB.Exec(ctx, `UPDATE jobs SET state='waiting',next_run=now()+interval '2 minutes',message='讓出來源額度給 2026 分鐘歷史回補，稍後續抓籌碼歷史',lease_until=NULL,updated_at=now() WHERE id=$1 AND state='running'`, j.ID)
+			return e
+		}
+	}
 	n := w.parallelism()
 	w.S.DB.Exec(ctx, `UPDATE jobs SET parallelism=$2,started_at=COALESCE(started_at,now()),lease_until=now()+interval '5 minutes' WHERE id=$1`, j.ID, n)
 	var wg sync.WaitGroup

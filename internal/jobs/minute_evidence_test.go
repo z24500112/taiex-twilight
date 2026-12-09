@@ -191,6 +191,52 @@ func TestMinuteHistoryYieldsToDailyImports(t *testing.T) {
 	}
 }
 
+// The 2026 minute history goes first (user, 2026-12-09): old chip history
+// waits while a minute-history job is ready, recent chip history does not,
+// and neither waits once the minute history has nothing ready.
+func TestOldChipHistoryYieldsToMinuteHistory(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	old := Params{Purpose: "chip-history", Start: "2021-10-04", End: "2021-10-31", Datasets: []string{"TaiwanStockTradingDailyReport"}}
+	recent := Params{Purpose: "chip-history", Start: time.Now().AddDate(0, 0, -7).Format("2006-01-02"), End: time.Now().AddDate(0, 0, -1).Format("2006-01-02"), Datasets: []string{"TaiwanStockTradingDailyReport"}}
+	run := func(p Params) (string, string) {
+		t.Helper()
+		id, e := s.Queue(ctx, "datasets", p, nil)
+		if e != nil {
+			t.Fatal(e)
+		}
+		if _, e := s.DB.Exec(ctx, `UPDATE jobs SET state='running',checkpoint='{"prepared":true}' WHERE id=$1`, id); e != nil {
+			t.Fatal(e)
+		}
+		if e := w.downloadBatch(ctx, job{ID: id, Kind: "datasets", Params: p, Prepared: true}); e != nil {
+			t.Fatal(e)
+		}
+		var state, message string
+		s.DB.QueryRow(ctx, `SELECT state,message FROM jobs WHERE id=$1`, id).Scan(&state, &message)
+		return state, message
+	}
+	minute, e := s.Queue(ctx, "datasets", Params{Purpose: "minute-history", Start: "2026-11-02", End: "2026-11-30", Symbols: []string{"2330"}, Datasets: []string{"TaiwanStockKBar"}}, nil)
+	if e != nil {
+		t.Fatal(e)
+	}
+	if state, message := run(old); state != "waiting" || message != "讓出來源額度給 2026 分鐘歷史回補，稍後續抓籌碼歷史" {
+		t.Fatal("old chip history did not yield", state, message)
+	}
+	if state, message := run(recent); state == "waiting" {
+		t.Fatal("recent chip history yielded", message)
+	}
+	// The minute history waits for its own budget turn later: nothing ready.
+	s.DB.Exec(ctx, `UPDATE jobs SET state='waiting',next_run=now()+interval '5 minutes' WHERE id=$1`, minute)
+	if state, message := run(old); state == "waiting" {
+		t.Fatal("yielded to a minute history that is not ready", message)
+	}
+	s.DB.Exec(ctx, `UPDATE jobs SET state='completed' WHERE id=$1`, minute)
+	if state, message := run(old); state == "waiting" {
+		t.Fatal("yielded after the minute history finished", message)
+	}
+}
+
 // A volatile close extends the call auction to 13:33 (1519 on 2026-07-31,
 // 5274 on 2026-11-04, 6223 on 2026-01-30), and the tape then trades at 13:33.
 func TestListedTapeKeepsAnExtendedClose(t *testing.T) {
