@@ -226,8 +226,8 @@ const captures={
 // The current build is measured on a new stock page capture and worker
 // replay. The run before the fix, on the 2026-12-03 capture, stays history.
 export const currentCaptures={...captures,
-  workspace:{file:packed('workspace','20261208'),sha256:'0b0d8b53a10255175b7a5636f58e8c5d71c372e077c89cdbbae9c095895ebe59'},
-  after:{file:packed('after','20261208'),sha256:'ef244ee6daf7de6b78f4e0d70be0cb44fbadcc2a267ac7494131858ffd452ebf'},
+  workspace:{file:packed('workspace','20261208'),sha256:'cafa27b1e4c586128c7e5e4602e77db98ba39ee91778145d27985bbf692f5b56'},
+  after:{file:packed('after','20261208'),sha256:'df124b8effeaca9911d4237898f1b3adc344a2a8a9fe2af28c079a4d5e9a349d'},
 }
 const packaged=new URL('../testdata/',import.meta.url)
 const root=fileURLToPath(existsSync(packaged)?packaged:new URL('../../testdata/',import.meta.url))

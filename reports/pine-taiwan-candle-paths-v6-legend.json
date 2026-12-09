@@ -1,6 +1,6 @@
 {
   "runtime_sha256": "42fe10954b510faa6866a2e8bcd51598498e121c10c3cc5ba15126ea872754bc",
-  "renderer_sha256": "350e4137cfcb7acc904de8be04006876fa867b2012538352415fd19353654112",
+  "renderer_sha256": "d74798b17400fa041143d7fb29e12d1914cd1cf6c339779ed76b0a2437f4b9df",
   "fixture": "pine-tv-taiwan-candle-paths-20261127.json",
   "fixture_sha256": "4d93f3cf911e52960ff3dc265b83f4f9960aaecfc2b3f1350cff06714f5bf48f",
   "cutoff": "2026-11-26",
