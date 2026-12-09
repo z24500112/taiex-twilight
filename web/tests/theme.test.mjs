@@ -65,6 +65,31 @@ test('the light tokens keep text at 4.5:1 on the page and its panels', () => {
   assert.equal(island['--panel'], `var(${panel})`)
 })
 
+// Found on the live site (2026-12-09): the signal and status badges' tinted
+// backgrounds came out mid-tone in the light theme, under text of the same
+// hue (籌碼轉空 4.03:1). Every badge keeps 4.5:1 on a white panel.
+test('every badge keeps its text readable on its tint in the light theme', () => {
+  const css = readFileSync(new URL('../src/theme.css', import.meta.url), 'utf8')
+  const light = Object.fromEntries([...css.slice(css.indexOf(':root[data-theme="light"]{')).match(/\{([^}]*)\}/)[1].matchAll(/(--[\w-]+):([^;]+)/g)].map(m => [m[1], m[2].trim()]))
+  const style = readFileSync(new URL('../src/style.css', import.meta.url), 'utf8')
+  const base = style.match(/(?:^|\})\.badge\{([^}]*)\}/)[1]
+  const token = (body, prop) => body.match(new RegExp('(?:^|;)' + prop + ':var\\((--[\\w-]+)\\)'))?.[1]
+  const rgba = hex => { const h = hex.slice(1); return {rgb: [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)), a: h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1} }
+  const over = (top, under) => top.rgb.map((c, i) => Math.round(c * top.a + under[i] * (1 - top.a)))
+  const toHex = rgb => '#' + rgb.map(c => c.toString(16).padStart(2, '0')).join('')
+  const rules = [['.badge', base], ...[...style.matchAll(/\.badge\.([\w.,\s-]+?)\{([^}]*)\}/g)].map(m => ['.badge.' + m[1], m[2]])]
+  let checked = 0
+  for (const [selector, body] of rules) {
+    const color = token(body, 'color') ?? token(base, 'color'), background = token(body, 'background') ?? token(base, 'background')
+    if (!color || !background) continue
+    const bg = toHex(over(rgba(light[background]), [255, 255, 255]))
+    const ink = toHex(over(rgba(light[color]), rgba(bg).rgb))
+    assert.ok(contrast(ink, bg) >= 4.5, `${selector} ${light[color]} on ${light[background]}: ${contrast(ink, bg).toFixed(2)}:1`)
+    checked++
+  }
+  assert.ok(checked >= 10, 'badge rules found: ' + checked)
+})
+
 test('theme-init applies the saved theme before the first paint', () => {
   const source = readFileSync(new URL('../public/theme-init.js', import.meta.url), 'utf8')
   const run = ({saved, light = false, storageFails = false, media = true}) => {

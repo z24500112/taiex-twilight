@@ -176,6 +176,7 @@ label{display:block;font-size:12px;color:var(--n-78b);margin-bottom:17px}input,s
 .workbench-header label input,.workbench-header label select{box-sizing:border-box;height:41px}
 .workbench-header>button{align-self:flex-end}
 .pine-screener-bar label input,.pine-screener-bar label select,.pine-screener-bar>button{box-sizing:border-box;height:41px}
+.condition-top>select,.condition-top>button,.notify-script-tools>select,.notify-script-tools>button{box-sizing:border-box;height:40px}
 @media(max-width:680px){.filter-bar>select{flex:1 1 calc(50% - 4px)}}
 /* Labels in a row drop the bottom margin of a stacked form label, which
    pushed their control off the row's centre line. */
