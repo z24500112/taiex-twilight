@@ -183,6 +183,20 @@ function layoutIssues({theme}) {
     const disabled = el.closest(':disabled, [aria-disabled="true"]')
     if (!disabled && ratio < (large ? 3 : 4.5)) add('contrast', el, `對比 ${ratio.toFixed(2)}:1（${s.color} / ${bg ? `rgb(${Math.round(bg.r)} ${Math.round(bg.g)} ${Math.round(bg.b)})` : '?'}）`)
   }
+  // Chart text drawn in SVG: against its own outline when it has one (a halo
+  // painted under the text), otherwise against the chart's background.
+  for (const text of document.querySelectorAll('svg text')) {
+    const r = text.getBoundingClientRect(), s = style(text)
+    if (!r.width || !r.height || s.visibility === 'hidden' || s.display === 'none' || !text.textContent.trim()) continue
+    const fill = rgba(s.fill)
+    if (!fill || fill.a === 0) continue
+    const halo = s.stroke !== 'none' && parseFloat(s.strokeWidth) >= 1 ? rgba(s.stroke) : null
+    const bg = halo && halo.a > 0.5 ? {...halo, a: 1} : backdrop(text.closest('svg'))
+    if (!bg) continue
+    const ink = mix(fill, bg), [hi, lo] = [lum(ink), lum(bg)].sort((a, b) => b - a)
+    const ratio = (hi + 0.05) / (lo + 0.05)
+    if (ratio < 3) add('contrast', text, `圖表文字對比 ${ratio.toFixed(2)}:1（${s.fill}${halo ? ' 描邊 ' + s.stroke : ''}）`)
+  }
   return issues
 }
 module.exports = {layoutIssues}

@@ -1,4 +1,4 @@
-import {tone} from '../theme-colors'
+import {tone,toneTheme} from '../theme-colors'
 import type {KeyboardEvent, MouseEvent, PointerEvent} from 'react'
 import {formatLots,formatPrice} from '../chart'
 import {volumeColors,volumeRatioMax,type VolumePoint} from '../volume'
@@ -6,7 +6,10 @@ import {linePath} from './TechnicalPanels'
 import {volumeBarLabels,type VolumeLabelValue} from '../volume-labels'
 
 export function VolumeLabels({values,selectedKey,left,right,top,bottom,maximum}:{values:VolumeLabelValue[];selectedKey:string;left:number;right:number;top:number;bottom:number;maximum:number}) {
-  return <g data-testid="volume-percent-labels" pointerEvents="none" aria-label="五期均量百分比整數標示">{volumeBarLabels(values,selectedKey,{left,right,top,bottom},maximum).map(p=><text key={p.key} data-date={p.key} data-selected={p.key===selectedKey?'true':'false'} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" fill={tone('#fff')} stroke={tone('#10202b')} strokeWidth="2" paintOrder="stroke" fontSize="11" fontFamily="sans-serif">{p.text}</text>)}</g>
+  // Light text on a dark halo in the dark theme; on the light page the halo
+  // turns white, so the text turns dark (converting both would leave white on white).
+  const label=toneTheme()==='light'?{fill:'#1c2430',halo:'#ffffff'}:{fill:'#fff',halo:'#10202b'}
+  return <g data-testid="volume-percent-labels" pointerEvents="none" aria-label="五期均量百分比整數標示">{volumeBarLabels(values,selectedKey,{left,right,top,bottom},maximum).map(p=><text key={p.key} data-date={p.key} data-selected={p.key===selectedKey?'true':'false'} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" fill={label.fill} stroke={label.halo} strokeWidth="2" paintOrder="stroke" fontSize="11" fontFamily="sans-serif">{p.text}</text>)}</g>
 }
 
 export function volumeTooltip(point?:VolumePoint){
