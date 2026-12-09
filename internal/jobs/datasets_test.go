@@ -3,6 +3,7 @@ package jobs
 import (
 	"context"
 	"errors"
+	"strings"
 	"testing"
 	"time"
 	"twstock/internal/provider"
@@ -223,5 +224,49 @@ func TestEventDatasetsAskOncePerSymbol(t *testing.T) {
 	s.DB.QueryRow(ctx, `SELECT count(*) FROM job_items WHERE job_id=$1 AND dataset='TaiwanStockShareholding'`, id).Scan(&quarters)
 	if quarters < 4 {
 		t.Fatalf("shareholding asked in %d windows, want quarterly windows", quarters)
+	}
+}
+
+// The institutional history backfill asks for a stock's year at a time, and
+// the dealers' single line before 2014-12 ("Dealer") is saved as their trading.
+func TestInstitutionalHistoryBackfill(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	w := Worker{S: s}
+	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('2330','台積電','twse','stock') ON CONFLICT DO NOTHING`); err != nil {
+		t.Fatal(err)
+	}
+	p := Params{Purpose: InstitutionalHistoryPurpose, Start: "2012-05-01", End: "2014-07-31", Datasets: []string{"TaiwanStockInstitutionalInvestorsBuySell"}, Symbols: []string{"2330"}}
+	id, err := QueueDatasets(ctx, s, p, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s.DB.Exec(ctx, "UPDATE jobs SET state='running' WHERE id=$1", id)
+	if err = w.prepareDatasets(ctx, job{ID: id, Params: p}); err != nil {
+		t.Fatal(err)
+	}
+	rows, err := s.DB.Query(ctx, `SELECT start_date::text||'～'||end_date::text FROM job_items WHERE job_id=$1 ORDER BY start_date`, id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var spans []string
+	for rows.Next() {
+		var span string
+		rows.Scan(&span)
+		spans = append(spans, span)
+	}
+	rows.Close()
+	if want := []string{"2012-05-01～2012-07-31", "2012-08-01～2013-07-31", "2013-08-01～2014-07-31"}; strings.Join(spans, " ") != strings.Join(want, " ") {
+		t.Fatal("windows", spans)
+	}
+	day := []map[string]any{{"date": "2013-03-01", "name": "Foreign_Investor", "buy": 3000., "sell": 1000.},
+		{"date": "2013-03-01", "name": "Investment_Trust", "buy": 200., "sell": 0.}, {"date": "2013-03-01", "name": "Dealer", "buy": 5000., "sell": 7000.}}
+	if err = w.saveDataset(ctx, "2330", "institutions", day); err != nil {
+		t.Fatal(err)
+	}
+	var buy, sell *int64
+	s.DB.QueryRow(ctx, `SELECT dealer_buy,dealer_sell FROM institutional WHERE symbol='2330' AND date='2013-03-01'`).Scan(&buy, &sell)
+	if buy == nil || sell == nil || *buy != 5000 || *sell != 7000 {
+		t.Fatal("dealer before 2014-12", buy, sell)
 	}
 }

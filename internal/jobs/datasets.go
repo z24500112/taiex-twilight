@@ -60,6 +60,12 @@ func (w *Worker) datasetStep(ctx context.Context, j job) error {
 	return w.downloadBatch(ctx, j)
 }
 
+// InstitutionalHistoryPurpose marks the backfill of the institutional net
+// buying before the five-year window (from 2012-05, the first day FinMind
+// has), which the dealer holding estimate sums from: one request covers a
+// stock's year instead of a quarter.
+const InstitutionalHistoryPurpose = "institutional-history"
+
 func (w *Worker) prepareDatasets(ctx context.Context, j job) error {
 	if j.Params.Start == "" {
 		j.Params.Start = store.TaipeiNow().AddDate(-5, 0, 0).Format("2006-01-02")
@@ -255,8 +261,12 @@ func (w *Worker) prepareDatasets(ctx context.Context, j job) error {
 				add(symbol, id, dsStart.Format("2006-01-02"), end.Format("2006-01-02"))
 				continue
 			}
+			months := 3
+			if j.Params.Purpose == InstitutionalHistoryPurpose {
+				months = 12
+			}
 			for to := end; !to.Before(dsStart); {
-				from := to.AddDate(0, -3, 1)
+				from := to.AddDate(0, -months, 1)
 				if from.Before(dsStart) {
 					from = dsStart
 				}

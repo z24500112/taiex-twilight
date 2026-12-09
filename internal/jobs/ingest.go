@@ -192,7 +192,8 @@ func (w *Worker) saveDataset(ctx context.Context, symbol, dataset string, rows [
 				case "Foreign_Investor", "Foreign_Dealer_Self":
 					add(&fb, buy)
 					add(&fs, sell)
-				case "Dealer_self", "Dealer_Hedging":
+				// Before 2014-12-01 the dealers' trading is one line, "Dealer".
+				case "Dealer_self", "Dealer_Hedging", "Dealer":
 					add(&db, buy)
 					add(&ds, sell)
 				}
