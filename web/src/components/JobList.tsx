@@ -11,7 +11,7 @@ const purposes: Record<string, string> = {
   'chip-history': '主力分點歷史', 'chip-history-core': '主力分點歷史', 'chip-market-daily': '主力每日', 'tracked-branches': '追蹤分點',
   'main-window': '主要區間', 'daily-gap-retry': '每日缺口重試', 'auto-quality': '自動查核', 'daily-quality': '每日查核',
   'scheduled-quality': '排程查核', 'deferred-quality': '延後查核', 'auto-analysis': '自動重算', 'current-analysis': '最新日重算',
-  'daily-analysis': '每日重算', 'daily-core': '每日核心', 'history-gaps': '歷史缺口', 'release-daily': '每日發布',
+  'daily-analysis': '每日重算', 'daily-core': '每日核心', 'history-gaps': '歷史缺口', 'release-daily': '每日發布', 'insider-history': '董監持股歷史',
 }
 
 export const userTaskKinds = ['screening', 'backtest']
