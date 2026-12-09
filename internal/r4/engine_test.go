@@ -106,7 +106,7 @@ func TestDeclineWaveBoundaries(t *testing.T) {
 	}
 	for _, c := range cases {
 		rows := flat(c.closes...)
-		waves := declineWaves(rows, cents2(rows))
+		waves, _ := declineWaves(rows, cents2(rows))
 		for i, want := range c.downDays {
 			if waves[i].down != want {
 				t.Errorf("%v day %d down=%v, want %v", c.closes, i, waves[i].down, want)
@@ -122,7 +122,8 @@ func TestMotherTargetIsInclusive(t *testing.T) {
 	}{{9775, true}, {9774, false}} {
 		rows := flat(10000, 8500, c.last)
 		cs := cents2(rows)
-		obs, mothers, e := observe(rows, cs, declineWaves(rows, cs), dayFeatures(rows, cs))
+		waves, _ := declineWaves(rows, cs)
+		obs, mothers, e := observe(rows, cs, waves, dayFeatures(rows, cs))
 		if e != nil {
 			t.Fatal(e)
 		}

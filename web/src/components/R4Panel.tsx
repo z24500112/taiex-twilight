@@ -1,5 +1,5 @@
 import {useResource} from './DataHooks'
-import {r4Date,r4Factor,r4Factors,r4Missing,r4NoticeLine,r4Number,r4Path,r4Status,r4Tone,type R4Answer,type R4Response} from '../r4'
+import {r4Date,r4ExportPath,r4Factor,r4Factors,r4Missing,r4NoticeLine,r4Number,r4Path,r4Status,r4Tone,type R4Answer,type R4Response} from '../r4'
 
 function Answer({title,answer}:{title:string;answer:R4Answer}){
  const tone=r4Tone(answer)
@@ -12,7 +12,7 @@ export function R4Panel({date}:{date:string}){
  const res=useResource<R4Response>(r4Path(date),60000)
  const data=res.data,p=data?.reading,status=data?r4Status(data,date):''
  return <aside className="market-r4" aria-label="R4 崩盤破底反轉判讀">
-  <div className="r4-head"><span>R4 崩盤破底反轉判讀</span>{p&&<time>資料日 {r4Date(p.asOf)}</time>}</div>
+  <div className="r4-head"><span>R4 崩盤破底反轉判讀</span>{p&&<span className="r4-head-side"><time>資料日 {r4Date(p.asOf)}</time><a className="r4-export" href={r4ExportPath(p.asOf)} download title="下載與原 R4 Excel 相同格式的全部指標，資料至此日">匯出 Excel</a></span>}</div>
   {res.error&&!data&&<p className="r4-status">{res.error}</p>}
   {!data&&!res.error&&<p className="r4-status">讀取判讀…</p>}
   {p&&<>

@@ -12,8 +12,17 @@ type waveDay struct {
 	eventID string
 }
 
-func declineWaves(rows []Row, c []int64) []waveDay {
+// waveEvent is one 15% decline of the wave tracker: its peak, the first
+// close at least 15% below it, the lowest close so far and the reset.
+type waveEvent struct {
+	id                         string
+	peak, cross, trough, reset int // reset is -1 while the decline lasts
+}
+
+func declineWaves(rows []Row, c []int64) ([]waveDay, []*waveEvent) {
 	out := make([]waveDay, len(rows))
+	var events []*waveEvent
+	var current *waveEvent
 	down, peak, low, event := false, 0, -1, ""
 	for i, x := range c {
 		if !down {
@@ -23,18 +32,22 @@ func declineWaves(rows []Row, c []int64) []waveDay {
 			if x*100 <= c[peak]*85 {
 				down, low = true, i
 				event = rows[peak].Date + "__" + rows[i].Date
+				current = &waveEvent{id: event, peak: peak, cross: i, trough: i, reset: -1}
+				events = append(events, current)
 			}
 		} else {
 			if x < c[low] {
 				low = i
+				current.trough = i
 			}
 			if x*100 > c[low]*115 {
-				down, peak, low, event = false, i, -1, ""
+				current.reset = i
+				down, peak, low, event, current = false, i, -1, "", nil
 			}
 		}
 		out[i] = waveDay{down, peak, event}
 	}
-	return out
+	return out, events
 }
 
 // mother is one qualifying decline ("母波"). Its closing low runs down until

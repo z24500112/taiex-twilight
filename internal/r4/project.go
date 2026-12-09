@@ -1,6 +1,9 @@
 package r4
 
-import "sort"
+import (
+	"fmt"
+	"sort"
+)
 
 // State codes of the main bottom state.
 const (
@@ -50,6 +53,13 @@ type projected struct {
 	code   int // 0 without a main state
 	scope  string
 	source *Notice
+	// start is the first day of the current main state: the day its code,
+	// notice or wave last changed.
+	start string
+	// breaks counts the separated closing breaks seen since a rebreak
+	// warning was issued (state 3 only).
+	breaks   int
+	deferEnd bool
 }
 
 const (
@@ -103,6 +113,11 @@ func (e *engine) project(notices []*Notice) []projected {
 	}
 	out := make([]projected, len(e.rows))
 	var active *Notice
+	// tracker follows separated breaks below a rebreak warning's locked low.
+	const waitFirst, downLeg, armed = 0, 1, 2
+	var phase, breaks int
+	var level, legLow int64
+	signature, start := "", ""
 	end := func(i int, reason string) {
 		active.DisplayEndDate, active.DisplayEndReason = e.rows[i].Date, reason
 		active = nil
@@ -122,6 +137,21 @@ func (e *engine) project(notices []*Notice) []projected {
 					deferEnd = true
 				}
 			case StateRebreak:
+				if i > active.Index {
+					x := e.c[i]
+					switch {
+					case phase == waitFirst && x < level:
+						phase, breaks, legLow = downLeg, 1, x
+					case phase == downLeg:
+						if x < legLow {
+							legLow = x
+						} else if 100*x >= 102*legLow {
+							phase, level = armed, legLow
+						}
+					case phase == armed && x < level:
+						phase, breaks, legLow = downLeg, breaks+1, x
+					}
+				}
 				if o.eventID == active.EventID && o.targetToday {
 					end(i, "mother_target_complete")
 				}
@@ -146,6 +176,9 @@ func (e *engine) project(notices []*Notice) []projected {
 			}
 			active, deferEnd = winner, false
 			winner.IsDisplayed = true
+			if winner.StateCode == StateRebreak {
+				phase, breaks, level = waitFirst, 0, winner.lockedLow
+			}
 		}
 		var p projected
 		switch {
@@ -162,6 +195,17 @@ func (e *engine) project(notices []*Notice) []projected {
 			p = projected{code: StateUndecided, scope: scopeMonitoring}
 		default:
 			p.scope = scopeNone
+		}
+		source := ""
+		if p.source != nil {
+			source = p.source.ID
+		}
+		if sig := fmt.Sprint(p.code, "|", source, "|", o.eventID); sig != signature {
+			signature, start = sig, e.rows[i].Date
+		}
+		p.start, p.deferEnd = start, deferEnd
+		if p.code == StateRebreak {
+			p.breaks = breaks
 		}
 		out[i] = p
 		if deferEnd {

@@ -14,6 +14,7 @@ type engine struct {
 	rows    []Row
 	c, lows []int64 // closes and intraday lows in cents
 	waves   []waveDay
+	events  []*waveEvent
 	days    []dayFeature
 	obs     []observation
 	mothers map[string]*mother
@@ -25,6 +26,12 @@ type Result struct {
 	days    []day // evaluation days, in date order
 	notices []*Notice
 	byDate  map[string]int
+
+	// For the workbook: the engine state of every row.
+	e        *engine
+	crash    []crashDay
+	families []*warningFamily
+	states   []projected
 }
 
 // day is one evaluated trading day.
@@ -61,7 +68,7 @@ func Compute(rows []Row) (*Result, error) {
 			return nil, err
 		}
 	}
-	e.waves = declineWaves(rows, e.c)
+	e.waves, e.events = declineWaves(rows, e.c)
 	risk, err := riskFeatures(rows, e.c)
 	if err != nil {
 		return nil, err
@@ -84,7 +91,7 @@ func Compute(rows []Row) (*Result, error) {
 	}
 	rebreaks := e.rebreakWarnings(price, confirmed)
 	holdDays, holds := e.holdClues()
-	crash, err := crashWarnings(rows, e.c, e.waves, risk)
+	crash, families, err := crashWarnings(rows, e.c, e.waves, risk)
 	if err != nil {
 		return nil, err
 	}
@@ -92,7 +99,7 @@ func Compute(rows []Row) (*Result, error) {
 	states := e.project(notices)
 	e.judge(notices)
 
-	res := &Result{rows: rows, notices: notices, byDate: map[string]int{}}
+	res := &Result{rows: rows, notices: notices, byDate: map[string]int{}, e: e, crash: crash, families: families, states: states}
 	for i, r := range rows {
 		if r.Date < EvaluationStart {
 			continue

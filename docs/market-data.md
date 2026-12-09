@@ -104,6 +104,25 @@ docker compose exec -T market /app/twstock r4-import /tmp/r4.zip
 docker compose exec -T market /app/twstock r4-market-cap 2026-12-07 1274763.57
 ```
 
+### 匯出 Excel
+
+判讀面板右上的「匯出 Excel」下載與使用者確認的《暮盤_R4_崩盤破底反轉判讀.xlsx》相同格式的活頁簿，資料至面板的資料日（跟隨頁面選定的歷史交易日）：
+
+- 每日總指標：2026/12/04 以前沿用原檔各列（含原註記、來源網址與手動補充）；之後各列由本站產生，欄位、樣式、公式與原檔一致，來源欄列出本站資料來源。
+- 大回檔驗收、反轉守底驗收：依資料日收盤已知資料重新計算（回檔母波、去重警報家族、全部反轉／再破底／守底提醒與驗收結果），結果日晚於資料日者列待定；表格範圍、條件格式與彙總公式隨列數更新。
+- 今日總覽、條件取捨：沿用原檔，僅改寫綁定原定版日期的說明句；公式於 Excel 開檔時重算（範本公式的舊計算值不保留，以免未重算的預覽顯示 12/04 數值）。
+
+驗收：以產生程式重建 2018/01/02–2026/12/04 的每日總指標，計算欄位與公式逐格等於原檔（人工改寫的末八日備註與手動附加的末三列另計）；大回檔驗收以 11/30、反轉守底驗收以 12/01 重算後逐格等於原檔；LibreOffice 強制開檔重算後，所有保留計算值的公式格與重算結果相同。
+
+範本（原 Excel）不納入版本庫，匯入資料庫一次：
+
+```powershell
+docker cp R4\暮盤_R4_崩盤破底反轉判讀.xlsx twstock-api-1:/tmp/r4.xlsx
+docker compose exec -T api /app/twstock r4-workbook /tmp/r4.xlsx
+```
+
+介面：`GET /api/v1/market-data/r4/export?date=YYYY-MM-DD`（會員），回傳該日或之前最近一筆判讀日的活頁簿；未匯入範本時回 409。資料表見 migration 058（`r4_workbook`）。
+
 API：`GET /api/v1/market-data/r4?date=YYYY-MM-DD`（會員），回傳該日或之前最近一筆判讀、之後第一個等待資料的交易日與缺漏項目；不帶日期回最新一筆。資料表見 migration 052（`r4_inputs`、`r4_market_caps`、`r4_labels`、`r4_daily`、`r4_runs`）。
 
 本機黃金比對（需交接包與答案檔，不在版本庫）：`R4_HANDOFF_ZIP`、`R4_WORKBOOK`、`R4_GOLDEN_PAYLOADS`、`R4_SCENARIOS`／`R4_SCENARIO_RESULTS` 指向對應檔案後執行 `go test ./internal/r4/ -run Golden|Workbook -v`。

@@ -14,6 +14,9 @@ type crashDay struct {
 	firstWarning        string
 	role                string
 	lastArchivedWarning string
+	// cooldown is the number of trading days before another base warning
+	// may be accepted (21 after the last one).
+	cooldown int
 }
 
 const (
@@ -22,9 +25,16 @@ const (
 	releaseTwoClosesAboveMA  = "twoClosesAboveMA20AndCash5Positive"
 )
 
+// warningFamily is the run of warnings on one locked peak, named by its
+// first warning; a restart after an exit stays in the family until a close
+// above the peak or the wave's reset ends it.
 type warningFamily struct {
 	firstWarning string
+	firstIndex   int
 	peak         int64
+	peakIndex    int
+	activations  int
+	endIndex     int // -1 while open
 }
 
 // crashWarnings runs the warning lifecycle. A warning needs a score of at
@@ -33,7 +43,7 @@ type warningFamily struct {
 // at the warning, when the decline wave resets, or after two closes above
 // the 20-day average with a positive five-day cash sum. After an exit a new
 // qualifying day restarts it.
-func crashWarnings(rows []Row, c []int64, waves []waveDay, fs []riskFeature) ([]crashDay, error) {
+func crashWarnings(rows []Row, c []int64, waves []waveDay, fs []riskFeature) ([]crashDay, []*warningFamily, error) {
 	raw := make([]tri, len(rows))
 	base := make([]bool, len(rows))
 	last := -1 << 40
@@ -51,8 +61,9 @@ func crashWarnings(rows []Row, c []int64, waves []waveDay, fs []riskFeature) ([]
 	latched, activatedBefore := false, false
 	var lockedH int64
 	var family *warningFamily
+	var families []*warningFamily
 	archived := ""
-	lastExit := -1
+	lastExit, lastBase := -1, -1
 	for i, r := range rows {
 		reset := i > 0 && waves[i-1].down && !waves[i].down
 		var reasons []string
@@ -72,19 +83,25 @@ func crashWarnings(rows []Row, c []int64, waves []waveDay, fs []riskFeature) ([]
 			latched, lastExit = false, i
 		}
 		if family != nil && (c[i] > family.peak || reset) {
+			family.endIndex = i
 			archived, family = family.firstWarning, nil
+		}
+		if base[i] {
+			lastBase = i
 		}
 		extra := !base[i] && !latched && !exited && activatedBefore && lastExit >= 0 && lastExit < i && raw[i] == yes
 		if !latched && (base[i] || extra) && !exited {
 			if raw[i] != yes {
-				return nil, fmt.Errorf("%s：警報啟動日條件不成立", r.Date)
+				return nil, nil, fmt.Errorf("%s：警報啟動日條件不成立", r.Date)
 			}
 			peak := c[waves[i].peak]
 			if family == nil {
-				family = &warningFamily{firstWarning: r.Date, peak: peak}
+				family = &warningFamily{firstWarning: r.Date, firstIndex: i, peak: peak, peakIndex: waves[i].peak, endIndex: -1}
+				families = append(families, family)
 			} else if family.peak != peak {
-				return nil, fmt.Errorf("%s：同一警報族群的鎖定高點不一致", r.Date)
+				return nil, nil, fmt.Errorf("%s：同一警報族群的鎖定高點不一致", r.Date)
 			}
+			family.activations++
 			latched, lockedH, activatedBefore = true, peak, true
 		}
 		d := crashDay{exited: exited, latched: latched, lastArchivedWarning: archived, role: "none"}
@@ -92,6 +109,9 @@ func crashWarnings(rows []Row, c []int64, waves []waveDay, fs []riskFeature) ([]
 			d.exitReason = reasons[0]
 		}
 		d.unknown = latched && fs[i].cash5 == nil
+		if lastBase >= 0 {
+			d.cooldown = max(0, 21-(i-lastBase))
+		}
 		switch {
 		case family != nil:
 			d.firstWarning, d.role = family.firstWarning, "currentFamily"
@@ -100,5 +120,5 @@ func crashWarnings(rows []Row, c []int64, waves []waveDay, fs []riskFeature) ([]
 		}
 		out[i] = d
 	}
-	return out, nil
+	return out, families, nil
 }

@@ -32,6 +32,8 @@ export interface R4Response{requested_date:string|null;first_date:string|null;la
 export const r4Applies=(id:string)=>id==='IDX:TAIEX'||id==='IDX:TPEX'||id.startsWith('FUT:TX:')
 
 export const r4Path=(date:string)=>'/market-data/r4'+(date?'?'+new URLSearchParams({date}):'')
+// The workbook through a reading's date, in the accepted R4 Excel layout.
+export const r4ExportPath=(date:string)=>'/api/v1/market-data/r4/export?'+new URLSearchParams({date})
 
 export type R4Tone='active'|'off'|'unknown'
 export const r4Tone=(a:R4Answer|null|undefined):R4Tone=>a?.active===true?'active':a?.active===false?'off':'unknown'

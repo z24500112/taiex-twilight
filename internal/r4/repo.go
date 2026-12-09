@@ -2,6 +2,8 @@ package r4
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"reflect"
@@ -238,4 +240,47 @@ func (r Repo) MarketCap(ctx context.Context, date string) (*float64, error) {
 		return nil, nil
 	}
 	return &v, e
+}
+
+// SaveWorkbook keeps the accepted workbook as the export template after
+// checking that it can be filled.
+func (r Repo) SaveWorkbook(ctx context.Context, b []byte) (string, error) {
+	if _, e := FillWorkbook(b, &Report{AsOf: FrozenThrough}, WorkbookInfo{Through: FrozenThrough, Generated: time.Now()}); e != nil {
+		return "", e
+	}
+	sum := sha256.Sum256(b)
+	digest := hex.EncodeToString(sum[:])
+	_, e := r.DB.Exec(ctx, `INSERT INTO r4_workbook(id,workbook,sha256) VALUES(1,$1,$2)
+     ON CONFLICT(id) DO UPDATE SET workbook=excluded.workbook,sha256=excluded.sha256,imported_at=now()`, b, digest)
+	return digest, e
+}
+
+// Workbook is the export template, nil before it is loaded.
+func (r Repo) Workbook(ctx context.Context) ([]byte, string, error) {
+	var b []byte
+	var digest string
+	e := r.DB.QueryRow(ctx, `SELECT workbook,sha256 FROM r4_workbook WHERE id=1`).Scan(&b, &digest)
+	if e == pgx.ErrNoRows {
+		return nil, "", nil
+	}
+	return b, digest, e
+}
+
+// Sources lists where each input of the days assembled by the site came from.
+func (r Repo) Sources(ctx context.Context) (map[string]map[string]string, error) {
+	rows, e := r.DB.Query(ctx, `SELECT date::text,sources FROM r4_inputs WHERE origin='site'`)
+	if e != nil {
+		return nil, e
+	}
+	defer rows.Close()
+	out := map[string]map[string]string{}
+	for rows.Next() {
+		var date string
+		var sources map[string]string
+		if e = rows.Scan(&date, &sources); e != nil {
+			return nil, e
+		}
+		out[date] = sources
+	}
+	return out, rows.Err()
 }

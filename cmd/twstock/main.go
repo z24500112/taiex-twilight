@@ -121,6 +121,23 @@ func main() {
 		json.NewEncoder(os.Stdout).Encode(map[string]any{"input_days": len(h.Rows), "published_readings": n, "engine": r4.EngineVersion})
 		return
 	}
+	if mode == "r4-workbook" {
+		// Loads the accepted R4 workbook (暮盤_R4_崩盤破底反轉判讀.xlsx) as the
+		// template of the R4 Excel export; it is not in the repository.
+		if len(os.Args) != 3 {
+			log.Fatal("usage: twstock r4-workbook 暮盤_R4_崩盤破底反轉判讀.xlsx")
+		}
+		b, err := os.ReadFile(os.Args[2])
+		if err != nil {
+			log.Fatal(err)
+		}
+		digest, err := r4.Repo{DB: s.DB}.SaveWorkbook(ctx, b)
+		if err != nil {
+			log.Fatal(err)
+		}
+		json.NewEncoder(os.Stdout).Encode(map[string]any{"bytes": len(b), "sha256": digest})
+		return
+	}
 	if mode == "r4-market-cap" {
 		// Records a listed market cap (NTD 100 million) the TWSE homepage no
 		// longer shows, e.g. from its weekly report, for a day still waiting.

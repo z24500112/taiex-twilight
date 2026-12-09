@@ -40,6 +40,8 @@ type Server struct {
 	AdditionalOrigins []string
 	mu                sync.Mutex
 	limits            map[string][]time.Time
+	// r4Exports keeps the last R4 workbooks built (one build at a time).
+	r4Exports r4ExportCache
 }
 type identity struct {
 	ID                        int64
@@ -158,6 +160,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/market-data/{symbol}/quotes", s.protect(s.marketQuotes))
 	mux.HandleFunc("GET /api/v1/market-data/{symbol}/contracts", s.protect(s.marketContracts))
 	mux.HandleFunc("GET /api/v1/market-data/r4", s.protect(s.r4Reading))
+	mux.HandleFunc("GET /api/v1/market-data/r4/export", s.protect(s.r4Export))
 	mux.HandleFunc("POST /api/v1/market-data/import", s.admin(s.marketImport))
 	mux.HandleFunc("GET /api/v1/instruments", s.protect(s.instruments))
 	mux.HandleFunc("GET /api/v1/instruments/export", s.protect(s.marketListExport))

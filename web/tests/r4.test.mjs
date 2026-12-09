@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {createRequire} from 'node:module'
 import {fileURLToPath} from 'node:url'
-import {r4Applies,r4Path,r4Tone,r4Status,r4Missing,r4NoticeLine} from '../src/r4.ts'
+import {r4Applies,r4Path,r4ExportPath,r4Tone,r4Status,r4Missing,r4NoticeLine} from '../src/r4.ts'
 
 const directory=mkdtempSync(join(tmpdir(),'twstock-r4-tests-'))
 after(()=>rmSync(directory,{recursive:true,force:true}))
@@ -37,6 +37,7 @@ test('only the TAIEX, the TPEx index and TX futures carry the reading',()=>{
  for(const id of ['IDX:OTHER','FUT:MTX:NEAR','2330',''])assert.equal(r4Applies(id),false,id)
  assert.equal(r4Path(''),'/market-data/r4')
  assert.equal(r4Path('2026-12-04'),'/market-data/r4?date=2026-12-04')
+ assert.equal(r4ExportPath('2026-12-04'),'/api/v1/market-data/r4/export?date=2026-12-04')
 })
 
 test('unknown is its own state, never false',()=>{
@@ -67,6 +68,7 @@ test('past notices read as known on the reading date',()=>{
 
 test('the panel shows the completed wave of 12/4 with no lock in force',()=>{
  const html=render({'/market-data/r4?date=2026-12-04':{first_date:'2018-01-02',latest_date:'2026-12-04',reading:completed,pending:null}},'2026-12-04')
+ assert.ok(html.includes('href="/api/v1/market-data/r4/export?date=2026-12-04"')&&html.includes('匯出 Excel'),'the export link follows the reading date')
  for(const text of ['R4 崩盤破底反轉判讀','資料日 2026/12/04','前波反轉已達標，反彈後拉回觀察','目前未啟動','無新有效預測','前次已達標結案','<b>25</b>／100（非機率）','有效鎖點 <b>—</b>','本波已結案','已解除／歷史首警','價格轉弱 成立','外資期貨惡化 未成立','歷史首警 2026/10/22','最近解除 2026/12/01（原波反彈重置）','歷史參考，不是有效鎖點','不是發生機率'])
   assert.ok(html.includes(text),text)
  assert.ok(!html.includes('r4-answer active'),'nothing is active on 12/4')
