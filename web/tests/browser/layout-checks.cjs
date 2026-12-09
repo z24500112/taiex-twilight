@@ -7,6 +7,7 @@
 //   row-height     controls on one line with different heights
 //   row-centre     controls on one line whose centres differ by more than 2px
 //   overlap        two neighbours in a row or grid overlap
+//   wrap-gap       a wrapping row whose next line sits far below the last
 //   column         a table's header and cells don't share their column edges
 //   numbers        a numeric column mixes alignments
 //   dark-surface   a dark area left on the light theme
@@ -98,6 +99,21 @@ function layoutIssues({theme}) {
       const [a, ra] = boxes[i], [b, rb] = boxes[j]
       const x = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left), y = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top)
       if (x > 2 && y > 2) add('overlap', b, `與「${where(a)}」重疊 ${Math.round(x)}×${Math.round(y)}px`)
+    }
+    // A wrapping row whose second line sits far below the first: the items
+    // carry a margin meant for stacked forms.
+    if (s.flexWrap === 'wrap' && boxes.length > 1) {
+      const lines = []
+      for (const b of [...boxes].sort((p, q) => p[1].top - q[1].top)) {
+        const last = lines[lines.length - 1], centre = (b[1].top + b[1].bottom) / 2
+        if (last && centre > last.top && centre < last.bottom) { last.top = Math.min(last.top, b[1].top); last.bottom = Math.max(last.bottom, b[1].bottom); last.items.push(b) }
+        else lines.push({top: b[1].top, bottom: b[1].bottom, items: [b]})
+      }
+      const allowed = Math.max(20, parseFloat(s.rowGap) || 0) + 2
+      for (let i = 1; i < lines.length; i++) {
+        const gap = lines[i].top - lines[i - 1].bottom
+        if (gap > allowed) { add('wrap-gap', lines[i].items[0][0], `換行後與上一行相隔 ${Math.round(gap)}px`); break }
+      }
     }
     if (s.alignItems === 'baseline' || s.alignItems === 'stretch' && s.display.includes('grid')) continue
     const controls = kids.map(k => [k, control(k)]).filter(([, c]) => c && shown(c)).map(([k, c]) => [k, c, c.getBoundingClientRect()])

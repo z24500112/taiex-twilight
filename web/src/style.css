@@ -179,7 +179,7 @@ label{display:block;font-size:12px;color:var(--n-78b);margin-bottom:17px}input,s
 @media(max-width:680px){.filter-bar>select{flex:1 1 calc(50% - 4px)}}
 /* Labels in a row drop the bottom margin of a stacked form label, which
    pushed their control off the row's centre line. */
-.workbench-header label,.pine-screener-bar label,.horn-lookback,.task-toolbar label,.intraday-tools label,.heatmap-controls label,.history-month-jump label,.selection-bar>.date-select{margin-bottom:0}
+.workbench-header label,.pine-screener-bar label,.horn-lookback,.task-toolbar label,.intraday-tools label,.heatmap-controls label,.history-month-jump label,.selection-bar>.date-select,.capital-filter label,.condition-scope label,.member-filters label,.quality-filters label,.data-view-heading label,.mail-preview-toolbar label,.mail-preview-size{margin-bottom:0}
 @media(max-width:680px){.pine-screener-status label{flex:1 1 100%;flex-direction:column;align-items:stretch;margin-left:0}.pine-screener-status select{width:100%;max-width:100%}}
 /* Light theme only: the footer's small print stays readable on the light page
    (in the dark theme it keeps its dim grey). */
