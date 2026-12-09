@@ -15,10 +15,13 @@ import { footprintSource, type TapeDownload } from '../pine-footprints'
 import type {SessionDate} from '../pine-periods'
 import { PineLibraryDialog, PineSaveBar, initialPineDraft, usePineLibrary } from './PineLibrary'
 import { useConfirm } from './ConfirmDialog'
+import { useTheme } from '../theme'
 import './PineWorkspace.css'
 
 registerLocale(zhHant)
-const pineTheme = createTheme({base:'dark'})
+// The workspace follows the site's theme, as TradingView's light and dark
+// themes: the chart, its panels and menus; the candles keep their colours.
+const pineThemes = {dark: createTheme({base:'dark'}), light: createTheme({base:'light'})}
 const periods = [['1', '1 分'], ['5', '5 分'], ['10', '10 分'], ['15', '15 分'], ['30', '30 分'], ['60', '60 分'], ['1D', '日 K'], ['1W', '週 K'], ['1M', '月 K']]
 
 const logLevels = {log:'訊息', warn:'警告', error:'錯誤'} as const
@@ -56,6 +59,11 @@ const chartStyles: readonly (readonly [string, string])[] = [['bars', '美國線
 
 export default function PineWorkspace({ symbol, date, initialTimeframe, live = false, trigger, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const {theme} = useTheme()
+  // The chart and its panels are built with the theme of the moment; a later
+  // switch re-skins them in place.
+  const themeNow = useRef(theme), themeShown = useRef(theme)
+  themeNow.current = theme
   const chartHost = useRef<HTMLDivElement>(null)
   const chartFrame = useRef<HTMLDivElement>(null)
   const chart = useRef<Vela | null>(null)
@@ -107,6 +115,12 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     document.addEventListener('fullscreenchange', change)
     return () => document.removeEventListener('fullscreenchange', change)
   }, [])
+  useEffect(() => {
+    if (themeShown.current === theme) return
+    themeShown.current = theme
+    for (const el of [dialog.current, readout.current?.el, objectTree.current?.el]) if (el) applyTheme(el, pineThemes[theme])
+    chart.current?.setTheme(theme)
+  }, [theme])
   const serial = useRef(0)
   const close = async () => {
     if (!dirty || await ask({ title: '捨棄尚未儲存的編輯？', message: '返回個股後，編輯器內尚未儲存的修改會遺失。', confirm: '捨棄並返回', danger: true })) onClose()
@@ -116,7 +130,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     const element = dialog.current!
     // Vela portals dropdowns, calendars and palettes to its closest UI host.
     // The host must be inside the native dialog to receive pointer events.
-    ensureUIHost(element, pineTheme)
+    ensureUIHost(element, pineThemes[themeNow.current])
     element.showModal()
     return () => { element.close(); if (trigger.isConnected) trigger.focus({ preventScroll: true }) }
   }, [trigger])
@@ -151,7 +165,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     }))
     const instance = new Vela(chartHost.current!, {
       symbol, timeframe: initialTimeframe, bars: 32000, live: live && date === today(),
-      theme: 'dark', locale: 'zh-Hant', upColor: '#e48284', downColor: '#69bea5',
+      theme: themeNow.current, locale: 'zh-Hant', upColor: '#e48284', downColor: '#69bea5',
     }, { dataFeed: feed, engines: [engine] })
     chart.current = instance
     // Vela's NOTICE allows turning its logomark off only with an equivalent
@@ -162,7 +176,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     // which TradingView's chart shows for TWSE and TPEx symbols.
     instance.renderer.set('timezone', 'Asia/Taipei')
     const panel = new DataWindow(chartFrame.current!, instance.i18n)
-    applyTheme(panel.el, pineTheme)
+    applyTheme(panel.el, pineThemes[themeNow.current])
     panel.el.id = 'pine-data-window'
     panel.el.setAttribute('role','region')
     panel.el.setAttribute('aria-label','資料視窗')
@@ -170,7 +184,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     readout.current = panel
     setReadoutOpen(false)
     const tree = new ObjectTree(chartFrame.current!, undefined, instance.i18n)
-    applyTheme(tree.el, pineTheme)
+    applyTheme(tree.el, pineThemes[themeNow.current])
     tree.el.id = 'pine-object-tree'
     tree.el.setAttribute('role','region')
     tree.el.setAttribute('aria-label','物件樹')

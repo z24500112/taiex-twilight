@@ -49,13 +49,14 @@ export function timeIndex(rows: MinuteBar[], timestamp: string, right = false): 
   return right && new Date(rows[i].start).getTime() > t ? Math.max(0, i - 1) : i
 }
 // The tiles keep these colours in both themes: their labels are white, so a
-// flat or unquoted stock stays a dark grey tile like the red and green ones.
+// flat or unquoted stock stays a dark grey tile like the red and green ones,
+// and the deepest green stays dark enough for white (4.5:1, as the red).
 export function heatColor(change: unknown): string {
   if (change == null || change === '' || !Number.isFinite(Number(change))) return '#39475b'
   const n = Number(change)
   if (n === 0) return '#4b5668'
   const intensity = Math.min(Math.abs(n) / 10, 1)
-  return n > 0 ? `rgb(${Math.round(105 + 115 * intensity)},${Math.round(55 - 17 * intensity)},${Math.round(62 - 15 * intensity)})` : `rgb(${Math.round(38 - 12 * intensity)},${Math.round(90 + 65 * intensity)},${Math.round(73 + 15 * intensity)})`
+  return n > 0 ? `rgb(${Math.round(105 + 115 * intensity)},${Math.round(55 - 17 * intensity)},${Math.round(62 - 15 * intensity)})` : `rgb(${Math.round(38 - 12 * intensity)},${Math.round(90 + 40 * intensity)},${Math.round(73 + 5 * intensity)})`
 }
 
 // Warm-up history must not be presented as today's quote before the first bar.

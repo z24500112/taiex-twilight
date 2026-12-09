@@ -12,6 +12,8 @@ const purposes: Record<string, string> = {
   'main-window': '主要區間', 'daily-gap-retry': '每日缺口重試', 'auto-quality': '自動查核', 'daily-quality': '每日查核',
   'scheduled-quality': '排程查核', 'deferred-quality': '延後查核', 'auto-analysis': '自動重算', 'current-analysis': '最新日重算',
   'daily-analysis': '每日重算', 'daily-core': '每日核心', 'history-gaps': '歷史缺口', 'release-daily': '每日發布', 'insider-history': '董監持股歷史', 'sitca-quarter': '季報匯入',
+  'minute-history': '一分鐘線回補', 'institutional-history': '法人買賣超歷史', 'intraday-recovery-audit': '盤中缺口稽核', 'release-repair': '發布後修補',
+  'chip-repair': '主力分點修補', 'calculation-repair': '重算修補', 'pine-footprint': '進階分析逐筆',
 }
 
 export const userTaskKinds = ['screening', 'backtest']

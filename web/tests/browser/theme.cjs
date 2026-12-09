@@ -65,14 +65,16 @@ const theme = page => page.evaluate(() => [document.documentElement.dataset.them
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light')
     await page.locator('.topbar').waitFor()
 
-    // Charts follow the theme; the Pine workspace keeps its dark colours.
+    // Charts follow the theme, the Pine workspace too: its panels, its
+    // editor and the chart (Vela's light theme), with the candles' colours.
     await page.goto(base + '/?symbol=2330&mode=daily')
     await page.locator('.workbench').waitFor()
     await page.getByRole('button', {name: '進階分析', exact: true}).click()
-    const island = page.locator('.theme-dark-island')
-    await island.waitFor({state: 'attached'})
-    assert.deepEqual(await island.evaluate(el => [getComputedStyle(el).getPropertyValue('--n-22').trim(), getComputedStyle(el).colorScheme]), ['#121a25', 'dark'])
-    assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--n-22').trim()), '#ffffff')
+    const workspace = page.locator('.pine-workspace')
+    await workspace.locator('.pine-canvas canvas').first().waitFor()
+    assert.deepEqual(await workspace.evaluate(el => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color, getComputedStyle(el.querySelector('.pine-header')).backgroundColor]),
+      ['rgb(243, 245, 248)', 'rgb(28, 31, 36)', 'rgb(255, 255, 255)'])
+    assert.equal(await workspace.locator('.pine-code').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)')
 
     // A new device signs in and takes the account's choice.
     const other = await browser.newContext({viewport: {width: 1280, height: 860}})

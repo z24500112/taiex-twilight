@@ -15,6 +15,9 @@ test('heatmap preserves neutral, missing, rise and fall; saturates only colour',
   assert.notEqual(heatColor(0), heatColor(null))
   assert.notEqual(heatColor(5), heatColor(-5))
   assert.equal(heatColor(10), heatColor(20))
+  // White labels keep 4.5:1 on the deepest red and green.
+  const lum = c => { const [r, g, b] = c.match(/\d+/g).map(Number).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }); return .2126 * r + .7152 * g + .0722 * b }
+  for (const n of [10, -10, 5, -5]) assert.ok(1.05 / (lum(heatColor(n)) + .05) >= 4.5, `${n} ${heatColor(n)}`)
   assert.equal(heatColor('bad'), heatColor(null))
   assert.deepEqual(intervals, [1, 5, 10, 15, 30, 60])
 })

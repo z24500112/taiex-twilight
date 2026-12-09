@@ -12,8 +12,8 @@
 //   numbers        a numeric column mixes alignments
 //   dark-surface   a dark area left on the light theme
 //   contrast       text below 4.5:1 (3:1 for large text) on its background
-// Elements inside .theme-dark-island (the Pine workspace, dark this release)
-// get island:true and are reported, not counted.
+// Elements inside a .theme-dark-island (none since the Pine workspace took
+// the light theme, 2026-12-10) get island:true and are reported, not counted.
 function layoutIssues({theme, only}) {
   const issues = []
   const vw = document.documentElement.clientWidth

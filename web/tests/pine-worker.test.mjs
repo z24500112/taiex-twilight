@@ -259,7 +259,7 @@ plot(previous)`)
   assert.deepEqual(values(v6.model),values(v5.model))
 })
 
-test('chart.bg_color and chart.fg_color give the stock chart colours of Vela\'s dark theme', async()=>{
+test('chart.bg_color and chart.fg_color give the stock chart colours of Vela\'s dark theme, in either site theme', async()=>{
   const {model}=await run(`//@version=6
 indicator("Chart colours")
 plot(color.r(chart.bg_color))
@@ -270,10 +270,12 @@ plot(color.r(chart.fg_color))
 plot(color.g(chart.fg_color))
 plot(color.b(chart.fg_color))`)
   assert.deepEqual(model.series.map(series=>series.points.at(-1).value),[0x15,0x16,0x19,0,0xb2,0xb5,0xbe])
-  // The stock page creates its chart with theme 'dark'.
+  // The stock page creates its chart with the site's theme; the runtime gives
+  // the dark theme's colours in both (the light theme's would need a runtime
+  // change and a full re-freeze).
   const vela=readFileSync(new URL('../node_modules/@luxalgo/vela/dist/vela.global.min.js',import.meta.url),'utf8')
   assert.match(vela,/background:"#151619",textColor:"#b2b5be"/)
-  assert.match(readFileSync(new URL('../src/components/PineWorkspace.tsx',import.meta.url),'utf8'),/theme: 'dark'/)
+  assert.match(readFileSync(new URL('../src/components/PineWorkspace.tsx',import.meta.url),'utf8'),/theme: themeNow\.current/)
 })
 
 test('Pine v6 aggressor constants are integers and unavailable side stays missing', async()=>{

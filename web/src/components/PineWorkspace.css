@@ -1,4 +1,4 @@
-.pine-workspace { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; padding:0; margin:0; border:0; background:var(--bg); color:#dfe6ef; }
+.pine-workspace { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; padding:0; margin:0; border:0; background:var(--bg); color:var(--n-92b); }
 .pine-workspace[open] { display:flex; flex-direction:column; }
 .pine-header { display:flex; align-items:center; flex-wrap:wrap; gap:12px; padding:12px 18px; border-bottom:1px solid var(--line); background:var(--panel); }
 .pine-header h2,.pine-editor h3,.pine-ledger h3 { margin:0; font-size:17px; }
@@ -138,3 +138,33 @@
   .pine-library-list li { flex-direction:column; align-items:stretch; }
   .pine-library-row-actions { justify-content:flex-end; }
 }
+/* Light theme (2026-12-10): the editor, its completion list, the logs and the
+   script library take light colours; the dark ones above stay as they were.
+   Syntax colours keep 4.5:1 on white. */
+:root[data-theme="light"] .pine-code { border-color:var(--line); background:#fff; }
+:root[data-theme="light"] .pine-code-gutter { color:#6b7684; border-right-color:var(--line); }
+:root[data-theme="light"] .pine-code-gutter span.error { color:#c0262f; }
+:root[data-theme="light"] .pine-code-view { color:#1c1f24; }
+:root[data-theme="light"] .pine-code-view > div.error { background:rgba(242,54,69,.12); text-decoration-color:#c0262f; }
+:root[data-theme="light"] .pine-code-body textarea { caret-color:#1c1f24; }
+:root[data-theme="light"] .pine-code-body textarea::placeholder { color:#6b7684; }
+:root[data-theme="light"] .tok-comment { color:#5f6b7a; } :root[data-theme="light"] .tok-annotation { color:#4f6077; }
+:root[data-theme="light"] .tok-string { color:#1d7a35; } :root[data-theme="light"] .tok-number { color:#a14e00; } :root[data-theme="light"] .tok-keyword { color:#7a3fc4; }
+:root[data-theme="light"] .tok-literal { color:#b93a1e; } :root[data-theme="light"] .tok-type { color:#0d5fa6; } :root[data-theme="light"] .tok-namespace { color:#3550b8; } :root[data-theme="light"] .tok-function { color:#0b7366; }
+:root[data-theme="light"] .tok-operator { color:#1d5f8a; }
+:root[data-theme="light"] .pine-completion { background:#fff; border-color:var(--line); box-shadow:0 6px 18px rgba(20,30,45,.16); }
+:root[data-theme="light"] .pine-completion li { color:#1c1f24; }
+:root[data-theme="light"] .pine-completion li small { color:#5f6b7a; }
+:root[data-theme="light"] .pine-completion li[aria-selected=true] { background:#e3ecf8; color:#0f2a4a; }
+:root[data-theme="light"] .pine-log-error span, :root[data-theme="light"] .pine-log-error pre, :root[data-theme="light"] .pine-error, :root[data-theme="light"] .pine-library-row-actions .danger { color:#b4232f; }
+:root[data-theme="light"] .pine-tester-tabs button[aria-selected=true] { color:#1c1f24; }
+:root[data-theme="light"] .pine-equity .base { stroke:#8592a3; }
+:root[data-theme="light"] .pine-library-current { color:var(--muted); }
+:root[data-theme="light"] .pine-library-current b { color:#1c1f24; }
+:root[data-theme="light"] .pine-library-dialog { border-color:var(--line); background:#fff; color:#1c1f24; box-shadow:0 24px 90px rgba(20,30,45,.25); }
+:root[data-theme="light"] .pine-library-dialog::backdrop { background:rgba(20,30,45,.35); }
+:root[data-theme="light"] .pine-library-dialog header, :root[data-theme="light"] .pine-library-status { border-color:var(--line); }
+:root[data-theme="light"] .pine-library-list li { border-color:var(--line); background:#f7f9fc; }
+:root[data-theme="light"] .pine-library-list li:hover { border-color:#b9c4d2; }
+:root[data-theme="light"] .pine-library-list li[aria-current] { border-color:var(--accent); background:#fbf7ee; }
+:root[data-theme="light"] .pine-library-name small { color:var(--muted); }

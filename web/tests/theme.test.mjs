@@ -58,11 +58,9 @@ test('the light tokens keep text at 4.5:1 on the page and its panels', () => {
     assert.ok(contrast(light[name], light[panel]) >= 4.5, name)
   }
   assert.ok(contrast(light[accent], '#ffffff') >= 4.5)
-  // The Pine workspace keeps the dark values in the light theme, and declares
-  // the semantic names again so that they resolve to them there.
-  const island = block(':root[data-theme="light"] .theme-dark-island')
-  for (const name of Object.keys(dark)) assert.equal(island[name], dark[name], name)
-  assert.equal(island['--panel'], `var(${panel})`)
+  // The Pine workspace follows the theme too: no part of the page keeps the
+  // dark values in the light theme.
+  assert.equal(css.includes('theme-dark-island'), false)
 })
 
 // Found on the live site (2026-12-09): the signal and status badges' tinted
