@@ -28,7 +28,7 @@ async function verify(browser,mobile) {
     }
     const daily=await save('short'),minute=await save('intraday')
     await page.reload()
-    const toggle=page.getByRole('button',{name:'指標／策略',exact:true})
+    const toggle=page.getByRole('button',{name:'策略／籌碼',exact:true})
     const date=page.getByLabel('判定日期'),cutoff=page.getByLabel('研究分析日期')
     if(mobile)await toggle.click()
     const plot=page.getByTestId('candle-plot'),readout=page.getByTestId('candle-info')

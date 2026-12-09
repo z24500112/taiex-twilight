@@ -1,0 +1,70 @@
+package httpapi
+
+import (
+	"math"
+	"testing"
+)
+
+// The holder table of 6182 (合晶) on 2026-12-08: the trust estimate starts
+// from the funds' report of the complete 2026 Q3 (412,699,000 at the close of
+// 133) and adds the later net buying; the dealer estimate is the running net
+// buying floored at zero; directors come from the October report, whose month
+// has ended; the margin detail is the day's own.
+func TestOwnershipHolderTableAPI(t *testing.T) {
+	f := recoverySetup(t)
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('6182','合晶','tpex','stock');
+ INSERT INTO calendar(market,date,is_open,source) VALUES('all','2026-09-29',true,'test'),('all','2026-09-30',true,'test'),('all','2026-10-01',true,'test'),('all','2026-12-08',true,'test');
+ INSERT INTO prices(symbol,date,close,volume,market,source,revision) VALUES('6182','2026-06-30',123,1,'tpex','test',1),('6182','2026-09-30',133,1,'tpex','test',1);
+ INSERT INTO shares(symbol,date,issued,source,revision) VALUES('6182','2026-09-01',639804347,'test',1);
+ INSERT INTO institutional(symbol,date,trust_buy,trust_sell,dealer_buy,dealer_sell,foreign_buy,foreign_sell,source,revision) VALUES
+  ('6182','2026-09-29',5000,0,10000,0,0,0,'test',1),('6182','2026-09-30',0,3000,0,30000,0,0,'test',1),
+  ('6182','2026-10-01',0,2000000,100000,0,0,0,'test',1),('6182','2026-12-08',0,31000,814000,0,0,0,'test',1);
+ INSERT INTO sitca_imports(quarter_end,company,imported_at) VALUES('2026-09-30','A0005',now()),('2026-09-30','A0016',now()),('2026-06-30','A0005',now()),('2026-06-30','A0016',NULL);
+ INSERT INTO sitca_fund_holdings(quarter_end,company,fund,symbol,kind,amount,revision) VALUES
+  ('2026-09-30','A0005','元大富櫃50基金','6182','國內上櫃',13699000,1),('2026-09-30','A0005','元大卓越基金','6182','國內上櫃',172900000,1),
+  ('2026-09-30','A0016','群益店頭市場基金','6182','國內上櫃',226100000,1),('2026-06-30','A0005','元大卓越基金','6182','國內上櫃',999000000,1);
+ INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES
+  ('TaiwanStockShareholding','6182','2026-12-08','x','{"ForeignInvestmentShares":151807839}',1),
+  ('TaiwanStockMarginPurchaseShortSale','6182','2026-12-08','x','{"MarginPurchaseTodayBalance":31755,"ShortSaleTodayBalance":584,"MarginPurchaseBuy":246,"MarginPurchaseSell":529,"MarginPurchaseCashRepayment":53,"MarginPurchaseYesterdayBalance":32091,"MarginPurchaseLimit":159951}',1),
+  ('MOPSInsiderHoldings','6182','2026-10-31','holdings','{"published_on":"2026-11-20","lines":[{"title":"董事長本人","name":"焦平海","shares":13064185,"related":10527},{"title":"董事本人","name":"華榮","shares":8761009,"related":0},{"title":"獨立董事本人","name":"丙","shares":34838,"related":0},{"title":"董事之法人代表人","name":"丁","shares":124,"related":0},{"title":"副總經理本人","name":"戊","shares":870902,"related":0}]}',1),
+  ('MOPSInsiderHoldings','6182','2026-09-30','holdings','{"published_on":"2026-10-20","published_estimated":true,"lines":[{"title":"董事長本人","name":"焦平海","shares":13000000,"related":0}]}',1);`)
+	get := func(day string) map[string]any {
+		code, out := otpHTTP(t, f.client, f.srv.URL, "GET", "/indicators/6182/ownership?start="+day+"&end="+day, nil)
+		if code != 200 || len(out["items"].([]any)) != 1 {
+			t.Fatal(code, out)
+		}
+		return out["items"].([]any)[0].(map[string]any)
+	}
+	balance := func(p map[string]any, id string) any {
+		for _, c := range p["categories"].([]any) {
+			if c := c.(map[string]any); c["id"] == id {
+				return c["balance_lots"]
+			}
+		}
+		t.Fatal("no category", id)
+		return nil
+	}
+	p := get("2026-12-08")
+	if balance(p, "trust") != float64(1072) || p["trust_base_quarter"] != "2026-09-30" || balance(p, "dealer") != float64(914) || p["hold_since"] != "2026-09-29" {
+		t.Fatal("trust/dealer", p)
+	}
+	if balance(p, "directors") != 21860.156 || p["directors_month"] != "2026-10" || p["directors_published"] != "2026-11-20" || p["directors_published_estimated"] != false {
+		t.Fatal("directors", p)
+	}
+	if p["margin_buy"] != float64(246) || p["margin_sell"] != float64(529) || p["margin_cash_repayment"] != float64(53) || p["margin_yesterday"] != float64(32091) || p["margin_limit"] != float64(159951) {
+		t.Fatal("margin detail", p)
+	}
+	if other := balance(p, "other").(float64); math.Abs(other-(639804.347-151807.839-1072-914-31755-584)) > 1e-6 {
+		t.Fatal("other", other)
+	}
+	// Before the quarter's report applies, the trust estimate is the running
+	// net buying; the incomplete Q2 report is not used.
+	p = get("2026-09-29")
+	if balance(p, "trust") != float64(5) || p["trust_base_quarter"] != "" || balance(p, "directors") != nil {
+		t.Fatal("before the anchor", p)
+	}
+	p = get("2026-10-01")
+	if balance(p, "trust") != float64(1103) || balance(p, "directors") != float64(13000) || p["directors_published_estimated"] != true {
+		t.Fatal("after the anchor", p)
+	}
+}

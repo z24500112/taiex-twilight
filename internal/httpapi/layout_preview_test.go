@@ -56,6 +56,27 @@ func TestSitePreview(t *testing.T) {
 	INSERT INTO official_minute_days(symbol,date,row_count,revision) SELECT '2330',d,266,1 FROM generate_series(current_date-4,current_date,'1 day')d;`)
 	// Index and futures bars for the 指數／期貨 page.
 	seedMarket(t, f)
+	// 2330's holders and margin purchases for the stock page's side tabs:
+	// foreign holdings, a margin balance whose day detail adds up, dealer
+	// flows, the funds' report of the last quarter and two monthly insider
+	// reports.
+	f.sql(t, `UPDATE institutional SET dealer_buy=20000+round(15000*sin(extract(doy from date)/9)),dealer_sell=20000 WHERE symbol='2330';
+	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+	SELECT 'TaiwanStockShareholding','2330',date,'0',jsonb_build_object('ForeignInvestmentShares',4000000+round(300000*sin(extract(doy from date)/15))),1 FROM prices WHERE symbol='2330';
+	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+	SELECT 'TaiwanStockMarginPurchaseShortSale','2330',date,'0',jsonb_build_object('MarginPurchaseTodayBalance',b,'MarginPurchaseYesterdayBalance',COALESCE(lag(b) OVER w,b),
+		'MarginPurchaseBuy',300,'MarginPurchaseCashRepayment',20,'MarginPurchaseSell',280-(b-COALESCE(lag(b) OVER w,b)),'MarginPurchaseLimit',2500,'ShortSaleTodayBalance',30),1
+	FROM (SELECT date,500+round(200*sin(extract(doy from date)/12)) b FROM prices WHERE symbol='2330') m WINDOW w AS (ORDER BY date);
+	INSERT INTO sitca_imports(quarter_end,company,imported_at) VALUES((date_trunc('quarter',current_date)-interval '1 day')::date,'A0005',now());
+	INSERT INTO sitca_fund_holdings(quarter_end,company,fund,symbol,kind,amount,revision)
+	SELECT q,'A0005','驗收基金','2330','國內上市',(SELECT close FROM prices WHERE symbol='2330' AND date<=q ORDER BY date DESC LIMIT 1)*300000,1
+	FROM (SELECT (date_trunc('quarter',current_date)-interval '1 day')::date q) x;
+	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+	SELECT 'MOPSInsiderHoldings','2330',(date_trunc('month',current_date)-n*interval '1 month'-interval '1 day')::date,'holdings',
+		jsonb_build_object('published_on',(date_trunc('month',current_date)-(n-1)*interval '1 month'+interval '14 days')::date,'lines',jsonb_build_array(
+		jsonb_build_object('title','董事長本人','name','甲','shares',150000-n*10000,'related',0),jsonb_build_object('title','董事本人','name','乙公司','shares',320000,'related',0),
+		jsonb_build_object('title','副總經理本人','name','丙','shares',9000,'related',0))),1
+	FROM generate_series(1,3) n;`)
 	// A finished Pine Screener scan: two stocks pass, one failed to run.
 	f.sql(t, `WITH job AS (INSERT INTO jobs(kind,state,done,total) VALUES('screening','completed',3,3) RETURNING id),
 	run AS (INSERT INTO screening_runs(user_id,job_id,requested_date,date,definition,engine_version,revision,completed_at)

@@ -214,6 +214,23 @@ func main() {
 		}
 		return
 	}
+	if mode == "mops-insiders" {
+		// Past months' insider holdings reports from MOPS, one company and
+		// month at a time: queued as a job the worker's MOPS lane runs.
+		if len(os.Args) != 5 {
+			log.Fatal("usage: twstock mops-insiders SYMBOL[,SYMBOL...]|all FROM TO   (months as YYYY-MM)")
+		}
+		var symbols []string
+		if os.Args[2] != "all" {
+			symbols = strings.Split(os.Args[2], ",")
+		}
+		id, err := jobs.QueueInsiderHistory(ctx, s, symbols, os.Args[3], os.Args[4])
+		if err != nil {
+			log.Fatal(err)
+		}
+		json.NewEncoder(os.Stdout).Encode(map[string]any{"job_id": id, "message": "已排入董監事持股歷史回補"})
+		return
+	}
 	if mode == "mops-conferences" {
 		// Every listed and OTC company's investor conferences from MOPS, one
 		// month and market at a time: when each presents its quarterly results.

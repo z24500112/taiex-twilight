@@ -3,10 +3,18 @@ package provider
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"html"
+	"io"
+	"net/http"
+	"net/url"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
+
+	"twstock/internal/store"
 )
 
 // InsiderHolding is one line of an issuer's monthly insider holdings report:
@@ -143,4 +151,106 @@ func rocMonthEnd(text string) (string, error) {
 		return "", fmt.Errorf("民國年月 %q 無效", text)
 	}
 	return time.Date(year+1911, time.Month(month)+1, 0, 0, 0, 0, 0, time.UTC).Format(time.DateOnly), nil
+}
+
+// InsiderHistoryURL serves one company's monthly insider holdings report of
+// any past month on MOPS (stapap1, 董監事持股餘額明細資料), back to 1997-11.
+const InsiderHistoryURL = "https://mopsov.twse.com.tw/mops/web/ajax_stapap1"
+
+// ErrNoInsiderReport reports that MOPS has no insider holdings report of the
+// company for the month.
+var ErrNoInsiderReport = errors.New("觀測站查無該月董監事持股申報")
+
+var (
+	insiderHistoryMonth = regexp.MustCompile(`資料年月[:：]\s*(\d{5})`)
+	insiderHistoryRow   = regexp.MustCompile(`(?is)<tr class='(?:odd|even)'[^>]*>(.*?)</tr>`)
+	insiderHistoryEmpty = []string{"查無", "僅提供", "無此公司", "不存在", "尚未申報", "無應揭露"}
+)
+
+// ParseInsiderHistory reads a stapap1 page of symbol for the month ending on
+// monthEnd. MOPS states no report date for a past month: Published is left
+// empty. A page of another month, or one without a report, is
+// ErrNoInsiderReport; a page of neither kind is an error.
+func ParseInsiderHistory(page []byte, symbol, monthEnd string) ([]InsiderHolding, error) {
+	text := string(page)
+	m := insiderHistoryMonth.FindStringSubmatch(text)
+	if m == nil {
+		for _, phrase := range insiderHistoryEmpty {
+			if strings.Contains(text, phrase) {
+				return nil, ErrNoInsiderReport
+			}
+		}
+		return nil, fmt.Errorf("觀測站董監事持股頁面格式不符")
+	}
+	month, err := rocMonthEnd(m[1])
+	if err != nil {
+		return nil, err
+	}
+	if month != monthEnd {
+		return nil, ErrNoInsiderReport
+	}
+	var rows []InsiderHolding
+	for _, row := range insiderHistoryRow.FindAllStringSubmatch(text, -1) {
+		var cells []string
+		for _, cell := range mopsCell.FindAllStringSubmatch(row[1], -1) {
+			cells = append(cells, strings.TrimSpace(html.UnescapeString(mopsTag.ReplaceAllString(cell[1], ""))))
+		}
+		if len(cells) < 7 {
+			continue
+		}
+		parse := func(cell string) (int64, error) {
+			raw := strings.ReplaceAll(cell, ",", "")
+			n, err := strconv.ParseInt(raw, 10, 64)
+			if err != nil || n < 0 {
+				return 0, fmt.Errorf("%s 董監事持股 %q 無效", symbol, cell)
+			}
+			return n, nil
+		}
+		line := InsiderHolding{Symbol: symbol, Month: month, Title: cells[0], Name: cells[1]}
+		if line.Title == "" || line.Name == "" {
+			continue
+		}
+		if line.Shares, err = parse(cells[3]); err != nil {
+			return nil, err
+		}
+		if line.Related, err = parse(cells[6]); err != nil {
+			return nil, err
+		}
+		rows = append(rows, line)
+	}
+	if len(rows) == 0 {
+		return nil, ErrNoInsiderReport
+	}
+	return rows, nil
+}
+
+// InsiderHistoryPage reads one company's report of a month.
+func (o *Official) InsiderHistoryPage(ctx context.Context, symbol string, year int, month time.Month) ([]byte, error) {
+	form := url.Values{"encodeURIComponent": {"1"}, "step": {"1"}, "firstin": {"1"}, "off": {"1"}, "queryName": {"co_id"},
+		"inpuType": {"co_id"}, "TYPEK": {"all"}, "isnew": {"false"}, "co_id": {symbol},
+		"year": {strconv.Itoa(year - 1911)}, "month": {fmt.Sprintf("%02d", int(month))}}
+	cooldown := time.Duration(0)
+	if o.Store != nil {
+		release, e := o.Store.SourceRequest(ctx, InsiderHistoryURL)
+		if e != nil {
+			return nil, e
+		}
+		defer func() { release(cooldown) }()
+	}
+	req, _ := http.NewRequestWithContext(ctx, "POST", InsiderHistoryURL, strings.NewReader(form.Encode()))
+	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	req.Header.Set("User-Agent", "TWStock-Local/1.0")
+	res, e := o.HTTP.Do(req)
+	if e != nil {
+		return nil, fmt.Errorf("公開資訊觀測站連線失敗")
+	}
+	defer res.Body.Close()
+	if res.StatusCode == http.StatusTooManyRequests {
+		cooldown = store.SourceRetryAfter(res.Header.Get("Retry-After"))
+		return nil, &store.SourceCooldownError{RetryAfter: cooldown}
+	}
+	if res.StatusCode != 200 {
+		return nil, fmt.Errorf("公開資訊觀測站 HTTP %d", res.StatusCode)
+	}
+	return io.ReadAll(io.LimitReader(res.Body, 4<<20))
 }

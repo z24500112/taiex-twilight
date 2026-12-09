@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -50,6 +51,9 @@ func (s *Server) ownership(w http.ResponseWriter, r *http.Request) {
  SELECT jsonb_build_object('date',d.date,'foreign',(f.payload->>'ForeignInvestmentShares')::numeric/1000,
  'foreign_published_ratio',(f.payload->>'ForeignInvestmentSharesRatio')::numeric/100,'foreign_published_shares',(f.payload->>'NumberOfSharesIssued')::numeric,
  'margin',(m.payload->>'MarginPurchaseTodayBalance')::numeric,'short',(m.payload->>'ShortSaleTodayBalance')::numeric,
+ 'margin_buy',(m.payload->>'MarginPurchaseBuy')::numeric,'margin_sell',(m.payload->>'MarginPurchaseSell')::numeric,
+ 'margin_cash_repayment',(m.payload->>'MarginPurchaseCashRepayment')::numeric,'margin_yesterday',(m.payload->>'MarginPurchaseYesterdayBalance')::numeric,
+ 'margin_limit',(m.payload->>'MarginPurchaseLimit')::numeric,
  'foreign_net',(i.foreign_buy-i.foreign_sell)/1000.0,'trust_net',(i.trust_buy-i.trust_sell)/1000.0,'dealer_net',(i.dealer_buy-i.dealer_sell)/1000.0,
  'issued',sh.issued,'shares_date',COALESCE(sh.date::text,''),'shares_source',COALESCE(sh.source,''),'revision',greatest(COALESCE(f.revision,0),COALESCE(m.revision,0),COALESCE(i.revision,0),COALESCE(sh.revision,0)))
  FROM dates d LEFT JOIN records f ON f.dataset='TaiwanStockShareholding' AND f.date=d.date LEFT JOIN records m ON m.dataset='TaiwanStockMarginPurchaseShortSale' AND m.date=d.date
@@ -62,6 +66,12 @@ func (s *Server) ownership(w http.ResponseWriter, r *http.Request) {
 		if e = json.Unmarshal(b, &days); e != nil {
 			return nil, e
 		}
+		if e = s.ownershipHoldings(r.Context(), symbol, end, days); e != nil {
+			return nil, e
+		}
+		if e = s.ownershipDirectors(r.Context(), symbol, days); e != nil {
+			return nil, e
+		}
 		items := []analysis.OwnershipPoint{}
 		for _, p := range analysis.DeriveOwnership(days, kind) {
 			if p.Date >= start {
@@ -72,7 +82,7 @@ func (s *Server) ownership(w http.ResponseWriter, r *http.Request) {
 		if e != nil {
 			return nil, e
 		}
-		return map[string]any{"items": items, "events": events, "symbol": symbol, "start": start, "end": end, "algorithm": analysis.OwnershipVersion, "data_version": revision, "unit": "張；比例以小數傳輸", "source": "官方持股／信用餘額及整理後法人資料", "note": "持股餘額與買賣超並非相同指標；股數事件可能造成非交易餘額變動。外資含外資自營，自營商合併自行買賣與避險。"}, nil
+		return map[string]any{"items": items, "events": events, "symbol": symbol, "start": start, "end": end, "algorithm": analysis.OwnershipVersion, "data_version": revision, "unit": "張；比例以小數傳輸", "source": "官方持股／信用餘額及整理後法人資料", "note": "持股餘額與買賣超並非相同指標；股數事件可能造成非交易餘額變動。外資含外資自營，自營商合併自行買賣與避險。投信、自營商持股與其他為推算值。"}, nil
 	})
 }
 func (s *Server) holders(w http.ResponseWriter, r *http.Request) {
@@ -100,4 +110,112 @@ func (s *Server) holders(w http.ResponseWriter, r *http.Request) {
 		}
 		return map[string]any{"items": items, "symbol": symbol, "start": start, "end": end, "algorithm": "tdcc-raw-units-v1", "data_version": revision, "source": "集保持股分級統計", "publication_verified": false, "note": "400張以上採400,001股起；1,000張以上採1,000,001股起。以同週集保總股數為分母，不包含總計或差異調整列；僅供研究，未驗證歷史發布時間。"}, nil
 	})
+}
+
+// ownershipHoldings estimates each day's investment trust and dealer holdings
+// from every day of the stock's institutional trading up to end. The trust
+// estimate restarts from the funds' quarterly holdings report of each quarter
+// that every fund company's report is in for and that lists the stock: the
+// reported market value at the close of the quarter's last trading day.
+func (s *Server) ownershipHoldings(ctx context.Context, symbol, end string, days []analysis.OwnershipDay) error {
+	rows, err := s.S.DB.Query(ctx, `SELECT date::text,(trust_buy-trust_sell)/1000.0,(dealer_buy-dealer_sell)/1000.0 FROM institutional WHERE symbol=$1 AND date<=$2::date ORDER BY date`, symbol, end)
+	if err != nil {
+		return err
+	}
+	var flows []analysis.FlowDay
+	for rows.Next() {
+		var f analysis.FlowDay
+		if err = rows.Scan(&f.Date, &f.Trust, &f.Dealer); err != nil {
+			rows.Close()
+			return err
+		}
+		flows = append(flows, f)
+	}
+	rows.Close()
+	if err = rows.Err(); err != nil {
+		return err
+	}
+	if len(flows) == 0 {
+		return nil
+	}
+	rows, err = s.S.DB.Query(ctx, `WITH complete AS(SELECT quarter_end FROM sitca_imports GROUP BY quarter_end HAVING bool_and(imported_at IS NOT NULL)),
+ reported AS(SELECT h.quarter_end,sum(h.amount) amount FROM sitca_fund_holdings h JOIN complete c USING(quarter_end) WHERE h.symbol=$1 AND h.quarter_end<=$2::date GROUP BY 1)
+ SELECT r.quarter_end::text,p.date::text,(r.amount/p.close/1000)::float8 FROM reported r CROSS JOIN LATERAL(SELECT date,close FROM prices WHERE symbol=$1 AND date<=r.quarter_end AND close>0 ORDER BY date DESC LIMIT 1)p ORDER BY p.date`, symbol, end)
+	if err != nil {
+		return err
+	}
+	var anchors []analysis.TrustAnchor
+	for rows.Next() {
+		var a analysis.TrustAnchor
+		if err = rows.Scan(&a.Quarter, &a.Date, &a.Lots); err != nil {
+			rows.Close()
+			return err
+		}
+		anchors = append(anchors, a)
+	}
+	rows.Close()
+	if err = rows.Err(); err != nil {
+		return err
+	}
+	held := analysis.EstimateHoldings(flows, anchors)
+	for i := range days {
+		if h, ok := held[days[i].Date]; ok {
+			days[i].TrustHold, days[i].DealerHold, days[i].TrustBase = h.Trust, h.Dealer, h.TrustBase
+		}
+		days[i].HoldSince = flows[0].Date
+	}
+	return nil
+}
+
+// ownershipDirectors gives each day the directors' and supervisors' shares of
+// the latest monthly insider report whose month ended by the day: the report
+// states the holdings at the month's end. A report more than four months old
+// is not used.
+func (s *Server) ownershipDirectors(ctx context.Context, symbol string, days []analysis.OwnershipDay) error {
+	if len(days) == 0 {
+		return nil
+	}
+	first, _ := time.Parse(time.DateOnly, days[0].Date)
+	rows, err := s.S.DB.Query(ctx, `SELECT DISTINCT ON(date) date::text,payload->'lines',COALESCE(payload->>'published_on',''),COALESCE((payload->>'published_estimated')::boolean,false)
+ FROM dataset_records WHERE dataset='MOPSInsiderHoldings' AND symbol=$1 AND record_key='holdings' AND date BETWEEN $2::date AND $3::date ORDER BY date,revision DESC`,
+		symbol, first.AddDate(0, -5, 0).Format(time.DateOnly), days[len(days)-1].Date)
+	if err != nil {
+		return err
+	}
+	type report struct {
+		month, published string
+		estimated        bool
+		lots             float64
+	}
+	var reports []report
+	for rows.Next() {
+		var r report
+		var lines []analysis.InsiderLine
+		if err = rows.Scan(&r.month, &lines, &r.published, &r.estimated); err != nil {
+			rows.Close()
+			return err
+		}
+		r.lots = float64(analysis.DirectorShares(lines)) / 1000
+		reports = append(reports, r)
+	}
+	rows.Close()
+	if err = rows.Err(); err != nil {
+		return err
+	}
+	for i := range days {
+		day, _ := time.Parse(time.DateOnly, days[i].Date)
+		oldest := day.AddDate(0, -4, 0).Format(time.DateOnly)
+		for j := len(reports) - 1; j >= 0; j-- {
+			r := reports[j]
+			if r.month > days[i].Date {
+				continue
+			}
+			if r.month >= oldest {
+				lots := r.lots
+				days[i].Directors, days[i].DirectorsMonth, days[i].DirectorsPublished, days[i].DirectorsEstimated = &lots, r.month[:7], r.published, r.estimated
+			}
+			break
+		}
+	}
+	return nil
 }

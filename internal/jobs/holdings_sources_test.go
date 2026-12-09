@@ -1,0 +1,213 @@
+package jobs
+
+import (
+	"context"
+	"errors"
+	"os"
+	"testing"
+	"time"
+
+	"twstock/internal/provider"
+	"twstock/internal/store"
+)
+
+type fakeSITCA struct {
+	quarters, companies []string
+	holdings            map[string][]provider.SITCAHolding
+	errs                map[string]error
+	calls               []string
+}
+
+func (f *fakeSITCA) Offered() ([]string, []string) { return f.quarters, f.companies }
+func (f *fakeSITCA) Holdings(_ context.Context, quarter, company string) ([]provider.SITCAHolding, error) {
+	f.calls = append(f.calls, quarter+" "+company)
+	if err := f.errs[quarter+" "+company]; err != nil {
+		return nil, err
+	}
+	return f.holdings[quarter+" "+company], nil
+}
+
+func TestSyncSITCAHoldings(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	fake := &fakeSITCA{quarters: []string{"202106", "202606", "202609"}, companies: []string{"A0001", "A0005"},
+		holdings: map[string][]provider.SITCAHolding{"202609 A0005": {
+			{Fund: "元大富櫃50基金", Kind: "國內上櫃", Symbol: "6182", Amount: 13699000},
+			{Fund: "元大卓越基金", Kind: "國內上櫃", Symbol: "6182", Amount: 172900000},
+			{Fund: "元大卓越基金", Kind: "國內上櫃", Symbol: "6182", Amount: 1},
+		}},
+		errs: map[string]error{"202606 A0005": errors.New("投信投顧公會 HTTP 500"), "202606 A0001": &store.SourceCooldownError{RetryAfter: 2 * time.Hour}}}
+	opened := 0
+	previous := openSITCA
+	openSITCA = func(context.Context, *provider.Official) (sitcaReport, error) { opened++; return fake, nil }
+	t.Cleanup(func() { openSITCA = previous })
+	w := &Worker{S: s}
+	count := func(query string) (n int) {
+		t.Helper()
+		if err := s.DB.QueryRow(ctx, query).Scan(&n); err != nil {
+			t.Fatal(err)
+		}
+		return n
+	}
+	// The post-close window holds the import back.
+	s.DB.Exec(ctx, `INSERT INTO postclose_days(day,starts_at) VALUES(CURRENT_DATE,now()-interval '1 minute')`)
+	if err := w.syncSITCAHoldings(ctx, time.Now()); err != nil || opened != 0 {
+		t.Fatal("ran in the post-close window", err, opened)
+	}
+	s.DB.Exec(ctx, `UPDATE postclose_days SET finished_at=now()`)
+	// The first run lists the quarters (not the one before the report's
+	// first) and imports the newest quarter's first company.
+	if err := w.syncSITCAHoldings(ctx, time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	if count(`SELECT count(*) FROM sitca_imports`) != 4 || count(`SELECT count(*) FROM sitca_imports WHERE imported_at IS NOT NULL`) != 1 || fake.calls[0] != "202609 A0001" || opened != 1 {
+		t.Fatal("first run", fake.calls, opened)
+	}
+	if err := w.syncSITCAHoldings(ctx, time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	var amount float64
+	if err := s.DB.QueryRow(ctx, `SELECT sum(amount) FROM sitca_fund_holdings WHERE quarter_end='2026-09-30' AND symbol='6182'`).Scan(&amount); err != nil || amount != 13699000+172900001 {
+		t.Fatal("holdings", amount, err)
+	}
+	if count(`SELECT count(*) FROM sitca_fund_holdings`) != 2 || count(`SELECT row_count FROM sitca_imports WHERE quarter_end='2026-09-30' AND company='A0005'`) != 2 {
+		t.Fatal("a fund's repeated stock is one row")
+	}
+	// A failed query is retried later; an exchange cooldown waits as long as
+	// it asks. The page is read again for each import, but listed once a day.
+	if err := w.syncSITCAHoldings(ctx, time.Now()); err == nil {
+		t.Fatal("cooldown not reported")
+	}
+	if err := w.syncSITCAHoldings(ctx, time.Now()); err == nil {
+		t.Fatal("failure not reported")
+	}
+	if count(`SELECT count(*) FROM sitca_imports WHERE quarter_end='2026-06-30' AND error IS NOT NULL AND imported_at IS NULL`) != 2 ||
+		count(`SELECT count(*) FROM sitca_imports WHERE quarter_end='2026-06-30' AND company='A0001' AND next_attempt>now()+interval '90 minutes'`) != 1 ||
+		count(`SELECT count(*) FROM sitca_imports WHERE quarter_end='2026-06-30' AND company='A0005' AND next_attempt BETWEEN now()+interval '25 minutes' AND now()+interval '35 minutes'`) != 1 {
+		t.Fatal("retries")
+	}
+	if err := w.syncSITCAHoldings(ctx, time.Now()); err != nil || len(fake.calls) != 4 || opened != 4 {
+		t.Fatal("nothing due", err, fake.calls, opened)
+	}
+}
+
+func TestMopsInsiderBackfill(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	page, err := os.ReadFile("../provider/testdata/mops-stapap1-6182-11509.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('6182','合晶','tpex','stock'),('2330','台積電','twse','stock'),('0050','元大台灣50','twse','etf'),('7777','興櫃','emerging','stock');
+ INSERT INTO prices(symbol,date,market,source,revision) SELECT s,d::date,'twse','test',1 FROM unnest(ARRAY['6182','2330','0050','7777']) s CROSS JOIN unnest(ARRAY['2026-08-03','2026-09-01']) d;
+ INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('MOPSInsiderHoldings','2330','2026-09-30','holdings','{"published_on":"2026-10-16"}',1);
+ INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status,rows,message) VALUES('2330','MOPSInsiderHoldings','2026-08-31','2026-08-31','mops','no_data',0,'x')`); err != nil {
+		t.Fatal(err)
+	}
+	pages := map[string][]byte{"6182 2026-09": page, "6182 2026-08": []byte("<html><body>查無資料</body></html>")}
+	var asked []string
+	previous := insiderHistoryPage
+	insiderHistoryPage = func(_ context.Context, _ *provider.Official, symbol string, year int, month time.Month) ([]byte, error) {
+		key := symbol + " " + time.Date(year, month, 1, 0, 0, 0, 0, time.UTC).Format("2006-01")
+		asked = append(asked, key)
+		if p, ok := pages[key]; ok {
+			return p, nil
+		}
+		return []byte("<html><body>Too many requests</body></html>"), nil
+	}
+	t.Cleanup(func() { insiderHistoryPage = previous })
+	id, err := QueueInsiderHistory(ctx, s, nil, "2026-08", "2026-09")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The database's clock may run ahead of the test's.
+	s.DB.Exec(ctx, `UPDATE jobs SET next_run=now()-interval '1 minute'`)
+	w := &Worker{S: s, Lane: "mops"}
+	for range 4 {
+		j, err := w.claim(ctx)
+		if err != nil {
+			t.Log("claim:", err)
+			break
+		}
+		if err = w.step(ctx, j); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var state string
+	var total, done int
+	s.DB.QueryRow(ctx, `SELECT state,total,done FROM jobs WHERE id=$1`, id).Scan(&state, &total, &done)
+	if state != "completed" || total != 2 || done != 2 || len(asked) != 2 || asked[0] != "6182 2026-09" {
+		t.Fatal("job", state, total, done, asked)
+	}
+	var published string
+	var estimated bool
+	var held int64
+	if err := s.DB.QueryRow(ctx, `SELECT payload->>'published_on',(payload->>'published_estimated')::boolean,(payload->>'held')::bigint FROM dataset_records
+ WHERE dataset='MOPSInsiderHoldings' AND symbol='6182' AND date='2026-09-30'`).Scan(&published, &estimated, &held); err != nil {
+		t.Fatal(err)
+	}
+	if published != "2026-10-20" || !estimated || held <= 0 {
+		t.Fatal("record", published, estimated, held)
+	}
+	var status string
+	s.DB.QueryRow(ctx, `SELECT status FROM coverage WHERE symbol='6182' AND dataset='MOPSInsiderHoldings' AND start_date='2026-08-31'`).Scan(&status)
+	if status != "no_data" {
+		t.Fatal("no report", status)
+	}
+	// A page of neither kind is MOPS asking to wait: the item is not counted
+	// as tried and the job waits.
+	s.DB.Exec(ctx, `UPDATE instruments SET market='twse' WHERE symbol='7777'`)
+	id, _ = QueueInsiderHistory(ctx, s, []string{"7777"}, "2026-09", "2026-09")
+	s.DB.Exec(ctx, `UPDATE jobs SET next_run=now()-interval '1 minute' WHERE id=$1`, id)
+	for range 2 {
+		j, err := w.claim(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err = w.step(ctx, j); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var attempts int
+	var wait bool
+	s.DB.QueryRow(ctx, `SELECT j.state,j.next_run>now()+interval '5 minutes',i.attempts FROM jobs j JOIN job_items i ON i.job_id=j.id WHERE j.id=$1`, id).Scan(&state, &wait, &attempts)
+	if state != "waiting" || !wait || attempts != 0 {
+		t.Fatal("throttled", state, wait, attempts)
+	}
+}
+
+func TestScheduleInsiderHistory(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	now := store.TaipeiNow()
+	open := time.Date(now.Year(), now.Month()-2, 3, 0, 0, 0, 0, time.UTC)
+	recent := time.Date(now.Year(), now.Month()-1, 3, 0, 0, 0, 0, time.UTC)
+	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('6182','合晶','tpex','stock')`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.DB.Exec(ctx, `INSERT INTO prices(symbol,date,market,source,revision) VALUES('6182',$1,'tpex','test',1),('6182',$2,'tpex','test',1)`, open, recent); err != nil {
+		t.Fatal(err)
+	}
+	w := &Worker{S: s}
+	jobs := func() (n int) { s.DB.QueryRow(ctx, `SELECT count(*) FROM jobs WHERE kind='mops-insiders'`).Scan(&n); return }
+	if err := w.scheduleInsiderHistory(ctx); err != nil || jobs() != 0 {
+		t.Fatal("queued while off", err)
+	}
+	s.DB.Exec(ctx, `INSERT INTO settings(key,value) VALUES('insider-history-enabled','true')`)
+	if err := w.scheduleInsiderHistory(ctx); err != nil || jobs() != 1 {
+		t.Fatal("not queued", err)
+	}
+	var start, end string
+	s.DB.QueryRow(ctx, `SELECT params->>'start',params->>'end' FROM jobs WHERE kind='mops-insiders'`).Scan(&start, &end)
+	if start != open.Format("2006-01-02")[:8]+"01" || end != open.AddDate(0, 1, -open.Day()).Format(time.DateOnly) {
+		t.Fatal("month", start, end)
+	}
+	if err := w.scheduleInsiderHistory(ctx); err != nil || jobs() != 1 {
+		t.Fatal("queued beside an active job", err)
+	}
+	s.DB.Exec(ctx, `UPDATE jobs SET state='completed' WHERE kind='mops-insiders'`)
+	s.DB.Exec(ctx, `INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status,rows,message) VALUES('6182','MOPSInsiderHoldings',$1,$1,'mops','no_data',0,'x')`, end)
+	if err := w.scheduleInsiderHistory(ctx); err != nil || jobs() != 1 || w.insiderHistoryIdle.IsZero() {
+		t.Fatal("the last month is left to the open data", err)
+	}
+}

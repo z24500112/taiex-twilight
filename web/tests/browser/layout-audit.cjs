@@ -37,9 +37,18 @@ async function settle(page) {
   await page.waitForTimeout(500)
 }
 async function openStock(page) {
+  // The side column opens on the tab last chosen: start each scene on 策略.
+  await page.evaluate(() => localStorage.removeItem('twstock:workbench-side-tab')).catch(() => {})
   // The address opens a stock's workbench, as a shared link does.
   await page.goto(base + '/?symbol=2330&mode=daily')
   await page.locator('.workbench').waitFor()
+  await settle(page)
+}
+async function sideTab(page, name) {
+  // A narrow screen keeps the side column behind its header button.
+  if (await page.evaluate(() => innerWidth <= 800)) await page.getByRole('button', exact('策略／籌碼')).click()
+  await page.getByRole('tablist', {name: '右側資訊'}).getByRole('tab', exact(name)).click()
+  await page.locator('.side-chips table').waitFor()
   await settle(page)
 }
 async function tab(page, name) {
@@ -57,6 +66,7 @@ const scenes = [
   {name: '個股頁', open: openStock},
   ...['主力／分點', '財務營收', '行情估值', '股利事件', '更多資料', '歷史訊號', '資料缺口']
     .map(name => ({name: '個股頁-' + name, open: async page => { await openStock(page); await tab(page, name) }})),
+  ...['籌碼分布', '融資'].map(name => ({name: '個股頁-側欄' + name, open: async page => { await openStock(page); await sideTab(page, name) }})),
   {name: '個股頁-進階分析', island: true, open: async page => { await openStock(page); await page.getByRole('button', exact('進階分析')).click(); await page.waitForTimeout(4000); await settle(page) }},
   {name: '對話框-加入自選', open: async page => { await openStock(page); await page.getByRole('button', exact('加入自選')).click(); await page.getByRole('dialog', {name: '自選群組選擇'}).waitFor() }},
   {name: '對話框-批次加入', open: async page => { await openPage(page, '自選股'); await page.getByRole('button', exact('批次加入')).click(); await settle(page) }},

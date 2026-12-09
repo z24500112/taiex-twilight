@@ -39,9 +39,11 @@ func TestPineProfileShares(t *testing.T) {
 	}
 	// The float takes the insiders' latest holdings published by the analysis
 	// date out of the total, with the float ratio at six decimal places; a
-	// report over four months old is not used.
+	// report over four months old is not used, nor is a month backfilled from
+	// MOPS's history, whose report date is only estimated.
 	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,revision,payload) VALUES
 		('MOPSInsiderHoldings','6488','2026-10-31','holdings',1,'{"held":225862683,"published_on":"2026-11-20"}'),
+		('MOPSInsiderHoldings','2330','2026-10-31','holdings',1,'{"held":1,"published_on":"2026-11-20","published_estimated":true}'),
 		('MOPSInsiderHoldings','6488','2026-11-30','holdings',1,'{"held":1,"published_on":"2026-12-20"}'),
 		('MOPSInsiderHoldings','2412','2026-06-30','holdings',1,'{"held":1,"published_on":"2026-07-20"}')`)
 	float := func(symbol, date string) any {

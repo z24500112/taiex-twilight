@@ -1,12 +1,13 @@
 package analysis
 
 import (
+	"slices"
 	"sort"
 	"strings"
 	"time"
 )
 
-const OwnershipVersion = "ownership-observed-20-v1"
+const OwnershipVersion = "ownership-estimated-20-v2"
 
 type OwnershipDay struct {
 	Date                   string   `json:"date"`
@@ -22,6 +23,26 @@ type OwnershipDay struct {
 	SharesDate             string   `json:"shares_date"`
 	SharesSource           string   `json:"shares_source"`
 	Revision               int64    `json:"revision"`
+	// The day's margin purchase detail in lots: buy - cash repayment - sell
+	// is the change from the previous balance.
+	MarginBuy       *float64 `json:"margin_buy"`
+	MarginSell      *float64 `json:"margin_sell"`
+	MarginRepayment *float64 `json:"margin_cash_repayment"`
+	MarginYesterday *float64 `json:"margin_yesterday"`
+	MarginLimit     *float64 `json:"margin_limit"`
+	// Directors' and supervisors' own shares in lots from the latest monthly
+	// insider report whose month has ended by the day.
+	Directors          *float64 `json:"directors"`
+	DirectorsMonth     string   `json:"directors_month"`
+	DirectorsPublished string   `json:"directors_published"`
+	DirectorsEstimated bool     `json:"directors_published_estimated"`
+	// Estimated investment trust and dealer holdings in lots (see
+	// EstimateHoldings) and the quarter of the funds' report the trust
+	// estimate starts from.
+	TrustHold  *float64 `json:"trust_hold"`
+	TrustBase  string   `json:"trust_base_quarter"`
+	DealerHold *float64 `json:"dealer_hold"`
+	HoldSince  string   `json:"hold_since"`
 }
 type OwnershipCategory struct {
 	ID            string   `json:"id"`
@@ -32,6 +53,8 @@ type OwnershipCategory struct {
 	BalanceReason string   `json:"balance_reason"`
 	ChangeReason  string   `json:"change_reason"`
 	RatioReason   string   `json:"ratio_reason"`
+	// Estimated marks a balance derived from flows rather than reported.
+	Estimated bool `json:"estimated"`
 }
 type OwnershipPoint struct {
 	OwnershipDay
@@ -40,9 +63,46 @@ type OwnershipPoint struct {
 	Categories   []OwnershipCategory `json:"categories"`
 }
 
+// OwnershipOrder is the order of the categories, as the holder table of
+// chip apps lists them.
+var OwnershipOrder = []string{"directors", "foreign", "trust", "dealer", "margin", "short", "other"}
+
 func number(v float64) *float64 { return &v }
+
+// otherLots is what the issued lots leave after the foreign, trust, dealer,
+// margin and short balances. Directors are not taken out: their shares may
+// sit in any of the others.
+func otherLots(d OwnershipDay) (*float64, string) {
+	parts := []*float64{d.Foreign, d.TrustHold, d.DealerHold, d.Margin, d.Short}
+	if d.Issued == nil || *d.Issued <= 0 {
+		return nil, "截止日有效發行股數缺漏"
+	}
+	rest := *d.Issued / 1000
+	for _, v := range parts {
+		if v == nil {
+			return nil, "外資、投信、自營商或信用餘額缺漏"
+		}
+		rest -= *v
+	}
+	if rest < 0 {
+		return nil, "各分類合計超過發行張數，資料不一致"
+	}
+	return number(rest), ""
+}
+
 func DeriveOwnership(days []OwnershipDay, kind string) []OwnershipPoint {
 	out := make([]OwnershipPoint, 0, len(days))
+	ratio := func(c *OwnershipCategory, d OwnershipDay) {
+		if kind == "etf" {
+			c.RatioReason = "不適用"
+		} else if d.Issued == nil || *d.Issued <= 0 {
+			c.RatioReason = "截止日有效發行股數缺漏"
+		} else if c.Balance != nil {
+			c.Ratio = number(*c.Balance * 1000 / *d.Issued)
+		} else {
+			c.RatioReason = c.BalanceReason
+		}
+	}
 	for i, d := range days {
 		p := OwnershipPoint{OwnershipDay: d, Categories: []OwnershipCategory{}}
 		if i >= 19 {
@@ -51,21 +111,26 @@ func DeriveOwnership(days []OwnershipDay, kind string) []OwnershipPoint {
 		if i >= 20 {
 			p.BaselineDate = days[i-20].Date
 		}
+		directors := OwnershipCategory{ID: "directors", Name: "董監", Balance: d.Directors}
+		if directors.Balance == nil {
+			directors.BalanceReason = "查無截止日前 4 個月內的董監持股申報"
+		}
+		ratio(&directors, d)
+		if i < 20 {
+			directors.ChangeReason = "不足20個市場交易日及比較基準"
+		} else if before := days[i-20].Directors; before == nil || directors.Balance == nil {
+			directors.ChangeReason = "截止日或比較基準日沒有董監持股申報"
+		} else {
+			directors.Change = number(*directors.Balance - *before)
+		}
+		p.Categories = append(p.Categories, directors)
 		balances := []*float64{d.Foreign, d.Margin, d.Short}
 		for n, id := range []string{"foreign", "margin", "short"} {
 			c := OwnershipCategory{ID: id, Name: []string{"外資", "融資", "融券"}[n], Balance: balances[n]}
 			if c.Balance == nil {
 				c.BalanceReason = "截止日餘額缺漏"
 			}
-			if kind == "etf" {
-				c.RatioReason = "不適用"
-			} else if d.Issued == nil || *d.Issued <= 0 {
-				c.RatioReason = "截止日有效發行股數缺漏"
-			} else if c.Balance != nil {
-				c.Ratio = number(*c.Balance * 1000 / *d.Issued)
-			} else {
-				c.RatioReason = c.BalanceReason
-			}
+			ratio(&c, d)
 			if i < 20 {
 				c.ChangeReason = "不足20個市場交易日及比較基準"
 			} else {
@@ -79,7 +144,11 @@ func DeriveOwnership(days []OwnershipDay, kind string) []OwnershipPoint {
 			p.Categories = append(p.Categories, c)
 		}
 		for n, id := range []string{"trust", "dealer"} {
-			c := OwnershipCategory{ID: id, Name: []string{"投信", "自營商"}[n], BalanceReason: "來源未提供", RatioReason: "來源未提供"}
+			c := OwnershipCategory{ID: id, Name: []string{"投信", "自營商"}[n], Balance: []*float64{d.TrustHold, d.DealerHold}[n], Estimated: true}
+			if c.Balance == nil {
+				c.BalanceReason = "截止日法人買賣超缺漏，無法推算"
+			}
+			ratio(&c, d)
 			if i < 19 {
 				c.ChangeReason = "不足20個市場交易日"
 			} else {
@@ -104,8 +173,107 @@ func DeriveOwnership(days []OwnershipDay, kind string) []OwnershipPoint {
 			}
 			p.Categories = append(p.Categories, c)
 		}
-		p.Categories = append(p.Categories, OwnershipCategory{ID: "other", Name: "其他", BalanceReason: "無法可靠推算", RatioReason: "無法可靠推算", ChangeReason: "各分類可能重疊，且投信、自營商庫存未提供"})
+		other := OwnershipCategory{ID: "other", Name: "其他", Estimated: true}
+		other.Balance, other.BalanceReason = otherLots(d)
+		ratio(&other, d)
+		if i < 20 {
+			other.ChangeReason = "不足20個市場交易日及比較基準"
+		} else if before, _ := otherLots(days[i-20]); before == nil || other.Balance == nil {
+			other.ChangeReason = "截止日或比較基準日無法推算"
+		} else {
+			other.Change = number(*other.Balance - *before)
+		}
+		p.Categories = append(p.Categories, other)
+		sort.SliceStable(p.Categories, func(a, b int) bool {
+			return slices.Index(OwnershipOrder, p.Categories[a].ID) < slices.Index(OwnershipOrder, p.Categories[b].ID)
+		})
 		out = append(out, p)
+	}
+	return out
+}
+
+// InsiderLine is one line of a monthly insider holdings report.
+type InsiderLine struct {
+	Title   string `json:"title"`
+	Name    string `json:"name"`
+	Shares  int64  `json:"shares"`
+	Related int64  `json:"related"`
+}
+
+// DirectorShares is the shares directors and supervisors hold in their own
+// name: every line whose title names a director (chairman, vice chairman,
+// managing or independent director, a juristic director's representative) or
+// a supervisor. Related parties, managers and major shareholders are left out,
+// and a person listed under several such titles is counted once.
+func DirectorShares(lines []InsiderLine) int64 {
+	people := map[string]int64{}
+	for _, line := range lines {
+		if strings.Contains(line.Title, "董事") || strings.Contains(line.Title, "監察人") {
+			people[line.Name] = max(people[line.Name], line.Shares)
+		}
+	}
+	var total int64
+	for _, shares := range people {
+		total += shares
+	}
+	return total
+}
+
+// FlowDay is a day's investment trust and dealer net buying in lots; nil
+// when the day's institutional trading is missing.
+type FlowDay struct {
+	Date          string
+	Trust, Dealer *float64
+}
+
+// TrustAnchor is the investment trust holding in lots at the close of Date,
+// the last trading day of a quarter: the market value the funds reported for
+// the quarter divided by that day's close.
+type TrustAnchor struct {
+	Quarter, Date string
+	Lots          float64
+}
+
+// Holding is a day's estimated trust and dealer holdings; nil when the day's
+// flows are missing.
+type Holding struct {
+	Trust, Dealer *float64
+	TrustBase     string
+}
+
+// EstimateHoldings estimates trust and dealer holdings from daily net buying,
+// as chip data vendors do. Each running total starts at zero on the first
+// day and cannot go below zero. A trust anchor replaces the trust total at
+// the close of its day; the flows of later days are added to it.
+func EstimateHoldings(flows []FlowDay, anchors []TrustAnchor) map[string]Holding {
+	out := make(map[string]Holding, len(flows))
+	trust, dealer := 0.0, 0.0
+	base := ""
+	next := 0
+	for _, f := range flows {
+		for next < len(anchors) && anchors[next].Date < f.Date {
+			trust, base = anchors[next].Lots, anchors[next].Quarter
+			next++
+		}
+		h := Holding{}
+		if f.Trust != nil {
+			trust = max(0, trust+*f.Trust)
+		}
+		if f.Dealer != nil {
+			dealer = max(0, dealer+*f.Dealer)
+		}
+		for next < len(anchors) && anchors[next].Date == f.Date {
+			trust, base = anchors[next].Lots, anchors[next].Quarter
+			next++
+		}
+		if f.Trust != nil {
+			h.Trust = number(trust)
+		}
+		if f.Dealer != nil {
+			h.Dealer = number(dealer)
+		}
+		h.TrustBase = base
+		out[f.Date] = h
 	}
 	return out
 }

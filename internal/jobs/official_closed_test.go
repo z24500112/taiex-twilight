@@ -27,7 +27,7 @@ func TestOfficialCheckSkipsClosedDaysAndFilingImports(t *testing.T) {
 		t.Fatal(state, message)
 	}
 
-	for _, kind := range []string{"mops-income", "mops-function", "mops-conferences", "sync"} {
+	for _, kind := range []string{"mops-income", "mops-function", "mops-conferences", "mops-insiders", "sync"} {
 		p := Params{End: "2026-12-04", Purpose: kind}
 		if err := s.DB.QueryRow(ctx, `INSERT INTO jobs(kind,params,state) VALUES($1,$2,'running') RETURNING id`, kind, marshal(p)).Scan(&id); err != nil {
 			t.Fatal(err)

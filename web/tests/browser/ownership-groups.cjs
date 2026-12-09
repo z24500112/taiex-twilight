@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
 try{
  await page.goto('http://127.0.0.1:8081/__qa/enter');await page.getByTestId('candle-plot').waitFor();
  const pick=page.getByLabel('個股資料集');await pick.selectOption('ownership');await page.waitForFunction(()=>document.querySelector('.ownership-view tbody tr'));
- const view=page.locator('.ownership-view');assert.match(await view.innerText(),/來源未提供/);assert.match(await view.innerText(),/無法可靠推算/);assert.equal(await view.locator('tbody tr').count(),6);
+ const view=page.locator('.ownership-view');assert.match(await view.innerText(),/董監/);assert.equal(await view.locator('tbody tr').count(),7);assert.deepEqual(await view.locator('tbody th').allInnerTexts(),['董監','外資','投信','自營商','融資','融券','其他']);
  await view.scrollIntoViewIfNeeded();await page.screenshot({path:'reports/20261111-ownership-desktop.png'});
  await pick.selectOption('TaiwanStockHoldingSharesPer');await page.waitForFunction(()=>document.querySelector('.data-summary-cards')?.textContent.includes('戶'));assert.match(await page.locator('.stock-data-section').innerText(),/集保總股數/);
  assert.equal(await page.getByLabel('資料期間').inputValue(),'52w');

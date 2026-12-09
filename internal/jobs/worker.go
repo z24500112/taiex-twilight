@@ -27,6 +27,9 @@ type Worker struct {
 	seededAnalysis   string
 	calculationSteps int
 	Lane             string
+	// insiderHistoryIdle is when the insider backfill last found no month to
+	// queue.
+	insiderHistoryIdle time.Time
 }
 
 // Each service recovers and claims only its own jobs. Mixed dataset requests
@@ -36,9 +39,9 @@ type Worker struct {
 // downloads instead of queuing behind them.
 const workerLaneSQL = `($1='' OR ($1='calculation' AND kind IN ('recalculate','quality_audit'))
  OR ($1='minute' AND kind='datasets' AND params->'datasets'='["TaiwanStockKBar"]'::jsonb)
- OR ($1='mops' AND kind IN ('mops-income','mops-conferences'))
+ OR ($1='mops' AND kind IN ('mops-income','mops-conferences','mops-insiders'))
  OR ($1='document' AND kind='mops-function')
- OR ($1='download' AND kind NOT IN ('recalculate','quality_audit','mops-income','mops-conferences','mops-function')
+ OR ($1='download' AND kind NOT IN ('recalculate','quality_audit','mops-income','mops-conferences','mops-insiders','mops-function')
  AND NOT COALESCE(kind='datasets' AND params->'datasets'='["TaiwanStockKBar"]'::jsonb,false)))`
 
 // SourceLanes run beside the download lane in the worker service: the MOPS
@@ -266,6 +269,9 @@ func (w *Worker) step(ctx context.Context, j job) error {
 	}
 	if j.Kind == "mops-conferences" {
 		return w.mopsConferenceStep(ctx, j)
+	}
+	if j.Kind == "mops-insiders" {
+		return w.mopsInsiderStep(ctx, j)
 	}
 	if j.Kind == "official" {
 		if j.Params.Purpose == "daily-core" {
@@ -560,7 +566,7 @@ func (w *Worker) finish(ctx context.Context, j job) error {
 	// Imports of market data are cross-checked against the exchanges' own
 	// quotes. The MOPS imports read company filings, not market data.
 	if j.Kind != "quality_audit" && j.Kind != "recalculate" && j.Kind != "daily" && j.Kind != "datasets" && j.Kind != "official" &&
-		j.Kind != "mops-income" && j.Kind != "mops-function" && j.Kind != "mops-conferences" {
+		j.Kind != "mops-income" && j.Kind != "mops-function" && j.Kind != "mops-conferences" && j.Kind != "mops-insiders" {
 		_, e = tx.Exec(ctx, `INSERT INTO jobs(kind,params) VALUES('official',$1)`, marshal(Params{End: j.Params.End}))
 	}
 	if !j.Grouped && j.Kind == "recalculate" && (j.Params.Purpose == "auto-analysis" || j.Params.Purpose == "current-analysis") {

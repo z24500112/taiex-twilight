@@ -50,3 +50,28 @@
 .strategy-date{display:grid;gap:.3rem;margin-bottom:.75rem}.strategy-date input{max-width:100%}
 .screening-export{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 .screening-export span{font-size:14px}
+/* Stock page side column: tabs for the strategy, the day's holder table and margin purchases. */
+.workbench-side .side-tabs{flex-wrap:nowrap;gap:4px;margin:-4px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.workbench-side .side-tabs button{flex:1 1 0;min-width:0;padding:7px 4px;font-size:13px;white-space:nowrap}
+.side-chips-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font-size:13px}
+.side-chips-head span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.side-chips-note{color:var(--muted);font-size:13px}
+.side-chips-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:12px;white-space:nowrap}
+.side-chips-table th,.side-chips-table td{padding:8px 4px;background:none;letter-spacing:0;border-bottom:1px solid var(--n-29)}
+.side-chips-table td{text-align:right;color:var(--n-83);font-variant-numeric:tabular-nums}
+.side-chips-table td.up{color:var(--red)}.side-chips-table td.down{color:var(--teal)}
+.side-chips-table tbody th{font-size:12px;font-weight:500;color:var(--n-83)}
+.holder-table thead th{font-size:11px;color:var(--n-63);text-align:right;white-space:normal;line-height:1.3;vertical-align:bottom}
+.holder-table thead th:first-child{text-align:left}
+.holder-table tbody th{text-align:left;border-left:4px solid transparent;padding-left:6px}
+.holder-table .holder-directors th{border-left-color:#d81b45}.holder-table .holder-foreign th{border-left-color:#f4511e}.holder-table .holder-trust th{border-left-color:#fb8c00}
+.holder-table .holder-dealer th{border-left-color:#e6c229}.holder-table .holder-margin th{border-left-color:#7cb342}.holder-table .holder-short th{border-left-color:#2e7d32}.holder-table .holder-other th{border-left-color:#1597a5}
+.side-chips-table tbody tr:last-child>*{border-bottom:0}
+.holder-estimate{margin-left:4px;padding:0 3px;border:1px solid var(--line);border-radius:3px;font-size:10px;color:var(--muted);text-decoration:none;vertical-align:1px}
+.margin-table th{text-align:left}
+.margin-table td small{display:block;margin-top:3px;font-size:11px;color:var(--muted);white-space:normal}
+.margin-formula{display:grid;gap:4px;margin:12px 0 0;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:12px}
+.margin-formula span{color:var(--muted)}
+.margin-formula strong{font-size:14px;font-variant-numeric:tabular-nums}
+.side-chips-notes{margin:10px 0 0;padding-left:16px;font-size:11px;line-height:1.6;color:var(--muted)}
+.side-chips-notes li+li{margin-top:2px}

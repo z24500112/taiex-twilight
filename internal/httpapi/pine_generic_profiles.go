@@ -59,11 +59,14 @@ const pineIndustryCategory = `(
 // come from FactSet and may lag a capital change: GlobalWafers' 47.2113%
 // closely held is its insiders' share of the 478,113,725 shares before the
 // 2026-10-14 increase. sh.total is the instrument's shares outstanding total.
+// A month backfilled from MOPS's history has only an estimated report date and
+// is not used: the float stays what the open data gave on each day.
 const pineInsiderFloat = `(
 	SELECT sh.total*round(1-(r.payload->>'held')::numeric/sh.total::numeric,6)::float8
 	FROM dataset_records r
 	WHERE r.dataset='MOPSInsiderHoldings' AND r.symbol=i.symbol AND i.kind='stock' AND r.record_key='holdings'
 		AND sh.total>0 AND jsonb_typeof(r.payload->'held')='number' AND (r.payload->>'held')::numeric<=sh.total::numeric
 		AND (r.payload->>'published_on')::date<=NULLIF($2,'')::date
+		AND NOT COALESCE((r.payload->>'published_estimated')::boolean,false)
 		AND r.date>=NULLIF($2,'')::date-interval '4 months'
 	ORDER BY r.date DESC, r.revision DESC LIMIT 1)`
