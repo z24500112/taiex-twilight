@@ -14,7 +14,7 @@
 //   contrast       text below 4.5:1 (3:1 for large text) on its background
 // Elements inside .theme-dark-island (the Pine workspace, dark this release)
 // get island:true and are reported, not counted.
-function layoutIssues({theme}) {
+function layoutIssues({theme, only}) {
   const issues = []
   const vw = document.documentElement.clientWidth
   const seen = new Set()
@@ -42,7 +42,7 @@ function layoutIssues({theme}) {
   const scrolls = el => { const s = style(el); return /auto|scroll/.test(s.overflowX) || /auto|scroll/.test(s.overflowY) }
   const clips = el => { const s = style(el); return /hidden|clip/.test(s.overflowX) || /hidden|clip/.test(s.overflowY) }
   const inScroller = el => { for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) if (scrolls(e) || clips(e)) return true; return false }
-  const all = [...document.body.querySelectorAll('*')].filter(shown)
+  const all = (only ? [...new Set(only)] : [...document.body.querySelectorAll('*')]).filter(shown)
 
   // 1. The page itself scrolls sideways.
   if (document.documentElement.scrollWidth > vw + 1) {
@@ -185,7 +185,7 @@ function layoutIssues({theme}) {
   }
   // Chart text drawn in SVG: against its own outline when it has one (a halo
   // painted under the text), otherwise against the chart's background.
-  for (const text of document.querySelectorAll('svg text')) {
+  for (const text of only ? only.filter(e => e.tagName === 'text') : document.querySelectorAll('svg text')) {
     const r = text.getBoundingClientRect(), s = style(text)
     if (!r.width || !r.height || s.visibility === 'hidden' || s.display === 'none' || !text.textContent.trim()) continue
     const fill = rgba(s.fill)
@@ -199,4 +199,43 @@ function layoutIssues({theme}) {
   }
   return issues
 }
-module.exports = {layoutIssues}
+// Hover pass, run in the page. hoverTargets() marks up to two visible
+// elements for every selector the site styles on :hover, and the charts'
+// plot areas; the audit then moves the mouse onto each and calls
+// hoverIssues() for the hovered element, its text, and any tooltip shown.
+function hoverTargets() {
+  const bases = new Set()
+  const walk = rules => { for (const rule of rules) {
+    if (rule.cssRules && !rule.selectorText) { walk(rule.cssRules); continue }
+    if (!rule.selectorText?.includes(':hover')) continue
+    for (const part of rule.selectorText.split(',')) {
+      const i = part.indexOf(':hover')
+      if (i < 0) continue
+      const base = part.slice(0, i).trim().replace(/:not\([^)]*\)$/, '')
+      if (base && !/::|:focus|:active/.test(base)) bases.add(base)
+    }
+  } }
+  for (const sheet of document.styleSheets) { try { walk(sheet.cssRules) } catch { /* other origin */ } }
+  document.querySelectorAll('[data-hover-target]').forEach(el => el.removeAttribute('data-hover-target'))
+  const shown = el => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 4 && r.height > 4 && s.visibility !== 'hidden' && s.display !== 'none' && !el.disabled }
+  const targets = []
+  for (const base of bases) {
+    let found = []
+    try { found = [...document.querySelectorAll(base)].filter(shown) } catch { continue }
+    for (const el of found.slice(0, 2)) { if (!el.hasAttribute('data-hover-target')) { el.setAttribute('data-hover-target', String(targets.length)); targets.push(base) } }
+  }
+  // Chart plot areas show readouts and tooltips under the mouse.
+  for (const el of [...document.querySelectorAll('svg[data-testid], .echart, .price-chart svg, .intraday-chart, [role="img"]')].filter(shown).slice(0, 8)) {
+    if (!el.hasAttribute('data-hover-target')) { el.setAttribute('data-hover-target', String(targets.length)); targets.push('chart') }
+  }
+  return targets
+}
+function hoverIssues({id, theme}) {
+  const el = document.querySelector(`[data-hover-target="${id}"]`)
+  if (!el) return []
+  const scope = [el, ...el.querySelectorAll('*'), ...document.querySelectorAll('[role="tooltip"], .chart-tooltip, .tooltip, [class*="tooltip"]')]
+  // layoutIssues is installed in the page by the audit (window.__layoutIssues).
+  const issues = window.__layoutIssues({theme, only: scope})
+  return issues.filter(i => i.kind === 'contrast')
+}
+module.exports = {layoutIssues, hoverTargets, hoverIssues}

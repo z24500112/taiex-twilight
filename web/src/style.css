@@ -184,3 +184,6 @@ label{display:block;font-size:12px;color:var(--n-78b);margin-bottom:17px}input,s
 /* Light theme only: the footer's small print stays readable on the light page
    (in the dark theme it keeps its dim grey). */
 :root[data-theme="light"] .page-footer{color:var(--n-65)}
+/* The signal rows brighten to white on hover in the dark theme; on the light
+   page the hover darkens them to the main text colour instead. */
+:root[data-theme="light"] .signal-bar-row:hover{color:var(--n-92b)}

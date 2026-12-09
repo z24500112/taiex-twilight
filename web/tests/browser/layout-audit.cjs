@@ -7,7 +7,7 @@
 const {chromium} = require('playwright')
 const fs = require('node:fs')
 const path = require('node:path')
-const {layoutIssues} = require('./layout-checks.cjs')
+const {layoutIssues, hoverTargets, hoverIssues} = require('./layout-checks.cjs')
 
 const args = process.argv.slice(2)
 const option = (name, fallback) => { const i = args.indexOf('--' + name); return i < 0 ? fallback : args[i + 1].split(',') }
@@ -16,6 +16,8 @@ const themes = option('themes', ['dark', 'light'])
 const widths = option('widths', ['1440', '1024', '820', '390']).map(Number)
 const only = option('only', null)
 const checks = !args.includes('--no-checks')
+// Hover every element the site styles on :hover, and the charts (desktop widths).
+const hover = args.includes('--hover')
 const base = 'http://127.0.0.1:8081'
 const exact = name => ({name, exact: true})
 
@@ -67,6 +69,7 @@ const scenes = [
   fs.mkdirSync(out, {recursive: true})
   const browser = await chromium.launch({headless: true, executablePath: process.env.CHART_QA_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe'})
   const report = []
+  let hovered = 0
   try {
     for (const theme of themes) {
       for (const width of widths) {
@@ -115,6 +118,23 @@ const scenes = [
             await target.screenshot({path: path.join(out, name + '.png'), fullPage: !inner})
             const issues = checks ? await target.evaluate(layoutIssues, {theme}) : []
             if (inner > viewport.height) await target.setViewportSize(viewport)
+            if (checks && hover && width >= 1024) {
+              // The site's CSP refuses inline scripts: install the checks through the driver.
+              await target.evaluate('window.__layoutIssues = ' + layoutIssues.toString())
+              const targets = await target.evaluate(hoverTargets)
+              for (let i = 0; i < targets.length; i++) {
+                const spot = target.locator(`[data-hover-target="${i}"]`)
+                try {
+                  await spot.scrollIntoViewIfNeeded({timeout: 2000})
+                  await spot.hover({timeout: 2000, force: true})
+                  await target.waitForTimeout(120)
+                  for (const found of await target.evaluate(hoverIssues, {id: String(i), theme}))
+                    issues.push({...found, kind: 'hover-' + found.kind, detail: `滑鼠移上「${targets[i]}」時：${found.detail}`})
+                } catch { /* gone or covered: skip */ }
+              }
+              await target.mouse.move(0, 0)
+              hovered += targets.length
+            }
             report.push({theme, width, scene: scene.name, issues, errors: errors.splice(0)})
             const counted = issues.filter(i => !i.island).length
             console.log(name, counted ? counted + ' issues' : 'ok', issues.length > counted ? `(+${issues.length - counted} in the Pine workspace)` : '')
@@ -131,6 +151,7 @@ const scenes = [
     }
   } finally {
     fs.writeFileSync(path.join(out, 'layout-audit.json'), JSON.stringify(report, null, 1))
+    if (hover) console.log('hovered', hovered, 'elements')
     await browser.close()
   }
 })()
