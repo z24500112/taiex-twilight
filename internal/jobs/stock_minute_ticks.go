@@ -13,7 +13,9 @@ import (
 	"twstock/internal/store"
 )
 
-// Listed common shares use lots in the FinMind tape and shares in our bars.
+// Listed common shares and ETFs use lots in the FinMind tape and shares in
+// our bars (ETFs checked on 2026-12-08: 0050, 00937B, 006201 and 00930 match
+// the official minute file to the share, minute by minute, times 1,000).
 // Keep the source's regular session separate from its fixed-price after-hours match.
 func listedRegularTicks(rows []map[string]any, symbol, day string) (store.MinuteTicks, error) {
 	minutes := map[string]int64{}
@@ -51,7 +53,7 @@ func (w *Worker) stockRetryTicks(ctx context.Context, c *provider.Client, it dow
 	// A day the kept evidence already certifies to the close (see
 	// checkMinuteEvidence) needs no second tape.
 	err := w.S.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM instruments i JOIN prices p ON p.symbol=i.symbol
- WHERE i.symbol=$1 AND i.kind='stock' AND p.date=$2 AND p.market IN ('twse','tpex'))
+ WHERE i.symbol=$1 AND i.kind IN ('stock','etf') AND p.date=$2 AND p.market IN ('twse','tpex'))
  AND NOT COALESCE(stock_continuous_verified_until($1,$2::date)>=($2::date+time '13:25') AT TIME ZONE 'Asia/Taipei',false)`, it.Symbol, it.Start).Scan(&eligible)
 	if err != nil || !eligible {
 		return nil, err
@@ -68,14 +70,14 @@ func (w *Worker) stockRetryTicks(ctx context.Context, c *provider.Client, it dow
 
 // The state of one stock's official minute file: whether it exists, whether
 // the day's prices have arrived, whether the stock is a listed or OTC common
-// share that traded (the tape's lots are only certain for those), and how
+// share or ETF that traded (the tape's lots are only certain for those), and how
 // many quiet minutes no evidence certifies yet: regular
 // minutes without an official bar from the opening, or from the end that the
 // intraday snapshots already certify, to the call auction.
 const minuteEvidenceState = `WITH b AS (SELECT ($2::date+time '09:00') AT TIME ZONE 'Asia/Taipei' opens,($2::date+time '13:25') AT TIME ZONE 'Asia/Taipei' closes)
  SELECT EXISTS(SELECT 1 FROM official_minute_days d WHERE d.symbol=$1 AND d.date=$2::date AND d.row_count>0),
  EXISTS(SELECT 1 FROM prices p WHERE p.symbol=$1 AND p.date=$2::date),
- EXISTS(SELECT 1 FROM instruments i JOIN prices p ON p.symbol=i.symbol WHERE i.symbol=$1 AND i.kind='stock' AND p.date=$2::date AND p.market IN ('twse','tpex') AND p.volume>0),
+ EXISTS(SELECT 1 FROM instruments i JOIN prices p ON p.symbol=i.symbol WHERE i.symbol=$1 AND i.kind IN ('stock','etf') AND p.date=$2::date AND p.market IN ('twse','tpex') AND p.volume>0),
  (SELECT count(*) FROM b,generate_series(COALESCE(stock_continuous_verified_until($1,$2::date),b.opens),b.closes-interval '1 minute',interval '1 minute') m
   WHERE NOT EXISTS(SELECT 1 FROM official_minutes o WHERE o.symbol=$1 AND o.date=$2::date AND o.session='regular' AND o.minute=m))`
 
@@ -98,7 +100,7 @@ func (w *Worker) checkMinuteEvidence(ctx context.Context, c *provider.Client, sy
 	case !priced:
 		return w.recordMinuteEvidence(ctx, symbol, day, "waiting_prices", "等待當日行情後再核對空白分鐘", 24*time.Hour)
 	case !eligible:
-		return w.recordMinuteEvidence(ctx, symbol, day, "not_applicable", "非上市櫃普通股或當日無成交，不以逐筆資料核對", 0)
+		return w.recordMinuteEvidence(ctx, symbol, day, "not_applicable", "非上市櫃普通股或 ETF，或當日無成交，不以逐筆資料核對", 0)
 	case quiet == 0:
 		return w.recordMinuteEvidence(ctx, symbol, day, "not_needed", "空白分鐘均已核對或當日沒有空白分鐘", 0)
 	}

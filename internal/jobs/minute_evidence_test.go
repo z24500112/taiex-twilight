@@ -32,7 +32,8 @@ func TestMinuteDownloadFetchesTheTapeForQuietMinutes(t *testing.T) {
 	}
 	day := "2026-11-24"
 	// 1303 is quiet at 10:45 and 11:06; 2002's tape disagrees with its file;
-	// 2330 traded every minute; 0050 is an ETF, whose tape units are unchecked.
+	// 2330 traded every minute; 0050 is an ETF, quiet like 1303: its tape
+	// counts lots too.
 	quiet := map[string]bool{"10:45": true, "11:06": true}
 	if _, e = s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('1303','quiet','twse','stock'),('2002','disagrees','twse','stock'),('2330','busy','twse','stock'),('0050','etf','twse','etf')`); e != nil {
 		t.Fatal(e)
@@ -117,15 +118,15 @@ func TestMinuteDownloadFetchesTheTapeForQuietMinutes(t *testing.T) {
 	if state, _ := status("2330"); state != "not_needed" {
 		t.Fatal("busy day", state)
 	}
-	if state, _ := status("0050"); state != "not_applicable" {
-		t.Fatal("ETF", state)
+	if state, again := status("0050"); state != "verified" || again || verifiedTo("0050") != "13:25" {
+		t.Fatal("ETF", state, again, verifiedTo("0050"))
 	}
-	for _, symbol := range []string{"1303", "2002"} {
+	for _, symbol := range []string{"1303", "2002", "0050"} {
 		if requests["TaiwanStockKBar "+symbol] != 1 || requests["TaiwanStockPriceTick "+symbol] != 1 {
 			t.Fatal("requests", requests)
 		}
 	}
-	if requests["TaiwanStockPriceTick 2330"] != 0 || requests["TaiwanStockPriceTick 0050"] != 0 {
+	if requests["TaiwanStockPriceTick 2330"] != 0 {
 		t.Fatal("fetched a tape nothing needed", requests)
 	}
 
