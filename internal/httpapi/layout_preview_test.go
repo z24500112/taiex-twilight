@@ -76,7 +76,13 @@ func TestSitePreview(t *testing.T) {
 		jsonb_build_object('published_on',(date_trunc('month',current_date)-(n-1)*interval '1 month'+interval '14 days')::date,'lines',jsonb_build_array(
 		jsonb_build_object('title','董事長本人','name','甲','shares',150000-n*10000,'related',0),jsonb_build_object('title','董事本人','name','乙公司','shares',320000,'related',0),
 		jsonb_build_object('title','副總經理本人','name','丙','shares',9000,'related',0))),1
-	FROM generate_series(1,3) n;`)
+	FROM generate_series(1,3) n;
+	-- Weekly TDCC holder table totals that grow by 37 lots a week, so the site's
+	-- share count (the latest week) and the 籌碼K線 app's (the week before,
+	-- rounded to 100 lots) differ.
+	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+	SELECT 'TaiwanStockHoldingSharesPer','2330',d::date,'16',jsonb_build_object('HoldingSharesLevel','total','people',1000,'unit',10012345+37000*row_number() OVER (ORDER BY d)),1
+	FROM generate_series(current_date-420,current_date,'1 day') d WHERE extract(isodow FROM d)=5;`)
 	// A finished Pine Screener scan: two stocks pass, one failed to run.
 	f.sql(t, `WITH job AS (INSERT INTO jobs(kind,state,done,total) VALUES('screening','completed',3,3) RETURNING id),
 	run AS (INSERT INTO screening_runs(user_id,job_id,requested_date,date,definition,engine_version,revision,completed_at)

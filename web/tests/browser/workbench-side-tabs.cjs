@@ -1,4 +1,5 @@
-// The stock page's side tabs (策略／籌碼分布／融資) against TestSitePreview:
+// The stock page's side tabs (策略／籌碼分布／融資) and the holder table's
+// share count switch (籌碼K線／本站) against TestSitePreview:
 // node tests/browser/workbench-side-tabs.cjs [screenshot dir]
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
@@ -38,7 +39,7 @@ async function verify(browser, mobile) {
       assert.equal(saved.status(), 200, await saved.text())
       draft = String((await saved.json()).id)
     }
-    await page.evaluate(() => localStorage.removeItem('twstock:workbench-side-tab'))
+    await page.evaluate(() => { localStorage.removeItem('twstock:workbench-side-tab'); localStorage.removeItem('twstock:workbench-holder-basis') })
     await page.goto(base + '/?symbol=2330&mode=daily')
     await page.locator('.workbench').waitFor()
     if (mobile) await page.getByRole('button', exact('策略／籌碼')).click()
@@ -73,6 +74,29 @@ async function verify(browser, mobile) {
     assert.equal(await judged.isVisible(), false)
     const first = await check()
     await shot(page, (mobile ? 'mobile' : 'desktop') + '-holders')
+    // 籌碼K線／本站: the same day against the app's share count, then back.
+    const bases = page.getByRole('tablist', {name: '籌碼分布算法'})
+    assert.deepEqual(await bases.getByRole('tab').allInnerTexts(), ['籌碼K線', '本站'])
+    assert.equal(await bases.getByRole('tab', exact('本站')).getAttribute('aria-selected'), 'true')
+    const shown = (await (await context.request.get(`${api}/indicators/2330/ownership?start=${first}&end=${first}`)).json()).items[0]
+    assert.equal(await page.locator('.side-chips-head span').textContent(), '總張數 ' + lots(shown.issued / 1000))
+    await bases.getByRole('tab', exact('籌碼K線')).click()
+    assert.equal(await bases.getByRole('tab', exact('籌碼K線')).getAttribute('aria-selected'), 'true')
+    assert.notEqual(shown.app.issued, shown.issued, 'the fixture tells the two share counts apart')
+    assert.equal(shown.app.issued % 100000, 0, 'the app rounds to 100 lots')
+    assert.ok(shown.app.shares_date < shown.shares_date, 'the app takes the week before')
+    assert.equal(await page.locator('.side-chips-head span').textContent(), '總張數 ' + lots(shown.app.issued / 1000))
+    const appRows = await page.locator('.holder-table tbody tr').evaluateAll(trs => trs.map(tr => [...tr.children].map(c => c.textContent)))
+    for (const [i, c] of shown.app.categories.entries()) {
+      assert.equal(appRows[i][2], lots(c.balance_lots), 'app ' + c.id + ' balance')
+      assert.equal(appRows[i][3], c.ratio == null ? '—' : (c.ratio * 100).toFixed(2) + '%', 'app ' + c.id + ' ratio')
+    }
+    assert.ok(await page.locator('.side-chips-notes').textContent().then(t => t.includes('最新一週的前一週')))
+    await shot(page, (mobile ? 'mobile' : 'desktop') + '-holders-app')
+    await bases.getByRole('tab', exact('籌碼K線')).focus()
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await bases.getByRole('tab', exact('本站')).getAttribute('aria-selected'), 'true')
+    assert.equal(await page.locator('.side-chips-head span').textContent(), '總張數 ' + lots(shown.issued / 1000))
     // Another candle: the table moves to its date.
     const plot = page.getByTestId('candle-plot')
     if (mobile) {

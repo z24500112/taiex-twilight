@@ -73,3 +73,16 @@ export function marginFormula(m: MarginSummary): string {
   if (m.flow == null) return '—'
   return `${lots(m.buy)} − ${lots(m.repayment)} − ${lots(m.sell)} ＝ ${signedLots(m.flow)}`
 }
+
+// The holder table can be read against two share counts: the site's (the
+// latest TDCC holder table's total) or the 籌碼K線 app's (the week before,
+// rounded to 100 lots), which the API sends in app.
+export type HolderBasis = 'app' | 'site'
+
+export type HolderView = {issued: Value; shares_date: string; categories: any[]}
+
+export function holderView(point: any, basis: HolderBasis): HolderView {
+  const app = point?.app
+  if (basis === 'app' && app?.categories) return {issued: app.issued, shares_date: app.shares_date || '', categories: app.categories}
+  return {issued: point?.issued, shares_date: point?.shares_date || '', categories: point?.categories || []}
+}

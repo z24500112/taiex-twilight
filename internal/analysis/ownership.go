@@ -22,6 +22,10 @@ type OwnershipDay struct {
 	Issued                 *float64 `json:"issued"`
 	SharesDate             string   `json:"shares_date"`
 	SharesSource           string   `json:"shares_source"`
+	// The share count as the 籌碼K線 app takes it: the TDCC holder table's
+	// total of the week before the latest one, rounded to 100 lots.
+	AppIssued     *float64 `json:"app_issued"`
+	AppSharesDate string   `json:"app_shares_date"`
 	Revision               int64    `json:"revision"`
 	// The day's margin purchase detail in lots: buy - cash repayment - sell
 	// is the change from the previous balance.
@@ -61,6 +65,16 @@ type OwnershipPoint struct {
 	WindowFrom   string              `json:"window_from"`
 	BaselineDate string              `json:"baseline_date"`
 	Categories   []OwnershipCategory `json:"categories"`
+	// App is the same table against the 籌碼K線 app's share count, which moves
+	// the ratios and the other holders.
+	App OwnershipBasis `json:"app"`
+}
+
+// OwnershipBasis is the holder table against one share count.
+type OwnershipBasis struct {
+	Issued     *float64            `json:"issued"`
+	SharesDate string              `json:"shares_date"`
+	Categories []OwnershipCategory `json:"categories"`
 }
 
 // OwnershipOrder is the order of the categories, as the holder table of
@@ -90,7 +104,21 @@ func otherLots(d OwnershipDay) (*float64, string) {
 	return number(rest), ""
 }
 
+// DeriveOwnership gives each day's holder table against the site's share
+// count, and in App the same table against the 籌碼K線 app's share count.
 func DeriveOwnership(days []OwnershipDay, kind string) []OwnershipPoint {
+	out := deriveOwnership(days, kind)
+	app := slices.Clone(days)
+	for i := range app {
+		app[i].Issued, app[i].SharesDate = app[i].AppIssued, app[i].AppSharesDate
+	}
+	for i, p := range deriveOwnership(app, kind) {
+		out[i].App = OwnershipBasis{Issued: p.Issued, SharesDate: p.SharesDate, Categories: p.Categories}
+	}
+	return out
+}
+
+func deriveOwnership(days []OwnershipDay, kind string) []OwnershipPoint {
 	out := make([]OwnershipPoint, 0, len(days))
 	ratio := func(c *OwnershipCategory, d OwnershipDay) {
 		if kind == "etf" {

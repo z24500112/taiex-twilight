@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {lots, marginFormula, marginSummary, percent, signedLots, tone} from '../src/workbench-chips.ts'
+import {holderView, lots, marginFormula, marginSummary, percent, signedLots, tone} from '../src/workbench-chips.ts'
 
 // 6182 (合晶) on 2026-12-08.
 const day = {margin: 31755, margin_buy: 246, margin_sell: 529, margin_cash_repayment: 53, margin_yesterday: 32091, margin_limit: 159951, issued: 639804347}
@@ -43,4 +43,14 @@ test('lots are whole numbers with a sign on changes', () => {
   assert.equal(tone(798), 'up')
   assert.equal(tone(-0.4), '')
   assert.equal(tone(-839), 'down')
+})
+
+test('the holder table reads against the site\'s or the 籌碼K線 app\'s share count', () => {
+  // 3324 (雙鴻) on 2026-12-09: the 12/04 holder table, and the 11/27 one rounded.
+  const point = {issued: 93773416, shares_date: '2026-12-04', categories: [{id: 'other', balance_lots: 41940}],
+    app: {issued: 93800000, shares_date: '2026-11-27', categories: [{id: 'other', balance_lots: 41967}]}}
+  assert.deepEqual(holderView(point, 'site'), {issued: 93773416, shares_date: '2026-12-04', categories: [{id: 'other', balance_lots: 41940}]})
+  assert.deepEqual(holderView(point, 'app'), {issued: 93800000, shares_date: '2026-11-27', categories: [{id: 'other', balance_lots: 41967}]})
+  // A response without the app's table falls back to the site's.
+  assert.equal(holderView({...point, app: undefined}, 'app').issued, 93773416)
 })

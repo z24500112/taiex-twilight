@@ -65,6 +65,20 @@ func TestOwnershipHolderTableAPI(t *testing.T) {
 	if other := balance(p, "other").(float64); math.Abs(other-(641774.123-151807.839-1072-914-31755-584)) > 1e-6 {
 		t.Fatal("other", other)
 	}
+	// The app's count: the week before the latest table, rounded to 100 lots.
+	app := p["app"].(map[string]any)
+	if p["app_issued"] != float64(641700000) || app["issued"] != float64(641700000) || app["shares_date"] != "2026-11-27" {
+		t.Fatal("app share count", p)
+	}
+	for _, c := range app["categories"].([]any) {
+		c := c.(map[string]any)
+		if c["id"] == "other" && math.Abs(c["balance_lots"].(float64)-(641700-151807.839-1072-914-31755-584)) > 1e-6 {
+			t.Fatal("app other", c)
+		}
+		if c["id"] == "foreign" && math.Abs(c["ratio"].(float64)-151807.839/641700) > 1e-12 {
+			t.Fatal("app foreign ratio", c)
+		}
+	}
 	// Before the quarter's report applies, the trust estimate is the running
 	// net buying; the incomplete Q2 report is not used.
 	p = get("2026-09-29")
@@ -76,7 +90,7 @@ func TestOwnershipHolderTableAPI(t *testing.T) {
 		t.Fatal("after the anchor", p)
 	}
 	// No holder table within three weeks: the exchange's count.
-	if p["issued"] != float64(639804347) || p["shares_source"] != "test" {
+	if p["issued"] != float64(639804347) || p["shares_source"] != "test" || p["app_issued"] != float64(639800000) || p["app_shares_date"] != "2026-09-01" {
 		t.Fatal("share count fallback", p)
 	}
 }

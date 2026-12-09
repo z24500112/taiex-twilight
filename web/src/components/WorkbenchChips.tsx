@@ -1,7 +1,7 @@
 import React, {useRef, useState} from 'react'
 import {dateText, type Row} from '../api'
 import {sourceLabel} from '../display'
-import {lots, marginFormula, marginSummary, percent, signedLots, tone} from '../workbench-chips'
+import {holderView, lots, marginFormula, marginSummary, percent, signedLots, tone, type HolderBasis} from '../workbench-chips'
 import {useResource} from './DataHooks'
 
 // The stock page's side column: the strategy verdict (the existing content,
@@ -10,6 +10,16 @@ import {useResource} from './DataHooks'
 const tabs = [['strategy', '策略'], ['holders', '籌碼分布'], ['margin', '融資']] as const
 type Tab = typeof tabs[number][0]
 const storageKey = 'twstock:workbench-side-tab'
+// The holder table's share count: the 籌碼K線 app's or the site's.
+const bases = [['app', '籌碼K線'], ['site', '本站']] as const
+const basisKey = 'twstock:workbench-holder-basis'
+
+function savedBasis(): HolderBasis {
+  try {
+    if (localStorage.getItem(basisKey) === 'app') return 'app'
+  } catch {}
+  return 'site'
+}
 
 function savedTab(): Tab {
   try {
@@ -52,20 +62,42 @@ export function WorkbenchSide({symbol, date, children}: {symbol: string; date: s
 function ChipTables({symbol, date, view}: {symbol: string; date: string; view: 'holders' | 'margin'}) {
   const data = useResource(date ? `/indicators/${symbol}/ownership?${new URLSearchParams({start: date, end: date})}` : null, 30000)
   const point: Row | undefined = data.data?.items?.[0]
+  const [basis, setBasis] = useState<HolderBasis>(savedBasis)
+  const basisButtons = useRef<(HTMLButtonElement | null)[]>([])
+  const pickBasis = (next: HolderBasis, focus = false) => {
+    setBasis(next)
+    try { localStorage.setItem(basisKey, next) } catch {}
+    if (focus) basisButtons.current[bases.findIndex(([id]) => id === next)]?.focus()
+  }
+  const basisKeyDown = (e: React.KeyboardEvent, index: number) => {
+    const move = e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End'
+    if (!move) return
+    e.preventDefault()
+    pickBasis(bases[e.key === 'Home' ? 0 : e.key === 'End' ? bases.length - 1 : (index + (e.key === 'ArrowRight' ? 1 : -1) + bases.length) % bases.length][0], true)
+  }
   if (!date) return <p className="side-chips-note">等待 K 線判定日期</p>
-  return <>
+  const holders = view === 'holders' ? holderView(point, basis) : undefined
+  const body = <>
     <div className="side-chips-head">
       <strong>{dateText(date)}</strong>
-      {view === 'holders' && <span>總張數 {point?.issued == null ? '—' : lots(point.issued / 1000)}</span>}
+      {holders && <span>總張數 {holders.issued == null ? '—' : lots(Number(holders.issued) / 1000)}</span>}
     </div>
     {data.error && <p className="notice error">{data.error}</p>}
     {!point ? <p className="side-chips-note">{data.loading ? '載入中…' : '這一天沒有資料'}</p>
-      : view === 'holders' ? <HolderTable point={point}/> : <MarginTable point={point}/>}
+      : holders ? <HolderTable point={point} view={holders} basis={basis}/> : <MarginTable point={point}/>}
+  </>
+  if (!holders) return body
+  return <>
+    <div className="research-tabs basis-tabs" role="tablist" aria-label="籌碼分布算法">
+      {bases.map(([id, label], i) => <button key={id} ref={el => { basisButtons.current[i] = el }} id={'holder-basis-' + id} role="tab" aria-selected={basis === id}
+        aria-controls="holder-basis-panel" tabIndex={basis === id ? 0 : -1} className={basis === id ? 'active' : ''} onClick={() => pickBasis(id)} onKeyDown={e => basisKeyDown(e, i)}>{label}</button>)}
+    </div>
+    <div id="holder-basis-panel" role="tabpanel" aria-labelledby={'holder-basis-' + basis}>{body}</div>
   </>
 }
 
-function HolderTable({point}: {point: Row}) {
-  const categories: Row[] = point.categories || []
+function HolderTable({point, view, basis}: {point: Row; view: ReturnType<typeof holderView>; basis: HolderBasis}) {
+  const categories: Row[] = view.categories
   const reasons = categories.flatMap(c => {
     const why = c.balance_lots == null ? c.balance_reason : c.change_lots == null ? c.change_reason : ''
     return why ? [`${c.name}：${why}`] : []
@@ -86,7 +118,10 @@ function HolderTable({point}: {point: Row}) {
       <li>投信：{point.trust_base_quarter ? `以投信投顧公會 ${dateText(point.trust_base_quarter)} 季報基金持股為基準，加計之後每日買賣超推算。` : `自 ${dateText(point.hold_since)} 起累計每日買賣超推算。`}</li>
       <li>自營商：自 {dateText(point.hold_since)} 起累計每日買賣超（自行買賣＋避險），減到負數以 0 計。</li>
       <li>其他：總張數扣除外資、投信、自營商、融資、融券。</li>
-      <li>總張數：{sourceLabel(point.shares_source)}{point.shares_date ? `，${dateText(point.shares_date)} 生效` : ''}。</li>
+      {basis === 'app' ? <>
+        <li>總張數：照籌碼K線的算法，用集保戶股權分散表{view.shares_date ? ` ${dateText(view.shares_date)} 那一週` : ''}的合計股數（最新一週的前一週），四捨五入到百張；占股本比與其他都以此計算。</li>
+        <li>投信、自營商：籌碼K線另含基金占淨值 1% 以下的小額持股與更早的累計起點，本站還無法重現，與「本站」相同。</li>
+      </> : <li>總張數：{sourceLabel(point.shares_source)}{view.shares_date ? `，${dateText(view.shares_date)} 生效` : ''}。</li>}
       {reasons.map(r => <li key={r} className="side-chips-reason">{r}</li>)}
     </ul>
   </>

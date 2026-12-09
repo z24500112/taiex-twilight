@@ -36,7 +36,10 @@ func (s *Server) ownershipRange(w http.ResponseWriter, r *http.Request, months i
 // the latest weekly TDCC holder table (集保戶股權分散表) dated within three
 // weeks before the day: the 籌碼K線 app uses that total (rounded to 100 lots),
 // and it carries convertible-bond conversions weeks before the exchanges'
-// issued count does. The exchanges' count is the fallback.
+// issued count does. The exchanges' count is the fallback. The app itself shows
+// the table of the week before the latest one (on 2026-12-09 the 11/27 table:
+// 6182 641,700, 3324 93,800), rounded to 100 lots; items carry that count and
+// the table against it in app_issued and app.
 func (s *Server) ownership(w http.ResponseWriter, r *http.Request) {
 	start, end, ok := s.ownershipRange(w, r, 3)
 	if !ok {
@@ -61,11 +64,14 @@ func (s *Server) ownership(w http.ResponseWriter, r *http.Request) {
  'margin_limit',(m.payload->>'MarginPurchaseLimit')::numeric,
  'foreign_net',(i.foreign_buy-i.foreign_sell)/1000.0,'trust_net',(i.trust_buy-i.trust_sell)/1000.0,'dealer_net',(i.dealer_buy-i.dealer_sell)/1000.0,
  'issued',COALESCE(td.issued,sh.issued),'shares_date',COALESCE(td.date::text,sh.date::text,''),'shares_source',COALESCE(td.source,sh.source,''),
+ 'app_issued',COALESCE(ta.issued,round(COALESCE(td.issued,sh.issued)/100000)*100000),'app_shares_date',COALESCE(ta.date::text,td.date::text,sh.date::text,''),
  'revision',greatest(COALESCE(f.revision,0),COALESCE(m.revision,0),COALESCE(i.revision,0),COALESCE(sh.revision,0),COALESCE(td.revision,0)))
  FROM dates d LEFT JOIN records f ON f.dataset='TaiwanStockShareholding' AND f.date=d.date LEFT JOIN records m ON m.dataset='TaiwanStockMarginPurchaseShortSale' AND m.date=d.date
  LEFT JOIN institutional i ON i.symbol=$1 AND i.date=d.date
  LEFT JOIN LATERAL(SELECT date,(payload->>'unit')::numeric issued,'集保戶股權分散表合計股數'::text source,revision FROM dataset_records
   WHERE dataset='TaiwanStockHoldingSharesPer' AND symbol=$1 AND date<=d.date AND date>d.date-21 AND payload->>'HoldingSharesLevel'='total' ORDER BY date DESC,revision DESC LIMIT 1)td ON true
+ LEFT JOIN LATERAL(SELECT date,round((payload->>'unit')::numeric/100000)*100000 issued FROM dataset_records
+  WHERE dataset='TaiwanStockHoldingSharesPer' AND symbol=$1 AND date<=d.date-7 AND date>d.date-28 AND payload->>'HoldingSharesLevel'='total' ORDER BY date DESC,revision DESC LIMIT 1)ta ON true
  LEFT JOIN LATERAL(SELECT * FROM shares WHERE symbol=$1 AND date<=d.date ORDER BY date DESC LIMIT 1)sh ON true ORDER BY d.date`, symbol, start, end)
 		if e != nil {
 			return nil, e
