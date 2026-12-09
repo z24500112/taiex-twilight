@@ -67,6 +67,7 @@ func TestSitePreview(t *testing.T) {
 	SELECT 'TaiwanStockMarginPurchaseShortSale','2330',date,'0',jsonb_build_object('MarginPurchaseTodayBalance',b,'MarginPurchaseYesterdayBalance',COALESCE(lag(b) OVER w,b),
 		'MarginPurchaseBuy',300,'MarginPurchaseCashRepayment',20,'MarginPurchaseSell',280-(b-COALESCE(lag(b) OVER w,b)),'MarginPurchaseLimit',2500,'ShortSaleTodayBalance',30),1
 	FROM (SELECT date,500+round(200*sin(extract(doy from date)/12)) b FROM prices WHERE symbol='2330') m WINDOW w AS (ORDER BY date);
+	INSERT INTO company_capital(symbol,data_date,market,amount) VALUES('2330',current_date-600,'twse',259300000000);
 	INSERT INTO sitca_imports(quarter_end,company,imported_at) VALUES((date_trunc('quarter',current_date)-interval '1 day')::date,'A0005',now());
 	INSERT INTO sitca_fund_holdings(quarter_end,company,fund,symbol,kind,amount,revision)
 	SELECT q,'A0005','驗收基金','2330','國內上市',(SELECT close FROM prices WHERE symbol='2330' AND date<=q ORDER BY date DESC LIMIT 1)*300000,1

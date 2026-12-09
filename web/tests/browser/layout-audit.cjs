@@ -27,7 +27,12 @@ async function openPage(page, label) {
     const rail = page.locator('aside.sidebar .sidebar-toggle, aside.sidebar [aria-label*="展開"]').first()
     if (await rail.isVisible().catch(() => false)) await rail.click()
   }
-  for (const group of await page.locator('aside.sidebar [aria-expanded="false"]').all()) await group.click().catch(() => {})
+  // Expand the closed groups one at a time: the list shifts as each opens.
+  for (let i = 0; i < 5; i++) {
+    const group = page.locator('aside.sidebar [aria-expanded="false"]').first()
+    if (!await group.count()) break
+    await group.click().catch(() => {})
+  }
   await page.locator('aside.sidebar').getByRole('button', exact(label)).first().click()
   await page.keyboard.press('Escape').catch(() => {})
   await settle(page)

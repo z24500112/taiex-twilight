@@ -34,14 +34,11 @@ export type MarginDay = {
   margin_cash_repayment?: Value
   margin_yesterday?: Value
   margin_limit?: Value
-  issued?: Value
 }
 
 export type MarginSummary = {
   balance: Value
-  // ratio is the balance's share of the issued lots; usage its share of the
-  // margin limit.
-  ratio: Value
+  // usage is the balance's share of the margin limit.
   usage: Value
   buy: Value
   repayment: Value
@@ -56,12 +53,11 @@ export type MarginSummary = {
 
 export function marginSummary(d: MarginDay | undefined): MarginSummary {
   const balance = d?.margin, buy = d?.margin_buy, sell = d?.margin_sell, repayment = d?.margin_cash_repayment
-  const yesterday = d?.margin_yesterday, limit = d?.margin_limit, issued = d?.issued
+  const yesterday = d?.margin_yesterday, limit = d?.margin_limit
   const flow = present(buy) && present(sell) && present(repayment) ? Number(buy) - Number(repayment) - Number(sell) : null
   const difference = present(balance) && present(yesterday) ? Number(balance) - Number(yesterday) : null
   return {
     balance, buy, sell, repayment, yesterday, flow, difference,
-    ratio: present(balance) && present(issued) && Number(issued) > 0 ? Number(balance) * 1000 / Number(issued) : null,
     usage: present(balance) && present(limit) && Number(limit) > 0 ? Number(balance) / Number(limit) : null,
     consistent: flow == null || difference == null || Math.abs(flow - difference) < 1e-9,
   }

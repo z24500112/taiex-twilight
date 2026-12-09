@@ -1,6 +1,8 @@
 // The stock page's side tabs (策略／籌碼分布／融資) and the holder table's
 // share count switch (籌碼K線／本站) against TestSitePreview:
 // node tests/browser/workbench-side-tabs.cjs [screenshot dir]
+// It also checks the daily K-line's 資券占股本比例 panel, the swing highs'
+// labels and the administrators' 融資比例設定.
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -119,8 +121,28 @@ async function verify(browser, mobile) {
     assert.equal(await page.locator('.margin-formula strong').textContent(), `${lots(item.margin_buy)} − ${lots(item.margin_cash_repayment)} − ${lots(item.margin_sell)} ＝ ${signed(flow)}`)
     const margin = await page.locator('.margin-table tr').evaluateAll(trs => trs.map(tr => [tr.children[0].textContent, tr.children[1].textContent]))
     assert.equal(margin[0][0], '融資餘額')
-    assert.match(margin[0][1], new RegExp('^' + lots(item.margin) + ' 張占股本 ' + (item.margin * 1000 / item.issued * 100).toFixed(2) + '% · 使用率 ' + (item.margin / item.margin_limit * 100).toFixed(2) + '%$'))
     assert.equal(margin[1][1], signed(flow) + ' 張')
+    // 融資比例指標: against the exchanges' issued shares (10,000,000 in the
+    // preview), graded by the large caps' levels, with the average high and
+    // the move over 20 trading days.
+    const ratio = await (await context.request.get(`${api}/indicators/2330/margin-ratio?start=${second}&end=${second}`)).json()
+    const r = ratio.items[0]
+    const pct = v => v.toFixed(2) + '%'
+    const gauge = page.locator('.margin-gauge')
+    assert.equal(ratio.tier_name, '大型股')
+    assert.equal(pct(r.margin_ratio), pct(item.margin / 100))
+    await page.waitForFunction(t => document.querySelector('.margin-gauge-value strong')?.textContent === t, pct(r.margin_ratio))
+    const balance = await page.locator('.margin-table tr').first().locator('td').textContent()
+    assert.match(balance, new RegExp('^' + lots(item.margin) + ' 張占股本 ' + pct(r.margin_ratio) + ' · 使用率 ' + (item.margin / item.margin_limit * 100).toFixed(2) + '%$'))
+    assert.equal(await gauge.locator('.margin-gauge-short').textContent(), '融券 ' + pct(r.short_ratio))
+    assert.equal(await gauge.locator('.badge').textContent(), {normal: '正常', danger: '危險', extreme: '極度危險'}[r.level])
+    assert.ok(r.average_high != null, 'the preview has counted highs')
+    assert.equal(await gauge.locator('.margin-gauge-average span').nth(1).textContent(), `${pct(r.average_high)}（近 ${r.average_count} 次，${r.average_from.replaceAll('-', '/')} 起）`)
+    const move = Math.round(r.margin_ratio * 100) - Math.round(r.baseline_ratio * 100)
+    const trend = gauge.locator('.margin-gauge-trend').last()
+    assert.equal(await trend.locator('strong').textContent(), move < 0 ? '下降，相對安全' : move > 0 ? '上升，需留意' : '持平')
+    const trendText = await trend.textContent()
+    assert.ok(trendText.includes(`與 ${r.baseline_date.replaceAll('-', '/')} 比較`) && trendText.includes(`${pct(r.baseline_ratio)} → ${pct(r.margin_ratio)}`), trendText)
     assert.equal(await page.locator('.side-chips .notice').count(), 0)
     await shot(page, (mobile ? 'mobile' : 'desktop') + '-margin')
 
@@ -147,10 +169,85 @@ async function verify(browser, mobile) {
   }
 }
 
+async function openPage(page, label) {
+  // Expand the sidebar's closed groups one at a time: each opens in place.
+  for (let i = 0; i < 5; i++) {
+    const group = page.locator('aside.sidebar [aria-expanded="false"]').first()
+    if (!await group.count()) break
+    await group.click()
+  }
+  await page.locator('aside.sidebar').getByRole('button', exact(label)).first().click()
+}
+
+async function verifyMarginChart(browser) {
+  const context = await browser.newContext({viewport: {width: 1440, height: 900}})
+  const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', e => errors.push(e.message))
+  const api = base + '/api/v1'
+  const panel = page.locator('.technical-subpanel[data-panel="margin_ratio"]')
+  try {
+    await page.goto(base + '/__qa/enter')
+    await page.locator('.topbar').waitFor()
+    await page.goto(base + '/?symbol=2330&mode=daily')
+    await panel.waitFor()
+    assert.deepEqual(await panel.locator('path[data-line]').evaluateAll(ps => ps.map(p => p.dataset.line)), ['marginRatio', 'shortRatio', 'marginAverageHigh'])
+    await page.locator('.margin-high-labels text').first().waitFor()
+    // Each label is a counted swing high with its day's ratios.
+    const from = await panel.getAttribute('data-visible-from'), to = await panel.getAttribute('data-visible-to')
+    const data = await (await context.request.get(`${api}/indicators/2330/margin-ratio?start=${from}&end=${to}`)).json()
+    const labels = await page.locator('.margin-high-labels text').evaluateAll(ts => ts.map(t => [t.dataset.date, t.textContent]))
+    assert.ok(labels.length > 0)
+    for (const [date, text] of labels) {
+      const h = data.highs.find(h => h.date === date)
+      assert.ok(h?.counted, date)
+      assert.equal(text, `資 ${h.margin_ratio.toFixed(2)}%｜券 ${h.short_ratio.toFixed(2)}%`)
+    }
+    const title = () => panel.locator('.technical-panel-title').textContent()
+    assert.match(await title(), /大型股門檻：危險 6%、極度危險 12% · 平均高點：左右各 5 根的確定高點中融資 6% 以上的最近 12 次/)
+    await shot(page, 'desktop-margin-chart')
+
+    // Administrators set the large caps' levels; the chart and the side tab follow.
+    await page.goto(base + '/')
+    await page.locator('.topbar').waitFor()
+    await openPage(page, '設定')
+    const settings = page.locator('.margin-settings')
+    await settings.getByLabel('大型股危險').waitFor()
+    assert.deepEqual(await settings.locator('tbody th').evaluateAll(ths => ths.map(th => th.firstChild.textContent)), ['大型股', '中型股', '中小型股', '小型股'])
+    await settings.getByLabel('大型股危險').fill('3')
+    await settings.getByLabel('大型股極度危險').fill('5')
+    await settings.getByRole('button', exact('儲存設定')).click()
+    await page.locator('.toast', {hasText: '融資比例設定已儲存'}).waitFor()
+    const saved = await (await context.request.get(`${api}/admin/margin-ratio-levels`)).json()
+    assert.deepEqual([saved.tiers[0].danger, saved.tiers[0].extreme, saved.tiers[0].floor], [3, 5, 6])
+    if (out) await settings.screenshot({path: path.join(out, 'desktop-margin-settings.png')})
+    await page.goto(base + '/?symbol=2330&mode=daily')
+    await panel.waitFor()
+    await page.waitForFunction(() => /危險 3%、極度危險 5%/.test(document.querySelector('.technical-subpanel[data-panel="margin_ratio"] .technical-panel-title')?.textContent || ''))
+    assert.equal(await panel.locator('svg text', {hasText: '極度危險 5%'}).count(), 1)
+    // Danger must stay below extreme.
+    await page.goto(base + '/')
+    await page.locator('.topbar').waitFor()
+    await openPage(page, '設定')
+    await settings.getByLabel('大型股危險').fill('9')
+    await settings.getByRole('button', exact('儲存設定')).click()
+    await settings.locator('.notice.error').waitFor()
+    await settings.getByRole('button', exact('全部恢復預設')).click()
+    await settings.getByRole('button', exact('儲存設定')).click()
+    await page.locator('.toast', {hasText: '融資比例設定已儲存'}).waitFor()
+    const restored = await (await context.request.get(`${api}/admin/margin-ratio-levels`)).json()
+    assert.ok(restored.tiers.every(t => t.danger === 6 && t.extreme === 12 && t.floor === 6))
+    assert.deepEqual(errors, [])
+    return {labels: labels.length}
+  } finally {
+    await context.close()
+  }
+}
+
 ;(async () => {
   const browser = await chromium.launch({headless: true, executablePath: process.env.CHART_QA_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe'})
   try {
-    const report = {desktop: await verify(browser, false), mobile: await verify(browser, true)}
+    const report = {desktop: await verify(browser, false), mobile: await verify(browser, true), chart: await verifyMarginChart(browser)}
     console.log(JSON.stringify(report))
   } finally {
     await browser.close()

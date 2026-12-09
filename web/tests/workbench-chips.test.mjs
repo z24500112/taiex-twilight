@@ -11,7 +11,6 @@ test('margin purchases: buy - cash repayment - sell is the change', () => {
   assert.equal(m.difference, -336)
   assert.equal(m.consistent, true)
   assert.equal(marginFormula(m), '246 − 53 − 529 ＝ -336')
-  assert.equal(percent(m.ratio), '4.96%')
   assert.equal(percent(m.usage), '19.85%')
 })
 
@@ -25,7 +24,6 @@ test('an adjusted balance is told apart from the day\'s trading', () => {
 test('missing values are not shown as zero', () => {
   const m = marginSummary({margin: 10})
   assert.equal(m.flow, null)
-  assert.equal(m.ratio, null)
   assert.equal(m.usage, null)
   assert.equal(m.consistent, true)
   assert.equal(marginFormula(m), '—')

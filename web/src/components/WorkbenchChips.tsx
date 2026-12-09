@@ -2,6 +2,7 @@ import React, {useRef, useState} from 'react'
 import {dateText, type Row} from '../api'
 import {sourceLabel} from '../display'
 import {holderView, lots, marginFormula, marginSummary, percent, signedLots, tone, type HolderBasis} from '../workbench-chips'
+import {marginLevelNames, marginTrend, ratioText, signedPoints, type MarginRatioItem} from '../margin-ratio'
 import {useResource} from './DataHooks'
 
 // The stock page's side column: the strategy verdict (the existing content,
@@ -62,6 +63,7 @@ export function WorkbenchSide({symbol, date, children}: {symbol: string; date: s
 function ChipTables({symbol, date, view}: {symbol: string; date: string; view: 'holders' | 'margin'}) {
   const data = useResource(date ? `/indicators/${symbol}/ownership?${new URLSearchParams({start: date, end: date})}` : null, 30000)
   const point: Row | undefined = data.data?.items?.[0]
+  const ratio = useResource(date && view === 'margin' ? `/indicators/${symbol}/margin-ratio?${new URLSearchParams({start: date, end: date})}` : null, 30000)
   const [basis, setBasis] = useState<HolderBasis>(savedBasis)
   const basisButtons = useRef<(HTMLButtonElement | null)[]>([])
   const pickBasis = (next: HolderBasis, focus = false) => {
@@ -83,8 +85,9 @@ function ChipTables({symbol, date, view}: {symbol: string; date: string; view: '
       {holders && <span>總張數 {holders.issued == null ? '—' : lots(Number(holders.issued) / 1000)}</span>}
     </div>
     {data.error && <p className="notice error">{data.error}</p>}
+    {!holders && ratio.error && <p className="notice error">融資比例讀取失敗：{ratio.error}</p>}
     {!point ? <p className="side-chips-note">{data.loading ? '載入中…' : '這一天沒有資料'}</p>
-      : holders ? <HolderTable point={point} view={holders} basis={basis}/> : <MarginTable point={point}/>}
+      : holders ? <HolderTable point={point} view={holders} basis={basis}/> : <MarginTable point={point} ratio={ratio.data}/>}
   </>
   if (!holders) return body
   return <>
@@ -127,10 +130,14 @@ function HolderTable({point, view, basis}: {point: Row; view: ReturnType<typeof 
   </>
 }
 
-function MarginTable({point}: {point: Row}) {
+function MarginTable({point, ratio}: {point: Row; ratio?: Row}) {
   const m = marginSummary(point as never)
+  const item: MarginRatioItem | undefined = ratio?.items?.[0]
+  const level = item?.level ? marginLevelNames[item.level] : undefined
+  const trend = marginTrend(item)
+  const levels = ratio?.levels
   const rows: [string, React.ReactNode, string?][] = [
-    ['融資餘額', <>{lots(m.balance)} 張<small>占股本 {percent(m.ratio)} · 使用率 {percent(m.usage)}</small></>],
+    ['融資餘額', <>{lots(m.balance)} 張<small>占股本 {ratioText(item?.margin_ratio)} · 使用率 {percent(m.usage)}</small></>],
     ['融資變動', <>{signedLots(m.flow ?? m.difference)} 張</>, tone(m.flow ?? m.difference)],
     ['融資買進', <>{lots(m.buy)} 張</>],
     ['融資現金償還', <>{lots(m.repayment)} 張</>],
@@ -138,11 +145,35 @@ function MarginTable({point}: {point: Row}) {
     ['前日餘額', <>{lots(m.yesterday)} 張</>],
   ]
   return <>
+    <section className="margin-gauge" aria-label="融資比例指標">
+      <div className="margin-gauge-head"><span>融資比例指標{ratio?.tier_name ? `・${ratio.tier_name}` : ''}</span>{level && <span className={'badge ' + level.badge}>{level.label}</span>}</div>
+      <p className="margin-gauge-value"><strong>{ratioText(item?.margin_ratio)}</strong><span>融資占股本</span><span className="margin-gauge-short">融券 {ratioText(item?.short_ratio)}</span></p>
+      {ratio?.reason && <p className="margin-gauge-reason">{ratio.reason}</p>}
+      {!ratio?.reason && <>
+        <p className="margin-gauge-trend margin-gauge-average">
+          <span>平均高點</span>
+          <span>{item?.average_high != null ? `${ratioText(item.average_high)}（近 ${item.average_count} 次，${dateText(item.average_from)} 起）` : levels ? `還沒有融資 ${levels.floor}% 以上的確定高點` : '—'}</span>
+        </p>
+        <p className="margin-gauge-trend">
+          <span>近 20 個交易日{item?.baseline_date ? `，與 ${dateText(item.baseline_date)} 比較` : ''}</span>
+          {trend ? <>
+            <span>{ratioText(item?.baseline_ratio)} → {ratioText(item?.margin_ratio)}，{signedPoints(trend.points)} 個百分點</span>
+            <strong className={trend.tone}>{trend.label}</strong>
+          </> : <span>{item ? '不足 20 個交易日或缺少融資資料，無法比較' : '—'}</span>}
+        </p>
+      </>}
+    </section>
     <table className="side-chips-table margin-table">
       <tbody>{rows.map(([label, value, cls]) => <tr key={label}><th scope="row">{label}</th><td className={cls}>{value}</td></tr>)}</tbody>
     </table>
     <p className="margin-formula"><span>融資買進 − 融資現金償還 − 融資賣出 ＝ 融資變動</span><strong>{marginFormula(m)}</strong></p>
     {!m.consistent && <p className="notice">今日餘額 − 前日餘額 ＝ {signedLots(m.difference)} 張，與買賣合計 {signedLots(m.flow)} 張不同，可能含交易所調整。</p>}
-    <ul className="side-chips-notes"><li>單位：張。占股本＝融資餘額 ÷ 總張數；使用率＝融資餘額 ÷ 融資限額 {lots(point.margin_limit)} 張。</li></ul>
+    <ul className="side-chips-notes">
+      <li>占股本＝餘額 ÷ 交易所公告發行股數{item?.issued_date ? `（${dateText(item.issued_date)} 起 ${lots(Number(item.issued) / 1000)} 張）` : ''}。</li>
+      {levels && <li>{ratio?.tier_name || '未分級'}門檻：融資 {levels.danger}% 以上危險、{levels.extreme}% 以上極度危險，由系統管理員依股本級距設定。</li>}
+      {levels && <li>平均高點：左右各 5 根日 K 的波段高點，第 5 根走完才確定；取融資 {levels.floor}% 以上的最近 {ratio?.count ?? 12} 次平均。</li>}
+      <li>與 20 個交易日前比較，融資比例下降代表散戶的融資減少，相對安全。</li>
+      <li>單位：張。使用率＝融資餘額 ÷ 融資限額 {lots(point.margin_limit)} 張。</li>
+    </ul>
   </>
 }

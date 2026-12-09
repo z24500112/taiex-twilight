@@ -379,13 +379,13 @@ func (s *Server) workbenchPreferences(w http.ResponseWriter, r *http.Request) {
 		}
 		order, valid := p["order"].([]any)
 		seen := map[string]bool{}
-		if !valid || (len(order) < 3 || len(order) > 5) {
+		if !valid || (len(order) < 3 || len(order) > 6) {
 			fail(w, 400, "副圖順序需包含三個不同指標")
 			return
 		}
 		for _, v := range order {
 			k, ok := v.(string)
-			if !ok || (k != "bandwidth" && k != "kd" && k != "macd" && k != "volume_ratio" && k != "holders") || seen[k] {
+			if !ok || (k != "bandwidth" && k != "kd" && k != "macd" && k != "volume_ratio" && k != "holders" && k != "margin_ratio") || seen[k] {
 				fail(w, 400, "副圖順序無效")
 				return
 			}

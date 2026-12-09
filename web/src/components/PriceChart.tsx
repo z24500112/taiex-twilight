@@ -4,6 +4,7 @@ import {chartHorizontalBounds} from '../volume'
 import {VolumeReadout,VolumePlot,VolumeRatioOverlay,volumeTooltip} from './VolumeChart'
 import type {InstitutionRounding,InstitutionRoundingModes} from '../chip-history'
 import {attachHolderHistory} from "../holder-chart"
+import {attachMarginRatio,layoutHighLabels,type MarginChartLevels,type MarginHigh} from "../margin-ratio"
 import {useResource} from './DataHooks'
 import { usePanelLayout } from './WorkbenchTools'
 import { Term } from './Glossary'
@@ -13,7 +14,7 @@ import { dateText, fmt, today } from '../api'
 import { technicalSeries, dailyTechnicalBars, type TechnicalPoint, type TechnicalSettings } from '../technical'
 import { TechnicalControls, TechnicalReadout, useTechnicalSettings } from './TechnicalControls'
 import { BollingerLines, TechnicalPanels } from './TechnicalPanels'
-import { visibleExtrema } from '../chart-extrema'
+import { layoutExtrema, visibleExtrema } from '../chart-extrema'
 import { ExtremaMarks } from './ExtremaMarks'
 import { useChartNavigation } from './ChartNavigation'
 import { SubchartTooltip, subchartPoint, type TooltipPoint } from './SubchartTooltip'
@@ -56,9 +57,12 @@ interface Props {
 export function PriceChart({ strategyLink,symbol,initialHornLookback, rows, visibleCount = 126, availableFrom, availableTo, total, rangeVersion, onCustomRange, institutionRounding, onInstitutionRounding, brokerMethod, onBrokerMethod, brokerRounding, onBrokerRounding, chips, chipsLoading, chipsError }: Props) {
   const settings = useTechnicalSettings('day',initialHornLookback)
   const holders=useResource(symbol&&rows.length?`/indicators/${symbol}/holders?end=${rows.at(-1)?.date||''}&start=${rows[0]?.date||''}`:null,30000)
+  const wantMargin=settings.value.showMarginRatio||settings.value.showMarginHighs
+  const margin=useResource(symbol&&rows.length&&wantMargin?`/indicators/${symbol}/margin-ratio?end=${rows.at(-1)?.date||''}&start=${rows[0]?.date||''}`:null,30000)
   const technical = useMemo(() => {
-    return attachHolderHistory(technicalSeries(dailyTechnicalBars(rows),settings.value),rows.map(r=>r.date),holders.data?.items||[])
-  },[rows,settings.value,holders.data])
+    return attachMarginRatio(attachHolderHistory(technicalSeries(dailyTechnicalBars(rows),settings.value),rows.map(r=>r.date),holders.data?.items||[]),margin.data?.items||[])
+  },[rows,settings.value,holders.data,margin.data])
+  const marginLevels=useMemo<MarginChartLevels|null>(()=>margin.data?.levels?{...margin.data.levels,tierName:margin.data.tier_name||'',count:margin.data.count}:null,[margin.data])
   const span = Number.isFinite(visibleCount) ? Math.max(1, Math.floor(visibleCount)) : 126
   const valid = useMemo(() => plottableCandles(rows), [rows])
   // Include every source closing price, even when that day's high/low cannot be plotted.
@@ -66,13 +70,15 @@ export function PriceChart({ strategyLink,symbol,initialHornLookback, rows, visi
     MOVING_AVERAGES.map(({ period }) => [period, candleAverages(rows, period)]),
   ), [rows,toneTheme()])
   if (!valid.length) return <div className="empty"><h3>行情尚未匯入</h3><p>可在資料中心查看這檔股票的下載狀態。</p></div>
-  return <>{holders.error&&settings.value.showHolders&&<p className="notice error">大戶週資料讀取失敗：{holders.error}</p>}{holders.loading&&settings.value.showHolders&&<p className="small-note">載入大戶歷史週資料…</p>}<InteractivePriceChart strategyLink={strategyLink} technical={technical} settings={settings} rows={valid} averages={averages} visibleCount={span}
+  return <>{holders.error&&settings.value.showHolders&&<p className="notice error">大戶週資料讀取失敗：{holders.error}</p>}{margin.error&&wantMargin&&<p className="notice error">融資比例讀取失敗：{margin.error}</p>}{holders.loading&&settings.value.showHolders&&<p className="small-note">載入大戶歷史週資料…</p>}<InteractivePriceChart strategyLink={strategyLink} technical={technical} marginHighs={settings.value.showMarginHighs?margin.data?.highs||[]:[]} marginLevels={marginLevels} settings={settings} rows={valid} averages={averages} visibleCount={span}
     availableFrom={availableFrom ?? rows[0]?.date} availableTo={availableTo ?? rows.at(-1)?.date} total={total ?? rows.length}
     rangeVersion={rangeVersion} onCustomRange={onCustomRange} institutionRounding={institutionRounding} onInstitutionRounding={onInstitutionRounding} brokerMethod={brokerMethod} onBrokerMethod={onBrokerMethod} brokerRounding={brokerRounding} onBrokerRounding={onBrokerRounding} chips={chips} chipsLoading={chipsLoading} chipsError={chipsError}/></>
 }
 interface InteractiveProps {
   strategyLink?: StrategyChartLink
   technical: Map<string, TechnicalPoint>
+  marginHighs?: MarginHigh[]
+  marginLevels?: MarginChartLevels | null
   settings: ReturnType<typeof useTechnicalSettings>
   rows: PlottableCandle[]
   averages: Map<number, Map<string, number | null>>
@@ -92,7 +98,7 @@ interface InteractiveProps {
   chipsLoading?: boolean
   chipsError?: string
 }
-function InteractivePriceChart({ strategyLink,technical, settings, rows: allRows, averages, visibleCount, availableFrom, availableTo, total, rangeVersion = 0, onCustomRange, institutionRounding, onInstitutionRounding, brokerMethod, onBrokerMethod, brokerRounding, onBrokerRounding, chips, chipsLoading, chipsError }: InteractiveProps) {
+function InteractivePriceChart({ strategyLink,technical, marginHighs = [], marginLevels, settings, rows: allRows, averages, visibleCount, availableFrom, availableTo, total, rangeVersion = 0, onCustomRange, institutionRounding, onInstitutionRounding, brokerMethod, onBrokerMethod, brokerRounding, onBrokerRounding, chips, chipsLoading, chipsError }: InteractiveProps) {
  const panelLayout=usePanelLayout()
   const [selection, dispatch] = useReducer(candleSelectionReducer, emptySelection)
   const [enabledAverages, setEnabledAverages] = useState<Set<number>>(() => new Set(MOVING_AVERAGES.map(ma => ma.period)))
@@ -118,6 +124,7 @@ function InteractivePriceChart({ strategyLink,technical, settings, rows: allRows
   const helpId = useId(), tooltipId = useId(), plotId = useId()
   const view = resolveViewport(allRows, viewport, selection.pinnedDate)
   const rows = useMemo(() => allRows.slice(view.start, view.end), [allRows, view.start, view.end])
+  const rowIndex = useMemo(() => new Map(rows.map((r, i) => [r.date, i])), [rows])
   const extrema = useMemo(() => visibleExtrema(rows), [rows])
   const visibleAverages = useMemo(() => MOVING_AVERAGES.filter(ma => enabledAverages.has(ma.period)).map(ma => ({
     ...ma, values: rows.map(row => averages.get(ma.period)?.get(row.date) ?? null),
@@ -257,11 +264,14 @@ function InteractivePriceChart({ strategyLink,technical, settings, rows: allRows
       })}
       {paths.map(series => <path key={series.period} d={series.path} fill="none" stroke={series.color} strokeWidth="1.2" data-testid={'visible-ma' + series.period} data-ma-period={series.period}/>)}
       {settings.value.showVolumeRatio && <VolumeRatioOverlay values={rows.map(r=>technical.get(r.date)?.volumeRatio??null)} x={x} plot={plot}/>}
+      {marginHighs.length > 0 && <g className="margin-high-labels" pointerEvents="none" aria-label="融資高點標籤">{layoutHighLabels(marginHighs, date => { const i = rowIndex.get(date); return i == null ? null : x(i) }, y, { left, right: width - right, top },
+        layoutExtrema(extrema.map(e => ({ ...e, x: x(e.index), y: y(e.price) })), { x: left, y: top, width: width - left - right, height: chartHeight - top - bottom }).map(mark => mark.box)).map(label =>
+        <text key={label.key} data-date={label.key} x={label.x} y={label.y} fontSize="10.5" fill={tone('#f2a65a')} aria-label={`${label.key} 高點 ${label.high.price} 元，${label.text}`}>{label.text}</text>)}</g>}
       <ExtremaMarks anchors={extrema.map(e => ({ ...e, x: x(e.index), y: y(e.price) }))}
         plot={{ x: left, y: top, width: width - left - right, height: chartHeight - top - bottom }}/>
       {[...new Set([0, Math.floor(rows.length / 2), rows.length - 1])].map(i => <text key={i} x={x(i)} y={chartHeight - 5} textAnchor={i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle'} fill={tone('#7e8da2')} fontSize="11">{dateText(rows[i].date)}</text>)}
     </>
-  }, [rows, width, bounds, visibleAverages, technical, settings.value.showBoll, settings.value.showVolumeRatio, extrema,toneTheme()])
+  }, [rows, width, bounds, visibleAverages, technical, settings.value.showBoll, settings.value.showVolumeRatio, extrema, marginHighs, rowIndex, toneTheme()])
 
   function clearSelection() {
     userScrollPending.current = false
@@ -478,7 +488,7 @@ function InteractivePriceChart({ strategyLink,technical, settings, rows: allRows
       return <section className="volume-strip" key={field} data-panel={field} data-selected-date={selected.date}><div className="volume-readout"><b>{label}（{unit}）</b><time>{dateText(selected.date)}</time><strong className={v==null||v===0?'muted':v>0?'up':'down'}>{quantity}{isCount?' 家':''}</strong>{detail&&<span>{detail}</span>}{reason&&<small>{reason}</small>}</div>{!isCount&&<ChipReadout rounding={field==='broker_net'?(brokerMethod==='interval'?brokerRounding:'exact'):field==='foreign_net'?institutionRounding?.foreign:institutionRounding?.trust} onRounding={field==='broker_net'?(brokerMethod==='interval'?onBrokerRounding:undefined):onInstitutionRounding?(mode)=>onInstitutionRounding(field==='foreign_net'?'foreign':'trust',mode):undefined} symbol={chips?.symbol} method={brokerMethod} onMethod={onBrokerMethod} point={chipDates.get(selected.date)} participant={field==='foreign_net'?'foreign':field==='trust_net'?'trust':'broker'} provisional={selected.provisional} loading={chipsLoading} error={chipsError} kind={chips?.kind}/>}<svg viewBox={`0 0 ${width} ${h}`} role="img" aria-label={label+'，與K線同步'} tabIndex={0} onPointerMove={hoverSubchart} onPointerLeave={()=>setActivePanel(null)} onClick={e=>{const i=at(e);if(i!=null){e.currentTarget.focus({preventScroll:true});togglePin(rows[i].date)}}} onKeyDown={keyboard}>
       {rows.map((r,i)=>{const n=valueAt(r);if(n==null)return null;if(isCount && n===0)return <line key={r.date} x1={x(i)-step*.325} x2={x(i)+step*.325} y1={base} y2={base} stroke={tone('#91a6be')} strokeWidth="2"/>;const bh=Math.abs(n)/max*25;return <rect key={r.date} x={x(i)-step*.325} y={n>=0?base-bh:base} width={Math.max(.5,step*.65)} height={bh} fill={n>=0?tone('#ee7f87'):tone('#62c7aa')}/>})}<line x1={plot.left} x2={width-plot.right} y1={base} y2={base} stroke={tone('#243044')}/>{inspecting&&<line x1={x(selectedIndex)} x2={x(selectedIndex)} y1="0" y2={h} stroke={tone('#91a6be')} strokeDasharray="3 4"/>}</svg>{activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {label} {quantity} {unit}{detail&&' · '+detail}{reason&&' · '+reason}</SubchartTooltip>}</section>
     })}
-    <TechnicalPanels onHornLookbackChange={settings.setHornLookback} plotLeft={plot.left} plotRight={plot.right} keys={rows.map(r=>r.date)} points={technical} settings={settings.value} selectedKey={selected.date} inspecting={inspecting} onHover={date=>{setActivePanel("technical");const index=rows.findIndex(r=>r.date===date);if(index>=0&&!pinned)setPointer({x:x(index),y:y(rows[index].close)});dispatch({type:"hover",date})}} onLeave={()=>setActivePanel(null)} onPin={togglePin} onKeyboard={keyboard}/>
+    <TechnicalPanels marginLevels={marginLevels} onHornLookbackChange={settings.setHornLookback} plotLeft={plot.left} plotRight={plot.right} keys={rows.map(r=>r.date)} points={technical} settings={settings.value} selectedKey={selected.date} inspecting={inspecting} onHover={date=>{setActivePanel("technical");const index=rows.findIndex(r=>r.date===date);if(index>=0&&!pinned)setPointer({x:x(index),y:y(rows[index].close)});dispatch({type:"hover",date})}} onLeave={()=>setActivePanel(null)} onPin={togglePin} onKeyboard={keyboard}/>
     <p id={helpId} className="candle-help">按住 K 線水平拖曳框選時間；Escape 取消框選。按住 Ctrl 並向上滾動可放大，向下滾動可縮小。單獨滾動可捲動頁面。點擊固定日期。籌碼累計以選取日期為截止日，均線使用完整歷史。固定日期後，右側 SOP 會顯示該日的分析。</p>
   </div>
 }

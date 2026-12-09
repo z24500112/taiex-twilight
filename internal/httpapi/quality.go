@@ -145,6 +145,8 @@ type chartPrefs struct {
 	VolumePeriod      int     `json:"volumePeriod"`
 	ShowVolumeRatio   bool    `json:"showVolumeRatio"`
 	ShowHolders       bool    `json:"showHolders"`
+	ShowMarginRatio   bool    `json:"showMarginRatio"`
+	ShowMarginHighs   bool    `json:"showMarginHighs"`
 	BollPeriod        int     `json:"bollPeriod"`
 	BollDeviation     float64 `json:"bollDeviation"`
 	SqueezeLookback   int     `json:"squeezeLookback"`
@@ -164,7 +166,7 @@ type chartPrefs struct {
 
 func defaultChartPrefs() chartPrefs {
 	return chartPrefs{
-		VolumePeriod: 20, ShowVolumeRatio: true, ShowHolders: true,
+		VolumePeriod: 20, ShowVolumeRatio: true, ShowHolders: true, ShowMarginRatio: true, ShowMarginHighs: true,
 		BollPeriod: 20, BollDeviation: 2, SqueezeLookback: 120, SqueezePercentile: 20, HornLookback: 60,
 		KDPeriod: 9, KDK: 3, KDD: 3, MACDFast: 12, MACDSlow: 26, MACDSignal: 9,
 		ShowBoll: true, ShowBandwidth: true, ShowKD: true, ShowMACD: true,
