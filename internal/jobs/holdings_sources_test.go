@@ -19,6 +19,9 @@ type fakeSITCA struct {
 }
 
 func (f *fakeSITCA) Offered() ([]string, []string) { return f.quarters, f.companies }
+func (f *fakeSITCA) CompanyName(company string) string {
+	return map[string]string{"A0001": "兆豐投信", "A0005": "元大投信"}[company]
+}
 func (f *fakeSITCA) Holdings(_ context.Context, quarter, company string) ([]provider.SITCAHolding, error) {
 	f.calls = append(f.calls, quarter+" "+company)
 	if err := f.errs[quarter+" "+company]; err != nil {
@@ -27,7 +30,9 @@ func (f *fakeSITCA) Holdings(_ context.Context, quarter, company string) ([]prov
 	return f.holdings[quarter+" "+company], nil
 }
 
-func TestSyncSITCAHoldings(t *testing.T) {
+// The report's import is a job of a quarter, queued by the schedule for the
+// newest quarter with companies due, one job at a time.
+func TestSITCAHoldingsJobs(t *testing.T) {
 	s := testStore(t)
 	ctx := context.Background()
 	fake := &fakeSITCA{quarters: []string{"202106", "202606", "202609"}, companies: []string{"A0001", "A0005"},
@@ -38,33 +43,57 @@ func TestSyncSITCAHoldings(t *testing.T) {
 		}},
 		errs: map[string]error{"202606 A0005": errors.New("投信投顧公會 HTTP 500"), "202606 A0001": &store.SourceCooldownError{RetryAfter: 2 * time.Hour}}}
 	opened := 0
-	previous := openSITCA
+	previous, pause := openSITCA, sitcaPause
 	openSITCA = func(context.Context, *provider.Official) (sitcaReport, error) { opened++; return fake, nil }
-	t.Cleanup(func() { openSITCA = previous })
-	w := &Worker{S: s}
-	count := func(query string) (n int) {
+	sitcaPause = 0
+	t.Cleanup(func() { openSITCA, sitcaPause = previous, pause })
+	count := func(query string, args ...any) (n int) {
 		t.Helper()
-		if err := s.DB.QueryRow(ctx, query).Scan(&n); err != nil {
+		if err := s.DB.QueryRow(ctx, query, args...).Scan(&n); err != nil {
 			t.Fatal(err)
 		}
 		return n
 	}
-	// The post-close window holds the import back.
-	s.DB.Exec(ctx, `INSERT INTO postclose_days(day,starts_at) VALUES(CURRENT_DATE,now()-interval '1 minute')`)
-	if err := w.syncSITCAHoldings(ctx, time.Now()); err != nil || opened != 0 {
-		t.Fatal("ran in the post-close window", err, opened)
+	scheduler := &Worker{S: s}
+	lane := &Worker{S: s, Lane: "mops"}
+	// run steps the newest import job until it settles or waits.
+	run := func() (id int64, state string) {
+		t.Helper()
+		if err := scheduler.scheduleSITCAHoldings(ctx); err != nil {
+			t.Fatal(err)
+		}
+		if err := s.DB.QueryRow(ctx, `SELECT max(id) FROM jobs WHERE kind='sitca-holdings'`).Scan(&id); err != nil {
+			t.Fatal(err)
+		}
+		// The database's clock may run ahead of the test's.
+		s.DB.Exec(ctx, `UPDATE jobs SET next_run=now()-interval '1 minute' WHERE id=$1 AND state IN ('queued','waiting')`, id)
+		for range 6 {
+			j, err := lane.claim(ctx)
+			if err != nil {
+				break
+			}
+			if err = lane.step(ctx, j); err != nil {
+				lane.fail(ctx, j, err)
+				s.DB.Exec(ctx, `UPDATE jobs SET next_run=now()-interval '1 minute' WHERE id=$1 AND state='waiting' AND next_run<now()+interval '5 minutes'`, id)
+			}
+		}
+		s.DB.QueryRow(ctx, `SELECT state FROM jobs WHERE id=$1`, id).Scan(&state)
+		return
 	}
-	s.DB.Exec(ctx, `UPDATE postclose_days SET finished_at=now()`)
-	// The first run lists the quarters (not the one before the report's
-	// first) and imports the newest quarter's first company.
-	if err := w.syncSITCAHoldings(ctx, time.Now()); err != nil {
-		t.Fatal(err)
+	// The first schedule lists the quarters (not the one before the report's
+	// first) and queues the newest quarter: the job imports its companies.
+	id, state := run()
+	if count(`SELECT count(*) FROM sitca_imports`) != 4 || state != "completed" || fake.calls[0] != "202609 A0001" || fake.calls[1] != "202609 A0005" || opened != 2 {
+		t.Fatal("newest quarter", state, fake.calls, opened)
 	}
-	if count(`SELECT count(*) FROM sitca_imports`) != 4 || count(`SELECT count(*) FROM sitca_imports WHERE imported_at IS NOT NULL`) != 1 || fake.calls[0] != "202609 A0001" || opened != 1 {
-		t.Fatal("first run", fake.calls, opened)
+	var total, done int
+	var params, message string
+	s.DB.QueryRow(ctx, `SELECT total,done,params->>'end',message FROM jobs WHERE id=$1`, id).Scan(&total, &done, &params, &message)
+	if total != 2 || done != 2 || params != "2026-09-30" || message != "投信基金季持股匯入完成" {
+		t.Fatal("job", total, done, params, message)
 	}
-	if err := w.syncSITCAHoldings(ctx, time.Now()); err != nil {
-		t.Fatal(err)
+	if count(`SELECT count(*) FROM job_items WHERE job_id=$1 AND symbol='A0005' AND row_count=2 AND message LIKE '%元大投信%'`, id) != 1 {
+		t.Fatal("item")
 	}
 	var amount float64
 	if err := s.DB.QueryRow(ctx, `SELECT sum(amount) FROM sitca_fund_holdings WHERE quarter_end='2026-09-30' AND symbol='6182'`).Scan(&amount); err != nil || amount != 13699000+172900001 {
@@ -73,21 +102,44 @@ func TestSyncSITCAHoldings(t *testing.T) {
 	if count(`SELECT count(*) FROM sitca_fund_holdings`) != 2 || count(`SELECT row_count FROM sitca_imports WHERE quarter_end='2026-09-30' AND company='A0005'`) != 2 {
 		t.Fatal("a fund's repeated stock is one row")
 	}
-	// A failed query is retried later; an exchange cooldown waits as long as
-	// it asks. The page is read again for each import, but listed once a day.
-	if err := w.syncSITCAHoldings(ctx, time.Now()); err == nil {
-		t.Fatal("cooldown not reported")
+	// The report's page is kept between the steps and quarters; a cooldown
+	// leaves the company untried and the job waits as long as asked.
+	id, state = run()
+	var wait bool
+	var attempts int
+	s.DB.QueryRow(ctx, `SELECT j.next_run>now()+interval '90 minutes',i.attempts FROM jobs j JOIN job_items i ON i.job_id=j.id WHERE j.id=$1 AND i.symbol='A0001'`, id).Scan(&wait, &attempts)
+	if state != "waiting" || !wait || attempts != 0 || count(`SELECT count(*) FROM jobs WHERE kind='sitca-holdings'`) != 2 {
+		t.Fatal("cooldown", state, wait, attempts)
 	}
-	if err := w.syncSITCAHoldings(ctx, time.Now()); err == nil {
-		t.Fatal("failure not reported")
+	if err := scheduler.scheduleSITCAHoldings(ctx); err != nil || count(`SELECT count(*) FROM jobs WHERE kind='sitca-holdings'`) != 2 {
+		t.Fatal("queued beside an active job", err)
 	}
-	if count(`SELECT count(*) FROM sitca_imports WHERE quarter_end='2026-06-30' AND error IS NOT NULL AND imported_at IS NULL`) != 2 ||
-		count(`SELECT count(*) FROM sitca_imports WHERE quarter_end='2026-06-30' AND company='A0001' AND next_attempt>now()+interval '90 minutes'`) != 1 ||
-		count(`SELECT count(*) FROM sitca_imports WHERE quarter_end='2026-06-30' AND company='A0005' AND next_attempt BETWEEN now()+interval '25 minutes' AND now()+interval '35 minutes'`) != 1 {
-		t.Fatal("retries")
+	// A company that keeps failing is settled as failed and waits half an
+	// hour for the next job.
+	delete(fake.errs, "202606 A0001")
+	fake.holdings["202606 A0001"] = []provider.SITCAHolding{{Fund: "兆豐台灣基金", Kind: "國內上市", Symbol: "2330", Amount: 5}}
+	s.DB.Exec(ctx, `UPDATE jobs SET next_run=now()-interval '1 minute' WHERE id=$1`, id)
+	_, state = run()
+	if state != "completed_with_errors" || count(`SELECT failed FROM jobs WHERE id=$1`, id) != 1 ||
+		count(`SELECT count(*) FROM sitca_imports WHERE quarter_end='2026-06-30' AND company='A0005' AND error IS NOT NULL AND imported_at IS NULL AND next_attempt BETWEEN now()+interval '25 minutes' AND now()+interval '35 minutes'`) != 1 ||
+		count(`SELECT count(*) FROM sitca_imports WHERE quarter_end='2026-06-30' AND company='A0001' AND imported_at IS NOT NULL`) != 1 {
+		t.Fatal("failure", state)
 	}
-	if err := w.syncSITCAHoldings(ctx, time.Now()); err != nil || len(fake.calls) != 4 || opened != 4 {
-		t.Fatal("nothing due", err, fake.calls, opened)
+	// Nothing due: no job, and the page is listed once a day.
+	before := opened
+	if err := scheduler.scheduleSITCAHoldings(ctx); err != nil || count(`SELECT count(*) FROM jobs WHERE kind='sitca-holdings'`) != 2 || opened != before {
+		t.Fatal("nothing due", err, opened)
+	}
+	// The post-close window holds the job back.
+	s.DB.Exec(ctx, `UPDATE sitca_imports SET next_attempt=now()-interval '1 minute' WHERE error IS NOT NULL`)
+	s.DB.Exec(ctx, `INSERT INTO postclose_days(day,starts_at) VALUES(CURRENT_DATE,now()-interval '1 minute')`)
+	calls := len(fake.calls)
+	id, state = run()
+	if state != "waiting" || len(fake.calls) != calls {
+		t.Fatal("ran in the post-close window", state, fake.calls)
+	}
+	if msg := ""; s.DB.QueryRow(ctx, `SELECT message FROM jobs WHERE id=$1`, id).Scan(&msg) != nil || msg != "盤後收檔期間暫停，稍後續抓投信基金季持股" {
+		t.Fatal("post-close message", msg)
 	}
 }
 

@@ -33,22 +33,26 @@ type SITCAHolding struct {
 	NAVPercent               *float64
 }
 
-// SITCASession is the report page as first served: its form state, the
-// quarters (YYYYMM) and the fund companies it offers.
+// SITCASession is the report page: the quarters (YYYYMM) and the fund
+// companies it offers, and the form state of the page last served, with the
+// quarter and company that page answered for.
 type SITCASession struct {
 	official  *Official
 	client    *http.Client
 	hidden    url.Values
 	button    string
+	quarter   string
+	company   string
 	Quarters  []string
 	Companies []string
+	names     map[string]string
 }
 
 var (
 	sitcaHidden = regexp.MustCompile(`<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"`)
 	sitcaButton = regexp.MustCompile(`name="ctl00\$ContentPlaceHolder1\$BtnQuery" value="([^"]*)"`)
 	sitcaSelect = regexp.MustCompile(`(?s)<select name="ctl00\$ContentPlaceHolder1\$(ddlQ_YM|ddlQ_Comid)"[^>]*>(.*?)</select>`)
-	sitcaOption = regexp.MustCompile(`<option[^>]*value="([^"]*)"`)
+	sitcaOption = regexp.MustCompile(`<option([^>]*)value="([^"]*)"[^>]*>([^<]*)`)
 	sitcaRow    = regexp.MustCompile(`(?is)<tr[^>]*>(.*?)</tr>`)
 	sitcaCode   = regexp.MustCompile(`^[0-9]{4,6}[A-Z]?$`)
 )
@@ -56,17 +60,18 @@ var (
 // ParseSITCAForm reads the form state, quarters and companies of the page.
 func ParseSITCAForm(page []byte) (*SITCASession, error) {
 	text := string(page)
-	s := &SITCASession{hidden: url.Values{}}
-	for _, m := range sitcaHidden.FindAllStringSubmatch(text, -1) {
-		s.hidden.Set(m[1], html.UnescapeString(m[2]))
-	}
+	s := &SITCASession{names: map[string]string{}}
+	s.read(text)
 	if b := sitcaButton.FindStringSubmatch(text); b != nil {
 		s.button = html.UnescapeString(b[1])
 	}
 	for _, m := range sitcaSelect.FindAllStringSubmatch(text, -1) {
 		var values []string
 		for _, o := range sitcaOption.FindAllStringSubmatch(m[2], -1) {
-			values = append(values, o[1])
+			values = append(values, o[2])
+			if m[1] == "ddlQ_Comid" {
+				s.names[o[2]] = strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(html.UnescapeString(o[3])), o[2]))
+			}
 		}
 		if m[1] == "ddlQ_YM" {
 			s.Quarters = values
@@ -78,6 +83,31 @@ func ParseSITCAForm(page []byte) (*SITCASession, error) {
 		return nil, fmt.Errorf("投信投顧公會基金持股頁面格式不符")
 	}
 	return s, nil
+}
+
+// read keeps a served page's form state and the quarter and company it
+// selects. A page without form state keeps the previous one.
+func (s *SITCASession) read(text string) {
+	hidden := url.Values{}
+	for _, m := range sitcaHidden.FindAllStringSubmatch(text, -1) {
+		hidden.Set(m[1], html.UnescapeString(m[2]))
+	}
+	if hidden.Get("__VIEWSTATE") != "" {
+		s.hidden = hidden
+	}
+	s.quarter, s.company = "", ""
+	for _, m := range sitcaSelect.FindAllStringSubmatch(text, -1) {
+		for _, o := range sitcaOption.FindAllStringSubmatch(m[2], -1) {
+			if !strings.Contains(o[1], "selected") {
+				continue
+			}
+			if m[1] == "ddlQ_YM" {
+				s.quarter = o[2]
+			} else {
+				s.company = o[2]
+			}
+		}
+	}
 }
 
 // ParseSITCAHoldings reads the domestic listed and OTC stock holdings of a
@@ -153,22 +183,37 @@ func (o *Official) OpenSITCA(ctx context.Context) (*SITCASession, error) {
 // Offered is the quarters and fund companies the page lists.
 func (s *SITCASession) Offered() (quarters, companies []string) { return s.Quarters, s.Companies }
 
-// Holdings queries one quarter (YYYYMM) of one fund company.
+// CompanyName is a fund company's name as the page lists it.
+func (s *SITCASession) CompanyName(company string) string { return s.names[company] }
+
+// Holdings queries one quarter (YYYYMM) of one fund company. The page lists
+// the companies of its selected quarter: a query that changes the quarter is
+// answered for that quarter's first company, so it is posted again from the
+// page it returned. A page that answers for another quarter or company is an
+// error, never that company's holdings.
 func (s *SITCASession) Holdings(ctx context.Context, quarter, company string) ([]SITCAHolding, error) {
-	form := url.Values{}
-	for k, v := range s.hidden {
-		form[k] = v
+	for range 2 {
+		form := url.Values{}
+		for k, v := range s.hidden {
+			form[k] = v
+		}
+		form.Set(sitcaField+"ddlQ_YM", quarter)
+		form.Set(sitcaField+"rdo1", "rbComid")
+		form.Set(sitcaField+"ddlQ_Comid", company)
+		form.Set(sitcaField+"BtnQuery", s.button)
+		page, err := s.official.sitcaRequest(ctx, s.client, "POST", form)
+		if err != nil {
+			return nil, err
+		}
+		s.read(string(page))
+		if s.quarter == quarter && s.company == company {
+			return ParseSITCAHoldings(page)
+		}
+		if s.quarter != quarter {
+			break
+		}
 	}
-	form.Set(sitcaField+"ddlQ_YM", quarter)
-	form.Set(sitcaField+"rdo1", "rbComid")
-	form.Set(sitcaField+"ddlQ_Comid", company)
-	form.Set(sitcaField+"ddlQ_Comid1", company)
-	form.Set(sitcaField+"BtnQuery", s.button)
-	page, err := s.official.sitcaRequest(ctx, s.client, "POST", form)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSITCAHoldings(page)
+	return nil, fmt.Errorf("投信投顧公會回覆的季別或投信公司與查詢不符：查詢 %s %s，回覆 %s %s", quarter, company, s.quarter, s.company)
 }
 
 func (o *Official) sitcaRequest(ctx context.Context, client *http.Client, method string, form url.Values) ([]byte, error) {

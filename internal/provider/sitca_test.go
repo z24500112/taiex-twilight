@@ -1,7 +1,12 @@
 package provider
 
 import (
+	"fmt"
+	"io"
+	"net/http"
+	"net/url"
 	"os"
+	"strings"
 	"testing"
 )
 
@@ -20,8 +25,11 @@ func TestParseSITCAForm(t *testing.T) {
 	if s.Quarters[0] != "202112" || s.Quarters[len(s.Quarters)-1] != "202609" || len(s.Quarters) != 20 {
 		t.Fatalf("quarters %v", s.Quarters)
 	}
-	if s.Companies[0] != "A0001" || len(s.Companies) != 36 {
-		t.Fatalf("companies %v", s.Companies)
+	if s.Companies[0] != "A0001" || len(s.Companies) != 36 || s.CompanyName("A0001") != "兆豐投信" {
+		t.Fatalf("companies %v %q", s.Companies, s.CompanyName("A0001"))
+	}
+	if s.quarter != "202609" {
+		t.Fatalf("selected quarter %q", s.quarter)
 	}
 	if _, err := ParseSITCAForm([]byte("<html>維護中</html>")); err == nil {
 		t.Fatal("maintenance page accepted")
@@ -81,5 +89,63 @@ func TestParseInsiderHistory(t *testing.T) {
 	}
 	if _, err := ParseInsiderHistory([]byte("<html><body>Please try again later</body></html>"), "6182", "2026-09-30"); err == nil || err == ErrNoInsiderReport {
 		t.Fatal("unknown page taken as no report", err)
+	}
+}
+
+// sitcaPage is a report page that answers for a quarter and company, with
+// the form state given and one holding of the company's fund.
+func sitcaPage(state, quarter, company string) string {
+	return fmt.Sprintf(`<form><input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="%s" />
+<select name="ctl00$ContentPlaceHolder1$ddlQ_YM" id="ctl00_ContentPlaceHolder1_ddlQ_YM"><option value="202606">2026 年 06 月</option><option selected="selected" value="%s">x</option></select>
+<select name="ctl00$ContentPlaceHolder1$ddlQ_Comid" id="ctl00_ContentPlaceHolder1_ddlQ_Comid"><option selected="selected" value="%s">%s</option></select>
+<table><tr><td class=DTHeader>基金名稱</td></tr><tr><td rowspan=1>%s基金</td><td>國內上市</td><td>2330</td><td>台積電</td><td>1,000</td><td></td><td></td><td></td><td>1.5</td></tr></table></form>`,
+		state, quarter, company, company, company)
+}
+
+type sitcaTransport func(form url.Values) string
+
+func (f sitcaTransport) RoundTrip(r *http.Request) (*http.Response, error) {
+	body, _ := io.ReadAll(r.Body)
+	form, _ := url.ParseQuery(string(body))
+	return &http.Response{StatusCode: 200, Header: http.Header{}, Body: io.NopCloser(strings.NewReader(f(form))), Request: r}, nil
+}
+
+// The page lists the companies of its selected quarter, and answers a query
+// that changes the quarter for that quarter's first company. The query is
+// posted again from the page returned; a page that still answers for another
+// company is an error.
+func TestSITCAHoldingsSwitchesQuarter(t *testing.T) {
+	var posted []string
+	serve := func(form url.Values) string {
+		state, quarter, company := form.Get("__VIEWSTATE"), form.Get(sitcaField+"ddlQ_YM"), form.Get(sitcaField+"ddlQ_Comid")
+		posted = append(posted, state+" "+quarter+" "+company)
+		if form.Get(sitcaField+"ddlQ_Comid1") != "" || form.Get(sitcaField+"BtnQuery") != "查詢" {
+			t.Errorf("form %v", form)
+		}
+		if state != "s-"+quarter {
+			return sitcaPage("s-"+quarter, quarter, "A0001")
+		}
+		return sitcaPage("s-"+quarter, quarter, company)
+	}
+	s := &SITCASession{official: &Official{}, client: &http.Client{Transport: sitcaTransport(serve)}, hidden: url.Values{"__VIEWSTATE": {"s-202609"}},
+		button: "查詢", quarter: "202609"}
+	holdings, err := s.Holdings(t.Context(), "202606", "A0005")
+	if err != nil || len(holdings) != 1 || holdings[0].Fund != "A0005基金" || holdings[0].Amount != 1000 {
+		t.Fatal("switched quarter", holdings, err)
+	}
+	if len(posted) != 2 || posted[0] != "s-202609 202606 A0005" || posted[1] != "s-202606 202606 A0005" {
+		t.Fatal("posts", posted)
+	}
+	// The quarter's page answers the next company's query at once.
+	if holdings, err = s.Holdings(t.Context(), "202606", "A0009"); err != nil || holdings[0].Fund != "A0009基金" || len(posted) != 3 {
+		t.Fatal("same quarter", holdings, err, posted)
+	}
+	s.client.Transport = sitcaTransport(func(form url.Values) string { return sitcaPage("s-x", form.Get(sitcaField+"ddlQ_YM"), "A0001") })
+	if _, err = s.Holdings(t.Context(), "202606", "A0005"); err == nil || !strings.Contains(err.Error(), "不符") {
+		t.Fatal("another company's page accepted", err)
+	}
+	s.client.Transport = sitcaTransport(func(url.Values) string { return sitcaPage("s-x", "202609", "A0005") })
+	if _, err = s.Holdings(t.Context(), "202606", "A0005"); err == nil {
+		t.Fatal("another quarter's page accepted")
 	}
 }

@@ -61,7 +61,7 @@ func (w *Worker) downloadBatch(ctx context.Context, j job) error {
 		// long history waits while another lane's daily work is ready to run.
 		var busy bool
 		if e := w.S.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM jobs WHERE id<>$1 AND state IN ('queued','running') AND (next_run IS NULL OR next_run<=now())
- AND kind NOT IN ('recalculate','quality_audit','mops-income','mops-conferences','mops-insiders','mops-function','backtest','screening')
+ AND kind NOT IN ('recalculate','quality_audit','mops-income','mops-conferences','mops-insiders','sitca-holdings','mops-function','backtest','screening')
  AND NOT COALESCE(kind='datasets' AND params->'datasets'='["TaiwanStockKBar"]'::jsonb,false) AND `+claimClass+`<=2)`, j.ID).Scan(&busy); e != nil {
 			return e
 		}
