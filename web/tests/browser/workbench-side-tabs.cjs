@@ -2,7 +2,7 @@
 // share count switch (籌碼K線／本站) against TestSitePreview:
 // node tests/browser/workbench-side-tabs.cjs [screenshot dir]
 // It also checks the daily K-line's 資券占股本比例 panel, the swing highs'
-// labels and the administrators' 融資比例設定.
+// labels and the administrators' own 融資比例設定 page.
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
@@ -210,9 +210,11 @@ async function verifyMarginChart(browser) {
     // Administrators set the large caps' levels; the chart and the side tab follow.
     await page.goto(base + '/')
     await page.locator('.topbar').waitFor()
-    await openPage(page, '設定')
+    await openPage(page, '融資比例設定')
     const settings = page.locator('.margin-settings')
     await settings.getByLabel('大型股危險').waitFor()
+    assert.equal(await page.locator('main .page-heading h1').textContent(), '融資比例設定')
+    assert.equal(await page.locator('.topbar .breadcrumbs').textContent(), '管理與設定 / 融資比例設定')
     assert.deepEqual(await settings.locator('tbody th').evaluateAll(ths => ths.map(th => th.firstChild.textContent)), ['大型股', '中型股', '中小型股', '小型股'])
     await settings.getByLabel('大型股危險').fill('3')
     await settings.getByLabel('大型股極度危險').fill('5')
@@ -228,7 +230,7 @@ async function verifyMarginChart(browser) {
     // Danger must stay below extreme.
     await page.goto(base + '/')
     await page.locator('.topbar').waitFor()
-    await openPage(page, '設定')
+    await openPage(page, '融資比例設定')
     await settings.getByLabel('大型股危險').fill('9')
     await settings.getByRole('button', exact('儲存設定')).click()
     await settings.locator('.notice.error').waitFor()

@@ -25,7 +25,7 @@ export function MarginRatioSettings({notify}: {notify?: (s: string) => void}) {
   }
   const set = (id: string, key: Key, value: number) => setTiers(tiers.map(t => t.id === id ? {...t, [key]: value} : t))
   return <section className="panel margin-settings">
-    <div className="panel-header"><div><h2>融資比例設定</h2><p>依股本級距設定融資占股本比，個股頁的融資分頁與 K 線副圖都照這裡判斷</p></div></div>
+    <div className="panel-header"><div><h2>各股本級距的門檻</h2><p>股本級距與個股頁顯示的相同：大型股 50 億元以上、小型股 10 億元以下</p></div></div>
     <form className="panel-body" onSubmit={save}>
       {error && <p className="notice error">{error}</p>}
       <div className="table-scroll"><table className="margin-settings-table">

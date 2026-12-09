@@ -79,6 +79,7 @@
 .margin-gauge-value span,.margin-gauge-reason{color:var(--muted)}
 .margin-gauge-value .margin-gauge-short{margin-left:auto;font-variant-numeric:tabular-nums}
 .margin-high-labels text{font-variant-numeric:tabular-nums}
+.margin-settings{max-width:760px}
 .margin-settings-table th small{display:block;margin-top:3px;font-size:10px;font-weight:400;color:var(--muted)}
 .margin-settings-table th,.margin-settings-table td{padding:10px 6px}
 .margin-settings-table thead th{white-space:normal;line-height:1.4;vertical-align:bottom}

@@ -64,7 +64,7 @@ async function tab(page, name) {
 
 // Each scene starts from a fresh page load.
 const scenes = [
-  ...['即時看盤', '熱力圖', '指數／期貨', '盤後總覽', '市場篩選', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '設定']
+  ...['即時看盤', '熱力圖', '指數／期貨', '盤後總覽', '市場篩選', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '融資比例設定', '設定']
     .map(label => ({name: label, open: page => openPage(page, label)})),
   {name: '快速選股-Pine 選股器', open: async page => { await openPage(page, '快速選股'); await tab(page, 'Pine 選股器') }},
   ...['缺漏追蹤', '資料覆蓋', '資料目錄'].map(name => ({name: '資料中心-' + name, open: async page => { await openPage(page, '資料中心'); await tab(page, name) }})),
