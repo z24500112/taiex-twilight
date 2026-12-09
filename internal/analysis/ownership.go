@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-const OwnershipVersion = "ownership-estimated-20-v2"
+const OwnershipVersion = "ownership-estimated-20-v3"
 
 type OwnershipDay struct {
 	Date                   string   `json:"date"`
@@ -202,12 +202,17 @@ type InsiderLine struct {
 
 // DirectorShares is the shares directors and supervisors hold in their own
 // name: every line whose title names a director (chairman, vice chairman,
-// managing or independent director, a juristic director's representative) or
-// a supervisor. Related parties, managers and major shareholders are left out,
-// and a person listed under several such titles is counted once.
+// managing or independent director, a juristic director itself) or a
+// supervisor. A juristic director's representative (董事之法人代表人) is left
+// out, as the 籌碼K線 app does: the seat's shares are the juristic person's
+// line. Related parties, managers and major shareholders are left out too, and
+// a person listed under several such titles is counted once.
 func DirectorShares(lines []InsiderLine) int64 {
 	people := map[string]int64{}
 	for _, line := range lines {
+		if strings.Contains(line.Title, "代表人") {
+			continue
+		}
 		if strings.Contains(line.Title, "董事") || strings.Contains(line.Title, "監察人") {
 			people[line.Name] = max(people[line.Name], line.Shares)
 		}

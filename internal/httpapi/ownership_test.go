@@ -9,7 +9,9 @@ import (
 // from the funds' report of the complete 2026 Q3 (412,699,000 at the close of
 // 133) and adds the later net buying; the dealer estimate is the running net
 // buying floored at zero; directors come from the October report, whose month
-// has ended; the margin detail is the day's own.
+// has ended, in whole lots and without the juristic director's representative;
+// the share count is the latest TDCC holder table's total within three weeks,
+// else the exchange's issued count; the margin detail is the day's own.
 func TestOwnershipHolderTableAPI(t *testing.T) {
 	f := recoverySetup(t)
 	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('6182','合晶','tpex','stock');
@@ -27,7 +29,10 @@ func TestOwnershipHolderTableAPI(t *testing.T) {
   ('TaiwanStockShareholding','6182','2026-12-08','x','{"ForeignInvestmentShares":151807839}',1),
   ('TaiwanStockMarginPurchaseShortSale','6182','2026-12-08','x','{"MarginPurchaseTodayBalance":31755,"ShortSaleTodayBalance":584,"MarginPurchaseBuy":246,"MarginPurchaseSell":529,"MarginPurchaseCashRepayment":53,"MarginPurchaseYesterdayBalance":32091,"MarginPurchaseLimit":159951}',1),
   ('MOPSInsiderHoldings','6182','2026-10-31','holdings','{"published_on":"2026-11-20","lines":[{"title":"董事長本人","name":"焦平海","shares":13064185,"related":10527},{"title":"董事本人","name":"華榮","shares":8761009,"related":0},{"title":"獨立董事本人","name":"丙","shares":34838,"related":0},{"title":"董事之法人代表人","name":"丁","shares":124,"related":0},{"title":"副總經理本人","name":"戊","shares":870902,"related":0}]}',1),
-  ('MOPSInsiderHoldings','6182','2026-09-30','holdings','{"published_on":"2026-10-20","published_estimated":true,"lines":[{"title":"董事長本人","name":"焦平海","shares":13000000,"related":0}]}',1);`)
+  ('MOPSInsiderHoldings','6182','2026-09-30','holdings','{"published_on":"2026-10-20","published_estimated":true,"lines":[{"title":"董事長本人","name":"焦平海","shares":13000000,"related":0}]}',1),
+  ('TaiwanStockHoldingSharesPer','6182','2026-11-27','16','{"HoldingSharesLevel":"total","people":1,"unit":641713701}',1),
+  ('TaiwanStockHoldingSharesPer','6182','2026-12-04','15','{"HoldingSharesLevel":"差異數調整（說明4）","people":1,"unit":-2000}',1),
+  ('TaiwanStockHoldingSharesPer','6182','2026-12-04','16','{"HoldingSharesLevel":"total","people":1,"unit":641774123}',1);`)
 	get := func(day string) map[string]any {
 		code, out := otpHTTP(t, f.client, f.srv.URL, "GET", "/indicators/6182/ownership?start="+day+"&end="+day, nil)
 		if code != 200 || len(out["items"].([]any)) != 1 {
@@ -48,13 +53,16 @@ func TestOwnershipHolderTableAPI(t *testing.T) {
 	if balance(p, "trust") != float64(1072) || p["trust_base_quarter"] != "2026-09-30" || balance(p, "dealer") != float64(914) || p["hold_since"] != "2026-09-29" {
 		t.Fatal("trust/dealer", p)
 	}
-	if balance(p, "directors") != 21860.156 || p["directors_month"] != "2026-10" || p["directors_published"] != "2026-11-20" || p["directors_published_estimated"] != false {
+	if balance(p, "directors") != float64(21860) || p["directors_month"] != "2026-10" || p["directors_published"] != "2026-11-20" || p["directors_published_estimated"] != false {
 		t.Fatal("directors", p)
 	}
 	if p["margin_buy"] != float64(246) || p["margin_sell"] != float64(529) || p["margin_cash_repayment"] != float64(53) || p["margin_yesterday"] != float64(32091) || p["margin_limit"] != float64(159951) {
 		t.Fatal("margin detail", p)
 	}
-	if other := balance(p, "other").(float64); math.Abs(other-(639804.347-151807.839-1072-914-31755-584)) > 1e-6 {
+	if p["issued"] != float64(641774123) || p["shares_date"] != "2026-12-04" || p["shares_source"] != "集保戶股權分散表合計股數" {
+		t.Fatal("share count", p)
+	}
+	if other := balance(p, "other").(float64); math.Abs(other-(641774.123-151807.839-1072-914-31755-584)) > 1e-6 {
 		t.Fatal("other", other)
 	}
 	// Before the quarter's report applies, the trust estimate is the running
@@ -66,5 +74,9 @@ func TestOwnershipHolderTableAPI(t *testing.T) {
 	p = get("2026-10-01")
 	if balance(p, "trust") != float64(1103) || balance(p, "directors") != float64(13000) || p["directors_published_estimated"] != true {
 		t.Fatal("after the anchor", p)
+	}
+	// No holder table within three weeks: the exchange's count.
+	if p["issued"] != float64(639804347) || p["shares_source"] != "test" {
+		t.Fatal("share count fallback", p)
 	}
 }
