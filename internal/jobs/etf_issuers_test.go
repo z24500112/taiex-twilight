@@ -175,3 +175,23 @@ func TestSyncETFIssuerHoldingsEmptyOlderQuarter(t *testing.T) {
 		t.Fatal(newest, older, message)
 	}
 }
+
+// Among equal-weight funds, the one sharing the most stocks is the
+// portfolio's, though another matches its few stocks more closely.
+func TestMOPSFundEqualWeights(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	if _, err := s.DB.Exec(ctx, `INSERT INTO etf_quarter_holdings(quarter_end,company,fund,symbol,ratio,revision) VALUES
+  ('2026-06-30','A00001','兆豐台灣電子成長高息等權重ETF證券投資信託基金','2303',2.03,1),('2026-06-30','A00001','兆豐台灣電子成長高息等權重ETF證券投資信託基金','2324',1.98,1),
+  ('2026-06-30','A00001','兆豐台灣電子成長高息等權重ETF證券投資信託基金','2356',2.04,1),('2026-06-30','A00001','兆豐台灣電子成長高息等權重ETF證券投資信託基金','2382',1.97,1),
+  ('2026-06-30','A00001','兆豐台灣電子成長高息等權重ETF證券投資信託基金','3231',2.02,1),
+  ('2026-06-30','A00001','兆豐台灣ESG永續高股息等權重ETF證券投資信託基金','2303',2.00,1),('2026-06-30','A00001','兆豐台灣ESG永續高股息等權重ETF證券投資信託基金','2324',2.00,1),
+  ('2026-06-30','A00001','兆豐台灣ESG永續高股息等權重ETF證券投資信託基金','2356',2.00,1),('2026-06-30','A00001','兆豐台灣ESG永續高股息等權重ETF證券投資信託基金','2882',2.00,1)`); err != nil {
+		t.Fatal(err)
+	}
+	fund, err := mopsFund(ctx, s, time.Date(2026, 6, 30, 0, 0, 0, 0, time.UTC), "A00001",
+		map[string]float64{"2303": 2.00, "2324": 2.00, "2356": 2.00, "2382": 1.98, "3231": 2.03})
+	if err != nil || fund != "兆豐台灣電子成長高息等權重ETF證券投資信託基金" {
+		t.Fatal(fund, err)
+	}
+}

@@ -193,8 +193,10 @@ var etfIssuers = map[string]struct {
 }
 
 // mopsFund is the MOPS fund of the company at the quarter's end whose
-// percentages the portfolio's weights match best: at least three stocks in
-// common, within 0.05 points on average.
+// percentages the portfolio's weights match: at least three stocks in
+// common, within 0.05 points on average; of those, the one with the most
+// stocks in common, then the closest. Equal-weight funds (兆豐 has several,
+// about 2% a stock) all match a few stocks closely.
 func mopsFund(ctx context.Context, s *store.Store, quarter time.Time, company string, weights map[string]float64) (string, error) {
 	symbols, values := make([]string, 0, len(weights)), make([]float64, 0, len(weights))
 	for symbol, w := range weights {
@@ -203,7 +205,7 @@ func mopsFund(ctx context.Context, s *store.Store, quarter time.Time, company st
 	var fund string
 	err := s.DB.QueryRow(ctx, `SELECT e.fund FROM etf_quarter_holdings e JOIN unnest($3::text[],$4::float8[]) p(symbol,weight) USING(symbol)
  WHERE e.quarter_end=$1 AND e.company=$2 GROUP BY e.fund HAVING count(*)>=3 AND avg(abs(e.ratio-p.weight))<=0.05
- ORDER BY avg(abs(e.ratio-p.weight)),count(*) DESC LIMIT 1`, quarter, company, symbols, values).Scan(&fund)
+ ORDER BY count(*) DESC,avg(abs(e.ratio-p.weight)) LIMIT 1`, quarter, company, symbols, values).Scan(&fund)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return "", nil
 	}
