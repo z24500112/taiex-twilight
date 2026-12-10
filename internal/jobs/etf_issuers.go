@@ -113,7 +113,8 @@ func mopsFund(ctx context.Context, s *store.Store, quarter time.Time, company st
 }
 
 // syncETFIssuerHoldings reads the issuers' ETF portfolios at each quarter's
-// end since 2021 Q4, up to ten a call, newest quarter first. The portfolio
+// end since 2021 Q4, up to ten a call and for 25 seconds at most (it runs in
+// the worker's schedule loop), newest quarter first. The portfolio
 // announced on the trading day after a quarter's end holds its last close.
 // An ETF without domestic stocks is skipped for good; a quarter before an
 // ETF's portfolio existed is recorded as having none.
@@ -128,7 +129,9 @@ func (w *Worker) syncETFIssuerHoldings(ctx context.Context, now time.Time) error
 		}
 	}
 	official := provider.NewOfficialWithStore(w.S)
-	for range 10 {
+	official.HTTP.Timeout = 20 * time.Second
+	deadline := time.Now().Add(25 * time.Second)
+	for n := 0; n < 10 && time.Now().Before(deadline); n++ {
 		var issuer, ticker string
 		var quarter, last, announced time.Time
 		err := w.S.DB.QueryRow(ctx, `UPDATE etf_issuer_imports SET next_attempt=now()+interval '30 minutes' WHERE (issuer,ticker,quarter_end)=(
@@ -158,7 +161,7 @@ func (w *Worker) syncETFIssuerHoldings(ctx context.Context, now time.Time) error
 					issuer, ticker, quarter, fmt.Sprintf("%d seconds", int(cooldown.RetryAfter.Seconds())+1))
 				return errors.Join(err, saveErr)
 			}
-			_, saveErr := w.S.DB.Exec(ctx, `UPDATE etf_issuer_imports SET error=$4,next_attempt=now()+interval '1 day' WHERE issuer=$1 AND ticker=$2 AND quarter_end=$3`, issuer, ticker, quarter, err.Error())
+			_, saveErr := w.S.DB.Exec(ctx, `UPDATE etf_issuer_imports SET error=$4,next_attempt=now()+interval '1 hour' WHERE issuer=$1 AND ticker=$2 AND quarter_end=$3`, issuer, ticker, quarter, err.Error())
 			return fmt.Errorf("%s %s %s: %w", issuer, ticker, quarter.Format("2006-01"), errors.Join(err, saveErr))
 		}
 		switch {
