@@ -10692,7 +10692,7 @@ export function coverageRows(hash,{taiwanStocks=false,rendererHash=undefined,all
       }
       // Decided 2026-12-06: the stock chart's own colours, not a TradingView theme.
       if(version===6 && kind==='Variables' && ['chart.bg_color','chart.fg_color'].includes(name))
-        status='回傳個股頁圖表（Vela 深色主題）的'+(name==='chart.bg_color'?'背景色 #151619':'文字色 #b2b5be')+'。依使用者決定使用本站配色，不與 TradingView 使用者的主題核對'
+        status='回傳個股頁圖表的'+(name==='chart.bg_color'?'背景色（深色主題 #151619、明亮主題 #ffffff）':'文字色（深色主題 #b2b5be、明亮主題 #1e293b）')+'，跟著本站主題。依使用者決定使用本站配色，不與 TradingView 使用者的主題核對'
       if(version>=5 && nativeConditionalOrders && status!=='已通過官方對照' && [
         '策略成交模型、滑價、費用與數量','strategy','strategy.entry','strategy.order','strategy.cancel_all','strategy.oca.cancel',
         'strategy.position_size','strategy.position_avg_price','strategy.netprofit','strategy.opentrades.entry_id',

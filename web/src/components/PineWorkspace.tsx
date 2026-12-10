@@ -120,6 +120,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
     themeShown.current = theme
     for (const el of [dialog.current, readout.current?.el, objectTree.current?.el]) if (el) applyTheme(el, pineThemes[theme])
     chart.current?.setTheme(theme)
+    // Scripts reading chart.bg_color or chart.fg_color calculate again.
+    void chart.current?.setMarket({data: []}).catch(issue => setError(issue.message))
   }, [theme])
   const serial = useRef(0)
   const close = async () => {
@@ -162,7 +164,9 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
       const next = { ...current, [script]: (replace ? batch : [...current[script] ?? [], ...batch]).slice(-maxLogs) }
       if (!next[script].length) delete next[script]
       return next
-    }))
+    }),
+    // chart.bg_color and chart.fg_color follow the theme shown.
+    () => themeNow.current)
     const instance = new Vela(chartHost.current!, {
       symbol, timeframe: initialTimeframe, bars: 32000, live: live && date === today(),
       theme: themeNow.current, locale: 'zh-Hant', upColor: '#e48284', downColor: '#69bea5',

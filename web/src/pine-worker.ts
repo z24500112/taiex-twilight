@@ -353,6 +353,8 @@ async function dispatch(m:Message) {
         prepared=await prepare(engineSource,instance,version)
         if(m.kind==='prepare') respond({kind:'reply',id:m.id,value:{...prepared,token:null}})
         else {
+          // The chart's theme: chart.bg_color and chart.fg_color follow it.
+          ;(globalThis as {stockChartTheme?:string}).stockChartTheme=m.request.chartTheme==='light'?'light':'dark'
           restoreStrategyProperties(m.request.props)
           clearKeptRequests()
           execute(m.request,version)

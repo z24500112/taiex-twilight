@@ -138,7 +138,8 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
 
 export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLookup, lookupSymbol?:(symbol:string)=>Promise<SymbolInfo>,
   footprints?:FootprintSource, seeds?:SeedLookup, seriesLookup?:ExecutionRequest['fetchSeries'], calendar?:(year:number)=>Promise<SessionDate[]>,
-  getRequestLimit?:()=>PineRequestLimit, watchSeries?:WatchPineSeries, onLogs?:PineLogListener): ScriptingEngine & {terminate():void} {
+  getRequestLimit?:()=>PineRequestLimit, watchSeries?:WatchPineSeries, onLogs?:PineLogListener,
+  getTheme?:()=>'dark'|'light'): ScriptingEngine & {terminate():void} {
   const workers = new Set<ReturnType<typeof channel>>()
   const keptResults:KeptResult[] = []
   let disposed = false
@@ -223,7 +224,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
   function resultKey(source:string,request:ExecutionRequest,inputs:ExecutionRequest['inputs'],props:ExecutionRequest['props']) {
     const {market}=request
     return JSON.stringify([source,scriptInputs(inputs)??{},props??{},market.symbol,market.timeframe,
-      market.chartStyle??null,market.session??null,getRequestLimit?.()??null])
+      market.chartStyle??null,market.session??null,getRequestLimit?.()??null,getTheme?.()??'dark'])
   }
   function keptResult(key:string,bars:string) {
     const now=Date.now()
@@ -358,7 +359,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       const info=market.symbolInfo
       const chartMarket=info?.ticker===market.symbol && typeof info.tickerid==='string' && /^(?:TWSE|TPEX):/.test(info.tickerid)
         ? {...market,symbol:info.tickerid} : market
-      worker.send({kind:'execute',source,instanceId,request:{...execution,inputs:scriptInputs(execution.inputs),market:chartMarket,props:scriptProps(execution.props),requestLimit:getRequestLimit?.()}})
+      worker.send({kind:'execute',source,instanceId,request:{...execution,inputs:scriptInputs(execution.inputs),market:chartMarket,props:scriptProps(execution.props),requestLimit:getRequestLimit?.(),chartTheme:getTheme?.()??'dark'}})
       const session:ExecutionSession={
         stop:()=>{
           onLogs?.([],true,logInstance)
