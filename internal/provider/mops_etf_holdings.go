@@ -22,6 +22,14 @@ import (
 // big ETFs' small positions come from.
 const ETFQuarterHoldingsURL = "https://mopsov.twse.com.tw/mops/web/ajax_t78sb04"
 
+// ETFQuarterReports are MOPS's two reports of the listed ETFs' quarterly
+// holdings: the passive ETFs' and the active ETFs' (t78sb39_q4, since 2025),
+// in the same layout.
+var ETFQuarterReports = map[string]string{
+	"passive": ETFQuarterHoldingsURL,
+	"active":  "https://mopsov.twse.com.tw/mops/web/ajax_t78sb39_q4",
+}
+
 // ETFQuarterHolding is one stock of one fund at a quarter's end.
 type ETFQuarterHolding struct {
 	// Company is the MOPS company code (A00005 for 元大投信); SITCA writes
@@ -38,19 +46,23 @@ var (
 	etfQuarterRatio  = regexp.MustCompile(`^(\d+(?:\.\d+)?)%$`)
 )
 
-// ETFQuarterHoldingsPage reads the report of a quarter (ROC year).
-func (o *Official) ETFQuarterHoldingsPage(ctx context.Context, year, season int) ([]byte, error) {
+// ETFQuarterHoldingsPage reads a report of a quarter (ROC year).
+func (o *Official) ETFQuarterHoldingsPage(ctx context.Context, report string, year, season int) ([]byte, error) {
+	address, ok := ETFQuarterReports[report]
+	if !ok {
+		return nil, fmt.Errorf("未知的基金季持股報表 %s", report)
+	}
 	form := url.Values{"encodeURIComponent": {"1"}, "TYPEK": {"all"}, "step": {"1"}, "firstin": {"true"},
 		"FUNTYPE": {"02"}, "year": {strconv.Itoa(year)}, "season": {fmt.Sprintf("%02d", season)}, "fund_no": {"0"}}
 	cooldown := time.Duration(0)
 	if o.Store != nil {
-		release, e := o.Store.SourceRequest(ctx, ETFQuarterHoldingsURL)
+		release, e := o.Store.SourceRequest(ctx, address)
 		if e != nil {
 			return nil, e
 		}
 		defer func() { release(cooldown) }()
 	}
-	req, _ := http.NewRequestWithContext(ctx, "POST", ETFQuarterHoldingsURL, strings.NewReader(form.Encode()))
+	req, _ := http.NewRequestWithContext(ctx, "POST", address, strings.NewReader(form.Encode()))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.Header.Set("User-Agent", "TWStock-Local/1.0")
 	res, e := o.HTTP.Do(req)
