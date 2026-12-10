@@ -23,21 +23,25 @@ const insiderHistoryEnabled = "insider-history-enabled"
 
 // insiderHistoryMissing holds for a listed or OTC stock i that traded in
 // the month ending on m.d and has no insider report of it yet. A month MOPS had
-// no report of is not asked again; one that failed waits a day.
+// no report of is not asked again, except last month: companies file it up to
+// the 15th, so one not filed yet is asked again a day later. One that failed
+// waits a day.
 const insiderHistoryMissing = `i.kind='stock' AND i.market IN ('twse','tpex')
  AND EXISTS(SELECT 1 FROM prices p WHERE p.symbol=i.symbol AND p.date BETWEEN date_trunc('month',m.d)::date AND m.d)
  AND NOT EXISTS(SELECT 1 FROM dataset_records r WHERE r.dataset='` + InsiderHoldingsDataset + `' AND r.symbol=i.symbol AND r.date=m.d)
  AND NOT EXISTS(SELECT 1 FROM coverage c WHERE c.symbol=i.symbol AND c.dataset='` + InsiderHoldingsDataset + `' AND c.start_date=m.d AND c.source='mops'
-  AND (c.status='no_data' OR c.status='failed' AND c.checked_at>now()-interval '1 day'))`
+  AND (c.status='no_data' AND (m.d<(date_trunc('month',now() AT TIME ZONE 'Asia/Taipei')-interval '1 day')::date OR c.checked_at>now()-interval '1 day')
+   OR c.status='failed' AND c.checked_at>now()-interval '1 day'))`
 
 // insiderHistoryMonths are the month ends from $2 to $3.
 const insiderHistoryMonths = `(SELECT (date_trunc('month',g)+interval '1 month - 1 day')::date d
  FROM generate_series(date_trunc('month',$2::date),$3::date,interval '1 month') g) m`
 
 // scheduleInsiderHistory queues the backfill of the newest month that still
-// lacks reports, once the setting is on and no backfill job is active. The
-// month before the current one is left to the exchanges' open data, which
-// publishes it.
+// lacks reports, once the setting is on and no backfill job is active. Last
+// month comes first: MOPS serves a company's report as soon as it is filed
+// (by the 15th), while the exchanges' open data publishes the month around
+// the 20th (2471 had filed November by 12-10; the 籌碼K線 app showed it).
 func (w *Worker) scheduleInsiderHistory(ctx context.Context) error {
 	var enabled, active bool
 	if err := w.S.DB.QueryRow(ctx, `SELECT COALESCE((SELECT value='true'::jsonb FROM settings WHERE key=$1),false),
@@ -51,7 +55,7 @@ func (w *Worker) scheduleInsiderHistory(ctx context.Context) error {
 	var month string
 	err := w.S.DB.QueryRow(ctx, `SELECT m.d::text FROM `+insiderHistoryMonths+`
  WHERE $1::int=1 AND EXISTS(SELECT 1 FROM instruments i WHERE `+insiderHistoryMissing+`) ORDER BY m.d DESC LIMIT 1`,
-		1, InsiderHistoryStart, store.TaipeiNow().AddDate(0, 0, -store.TaipeiNow().Day()).AddDate(0, -1, 0).Format(time.DateOnly)).Scan(&month)
+		1, InsiderHistoryStart, store.TaipeiNow().AddDate(0, 0, -store.TaipeiNow().Day()).Format(time.DateOnly)).Scan(&month)
 	if errors.Is(err, pgx.ErrNoRows) {
 		w.insiderHistoryIdle = time.Now()
 		return nil

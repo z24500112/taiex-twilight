@@ -257,7 +257,10 @@ func TestScheduleInsiderHistory(t *testing.T) {
 		t.Fatal(err)
 	}
 	w := &Worker{S: s}
-	jobs := func() (n int) { s.DB.QueryRow(ctx, `SELECT count(*) FROM jobs WHERE kind='mops-insiders'`).Scan(&n); return }
+	jobs := func() (n int) {
+		s.DB.QueryRow(ctx, `SELECT count(*) FROM jobs WHERE kind='mops-insiders'`).Scan(&n)
+		return
+	}
 	if err := w.scheduleInsiderHistory(ctx); err != nil || jobs() != 0 {
 		t.Fatal("queued while off", err)
 	}
@@ -265,17 +268,49 @@ func TestScheduleInsiderHistory(t *testing.T) {
 	if err := w.scheduleInsiderHistory(ctx); err != nil || jobs() != 1 {
 		t.Fatal("not queued", err)
 	}
-	var start, end string
-	s.DB.QueryRow(ctx, `SELECT params->>'start',params->>'end' FROM jobs WHERE kind='mops-insiders'`).Scan(&start, &end)
-	if start != open.Format("2006-01-02")[:8]+"01" || end != open.AddDate(0, 1, -open.Day()).Format(time.DateOnly) {
+	// The newest month comes first: last month, which MOPS serves before the open data.
+	month := func(at time.Time) (string, string) {
+		return at.Format("2006-01-02")[:8] + "01", at.AddDate(0, 1, -at.Day()).Format(time.DateOnly)
+	}
+	queued := func() (start, end string) {
+		s.DB.QueryRow(ctx, `SELECT params->>'start',params->>'end' FROM jobs WHERE kind='mops-insiders' ORDER BY id DESC LIMIT 1`).Scan(&start, &end)
+		return
+	}
+	lastStart, lastEnd := month(recent)
+	if start, end := queued(); start != lastStart || end != lastEnd {
 		t.Fatal("month", start, end)
 	}
 	if err := w.scheduleInsiderHistory(ctx); err != nil || jobs() != 1 {
 		t.Fatal("queued beside an active job", err)
 	}
+	noData := func(end string, checked time.Duration) {
+		s.DB.Exec(ctx, `INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status,rows,message,checked_at) VALUES('6182','MOPSInsiderHoldings',$1,$1,'mops','no_data',0,'x',now()-$2*interval '1 second')
+ ON CONFLICT DO NOTHING`, end, checked.Seconds())
+		s.DB.Exec(ctx, `UPDATE coverage SET checked_at=now()-$2*interval '1 second' WHERE symbol='6182' AND start_date=$1`, end, checked.Seconds())
+	}
+	// Not filed yet: the month before is next, and last month waits a day.
 	s.DB.Exec(ctx, `UPDATE jobs SET state='completed' WHERE kind='mops-insiders'`)
-	s.DB.Exec(ctx, `INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status,rows,message) VALUES('6182','MOPSInsiderHoldings',$1,$1,'mops','no_data',0,'x')`, end)
-	if err := w.scheduleInsiderHistory(ctx); err != nil || jobs() != 1 || w.insiderHistoryIdle.IsZero() {
-		t.Fatal("the last month is left to the open data", err)
+	noData(lastEnd, 0)
+	if err := w.scheduleInsiderHistory(ctx); err != nil || jobs() != 2 {
+		t.Fatal("the month before", err)
+	}
+	olderStart, olderEnd := month(open)
+	if start, end := queued(); start != olderStart || end != olderEnd {
+		t.Fatal("older month", start, end)
+	}
+	s.DB.Exec(ctx, `UPDATE jobs SET state='completed' WHERE kind='mops-insiders'`)
+	noData(olderEnd, 0)
+	if err := w.scheduleInsiderHistory(ctx); err != nil || jobs() != 2 || w.insiderHistoryIdle.IsZero() {
+		t.Fatal("nothing left today", err)
+	}
+	// A day later last month is asked again; an older month MOPS had nothing for is not.
+	noData(lastEnd, 25*time.Hour)
+	noData(olderEnd, 25*time.Hour)
+	w.insiderHistoryIdle = time.Time{}
+	if err := w.scheduleInsiderHistory(ctx); err != nil || jobs() != 3 {
+		t.Fatal("last month again", err)
+	}
+	if start, end := queued(); start != lastStart || end != lastEnd {
+		t.Fatal("asked again", start, end)
 	}
 }
