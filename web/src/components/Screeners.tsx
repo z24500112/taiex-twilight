@@ -92,6 +92,11 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const rangeMatched=days.reduce((sum,item)=>sum+Number(item.matched||0),0)
  // A range run whose day on screen matched nothing can still add the other days.
  const watchReady=dayComplete&&(matched>0||rangeRun&&complete&&rangeMatched>0)
+ // A date-range run as a whole: its days, the sum of their matches and the
+ // stocks matched on any day, for refining or adding every day at once.
+ const range=rangeRun?{start:progress.data.range_start as string,end:progress.data.range_end as string,days:days.length,matched:rangeMatched,symbols:progress.data.matched_symbols as number|undefined}:undefined
+ const rangeReason=!rangeRun?'':!complete?'整個區間選股完成後可一次處理':rangeMatched===0?'整個區間沒有符合的股票':''
+ const watchKind=progress.data?.parent_run_id?'refine' as const:'rules' as const
  const dateError=dateMode==='latest'||dateMode==='recent'?'':dateMode==='single'?
    (!date?'請選擇分析日期':date>today()?'分析日期不可晚於今天':''):
    !start||!end?'請選擇起日與迄日':start>end?'起日須早於或等於迄日':end>today()?'迄日不可晚於今天':''
@@ -220,13 +225,20 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  })()}{progress.data?.data_updated&&<p className="notice">行情資料已有修訂。此清單保留原執行結果，再篩選時會用修訂後的資料判斷。</p>}<p>{publicText(progress.data?.message)}</p>{canManage&&!['completed','completed_with_errors'].includes(progress.data?.state)&&<button onClick={()=>act(async()=>{await post(`/jobs/${progress.data.job_id}/control`,{action:progress.data.state==='running'||progress.data.state==='queued'?'pause':'resume'});progress.reload()})}>{['running','queued'].includes(progress.data?.state)?'暫停':'續跑／重試'}</button>}
  <div className="screener-actions refine-actions">
    {progress.data?.parent_run_id&&!lineage.length&&<button disabled={busy||exporting} onClick={()=>selectRun(progress.data.parent_run_id,progress.data.date)}>返回上一輪 #{progress.data.parent_run_id}</button>}
-   <button className="primary" disabled={busy||exporting||!!refineReason} onClick={e=>setRefineSource({run,date:resultDate,matched,definition:progress.data.definition,trigger:e.currentTarget})}>
+   <button className="primary" disabled={busy||exporting||!!refineReason} onClick={e=>setRefineSource({run,date:resultDate,matched,definition:progress.data.definition,trigger:e.currentTarget,range:rangeReason?undefined:range})}>
      二次篩選：從符合的 {matched} 檔再加條件</button>
-   <button disabled={busy||exporting||!watchReady} aria-haspopup="dialog" onClick={()=>setWatchSource({run,kind:progress.data.parent_run_id?'refine':'rules',date:resultDate,count:matched,
-     range:rangeRun?{start:progress.data.range_start,end:progress.data.range_end,matched:rangeMatched}:undefined})}>
+   <button disabled={busy||exporting||!watchReady} aria-haspopup="dialog" onClick={()=>setWatchSource({run,kind:watchKind,date:resultDate,count:matched,range})}>
      加入自選群組（{matched} 檔）</button>
    <span className="small-note">{refineReason||'會產生一份新的結果清單；這份清單保留在篩選歷程中，可隨時返回。'}</span>
  </div>
+ {range&&<div className="screener-actions refine-actions range-actions" role="group" aria-label="整個區間一次處理">
+   <b>整個區間 · {range.days} 個交易日{range.symbols==null?'':` · 共 ${range.symbols} 檔`}</b>
+   <button disabled={busy||exporting||!!rangeReason} onClick={e=>setRefineSource({run,date:resultDate,matched,definition:progress.data.definition,trigger:e.currentTarget,range,scope:'range'})}>
+     二次篩選整個區間</button>
+   <button disabled={busy||exporting||!!rangeReason} aria-haspopup="dialog" onClick={()=>setWatchSource({run,kind:watchKind,date:resultDate,count:matched,range,scope:'range'})}>
+     批次加入自選群組{range.symbols==null?'':`（${range.symbols} 檔）`}</button>
+   <span className="small-note">{rangeReason||'每個交易日的結果一次處理；同一檔在多天符合，只加入自選一次。'}</span>
+ </div>}
  <div className="screening-counts">{[['matched','符合'],['unmatched','未符合'],['unknown','未知'],['','全部']].map(([key,label])=><button key={key} className={status===key?'selected':''} onClick={()=>{setStatus(key);setPage(1)}}>{label} · {counts[key||'done']||0}</button>)}</div><div className="task-toolbar"><label>每頁<select value={size} onChange={e=>{setSize(Number(e.target.value));setPage(1)}}>{[25,50,100].map(n=><option key={n}>{n}</option>)}</select></label><label>結果排序<select aria-label="結果排序" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}}>{[['sort_value','範本預設'],['paid_capital','股本'],['symbol','股票代號'],['close','收盤價'],['change_rate','漲跌幅'],['volume_lots','成交張數'],['amount','成交金額']].map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label><label>排序方向<select aria-label="結果排序方向" value={direction} onChange={e=>{setDirection(e.target.value);setPage(1)}}><option value="">範本預設</option><option value="desc">由大到小</option><option value="asc">由小到大</option></select></label></div>
  {(dayComplete||rangeRun)&&<div className="screener-actions screening-export" aria-label="匯出選股結果" role="group">
    {rangeRun&&<label>匯出範圍<select disabled={exporting} value={exportScope} onChange={e=>{setExportScope(e.target.value as typeof exportScope);setExportError('')}}>

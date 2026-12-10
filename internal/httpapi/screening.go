@@ -100,14 +100,24 @@ func (s *Server) screeners(w http.ResponseWriter, r *http.Request) {
 type screeningRequest struct {
 	ParentRunID *int64 `json:"parent_run_id"`
 	// Recent takes that many trading days back from the latest market day.
-	Recent     *int                      `json:"recent"`
-	Date       string                    `json:"date"`
+	Recent *int   `json:"recent"`
+	Date   string `json:"date"`
+	// Scope "range" with a parent run refines every trading day of that
+	// range run, each day from the stocks the parent matched that day.
+	Scope      string                    `json:"scope"`
 	Start      *string                   `json:"start"`
 	End        *string                   `json:"end"`
 	Definition research.ScreenDefinition `json:"definition"`
 }
 
 func (s *Server) screeningDates(w http.ResponseWriter, r *http.Request, b screeningRequest) []string {
+	if b.Scope != "" && b.Scope != "day" && b.Scope != "range" || b.Scope == "range" && b.ParentRunID == nil {
+		fail(w, 400, "篩選範圍無效")
+		return nil
+	}
+	if b.Scope == "range" {
+		return s.screeningParentDays(w, r, b)
+	}
 	if b.Recent != nil {
 		if b.Start != nil || b.End != nil || b.Date != "" || b.ParentRunID != nil {
 			fail(w, 400, "固定天數不能與分析日期、區間或二次篩選同時使用")
@@ -169,6 +179,39 @@ func (s *Server) screeningDates(w http.ResponseWriter, r *http.Request, b screen
 	return nil
 }
 
+// screeningParentDays lists the trading days of a finished range run for a
+// refinement of the whole range. A day the parent matched nothing on stays in
+// the list with no candidates, so both runs show the same days.
+func (s *Server) screeningParentDays(w http.ResponseWriter, r *http.Request, b screeningRequest) []string {
+	if b.Date != "" || b.Start != nil || b.End != nil || b.Recent != nil {
+		fail(w, 400, "整個區間的二次篩選沿用上一輪的交易日，請不要另外指定日期")
+		return nil
+	}
+	var ranged, completed, matched bool
+	var dates []string
+	err := s.S.DB.QueryRow(r.Context(), `SELECT s.range_start IS NOT NULL,
+		COALESCE(j.state='completed',false) AND s.completed_at IS NOT NULL,
+		EXISTS(SELECT 1 FROM screening_results WHERE run_id=s.id AND status='matched'),
+		COALESCE((SELECT array_agg(d.date::text ORDER BY d.date) FROM screening_run_days d WHERE d.run_id=s.id),'{}')
+		FROM screening_runs s LEFT JOIN jobs j ON j.id=s.job_id
+		WHERE s.id=$1 AND s.user_id=$2`, *b.ParentRunID, user(r).ID).Scan(&ranged, &completed, &matched, &dates)
+	switch {
+	case errors.Is(err, pgx.ErrNoRows):
+		fail(w, 404, "找不到來源選股紀錄")
+	case err != nil:
+		s.dbError(w, err)
+	case !ranged || len(dates) == 0:
+		fail(w, 400, "上一輪不是區間選股，請改用分析日期做二次篩選")
+	case !completed:
+		fail(w, 409, "請等待整個區間選股完成後再篩選")
+	case !matched:
+		fail(w, 409, "整個區間沒有符合的股票")
+	default:
+		return dates
+	}
+	return nil
+}
+
 func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 	var b screeningRequest
 	b.Definition.HornLookback = research.DefaultScreen().HornLookback
@@ -188,8 +231,9 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	last := dates[len(dates)-1]
-	if b.Recent != nil {
-		// A fixed span is a range screening over its trading days.
+	if b.Recent != nil || b.Scope == "range" {
+		// A fixed span, and a refinement of a whole range, is a range
+		// screening over those trading days.
 		b.Start, b.End = &dates[0], &last
 	}
 	tx, err := s.S.DB.BeginTx(r.Context(), pgx.TxOptions{IsoLevel: pgx.RepeatableRead})
@@ -326,6 +370,15 @@ func (s *Server) screeningResult(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		run["days"] = days
+		if run["range_start"] != nil {
+			// What adding the whole range to a watchlist adds: a stock matched on several days counts once.
+			var symbols int
+			if e = s.S.DB.QueryRow(r.Context(), `SELECT count(DISTINCT symbol) FROM screening_results WHERE run_id=$1::text::bigint AND status='matched'`, rid).Scan(&symbols); e != nil {
+				s.dbError(w, e)
+				return
+			}
+			run["matched_symbols"] = symbols
+		}
 		for _, day := range days {
 			if day["date"] == date {
 				counts := []map[string]any{}

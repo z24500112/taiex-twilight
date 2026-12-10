@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { fmt, labels, post, type Row } from '../api'
-import { applyHornShortcut, clean, describe, fresh, hornFields, hornShortcut, keyed, conditionError, type Condition } from '../conditions'
+import { applyHornShortcut, clean, describe, fresh, foreignTrustPeriods, foreignTrustShortcuts, foreignTrustTop, hornFields, hornShortcut, keyed, conditionError, toggleForeignTrustShortcut, type Condition } from '../conditions'
 import { publicText } from '../display'
 import { capitalTierNames } from './Capital'
 import { ConditionEditor } from './ConditionEditor'
 
-export type RefineSource = { run: number; date: string; matched: number; definition: Row; trigger: HTMLButtonElement }
+export type RefineSource = {
+  run: number; date: string; matched: number; definition: Row; trigger: HTMLButtonElement
+  /** A finished date-range run: its first and last day, its trading days and the sum of every day's matches. */
+  range?: { start: string; end: string; days: number; matched: number }
+  /** Open on the whole range instead of the day on screen. */
+  scope?: 'day' | 'range'
+}
 
 // A refinement keeps the previous round's stock scope and condition and adds
 // the new conditions to it. The server takes the candidates from the previous
@@ -45,7 +51,12 @@ export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
   const [added, setAdded] = useState<Condition>(() => keyed({ op: 'and', children: [] }))
   const empty = !added.children?.length
   const [busy, setBusy] = useState(false), [error, setError] = useState('')
-  const { run, date, matched, definition, trigger } = source
+  const { run, date, definition, trigger, range } = source
+  // The whole range refines every trading day from that day's own matches.
+  const [scope, setScope] = useState<'day' | 'range'>(range && (source.scope === 'range' || !source.matched) ? 'range' : 'day')
+  const whole = scope === 'range' && !!range
+  const matched = whole ? range.matched : source.matched
+  const candidates = whole ? `${fmt(matched)} 筆候選` : `${fmt(matched)} 檔候選`
 
   useEffect(() => {
     const el = dialog.current!
@@ -60,7 +71,7 @@ export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
   const submit = async () => {
     setBusy(true); setError('')
     try {
-      const r = await post('/screening-runs', { date, parent_run_id: run, definition: refinedDefinition(definition, added) })
+      const r = await post('/screening-runs', { ...(whole ? { scope: 'range' } : { date }), parent_run_id: run, definition: refinedDefinition(definition, added) })
       onStarted(r.id, r.job_id)
     } catch (e) { setError(publicText((e as Error).message)) }
     finally { setBusy(false) }
@@ -70,19 +81,25 @@ export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
     onCancel={e => { e.preventDefault(); if (!busy) onClose() }}>
     <header>
       <div><h2 id="screening-refine-title">二次篩選</h2>
-        <small>在選股 #{run}（分析日 {date}）符合的 {fmt(matched)} 檔中，再加條件找出更少的股票</small></div>
+        <small>{whole ? `在選股 #${run} 整個區間（${range.start} ～ ${range.end}，${range.days} 個交易日）每天符合的股票中，再加條件找出更少的股票`
+          : `在選股 #${run}（分析日 ${date}）符合的 ${fmt(matched)} 檔中，再加條件找出更少的股票`}</small></div>
       <button type="button" disabled={busy} onClick={onClose}>取消</button>
     </header>
     <div className="screening-detail-body">
       <ol className="refine-steps" aria-label="二次篩選步驟">
-        <li className="done"><b>上一輪結果</b><span>#{run} · 符合 {fmt(matched)} 檔</span></li>
-        <li aria-current="step"><b>加上新條件</b><span>只在這 {fmt(matched)} 檔中判斷</span></li>
-        <li><b>產生新清單</b><span>原清單保留，可隨時返回</span></li>
+        <li className="done"><b>上一輪結果</b><span>{whole ? `#${run} · ${range.days} 個交易日合計符合 ${fmt(matched)} 筆` : `#${run} · 符合 ${fmt(matched)} 檔`}</span></li>
+        <li aria-current="step"><b>加上新條件</b><span>{whole ? '每個交易日只在當天符合的股票中判斷' : `只在這 ${fmt(matched)} 檔中判斷`}</span></li>
+        <li><b>產生新清單</b><span>{whole ? '每個交易日各有一份新清單；原清單保留' : '原清單保留，可隨時返回'}</span></li>
       </ol>
+      {range && <fieldset className="screening-watch-scope" disabled={busy}>
+        <legend>篩選哪幾天的結果</legend>
+        <label><input type="radio" name="screening-refine-scope" checked={!whole} disabled={!source.matched} onChange={() => setScope('day')} />目前查看的 {date}（{fmt(source.matched)} 檔）</label>
+        <label><input type="radio" name="screening-refine-scope" checked={whole} onChange={() => setScope('range')} />整個區間 {range.start} ～ {range.end}（{range.days} 個交易日，每天各自從當天符合的股票再篩）</label>
+      </fieldset>}
       <section className="refine-section refine-inherited" aria-labelledby="refine-inherited-title">
         <h3 id="refine-inherited-title">沿用上一輪（自動套用，不需重設）</h3>
         <p className="condition-summary">{describe(definition.condition, fields as any)}</p>
-        <p className="small-note">股票範圍：{scopeText(definition)} · 分析日 {date}</p>
+        <p className="small-note">股票範圍：{scopeText(definition)} · {whole ? `區間 ${range.start} ～ ${range.end}` : `分析日 ${date}`}</p>
       </section>
       <section className="refine-section refine-added" aria-labelledby="refine-added-title">
         <h3 id="refine-added-title">本輪新增條件</h3>
@@ -93,6 +110,12 @@ export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
             onClick={() => setAdded(applyHornShortcut(added, field, false))}>
             {field === 'boll_bull_horn' ? '布林多喇叭' : '布林空喇叭'}</button>)}
           {hornShortcut(added) && definition.horn_lookback && <small>P2 喇叭回看 {definition.horn_lookback} 根（沿用上一輪）</small>}
+        </div>
+        <div className="horn-shortcuts" role="group" aria-label="外投本比一鍵條件">
+          {foreignTrustPeriods.map(period => <button key={period} type="button" disabled={busy || !fields.some(f => f.id === `foreign_trust_rank${period}`)}
+            aria-pressed={foreignTrustShortcuts(added).includes(period)}
+            onClick={() => setAdded(toggleForeignTrustShortcut(added, period, false))}>
+            {period}日外投本比前{foreignTrustTop}</button>)}
         </div>
         {empty ? <div className="refine-empty">
           <p>尚未新增條件。可用上方一鍵條件，或自行新增比較條件。</p>
@@ -106,7 +129,7 @@ export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
       {empty && <span className="small-note">請先新增至少一條條件</span>}
       <button type="button" disabled={busy} onClick={onClose}>取消</button>
       <button type="button" className="primary" disabled={busy || !!problem} onClick={() => void submit()}>
-        {busy ? '建立中…' : `執行二次篩選（${fmt(matched)} 檔候選）`}</button>
+        {busy ? '建立中…' : `執行二次篩選（${candidates}）`}</button>
     </footer>
   </dialog>
 }

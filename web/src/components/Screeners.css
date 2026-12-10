@@ -89,12 +89,15 @@
 .refine-tag { display: inline-block; margin-right: 8px; padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 11px; line-height: 18px; color: var(--muted); }
 .refine-tag.added { border-color: var(--accent); color: var(--accent); }
 .refine-actions { align-items: center; }
+.range-actions { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.range-actions b { font-size: 13px; font-weight: 600; }
 @media (max-width: 640px) {
   .refine-steps { grid-template-columns: 1fr; }
 }
 .refine-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 14px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); }
 .refine-empty p { margin: 0; }
 .screening-refine > footer { align-items: center; }
+.screening-refine .screening-watch-scope { margin: 0; }
 
 /* The trading days a fixed span covers, beside its selector. */
 .strategy-fields .recent-span { align-self: end; margin: 0 0 10px; }
