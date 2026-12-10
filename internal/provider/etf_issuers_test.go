@@ -3,6 +3,7 @@ package provider
 import (
 	"os"
 	"testing"
+	"time"
 )
 
 // 元大's portfolio of 0050 announced on 2026-09-30 holds the close of
@@ -28,5 +29,47 @@ func TestParseYuantaPortfolio(t *testing.T) {
 	}
 	if _, err = ParseYuantaPortfolio([]byte(`<html>`), "0050"); err == nil {
 		t.Fatal("a page accepted")
+	}
+}
+
+// 國泰's portfolio of 00878 (fund CN) on 2026-09-30, the day held: 2891
+// 922,437,000 shares at 9.65%, as MOPS's quarter-end percentages.
+func TestParseCathayPortfolio(t *testing.T) {
+	body, err := os.ReadFile("testdata/cathay-stocks-CN-20260930.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	day := time.Date(2026, 9, 30, 0, 0, 0, 0, time.UTC)
+	p, err := ParseCathayPortfolio(body, "00878", day)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.TradeDate != "2026-09-30" || p.Shares["2891"] != 922437000 || p.Weights["2891"] != 9.65 || p.Shares["2882"] != 378840486 || len(p.Shares) < 20 {
+		t.Fatal(p.TradeDate, p.Shares["2891"], p.Weights["2891"], p.Shares["2882"], len(p.Shares))
+	}
+	if p, err = ParseCathayPortfolio([]byte(`{"result":[],"success":true}`), "00878", day); err != nil || p != nil {
+		t.Fatal("no stocks", p, err)
+	}
+	if _, err = ParseCathayPortfolio([]byte(`{"result":{"FundCode":["required"]},"success":false}`), "00878", day); err == nil {
+		t.Fatal("an error page accepted")
+	}
+}
+
+// 群益's portfolio of 00982A (fund 399) announced on 2026-09-30 holds the
+// close of 2026-09-29: 2330 1,794,000 shares at 8.9436%.
+func TestParseCapitalPortfolio(t *testing.T) {
+	body, err := os.ReadFile("testdata/capital-buyback-399-20260930.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := ParseCapitalPortfolio(body, "00982A")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.TradeDate != "2026-09-29" || p.Fund != "群益台灣精選強棒主動式ETF基金" || p.NAV != 49645915966 || p.Shares["2330"] != 1794000 || p.Weights["2330"] != 8.9436 || len(p.Shares) < 40 {
+		t.Fatal(p.TradeDate, p.Fund, p.NAV, p.Shares["2330"], p.Weights["2330"], len(p.Shares))
+	}
+	if p, err = ParseCapitalPortfolio([]byte(`{"code":200,"data":null}`), "00982A"); err != nil || p != nil {
+		t.Fatal("no portfolio", p, err)
 	}
 }

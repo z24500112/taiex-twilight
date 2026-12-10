@@ -14,7 +14,14 @@ import (
 func TestSyncETFIssuerHoldings(t *testing.T) {
 	s := testStore(t)
 	ctx := context.Background()
-	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('0050','元大台灣50','twse','etf'),('00646','元大S&P500','twse','etf'),('0056','元大高股息','twse','etf'),('006208','富邦台50','twse','etf');
+	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('0050','元大台灣50','twse','etf'),('00646','元大S&P500','twse','etf'),('0056','元大高股息','twse','etf'),('006208','富邦台50','twse','etf'),
+  ('00878','國泰永續高股息','twse','etf'),('00636','國泰中國A50','twse','etf'),('00982A','主動群益台灣強棒','twse','etf');
+ INSERT INTO etf_quarter_holdings(quarter_end,company,fund,symbol,ratio,revision) VALUES
+  ('2026-09-30','A00037','國泰台灣高股息傘型證券投資信託基金之台灣ESG永續高股息ETF證券投資信託基金','2891',9.65,1),
+  ('2026-09-30','A00037','國泰台灣高股息傘型證券投資信託基金之台灣ESG永續高股息ETF證券投資信託基金','2382',9.14,1),
+  ('2026-09-30','A00037','國泰台灣高股息傘型證券投資信託基金之台灣ESG永續高股息ETF證券投資信託基金','2882',6.43,1),
+  ('2026-09-30','A00037','國泰台灣科技龍頭ETF證券投資信託基金','2891',1.00,1),('2026-09-30','A00037','國泰台灣科技龍頭ETF證券投資信託基金','2382',5.00,1),
+  ('2026-09-30','A00037','國泰台灣科技龍頭ETF證券投資信託基金','2882',2.00,1);
  INSERT INTO calendar(market,date,is_open,source) VALUES('all','2026-06-30',true,'t'),('all','2026-07-01',true,'t'),('all','2026-09-30',true,'t'),('all','2026-10-01',true,'t');
  INSERT INTO etf_quarter_imports(quarter_end) VALUES('2026-06-30'),('2026-09-30')`); err != nil {
 		t.Fatal(err)
@@ -22,10 +29,21 @@ func TestSyncETFIssuerHoldings(t *testing.T) {
 	asked := []string{}
 	old := issuerPortfolio
 	t.Cleanup(func() { issuerPortfolio = old })
-	issuerPortfolio = func(_ context.Context, _ *provider.Official, issuer, ticker string, day time.Time) (*provider.ETFPortfolio, error) {
+	issuerPortfolio = func(_ context.Context, _ *provider.Official, issuer, ticker string, last, day time.Time) (*provider.ETFPortfolio, error) {
 		asked = append(asked, ticker+" "+day.Format(time.DateOnly))
 		trade := map[string]string{"2026-10-01": "2026-09-30", "2026-07-01": "2026-06-30"}[day.Format(time.DateOnly)]
+		if trade != last.Format(time.DateOnly) {
+			t.Fatal("last trading day", trade, last)
+		}
 		switch ticker {
+		case "00636":
+			return nil, errNotIssuerETF
+		case "00878":
+			// Its weights match the ESG high dividend fund.
+			return &provider.ETFPortfolio{Issuer: issuer, Ticker: ticker, Fund: "國泰永續高股息", TradeDate: trade, Shares: map[string]float64{"2891": 922437000},
+				Weights: map[string]float64{"2891": 9.65, "2382": 9.14, "2882": 6.43}}, nil
+		case "00982A":
+			return &provider.ETFPortfolio{Issuer: issuer, Ticker: ticker, TradeDate: trade, Shares: map[string]float64{"2330": 1794000}, Weights: map[string]float64{"2330": 8.94}}, nil
 		case "00646":
 			return &provider.ETFPortfolio{Issuer: issuer, Ticker: ticker, TradeDate: trade, Shares: map[string]float64{}}, nil
 		case "0056":
@@ -43,10 +61,24 @@ func TestSyncETFIssuerHoldings(t *testing.T) {
 	var imported, rows int
 	s.DB.QueryRow(ctx, `SELECT shares FROM etf_issuer_holdings WHERE trade_date='2026-09-30' AND ticker='0050' AND symbol='3665'`).Scan(&shares)
 	s.DB.QueryRow(ctx, `SELECT count(imported_at),count(*) FROM etf_issuer_imports`).Scan(&imported, &rows)
-	// 0050, 0056 and 00646 of two quarters; 006208 is not 元大's. 00646 is
-	// asked once: its other quarter is skipped.
-	if shares != 4108296 || rows != 6 || imported != 6 || len(asked) != 5 || asked[0] != "0050 2026-10-01" {
+	// 0050, 0056, 00646, 00878, 00636 and 00982A of two quarters (12);
+	// 006208 is not among the issuers. 00646 and 00636 are asked once,
+	// 00982A in both quarters (it matches no MOPS fund).
+	if shares != 4108296 || rows != 12 || len(asked) != 10 {
 		t.Fatal(shares, rows, imported, asked)
+	}
+	var fund string
+	s.DB.QueryRow(ctx, `SELECT fund FROM etf_issuer_holdings WHERE ticker='00878' AND trade_date='2026-09-30'`).Scan(&fund)
+	if fund != "國泰台灣高股息傘型證券投資信託基金之台灣ESG永續高股息ETF證券投資信託基金" {
+		t.Fatal("00878 fund", fund)
+	}
+	var skipped int
+	s.DB.QueryRow(ctx, `SELECT count(*) FROM etf_issuer_imports WHERE ticker='00636' AND imported_at IS NOT NULL AND error='不含國內股票'`).Scan(&skipped)
+	// 00982A matches no MOPS fund (none of 群益's imported): a day later.
+	var unmatched string
+	s.DB.QueryRow(ctx, `SELECT COALESCE(error,'') FROM etf_issuer_imports WHERE ticker='00982A' AND quarter_end='2026-09-30' AND imported_at IS NULL`).Scan(&unmatched)
+	if skipped != 2 || unmatched != "對不到觀測站的基金" {
+		t.Fatal("skipped", skipped, "unmatched", unmatched)
 	}
 	var message string
 	s.DB.QueryRow(ctx, `SELECT error FROM etf_issuer_imports WHERE ticker='0056' AND quarter_end='2026-06-30'`).Scan(&message)
