@@ -89,6 +89,35 @@ func (s *Server) strategyVersions(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, e.Error())
 		return
 	}
+	if d.WatchOnly {
+		// The version keeps the stocks watched now: its pool, like its
+		// conditions, no longer changes. Symbols typed with it narrow it.
+		if d.Symbols == nil {
+			d.Symbols = []string{}
+		}
+		var symbols []string
+		if e = tx.QueryRow(r.Context(), `SELECT COALESCE(array_agg(i.symbol ORDER BY i.symbol),'{}') FROM instruments i
+			WHERE i.kind IN ('stock','etf') AND ($3 OR i.kind<>'etf') AND i.market=ANY($4) AND (cardinality($5::text[])=0 OR i.symbol=ANY($5))
+			AND CASE WHEN $2::bigint[] IS NULL THEN EXISTS(SELECT 1 FROM watchlists w WHERE w.symbol=i.symbol AND w.user_id=$1)
+			ELSE EXISTS(SELECT 1 FROM watchlist_group_members m WHERE m.user_id=$1 AND m.symbol=i.symbol AND m.group_id=ANY($2)) END`,
+			user(r).ID, d.WatchGroupIDs, d.IncludeETF, d.Markets, d.Symbols).Scan(&symbols); e != nil {
+			s.dbError(w, e)
+			return
+		}
+		if len(symbols) == 0 {
+			fail(w, 400, "自選股裡沒有符合市場與股票代號設定的上市、上櫃股票，無法發布")
+			return
+		}
+		if len(symbols) > 3000 {
+			fail(w, 400, "自選股超過3000檔，請改選群組")
+			return
+		}
+		d.Symbols, d.WatchedOn = symbols, store.TaipeiNow().Format("2006-01-02")
+		if draft, e = json.Marshal(d); e != nil {
+			s.dbError(w, e)
+			return
+		}
+	}
 	var vid int64
 	var version int
 	e = tx.QueryRow(r.Context(), `INSERT INTO strategy_versions(strategy_id,version,definition) SELECT $1,COALESCE(max(version),0)+1,$2 FROM strategy_versions WHERE strategy_id=$1 RETURNING id,version`, sid, draft).Scan(&vid, &version)

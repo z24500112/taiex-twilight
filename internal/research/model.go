@@ -34,6 +34,13 @@ type Condition struct {
 	Count    int         `json:"count,omitempty"`
 }
 type Definition struct {
+	// WatchOnly limits a draft's stock pool to the owner's watchlist, or to
+	// the groups named. Publishing a version writes the stocks watched then
+	// into Symbols with the day in WatchedOn, so a version's pool is fixed
+	// like the rest of it.
+	WatchOnly     bool      `json:"watch_only,omitempty"`
+	WatchGroupIDs []int64   `json:"watch_group_ids,omitempty"`
+	WatchedOn     string    `json:"watched_on,omitempty"`
 	HornLookback  int       `json:"horn_lookback,omitempty"`
 	Type          string    `json:"type"`
 	Interval      int       `json:"interval"`
@@ -74,6 +81,14 @@ func (d Definition) Validate() error {
 	}
 	if len(d.Symbols) > 3000 || len(d.Markets) == 0 {
 		return fmt.Errorf("請選擇股票市場")
+	}
+	if d.WatchGroupIDs != nil {
+		if !d.WatchOnly {
+			return fmt.Errorf("指定群組須先選擇僅自選股")
+		}
+		if len(d.WatchGroupIDs) == 0 || len(d.WatchGroupIDs) > 50 {
+			return fmt.Errorf("請至少選擇一個群組，最多50組")
+		}
 	}
 	for _, m := range d.Markets {
 		if m != "twse" && m != "tpex" {
