@@ -32,6 +32,7 @@ func (s *Server) ownershipRange(w http.ResponseWriter, r *http.Request, months i
 	}
 	return start, end, true
 }
+
 // ownership serves the holdings table. Its share count (總張數) is the total of
 // the latest weekly TDCC holder table (集保戶股權分散表) dated within three
 // weeks before the day: the 籌碼K線 app uses that total (rounded to 100 lots),
@@ -153,29 +154,53 @@ func (s *Server) ownershipHoldings(ctx context.Context, symbol, end string, days
 	if len(flows) == 0 {
 		return nil
 	}
+	// Each complete quarter's base: the funds' IN2630 amounts, and apart from
+	// them the same plus the ETFs' smaller positions from MOPS's quarterly
+	// holdings. A MOPS fund is priced with the net assets of the IN2630 fund
+	// of the same company whose reported percentages it matches (within 0.02
+	// points): amount / percent of its positions of 1% and more.
 	rows, err = s.S.DB.Query(ctx, `WITH complete AS(SELECT quarter_end FROM sitca_imports GROUP BY quarter_end HAVING bool_and(imported_at IS NOT NULL)),
- reported AS(SELECT h.quarter_end,sum(h.amount) amount FROM sitca_fund_holdings h JOIN complete c USING(quarter_end) WHERE h.symbol=$1 AND h.quarter_end<=$2::date GROUP BY 1)
- SELECT r.quarter_end::text,p.date::text,(r.amount/p.close/1000)::float8 FROM reported r CROSS JOIN LATERAL(SELECT date,close FROM prices WHERE symbol=$1 AND date<=r.quarter_end AND close>0 ORDER BY date DESC LIMIT 1)p ORDER BY p.date`, symbol, end)
+ m AS(SELECT e.quarter_end,e.company,e.fund,e.symbol,e.ratio FROM etf_quarter_holdings e JOIN complete USING(quarter_end)
+  WHERE e.quarter_end<=$2::date AND (e.quarter_end,e.company,e.fund) IN (SELECT quarter_end,company,fund FROM etf_quarter_holdings WHERE symbol=$1)),
+ pairs AS(SELECT m.quarter_end,m.company mc,m.fund mf,s.company sc,s.fund sf,avg(abs(s.nav_percent-m.ratio)) err,count(*) n,sum(s.amount)/sum(s.nav_percent)*100 nav
+  FROM m JOIN sitca_fund_holdings s ON s.quarter_end=m.quarter_end AND s.company='A'||right(m.company,4) AND s.symbol=m.symbol AND s.nav_percent>0 GROUP BY 1,2,3,4,5),
+ best AS(SELECT DISTINCT ON(quarter_end,mc,mf) * FROM pairs WHERE err<=0.02 ORDER BY quarter_end,mc,mf,err,n DESC),
+ extra AS(SELECT m.quarter_end,sum(m.ratio/100*b.nav) amount FROM m JOIN best b ON b.quarter_end=m.quarter_end AND b.mc=m.company AND b.mf=m.fund
+  WHERE m.symbol=$1 AND NOT EXISTS(SELECT 1 FROM sitca_fund_holdings s WHERE s.quarter_end=m.quarter_end AND s.company=b.sc AND s.fund=b.sf AND s.symbol=$1) GROUP BY 1),
+ reported AS(SELECT h.quarter_end,sum(h.amount) amount FROM sitca_fund_holdings h JOIN complete c USING(quarter_end) WHERE h.symbol=$1 AND h.quarter_end<=$2::date GROUP BY 1),
+ amounts AS(SELECT quarter_end,sum(r) reported,sum(r)+sum(x) etf FROM(SELECT quarter_end,amount r,0 x FROM reported UNION ALL SELECT quarter_end,0,amount FROM extra)a GROUP BY 1)
+ SELECT a.quarter_end::text,p.date::text,(a.reported/p.close/1000)::float8,(a.etf/p.close/1000)::float8,a.reported>0 FROM amounts a
+ CROSS JOIN LATERAL(SELECT date,close FROM prices WHERE symbol=$1 AND date<=a.quarter_end AND close>0 ORDER BY date DESC LIMIT 1)p ORDER BY p.date`, symbol, end)
 	if err != nil {
 		return err
 	}
-	var anchors []analysis.TrustAnchor
+	var anchors, etfAnchors []analysis.TrustAnchor
 	for rows.Next() {
 		var a analysis.TrustAnchor
-		if err = rows.Scan(&a.Quarter, &a.Date, &a.Lots); err != nil {
+		var etf float64
+		var reported bool
+		if err = rows.Scan(&a.Quarter, &a.Date, &a.Lots, &etf, &reported); err != nil {
 			rows.Close()
 			return err
 		}
-		anchors = append(anchors, a)
+		if reported {
+			anchors = append(anchors, a)
+		}
+		a.Lots = etf
+		etfAnchors = append(etfAnchors, a)
 	}
 	rows.Close()
 	if err = rows.Err(); err != nil {
 		return err
 	}
+	etfHeld := analysis.EstimateHoldings(flows, etfAnchors)
 	held := analysis.EstimateHoldings(flows, anchors)
 	for i := range days {
 		if h, ok := held[days[i].Date]; ok {
 			days[i].TrustHold, days[i].DealerHold, days[i].TrustBase = h.Trust, h.Dealer, h.TrustBase
+		}
+		if h, ok := etfHeld[days[i].Date]; ok {
+			days[i].TrustHoldETF = h.Trust
 		}
 		days[i].HoldSince = flows[0].Date
 	}

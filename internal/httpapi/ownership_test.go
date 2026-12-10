@@ -94,3 +94,33 @@ func TestOwnershipHolderTableAPI(t *testing.T) {
 		t.Fatal("share count fallback", p)
 	}
 }
+
+// The trust estimate with the ETFs' small positions: 0050 holds 3665 at
+// 0.43% of net assets on MOPS, below IN2630's 1% cut-off. Its net assets come
+// from the IN2630 positions it matches (2330 565.1 million at 56.51%: 1
+// billion), so 3665 adds 4.3 million, 4.3 lots at 1,000. A MOPS fund that
+// matches no IN2630 fund adds nothing.
+func TestOwnershipTrustETFBase(t *testing.T) {
+	f := recoverySetup(t)
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('3665','貿聯','twse','stock');
+ INSERT INTO calendar(market,date,is_open,source) VALUES('all','2026-09-30',true,'test'),('all','2026-10-01',true,'test');
+ INSERT INTO prices(symbol,date,close,volume,market,source,revision) VALUES('3665','2026-09-30',1000,1,'twse','test',1),('3665','2026-10-01',1010,1,'twse','test',1);
+ INSERT INTO institutional(symbol,date,trust_buy,trust_sell,dealer_buy,dealer_sell,foreign_buy,foreign_sell,source,revision) VALUES
+  ('3665','2026-09-30',0,0,0,0,0,0,'test',1),('3665','2026-10-01',2000,0,0,0,0,0,'test',1);
+ INSERT INTO sitca_imports(quarter_end,company,imported_at) VALUES('2026-09-30','A0005',now());
+ INSERT INTO sitca_fund_holdings(quarter_end,company,fund,symbol,kind,amount,nav_percent,revision) VALUES
+  ('2026-09-30','A0005','元大台灣卓越50基金','2330','國內上市',565100000,56.51,1),('2026-09-30','A0005','元大台灣卓越50基金','2317','國內上市',50000000,5.00,1),
+  ('2026-09-30','A0005','元大台灣高股息基金','2317','國內上市',90000000,3.00,1);
+ INSERT INTO etf_quarter_holdings(quarter_end,company,fund,symbol,ratio,revision) VALUES
+  ('2026-09-30','A00005','元大台灣卓越50證券投資信託基金','2330',56.51,1),('2026-09-30','A00005','元大台灣卓越50證券投資信託基金','2317',5.00,1),
+  ('2026-09-30','A00005','元大台灣卓越50證券投資信託基金','3665',0.43,1),
+  ('2026-09-30','A00005','元大摩臺證券投資信託基金','2317',4.10,1),('2026-09-30','A00005','元大摩臺證券投資信託基金','3665',0.60,1);`)
+	code, out := otpHTTP(t, f.client, f.srv.URL, "GET", "/indicators/3665/ownership?start=2026-10-01&end=2026-10-01", nil)
+	if code != 200 {
+		t.Fatal(code, out)
+	}
+	p := out["items"].([]any)[0].(map[string]any)
+	if p["trust_hold"] != float64(2) || math.Abs(p["trust_hold_etf"].(float64)-6.3) > 1e-9 {
+		t.Fatal("trust", p["trust_hold"], p["trust_hold_etf"])
+	}
+}

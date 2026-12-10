@@ -26,7 +26,7 @@ type OwnershipDay struct {
 	// total of the week before the latest one, rounded to 100 lots.
 	AppIssued     *float64 `json:"app_issued"`
 	AppSharesDate string   `json:"app_shares_date"`
-	Revision               int64    `json:"revision"`
+	Revision      int64    `json:"revision"`
 	// The day's margin purchase detail in lots: buy - cash repayment - sell
 	// is the change from the previous balance.
 	MarginBuy       *float64 `json:"margin_buy"`
@@ -43,10 +43,15 @@ type OwnershipDay struct {
 	// Estimated investment trust and dealer holdings in lots (see
 	// EstimateHoldings) and the quarter of the funds' report the trust
 	// estimate starts from.
-	TrustHold  *float64 `json:"trust_hold"`
-	TrustBase  string   `json:"trust_base_quarter"`
-	DealerHold *float64 `json:"dealer_hold"`
-	HoldSince  string   `json:"hold_since"`
+	TrustHold *float64 `json:"trust_hold"`
+	TrustBase string   `json:"trust_base_quarter"`
+	// TrustHoldETF is the trust estimate whose quarterly base adds the ETFs'
+	// positions below 1% of their net assets (MOPS's quarterly holdings,
+	// priced with the fund's net assets): an alternative, kept apart for
+	// comparison with TrustHold.
+	TrustHoldETF *float64 `json:"trust_hold_etf"`
+	DealerHold   *float64 `json:"dealer_hold"`
+	HoldSince    string   `json:"hold_since"`
 }
 type OwnershipCategory struct {
 	ID            string   `json:"id"`
