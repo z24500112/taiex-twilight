@@ -307,3 +307,240 @@ func (o *Official) issuerPost(ctx context.Context, address, body string) ([]byte
 	}
 	return io.ReadAll(io.LimitReader(res.Body, 8<<20))
 }
+
+// The other issuers' portfolios (found 2026-12-10). 大華銀 and 統一-style
+// ones answer the portfolio announced on a day (the previous trading day's
+// close); 復華 and 野村 the portfolio held at the day's close.
+const (
+	UOBPortfolioURL    = "https://www.uobam.com.tw/json/reply/WebSitePcfRequest"
+	FuhwaPortfolioURL  = "https://www.fhtrust.com.tw/api/assets"
+	FuhwaListURL       = "https://www.fhtrust.com.tw/ETF/etf_list"
+	NomuraPortfolioURL = "https://www.nomurafunds.com.tw/API/ETFAPI/api/Fund/GetFundAssets"
+)
+
+const UOBListURL = "https://www.uobam.com.tw/json/reply/WebSiteStockListRequest"
+
+// UOBETFs reads 大華銀's ETFs by ticker from its fund list.
+func (o *Official) UOBETFs(ctx context.Context) (map[string]IssuerETF, error) {
+	body, err := o.issuerGet(ctx, UOBListURL)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUOBETFs(body)
+}
+
+// ParseUOBETFs reads 大華銀's fund list: groups of funds, an ETF's with its
+// ticker in etf002.
+func ParseUOBETFs(body []byte) (map[string]IssuerETF, error) {
+	var page struct {
+		ResultP []struct {
+			Result []struct {
+				FundID string `json:"fundID"`
+				ETF    string `json:"etf002"`
+			} `json:"result"`
+		} `json:"resultP"`
+	}
+	if err := json.Unmarshal(body, &page); err != nil {
+		return nil, fmt.Errorf("大華銀投信基金清單格式不符")
+	}
+	out := map[string]IssuerETF{}
+	for _, g := range page.ResultP {
+		for _, f := range g.Result {
+			if t := strings.TrimSpace(f.ETF); t != "" && f.FundID != "" {
+				out[t] = IssuerETF{Code: f.FundID}
+			}
+		}
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("大華銀投信基金清單沒有 ETF")
+	}
+	return out, nil
+}
+
+func number(s string) (float64, error) {
+	return strconv.ParseFloat(strings.TrimSpace(strings.TrimSuffix(strings.ReplaceAll(s, ",", ""), "%")), 64)
+}
+
+// UOBPortfolio reads 大華銀's portfolio of a fund announced on day.
+func (o *Official) UOBPortfolio(ctx context.Context, fundID string, day time.Time) ([]byte, error) {
+	return o.issuerGet(ctx, UOBPortfolioURL+"?fundID="+url.QueryEscape(fundID)+"&pcfDate="+day.Format("2006/01/02"))
+}
+
+var uobDate = regexp.MustCompile(`/Date\((\d+)`)
+
+// ParseUOBPortfolio reads 大華銀's portfolio: datadate is the holdings' day.
+func ParseUOBPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
+	var page struct {
+		ETF      string `json:"etf002"`
+		DataDate string `json:"datadate"`
+		Result   []struct {
+			Kind   string  `json:"kind"`
+			Code   string  `json:"code"`
+			Qty    string  `json:"qty"`
+			Weight float64 `json:"weight"`
+		} `json:"result"`
+	}
+	if err := json.Unmarshal(body, &page); err != nil {
+		return nil, fmt.Errorf("大華銀投信投資組合格式不符")
+	}
+	m := uobDate.FindStringSubmatch(page.DataDate)
+	if m == nil || len(page.Result) == 0 {
+		return nil, nil
+	}
+	if page.ETF != "" && page.ETF != ticker {
+		return nil, fmt.Errorf("大華銀投信投資組合是 %s，不是 %s", page.ETF, ticker)
+	}
+	ms, _ := strconv.ParseInt(m[1], 10, 64)
+	day := time.UnixMilli(ms).In(time.FixedZone("Asia/Taipei", 8*3600))
+	p := &ETFPortfolio{Issuer: "uob", Ticker: ticker, TradeDate: day.Format(time.DateOnly), Shares: map[string]float64{}, Weights: map[string]float64{}}
+	for _, r := range page.Result {
+		code := strings.TrimSpace(r.Code)
+		if r.Kind != "stock" || !domesticSymbol.MatchString(code) {
+			continue
+		}
+		shares, err := number(r.Qty)
+		if err != nil || shares < 0 {
+			return nil, fmt.Errorf("大華銀投信 %s 股數 %q 無效", code, r.Qty)
+		}
+		p.Shares[code] += shares
+		p.Weights[code] += r.Weight
+	}
+	return p, nil
+}
+
+var fuhwaRow = regexp.MustCompile(`>\s*(00\d{2,4}[A-Z]?)\s*<|etf_detail/(ETF\d+)#nav`)
+
+// FuhwaETFs reads 復華's ETFs by ticker from its list page, where each row's
+// ticker comes before its link to the fund.
+func (o *Official) FuhwaETFs(ctx context.Context) (map[string]IssuerETF, error) {
+	body, err := o.issuerGet(ctx, FuhwaListURL)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFuhwaETFs(body)
+}
+
+// ParseFuhwaETFs reads 復華's list page.
+func ParseFuhwaETFs(body []byte) (map[string]IssuerETF, error) {
+	out := map[string]IssuerETF{}
+	ticker := ""
+	for _, m := range fuhwaRow.FindAllStringSubmatch(string(body), -1) {
+		if m[1] != "" {
+			ticker = m[1]
+		} else if ticker != "" {
+			out[ticker] = IssuerETF{Code: m[2]}
+			ticker = ""
+		}
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("復華投信 ETF 清單格式不符")
+	}
+	return out, nil
+}
+
+// FuhwaPortfolio reads the portfolio a fund held at day's close.
+func (o *Official) FuhwaPortfolio(ctx context.Context, fundID string, day time.Time) ([]byte, error) {
+	return o.issuerGet(ctx, FuhwaPortfolioURL+"?fundID="+url.QueryEscape(fundID)+"&qDate="+day.Format("2006/01/02"))
+}
+
+// ParseFuhwaPortfolio reads 復華's portfolio; a day without one (a
+// holiday) is nil.
+func ParseFuhwaPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
+	var page struct {
+		Result []struct {
+			ETF    string `json:"etf002"`
+			DDate  string `json:"dDate"`
+			Detail []struct {
+				Ftype   string `json:"ftype"`
+				StockID string `json:"stockid"`
+				QShare  string `json:"qshare"`
+				Rate    string `json:"prate_addaccint"`
+			} `json:"detail"`
+		} `json:"result"`
+	}
+	if err := json.Unmarshal(body, &page); err != nil {
+		return nil, fmt.Errorf("復華投信投資組合格式不符")
+	}
+	if len(page.Result) == 0 || page.Result[0].DDate == "" || len(page.Result[0].Detail) == 0 {
+		return nil, nil
+	}
+	r := page.Result[0]
+	if r.ETF != "" && r.ETF != ticker {
+		return nil, fmt.Errorf("復華投信投資組合是 %s，不是 %s", r.ETF, ticker)
+	}
+	day, err := time.Parse("2006/01/02", r.DDate)
+	if err != nil {
+		return nil, fmt.Errorf("復華投信投資組合日期 %q 無效", r.DDate)
+	}
+	p := &ETFPortfolio{Issuer: "fuhwa", Ticker: ticker, TradeDate: day.Format(time.DateOnly), Shares: map[string]float64{}, Weights: map[string]float64{}}
+	for _, d := range r.Detail {
+		code := strings.TrimSpace(d.StockID)
+		if d.Ftype != "股票" || !domesticSymbol.MatchString(code) {
+			continue
+		}
+		shares, err := number(d.QShare)
+		if err != nil || shares < 0 {
+			return nil, fmt.Errorf("復華投信 %s 股數 %q 無效", code, d.QShare)
+		}
+		weight, _ := number(d.Rate)
+		p.Shares[code] += shares
+		p.Weights[code] += weight
+	}
+	return p, nil
+}
+
+// NomuraPortfolio reads the portfolio an ETF (by ticker) held at day's close.
+func (o *Official) NomuraPortfolio(ctx context.Context, ticker string, day time.Time) ([]byte, error) {
+	body, _ := json.Marshal(map[string]string{"FundID": ticker, "SearchDate": day.Format(time.DateOnly)})
+	return o.issuerPost(ctx, NomuraPortfolioURL, string(body))
+}
+
+// ParseNomuraPortfolio reads 野村's portfolio: the 股票 table's rows are
+// [code, name, shares, weight]. A day it has none for (StatusCode not 0, its
+// history reaches about two years back) is nil.
+func ParseNomuraPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
+	var page struct {
+		StatusCode int `json:"StatusCode"`
+		Entries    *struct {
+			FundID string `json:"FundID"`
+			Data   *struct {
+				FundAsset *struct {
+					NavDate string `json:"NavDate"`
+				} `json:"FundAsset"`
+				Table []struct {
+					TableTitle string     `json:"TableTitle"`
+					Rows       [][]string `json:"Rows"`
+				} `json:"Table"`
+			} `json:"Data"`
+		} `json:"Entries"`
+	}
+	if err := json.Unmarshal(body, &page); err != nil {
+		return nil, fmt.Errorf("野村投信投資組合格式不符")
+	}
+	if page.StatusCode != 0 || page.Entries == nil || page.Entries.Data == nil || page.Entries.Data.FundAsset == nil {
+		return nil, nil
+	}
+	day, err := time.Parse("2006/01/02", page.Entries.Data.FundAsset.NavDate)
+	if err != nil {
+		return nil, fmt.Errorf("野村投信投資組合日期 %q 無效", page.Entries.Data.FundAsset.NavDate)
+	}
+	p := &ETFPortfolio{Issuer: "nomura", Ticker: ticker, TradeDate: day.Format(time.DateOnly), Shares: map[string]float64{}, Weights: map[string]float64{}}
+	for _, t := range page.Entries.Data.Table {
+		if strings.TrimSpace(t.TableTitle) != "股票" {
+			continue
+		}
+		for _, r := range t.Rows {
+			if len(r) < 4 || !domesticSymbol.MatchString(strings.TrimSpace(r[0])) {
+				continue
+			}
+			shares, err := number(r[2])
+			if err != nil || shares < 0 {
+				return nil, fmt.Errorf("野村投信 %s 股數 %q 無效", r[0], r[2])
+			}
+			weight, _ := number(r[3])
+			p.Shares[strings.TrimSpace(r[0])] += shares
+			p.Weights[strings.TrimSpace(r[0])] += weight
+		}
+	}
+	return p, nil
+}

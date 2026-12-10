@@ -77,3 +77,79 @@ func TestParseCapitalPortfolio(t *testing.T) {
 		t.Fatal("no portfolio", p, err)
 	}
 }
+
+// 大華銀's 00918 announced on 2026-10-01 holds the close of 2026-09-30:
+// 2887 299,194,380 shares at 7.87%.
+func TestParseUOBPortfolio(t *testing.T) {
+	body, err := os.ReadFile("testdata/uob-pcf-88329556-20261001.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	list, err := os.ReadFile("testdata/uob-etf-list.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	etfs, err := ParseUOBETFs(list)
+	if err != nil || etfs["00918"].Code != "88329556" || etfs["009815"].Code != "00648622" {
+		t.Fatal(etfs, err)
+	}
+	p, err := ParseUOBPortfolio(body, "00918")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.TradeDate != "2026-09-30" || p.Shares["2887"] != 299194380 || p.Weights["2887"] != 7.87 || len(p.Shares) < 25 {
+		t.Fatal(p.TradeDate, p.Shares["2887"], p.Weights["2887"], len(p.Shares))
+	}
+	if _, err = ParseUOBPortfolio(body, "00919"); err == nil {
+		t.Fatal("another ETF accepted")
+	}
+}
+
+// 復華's list page puts each ticker before its fund link; 00929 (ETF21) held
+// 2357 6,445,000 shares at 3.966% on 2026-09-30.
+func TestParseFuhwa(t *testing.T) {
+	page, err := os.ReadFile("testdata/fuhwa-etf-list.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	list, err := ParseFuhwaETFs(page)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if list["00929"].Code != "ETF21" || list["00731"].Code != "ETF08" || list["00991A"].Code != "ETF23" {
+		t.Fatal(list)
+	}
+	body, err := os.ReadFile("testdata/fuhwa-assets-ETF21-20260930.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := ParseFuhwaPortfolio(body, "00929")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.TradeDate != "2026-09-30" || p.Shares["2357"] != 6445000 || p.Weights["2357"] != 3.966 || len(p.Shares) < 40 {
+		t.Fatal(p.TradeDate, p.Shares["2357"], p.Weights["2357"], len(p.Shares))
+	}
+	if p, err = ParseFuhwaPortfolio([]byte(`{"result":[],"status":0}`), "00929"); err != nil || p != nil {
+		t.Fatal("holiday", p, err)
+	}
+}
+
+// 野村's 00935 held 2330 5,034,000 shares (23.57%) at 2026-09-30's close; a
+// day before its history answers StatusCode 5.
+func TestParseNomuraPortfolio(t *testing.T) {
+	body, err := os.ReadFile("testdata/nomura-assets-00935-20260930.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := ParseNomuraPortfolio(body, "00935")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.TradeDate != "2026-09-30" || p.Shares["2330"] != 5034000 || p.Weights["2330"] != 23.57 || p.Shares["TX"] != 0 || len(p.Shares) != 50 {
+		t.Fatal(p.TradeDate, p.Shares["2330"], p.Weights["2330"], len(p.Shares))
+	}
+	if p, err = ParseNomuraPortfolio([]byte(`{"StatusCode":5,"Entries":null}`), "00935"); err != nil || p != nil {
+		t.Fatal("before its history", p, err)
+	}
+}

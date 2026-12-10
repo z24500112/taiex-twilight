@@ -86,3 +86,51 @@ func TestSyncETFIssuerHoldings(t *testing.T) {
 		t.Fatal(message)
 	}
 }
+
+// 野村, 復華 and 大華銀's ETFs are read too; a short name is matched to the
+// company's MOPS fund by weights.
+func TestSyncETFIssuerHoldingsMoreIssuers(t *testing.T) {
+	s := testStore(t)
+	ctx := context.Background()
+	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('00935','野村臺灣新科技50','twse','etf'),('00929','復華台灣科技優息','twse','etf'),('00918','大華優利高填息30','twse','etf');
+ INSERT INTO etf_quarter_holdings(quarter_end,company,fund,symbol,ratio,revision) VALUES
+  ('2026-09-30','A00032','野村臺灣創新科技50 ETF證券投資信託基金','2330',23.57,1),('2026-09-30','A00032','野村臺灣創新科技50 ETF證券投資信託基金','2454',17.54,1),
+  ('2026-09-30','A00032','野村臺灣創新科技50 ETF證券投資信託基金','2308',5.10,1),('2026-09-30','A00022','復華台灣科技優息ETF證券投資信託基金','2357',3.97,1),
+  ('2026-09-30','A00022','復華台灣科技優息ETF證券投資信託基金','2454',3.10,1),('2026-09-30','A00022','復華台灣科技優息ETF證券投資信託基金','2317',2.50,1);
+ INSERT INTO calendar(market,date,is_open,source) VALUES('all','2026-09-30',true,'t'),('all','2026-10-01',true,'t');
+ INSERT INTO etf_quarter_imports(quarter_end) VALUES('2026-09-30')`); err != nil {
+		t.Fatal(err)
+	}
+	asked := map[string]string{}
+	old := issuerPortfolio
+	t.Cleanup(func() { issuerPortfolio = old })
+	issuerPortfolio = func(_ context.Context, _ *provider.Official, issuer, ticker string, last, day time.Time) (*provider.ETFPortfolio, error) {
+		asked[ticker] = issuer
+		switch ticker {
+		case "00935":
+			return &provider.ETFPortfolio{Issuer: issuer, Ticker: ticker, TradeDate: "2026-09-30", Shares: map[string]float64{"2330": 5034000},
+				Weights: map[string]float64{"2330": 23.57, "2454": 17.54, "2308": 5.1}}, nil
+		case "00929":
+			return &provider.ETFPortfolio{Issuer: issuer, Ticker: ticker, TradeDate: "2026-09-30", Shares: map[string]float64{"2357": 6445000},
+				Weights: map[string]float64{"2357": 3.966, "2454": 3.1, "2317": 2.5}}, nil
+		}
+		// 大華銀's fund is not among the imported MOPS funds here.
+		return &provider.ETFPortfolio{Issuer: issuer, Ticker: ticker, TradeDate: "2026-09-30", Shares: map[string]float64{"2887": 299194380},
+			Weights: map[string]float64{"2887": 7.87, "2603": 4, "2324": 3}}, nil
+	}
+	w := Worker{S: s}
+	if err := w.syncETFIssuerHoldings(ctx, time.Date(2026, 12, 10, 0, 0, 0, 0, time.UTC)); err != nil {
+		t.Fatal(err)
+	}
+	if asked["00935"] != "nomura" || asked["00929"] != "fuhwa" || asked["00918"] != "uob" {
+		t.Fatal(asked)
+	}
+	var nomura, fuhwa string
+	s.DB.QueryRow(ctx, `SELECT fund FROM etf_issuer_holdings WHERE ticker='00935' AND symbol='2330' AND shares=5034000`).Scan(&nomura)
+	s.DB.QueryRow(ctx, `SELECT fund FROM etf_issuer_holdings WHERE ticker='00929' AND symbol='2357'`).Scan(&fuhwa)
+	var unmatched string
+	s.DB.QueryRow(ctx, `SELECT COALESCE(error,'') FROM etf_issuer_imports WHERE ticker='00918' AND imported_at IS NULL`).Scan(&unmatched)
+	if nomura != "野村臺灣創新科技50 ETF證券投資信託基金" || fuhwa != "復華台灣科技優息ETF證券投資信託基金" || unmatched != "對不到觀測站的基金" {
+		t.Fatal(nomura, fuhwa, unmatched)
+	}
+}

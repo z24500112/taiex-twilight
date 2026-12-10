@@ -35,6 +35,10 @@ func issuerETF(ctx context.Context, o *provider.Official, issuer, ticker string)
 			list, err = o.CathayETFs(ctx)
 		case "capital":
 			list, err = o.CapitalETFs(ctx)
+		case "uob":
+			list, err = o.UOBETFs(ctx)
+		case "fuhwa":
+			list, err = o.FuhwaETFs(ctx)
 		}
 		if err != nil {
 			return provider.IssuerETF{}, err
@@ -78,6 +82,32 @@ var issuerPortfolio = func(ctx context.Context, o *provider.Official, issuer, ti
 			return nil, err
 		}
 		return provider.ParseCapitalPortfolio(body, ticker)
+	case "uob":
+		etf, err := issuerETF(ctx, o, issuer, ticker)
+		if err != nil {
+			return nil, err
+		}
+		body, err := o.UOBPortfolio(ctx, etf.Code, announced)
+		if err != nil {
+			return nil, err
+		}
+		return provider.ParseUOBPortfolio(body, ticker)
+	case "fuhwa":
+		etf, err := issuerETF(ctx, o, issuer, ticker)
+		if err != nil {
+			return nil, err
+		}
+		body, err := o.FuhwaPortfolio(ctx, etf.Code, last)
+		if err != nil {
+			return nil, err
+		}
+		return provider.ParseFuhwaPortfolio(body, ticker)
+	case "nomura":
+		body, err := o.NomuraPortfolio(ctx, ticker, last)
+		if err != nil {
+			return nil, err
+		}
+		return provider.ParseNomuraPortfolio(body, ticker)
 	}
 	return nil, fmt.Errorf("未知的投信 %s", issuer)
 }
@@ -92,6 +122,9 @@ var etfIssuers = map[string]struct {
 	"yuanta":  {[]string{"元大%"}, "A00005"},
 	"cathay":  {[]string{"國泰%", "主動國泰%"}, "A00037"},
 	"capital": {[]string{"群益%", "主動群益%"}, "A00016"},
+	"uob":     {[]string{"大華%"}, "A00049"},
+	"fuhwa":   {[]string{"復華%", "主動復華%"}, "A00022"},
+	"nomura":  {[]string{"野村%", "主動野村%"}, "A00032"},
 }
 
 // mopsFund is the MOPS fund of the company at the quarter's end whose

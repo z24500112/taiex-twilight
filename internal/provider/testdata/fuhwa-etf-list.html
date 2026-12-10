@@ -1,0 +1,256 @@
+	</div>
+													</div>
+												</div>
+											</details>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="filter-search p:w-3/5 p:ml-[24] tm:flex-shrink-0">
+							<button type="button" class="filter-inputToggle btn--tertiary">
+								<svg class="icon btn-icon" data-size="large">
+									<use xlink:href="#icon-search"></use>
+								</svg>
+								<span>搜尋</span>
+							</button>
+							<div class="filter-inputContainer filter-searchContainer">
+								<div class="controlContainer">
+									<input class="inputText jETFAutoComplete" type="search" placeholder="請輸入 ETF 名稱或代碼" data-type="autocomplete" autocomplete="off">
+									<div class="btnContainer inputTextButton" data-align="right">
+										<!--v-if-->
+										<button type="button" class="btn--icon inputTextButton-search" title="搜尋"><i class="icon" data-look="search" data-size="large"></i></button>
+									</div>
+									<div class="searchPanel">
+										<ul class="searchPanel-container"></ul>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="container filter-information bg-gray-200" data-filter="false">
+				<div class="row">
+					<div class="col-lg-8">
+						<div class="mt-md-4 mt-sm-3 mt-md-0 py-sm-5 py-md-0">
+							<div class="flex flex-wrap flex-column-sm flex-row-md align-items-center-md gap-sm-2 gap-md-5">
+								<!--v-if-->
+								<!--v-if-->
+								<div class="btnContainer" data-align="left" data-valign="center">
+									<button type="button" class="btn--tertiary filter-reset -mt-sm-1 mt-md-0" data-space="false">
+										<span class="text-11-regular text-deco-underline">重設篩選條件</span>
+									</button>
+								</div>
+							</div>
+							<p class="mt-sm-0 mt-md-2 text-10-regular">
+								符合條件基金共
+								<span class="filter-resultNumber text-en-9-bold px-1">22</span>
+								檔
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<!-- 下載報告 -->
+		<div class="container mb-sm-5 mb-md-10">
+			<div class="row justify-center">
+				<div class="btnContainer col-sm-4 col-md-2 col-lg-2" data-align="center" data-valign="center" data-layout="column">
+					<a class="btn--secondary flex-none-md" data-size="medium" target="_blank" rel="noopener" ga4-event="TD_ETF-list_ETFreport" ga4-parameter_1="ETF 最新報告" href="/docUpload/ETF_document/ETFreport.pdf">
+						<span>ETF 最新報告</span>
+						<svg class="icon btn-icon" data-size="small">
+							<use xlink:href="#icon-documentdownload"></use>
+						</svg>
+					</a>
+				</div>
+			</div>
+		</div>
+		<!-- ETF表格 -->
+		<div class="container">
+			<table class="fundListTable etfListTable" data-space="small">
+				<thead class="fundListTable-head etfListTable-head">
+					<tr>
+						<th class="etfListTable-code pr-md-2 text-left text-space-nowrap">證券代碼</th>
+						<th class="fundListTable-name fundListTable-col3 pr-md-3 text-center text-space-nowrap">基金名稱</th>
+						<th class="fundListTable-mainInfo fundListTable-date fundListTable-mainInfo--head fundListTable-date--head etfListTable-date--head fundListTable-col1 px-md-2 text-center text-space-nowrap">淨值日期</th>
+						<th class="fundListTable-fundState fundListTable-fundState--head fundListTable-col1 pl-md-3 pr-md-5 text-right text-space-nowrap">
+							<div class="fundListTable-sort inline-flex align-items-center gap-1" title="低至高排序">
+								淨值
+								<i class="icon mt-1" data-look="table-sort" data-color="white" data-size="small" data-sort="pnav"></i></div>
+						</th>
+						<th class="fundListTable-fundState fundListTable-fundState--head fundListTable-col1 pr-md-5 text-right text-space-nowrap">
+							<div class="fundListTable-sort inline-flex align-items-center gap-1" title="預設排序">
+								漲跌
+								<i class="icon mt-1" data-look="table-sort" data-color="white" data-size="small" data-sort="change"></i>
+							</div>
+						</th>
+						<th class="fundListTable-fundState fundListTable-fundState--head fundListTable-col1 pr-md-5 text-right text-space-nowrap">
+							<div class="fundListTable-sort inline-flex align-items-center gap-1" title="預設排序">
+								漲跌幅
+								<i class="icon mt-1" data-look="table-sort" data-color="white" data-size="small" data-sort="changeRange"></i>
+							</div>
+						</th>
+						<th class="fundListTable-fundState fundListTable-fundState--head fundListTable-col1 text-right text-space-nowrap">
+							<div class="fundListTable-sort inline-flex align-items-center gap-1  pr-md-4" title="預設排序">
+								<div>當期配息率 <sub class="text-sub text-12-medium">(註)</sub></div>
+								<i class="icon mt-1" data-look="table-sort" data-color="white" data-size="small" data-sort="disRate"></i>
+							</div>
+						</th>
+						<th class="fundListTable-fundState fundListTable-fundState--head fundListTable-col1 text-right text-space-nowrap">
+							<div class="fundListTable-sort inline-flex align-items-center gap-1  pr-md-4" title="預設排序">
+								<div>期間報酬率 <sub class="text-sub text-12-medium">(註)</sub></div>
+								<i class="icon mt-1" data-look="table-sort" data-color="white" data-size="small" data-sort="periodRoi"></i>
+							</div>
+						</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr class="fundListTable-group etfListTable-group" data-space="default">
+						<th class="fundListTable-groupName etfListTable-groupName" colspan="8">
+							<span>國內股票型</span>
+						</th>
+						
+					</tr><tr class="fundListTable-fundCard etfListTable-fundCard" data-space="">
+						
+							<td class="etfListTable-code pr-md-2">00418A</td>
+							<td class="fundListTable-name etfListTable-name pr-md-3">
+								<!--v-if-->
+								<div class="flex">
+									<figure class="mr-[4] py-[4] px-[1] w-[22] h-[28] block flex-shrink-0">
+										<img class="logo" src="/images/icon-sobo/comma/hot.svg" width="100%" height="100%" alt="hot">
+									</figure>
+									<div class="fundListTable-fundName relative flex-grow">
+										<a class="etfListTable-fundName color-gray-900 text-deco-none" ga4-event="TD_ETF-list_ETFdetail" href="/ETF/etf_detail/ETF27#nav" ga4-parameter_1="復華台灣新星主動式ETF基金">
+											復華台灣新星主動式ETF基金<!--v-if-->
+										</a>
+										<!--v-if-->
+									</div>
+								</div>
+							</td>
+							<td class="fundListTable-date px-md-2 text-center" data-head="淨值日期">
+								<span class="number">2026/12/08</span>
+							</td>
+							<td class="fundListTable-fundState pl-md-3 pr-md-5 text-right" data-head="淨值">
+								<span class="fundFluctuate">8.50</span>
+							</td>
+							<td class="fundListTable-fundState pr-md-5 text-right" data-head="漲跌">
+								<span class="fundFluctuate" data-state="fall">-0.01</span>
+							</td>
+							<td class="fundListTable-fundState pr-md-8 text-right" data-head="漲跌幅">
+								<span class="fundFluctuate" data-state="fall">-0.12%</span>
+							</td>
+							<td class="fundListTable-fundState etfListTable-dividend pr-md-4 text-right">
+								<div class="fundListTable-headWithNote" data-head="當期配息率" data-headnote="(註)"></div>
+								<div class="pr-md-4 text-right">
+									<span class="number">—</span>
+									<span class="etfListTable-dividendDate block text-en-12-light color-gray-600">—</span>
+								</div>
+							</td>
+							<td class="fundListTable-fundState etfListTable-dividend pr-md-4 text-right">
+								<div class="fundListTable-headWithNote" data-head="期間報酬率" data-headnote="(註)"></div>
+								<span class="fundFluctuate">—</span>
+							</td>
+						
+						
+					</tr><tr class="fundListTable-fundCard etfListTable-fundCard" data-space="">
+						
+							<td class="etfListTable-code pr-md-2">00991A</td>
+							<td class="fundListTable-name etfListTable-name pr-md-3">
+								<!--v-if-->
+								<div class="flex">
+									<figure class="mr-[4] py-[4] px-[1] w-[22] h-[28] block flex-shrink-0">
+										<img class="logo" src="/images/icon-sobo/comma/hot.svg" width="100%" height="100%" alt="hot">
+									</figure>
+									<div class="fundListTable-fundName relative flex-grow">
+										<a class="etfListTable-fundName color-gray-900 text-deco-none" ga4-event="TD_ETF-list_ETFdetail" href="/ETF/etf_detail/ETF23#nav" ga4-parameter_1="復華台灣未來50主動式ETF基金">
+											復華台灣未來50主動式ETF基金<br>(基金之配息來源可能為收益平準金)
+										</a>
+										<!--v-if-->
+									</div>
+								</div>
+							</td>
+							<td class="fundListTable-date px-md-2 text-center" data-head="淨值日期">
+								<span class="number">2026/12/08</span>
+							</td>
+							<td class="fundListTable-fundState pl-md-3 pr-md-5 text-right" data-head="淨值">
+								<span class="fundFluctuate">12.23</span>
+							</td>
+							<td class="fundListTable-fundState pr-md-5 text-right" data-head="漲跌">
+								<span class="fundFluctuate" data-state="fall">-0.05</span>
+							</td>
+							<td class="fundListTable-fundState pr-md-8 text-right" data-head="漲跌幅">
+								<span class="fundFluctuate" data-state="fall">-0.41%</span>
+							</td>
+							<td class="fundListTable-fundState etfListTable-dividend pr-md-4 text-right">
+								<div class="fundListTable-headWithNote" data-head="當期配息率" data-headnote="(註)"></div>
+								<div class="pr-md-4 text-right">
+									<span class="number">4.68%</span>
+									<span class="etfListTable-dividendDate block text-en-12-light color-gray-600">2026/07/21</span>
+								</div>
+							</td>
+							<td class="fundListTable-fundState etfListTable-dividend pr-md-4 text-right">
+								<div class="fundListTable-headWithNote" data-head="期間報酬率" data-headnote="(註)"></div>
+								<span class="fundFluctuate">-2.61%</span>
+							</td>
+						
+						
+					</tr><tr class="fundListTable-fundCard etfListTable-fundCard" data-space="">
+						
+							<td class="etfListTable-code pr-md-2">00929</td>
+							<td class="fundListTable-name etfListTable-name pr-md-3">
+								<!--v-if-->
+								<div class="flex">
+									<figure class="mr-[4] py-[4] px-[1] w-[22] h-[28] block flex-shrink-0">
+										<img class="logo" src="/images/icon-sobo/comma/hot.svg" width="100%" height="100%" alt="hot">
+									</figure>
+									<div class="fundListTable-fundName relative flex-grow">
+										<a class="etfListTable-fundName color-gray-900 text-deco-none" ga4-event="TD_ETF-list_ETFdetail" href="/ETF/etf_detail/ETF21#nav" ga4-parameter_1="復華台灣科技優息ETF基金">
+											復華台灣科技優息ETF基金<br>(基金之配息來源可能為收益平準金且本基金並無保證收益及配息)
+										</a>
+										<!--v-if-->
+									</div>
+								</div>
+							</td>
+							<td class="fundListTable-date px-md-2 text-center" data-head="淨值日期">
+								<span class="number">2026/12/08</span>
+							</td>
+							<td class="fundListTable-fundState pl-md-3 pr-md-5 text-right" data-head="淨值">
+								<span class="fundFluctuate">23.02</span>
+							</td>
+							<td class="fundListTable-fundState pr-md-5 text-right" data-head="漲跌">
+								<span class="fundFluctuate" data-state="rise">0.55</span>
+							</td>
+							<td class="fundListTable-fundState pr-md-8 text-right" data-head="漲跌幅">
+								<span class="fundFluctuate" data-state="rise">2.45%</span>
+							</td>
+							<td class="fundListTable-fundState etfListTable-dividend pr-md-4 text-right">
+								<div class="fundListTable-headWithNote" data-head="當期配息率" data-headnote="(註)"></div>
+								<div class="pr-md-4 text-right">
+									<span class="number">1.60%</span>
+									<span class="etfListTable-dividendDate block text-en-12-light color-gray-600">2026/11/18</span>
+								</div>
+							</td>
+							<td class="fundListTable-fundState etfListTable-dividend pr-md-4 text-right">
+								<div class="fundListTable-headWithNote" data-head="期間報酬率" data-headnote="(註)"></div>
+								<span class="fundFluctuate">-17.14%</span>
+							</td>
+						
+						
+					</tr><tr class="fundListTable-fundCard etfListTable-fundCard" data-space="">
+						
+							<td class="etfListTable-code pr-md-2">00731</td>
+							<td class="fundListTable-name etfListTable-name pr-md-3">
+								<!--v-if-->
+								<div class="flex">
+									<!--v-if-->
+									<div class="fundListTable-fundName relative flex-grow">
+										<a class="etfListTable-fundName color-gray-900 text-deco-none" ga4-event="TD_ETF-list_ETFdetail" href="/ETF/etf_detail/ETF08#nav" ga4-parameter_1="復華富時台灣高股息低波動基金">
+											復華富時台灣高股息低波動基金<br>(基金之配息來源可能為收益平準金且本基金並無保證收益及配息)
+										</a>
+										<!--v-if-->
+									</div>
+								</div>
+							</td>
+							<td class="fundListTable-date px-md-2 text-center" data-head="淨值日期">
+								<span class="number
