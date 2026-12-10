@@ -26,16 +26,18 @@ var twseDealerSummary = func(ctx context.Context, o *provider.Official, day time
 	if err != nil {
 		return nil, err
 	}
-	return provider.ParseTWSEDealerSummary(body)
+	return provider.ParseTWSEDealerSummary(body, day)
 }
 
 // syncDealerHistory fills dealer_history from the exchange's daily dealer
 // tables, newest day first, for 25 seconds a call at most (it runs in the
-// worker's schedule loop). A weekday without a table (a holiday) has none.
+// worker's schedule loop). Saturdays are asked too: the exchange traded on
+// some (2007-09-29, 2012-02-04 among eleven). A day without a table (a
+// holiday or an ordinary Saturday) has none.
 // Only the stocks and ETFs the site lists are kept.
 func (w *Worker) syncDealerHistory(ctx context.Context) error {
 	if _, err := w.S.DB.Exec(ctx, `INSERT INTO dealer_history_imports(date)
- SELECT d::date FROM generate_series($1::date,$2::date,interval '1 day') d WHERE extract(isodow FROM d)<6
+ SELECT d::date FROM generate_series($1::date,$2::date,interval '1 day') d WHERE extract(isodow FROM d)<7
  ON CONFLICT DO NOTHING`, dealerHistoryFirst, dealerHistoryLast); err != nil {
 		return err
 	}

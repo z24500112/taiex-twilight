@@ -170,6 +170,9 @@ func (w *Worker) runSchedules(ctx context.Context) {
 			if err := w.syncDealerHistory(ctx); err != nil {
 				log.Printf("dealer history: %v", err)
 			}
+			if err := w.scheduleInstitutionCheck(ctx); err != nil {
+				log.Printf("institution check: %v", err)
+			}
 			if err := w.scheduleInsiderHistory(ctx); err != nil {
 				log.Printf("insider history: %v", err)
 			}

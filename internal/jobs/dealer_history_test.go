@@ -38,12 +38,13 @@ func TestSyncDealerHistory(t *testing.T) {
 	var sell int64
 	s.DB.QueryRow(ctx, `SELECT count(*),count(imported_at),COALESCE(sum(row_count),0) FROM dealer_history_imports`).Scan(&days, &imported, &rows)
 	s.DB.QueryRow(ctx, `SELECT dealer_sell FROM dealer_history WHERE symbol='2330' AND date='2012-04-30'`).Scan(&sell)
-	// The weekdays from 2004-12-17 to 2012-04-30; 2012-04-30 first.
-	if days < 1900 || imported != 2 || rows != 1 || sell != 663000 || asked[0] != "2012-04-30" || asked[1] != "2012-04-27" {
+	// Monday to Saturday from 2004-12-17 to 2012-04-30, 2012-04-30 first:
+	// the exchange traded on some Saturdays.
+	if days < 2300 || imported != 2 || rows != 1 || sell != 663000 || asked[0] != "2012-04-30" || asked[1] != "2012-04-28" {
 		t.Fatal(days, imported, rows, sell, asked)
 	}
 	var waiting bool
-	s.DB.QueryRow(ctx, `SELECT next_attempt BETWEEN now()+interval '50 seconds' AND now()+interval '2 minutes' FROM dealer_history_imports WHERE date='2012-04-26'`).Scan(&waiting)
+	s.DB.QueryRow(ctx, `SELECT next_attempt BETWEEN now()+interval '50 seconds' AND now()+interval '2 minutes' FROM dealer_history_imports WHERE date='2012-04-27'`).Scan(&waiting)
 	if !waiting {
 		t.Fatal("cooldown")
 	}

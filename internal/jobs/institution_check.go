@@ -1,0 +1,295 @@
+package jobs
+
+import (
+	"context"
+	"fmt"
+	"time"
+
+	"github.com/jackc/pgx/v5"
+
+	"twstock/internal/foreigntrust"
+	"twstock/internal/provider"
+)
+
+// InstitutionCheckPurpose is the official job that checks every stored day of
+// the institutions' buying and selling against the exchanges' own daily
+// reports (證交所 T86, 櫃買中心三大法人買賣明細) and keeps the exchanges'
+// figures. The provider's rows are wrong on some days: on 2026-06-10, when
+// 3665 did not trade at all, it repeats the stock's figures of 2017-12-18.
+const InstitutionCheckPurpose = "institution-check"
+
+// institutionCheckFirst is the first day of the TWSE report.
+const institutionCheckFirst = "2012-05-02"
+
+// institutionCheckMaxAbsent stops a day on which more stocks with
+// institutional trading are missing from both reports than a bad row or two
+// explains: the reports themselves may be incomplete then.
+const institutionCheckMaxAbsent = 40
+
+// institutionCheckSource marks a row the reports leave out: the institutions
+// traded none of it that day.
+const institutionCheckSource = "official_check"
+
+type institutionCheckResult struct {
+	Fixed, Zeroed, Added, Filled int
+}
+
+func (r institutionCheckResult) changed() int { return r.Fixed + r.Zeroed + r.Added + r.Filled }
+
+// institutionReports reads the two reports of a day; tests replace it.
+var institutionReports = func(ctx context.Context, o *provider.Official, day time.Time) (twse map[string]provider.InstitutionFlow, twseOK bool, tpex map[string]provider.InstitutionFlow, tpexOK bool, err error) {
+	if twse, twseOK, err = o.Institutions(ctx, "twse", day); err != nil {
+		return
+	}
+	tpex, tpexOK, err = o.Institutions(ctx, "tpex", day)
+	return
+}
+
+// scheduleInstitutionCheck queues the check of the whole history once, and
+// after each finished post-close the check of its last ten days, which also
+// takes in the provider's late corrections.
+func (w *Worker) scheduleInstitutionCheck(ctx context.Context) error {
+	var last *time.Time
+	var queued, covered bool
+	if err := w.S.DB.QueryRow(ctx, `SELECT (SELECT max(day) FROM postclose_days WHERE finished_at IS NOT NULL),
+ EXISTS(SELECT 1 FROM jobs WHERE kind='official' AND params->>'purpose'=$1),
+ EXISTS(SELECT 1 FROM jobs WHERE kind='official' AND params->>'purpose'=$1 AND (params->>'end')::date>=(SELECT max(day) FROM postclose_days WHERE finished_at IS NOT NULL))`,
+		InstitutionCheckPurpose).Scan(&last, &queued, &covered); err != nil || last == nil {
+		return err
+	}
+	end := last.Format(time.DateOnly)
+	start := last.AddDate(0, 0, -10).Format(time.DateOnly)
+	if !queued {
+		start = institutionCheckFirst
+	} else if covered {
+		return nil
+	}
+	_, err := w.S.Queue(ctx, "official", Params{Purpose: InstitutionCheckPurpose, Start: start, End: end}, nil)
+	return err
+}
+
+func (w *Worker) institutionCheckStep(ctx context.Context, j job) error {
+	if !j.Prepared {
+		if j.Params.Start == "" || j.Params.End == "" {
+			return fmt.Errorf("法人日報核對必須指定起訖日期")
+		}
+		tx, err := w.S.DB.Begin(ctx)
+		if err != nil {
+			return err
+		}
+		defer tx.Rollback(ctx)
+		// Every day either exchange traded, and every day with stored rows.
+		if _, err = tx.Exec(ctx, `INSERT INTO job_items(job_id,dataset,start_date,end_date)
+ SELECT $1,'institutions',d,d FROM(SELECT date d FROM calendar WHERE is_open AND date BETWEEN $2 AND $3
+ UNION SELECT DISTINCT date FROM institutional WHERE date BETWEEN $2 AND $3)x WHERE d>=$4::date
+ ON CONFLICT DO NOTHING`, j.ID, j.Params.Start, j.Params.End, institutionCheckFirst); err != nil {
+			return err
+		}
+		if _, err = tx.Exec(ctx, `UPDATE jobs SET checkpoint='{"prepared":true}',total=(SELECT count(*) FROM job_items WHERE job_id=$1),state='queued',message='逐日比對證交所與櫃買中心的三大法人日報' WHERE id=$1 AND state='running'`, j.ID); err != nil {
+			return err
+		}
+		return tx.Commit(ctx)
+	}
+	var id int64
+	var date string
+	var attempts int
+	err := w.S.DB.QueryRow(ctx, `SELECT id,start_date::text,attempts FROM job_items WHERE job_id=$1 AND state IN `+sequentialItemStates+` ORDER BY start_date DESC,id LIMIT 1`, j.ID).Scan(&id, &date, &attempts)
+	if err == pgx.ErrNoRows {
+		return w.finish(ctx, j)
+	}
+	if err != nil {
+		return err
+	}
+	if _, err = w.S.DB.Exec(ctx, "UPDATE job_items SET state='running',attempts=attempts+1 WHERE id=$1", id); err != nil {
+		return err
+	}
+	w.S.DB.Exec(ctx, "UPDATE jobs SET message=$2,updated_at=now() WHERE id=$1", j.ID, "三大法人日報官方核對 · "+date)
+	day, err := time.Parse(time.DateOnly, date)
+	if err != nil {
+		return err
+	}
+	official := provider.NewOfficialWithStore(w.S)
+	official.HTTP.Timeout = 30 * time.Second
+	twse, twseOK, tpex, tpexOK, err := institutionReports(ctx, official, day)
+	var result institutionCheckResult
+	if err == nil {
+		result, err = w.reconcileInstitutions(ctx, date, twse, twseOK, tpex, tpexOK)
+	}
+	if err != nil {
+		if attempts >= 2 {
+			return w.itemSourceResult(ctx, j, id, "", "institutions", date, date, "failed", 0, err.Error(), institutionCheckSource)
+		}
+		w.S.DB.Exec(ctx, "UPDATE job_items SET state='pending' WHERE id=$1", id)
+		return err
+	}
+	var msg string
+	switch {
+	case !twseOK && !tpexOK:
+		msg = "兩個交易所這一天都沒有法人日報，未核對"
+	default:
+		msg = fmt.Sprintf("已依官方日報核對：修正 %d 筆、歸零 %d 筆、補上 %d 筆、補齊自營商 %d 筆", result.Fixed, result.Zeroed, result.Added, result.Filled)
+		if !tpexOK {
+			msg += "；這一天沒有上櫃日報（從 " + provider.TPExInstitutionsFirst + " 起），上櫃股票與官方沒列出的股票未核對"
+		} else if !twseOK {
+			msg += "；這一天沒有上市日報，上市股票與官方沒列出的股票未核對"
+		}
+	}
+	return w.itemSourceResult(ctx, j, id, "", "institutions", date, date, "fetched", result.changed(), msg, institutionCheckSource)
+}
+
+type institutionRow struct {
+	values [6]*int64
+	source string
+}
+
+// reconcileInstitutions writes the reports' figures of a day where the
+// stored row differs or is missing, and zeroes a stored row with trading
+// that neither report lists (only when both reports are in: an OTC stock
+// is absent from the TWSE report). The days whose 外投本比 reads the day
+// are computed again.
+func (w *Worker) reconcileInstitutions(ctx context.Context, date string, twse map[string]provider.InstitutionFlow, twseOK bool, tpex map[string]provider.InstitutionFlow, tpexOK bool) (institutionCheckResult, error) {
+	var result institutionCheckResult
+	if !twseOK && !tpexOK {
+		return result, nil
+	}
+	type listed struct {
+		flow   provider.InstitutionFlow
+		market string
+	}
+	official := map[string]listed{}
+	for s, f := range tpex {
+		official[s] = listed{f, "tpex"}
+	}
+	for s, f := range twse {
+		official[s] = listed{f, "twse"}
+	}
+	rev, err := w.S.Revision(ctx)
+	if err != nil {
+		return result, err
+	}
+	err = pgx.BeginFunc(ctx, w.S.DB, func(tx pgx.Tx) error {
+		known := map[string]bool{}
+		rows, err := tx.Query(ctx, `SELECT symbol FROM instruments`)
+		if err != nil {
+			return err
+		}
+		for rows.Next() {
+			var s string
+			if err = rows.Scan(&s); err != nil {
+				rows.Close()
+				return err
+			}
+			known[s] = true
+		}
+		rows.Close()
+		stored := map[string]institutionRow{}
+		rows, err = tx.Query(ctx, `SELECT symbol,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source FROM institutional WHERE date=$1`, date)
+		if err != nil {
+			return err
+		}
+		for rows.Next() {
+			var s string
+			var r institutionRow
+			if err = rows.Scan(&s, &r.values[0], &r.values[1], &r.values[2], &r.values[3], &r.values[4], &r.values[5], &r.source); err != nil {
+				rows.Close()
+				return err
+			}
+			stored[s] = r
+		}
+		rows.Close()
+		if err = rows.Err(); err != nil {
+			return err
+		}
+		var symbols, sources []string
+		var cols [6][]int64
+		put := func(symbol, source string, v [6]int64) {
+			symbols, sources = append(symbols, symbol), append(sources, source)
+			for i := range cols {
+				cols[i] = append(cols[i], v[i])
+			}
+		}
+		evidence := map[string]any{}
+		for s, o := range official {
+			if !known[s] {
+				continue
+			}
+			want := [6]int64{o.flow.ForeignBuy, o.flow.ForeignSell, o.flow.TrustBuy, o.flow.TrustSell, o.flow.DealerBuy, o.flow.DealerSell}
+			have, ok := stored[s]
+			switch {
+			case !ok:
+				result.Added++
+			case same(have.values, want):
+				continue
+			case differs(have.values, want):
+				result.Fixed++
+			default:
+				// Only empty fields (the provider's dealers before 2014-12).
+				result.Filled++
+			}
+			put(s, o.market+"_official", want)
+			evidence[s] = map[string]any{"market": o.market, "foreign_buy": want[0], "foreign_sell": want[1], "trust_buy": want[2], "trust_sell": want[3], "dealer_buy": want[4], "dealer_sell": want[5], "replaced": have.values, "replaced_source": have.source}
+		}
+		if twseOK && tpexOK {
+			absent := []string{}
+			for s, have := range stored {
+				if _, ok := official[s]; ok || same(have.values, [6]int64{}) {
+					continue
+				}
+				absent = append(absent, s)
+			}
+			if len(absent) > institutionCheckMaxAbsent {
+				return fmt.Errorf("官方日報沒列出本站 %d 檔有法人買賣的股票，疑為官方表不完整，這一天未修改", len(absent))
+			}
+			for _, s := range absent {
+				result.Zeroed++
+				put(s, institutionCheckSource, [6]int64{})
+				evidence[s] = map[string]any{"absent_from": []string{"twse", "tpex"}, "replaced": stored[s].values, "replaced_source": stored[s].source}
+			}
+		}
+		if len(symbols) == 0 {
+			return nil
+		}
+		if _, err = tx.Exec(ctx, `INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source,revision)
+ SELECT s,$1::date,fb,fs,tb,ts,db,ds,src,$2 FROM unnest($3::text[],$4::bigint[],$5::bigint[],$6::bigint[],$7::bigint[],$8::bigint[],$9::bigint[],$10::text[]) t(s,fb,fs,tb,ts,db,ds,src)
+ ON CONFLICT(symbol,date) DO UPDATE SET foreign_buy=excluded.foreign_buy,foreign_sell=excluded.foreign_sell,trust_buy=excluded.trust_buy,trust_sell=excluded.trust_sell,
+ dealer_buy=excluded.dealer_buy,dealer_sell=excluded.dealer_sell,source=excluded.source,revision=excluded.revision`,
+			date, rev, symbols, cols[0], cols[1], cols[2], cols[3], cols[4], cols[5], sources); err != nil {
+			return err
+		}
+		for s, payload := range evidence {
+			if _, err = tx.Exec(ctx, `INSERT INTO raw_data(source,dataset,symbol,date,payload,revision) VALUES($1,'institutions',$2,$3,$4,$5)
+ ON CONFLICT(source,dataset,symbol,date) DO UPDATE SET payload=excluded.payload,revision=excluded.revision,fetched_at=now()`, institutionCheckSource, s, date, marshal(payload), rev); err != nil {
+				return err
+			}
+		}
+		if date >= foreigntrust.First {
+			// The 1-20 day periods ending on the day and the next nineteen
+			// open days read it; their next sync computes them again.
+			if _, err = tx.Exec(ctx, `DELETE FROM foreign_trust_rank_days WHERE date IN(
+ SELECT date FROM(SELECT DISTINCT date FROM calendar WHERE is_open AND date>=$1::date)d ORDER BY date LIMIT 20)`, date); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	return result, err
+}
+
+func same(have [6]*int64, want [6]int64) bool {
+	for i, v := range have {
+		if v == nil || *v != want[i] {
+			return false
+		}
+	}
+	return true
+}
+
+// differs is whether a stored figure (not an empty one) differs.
+func differs(have [6]*int64, want [6]int64) bool {
+	for i, v := range have {
+		if v != nil && *v != want[i] {
+			return true
+		}
+	}
+	return false
+}

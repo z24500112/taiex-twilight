@@ -27,10 +27,11 @@ func (o *Official) TWSEDealerSummary(ctx context.Context, day time.Time) ([]byte
 }
 
 // ParseTWSEDealerSummary reads a day's table. A day without one (no
-// trading) is nil without an error.
-func ParseTWSEDealerSummary(body []byte) ([]DealerTrade, error) {
+// trading) is nil without an error; a table of another day is an error.
+func ParseTWSEDealerSummary(body []byte, day time.Time) ([]DealerTrade, error) {
 	var page struct {
 		Stat   string     `json:"stat"`
+		Date   string     `json:"date"`
 		Fields []string   `json:"fields"`
 		Data   [][]string `json:"data"`
 	}
@@ -42,6 +43,9 @@ func ParseTWSEDealerSummary(body []byte) ([]DealerTrade, error) {
 			return nil, nil
 		}
 		return nil, fmt.Errorf("證交所自營商買賣超彙總表：%s", page.Stat)
+	}
+	if page.Date != day.Format("20060102") {
+		return nil, fmt.Errorf("證交所自營商買賣超彙總表日期不符：%s", page.Date)
 	}
 	column := map[string]int{}
 	for i, f := range page.Fields {

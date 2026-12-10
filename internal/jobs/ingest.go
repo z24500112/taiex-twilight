@@ -198,11 +198,13 @@ func (w *Worker) saveDataset(ctx context.Context, symbol, dataset string, rows [
 					add(&ds, sell)
 				}
 			}
+			// A row the exchanges' reports set (the official gap fill or the
+			// institution check) keeps their figures.
 			_, e = tx.Exec(ctx, `INSERT INTO institutional(symbol,date,trust_buy,trust_sell,foreign_buy,foreign_sell,dealer_buy,dealer_sell,source,revision)
    VALUES($1,$2,$3,$4,$5,$6,$7,$8,'finmind',$9) ON CONFLICT(symbol,date) DO UPDATE SET
    trust_buy=excluded.trust_buy,trust_sell=excluded.trust_sell,foreign_buy=excluded.foreign_buy,foreign_sell=excluded.foreign_sell,
    dealer_buy=excluded.dealer_buy,dealer_sell=excluded.dealer_sell,revision=excluded.revision,source=excluded.source
-   WHERE (institutional.trust_buy,institutional.trust_sell,institutional.foreign_buy,institutional.foreign_sell,institutional.dealer_buy,institutional.dealer_sell)
+   WHERE institutional.source NOT IN ('twse_official','tpex_official','official_check') AND (institutional.trust_buy,institutional.trust_sell,institutional.foreign_buy,institutional.foreign_sell,institutional.dealer_buy,institutional.dealer_sell)
    IS DISTINCT FROM (excluded.trust_buy,excluded.trust_sell,excluded.foreign_buy,excluded.foreign_sell,excluded.dealer_buy,excluded.dealer_sell)`, symbol, date, tb, ts, fb, fs, db, ds, rev)
 		case "shares":
 			issued := provider.I(r, "NumberOfSharesIssued")
