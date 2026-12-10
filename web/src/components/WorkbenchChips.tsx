@@ -118,12 +118,13 @@ function HolderTable({point, view, basis}: {point: Row; view: ReturnType<typeof 
     <ul className="side-chips-notes">
       <li>近一個月：近 20 個交易日{point.baseline_date ? `，與 ${dateText(point.baseline_date)} 比較` : ''}。</li>
       {point.directors_month && <li>董監：{point.directors_month.replace('-', '/')} 月申報{point.directors_published ? `，${point.directors_published_estimated ? '約' : ''}於 ${dateText(point.directors_published)} 公布` : ''}；董事、監察人本人持股。</li>}
-      <li>投信：{point.trust_base_quarter ? `以投信投顧公會 ${dateText(point.trust_base_quarter)} 季報基金持股為基準，加計之後每日買賣超推算。` : `自 ${dateText(point.hold_since)} 起累計每日買賣超推算。`}</li>
+      <li>投信：{point.trust_base_quarter ? `以 ${dateText(point.trust_base_quarter)} 季底的基金持股為基準（投信投顧公會季報占淨值 1% 以上的持股，加上公開資訊觀測站 ETF 季持股明細的其餘持股），加計之後每日買賣超推算，與籌碼K線相同。` : `自 ${dateText(point.hold_since)} 起累計每日買賣超推算。`}</li>
+      {point.trust_hold_issuer != null && point.trust_hold != null && <li className="holder-trust-issuer">投信另算：ETF 改用元大、國泰、群益官網公布的實際股數，為 {lots(point.trust_hold_issuer)} 張，和上方相差 {signedLots(Number(point.trust_hold_issuer) - Number(point.trust_hold))} 張。</li>}
       <li>自營商：自 {dateText(point.hold_since)} 起累計每日買賣超（自行買賣＋避險），減到負數以 0 計。</li>
       <li>其他：總張數扣除外資、投信、自營商、融資、融券。</li>
       {basis === 'app' ? <>
         <li>總張數：照籌碼K線的算法，用集保戶股權分散表{view.shares_date ? ` ${dateText(view.shares_date)} 那一週` : ''}的合計股數（最新一週的前一週），四捨五入到百張；占股本比與其他都以此計算。</li>
-        <li>投信、自營商：籌碼K線另含基金占淨值 1% 以下的小額持股與更早的累計起點，本站還無法重現，與「本站」相同。</li>
+        <li>投信、自營商與「本站」相同；大型股的自營商，籌碼K線的累計起點更早，本站還無法重現。</li>
       </> : <li>總張數：{sourceLabel(point.shares_source)}{view.shares_date ? `，${dateText(view.shares_date)} 生效` : ''}。</li>}
       {reasons.map(r => <li key={r} className="side-chips-reason">{r}</li>)}
     </ul>

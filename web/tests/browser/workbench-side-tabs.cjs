@@ -68,7 +68,10 @@ async function verify(browser, mobile) {
       const now = new Date(), quarterEnd = new Date(Date.UTC(now.getUTCFullYear(), Math.floor(now.getUTCMonth() / 3) * 3, 0)).toISOString().slice(0, 10)
       assert.ok(item.categories.find(c => c.id === 'trust').balance_lots != null, 'trust estimate on ' + day)
       assert.equal(item.trust_base_quarter, day >= quarterEnd ? quarterEnd : '', 'the funds\' report applies from its quarter\'s end')
-      assert.equal(await page.locator('.side-chips-notes').textContent().then(t => t.includes('季報基金持股為基準')), day >= quarterEnd)
+      assert.equal(await page.locator('.side-chips-notes').textContent().then(t => t.includes('季底的基金持股為基準')), day >= quarterEnd)
+      // The issuer's portfolio counts 310 lots of 2330 where the report's
+      // amount gives 300: shown beside the table's estimate.
+      if (day >= quarterEnd) assert.match(await page.locator('.holder-trust-issuer').textContent(), /和上方相差 \+10 張/)
       return day
     }
     await tabs.getByRole('tab', exact('籌碼分布')).click()

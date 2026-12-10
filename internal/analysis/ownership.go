@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-const OwnershipVersion = "ownership-estimated-20-v3"
+const OwnershipVersion = "ownership-estimated-20-v4"
 
 type OwnershipDay struct {
 	Date                   string   `json:"date"`
@@ -43,15 +43,18 @@ type OwnershipDay struct {
 	// Estimated investment trust and dealer holdings in lots (see
 	// EstimateHoldings) and the quarter of the funds' report the trust
 	// estimate starts from.
+	// The table's trust estimate: each quarter's base is SITCA's IN2630
+	// amounts plus the ETFs' positions below 1% of their net assets (MOPS's
+	// quarterly holdings, passive and active, priced with the fund's net
+	// assets), as the 籌碼K線 app's (3324, 3665, 2471, 6182 and 2330 on
+	// 2026-12-09 to the lot).
 	TrustHold *float64 `json:"trust_hold"`
 	TrustBase string   `json:"trust_base_quarter"`
-	// TrustHoldETF is the trust estimate whose quarterly base adds the ETFs'
-	// positions below 1% of their net assets (MOPS's quarterly holdings,
-	// priced with the fund's net assets): an alternative, kept apart for
-	// comparison with TrustHold.
-	TrustHoldETF *float64 `json:"trust_hold_etf"`
-	// TrustHoldIssuer is TrustHoldETF with the ETFs whose issuers publish
-	// their portfolios counted by share at the quarter's end instead.
+	// TrustHoldSITCA is the estimate from IN2630 alone (before 2026-12-10).
+	TrustHoldSITCA *float64 `json:"trust_hold_sitca"`
+	// TrustHoldIssuer is TrustHold with the ETFs whose issuers publish their
+	// portfolios (元大, 國泰, 群益) counted by share at the quarter's end:
+	// shown beside it.
 	TrustHoldIssuer *float64 `json:"trust_hold_issuer"`
 	DealerHold      *float64 `json:"dealer_hold"`
 	HoldSince       string   `json:"hold_since"`

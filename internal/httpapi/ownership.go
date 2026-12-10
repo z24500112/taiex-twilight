@@ -208,10 +208,10 @@ func (s *Server) ownershipHoldings(ctx context.Context, symbol, end string, days
 	held := analysis.EstimateHoldings(flows, anchors)
 	for i := range days {
 		if h, ok := held[days[i].Date]; ok {
-			days[i].TrustHold, days[i].DealerHold, days[i].TrustBase = h.Trust, h.Dealer, h.TrustBase
+			days[i].TrustHoldSITCA, days[i].DealerHold = h.Trust, h.Dealer
 		}
 		if h, ok := etfHeld[days[i].Date]; ok {
-			days[i].TrustHoldETF = h.Trust
+			days[i].TrustHold, days[i].TrustBase = h.Trust, h.TrustBase
 		}
 		if h, ok := issuerHeld[days[i].Date]; ok {
 			days[i].TrustHoldIssuer = h.Trust

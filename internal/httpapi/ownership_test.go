@@ -121,8 +121,15 @@ func TestOwnershipTrustETFBase(t *testing.T) {
 		t.Fatal(code, out)
 	}
 	p := out["items"].([]any)[0].(map[string]any)
-	if p["trust_hold"] != float64(2) || math.Abs(p["trust_hold_etf"].(float64)-6.3) > 1e-9 {
-		t.Fatal("trust", p["trust_hold"], p["trust_hold_etf"])
+	// The table's trust is the base with the ETFs' small positions; IN2630
+	// alone is kept apart.
+	if math.Abs(p["trust_hold"].(float64)-6.3) > 1e-9 || p["trust_hold_sitca"] != float64(2) || p["trust_base_quarter"] != "2026-09-30" {
+		t.Fatal("trust", p["trust_hold"], p["trust_hold_sitca"], p["trust_base_quarter"])
+	}
+	for _, c := range p["categories"].([]any) {
+		if c := c.(map[string]any); c["id"] == "trust" && math.Abs(c["balance_lots"].(float64)-6.3) > 1e-9 {
+			t.Fatal("trust row", c)
+		}
 	}
 	// The issuer's portfolio counts 0050's 3665 by share instead: 4,108,296.
 	if math.Abs(p["trust_hold_issuer"].(float64)-4110.296) > 1e-6 {

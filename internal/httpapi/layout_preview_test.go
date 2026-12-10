@@ -69,8 +69,16 @@ func TestSitePreview(t *testing.T) {
 	FROM (SELECT date,500+round(200*sin(extract(doy from date)/12)) b FROM prices WHERE symbol='2330') m WINDOW w AS (ORDER BY date);
 	INSERT INTO company_capital(symbol,data_date,market,amount) VALUES('2330',current_date-600,'twse',259300000000);
 	INSERT INTO sitca_imports(quarter_end,company,imported_at) VALUES((date_trunc('quarter',current_date)-interval '1 day')::date,'A0005',now());
-	INSERT INTO sitca_fund_holdings(quarter_end,company,fund,symbol,kind,amount,revision)
-	SELECT q,'A0005','驗收基金','2330','國內上市',(SELECT close FROM prices WHERE symbol='2330' AND date<=q ORDER BY date DESC LIMIT 1)*300000,1
+	INSERT INTO sitca_fund_holdings(quarter_end,company,fund,symbol,kind,amount,nav_percent,revision)
+	SELECT q,'A0005','驗收基金','2330','國內上市',(SELECT close FROM prices WHERE symbol='2330' AND date<=q ORDER BY date DESC LIMIT 1)*300000,50,1
+	FROM (SELECT (date_trunc('quarter',current_date)-interval '1 day')::date q) x;
+	-- The fund on MOPS (all positions) and its issuer's portfolio: 310 lots of
+	-- 2330 by share, 10 more than the report's amount gives.
+	INSERT INTO etf_quarter_holdings(quarter_end,company,fund,symbol,ratio,revision)
+	SELECT q,'A00005','驗收基金證券投資信託基金',s,r,1 FROM (SELECT (date_trunc('quarter',current_date)-interval '1 day')::date q) x
+	CROSS JOIN (VALUES('2330',50.00),('2317',0.50)) v(s,r);
+	INSERT INTO etf_issuer_holdings(trade_date,issuer,ticker,fund,symbol,shares,nav,revision)
+	SELECT (SELECT max(date) FROM calendar WHERE is_open AND market='all' AND date<=q),'yuanta','0050','驗收基金證券投資信託基金','2330',310000,1,1
 	FROM (SELECT (date_trunc('quarter',current_date)-interval '1 day')::date q) x;
 	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
 	SELECT 'MOPSInsiderHoldings','2330',(date_trunc('month',current_date)-n*interval '1 month'-interval '1 day')::date,'holdings',
