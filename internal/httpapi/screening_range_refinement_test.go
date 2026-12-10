@@ -137,6 +137,41 @@ func TestScreeningRefinesAWholeRange(t *testing.T) {
 		t.Fatalf("third matched %v", got)
 	}
 
+	// The record list: the member's own condition screenings, newest first,
+	// with what each matched; Pine Screener runs and other members' are left out.
+	f.sql(t, `INSERT INTO users(username,display_name,password_hash,status) VALUES('other','其他會員',' ','active')`)
+	f.sql(t, `WITH job AS (INSERT INTO jobs(kind,state,done,total) VALUES('screening','completed',0,0),('screening','completed',0,0) RETURNING id)
+		INSERT INTO screening_runs(user_id,job_id,requested_date,date,definition,engine_version,revision,completed_at)
+		SELECT u.id,job.id,'2026-11-06','2026-11-06',u.definition::jsonb,'test',1,now()
+		FROM (SELECT id,row_number() OVER (ORDER BY id) n FROM job) job
+		JOIN (VALUES(1,$1::bigint,'{"markets":["twse"],"pine":{"script_id":0,"name":"指標","timeframe":"1D","bars":500}}'),
+			(2,(SELECT id FROM users WHERE username='other'),'{"markets":["twse"],"condition":{"op":"and","children":[]}}')) u(n,id,definition) ON u.n=job.n`, f.uid)
+	list := request("GET", runs+"?page_size=3", nil, 200)
+	items := list["items"].([]any)
+	if list["total"] != 4.0 || len(items) != 3 {
+		t.Fatalf("record list %v of %v", len(items), list["total"])
+	}
+	record := func(i int) map[string]any { return items[i].(map[string]any) }
+	if record(0)["id"] != third["id"] || record(1)["id"] != child["id"] || record(2)["id"] != single["id"] {
+		t.Fatalf("order %v %v %v", record(0)["id"], record(1)["id"], record(2)["id"])
+	}
+	// The refinement: five days, three stocks in all, three on its last day.
+	if r := record(1); r["parent_run_id"] != parent["id"] || r["range_start"] != "2026-11-02" || r["days"] != 5.0 || r["matched"] != 3.0 ||
+		r["matched_symbols"] != 3.0 || r["state"] != "completed" || r["completed_at"] == nil || r["definition"].(map[string]any)["condition"] == nil {
+		t.Fatalf("refinement record %v", r)
+	}
+	// A single day has no count over a range.
+	if r := record(2); r["range_start"] != nil || r["days"] != 1.0 || r["matched"] != 5.0 || r["matched_symbols"] != nil || r["date"] != "2026-11-06" {
+		t.Fatalf("single-day record %v", r)
+	}
+	second := request("GET", runs+"?page_size=3&page=2", nil, 200)
+	if rest := second["items"].([]any); second["total"] != 4.0 || len(rest) != 1 || rest[0].(map[string]any)["id"] != parent["id"] || rest[0].(map[string]any)["matched_symbols"] != 5.0 {
+		t.Fatalf("second page %v", second)
+	}
+	if past := request("GET", runs+"?page_size=3&page=9", nil, 200); past["total"] != 4.0 || len(past["items"].([]any)) != 0 {
+		t.Fatalf("page past the end %v", past)
+	}
+
 	// The whole range joins a watchlist group at once, each stock once.
 	added := request("POST", path(child)+"/watchlist", map[string]any{"scope": "range", "new_group": "區間二次篩選"}, 200)
 	if added["added"] != 3.0 || added["existing"] != 0.0 {

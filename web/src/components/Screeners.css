@@ -101,3 +101,14 @@
 
 /* The trading days a fixed span covers, beside its selector. */
 .strategy-fields .recent-span { align-self: end; margin: 0 0 10px; }
+.screening-history { margin: 24px 0 0; }
+.screening-history > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 16px 22px; cursor: pointer; }
+.screening-history > summary h2 { margin: 0; font-size: 15px; }
+.screening-history > summary span { font-size: 12px; color: var(--muted); }
+.screening-history-body { padding: 0 22px 16px; }
+.screening-history-table { width: 100%; font-size: 12px; }
+.screening-history-table th, .screening-history-table td { padding: 8px 10px; text-align: left; vertical-align: top; }
+.screening-history-table td small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+.screening-history-table tr[aria-current] { background: var(--n-27); }
+.screening-history-condition { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 220px; max-width: 520px; white-space: normal; overflow-wrap: anywhere; }
+.screening-history .pagination { margin-top: 10px; }

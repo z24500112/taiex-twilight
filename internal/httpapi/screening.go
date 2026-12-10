@@ -179,6 +179,42 @@ func (s *Server) screeningDates(w http.ResponseWriter, r *http.Request, b screen
 	return nil
 }
 
+// screeningRuns lists the member's condition screenings, newest first, for
+// opening an earlier result again: what each judged, how far it is, the
+// matches of its last day and, for a range, the stocks matched on any day.
+// The Pine Screener's runs have their own list (pineScreenRuns).
+func (s *Server) screeningRuns(w http.ResponseWriter, r *http.Request) {
+	q := r.URL.Query()
+	page, size := boundedInt(q.Get("page"), 1, 1, 100000), boundedInt(q.Get("page_size"), 10, 1, 50)
+	items, err := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',s.id,'created_at',s.created_at,'date',s.date,
+		'range_start',s.range_start,'range_end',s.range_end,'parent_run_id',s.parent_run_id,'definition',s.definition,
+		'completed_at',s.completed_at,'state',j.state,'done',j.done,'total',j.total,
+		'days',(SELECT count(*) FROM screening_run_days d WHERE d.run_id=s.id),
+		'matched',(SELECT count(*) FROM screening_results x WHERE x.run_id=s.id AND x.date=s.date AND x.status='matched'),
+		'matched_symbols',CASE WHEN s.range_start IS NOT NULL THEN
+			(SELECT count(DISTINCT x.symbol) FROM screening_results x WHERE x.run_id=s.id AND x.status='matched') END,
+		'total_count',count(*) OVER())
+		FROM screening_runs s LEFT JOIN jobs j ON j.id=s.job_id
+		WHERE s.user_id=$1 AND NOT s.definition ? 'pine' ORDER BY s.id DESC LIMIT $2 OFFSET $3`, user(r).ID, size, (page-1)*size)
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	total := 0.0
+	for _, item := range items {
+		total, _ = item["total_count"].(float64)
+		delete(item, "total_count")
+	}
+	if len(items) == 0 && page > 1 {
+		// A page past the end still tells how many there are.
+		if err = s.S.DB.QueryRow(r.Context(), `SELECT count(*) FROM screening_runs WHERE user_id=$1 AND NOT definition ? 'pine'`, user(r).ID).Scan(&total); err != nil {
+			s.dbError(w, err)
+			return
+		}
+	}
+	write(w, 200, map[string]any{"items": items, "total": total, "page": page, "page_size": size})
+}
+
 // screeningParentDays lists the trading days of a finished range run for a
 // refinement of the whole range. A day the parent matched nothing on stays in
 // the list with no candidates, so both runs show the same days.

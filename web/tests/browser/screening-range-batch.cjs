@@ -173,9 +173,49 @@ const exact = name => ({name, exact: true})
     assert.equal(call.body.added + call.body.existing, second.symbols.length)
     await dialog.getByRole('button', exact('完成')).click()
 
+    // The record list holds both runs, newest first, and opens the first one again.
+    const history = page.locator('.screening-history')
+    const records = history.locator('tbody tr')
+    await history.locator('summary').filter({hasText: /共 \d+ 次/}).waitFor()
+    const listed = await json(api + '/screening-runs?page=1&page_size=10')
+    assert.deepEqual(listed.items.slice(0, 2).map(r => r.id), [child.id, parent.id])
+    assert.equal(await records.count(), listed.items.length)
+    // Compared without white space: a cell's second line and its tag sit beside the text.
+    const flat = text => text.replace(/\s+/g, '')
+    const cells = row => row.locator('td').evaluateAll(tds => tds.map(td => td.innerText.replace(/\s+/g, '')))
+    const range = flat(`${first.days[0].date} ～ ${first.days[4].date} 5 個交易日`)
+    let shown = await cells(records.nth(0))
+    assert.equal(shown[0], `#${child.id}目前查看`)
+    assert.equal(shown[2], range)
+    assert.equal(shown[3], flat(`二次篩選 #${parent.id} 全部符合 AND（全部符合 AND（收盤價 大於 150） 且 全部符合 AND（收盤價 大於 250））`))
+    assert.equal(shown[4], flat(`共 ${second.symbols.length} 檔 最後一日 ${second.days[4].matched} 檔`))
+    assert.equal(await records.nth(0).getAttribute('aria-current'), 'true')
+    shown = await cells(records.nth(1))
+    assert.deepEqual([shown[0], shown[2], shown[3], shown[4]],
+      [`#${parent.id}`, range, flat('全部符合 AND（收盤價 大於 150）'), flat(`共 ${first.symbols.length} 檔 最後一日 ${first.days[4].matched} 檔`)])
+    await shot('screening-history')
+    await records.nth(1).getByRole('button', {name: `開啟選股結果 #${parent.id}`}).click()
+    await result.getByRole('heading', {name: '選股結果 #' + parent.id, exact: true}).waitFor()
+    await page.waitForFunction(() => document.querySelector('.screening-history tbody tr:nth-child(2)')?.getAttribute('aria-current') === 'true')
+    assert.equal(new URL(page.url()).searchParams.get('screen_run'), String(parent.id))
+    assert.ok(await result.evaluate(el => { const r = el.getBoundingClientRect(); return r.top >= -1 && r.top < innerHeight }), 'the opened result is in view')
+    assert.equal(await result.getByLabel('查看交易日').locator('option').count(), 5)
+    // Folded away, the list stays folded after a reload.
+    await history.locator('summary').click()
+    assert.equal(await page.evaluate(() => localStorage.getItem('twstock:screening-history')), 'closed')
+    await page.reload()
+    await page.locator('.screening-history').waitFor()
+    assert.equal(await page.locator('.screening-history').evaluate(el => el.open), false)
+    await page.locator('.screening-history summary').click()
+    await page.locator('.screening-history tbody tr').first().waitFor()
+    await page.evaluate(() => localStorage.removeItem('twstock:screening-history'))
+    // The refinement again, for the checks below.
+    await page.locator('.screening-history tbody tr').first().getByRole('button').click()
+    await result.getByRole('heading', {name: '二次篩選結果 #' + child.id, exact: true}).waitFor()
+
     // The day's own buttons still work on the day on screen.
     const day = second.days[4]
-    assert.equal(await result.getByRole('button', {name: /^加入自選群組（\d+ 檔）$/}).innerText(), `加入自選群組（${day.matched} 檔）`)
+    await result.getByRole('button', {name: `加入自選群組（${day.matched} 檔）`, exact: true}).waitFor()
     assert.deepEqual(errors, [])
     console.log(JSON.stringify({parent: parent.id, rows: total, stocks: first.symbols.length, child: child.id, refined: second.symbols.length}))
   } catch (e) {

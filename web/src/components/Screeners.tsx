@@ -13,6 +13,7 @@ import {ConditionEditor,OperandEditor} from './ConditionEditor'
 import { ScreeningDetailDialog, type ScreeningSelection } from './ScreeningDetailDialog'
 import { ScreeningRefineDialog, splitRefinement, type RefineSource } from './ScreeningRefineDialog'
 import { ScreeningWatchDialog, type ScreeningWatchSource } from './ScreeningWatchDialog'
+import { ScreeningHistory } from './ScreeningHistory'
 import './Screeners.css'
 import {GroupChoices} from './WatchGroups'
 import {applyHornShortcut,hornFields,hornShortcut,groupRoot,clean,describe,operandText,conditionError,foreignTrustPeriods,foreignTrustShortcuts,foreignTrustTop,toggleForeignTrustShortcut,type Condition} from '../conditions'
@@ -50,6 +51,9 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const [exportScope,setExportScope]=useState<'day'|'range'>('day')
  const [finishedRun,setFinishedRun]=useState(0)
  const editor=useRef<HTMLElement>(null)
+ // A result opened from the record list is brought into view.
+ const resultSection=useRef<HTMLElement>(null),[opened,setOpened]=useState(0)
+ useEffect(()=>{if(opened)resultSection.current?.scrollIntoView({block:'start'})},[opened])
  const groups=useResource(d?.watch_only?'/watchlist-groups':null)
  const [refineSource,setRefineSource]=useState<RefineSource|null>(null),[watchSource,setWatchSource]=useState<ScreeningWatchSource|null>(null)
  const [exporting,setExporting]=useState(false),[exportError,setExportError]=useState('')
@@ -204,7 +208,8 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  {dateError&&<p role="status" className="small-note">{dateError}</p>}
  <div className="screener-actions"><button disabled={busy||!!error} onClick={()=>save()}>保存範本</button><button disabled={busy||!!error} onClick={()=>save(true)}>另存新範本</button><button className="primary" disabled={busy||!!error||!!dateError||!d.markets.length} onClick={startRun}>開始選股</button></div>
  <details><summary>與策略研究互通</summary><div className="strategy-fields"><label>來源策略<select value={source} onChange={e=>{setSource(Number(e.target.value));setVersion(0)}}><option value="0">請選擇</option>{strategies.data?.items?.map((s:Row)=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><label>內容版本<select value={version} onChange={e=>setVersion(Number(e.target.value))}><option value="0">目前草稿</option>{versions.data?.items?.map((v:Row)=><option key={v.id} value={v.id}>版本 {v.version}</option>)}</select></label></div><div className="screener-actions"><button disabled={!source||busy} onClick={()=>{const s=version?versions.data?.items?.find((v:Row)=>v.id===version)?.definition:strategies.data?.items?.find((s:Row)=>s.id===source)?.draft;if(!s)return;if(s.type==='intraday'){setMessage('分鐘策略不能直接套用日線選股，請選擇日線策略');return};load({horn_lookback:s.horn_lookback??60,markets:s.markets,symbols:s.symbols,include_etf:s.include_etf,condition:s.entry,sort:s.sort,descending:s.descending});setMessage('已載入策略入場條件；未修改來源策略')}}>載入入場條件</button><button disabled={busy||!!error} onClick={()=>act(async()=>{if(d.sort_capital||d.capital_tiers?.length)throw new Error('請先移除股本級距與股本排序，再轉為策略草稿');if([...currentFields].some(k=>fields.find(f=>f.id===k)?.screen_only)||fields.find(f=>f.id===d.sort?.field)?.screen_only)throw new Error('大戶週資料尚未驗證歷史發布時間，請移除這些條件後再轉為交易策略');if(d.markets.includes('emerging'))throw new Error('交易回測不支援興櫃，請先明確取消興櫃市場');let symbols=d.symbols||[];if(d.watch_only){const scope=await post('/screening-universe',screenRequest());symbols=scope.symbols;if(!symbols.length)throw new Error('目前選股範圍內沒有可複製的股票')}const definition={...catalog.data.defaults,...(hornFields.some(field=>currentFields.has(field))?{horn_lookback:d.horn_lookback??60}:{}),markets:d.markets,symbols,include_etf:d.include_etf,entry:clean(d.condition),sort:d.sort,descending:d.descending};const r=await post('/strategies',{name:name+'（選股轉策略）',definition});notify('已建立策略草稿；請檢查預設出場條件、資金與成本');onStrategy(r.id)})}>複製成策略草稿</button></div></details>{message&&<p role="status" className="strategy-status">{message}</p>}</section></div>
- {run>0&&<section className="screening-result panel"><div className="panel-header"><h2>{progress.data?.parent_run_id?'二次篩選結果':'選股結果'} #{run}</h2><span>{labels[progress.data?.state]||progress.data?.state} · {progress.data?.done||0}／{progress.data?.total||0}</span></div><div className="panel-body">
+ <ScreeningHistory current={run} fields={fields} refresh={`${run}:${finishedRun}`} onOpen={next=>{selectRun(next);setOpened(n=>n+1)}}/>
+ {run>0&&<section className="screening-result panel" ref={resultSection}><div className="panel-header"><h2>{progress.data?.parent_run_id?'二次篩選結果':'選股結果'} #{run}</h2><span>{labels[progress.data?.state]||progress.data?.state} · {progress.data?.done||0}／{progress.data?.total||0}</span></div><div className="panel-body">
  {lineage.length>0&&<nav className="refine-lineage" aria-label="篩選歷程"><span>篩選歷程</span><ol>
    {lineage.map(({run:id,data:r})=><li key={id}><button className="link-button" disabled={busy||exporting} onClick={()=>selectRun(id,resultDate)}>
      #{id} {r.parent_run_id?'二次篩選':'選股'} · 符合 {(r.days||[]).find((x:Row)=>x.date===resultDate)?.matched??'—'} 檔</button></li>)}
