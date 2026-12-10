@@ -14,3 +14,6 @@
 @media(max-width:680px){.account-drawer{width:100vw;border:0}.account-heading{padding:20px}.account-tabs{padding:0 12px;gap:0}.account-tabs button{padding:15px 10px;flex:1;font-size:14px}.account-body{padding:22px 18px}.account-facts{gap:20px 12px;padding:16px}.mail-preview-stage{padding:5px}.account-body .form-actions>button{flex:1 1 140px}}
 
 .mail-preview-toolbar label{display:flex;flex-direction:column;gap:8px}.mail-preview-toolbar select{width:100%}.mail-settings .mail-test>label{display:flex;flex-direction:column;gap:8px;margin:20px 0}.settings-grid{grid-template-columns:1fr}
+.account-trigger:hover .account-name small{color:var(--n-72b)}
+/* The mail preview sits on light paper in both themes: the tone it uses turns dark on the light theme. */
+:root[data-theme="light"] .mail-preview-stage iframe{background:#fff}

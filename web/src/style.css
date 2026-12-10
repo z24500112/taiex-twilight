@@ -185,3 +185,4 @@ label{display:block;font-size:12px;color:var(--n-78b);margin-bottom:17px}input,s
 /* The signal rows brighten to white on hover in the dark theme; on the light
    page the hover darkens them to the main text colour instead. */
 :root[data-theme="light"] .signal-bar-row:hover{color:var(--n-92b)}
+.stock-table tbody tr:hover .stock-code{color:var(--n-67b)}

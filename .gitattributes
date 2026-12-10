@@ -273,6 +273,7 @@ testdata/pine-tv-taiwan-request-budget-20261125.json text eol=lf
 testdata/pine-tv-taiwan-nested-requests-20261125-*.pine text eol=lf
 testdata/pine-tv-taiwan-nested-requests-20261125.json text eol=lf
 testdata/pine-tv-library-TradingView-ZigZag-9.pine text eol=lf
+testdata/pine-tv-library-TradingView-RelativeValue-4.pine text eol=lf
 testdata/pine-tv-library-TradingView-ta-14.pine text eol=lf
 internal/httpapi/pine_libraries/ta-14.pine text eol=lf
 internal/httpapi/pine_libraries/RelativeValue-3-compat.pine text eol=lf
