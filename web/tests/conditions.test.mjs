@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {fresh,groupRoot,clean,changeGroup,describe,conditionError,formatConditionValue,fieldEvidenceText,applyHornShortcut,hornShortcut,foreignTrustShortcuts,toggleForeignTrustShortcut,quickShortcuts,appliedShortcuts,applyShortcuts} from '../src/conditions.ts'
+import {fresh,groupRoot,clean,changeGroup,describe,conditionError,formatConditionValue,fieldEvidenceText,applyHornShortcut,hornShortcut,foreignTrustShortcuts,toggleForeignTrustShortcut,quickShortcuts,appliedShortcuts,applyShortcuts,dropProblem,moveCondition,neighbourPlace} from '../src/conditions.ts'
 const fields=[{id:'close',name:'收盤',unit:'元'},{id:'sma',name:'SMA',unit:'元'},{id:'m10',name:'主10',unit:'小數比例'},{id:'k',name:'K',unit:'0～100'}]
 test('horn shortcuts distinguish prefilled, saved and manually authored conditions',()=>{
  const first=groupRoot(fresh()), bull='boll_bull_horn',bear='boll_bear_horn'
@@ -123,4 +123,64 @@ test('快速套用 brings the conditions to the picked items and leaves the memb
  // A saved template without the picker's items shows none.
  assert.deepEqual(appliedShortcuts(start),[])
  assert.equal(applyShortcuts(start,[],true).condition,start)
+})
+test('a condition block moves between groups, and a group it empties goes with it',()=>{
+ const leaf=name=>({op:'gt',left:{field:name},right:{value:0},_key:name})
+ const names=c=>c.children?`${c.op}(${c.children.map(names).join(',')})`:c.left.field
+ // The screenshot's case: one condition, then an OR group of two.
+ const root={op:'and',_key:'root',children:[leaf('foreign'),{op:'or',_key:'either',children:[leaf('trust10'),leaf('trust5')]}]}
+ assert.equal(names(root),'and(foreign,or(trust10,trust5))')
+ // trust5 goes up beside the single condition, after it.
+ let moved=moveCondition(root,[1,1],{parent:[],index:1})
+ assert.equal(names(moved.root),'and(foreign,trust5,or(trust10))')
+ assert.deepEqual(moved.path,[1])
+ assert.equal(moved.root.children[0],root.children[0],'untouched blocks keep their identity')
+ assert.equal(moved.root.children[1]._key,'trust5')
+ // The last condition leaves the OR group: the empty group is taken out.
+ moved=moveCondition(moved.root,[2,0],{parent:[],index:0})
+ assert.equal(names(moved.root),'and(trust10,foreign,trust5)')
+ assert.deepEqual(moved.path,[0])
+ // Reordering inside one group; a place that changes nothing is refused.
+ assert.equal(names(moveCondition(root,[0],{parent:[],index:2}).root),'and(or(trust10,trust5),foreign)')
+ for(const index of [0,1])assert.equal(dropProblem(root,[0],{parent:[],index}),'已在這個位置')
+ assert.equal(moveCondition(root,[0],{parent:[],index:1}).root,root)
+ // A single condition goes into a group; a whole group moves too, but never into itself.
+ assert.equal(names(moveCondition(root,[0],{parent:[1],index:1}).root),'and(or(trust10,foreign,trust5))')
+ const nested={op:'and',_key:'root',children:[{op:'or',_key:'a',children:[leaf('x'),{op:'and',_key:'b',children:[leaf('y')]}]},leaf('z')]}
+ assert.equal(names(moveCondition(nested,[0,1],{parent:[],index:2}).root),'and(or(x),z,and(y))')
+ assert.equal(dropProblem(nested,[0],{parent:[0,1],index:0}),'不能放進自己裡面')
+ assert.equal(dropProblem(nested,[0],{parent:[0],index:0}),'不能放進自己裡面')
+ assert.equal(dropProblem(nested,[],{parent:[0],index:0}),'不能移動')
+ // NOT and counting groups hold one condition: nothing is dropped into them, and one left empty goes.
+ const wrapped={op:'and',_key:'root',children:[{op:'not',_key:'n',children:[leaf('p')]},{op:'or',_key:'o',children:[leaf('q')]}]}
+ assert.equal(dropProblem(wrapped,[1,0],{parent:[0],index:0}),'只能放進「全部符合」或「任一符合」的群組')
+ assert.equal(names(moveCondition(wrapped,[0,0],{parent:[1],index:0}).root),'and(or(p,q))')
+ // Limits: twenty conditions in a group, eight levels deep.
+ const full={op:'and',_key:'root',children:[{op:'or',_key:'big',children:Array.from({length:20},(_,i)=>leaf('c'+i))},leaf('extra')]}
+ assert.equal(dropProblem(full,[1],{parent:[0],index:3}),'群組最多 20 項')
+ assert.equal(dropProblem(full,[0,5],{parent:[0],index:0}),'','reordering a full group is allowed')
+ let deep=leaf('bottom')
+ for(let i=0;i<7;i++)deep={op:'and',_key:'d'+i,children:[deep]}
+ const tall={op:'and',_key:'root',children:[deep,{op:'and',_key:'pair',children:[leaf('m')]}]}
+ assert.equal(dropProblem(tall,[1],{parent:[0,0,0,0,0,0,0],index:0}),'條件最多 8 層')
+ assert.equal(dropProblem(tall,[1,0],{parent:[0,0,0,0,0,0,0],index:0}),'')
+})
+test('the keyboard walks a block through every place in reading order',()=>{
+ const leaf=name=>({op:'gt',left:{field:name},right:{value:0},_key:name})
+ const names=c=>c.children?`${c.op}(${c.children.map(names).join(',')})`:c.left.field
+ let state={root:{op:'and',_key:'root',children:[leaf('a'),{op:'or',_key:'g',children:[leaf('b'),leaf('c')]},leaf('d')]},path:[0]}
+ const step=direction=>{
+  const place=neighbourPlace(state.root,state.path,direction)
+  if(!place)return false
+  state=moveCondition(state.root,state.path,place)
+  return true
+ }
+ const seen=[names(state.root)]
+ while(step(1))seen.push(names(state.root))
+ // Down: into the group at its top, through it, out below it, past the last condition.
+ assert.deepEqual(seen,['and(a,or(b,c),d)','and(or(a,b,c),d)','and(or(b,a,c),d)','and(or(b,c,a),d)','and(or(b,c),a,d)','and(or(b,c),d,a)'])
+ const back=[]
+ while(step(-1))back.push(names(state.root))
+ assert.deepEqual(back,seen.slice(0,-1).reverse())
+ assert.equal(neighbourPlace(state.root,state.path,-1),null)
 })

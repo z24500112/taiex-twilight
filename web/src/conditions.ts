@@ -91,6 +91,79 @@ export function applyShortcuts(root:Condition,wanted:string[],prefilled:boolean)
  }
  return {condition,added,removed}
 }
+// Moving a condition block: a block is named by its path from the root (the
+// index of each child on the way down); a place is a group that takes any
+// number of conditions (AND / OR) and an index among its children.
+export type ConditionPath=number[]
+export type ConditionPlace={parent:ConditionPath;index:number}
+const maxDepth=8,maxChildren=20
+export const conditionAt=(root:Condition,path:ConditionPath):Condition|undefined=>path.reduce<Condition|undefined>((node,i)=>node?.children?.[i],root)
+const isList=(c?:Condition)=>c?.op==='and'||c?.op==='or'
+const height=(c:Condition):number=>c.children?.length?1+Math.max(...c.children.map(height)):0
+const within=(path:ConditionPath,ancestor:ConditionPath)=>path.length>=ancestor.length&&ancestor.every((v,i)=>path[i]===v)
+// Why a block cannot go to a place; '' when it can. Where it already is counts as no place.
+export function dropProblem(root:Condition,from:ConditionPath,to:ConditionPlace):string{
+ const node=conditionAt(root,from),target=conditionAt(root,to.parent)
+ if(!from.length||!node||!target)return '不能移動'
+ if(!isList(target))return '只能放進「全部符合」或「任一符合」的群組'
+ if(within(to.parent,from))return '不能放進自己裡面'
+ const same=to.parent.length===from.length-1&&within(from,to.parent),own=from.at(-1)!
+ if(same&&(to.index===own||to.index===own+1))return '已在這個位置'
+ if(to.index<0||to.index>(target.children?.length||0))return '不能移動'
+ if(!same&&(target.children?.length||0)>=maxChildren)return `群組最多 ${maxChildren} 項`
+ if(to.parent.length+1+height(node)>maxDepth)return `條件最多 ${maxDepth} 層`
+ return ''
+}
+// Moves the block to the place. A group the move leaves without conditions is
+// taken out with it (the root stays). Returns the new root and where the block
+// is now; the same root when the move is not possible.
+export function moveCondition(root:Condition,from:ConditionPath,to:ConditionPlace):{root:Condition;path:ConditionPath}{
+ if(dropProblem(root,from,to))return {root,path:from}
+ const node=conditionAt(root,from)!,target=conditionAt(root,to.parent)!,moved={...node}
+ // Only the groups on the way to the place are rebuilt: the block itself keeps
+ // its identity, by which it is then taken out of where it was.
+ const insert=(c:Condition):Condition=>{
+  if(c===target)return {...c,children:[...(c.children||[]).slice(0,to.index),moved,...(c.children||[]).slice(to.index)]}
+  if(!c.children)return c
+  const children=c.children.map(insert)
+  return children.some((child,i)=>child!==c.children![i])?{...c,children}:c
+ }
+ // Taking the original out: a group emptied by it goes too.
+ const remove=(c:Condition):Condition|null=>{
+  if(!c.children||c===moved)return c
+  const had=c.children.length,children=c.children.filter(child=>child!==node).map(remove).filter((child):child is Condition=>!!child)
+  if(children.length===had&&children.every((child,i)=>child===c.children![i]))return c
+  return children.length?{...c,children}:null
+ }
+ const next=remove(insert(root))||{...root,children:[]}
+ const find=(c:Condition,path:ConditionPath):ConditionPath|null=>{
+  if(c===moved)return path
+  for(const [i,child] of (c.children||[]).entries()){const found=find(child,[...path,i]);if(found)return found}
+  return null
+ }
+ return {root:next,path:find(next,[])||from}
+}
+// The places a block can go to, in reading order, with the block's own place
+// between them: the keyboard moves it to the one before or after.
+export function neighbourPlace(root:Condition,from:ConditionPath,direction:-1|1):ConditionPlace|null{
+ const places:(ConditionPlace|'here')[]=[]
+ const walk=(c:Condition,path:ConditionPath)=>{
+  const list=isList(c)
+  for(const [i,child] of (c.children||[]).entries()){
+   if(list)places.push({parent:path,index:i})
+   if(path.length===from.length-1&&within(from,path)&&i===from.at(-1))places.push('here')
+   else walk(child,[...path,i])
+  }
+  if(list)places.push({parent:path,index:c.children?.length||0})
+ }
+ walk(root,[])
+ const here=places.indexOf('here')
+ for(let i=here+direction;i>=0&&i<places.length;i+=direction){
+  const place=places[i]
+  if(place!=='here'&&!dropProblem(root,from,place))return place
+ }
+ return null
+}
 export function clean(c:Condition):Condition{const {_key,children,...rest}=c;return {...rest,...(c.children?{children:c.children.map(clean)}:{})}}
 export function changeGroup(c:Condition,op:string):Condition{
  if(c.op===op)return c
