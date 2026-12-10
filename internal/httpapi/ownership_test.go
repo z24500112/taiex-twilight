@@ -136,3 +136,23 @@ func TestOwnershipTrustETFBase(t *testing.T) {
 		t.Fatal("issuer", p["trust_hold_issuer"])
 	}
 }
+
+// The dealers' running sum starts at the exchange's dealer tables before the
+// institutional history: 5 lots bought on 2012-04-27, 2 sold on 2012-05-02.
+func TestOwnershipDealerHistory(t *testing.T) {
+	f := recoverySetup(t)
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('2330','台積電','twse','stock');
+ INSERT INTO calendar(market,date,is_open,source) VALUES('all','2012-05-02',true,'test');
+ INSERT INTO prices(symbol,date,close,volume,market,source,revision) VALUES('2330','2012-05-02',80,1,'twse','test',1);
+ INSERT INTO institutional(symbol,date,trust_buy,trust_sell,dealer_buy,dealer_sell,foreign_buy,foreign_sell,source,revision) VALUES('2330','2012-05-02',1000,0,0,2000,0,0,'test',1);
+ INSERT INTO dealer_history(symbol,date,dealer_buy,dealer_sell) VALUES('2330','2012-04-27',5000,0),('2330','2012-05-02',9000,0);`)
+	code, out := otpHTTP(t, f.client, f.srv.URL, "GET", "/indicators/2330/ownership?start=2012-05-02&end=2012-05-02", nil)
+	if code != 200 {
+		t.Fatal(code, out)
+	}
+	p := out["items"].([]any)[0].(map[string]any)
+	// The day the institutional history has is not counted twice.
+	if p["dealer_hold"] != float64(3) || p["hold_since"] != "2012-04-27" || p["trust_hold"] != float64(1) {
+		t.Fatal(p["dealer_hold"], p["hold_since"], p["trust_hold"])
+	}
+}

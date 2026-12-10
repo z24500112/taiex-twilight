@@ -166,6 +166,9 @@ func (w *Worker) runSchedules(ctx context.Context) {
 			if err := w.syncETFIssuerHoldings(ctx, now); err != nil {
 				log.Printf("ETF issuer portfolios: %v", err)
 			}
+			if err := w.syncDealerHistory(ctx); err != nil {
+				log.Printf("dealer history: %v", err)
+			}
 			if err := w.scheduleInsiderHistory(ctx); err != nil {
 				log.Printf("insider history: %v", err)
 			}

@@ -134,7 +134,13 @@ func (s *Server) holders(w http.ResponseWriter, r *http.Request) {
 // that every fund company's report is in for and that lists the stock: the
 // reported market value at the close of the quarter's last trading day.
 func (s *Server) ownershipHoldings(ctx context.Context, symbol, end string, days []analysis.OwnershipDay) error {
-	rows, err := s.S.DB.Query(ctx, `SELECT date::text,(trust_buy-trust_sell)/1000.0,(dealer_buy-dealer_sell)/1000.0 FROM institutional WHERE symbol=$1 AND date<=$2::date ORDER BY date`, symbol, end)
+	// The dealers' running sum starts at the exchange's dealer tables
+	// (dealer_history, from 2004-12-17) where they precede the
+	// institutional history (2012-05-02): a stock listed long before then,
+	// such as 2330, holds what the dealers kept from those years.
+	rows, err := s.S.DB.Query(ctx, `SELECT date::text,(trust_buy-trust_sell)/1000.0,(dealer_buy-dealer_sell)/1000.0 FROM institutional WHERE symbol=$1 AND date<=$2::date
+ UNION ALL SELECT date::text,NULL,(dealer_buy-dealer_sell)/1000.0 FROM dealer_history
+ WHERE symbol=$1 AND date<=$2::date AND date<COALESCE((SELECT min(date) FROM institutional WHERE symbol=$1),'infinity') ORDER BY 1`, symbol, end)
 	if err != nil {
 		return err
 	}
