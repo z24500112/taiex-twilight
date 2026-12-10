@@ -278,7 +278,7 @@ async function verifyMarginChart(browser) {
     const settings = page.locator('.margin-settings')
     await settings.getByLabel('大型股危險').waitFor()
     assert.equal(await page.locator('main .page-heading h1').textContent(), '融資比例設定')
-    assert.equal(await page.locator('.topbar .breadcrumbs').textContent(), '管理與設定 / 融資比例設定')
+    assert.equal(await page.locator('.topbar .breadcrumbs').textContent(), '參數設定 / 融資比例設定')
     assert.deepEqual(await settings.locator('tbody th').evaluateAll(ths => ths.map(th => th.firstChild.textContent)), ['大型股', '中型股', '中小型股', '小型股'])
     await settings.getByLabel('大型股危險').fill('3')
     await settings.getByLabel('大型股極度危險').fill('5')
