@@ -43,6 +43,8 @@ func issuerETF(ctx context.Context, o *provider.Official, issuer, ticker string)
 			list, err = o.KGIETFs(ctx)
 		case "ezmoney":
 			list, err = o.EzmoneyETFs(ctx)
+		case "mega":
+			list, err = o.MegaETFs(ctx)
 		}
 		if err != nil {
 			return provider.IssuerETF{}, err
@@ -152,6 +154,20 @@ var issuerPortfolio = func(ctx context.Context, o *provider.Official, issuer, ti
 			return nil, err
 		}
 		return provider.ParseTaishinPortfolio(body, ticker)
+	case "mega":
+		etf, err := issuerETF(ctx, o, issuer, ticker)
+		if err != nil {
+			return nil, err
+		}
+		session, err := o.MegaSession(ctx)
+		if err != nil {
+			return nil, err
+		}
+		body, err := session.Portfolio(ctx, etf.Code, announced)
+		if err != nil {
+			return nil, err
+		}
+		return provider.ParseMegaPortfolio(body, ticker)
 	}
 	return nil, fmt.Errorf("未知的投信 %s", issuer)
 }
@@ -173,6 +189,7 @@ var etfIssuers = map[string]struct {
 	"ezmoney": {[]string{"統一%", "主動統一%"}, "A00009"},
 	"sinopac": {[]string{"永豐%", "主動永豐%"}, "A00025"},
 	"taishin": {[]string{"台新%", "主動台新%"}, "A00047"},
+	"mega":    {[]string{"兆豐%", "主動兆豐%"}, "A00001"},
 }
 
 // mopsFund is the MOPS fund of the company at the quarter's end whose

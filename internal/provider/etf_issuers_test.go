@@ -249,3 +249,37 @@ func TestParseTaishinPortfolio(t *testing.T) {
 		t.Fatal("another ETF accepted")
 	}
 }
+
+// 兆豐's form carries its hidden fields and its funds by number; 00690 (fund
+// 5) announced on 2026-10-01 held 2330 694,291 shares (25.02%) at
+// 2026-09-30's close.
+func TestParseMega(t *testing.T) {
+	page, err := os.ReadFile("testdata/mega-trade-pcf.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, err := newMegaSession(nil, nil, page)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(s.Funds) != 10 || s.Funds[0] != "5" || s.Funds[3] != "18" || s.fields.Get("__VIEWSTATEGENERATOR") != "4D5B08C0" || len(s.fields.Get("__VIEWSTATE")) < 1000 {
+		t.Fatal(s.Funds, s.fields.Get("__VIEWSTATEGENERATOR"))
+	}
+	body, err := os.ReadFile("testdata/mega-pcf-5-20261001.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if MegaTicker(body) != "00690" {
+		t.Fatal(MegaTicker(body))
+	}
+	p, err := ParseMegaPortfolio(body, "00690")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.TradeDate != "2026-09-30" || p.Shares["2330"] != 694291 || p.Weights["2330"] != 25.02 || p.Shares["2454"] != 242461 || len(p.Shares) != 30 {
+		t.Fatal(p.TradeDate, p.Shares["2330"], p.Weights["2330"], len(p.Shares))
+	}
+	if _, err = ParseMegaPortfolio(body, "00921"); err == nil {
+		t.Fatal("another ETF accepted")
+	}
+}

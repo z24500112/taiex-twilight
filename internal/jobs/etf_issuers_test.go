@@ -87,13 +87,14 @@ func TestSyncETFIssuerHoldings(t *testing.T) {
 	}
 }
 
-// 野村, 復華, 大華銀, 凱基, 統一 and 永豐's ETFs are read too; a short name is matched to the
+// 野村, 復華, 大華銀, 凱基, 統一, 永豐 and 兆豐's ETFs are read too; a short name is matched to the
 // company's MOPS fund by weights.
 func TestSyncETFIssuerHoldingsMoreIssuers(t *testing.T) {
 	s := testStore(t)
 	ctx := context.Background()
 	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('00935','野村臺灣新科技50','twse','etf'),('00929','復華台灣科技優息','twse','etf'),('00918','大華優利高填息30','twse','etf'),
-  ('00915','凱基優選高股息30','twse','etf'),('00939','統一台灣高息動能','twse','etf'),('00888','永豐台灣ESG','twse','etf');
+  ('00915','凱基優選高股息30','twse','etf'),('00939','統一台灣高息動能','twse','etf'),('00888','永豐台灣ESG','twse','etf'),
+  ('00921','兆豐龍頭等權重','twse','etf');
  INSERT INTO etf_quarter_holdings(quarter_end,company,fund,symbol,ratio,revision) VALUES
   ('2026-09-30','A00032','野村臺灣創新科技50 ETF證券投資信託基金','2330',23.57,1),('2026-09-30','A00032','野村臺灣創新科技50 ETF證券投資信託基金','2454',17.54,1),
   ('2026-09-30','A00032','野村臺灣創新科技50 ETF證券投資信託基金','2308',5.10,1),('2026-09-30','A00022','復華台灣科技優息ETF證券投資信託基金','2357',3.97,1),
@@ -126,7 +127,7 @@ func TestSyncETFIssuerHoldingsMoreIssuers(t *testing.T) {
 		t.Fatal(err)
 	}
 	if asked["00935"] != "nomura" || asked["00929"] != "fuhwa" || asked["00918"] != "uob" ||
-		asked["00915"] != "kgi" || asked["00939"] != "ezmoney" || asked["00888"] != "sinopac" {
+		asked["00915"] != "kgi" || asked["00939"] != "ezmoney" || asked["00888"] != "sinopac" || asked["00921"] != "mega" {
 		t.Fatal(asked)
 	}
 	var nomura, fuhwa string

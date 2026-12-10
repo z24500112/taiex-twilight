@@ -51,7 +51,7 @@ func (o *Official) YuantaPortfolio(ctx context.Context, ticker string, day time.
 }
 
 func (o *Official) issuerGet(ctx context.Context, address string) ([]byte, error) {
-	return o.issuerRequest(ctx, "GET", address, "", "", false)
+	return o.issuerRequest(ctx, "GET", address, "", "", nil)
 }
 
 // ParseYuantaPortfolio reads 元大's portfolio: the domestic stocks of
@@ -262,18 +262,18 @@ func ParseCapitalPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
 }
 
 func (o *Official) issuerPost(ctx context.Context, address, body string) ([]byte, error) {
-	return o.issuerRequest(ctx, "POST", address, "application/json", body, false)
+	return o.issuerRequest(ctx, "POST", address, "application/json", body, nil)
 }
 
 // issuerForm posts a form.
 func (o *Official) issuerForm(ctx context.Context, address string, form url.Values) ([]byte, error) {
-	return o.issuerRequest(ctx, "POST", address, "application/x-www-form-urlencoded", form.Encode(), false)
+	return o.issuerRequest(ctx, "POST", address, "application/x-www-form-urlencoded", form.Encode(), nil)
 }
 
-// issuerRequest makes one request in the source's slot. withCookies keeps
-// the cookies a site sets on a redirect to itself (統一 answers a first
-// request with a cookie and a 307 to the same address).
-func (o *Official) issuerRequest(ctx context.Context, method, address, contentType, body string, withCookies bool) ([]byte, error) {
+// issuerRequest makes one request in the source's slot. A jar keeps the
+// cookies a site sets (統一 answers a first request with a cookie and a 307
+// to the same address; 兆豐's form keeps a session).
+func (o *Official) issuerRequest(ctx context.Context, method, address, contentType, body string, jar http.CookieJar) ([]byte, error) {
 	cooldown := time.Duration(0)
 	if o.Store != nil {
 		release, e := o.Store.SourceRequest(ctx, address)
@@ -283,8 +283,7 @@ func (o *Official) issuerRequest(ctx context.Context, method, address, contentTy
 		defer func() { release(cooldown) }()
 	}
 	client := o.HTTP
-	if withCookies {
-		jar, _ := cookiejar.New(nil)
+	if jar != nil {
 		c := *o.HTTP
 		c.Jar = jar
 		client = &c
@@ -665,7 +664,8 @@ func ParseKGIPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
 
 // EzmoneyETFs reads 統一's ETFs by ticker from the list in its PCF page.
 func (o *Official) EzmoneyETFs(ctx context.Context) (map[string]IssuerETF, error) {
-	body, err := o.issuerRequest(ctx, "GET", EzmoneyListURL, "", "", true)
+	jar, _ := cookiejar.New(nil)
+	body, err := o.issuerRequest(ctx, "GET", EzmoneyListURL, "", "", jar)
 	if err != nil {
 		return nil, err
 	}
@@ -698,7 +698,8 @@ func ParseEzmoneyETFs(body []byte) (map[string]IssuerETF, error) {
 // Republic of China date). The site sets a cookie on the first request.
 func (o *Official) EzmoneyPortfolioOn(ctx context.Context, fundCode string, day time.Time) ([]byte, error) {
 	body, _ := json.Marshal(map[string]any{"fundCode": fundCode, "date": fmt.Sprintf("%d/%s", day.Year()-1911, day.Format("01/02")), "specificDate": true})
-	return o.issuerRequest(ctx, "POST", EzmoneyPortfolio, "application/json", string(body), true)
+	jar, _ := cookiejar.New(nil)
+	return o.issuerRequest(ctx, "POST", EzmoneyPortfolio, "application/json", string(body), jar)
 }
 
 var ezDate = regexp.MustCompile(`/Date\((\d+)`)
@@ -824,4 +825,145 @@ func ParseTaishinPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
 		return nil, err
 	}
 	return &ETFPortfolio{Issuer: "taishin", Ticker: ticker, TradeDate: day.Format(time.DateOnly), Shares: shares, Weights: weights}, nil
+}
+
+// MegaPortfolioURL is 兆豐's portfolio page, an ASP.NET form: a query posts
+// back the page's hidden fields with a fund (its own number, not the
+// ticker) and the day the portfolio was announced (the previous trading
+// day's close).
+const MegaPortfolioURL = "https://www.megafunds.com.tw/MEGA/etf/trade_pcf.aspx"
+
+var (
+	megaHidden = regexp.MustCompile(`<input[^>]*type="hidden"[^>]*>`)
+	megaName   = regexp.MustCompile(`name="([^"]*)"`)
+	megaValue  = regexp.MustCompile(`value="([^"]*)"`)
+	megaSelect = regexp.MustCompile(`(?s)<select[^>]*id="fund_id"[^>]*>(.*?)</select>`)
+	megaOption = regexp.MustCompile(`<option[^>]*value="(\d+)"`)
+	megaTicker = regexp.MustCompile(`股票代號：\s*(00\d{2,4}[A-Z]?)`)
+	megaStocks = regexp.MustCompile(`股票(?:\s*<[^>]+>)*\s*<table`)
+)
+
+// MegaSession is 兆豐's form: the hidden fields a query posts back, its
+// cookies and its funds.
+type MegaSession struct {
+	o      *Official
+	jar    http.CookieJar
+	fields url.Values
+	Funds  []string
+}
+
+// MegaSession reads 兆豐's form.
+func (o *Official) MegaSession(ctx context.Context) (*MegaSession, error) {
+	jar, _ := cookiejar.New(nil)
+	body, err := o.issuerRequest(ctx, "GET", MegaPortfolioURL, "", "", jar)
+	if err != nil {
+		return nil, err
+	}
+	return newMegaSession(o, jar, body)
+}
+
+// newMegaSession reads the form's hidden fields and funds from its page.
+func newMegaSession(o *Official, jar http.CookieJar, body []byte) (*MegaSession, error) {
+	s := &MegaSession{o: o, jar: jar}
+	if err := s.read(body); err != nil {
+		return nil, err
+	}
+	if m := megaSelect.FindSubmatch(body); m != nil {
+		for _, f := range megaOption.FindAllSubmatch(m[1], -1) {
+			s.Funds = append(s.Funds, string(f[1]))
+		}
+	}
+	if len(s.Funds) == 0 {
+		return nil, fmt.Errorf("兆豐投信基金清單格式不符")
+	}
+	return s, nil
+}
+
+func (s *MegaSession) read(body []byte) error {
+	fields := url.Values{}
+	for _, input := range megaHidden.FindAll(body, -1) {
+		name, value := megaName.FindSubmatch(input), megaValue.FindSubmatch(input)
+		if name != nil {
+			v := ""
+			if value != nil {
+				v = html.UnescapeString(string(value[1]))
+			}
+			fields.Set(html.UnescapeString(string(name[1])), v)
+		}
+	}
+	if fields.Get("__VIEWSTATE") == "" {
+		return fmt.Errorf("兆豐投信網頁格式不符")
+	}
+	s.fields = fields
+	return nil
+}
+
+// Portfolio reads the portfolio of a fund announced on day.
+func (s *MegaSession) Portfolio(ctx context.Context, fundID string, day time.Time) ([]byte, error) {
+	form := url.Values{}
+	for k, v := range s.fields {
+		form[k] = v
+	}
+	form.Set("ctl00$ContentPlaceHolder1$category_id", "")
+	form.Set("ctl00$ContentPlaceHolder1$fund_id", fundID)
+	form.Set("ctl00$ContentPlaceHolder1$qdt", day.Format("2006/01/02"))
+	form.Set("ctl00$ContentPlaceHolder1$button2", "查 詢")
+	body, err := s.o.issuerRequest(ctx, "POST", MegaPortfolioURL, "application/x-www-form-urlencoded", form.Encode(), s.jar)
+	if err != nil {
+		return nil, err
+	}
+	if s.read(body) != nil {
+		s.fields = form
+	}
+	return body, nil
+}
+
+// MegaTicker is the ticker a 兆豐 portfolio page is of.
+func MegaTicker(body []byte) string {
+	if m := megaTicker.FindStringSubmatch(html.UnescapeString(string(body))); m != nil {
+		return m[1]
+	}
+	return ""
+}
+
+// ParseMegaPortfolio reads 兆豐's portfolio page: the day in front of 每基數
+// is the holdings' day, the table after 股票 the stocks.
+func ParseMegaPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
+	page := html.UnescapeString(string(body))
+	if t := MegaTicker(body); t != "" && t != ticker {
+		return nil, fmt.Errorf("兆豐投信投資組合是 %s，不是 %s", t, ticker)
+	}
+	m := taishinDay.FindStringSubmatch(page)
+	if m == nil {
+		return nil, nil
+	}
+	day, err := time.Parse("2006/1/2", m[1])
+	if err != nil {
+		return nil, fmt.Errorf("兆豐投信投資組合日期 %q 無效", m[1])
+	}
+	shares, weights, err := shareTable(page, megaStocks, "兆豐投信")
+	if err != nil {
+		return nil, err
+	}
+	return &ETFPortfolio{Issuer: "mega", Ticker: ticker, TradeDate: day.Format(time.DateOnly), Shares: shares, Weights: weights}, nil
+}
+
+// MegaETFs reads 兆豐's funds by ticker: its form names none, so each fund is
+// queried once (eleven requests) for the ticker its page shows.
+func (o *Official) MegaETFs(ctx context.Context) (map[string]IssuerETF, error) {
+	s, err := o.MegaSession(ctx)
+	if err != nil {
+		return nil, err
+	}
+	out := map[string]IssuerETF{}
+	for _, fund := range s.Funds {
+		body, err := s.Portfolio(ctx, fund, time.Now())
+		if err != nil {
+			return nil, err
+		}
+		if t := MegaTicker(body); t != "" {
+			out[t] = IssuerETF{Code: fund}
+		}
+	}
+	return out, nil
 }
