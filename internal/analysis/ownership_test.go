@@ -133,6 +133,52 @@ func TestEstimateHoldings(t *testing.T) {
 	}
 }
 
+// The retail share is every holder of 100 lots or fewer over all shares:
+// 合晶 6182 on 2026-12-04, 76.20% by the holder table's own percentages.
+func TestHolderRetailShare(t *testing.T) {
+	levels := []string{"1-999", "1,000-5,000", "5,001-10,000", "10,001-15,000", "15,001-20,000", "20,001-30,000", "30,001-40,000", "40,001-50,000", "50,001-100,000",
+		"100,001-200,000", "200,001-400,000", "400,001-600,000", "600,001-800,000", "800,001-1,000,000", "more than 1,000,001", "差異數調整（說明4）", "total"}
+	units := []float64{14509341, 233881463, 85862336, 38132482, 27200770, 30086634, 16618449, 13031556, 29983831,
+		19372649, 11380763, 10850809, 4872836, 10366912, 95623292, 0, 641774123}
+	people := []float64{109119, 125193, 11478, 3082, 1494, 1204, 471, 287, 433, 147, 41, 21, 7, 12, 38, 0, 253027}
+	week := func(date string, moved float64) []HolderRow {
+		rows := []HolderRow{}
+		for i, l := range levels {
+			u := units[i]
+			// Shares moving from the 1,000-5,000 level to the largest holders.
+			if i == 1 {
+				u -= moved
+			}
+			if i == 14 {
+				u += moved
+			}
+			rows = append(rows, HolderRow{Date: date, Level: l, Units: number(u), People: number(people[i])})
+		}
+		return rows
+	}
+	weeks := DeriveHolders(append(week("2026-11-27", 0), week("2026-12-04", 6417741.23)...))
+	first, second := weeks[0], weeks[1]
+	if math.Abs(*first.RetailRatio-489306862/641774123.0) > 1e-12 || math.Round(*first.RetailRatio*10000) != 7624 || *first.RetailPeople != 252761 || first.RetailChange != nil {
+		t.Fatalf("retail share %v people %v change %v", *first.RetailRatio, *first.RetailPeople, first.RetailChange)
+	}
+	// One percent of the shares left the small holders in a week.
+	if math.Abs(*second.RetailChange+1) > 1e-9 || math.Abs(*second.Change1000-1) > 1e-9 {
+		t.Fatalf("week change %v %v", *second.RetailChange, *second.Change1000)
+	}
+	// A missing small level leaves the retail share empty and the large holders as they were.
+	rows := week("2026-12-04", 0)
+	rows[3].Units = nil
+	if w := DeriveHolders(rows)[0]; w.RetailRatio != nil || w.RetailPeople != nil || w.Ratio400 == nil || len(w.Missing) != 0 {
+		t.Fatalf("missing small level: %+v", w)
+	}
+	// Without head counts the share still stands.
+	rows = week("2026-12-04", 0)
+	rows[0].People = nil
+	if w := DeriveHolders(rows)[0]; w.RetailRatio == nil || w.RetailPeople != nil {
+		t.Fatalf("missing head count: %+v", w)
+	}
+}
+
 func TestHolderRawThresholdsAndMissing(t *testing.T) {
 	levels := []string{"400,001-600,000", "600,001-800,000", "800,001-1,000,000", "more than 1,000,001", "total", "差異數調整（說明4）", "200,001-400,000"}
 	units := []float64{4149035, 5919536, 7013144, 36625554, 93735132, 999, 6465582}

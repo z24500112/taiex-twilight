@@ -234,7 +234,7 @@ async function verifyMarginChart(browser) {
     await page.locator('.topbar').waitFor()
     await page.goto(base + '/?symbol=2330&mode=daily')
     await panel.waitFor()
-    assert.deepEqual(await panel.locator('path[data-line]').evaluateAll(ps => ps.map(p => p.dataset.line)), ['marginRatio', 'shortRatio', 'marginAverageHigh'])
+    assert.deepEqual(await panel.locator('path[data-line]').evaluateAll(ps => ps.map(p => p.dataset.line)), ['marginRatio', 'shortRatio', 'marginAverageHigh', 'retail100'])
     await page.locator('.margin-high-labels text').first().waitFor()
     // Each label is a counted swing high with its day's ratios.
     const from = await panel.getAttribute('data-visible-from'), to = await panel.getAttribute('data-visible-to')
@@ -248,6 +248,27 @@ async function verifyMarginChart(browser) {
     }
     const title = () => panel.locator('.technical-panel-title').textContent()
     assert.match(await title(), /大型股門檻：危險 6%、極度危險 12% · 平均高點：左右各 5 根的確定高點中融資 6% 以上的最近 12 次/)
+    // 散戶：the holders of 100 lots or fewer over all shares, weekly, on its
+    // own scale beside the margin ratios.
+    const weeks = (await (await context.request.get(`${api}/indicators/2330/holders?start=${from}&end=${to}`)).json()).items
+    const week = weeks.findLast(w => w.retail_ratio != null && w.date <= to)
+    assert.ok(week && week.retail_ratio > 0.3 && week.retail_ratio < 0.5, JSON.stringify(week))
+    const number = v => v.toLocaleString('zh-TW', {minimumFractionDigits: 2, maximumFractionDigits: 2})
+    const legend = await panel.locator('.technical-panel-title > span').innerText()
+    assert.ok(legend.replace(/\s+/g, ' ').includes(`散戶100張以下% ${number(week.retail_ratio * 100)}`), legend)
+    assert.ok((await panel.locator('path[data-line="retail100"]').getAttribute('d')).length > 20)
+    const ratios = weeks.filter(w => w.retail_ratio != null).map(w => w.retail_ratio * 100)
+    // The scale's ends are a point beyond the visible weeks' smallest and largest share
+    // (the first visible days still show the week before them).
+    const scale = await panel.locator('[data-retail-scale] text').allTextContents()
+    assert.equal(scale.length, 2)
+    const ends = scale.map(t => Number(t.match(/^散戶 ([\d.]+)%$/)[1]))
+    assert.ok(ends[0] > ends[1] && ends[0] <= Math.max(...ratios) + 1.8 && ends[1] >= Math.min(...ratios) - 1.8, `${scale} for ${Math.min(...ratios)}–${Math.max(...ratios)}`)
+    assert.ok(await panel.locator('[data-retail-scale] circle').count() > 3, 'a dot for each week')
+    // The margin lines keep their own scale: its top is far below the retail share.
+    const axis = await panel.locator('svg > g > text').allTextContents()
+    assert.ok(axis.map(Number).filter(Number.isFinite).every(v => v < ends[1]), axis.join(','))
+    assert.match(await title(), new RegExp(`散戶：集保持股 100 張以下合計占總股數，每週更新，使用自己的刻度.*統計日 ${week.date} · [\\d,]+ 戶／週增減 `))
     await shot(page, 'desktop-margin-chart')
 
     // Administrators set the large caps' levels; the chart and the side tab follow.

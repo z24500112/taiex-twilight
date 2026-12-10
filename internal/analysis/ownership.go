@@ -338,9 +338,17 @@ type HolderWeek struct {
 	People1000 *float64 `json:"people1000"`
 	Change400  *float64 `json:"change400"`
 	Change1000 *float64 `json:"change1000"`
-	Missing    []string `json:"missing"`
-	Revision   int64    `json:"revision"`
+	// The small holders (散戶): every holder of 100 lots or fewer, as a share
+	// of all shares, their number and the week's change in percentage points.
+	RetailRatio  *float64 `json:"retail_ratio"`
+	RetailPeople *float64 `json:"retail_people"`
+	RetailChange *float64 `json:"retail_change"`
+	Missing      []string `json:"missing"`
+	Revision     int64    `json:"revision"`
 }
+
+// retailHolderLevels are the holder table's levels up to 100 lots (100,000 shares).
+var retailHolderLevels = []string{"1-999", "1000-5000", "5001-10000", "10001-15000", "15001-20000", "20001-30000", "30001-40000", "40001-50000", "50001-100000"}
 
 func DeriveHolders(rows []HolderRow) []HolderWeek {
 	grouped := map[string][]HolderRow{}
@@ -400,6 +408,28 @@ func DeriveHolders(rows []HolderRow) []HolderWeek {
 		if allPeople && all {
 			p.People400 = number(people)
 		}
+		// A missing small level leaves the retail share empty without touching
+		// the large holders' reasons.
+		small, smallPeople, complete, counted := 0.0, 0.0, !duplicate, true
+		for _, level := range retailHolderLevels {
+			r, ok := by[level]
+			if !ok || r.Units == nil || *r.Units < 0 {
+				complete = false
+				break
+			}
+			small += *r.Units
+			if r.People == nil {
+				counted = false
+			} else {
+				smallPeople += *r.People
+			}
+		}
+		if complete && p.Total != nil && *p.Total > 0 && small <= *p.Total {
+			p.RetailRatio = number(small / *p.Total)
+			if counted {
+				p.RetailPeople = number(smallPeople)
+			}
+		}
 		p.People1000 = large.People
 		if len(result) > 0 {
 			prev := result[len(result)-1]
@@ -411,6 +441,9 @@ func DeriveHolders(rows []HolderRow) []HolderWeek {
 				}
 				if p.Ratio1000 != nil && prev.Ratio1000 != nil {
 					p.Change1000 = number((*p.Ratio1000 - *prev.Ratio1000) * 100)
+				}
+				if p.RetailRatio != nil && prev.RetailRatio != nil {
+					p.RetailChange = number((*p.RetailRatio - *prev.RetailRatio) * 100)
 				}
 			}
 		}

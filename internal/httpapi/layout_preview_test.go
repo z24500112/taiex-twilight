@@ -93,7 +93,18 @@ func TestSitePreview(t *testing.T) {
 	-- rounded to 100 lots) differ.
 	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
 	SELECT 'TaiwanStockHoldingSharesPer','2330',d::date,'16',jsonb_build_object('HoldingSharesLevel','total','people',1000,'unit',10012345+37000*row_number() OVER (ORDER BY d)),1
-	FROM generate_series(current_date-420,current_date,'1 day') d WHERE extract(isodow FROM d)=5;`)
+	FROM generate_series(current_date-420,current_date,'1 day') d WHERE extract(isodow FROM d)=5;
+	-- The levels of 100 lots or fewer, about 40% of the shares and moving
+	-- from week to week, for the 散戶 line of the margin panel.
+	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+	SELECT 'TaiwanStockHoldingSharesPer','2330',t.date,l.key,jsonb_build_object('HoldingSharesLevel',l.level,'people',l.people,
+		'unit',round((t.payload->>'unit')::numeric*(l.share+CASE WHEN l.key='1' THEN 0.02*sin(extract(doy FROM t.date)/20) ELSE 0 END))),1
+	FROM dataset_records t CROSS JOIN (VALUES('0','1-999',0.02,5000),('1','1,000-5,000',0.20,3000),('2','5,001-10,000',0.06,400),
+		('3','10,001-15,000',0.03,120),('4','15,001-20,000',0.02,60),('5','20,001-30,000',0.02,40),('6','30,001-40,000',0.01,15),
+		('7','40,001-50,000',0.01,11),('8','50,001-100,000',0.03,20)) l(key,level,share,people)
+	WHERE t.dataset='TaiwanStockHoldingSharesPer' AND t.symbol='2330' AND t.record_key='16';
+	-- The source's rows carry their statistics day, which groups them into weeks.
+	UPDATE dataset_records SET payload=payload||jsonb_build_object('date',date::text) WHERE dataset='TaiwanStockHoldingSharesPer' AND symbol='2330';`)
 	// A finished Pine Screener scan: two stocks pass, one failed to run.
 	f.sql(t, `WITH job AS (INSERT INTO jobs(kind,state,done,total) VALUES('screening','completed',3,3) RETURNING id),
 	run AS (INSERT INTO screening_runs(user_id,job_id,requested_date,date,definition,engine_version,revision,completed_at)
