@@ -4,7 +4,7 @@ import {gunzipSync} from 'node:zlib'
 import {messagesFromCSV} from '../tests/browser/pine-logs.cjs'
 
 const receipt='pine-site-taiwan-quarterly-precision-20261203.json'
-const receiptHash='032b0b8b439caa6c4730ec19eefde7ce23d4022d1999979f721ec02b6eaf53df'
+const receiptHash='7721d5a1b96d1cc4931bf9499b0ae4139ddf28e89b0fc95a5ebafb634405ac35'
 const digest=data=>createHash('sha256').update(data).digest('hex')
 const frameList=['1D','1W','1M','1','5','10','15','30','60']
 const body=({runtime_sha256,renderer_sha256,...rest})=>rest

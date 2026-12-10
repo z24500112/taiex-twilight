@@ -7,7 +7,7 @@
     "daily": "44a3a3df804137e07fcbdf0a89a787ebe1ff7f8210a54aea1d3888ab9b64f81d",
     "higher": "8dde313d4415bd7d573c0e5e28714383dbf04b035e192085a2c968822dab22fa"
   },
-  "runtime_sha256": "42fe10954b510faa6866a2e8bcd51598498e121c10c3cc5ba15126ea872754bc",
+  "runtime_sha256": "b71af68e07dbdd0c862abcb3d04cac3a760a8897fccf69545d8734573316cc00",
   "method": "static-legacy-parameter-updates",
   "referenceDecimals": 10,
   "inputSchemas": {
