@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { fmt, labels, post, type Row } from '../api'
-import { applyHornShortcut, clean, describe, fresh, foreignTrustPeriods, foreignTrustShortcuts, foreignTrustTop, hornFields, hornShortcut, keyed, conditionError, toggleForeignTrustShortcut, type Condition } from '../conditions'
+import { applyShortcuts, clean, describe, fresh, keyed, conditionError, type Condition } from '../conditions'
+import { QuickApplyDialog, appliedShortcutNames } from './QuickApplyDialog'
 import { publicText } from '../display'
 import { capitalTierNames } from './Capital'
 import { ConditionEditor } from './ConditionEditor'
@@ -50,6 +51,7 @@ export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
   // round's (the default is the same close above SMA 20).
   const [added, setAdded] = useState<Condition>(() => keyed({ op: 'and', children: [] }))
   const empty = !added.children?.length
+  const [quickApply, setQuickApply] = useState<HTMLElement | null>(null), quickNames = appliedShortcutNames(added)
   const [busy, setBusy] = useState(false), [error, setError] = useState('')
   const { run, date, definition, trigger, range } = source
   // The whole range refines every trading day from that day's own matches.
@@ -104,27 +106,21 @@ export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
       <section className="refine-section refine-added" aria-labelledby="refine-added-title">
         <h3 id="refine-added-title">本輪新增條件</h3>
         <p className="small-note">新清單只保留同時符合上一輪條件與以下條件的股票。</p>
-        <div className="horn-shortcuts" role="group" aria-label="布林喇叭一鍵條件">
-          {hornFields.map(field => <button key={field} type="button" disabled={busy || !fields.some(f => f.id === field)}
-            aria-pressed={hornShortcut(added)?.left?.field === field}
-            onClick={() => setAdded(applyHornShortcut(added, field, false))}>
-            {field === 'boll_bull_horn' ? '布林多喇叭' : '布林空喇叭'}</button>)}
-          {hornShortcut(added) && definition.horn_lookback && <small>P2 喇叭回看 {definition.horn_lookback} 根（沿用上一輪）</small>}
-        </div>
-        <div className="horn-shortcuts" role="group" aria-label="外投本比一鍵條件">
-          {foreignTrustPeriods.map(period => <button key={period} type="button" disabled={busy || !fields.some(f => f.id === `foreign_trust_rank${period}`)}
-            aria-pressed={foreignTrustShortcuts(added).includes(period)}
-            onClick={() => setAdded(toggleForeignTrustShortcut(added, period, false))}>
-            {period}日外投本比前{foreignTrustTop}</button>)}
+        <div className="horn-shortcuts quick-apply-row">
+          <button type="button" aria-haspopup="dialog" disabled={busy} onClick={e => setQuickApply(e.currentTarget)}>快速套用</button>
+          <span className="quick-apply-applied">{quickNames.length ? `已套用：${quickNames.join('、')}` : '布林喇叭、外投本比前 15 名等常用條件，在這裡一次勾選'}</span>
         </div>
         {empty ? <div className="refine-empty">
-          <p>尚未新增條件。可用上方一鍵條件，或自行新增比較條件。</p>
+          <p>尚未新增條件。可用上方的「快速套用」，或自行新增比較條件。</p>
           <button type="button" disabled={busy} onClick={() => setAdded({ ...added, children: [fresh()] })}>＋新增條件</button>
         </div> : <ConditionEditor value={added} onChange={setAdded} fields={fields} />}
         {!problem && <p className="condition-summary">{describe(added, fields as any)}</p>}
       </section>
       {error && <p className="notice error" role="alert">{error}</p>}
     </div>
+    {quickApply && <QuickApplyDialog condition={added} fields={fields} trigger={quickApply}
+      lookback={{ value: definition.horn_lookback ?? 60, editable: false, note: definition.horn_lookback ? `P2 喇叭回看 ${definition.horn_lookback} 根（沿用上一輪）` : undefined }}
+      onClose={() => setQuickApply(null)} onApply={wanted => { setAdded(applyShortcuts(added, wanted, false).condition); setQuickApply(null) }} />}
     <footer>
       {empty && <span className="small-note">請先新增至少一條條件</span>}
       <button type="button" disabled={busy} onClick={onClose}>取消</button>

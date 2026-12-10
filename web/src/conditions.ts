@@ -50,6 +50,47 @@ export function toggleForeignTrustShortcut(root:Condition,period:number,prefille
  const children=root.children||[]
  return children.some(c=>foreignTrustCondition(c,period))?{...root,children:children.filter(c=>!foreignTrustCondition(c,period))}:{...root,children:[...children,item]}
 }
+// The horn condition a shortcut added leaves the tree; the other conditions stay.
+function removeHornShortcut(root:Condition):Condition{
+ const target=hornShortcut(root)
+ if(!target)return root
+ if(root===target)return keyed({op:'and',children:[]})
+ const strip=(node:Condition):Condition=>node.children?{...node,children:node.children.filter(c=>c!==target).map(strip)}:node
+ return strip(root)
+}
+// 快速套用：the ready-made conditions the picker offers, by group. Items that
+// share a choice exclude each other (a stock is judged on one horn at a time).
+export type QuickShortcut={id:string;group:string;label:string;description:string;fields:string[];choice?:string}
+export const quickShortcuts:QuickShortcut[]=[
+ {id:'boll_bull_horn',group:'技術面',label:'布林多喇叭',description:'日 K 布林 20 期／2 倍標準差：前一根帶寬排名在最低 20% 內，當根收盤達到上升的上軌',fields:['boll_bull_horn'],choice:'boll_horn'},
+ {id:'boll_bear_horn',group:'技術面',label:'布林空喇叭',description:'日 K 布林 20 期／2 倍標準差：前一根帶寬排名在最低 20% 內，當根收盤達到下降的下軌',fields:['boll_bear_horn'],choice:'boll_horn'},
+ ...foreignTrustPeriods.map(period=>({id:`foreign_trust_top${period}`,group:'籌碼面',label:`${period}日外投本比前${foreignTrustTop}`,
+  description:`外資＋投信近 ${period} 日買超張數 ÷ 發行張數，在全部上市、上櫃股票中排名前 ${foreignTrustTop}；套用後名次可在條件裡改成 100 等`,fields:[`foreign_trust_rank${period}`]})),
+]
+const foreignTrustShortcutID=(period:number)=>`foreign_trust_top${period}`
+// The picker's items the conditions hold now.
+export function appliedShortcuts(root:Condition):string[]{
+ const horn=hornShortcut(root)?.left?.field,periods=foreignTrustShortcuts(root)
+ return quickShortcuts.map(item=>item.id).filter(id=>id===horn||periods.some(period=>foreignTrustShortcutID(period)===id))
+}
+// Brings the conditions to the picked items: adds what is newly picked and
+// removes what is no longer. An untouched new template starts over with the
+// first item added. added and removed list the 外投本比 periods that changed,
+// for the result order.
+export function applyShortcuts(root:Condition,wanted:string[],prefilled:boolean):{condition:Condition;added:number[];removed:number[]}{
+ let condition=root,untouched=prefilled
+ const had=hornShortcut(root)?.left?.field,horn=hornFields.find(field=>wanted.includes(field))
+ if(horn&&horn!==had){condition=applyHornShortcut(condition,horn,untouched);untouched=false}
+ else if(!horn&&had)condition=removeHornShortcut(condition)
+ const before=foreignTrustShortcuts(root),added:number[]=[],removed:number[]=[]
+ for(const period of foreignTrustPeriods){
+  const want=wanted.includes(foreignTrustShortcutID(period))
+  if(want===before.includes(period))continue
+  condition=toggleForeignTrustShortcut(condition,period,untouched&&want)
+  if(want){added.push(period);untouched=false}else removed.push(period)
+ }
+ return {condition,added,removed}
+}
 export function clean(c:Condition):Condition{const {_key,children,...rest}=c;return {...rest,...(c.children?{children:c.children.map(clean)}:{})}}
 export function changeGroup(c:Condition,op:string):Condition{
  if(c.op===op)return c

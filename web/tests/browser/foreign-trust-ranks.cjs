@@ -136,28 +136,65 @@ const percent = v => v == null ? '—' : (v * 100).toLocaleString('zh-TW', {mini
     assert.ok(fifth.length >= 5)
     assert.deepEqual(fifth, [...fifth].sort((a, b) => b - a))
 
-    // Quick screening: the one-click condition, its place changed to 3.
+    // Quick screening: 快速套用 opens a picker of the ready-made conditions.
     await page.getByRole('button', exact('快速選股')).click()
     const editor = page.locator('.screener-editor')
-    const group = editor.getByRole('group', {name: '外投本比一鍵條件'})
-    assert.deepEqual(await group.getByRole('button').allInnerTexts(), ['1日外投本比前15', '5日外投本比前15', '10日外投本比前15', '20日外投本比前15'])
-    const five = group.getByRole('button', exact('5日外投本比前15'))
-    assert.equal(await five.getAttribute('aria-pressed'), 'false')
-    await five.click()
-    assert.equal(await five.getAttribute('aria-pressed'), 'true')
-    assert.equal(await editor.locator('.condition-summary').innerText(), '全部符合 AND（5日外投本比全市場排名 小於等於 第 15 名）')
-    assert.equal(await editor.locator('.is-leaf').count(), 1)
+    const quick = editor.getByRole('button', exact('快速套用'))
+    const picker = page.getByRole('dialog', {name: '快速套用條件'})
+    const applied = editor.locator('.quick-apply-applied')
+    // Ticks and unticks items by name, then applies.
+    const pick = async (changes, lookback) => {
+      await quick.click()
+      await picker.waitFor()
+      for (const [name, on] of Object.entries(changes)) {
+        const box = picker.getByRole('checkbox', {name: new RegExp('^' + name)})
+        if (on) await box.check(); else await box.uncheck()
+      }
+      if (lookback) await picker.getByLabel('P2 喇叭回看').selectOption(lookback)
+      await picker.getByRole('button', exact('套用')).click()
+      await picker.waitFor({state: 'detached'})
+    }
+    assert.equal(await editor.locator('.horn-shortcuts button').count(), 1, 'one button for every ready-made condition')
+    await quick.click()
+    await picker.waitFor()
+    assert.deepEqual(await picker.locator('legend').allInnerTexts(), ['技術面', '籌碼面'])
+    assert.deepEqual(await picker.locator('.quick-apply-item b').allInnerTexts(),
+      ['布林多喇叭', '布林空喇叭', '1日外投本比前15', '5日外投本比前15', '10日外投本比前15', '20日外投本比前15'])
+    assert.equal(await picker.getByRole('checkbox', {checked: true}).count(), 0)
+    assert.equal(await picker.getByLabel('P2 喇叭回看').isDisabled(), true, 'the horn setting waits for a horn')
+    // The two horns exclude each other; closing without applying changes nothing.
+    await picker.getByRole('checkbox', {name: /^布林多喇叭/}).check()
+    await picker.getByRole('checkbox', {name: /^布林空喇叭/}).check()
+    assert.equal(await picker.getByRole('checkbox', {name: /^布林多喇叭/}).isChecked(), false)
+    assert.equal(await picker.getByLabel('P2 喇叭回看').isDisabled(), false)
+    await shot('quick-apply-picker')
+    await page.keyboard.press('Escape')
+    await picker.waitFor({state: 'detached'})
+    assert.ok(await quick.evaluate(el => el === document.activeElement), 'focus returns to the button')
+    assert.equal(await editor.locator('.condition-summary').innerText(), '全部符合 AND（收盤價 大於 簡單移動平均線 SMA(20)）')
+    assert.match(await applied.innerText(), /一次勾選/)
+
+    // An untouched template starts over with the picked items: a horn with its setting, and a period.
+    await pick({'布林空喇叭': true, '5日外投本比前15': true}, '120')
+    assert.equal(await applied.innerText(), '已套用：布林空喇叭、5日外投本比前15')
+    assert.equal(await editor.locator('.condition-summary').innerText(), '全部符合 AND（布林空喇叭 等於 true 且 5日外投本比全市場排名 小於等於 第 15 名）')
+    assert.equal(await editor.locator('.is-leaf').count(), 2)
+    assert.equal(await editor.getByRole('combobox', {name: 'P2 喇叭回看'}).inputValue(), '120')
     assert.equal(await editor.getByLabel('預設排序依據').inputValue(), 'operand')
     assert.equal(await editor.getByLabel('選股排序方向').inputValue(), 'true')
-    // A second period joins the first; pressing it again takes it away.
-    const twenty = group.getByRole('button', exact('20日外投本比前15'))
-    await twenty.click()
+    // The picker opens on what the conditions hold; a second period joins, the horn leaves.
+    await quick.click()
+    assert.deepEqual(await picker.getByRole('checkbox', {checked: true}).evaluateAll(boxes => boxes.map(b => b.closest('label').querySelector('b').textContent)), ['布林空喇叭', '5日外投本比前15'])
+    await page.keyboard.press('Escape')
+    await pick({'布林空喇叭': false, '20日外投本比前15': true})
+    assert.equal(await applied.innerText(), '已套用：5日外投本比前15、20日外投本比前15')
     assert.equal(await editor.locator('.is-leaf').count(), 2)
-    await twenty.click()
+    assert.equal(await editor.getByRole('combobox', {name: 'P2 喇叭回看'}).count(), 0, 'no horn, no horn setting')
+    await pick({'20日外投本比前15': false})
     assert.equal(await editor.locator('.is-leaf').count(), 1)
-    assert.equal(await twenty.getAttribute('aria-pressed'), 'false')
+    // A place changed by hand stays the picker's item.
     await editor.locator('.is-leaf').getByLabel('比較值', {exact: true}).fill('3')
-    assert.equal(await five.getAttribute('aria-pressed'), 'true')
+    assert.equal(await applied.innerText(), '已套用：5日外投本比前15')
     assert.equal(await editor.locator('.condition-summary').innerText(), '全部符合 AND（5日外投本比全市場排名 小於等於 第 3 名）')
     await shot('screening-foreign-trust')
     const started = page.waitForResponse(r => r.url().endsWith('/screening-runs') && r.request().method() === 'POST')

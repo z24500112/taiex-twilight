@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {fresh,groupRoot,clean,changeGroup,describe,conditionError,formatConditionValue,fieldEvidenceText,applyHornShortcut,hornShortcut,foreignTrustShortcuts,toggleForeignTrustShortcut} from '../src/conditions.ts'
+import {fresh,groupRoot,clean,changeGroup,describe,conditionError,formatConditionValue,fieldEvidenceText,applyHornShortcut,hornShortcut,foreignTrustShortcuts,toggleForeignTrustShortcut,quickShortcuts,appliedShortcuts,applyShortcuts} from '../src/conditions.ts'
 const fields=[{id:'close',name:'收盤',unit:'元'},{id:'sma',name:'SMA',unit:'元'},{id:'m10',name:'主10',unit:'小數比例'},{id:'k',name:'K',unit:'0～100'}]
 test('horn shortcuts distinguish prefilled, saved and manually authored conditions',()=>{
  const first=groupRoot(fresh()), bull='boll_bull_horn',bear='boll_bear_horn'
@@ -92,4 +92,35 @@ test('外投本比 shortcuts add and remove a 前 15 名 condition for each peri
  assert.deepEqual(foreignTrustShortcuts(joined),[10])
  assert.equal(formatConditionValue(3,'名'),'第 3 名')
  assert.equal(formatConditionValue(1234,'名'),'第 1,234 名')
+})
+test('快速套用 brings the conditions to the picked items and leaves the member\'s own conditions alone',()=>{
+ assert.deepEqual(quickShortcuts.map(item=>item.id),['boll_bull_horn','boll_bear_horn','foreign_trust_top1','foreign_trust_top5','foreign_trust_top10','foreign_trust_top20'])
+ assert.deepEqual([...new Set(quickShortcuts.map(item=>item.group))],['技術面','籌碼面'])
+ // An untouched new template starts over with the first item; the others join it.
+ const start=groupRoot(fresh())
+ const picked=applyShortcuts(start,['boll_bear_horn','foreign_trust_top5','foreign_trust_top20'],true)
+ assert.deepEqual(clean(picked.condition),{op:'and',children:[
+  {op:'eq',shortcut:'boll_horn',left:{field:'boll_bear_horn'},right:{value:true}},
+  {op:'lte',left:{field:'foreign_trust_rank5'},right:{value:15}},{op:'lte',left:{field:'foreign_trust_rank20'},right:{value:15}}]})
+ assert.deepEqual([picked.added,picked.removed],[[5,20],[]])
+ assert.deepEqual(appliedShortcuts(picked.condition),['boll_bear_horn','foreign_trust_top5','foreign_trust_top20'])
+ // The same picks again change nothing.
+ const again=applyShortcuts(picked.condition,appliedShortcuts(picked.condition),false)
+ assert.equal(again.condition,picked.condition)
+ assert.deepEqual([again.added,again.removed],[[],[]])
+ // The other horn replaces the first; a period unticked leaves; the member's own condition stays.
+ const own={...picked.condition,children:[...picked.condition.children,fresh()]}
+ const changed=applyShortcuts(own,['boll_bull_horn','foreign_trust_top20','foreign_trust_top1'],false)
+ assert.deepEqual(appliedShortcuts(changed.condition),['boll_bull_horn','foreign_trust_top1','foreign_trust_top20'])
+ assert.deepEqual([changed.added,changed.removed],[[1],[5]])
+ assert.equal(changed.condition.children.length,4)
+ assert.ok(changed.condition.children.includes(own.children.at(-1)))
+ // Nothing picked takes every ready-made item out and keeps the rest.
+ const none=applyShortcuts(changed.condition,[],false)
+ assert.deepEqual(appliedShortcuts(none.condition),[])
+ assert.deepEqual(none.condition.children,[own.children.at(-1)])
+ assert.deepEqual(none.removed,[1,20])
+ // A saved template without the picker's items shows none.
+ assert.deepEqual(appliedShortcuts(start),[])
+ assert.equal(applyShortcuts(start,[],true).condition,start)
 })

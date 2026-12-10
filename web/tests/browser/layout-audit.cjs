@@ -90,6 +90,7 @@ const scenes = [
   {name: '個股頁-進階分析', open: async page => { await openStock(page); await page.getByRole('button', exact('進階分析')).click(); await page.waitForTimeout(4000); await settle(page) }},
   {name: '對話框-加入自選', open: async page => { await openStock(page); await page.getByRole('button', exact('加入自選')).click(); await page.getByRole('dialog', {name: '自選群組選擇'}).waitFor() }},
   {name: '對話框-批次加入', open: async page => { await openPage(page, '自選股'); await page.getByRole('button', exact('批次加入')).click(); await settle(page) }},
+  {name: '對話框-快速套用', open: async page => { await openPage(page, '快速選股'); await page.getByRole('button', exact('快速套用')).click(); await page.getByRole('dialog', {name: '快速套用條件'}).waitFor(); await settle(page) }},
   {name: '對話框-我的帳號', open: async page => { await page.getByRole('button', {name: /我的帳號/}).first().click(); await settle(page) }},
   {name: '選單-樣式', open: async page => { await page.locator('.topbar .theme-more').click(); await page.getByRole('menu', {name: '樣式'}).waitFor() }},
   {name: '登入頁', signedOut: true, open: async page => { await page.locator('.auth-shell').waitFor(); await settle(page) }},

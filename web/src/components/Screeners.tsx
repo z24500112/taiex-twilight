@@ -16,7 +16,8 @@ import { ScreeningWatchDialog, type ScreeningWatchSource } from './ScreeningWatc
 import { ScreeningHistory } from './ScreeningHistory'
 import './Screeners.css'
 import {GroupChoices} from './WatchGroups'
-import {applyHornShortcut,hornFields,hornShortcut,groupRoot,clean,describe,operandText,conditionError,foreignTrustPeriods,foreignTrustShortcuts,foreignTrustTop,toggleForeignTrustShortcut,type Condition} from '../conditions'
+import {applyShortcuts,hornFields,groupRoot,clean,describe,operandText,conditionError,foreignTrustShortcuts,type Condition} from '../conditions'
+import { QuickApplyDialog, appliedShortcutNames } from './QuickApplyDialog'
 function editable(d:Row){return {horn_lookback:60,...d,condition:groupRoot(d.condition)}}
 // The earlier rounds of a refined screening, oldest first, read from each
 // run's parent_run_id.
@@ -51,6 +52,8 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const [exportScope,setExportScope]=useState<'day'|'range'>('day')
  const [finishedRun,setFinishedRun]=useState(0)
  const editor=useRef<HTMLElement>(null)
+ // 快速套用's button while its picker is open.
+ const [quickApply,setQuickApply]=useState<HTMLElement|null>(null)
  // A result opened from the record list is brought into view.
  const resultSection=useRef<HTMLElement>(null),[opened,setOpened]=useState(0)
  useEffect(()=>{if(opened)resultSection.current?.scrollIntoView({block:'start'})},[opened])
@@ -88,6 +91,18 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  }
  const error=groupError||conditionError(d.condition,fields as any)
  const used=new Set<string>();const walk=(c:Condition)=>{if(c.left?.field)used.add(c.left.field);if(c.right?.field)used.add(c.right.field);c.children?.forEach(walk)};walk((progress.data?.definition?.condition||d.condition) as Condition);const currentFields=new Set<string>();const currentWalk=(c:Condition)=>{if(c.left?.field)currentFields.add(c.left.field);if(c.right?.field)currentFields.add(c.right.field);c.children?.forEach(currentWalk)};currentWalk(d.condition)
+ const quickNames=appliedShortcutNames(d.condition)
+ // The picked items replace the ready-made ones in the conditions. The results
+ // list from the largest 外投本比 share down: the first period just added, or,
+ // when the period the list was sorted by is taken out, one still kept.
+ const applyQuick=(wanted:string[],lookback:number)=>{
+   const {condition,added,removed}=applyShortcuts(d.condition,wanted,id===0&&d._prefilled)
+   const share=(period:number)=>`foreign_trust_capital${period}`,kept=foreignTrustShortcuts(condition)
+   const sorted=added.length?added[0]:removed.some(period=>d.sort?.field===share(period))&&kept.length?kept[0]:0
+   setD({...d,...(condition===d.condition?{}:{_prefilled:false}),condition,horn_lookback:lookback,
+     ...(sorted?{sort:{field:share(sorted)},descending:true,sort_capital:false}:{})})
+   setQuickApply(null)
+ }
  const resultLookback=hornFields.some(field=>used.has(field)) ? progress.data?.definition?.horn_lookback as 60|120|undefined : undefined
  const openResultStock=(symbol:string,date:string)=>openStock(symbol,date,resultLookback)
  const counts=day||{}
@@ -175,34 +190,14 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
    </>}
  </div>}
  <CapitalFilter value={d.capital_tiers||[]} onChange={capital_tiers=>setD({...d,capital_tiers})}/><h3>多條件選股</h3>
- <div className="horn-shortcuts" role="group" aria-label="布林喇叭一鍵條件">
-   {hornFields.map(field=><button key={field} type="button" disabled={busy || !fields.some(f=>f.id===field)}
-     aria-pressed={hornShortcut(d.condition)?.left?.field===field}
-     onClick={()=>setD({...d,_prefilled:false,condition:applyHornShortcut(d.condition,field,id===0 && d._prefilled)})}>
-     {field==='boll_bull_horn'?'布林多喇叭':'布林空喇叭'}
-   </button>)}
-   <label className="horn-lookback">P2 喇叭回看
+ <div className="horn-shortcuts quick-apply-row">
+   <button type="button" aria-haspopup="dialog" disabled={busy} onClick={e=>setQuickApply(e.currentTarget)}>快速套用</button>
+   <span className="quick-apply-applied">{quickNames.length?`已套用：${quickNames.join('、')}`:'布林喇叭、外投本比前 15 名等常用條件，在這裡一次勾選'}</span>
+   {hornFields.some(field=>currentFields.has(field))&&<label className="horn-lookback">P2 喇叭回看
      <select value={d.horn_lookback??60} disabled={busy} onChange={e=>setD({...d,horn_lookback:Number(e.target.value)})}>
        <option value={60}>60 根</option><option value={120}>120 根</option>
      </select>
-   </label>
-   <small>日 K · 布林 20 期／2 倍標準差 · 前一根帶寬排名 ≤ 20%</small>
- </div>
- <div className="horn-shortcuts" role="group" aria-label="外投本比一鍵條件">
-   {foreignTrustPeriods.map(period=>{
-     const pressed=foreignTrustShortcuts(d.condition).includes(period),share=(n:number)=>`foreign_trust_capital${n}`
-     // The results list from the largest share down: the period just added,
-     // or, when the period the list was sorted by is removed, one still kept.
-     return <button key={period} type="button" disabled={busy || !fields.some(f=>f.id===`foreign_trust_rank${period}`)} aria-pressed={pressed}
-       onClick={()=>{
-         const condition=toggleForeignTrustShortcut(d.condition,period,id===0 && d._prefilled),kept=foreignTrustShortcuts(condition)
-         const sorted=pressed?(d.sort?.field===share(period)&&kept.length?kept[0]:0):period
-         setD({...d,_prefilled:false,condition,...(sorted?{sort:{field:share(sorted)},descending:true,sort_capital:false}:{})})
-       }}>
-       {period}日外投本比前{foreignTrustTop}
-     </button>
-   })}
-   <small>外資＋投信買超張數 ÷ 發行張數 · 全部上市、上櫃股票排名 · 名次可在下方條件改成 100 等</small>
+   </label>}
  </div>
  <AdminOnly><p className="small-note">大戶比例輸入百分比，週增減輸入百分點；五期均量百分比 150% 代表當根量為含當根均5的 1.5 倍；成交量均5／均20以張輸入。原「前20根均量」條件不含當根。大戶週資料依統計日對齊，未驗證歷史發布時間，僅供研究選股；前 N 期及期間運算依日 K 根數。</p></AdminOnly><ConditionEditor value={d.condition} onChange={condition=>setD({...d,_prefilled:false,condition})} fields={fields}/><p className="condition-summary">{describe(d.condition,fields as any)}</p><h3>預設排序</h3><select aria-label="預設排序依據" value={d.sort_capital?"capital":"operand"} onChange={e=>setD({...d,sort_capital:e.target.value==="capital"})}><option value="operand">條件欄位</option><option value="capital">股本</option></select>{!d.sort_capital&&<OperandEditor value={d.sort} onChange={sort=>setD({...d,sort})} fields={fields}/>}<select aria-label="選股排序方向" value={String(d.descending)} onChange={e=>setD({...d,descending:e.target.value==='true'})}><option value="true">由大到小</option><option value="false">由小到大</option></select>
  {dateError&&<p role="status" className="small-note">{dateError}</p>}
@@ -282,6 +277,8 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
    fields={fields} onClose={()=>setDetail(null)} openStock={openResultStock}/>}
  {refineSource&&<ScreeningRefineDialog source={refineSource} fields={fields} onClose={()=>setRefineSource(null)}
    onStarted={(next,job)=>{selectRun(next,refineSource.date);notify(`二次篩選 #${next} 已排入工作 #${job}`)}}/>}
+ {quickApply&&<QuickApplyDialog condition={d.condition} fields={fields} trigger={quickApply}
+   lookback={{value:d.horn_lookback??60,editable:true}} onClose={()=>setQuickApply(null)} onApply={applyQuick}/>}
  {watchSource&&<ScreeningWatchDialog source={watchSource} onClose={()=>setWatchSource(null)} onDone={notify}/>}
  </>
 }

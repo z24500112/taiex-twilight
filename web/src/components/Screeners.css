@@ -112,3 +112,14 @@
 .screening-history-table tr[aria-current] { background: var(--n-27); }
 .screening-history-condition { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 220px; max-width: 520px; white-space: normal; overflow-wrap: anywhere; }
 .screening-history .pagination { margin-top: 10px; }
+.quick-apply-row .quick-apply-applied { color: var(--muted); font-size: 12px; }
+.quick-apply { width: min(560px, calc(100% - 24px)); }
+.quick-apply-group { display: grid; gap: 8px; min-width: 0; margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; }
+.quick-apply-group legend { padding: 0 6px; font-size: 13px; font-weight: 600; }
+.quick-apply .quick-apply-item { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 6px 4px; border-radius: 6px; font-size: 13px; color: inherit; cursor: pointer; }
+.quick-apply .quick-apply-item:hover { background: var(--n-27); }
+.quick-apply .quick-apply-item input { margin-top: 2px; }
+.quick-apply .quick-apply-item span { display: grid; gap: 3px; min-width: 0; }
+.quick-apply .quick-apply-item small { font-size: 11px; line-height: 1.5; color: var(--muted); white-space: normal; }
+.quick-apply .horn-lookback { margin: 4px 0 0 32px; font-size: 12px; }
+.quick-apply > footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
