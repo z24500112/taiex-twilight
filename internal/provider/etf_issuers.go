@@ -167,7 +167,8 @@ func (o *Official) CathayPortfolio(ctx context.Context, fundCode string, day tim
 }
 
 // ParseCathayPortfolio reads 國泰's portfolio of ticker at day: the page
-// states no date of its own. A portfolio without stocks is nil.
+// states no date of its own. A portfolio without stocks, or a day before the
+// ETF existed ("查無資料"), is nil.
 func ParseCathayPortfolio(body []byte, ticker string, day time.Time) (*ETFPortfolio, error) {
 	var page struct {
 		Result []struct {
@@ -175,7 +176,11 @@ func ParseCathayPortfolio(body []byte, ticker string, day time.Time) (*ETFPortfo
 			Volumn    string `json:"volumn"`
 			Weights   string `json:"weights"`
 		} `json:"result"`
-		Success *bool `json:"success"`
+		Success       *bool  `json:"success"`
+		ReturnMessage string `json:"returnMessage"`
+	}
+	if err := json.Unmarshal(body, &page); err == nil && page.Success != nil && !*page.Success && strings.Contains(page.ReturnMessage, "查無") {
+		return nil, nil
 	}
 	if err := json.Unmarshal(body, &page); err != nil || (page.Success != nil && !*page.Success) {
 		return nil, fmt.Errorf("國泰投信投資組合格式不符")

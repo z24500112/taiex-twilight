@@ -50,6 +50,10 @@ func TestParseCathayPortfolio(t *testing.T) {
 	if p, err = ParseCathayPortfolio([]byte(`{"result":[],"success":true}`), "00878", day); err != nil || p != nil {
 		t.Fatal("no stocks", p, err)
 	}
+	// A day before the ETF existed (00400A on 2024-12-31).
+	if p, err = ParseCathayPortfolio([]byte(`{"result":null,"returnCode":"4005","success":false,"returnMessage":"查無資料"}`), "00400A", day); err != nil || p != nil {
+		t.Fatal("before the ETF", p, err)
+	}
 	if _, err = ParseCathayPortfolio([]byte(`{"result":{"FundCode":["required"]},"success":false}`), "00878", day); err == nil {
 		t.Fatal("an error page accepted")
 	}
