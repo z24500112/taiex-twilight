@@ -137,7 +137,9 @@ function layoutIssues({theme, only}) {
   // 5. Tables: header and body share column edges; numbers align one way.
   for (const table of all.filter(el => el.tagName === 'TABLE')) {
     const head = table.tHead?.rows[table.tHead.rows.length - 1], body = table.tBodies[0]?.rows[0]
-    if (head && body && head.cells.length === body.cells.length && ![...head.cells, ...body.cells].some(c => c.colSpan > 1)) {
+    // A table laid out as cards on a phone hides its header: nothing to line up.
+    const shown = el => el.getBoundingClientRect().width > 0 && style(el).display !== 'none'
+    if (head && body && shown(head) && head.cells.length === body.cells.length && ![...head.cells, ...body.cells].some(c => c.colSpan > 1)) {
       for (let i = 0; i < head.cells.length; i++) {
         const h = head.cells[i].getBoundingClientRect(), d = body.cells[i].getBoundingClientRect()
         if (Math.abs(h.left - d.left) > 1 || Math.abs(h.right - d.right) > 1) { add('column', head.cells[i], `第 ${i + 1} 欄表頭與內容邊界差 ${Math.round(Math.max(Math.abs(h.left - d.left), Math.abs(h.right - d.right)))}px`); break }

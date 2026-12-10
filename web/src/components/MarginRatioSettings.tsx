@@ -28,11 +28,12 @@ export function MarginRatioSettings({notify}: {notify?: (s: string) => void}) {
     <div className="panel-header"><div><h2>各股本級距的門檻</h2><p>股本級距與個股頁顯示的相同：大型股 50 億元以上、小型股 10 億元以下</p></div></div>
     <form className="panel-body" onSubmit={save}>
       {error && <p className="notice error">{error}</p>}
+      {/* On a phone each tier is a card: its three levels one under another, each named, without scrolling sideways. */}
       <div className="table-scroll"><table className="margin-settings-table">
         <thead><tr><th scope="col">股本級距</th>{fields.map(([k, label]) => <th scope="col" key={k}>{label}</th>)}</tr></thead>
         <tbody>{tiers.map(t => <tr key={t.id}>
           <th scope="row">{t.name}<small>{t.range}</small></th>
-          {fields.map(([k, label]) => <td key={k}><div className="input-unit"><input type="number" aria-label={`${t.name}${label}`} min={k === 'floor' ? 0 : 0.01} max="100" step="0.01" required
+          {fields.map(([k, label]) => <td key={k} data-label={label}><div className="input-unit"><input type="number" aria-label={`${t.name}${label}`} min={k === 'floor' ? 0 : 0.01} max="100" step="0.01" required
             value={Number.isFinite(t[k]) ? t[k] : ''} onChange={e => set(t.id, k, e.target.value === '' ? NaN : Number(e.target.value))}/><span>%</span></div></td>)}
         </tr>)}</tbody>
       </table></div>
