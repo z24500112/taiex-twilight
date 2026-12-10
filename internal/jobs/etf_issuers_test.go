@@ -77,7 +77,7 @@ func TestSyncETFIssuerHoldings(t *testing.T) {
 	// 00982A matches no MOPS fund (none of 群益's imported): a day later.
 	var unmatched string
 	s.DB.QueryRow(ctx, `SELECT COALESCE(error,'') FROM etf_issuer_imports WHERE ticker='00982A' AND quarter_end='2026-09-30' AND imported_at IS NULL`).Scan(&unmatched)
-	if skipped != 2 || unmatched != "對不到觀測站的基金" {
+	if skipped != 2 || unmatched != "對不到觀測站或投信投顧公會的基金" {
 		t.Fatal("skipped", skipped, "unmatched", unmatched)
 	}
 	var message string
@@ -101,7 +101,10 @@ func TestSyncETFIssuerHoldingsMoreIssuers(t *testing.T) {
   ('2026-09-30','A00022','復華台灣科技優息ETF證券投資信託基金','2454',3.10,1),('2026-09-30','A00022','復華台灣科技優息ETF證券投資信託基金','2317',2.50,1),
   ('2026-09-30','A00022','復華台灣科技優息ETF證券投資信託基金','2382',2.50,1);
  INSERT INTO calendar(market,date,is_open,source) VALUES('all','2026-09-30',true,'t'),('all','2026-10-01',true,'t');
- INSERT INTO etf_quarter_imports(quarter_end) VALUES('2026-09-30')`); err != nil {
+ INSERT INTO etf_quarter_imports(quarter_end) VALUES('2026-09-30');
+ INSERT INTO sitca_fund_holdings(quarter_end,company,fund,symbol,kind,amount,nav_percent,revision) VALUES
+  ('2026-09-30','A0025','永豐台灣ESG永續優質ETF基金','2330','國內上市',91200000,9.12,1),('2026-09-30','A0025','永豐台灣ESG永續優質ETF基金','2884','國內上市',50100000,5.01,1),
+  ('2026-09-30','A0025','永豐臺灣加權ETF基金','2330','國內上市',91000000,9.10,1)`); err != nil {
 		t.Fatal(err)
 	}
 	asked := map[string]string{}
@@ -117,6 +120,10 @@ func TestSyncETFIssuerHoldingsMoreIssuers(t *testing.T) {
 			// It leaves out 2382 (2.50% of net assets in MOPS's report).
 			return &provider.ETFPortfolio{Issuer: issuer, Ticker: ticker, TradeDate: "2026-09-30", Shares: map[string]float64{"2357": 6445000, "2454": 1, "2317": 1},
 				Weights: map[string]float64{"2357": 3.966, "2454": 3.1, "2317": 2.5}}, nil
+		case "00888":
+			// Not in MOPS's reports: IN2630's fund lists the same two positions of 1% and more.
+			return &provider.ETFPortfolio{Issuer: issuer, Ticker: ticker, TradeDate: "2026-09-30", Shares: map[string]float64{"2330": 100000, "2884": 900000, "5880": 10},
+				Weights: map[string]float64{"2330": 9.12, "2884": 5.01, "5880": 0.3}}, nil
 		}
 		// 大華銀's fund is not among the imported MOPS funds here.
 		return &provider.ETFPortfolio{Issuer: issuer, Ticker: ticker, TradeDate: "2026-09-30", Shares: map[string]float64{"2887": 299194380},
@@ -135,8 +142,15 @@ func TestSyncETFIssuerHoldingsMoreIssuers(t *testing.T) {
 	s.DB.QueryRow(ctx, `SELECT error FROM etf_issuer_imports WHERE ticker='00929' AND imported_at IS NOT NULL AND row_count=0
   AND NOT EXISTS(SELECT 1 FROM etf_issuer_holdings WHERE ticker='00929')`).Scan(&fuhwa)
 	var unmatched string
-	s.DB.QueryRow(ctx, `SELECT string_agg(DISTINCT COALESCE(error,''),',') FROM etf_issuer_imports WHERE ticker IN('00918','00915','00939','00888') AND imported_at IS NULL`).Scan(&unmatched)
-	if nomura != "野村臺灣創新科技50 ETF證券投資信託基金" || fuhwa != "投資組合不完整：少列占淨值 2.50% 的股票" || unmatched != "對不到觀測站的基金" {
+	s.DB.QueryRow(ctx, `SELECT string_agg(DISTINCT COALESCE(error,''),',') FROM etf_issuer_imports WHERE ticker IN('00918','00915','00939') AND imported_at IS NULL`).Scan(&unmatched)
+	// 00888 is saved under its IN2630 fund, every stock of its portfolio.
+	var sinopac string
+	var held int
+	s.DB.QueryRow(ctx, `SELECT min(fund),count(*) FROM etf_issuer_holdings WHERE ticker='00888'`).Scan(&sinopac, &held)
+	if sinopac != "永豐台灣ESG永續優質ETF基金" || held != 3 {
+		t.Fatal("00888", sinopac, held)
+	}
+	if nomura != "野村臺灣創新科技50 ETF證券投資信託基金" || fuhwa != "投資組合不完整：少列占淨值 2.50% 的股票" || unmatched != "對不到觀測站或投信投顧公會的基金" {
 		t.Fatal(nomura, fuhwa, unmatched)
 	}
 }

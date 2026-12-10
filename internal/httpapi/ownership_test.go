@@ -137,6 +137,34 @@ func TestOwnershipTrustETFBase(t *testing.T) {
 	}
 }
 
+// An ETF that MOPS's quarterly reports leave out has its issuer's portfolio
+// named after its IN2630 fund: in the issuer base it replaces that fund's
+// amount. 2317 at 100: the two IN2630 funds hold 500 and 900 lots; 元大台灣
+// 高股息's portfolio holds 1,234,000 shares instead of its 900 lots.
+func TestOwnershipTrustIssuerOfAnIN2630Fund(t *testing.T) {
+	f := recoverySetup(t)
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('2317','鴻海','twse','stock');
+ INSERT INTO calendar(market,date,is_open,source) VALUES('all','2026-09-30',true,'test'),('all','2026-10-01',true,'test');
+ INSERT INTO prices(symbol,date,close,volume,market,source,revision) VALUES('2317','2026-09-30',100,1,'twse','test',1),('2317','2026-10-01',101,1,'twse','test',1);
+ INSERT INTO institutional(symbol,date,trust_buy,trust_sell,dealer_buy,dealer_sell,foreign_buy,foreign_sell,source,revision) VALUES
+  ('2317','2026-09-30',0,0,0,0,0,0,'test',1),('2317','2026-10-01',2000,0,0,0,0,0,'test',1);
+ INSERT INTO sitca_imports(quarter_end,company,imported_at) VALUES('2026-09-30','A0005',now());
+ INSERT INTO sitca_fund_holdings(quarter_end,company,fund,symbol,kind,amount,nav_percent,revision) VALUES
+  ('2026-09-30','A0005','元大台灣卓越50基金','2317','國內上市',50000000,5.00,1),('2026-09-30','A0005','元大台灣高股息基金','2317','國內上市',90000000,3.00,1);
+ INSERT INTO etf_issuer_holdings(trade_date,issuer,ticker,fund,symbol,shares,nav,revision) VALUES
+  ('2026-09-30','yuanta','0056','元大台灣高股息基金','2317',1234000,1e9,1),('2026-09-30','sinopac','00888','永豐台灣ESG永續優質ETF基金','2317',777000,1e9,1);`)
+	code, out := otpHTTP(t, f.client, f.srv.URL, "GET", "/indicators/2317/ownership?start=2026-10-01&end=2026-10-01", nil)
+	if code != 200 {
+		t.Fatal(code, out)
+	}
+	p := out["items"].([]any)[0].(map[string]any)
+	// The reported base: 500 + 900 lots, then 2 bought. A portfolio named
+	// after no fund of the quarter's reports (00888 here) changes nothing.
+	if p["trust_hold"] != float64(1402) || p["trust_hold_issuer"] != float64(1736) {
+		t.Fatal("trust", p["trust_hold"], "issuer", p["trust_hold_issuer"])
+	}
+}
+
 // The dealers' running sum starts at the exchange's dealer tables before the
 // institutional history: 5 lots bought on 2012-04-27, 2 sold on 2012-05-02.
 func TestOwnershipDealerHistory(t *testing.T) {

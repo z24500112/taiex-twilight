@@ -165,7 +165,10 @@ func (s *Server) ownershipHoldings(ctx context.Context, symbol, end string, days
 	// holdings. A MOPS fund is priced with the net assets of the IN2630 fund
 	// of the same company whose reported percentages it matches (within 0.02
 	// points): amount / percent of its positions of 1% and more. A third base
-	// takes the ETFs whose issuers publish their portfolios by share instead.
+	// takes the ETFs whose issuers publish their portfolios by share instead:
+	// a portfolio named after a MOPS fund replaces that fund's IN2630 amount
+	// and smaller positions, one named after an IN2630 fund (an ETF MOPS
+	// leaves out) that fund's amount.
 	rows, err = s.S.DB.Query(ctx, `WITH complete AS(SELECT quarter_end FROM sitca_imports GROUP BY quarter_end HAVING bool_and(imported_at IS NOT NULL)),
  m AS(SELECT e.quarter_end,e.company,e.fund,e.symbol,e.ratio FROM etf_quarter_holdings e JOIN complete USING(quarter_end)
   WHERE e.quarter_end<=$2::date AND (e.quarter_end,e.company,e.fund) IN (SELECT quarter_end,company,fund FROM etf_quarter_holdings WHERE symbol=$1)),
@@ -176,7 +179,10 @@ func (s *Server) ownershipHoldings(ctx context.Context, symbol, end string, days
   WHERE m.symbol=$1 AND NOT EXISTS(SELECT 1 FROM sitca_fund_holdings s WHERE s.quarter_end=m.quarter_end AND s.company=b.sc AND s.fund=b.sf AND s.symbol=$1)),
  extra AS(SELECT quarter_end,sum(amount) amount FROM extra_f GROUP BY 1),
  covered AS(SELECT b.quarter_end,b.mf,b.sc,b.sf,h.shares FROM best b JOIN etf_issuer_holdings h ON h.fund=b.mf AND h.symbol=$1
-  AND h.trade_date=(SELECT max(date) FROM calendar WHERE is_open AND market='all' AND date<=b.quarter_end)),
+  AND h.trade_date=(SELECT max(date) FROM calendar WHERE is_open AND market='all' AND date<=b.quarter_end)
+  UNION ALL SELECT c.quarter_end,NULL,x.company,h.fund,h.shares FROM complete c JOIN etf_issuer_holdings h ON h.symbol=$1
+  AND h.trade_date=(SELECT max(date) FROM calendar WHERE is_open AND market='all' AND date<=c.quarter_end)
+  CROSS JOIN LATERAL(SELECT company FROM sitca_fund_holdings x WHERE x.quarter_end=c.quarter_end AND x.fund=h.fund LIMIT 1)x WHERE c.quarter_end<=$2::date),
  swap AS(SELECT c.quarter_end,sum(c.shares) shares,
   sum(COALESCE((SELECT sum(s.amount) FROM sitca_fund_holdings s WHERE s.quarter_end=c.quarter_end AND s.company=c.sc AND s.fund=c.sf AND s.symbol=$1),0)) sitca,
   sum(COALESCE((SELECT sum(x.amount) FROM extra_f x WHERE x.quarter_end=c.quarter_end AND x.fund=c.mf),0)) extra FROM covered c GROUP BY 1),

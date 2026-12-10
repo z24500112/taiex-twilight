@@ -212,6 +212,27 @@ func mopsFund(ctx context.Context, s *store.Store, quarter time.Time, company st
 	return fund, err
 }
 
+// sitcaFund names the fund of the company's IN2630 report whose positions of
+// 1% of net assets and more the portfolio's weights match, for an ETF that
+// MOPS's quarterly reports leave out (some ETFs with foreign stocks, and
+// funds in the quarter they were launched). IN2630 lists positions of 1%
+// and more only: every one of them must be in the portfolio.
+func sitcaFund(ctx context.Context, s *store.Store, quarter time.Time, company string, weights map[string]float64) (string, error) {
+	symbols, values := make([]string, 0, len(weights)), make([]float64, 0, len(weights))
+	for symbol, w := range weights {
+		symbols, values = append(symbols, symbol), append(values, w)
+	}
+	var fund string
+	err := s.DB.QueryRow(ctx, `SELECT h.fund FROM sitca_fund_holdings h LEFT JOIN unnest($3::text[],$4::float8[]) p(symbol,weight) USING(symbol)
+ WHERE h.quarter_end=$1 AND h.company='A'||right($2,4) AND h.nav_percent>0 GROUP BY h.fund
+ HAVING count(*)>=2 AND count(p.symbol)=count(*) AND avg(abs(h.nav_percent-p.weight))<=0.05
+ ORDER BY count(*) DESC,avg(abs(h.nav_percent-p.weight)) LIMIT 1`, quarter, company, symbols, values).Scan(&fund)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return "", nil
+	}
+	return fund, err
+}
+
 // syncETFIssuerHoldings reads the issuers' ETF portfolios at each quarter's
 // end since 2021 Q4, up to ten a call and for 25 seconds at most (it runs in
 // the worker's schedule loop), newest quarter first. The portfolio
@@ -273,10 +294,18 @@ func (w *Worker) syncETFIssuerHoldings(ctx context.Context, now time.Time) error
 			_, err = w.S.DB.Exec(ctx, `UPDATE etf_issuer_imports SET imported_at=now(),row_count=0,error='不含國內股票' WHERE issuer=$1 AND ticker=$2
  AND (quarter_end=$3 OR imported_at IS NULL AND NOT EXISTS(SELECT 1 FROM etf_issuer_holdings h WHERE h.issuer=$1 AND h.ticker=$2))`, issuer, ticker, quarter)
 		case issuer != "yuanta":
-			// A short name: the MOPS fund whose percentages it matches.
+			// A short name: the MOPS fund whose percentages it matches, or,
+			// for an ETF MOPS leaves out, the IN2630 fund.
 			var fund string
 			if fund, err = mopsFund(ctx, w.S, quarter, etfIssuers[issuer].company, p.Weights); err == nil && fund == "" {
-				_, err = w.S.DB.Exec(ctx, `UPDATE etf_issuer_imports SET error='對不到觀測站的基金',next_attempt=now()+interval '1 day' WHERE issuer=$1 AND ticker=$2 AND quarter_end=$3`, issuer, ticker, quarter)
+				if fund, err = sitcaFund(ctx, w.S, quarter, etfIssuers[issuer].company, p.Weights); err == nil && fund != "" {
+					p.Fund = fund
+					err = saveETFPortfolio(ctx, w.S, quarter, p)
+					break
+				}
+			}
+			if err == nil && fund == "" {
+				_, err = w.S.DB.Exec(ctx, `UPDATE etf_issuer_imports SET error='對不到觀測站或投信投顧公會的基金',next_attempt=now()+interval '1 day' WHERE issuer=$1 AND ticker=$2 AND quarter_end=$3`, issuer, ticker, quarter)
 				break
 			}
 			if err == nil {
