@@ -30,8 +30,20 @@ const institutionCheckMaxAbsent = 40
 // traded none of it that day.
 const institutionCheckSource = "official_check"
 
+// institutionDailyMarkets is the first day of the site's daily prices, whose
+// rows tell each stock's market of the day. Before it a row counts as listed
+// only if the stock's listing date is known and earlier, and its market
+// period of the day is an exchange: the provider also has the institutions'
+// trading on the emerging market (興櫃), which neither report covers, and
+// many stocks of today were emerging then (3081 on 2015-06-10, listed
+// 2015-07-22).
+const institutionDailyMarkets = "2021-08-02"
+
 type institutionCheckResult struct {
 	Fixed, Zeroed, Added, Filled int
+	// Unverified rows have trading and are in neither report, of a stock
+	// not known to have been on an exchange that day, nor known not to.
+	Unverified int
 }
 
 func (r institutionCheckResult) changed() int { return r.Fixed + r.Zeroed + r.Added + r.Filled }
@@ -128,6 +140,9 @@ func (w *Worker) institutionCheckStep(ctx context.Context, j job) error {
 		msg = "兩個交易所這一天都沒有法人日報，未核對"
 	default:
 		msg = fmt.Sprintf("已依官方日報核對：修正 %d 筆、歸零 %d 筆、補上 %d 筆、補齊自營商 %d 筆", result.Fixed, result.Zeroed, result.Added, result.Filled)
+		if result.Unverified > 0 {
+			msg += fmt.Sprintf("；另有 %d 檔日報沒列、但無法確定當天是否已上市櫃，未修改", result.Unverified)
+		}
 		if !tpexOK {
 			msg += "；這一天沒有上櫃日報（從 " + provider.TPExInstitutionsFirst + " 起），上櫃股票與官方沒列出的股票未核對"
 		} else if !twseOK {
@@ -140,13 +155,16 @@ func (w *Worker) institutionCheckStep(ctx context.Context, j job) error {
 type institutionRow struct {
 	values [6]*int64
 	source string
+	// listed is whether the stock was on an exchange that day: "listed",
+	// "other" (emerging, or not yet listed) or "unknown".
+	listed string
 }
 
 // reconcileInstitutions writes the reports' figures of a day where the
 // stored row differs or is missing, and zeroes a stored row with trading
-// that neither report lists (only when both reports are in: an OTC stock
-// is absent from the TWSE report). The days whose 外投本比 reads the day
-// are computed again.
+// that neither report lists, of a stock listed on an exchange that day (only
+// when both reports are in: an OTC stock is absent from the TWSE report).
+// The days whose 外投本比 reads the day are computed again.
 func (w *Worker) reconcileInstitutions(ctx context.Context, date string, twse map[string]provider.InstitutionFlow, twseOK bool, tpex map[string]provider.InstitutionFlow, tpexOK bool) (institutionCheckResult, error) {
 	var result institutionCheckResult
 	if !twseOK && !tpexOK {
@@ -183,14 +201,19 @@ func (w *Worker) reconcileInstitutions(ctx context.Context, date string, twse ma
 		}
 		rows.Close()
 		stored := map[string]institutionRow{}
-		rows, err = tx.Query(ctx, `SELECT symbol,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source FROM institutional WHERE date=$1`, date)
+		rows, err = tx.Query(ctx, `SELECT i.symbol,i.foreign_buy,i.foreign_sell,i.trust_buy,i.trust_sell,i.dealer_buy,i.dealer_sell,i.source,
+ CASE WHEN $1::date>=$2::date THEN CASE WHEN p.market IN ('twse','tpex') THEN 'listed' WHEN p.market IS NOT NULL THEN 'other' ELSE 'unknown' END
+ WHEN m.listed_on>$1::date THEN 'other'
+ WHEN m.listed_on<=$1::date AND COALESCE((SELECT x.market FROM market_periods x WHERE x.symbol=i.symbol AND x.from_date<=$1::date
+  AND (x.to_date IS NULL OR x.to_date>=$1::date) ORDER BY x.from_date DESC LIMIT 1),m.market) IN ('twse','tpex') THEN 'listed' ELSE 'unknown' END
+ FROM institutional i LEFT JOIN instruments m USING(symbol) LEFT JOIN prices p ON p.symbol=i.symbol AND p.date=i.date WHERE i.date=$1::date`, date, institutionDailyMarkets)
 		if err != nil {
 			return err
 		}
 		for rows.Next() {
 			var s string
 			var r institutionRow
-			if err = rows.Scan(&s, &r.values[0], &r.values[1], &r.values[2], &r.values[3], &r.values[4], &r.values[5], &r.source); err != nil {
+			if err = rows.Scan(&s, &r.values[0], &r.values[1], &r.values[2], &r.values[3], &r.values[4], &r.values[5], &r.source, &r.listed); err != nil {
 				rows.Close()
 				return err
 			}
@@ -233,6 +256,12 @@ func (w *Worker) reconcileInstitutions(ctx context.Context, date string, twse ma
 			absent := []string{}
 			for s, have := range stored {
 				if _, ok := official[s]; ok || same(have.values, [6]int64{}) {
+					continue
+				}
+				if have.listed != "listed" {
+					if have.listed == "unknown" {
+						result.Unverified++
+					}
 					continue
 				}
 				absent = append(absent, s)
