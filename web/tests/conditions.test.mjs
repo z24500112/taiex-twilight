@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {fresh,groupRoot,clean,changeGroup,describe,conditionError,formatConditionValue,fieldEvidenceText,applyHornShortcut,hornShortcut} from '../src/conditions.ts'
+import {fresh,groupRoot,clean,changeGroup,describe,conditionError,formatConditionValue,fieldEvidenceText,applyHornShortcut,hornShortcut,foreignTrustShortcuts,toggleForeignTrustShortcut} from '../src/conditions.ts'
 const fields=[{id:'close',name:'收盤',unit:'元'},{id:'sma',name:'SMA',unit:'元'},{id:'m10',name:'主10',unit:'小數比例'},{id:'k',name:'K',unit:'0～100'}]
 test('horn shortcuts distinguish prefilled, saved and manually authored conditions',()=>{
  const first=groupRoot(fresh()), bull='boll_bull_horn',bear='boll_bear_horn'
@@ -63,4 +63,33 @@ test('whole-lot fields retain precision selection and window evidence',()=>{
  const evidence=fieldEvidenceText(info)
  for(const text of ['整張累計','2026-10-13～2026-11-11','區間前15名重新排名','93,661,403 股'])assert.ok(evidence.includes(text))
  assert.equal(fieldEvidenceText({...info,rounding:undefined}),'籌碼截止 2026-11-11 · 近 20 個交易日 · 股數生效 2026-11-11')
+})
+test('外投本比 shortcuts add and remove a 前 15 名 condition for each period',()=>{
+ const rank={id:'foreign_trust_rank5',name:'5日外投本比全市場排名',unit:'名'}
+ // An untouched new template starts over with the condition alone.
+ const first=toggleForeignTrustShortcut(groupRoot(fresh()),5,true)
+ assert.deepEqual(clean(first),{op:'and',children:[{op:'lte',left:{field:'foreign_trust_rank5'},right:{value:15}}]})
+ assert.deepEqual(foreignTrustShortcuts(first),[5])
+ assert.equal(conditionError(first,[...fields,rank]),'')
+ assert.equal(describe(first,[...fields,rank]),'全部符合 AND（5日外投本比全市場排名 小於等於 第 15 名）')
+ // The user's own conditions stay; a second period joins them.
+ const custom=groupRoot(fresh())
+ const two=toggleForeignTrustShortcut(toggleForeignTrustShortcut(custom,1,false),20,false)
+ assert.equal(two.children.length,3)
+ assert.equal(two.children[0],custom.children[0])
+ assert.deepEqual(foreignTrustShortcuts(two),[1,20])
+ // A condition whose place the user changed to 100 is still the button's, and pressing again removes it.
+ const edited={...two,children:two.children.map(c=>c.left?.field==='foreign_trust_rank1'?{...c,right:{value:100}}:c)}
+ assert.deepEqual(foreignTrustShortcuts(edited),[1,20])
+ const removed=toggleForeignTrustShortcut(edited,1,false)
+ assert.deepEqual(foreignTrustShortcuts(removed),[20])
+ assert.equal(removed.children.length,2)
+ // Conditions joined by OR are kept whole beside the new one.
+ const either=groupRoot({op:'or',children:[fresh(),fresh()]})
+ const joined=toggleForeignTrustShortcut(either,10,false)
+ assert.equal(joined.op,'and')
+ assert.equal(joined.children[0],either)
+ assert.deepEqual(foreignTrustShortcuts(joined),[10])
+ assert.equal(formatConditionValue(3,'名'),'第 3 名')
+ assert.equal(formatConditionValue(1234,'名'),'第 1,234 名')
 })

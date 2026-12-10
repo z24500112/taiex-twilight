@@ -215,6 +215,11 @@ func load(ctx context.Context, s *store.Store, d Definition, inst Instrument, st
 		applyWholeInstitutionFields(input.Daily, chipDays(rows), inst)
 		input.Sources = append(input.Sources, map[string]any{"dataset": "institution_daily_lots", "algorithm": analysis.InstitutionLotVersion, "days": chipDays(rows)})
 	}
+	if needsForeignTrust(d) {
+		if err := applyForeignTrustFields(ctx, s, input.Daily, inst); err != nil {
+			return input, err
+		}
+	}
 	if (usesChartVolume(version) || version == IntervalEngineVersion) && needsInterval(d) {
 		whole := usesWholeChips(version) && needsWholeChips(d, true)
 		branches, err := loadIntervalFieldsRounded(ctx, s, input.Daily, chipDays(rows), inst, whole)

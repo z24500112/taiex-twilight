@@ -3,6 +3,7 @@ package research
 import (
 	"fmt"
 	"twstock/internal/analysis"
+	"twstock/internal/foreigntrust"
 )
 
 type Field struct {
@@ -64,6 +65,10 @@ func init() {
 			add("籌碼整張累計", "張", "正式法人／完整分點日明細", "daily", n, wholeChipID(actor.id, n, false), fmt.Sprintf("%s近%d日淨買賣超（整張累計，張）", actor.name, n))
 			add("籌碼整張累計", "小數比例", "正式法人／完整分點日明細與有效歷史股數", "daily", n, wholeChipID(actor.id, n, true), fmt.Sprintf("%s近%d日占股本（整張累計，%%）", actor.name, n))
 		}
+	}
+	for _, n := range foreigntrust.Periods {
+		add("法人與主力", "小數比例", "正式法人每日買進／賣出股數／截止日有效歷史股數", "daily", 1, ForeignTrustID(n, false), fmt.Sprintf("外資＋投信近%d日買超占股本（外投本比）", n))
+		add("法人與主力", "名", "全部上市、上櫃股票的外投本比", "daily", 1, ForeignTrustID(n, true), fmt.Sprintf("%d日外投本比全市場排名", n))
 	}
 	add("法人與主力", "交易日（賣超為負）", "institutional / effective_broker_daily", "daily", 1, "foreign_days", "外資連續買賣超天數", "trust_days", "投信連續買賣超天數", "dealer_days", "自營商連續買賣超天數", "broker_days", "主力連續買賣超天數")
 	add("其他籌碼", "張", "TaiwanStockMarginPurchaseShortSale", "daily", 1, "margin_balance", "融資餘額", "short_balance", "融券餘額", "margin_change", "融資餘額增減", "short_change", "融券餘額增減")
@@ -141,6 +146,15 @@ func init() {
 			f.StockOnly = chip.Capital
 			f.Algorithm = "daily-chip-capital-v1"
 			f.Availability = "包含截止日的市場交易日；不跳過缺漏日。當沖使用前一交易日正式籌碼"
+		}
+		if n, rank, ok := foreignTrustField(f.ID); ok {
+			f.StockOnly = true
+			f.Algorithm = foreigntrust.Algorithm
+			f.Availability = fmt.Sprintf("外資（含外資自營）與投信每日買進、賣出各自捨去不足一張後相減，近 %d 個市場交易日合計，除以截止日有效發行股數；有法人資料而該股當日沒有法人買賣時以 0 計。", n)
+			if rank {
+				f.Availability += "排名是當日全部上市、上櫃股票由大到小的名次（第 1 名占股本最高），不受選股範圍影響；選「小於等於」並輸入 15 即前 15 名。"
+			}
+			f.Availability += foreigntrust.First + " 起提供，ETF 不適用；當沖使用前一交易日的數值"
 		}
 		if chip, ok := wholeChipFieldByID(f.ID); ok {
 			f.StockOnly = chip.Capital

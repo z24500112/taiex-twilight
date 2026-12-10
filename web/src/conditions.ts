@@ -30,6 +30,26 @@ export function applyHornShortcut(root:Condition,field:HornField,prefilled:boole
  if(root.op==='and')return {...root,children:[...(root.children||[]),horn]}
  return {...keyed({op:'and'}),children:[root,horn]}
 }
+// 外投本比前 N 名：外資＋投信近 1／5／10／20 日買超占股本在全部上市、上櫃股票中的名次。
+export const foreignTrustPeriods=[1,5,10,20] as const
+export const foreignTrustTop=15
+const foreignTrustRank=(period:number)=>`foreign_trust_rank${period}`
+// A period's condition is recognised by its form, so it stays the button's
+// after the user changes how many places it keeps.
+const foreignTrustCondition=(c:Condition,period:number)=>c.op==='lte'&&c.left?.field===foreignTrustRank(period)&&!c.left.lag&&!c.left.aggregate&&typeof c.right?.value==='number'
+export function foreignTrustShortcuts(root:Condition):number[]{
+ const own=root.op==='and'?root.children||[]:[root]
+ return foreignTrustPeriods.filter(period=>own.some(c=>foreignTrustCondition(c,period)))
+}
+// Adds the period's 前 15 名 condition to the conditions that all must hold,
+// or removes it when it is there; an untouched new template starts over with it.
+export function toggleForeignTrustShortcut(root:Condition,period:number,prefilled:boolean):Condition{
+ const item=keyed({op:'lte',left:{field:foreignTrustRank(period)},right:{value:foreignTrustTop}})
+ if(prefilled||(!root.children?.length&&(root.op==='and'||root.op==='or')))return groupRoot(item)
+ if(root.op!=='and')return foreignTrustCondition(root,period)?keyed({op:'and',children:[]}):{...keyed({op:'and'}),children:[root,item]}
+ const children=root.children||[]
+ return children.some(c=>foreignTrustCondition(c,period))?{...root,children:children.filter(c=>!foreignTrustCondition(c,period))}:{...root,children:[...children,item]}
+}
 export function clean(c:Condition):Condition{const {_key,children,...rest}=c;return {...rest,...(c.children?{children:c.children.map(clean)}:{})}}
 export function changeGroup(c:Condition,op:string):Condition{
  if(c.op===op)return c
@@ -37,7 +57,7 @@ export function changeGroup(c:Condition,op:string):Condition{
  return keyed({op,children:[c],...(['count','consecutive'].includes(op)?{window:5,count:3}:{})})
 }
 type Field={id:string;name:string;unit:string;disabled?:boolean}
-export function operandText(o:Operand,fields:Field[],unit?:string):string{if(!o.field)return typeof o.value==='number'&&unit==='小數比例'?`${Number((o.value*100).toPrecision(12))}%`:String(o.value??'—');let v=fields.find(f=>f.id===o.field)?.name||o.field;if(o.period)v+=`(${o.period})`;if(o.lag)v=`前${o.lag}期 ${v}`;if(o.aggregate)v=`最近${o.window||1}根${({sum:'合計',mean:'平均',min:'最低',max:'最高'} as Record<string,string>)[o.aggregate]} ${v}`;return v}
+export function operandText(o:Operand,fields:Field[],unit?:string):string{if(!o.field)return typeof o.value==='number'&&unit==='小數比例'?`${Number((o.value*100).toPrecision(12))}%`:typeof o.value==='number'&&unit==='名'?`第 ${o.value} 名`:String(o.value??'—');let v=fields.find(f=>f.id===o.field)?.name||o.field;if(o.period)v+=`(${o.period})`;if(o.lag)v=`前${o.lag}期 ${v}`;if(o.aggregate)v=`最近${o.window||1}根${({sum:'合計',mean:'平均',min:'最低',max:'最高'} as Record<string,string>)[o.aggregate]} ${v}`;return v}
 export function describe(c:Condition,fields:Field[]):string{if(groups[c.op])return `${groups[c.op]}${c.window?`(${c.window}根)`:''}（${(c.children||[]).map(x=>describe(x,fields)).join(c.op==='or'?' 或 ':' 且 ')}）`;const unit=fields.find(f=>f.id===c.left?.field)?.unit;return `${operandText(c.left||{},fields)} ${comparison[c.op]} ${operandText(c.right||{},fields,unit)}${c.op==='between'?`～${operandText({value:c.upper},fields,unit)}`:''}`}
 export function conditionError(c:Condition,fields:Field[],depth=0):string{
  if(depth===0){let nodes=0;const visit=(x:Condition)=>{nodes++;x.children?.forEach(visit)};visit(c);if(nodes>100)return '條件最多 100 節點'}
@@ -57,6 +77,7 @@ export function formatConditionValue(value:unknown,unit?:string):string {
  if(typeof value==='boolean')return value?'是':'否'
  if(typeof value!=='number')return String(value)
  if(unit==='小數比例')return `${(value*100).toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2})}%`
+ if(unit==='名')return `第 ${value.toLocaleString('zh-TW')} 名`
  return value.toLocaleString('zh-TW',{maximumFractionDigits:unit==='張'?3:2})+(unit==='張'?' 張':unit==='百分點'?' 百分點':'')
 }
 

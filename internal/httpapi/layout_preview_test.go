@@ -9,6 +9,7 @@ import (
 	"sync"
 	"testing"
 	"time"
+	"twstock/internal/foreigntrust"
 	"twstock/internal/jobs"
 	"twstock/internal/research"
 )
@@ -110,6 +111,13 @@ func TestSitePreview(t *testing.T) {
 	}
 	analyst := jobs.Worker{S: f.app.S}
 	if err := analyst.Analyze(context.Background(), "2330", "finmind", 0, from, to); err != nil {
+		t.Fatal(err)
+	}
+	// 外投本比: five stocks' foreign buying differs by stock and weekday, so
+	// the four periods rank the stocks differently.
+	f.sql(t, `UPDATE institutional n SET foreign_buy=n.foreign_buy+k.lots*1000*extract(isodow FROM n.date)::int
+	FROM (VALUES('2317',40),('1101',25),('6488',90),('5483',12),('3008',3)) k(symbol,lots) WHERE n.symbol=k.symbol AND n.date>current_date-45`)
+	if err := foreigntrust.Sync(context.Background(), f.app.S, to, time.Minute); err != nil {
 		t.Fatal(err)
 	}
 	mux := http.NewServeMux()

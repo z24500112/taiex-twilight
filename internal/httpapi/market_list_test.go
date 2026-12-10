@@ -40,6 +40,8 @@ func TestMarketListSortParameters(t *testing.T) {
 		"sort=close&sort_dir=asc":  "ORDER BY close ASC NULLS LAST,symbol LIMIT $10",
 		"sort=trust5":              "ORDER BY (metrics->>'e')::float8 DESC NULLS LAST,symbol LIMIT $10",
 		"sort=main5&sort_dir=desc": "ORDER BY (metrics->>'g')::float8 DESC NULLS LAST,symbol LIMIT $10",
+		"sort=ft1":                 "ORDER BY ft_ratio1 DESC NULLS LAST,symbol LIMIT $10",
+		"sort=ft20&sort_dir=asc":   "ORDER BY ft_ratio20 ASC NULLS LAST,symbol LIMIT $10",
 		"sort=holder1000":          "ORDER BY symbol LIMIT NULLIF($10::bigint,$10::bigint)",
 	} {
 		m, msg := list(query)

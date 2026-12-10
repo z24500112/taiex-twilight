@@ -15,7 +15,7 @@ import { ScreeningRefineDialog, splitRefinement, type RefineSource } from './Scr
 import { ScreeningWatchDialog, type ScreeningWatchSource } from './ScreeningWatchDialog'
 import './Screeners.css'
 import {GroupChoices} from './WatchGroups'
-import {applyHornShortcut,hornFields,hornShortcut,groupRoot,clean,describe,operandText,conditionError,type Condition} from '../conditions'
+import {applyHornShortcut,hornFields,hornShortcut,groupRoot,clean,describe,operandText,conditionError,foreignTrustPeriods,foreignTrustShortcuts,foreignTrustTop,toggleForeignTrustShortcut,type Condition} from '../conditions'
 function editable(d:Row){return {horn_lookback:60,...d,condition:groupRoot(d.condition)}}
 // The earlier rounds of a refined screening, oldest first, read from each
 // run's parent_run_id.
@@ -178,6 +178,22 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
      </select>
    </label>
    <small>日 K · 布林 20 期／2 倍標準差 · 前一根帶寬排名 ≤ 20%</small>
+ </div>
+ <div className="horn-shortcuts" role="group" aria-label="外投本比一鍵條件">
+   {foreignTrustPeriods.map(period=>{
+     const pressed=foreignTrustShortcuts(d.condition).includes(period),share=(n:number)=>`foreign_trust_capital${n}`
+     // The results list from the largest share down: the period just added,
+     // or, when the period the list was sorted by is removed, one still kept.
+     return <button key={period} type="button" disabled={busy || !fields.some(f=>f.id===`foreign_trust_rank${period}`)} aria-pressed={pressed}
+       onClick={()=>{
+         const condition=toggleForeignTrustShortcut(d.condition,period,id===0 && d._prefilled),kept=foreignTrustShortcuts(condition)
+         const sorted=pressed?(d.sort?.field===share(period)&&kept.length?kept[0]:0):period
+         setD({...d,_prefilled:false,condition,...(sorted?{sort:{field:share(sorted)},descending:true,sort_capital:false}:{})})
+       }}>
+       {period}日外投本比前{foreignTrustTop}
+     </button>
+   })}
+   <small>外資＋投信買超張數 ÷ 發行張數 · 全部上市、上櫃股票排名 · 名次可在下方條件改成 100 等</small>
  </div>
  <AdminOnly><p className="small-note">大戶比例輸入百分比，週增減輸入百分點；五期均量百分比 150% 代表當根量為含當根均5的 1.5 倍；成交量均5／均20以張輸入。原「前20根均量」條件不含當根。大戶週資料依統計日對齊，未驗證歷史發布時間，僅供研究選股；前 N 期及期間運算依日 K 根數。</p></AdminOnly><ConditionEditor value={d.condition} onChange={condition=>setD({...d,_prefilled:false,condition})} fields={fields}/><p className="condition-summary">{describe(d.condition,fields as any)}</p><h3>預設排序</h3><select aria-label="預設排序依據" value={d.sort_capital?"capital":"operand"} onChange={e=>setD({...d,sort_capital:e.target.value==="capital"})}><option value="operand">條件欄位</option><option value="capital">股本</option></select>{!d.sort_capital&&<OperandEditor value={d.sort} onChange={sort=>setD({...d,sort})} fields={fields}/>}<select aria-label="選股排序方向" value={String(d.descending)} onChange={e=>setD({...d,descending:e.target.value==='true'})}><option value="true">由大到小</option><option value="false">由小到大</option></select>
  {dateError&&<p role="status" className="small-note">{dateError}</p>}

@@ -16,14 +16,20 @@ import (
 	"twstock/internal/research"
 )
 
-// Market list columns a user can sort by. The price, change and the trust and
-// main-force five-day ratios are columns of the list's query; the foreign and
-// large-holder columns come from the screening engine (marketColumns).
+// Market list columns a user can sort by. The price, change, the trust and
+// main-force five-day ratios and 外投本比 (ft1…ft20, the foreign investors'
+// and trusts' buying over the capital in foreign_trust_ranks) are columns of
+// the list's query; the foreign and large-holder columns come from the
+// screening engine (marketColumns).
 var marketListSQLSorts = map[string]string{
 	"close":  "close",
 	"change": "change",
 	"trust5": "(metrics->>'e')::float8",
 	"main5":  "(metrics->>'g')::float8",
+	"ft1":    "ft_ratio1",
+	"ft5":    "ft_ratio5",
+	"ft10":   "ft_ratio10",
+	"ft20":   "ft_ratio20",
 }
 
 var marketListColumnSorts = map[string]string{
@@ -101,12 +107,16 @@ func (s *Server) marketList(r *http.Request, paged bool) (marketListRequest, str
  g.evidence->>'direction_basis' AS direction_basis,
  COALESCE(g.evidence#>'{thresholds,direction_trust_min}',
  (SELECT params->'direction_trust_min' FROM rules WHERE id=$3)) AS direction_trust_min,
+ ft.ratio1 ft_ratio1,ft.ratio5 ft_ratio5,ft.ratio10 ft_ratio10,ft.ratio20 ft_ratio20,
+ ft.rank1 ft_rank1,ft.rank5 ft_rank5,ft.rank10 ft_rank10,ft.rank20 ft_rank20,
+ ft.lots1 ft_lots1,ft.lots5 ft_lots5,ft.lots10 ft_lots10,ft.lots20 ft_lots20,
  (watch.symbol IS NOT NULL) watched
  FROM instruments i
  LEFT JOIN LATERAL capital_at(i.symbol,i.kind,NULLIF($1,'')::date) c ON true
  LEFT JOIN prices p ON p.symbol=i.symbol AND p.date=NULLIF($1,'')::date
  LEFT JOIN LATERAL(SELECT * FROM signals WHERE symbol=i.symbol AND date=NULLIF($1,'')::date AND profile=$2 AND rule_id=$3 ORDER BY revision DESC LIMIT 1) g ON true
  LEFT JOIN watchlists watch ON watch.symbol=i.symbol AND watch.user_id=$4
+ LEFT JOIN foreign_trust_ranks ft ON ft.symbol=i.symbol AND ft.date=NULLIF($1,'')::date
  WHERE (i.kind IN ('stock','etf') OR $8 OR $5<>'') AND ($5='' OR i.symbol ILIKE '%'||$5||'%' OR i.name ILIKE '%'||$5||'%')
  AND ($6='' OR i.market=$6 OR ($6='etf' AND i.kind='etf'))
  AND ($7='' OR g.list_signal=$7 OR ($7='insufficient' AND (g.list_signal IS NULL OR g.list_signal='insufficient')))
@@ -241,6 +251,14 @@ func marketExportColumns(date string) []marketExportColumn {
 		}
 	}
 	field := func(key string) func(map[string]any) any { return func(item map[string]any) any { return item[key] } }
+	percent := func(key string) func(map[string]any) any {
+		return func(item map[string]any) any {
+			if v, ok := item[key].(float64); ok {
+				return v * 100
+			}
+			return nil
+		}
+	}
 	// The list's labels (web/src/api.ts labels and directionLabel).
 	signals := map[string]string{"launch": "閃電發動點", "hold": "續抱", "improve": "主力斜率改善", "bearish": "籌碼轉空", "none": "無訊號", "insufficient": "資料不足", "not_applicable": "不適用"}
 	directions := map[string]string{"bullish": "偏多", "bearish": "偏空", "neutral": "無方向", "insufficient": "資料不足", "not_applicable": "不適用"}
@@ -267,6 +285,10 @@ func marketExportColumns(date string) []marketExportColumn {
 		{"foreign5", "外資 5 日買超／股本（%）", column(research.MarketColumnFields[0], true)},
 		{"holder400", "400 張大戶週增減（百分點）", column("large_holder_change400", false)},
 		{"holder1000", "1000 張大戶週增減（百分點）", column("large_holder_change1000", false)},
+		{"ft1", "外投 1 日／股本（%）", percent("ft_ratio1")}, {"ft_rank1", "外投 1 日排名", field("ft_rank1")},
+		{"ft5", "外投 5 日／股本（%）", percent("ft_ratio5")}, {"ft_rank5", "外投 5 日排名", field("ft_rank5")},
+		{"ft10", "外投 10 日／股本（%）", percent("ft_ratio10")}, {"ft_rank10", "外投 10 日排名", field("ft_rank10")},
+		{"ft20", "外投 20 日／股本（%）", percent("ft_ratio20")}, {"ft_rank20", "外投 20 日排名", field("ft_rank20")},
 		{"signal", "籌碼訊號", label("list_signal", signals)}, {"direction", "短線方向", label("direction", directions)},
 		{"percent_direction", "%短線方向", func(item map[string]any) any {
 			if name, ok := directions[marketPercentDirection(item).Direction]; ok {

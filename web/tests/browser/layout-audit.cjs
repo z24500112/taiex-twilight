@@ -67,6 +67,11 @@ const scenes = [
   ...['即時看盤', '熱力圖', '指數／期貨', '盤後總覽', '市場篩選', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '融資比例設定', '設定']
     .map(label => ({name: label, open: page => openPage(page, label)})),
   {name: '快速選股-Pine 選股器', open: async page => { await openPage(page, '快速選股'); await tab(page, 'Pine 選股器') }},
+  {name: '市場篩選-外投本比', open: async page => {
+    await openPage(page, '市場篩選'); await tab(page, '外投本比')
+    // The scenes after this one open the list on its chip columns.
+    await page.evaluate(() => localStorage.removeItem('twstock:market-columns'))
+  }},
   ...['缺漏追蹤', '資料覆蓋', '資料目錄'].map(name => ({name: '資料中心-' + name, open: async page => { await openPage(page, '資料中心'); await tab(page, name) }})),
   {name: '個股頁', open: openStock},
   ...['主力／分點', '財務營收', '行情估值', '股利事件', '更多資料', '歷史訊號', '資料缺口']
