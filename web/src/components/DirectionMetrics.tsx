@@ -5,8 +5,9 @@ import { MainMetricLabel } from './Quality'
 
 export const intervalLots = 'broker-interval-daily-lots-v1'
 
-export function conditionName(key: string, evidence?: Row) {
-  const lots = evidence?.direction_basis === intervalLots
+// percent: the market list's %短線方向, which always reads 主1～主20 as percentages.
+export function conditionName(key: string, evidence?: Row, percent = false) {
+  const lots = !percent && evidence?.direction_basis === intervalLots
   const names: Record<string,string> = {
     hold: '續抱條件', launch: '閃電發動條件', improve: '主力改善條件', bearish: '籌碼轉空條件',
     A: lots ? '主力區間淨張數（1 日 > 5 日 > 10 日 > 20 日）' : '主1 > 主5 > 主10 > 主20',
@@ -16,8 +17,8 @@ export function conditionName(key: string, evidence?: Row) {
   return names[key] || '資料定義待確認'
 }
 
-export function DirectionMetrics({signal}: {signal?: Row}) {
-  const lots = signal?.evidence?.direction_basis === intervalLots
+export function DirectionMetrics({signal, percent = false}: {signal?: Row; percent?: boolean}) {
+  const lots = !percent && signal?.evidence?.direction_basis === intervalLots
   return <>{[1, 5, 10, 20].map(n => {
     const label = '主' + n
     const value = signal?.metrics?.[lots ? 'broker_lots_' + n : 'm' + n]

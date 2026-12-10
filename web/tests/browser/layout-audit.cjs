@@ -43,7 +43,7 @@ async function settle(page) {
 }
 async function openStock(page) {
   // The side column opens on the tab last chosen: start each scene on 策略.
-  await page.evaluate(() => localStorage.removeItem('twstock:workbench-side-tab')).catch(() => {})
+  await page.evaluate(() => { for (const k of ['twstock:workbench-side-tab', 'twstock:sop-direction-tab']) localStorage.removeItem(k) }).catch(() => {})
   // The address opens a stock's workbench, as a shared link does.
   await page.goto(base + '/?symbol=2330&mode=daily')
   await page.locator('.workbench').waitFor()
@@ -75,6 +75,12 @@ const scenes = [
   {name: '個股頁-側欄籌碼K線', open: async page => {
     await openStock(page); await sideTab(page, '籌碼分布')
     await page.getByRole('tablist', {name: '籌碼分布算法'}).getByRole('tab', exact('籌碼K線')).click(); await settle(page)
+  }},
+  {name: '個股頁-側欄%短線方向', open: async page => {
+    await openStock(page)
+    if (await page.evaluate(() => innerWidth <= 800)) await page.getByRole('button', exact('策略／籌碼')).click()
+    const percent = page.getByRole('tablist', {name: '短線方向算法'}).getByRole('tab', exact('%短線方向'))
+    await percent.scrollIntoViewIfNeeded(); await percent.click(); await settle(page)
   }},
   {name: '個股頁-進階分析', open: async page => { await openStock(page); await page.getByRole('button', exact('進階分析')).click(); await page.waitForTimeout(4000); await settle(page) }},
   {name: '對話框-加入自選', open: async page => { await openStock(page); await page.getByRole('button', exact('加入自選')).click(); await page.getByRole('dialog', {name: '自選群組選擇'}).waitFor() }},

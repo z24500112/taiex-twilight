@@ -93,7 +93,10 @@ function layoutIssues({theme, only}) {
   for (const row of all.filter(el => /flex|grid/.test(style(el).display))) {
     const s = style(row)
     if (s.display.includes('flex') && s.flexDirection.startsWith('column')) continue
+    // A narrow screen opens the stock page's list and side column as drawers
+    // over the chart, in the same grid cell: an overlay, not a collision.
     const kids = [...row.children].filter(shown).filter(k => !/absolute|fixed/.test(style(k).position))
+      .filter(k => !k.matches('.workbench-list.open, .workbench-side.open'))
     const boxes = kids.map(k => [k, k.getBoundingClientRect()])
     for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
       const [a, ra] = boxes[i], [b, rb] = boxes[j]

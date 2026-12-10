@@ -53,8 +53,12 @@
 /* Stock page side column: tabs for the strategy, the day's holder table and margin purchases. */
 .workbench-side .side-tabs{flex-wrap:nowrap;gap:4px;margin:-4px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .workbench-side .side-tabs button{flex:1 1 0;min-width:0;padding:7px 4px;font-size:13px;white-space:nowrap}
-.side-chips .basis-tabs{flex-wrap:nowrap;gap:4px;margin:0 0 10px}
-.side-chips .basis-tabs button{flex:1 1 0;min-width:0;padding:5px 4px;font-size:12px;white-space:nowrap}
+.side-chips .basis-tabs,.sop-direction .direction-tabs{flex-wrap:nowrap;gap:4px;margin:0 0 10px}
+.side-chips .basis-tabs button,.sop-direction .direction-tabs button{flex:1 1 0;min-width:0;padding:5px 4px;font-size:12px;white-space:nowrap}
+/* The Excel rules' 短線方向 and %短線方向 under the 籌碼訊號, one at a time. */
+.sop-direction{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.sop-direction-verdict{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;font-size:13px;color:var(--muted)}
+.sop-direction+.notice{margin-top:12px}
 .side-chips-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px;font-size:13px}
 .side-chips-head span{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .side-chips-note{color:var(--muted);font-size:13px}

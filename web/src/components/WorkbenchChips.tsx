@@ -1,9 +1,10 @@
-import React, {useRef, useState} from 'react'
+import React from 'react'
 import {dateText, type Row} from '../api'
 import {sourceLabel} from '../display'
 import {holderView, lots, marginFormula, marginSummary, percent, signedLots, tone, type HolderBasis} from '../workbench-chips'
 import {marginLevelNames, marginTrend, ratioText, signedPoints, type MarginRatioItem} from '../margin-ratio'
 import {useResource} from './DataHooks'
+import {TabList, useStoredChoice} from './TabList'
 
 // The stock page's side column: the strategy verdict (the existing content,
 // kept mounted so its draft and chart link survive a tab change), and the
@@ -15,44 +16,10 @@ const storageKey = 'twstock:workbench-side-tab'
 const bases = [['app', '籌碼K線'], ['site', '本站']] as const
 const basisKey = 'twstock:workbench-holder-basis'
 
-function savedBasis(): HolderBasis {
-  try {
-    if (localStorage.getItem(basisKey) === 'app') return 'app'
-  } catch {}
-  return 'site'
-}
-
-function savedTab(): Tab {
-  try {
-    const v = localStorage.getItem(storageKey)
-    if (v === 'holders' || v === 'margin') return v
-  } catch {}
-  return 'strategy'
-}
-
 export function WorkbenchSide({symbol, date, children}: {symbol: string; date: string; children: React.ReactNode}) {
-  const [tab, setTab] = useState<Tab>(savedTab)
-  const buttons = useRef<(HTMLButtonElement | null)[]>([])
-  const pick = (next: Tab, focus = false) => {
-    setTab(next)
-    try { localStorage.setItem(storageKey, next) } catch {}
-    if (focus) buttons.current[tabs.findIndex(([id]) => id === next)]?.focus()
-  }
-  const key = (e: React.KeyboardEvent, index: number) => {
-    const move = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
-    if (e.key === 'Home' || e.key === 'End') {
-      e.preventDefault()
-      pick(tabs[e.key === 'Home' ? 0 : tabs.length - 1][0], true)
-    } else if (move) {
-      e.preventDefault()
-      pick(tabs[(index + move + tabs.length) % tabs.length][0], true)
-    }
-  }
+  const [tab, setTab] = useStoredChoice<Tab>(storageKey, tabs, 'strategy')
   return <>
-    <div className="research-tabs side-tabs" role="tablist" aria-label="右側資訊">
-      {tabs.map(([id, label], i) => <button key={id} ref={el => { buttons.current[i] = el }} id={'side-tab-' + id} role="tab" aria-selected={tab === id}
-        aria-controls={'side-panel-' + id} tabIndex={tab === id ? 0 : -1} className={tab === id ? 'active' : ''} onClick={() => pick(id)} onKeyDown={e => key(e, i)}>{label}</button>)}
-    </div>
+    <TabList label="右側資訊" className="side-tabs" tabs={tabs} value={tab} onChange={setTab} idPrefix="side-tab-" panelId={id => 'side-panel-' + id}/>
     <div id="side-panel-strategy" role="tabpanel" aria-labelledby="side-tab-strategy" hidden={tab !== 'strategy'}>{children}</div>
     {tab !== 'strategy' && <div id={'side-panel-' + tab} role="tabpanel" aria-labelledby={'side-tab-' + tab} className="side-chips">
       <ChipTables symbol={symbol} date={date} view={tab}/>
@@ -64,19 +31,7 @@ function ChipTables({symbol, date, view}: {symbol: string; date: string; view: '
   const data = useResource(date ? `/indicators/${symbol}/ownership?${new URLSearchParams({start: date, end: date})}` : null, 30000)
   const point: Row | undefined = data.data?.items?.[0]
   const ratio = useResource(date && view === 'margin' ? `/indicators/${symbol}/margin-ratio?${new URLSearchParams({start: date, end: date})}` : null, 30000)
-  const [basis, setBasis] = useState<HolderBasis>(savedBasis)
-  const basisButtons = useRef<(HTMLButtonElement | null)[]>([])
-  const pickBasis = (next: HolderBasis, focus = false) => {
-    setBasis(next)
-    try { localStorage.setItem(basisKey, next) } catch {}
-    if (focus) basisButtons.current[bases.findIndex(([id]) => id === next)]?.focus()
-  }
-  const basisKeyDown = (e: React.KeyboardEvent, index: number) => {
-    const move = e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End'
-    if (!move) return
-    e.preventDefault()
-    pickBasis(bases[e.key === 'Home' ? 0 : e.key === 'End' ? bases.length - 1 : (index + (e.key === 'ArrowRight' ? 1 : -1) + bases.length) % bases.length][0], true)
-  }
+  const [basis, setBasis] = useStoredChoice<HolderBasis>(basisKey, bases, 'site')
   if (!date) return <p className="side-chips-note">等待 K 線判定日期</p>
   const holders = view === 'holders' ? holderView(point, basis) : undefined
   const body = <>
@@ -91,10 +46,7 @@ function ChipTables({symbol, date, view}: {symbol: string; date: string; view: '
   </>
   if (!holders) return body
   return <>
-    <div className="research-tabs basis-tabs" role="tablist" aria-label="籌碼分布算法">
-      {bases.map(([id, label], i) => <button key={id} ref={el => { basisButtons.current[i] = el }} id={'holder-basis-' + id} role="tab" aria-selected={basis === id}
-        aria-controls="holder-basis-panel" tabIndex={basis === id ? 0 : -1} className={basis === id ? 'active' : ''} onClick={() => pickBasis(id)} onKeyDown={e => basisKeyDown(e, i)}>{label}</button>)}
-    </div>
+    <TabList label="籌碼分布算法" className="basis-tabs" tabs={bases} value={basis} onChange={setBasis} idPrefix="holder-basis-" panelId={() => 'holder-basis-panel'}/>
     <div id="holder-basis-panel" role="tabpanel" aria-labelledby={'holder-basis-' + basis}>{body}</div>
   </>
 }

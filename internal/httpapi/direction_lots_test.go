@@ -72,6 +72,9 @@ func TestShortDirectionMatchesStockChartLots(t *testing.T) {
 			row["direction_trust_min"] != ev["thresholds"].(map[string]any)["direction_trust_min"] {
 			t.Fatal("list direction evidence differs from saved signal", row)
 		}
+		if !reflect.DeepEqual(signal["percent_direction"], percent) || signal["direction_trust_min"] != row["direction_trust_min"] {
+			t.Fatal("stock page %短線方向 differs from the list", signal["percent_direction"], percent)
+		}
 	}
 	old := get("/instruments?date=" + cutoff + "&rule_id=1")[0].(map[string]any)
 	if old["direction_basis"] != nil || old["direction_trust_min"] != .02 || old["direction_conditions"] == nil {
@@ -95,7 +98,8 @@ func TestShortDirectionMatchesStockChartLots(t *testing.T) {
 	if incomplete["direction_conditions"] != nil || !reflect.DeepEqual(incomplete["missing"], signal["missing"]) {
 		t.Fatal("missing direction evidence must remain unknown", incomplete)
 	}
-	if incomplete["percent_direction"].(map[string]any)["direction"] != "neutral" {
+	if incomplete["percent_direction"].(map[string]any)["direction"] != "neutral" ||
+		!reflect.DeepEqual(signal["percent_direction"], incomplete["percent_direction"]) {
 		t.Fatal("missing interval lots must not suppress the percentage column")
 	}
 }

@@ -9,6 +9,7 @@ import (
 	"sync"
 	"testing"
 	"time"
+	"twstock/internal/jobs"
 	"twstock/internal/research"
 )
 
@@ -101,6 +102,16 @@ func TestSitePreview(t *testing.T) {
 	SELECT run.id,current_date,r.symbol,r.status,jsonb_build_object('symbol',r.symbol,'name',r.name,'market','twse','status',r.status,'error',r.error,
 		'plots',CASE WHEN r.status='matched' THEN jsonb_build_array(jsonb_build_object('id','plot_0','title','收盤','screener',true,'value',r.value,'previous',r.value-1)) END)
 	FROM run CROSS JOIN (VALUES('2330','驗收台積','matched',NULL,102.0),('2317','驗收鴻海','matched',NULL,77.0),('1101','驗收台泥','unknown','指標執行錯誤',NULL)) r(symbol,name,status,error,value)`, f.uid)
+	// 2330's Excel-rule verdicts for the last 40 days. With no broker branch
+	// detail, 短線方向 (interval lots) has no verdict while %短線方向 has one.
+	var from, to string
+	if err := f.app.S.DB.QueryRow(context.Background(), `SELECT min(date)::text,max(date)::text FROM prices WHERE symbol='2330' AND date>current_date-40`).Scan(&from, &to); err != nil {
+		t.Fatal(err)
+	}
+	analyst := jobs.Worker{S: f.app.S}
+	if err := analyst.Analyze(context.Background(), "2330", "finmind", 0, from, to); err != nil {
+		t.Fatal(err)
+	}
 	mux := http.NewServeMux()
 	mux.Handle("/", f.app.Handler())
 	base, _ := url.Parse(f.srv.URL)

@@ -41,7 +41,7 @@ async function verify(browser, mobile) {
       assert.equal(saved.status(), 200, await saved.text())
       draft = String((await saved.json()).id)
     }
-    await page.evaluate(() => { localStorage.removeItem('twstock:workbench-side-tab'); localStorage.removeItem('twstock:workbench-holder-basis') })
+    await page.evaluate(() => { for (const k of ['twstock:workbench-side-tab', 'twstock:workbench-holder-basis', 'twstock:sop-direction-tab']) localStorage.removeItem(k) })
     await page.goto(base + '/?symbol=2330&mode=daily')
     await page.locator('.workbench').waitFor()
     if (mobile) await page.getByRole('button', exact('策略／籌碼')).click()
@@ -53,11 +53,51 @@ async function verify(browser, mobile) {
     await page.waitForFunction(() => document.querySelector('.strategy-date input')?.value)
     if (draft) await page.getByLabel('研究策略').selectOption(draft)
 
+    // 短線方向／%短線方向 under the Excel rules' verdict: the market list's two
+    // columns for the K-line's day. The preview has no broker branch detail,
+    // so 短線方向 (interval lots) has no verdict while %短線方向 has one.
+    const directions = page.getByRole('tablist', {name: '短線方向算法'})
+    assert.deepEqual(await directions.getByRole('tab').allInnerTexts(), ['短線方向', '%短線方向'])
+    assert.equal(await directions.getByRole('tab', exact('短線方向')).getAttribute('aria-selected'), 'true')
+    const sopDay = await page.evaluate(() => document.querySelector('.strategy-date input').value)
+    const signal = (await (await context.request.get(`${api}/signals/2330?date=${sopDay}&exact=true`)).json()).items[0]
+    const listed = (await (await context.request.get(`${api}/instruments?date=${sopDay}&q=2330`)).json()).items.find(i => i.symbol === '2330')
+    assert.ok(signal, 'the preview analyses 2330 on ' + sopDay)
+    assert.deepEqual(signal.percent_direction, listed.percent_direction)
+    assert.equal(listed.direction, signal.direction)
+    assert.equal(signal.direction, 'insufficient')
+    assert.notEqual(signal.percent_direction.direction, 'insufficient')
+    const verdictNames = {bullish: '偏多', bearish: '偏空', neutral: '無方向', insufficient: '資料不足'}
+    const panel = page.locator('#sop-direction-panel')
+    const sopCells = () => panel.locator('.indicator-grid > div strong').allInnerTexts()
+    const sopNotice = () => page.locator('.sop-direction + .notice').textContent()
+    await page.waitForFunction(t => document.querySelector('.sop-direction-verdict .badge')?.textContent === t, verdictNames[signal.direction])
+    assert.deepEqual(await sopCells(), ['—', '—', '—', '—'])
+    assert.match(await sopNotice(), /主1區間淨張數/)
+    assert.equal(await panel.locator('.conditions > div').count(), 0)
+    await directions.getByRole('tab', exact('%短線方向')).click()
+    assert.equal(await directions.getByRole('tab', exact('%短線方向')).getAttribute('aria-selected'), 'true')
+    assert.equal(await page.locator('.sop-direction-verdict').textContent(), '判定' + verdictNames[signal.percent_direction.direction])
+    assert.deepEqual(await sopCells(), [1, 5, 10, 20].map(n => (signal.metrics['m' + n] * 100).toFixed(2) + '%'))
+    const sopConditions = await panel.locator('.conditions > div').evaluateAll(ds => ds.map(d => [d.firstChild.textContent, d.textContent.slice(d.firstChild.textContent.length)]))
+    const sopNames = {A: '主1 > 主5 > 主10 > 主20', B: '主買天或投買天為正', C: '投信比例達門檻，或等於零', D: '主1 < 主5 < 主10 < 主20'}
+    assert.deepEqual(sopConditions, Object.entries(signal.percent_direction.conditions).map(([k, v]) => [v ? '✓' : '—', sopNames[k]]))
+    const percentNotice = await page.locator('.sop-direction + .notice').count() ? await sopNotice() : ''
+    assert.doesNotMatch(percentNotice, /區間淨張數/)
+    assert.equal(await page.evaluate(() => localStorage.getItem('twstock:sop-direction-tab')), 'percent')
+    await shot(page, (mobile ? 'mobile' : 'desktop') + '-percent-direction')
+    await directions.getByRole('tab', exact('%短線方向')).focus()
+    await page.keyboard.press('ArrowLeft')
+    assert.equal(await directions.getByRole('tab', exact('短線方向')).getAttribute('aria-selected'), 'true')
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent), '短線方向')
+
     // 籌碼分布 follows the K-line's date and agrees with the API.
     const check = async () => {
       const day = await page.evaluate(() => document.querySelector('.strategy-date input').value)
       await page.waitForFunction(d => document.querySelector('.side-chips-head strong')?.textContent === d.replaceAll('-', '/'), day)
       const item = (await (await context.request.get(`${api}/indicators/2330/ownership?start=${day}&end=${day}`)).json()).items[0]
+      // The day's table loads after its date shows.
+      await page.locator('.holder-table tbody tr').first().waitFor()
       const rows = await page.locator('.holder-table tbody tr').evaluateAll(trs => trs.map(tr => [...tr.children].map(c => c.textContent)))
       assert.deepEqual(rows.map(r => r[0].replace('估', '')), ['董監', '外資', '投信', '自營商', '融資', '融券', '其他'])
       for (const [i, c] of item.categories.entries()) {

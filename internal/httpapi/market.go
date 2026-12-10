@@ -332,12 +332,19 @@ func priceHistoryPayload(rows []map[string]any, mode string) map[string]any {
 func (s *Server) signals(w http.ResponseWriter, r *http.Request) {
 	date, profile, rule := s.selection(r.Context(), r)
 	symbol := r.PathValue("symbol")
-	rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(t) FROM(SELECT DISTINCT ON(date) * FROM signals
+	// direction_trust_min is read as the market list reads it, so the stock
+	// page's %短線方向 is the list's column for the same day and rule.
+	rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(t)||jsonb_build_object('direction_trust_min',
+ COALESCE(t.evidence#>'{thresholds,direction_trust_min}',(SELECT params->'direction_trust_min' FROM rules WHERE id=$4)))
+ FROM(SELECT DISTINCT ON(date) * FROM signals
  WHERE symbol=$1 AND date<=NULLIF($2,'')::date AND profile=$3 AND rule_id=$4 AND (NOT $5 OR date=NULLIF($2,'')::date)
  ORDER BY date DESC,revision DESC LIMIT 200)t ORDER BY date DESC`, symbol, date, profile, rule, r.URL.Query().Get("exact") == "true")
 	if e != nil {
 		s.dbError(w, e)
 		return
+	}
+	for _, item := range rows {
+		item["percent_direction"] = marketPercentDirection(item)
 	}
 	write(w, 200, map[string]any{"items": rows, "date": date, "profile": profile, "rule_id": rule})
 }

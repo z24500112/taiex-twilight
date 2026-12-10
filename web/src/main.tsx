@@ -30,6 +30,7 @@ import { Strategies, Backtests } from './components/Strategies'
 import { Term, GlossaryText } from './components/Glossary'
 import { PanelLayoutProvider, StockList, StrategyInspector, TaskSummary } from './components/WorkbenchTools'
 import { WorkbenchSide } from './components/WorkbenchChips'
+import { TabList, useStoredChoice } from './components/TabList'
 import './indicators.css'
 import { QualityTracker, QualityDetail, InstitutionalIndicators } from './components/Quality'
 import { conditionName, DirectionMetrics } from './components/DirectionMetrics'
@@ -345,16 +346,41 @@ function StockDetail({ symbol, initialHornLookback, latestDate, selection: initi
 </div><aside className={'workbench-side '+(sideOpen?'open':'')}><WorkbenchSide symbol={symbol} date={strategyDate}><StrategyInspector symbol={symbol} date={strategyDate} cutoff={end} link={strategyLink} mode={chartMode}/>{strategyDate ? <StockSOP symbol={symbol} date={strategyDate} rule={selection.rule}/> : <p>等待 K 線判定日期</p>}</WorkbenchSide></aside></section>
 }
 
+// The stock page's verdict of the Excel rules: the market list's 籌碼訊號,
+// then its 短線方向 and %短線方向 columns, one at a time behind tabs.
+const directionTabs = [['lots', '短線方向'], ['percent', '%短線方向']] as const
+type DirectionView = typeof directionTabs[number][0]
 function StockSOP({symbol,date,rule}: {symbol:string;date:string;rule:string}) {
   const signals = useResource('/signals/' + symbol + '?' + query({date,rule}) + '&exact=true', 15000)
   const signal = signals.data?.items?.[0]
   const m = signal?.metrics || {}, ev = signal?.evidence || {}
+  const [view, setView] = useStoredChoice<DirectionView>('twstock:sop-direction-tab', directionTabs, 'lots')
+  const percent = view === 'percent'
+  const direction: string = (percent ? signal?.percent_direction?.direction : signal?.direction) || 'insufficient'
+  const directionConditions: Row = (percent ? signal?.percent_direction?.conditions : ev.direction_conditions) || {}
+  // %短線方向 never reads the interval lots; it lists its own missing inputs.
+  const missing: string[] = percent
+    ? [...new Set([...(signal?.missing || []).filter((n: string) => !n.endsWith('區間淨張數')), ...(signal?.percent_direction?.missing || [])])]
+    : signal?.missing || []
+  const conditionRows = (conditions: Row, names: (key: string) => string) => <div className="conditions">{Object.entries(conditions).map(([key, value]) => <div key={key}><span className={value ? 'condition-pass' : 'condition-fail'}>{value ? '✓' : '—'}</span><GlossaryText text={names(key)}/></div>)}</div>
   return <><h3><Term term="SOP"/> · {dateText(date)}</h3>
     <InstitutionalIndicators symbol={symbol} date={date}/>
-    <div className="signal-heading"><div><h3>{dateText(date)} 的分析</h3><p>{labels.finmind} · 規則 #{signal?.rule_id || rule || '最新'}</p></div><Badge value={signal?.list_signal || 'insufficient'}/><Badge value={signal?.direction || 'insufficient'} text={signal?.direction === 'bearish' ? '偏空' : undefined}/></div>
-    <div className="indicator-grid">{[['投信 3 日／成交量', 'f'], ['主力 5 日／股本', 'g'], ['投信 10 日／股本', 'd']].map(([label, key]) => <div key={key}><span>{label}</span><strong>{pct(m[key])}</strong></div>)}<DirectionMetrics signal={signal}/></div>{signal?.missing?.length > 0 && <div className="notice"><Icon name="info"/><span>尚缺：{publicText(signal.missing.join('、'))}</span></div>}{signals.error && <Notice error={signals.error}/>}
+    <div className="signal-heading"><div><h3>{dateText(date)} 的分析</h3><p>{labels.finmind} · 規則 #{signal?.rule_id || rule || '最新'}</p></div><Badge value={signal?.list_signal || 'insufficient'}/></div>
+    <div className="indicator-grid">{[['投信 3 日／成交量', 'f'], ['主力 5 日／股本', 'g'], ['投信 10 日／股本', 'd']].map(([label, key]) => <div key={key}><span>{label}</span><strong>{pct(m[key])}</strong></div>)}</div>
+    {signals.error && <Notice error={signals.error}/>}
     {signals.loading && <p role="status">讀取當日 SOP 分析…</p>}
-    {signals.data && !signal && <div className="notice"><Icon name="info"/>所選日期尚無這套算法的分析。可先確認來源資料與重算進度。</div>}<AdminOnly><div className="source-note">{ev.confirmed_no_trade_dates?.length > 0 && <>已確認零成交日：{ev.confirmed_no_trade_dates.join("、")}。原始成交股數、金額及筆數皆為零，該日主力淨買超據此計為零。<br/></>}{ev.algorithm_version && <>算法版本：{publicText(ev.algorithm_version)}</>}</div></AdminOnly><div className="conditions">{Object.entries({ ...ev.list_conditions, ...ev.direction_conditions }).map(([key, value]) => <div key={key}><span className={value ? 'condition-pass' : 'condition-fail'}>{value ? '✓' : '—'}</span><GlossaryText text={conditionName(key, ev)}/></div>)}</div><AdminOnly><div className="source-note">算法：{labels.finmind}<br/>資料版本：{signal?.revision || '—'} · 計算時間：{timeText(signal?.created_at)}<br/>{ev.historical_basis || '依所選日期以前的資料計算；缺漏數值不會補成零。'}</div></AdminOnly></>
+    {signals.data && !signal && <div className="notice"><Icon name="info"/>所選日期尚無這套算法的分析。可先確認來源資料與重算進度。</div>}<AdminOnly><div className="source-note">{ev.confirmed_no_trade_dates?.length > 0 && <>已確認零成交日：{ev.confirmed_no_trade_dates.join("、")}。原始成交股數、金額及筆數皆為零，該日主力淨買超據此計為零。<br/></>}{ev.algorithm_version && <>算法版本：{publicText(ev.algorithm_version)}</>}</div></AdminOnly>
+    {conditionRows(ev.list_conditions || {}, key => conditionName(key, ev))}
+    <section className="sop-direction">
+      <TabList label="短線方向算法" className="direction-tabs" tabs={directionTabs} value={view} onChange={setView} idPrefix="sop-direction-" panelId={() => 'sop-direction-panel'}/>
+      <div id="sop-direction-panel" role="tabpanel" aria-labelledby={'sop-direction-' + view}>
+        <div className="sop-direction-verdict"><span>判定</span><Badge value={direction} text={direction === 'bearish' ? '偏空' : undefined}/></div>
+        <div className="indicator-grid"><DirectionMetrics signal={signal} percent={percent}/></div>
+        {conditionRows(directionConditions, key => conditionName(key, ev, percent))}
+      </div>
+    </section>
+    {missing.length > 0 && <div className="notice"><Icon name="info"/><span>尚缺：{publicText(missing.join('、'))}</span></div>}
+    <AdminOnly><div className="source-note">算法：{labels.finmind}<br/>資料版本：{signal?.revision || '—'} · 計算時間：{timeText(signal?.created_at)}<br/>{ev.historical_basis || '依所選日期以前的資料計算；缺漏數值不會補成零。'}</div></AdminOnly></>
 }
 
 
