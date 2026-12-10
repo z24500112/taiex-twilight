@@ -23,6 +23,10 @@ func TestChartNavigationPreview(t *testing.T) {
 	go func() { workerDone <- (research.ScreenWorker{S: f.app.S}).Run(workerContext) }()
 	defer func() { cancelWorker(); <-workerDone }()
 	f.app.WebDir = "/preview-web"
+	// PREVIEW_WEB_DIR serves a build from another place, as TestSitePreview does.
+	if dir := os.Getenv("PREVIEW_WEB_DIR"); dir != "" {
+		f.app.WebDir = dir
+	}
 	f.app.AdditionalOrigins = append(f.app.AdditionalOrigins, "http://127.0.0.1:8081", "http://localhost:8081")
 	f.sql(t, `UPDATE users SET role='member' WHERE id=$1`, f.uid)
 	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind,listed_on) VALUES('2330','圖表驗收普通股','twse','stock','2000-01-01'),('0050','圖表驗收ETF','twse','etf','2000-01-01');
@@ -83,14 +87,22 @@ func TestChartNavigationPreview(t *testing.T) {
 	done := make(chan struct{})
 	var once sync.Once
 	mux.HandleFunc("POST /__qa/finish", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(204); once.Do(func() { close(done) }) })
-	server := &http.Server{Addr: ":8080", Handler: mux, ReadHeaderTimeout: 5 * time.Second}
+	// Inside its container the fixture listens on :8080. On a machine that
+	// runs the site itself that port is the live site's: there, name another
+	// address (CHART_PREVIEW_ADDR=127.0.0.1:8081), or the fixture answers
+	// http://localhost:8080 over IPv6 in the live site's place.
+	addr := os.Getenv("CHART_PREVIEW_ADDR")
+	if addr == "" {
+		addr = ":8080"
+	}
+	server := &http.Server{Addr: addr, Handler: mux, ReadHeaderTimeout: 5 * time.Second}
 	go func() {
 		if err := server.ListenAndServe(); err != http.ErrServerClosed {
 			t.Log(err)
 			once.Do(func() { close(done) })
 		}
 	}()
-	t.Log("Chart fixture ready on 8080")
+	t.Log("Chart fixture ready on " + addr)
 	select {
 	case <-done:
 	case <-time.After(45 * time.Minute):
