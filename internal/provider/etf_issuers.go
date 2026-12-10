@@ -283,9 +283,14 @@ func (o *Official) issuerRequest(ctx context.Context, method, address, contentTy
 		defer func() { release(cooldown) }()
 	}
 	client := o.HTTP
-	if jar != nil {
+	if jar != nil || client.Transport == nil {
 		c := *o.HTTP
-		c.Jar = jar
+		if jar != nil {
+			c.Jar = jar
+		}
+		if c.Transport == nil {
+			c.Transport = issuerTransport()
+		}
 		client = &c
 	}
 	var reader io.Reader

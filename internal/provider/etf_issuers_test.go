@@ -1,6 +1,8 @@
 package provider
 
 import (
+	"crypto/x509"
+	"encoding/pem"
 	"os"
 	"testing"
 	"time"
@@ -281,5 +283,24 @@ func TestParseMega(t *testing.T) {
 	}
 	if _, err = ParseMegaPortfolio(body, "00921"); err == nil {
 		t.Fatal("another ETF accepted")
+	}
+}
+
+// The embedded intermediates parse: 大華銀's server leaves its issuer out.
+func TestIssuerIntermediates(t *testing.T) {
+	b, err := issuerCertFiles.ReadFile("certs/chunghwa-gcc-r46-ov-tls-ca-2025.pem")
+	if err != nil {
+		t.Fatal(err)
+	}
+	block, _ := pem.Decode(b)
+	if block == nil {
+		t.Fatal("no PEM block")
+	}
+	c, err := x509.ParseCertificate(block.Bytes)
+	if err != nil || c.Subject.CommonName != "Chunghwa Telecom GCC R46 OV TLS CA 2025" || c.Issuer.CommonName != "GlobalSign Root R46" || !c.IsCA {
+		t.Fatal(c.Subject, c.Issuer, err)
+	}
+	if issuerTransport() == nil {
+		t.Fatal("no transport")
 	}
 }
