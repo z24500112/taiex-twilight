@@ -114,7 +114,8 @@ func TestOwnershipTrustETFBase(t *testing.T) {
  INSERT INTO etf_quarter_holdings(quarter_end,company,fund,symbol,ratio,revision) VALUES
   ('2026-09-30','A00005','元大台灣卓越50證券投資信託基金','2330',56.51,1),('2026-09-30','A00005','元大台灣卓越50證券投資信託基金','2317',5.00,1),
   ('2026-09-30','A00005','元大台灣卓越50證券投資信託基金','3665',0.43,1),
-  ('2026-09-30','A00005','元大摩臺證券投資信託基金','2317',4.10,1),('2026-09-30','A00005','元大摩臺證券投資信託基金','3665',0.60,1);`)
+  ('2026-09-30','A00005','元大摩臺證券投資信託基金','2317',4.10,1),('2026-09-30','A00005','元大摩臺證券投資信託基金','3665',0.60,1);
+ INSERT INTO etf_issuer_holdings(trade_date,issuer,ticker,fund,symbol,shares,nav,revision) VALUES('2026-09-30','yuanta','0050','元大台灣卓越50證券投資信託基金','3665',4108296,1e9,1);`)
 	code, out := otpHTTP(t, f.client, f.srv.URL, "GET", "/indicators/3665/ownership?start=2026-10-01&end=2026-10-01", nil)
 	if code != 200 {
 		t.Fatal(code, out)
@@ -122,5 +123,9 @@ func TestOwnershipTrustETFBase(t *testing.T) {
 	p := out["items"].([]any)[0].(map[string]any)
 	if p["trust_hold"] != float64(2) || math.Abs(p["trust_hold_etf"].(float64)-6.3) > 1e-9 {
 		t.Fatal("trust", p["trust_hold"], p["trust_hold_etf"])
+	}
+	// The issuer's portfolio counts 0050's 3665 by share instead: 4,108,296.
+	if math.Abs(p["trust_hold_issuer"].(float64)-4110.296) > 1e-6 {
+		t.Fatal("issuer", p["trust_hold_issuer"])
 	}
 }

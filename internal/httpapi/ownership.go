@@ -158,28 +158,36 @@ func (s *Server) ownershipHoldings(ctx context.Context, symbol, end string, days
 	// them the same plus the ETFs' smaller positions from MOPS's quarterly
 	// holdings. A MOPS fund is priced with the net assets of the IN2630 fund
 	// of the same company whose reported percentages it matches (within 0.02
-	// points): amount / percent of its positions of 1% and more.
+	// points): amount / percent of its positions of 1% and more. A third base
+	// takes the ETFs whose issuers publish their portfolios by share instead.
 	rows, err = s.S.DB.Query(ctx, `WITH complete AS(SELECT quarter_end FROM sitca_imports GROUP BY quarter_end HAVING bool_and(imported_at IS NOT NULL)),
  m AS(SELECT e.quarter_end,e.company,e.fund,e.symbol,e.ratio FROM etf_quarter_holdings e JOIN complete USING(quarter_end)
   WHERE e.quarter_end<=$2::date AND (e.quarter_end,e.company,e.fund) IN (SELECT quarter_end,company,fund FROM etf_quarter_holdings WHERE symbol=$1)),
  pairs AS(SELECT m.quarter_end,m.company mc,m.fund mf,s.company sc,s.fund sf,avg(abs(s.nav_percent-m.ratio)) err,count(*) n,sum(s.amount)/sum(s.nav_percent)*100 nav
   FROM m JOIN sitca_fund_holdings s ON s.quarter_end=m.quarter_end AND s.company='A'||right(m.company,4) AND s.symbol=m.symbol AND s.nav_percent>0 GROUP BY 1,2,3,4,5),
  best AS(SELECT DISTINCT ON(quarter_end,mc,mf) * FROM pairs WHERE err<=0.02 ORDER BY quarter_end,mc,mf,err,n DESC),
- extra AS(SELECT m.quarter_end,sum(m.ratio/100*b.nav) amount FROM m JOIN best b ON b.quarter_end=m.quarter_end AND b.mc=m.company AND b.mf=m.fund
-  WHERE m.symbol=$1 AND NOT EXISTS(SELECT 1 FROM sitca_fund_holdings s WHERE s.quarter_end=m.quarter_end AND s.company=b.sc AND s.fund=b.sf AND s.symbol=$1) GROUP BY 1),
+ extra_f AS(SELECT m.quarter_end,m.fund,m.ratio/100*b.nav amount FROM m JOIN best b ON b.quarter_end=m.quarter_end AND b.mc=m.company AND b.mf=m.fund
+  WHERE m.symbol=$1 AND NOT EXISTS(SELECT 1 FROM sitca_fund_holdings s WHERE s.quarter_end=m.quarter_end AND s.company=b.sc AND s.fund=b.sf AND s.symbol=$1)),
+ extra AS(SELECT quarter_end,sum(amount) amount FROM extra_f GROUP BY 1),
+ covered AS(SELECT b.quarter_end,b.mf,b.sc,b.sf,h.shares FROM best b JOIN etf_issuer_holdings h ON h.fund=b.mf AND h.symbol=$1
+  AND h.trade_date=(SELECT max(date) FROM calendar WHERE is_open AND market='all' AND date<=b.quarter_end)),
+ swap AS(SELECT c.quarter_end,sum(c.shares) shares,
+  sum(COALESCE((SELECT sum(s.amount) FROM sitca_fund_holdings s WHERE s.quarter_end=c.quarter_end AND s.company=c.sc AND s.fund=c.sf AND s.symbol=$1),0)) sitca,
+  sum(COALESCE((SELECT sum(x.amount) FROM extra_f x WHERE x.quarter_end=c.quarter_end AND x.fund=c.mf),0)) extra FROM covered c GROUP BY 1),
  reported AS(SELECT h.quarter_end,sum(h.amount) amount FROM sitca_fund_holdings h JOIN complete c USING(quarter_end) WHERE h.symbol=$1 AND h.quarter_end<=$2::date GROUP BY 1),
  amounts AS(SELECT quarter_end,sum(r) reported,sum(r)+sum(x) etf FROM(SELECT quarter_end,amount r,0 x FROM reported UNION ALL SELECT quarter_end,0,amount FROM extra)a GROUP BY 1)
- SELECT a.quarter_end::text,p.date::text,(a.reported/p.close/1000)::float8,(a.etf/p.close/1000)::float8,a.reported>0 FROM amounts a
+ SELECT a.quarter_end::text,p.date::text,(a.reported/p.close/1000)::float8,(a.etf/p.close/1000)::float8,
+  ((a.etf-COALESCE(w.sitca,0)-COALESCE(w.extra,0))/p.close/1000+COALESCE(w.shares,0)/1000)::float8,a.reported>0 FROM amounts a LEFT JOIN swap w USING(quarter_end)
  CROSS JOIN LATERAL(SELECT date,close FROM prices WHERE symbol=$1 AND date<=a.quarter_end AND close>0 ORDER BY date DESC LIMIT 1)p ORDER BY p.date`, symbol, end)
 	if err != nil {
 		return err
 	}
-	var anchors, etfAnchors []analysis.TrustAnchor
+	var anchors, etfAnchors, issuerAnchors []analysis.TrustAnchor
 	for rows.Next() {
 		var a analysis.TrustAnchor
-		var etf float64
+		var etf, issuer float64
 		var reported bool
-		if err = rows.Scan(&a.Quarter, &a.Date, &a.Lots, &etf, &reported); err != nil {
+		if err = rows.Scan(&a.Quarter, &a.Date, &a.Lots, &etf, &issuer, &reported); err != nil {
 			rows.Close()
 			return err
 		}
@@ -188,12 +196,15 @@ func (s *Server) ownershipHoldings(ctx context.Context, symbol, end string, days
 		}
 		a.Lots = etf
 		etfAnchors = append(etfAnchors, a)
+		a.Lots = issuer
+		issuerAnchors = append(issuerAnchors, a)
 	}
 	rows.Close()
 	if err = rows.Err(); err != nil {
 		return err
 	}
 	etfHeld := analysis.EstimateHoldings(flows, etfAnchors)
+	issuerHeld := analysis.EstimateHoldings(flows, issuerAnchors)
 	held := analysis.EstimateHoldings(flows, anchors)
 	for i := range days {
 		if h, ok := held[days[i].Date]; ok {
@@ -201,6 +212,9 @@ func (s *Server) ownershipHoldings(ctx context.Context, symbol, end string, days
 		}
 		if h, ok := etfHeld[days[i].Date]; ok {
 			days[i].TrustHoldETF = h.Trust
+		}
+		if h, ok := issuerHeld[days[i].Date]; ok {
+			days[i].TrustHoldIssuer = h.Trust
 		}
 		days[i].HoldSince = flows[0].Date
 	}

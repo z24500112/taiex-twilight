@@ -50,8 +50,11 @@ type OwnershipDay struct {
 	// priced with the fund's net assets): an alternative, kept apart for
 	// comparison with TrustHold.
 	TrustHoldETF *float64 `json:"trust_hold_etf"`
-	DealerHold   *float64 `json:"dealer_hold"`
-	HoldSince    string   `json:"hold_since"`
+	// TrustHoldIssuer is TrustHoldETF with the ETFs whose issuers publish
+	// their portfolios counted by share at the quarter's end instead.
+	TrustHoldIssuer *float64 `json:"trust_hold_issuer"`
+	DealerHold      *float64 `json:"dealer_hold"`
+	HoldSince       string   `json:"hold_since"`
 }
 type OwnershipCategory struct {
 	ID            string   `json:"id"`
