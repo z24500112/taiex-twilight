@@ -4,8 +4,10 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"html"
 	"io"
 	"net/http"
+	"net/http/cookiejar"
 	"net/url"
 	"regexp"
 	"strconv"
@@ -49,29 +51,7 @@ func (o *Official) YuantaPortfolio(ctx context.Context, ticker string, day time.
 }
 
 func (o *Official) issuerGet(ctx context.Context, address string) ([]byte, error) {
-	cooldown := time.Duration(0)
-	if o.Store != nil {
-		release, e := o.Store.SourceRequest(ctx, address)
-		if e != nil {
-			return nil, e
-		}
-		defer func() { release(cooldown) }()
-	}
-	req, _ := http.NewRequestWithContext(ctx, "GET", address, nil)
-	req.Header.Set("User-Agent", "TWStock-Local/1.0")
-	res, e := o.HTTP.Do(req)
-	if e != nil {
-		return nil, fmt.Errorf("投信網站連線失敗")
-	}
-	defer res.Body.Close()
-	if res.StatusCode == http.StatusTooManyRequests {
-		cooldown = store.SourceRetryAfter(res.Header.Get("Retry-After"))
-		return nil, &store.SourceCooldownError{RetryAfter: cooldown}
-	}
-	if res.StatusCode != 200 {
-		return nil, fmt.Errorf("投信網站 HTTP %d", res.StatusCode)
-	}
-	return io.ReadAll(io.LimitReader(res.Body, 8<<20))
+	return o.issuerRequest(ctx, "GET", address, "", "", false)
 }
 
 // ParseYuantaPortfolio reads 元大's portfolio: the domestic stocks of
@@ -282,6 +262,18 @@ func ParseCapitalPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
 }
 
 func (o *Official) issuerPost(ctx context.Context, address, body string) ([]byte, error) {
+	return o.issuerRequest(ctx, "POST", address, "application/json", body, false)
+}
+
+// issuerForm posts a form.
+func (o *Official) issuerForm(ctx context.Context, address string, form url.Values) ([]byte, error) {
+	return o.issuerRequest(ctx, "POST", address, "application/x-www-form-urlencoded", form.Encode(), false)
+}
+
+// issuerRequest makes one request in the source's slot. withCookies keeps
+// the cookies a site sets on a redirect to itself (統一 answers a first
+// request with a cookie and a 307 to the same address).
+func (o *Official) issuerRequest(ctx context.Context, method, address, contentType, body string, withCookies bool) ([]byte, error) {
 	cooldown := time.Duration(0)
 	if o.Store != nil {
 		release, e := o.Store.SourceRequest(ctx, address)
@@ -290,10 +282,23 @@ func (o *Official) issuerPost(ctx context.Context, address, body string) ([]byte
 		}
 		defer func() { release(cooldown) }()
 	}
-	req, _ := http.NewRequestWithContext(ctx, "POST", address, strings.NewReader(body))
-	req.Header.Set("Content-Type", "application/json")
+	client := o.HTTP
+	if withCookies {
+		jar, _ := cookiejar.New(nil)
+		c := *o.HTTP
+		c.Jar = jar
+		client = &c
+	}
+	var reader io.Reader
+	if body != "" {
+		reader = strings.NewReader(body)
+	}
+	req, _ := http.NewRequestWithContext(ctx, method, address, reader)
+	if contentType != "" {
+		req.Header.Set("Content-Type", contentType)
+	}
 	req.Header.Set("User-Agent", "TWStock-Local/1.0")
-	res, e := o.HTTP.Do(req)
+	res, e := client.Do(req)
 	if e != nil {
 		return nil, fmt.Errorf("投信網站連線失敗")
 	}
@@ -543,4 +548,280 @@ func ParseNomuraPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
 		}
 	}
 	return p, nil
+}
+
+// 凱基, 統一 and 永豐 answer the portfolio announced on a day (the previous
+// trading day's close).
+const (
+	KGIListURL         = "https://www.kgifund.com.tw/Fund/RedemptionList"
+	KGIPortfolioURL    = "https://www.kgifund.com.tw/Fund/RedemptionVC"
+	EzmoneyListURL     = "https://www.ezmoney.com.tw/ETF/Transaction/PCF"
+	EzmoneyPortfolio   = "https://www.ezmoney.com.tw/ETF/Transaction/GetPCF"
+	SinopacPortfolioAt = "https://sitc.sinopac.com/SinopacEtfs/Etfs/Pcf/"
+)
+
+var (
+	tableRow   = regexp.MustCompile(`(?is)<tr[^>]*>(.*?)</tr>`)
+	tableCell  = regexp.MustCompile(`(?is)<td[^>]*>(.*?)</td>`)
+	anyTag     = regexp.MustCompile(`(?s)<[^>]+>`)
+	kgiFund    = regexp.MustCompile(`data-val="(J\d+)"[^>]*data-shortname="([^"]+)"`)
+	kgiTicker  = regexp.MustCompile(`\((00\d{2,4}[A-Z]?)\)`)
+	kgiDay     = regexp.MustCompile(`\((\d{4}/\d{2}/\d{2})\)`)
+	ezFunds    = regexp.MustCompile(`DataFundList"\s+data-content="([^"]*)"`)
+	sinopacDay = regexp.MustCompile(`資料日期：\s*(\d{4}/\d{2}/\d{2})`)
+	sinopacETF = regexp.MustCompile(`代碼：\s*(00\d{2,4}[A-Z]?)`)
+
+	kgiStocks     = regexp.MustCompile(`>股票</h4>`)
+	sinopacStocks = regexp.MustCompile(`>股票</div>`)
+	taishinStocks = regexp.MustCompile(`</svg>\s*股票\s*</div>`)
+	taishinDay    = regexp.MustCompile(`(\d{4}/\d{1,2}/\d{1,2})\s*每基數`)
+	taishinETF    = regexp.MustCompile(`id="ETF_ID"[^>]*value="([^"]*)"`)
+)
+
+// shareTable reads the first table after anchor in a page: rows of code,
+// name, shares and weight (a percentage, with or without its sign). A page without the anchor has no stocks.
+func shareTable(page string, anchor *regexp.Regexp, issuer string) (map[string]float64, map[string]float64, error) {
+	shares, weights := map[string]float64{}, map[string]float64{}
+	at := anchor.FindStringIndex(page)
+	if at == nil {
+		return shares, weights, nil
+	}
+	rest := page[at[0]:]
+	j := strings.Index(rest, "</table>")
+	if j < 0 {
+		return nil, nil, fmt.Errorf("%s股票表格格式不符", issuer)
+	}
+	for _, row := range tableRow.FindAllStringSubmatch(rest[:j], -1) {
+		cells := tableCell.FindAllStringSubmatch(row[1], -1)
+		if len(cells) < 4 {
+			continue
+		}
+		text := func(k int) string { return strings.TrimSpace(anyTag.ReplaceAllString(cells[k][1], "")) }
+		// 台新 writes 2451 TT.
+		code := strings.TrimSuffix(text(0), " TT")
+		if !domesticSymbol.MatchString(code) {
+			continue
+		}
+		n, err := number(text(2))
+		if err != nil || n < 0 {
+			return nil, nil, fmt.Errorf("%s %s 股數 %q 無效", issuer, code, text(2))
+		}
+		w, _ := number(text(3))
+		shares[code] += n
+		weights[code] += w
+	}
+	return shares, weights, nil
+}
+
+// KGIETFs reads 凱基's ETFs by short name (the exchange's name): its list
+// names no tickers.
+func (o *Official) KGIETFs(ctx context.Context) (map[string]IssuerETF, error) {
+	body, err := o.issuerGet(ctx, KGIListURL)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKGIETFs(body)
+}
+
+// ParseKGIETFs reads 凱基's fund list.
+func ParseKGIETFs(body []byte) (map[string]IssuerETF, error) {
+	out := map[string]IssuerETF{}
+	for _, m := range kgiFund.FindAllStringSubmatch(html.UnescapeString(string(body)), -1) {
+		out[strings.TrimSpace(m[2])] = IssuerETF{Code: m[1]}
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("凱基投信 ETF 清單格式不符")
+	}
+	return out, nil
+}
+
+// KGIPortfolio reads the portfolio of a fund announced on day.
+func (o *Official) KGIPortfolio(ctx context.Context, fundID string, day time.Time) ([]byte, error) {
+	return o.issuerForm(ctx, KGIPortfolioURL, url.Values{"fundID": {fundID}, "queryDate": {day.Format("2006/01/02")}})
+}
+
+// ParseKGIPortfolio reads 凱基's portfolio page: its title names the ETF,
+// the first dated label the holdings' day, and the table after the 股票
+// heading the stocks.
+func ParseKGIPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
+	page := html.UnescapeString(string(body))
+	if m := kgiTicker.FindStringSubmatch(page); m != nil && m[1] != ticker {
+		return nil, fmt.Errorf("凱基投信投資組合是 %s，不是 %s", m[1], ticker)
+	}
+	m := kgiDay.FindStringSubmatch(page)
+	if m == nil {
+		return nil, nil
+	}
+	day, err := time.Parse("2006/01/02", m[1])
+	if err != nil {
+		return nil, fmt.Errorf("凱基投信投資組合日期 %q 無效", m[1])
+	}
+	shares, weights, err := shareTable(page, kgiStocks, "凱基投信")
+	if err != nil {
+		return nil, err
+	}
+	return &ETFPortfolio{Issuer: "kgi", Ticker: ticker, TradeDate: day.Format(time.DateOnly), Shares: shares, Weights: weights}, nil
+}
+
+// EzmoneyETFs reads 統一's ETFs by ticker from the list in its PCF page.
+func (o *Official) EzmoneyETFs(ctx context.Context) (map[string]IssuerETF, error) {
+	body, err := o.issuerRequest(ctx, "GET", EzmoneyListURL, "", "", true)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEzmoneyETFs(body)
+}
+
+// ParseEzmoneyETFs reads the fund list 統一's PCF page carries.
+func ParseEzmoneyETFs(body []byte) (map[string]IssuerETF, error) {
+	m := ezFunds.FindSubmatch(body)
+	if m == nil {
+		return nil, fmt.Errorf("統一投信 ETF 清單格式不符")
+	}
+	var funds []struct {
+		Code  string `json:"sFundCode"`
+		Stock string `json:"sStockNo"`
+	}
+	if err := json.Unmarshal([]byte(html.UnescapeString(string(m[1]))), &funds); err != nil {
+		return nil, fmt.Errorf("統一投信 ETF 清單格式不符")
+	}
+	out := map[string]IssuerETF{}
+	for _, f := range funds {
+		if t := strings.TrimSpace(f.Stock); t != "" && f.Code != "" {
+			out[t] = IssuerETF{Code: strings.TrimSpace(f.Code)}
+		}
+	}
+	return out, nil
+}
+
+// EzmoneyPortfolioOn reads the portfolio of a fund announced on day (a
+// Republic of China date). The site sets a cookie on the first request.
+func (o *Official) EzmoneyPortfolioOn(ctx context.Context, fundCode string, day time.Time) ([]byte, error) {
+	body, _ := json.Marshal(map[string]any{"fundCode": fundCode, "date": fmt.Sprintf("%d/%s", day.Year()-1911, day.Format("01/02")), "specificDate": true})
+	return o.issuerRequest(ctx, "POST", EzmoneyPortfolio, "application/json", string(body), true)
+}
+
+var ezDate = regexp.MustCompile(`/Date\((\d+)`)
+
+// ParseEzmoneyPortfolio reads 統一's portfolio: the 股票 (ST) asset's
+// details, as of TranDate.
+func ParseEzmoneyPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
+	var page struct {
+		PCF []struct {
+			TranDate string `json:"TranDate"`
+		} `json:"pcf"`
+		Fund *struct {
+			Stock string `json:"sStockNo"`
+		} `json:"fund"`
+		Asset []struct {
+			AssetCode string `json:"AssetCode"`
+			Details   []struct {
+				Code     string  `json:"DetailCode"`
+				Share    float64 `json:"Share"`
+				NavRate  float64 `json:"NavRate"`
+				TranDate string  `json:"TranDate"`
+			} `json:"Details"`
+		} `json:"asset"`
+	}
+	if err := json.Unmarshal(body, &page); err != nil {
+		return nil, fmt.Errorf("統一投信投資組合格式不符")
+	}
+	if page.Fund != nil && strings.TrimSpace(page.Fund.Stock) != "" && strings.TrimSpace(page.Fund.Stock) != ticker {
+		return nil, fmt.Errorf("統一投信投資組合是 %s，不是 %s", strings.TrimSpace(page.Fund.Stock), ticker)
+	}
+	trade := ""
+	if len(page.PCF) > 0 {
+		trade = page.PCF[0].TranDate
+	}
+	for _, a := range page.Asset {
+		for _, d := range a.Details {
+			if trade == "" {
+				trade = d.TranDate
+			}
+		}
+	}
+	m := ezDate.FindStringSubmatch(trade)
+	if m == nil {
+		return nil, nil
+	}
+	ms, _ := strconv.ParseInt(m[1], 10, 64)
+	day := time.UnixMilli(ms).In(time.FixedZone("Asia/Taipei", 8*3600))
+	p := &ETFPortfolio{Issuer: "ezmoney", Ticker: ticker, TradeDate: day.Format(time.DateOnly), Shares: map[string]float64{}, Weights: map[string]float64{}}
+	for _, a := range page.Asset {
+		if a.AssetCode != "ST" {
+			continue
+		}
+		for _, d := range a.Details {
+			code := strings.TrimSpace(d.Code)
+			if !domesticSymbol.MatchString(code) {
+				continue
+			}
+			if d.Share < 0 {
+				return nil, fmt.Errorf("統一投信 %s 股數 %v 無效", code, d.Share)
+			}
+			p.Shares[code] += d.Share
+			p.Weights[code] += d.NavRate
+		}
+	}
+	return p, nil
+}
+
+// SinopacPortfolio reads 永豐's portfolio of an ETF (by ticker) announced on day.
+func (o *Official) SinopacPortfolio(ctx context.Context, ticker string, day time.Time) ([]byte, error) {
+	return o.issuerForm(ctx, SinopacPortfolioAt+url.PathEscape(ticker), url.Values{"fundId": {ticker}, "hDate": {day.Format(time.DateOnly)}, "op": {"1"}})
+}
+
+// ParseSinopacPortfolio reads 永豐's portfolio page: 資料日期 is the
+// holdings' day and the table after the 股票 title the stocks.
+func ParseSinopacPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
+	page := html.UnescapeString(string(body))
+	if m := sinopacETF.FindStringSubmatch(page); m != nil && m[1] != ticker {
+		return nil, fmt.Errorf("永豐投信投資組合是 %s，不是 %s", m[1], ticker)
+	}
+	m := sinopacDay.FindStringSubmatch(page)
+	if m == nil {
+		return nil, nil
+	}
+	day, err := time.Parse("2006/01/02", m[1])
+	if err != nil {
+		return nil, fmt.Errorf("永豐投信投資組合日期 %q 無效", m[1])
+	}
+	shares, weights, err := shareTable(page, sinopacStocks, "永豐投信")
+	if err != nil {
+		return nil, err
+	}
+	return &ETFPortfolio{Issuer: "sinopac", Ticker: ticker, TradeDate: day.Format(time.DateOnly), Shares: shares, Weights: weights}, nil
+}
+
+// TaishinPortfolioURL is 台新's portfolio page: a form of the ETF and the
+// day it was announced (the previous trading day's close). Its older
+// portfolios list only some of the stocks.
+const TaishinPortfolioURL = "https://www.tsit.com.tw/ETF/Home/Pcf"
+
+// TaishinPortfolio reads 台新's portfolio of an ETF announced on day.
+func (o *Official) TaishinPortfolio(ctx context.Context, ticker string, day time.Time) ([]byte, error) {
+	return o.issuerForm(ctx, TaishinPortfolioURL, url.Values{"DATA_DATE": {day.Format(time.DateOnly)}, "ETF_ID": {ticker}, "FUND_TYPE": {"ALL"}})
+}
+
+// ParseTaishinPortfolio reads 台新's portfolio page: the day in front of
+// 每基數 (its per-unit values) is the holdings' day, the table after the 股票
+// card the stocks.
+func ParseTaishinPortfolio(body []byte, ticker string) (*ETFPortfolio, error) {
+	page := html.UnescapeString(string(body))
+	if m := taishinETF.FindStringSubmatch(page); m != nil && m[1] != ticker {
+		return nil, fmt.Errorf("台新投信投資組合是 %s，不是 %s", m[1], ticker)
+	}
+	m := taishinDay.FindStringSubmatch(page)
+	if m == nil {
+		return nil, nil
+	}
+	day, err := time.Parse("2006/1/2", m[1])
+	if err != nil {
+		return nil, fmt.Errorf("台新投信投資組合日期 %q 無效", m[1])
+	}
+	shares, weights, err := shareTable(page, taishinStocks, "台新投信")
+	if err != nil {
+		return nil, err
+	}
+	return &ETFPortfolio{Issuer: "taishin", Ticker: ticker, TradeDate: day.Format(time.DateOnly), Shares: shares, Weights: weights}, nil
 }

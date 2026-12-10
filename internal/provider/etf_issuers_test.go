@@ -153,3 +153,99 @@ func TestParseNomuraPortfolio(t *testing.T) {
 		t.Fatal("before its history", p, err)
 	}
 }
+
+// 凱基's list names its ETFs by the exchange's short name; 00915 announced on
+// 2026-10-01 held 2303 8,994,000 shares (8.36%) at 2026-09-30's close.
+func TestParseKGI(t *testing.T) {
+	list, err := os.ReadFile("testdata/kgi-redemption-list.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	etfs, err := ParseKGIETFs(list)
+	if err != nil || etfs["凱基優選高股息30"].Code != "J015" || etfs["主動凱基台灣"].Code != "J024" || etfs["凱基台灣TOP50"].Code != "J023" {
+		t.Fatal(etfs, err)
+	}
+	body, err := os.ReadFile("testdata/kgi-redemption-J015-20261001.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := ParseKGIPortfolio(body, "00915")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.TradeDate != "2026-09-30" || p.Shares["2303"] != 8994000 || p.Weights["2303"] != 8.36 || p.Shares["2891"] != 17794000 || len(p.Shares) != 30 {
+		t.Fatal(p.TradeDate, p.Shares["2303"], p.Weights["2303"], len(p.Shares))
+	}
+	if _, err = ParseKGIPortfolio(body, "00938"); err == nil {
+		t.Fatal("another ETF accepted")
+	}
+}
+
+// 統一's PCF page lists its funds; 00939 (46YTW) announced on 2026-10-01
+// held 2881 13,376,650 shares (7.21%) at 2026-09-30's close, the futures
+// aside.
+func TestParseEzmoney(t *testing.T) {
+	list, err := os.ReadFile("testdata/ezmoney-pcf-list.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	etfs, err := ParseEzmoneyETFs(list)
+	if err != nil || etfs["00939"].Code != "46YTW" || etfs["00403A"].Code != "63YTW" || len(etfs) != 11 {
+		t.Fatal(etfs, err)
+	}
+	body, err := os.ReadFile("testdata/ezmoney-pcf-46YTW-1151001.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := ParseEzmoneyPortfolio(body, "00939")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.TradeDate != "2026-09-30" || p.Shares["2881"] != 13376650 || p.Weights["2881"] != 7.21 || p.Shares["TX"] != 0 || len(p.Shares) != 40 {
+		t.Fatal(p.TradeDate, p.Shares["2881"], p.Weights["2881"], len(p.Shares))
+	}
+	if p, err = ParseEzmoneyPortfolio([]byte(`{"pcf":[],"asset":[]}`), "00939"); err != nil || p != nil {
+		t.Fatal("no portfolio", p, err)
+	}
+}
+
+// 永豐's 00888 announced on 2026-10-01: 資料日期 2026/09/30, 2330 2,615,266
+// shares (28.84%).
+func TestParseSinopacPortfolio(t *testing.T) {
+	body, err := os.ReadFile("testdata/sinopac-pcf-00888-20261001.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := ParseSinopacPortfolio(body, "00888")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.TradeDate != "2026-09-30" || p.Shares["2330"] != 2615266 || p.Weights["2330"] != 28.84 || p.Shares["2303"] != 27731276 || len(p.Shares) != 56 {
+		t.Fatal(p.TradeDate, p.Shares["2330"], p.Weights["2330"], len(p.Shares))
+	}
+	if _, err = ParseSinopacPortfolio(body, "00930"); err == nil {
+		t.Fatal("another ETF accepted")
+	}
+	if p, err = ParseSinopacPortfolio([]byte(`<html><body>查無資料</body></html>`), "00888"); err != nil || p != nil {
+		t.Fatal("no portfolio", p, err)
+	}
+}
+
+// 台新's 00936 announced on 2026-10-01 held 2451 879,000 shares (6.1378%) at
+// 2026-09-30's close; its codes carry a " TT" suffix.
+func TestParseTaishinPortfolio(t *testing.T) {
+	body, err := os.ReadFile("testdata/taishin-pcf-00936-20261001.html")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := ParseTaishinPortfolio(body, "00936")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.TradeDate != "2026-09-30" || p.Shares["2451"] != 879000 || p.Weights["2451"] != 6.1378 || p.Shares["3260"] != 641000 || len(p.Shares) != 30 {
+		t.Fatal(p.TradeDate, p.Shares["2451"], p.Weights["2451"], len(p.Shares))
+	}
+	if _, err = ParseTaishinPortfolio(body, "00947"); err == nil {
+		t.Fatal("another ETF accepted")
+	}
+}
