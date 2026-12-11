@@ -234,7 +234,7 @@ async function verifyMarginChart(browser) {
     await page.locator('.topbar').waitFor()
     await page.goto(base + '/?symbol=2330&mode=daily')
     await panel.waitFor()
-    assert.deepEqual(await panel.locator('path[data-line]').evaluateAll(ps => ps.map(p => p.dataset.line)), ['marginRatio', 'shortRatio', 'marginAverageHigh', 'retail100'])
+    assert.deepEqual(await panel.locator('path[data-line]').evaluateAll(ps => ps.map(p => p.dataset.line)), ['marginRatio', 'shortRatio', 'marginAverageHigh'])
     await page.locator('.margin-high-labels text').first().waitFor()
     // Each label is a counted swing high with its day's ratios.
     const from = await panel.getAttribute('data-visible-from'), to = await panel.getAttribute('data-visible-to')
@@ -248,27 +248,28 @@ async function verifyMarginChart(browser) {
     }
     const title = () => panel.locator('.technical-panel-title').textContent()
     assert.match(await title(), /大型股門檻：危險 6%、極度危險 12% · 平均高點：左右各 5 根的確定高點中融資 6% 以上的最近 12 次/)
-    // 散戶：the holders of 100 lots or fewer over all shares, weekly, on its
-    // own scale beside the margin ratios.
+    // The 散戶 lines are in the 集保持股比例 panel now: the holders of 100,
+    // 200 and 400 lots or fewer over all shares, weekly, on the panel's one
+    // scale with the large holders.
+    assert.doesNotMatch(await title(), /散戶/)
+    assert.equal(await panel.locator('[data-retail-scale]').count(), 0)
+    const holders = page.locator('.technical-subpanel[data-panel="holders"]')
+    assert.match(await holders.locator('.technical-panel-title b').innerText(), /^集保持股比例（週）/)
+    assert.deepEqual(await holders.locator('path[data-line]').evaluateAll(ps => ps.map(p => p.dataset.line)), ['holder400', 'holder1000', 'retail100', 'retail200', 'retail400'])
     const weeks = (await (await context.request.get(`${api}/indicators/2330/holders?start=${from}&end=${to}`)).json()).items
     const week = weeks.findLast(w => w.retail_ratio != null && w.date <= to)
     assert.ok(week && week.retail_ratio > 0.3 && week.retail_ratio < 0.5, JSON.stringify(week))
+    // Every share is held by 400 lots or fewer, or by more than 400 lots.
+    assert.ok(week.retail_ratio < week.retail200_ratio && week.retail200_ratio < week.retail400_ratio && Math.abs(week.retail400_ratio + week.ratio400 - 1) < 0.03, JSON.stringify(week))
     const number = v => v.toLocaleString('zh-TW', {minimumFractionDigits: 2, maximumFractionDigits: 2})
-    const legend = await panel.locator('.technical-panel-title > span').innerText()
-    assert.ok(legend.replace(/\s+/g, ' ').includes(`散戶100張以下% ${number(week.retail_ratio * 100)}`), legend)
-    assert.ok((await panel.locator('path[data-line="retail100"]').getAttribute('d')).length > 20)
-    const ratios = weeks.filter(w => w.retail_ratio != null).map(w => w.retail_ratio * 100)
-    // The scale's ends are a point beyond the visible weeks' smallest and largest share
-    // (the first visible days still show the week before them).
-    const scale = await panel.locator('[data-retail-scale] text').allTextContents()
-    assert.equal(scale.length, 2)
-    const ends = scale.map(t => Number(t.match(/^散戶 ([\d.]+)%$/)[1]))
-    assert.ok(ends[0] > ends[1] && ends[0] <= Math.max(...ratios) + 1.8 && ends[1] >= Math.min(...ratios) - 1.8, `${scale} for ${Math.min(...ratios)}–${Math.max(...ratios)}`)
-    assert.ok(await panel.locator('[data-retail-scale] circle').count() > 3, 'a dot for each week')
-    // The margin lines keep their own scale: its top is far below the retail share.
-    const axis = await panel.locator('svg > g > text').allTextContents()
-    assert.ok(axis.map(Number).filter(Number.isFinite).every(v => v < ends[1]), axis.join(','))
-    assert.match(await title(), new RegExp(`散戶：集保持股 100 張以下合計占總股數，每週更新，使用自己的刻度.*統計日 ${week.date} · [\\d,]+ 戶／週增減 `))
+    const legend = (await holders.locator('.technical-panel-title > span').innerText()).replace(/\s+/g, ' ')
+    for (const [name, ratio] of [['散戶100張以下%', week.retail_ratio], ['散戶200張以下%', week.retail200_ratio], ['散戶400張以下%', week.retail400_ratio]])
+      assert.ok(legend.includes(`${name} ${number(ratio * 100)}`), legend)
+    for (const line of ['retail100', 'retail200', 'retail400']) assert.ok((await holders.locator(`path[data-line="${line}"]`).getAttribute('d')).length > 20, line)
+    assert.match(await holders.locator('.technical-panel-title').textContent(), new RegExp(`統計日 ${week.date} .*100張以下 [\\d,]+戶／週增減 .*200張以下 [\\d,]+戶／週增減 .*400張以下 [\\d,]+戶／週增減 `))
+    // The scale spans the lines: its top is above the largest share shown.
+    const axis = (await holders.locator('svg > g > text').allTextContents()).map(Number).filter(Number.isFinite)
+    assert.ok(Math.max(...axis) >= week.retail400_ratio * 100 - 2, axis.join(','))
     await shot(page, 'desktop-margin-chart')
 
     // Administrators set the large caps' levels; the chart and the side tab follow.

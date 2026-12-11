@@ -339,16 +339,58 @@ type HolderWeek struct {
 	Change400  *float64 `json:"change400"`
 	Change1000 *float64 `json:"change1000"`
 	// The small holders (散戶): every holder of 100 lots or fewer, as a share
-	// of all shares, their number and the week's change in percentage points.
-	RetailRatio  *float64 `json:"retail_ratio"`
-	RetailPeople *float64 `json:"retail_people"`
-	RetailChange *float64 `json:"retail_change"`
-	Missing      []string `json:"missing"`
-	Revision     int64    `json:"revision"`
+	// of all shares, their number and the week's change in percentage points;
+	// the same for 200 and 400 lots or fewer.
+	RetailRatio     *float64 `json:"retail_ratio"`
+	RetailPeople    *float64 `json:"retail_people"`
+	RetailChange    *float64 `json:"retail_change"`
+	Retail200Ratio  *float64 `json:"retail200_ratio"`
+	Retail200People *float64 `json:"retail200_people"`
+	Retail200Change *float64 `json:"retail200_change"`
+	Retail400Ratio  *float64 `json:"retail400_ratio"`
+	Retail400People *float64 `json:"retail400_people"`
+	Retail400Change *float64 `json:"retail400_change"`
+	Missing         []string `json:"missing"`
+	Revision        int64    `json:"revision"`
 }
 
-// retailHolderLevels are the holder table's levels up to 100 lots (100,000 shares).
-var retailHolderLevels = []string{"1-999", "1000-5000", "5001-10000", "10001-15000", "15001-20000", "20001-30000", "30001-40000", "40001-50000", "50001-100000"}
+// retailHolderLevels are the holder table's levels up to 100 lots (100,000
+// shares); retail200Levels and retail400Levels add the next levels up to 200
+// and 400 lots. Holders of more than 400 lots are ratio400's.
+var (
+	retailHolderLevels = []string{"1-999", "1000-5000", "5001-10000", "10001-15000", "15001-20000", "20001-30000", "30001-40000", "40001-50000", "50001-100000"}
+	retail200Levels    = append(append([]string{}, retailHolderLevels...), "100001-200000")
+	retail400Levels    = append(append([]string{}, retail200Levels...), "200001-400000")
+)
+
+// smallHolders is the share of all shares and the number of the holders of
+// the given levels: no share when a level is missing, no number when a level
+// has no head count.
+func smallHolders(by map[string]HolderRow, levels []string, total *float64, duplicate bool) (ratio, people *float64) {
+	small, smallPeople, counted := 0.0, 0.0, true
+	if duplicate || total == nil || *total <= 0 {
+		return nil, nil
+	}
+	for _, level := range levels {
+		r, ok := by[level]
+		if !ok || r.Units == nil || *r.Units < 0 {
+			return nil, nil
+		}
+		small += *r.Units
+		if r.People == nil {
+			counted = false
+		} else {
+			smallPeople += *r.People
+		}
+	}
+	if small > *total {
+		return nil, nil
+	}
+	if counted {
+		people = number(smallPeople)
+	}
+	return number(small / *total), people
+}
 
 func DeriveHolders(rows []HolderRow) []HolderWeek {
 	grouped := map[string][]HolderRow{}
@@ -408,28 +450,11 @@ func DeriveHolders(rows []HolderRow) []HolderWeek {
 		if allPeople && all {
 			p.People400 = number(people)
 		}
-		// A missing small level leaves the retail share empty without touching
+		// A missing small level leaves the retail shares empty without touching
 		// the large holders' reasons.
-		small, smallPeople, complete, counted := 0.0, 0.0, !duplicate, true
-		for _, level := range retailHolderLevels {
-			r, ok := by[level]
-			if !ok || r.Units == nil || *r.Units < 0 {
-				complete = false
-				break
-			}
-			small += *r.Units
-			if r.People == nil {
-				counted = false
-			} else {
-				smallPeople += *r.People
-			}
-		}
-		if complete && p.Total != nil && *p.Total > 0 && small <= *p.Total {
-			p.RetailRatio = number(small / *p.Total)
-			if counted {
-				p.RetailPeople = number(smallPeople)
-			}
-		}
+		p.RetailRatio, p.RetailPeople = smallHolders(by, retailHolderLevels, p.Total, duplicate)
+		p.Retail200Ratio, p.Retail200People = smallHolders(by, retail200Levels, p.Total, duplicate)
+		p.Retail400Ratio, p.Retail400People = smallHolders(by, retail400Levels, p.Total, duplicate)
 		p.People1000 = large.People
 		if len(result) > 0 {
 			prev := result[len(result)-1]
@@ -444,6 +469,12 @@ func DeriveHolders(rows []HolderRow) []HolderWeek {
 				}
 				if p.RetailRatio != nil && prev.RetailRatio != nil {
 					p.RetailChange = number((*p.RetailRatio - *prev.RetailRatio) * 100)
+				}
+				if p.Retail200Ratio != nil && prev.Retail200Ratio != nil {
+					p.Retail200Change = number((*p.Retail200Ratio - *prev.Retail200Ratio) * 100)
+				}
+				if p.Retail400Ratio != nil && prev.Retail400Ratio != nil {
+					p.Retail400Change = number((*p.Retail400Ratio - *prev.Retail400Ratio) * 100)
 				}
 			}
 		}

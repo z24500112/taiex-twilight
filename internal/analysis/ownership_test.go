@@ -161,15 +161,29 @@ func TestHolderRetailShare(t *testing.T) {
 	if math.Abs(*first.RetailRatio-489306862/641774123.0) > 1e-12 || math.Round(*first.RetailRatio*10000) != 7624 || *first.RetailPeople != 252761 || first.RetailChange != nil {
 		t.Fatalf("retail share %v people %v change %v", *first.RetailRatio, *first.RetailPeople, first.RetailChange)
 	}
+	// 200 and 400 lots or fewer add the next levels; with the holders of more
+	// than 400 lots they make every share.
+	if math.Abs(*first.Retail200Ratio-(489306862+19372649)/641774123.0) > 1e-12 || *first.Retail200People != 252761+147 {
+		t.Fatalf("200 lots %v people %v", *first.Retail200Ratio, *first.Retail200People)
+	}
+	if math.Abs(*first.Retail400Ratio+*first.Ratio400-1) > 1e-12 || *first.Retail400People != 252761+147+41 {
+		t.Fatalf("400 lots %v + %v people %v", *first.Retail400Ratio, *first.Ratio400, *first.Retail400People)
+	}
 	// One percent of the shares left the small holders in a week.
-	if math.Abs(*second.RetailChange+1) > 1e-9 || math.Abs(*second.Change1000-1) > 1e-9 {
-		t.Fatalf("week change %v %v", *second.RetailChange, *second.Change1000)
+	if math.Abs(*second.RetailChange+1) > 1e-9 || math.Abs(*second.Retail200Change+1) > 1e-9 || math.Abs(*second.Retail400Change+1) > 1e-9 || math.Abs(*second.Change1000-1) > 1e-9 {
+		t.Fatalf("week change %v %v %v %v", *second.RetailChange, *second.Retail200Change, *second.Retail400Change, *second.Change1000)
 	}
 	// A missing small level leaves the retail share empty and the large holders as they were.
 	rows := week("2026-12-04", 0)
 	rows[3].Units = nil
-	if w := DeriveHolders(rows)[0]; w.RetailRatio != nil || w.RetailPeople != nil || w.Ratio400 == nil || len(w.Missing) != 0 {
+	if w := DeriveHolders(rows)[0]; w.RetailRatio != nil || w.RetailPeople != nil || w.Retail200Ratio != nil || w.Retail400Ratio != nil || w.Ratio400 == nil || len(w.Missing) != 0 {
 		t.Fatalf("missing small level: %+v", w)
+	}
+	// A missing 200,001-400,000 level leaves only the 400-lot share empty.
+	rows = week("2026-12-04", 0)
+	rows[10].Units = nil
+	if w := DeriveHolders(rows)[0]; w.RetailRatio == nil || w.Retail200Ratio == nil || w.Retail400Ratio != nil {
+		t.Fatalf("missing 400-lot level: %+v", w)
 	}
 	// Without head counts the share still stands.
 	rows = week("2026-12-04", 0)

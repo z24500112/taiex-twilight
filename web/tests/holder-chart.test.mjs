@@ -12,13 +12,17 @@ test('weekly history aligns every visible day, regardless of response order, and
  const path=weeklyStepPath([null,50,50,55],i=>i,v=>v)
  assert.equal(path,' M1,50 H2V50 H3V55')
 })
-test('the retail share follows its week like the large holders, and a stale or missing week has none',()=>{
+test('the retail shares follow their week like the large holders, and a stale or missing week has none',()=>{
  const dates=['2026-10-30','2026-11-02','2026-11-06','2026-11-24'];const points=new Map(dates.map(d=>[d,{}]))
- attachHolderHistory(points,dates,[{date:'2026-10-30',ratio400:.5,ratio1000:.2,retail_ratio:.4012,retail_people:253027,retail_change:null},
-  {date:'2026-11-06',ratio400:.5,ratio1000:.2,retail_ratio:.39,retail_people:250000,retail_change:-1.12}])
+ attachHolderHistory(points,dates,[{date:'2026-10-30',ratio400:.5,ratio1000:.2,retail_ratio:.4012,retail_people:253027,retail_change:null,retail200_ratio:.45,retail200_people:253100,retail400_ratio:.5,retail400_people:253140},
+  {date:'2026-11-06',ratio400:.5,ratio1000:.2,retail_ratio:.39,retail_people:250000,retail_change:-1.12,retail200_ratio:.44,retail200_change:-1,retail400_ratio:.49,retail400_change:-1}])
  assert.deepEqual(dates.map(d=>points.get(d).retail100),[40.12,40.12,39,null])
  assert.equal(points.get('2026-11-02').retail100People,253027)
  assert.deepEqual(dates.map(d=>points.get(d).retail100Change),[null,null,-1.12,null])
+ assert.deepEqual(dates.map(d=>points.get(d).retail200),[45,45,44,null])
+ assert.deepEqual(dates.map(d=>points.get(d).retail400),[50,50,49,null])
+ assert.equal(points.get('2026-11-02').retail400People,253140)
+ assert.deepEqual(dates.map(d=>points.get(d).retail400Change),[undefined,undefined,-1,null])
  const none=new Map([['2026-11-06',{}]])
  attachHolderHistory(none,['2026-11-06'],[{date:'2026-11-06',ratio400:.5,ratio1000:.2}])
  assert.equal(none.get('2026-11-06').retail100,null)

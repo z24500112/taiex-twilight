@@ -1,7 +1,9 @@
 import type {TechnicalPoint} from './technical'
 export type HolderWeek={date:string;ratio400:number|null;ratio1000:number|null;people400?:number|null;people1000?:number|null;change400?:number|null;change1000?:number|null;
- // 散戶：持股 100 張以下合計占總股數、戶數與週增減（百分點）。
- retail_ratio?:number|null;retail_people?:number|null;retail_change?:number|null;missing?:string[]}
+ // 散戶：持股 100、200、400 張以下合計占總股數、戶數與週增減（百分點）。
+ retail_ratio?:number|null;retail_people?:number|null;retail_change?:number|null;
+ retail200_ratio?:number|null;retail200_people?:number|null;retail200_change?:number|null;
+ retail400_ratio?:number|null;retail400_people?:number|null;retail400_change?:number|null;missing?:string[]}
 // Align complete weekly history once, before slicing the visible daily window.
 // Sorting protects against different response order; missing weeks stay missing.
 export function attachHolderHistory(points:Map<string,TechnicalPoint>,dates:string[],history:HolderWeek[]) {
@@ -11,7 +13,9 @@ export function attachHolderHistory(points:Map<string,TechnicalPoint>,dates:stri
   const point=points.get(date),week=weeks[i];if(!point||!week)continue
   const stale=(Date.parse(date)-Date.parse(week.date))/86400000>14
   Object.assign(point,{holder400:stale||week.ratio400==null?null:week.ratio400*100,holder1000:stale||week.ratio1000==null?null:week.ratio1000*100,holderDate:week.date,holderPreviousDate:weeks[i-1]?.date,holderReason:stale?'統計資料超過14天，等待新週資料':week.missing?.join('、'),holder400People:week.people400,holder1000People:week.people1000,holder400Change:stale?null:week.change400,holder1000Change:stale?null:week.change1000,
-   retail100:stale||week.retail_ratio==null?null:week.retail_ratio*100,retail100People:week.retail_people,retail100Change:stale?null:week.retail_change})
+   retail100:stale||week.retail_ratio==null?null:week.retail_ratio*100,retail100People:week.retail_people,retail100Change:stale?null:week.retail_change,
+   retail200:stale||week.retail200_ratio==null?null:week.retail200_ratio*100,retail200People:week.retail200_people,retail200Change:stale?null:week.retail200_change,
+   retail400:stale||week.retail400_ratio==null?null:week.retail400_ratio*100,retail400People:week.retail400_people,retail400Change:stale?null:week.retail400_change})
  }
  return points
 }
