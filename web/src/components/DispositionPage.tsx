@@ -1,0 +1,127 @@
+// 處置股: the stocks under the exchanges' disposition, those one counted
+// attention announcement away from it, and what the next business day would
+// need for that announcement, with the chips around it and how often each
+// level was followed by a disposition. The server computes it every evening
+// (internal/disposition).
+import {useEffect, useState} from 'react'
+import {api, dateText, labels, post, timeText, type Row} from '../api'
+import {clauseName, levelRecord, measureText, nextDayText, optionText, routeNames, signed, type DispositionThresholds} from '../disposition'
+
+type Tab = 'active' | 'watch' | 'predict'
+const tabs: [Tab, string][] = [['active', '處置中'], ['watch', '可能進入處置'], ['predict', '隔日推論']]
+const levelClass: Record<string, string> = {高: 'high', 中: 'mid', 低: 'low'}
+
+function StockCell({row, openStock}: {row: Row; openStock: (s: string) => void}) {
+  return <td className="stock-cell"><button type="button" className="link-button disposition-stock" onClick={() => openStock(row.symbol)}
+    aria-label={`開啟 ${row.symbol} ${row.name}`}><span className="stock-name">{row.name}</span><span className="stock-code">{row.symbol}</span></button>
+    {row.watched && <span className="badge watched-mark">自選</span>}</td>
+}
+
+export default function DispositionPage({openStock, notify}: {openStock: (s: string) => void; notify?: (s: string) => void}) {
+  const [date, setDate] = useState('')
+  const [tab, setTab] = useState<Tab>('active')
+  const [data, setData] = useState<Row | null>(null)
+  const [error, setError] = useState(''), [loading, setLoading] = useState(true)
+  const [open, setOpen] = useState<string>('')
+  const [mail, setMail] = useState<boolean | null>(null)
+  useEffect(() => {
+    let live = true
+    setLoading(true)
+    api('/disposition' + (date ? '?date=' + date : '')).then(r => { if (live) { setData(r); setError(''); setMail(r.mail?.enabled ?? null) } })
+      .catch(e => live && setError(e.message)).finally(() => live && setLoading(false))
+    return () => { live = false }
+  }, [date])
+  async function toggleMail(enabled: boolean) {
+    try {
+      const r = await post('/preferences/disposition-mail', {enabled}, 'PUT')
+      setMail(r.enabled)
+      notify?.(r.enabled ? '自選股有處置消息時會寄信給你' : '已停止寄送自選股處置提醒')
+    } catch (e) { notify?.((e as Error).message) }
+  }
+  const active: Row[] = data?.active ?? [], watch: Row[] = data?.watch ?? []
+  const counts: Record<Tab, number> = {active: active.length, watch: watch.length, predict: watch.length}
+  const levels: Row[] = data?.levels ?? []
+  return <div className="disposition-page">
+    <section className="panel disposition-toolbar">
+      <label>判定日期 <input type="date" aria-label="處置股日期" value={date || data?.date || ''} onChange={e => setDate(e.target.value)}/></label>
+      {date && <button type="button" onClick={() => setDate('')}>回到最新</button>}
+      {data?.date && <div className="disposition-facts"><span>{dateText(data.date)} 收盤後</span><span>下一個交易日 {data.next ? dateText(data.next) : '尚未排定'}</span>
+        {data.computed_at && <span>計算於 {timeText(data.computed_at)}</span>}</div>}
+    </section>
+    {error && <p className="notice error">{error}</p>}
+    {data?.message && <p className="notice">{data.message}</p>}
+    <div className="research-tabs disposition-tabs" role="tablist" aria-label="處置股分類">
+      {tabs.map(([id, label]) => <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>{label}<span className="tab-count">{counts[id]}</span></button>)}
+    </div>
+    {loading && !data ? <div className="loading-row" role="status"><span className="spinner"/>載入處置股</div> : <>
+      {tab === 'active' && <section className="panel" role="tabpanel" aria-label="處置中">
+        <div className="panel-header"><div><h2>處置中</h2><p>處置期間包含這一天，或今天公告、下一個交易日開始的股票</p></div></div>
+        {active.length === 0 ? <p className="empty-line">這一天沒有處置中的股票</p> :
+          <div className="table-scroll"><table className="stock-table disposition-table"><thead><tr>
+            <th className="stock-col">股票</th><th>市場</th><th>次別</th><th>處置條件</th><th>處置期間</th><th className="num">剩餘交易日</th><th>撮合與預收</th><th>公告日</th>
+          </tr></thead><tbody>{active.map(a => <tr key={a.symbol + a.start}>
+            <StockCell row={a} openStock={openStock}/>
+            <td>{labels[a.market] ?? a.market}</td>
+            <td><span className={'badge ' + (a.repeat ? 'failed' : 'waiting')}>{a.repeat ? '再次處置' : '第一次處置'}</span>{a.starts_next && <span className="badge running">明日開始</span>}</td>
+            <td>{a.condition}{a.day_trade && <small className="block-note">含當沖標準，處置 7 個交易日</small>}</td>
+            <td>{dateText(a.start)}～{dateText(a.end)}</td>
+            <td className="num">{a.remaining}</td>
+            <td><small>{measureText(a.match_minutes, a.prepay)}</small></td>
+            <td>{dateText(a.announced_on)}</td>
+          </tr>)}</tbody></table></div>}
+      </section>}
+      {tab === 'watch' && <section className="panel" role="tabpanel" aria-label="可能進入處置">
+        <div className="panel-header"><div><h2>可能進入處置</h2><p>再被列一次計入的注意（第一～八款），下一個交易日就會公告處置</p></div></div>
+        {watch.length === 0 ? <p className="empty-line">這一天沒有只差一次就處置的股票</p> :
+          <div className="table-scroll"><table className="stock-table disposition-table"><thead><tr>
+            <th className="stock-col">股票</th><th>市場</th><th>目前累計</th><th>還差</th><th>交易所名單</th><th>最近一次注意</th>
+          </tr></thead><tbody>{watch.map(w => <tr key={w.symbol}>
+            <StockCell row={w} openStock={openStock}/>
+            <td>{labels[w.market] ?? w.market}</td>
+            <td>{w.situation || '—'}{w.routes?.length > 0 && <small className="block-note">{w.routes.map((r: string) => routeNames[r] ?? r).join('、')}</small>}</td>
+            <td>{w.needs_first ? '再一次第一款' : w.routes?.length ? '再一次第一～八款任一款' : '—'}</td>
+            <td>{w.official ? <span className="badge waiting">已列入</span> : <span className="muted">未列入</span>}</td>
+            <td>{w.last_attention ? <>{dateText(w.last_attention)}<small className="block-note">{w.last_description}</small></> : '—'}</td>
+          </tr>)}</tbody></table></div>}
+      </section>}
+      {tab === 'predict' && <section className="panel" role="tabpanel" aria-label="隔日推論">
+        <div className="panel-header"><div><h2>隔日推論</h2><p>依今天收盤後的資料，推算下一個交易日要怎樣才會再被列入計入的注意；等級依所需漲跌幅與籌碼方向判斷</p></div></div>
+        <div className="disposition-levels">{['高', '中', '低'].map(l => { const r = levels.find(x => x.level === l); return <div key={l} className={'disposition-level ' + levelClass[l]}>
+          <b>{l}</b><span>{levelRecord(r?.cases ?? 0, r?.hits ?? 0)}</span></div> })}
+          {data?.history_from && <small className="small-note">回測期間 {dateText(data.history_from)}～{dateText(data.history_to)}：當天被推論為該等級的股票，下一個交易日真的被公告處置的比例</small>}
+        </div>
+        {watch.length === 0 ? <p className="empty-line">這一天沒有只差一次就處置的股票</p> :
+          <div className="table-scroll"><table className="stock-table disposition-table"><thead><tr>
+            <th className="stock-col">股票</th><th>等級</th><th>明天怎樣會觸發</th><th>當沖</th><th>籌碼佐證</th><th/>
+          </tr></thead><tbody>{watch.map(w => { const th: DispositionThresholds = w.thresholds ?? {}, ev: Row = w.evidence ?? {}; const expanded = open === w.symbol
+            return [<tr key={w.symbol}>
+              <StockCell row={w} openStock={openStock}/>
+              <td><span className={'level-badge ' + levelClass[w.level]}>{w.level}</span>{w.disposed_next && <small className="block-note up">隔天已公告處置</small>}</td>
+              <td>{th.reference ? nextDayText(th.easiest) : '這一天沒有收盤價'}{th.reference && <small className="block-note">今日收盤 {th.reference.toFixed(2)}，漲停 {th.limit_up?.toFixed(2)}／跌停 {th.limit_down?.toFixed(2)}；近五日累計 {signed(th.five, '%')}</small>}</td>
+              <td>{ev.clause13 ? <span className="badge failed">達第十三款</span> : <span className="muted">未達</span>}<small className="block-note">當日 {ev.day_trade == null ? '—' : ev.day_trade.toFixed(1) + '%'}，六日 {ev.day_trade_six == null ? '—' : ev.day_trade_six.toFixed(1) + '%'}</small>{ev.clause13 && <small className="block-note">若處置，期間為 7 個交易日</small>}</td>
+              <td><ul className="chip-list">
+                <li>今日 {signed(ev.percent, '%')}，三日 {signed(ev.three, '%')}{ev.limit_close === 'up' ? '，收漲停' : ev.limit_close === 'down' ? '，收跌停' : ''}</li>
+                <li>主力 {signed(ev.main_net, ' 張')}，外資投信 {signed(ev.inst_net, ' 張')}</li>
+                <li>融資 {signed(ev.margin_change, ' 張')}{ev.margin_use != null && `，使用率 ${ev.margin_use.toFixed(1)}%`}{ev.short_margin != null && `，券資比 ${ev.short_margin.toFixed(1)}%`}</li>
+                {th.easiest && <li className={ev.aligned ? 'up' : 'muted'}>{ev.aligned ? '籌碼與所需方向一致' : '籌碼未明顯同向'}</li>}
+              </ul></td>
+              <td><button type="button" className="text-button" aria-expanded={expanded} onClick={() => setOpen(expanded ? '' : w.symbol)}>{expanded ? '收合' : '各款門檻'}</button></td>
+            </tr>, expanded && <tr key={w.symbol + '-options'} className="disposition-options"><td colSpan={6}><ul>
+              {(th.options ?? []).map((o, i) => <li key={i} className={o.counts && o.reachable && o.met !== false ? '' : 'muted'}>{optionText(o)}</li>)}
+              {(!th.options || th.options.length === 0) && <li className="muted">資料不足，無法推算</li>}
+              <li className="muted">第五、六、八款需要的券商集中度、本益比與存託憑證溢價等條件無法事先完整判斷，未列入；{clauseName(2)}未計與大盤的差幅。</li>
+            </ul></td></tr>] })}</tbody></table></div>}
+      </section>}
+    </>}
+    <section className="panel disposition-notes">
+      <h3>規則與資料</h3>
+      <ul>
+        <li>依證交所與櫃買中心「公布或通知注意交易資訊暨處置作業要點」（115/08/03 修正、08/10 施行）：第一款連續三個營業日，或第一～八款連續五日、十日內六日、三十日內十二日，就會公告處置；第九～十三款不計入。</li>
+        <li>處置期間 5 個交易日；計數期間內有第十三款（當沖）且是連續三日或連續五日的情形，延長為 7 個交易日。30 個營業日內再次處置，全部預收款券。</li>
+        <li>資料來源：兩個交易所每天公布的注意股、處置股與「可能達處置標準」名單，收盤後每半小時更新到 23 點。</li>
+        <li>推論是依規則與當天資料的估算，與大盤、同類股的差幅用前五日平均估計；實際以交易所公告為準，僅供參考。</li>
+      </ul>
+      {mail !== null && <label className="disposition-mail"><input type="checkbox" checked={mail} onChange={e => toggleMail(e.target.checked)}/>自選股有變化時寄信給我（每天晚上 22:30 後一封）</label>}
+    </section>
+  </div>
+}

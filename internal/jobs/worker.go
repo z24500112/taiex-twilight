@@ -34,6 +34,9 @@ type Worker struct {
 	// queries from, read at sitcaOpened.
 	sitca       sitcaReport
 	sitcaOpened time.Time
+	// DispositionMail mails the evening's 處置股 news to a member; without it
+	// the mails wait (a dry run needs none).
+	DispositionMail MemberMailer
 }
 
 // Each service recovers and claims only its own jobs. Mixed dataset requests

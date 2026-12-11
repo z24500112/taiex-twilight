@@ -31,3 +31,11 @@ test('參數設定 is its own group above 管理與設定 and holds 融資比例
  const operator = navigationForCapabilities({ manage_data: true, manage_members: true, manage_sources: true })
  assert.deepEqual(operator.map(group => group.id), ['intraday', 'afterhours', 'management'])
 })
+
+test('處置股 follows 市場篩選 in 盤後研究 for every member', () => {
+ for (const capabilities of [{}, { manage_data: true, manage_members: true, manage_sources: true, manage_rules: true }]) {
+  const items = navigationForCapabilities(capabilities).find(group => group.id === 'afterhours').items.map(item => item.id)
+  assert.equal(items[items.indexOf('market') + 1], 'disposition')
+ }
+ assert.equal(navigationGroups.flatMap(group => group.items).find(item => item.id === 'disposition').label, '處置股')
+})

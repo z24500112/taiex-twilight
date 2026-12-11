@@ -155,3 +155,39 @@ body.condition-dragging,body.condition-dragging *{cursor:grabbing!important;user
 .margin-settings-table td::before{min-width:0}
 .margin-settings-table td .input-unit{flex:0 1 132px;min-width:96px}
 }
+/* 處置股 */
+.disposition-page{display:flex;flex-direction:column;gap:16px}
+.disposition-page>.panel{padding:16px}
+.disposition-toolbar{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:6px 12px}
+.disposition-toolbar label{display:flex;align-items:center;gap:8px;margin:0;color:var(--n-78b);font-size:13px}
+.disposition-tabs{margin-bottom:0}
+.disposition-tabs .tab-count{margin-left:6px;font-size:11px;color:inherit;font-variant-numeric:tabular-nums}
+.disposition-facts{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-size:12px;color:var(--n-78b)}
+.disposition-facts span{white-space:nowrap}
+.disposition-table td{vertical-align:top}
+.disposition-table .block-note{display:block;margin-top:3px;color:var(--n-68);font-size:11px;line-height:1.5}
+.disposition-table .block-note.up{color:var(--red)}
+.disposition-stock{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left}
+.disposition-stock .stock-name{color:var(--n-94)}
+.disposition-table .watched-mark{margin-left:0;margin-top:3px}
+.disposition-page .empty-line{color:var(--muted);padding:12px 0;margin:0}
+.level-badge{display:inline-block;min-width:26px;text-align:center;padding:2px 8px;border-radius:4px;font-weight:600;font-size:12px}
+.level-badge.high{color:var(--red-78);background:var(--tint-39-a30)}
+.level-badge.mid{color:var(--gold-81b);background:var(--tint-42-a23)}
+.level-badge.low{color:var(--n-78b);background:var(--tint-31-a33)}
+.disposition-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.disposition-levels .small-note{grid-column:1/-1}
+.disposition-level{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--n-34b);border-radius:8px;font-size:12px;color:var(--n-80)}
+.disposition-level b{font-size:15px}
+.disposition-level.high b{color:var(--red-78)}
+.disposition-level.mid b{color:var(--gold-81b)}
+.chip-list{list-style:none;margin:0;padding:0;font-size:12px;line-height:1.6;color:var(--n-80)}
+.chip-list .up{color:var(--red)}
+.disposition-options td{background:var(--n-22)}
+.disposition-options ul{margin:0;padding-left:18px;font-size:12px;line-height:1.8}
+.disposition-notes h3{margin:0 0 8px;font-size:15px}
+.disposition-notes ul{margin:0 0 12px;padding-left:18px;font-size:12px;line-height:1.8;color:var(--n-80)}
+.disposition-notes .disposition-mail{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;font-size:13px;width:auto;text-align:left}
+.disposition-notes .disposition-mail input{width:16px;height:16px;margin:0;flex:none}
+.disposition-toolbar label{white-space:nowrap}
+@media(max-width:650px){.disposition-levels{grid-template-columns:1fr}}

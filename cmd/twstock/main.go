@@ -17,6 +17,7 @@ import (
 	"syscall"
 	"time"
 	_ "time/tzdata"
+	"twstock/internal/disposition"
 	"twstock/internal/httpapi"
 	"twstock/internal/jobs"
 	"twstock/internal/marketdata"
@@ -266,6 +267,22 @@ func main() {
 		json.NewEncoder(os.Stdout).Encode(map[string]any{"date": os.Args[2], "message": msg})
 		return
 	}
+	if mode == "disposition-check" {
+		// The dispositions the counting rules give over a range against the
+		// exchanges' announcements, with and without leaving out the days an
+		// announced disposition used.
+		if len(os.Args) != 4 {
+			log.Fatal("usage: twstock disposition-check FROM TO   (dates as YYYY-MM-DD)")
+		}
+		for _, reset := range []bool{true, false} {
+			r, err := disposition.Check(ctx, s, os.Args[2], os.Args[3], reset)
+			if err != nil {
+				log.Fatal(err)
+			}
+			json.NewEncoder(os.Stdout).Encode(r)
+		}
+		return
+	}
 	if mode == "mops-conferences" {
 		// Every listed and OTC company's investor conferences from MOPS, one
 		// month and market at a time: when each presents its quarterly results.
@@ -406,6 +423,7 @@ func main() {
 		log.Print("background worker started; timezone=Asia/Taipei")
 		concurrency, _ := strconv.Atoi(env("DOWNLOAD_CONCURRENCY", "4"))
 		w := jobs.Worker{S: s, Redis: cache, Vault: vault, Bootstrap: env("AUTO_IMPORT", "true") == "true", Concurrency: concurrency, Calculation: mode == "analysis-worker", Minutes: mode == "minute-worker"}
+		w.DispositionMail = (&httpapi.Server{S: s, Redis: cache, Vault: vault}).DispositionMailer()
 		var lanes sync.WaitGroup
 		if mode == "worker" {
 			// MOPS and the TWSE document server run beside the FinMind downloads.

@@ -9,6 +9,7 @@ import (
 	"sync"
 	"testing"
 	"time"
+	"twstock/internal/disposition"
 	"twstock/internal/foreigntrust"
 	"twstock/internal/jobs"
 	"twstock/internal/research"
@@ -132,6 +133,32 @@ func TestSitePreview(t *testing.T) {
 	FROM (VALUES('2317',40),('1101',25),('6488',90),('5483',12),('3008',3)) k(symbol,lots) WHERE n.symbol=k.symbol AND n.date>current_date-45`)
 	if err := foreigntrust.Sync(context.Background(), f.app.S, to, time.Minute); err != nil {
 		t.Fatal(err)
+	}
+	// 處置股: 驗收鴻海 one 第一款 day from disposition (on the exchange's
+	// list too, and in the fixture member's watchlist), 驗收環球晶 four counted
+	// days running, 驗收台泥 five of the last nine; 驗收元太 was one away the
+	// day before and is announced on the last day; 驗收大立光 and 驗收長榮 are
+	// under disposition.
+	f.sql(t, `WITH days AS(SELECT date,row_number() OVER(ORDER BY date DESC) n FROM calendar WHERE market='all' AND is_open AND date<=$1::date)
+	INSERT INTO exchange_attention(market,date,symbol,name,clauses,counted,description)
+	SELECT 'twse',date,'2317','驗收鴻海','{1}'::smallint[],true,'最近六個營業日累積收盤價漲幅達33.10%﹝第一款﹞。' FROM days WHERE n IN (1,2)
+	UNION ALL SELECT 'tpex',date,'6488','驗收環球晶','{3}'::smallint[],true,'當日之成交量較最近六十個營業日日平均成交量放大6.2倍(第三款)' FROM days WHERE n BETWEEN 1 AND 4
+	UNION ALL SELECT 'twse',date,'1101','驗收台泥','{4}'::smallint[],true,'當日之週轉率為11.20%﹝第四款﹞。' FROM days WHERE n IN (1,3,5,7,9)
+	UNION ALL SELECT 'tpex',date,'8069','驗收元太','{1}'::smallint[],true,'最近六個營業日(含當日)累積之最後成交價漲幅達31.20%(第一款)' FROM days WHERE n IN (1,2,3)
+	UNION ALL SELECT 'twse',date,'2882','驗收國泰金','{13}'::smallint[],false,'當日沖銷成交量占總成交量比率達65.00%﹝第十三款﹞。' FROM days WHERE n=1`, to)
+	f.sql(t, `WITH days AS(SELECT date,row_number() OVER(ORDER BY date DESC) n FROM calendar WHERE market='all' AND is_open AND date<=$1::date)
+	INSERT INTO exchange_dispositions(market,announced_on,symbol,name,condition,measure,period_start,period_end,repeat,day_trade,match_minutes,prepay,content)
+	SELECT 'tpex',date,'8069','驗收元太','連續3個營業日','第一次處置',date+3,date+9,false,false,2,'partial','' FROM days WHERE n=1
+	UNION ALL SELECT 'twse',date,'3008','驗收大立光','連續三次','第一次處置',date+1,date+7,false,false,2,'partial','' FROM days WHERE n=3
+	UNION ALL SELECT 'twse',date,'2603','驗收長榮','連續三次及當日沖銷標準','第二次處置',date+1,date+11,true,true,2,'all','' FROM days WHERE n=6`, to)
+	f.sql(t, `INSERT INTO exchange_disposition_candidates(market,date,symbol,name,situation) VALUES('twse',$1::date,'2317','驗收鴻海','連續二次')`, to)
+	f.sql(t, `INSERT INTO watchlists(user_id,symbol) VALUES($1,'2317') ON CONFLICT DO NOTHING`, f.uid)
+	var before string
+	f.app.S.DB.QueryRow(context.Background(), `SELECT max(date)::text FROM calendar WHERE market='all' AND is_open AND date<$1::date`, to).Scan(&before)
+	for _, day := range []string{before, to} {
+		if _, err := disposition.Refresh(context.Background(), f.app.S, day); err != nil {
+			t.Fatal(err)
+		}
 	}
 	mux := http.NewServeMux()
 	mux.Handle("/", f.app.Handler())

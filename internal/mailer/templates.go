@@ -70,6 +70,13 @@ func Render(d TemplateData) (Message, error) {
 		}
 		preheader, _, _ = strings.Cut(strings.TrimSpace(body), "\n")
 		notice = "這是你在暮盤設定的 Pine 腳本通知。要停止寄送，請到網站的「Pine 腳本通知」停用這個通知。"
+	case "disposition_notify":
+		// The evening's 處置股 news about the member's watchlist stocks.
+		if title == "" {
+			title = "自選股處置提醒"
+		}
+		preheader, _, _ = strings.Cut(strings.TrimSpace(body), "\n")
+		notice = "這是暮盤依交易所公告與規則整理的自選股處置提醒，推論僅供參考。要停止寄送，請到網站的「處置股」頁關閉「自選股有變化時寄信給我」。"
 	default:
 		return Message{}, fmt.Errorf("unknown mail template")
 	}
@@ -81,7 +88,7 @@ func Render(d TemplateData) (Message, error) {
 	if d.Template == "password_reset" {
 		expiry = "連結有效 30 分鐘，只能使用一次。重新申請後，請使用最新一封信的連結。"
 	}
-	if d.Template == "notification" || d.Template == "pine_notify" {
+	if d.Template == "notification" || d.Template == "pine_notify" || d.Template == "disposition_notify" {
 		expiry = ""
 		d.Code = ""
 	}
@@ -89,7 +96,7 @@ func Render(d TemplateData) (Message, error) {
 		preheader = "模板預覽｜" + preheader + " 示範驗證碼不能用於驗證。"
 		name = "暮盤會員"
 		d.Code = "000123"
-		if d.Template == "notification" || d.Template == "pine_notify" || d.Template == "password_reset" {
+		if d.Template == "notification" || d.Template == "pine_notify" || d.Template == "disposition_notify" || d.Template == "password_reset" {
 			d.Code = ""
 		}
 		notice = "這是模板預覽，驗證碼僅供展示，不能用於驗證，也不會變更任何帳號。 " + notice
