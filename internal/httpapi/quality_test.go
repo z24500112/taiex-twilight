@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 	"twstock/internal/quality"
 	"twstock/internal/store"
@@ -147,6 +148,23 @@ func testQualityAPI(t *testing.T, s *store.Store, request testRequest) {
 	code, out = request("GET", "/preferences/chart-indicators", nil, false, "")
 	if code != 200 || out["items"].(map[string]any)["day"].(map[string]any)["hornLookback"] != float64(60) {
 		t.Fatal("default lookback on older saved preferences", code, out)
+	}
+	// The 散戶持股比例 panel is on for preferences saved before it, whether
+	// read back or sent again by an older page; a member can turn it off.
+	if out["items"].(map[string]any)["day"].(map[string]any)["showRetail"] != true {
+		t.Fatal("retail panel on older saved preferences", out)
+	}
+	older := map[string]any{}
+	b, _ := json.Marshal(prefs)
+	json.Unmarshal(b, &older)
+	delete(older, "showRetail")
+	if code, out = request("PUT", "/preferences/chart-indicators", map[string]any{"timeframe": "day", "value": older}, true, ""); code != 200 || out["value"].(map[string]any)["showRetail"] != true {
+		t.Fatal("an older page turned the retail panel off", code, out)
+	}
+	off := prefs
+	off.ShowRetail = false
+	if code, out = request("PUT", "/preferences/chart-indicators", map[string]any{"timeframe": "day", "value": off}, true, ""); code != 200 || out["value"].(map[string]any)["showRetail"] != false {
+		t.Fatal("turning the retail panel off", code, out)
 	}
 	invalid := prefs
 	invalid.HornLookback = 90

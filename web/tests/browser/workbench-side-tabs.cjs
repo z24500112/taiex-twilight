@@ -248,28 +248,33 @@ async function verifyMarginChart(browser) {
     }
     const title = () => panel.locator('.technical-panel-title').textContent()
     assert.match(await title(), /大型股門檻：危險 6%、極度危險 12% · 平均高點：左右各 5 根的確定高點中融資 6% 以上的最近 12 次/)
-    // The 散戶 lines are in the 集保持股比例 panel now: the holders of 100,
-    // 200 and 400 lots or fewer over all shares, weekly, on the panel's one
-    // scale with the large holders.
+    // The 散戶 lines have a panel of their own, right below 大戶持股比例: the
+    // holders of 100, 200 and 400 lots or fewer over all shares, weekly.
     assert.doesNotMatch(await title(), /散戶/)
     assert.equal(await panel.locator('[data-retail-scale]').count(), 0)
-    const holders = page.locator('.technical-subpanel[data-panel="holders"]')
-    assert.match(await holders.locator('.technical-panel-title b').innerText(), /^集保持股比例（週）/)
-    assert.deepEqual(await holders.locator('path[data-line]').evaluateAll(ps => ps.map(p => p.dataset.line)), ['holder400', 'holder1000', 'retail100', 'retail200', 'retail400'])
+    const holders = page.locator('.technical-subpanel[data-panel="holders"]'), retail = page.locator('.technical-subpanel[data-panel="retail"]')
+    assert.match(await holders.locator('.technical-panel-title b').innerText(), /^大戶持股比例（週）/)
+    assert.deepEqual(await holders.locator('path[data-line]').evaluateAll(ps => ps.map(p => p.dataset.line)), ['holder400', 'holder1000'])
+    assert.match(await retail.locator('.technical-panel-title b').innerText(), /^散戶持股比例（週）/)
+    assert.deepEqual(await retail.locator('path[data-line]').evaluateAll(ps => ps.map(p => p.dataset.line)), ['retail100', 'retail200', 'retail400'])
+    assert.ok(await holders.evaluate(h => h.nextElementSibling?.dataset.panel === 'retail'), 'the retail panel follows the large holders')
+    assert.ok(await page.getByRole('checkbox', exact('散戶持股比例')).isChecked())
     const weeks = (await (await context.request.get(`${api}/indicators/2330/holders?start=${from}&end=${to}`)).json()).items
     const week = weeks.findLast(w => w.retail_ratio != null && w.date <= to)
     assert.ok(week && week.retail_ratio > 0.3 && week.retail_ratio < 0.5, JSON.stringify(week))
     // Every share is held by 400 lots or fewer, or by more than 400 lots.
     assert.ok(week.retail_ratio < week.retail200_ratio && week.retail200_ratio < week.retail400_ratio && Math.abs(week.retail400_ratio + week.ratio400 - 1) < 0.03, JSON.stringify(week))
     const number = v => v.toLocaleString('zh-TW', {minimumFractionDigits: 2, maximumFractionDigits: 2})
-    const legend = (await holders.locator('.technical-panel-title > span').innerText()).replace(/\s+/g, ' ')
+    const legend = (await retail.locator('.technical-panel-title > span').innerText()).replace(/\s+/g, ' ')
     for (const [name, ratio] of [['散戶100張以下%', week.retail_ratio], ['散戶200張以下%', week.retail200_ratio], ['散戶400張以下%', week.retail400_ratio]])
       assert.ok(legend.includes(`${name} ${number(ratio * 100)}`), legend)
-    for (const line of ['retail100', 'retail200', 'retail400']) assert.ok((await holders.locator(`path[data-line="${line}"]`).getAttribute('d')).length > 20, line)
-    assert.match(await holders.locator('.technical-panel-title').textContent(), new RegExp(`統計日 ${week.date} .*100張以下 [\\d,]+戶／週增減 .*200張以下 [\\d,]+戶／週增減 .*400張以下 [\\d,]+戶／週增減 `))
-    // The scale spans the lines: its top is above the largest share shown.
-    const axis = (await holders.locator('svg > g > text').allTextContents()).map(Number).filter(Number.isFinite)
-    assert.ok(Math.max(...axis) >= week.retail400_ratio * 100 - 2, axis.join(','))
+    for (const line of ['retail100', 'retail200', 'retail400']) assert.ok((await retail.locator(`path[data-line="${line}"]`).getAttribute('d')).length > 20, line)
+    assert.ok(await retail.locator('svg circle').count() > 9, 'a dot for each week')
+    assert.match(await retail.locator('.technical-panel-title').textContent(), new RegExp(`統計日 ${week.date} · 100張以下 [\\d,]+戶／週增減 .* · 200張以下 [\\d,]+戶／週增減 .* · 400張以下 [\\d,]+戶／週增減 `))
+    assert.doesNotMatch(await holders.locator('.technical-panel-title').textContent(), /張以下/)
+    // Each panel has its own scale: the retail one spans its lines.
+    const axis = (await retail.locator('svg > g > text').allTextContents()).map(Number).filter(Number.isFinite)
+    assert.ok(Math.max(...axis) >= week.retail400_ratio * 100 - 2 && Math.min(...axis) <= week.retail_ratio * 100 + 2, axis.join(','))
     await shot(page, 'desktop-margin-chart')
 
     // Administrators set the large caps' levels; the chart and the side tab follow.

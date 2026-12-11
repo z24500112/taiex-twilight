@@ -145,6 +145,7 @@ type chartPrefs struct {
 	VolumePeriod      int     `json:"volumePeriod"`
 	ShowVolumeRatio   bool    `json:"showVolumeRatio"`
 	ShowHolders       bool    `json:"showHolders"`
+	ShowRetail        bool    `json:"showRetail"`
 	ShowMarginRatio   bool    `json:"showMarginRatio"`
 	ShowMarginHighs   bool    `json:"showMarginHighs"`
 	BollPeriod        int     `json:"bollPeriod"`
@@ -166,7 +167,7 @@ type chartPrefs struct {
 
 func defaultChartPrefs() chartPrefs {
 	return chartPrefs{
-		VolumePeriod: 20, ShowVolumeRatio: true, ShowHolders: true, ShowMarginRatio: true, ShowMarginHighs: true,
+		VolumePeriod: 20, ShowVolumeRatio: true, ShowHolders: true, ShowRetail: true, ShowMarginRatio: true, ShowMarginHighs: true,
 		BollPeriod: 20, BollDeviation: 2, SqueezeLookback: 120, SqueezePercentile: 20, HornLookback: 60,
 		KDPeriod: 9, KDK: 3, KDD: 3, MACDFast: 12, MACDSlow: 26, MACDSignal: 9,
 		ShowBoll: true, ShowBandwidth: true, ShowKD: true, ShowMACD: true,
@@ -186,6 +187,8 @@ func (s *Server) chartPreferences(w http.ResponseWriter, r *http.Request) {
 			Value     chartPrefs `json:"value"`
 		}
 		body.Value.HornLookback = defaultChartPrefs().HornLookback
+		// A page from before the 散戶持股比例 panel does not send it: keep it on.
+		body.Value.ShowRetail = true
 		if !decode(w, r, &body) {
 			return
 		}
@@ -214,7 +217,7 @@ func (s *Server) chartPreferences(w http.ResponseWriter, r *http.Request) {
 		write(w, 200, map[string]any{"value": v})
 		return
 	}
-	rows, e := s.S.JSON(r.Context(), `SELECT jsonb_build_object('timeframe',timeframe,'value',jsonb_build_object('hornLookback',$2::int) || value) FROM user_chart_preferences WHERE user_id=$1`, user(r).ID, defaultChartPrefs().HornLookback)
+	rows, e := s.S.JSON(r.Context(), `SELECT jsonb_build_object('timeframe',timeframe,'value',jsonb_build_object('hornLookback',$2::int,'showRetail',true) || value) FROM user_chart_preferences WHERE user_id=$1`, user(r).ID, defaultChartPrefs().HornLookback)
 	if e != nil {
 		s.dbError(w, e)
 		return

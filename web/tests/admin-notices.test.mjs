@@ -24,7 +24,7 @@ test('all other identities receive no management notice nodes while chart values
  for(const identity of others){
   const html=fixture.renderNotices(identity)
   for(const text of ['recovery-notice','live-status','chip-rounding-note','歷史發布時間未驗證','未驗證歷史發布時間','未與其他軟體逐項驗證','依使用者及週期保存','驗收算法版本','原325檔查核紀錄','查核與修復歷程','來源紀錄未被捏造','pipeline-panel','job-processing'])assert.ok(!html.includes(text),`${JSON.stringify(identity)}: ${text}`)
-  for(const text of ['集保持股比例（週）','84.25','81.16','−1.28%','一般行情提醒：此區間資料缺漏','2026-11-13','2026-11-06','股數基準'])assert.ok(html.includes(text),text)
+  for(const text of ['大戶持股比例（週）','84.25','81.16','−1.28%','一般行情提醒：此區間資料缺漏','2026-11-13','2026-11-06','股數基準'])assert.ok(html.includes(text),text)
  }
 })
 
