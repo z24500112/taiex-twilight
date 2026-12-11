@@ -18,6 +18,7 @@ import { layoutExtrema, visibleExtrema } from '../chart-extrema'
 import { ExtremaMarks } from './ExtremaMarks'
 import { useChartNavigation } from './ChartNavigation'
 import { SubchartTooltip, subchartPoint, type TooltipPoint } from './SubchartTooltip'
+import { chipTrendKey, chipTrendModes, storedChipTrend, trendPath, trendScale, trendValues, type ChipTrendMode } from '../chip-trend'
 import { ChipReadout } from './ChipReadout'
 import type { ChipHistory } from '../chip-history'
 import {
@@ -122,6 +123,12 @@ function InteractivePriceChart({ strategyLink,technical, marginHighs = [], margi
   const measuredGeometry = useRef({ canvas: 0, scrollbar: 0 })
   const tooltipRef = useRef<HTMLDivElement>(null)
   const helpId = useId(), tooltipId = useId(), plotId = useId()
+  // The 外資／主力／投信 panels' trend line, one choice for the three.
+  const [trendMode, setTrendModeState] = useState<ChipTrendMode>(storedChipTrend)
+  const setTrendMode = (mode: ChipTrendMode) => {
+    try { localStorage.setItem(chipTrendKey, mode) } catch { /* private mode: this page only */ }
+    setTrendModeState(mode)
+  }
   const view = resolveViewport(allRows, viewport, selection.pinnedDate)
   const rows = useMemo(() => allRows.slice(view.start, view.end), [allRows, view.start, view.end])
   const rowIndex = useMemo(() => new Map(rows.map((r, i) => [r.date, i])), [rows])
@@ -453,6 +460,15 @@ function InteractivePriceChart({ strategyLink,technical, marginHighs = [], margi
       const v = valueAt(selected), max = Math.max(1,...rows.map(r=>Math.abs(valueAt(r)??0))), h=60, base=30
       const quantity = isCount ? v == null ? '—' : (v>0?'+':'')+v : field === 'volume' ? formatLots(v) : field === 'broker_net' ? formatNetLots(v) : formatInstitutionLots(v)
       const unit = isCount ? '家' : '張'
+      // The trend line shares the bars' zero and has a scale of its own.
+      const trendOn = !isCount && trendMode !== 'off'
+      const trend = trendOn ? trendValues(allRows.map(r => finiteNumber(r[field as 'foreign_net'|'broker_net'|'trust_net'])), view.start, view.end, trendMode) : []
+      const trendMax = trendScale(trend), trendY = (n: number) => base - n / trendMax * 25
+      const trendLots = (n: number | null) => field === 'broker_net' ? formatNetLots(n) : formatInstitutionLots(n)
+      const trendNow = trendOn ? trend[selectedIndex] ?? null : null
+      const trendText = !trendOn ? '' : trendMode === 'cumulative' ? `累計 ${trendLots(trendNow)} 張（自 ${dateText(rows[0]?.date)}）` : `5 日均 ${trendLots(trendNow)} 張`
+      const trendScaleText = field === 'broker_net' ? formatLots(trendMax) : Math.round(trendMax / 1000).toLocaleString('zh-TW')
+      const trendClip = plotId.replace(/[^a-zA-Z0-9_-]/g, '') + '-' + field
       const detail = isCount ? `買家數 ${counts?.buyers??'—'} 家 · 賣家數 ${counts?.sellers??'—'} 家` : ''
       let reason = ''
       if (v == null) {
@@ -485,8 +501,11 @@ function InteractivePriceChart({ strategyLink,technical, marginHighs = [], margi
           onPin={e=>{const i=at(e);if(i!=null){e.currentTarget.focus({preventScroll:true});togglePin(rows[i].date)}}} onKeyboard={keyboard}/>
         {activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {volumeTooltip(technical.get(selected.date))}</SubchartTooltip>}
       </section>
-      return <section className="volume-strip" key={field} data-panel={field} data-selected-date={selected.date}><div className="volume-readout"><b>{label}（{unit}）</b><time>{dateText(selected.date)}</time><strong className={v==null||v===0?'muted':v>0?'up':'down'}>{quantity}{isCount?' 家':''}</strong>{detail&&<span>{detail}</span>}{reason&&<small>{reason}</small>}</div>{!isCount&&<ChipReadout rounding={field==='broker_net'?(brokerMethod==='interval'?brokerRounding:'exact'):field==='foreign_net'?institutionRounding?.foreign:institutionRounding?.trust} onRounding={field==='broker_net'?(brokerMethod==='interval'?onBrokerRounding:undefined):onInstitutionRounding?(mode)=>onInstitutionRounding(field==='foreign_net'?'foreign':'trust',mode):undefined} symbol={chips?.symbol} method={brokerMethod} onMethod={onBrokerMethod} point={chipDates.get(selected.date)} participant={field==='foreign_net'?'foreign':field==='trust_net'?'trust':'broker'} provisional={selected.provisional} loading={chipsLoading} error={chipsError} kind={chips?.kind}/>}<svg viewBox={`0 0 ${width} ${h}`} role="img" aria-label={label+'，與K線同步'} tabIndex={0} onPointerMove={hoverSubchart} onPointerLeave={()=>setActivePanel(null)} onClick={e=>{const i=at(e);if(i!=null){e.currentTarget.focus({preventScroll:true});togglePin(rows[i].date)}}} onKeyDown={keyboard}>
-      {rows.map((r,i)=>{const n=valueAt(r);if(n==null)return null;if(isCount && n===0)return <line key={r.date} x1={x(i)-step*.325} x2={x(i)+step*.325} y1={base} y2={base} stroke={tone('#91a6be')} strokeWidth="2"/>;const bh=Math.abs(n)/max*25;return <rect key={r.date} x={x(i)-step*.325} y={n>=0?base-bh:base} width={Math.max(.5,step*.65)} height={bh} fill={n>=0?tone('#ee7f87'):tone('#62c7aa')}/>})}<line x1={plot.left} x2={width-plot.right} y1={base} y2={base} stroke={tone('#243044')}/>{inspecting&&<line x1={x(selectedIndex)} x2={x(selectedIndex)} y1="0" y2={h} stroke={tone('#91a6be')} strokeDasharray="3 4"/>}</svg>{activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {label} {quantity} {unit}{detail&&' · '+detail}{reason&&' · '+reason}</SubchartTooltip>}</section>
+      return <section className="volume-strip" key={field} data-panel={field} data-selected-date={selected.date}><div className="volume-readout"><b>{label}（{unit}）</b><time>{dateText(selected.date)}</time><strong className={v==null||v===0?'muted':v>0?'up':'down'}>{quantity}{isCount?' 家':''}</strong>{detail&&<span>{detail}</span>}{reason&&<small>{reason}</small>}{trendOn&&<span className={'trend-readout '+(trendNow==null||trendNow===0?'muted':trendNow>0?'up':'down')}>{trendText}</span>}{!isCount&&<div className="segmented small chip-trend-toggle" role="group" aria-label={label+'趨勢線'}>{chipTrendModes.map(([mode,text])=><button key={mode} type="button" className={trendMode===mode?'selected':''} aria-pressed={trendMode===mode} onClick={()=>setTrendMode(mode)}>{text}</button>)}</div>}</div>{!isCount&&<ChipReadout rounding={field==='broker_net'?(brokerMethod==='interval'?brokerRounding:'exact'):field==='foreign_net'?institutionRounding?.foreign:institutionRounding?.trust} onRounding={field==='broker_net'?(brokerMethod==='interval'?onBrokerRounding:undefined):onInstitutionRounding?(mode)=>onInstitutionRounding(field==='foreign_net'?'foreign':'trust',mode):undefined} symbol={chips?.symbol} method={brokerMethod} onMethod={onBrokerMethod} point={chipDates.get(selected.date)} participant={field==='foreign_net'?'foreign':field==='trust_net'?'trust':'broker'} provisional={selected.provisional} loading={chipsLoading} error={chipsError} kind={chips?.kind}/>}<svg viewBox={`0 0 ${width} ${h}`} role="img" aria-label={label+'，與K線同步'} tabIndex={0} onPointerMove={hoverSubchart} onPointerLeave={()=>setActivePanel(null)} onClick={e=>{const i=at(e);if(i!=null){e.currentTarget.focus({preventScroll:true});togglePin(rows[i].date)}}} onKeyDown={keyboard}>
+      {rows.map((r,i)=>{const n=valueAt(r);if(n==null)return null;if(isCount && n===0)return <line key={r.date} x1={x(i)-step*.325} x2={x(i)+step*.325} y1={base} y2={base} stroke={tone('#91a6be')} strokeWidth="2"/>;const bh=Math.abs(n)/max*25;return <rect key={r.date} x={x(i)-step*.325} y={n>=0?base-bh:base} width={Math.max(.5,step*.65)} height={bh} fill={n>=0?tone('#ee7f87'):tone('#62c7aa')} fillOpacity={trendOn?.45:1}/>})}<line x1={plot.left} x2={width-plot.right} y1={base} y2={base} stroke={tone('#243044')}/>{trendOn&&<g className="chip-trend" data-mode={trendMode}><defs><clipPath id={trendClip+'-up'}><rect x={0} y={0} width={width} height={base}/></clipPath><clipPath id={trendClip+'-down'}><rect x={0} y={base} width={width} height={h-base}/></clipPath></defs>
+        <path data-trend="up" d={trendPath(trend,x,trendY)} fill="none" stroke={tone('#ee7f87')} strokeWidth="1.6" strokeLinejoin="round" clipPath={`url(#${trendClip}-up)`}/>
+        <path data-trend="down" d={trendPath(trend,x,trendY)} fill="none" stroke={tone('#62c7aa')} strokeWidth="1.6" strokeLinejoin="round" clipPath={`url(#${trendClip}-down)`}/>
+        {trend.some(t=>t!=null)&&<><text x={width-plot.right+6} y={9} fontSize="9" fill={tone('#8da1bb')}>+{trendScaleText}</text><text x={width-plot.right+6} y={h-2} fontSize="9" fill={tone('#8da1bb')}>−{trendScaleText}</text></>}</g>}{inspecting&&<line x1={x(selectedIndex)} x2={x(selectedIndex)} y1="0" y2={h} stroke={tone('#91a6be')} strokeDasharray="3 4"/>}</svg>{activePanel===field&&<SubchartTooltip point={subPointer}>{dateText(selected.date)} · {label} {quantity} {unit}{detail&&' · '+detail}{reason&&' · '+reason}{trendOn&&' · '+trendText}</SubchartTooltip>}</section>
     })}
     <TechnicalPanels marginLevels={marginLevels} onHornLookbackChange={settings.setHornLookback} plotLeft={plot.left} plotRight={plot.right} keys={rows.map(r=>r.date)} points={technical} settings={settings.value} selectedKey={selected.date} inspecting={inspecting} onHover={date=>{setActivePanel("technical");const index=rows.findIndex(r=>r.date===date);if(index>=0&&!pinned)setPointer({x:x(index),y:y(rows[index].close)});dispatch({type:"hover",date})}} onLeave={()=>setActivePanel(null)} onPin={togglePin} onKeyboard={keyboard}/>
     <p id={helpId} className="candle-help">按住 K 線水平拖曳框選時間；Escape 取消框選。按住 Ctrl 並向上滾動可放大，向下滾動可縮小。單獨滾動可捲動頁面。點擊固定日期。籌碼累計以選取日期為截止日，均線使用完整歷史。固定日期後，右側 SOP 會顯示該日的分析。</p>

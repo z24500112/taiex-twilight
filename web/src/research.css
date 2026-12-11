@@ -197,3 +197,6 @@ body.condition-dragging,body.condition-dragging *{cursor:grabbing!important;user
 .disposition-subhead{font-size:14px;margin:16px 0 8px}
 .disposition-table tr.selected-row td{background:var(--n-22)}
 .disposition-toolbar input,.disposition-toolbar select{height:38px;box-sizing:border-box;padding-top:0;padding-bottom:0;margin:0;vertical-align:middle}
+/* 外資／主力／投信買賣超的趨勢線 */
+.volume-readout .chip-trend-toggle{margin-left:auto}
+.volume-readout .trend-readout{font-variant-numeric:tabular-nums}
