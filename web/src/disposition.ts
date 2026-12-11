@@ -57,3 +57,14 @@ export function levelRecord(cases: number, hits: number): string {
 
 export const signed = (v: number | null | undefined, unit = '') =>
   v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('zh-TW', {maximumFractionDigits: 2}) + unit
+
+export type LevelRecord = {level: string; cases: number; hits: number}
+
+// A level's record of a list, or none.
+export const levelOf = (list: LevelRecord[] | undefined, level: string) => list?.find(l => l.level === level)
+
+// Hits over cases with the rate, e.g. 3／4（75%）.
+export function rateText(r?: LevelRecord): string {
+  if (!r || !r.cases) return '—'
+  return `${r.hits.toLocaleString('zh-TW')}／${r.cases.toLocaleString('zh-TW')}（${Math.round(r.hits / r.cases * 100)}%）`
+}

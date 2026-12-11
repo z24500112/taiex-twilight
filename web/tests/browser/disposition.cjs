@@ -44,13 +44,17 @@ const exact = name => ({name, exact: true})
       const labels = (await page.locator('aside.sidebar').getByRole('button').allInnerTexts()).map(t => t.trim())
       const at = labels.indexOf('市場篩選')
       assert.equal(labels[at + 1], '處置股', labels.join(','))
-      const loaded = page.waitForResponse(r => r.url().includes('/api/v1/disposition') && r.request().method() === 'GET')
+      const loaded = page.waitForResponse(r => /\/api\/v1\/disposition(\?|$)/.test(r.url()) && r.request().method() === 'GET')
       await page.locator('aside.sidebar').getByRole('button', exact('處置股')).first().click()
       const day = await (await loaded).json()
       assert.ok(day.date, JSON.stringify(day).slice(0, 300))
       assert.equal(await page.locator('main .page-heading h1').textContent(), '處置股')
       const tabs = page.getByRole('tablist', {name: '處置股分類'})
-      assert.deepEqual((await tabs.getByRole('tab').allInnerTexts()).map(t => t.replace(/\d+$/, '').trim()), ['處置中', '可能進入處置', '隔日推論'])
+      assert.deepEqual((await tabs.getByRole('tab').allInnerTexts()).map(t => t.replace(/\d+$/, '').trim()), ['處置中', '可能進入處置', '隔日推論', '推論驗證'])
+      // The versions: the default is chosen, each with its rules.
+      const versions = page.getByLabel('推論版本')
+      assert.equal(await versions.inputValue(), day.default_version)
+      assert.equal(await versions.locator('option').count(), day.versions.length)
 
       // 處置中: 驗收元太 announced on the last day starts next, first.
       const active = page.getByRole('tabpanel', {name: '處置中'})
@@ -91,9 +95,21 @@ const exact = name => ({name, exact: true})
       const details = predict.locator('.disposition-options')
       await details.waitFor()
       assert.match(await details.innerText(), /第一款：[\s\S]*第五、六、八款/)
+      const rules = predict.locator('.disposition-rules')
+      assert.match(await rules.locator('summary').innerText(), new RegExp(day.default_version + '「'))
+      await rules.locator('summary').click()
+      assert.equal(await rules.locator('li').count(), day.versions.at(-1).rules.length)
       await shot('predict')
       await first.getByRole('button', exact('收合')).click()
       assert.equal(await details.count(), 0)
+
+      // 推論驗證: the fixture's last day is the first published one, and its
+      // next business day is not in yet.
+      await tabs.getByRole('tab', {name: /推論驗證/}).click()
+      const panel = page.getByRole('tabpanel', {name: '推論驗證'})
+      await panel.waitFor()
+      assert.match(await panel.innerText(), /已驗證 \d+／20/)
+      await shot('verify')
 
       // An earlier day: 元太 is one away and 鴻海 not yet.
       const earlier = page.waitForResponse(r => r.url().includes('/api/v1/disposition?date='))

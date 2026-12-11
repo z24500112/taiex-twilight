@@ -81,6 +81,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/preferences/market-columns", s.protect(s.marketColumnsPreference))
 	mux.HandleFunc("PUT /api/v1/preferences/market-columns", s.protect(s.marketColumnsPreference))
 	mux.HandleFunc("GET /api/v1/disposition", s.protect(s.dispositionDay))
+	mux.HandleFunc("GET /api/v1/disposition/verification", s.protect(s.dispositionVerification))
 	mux.HandleFunc("GET /api/v1/preferences/disposition-mail", s.protect(s.dispositionMailPreference))
 	mux.HandleFunc("PUT /api/v1/preferences/disposition-mail", s.protect(s.dispositionMailPreference))
 	mux.HandleFunc("GET /api/v1/pine-scripts/{id}/inputs", s.protect(s.pineScriptInputs))

@@ -191,3 +191,9 @@ body.condition-dragging,body.condition-dragging *{cursor:grabbing!important;user
 .disposition-notes .disposition-mail input{width:16px;height:16px;margin:0;flex:none}
 .disposition-toolbar label{white-space:nowrap}
 @media(max-width:650px){.disposition-levels{grid-template-columns:1fr}}
+.disposition-rules{margin:0 0 14px;font-size:12px;color:var(--n-80)}
+.disposition-rules summary{cursor:pointer;color:var(--n-87)}
+.disposition-rules ul{margin:6px 0 0;padding-left:18px;line-height:1.8}
+.disposition-subhead{font-size:14px;margin:16px 0 8px}
+.disposition-table tr.selected-row td{background:var(--n-22)}
+.disposition-toolbar input,.disposition-toolbar select{height:38px;box-sizing:border-box;padding-top:0;padding-bottom:0;margin:0;vertical-align:middle}

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/jackc/pgx/v5"
+	"twstock/internal/disposition"
 	"twstock/internal/store"
 )
 
@@ -29,12 +30,17 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	alg, ok := dispositionVersion(w, r)
+	if !ok {
+		return
+	}
 	// The business day on or before the asked one that has been computed.
 	var computed *time.Time
 	err := s.S.DB.QueryRow(ctx, `SELECT date::text,computed_at FROM disposition_watch_days
- WHERE date<=COALESCE(NULLIF($1,'')::date,$2::date) ORDER BY date DESC LIMIT 1`, day, store.TaipeiNow().Format(time.DateOnly)).Scan(&day, &computed)
+ WHERE version=$3 AND date<=COALESCE(NULLIF($1,'')::date,$2::date) ORDER BY date DESC LIMIT 1`, day, store.TaipeiNow().Format(time.DateOnly), alg.ID).Scan(&day, &computed)
 	if errors.Is(err, pgx.ErrNoRows) {
-		write(w, 200, map[string]any{"date": nil, "active": []any{}, "watch": []any{}, "levels": []any{}, "message": "處置股資料還在匯入，請稍後再看"})
+		write(w, 200, map[string]any{"date": nil, "active": []any{}, "watch": []any{}, "levels": []any{}, "version": alg.ID, "versions": disposition.Algorithms,
+			"default_version": disposition.Default().ID, "message": "處置股資料還在匯入，請稍後再看"})
 		return
 	}
 	if err != nil {
@@ -110,8 +116,8 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
  EXISTS(SELECT 1 FROM exchange_dispositions d WHERE d.symbol=w.symbol AND d.announced_on=$3::date AND d.condition NOT LIKE '%公司債%')
  FROM disposition_watch w LEFT JOIN instruments i ON i.symbol=w.symbol
  LEFT JOIN LATERAL(SELECT date,description FROM exchange_attention a WHERE a.symbol=w.symbol AND a.date<=w.date ORDER BY a.date DESC LIMIT 1) a ON true
- WHERE w.date=$1::date
- ORDER BY array_position(ARRAY['高','中','低'],w.level),w.distance NULLS LAST,w.symbol`, day, uid, next)
+ WHERE w.date=$1::date AND w.version=$4
+ ORDER BY array_position(ARRAY['高','中','低'],w.level),w.distance NULLS LAST,w.symbol`, day, uid, next, alg.ID)
 	if err != nil {
 		s.dbError(w, err)
 		return
@@ -140,10 +146,10 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
 	var from, to *string
 	rows, err = s.S.DB.Query(ctx, `WITH w AS(
  SELECT w.date,w.symbol,w.level,(SELECT min(c.date) FROM market_calendar c WHERE c.is_open AND c.date>w.date) next
- FROM disposition_watch w WHERE w.date<(SELECT max(date) FROM disposition_watch_days))
+ FROM disposition_watch w WHERE w.version=$1 AND w.date<(SELECT max(date) FROM disposition_watch_days WHERE version=$1))
 SELECT level,count(*)::int,count(*) FILTER(WHERE EXISTS(SELECT 1 FROM exchange_dispositions d WHERE d.symbol=w.symbol AND d.announced_on=w.next
  AND d.condition NOT LIKE '%公司債%'))::int,min(date)::text,max(date)::text
- FROM w WHERE next IS NOT NULL GROUP BY level ORDER BY array_position(ARRAY['高','中','低'],level)`)
+ FROM w WHERE next IS NOT NULL GROUP BY level ORDER BY array_position(ARRAY['高','中','低'],level)`, alg.ID)
 	if err != nil {
 		s.dbError(w, err)
 		return
@@ -195,6 +201,7 @@ SELECT level,count(*)::int,count(*) FILTER(WHERE EXISTS(SELECT 1 FROM exchange_d
  COALESCE((SELECT value='true'::jsonb FROM settings WHERE key=$2),false)`, uid, DispositionMailSetting).Scan(&mine, &site)
 	write(w, 200, map[string]any{"date": day, "next": next, "computed_at": computed, "active": actives, "watch": watches,
 		"levels": levels, "history_from": from, "history_to": to, "imports": imports,
+		"version": alg.ID, "versions": disposition.Algorithms, "default_version": disposition.Default().ID,
 		"mail": map[string]bool{"enabled": mine, "site": site}})
 }
 
@@ -225,4 +232,175 @@ func (s *Server) dispositionMailPreference(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	write(w, 200, map[string]bool{"enabled": enabled})
+}
+
+// dispositionVersion reads the version asked for: the default without one.
+func dispositionVersion(w http.ResponseWriter, r *http.Request) (disposition.Algorithm, bool) {
+	id := r.URL.Query().Get("version")
+	if id == "" {
+		return disposition.Default(), true
+	}
+	alg, ok := disposition.ByID(id)
+	if !ok {
+		fail(w, 400, "沒有這個推論版本")
+	}
+	return alg, ok
+}
+
+type levelRecord struct {
+	Level string `json:"level"`
+	Cases int    `json:"cases"`
+	Hits  int    `json:"hits"`
+}
+
+// dispositionVerification follows the published odds day by day: from the
+// first published day (disposition.LiveFrom), each day's candidates against
+// the dispositions announced the next business day, for the version asked
+// for, with the dispositions it did not see and the 高 that did not come;
+// and every version's record over those days and over the history before.
+func (s *Server) dispositionVerification(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	alg, ok := dispositionVersion(w, r)
+	if !ok {
+		return
+	}
+	type stock struct {
+		Symbol    string  `json:"symbol"`
+		Name      string  `json:"name"`
+		Level     *string `json:"level,omitempty"`
+		Condition string  `json:"condition,omitempty"`
+	}
+	type day struct {
+		Date     string        `json:"date"`
+		Next     string        `json:"next"`
+		Levels   []levelRecord `json:"levels"`
+		Missed   []stock       `json:"missed"`     // announced, not a candidate
+		Disposed []stock       `json:"disposed"`   // announced, a candidate
+		Wrong    []stock       `json:"wrong_high"` // 高, not announced
+	}
+	// A day is verified once its next business day is computed: that day's
+	// lists were read.
+	rows, err := s.S.DB.Query(ctx, `WITH days AS(
+ SELECT d.date,(SELECT min(c.date) FROM market_calendar c WHERE c.is_open AND c.date>d.date) next FROM disposition_watch_days d
+ WHERE d.version=$1 AND d.date>=$2::date)
+SELECT date::text,next::text FROM days WHERE next IS NOT NULL
+ AND EXISTS(SELECT 1 FROM disposition_watch_days x WHERE x.version=$1 AND x.date=days.next) ORDER BY date LIMIT $3`, alg.ID, disposition.LiveFrom, disposition.LiveDays)
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	days := []day{}
+	for rows.Next() {
+		var d day
+		if err = rows.Scan(&d.Date, &d.Next); err != nil {
+			rows.Close()
+			s.dbError(w, err)
+			return
+		}
+		d.Levels, d.Missed, d.Disposed, d.Wrong = []levelRecord{}, []stock{}, []stock{}, []stock{}
+		days = append(days, d)
+	}
+	rows.Close()
+	for i := range days {
+		d := &days[i]
+		rows, err := s.S.DB.Query(ctx, `SELECT w.level,count(*)::int,count(*) FILTER(WHERE x.symbol IS NOT NULL)::int
+ FROM disposition_watch w LEFT JOIN (SELECT DISTINCT symbol FROM exchange_dispositions WHERE announced_on=$3::date AND condition NOT LIKE '%公司債%') x ON x.symbol=w.symbol
+ WHERE w.version=$1 AND w.date=$2::date GROUP BY w.level ORDER BY array_position(ARRAY['高','中','低'],w.level)`, alg.ID, d.Date, d.Next)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		for rows.Next() {
+			var l levelRecord
+			if err = rows.Scan(&l.Level, &l.Cases, &l.Hits); err != nil {
+				rows.Close()
+				s.dbError(w, err)
+				return
+			}
+			d.Levels = append(d.Levels, l)
+		}
+		rows.Close()
+		rows, err = s.S.DB.Query(ctx, `SELECT x.symbol,COALESCE(i.name,x.name),w.level,x.condition FROM exchange_dispositions x
+ JOIN instruments i ON i.symbol=x.symbol AND i.kind IN ('stock','etf')
+ LEFT JOIN disposition_watch w ON w.version=$1 AND w.date=$2::date AND w.symbol=x.symbol
+ WHERE x.announced_on=$3::date AND x.condition NOT LIKE '%公司債%' ORDER BY w.level IS NULL DESC,x.symbol`, alg.ID, d.Date, d.Next)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		for rows.Next() {
+			var x stock
+			if err = rows.Scan(&x.Symbol, &x.Name, &x.Level, &x.Condition); err != nil {
+				rows.Close()
+				s.dbError(w, err)
+				return
+			}
+			if x.Level == nil {
+				d.Missed = append(d.Missed, x)
+			} else {
+				d.Disposed = append(d.Disposed, x)
+			}
+		}
+		rows.Close()
+		rows, err = s.S.DB.Query(ctx, `SELECT w.symbol,COALESCE(i.name,w.name) FROM disposition_watch w LEFT JOIN instruments i ON i.symbol=w.symbol
+ WHERE w.version=$1 AND w.date=$2::date AND w.level='高' AND NOT EXISTS(SELECT 1 FROM exchange_dispositions x WHERE x.symbol=w.symbol
+ AND x.announced_on=$3::date AND x.condition NOT LIKE '%公司債%') ORDER BY w.symbol`, alg.ID, d.Date, d.Next)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		for rows.Next() {
+			var x stock
+			if err = rows.Scan(&x.Symbol, &x.Name); err != nil {
+				rows.Close()
+				s.dbError(w, err)
+				return
+			}
+			d.Wrong = append(d.Wrong, x)
+		}
+		rows.Close()
+	}
+	// Every version's record: the published days followed so far, and the
+	// history before them.
+	type versionRecord struct {
+		ID      string        `json:"id"`
+		Live    []levelRecord `json:"live"`
+		History []levelRecord `json:"history"`
+	}
+	var last string
+	if len(days) > 0 {
+		last = days[len(days)-1].Date
+	}
+	records := []versionRecord{}
+	for _, a := range disposition.Algorithms {
+		v := versionRecord{ID: a.ID, Live: []levelRecord{}, History: []levelRecord{}}
+		rows, err := s.S.DB.Query(ctx, `WITH w AS(
+ SELECT w.date,w.symbol,w.level,(SELECT min(c.date) FROM market_calendar c WHERE c.is_open AND c.date>w.date) next
+ FROM disposition_watch w WHERE w.version=$1 AND w.date<=COALESCE(NULLIF($3,'')::date,$2::date-1))
+SELECT w.date>=$2::date,level,count(*)::int,count(*) FILTER(WHERE EXISTS(SELECT 1 FROM exchange_dispositions d WHERE d.symbol=w.symbol AND d.announced_on=w.next
+ AND d.condition NOT LIKE '%公司債%'))::int FROM w WHERE next IS NOT NULL GROUP BY 1,2 ORDER BY 1,array_position(ARRAY['高','中','低'],level)`,
+			a.ID, disposition.LiveFrom, last)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		for rows.Next() {
+			var live bool
+			var l levelRecord
+			if err = rows.Scan(&live, &l.Level, &l.Cases, &l.Hits); err != nil {
+				rows.Close()
+				s.dbError(w, err)
+				return
+			}
+			if live {
+				v.Live = append(v.Live, l)
+			} else {
+				v.History = append(v.History, l)
+			}
+		}
+		rows.Close()
+		records = append(records, v)
+	}
+	write(w, 200, map[string]any{"version": alg.ID, "live_from": disposition.LiveFrom, "target": disposition.LiveDays,
+		"days": days, "records": records, "versions": disposition.Algorithms})
 }

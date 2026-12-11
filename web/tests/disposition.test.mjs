@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {clauseName, levelRecord, measureText, nextDayText, optionText, signed} from '../src/disposition.ts'
+import {clauseName, levelOf, levelRecord, measureText, nextDayText, optionText, rateText, signed} from '../src/disposition.ts'
 
 test('the next day is worded by which way and how far the close has to go', () => {
  // 力特 on 12/10: a fall of up to 3.66% still announced 第一款.
@@ -32,4 +32,12 @@ test('measures, records and signed figures', () => {
  assert.equal(signed(-1234, ' 張'), '−1,234 張')
  assert.equal(signed(0.5, '%'), '+0.5%')
  assert.equal(signed(null), '—')
+})
+
+test("a version's record reads hits over cases by level", () => {
+ const list = [{level: '高', cases: 4, hits: 3}, {level: '低', cases: 0, hits: 0}]
+ assert.equal(rateText(levelOf(list, '高')), '3／4（75%）')
+ assert.equal(rateText(levelOf(list, '中')), '—')
+ assert.equal(rateText(levelOf(list, '低')), '—')
+ assert.equal(rateText({level: '高', cases: 2563, hits: 1815}), '1,815／2,563（71%）')
 })

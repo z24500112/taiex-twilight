@@ -106,7 +106,7 @@ func TestExchangeNoticesAndTheEveningsCandidates(t *testing.T) {
 	var needsFirst, official bool
 	var situation, level string
 	var th []byte
-	if err := s.DB.QueryRow(ctx, `SELECT routes,needs_first,official,situation,level,thresholds FROM disposition_watch WHERE date='2026-12-10' AND symbol='3051'`).
+	if err := s.DB.QueryRow(ctx, `SELECT routes,needs_first,official,situation,level,thresholds FROM disposition_watch WHERE date='2026-12-10' AND symbol='3051' AND version='v1'`).
 		Scan(&routes, &needsFirst, &official, &situation, &level, &th); err != nil {
 		t.Fatal(err)
 	}

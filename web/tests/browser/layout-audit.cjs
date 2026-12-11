@@ -71,7 +71,7 @@ const scenes = [
     await openPage(page, '市場篩選'); await tab(page, '欄位設定')
     await page.getByRole('dialog', {name: '表格欄位'}).waitFor()
   }},
-  ...['可能進入處置', '隔日推論'].map(name => ({name: '處置股-' + name, open: async page => { await openPage(page, '處置股'); await tab(page, name) }})),
+  ...['可能進入處置', '隔日推論', '推論驗證'].map(name => ({name: '處置股-' + name, open: async page => { await openPage(page, '處置股'); await tab(page, name) }})),
   {name: '處置股-各款門檻', open: async page => {
     await openPage(page, '處置股'); await tab(page, '隔日推論')
     await page.getByRole('button', exact('各款門檻')).first().click()

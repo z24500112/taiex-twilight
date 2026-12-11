@@ -66,21 +66,6 @@ func ptr(v float64) *float64 {
 	return &v
 }
 
-// Level grades a candidate: 高 when even an unchanged close counts, or a
-// move of 3% or less does with the chips leaning that way; 中 when 6% or
-// less does; 低 otherwise, or when nothing within the limits counts.
-func Level(t Thresholds, aligned bool) string {
-	switch {
-	case t.Easiest == nil:
-		return "低"
-	case t.Distance == 0, t.Distance <= 3 && aligned:
-		return "高"
-	case t.Distance <= 6:
-		return "中"
-	}
-	return "低"
-}
-
 func situation(s Status, routes []string) string {
 	var parts []string
 	for _, r := range routes {
@@ -419,7 +404,7 @@ UNION ALL SELECT market,industry,avg(s)::float8 FROM d WHERE industry<>'' GROUP 
 		ev := Evidence{}
 		if s == nil || s.last != day || len(s.closes) < 6 {
 			row.Thresholds = Thresholds{Distance: math.NaN()}
-			row.Evidence, row.Level = ev, "低"
+			row.Evidence = ev
 			continue
 		}
 		n := len(s.closes)
@@ -500,7 +485,7 @@ UNION ALL SELECT market,industry,avg(s)::float8 FROM d WHERE industry<>'' GROUP 
 			chips := (ev.MainNet != nil && *ev.MainNet*sign > 0) || (ev.InstNet != nil && *ev.InstNet*sign > 0)
 			ev.Aligned = ev.Percent*sign > 0 && chips
 		}
-		row.Thresholds, row.Evidence, row.Level = th, ev, Level(th, ev.Aligned)
+		row.Thresholds, row.Evidence = th, ev
 	}
 	return nil
 }
@@ -512,10 +497,10 @@ func floatsOrNaN0(v *float64) float64 {
 	return *v
 }
 
-// signature is what a computed day was read from.
-func signature(rows []Row) string {
+// signature is what a version's day was read from.
+func signature(alg Algorithm, rows []Row) string {
 	b, _ := json.Marshal(rows)
-	return fmt.Sprintf("%s|%d|%x", Version, len(rows), hash(b))
+	return fmt.Sprintf("%s|%s|%d|%x", Version, alg.ID, len(rows), hash(b))
 }
 
 func hash(b []byte) uint64 {
@@ -527,20 +512,37 @@ func hash(b []byte) uint64 {
 	return h
 }
 
-// Refresh computes a day again and saves it when it changed.
+// Refresh computes a day again and saves each version whose grading of it
+// changed.
 func Refresh(ctx context.Context, s *store.Store, day string) (bool, error) {
 	rows, err := ComputeDay(ctx, s.DB, day)
 	if err != nil {
 		return false, err
 	}
-	sig := signature(rows)
-	var old string
-	_ = s.DB.QueryRow(ctx, `SELECT signature FROM disposition_watch_days WHERE date=$1::date`, day).Scan(&old)
-	if old == sig {
-		return false, nil
+	changed := false
+	for _, alg := range Algorithms {
+		graded := make([]Row, len(rows))
+		for i, r := range rows {
+			r.Level = alg.Grade(r.Thresholds, r.Evidence)
+			graded[i] = r
+		}
+		sig := signature(alg, graded)
+		var old string
+		_ = s.DB.QueryRow(ctx, `SELECT signature FROM disposition_watch_days WHERE date=$1::date AND version=$2`, day, alg.ID).Scan(&old)
+		if old == sig {
+			continue
+		}
+		changed = true
+		if err := save(ctx, s, day, alg.ID, sig, graded); err != nil {
+			return changed, err
+		}
 	}
-	return true, pgx.BeginFunc(ctx, s.DB, func(tx pgx.Tx) error {
-		if _, err := tx.Exec(ctx, `DELETE FROM disposition_watch WHERE date=$1::date`, day); err != nil {
+	return changed, nil
+}
+
+func save(ctx context.Context, s *store.Store, day, version, sig string, rows []Row) error {
+	return pgx.BeginFunc(ctx, s.DB, func(tx pgx.Tx) error {
+		if _, err := tx.Exec(ctx, `DELETE FROM disposition_watch WHERE date=$1::date AND version=$2`, day, version); err != nil {
 			return err
 		}
 		for _, r := range rows {
@@ -554,13 +556,13 @@ func Refresh(ctx context.Context, s *store.Store, day string) (bool, error) {
 			if routes == nil {
 				routes = []string{}
 			}
-			if _, err := tx.Exec(ctx, `INSERT INTO disposition_watch(date,symbol,market,name,routes,needs_first,official,situation,level,distance,thresholds,evidence)
- VALUES($1::date,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`, day, r.Symbol, r.Market, r.Name, routes, r.NeedsFirst, r.Official, r.Situation, r.Level, distance, th, ev); err != nil {
+			if _, err := tx.Exec(ctx, `INSERT INTO disposition_watch(date,version,symbol,market,name,routes,needs_first,official,situation,level,distance,thresholds,evidence)
+ VALUES($1::date,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`, day, version, r.Symbol, r.Market, r.Name, routes, r.NeedsFirst, r.Official, r.Situation, r.Level, distance, th, ev); err != nil {
 				return err
 			}
 		}
-		_, err := tx.Exec(ctx, `INSERT INTO disposition_watch_days(date,signature,row_count,computed_at) VALUES($1::date,$2,$3,now())
- ON CONFLICT(date) DO UPDATE SET signature=excluded.signature,row_count=excluded.row_count,computed_at=now()`, day, sig, len(rows))
+		_, err := tx.Exec(ctx, `INSERT INTO disposition_watch_days(date,version,signature,row_count,computed_at) VALUES($1::date,$2,$3,$4,now())
+ ON CONFLICT(date,version) DO UPDATE SET signature=excluded.signature,row_count=excluded.row_count,computed_at=now()`, day, version, sig, len(rows))
 		return err
 	})
 }
@@ -603,12 +605,12 @@ func Sync(ctx context.Context, s *store.Store, now time.Time, budget time.Durati
 	for time.Now().Before(deadline) {
 		var day string
 		err := s.DB.QueryRow(ctx, `SELECT c.date::text FROM calendar c WHERE c.market='all' AND c.is_open AND c.date BETWEEN $1::date AND $2::date
- AND NOT EXISTS(SELECT 1 FROM disposition_watch_days d WHERE d.date=c.date)
+ AND (SELECT count(*) FROM disposition_watch_days d WHERE d.date=c.date)<$3
  AND NOT EXISTS(SELECT 1 FROM exchange_notice_imports x WHERE x.imported_at IS NULL AND x.kind IN ('attention','disposition')
   AND x.start_date<=c.date AND x.end_date>=c.date-interval '50 days')
  AND (SELECT count(DISTINCT y.market) FROM exchange_notice_imports y WHERE y.kind='attention' AND y.imported_at IS NOT NULL
   AND y.start_date<=c.date AND y.end_date>=c.date)=2
- ORDER BY c.date LIMIT 1`, First, today).Scan(&day)
+ ORDER BY c.date LIMIT 1`, First, today, len(Algorithms)).Scan(&day)
 		if errors.Is(err, pgx.ErrNoRows) {
 			return nil
 		}

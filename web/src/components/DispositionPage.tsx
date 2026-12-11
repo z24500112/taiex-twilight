@@ -5,10 +5,13 @@
 // (internal/disposition).
 import {useEffect, useState} from 'react'
 import {api, dateText, labels, post, timeText, type Row} from '../api'
-import {clauseName, levelRecord, measureText, nextDayText, optionText, routeNames, signed, type DispositionThresholds} from '../disposition'
+import {clauseName, levelRecord, levelOf, measureText, nextDayText, optionText, rateText, routeNames, signed, type DispositionThresholds} from '../disposition'
 
-type Tab = 'active' | 'watch' | 'predict'
-const tabs: [Tab, string][] = [['active', '處置中'], ['watch', '可能進入處置'], ['predict', '隔日推論']]
+type Tab = 'active' | 'watch' | 'predict' | 'verify'
+const tabs: [Tab, string][] = [['active', '處置中'], ['watch', '可能進入處置'], ['predict', '隔日推論'], ['verify', '推論驗證']]
+// The version a member last chose; the server's default without one.
+const versionKey = 'twstock:disposition-version'
+const storedVersion = () => { try { return localStorage.getItem(versionKey) || '' } catch { return '' } }
 const levelClass: Record<string, string> = {高: 'high', 中: 'mid', 低: 'low'}
 
 function StockCell({row, openStock}: {row: Row; openStock: (s: string) => void}) {
@@ -24,13 +27,28 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
   const [error, setError] = useState(''), [loading, setLoading] = useState(true)
   const [open, setOpen] = useState<string>('')
   const [mail, setMail] = useState<boolean | null>(null)
+  const [version, setVersion] = useState(storedVersion)
+  const [verification, setVerification] = useState<Row | null>(null)
   useEffect(() => {
     let live = true
     setLoading(true)
-    api('/disposition' + (date ? '?date=' + date : '')).then(r => { if (live) { setData(r); setError(''); setMail(r.mail?.enabled ?? null) } })
-      .catch(e => live && setError(e.message)).finally(() => live && setLoading(false))
+    const q = new URLSearchParams()
+    if (date) q.set('date', date)
+    if (version) q.set('version', version)
+    const query = q.toString()
+    api('/disposition' + (query ? '?' + query : '')).then(r => { if (live) { setData(r); setError(''); setMail(r.mail?.enabled ?? null) } })
+      .catch(e => { if (!live) return; if (version) { chooseVersion(''); return } setError(e.message) }).finally(() => live && setLoading(false))
     return () => { live = false }
-  }, [date])
+  }, [date, version])
+  useEffect(() => {
+    let live = true
+    api('/disposition/verification' + (version ? '?version=' + version : '')).then(r => live && setVerification(r)).catch(() => live && setVerification(null))
+    return () => { live = false }
+  }, [version])
+  function chooseVersion(id: string) {
+    try { if (id) localStorage.setItem(versionKey, id); else localStorage.removeItem(versionKey) } catch { /* private mode: this page only */ }
+    setVersion(id)
+  }
   async function toggleMail(enabled: boolean) {
     try {
       const r = await post('/preferences/disposition-mail', {enabled}, 'PUT')
@@ -39,12 +57,19 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
     } catch (e) { notify?.((e as Error).message) }
   }
   const active: Row[] = data?.active ?? [], watch: Row[] = data?.watch ?? []
-  const counts: Record<Tab, number> = {active: active.length, watch: watch.length, predict: watch.length}
+  const verified: Row[] = verification?.days ?? []
+  const counts: Record<Tab, number> = {active: active.length, watch: watch.length, predict: watch.length, verify: verified.length}
   const levels: Row[] = data?.levels ?? []
+  const versions: Row[] = data?.versions ?? []
+  const current = versions.find(v => v.id === data?.version)
+  const records: Row[] = verification?.records ?? []
   return <div className="disposition-page">
     <section className="panel disposition-toolbar">
       <label>判定日期 <input type="date" aria-label="處置股日期" value={date || data?.date || ''} onChange={e => setDate(e.target.value)}/></label>
       {date && <button type="button" onClick={() => setDate('')}>回到最新</button>}
+      {versions.length > 0 && <label>推論版本 <select aria-label="推論版本" value={data?.version ?? ''} onChange={e => chooseVersion(e.target.value === data?.default_version ? '' : e.target.value)}>
+        {versions.map(v => <option key={v.id} value={v.id}>{v.id} {v.name}{v.id === data?.default_version ? '（預設）' : ''}</option>)}
+      </select></label>}
       {data?.date && <div className="disposition-facts"><span>{dateText(data.date)} 收盤後</span><span>下一個交易日 {data.next ? dateText(data.next) : '尚未排定'}</span>
         {data.computed_at && <span>計算於 {timeText(data.computed_at)}</span>}</div>}
     </section>
@@ -90,6 +115,8 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
           <b>{l}</b><span>{levelRecord(r?.cases ?? 0, r?.hits ?? 0)}</span></div> })}
           {data?.history_from && <small className="small-note">回測期間 {dateText(data.history_from)}～{dateText(data.history_to)}：當天被推論為該等級的股票，下一個交易日真的被公告處置的比例</small>}
         </div>
+        {current && <details className="disposition-rules"><summary>{current.id}「{current.name}」的規則（{dateText(current.released)} 發布）</summary>
+          <ul>{current.rules.map((r: string) => <li key={r}>{r}</li>)}</ul></details>}
         {watch.length === 0 ? <p className="empty-line">這一天沒有只差一次就處置的股票</p> :
           <div className="table-scroll"><table className="stock-table disposition-table"><thead><tr>
             <th className="stock-col">股票</th><th>等級</th><th>明天怎樣會觸發</th><th>當沖</th><th>籌碼佐證</th><th/>
@@ -111,6 +138,30 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
               {(!th.options || th.options.length === 0) && <li className="muted">資料不足，無法推算</li>}
               <li className="muted">第五、六、八款需要的券商集中度、本益比與存託憑證溢價等條件無法事先完整判斷，未列入；{clauseName(2)}未計與大盤的差幅。</li>
             </ul></td></tr>] })}</tbody></table></div>}
+      </section>}
+      {tab === 'verify' && <section className="panel" role="tabpanel" aria-label="推論驗證">
+        <div className="panel-header"><div><h2>推論驗證</h2><p>從 {dateText(verification?.live_from)} 的推論起，每天收盤後對照下一個交易日的處置公告，追蹤 {verification?.target ?? 20} 個交易日，目前已驗證 {verified.length}／{verification?.target ?? 20}。演算法每次調整都另存一個版本，可在上方切換比較。</p></div></div>
+        {verified.length === 0 ? <p className="empty-line">還沒有可以驗證的交易日：每天的推論要等下一個交易日收盤後、公告匯入完成，才會出現在這裡。</p> : <>
+          <h3 className="disposition-subhead">各版本的命中率</h3>
+          <div className="table-scroll"><table className="stock-table disposition-table"><thead><tr>
+            <th>版本</th><th>上線後 高</th><th>上線後 中</th><th>上線後 低</th><th>歷史 高</th><th>歷史 中</th><th>歷史 低</th>
+          </tr></thead><tbody>{records.map(r => { const v = versions.find(x => x.id === r.id); return <tr key={r.id} className={r.id === data?.version ? 'selected-row' : ''}>
+            <td><b>{r.id}</b><small className="block-note">{v?.name}{v ? ` · ${dateText(v.released)} 發布` : ''}</small></td>
+            {(['高', '中', '低'] as const).map(l => <td key={'live' + l}>{rateText(levelOf(r.live, l))}</td>)}
+            {(['高', '中', '低'] as const).map(l => <td key={'history' + l}>{rateText(levelOf(r.history, l))}</td>)}
+          </tr> })}</tbody></table></div>
+          <h3 className="disposition-subhead">每日對照（{data?.version}）</h3>
+          <div className="table-scroll"><table className="stock-table disposition-table"><thead><tr>
+            <th>推論日</th><th>驗證日</th><th>高</th><th>中</th><th>低</th><th>隔天處置（有推論）</th><th>漏掉的處置</th><th>高但沒處置</th>
+          </tr></thead><tbody>{[...verified].reverse().map(d => <tr key={d.date}>
+            <td>{dateText(d.date)}</td><td>{dateText(d.next)}</td>
+            {(['高', '中', '低'] as const).map(l => <td key={l}>{rateText(levelOf(d.levels, l))}</td>)}
+            <td><small>{d.disposed.length ? d.disposed.map((x: Row) => `${x.symbol} ${x.name}（${x.level}）`).join('、') : '—'}</small></td>
+            <td><small>{d.missed.length ? d.missed.map((x: Row) => `${x.symbol} ${x.name}（${x.condition}）`).join('、') : '—'}</small></td>
+            <td><small>{d.wrong_high.length ? d.wrong_high.map((x: Row) => `${x.symbol} ${x.name}`).join('、') : '—'}</small></td>
+          </tr>)}</tbody></table></div>
+          <p className="small-note">「漏掉的處置」是隔天被公告處置、但前一天不在候選名單上的股票，例如由不列入推論的款別觸發；「高但沒處置」是推論為高、隔天卻沒有公告處置的股票。這兩欄是調整演算法的主要依據。</p>
+        </>}
       </section>}
     </>}
     <section className="panel disposition-notes">

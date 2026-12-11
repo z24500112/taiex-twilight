@@ -50,7 +50,7 @@ func slashDate(d string) string { return strings.ReplaceAll(d, "-", "/") }
 // sendDispositionMail mails each member who has not turned it off the
 // evening's 處置股 news of their watchlist stocks: those announced for
 // disposition that day, and those on the exchanges' candidate lists or
-// graded 高. One mail a member a day, logged; with the site's switch off
+// graded 高 by the default version. One mail a member a day, logged; with the site's switch off
 // the log is all.
 func (w *Worker) sendDispositionMail(ctx context.Context, now time.Time) error {
 	day := now.Format(time.DateOnly)
@@ -60,9 +60,9 @@ func (w *Worker) sendDispositionMail(ctx context.Context, now time.Time) error {
 	}
 	var ready, enabled bool
 	if err := w.S.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM calendar WHERE market='all' AND is_open AND date=$1::date)
- AND EXISTS(SELECT 1 FROM disposition_watch_days WHERE date=$1::date)
+ AND EXISTS(SELECT 1 FROM disposition_watch_days WHERE date=$1::date AND version=$3)
  AND (SELECT count(*) FROM exchange_notice_imports WHERE start_date=$1::date AND end_date=$1::date AND imported_at IS NOT NULL AND error IS NULL)>=6,
- COALESCE((SELECT value='true'::jsonb FROM settings WHERE key=$2),false)`, day, dispositionMailSetting).Scan(&ready, &enabled); err != nil || !ready {
+ COALESCE((SELECT value='true'::jsonb FROM settings WHERE key=$2),false)`, day, dispositionMailSetting, disposition.Default().ID).Scan(&ready, &enabled); err != nil || !ready {
 		return err
 	}
 	if enabled && w.DispositionMail == nil {
@@ -83,8 +83,8 @@ SELECT x.user_id,d.symbol,COALESCE(i.name,d.name),'d',d.period_start::text,d.per
 UNION ALL
 SELECT x.user_id,v.symbol,COALESCE(i.name,v.name),'w','','','','',0,v.level,CASE WHEN v.official THEN v.situation ELSE '' END,v.thresholds
  FROM disposition_watch v JOIN watched x ON x.symbol=v.symbol JOIN members m ON m.id=x.user_id LEFT JOIN instruments i ON i.symbol=v.symbol
- WHERE v.date=$1::date AND (v.official OR v.level='高')
-ORDER BY 1,4,2`, day)
+ WHERE v.date=$1::date AND v.version=$2 AND (v.official OR v.level='高')
+ORDER BY 1,4,2`, day, disposition.Default().ID)
 	if err != nil {
 		return err
 	}

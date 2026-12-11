@@ -27,10 +27,10 @@ func TestDispositionMail(t *testing.T) {
  INSERT INTO user_disposition_mail(user_id,enabled) VALUES(%[3]d,false);
  INSERT INTO exchange_dispositions(market,announced_on,symbol,name,condition,measure,period_start,period_end,repeat,day_trade,match_minutes,prepay,content)
   VALUES('twse','2026-12-11','3051','力特','連續三次','第一次處置','2026-12-14','2026-12-18',false,false,2,'partial','');
- INSERT INTO disposition_watch(date,symbol,market,name,routes,needs_first,official,situation,level,distance,thresholds,evidence)
-  VALUES('2026-12-11','2485','twse','兆赫','{run5}',false,true,'連續四次','中',4,'{"easiest":{"clause":1,"up":true,"price":40.1,"percent":4.2,"reachable":true,"counts":true}}','{}'),
-  ('2026-12-11','2330','twse','台積電','{ten6}',false,false,'十日內五次','低',null,'{}','{}');
- INSERT INTO disposition_watch_days(date,signature,row_count) VALUES('2026-12-11','x',2);
+ INSERT INTO disposition_watch(date,version,symbol,market,name,routes,needs_first,official,situation,level,distance,thresholds,evidence)
+  VALUES('2026-12-11','v1','2485','twse','兆赫','{run5}',false,true,'連續四次','中',4,'{"easiest":{"clause":1,"up":true,"price":40.1,"percent":4.2,"reachable":true,"counts":true}}','{}'),
+  ('2026-12-11','v1','2330','twse','台積電','{ten6}',false,false,'十日內五次','低',null,'{}','{}');
+ INSERT INTO disposition_watch_days(date,version,signature,row_count) VALUES('2026-12-11','v1','x',2);
  INSERT INTO exchange_notice_imports(market,kind,start_date,end_date,imported_at)
   SELECT m,k,'2026-12-11','2026-12-11',now() FROM unnest(ARRAY['twse','tpex']) m,unnest(ARRAY['attention','disposition','candidates']) k`, a, b, c)); err != nil {
 		t.Fatal(err)
@@ -72,8 +72,8 @@ func TestDispositionMail(t *testing.T) {
 	// the next day's news goes out once.
 	s.DB.Exec(ctx, `INSERT INTO settings(key,value) VALUES('disposition-mail-enabled','true');
  DELETE FROM disposition_mail_log; UPDATE watchlists SET symbol='3051' WHERE user_id=`+fmt.Sprint(b)+`;
- INSERT INTO disposition_watch(date,symbol,market,name,routes,needs_first,official,situation,level,distance,thresholds,evidence)
-  VALUES('2026-12-11','3051','twse','力特','{first3}',true,false,'','高',0,'{}','{}') ON CONFLICT DO NOTHING`)
+ INSERT INTO disposition_watch(date,version,symbol,market,name,routes,needs_first,official,situation,level,distance,thresholds,evidence)
+  VALUES('2026-12-11','v1','3051','twse','力特','{first3}',true,false,'','高',0,'{}','{}') ON CONFLICT DO NOTHING`)
 	if err := w.sendDispositionMail(ctx, evening); err == nil {
 		t.Fatal("乙 has no address")
 	}
