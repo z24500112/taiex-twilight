@@ -41,8 +41,10 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, err)
 		return
 	}
+	// market_calendar holds the holiday schedule ahead; calendar only the
+	// days already traded.
 	var next *string
-	s.S.DB.QueryRow(ctx, `SELECT min(date)::text FROM calendar WHERE market='all' AND is_open AND date>$1::date`, day).Scan(&next)
+	s.S.DB.QueryRow(ctx, `SELECT min(date)::text FROM market_calendar WHERE is_open AND date>$1::date`, day).Scan(&next)
 
 	type active struct {
 		Symbol       string `json:"symbol"`
@@ -63,7 +65,7 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
 	}
 	rows, err := s.S.DB.Query(ctx, `SELECT d.symbol,COALESCE(i.name,d.name),d.market,d.announced_on::text,d.condition,d.measure,d.period_start::text,d.period_end::text,
  d.repeat,d.day_trade,d.match_minutes,d.prepay,d.period_start>$1::date,
- (SELECT count(*) FROM calendar c WHERE c.market='all' AND c.is_open AND c.date BETWEEN GREATEST($1::date,d.period_start) AND d.period_end)::int,
+ (SELECT count(*) FROM market_calendar c WHERE c.is_open AND c.date BETWEEN GREATEST($1::date,d.period_start) AND d.period_end)::int,
  EXISTS(SELECT 1 FROM watchlists x WHERE x.user_id=$2 AND x.symbol=d.symbol) OR EXISTS(SELECT 1 FROM watchlist_group_members x WHERE x.user_id=$2 AND x.symbol=d.symbol)
  FROM exchange_dispositions d JOIN instruments i ON i.symbol=d.symbol AND i.kind IN ('stock','etf')
  WHERE d.announced_on<=$1::date AND d.period_end>=$1::date AND d.condition NOT LIKE '%公司債%'
@@ -137,7 +139,7 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
 	levels := []level{}
 	var from, to *string
 	rows, err = s.S.DB.Query(ctx, `WITH w AS(
- SELECT w.date,w.symbol,w.level,(SELECT min(c.date) FROM calendar c WHERE c.market='all' AND c.is_open AND c.date>w.date) next
+ SELECT w.date,w.symbol,w.level,(SELECT min(c.date) FROM market_calendar c WHERE c.is_open AND c.date>w.date) next
  FROM disposition_watch w WHERE w.date<(SELECT max(date) FROM disposition_watch_days))
 SELECT level,count(*)::int,count(*) FILTER(WHERE EXISTS(SELECT 1 FROM exchange_dispositions d WHERE d.symbol=w.symbol AND d.announced_on=w.next
  AND d.condition NOT LIKE '%公司債%'))::int,min(date)::text,max(date)::text

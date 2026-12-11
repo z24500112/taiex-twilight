@@ -22,7 +22,10 @@ func TestDispositionDay(t *testing.T) {
 		t.Fatal("nothing computed yet", out)
 	}
 	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('3051','力特','twse','stock'),('2485','兆赫','twse','stock'),('8155','博智','tpex','stock'),('6213','聯茂','twse','stock')`)
-	f.sql(t, `INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d::date,extract(isodow FROM d)<6,'test' FROM generate_series('2026-12-01'::date,'2026-12-31'::date,interval '1 day') d`)
+	f.sql(t, `INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d::date,extract(isodow FROM d)<6,'test' FROM generate_series('2026-12-01'::date,'2026-12-11'::date,interval '1 day') d`)
+	// The days ahead are in the holiday schedule only.
+	f.sql(t, `INSERT INTO market_calendar(date,is_open,night_open,source) SELECT d::date,extract(isodow FROM d)<6,false,'test' FROM generate_series('2026-12-01'::date,'2026-12-31'::date,interval '1 day') d
+ ON CONFLICT(date) DO UPDATE SET is_open=excluded.is_open`)
 	f.sql(t, fmt.Sprintf(`INSERT INTO watchlists(user_id,symbol) VALUES(%d,'2485')`, f.uid))
 	f.sql(t, `INSERT INTO exchange_dispositions(market,announced_on,symbol,name,condition,measure,period_start,period_end,repeat,day_trade,match_minutes,prepay,content) VALUES
  ('twse','2026-12-11','3051','力特','連續三次','第一次處置','2026-12-14','2026-12-18',false,false,2,'partial',''),
