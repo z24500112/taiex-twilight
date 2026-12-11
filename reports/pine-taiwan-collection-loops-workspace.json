@@ -10,7 +10,7 @@
   "siteChart": "TWSE:2330",
   "nativeChart": "TWSE_DLY:2330",
   "runtime_sha256": "b71af68e07dbdd0c862abcb3d04cac3a760a8897fccf69545d8734573316cc00",
-  "renderer_sha256": "14d9a691a258052a0075fb0b2253dcbd818b740fb6d1a70afc9e7ddbcb545fca",
+  "renderer_sha256": "aece20cf10c3a6b7cd30ad3b1120c987c72964f6cb450b7fc57e98c850b8ac96",
   "charts": [
     {
       "tag": "CLV",
