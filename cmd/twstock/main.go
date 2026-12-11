@@ -248,6 +248,24 @@ func main() {
 		json.NewEncoder(os.Stdout).Encode(map[string]any{"job_id": id, "message": "已排入董監事持股歷史回補"})
 		return
 	}
+	if mode == "institution-check" {
+		// One day of the institutions' figures against the exchanges' reports,
+		// zeroing up to MAX_ABSENT stored rows that neither lists: for a day the
+		// check job refused whose reports other evidence shows complete.
+		if len(os.Args) != 4 {
+			log.Fatal("usage: twstock institution-check DATE MAX_ABSENT   (date as YYYY-MM-DD)")
+		}
+		limit, err := strconv.Atoi(os.Args[3])
+		if err != nil {
+			log.Fatal("MAX_ABSENT 必須是整數")
+		}
+		msg, err := jobs.CheckInstitutionDay(ctx, s, os.Args[2], limit)
+		if err != nil {
+			log.Fatal(err)
+		}
+		json.NewEncoder(os.Stdout).Encode(map[string]any{"date": os.Args[2], "message": msg})
+		return
+	}
 	if mode == "mops-conferences" {
 		// Every listed and OTC company's investor conferences from MOPS, one
 		// month and market at a time: when each presents its quarterly results.

@@ -9,6 +9,7 @@ import (
 
 	"twstock/internal/foreigntrust"
 	"twstock/internal/provider"
+	"twstock/internal/store"
 )
 
 // InstitutionCheckPurpose is the official job that checks every stored day of
@@ -127,7 +128,7 @@ func (w *Worker) institutionCheckStep(ctx context.Context, j job) error {
 	twse, twseOK, tpex, tpexOK, err := institutionReports(ctx, official, day)
 	var result institutionCheckResult
 	if err == nil {
-		result, err = w.reconcileInstitutions(ctx, date, twse, twseOK, tpex, tpexOK)
+		result, err = w.reconcileInstitutions(ctx, date, twse, twseOK, tpex, tpexOK, institutionCheckMaxAbsent)
 	}
 	if err != nil {
 		if attempts >= 2 {
@@ -136,22 +137,81 @@ func (w *Worker) institutionCheckStep(ctx context.Context, j job) error {
 		w.S.DB.Exec(ctx, "UPDATE job_items SET state='pending' WHERE id=$1", id)
 		return err
 	}
-	var msg string
-	switch {
-	case !twseOK && !tpexOK:
-		msg = "兩個交易所這一天都沒有法人日報，未核對"
-	default:
-		msg = fmt.Sprintf("已依官方日報核對：修正 %d 筆、歸零 %d 筆、補上 %d 筆、補齊自營商 %d 筆", result.Fixed, result.Zeroed, result.Added, result.Filled)
-		if result.Unverified > 0 {
-			msg += fmt.Sprintf("；另有 %d 檔日報沒列、但無法確定當天是否已上市櫃，未修改", result.Unverified)
-		}
-		if !tpexOK {
-			msg += "；這一天沒有上櫃日報（從 " + provider.TPExInstitutionsFirst + " 起），上櫃股票與官方沒列出的股票未核對"
-		} else if !twseOK {
-			msg += "；這一天沒有上市日報，上市股票與官方沒列出的股票未核對"
-		}
+	return w.itemSourceResult(ctx, j, id, "", "institutions", date, date, "fetched", result.changed(), result.message(twseOK, tpexOK), institutionCheckSource)
+}
+
+func (r institutionCheckResult) message(twseOK, tpexOK bool) string {
+	if !twseOK && !tpexOK {
+		return "兩個交易所這一天都沒有法人日報，未核對"
 	}
-	return w.itemSourceResult(ctx, j, id, "", "institutions", date, date, "fetched", result.changed(), msg, institutionCheckSource)
+	msg := fmt.Sprintf("已依官方日報核對：修正 %d 筆、歸零 %d 筆、補上 %d 筆、補齊自營商 %d 筆", r.Fixed, r.Zeroed, r.Added, r.Filled)
+	if r.Unverified > 0 {
+		msg += fmt.Sprintf("；另有 %d 檔日報沒列、但無法確定當天是否已上市櫃，未修改", r.Unverified)
+	}
+	if !tpexOK {
+		msg += "；這一天沒有上櫃日報（從 " + provider.TPExInstitutionsFirst + " 起），上櫃股票與官方沒列出的股票未核對"
+	} else if !twseOK {
+		msg += "；這一天沒有上市日報，上市股票與官方沒列出的股票未核對"
+	}
+	return msg
+}
+
+// CheckInstitutionDay checks one day as the job does, but zeroes up to
+// maxAbsent stored rows that neither report lists: for a day the job refused
+// whose reports other evidence shows complete (2019-11-22: the row counts
+// of the days around it, the TWSE foreign and dealer summaries leaving the
+// same stocks out, and stored rows larger than the day's whole volume). A
+// failed item of the day in an institution-check job takes the outcome.
+func CheckInstitutionDay(ctx context.Context, s *store.Store, date string, maxAbsent int) (string, error) {
+	day, err := time.Parse(time.DateOnly, date)
+	if err != nil {
+		return "", fmt.Errorf("日期格式需為 YYYY-MM-DD")
+	}
+	if maxAbsent < institutionCheckMaxAbsent {
+		return "", fmt.Errorf("上限不可低於工作的 %d 檔", institutionCheckMaxAbsent)
+	}
+	official := provider.NewOfficialWithStore(s)
+	official.HTTP.Timeout = 30 * time.Second
+	twse, twseOK, tpex, tpexOK, err := institutionReports(ctx, official, day)
+	if err != nil {
+		return "", err
+	}
+	w := Worker{S: s}
+	result, err := w.reconcileInstitutions(ctx, date, twse, twseOK, tpex, tpexOK, maxAbsent)
+	if err != nil {
+		return "", err
+	}
+	msg := result.message(twseOK, tpexOK) + fmt.Sprintf("（管理者確認官方日報完整，沒列出的上限放寬為 %d 檔）", maxAbsent)
+	err = pgx.BeginFunc(ctx, s.DB, func(tx pgx.Tx) error {
+		rows, err := tx.Query(ctx, `UPDATE job_items i SET state='fetched',row_count=$3,message=$4 FROM jobs j
+ WHERE j.id=i.job_id AND j.kind='official' AND j.params->>'purpose'=$1 AND i.start_date=$2::date AND i.state='failed' RETURNING i.job_id`,
+			InstitutionCheckPurpose, date, result.changed(), msg)
+		if err != nil {
+			return err
+		}
+		ids := []int64{}
+		for rows.Next() {
+			var id int64
+			if err = rows.Scan(&id); err != nil {
+				rows.Close()
+				return err
+			}
+			ids = append(ids, id)
+		}
+		rows.Close()
+		if err = rows.Err(); err != nil {
+			return err
+		}
+		if _, err = tx.Exec(ctx, `INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status,rows,message) VALUES('','institutions',$1,$1,$2,'fetched',$3,$4)
+ ON CONFLICT(symbol,dataset,start_date,end_date,source) DO UPDATE SET status=excluded.status,rows=excluded.rows,message=excluded.message,checked_at=now()`,
+			date, institutionCheckSource, result.changed(), msg); err != nil {
+			return err
+		}
+		_, err = tx.Exec(ctx, `UPDATE jobs SET done=(SELECT count(*) FROM job_items WHERE job_id=jobs.id AND state NOT IN ('pending','running')),
+ failed=(SELECT count(*) FROM job_items WHERE job_id=jobs.id AND state='failed'),updated_at=now() WHERE id=ANY($1)`, ids)
+		return err
+	})
+	return msg, err
 }
 
 type institutionRow struct {
@@ -167,7 +227,7 @@ type institutionRow struct {
 // that neither report lists, of a stock listed on an exchange that day (only
 // when both reports are in: an OTC stock is absent from the TWSE report).
 // The days whose 外投本比 reads the day are computed again.
-func (w *Worker) reconcileInstitutions(ctx context.Context, date string, twse map[string]provider.InstitutionFlow, twseOK bool, tpex map[string]provider.InstitutionFlow, tpexOK bool) (institutionCheckResult, error) {
+func (w *Worker) reconcileInstitutions(ctx context.Context, date string, twse map[string]provider.InstitutionFlow, twseOK bool, tpex map[string]provider.InstitutionFlow, tpexOK bool, maxAbsent int) (institutionCheckResult, error) {
 	var result institutionCheckResult
 	if !twseOK && !tpexOK {
 		return result, nil
@@ -270,7 +330,7 @@ func (w *Worker) reconcileInstitutions(ctx context.Context, date string, twse ma
 				}
 				absent = append(absent, s)
 			}
-			if len(absent) > institutionCheckMaxAbsent {
+			if len(absent) > maxAbsent {
 				return fmt.Errorf("官方日報沒列出本站 %d 檔有法人買賣的股票，疑為官方表不完整，這一天未修改", len(absent))
 			}
 			for _, s := range absent {

@@ -2,6 +2,7 @@ package jobs
 
 import (
 	"context"
+	"strings"
 	"testing"
 	"time"
 
@@ -146,7 +147,7 @@ func TestInstitutionCheck(t *testing.T) {
  ('3324','2013-02-20',1000,0,0,0,0,0,'finmind',1)`); err != nil {
 		t.Fatal(err)
 	}
-	if res, err := w.reconcileInstitutions(ctx, "2013-02-20", map[string]provider.InstitutionFlow{"2330": {}}, true, nil, false); err != nil || res.Zeroed != 0 {
+	if res, err := w.reconcileInstitutions(ctx, "2013-02-20", map[string]provider.InstitutionFlow{"2330": {}}, true, nil, false, institutionCheckMaxAbsent); err != nil || res.Zeroed != 0 {
 		t.Fatal(res, err)
 	}
 
@@ -157,7 +158,7 @@ func TestInstitutionCheck(t *testing.T) {
  INSERT INTO instrument_events(symbol,kind,start_date,observed_on,source,source_key,reason) VALUES('2303','delisting','2015-01-05','2026-11-05','test','2303','測試下市')`); err != nil {
 		t.Fatal(err)
 	}
-	if res, err := w.reconcileInstitutions(ctx, "2015-06-10", map[string]provider.InstitutionFlow{"2330": {}}, true, map[string]provider.InstitutionFlow{"3324": {}}, true); err != nil || res.Zeroed != 1 || res.Unverified != 2 {
+	if res, err := w.reconcileInstitutions(ctx, "2015-06-10", map[string]provider.InstitutionFlow{"2330": {}}, true, map[string]provider.InstitutionFlow{"3324": {}}, true, institutionCheckMaxAbsent); err != nil || res.Zeroed != 1 || res.Unverified != 2 {
 		t.Fatal(res, err)
 	}
 	var kept int64
@@ -175,12 +176,37 @@ func TestInstitutionCheck(t *testing.T) {
  SELECT 'X'||n,'2026-06-11',1000,0,0,0,0,0,'finmind',1 FROM generate_series(1,41) n`); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := w.reconcileInstitutions(ctx, "2026-06-11", twse, true, map[string]provider.InstitutionFlow{"3324": {}}, true); err == nil {
+	if _, err := w.reconcileInstitutions(ctx, "2026-06-11", twse, true, map[string]provider.InstitutionFlow{"3324": {}}, true, institutionCheckMaxAbsent); err == nil {
 		t.Fatal("an incomplete report was trusted")
 	}
 	s.DB.QueryRow(ctx, `SELECT count(*) FROM institutional WHERE date='2026-06-11' AND source<>'finmind'`).Scan(&count)
 	if count != 0 {
 		t.Fatal("a refused day was changed", count)
+	}
+
+	// A refused day that other evidence shows complete is checked by hand
+	// with a wider limit, and the job's failed item takes the outcome.
+	if _, err := s.DB.Exec(ctx, `INSERT INTO job_items(job_id,dataset,start_date,end_date,state,message) VALUES($1,'institutions','2026-06-11','2026-06-11','failed','官方日報沒列出本站 41 檔有法人買賣的股票')`, id); err != nil {
+		t.Fatal(err)
+	}
+	s.DB.Exec(ctx, `UPDATE jobs SET failed=1 WHERE id=$1`, id)
+	tpex, tpexOK = map[string]provider.InstitutionFlow{"3324": {}}, true
+	if _, err := CheckInstitutionDay(ctx, s, "2026-06-11", 30); err == nil {
+		t.Fatal("a limit below the job's")
+	}
+	if _, err := CheckInstitutionDay(ctx, s, "2026-06-11", 40); err == nil {
+		t.Fatal("the job's limit still refuses the day")
+	}
+	msg, err := CheckInstitutionDay(ctx, s, "2026-06-11", 60)
+	if err != nil || !strings.Contains(msg, "歸零 41 筆") || !strings.Contains(msg, "放寬為 60 檔") {
+		t.Fatal(msg, err)
+	}
+	s.DB.QueryRow(ctx, `SELECT count(*) FROM institutional WHERE date='2026-06-11' AND symbol LIKE 'X%' AND source='official_check'`).Scan(&count)
+	var state string
+	var failed int
+	s.DB.QueryRow(ctx, `SELECT i.state,j.failed FROM job_items i JOIN jobs j ON j.id=i.job_id WHERE i.job_id=$1 AND i.start_date='2026-06-11'`, id).Scan(&state, &failed)
+	if count != 41 || state != "fetched" || failed != 0 {
+		t.Fatal("hand check", count, state, failed)
 	}
 }
 
