@@ -25,6 +25,13 @@ test('outages and session changes interrupt charts without invented OHLC',()=>{
   const bars=[{start:'2026-11-04T09:00:00+08:00',end:'2026-11-04T09:01:00+08:00',date:'2026-11-04',session:'regular'}, {start:'2026-11-04T09:03:00+08:00',end:'2026-11-04T09:04:00+08:00',date:'2026-11-04',session:'regular'}]
   const points=chartTimeline(bars)
   assert.equal(points.length,3);assert.equal(points[1].bar,null);assert.equal(points[2].index,1)
+  // A minute the server certifies as quiet (nothing traded) does not interrupt the line;
+  // an unobserved one does, and so does a new day whatever the flag says.
+  const quiet=[{...bars[0]},{...bars[1],gap_before:false}]
+  assert.deepEqual(chartTimeline(quiet).map(p=>p.index),[0,1])
+  assert.deepEqual(chartTimeline([{...bars[0]},{...bars[1],gap_before:true}]).map(p=>p.index),[0,-1,1])
+  const nextDay={start:'2026-11-05T09:00:00+08:00',end:'2026-11-05T09:01:00+08:00',date:'2026-11-05',session:'regular',gap_before:false}
+  assert.deepEqual(chartTimeline([...quiet,nextDay]).map(p=>p.index),[0,1,-1,2])
 })
 test('live day overlay never replaces official or historical data',()=>{
   const history=[{date:'2026-11-03',close:100}],quote={trading_date:'2026-11-04',close:101,total_volume:1500}

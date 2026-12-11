@@ -45,7 +45,10 @@ func TestMinuteDownloadFetchesTheTapeForQuietMinutes(t *testing.T) {
 	requests := map[string]int{}
 	srv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
 		q := r.URL.Query()
-		symbol, dataset := q.Get("data_id"), q.Get("dataset")
+		symbol, dataset, day := q.Get("data_id"), q.Get("dataset"), day
+		if asked := q.Get("start_date"); asked != "" {
+			day = asked
+		}
 		mu.Lock()
 		requests[dataset+" "+symbol]++
 		mu.Unlock()
@@ -151,6 +154,42 @@ func TestMinuteDownloadFetchesTheTapeForQuietMinutes(t *testing.T) {
 	s.DB.Exec(ctx, `UPDATE minute_evidence_checks SET next_check=now()-interval '1 second' WHERE symbol='2002'`)
 	if n, e = w.sweepMinuteEvidence(ctx); e != nil || n != 1 || requests["TaiwanStockPriceTick 2002"] != 2 {
 		t.Fatal("mismatch was not rechecked", n, e, requests)
+	}
+
+	// Today's file, checked before the day's prices, waits for them within
+	// the evening (not a day), and the sweep takes it once they are in.
+	today := store.TaipeiNow().Format(time.DateOnly)
+	if _, e = s.DB.Exec(ctx, `INSERT INTO official_minutes(symbol,date,minute,session,open,high,low,close,volume,revision)
+ SELECT symbol,$2::date,minute+($2::date-date)*interval '1 day',session,open,high,low,close,volume,revision FROM official_minutes WHERE symbol='1303' AND date=$1::date`, day, today); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = s.DB.Exec(ctx, `INSERT INTO official_minute_days(symbol,date,row_count,revision) SELECT symbol,$2::date,row_count,revision FROM official_minute_days WHERE symbol='1303' AND date=$1::date`, day, today); e != nil {
+		t.Fatal(e)
+	}
+	if state, e := w.checkMinuteEvidence(ctx, nil, "1303", today); e != nil || state != "waiting_prices" {
+		t.Fatal("before the prices", state, e)
+	}
+	var soon bool
+	s.DB.QueryRow(ctx, `SELECT next_check BETWEEN now() AND now()+interval '1 hour' FROM minute_evidence_checks WHERE symbol='1303' AND date=$1::date`, today).Scan(&soon)
+	if !soon {
+		t.Fatal("waiting for the prices takes a day")
+	}
+	if n, e = w.sweepMinuteEvidence(ctx); e != nil || n != 0 {
+		t.Fatal("swept before its next check", n, e)
+	}
+	if _, e = s.DB.Exec(ctx, `INSERT INTO prices(symbol,date,volume,market,source,revision) VALUES('1303',$1::date,1000000,'twse','official',1)`, today); e != nil {
+		t.Fatal(e)
+	}
+	if _, e = s.DB.Exec(ctx, `UPDATE minute_evidence_checks SET next_check=now()-interval '1 second' WHERE symbol='1303' AND date=$1::date`, today); e != nil {
+		t.Fatal(e)
+	}
+	if n, e = w.sweepMinuteEvidence(ctx); e != nil || n != 1 {
+		t.Fatal("today's priced file was not swept", n, e)
+	}
+	var state string
+	s.DB.QueryRow(ctx, `SELECT status FROM minute_evidence_checks WHERE symbol='1303' AND date=$1::date`, today).Scan(&state)
+	if state != "verified" || requests["TaiwanStockPriceTick 1303"] != 3 {
+		t.Fatal("today's quiet minutes", state, requests)
 	}
 }
 

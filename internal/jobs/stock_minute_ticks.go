@@ -98,7 +98,9 @@ func (w *Worker) checkMinuteEvidence(ctx context.Context, c *provider.Client, sy
 	case !official:
 		return "", nil
 	case !priced:
-		return w.recordMinuteEvidence(ctx, symbol, day, "waiting_prices", "等待當日行情後再核對空白分鐘", 24*time.Hour)
+		// The official minute file comes out before the day's prices: look
+		// again within the evening, not a day later.
+		return w.recordMinuteEvidence(ctx, symbol, day, "waiting_prices", "等待當日行情後再核對空白分鐘", 30*time.Minute)
 	case !eligible:
 		return w.recordMinuteEvidence(ctx, symbol, day, "not_applicable", "非上市櫃普通股或 ETF，或當日無成交，不以逐筆資料核對", 0)
 	case quiet == 0:
@@ -175,7 +177,8 @@ func (w *Worker) minuteEvidenceFailed(ctx context.Context, symbol, day string, e
 // runMinuteEvidence checks the official minute files that no download has
 // checked yet, newest first: files saved before the check existed, files
 // downloaded again since, and those whose tape was missing, failed or
-// disagreed when last fetched. A download checks its own file at once.
+// disagreed when last fetched. A download checks its own file at once; a file
+// of today waits for the day's prices.
 func (w *Worker) runMinuteEvidence(ctx context.Context) {
 	for ctx.Err() == nil {
 		n, err := w.sweepMinuteEvidence(ctx)
@@ -196,7 +199,7 @@ func (w *Worker) runMinuteEvidence(ctx context.Context) {
 
 func (w *Worker) sweepMinuteEvidence(ctx context.Context) (int, error) {
 	rows, err := w.S.DB.Query(ctx, `SELECT d.symbol,d.date::text FROM official_minute_days d
- WHERE d.row_count>0 AND d.date<(now() AT TIME ZONE 'Asia/Taipei')::date
+ WHERE d.row_count>0 AND (d.date<(now() AT TIME ZONE 'Asia/Taipei')::date OR EXISTS(SELECT 1 FROM prices p WHERE p.symbol=d.symbol AND p.date=d.date))
  AND NOT EXISTS(SELECT 1 FROM minute_evidence_checks c WHERE c.symbol=d.symbol AND c.date=d.date
   AND c.checked_at>=d.fetched_at AND (c.next_check IS NULL OR c.next_check>now()))
  ORDER BY d.date DESC,d.symbol LIMIT 100`)

@@ -28,8 +28,11 @@ export function minuteViewport(points: {start:string;bar:MinuteBar|null}[], date
 export function chartTimeline(rows: MinuteBar[]): {start: string; bar: MinuteBar | null; index: number}[] {
   return rows.flatMap((bar,index) => {
     const previous=rows[index-1], current={start:bar.start,bar,index}
-    // One explicit gap marker interrupts lines without fabricating zero-volume bars.
-    return previous && (previous.date!==bar.date || previous.session!==bar.session || Date.parse(bar.start)>Date.parse(previous.end))
+    // One explicit gap marker interrupts lines without fabricating zero-volume
+    // bars. Minutes the server certifies as quiet (no trade, by the snapshots'
+    // cumulative volume or the exchange tape: gap_before false) are not a gap:
+    // the line runs on from the last trade (6182 had none at 11:11 on 2026-12-10).
+    return previous && (previous.date!==bar.date || previous.session!==bar.session || (bar.gap_before ?? Date.parse(bar.start)>Date.parse(previous.end)))
       ? [{start:previous.end,bar:null,index:-1},current] : [current]
   })
 }
