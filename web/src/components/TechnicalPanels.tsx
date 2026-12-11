@@ -1,7 +1,7 @@
 import {tone} from '../theme-colors'
 import { SubchartTooltip, subchartPoint, type TooltipPoint } from './SubchartTooltip'
 import { AdminOnly } from './AdminOnly'
-import {holderCoverage,weeklyStepPath,holderChangeSegments,layoutHolderChangeLabels,holderChangeTooltip,formatHolderChange} from "../holder-chart"
+import {holderCoverage,weeklyStepPath,holderChangeSegments,layoutHolderChangeLabels,holderChangeTooltip,formatHolderChange,holderSeriesNames} from "../holder-chart"
 import { usePanelLayout } from './WorkbenchTools'
 import { Term, GlossaryText } from './Glossary'
 import { useEffect, useRef, useState } from 'react'
@@ -27,6 +27,7 @@ export function TechnicalPanels({keys,points,settings,onHornLookbackChange,selec
  const x=(i:number)=>left+(i+.5)*step
  const hornSize=Math.min(5,step*.44)
  const holderSegments=settings.showHolders?holderChangeSegments(list):[]
+ const retailSegments=settings.showRetail?holderChangeSegments(list,['retail100','retail200','retail400']):[]
  // 散戶持股比例不在副圖順序設定裡，永遠緊接在大戶持股比例下方。
  const panelRank=(id:string)=>id==='retail'?layout.order.indexOf('holders')+.5:layout.order.indexOf(id)
  const panels=[...(settings.showHolders?[{id:'holders',name:'大戶持股比例（週）',lines:['holder400','holder1000'] as const,colors:[tone('#edbd77'),tone('#83bafa')]}]:[]),...(settings.showRetail?[{id:'retail',name:'散戶持股比例（週）',lines:['retail100','retail200','retail400'] as const,colors:[tone('#b99eeb'),tone('#7fd1d8'),tone('#e68bbf')]}]:[]),...(settings.showMarginRatio?[{id:'margin_ratio',name:'資券占股本比例',lines:['marginRatio','shortRatio','marginAverageHigh'] as const,colors:[tone('#ee7f87'),tone('#62c7aa'),tone('#edbd77')]}]:[]),...(settings.showBandwidth?[{id:'bandwidth',name:'布林帶寬／壓縮',lines:['bandwidth','threshold'] as const,colors:[tone('#b99eeb'),tone('#788aa2')]}]:[]),...(settings.showKD?[{id:'kd',name:'KD',lines:['k','d','rsv'] as const,colors:[tone('#edbd77'),tone('#83bafa'),tone('#b99eeb')]}]:[]),...(settings.showMACD?[{id:'macd',name:'MACD',lines:['dif','signal'] as const,colors:[tone('#edbd77'),tone('#83bafa')]}]:[])]
@@ -54,7 +55,8 @@ export function TechnicalPanels({keys,points,settings,onHornLookbackChange,selec
    if(panel.id==='margin_ratio'){min=0;max=values.length?Math.max(...values)*1.15||1:1}
    const weekly=holderCoverage(list)
    const y=(v:number)=>top+(max-v)/(max-min)*(height-top-bottom)
-   const changeLabels=panel.id==='holders'?layoutHolderChangeLabels(holderSegments,x,y,{left,right:width-right,top:2,bottom:height-bottom},selected?.holderDate):[]
+   const changeSegments=panel.id==='holders'?holderSegments:panel.id==='retail'?retailSegments:[]
+   const changeLabels=changeSegments.length?layoutHolderChangeLabels(changeSegments,x,y,{left,right:width-right,top:2,bottom:height-bottom},selected?.holderDate):[]
    return <section data-panel={panel.id} key={panel.id} className="technical-subpanel" data-visible-from={keys[0]} data-visible-to={keys.at(-1)}><div className="technical-panel-title"><b><GlossaryText text={panel.name}/></b><time>{selectedKey.replace("T"," ").slice(0,16)}</time><span>{panel.lines.map((k,i)=><small key={k} style={{color:panel.colors[i]}}><Term term={({volumeMean:'五期均量（張）',volumeRatio:'量比%',holder400:'400張以上%',holder1000:'1,000張以上%',marginRatio:'融資%',shortRatio:'融券%',marginAverageHigh:'平均高點%',retail100:'散戶100張以下%',retail200:'散戶200張以下%',retail400:'散戶400張以下%',bandwidth:'帶寬%',threshold:'壓縮門檻%',k:'K',d:'D',rsv:'RSV',dif:'DIF',signal:'訊號'} as Record<string,string>)[k]} description={k==='bandwidth'?'布林上下軌差距除以中線，顯示百分比':k==='threshold'?'最近有效帶寬的指定低分位數':k==='retail100'||k==='retail200'||k==='retail400'?`集保股權分散表中持股 ${k.slice(6)} 張以下的股東合計占總股數的比例，每週更新一次`+(k==='retail400'?'；與 400 張以上合計約為全部股數':''):undefined}/> {formatPrice(selected?.[k]==null?null:selected[k])}　</small>)}{panel.id==='macd'&&<small><Term term="OSC"/> {formatPrice(selected?.osc)}</small>}{panel.id==='bandwidth'&&<small>{selected?.squeeze==null?'壓縮判定資料不足':selected.squeeze?'壓縮':'未壓縮'}</small>}</span>
    {panel.id==='bandwidth'&&<div className="horn-legend">
      <span>布林 {settings.bollPeriod} 期／{settings.bollDeviation} 倍</span>
@@ -84,7 +86,7 @@ export function TechnicalPanels({keys,points,settings,onHornLookbackChange,selec
        transform={`translate(${x(i)} ${y(p.bandwidth ?? 0)}) scale(${hornSize} ${direction*hornSize})`}/>
    })}
    {(panel.id==='holders'||panel.id==='retail')&&panel.lines.map((key,k)=>list.map((p,i)=>p?.[key]!=null&&(i===0||p.holderDate!==list[i-1]?.holderDate)?<circle key={`${key}-${i}`} cx={x(i)} cy={y(p[key]!)} r="2.5" fill={panel.colors[k]} pointerEvents="none"/>:null))}
-   {changeLabels.map(label=><text key={`${label.series}-${label.toDate}`} className={`holder-change-label ${label.tone}`} x={label.x} y={label.y} textAnchor="middle" fontSize="11" pointerEvents="none" aria-label={`${label.series==='holder400'?'400張以上':'1,000張以上'} ${label.fromDate} 至 ${label.toDate}，${label.text}`}><title>{`${label.fromDate} → ${label.toDate}`}</title>{label.text}</text>)}
+   {changeLabels.map(label=><text key={`${label.series}-${label.toDate}`} className={`holder-change-label ${label.tone}`} x={label.x} y={label.y} textAnchor="middle" fontSize="11" pointerEvents="none" data-series={label.series} aria-label={`${holderSeriesNames[label.series]} ${label.fromDate} 至 ${label.toDate}，${label.text}`}><title>{`${label.fromDate} → ${label.toDate}`}</title>{label.text}</text>)}
    {inspecting&&index>=0&&<line x1={x(index)} x2={x(index)} y1={top} y2={height-bottom} stroke={tone('#9aabc5')} strokeDasharray="3 4"/>}
    <text x={left} y={height-5} fill={tone('#7f93ae')} fontSize="10">{keys[0].replace('T',' ').slice(0,16)}</text><text x={width-right} y={height-5} textAnchor="end" fill={tone('#7f93ae')} fontSize="10">{keys.at(-1)?.replace('T',' ').slice(0,16)}</text>
    </svg>{active?.panel===panel.id&&<SubchartTooltip point={active.point}>{selectedKey.replace('T',' ').slice(0,16)} · {panel.name}{'\n'}{panel.lines.map(k=>`${({volumeMean:'五期均量（張）',volumeRatio:'量比%',holder400:'400張以上%',holder1000:'1,000張以上%',marginRatio:'融資%',shortRatio:'融券%',marginAverageHigh:'平均高點%',retail100:'散戶100張以下%',retail200:'散戶200張以下%',retail400:'散戶400張以下%',bandwidth:'帶寬%',threshold:'壓縮門檻%',k:'K',d:'D',rsv:'RSV',dif:'DIF',signal:'訊號線'} as Record<string,string>)[k]}: ${formatPrice(selected?.[k]==null?null:selected[k])}`).join(' · ')}{panel.id==='holders'?'\n'+holderChangeTooltip(selected):''}{panel.id==='retail'?'\n'+([100,200,400] as const).map(n=>`${n}張以下週增減：${formatHolderChange(selected?.[`retail${n}Change`])}`).join('\n'):''}{panel.id==='macd'?` · OSC: ${formatPrice(selected?.osc)}`:''}{panel.id==='bandwidth'?` · ${selected?.squeeze==null?'壓縮判定資料不足':selected.squeeze?'壓縮':'未壓縮'} · ${hornReadout(selected)}`:''}{!selected?' · 此區間資料缺漏':''}</SubchartTooltip>}</section>

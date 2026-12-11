@@ -27,8 +27,12 @@ export function weeklyStepPath(values:(number|null)[],x:(i:number)=>number,y:(v:
  return values.map((v,i)=>v==null?'':i===0||values[i-1]==null?`M${x(i)},${y(v)}`:`H${x(i)}V${y(v)}`).join(' ')
 }
 
-export type HolderSeries='holder400'|'holder1000'
-type HolderPoint=Pick<TechnicalPoint,'holderDate'|'holderPreviousDate'|'holder400'|'holder1000'|'holder400Change'|'holder1000Change'>
+export type HolderSeries='holder400'|'holder1000'|'retail100'|'retail200'|'retail400'
+type HolderPoint=Pick<TechnicalPoint,'holderDate'|'holderPreviousDate'|HolderSeries|`${HolderSeries}Change`>
+export const holderSeriesNames:Record<HolderSeries,string>={holder400:'400張以上',holder1000:'1,000張以上',retail100:'100張以下',retail200:'200張以下',retail400:'400張以下'}
+// 標籤放在線的上方（負數）或下方（正數）：上面那條線的標籤放線上方，其餘放線下方，
+// 讓同一週的幾個標籤盡量分開。
+const labelOffset:Record<HolderSeries,number>={holder400:-10,holder1000:19,retail400:-10,retail200:19,retail100:19}
 export interface HolderChangeSegment {
  series:HolderSeries;fromDate:string;toDate:string;fromIndex:number;toIndex:number
  fromValue:number;toValue:number;change:number
@@ -45,15 +49,15 @@ export function holderChangeTone(value:number):'up'|'down'|'flat' {
 }
 
 /** Daily carry-forward points are one weekly anchor. Never bridge missing data. */
-export function holderChangeSegments(points:(HolderPoint|undefined)[]):HolderChangeSegment[] {
+export function holderChangeSegments(points:(HolderPoint|undefined)[],seriesList:readonly HolderSeries[]=['holder400','holder1000']):HolderChangeSegment[] {
  const result:HolderChangeSegment[]=[]
- for(const series of ['holder400','holder1000'] as const){
+ for(const series of seriesList){
   let previous:{date:string;index:number;value:number}|undefined
   for(let i=0;i<points.length;i++){
    const p=points[i],value=p?.[series],date=p?.holderDate
    if(!date||!valid(value)){previous=undefined;continue}
    if(date===previous?.date)continue
-   const change=p?.[series==='holder400'?'holder400Change':'holder1000Change']
+   const change=p?.[`${series}Change` as const]
    if(previous){
     const days=(Date.parse(date)-Date.parse(previous.date))/86400000
     if(days>0&&days<=10&&valid(change)&&(!p?.holderPreviousDate||p.holderPreviousDate===previous.date)){
@@ -79,10 +83,17 @@ export function layoutHolderChangeLabels(segments:HolderChangeSegment[],x:(i:num
   const halfWidth=([...text].reduce((n,c)=>n+(c===' '?0.4:c.charCodeAt(0)>255&&c!=='−'?1:0.7),0)*fontSize+8)/2
   if(bounds.right-bounds.left<halfWidth*2||bounds.bottom-bounds.top<fontSize+6)continue
   const cx=Math.max(bounds.left+halfWidth,Math.min(bounds.right-halfWidth,(x(segment.fromIndex)+x(segment.toIndex))/2))
-  const cy=Math.max(bounds.top+fontSize+2,Math.min(bounds.bottom-4,y(segment.fromValue)+(segment.series==='holder400'?-10:19)))
-  const box={left:cx-halfWidth,right:cx+halfWidth,top:cy-fontSize-2,bottom:cy+4}
+  // 線的上方或下方放不下時（文字會被擠到圖框邊、壓在線上），改放到另一側。
+  const lineY=y(segment.fromValue),preferred=labelOffset[segment.series]
+  const places=[preferred,preferred<0?19:-10].map(offset=>{
+   const cy=Math.max(bounds.top+fontSize+2,Math.min(bounds.bottom-4,lineY+offset))
+   return {cy,box:{left:cx-halfWidth,right:cx+halfWidth,top:cy-fontSize-2,bottom:cy+4}}
+  })
+  // 只為了離開線才換邊；和其他週的文字重疊時照舊略過，不換邊塞更多文字。
+  const onLine=(p:typeof places[number])=>lineY>=p.box.top&&lineY<=p.box.bottom
+  const place=onLine(places[0])&&!onLine(places[1])?places[1]:places[0],box=place.box
   if(labels.some(p=>box.left<p.box.right&&box.right>p.box.left&&box.top<p.box.bottom&&box.bottom>p.box.top))continue
-  labels.push({...segment,x:cx,y:cy,text,tone:holderChangeTone(segment.change),box})
+  labels.push({...segment,x:cx,y:place.cy,text,tone:holderChangeTone(segment.change),box:place.box})
  }
  return labels
 }

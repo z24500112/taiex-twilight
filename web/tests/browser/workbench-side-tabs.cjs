@@ -270,6 +270,19 @@ async function verifyMarginChart(browser) {
       assert.ok(legend.includes(`${name} ${number(ratio * 100)}`), legend)
     for (const line of ['retail100', 'retail200', 'retail400']) assert.ok((await retail.locator(`path[data-line="${line}"]`).getAttribute('d')).length > 20, line)
     assert.ok(await retail.locator('svg circle').count() > 9, 'a dot for each week')
+    // Like 大戶持股比例, each week's change is written on the lines, in percentage points.
+    const change = v => { const m = Math.round((Math.abs(v) + Number.EPSILON) * 100) / 100; return `${m === 0 ? '' : v > 0 ? '+' : '−'}${m.toFixed(2)}%` }
+    const retailLabels = await retail.locator('text.holder-change-label').evaluateAll(ts => ts.map(t => [t.dataset.series, t.getAttribute('aria-label'), t.lastChild.textContent]))
+    assert.ok(retailLabels.length > 0 && new Set(retailLabels.map(l => l[0])).size >= 2, JSON.stringify(retailLabels))
+    for (const [series, label, text] of retailLabels) {
+      const toDate = label.match(/至 (\d{4}-\d{2}-\d{2})/)?.[1], w = weeks.find(w => w.date === toDate)
+      const key = {retail100: 'retail_change', retail200: 'retail200_change', retail400: 'retail400_change'}[series]
+      assert.ok(key && w?.[key] != null, label)
+      assert.equal(text, change(w[key]), label)
+      assert.match(label, new RegExp(`^${series.slice(6)}張以下 `))
+    }
+    assert.ok(await holders.locator('text.holder-change-label').count() > 0, 'the large holders keep their labels')
+    assert.equal(await holders.locator('text.holder-change-label[data-series^="retail"]').count(), 0)
     assert.match(await retail.locator('.technical-panel-title').textContent(), new RegExp(`統計日 ${week.date} · 100張以下 [\\d,]+戶／週增減 .* · 200張以下 [\\d,]+戶／週增減 .* · 400張以下 [\\d,]+戶／週增減 `))
     assert.doesNotMatch(await holders.locator('.technical-panel-title').textContent(), /張以下/)
     // Each panel has its own scale: the retail one spans its lines.

@@ -72,6 +72,26 @@ test('missing, stale and nonadjacent weekly data never gain a change label',()=>
  assert.deepEqual(holderChangeSegments([a,{...b,holderPreviousDate:'2026-11-02'}]),[])
 })
 
+test('small-holder lines get the same weekly percent labels, placed apart',()=>{
+ const retail=(date,r100,r200,r400,c100=null,c200=null,c400=null,previous)=>({holderDate:date,holderPreviousDate:previous,retail100:r100,retail200:r200,retail400:r400,retail100Change:c100,retail200Change:c200,retail400Change:c400,holder400:20,holder1000:15})
+ const a=retail('2026-11-27',76.5,79.4,81.2),b=retail('2026-12-04',76.24,79.26,81.03,-0.26,-0.14,-0.17,'2026-11-27')
+ const segments=holderChangeSegments([a,a,b,b],['retail100','retail200','retail400'])
+ assert.deepEqual(segments.map(s=>[s.series,s.change]),[['retail100',-0.26],['retail200',-0.14],['retail400',-0.17]])
+ // Without the series list only the large-holder lines are labelled.
+ assert.ok(holderChangeSegments([a,b]).every(s=>s.series==='holder400'||s.series==='holder1000'))
+ const y=v=>200-(v-75)*25
+ const labels=layoutHolderChangeLabels(segments,i=>40+i*100,y,{left:12,right:400,top:2,bottom:220})
+ assert.equal(labels.length,3)
+ assert.deepEqual(labels.map(l=>l.text).sort(),['−0.14%','−0.17%','−0.26%'])
+ const at=series=>labels.find(l=>l.series===series)
+ assert.ok(at('retail400').y<y(81.2),'the top line is labelled above it')
+ assert.ok(at('retail200').y>y(79.4)&&at('retail100').y>y(76.5),'the lower lines are labelled below them')
+ // With no room below the bottom line the label goes above it, off the line.
+ const tight=layoutHolderChangeLabels(segments,i=>40+i*100,y,{left:12,right:400,top:2,bottom:y(76.5)+8})
+ const bottom=tight.find(l=>l.series==='retail100')
+ assert.ok(bottom&&bottom.box.bottom<y(76.5),JSON.stringify(bottom))
+})
+
 test('weekly source dates remain available to the tooltip after slicing the chart',()=>{
  const points=new Map(['2026-10-30','2026-11-06','2026-11-09','2026-12-01'].map(d=>[d,{}]))
  attachHolderHistory(points,[...points.keys()],[{date:'2026-10-30',ratio400:.8553,ratio1000:.82},{date:'2026-11-06',ratio400:.8425,ratio1000:.82,change400:-1.28,change1000:0}])
