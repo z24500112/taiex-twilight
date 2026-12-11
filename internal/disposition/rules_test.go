@@ -160,3 +160,25 @@ func TestShortMarginAndVolumeOptions(t *testing.T) {
 		t.Fatalf("nothing within reach: %+v", th.Easiest)
 	}
 }
+
+// 4174 had 第一款 on 2026-11-12, 11-16 and 11-17 and did not trade on 11-13:
+// three days running for its disposition announced on 11-17.
+func TestASuspendedDayNeitherCountsNorBreaks(t *testing.T) {
+	first := Day{Counted: true, First: true}
+	days := []Day{first, {}, first, first}
+	traded := []bool{true, false, true, true}
+	kept, at := Compress(days, traded)
+	if len(kept) != 3 || !reflect.DeepEqual(at, []int{0, 0, 1, 2}) {
+		t.Fatal(kept, at)
+	}
+	if got := Triggered(Count(kept, at[3], 0)); !reflect.DeepEqual(got, []string{RouteFirst3}) {
+		t.Fatal(got)
+	}
+	if got := Triggered(Count(days, 3, 0)); got != nil {
+		t.Fatal("over the market's days the run breaks", got)
+	}
+	// A day with an announcement stays even without a trade on file.
+	if kept, _ := Compress([]Day{first, first}, []bool{false, true}); len(kept) != 2 {
+		t.Fatal(kept)
+	}
+}

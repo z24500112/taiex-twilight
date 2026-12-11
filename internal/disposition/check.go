@@ -80,23 +80,28 @@ func Check(ctx context.Context, s *store.Store, from, to string, reset bool) (Ch
 	if err = rows.Err(); err != nil {
 		return out, err
 	}
+	traded, err := tradedDays(ctx, s.DB, rec, days, index)
+	if err != nil {
+		return out, err
+	}
 	predicted := map[string]bool{}
-	for symbol, d := range rec {
+	for symbol, full := range rec {
+		d, at := Compress(full, traded[symbol])
 		marks := announced[symbol]
 		sort.Ints(marks)
-		for i := range d {
-			if days[i] < from || !d[i].Counted {
+		for i := range full {
+			if days[i] < from || !full[i].Counted {
 				continue
 			}
 			start := 0
 			if reset {
 				for _, m := range marks {
 					if m < i {
-						start = m + 1
+						start = at[m] + 1
 					}
 				}
 			}
-			if len(Triggered(Count(d, i, start))) > 0 {
+			if len(Triggered(Count(d, at[i], start))) > 0 {
 				predicted[symbol+" "+days[i]] = true
 			}
 		}

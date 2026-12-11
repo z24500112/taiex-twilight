@@ -18,7 +18,7 @@ import (
 // 2021-06-30 and a thirty-day window needs its days.
 const First = "2021-08-12"
 
-const Version = "disposition-watch-v1"
+const Version = "disposition-watch-v2"
 
 // ResetAtDisposition leaves out the counted days up to an announced
 // disposition: they made that disposition. Checked against the exchanges'
@@ -169,6 +169,14 @@ func loadRecords(ctx context.Context, q querier, days []string) (*records, error
 	if err = rows.Err(); err != nil {
 		return nil, err
 	}
+	traded, err := tradedDays(ctx, q, r.days, days, index)
+	if err != nil {
+		return nil, err
+	}
+	positions := map[string][]int{}
+	for symbol, d := range r.days {
+		r.days[symbol], positions[symbol] = Compress(d, traded[symbol])
+	}
 	if !ResetAtDisposition {
 		return r, nil
 	}
@@ -183,11 +191,37 @@ func loadRecords(ctx context.Context, q querier, days []string) (*records, error
 		if err = rows.Scan(&symbol, &date); err != nil {
 			return nil, err
 		}
-		if i, ok := index[date]; ok {
-			r.from[symbol] = i + 1
+		if i, ok := index[date]; ok && positions[symbol] != nil {
+			r.from[symbol] = positions[symbol][i] + 1
 		}
 	}
 	return r, rows.Err()
+}
+
+// tradedDays marks the business days each stock traded on.
+func tradedDays(ctx context.Context, q querier, stocks map[string][]Day, days []string, index map[string]int) (map[string][]bool, error) {
+	symbols := make([]string, 0, len(stocks))
+	out := map[string][]bool{}
+	for s := range stocks {
+		symbols = append(symbols, s)
+		out[s] = make([]bool, len(days))
+	}
+	rows, err := q.Query(ctx, `SELECT symbol,date::text FROM prices WHERE symbol=ANY($1) AND date BETWEEN $2::date AND $3::date AND volume>0`,
+		symbols, days[0], days[len(days)-1])
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var symbol, date string
+		if err = rows.Scan(&symbol, &date); err != nil {
+			return nil, err
+		}
+		if i, ok := index[date]; ok {
+			out[symbol][i] = true
+		}
+	}
+	return out, rows.Err()
 }
 
 type series struct {
@@ -217,9 +251,12 @@ func ComputeDay(ctx context.Context, q querier, day string) ([]Row, error) {
 	if err != nil {
 		return nil, err
 	}
-	last := len(recent) - 1
 	cands := map[string]*Row{}
 	for symbol, d := range rec.days {
+		last := len(d) - 1
+		if last < 0 {
+			continue
+		}
 		routes, first := Next(d, last, rec.from[symbol])
 		if len(routes) == 0 {
 			continue

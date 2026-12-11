@@ -199,3 +199,19 @@ func PriceFor(ref, need float64, up, etf bool) (price float64, ok bool) {
 	}
 	return p, p >= limitDown && p > 0
 }
+
+// Compress keeps a stock's own business days: a day it did not trade, and
+// had no announcement on, neither counts nor breaks a run (the rules'
+// 順延 for a suspension; 4174 on 2026-11-13 and 8047 on 2025-10-14 were
+// disposed of across one). index maps each day of days to its place in
+// the kept days, or to the kept day before it (-1 before any).
+func Compress(days []Day, traded []bool) (kept []Day, index []int) {
+	index = make([]int, len(days))
+	for i, d := range days {
+		if traded[i] || d.Counted || d.First || d.Clause13 {
+			kept = append(kept, d)
+		}
+		index[i] = len(kept) - 1
+	}
+	return kept, index
+}
