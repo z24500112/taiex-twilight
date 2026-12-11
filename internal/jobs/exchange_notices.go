@@ -19,6 +19,10 @@ const exchangeNoticeFirst = "2021-06-01"
 
 var exchangeNoticeMarkets = []string{"twse", "tpex"}
 
+// dispositionLookahead is how far past a range its dispositions are asked
+// for: the lists filter by the disposition period, not the announcement.
+const dispositionLookahead = 21
+
 // The exchanges' lists; tests replace them.
 var (
 	fetchAttention = func(ctx context.Context, o *provider.Official, market string, from, to time.Time) ([]provider.AttentionNotice, error) {
@@ -168,7 +172,11 @@ func (w *Worker) readExchangeNotices(ctx context.Context, o *provider.Official, 
 			return nil
 		})
 	case "disposition":
-		rows, err := fetchDispositions(ctx, o, market, from, to)
+		// Both exchanges answer the dispositions whose period meets the
+		// range, and a period starts the business day after its
+		// announcement: three weeks past the range reach every one announced
+		// in it (checked 2026-12-12, future dates included).
+		rows, err := fetchDispositions(ctx, o, market, from, to.AddDate(0, 0, dispositionLookahead))
 		if err != nil {
 			return 0, err
 		}

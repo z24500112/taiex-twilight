@@ -59,6 +59,10 @@ func TestExchangeNoticesAndTheEveningsCandidates(t *testing.T) {
 	}
 	fetchDispositions = func(_ context.Context, _ *provider.Official, market string, from, to time.Time) ([]provider.DispositionNotice, error) {
 		asked["disposition"]++
+		// The lists filter by the period: a day's announcements start later.
+		if to.Sub(from) < 21*24*time.Hour {
+			t.Errorf("dispositions of %s asked only to %s", from.Format(time.DateOnly), to.Format(time.DateOnly))
+		}
 		if market == "tpex" {
 			return []provider.DispositionNotice{{Market: "tpex", Announced: "2026-12-10", Symbol: "8155", Name: "博智", Condition: "連續3個營業日",
 				Measure: "第一次處置", Start: "2026-12-11", End: "2026-12-17", MatchMinutes: 2, Prepay: "partial"}}, nil
