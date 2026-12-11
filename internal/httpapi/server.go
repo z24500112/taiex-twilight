@@ -219,6 +219,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/indicators/{symbol}/ownership", s.protect(s.ownership))
 	mux.HandleFunc("GET /api/v1/indicators/{symbol}/margin-ratio", s.protect(s.marginRatio))
 	mux.HandleFunc("GET /api/v1/indicators/{symbol}/holders", s.protect(s.holders))
+	mux.HandleFunc("GET /api/v1/indicators/{symbol}/holding-lines", s.protect(s.holdingLines))
 	mux.HandleFunc("GET /api/v1/preferences/chart-indicators", s.protect(s.chartPreferences))
 	mux.HandleFunc("PUT /api/v1/preferences/chart-indicators", s.protect(s.chartPreferences))
 	mux.HandleFunc("GET /api/v1/coverage", s.protect(s.coverage))

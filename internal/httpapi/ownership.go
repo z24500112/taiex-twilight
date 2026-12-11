@@ -49,11 +49,35 @@ func (s *Server) ownership(w http.ResponseWriter, r *http.Request) {
 	symbol := r.PathValue("symbol")
 	revision := s.S.CurrentRevision(r.Context())
 	s.cached(w, r, fmt.Sprintf("ownership:%s:%s:%s:%d", symbol, start, end, revision), func() (any, error) {
-		var kind string
-		if e := s.S.DB.QueryRow(r.Context(), "SELECT kind FROM instruments WHERE symbol=$1", symbol).Scan(&kind); e != nil {
+		days, kind, e := s.ownershipDays(r.Context(), symbol, start, end)
+		if e != nil {
 			return nil, e
 		}
-		rows, e := s.S.JSON(r.Context(), `WITH calendar_days AS(SELECT DISTINCT date FROM calendar WHERE is_open AND market IN ('all',(SELECT market FROM instruments WHERE symbol=$1)) AND date<=$3::date
+		if e = s.ownershipDirectors(r.Context(), symbol, days); e != nil {
+			return nil, e
+		}
+		items := []analysis.OwnershipPoint{}
+		for _, p := range analysis.DeriveOwnership(days, kind) {
+			if p.Date >= start {
+				items = append(items, p)
+			}
+		}
+		events, e := s.S.JSON(r.Context(), `SELECT to_jsonb(t) FROM(SELECT dataset,date,payload FROM dataset_records WHERE symbol=$1 AND date BETWEEN $2::date-interval '45 days' AND $3::date AND dataset IN ('TaiwanStockCapitalReductionReferencePrice','TaiwanStockSplitPrice','TaiwanStockDividendResult','TaiwanStockParValueChange') ORDER BY date)t`, symbol, start, end)
+		if e != nil {
+			return nil, e
+		}
+		return map[string]any{"items": items, "events": events, "symbol": symbol, "start": start, "end": end, "algorithm": analysis.OwnershipVersion, "data_version": revision, "unit": "張；比例以小數傳輸", "source": "官方持股／信用餘額及整理後法人資料", "note": "持股餘額與買賣超並非相同指標；股數事件可能造成非交易餘額變動。外資含外資自營，自營商合併自行買賣與避險。投信、自營商持股與其他為推算值。"}, nil
+	})
+}
+// ownershipDays reads each business day's holdings figures from 20 days
+// before start to end, with the investment trusts' and dealers' estimated
+// holdings, and the stock's kind.
+func (s *Server) ownershipDays(ctx context.Context, symbol, start, end string) ([]analysis.OwnershipDay, string, error) {
+	var kind string
+	if e := s.S.DB.QueryRow(ctx, "SELECT kind FROM instruments WHERE symbol=$1", symbol).Scan(&kind); e != nil {
+		return nil, "", e
+	}
+	rows, e := s.S.JSON(ctx, `WITH calendar_days AS(SELECT DISTINCT date FROM calendar WHERE is_open AND market IN ('all',(SELECT market FROM instruments WHERE symbol=$1)) AND date<=$3::date
  UNION SELECT date FROM prices WHERE symbol=$1 AND date<=$3::date), bound AS(SELECT min(date) d FROM(SELECT date FROM calendar_days WHERE date<$2::date ORDER BY date DESC LIMIT 20)x),
  dates AS(SELECT date FROM calendar_days WHERE date>=COALESCE((SELECT d FROM bound),$2::date)),
  records AS(SELECT DISTINCT ON(dataset,date) dataset,date,payload,revision FROM (SELECT dataset,date,payload,revision,fetched_at FROM dataset_records WHERE symbol=$1 UNION ALL SELECT 'TaiwanStockShareholding',r.date,p.payload,r.revision,r.fetched_at FROM raw_data r CROSS JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(r.payload)='array' THEN r.payload ELSE '[]'::jsonb END)p(payload) WHERE r.source='finmind' AND r.dataset='shares' AND r.symbol=$1)all_records WHERE dataset IN ('TaiwanStockShareholding','TaiwanStockMarginPurchaseShortSale') AND date BETWEEN COALESCE((SELECT d FROM bound),$2::date) AND $3::date ORDER BY dataset,date,fetched_at DESC,revision DESC)
@@ -74,33 +98,20 @@ func (s *Server) ownership(w http.ResponseWriter, r *http.Request) {
  LEFT JOIN LATERAL(SELECT date,round((payload->>'unit')::numeric/100000)*100000 issued FROM dataset_records
   WHERE dataset='TaiwanStockHoldingSharesPer' AND symbol=$1 AND date<=d.date-7 AND date>d.date-28 AND payload->>'HoldingSharesLevel'='total' ORDER BY date DESC,revision DESC LIMIT 1)ta ON true
  LEFT JOIN LATERAL(SELECT * FROM shares WHERE symbol=$1 AND date<=d.date ORDER BY date DESC LIMIT 1)sh ON true ORDER BY d.date`, symbol, start, end)
-		if e != nil {
-			return nil, e
-		}
-		b, _ := json.Marshal(rows)
-		var days []analysis.OwnershipDay
-		if e = json.Unmarshal(b, &days); e != nil {
-			return nil, e
-		}
-		if e = s.ownershipHoldings(r.Context(), symbol, end, days); e != nil {
-			return nil, e
-		}
-		if e = s.ownershipDirectors(r.Context(), symbol, days); e != nil {
-			return nil, e
-		}
-		items := []analysis.OwnershipPoint{}
-		for _, p := range analysis.DeriveOwnership(days, kind) {
-			if p.Date >= start {
-				items = append(items, p)
-			}
-		}
-		events, e := s.S.JSON(r.Context(), `SELECT to_jsonb(t) FROM(SELECT dataset,date,payload FROM dataset_records WHERE symbol=$1 AND date BETWEEN $2::date-interval '45 days' AND $3::date AND dataset IN ('TaiwanStockCapitalReductionReferencePrice','TaiwanStockSplitPrice','TaiwanStockDividendResult','TaiwanStockParValueChange') ORDER BY date)t`, symbol, start, end)
-		if e != nil {
-			return nil, e
-		}
-		return map[string]any{"items": items, "events": events, "symbol": symbol, "start": start, "end": end, "algorithm": analysis.OwnershipVersion, "data_version": revision, "unit": "張；比例以小數傳輸", "source": "官方持股／信用餘額及整理後法人資料", "note": "持股餘額與買賣超並非相同指標；股數事件可能造成非交易餘額變動。外資含外資自營，自營商合併自行買賣與避險。投信、自營商持股與其他為推算值。"}, nil
-	})
+	if e != nil {
+		return nil, "", e
+	}
+	b, _ := json.Marshal(rows)
+	var days []analysis.OwnershipDay
+	if e = json.Unmarshal(b, &days); e != nil {
+		return nil, "", e
+	}
+	if e = s.ownershipHoldings(ctx, symbol, end, days); e != nil {
+		return nil, "", e
+	}
+	return days, kind, nil
 }
+
 func (s *Server) holders(w http.ResponseWriter, r *http.Request) {
 	start, end, ok := s.ownershipRange(w, r, 12)
 	if !ok {

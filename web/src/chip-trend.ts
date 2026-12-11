@@ -1,43 +1,28 @@
-// The trend line of the daily K's 外資／主力／投信 net buying panels: the
-// running sum from the first day on screen, or the five-day average. Values
-// are lots per day, null where the day's figure is missing.
+// The lines of the daily K's chip panels, as the 籌碼K線 app draws them: the
+// 外資／投信／自營商 holdings (庫存), each on a scale of its own spanning the
+// days on screen, and the 主力 running sum of net buying from the first day
+// on screen, sharing the bars' zero (red above it, green below).
 
-export type ChipTrendMode = 'cumulative' | 'ma5' | 'off'
-export const chipTrendModes: [ChipTrendMode, string][] = [['cumulative', '累計'], ['ma5', '5 日均'], ['off', '不顯示']]
-export const chipTrendKey = 'twstock:chip-trend-line'
+export type ChipLineMode = 'on' | 'off'
+export const chipLineModes: [ChipLineMode, string][] = [['on', '顯示線'], ['off', '不顯示']]
+export const chipLineKey = 'twstock:chip-trend-line'
 
-export function storedChipTrend(): ChipTrendMode {
-  try {
-    const v = localStorage.getItem(chipTrendKey)
-    return v === 'ma5' || v === 'off' || v === 'cumulative' ? v : 'cumulative'
-  } catch { return 'cumulative' }
+// The choice is kept in the browser; the earlier 累計／5 日均 choices show it.
+export function storedChipLine(): ChipLineMode {
+  try { return localStorage.getItem(chipLineKey) === 'off' ? 'off' : 'on' } catch { return 'on' }
 }
 
-// trendValues gives the line's value on each day from start to end (the
-// days on screen) out of every loaded day's values. The running sum starts
-// on the first day on screen; a day without a figure has no point (the line
-// breaks) and the sum goes on after it. The five-day average reads the days
-// before the screen too, and has no point when one of its days is missing.
-export function trendValues(values: (number | null | undefined)[], start: number, end: number, mode: ChipTrendMode): (number | null)[] {
+// runningSum gives the sum of each day on screen (start to end) from the
+// first day on screen; a day without a figure has no point (the line
+// breaks) and the sum goes on after it.
+export function runningSum(values: (number | null | undefined)[], start: number, end: number): (number | null)[] {
   const out: (number | null)[] = []
-  if (mode === 'off') return values.slice(start, end).map(() => null)
   let sum = 0
   for (let i = start; i < end; i++) {
     const v = values[i]
-    if (mode === 'cumulative') {
-      if (v == null || !Number.isFinite(v)) { out.push(null); continue }
-      sum += v
-      out.push(sum)
-      continue
-    }
-    if (i < 4) { out.push(null); continue }
-    let total = 0, ok = true
-    for (let j = i - 4; j <= i; j++) {
-      const w = values[j]
-      if (w == null || !Number.isFinite(w)) { ok = false; break }
-      total += w
-    }
-    out.push(ok ? total / 5 : null)
+    if (v == null || !Number.isFinite(v)) { out.push(null); continue }
+    sum += v
+    out.push(sum)
   }
   return out
 }
@@ -48,7 +33,19 @@ export function trendScale(line: (number | null)[]): number {
   return max > 0 ? max : 1
 }
 
-// trendPath draws the line, broken where a day has no point.
+// holdingRange is the span a holdings line is drawn over: the lowest and
+// highest holdings on screen with a tenth more on each side; null without
+// any.
+export function holdingRange(line: (number | null)[]): {low: number; high: number} | null {
+  const values = line.filter((v): v is number => v != null && Number.isFinite(v))
+  if (!values.length) return null
+  let low = Math.min(...values), high = Math.max(...values)
+  if (high === low) { const pad = Math.max(Math.abs(high) * .01, 1); return {low: low - pad, high: high + pad} }
+  const pad = (high - low) * .1
+  return {low: low - pad, high: high + pad}
+}
+
+// trendPath draws a line, broken where a day has no point.
 export function trendPath(line: (number | null)[], x: (i: number) => number, y: (v: number) => number): string {
   let d = '', open = false
   line.forEach((v, i) => {
@@ -57,4 +54,18 @@ export function trendPath(line: (number | null)[], x: (i: number) => number, y: 
     open = true
   })
   return d
+}
+
+// holdingLots writes holdings in lots to the share (three decimals), as the
+// 籌碼K線 app does.
+export const holdingLots = (lots: number | null | undefined) =>
+  lots == null || !Number.isFinite(lots) ? '—' : lots.toLocaleString('zh-TW', {maximumFractionDigits: 3})
+
+// holdingRatio is the holdings' share of the stock in percent: the exchange's
+// published ratio for the foreign investors, the estimate over the share
+// count otherwise (the holdings table's basis: the exchange's count, or the
+// 籌碼K線 app's).
+export function holdingRatio(lots: number | null | undefined, shares: number | null | undefined): number | null {
+  if (lots == null || shares == null || !(shares > 0)) return null
+  return lots * 1000 / shares * 100
 }

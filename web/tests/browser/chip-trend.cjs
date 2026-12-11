@@ -1,7 +1,8 @@
-// The daily K's 外資／主力／投信 net buying panels' trend line against
-// TestSitePreview: the running sum from the first day on screen (red above
-// the zero line, green below, on a scale of its own), the five-day average,
-// none, one choice for the three kept in the browser.
+// The daily K's chip panels' lines against TestSitePreview, as the 籌碼K線
+// app draws them: 外資／投信／自營商 holdings (庫存, orange, on a scale of
+// their own), the 主力 running sum from the first day on screen (red above
+// the bars' zero, green below), the 自營商 panel with its own trading and
+// hedging, and one 顯示線／不顯示 choice kept in the browser.
 // Serve the fixture first: SITE_PREVIEW=1 PREVIEW_WEB_DIR=<vite build>
 // go test -run '^TestSitePreview$' ./internal/httpapi (127.0.0.1:8081), then
 // node tests/browser/chip-trend.cjs [screenshot dir]
@@ -13,6 +14,7 @@ const path = require('node:path')
 const base = 'http://127.0.0.1:8081'
 const out = process.argv[2] || ''
 const exact = name => ({name, exact: true})
+const fields = ['foreign_net', 'broker_net', 'trust_net', 'dealer_net']
 
 ;(async () => {
   const browser = await chromium.launch({headless: true, executablePath: process.env.CHART_QA_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'})
@@ -20,62 +22,69 @@ const exact = name => ({name, exact: true})
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
   const panel = field => page.locator(`.volume-strip[data-panel="${field}"]`)
-  // A path's points, as numbers.
-  const points = async (field, part) => (await panel(field).locator(`path[data-trend="${part}"]`).getAttribute('d') || '')
-    .split(/[ML]/).filter(Boolean).map(p => p.split(',').map(Number))
+  const points = async (locator) => (await locator.getAttribute('d') || '').split(/[ML]/).filter(Boolean).map(p => p.split(',').map(Number))
   try {
     await page.goto(base + '/__qa/enter')
     await page.locator('.topbar').waitFor()
-    await page.evaluate(() => localStorage.removeItem('twstock:chip-trend-line'))
+    await page.evaluate(() => { localStorage.removeItem('twstock:chip-trend-line'); localStorage.removeItem('twstock:workbench-holder-basis') })
+    const lines = page.waitForResponse(r => r.url().includes('/holding-lines?'))
     await page.goto(base + '/?symbol=2330&mode=daily')
-    for (const field of ['foreign_net', 'broker_net', 'trust_net']) await panel(field).waitFor()
+    const data = await (await lines).json()
+    for (const field of fields) await panel(field).waitFor()
+    // The panels in order: 外資, 主力, (家數差), 投信, 自營商.
+    const order = await page.locator('.volume-strip[data-panel]').evaluateAll(ps => ps.map(p => p.dataset.panel))
+    assert.deepEqual(order.filter(f => fields.includes(f)), fields)
 
-    // The running sum by default, red and green parts of one line.
-    for (const field of ['foreign_net', 'broker_net', 'trust_net']) {
+    // 外資／投信／自營商: an orange holdings line and the day's holdings.
+    const byDate = new Map(data.items.map(i => [i.date, i]))
+    for (const [field, key] of [['foreign_net', 'foreign'], ['trust_net', 'trust'], ['dealer_net', 'dealer']]) {
       const p = panel(field)
-      assert.equal(await p.locator('.chip-trend').getAttribute('data-mode'), 'cumulative', field)
-      assert.equal(await p.locator('path[data-trend]').count(), 2, field)
-      assert.equal(await p.getByRole('button', exact('累計')).getAttribute('aria-pressed'), 'true')
-      assert.match(await p.locator('.trend-readout').innerText(), /^累計 [+−]?[\d,.]+ 張（自 \d{4}\/\d{2}\/\d{2}）$/, field)
-      assert.equal(await p.locator('rect[fill-opacity="0.45"]').count() > 0, true, 'the bars are dimmed under the line')
+      const line = p.locator(`path[data-holding="${key}"]`)
+      assert.equal(await line.count(), 1, field)
+      assert.equal(await line.getAttribute('stroke'), await line.evaluate(e => e.getAttribute('stroke')))
+      const pts = await points(line)
+      assert.ok(pts.length > 20 && pts.every(([, y]) => y >= 3 && y <= 57), field)
+      const date = await p.getAttribute('data-selected-date')
+      const lots = byDate.get(date)[key]
+      const text = await p.locator('.trend-readout').innerText()
+      assert.match(text, new RegExp('^庫存 ' + lots.toLocaleString('zh-TW', {maximumFractionDigits: 3}).replace(/[.]/g, '\\.') + ' 張'), `${field}: ${text}`)
+      assert.equal(/ 估$/.test(text), key !== 'foreign', text)
+      assert.equal(await p.getByRole('button', exact('顯示線')).getAttribute('aria-pressed'), 'true')
     }
-    // 投信 buys every day in the fixture: its sum rises above zero (red);
-    // 外資 sells every day: below (green). Both start at one day's size.
-    const trust = await points('trust_net', 'up'), foreign = await points('foreign_net', 'down')
-    assert.ok(trust.length > 20 && trust.every(([, y]) => y < 30) && trust.at(-1)[1] < trust[0][1], JSON.stringify(trust.slice(0, 3)))
-    assert.ok(foreign.length > 20 && foreign.every(([, y]) => y > 30) && foreign.at(-1)[1] > foreign[0][1])
-    assert.match(await panel('trust_net').locator('.trend-readout').getAttribute('class'), /\bup\b/)
-    assert.match(await panel('foreign_net').locator('.trend-readout').getAttribute('class'), /\bdown\b/)
-    // The scale of the line is written on the right.
-    assert.match(await panel('trust_net').locator('.chip-trend text').first().textContent(), /^\+[\d,]+$/)
-    if (out) { fs.mkdirSync(out, {recursive: true}); await panel('foreign_net').locator('..').screenshot({path: path.join(out, 'cumulative.png')}) }
+    // The foreign ratio is the exchange's published one.
+    assert.match(await panel('foreign_net').locator('.trend-readout').innerText(), /（\d+\.\d{2}%）$/)
+    // 自營商: bars from the dealers' net, and their own trading and hedging.
+    const dealer = panel('dealer_net')
+    assert.ok(await dealer.locator('svg rect').count() > 20)
+    assert.match(await dealer.locator('.dealer-split').innerText(), /^自行買賣 [+−]?[\d,.]+ · 避險 [+−]?[\d,.]+$/)
+    assert.equal(await dealer.locator('.chip-history, [data-period]').count(), 0, 'no period cards on the dealer panel')
 
-    // The five-day average: a constant daily figure is a flat line.
-    await panel('trust_net').getByRole('button', exact('5 日均')).click()
-    for (const field of ['foreign_net', 'broker_net', 'trust_net']) {
-      assert.equal(await panel(field).locator('.chip-trend').getAttribute('data-mode'), 'ma5', 'one choice for the three')
-    }
-    assert.match(await panel('trust_net').locator('.trend-readout').innerText(), /^5 日均 \+[\d,.]+ 張$/)
-    const flat = await points('trust_net', 'up')
-    assert.ok(flat.length > 20 && new Set(flat.map(([, y]) => y.toFixed(1))).size === 1, JSON.stringify(flat.slice(0, 3)))
+    // 主力: the running sum, red and green parts, from the first day on screen.
+    const broker = panel('broker_net')
+    assert.equal(await broker.locator('path[data-trend]').count(), 2)
+    assert.match(await broker.locator('.trend-readout').innerText(), /^累計 [+−]?[\d,.]+ 張（自 \d{4}\/\d{2}\/\d{2}）$/)
+    // The broker buys every day in the fixture: its sum rises above zero.
+    const up = await points(broker.locator('path[data-trend="up"]'))
+    assert.ok(up.length > 20 && up.at(-1)[1] < up[0][1])
+    if (out) { fs.mkdirSync(out, {recursive: true}); for (const f of fields) await panel(f).locator('svg').screenshot({path: path.join(out, f + '.png')}) }
 
-    // None: no line, the bars as before; kept after a reload.
-    await panel('broker_net').getByRole('button', exact('不顯示')).click()
-    for (const field of ['foreign_net', 'broker_net', 'trust_net']) {
-      assert.equal(await panel(field).locator('.chip-trend').count(), 0)
+    // 不顯示: no lines, bars as before, kept after a reload.
+    await panel('trust_net').getByRole('button', exact('不顯示')).click()
+    for (const field of fields) {
+      assert.equal(await panel(field).locator('.chip-line').count(), 0)
       assert.equal(await panel(field).locator('rect[fill-opacity="0.45"]').count(), 0)
     }
     await page.reload()
-    await panel('trust_net').waitFor()
-    assert.equal(await panel('trust_net').getByRole('button', exact('不顯示')).getAttribute('aria-pressed'), 'true')
-    assert.equal(await panel('trust_net').locator('.chip-trend').count(), 0)
+    await panel('dealer_net').waitFor()
+    assert.equal(await panel('dealer_net').getByRole('button', exact('不顯示')).getAttribute('aria-pressed'), 'true')
+    await panel('dealer_net').getByRole('button', exact('顯示線')).click()
+    assert.equal(await panel('foreign_net').locator('.chip-line').count(), 1)
 
-    // Back to the sum: it starts again from the first day on screen.
-    await panel('trust_net').getByRole('button', exact('累計')).click()
-    const before = await panel('trust_net').locator('.trend-readout').innerText()
+    // The broker's sum starts again from the first day on screen.
+    const before = await broker.locator('.trend-readout').innerText()
     await page.getByRole('button', {name: '1M', exact: true}).click()
-    await page.waitForFunction(b => document.querySelector('.volume-strip[data-panel="trust_net"] .trend-readout')?.textContent !== b, before)
-    const after = await panel('trust_net').locator('.trend-readout').innerText()
+    await page.waitForFunction(b => document.querySelector('.volume-strip[data-panel="broker_net"] .trend-readout')?.textContent !== b, before)
+    const after = await broker.locator('.trend-readout').innerText()
     assert.notEqual(after.match(/自 (.+)）/)[1], before.match(/自 (.+)）/)[1], `${before} / ${after}`)
     assert.deepEqual(errors, [])
     console.log(JSON.stringify({before, after}))

@@ -65,7 +65,12 @@ func TestSitePreview(t *testing.T) {
 	// reports.
 	f.sql(t, `UPDATE institutional SET dealer_buy=20000+round(15000*sin(extract(doy from date)/9)),dealer_sell=20000 WHERE symbol='2330';
 	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
-	SELECT 'TaiwanStockShareholding','2330',date,'0',jsonb_build_object('ForeignInvestmentShares',4000000+round(300000*sin(extract(doy from date)/15))),1 FROM prices WHERE symbol='2330';
+	SELECT 'TaiwanStockShareholding','2330',date,'0',jsonb_build_object('ForeignInvestmentShares',4000000+round(300000*sin(extract(doy from date)/15)),
+		'ForeignInvestmentSharesRatio',round(((4000000+round(300000*sin(extract(doy from date)/15)))/100000.0)::numeric,2)),1 FROM prices WHERE symbol='2330';
+	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+	SELECT 'TaiwanStockInstitutionalInvestorsBuySell','2330',date,v.k,jsonb_build_object('name',v.n,'buy',v.b,'sell',v.s),1 FROM institutional,
+		LATERAL(VALUES('0','Dealer_self',round(dealer_buy*0.4),round(dealer_sell*0.4)),('1','Dealer_Hedging',dealer_buy-round(dealer_buy*0.4),dealer_sell-round(dealer_sell*0.4)))v(k,n,b,s)
+	WHERE symbol='2330';
 	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
 	SELECT 'TaiwanStockMarginPurchaseShortSale','2330',date,'0',jsonb_build_object('MarginPurchaseTodayBalance',b,'MarginPurchaseYesterdayBalance',COALESCE(lag(b) OVER w,b),
 		'MarginPurchaseBuy',300,'MarginPurchaseCashRepayment',20,'MarginPurchaseSell',280-(b-COALESCE(lag(b) OVER w,b)),'MarginPurchaseLimit',2500,'ShortSaleTodayBalance',30),1

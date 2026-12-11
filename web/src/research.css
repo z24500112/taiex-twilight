@@ -200,3 +200,5 @@ body.condition-dragging,body.condition-dragging *{cursor:grabbing!important;user
 /* 外資／主力／投信買賣超的趨勢線 */
 .volume-readout .chip-trend-toggle{margin-left:auto}
 .volume-readout .trend-readout{font-variant-numeric:tabular-nums}
+.volume-readout .trend-readout.holding{color:var(--gold-81b)}
+.volume-readout .dealer-split{color:var(--n-80)}
