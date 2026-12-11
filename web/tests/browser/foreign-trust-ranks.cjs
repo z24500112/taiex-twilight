@@ -1,5 +1,6 @@
-// 外投本比 against TestSitePreview: the market list's 外投本比 tab with its
-// four sortable columns, and quick screening's one-click 前 15 名 conditions.
+// 外投本比 against TestSitePreview: the market list's four sortable 外投本比
+// columns, in one table with the chip columns, and quick screening's one-click
+// 前 15 名 conditions.
 // Serve the fixture first: SITE_PREVIEW=1 PREVIEW_WEB_DIR=<vite build>
 // go test -run '^TestSitePreview$' ./internal/httpapi (127.0.0.1:8081), then
 // node tests/browser/foreign-trust-ranks.cjs [screenshot dir]
@@ -57,24 +58,27 @@ const percent = v => v == null ? '—' : (v * 100).toLocaleString('zh-TW', {mini
   try {
     await page.goto(base + '/__qa/enter')
     await page.locator('.topbar').waitFor()
-    await page.evaluate(() => localStorage.removeItem('twstock:market-columns'))
+    await page.evaluate(() => localStorage.removeItem('twstock:market-column-layout'))
     await listed(() => page.getByRole('button', exact('市場篩選')).click())
-    const tabs = page.getByRole('tablist', {name: '表格欄位'})
-    assert.deepEqual(await tabs.getByRole('tab').allInnerTexts(), ['籌碼欄位', '外投本比'])
-    assert.equal(await tabs.getByRole('tab', exact('籌碼欄位')).getAttribute('aria-selected'), 'true')
+    // The site's columns, whatever an earlier test arranged.
+    const bar = page.locator('.market-column-bar')
+    if (!(await bar.innerText()).includes('顯示 16／16 欄')) {
+      await bar.getByRole('button', exact('欄位設定')).click()
+      await page.getByRole('dialog', {name: '表格欄位'}).getByRole('button', exact('恢復預設')).click()
+      await page.getByRole('dialog', {name: '表格欄位'}).getByRole('button', exact('完成')).click()
+    }
     const headers = () => page.locator('.stock-table thead th').allInnerTexts().then(list => list.map(t => t.replace(/[↕▲▼\s]+$/, '')))
+    // 外投本比 sits in the one table with the chip columns.
     assert.ok((await headers()).includes('投信 5 日／股本'))
-    assert.ok(!(await headers()).some(h => h.startsWith('外投')))
+    assert.deepEqual((await headers()).filter(h => h.startsWith('外投')), ['外投 1 日／股本', '外投 5 日／股本', '外投 10 日／股本', '外投 20 日／股本'])
+    const header = n => page.locator('.stock-table thead th', {hasText: `外投 ${n} 日／股本`})
 
-    // The tab opens as a ranking: the largest one-day share first.
-    let list = await listed(() => tabs.getByRole('tab', exact('外投本比')).click(), 'ft1')
+    // The one-day column ranks the list: the largest share first.
+    let list = await listed(() => header(1).getByRole('button').click(), 'ft1')
     assert.equal(list.query.get('sort'), 'ft1')
     assert.equal(list.query.get('sort_dir'), 'desc')
     descending(list.body, 'ft_ratio1')
     await shows(list.body)
-    assert.deepEqual((await headers()).filter(h => h.startsWith('外投')), ['外投 1 日／股本', '外投 5 日／股本', '外投 10 日／股本', '外投 20 日／股本'])
-    assert.ok(!(await headers()).includes('投信 5 日／股本'))
-    const header = n => page.locator('.stock-table thead th', {hasText: `外投 ${n} 日／股本`})
     assert.equal(await header(1).getAttribute('aria-sort'), 'descending')
     assert.equal(list.body.items[0].ft_rank1, 1)
     assert.equal(await page.locator('.stock-table tbody tr').first().locator('.foreign-trust-cell small.top').count(), 4)
@@ -112,21 +116,15 @@ const percent = v => v == null ? '—' : (v * 100).toLocaleString('zh-TW', {mini
     await page.locator('.filter-bar').getByTitle('更新').click()
     await note.waitFor({state: 'detached'})
 
-    // The tab is remembered, and comes back as the one-day ranking.
-    assert.equal(await page.evaluate(() => localStorage.getItem('twstock:market-columns')), 'foreign_trust')
-    await page.reload()
-    await page.locator('.topbar').waitFor()
-    list = await listed(() => page.getByRole('button', exact('市場篩選')).click(), 'ft1')
-    assert.equal(list.query.get('sort'), 'ft1')
-    assert.equal(await tabs.getByRole('tab', exact('外投本比')).getAttribute('aria-selected'), 'true')
-    await shows(list.body)
-    // Back on the chip columns the ranking's order is dropped; arrow keys move between the tabs.
-    await tabs.getByRole('tab', exact('外投本比')).focus()
-    list = await listed(() => page.keyboard.press('ArrowLeft'))
-    assert.equal(list.query.get('sort'), null)
-    assert.equal(await tabs.getByRole('tab', exact('籌碼欄位')).getAttribute('aria-selected'), 'true')
-    await page.waitForFunction(() => [...document.querySelectorAll('.stock-table thead th')].some(th => th.textContent.includes('投信 5 日／股本')))
+    // With the four columns hidden the cells and the note go too.
+    await bar.getByRole('button', exact('欄位設定')).click()
+    const columnPicker = page.getByRole('dialog', {name: '表格欄位'})
+    for (const n of [1, 5, 10, 20]) await columnPicker.locator('li', {has: page.getByText(`外投 ${n} 日／股本`, {exact: true})}).getByRole('checkbox').uncheck()
     assert.equal(await page.locator('.foreign-trust-cell').count(), 0)
+    assert.ok((await headers()).includes('投信 5 日／股本'))
+    await columnPicker.getByRole('button', exact('恢復預設')).click()
+    await columnPicker.getByRole('button', exact('完成')).click()
+    assert.equal(await page.locator('.stock-table tbody tr').first().locator('.foreign-trust-cell').count(), 4)
 
     // The export carries the four shares and the four places.
     const exported = await (await context.request.get(base + '/api/v1/instruments/export?listing=current&sort=ft5&format=json')).json()

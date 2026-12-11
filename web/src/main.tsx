@@ -31,6 +31,8 @@ import { Term, GlossaryText } from './components/Glossary'
 import { PanelLayoutProvider, StockList, StrategyInspector, TaskSummary } from './components/WorkbenchTools'
 import { WorkbenchSide } from './components/WorkbenchChips'
 import { TabList, useStoredChoice } from './components/TabList'
+import { MarketColumnPicker, useMarketColumns } from './components/MarketColumns'
+import { compactMarketColumns, marketColumnLabels, visibleMarketColumns, type MarketColumnKey, type MarketColumnSetting } from './market-columns'
 import './indicators.css'
 import { QualityTracker, QualityDetail, InstitutionalIndicators } from './components/Quality'
 import { conditionName, DirectionMetrics } from './components/DirectionMetrics'
@@ -208,35 +210,36 @@ function Overview({ data, error, loading, selection, openStock, navigate, notify
   <section className="panel"><div className="panel-header"><div><h2>市場觀察</h2><p>點選股票查看 K 線、籌碼與判定依據</p></div><button className="text-button" onClick={() => navigate('market')}>進入市場篩選<Icon name="arrow" size={16}/></button></div><Market selection={selection} compact openStock={openStock} notify={notify}/></section>
   {stats.instruments > 0 && !available && <div className="notice"><Icon name="info"/><span>目前可先查看行情。完整 SOP 需要主力資料；請在設定確認具主力權限的資料來源金鑰。</span><button className="text-button" onClick={() => navigate('settings')}>資料來源設定<Icon name="arrow" size={14}/></button></div>}</>
 }
-// The foreign five-day buying over the capital (a fraction) and the weekly
-// change of the 400- and 1,000-lot holders (percentage points), as the
-// screening fields of the same names on the list's date.
-function MarketColumnCells({ columns }: { columns?: Row }) {
-  const tone = (v: unknown) => typeof v !== 'number' ? 'muted' : v > 0 ? 'up-soft' : v < 0 ? 'down-soft' : 'muted'
-  const points = (v: unknown) => typeof v !== 'number' ? '—' : (v > 0 ? '+' : '') + fmt(v, 2) + '%'
-  const c = columns || {}
-  return <><td className={'num ' + tone(c.foreign_whole_capital5)}>{pct(c.foreign_whole_capital5)}</td>
-    <td className={'num ' + tone(c.large_holder_change400)}>{points(c.large_holder_change400)}</td>
-    <td className={'num ' + tone(c.large_holder_change1000)}>{points(c.large_holder_change1000)}</td></>
-}
-// The market list's sortable columns: the first click sorts the largest
-// first, the second the smallest, the third returns to the list's order.
+// The market list's columns after the stock column (see market-columns.ts):
+// each one's header and cell. The foreign five-day buying over the capital is
+// a fraction; the weekly change of the 400- and 1,000-lot holders is in
+// percentage points, as the screening fields of the same names on the list's
+// date. 外投本比 is the foreign investors' and trusts' buying over the capital
+// for four periods, each with its place among the listed stocks of both
+// exchanges.
 type MarketSort = '' | 'close' | 'change' | 'trust5' | 'main5' | 'foreign5' | 'holder400' | 'holder1000' | 'ft1' | 'ft5' | 'ft10' | 'ft20'
 const marketColumnSorts: MarketSort[] = ['foreign5', 'holder400', 'holder1000']
-// The table shows either its chip columns or 外投本比: the foreign investors'
-// and trusts' buying over the capital for four periods, each with its place
-// among the listed stocks of both exchanges.
-const marketColumnTabs = [['chips', '籌碼欄位'], ['foreign_trust', '外投本比']] as const
-type MarketColumnSet = typeof marketColumnTabs[number][0]
-const foreignTrustPeriods = [1, 5, 10, 20] as const
-const foreignTrustSorts: MarketSort[] = ['ft1', 'ft5', 'ft10', 'ft20']
-function ForeignTrustCells({ item }: { item: Row }) {
-  return <>{foreignTrustPeriods.map(n => {
-    const ratio = item['ft_ratio' + n], rank = item['ft_rank' + n], lots = item['ft_lots' + n]
-    return <td key={n} className={'num foreign-trust-cell ' + (typeof ratio !== 'number' ? 'muted' : ratio > 0 ? 'up-soft' : ratio < 0 ? 'down-soft' : 'muted')}
-      title={lots == null ? undefined : `外資＋投信近 ${n} 日買賣超 ${fmt(lots)} 張`}>
-      {pct(ratio)}{rank != null && <small className={rank <= 15 ? 'top' : undefined}>第 {fmt(rank)} 名</small>}</td>
-  })}</>
+const marketSortable = new Set<string>(['close', 'change', 'trust5', 'main5', 'foreign5', 'holder400', 'holder1000', 'ft1', 'ft5', 'ft10', 'ft20'])
+const foreignTrustPeriod = (key: MarketColumnKey) => ({ft1: 1, ft5: 5, ft10: 10, ft20: 20} as Record<string, number>)[key]
+const marketColumnTitles: Partial<Record<MarketColumnKey, string>> = {
+  foreign5: '外資（含外資自營）近 5 日淨買超，以整張累計占股本',
+  holder400: '400 張以上大戶持股比例本週與上週的差，單位為百分點',
+  holder1000: '1,000 張以上大戶持股比例本週與上週的差，單位為百分點',
+  ...Object.fromEntries([1, 5, 10, 20].map(n => ['ft' + n, `外資（含外資自營）＋投信近 ${n} 日買超張數 ÷ 發行張數，每日買賣各取整張；小字是在全部上市、上櫃股票中的名次`])),
+}
+function ForeignTrustCell({ item, n }: { item: Row; n: number }) {
+  const ratio = item['ft_ratio' + n], rank = item['ft_rank' + n], lots = item['ft_lots' + n]
+  return <td className={'num foreign-trust-cell ' + (typeof ratio !== 'number' ? 'muted' : ratio > 0 ? 'up-soft' : ratio < 0 ? 'down-soft' : 'muted')}
+    title={lots == null ? undefined : `外資＋投信近 ${n} 日買賣超 ${fmt(lots)} 張`}>
+    {pct(ratio)}{rank != null && <small className={rank <= 15 ? 'top' : undefined}>第 {fmt(rank)} 名</small>}</td>
+}
+function MarketColumnCell({ item, column }: { item: Row; column: 'foreign5' | 'holder400' | 'holder1000' }) {
+  const tone = (v: unknown) => typeof v !== 'number' ? 'muted' : v > 0 ? 'up-soft' : v < 0 ? 'down-soft' : 'muted'
+  const points = (v: unknown) => typeof v !== 'number' ? '—' : (v > 0 ? '+' : '') + fmt(v, 2) + '%'
+  const c = item.market_columns || {}
+  if (column === 'foreign5') return <td className={'num ' + tone(c.foreign_whole_capital5)}>{pct(c.foreign_whole_capital5)}</td>
+  const v = column === 'holder400' ? c.large_holder_change400 : c.large_holder_change1000
+  return <td className={'num ' + tone(v)}>{points(v)}</td>
 }
 function SortHeader({ id, label, title, sort, dir, onSort }: { id: MarketSort; label: string; title?: string; sort: MarketSort; dir: 'asc' | 'desc'; onSort: (id: MarketSort) => void }) {
   const active = sort === id
@@ -273,10 +276,9 @@ function MarketExport({ params }: { params: URLSearchParams }) {
 }
 function Market({ selection, watchOnly = false, compact = false, openStock, notify }: { selection: Selection; watchOnly?: boolean; compact?: boolean; openStock: (s: string) => void; notify: (s: string) => void }) {
   const [capitalTiers,setCapitalTiers]=useState<string[]>([]),[capitalOrder,setCapitalOrder]=useState('')
-  const [columnSet,setColumnSet]=useStoredChoice<MarketColumnSet>('twstock:market-columns',marketColumnTabs,'chips')
-  const foreignTrust=!compact&&columnSet==='foreign_trust'
-  // 外投本比 opens as a ranking: the largest one-day share first.
-  const [sort,setSort]=useState<MarketSort>(foreignTrust?'ft1':''),[sortDir,setSortDir]=useState<'asc'|'desc'>('desc')
+  const layout=useMarketColumns(!compact),[columnsOpen,setColumnsOpen]=useState(false)
+  const shown=compact?compactMarketColumns:visibleMarketColumns(layout.columns)
+  const [sort,setSort]=useState<MarketSort>(''),[sortDir,setSortDir]=useState<'asc'|'desc'>('desc')
   const [importOpen,setImportOpen]=useState(false),[watchSymbol,setWatchSymbol]=useState(''),[group,setGroup]=useState('')
   const [selectedDirection, setSelectedDirection] = useState<SelectedDirection | null>(null)
   const [listing,setListing]=useState(watchOnly?'':'current')
@@ -294,14 +296,13 @@ function Market({ selection, watchOnly = false, compact = false, openStock, noti
     else setSort('')
     setCapitalOrder('');setPage(1)
   }
-  const changeColumns=(next:MarketColumnSet)=>{
-    setColumnSet(next)
-    const ranked=foreignTrustSorts.includes(sort)
-    if(next==='foreign_trust'&&!ranked){setSort('ft1');setSortDir('desc');setCapitalOrder('')}
-    if(next==='chips'&&ranked)setSort('')
-    setPage(1)
+  // A hidden column no longer orders the list.
+  const changeColumns=(next:MarketColumnSetting[])=>{
+    layout.save(next)
+    if(sort&&!visibleMarketColumns(next).includes(sort as MarketColumnKey)){setSort('');setPage(1)}
   }
   const sortHeader=(id:MarketSort,label:string,title?:string)=>compact?<th className="num" title={title}>{label}</th>:<SortHeader id={id} label={label} title={title} sort={sort} dir={sortDir} onSort={onSort}/>
+  const columnHeader=(key:MarketColumnKey)=>marketSortable.has(key)?sortHeader(key as MarketSort,marketColumnLabels[key],marketColumnTitles[key]):<th>{marketColumnLabels[key]}</th>
   const { data, error, loading, reload } = useData('/instruments?' + params, 20000)
   function watch(e: React.MouseEvent, item: Row) { e.stopPropagation();setWatchSymbol(item.symbol) }
   function directionCell(item: Row, column: DirectionColumn) {
@@ -315,8 +316,23 @@ function Market({ selection, watchOnly = false, compact = false, openStock, noti
         setSelectedDirection({column, stock:item, date:data.date, ruleID:data.rule_id, trigger:e.currentTarget})
       }}>{label}</button></td>
   }
+  function columnCell(item: Row, key: MarketColumnKey) {
+    switch (key) {
+      case 'market': return <td><span className="market-label">{item.kind === 'etf' ? 'ETF' : labels[item.market]}</span></td>
+      case 'close': return <td className="num price">{fmt(item.close, 2)}</td>
+      case 'change': return <td className={'num ' + (item.change > 0 ? 'up' : item.change < 0 ? 'down' : 'muted')}>{item.change > 0 ? '+' : ''}{fmt(item.change, 2)}</td>
+      case 'trust5': return <td className={'num ' + ((item.metrics?.e ?? 0) > 0 ? 'up-soft' : 'muted')}>{pct(item.metrics?.e)}</td>
+      case 'main5': return <td className={'num ' + ((item.metrics?.g ?? 0) > 0 ? 'up-soft' : 'muted')}>{pct(item.metrics?.g)}</td>
+      case 'foreign5': case 'holder400': case 'holder1000': return <MarketColumnCell item={item} column={key}/>
+      case 'signal': return <td><Badge value={item.list_signal}/></td>
+      case 'direction': return directionCell(item, '短線方向')
+      case 'percent_direction': return directionCell(item, '%短線方向')
+      default: return <ForeignTrustCell item={item} n={foreignTrustPeriod(key)}/>
+    }
+  }
+  const ftShown=shown.filter(key=>foreignTrustPeriod(key))
   return <div className={compact ? 'market compact' : 'market panel'}>{selectedDirection && <DirectionDialog selection={selectedDirection} onClose={() => setSelectedDirection(null)}/>}{watchSymbol&&<WatchGroupPicker symbol={watchSymbol} onClose={()=>setWatchSymbol('')} onChanged={()=>{reload();groups.reload()}}/>}{watchOnly&&<><div className="watch-group-tabs"><button className={!group?'selected':''} onClick={()=>{setGroup('');setPage(1)}}>全部自選</button>{groups.data?.items?.map((g:Row)=><button className={group===String(g.id)?'selected':''} key={g.id} onClick={()=>{setGroup(String(g.id));setPage(1)}}>{g.name} · {g.count}</button>)}</div><WatchGroupManager items={groups.data?.items||[]} onChanged={()=>{groups.reload();reload();setGroup('')}}/></>}{importOpen&&<WatchlistImport onClose={()=>setImportOpen(false)} onImported={()=>{reload();groups.reload()}}/>}
-{!compact && <div className="filter-bar">{watchOnly&&<button className="primary" onClick={()=>setImportOpen(true)}>批次加入</button>}<div className="search"><Icon name="search"/><input aria-label="搜尋股票" placeholder="搜尋代號或名稱…" value={search} onChange={e => setSearch(e.target.value)}/></div><CapitalFilter value={capitalTiers} onChange={tiers=>{setCapitalTiers(tiers);setPage(1)}}/><select aria-label="股本排序" value={capitalOrder} onChange={e=>{setCapitalOrder(e.target.value);setSort('');setPage(1)}}><option value="">預設排序</option><option value="desc">股本由大到小</option><option value="asc">股本由小到大</option></select><select aria-label="掛牌狀態" value={listing} onChange={e => setListing(e.target.value)}><option value="current">目前掛牌</option><option value="historical">歷史標的</option><option value="upcoming">待掛牌</option><option value="">全部（含歷史）</option></select><select aria-label="市場" value={market} onChange={e => setMarket(e.target.value)}><option value="">全部市場</option>{['twse', 'tpex', 'emerging', 'etf'].map(x => <option key={x} value={x}>{labels[x]}</option>)}</select><select aria-label="訊號" value={signal} onChange={e => setSignal(e.target.value)}><option value="">全部訊號</option>{['launch', 'hold', 'improve', 'bearish', 'none', 'insufficient'].map(x => <option key={x} value={x}>{labels[x]}</option>)}</select><select aria-label="方向" value={direction} onChange={e => setDirection(e.target.value)}><option value="">全部方向</option><option value="bullish">偏多</option><option value="bearish">偏空</option><option value="neutral">無方向</option></select><button className="icon-button subtle" onClick={reload} title="更新"><Icon name="refresh"/></button><MarketExport params={params}/></div>}{!compact&&<TabList label="表格欄位" className="market-column-tabs" tabs={marketColumnTabs} value={columnSet} onChange={changeColumns} idPrefix="market-columns-" panelId={()=>'market-table'}/>}{foreignTrust&&!!data?.items?.length&&data.items.every((item:Row)=>item.ft_ratio1==null)&&<p className="small-note market-column-note" role="status">這一頁的標的在這一天沒有外投本比：ETF 與興櫃不計；當日的法人買賣資料約 17 時後到齊，之前可改看前一交易日。</p>}<Notice error={error}/>{loading && !data ? <div className="loading-row"><span className="spinner"/>{marketColumnSorts.includes(sort)?'依外資／大戶欄位排序：首次需計算全部股票，約需 1 分鐘':'讀取市場資料'}</div> : !data?.items?.length ? <Empty title={watchOnly ? '建立你的觀察名單' : '尚無符合條件的標的'} text={watchOnly ? '可貼上 Excel 清單批次加入，或在市場篩選中點選星號。' : '初次匯入正在建立標的清單；也可以調整篩選條件。'}/> : <><div className="table-scroll" id={compact?undefined:'market-table'} role={compact?undefined:'tabpanel'} aria-labelledby={compact?undefined:'market-columns-'+columnSet}><table className="stock-table"><thead><tr><th className="star-col"/><th>股票</th><th>市場</th>{sortHeader('close','收盤價')}{sortHeader('change','漲跌')}{foreignTrust?foreignTrustPeriods.map(n=><React.Fragment key={n}>{sortHeader(('ft'+n) as MarketSort,`外投 ${n} 日／股本`,`外資（含外資自營）＋投信近 ${n} 日買超張數 ÷ 發行張數，每日買賣各取整張；小字是在全部上市、上櫃股票中的名次`)}</React.Fragment>):<>{sortHeader('trust5','投信 5 日／股本')}{sortHeader('main5','主力 5 日／股本')}</>}{!compact&&!foreignTrust&&<>{sortHeader('foreign5','外資 5 日買超／股本','外資（含外資自營）近 5 日淨買超，以整張累計占股本')}{sortHeader('holder400','400 張大戶週增減','400 張以上大戶持股比例本週與上週的差，單位為百分點')}{sortHeader('holder1000','1000 張大戶週增減','1,000 張以上大戶持股比例本週與上週的差，單位為百分點')}</>}<th>籌碼訊號</th><th>短線方向</th><th>%短線方向</th><th/></tr></thead><tbody>{data.items.map((item: Row) => <tr key={item.symbol} onClick={() => openStock(item.symbol)} tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) openStock(item.symbol) }}><td><button aria-label={(item.watched ? '管理自選群組 ' : '加入自選 ') + item.symbol} className={'star-button ' + (item.watched ? 'is-starred' : '')} onClick={e => watch(e, item)}><Icon name="star" size={16}/></button></td><td><div className="stock-name">{item.name}</div><span className="stock-code">{item.symbol}</span>{!compact&&<CapitalValue row={item}/>}</td><td><span className="market-label">{item.kind === 'etf' ? 'ETF' : labels[item.market]}</span></td><td className="num price">{fmt(item.close, 2)}</td><td className={'num ' + (item.change > 0 ? 'up' : item.change < 0 ? 'down' : 'muted')}>{item.change > 0 ? '+' : ''}{fmt(item.change, 2)}</td>{foreignTrust?<ForeignTrustCells item={item}/>:<><td className={'num ' + ((item.metrics?.e ?? 0) > 0 ? 'up-soft' : 'muted')}>{pct(item.metrics?.e)}</td><td className={'num ' + ((item.metrics?.g ?? 0) > 0 ? 'up-soft' : 'muted')}>{pct(item.metrics?.g)}</td>{!compact&&<MarketColumnCells columns={item.market_columns}/>}</>}<td><Badge value={item.list_signal}/></td>{directionCell(item,'短線方向')}{directionCell(item,'%短線方向')}<td className="row-arrow"><Icon name="arrow" size={15}/></td></tr>)}</tbody></table></div>{!compact && <div className="pagination"><span>共 {fmt(data.total)} 檔 · 第 {page} 頁</span><div><button disabled={page <= 1} onClick={() => setPage(page - 1)}>上一頁</button><button disabled={page * 50 >= data.total} onClick={() => setPage(page + 1)}>下一頁</button></div></div>}</>}</div>
+{!compact && <div className="filter-bar">{watchOnly&&<button className="primary" onClick={()=>setImportOpen(true)}>批次加入</button>}<div className="search"><Icon name="search"/><input aria-label="搜尋股票" placeholder="搜尋代號或名稱…" value={search} onChange={e => setSearch(e.target.value)}/></div><CapitalFilter value={capitalTiers} onChange={tiers=>{setCapitalTiers(tiers);setPage(1)}}/><select aria-label="股本排序" value={capitalOrder} onChange={e=>{setCapitalOrder(e.target.value);setSort('');setPage(1)}}><option value="">預設排序</option><option value="desc">股本由大到小</option><option value="asc">股本由小到大</option></select><select aria-label="掛牌狀態" value={listing} onChange={e => setListing(e.target.value)}><option value="current">目前掛牌</option><option value="historical">歷史標的</option><option value="upcoming">待掛牌</option><option value="">全部（含歷史）</option></select><select aria-label="市場" value={market} onChange={e => setMarket(e.target.value)}><option value="">全部市場</option>{['twse', 'tpex', 'emerging', 'etf'].map(x => <option key={x} value={x}>{labels[x]}</option>)}</select><select aria-label="訊號" value={signal} onChange={e => setSignal(e.target.value)}><option value="">全部訊號</option>{['launch', 'hold', 'improve', 'bearish', 'none', 'insufficient'].map(x => <option key={x} value={x}>{labels[x]}</option>)}</select><select aria-label="方向" value={direction} onChange={e => setDirection(e.target.value)}><option value="">全部方向</option><option value="bullish">偏多</option><option value="bearish">偏空</option><option value="neutral">無方向</option></select><button className="icon-button subtle" onClick={reload} title="更新"><Icon name="refresh"/></button><MarketExport params={params}/></div>}{!compact&&<div className="market-column-bar"><button type="button" className="market-column-button" aria-haspopup="dialog" onClick={()=>setColumnsOpen(true)}>欄位設定</button><span className="small-note">顯示 {shown.length+1}／{layout.columns.length+1} 欄</span>{layout.error&&<span className="small-note market-column-error" role="alert">{layout.error}</span>}</div>}{columnsOpen&&<MarketColumnPicker columns={layout.columns} onChange={changeColumns} onClose={()=>setColumnsOpen(false)}/>}{!compact&&ftShown.length>0&&!!data?.items?.length&&data.items.every((item:Row)=>ftShown.every(key=>item['ft_ratio'+foreignTrustPeriod(key)]==null))&&<p className="small-note market-column-note" role="status">這一頁的標的在這一天沒有外投本比：ETF 與興櫃不計；當日的法人買賣資料約 17 時後到齊，之前可改看前一交易日。</p>}<Notice error={error}/>{loading && !data ? <div className="loading-row"><span className="spinner"/>{marketColumnSorts.includes(sort)?'依外資／大戶欄位排序：首次需計算全部股票，約需 1 分鐘':'讀取市場資料'}</div> : !data?.items?.length ? <Empty title={watchOnly ? '建立你的觀察名單' : '尚無符合條件的標的'} text={watchOnly ? '可貼上 Excel 清單批次加入，或在市場篩選中點選星號。' : '初次匯入正在建立標的清單；也可以調整篩選條件。'}/> : <><div className="table-scroll" id={compact?undefined:'market-table'}><table className="stock-table"><thead><tr><th className="stock-col">股票</th>{shown.map(key=><React.Fragment key={key}>{columnHeader(key)}</React.Fragment>)}<th/></tr></thead><tbody>{data.items.map((item: Row) => <tr key={item.symbol} onClick={() => openStock(item.symbol)} tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) openStock(item.symbol) }}><td className="stock-cell"><div className="stock-cell-inner"><button aria-label={(item.watched ? '管理自選群組 ' : '加入自選 ') + item.symbol} className={'star-button ' + (item.watched ? 'is-starred' : '')} onClick={e => watch(e, item)}><Icon name="star" size={16}/></button><div><div className="stock-name">{item.name}</div><span className="stock-code">{item.symbol}</span>{!compact&&<CapitalValue row={item}/>}</div></div></td>{shown.map(key=><React.Fragment key={key}>{columnCell(item,key)}</React.Fragment>)}<td className="row-arrow"><Icon name="arrow" size={15}/></td></tr>)}</tbody></table></div>{!compact && <div className="pagination"><span>共 {fmt(data.total)} 檔 · 第 {page} 頁</span><div><button disabled={page <= 1} onClick={() => setPage(page - 1)}>上一頁</button><button disabled={page * 50 >= data.total} onClick={() => setPage(page + 1)}>下一頁</button></div></div>}</>}</div>
 }
 function StockDetail({ symbol, initialHornLookback, latestDate, selection: initialSelection, onSelect, onClose, initialIntraday = false, sessionOpen, initialTab = "analysis" }: { onSelect:(symbol:string)=>void;symbol: string; latestDate?: string; selection: Selection; onClose: () => void; initialIntraday?: boolean; sessionOpen?: boolean; initialTab?: string; initialHornLookback?:60|120 }) {
   useEffect(()=>{setSelection(old=>initialSelection.dateMode==='fixed'?initialSelection:{...old,rule:initialSelection.rule})},[initialSelection.date,initialSelection.dateMode,initialSelection.rule])

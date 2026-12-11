@@ -101,8 +101,31 @@
 .margin-formula strong{font-size:14px;font-variant-numeric:tabular-nums}
 .side-chips-notes{margin:10px 0 0;padding-left:16px;font-size:11px;line-height:1.6;color:var(--muted)}
 .side-chips-notes li+li{margin-top:2px}
-.market-column-tabs{margin:0;padding:12px 20px 0}
-.market-column-tabs button{padding:6px 14px;font-size:12px}
+.market-column-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 20px 0}
+.market-column-bar .market-column-button{padding:6px 14px;font-size:12px}
+.market-column-bar .small-note{margin:0}
+.market-column-error{color:var(--red-78)}
+.market-column-dialog{width:min(480px,calc(100vw - 32px))}
+.market-column-dialog header p{font-size:12px;line-height:1.7}
+.market-column-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.market-column-list li{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid var(--n-34b);border-radius:8px;background:var(--n-24)}
+.market-column-list li.is-fixed{background:none;border-style:dashed}
+.market-column-list li.is-dragging{border-color:var(--gold-82);box-shadow:0 6px 18px var(--shade-00-a53)}
+.market-column-list .checkbox{display:flex;align-items:center;gap:8px;margin:0;flex:1;min-width:0;line-height:1.4}
+.market-column-list input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}
+.column-grip{flex:none;width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;color:var(--n-69)}
+.column-grip i{display:block;width:9px;height:14px;background:radial-gradient(circle,currentColor 1.3px,transparent 1.7px) 0 0/4.5px 4.67px}
+li.is-dragging .column-grip{cursor:grabbing}
+span.column-grip{border:0;background:none}
+.column-fixed{font-size:11px;color:var(--n-69)}
+.column-move{display:flex;gap:6px;flex:none}
+.column-move button{padding:4px 9px;font-size:11px}
+.column-status{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(min-width:651px){.stock-table .stock-col,.stock-table td.stock-cell{position:sticky;left:0;z-index:1}}
+.stock-table th.stock-col{background:var(--n-22)}
+.stock-table tbody td.stock-cell{background:var(--panel);padding-left:6px;padding-right:13px}
+.stock-table tbody tr:hover td.stock-cell{background:var(--n-27)}
+.stock-cell-inner{display:flex;align-items:center;gap:4px}
 .foreign-trust-cell small{display:block;margin-top:2px;font-size:11px;font-weight:400;color:var(--muted)}
 .foreign-trust-cell small.top{color:var(--gold-81)}
 .market-column-note{margin:10px 20px 0}
