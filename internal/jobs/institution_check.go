@@ -30,14 +30,16 @@ const institutionCheckMaxAbsent = 40
 // traded none of it that day.
 const institutionCheckSource = "official_check"
 
-// institutionDailyMarkets is the first day of the site's daily prices, whose
-// rows tell each stock's market of the day. Before it a row counts as listed
-// only if the stock's listing date is known and earlier, and its market
-// period of the day is an exchange: the provider also has the institutions'
-// trading on the emerging market (興櫃), which neither report covers, and
-// many stocks of today were emerging then (3081 on 2015-06-10, listed
-// 2015-07-22).
-const institutionDailyMarkets = "2021-08-02"
+// institutionListingSources hold the exchanges' own listing dates: the TWSE
+// and TPEx company lists for stocks, the TWSE ISIN register and listing
+// notices for ETFs. A row counts as listed only on or after such a date with
+// no delisting since. The provider also has the institutions' trading on the
+// emerging market (興櫃), which neither report covers, and neither the
+// market of the site's daily prices nor an instrument's listing date tells
+// a stock's emerging days: both come from today's listing (6805 was emerging
+// until 2023-11-09, yet its prices of 2023 say twse; 6875's listing date is
+// the day it joined the emerging market).
+var institutionListingSources = []string{"twse-companies", "tpex-companies", "isin-etf-listing", "twse-etf-historical-listing"}
 
 type institutionCheckResult struct {
 	Fixed, Zeroed, Added, Filled int
@@ -156,7 +158,7 @@ type institutionRow struct {
 	values [6]*int64
 	source string
 	// listed is whether the stock was on an exchange that day: "listed",
-	// "other" (emerging, or not yet listed) or "unknown".
+	// "other" (before its exchange listing, or emerging) or "unknown".
 	listed string
 }
 
@@ -202,11 +204,13 @@ func (w *Worker) reconcileInstitutions(ctx context.Context, date string, twse ma
 		rows.Close()
 		stored := map[string]institutionRow{}
 		rows, err = tx.Query(ctx, `SELECT i.symbol,i.foreign_buy,i.foreign_sell,i.trust_buy,i.trust_sell,i.dealer_buy,i.dealer_sell,i.source,
- CASE WHEN $1::date>=$2::date THEN CASE WHEN p.market IN ('twse','tpex') THEN 'listed' WHEN p.market IS NOT NULL THEN 'other' ELSE 'unknown' END
- WHEN m.listed_on>$1::date THEN 'other'
- WHEN m.listed_on<=$1::date AND COALESCE((SELECT x.market FROM market_periods x WHERE x.symbol=i.symbol AND x.from_date<=$1::date
-  AND (x.to_date IS NULL OR x.to_date>=$1::date) ORDER BY x.from_date DESC LIMIT 1),m.market) IN ('twse','tpex') THEN 'listed' ELSE 'unknown' END
- FROM institutional i LEFT JOIN instruments m USING(symbol) LEFT JOIN prices p ON p.symbol=i.symbol AND p.date=i.date WHERE i.date=$1::date`, date, institutionDailyMarkets)
+ CASE WHEN l.since IS NOT NULL AND NOT EXISTS(SELECT 1 FROM instrument_events d WHERE d.symbol=i.symbol AND d.kind='delisting'
+  AND d.start_date>l.since AND d.start_date<=$1::date) THEN 'listed'
+ WHEN l.since IS NULL AND (l.later OR p.market NOT IN ('twse','tpex')) THEN 'other' ELSE 'unknown' END
+ FROM institutional i LEFT JOIN prices p ON p.symbol=i.symbol AND p.date=i.date
+ LEFT JOIN LATERAL(SELECT max(e.start_date) FILTER(WHERE e.start_date<=$1::date) since,bool_or(e.start_date>$1::date) later
+  FROM instrument_events e WHERE e.symbol=i.symbol AND e.kind='listing' AND e.source=ANY($2::text[])) l ON true
+ WHERE i.date=$1::date`, date, institutionListingSources)
 		if err != nil {
 			return err
 		}

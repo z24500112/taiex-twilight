@@ -17,10 +17,19 @@ func TestInstitutionCheck(t *testing.T) {
 	s := testStore(t)
 	ctx := context.Background()
 	w := Worker{S: s}
-	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,listed_on) VALUES('2330','台積電','twse','1994-09-05'),('2303','聯電','twse',NULL),('2471','資通','twse',NULL),('3665','貿聯-KY','twse','2011-04-21'),('3324','雙鴻','tpex',NULL),('1260','興櫃股','emerging',NULL),('3081','當時興櫃','tpex','2015-07-22');
- INSERT INTO prices(symbol,date,volume,market,source,revision) VALUES('3665','2026-06-10',0,'twse','test',1),('1260','2026-06-10',23478,'emerging','test',1);
+	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,listed_on) VALUES('2330','台積電','twse','1994-09-05'),('2303','聯電','twse',NULL),('2471','資通','twse',NULL),('3665','貿聯-KY','twse','2011-04-21'),('3324','雙鴻','tpex',NULL),('1260','興櫃股','emerging',NULL),('3081','當時興櫃','tpex','2015-07-22'),('6805','當時興櫃','twse',NULL);
+ INSERT INTO instrument_events(symbol,kind,start_date,observed_on,source,source_key,reason) VALUES
+ ('2330','listing','1994-09-05','2026-11-05','twse-companies','2330','官方公司掛牌日期'),
+ ('2303','listing','1985-07-16','2026-11-05','twse-companies','2303','官方公司掛牌日期'),
+ ('3665','listing','2011-04-28','2026-11-05','twse-companies','3665','官方公司掛牌日期'),
+ ('3324','listing','2004-09-27','2026-11-05','tpex-companies','3324','官方公司掛牌日期'),
+ ('3081','listing','2015-07-22','2026-11-05','tpex-companies','3081','官方公司掛牌日期'),
+ ('6805','listing','2026-07-01','2026-11-05','twse-companies','6805','官方公司掛牌日期'),
+ ('6805','listing','2026-01-05','2026-11-05','emerging-companies','6805','興櫃登錄');
+ INSERT INTO prices(symbol,date,volume,market,source,revision) VALUES('3665','2026-06-10',0,'twse','test',1),('1260','2026-06-10',23478,'emerging','test',1),('6805','2026-06-10',5000,'twse','test',1);
  INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source,revision) VALUES
  ('1260','2026-06-10',0,3000,0,0,0,0,'finmind',1),
+ ('6805','2026-06-10',4000,0,0,0,0,0,'finmind',1),
  ('3081','2015-06-10',10000,0,0,0,0,0,'finmind',1),
  ('3665','2015-06-10',1000,0,0,0,0,0,'finmind',1);
  INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source,revision) VALUES
@@ -91,9 +100,14 @@ func TestInstitutionCheck(t *testing.T) {
 	if r := get("2330"); r.source != "finmind" {
 		t.Fatal("an equal row was rewritten", r)
 	}
-	// The emerging market's trading is in neither report.
+	// The emerging market's trading is in neither report: neither of a stock
+	// emerging today, nor of one listed since, whose daily prices give
+	// today's market for its emerging days too.
 	if r := get("1260"); r.fs != 3000 || r.source != "finmind" {
 		t.Fatal("an emerging stock was zeroed", r)
+	}
+	if r := get("6805"); r.fb != 4000 || r.source != "finmind" {
+		t.Fatal("a stock was zeroed before its listing", r)
 	}
 	s.DB.QueryRow(ctx, `SELECT count(*) FROM institutional WHERE symbol='9999'`).Scan(&count)
 	if count != 0 {
@@ -136,13 +150,14 @@ func TestInstitutionCheck(t *testing.T) {
 		t.Fatal(res, err)
 	}
 
-	// Before the daily prices a stock counts as listed only with a known,
-	// earlier listing date: 3081 was emerging on 2015-06-10, 3665 listed;
-	// 2471's listing date is unknown.
-	if _, err := s.DB.Exec(ctx, `INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source,revision) VALUES('2471','2015-06-10',5000,0,0,0,0,0,'finmind',1)`); err != nil {
+	// A stock counts as listed only on or after the exchange's listing date:
+	// 3081 was emerging on 2015-06-10, 3665 listed; 2471's listing date is
+	// unknown, and 2303's delisting (for the test) leaves it unknown too.
+	if _, err := s.DB.Exec(ctx, `INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source,revision) VALUES('2471','2015-06-10',5000,0,0,0,0,0,'finmind',1),('2303','2015-06-10',7000,0,0,0,0,0,'finmind',1);
+ INSERT INTO instrument_events(symbol,kind,start_date,observed_on,source,source_key,reason) VALUES('2303','delisting','2015-01-05','2026-11-05','test','2303','測試下市')`); err != nil {
 		t.Fatal(err)
 	}
-	if res, err := w.reconcileInstitutions(ctx, "2015-06-10", map[string]provider.InstitutionFlow{"2330": {}}, true, map[string]provider.InstitutionFlow{"3324": {}}, true); err != nil || res.Zeroed != 1 || res.Unverified != 1 {
+	if res, err := w.reconcileInstitutions(ctx, "2015-06-10", map[string]provider.InstitutionFlow{"2330": {}}, true, map[string]provider.InstitutionFlow{"3324": {}}, true); err != nil || res.Zeroed != 1 || res.Unverified != 2 {
 		t.Fatal(res, err)
 	}
 	var kept int64
@@ -154,6 +169,7 @@ func TestInstitutionCheck(t *testing.T) {
 	// A day on which the reports leave out many stocks with trading is not
 	// changed.
 	if _, err := s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market) SELECT 'X'||n,'測試','twse' FROM generate_series(1,41) n;
+ INSERT INTO instrument_events(symbol,kind,start_date,observed_on,source,source_key,reason) SELECT 'X'||n,'listing','2020-01-02','2026-11-05','twse-companies','X'||n,'官方公司掛牌日期' FROM generate_series(1,41) n;
  INSERT INTO prices(symbol,date,volume,market,source,revision) SELECT 'X'||n,'2026-06-11',1000,'twse','test',1 FROM generate_series(1,41) n;
  INSERT INTO institutional(symbol,date,foreign_buy,foreign_sell,trust_buy,trust_sell,dealer_buy,dealer_sell,source,revision)
  SELECT 'X'||n,'2026-06-11',1000,0,0,0,0,0,'finmind',1 FROM generate_series(1,41) n`); err != nil {
