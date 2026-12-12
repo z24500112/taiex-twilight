@@ -95,6 +95,27 @@ const scenes = [
   {name: '個股頁-進階分析', open: async page => { await openStock(page); await page.getByRole('button', exact('進階分析')).click(); await page.waitForTimeout(4000); await settle(page) }},
   {name: '對話框-加入自選', open: async page => { await openStock(page); await page.getByRole('button', exact('加入自選')).click(); await page.getByRole('dialog', {name: '自選群組選擇'}).waitFor() }},
   {name: '對話框-批次加入', open: async page => { await openPage(page, '自選股'); await page.getByRole('button', exact('批次加入')).click(); await settle(page) }},
+  ...[['快速選股', '範本', '驗收共用範本'], ['策略研究', '策略', '驗收共用策略']].flatMap(([label, noun, own]) => [
+    {name: label + '-' + noun + '分享', open: async page => {
+      await openPage(page, label)
+      await page.locator('.strategy-list').getByRole('button', {name: new RegExp('^' + own)}).click()
+      await page.getByRole('group', exact(noun + '分享與刪除')).waitFor(); await settle(page)
+    }},
+    {name: '對話框-他人分享的' + noun, open: async page => {
+      await openPage(page, label)
+      await page.locator('.strategy-list').getByRole('button', {name: /^他人分享/}).click()
+      const dialog = page.getByRole('dialog', {name: '他人分享的' + noun})
+      await dialog.locator('li').first().waitFor(); await dialog.getByText('查看內容').first().click(); await settle(page)
+    }},
+  ]),
+  {name: '對話框-他人分享的腳本', open: async page => {
+    await openStock(page); await page.getByRole('button', exact('進階分析')).click()
+    await page.getByRole('button', {name: /^我的腳本庫（/}).click()
+    const dialog = page.locator('.pine-library-dialog')
+    await dialog.getByRole('tab', exact('他人分享')).click()
+    await dialog.getByRole('button', {name: /^檢視 .* 的原始碼$/}).first().click()
+    await dialog.locator('.pine-library-source').waitFor(); await settle(page)
+  }},
   {name: '對話框-快速套用', open: async page => { await openPage(page, '快速選股'); await page.getByRole('button', exact('快速套用')).click(); await page.getByRole('dialog', {name: '快速套用條件'}).waitFor(); await settle(page) }},
   {name: '對話框-我的帳號', open: async page => { await page.getByRole('button', {name: /我的帳號/}).first().click(); await settle(page) }},
   {name: '選單-樣式', open: async page => { await page.locator('.topbar .theme-more').click(); await page.getByRole('menu', {name: '樣式'}).waitFor() }},

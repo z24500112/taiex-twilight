@@ -202,3 +202,5 @@ body.condition-dragging,body.condition-dragging *{cursor:grabbing!important;user
 .volume-readout .trend-readout{font-variant-numeric:tabular-nums}
 .volume-readout .trend-readout.holding{color:var(--gold-81b)}
 .volume-readout .dealer-split{color:var(--n-80)}
+/* The selected item's second line keeps 4.5:1 on its highlight. */
+.strategy-list button.selected small{color:var(--n-75b)}

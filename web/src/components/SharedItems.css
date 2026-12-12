@@ -1,0 +1,27 @@
+/* Sharing a 選股範本 or 策略 (SharedItems.tsx). */
+.share-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0;padding:12px 14px;border:1px solid var(--n-34b);border-radius:8px}
+.share-tools .share-switch{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:var(--n-92)}
+.share-tools .share-switch input{width:18px;height:18px;flex:none;margin:0;min-height:0;padding:0}
+.share-state{color:var(--n-75b);font-size:12px}
+.share-tools .share-delete{margin-left:auto;color:var(--red-76)}
+.share-message{flex-basis:100%;margin:0;font-size:12px;color:var(--n-80)}
+.strategy-list .shared-open{margin-top:14px}
+.strategy-list .shared-tag{display:inline-block;margin:0 0 0 6px;padding:0 6px;border:1px solid var(--n-50);border-radius:10px;font-size:11px;color:var(--n-80);vertical-align:1px}
+.shared-dialog{max-width:760px}
+.shared-dialog header{align-items:flex-start}
+.shared-dialog header>div{flex:1;min-width:0}
+.shared-dialog header>button{flex:none}
+.shared-dialog header p{font-size:13px;line-height:1.6}
+.shared-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.shared-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:start;padding:12px 14px;border:1px solid var(--n-34b);border-radius:8px;background:var(--n-24)}
+.shared-head{display:grid;gap:4px;min-width:0}
+.shared-head b{overflow-wrap:anywhere}
+.shared-head small{color:var(--n-75b)}
+.shared-list details{grid-column:1;grid-row:2;min-width:0}
+.shared-list details summary{cursor:pointer;font-size:12px;color:var(--n-79)}
+.shared-list li>button{grid-column:2;grid-row:1}
+.shared-summary{margin-top:8px;font-size:12px;line-height:1.7;color:var(--n-81);overflow-wrap:anywhere}
+.shared-summary p{margin:4px 0}
+.shared-empty{color:var(--n-75b)}
+.shared-error{color:var(--red-79)}
+@media(max-width:650px){.shared-list li{grid-template-columns:minmax(0,1fr)}.shared-list li>button{grid-column:1;grid-row:3}.share-tools .share-delete{margin-left:0}}

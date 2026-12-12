@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/url"
 	"os"
@@ -158,6 +159,21 @@ func TestSitePreview(t *testing.T) {
 	UNION ALL SELECT 'twse',date,'2603','驗收長榮','連續三次及當日沖銷標準','第二次處置',date+1,date+11,true,true,2,'all','' FROM days WHERE n=6`, to)
 	f.sql(t, `INSERT INTO exchange_disposition_candidates(market,date,symbol,name,situation) VALUES('twse',$1::date,'2317','驗收鴻海','連續二次')`, to)
 	f.sql(t, `INSERT INTO watchlists(user_id,symbol) VALUES($1,'2317') ON CONFLICT DO NOTHING`, f.uid)
+	// Another member shares a template, a strategy and a script, and keeps
+	// one of each private (他人分享, sharing.go).
+	screenRaw, _ := json.Marshal(research.DefaultScreen())
+	strategyRaw, _ := json.Marshal(research.DefaultDefinition())
+	f.sql(t, `INSERT INTO users(username,password_hash,display_name,status,role) VALUES('preview_peer','unused','分享會員','active','member')`)
+	f.sql(t, `INSERT INTO screeners(user_id,name,definition,shared_at) SELECT id,'分享的收盤範本',$1::jsonb,now()-interval '1 day' FROM users WHERE username='preview_peer'
+	UNION ALL SELECT id,'私人範本',$1::jsonb,NULL FROM users WHERE username='preview_peer'`, screenRaw)
+	f.sql(t, `INSERT INTO strategies(user_id,name,draft,shared_at) SELECT id,'分享的均線策略',$1::jsonb,now()-interval '1 day' FROM users WHERE username='preview_peer'
+	UNION ALL SELECT id,'私人策略',$1::jsonb,NULL FROM users WHERE username='preview_peer'`, strategyRaw)
+	f.sql(t, `INSERT INTO pine_scripts(user_id,name,source,shared_at) SELECT id,'分享的 10 期均線',$1,now()-interval '1 day' FROM users WHERE username='preview_peer'
+	UNION ALL SELECT id,'私人腳本',$1,NULL FROM users WHERE username='preview_peer'`,
+		"//@version=6\nindicator(\"分享的 10 期均線\", overlay=true)\nplot(ta.sma(close, 10), color=color.teal)")
+	// The fixture administrator's own, shared: the switch and delete button.
+	f.sql(t, `INSERT INTO screeners(user_id,name,definition,shared_at) VALUES($1,'驗收共用範本',$2,now())`, f.uid, screenRaw)
+	f.sql(t, `INSERT INTO strategies(user_id,name,draft,shared_at) VALUES($1,'驗收共用策略',$2,now())`, f.uid, strategyRaw)
 	var before string
 	f.app.S.DB.QueryRow(context.Background(), `SELECT max(date)::text FROM calendar WHERE market='all' AND is_open AND date<$1::date`, to).Scan(&before)
 	for _, day := range []string{before, to} {

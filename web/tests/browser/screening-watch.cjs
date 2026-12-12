@@ -100,13 +100,21 @@ const base = 'http://127.0.0.1:8081'
     await watch.click()
     dialog = page.getByRole('dialog', {name:'加入自選群組'})
     assert.match(await dialog.getByLabel('新群組名稱').inputValue(), new RegExp(`^二次篩選 #${child.id} `))
+    // The fixture's 預設群組 already holds a stock (2317, for 處置股); one the
+    // refinement also matched is counted as already there.
+    const groups = async () => (await (await page.request.get(base + '/api/v1/watchlist-groups')).json()).items
+    const held = (await groups()).find(g => g.is_default).symbols.length
     await dialog.getByRole('checkbox', {name:/^預設群組/}).check()
-    call = await added(dialog, new RegExp(`已加入 ${narrowed} 檔到「預設群組」`))
+    call = await added(dialog, /已加入 \d+ 檔到「預設群組」/)
+    assert.equal(call.body.added + call.body.existing, narrowed)
+    if (call.body.existing) assert.match(await dialog.getByRole('status').innerText(), new RegExp(`已加入 ${call.body.added} 檔到「預設群組」；${call.body.existing} 檔原本已在群組`))
+    const inDefault = held + call.body.added
+    assert.equal((await groups()).find(g => g.is_default).symbols.length, inDefault)
     await page.setViewportSize({width:390, height:844})
     const fits = await dialog.evaluate(d => {const r = d.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth + 0.5 && d.scrollWidth <= d.clientWidth + 1})
     assert.ok(fits, 'dialog fits a phone')
     await aligned(dialog)
-    await dialog.getByRole('checkbox', {name:`預設群組 ${narrowed}檔`}).waitFor()
+    await dialog.getByRole('checkbox', {name:`預設群組 ${inDefault}檔`}).waitFor()
     await page.screenshot({path:path.join(out, 'screening-watch-dialog-390.png')})
     await page.setViewportSize({width:1440, height:1000})
     await button(dialog, '完成').click()
@@ -115,8 +123,8 @@ const base = 'http://127.0.0.1:8081'
     await button(page, '自選股').click()
     await page.getByRole('button', {name:new RegExp(`${name} · ${matched}`)}).click()
     await page.waitForFunction(n => document.querySelectorAll('.stock-table tbody tr').length === n, matched)
-    await page.getByRole('button', {name:new RegExp(`預設群組 · ${narrowed}`)}).click()
-    await page.waitForFunction(n => document.querySelectorAll('.stock-table tbody tr').length === n, narrowed)
+    await page.getByRole('button', {name:new RegExp(`預設群組 · ${inDefault}`)}).click()
+    await page.waitForFunction(n => document.querySelectorAll('.stock-table tbody tr').length === n, inDefault)
 
     // Pine Screener: the rows on screen that passed, never the failed one.
     await button(page, '快速選股').click()

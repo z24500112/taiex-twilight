@@ -7,6 +7,10 @@ are isolated by the authenticated user. Foreign-owned identifiers return 404.
 * `GET /rule-fields`: `{items: Field[], defaults: Definition, engine_version}`.
 * `GET/POST /strategies`: list / create `{name, definition}` draft.
 * `PUT /strategies/{id}`: update owned draft `{name, definition}`.
+* `DELETE /strategies/{id}`: take an owned strategy out of the member's lists
+  and out of sharing. Its versions stay, so the backtests run on them still
+  open (`strategy_deleted: true` in the backtest list and result); it can no
+  longer be edited, published or backtested.
 * `GET/POST /strategies/{id}/versions`: list / publish current immutable draft.
 * `POST /strategies/preview`: `{definition, symbol, date}`, returns entry/exit
   explanation trees with nullable boolean result, observed values and reasons.
@@ -56,7 +60,7 @@ Tax policy source: https://www.twse.com.tw/zh/about/company/guide.html (checked 
 
 ## Daily screening
 
-`GET/POST /screeners`, `GET/PUT /screeners/{id}` save owned named ScreenDefinition templates.
+`GET/POST /screeners`, `GET/PUT/DELETE /screeners/{id}` save and delete owned named ScreenDefinition templates. Deleting one leaves the screening runs made with it, which keep their own copy of the definition.
 With `watch_only: true`, omitting `watch_group_ids` selects the full watchlist. Supply 1–50 owned group IDs to select their combined membership. The server counts each stock once and applies the remaining scope filters. An empty group has zero candidates. An empty ID list or an unavailable group returns 400. Templates retain group IDs, and queued runs keep their frozen candidate lists.
 `POST /screening-universe` accepts the same body as run creation and returns `{date,symbols}` for copying the current scope into a strategy draft.
 `POST /screening-runs` accepts a definition and either a single `date` or inclusive `start` and `end` dates. Omit dates for the latest official price day. Single-date requests retain the previous-session fallback. Ranges use sessions within the bounds through the latest price day and reject an empty interval (400). The 202 response includes `id`, `job_id`, the final effective `date`, and `total` stock/date evaluations. The universe preview uses the last effective date.
@@ -151,3 +155,30 @@ that run's lookback for the daily chart. A copied strategy carries the same
 setting. Existing strategy definitions without this setting retain the
 two-band opening rule. Runs saved as `research-v7-bollinger-horns` replay
 their original rule. New runs use `research-v8-p2-horns`.
+
+## Sharing
+
+A member's 選股範本, 策略 and Pine 腳本 are their own until they share one.
+`shared_at` (null when private) comes with each item of the owner's lists.
+
+* `PUT /screeners/{id}/sharing`, `PUT /strategies/{id}/sharing`,
+  `PUT /pine-scripts/{id}/sharing`: `{shared}` switches sharing of an owned
+  item on or off and returns `{shared, shared_at}`. Sharing again keeps the
+  first `shared_at`; sharing is not an edit (a script's revision stays).
+* `GET /shared/screeners`, `GET /shared/strategies`, `GET /shared/pine-scripts`:
+  what other active members share, newest first, each with `owner` (the
+  sharer's username), `shared_at` and `updated_at`. Templates come with their
+  `definition` and strategies with their `draft`, both without the sharer's
+  `watch_group_ids` (`watch_groups: true` says there were some); scripts
+  without their source.
+* `GET /shared/pine-scripts/{id}`: one shared script with its `source`.
+* `POST /shared/screeners/{id}/copy`, `POST /shared/strategies/{id}/copy`,
+  `POST /shared/pine-scripts/{id}/copy`: copy a shared item into the member's
+  own (201 `{id, name}`), private. A copy leaves out the sharer's watchlist
+  groups, so a 僅自選股 pool becomes the member's whole watchlist, and a
+  template's Pine Screener script. A copied library keeps its import path (409
+  when the member already has that version).
+
+Only the owner reads a private item, and only the owner edits, shares, deletes,
+publishes or backtests an item, shared or not: anyone else gets 404. Stopping
+sharing or deleting hides an item again; the copies made of it stay.

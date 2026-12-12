@@ -10,7 +10,9 @@ export interface PineDraft {
 }
 
 type SavedScript = PineDraft & { id: number; revision: number }
-export type ListedScript = Omit<SavedScript, 'source'> & { updated_at: string }
+export type ListedScript = Omit<SavedScript, 'source'> & { updated_at: string; shared_at?: string | null }
+/** A script another member shares, as 他人分享 lists it. */
+export type SharedScript = { id: number; name: string; import_path: string; owner: string; shared_at: string; updated_at: string }
 export const initialPineDraft: PineDraft = {
   name: '20 期均線',
   source: '//@version=6\nindicator("20 期均線", overlay=true)\nlength = input.int(20, "期數", minval=1)\nplot(ta.sma(close, length), color=color.orange, linewidth=2)',
@@ -91,7 +93,28 @@ export function usePineLibrary(draft: PineDraft, setDraft: (draft: PineDraft) =>
     })
   }
 
-  return { saved, busy, message, dirty, renamed, items: list.data?.items ?? [], loading: list.loading, error: list.error, open, save, remove }
+  /** Shares one of the member's scripts with every member, or stops sharing it. */
+  function share(item: ListedScript, shared: boolean) {
+    void action(async signal => {
+      await api('/pine-scripts/' + item.id + '/sharing', { method: 'PUT', signal, body: JSON.stringify({ shared }) })
+      setMessage(shared ? '已分享「' + item.name + '」給全站會員，他們可以檢視並複製' : '已取消分享「' + item.name + '」，現在只有你看得到')
+      void list.reload()
+    })
+  }
+
+  /** Copies a script another member shares into the library; resolves to the copy's id. */
+  async function copyShared(item: SharedScript): Promise<number | undefined> {
+    let id: number | undefined
+    await action(async signal => {
+      const copied = await api<{ id: number; name: string }>('/shared/pine-scripts/' + item.id + '/copy', { method: 'POST', signal })
+      id = copied.id
+      setMessage('已複製「' + copied.name + '」到我的腳本庫')
+      void list.reload()
+    })
+    return id
+  }
+
+  return { saved, busy, message, dirty, renamed, items: list.data?.items ?? [], loading: list.loading, error: list.error, open, save, remove, share, copyShared }
 }
 
 export type PineLibraryState = ReturnType<typeof usePineLibrary>
@@ -106,6 +129,10 @@ export function PineLibraryDialog({ library, onClose, onApply }: {
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
+  // 我的腳本, or 他人分享: what other members share.
+  const [tab, setTab] = useState<'mine' | 'shared'>('mine')
+  const shared = useResource<{ items: SharedScript[] }>(tab === 'shared' ? '/shared/pine-scripts' : null)
+  const [viewing, setViewing] = useState<{ id: number; source?: string; error?: string } | null>(null)
   useEffect(() => {
     const dialog = ref.current!, from = document.activeElement as HTMLElement | null
     dialog.showModal()
@@ -115,6 +142,26 @@ export function PineLibraryDialog({ library, onClose, onApply }: {
     const words = query.trim().toLowerCase()
     return words ? library.items.filter(item => (item.name + ' ' + item.import_path).toLowerCase().includes(words)) : library.items
   }, [library.items, query])
+  const sharedItems = shared.data?.items ?? []
+  const sharedShown = useMemo(() => {
+    const words = query.trim().toLowerCase()
+    return words ? sharedItems.filter(item => (item.name + ' ' + item.import_path + ' ' + item.owner).toLowerCase().includes(words)) : sharedItems
+  }, [sharedItems, query])
+  async function view(item: SharedScript) {
+    if (viewing?.id === item.id) { setViewing(null); return }
+    setViewing({ id: item.id })
+    try {
+      const script = await api<{ source: string }>('/shared/pine-scripts/' + item.id)
+      setViewing(current => current?.id === item.id ? { id: item.id, source: script.source } : current)
+    } catch (e) {
+      setViewing(current => current?.id === item.id ? { id: item.id, error: (e as Error).message } : current)
+    }
+  }
+  async function copy(item: SharedScript) {
+    const id = await library.copyShared(item)
+    if (id) await open(id)
+    else void shared.reload()
+  }
   async function open(id: number | null, apply = false) {
     const source = await library.open(id)
     if (source === undefined) return
@@ -124,15 +171,43 @@ export function PineLibraryDialog({ library, onClose, onApply }: {
   return <dialog ref={ref} className="pine-library-dialog" aria-labelledby="pine-library-title"
     onCancel={e => { e.preventDefault(); onClose() }} onKeyDown={e => { if (e.key === 'Escape') e.stopPropagation() }}>
     <header>
-      <h2 id="pine-library-title">我的腳本庫<span>{library.items.length} 份</span></h2>
+      <h2 id="pine-library-title">{tab === 'mine' ? <>我的腳本庫<span>{library.items.length} 份</span></> : <>他人分享的腳本{shared.data && <span>{sharedItems.length} 份</span>}</>}</h2>
       <button onClick={onClose}>關閉</button>
     </header>
+    <div className="pine-library-tabs" role="tablist" aria-label="腳本來源">
+      <button role="tab" aria-selected={tab === 'mine'} className={tab === 'mine' ? 'active' : ''} onClick={() => setTab('mine')}>我的腳本</button>
+      <button role="tab" aria-selected={tab === 'shared'} className={tab === 'shared' ? 'active' : ''} onClick={() => { setTab('shared'); void shared.reload() }}>他人分享</button>
+    </div>
     <div className="pine-library-tools">
       <input type="search" aria-label="搜尋腳本名稱" placeholder="搜尋腳本名稱或匯入路徑" value={query}
         onChange={e => setQuery(e.target.value)} autoFocus={library.items.length > 6}/>
-      <button disabled={library.busy} onClick={() => void open(null)}>＋ 新腳本</button>
+      {tab === 'mine' && <button disabled={library.busy} onClick={() => void open(null)}>＋ 新腳本</button>}
     </div>
-    <fieldset className="pine-library-list" disabled={library.busy}>
+    {tab === 'shared' && <fieldset className="pine-library-list" aria-label="他人分享的腳本" disabled={library.busy}>
+      <p className="pine-library-note">其他會員開啟分享的腳本。複製到我的腳本庫後就能修改、套用到圖表；之後原分享者修改或取消分享，都不影響你的那一份。</p>
+      {shared.loading && !shared.data && <p>讀取中…</p>}
+      {shared.error && <p className="pine-library-empty">{shared.error}</p>}
+      {shared.data && !sharedItems.length && <p className="pine-library-empty">目前沒有其他會員分享的腳本。</p>}
+      {sharedItems.length > 0 && !sharedShown.length && <p className="pine-library-empty">沒有符合「{query}」的腳本。</p>}
+      {sharedShown.length > 0 && <ul>{sharedShown.map(item => <li key={item.id} className="pine-library-shared-row">
+        <div className="pine-library-shared-main">
+          <div className="pine-library-name">
+            <b title={item.name}>{item.name}</b>
+            <small><span>分享者：{item.owner}</span>
+              {item.import_path && <span>函式庫 · {item.import_path}</span>}
+              <time dateTime={item.updated_at}>更新於 {stamp.format(new Date(item.updated_at))}</time></small>
+          </div>
+          <div className="pine-library-row-actions">
+            <button aria-expanded={viewing?.id === item.id} aria-label={'檢視 ' + item.name + ' 的原始碼'} onClick={() => void view(item)}>{viewing?.id === item.id ? '收合原始碼' : '檢視原始碼'}</button>
+            <button aria-label={'複製 ' + item.name + ' 到我的腳本庫'} onClick={() => void copy(item)}>複製到我的腳本</button>
+          </div>
+        </div>
+        {viewing?.id === item.id && (viewing.error ? <p className="pine-library-empty">{viewing.error}</p>
+          : viewing.source == null ? <p className="pine-library-empty">讀取原始碼…</p>
+          : <pre className="pine-library-source" tabIndex={0} aria-label={item.name + ' 的原始碼'}>{viewing.source}</pre>)}
+      </li>)}</ul>}
+    </fieldset>}
+    {tab === 'mine' && <fieldset className="pine-library-list" disabled={library.busy}>
       <legend className="pine-library-hidden">已儲存的腳本</legend>
       {library.loading && !library.items.length && <p>讀取中…</p>}
       {!library.loading && !library.items.length && <p className="pine-library-empty">還沒有儲存的腳本。在編輯器寫好腳本後，按「儲存為新腳本」就會出現在這裡。</p>}
@@ -144,16 +219,18 @@ export function PineLibraryDialog({ library, onClose, onApply }: {
             <b>{item.name}</b>
             <small>{current && <em>編輯中{library.dirty ? '（有未儲存的修改）' : ''}</em>}
               {item.import_path && <span>函式庫 · {item.import_path}</span>}
+              {item.shared_at && <span className="pine-library-shared">已分享給全站會員</span>}
               <time dateTime={item.updated_at}>更新於 {stamp.format(new Date(item.updated_at))}</time></small>
           </button>
           <div className="pine-library-row-actions">
             <button aria-label={'開啟 ' + item.name} onClick={() => void open(item.id)}>開啟</button>
+            <button aria-pressed={!!item.shared_at} aria-label={(item.shared_at ? '取消分享 ' : '分享 ') + item.name} onClick={() => library.share(item, !item.shared_at)}>{item.shared_at ? '取消分享' : '分享'}</button>
             <button aria-label={'套用 ' + item.name + ' 到圖表'} onClick={() => void open(item.id, true)}>套用到圖表</button>
             <button className="danger" aria-label={'刪除 ' + item.name} onClick={() => library.remove(item)}>刪除</button>
           </div>
         </li>
       })}</ul>}
-    </fieldset>
+    </fieldset>}
     {(library.message || library.error) && <p className="pine-library-status" role="status">{library.message || library.error}</p>}
   </dialog>
 }

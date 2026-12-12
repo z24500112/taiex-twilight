@@ -88,7 +88,7 @@ func (s *Server) pineError(w http.ResponseWriter, err error) {
 func (s *Server) listPineScripts(w http.ResponseWriter, r *http.Request) {
 	items, err := s.S.JSON(r.Context(), `
 		SELECT to_jsonb(s) FROM (
-			SELECT id, name, import_path, revision, updated_at FROM pine_scripts
+			SELECT id, name, import_path, revision, updated_at, shared_at FROM pine_scripts
 			WHERE user_id=$1 ORDER BY updated_at DESC, id DESC
 		) s`, user(r).ID)
 	if err != nil {

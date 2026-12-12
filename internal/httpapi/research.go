@@ -20,7 +20,7 @@ func (s *Server) ruleFields(w http.ResponseWriter, r *http.Request) {
 }
 func (s *Server) strategies(w http.ResponseWriter, r *http.Request) {
 	if r.Method == "GET" {
-		rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(t) FROM strategies t WHERE user_id=$1 ORDER BY updated_at DESC,id DESC`, user(r).ID)
+		rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(t)-'deleted_at' FROM strategies t WHERE user_id=$1 AND deleted_at IS NULL ORDER BY updated_at DESC,id DESC`, user(r).ID)
 		if e != nil {
 			s.dbError(w, e)
 			return
@@ -48,7 +48,7 @@ func (s *Server) strategies(w http.ResponseWriter, r *http.Request) {
 	var sid int64
 	var e error
 	if r.Method == "PUT" {
-		e = s.S.DB.QueryRow(r.Context(), `UPDATE strategies SET name=$1,draft=$2,updated_at=now() WHERE id=$3 AND user_id=$4 RETURNING id`, body.Name, b, r.PathValue("id"), user(r).ID).Scan(&sid)
+		e = s.S.DB.QueryRow(r.Context(), `UPDATE strategies SET name=$1,draft=$2,updated_at=now() WHERE id=$3 AND user_id=$4 AND deleted_at IS NULL RETURNING id`, body.Name, b, r.PathValue("id"), user(r).ID).Scan(&sid)
 	} else {
 		e = s.S.DB.QueryRow(r.Context(), `INSERT INTO strategies(user_id,name,draft) VALUES($1,$2,$3) RETURNING id`, user(r).ID, body.Name, b).Scan(&sid)
 	}
@@ -61,7 +61,7 @@ func (s *Server) strategies(w http.ResponseWriter, r *http.Request) {
 func (s *Server) strategyVersions(w http.ResponseWriter, r *http.Request) {
 	sid := r.PathValue("id")
 	if r.Method == "GET" {
-		rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(v) FROM strategy_versions v JOIN strategies s ON s.id=v.strategy_id WHERE s.id=$1 AND s.user_id=$2 ORDER BY v.version DESC`, sid, user(r).ID)
+		rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(v) FROM strategy_versions v JOIN strategies s ON s.id=v.strategy_id WHERE s.id=$1 AND s.user_id=$2 AND s.deleted_at IS NULL ORDER BY v.version DESC`, sid, user(r).ID)
 		if e != nil {
 			s.dbError(w, e)
 			return
@@ -76,7 +76,7 @@ func (s *Server) strategyVersions(w http.ResponseWriter, r *http.Request) {
 	}
 	defer tx.Rollback(r.Context())
 	var draft []byte
-	if e = tx.QueryRow(r.Context(), `SELECT draft FROM strategies WHERE id=$1 AND user_id=$2 FOR UPDATE`, sid, user(r).ID).Scan(&draft); e != nil {
+	if e = tx.QueryRow(r.Context(), `SELECT draft FROM strategies WHERE id=$1 AND user_id=$2 AND deleted_at IS NULL FOR UPDATE`, sid, user(r).ID).Scan(&draft); e != nil {
 		fail(w, 404, "找不到策略")
 		return
 	}
@@ -203,7 +203,7 @@ type runRequest struct {
 
 func (s *Server) ownedVersion(r *http.Request, id int64) (research.Definition, error) {
 	var b []byte
-	e := s.S.DB.QueryRow(r.Context(), `SELECT v.definition FROM strategy_versions v JOIN strategies s ON s.id=v.strategy_id WHERE v.id=$1 AND s.user_id=$2`, id, user(r).ID).Scan(&b)
+	e := s.S.DB.QueryRow(r.Context(), `SELECT v.definition FROM strategy_versions v JOIN strategies s ON s.id=v.strategy_id WHERE v.id=$1 AND s.user_id=$2 AND s.deleted_at IS NULL`, id, user(r).ID).Scan(&b)
 	var d research.Definition
 	if e == nil {
 		e = json.Unmarshal(b, &d)
@@ -235,7 +235,7 @@ func (s *Server) backtests(w http.ResponseWriter, r *http.Request) {
 	if r.Method == "GET" {
 		page := boundedInt(r.URL.Query().Get("page"), 1, 1, 100000)
 		size := 20
-		rows, e := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',b.id,'name',s.name,'version',v.version,'type',v.definition->>'type','start',b.start_date,'end',b.end_date,'state',j.state,'message',j.message,'done',j.done,'total',j.total,'job_id',j.id,'created_at',b.created_at,'result',b.result) FROM backtests b JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id JOIN jobs j ON j.id=b.job_id WHERE b.user_id=$1 ORDER BY b.id DESC LIMIT $2 OFFSET $3`, user(r).ID, size, (page-1)*size)
+		rows, e := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',b.id,'name',s.name,'strategy_deleted',s.deleted_at IS NOT NULL,'version',v.version,'type',v.definition->>'type','start',b.start_date,'end',b.end_date,'state',j.state,'message',j.message,'done',j.done,'total',j.total,'job_id',j.id,'created_at',b.created_at,'result',b.result) FROM backtests b JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id JOIN jobs j ON j.id=b.job_id WHERE b.user_id=$1 ORDER BY b.id DESC LIMIT $2 OFFSET $3`, user(r).ID, size, (page-1)*size)
 		if e != nil {
 			s.dbError(w, e)
 			return
@@ -297,7 +297,7 @@ func (s *Server) backtests(w http.ResponseWriter, r *http.Request) {
 }
 func (s *Server) backtestResult(w http.ResponseWriter, r *http.Request) {
 	rid := r.PathValue("id")
-	rows, e := s.S.JSON(r.Context(), `SELECT (to_jsonb(b)-'checkpoint'-'snapshot')||jsonb_build_object('state',j.state,'message',j.message,'done',j.done,'total',j.total,'definition',v.definition,'name',s.name,'version',v.version) FROM backtests b JOIN jobs j ON j.id=b.job_id JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id WHERE b.id=$1 AND b.user_id=$2`, rid, user(r).ID)
+	rows, e := s.S.JSON(r.Context(), `SELECT (to_jsonb(b)-'checkpoint'-'snapshot')||jsonb_build_object('state',j.state,'message',j.message,'done',j.done,'total',j.total,'definition',v.definition,'name',s.name,'strategy_deleted',s.deleted_at IS NOT NULL,'version',v.version) FROM backtests b JOIN jobs j ON j.id=b.job_id JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id WHERE b.id=$1 AND b.user_id=$2`, rid, user(r).ID)
 	if e != nil {
 		s.dbError(w, e)
 		return

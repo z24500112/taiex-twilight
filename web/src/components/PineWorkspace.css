@@ -134,9 +134,22 @@
 .pine-library-row-actions .danger { color:#f4a7ab; }
 .pine-library-empty { margin:0; padding:20px 4px; color:var(--muted); }
 .pine-library-status { margin:0; padding:10px 20px; border-top:1px solid #2a3a4c; color:var(--accent); font-size:13px; }
+/* 我的腳本 and 他人分享: the scripts other members share, to read and copy. */
+.pine-library-tabs { display:flex; gap:8px; padding:12px 20px 0; }
+.pine-library-tabs button { padding:6px 14px; font-size:13px; }
+.pine-library-tabs button.active { border-color:var(--accent); color:var(--accent); }
+.pine-library-note { margin:0 0 10px; color:#8fa5bd; font-size:12px; line-height:1.6; }
+.pine-library-shared { color:var(--accent); }
+.pine-library-list li.pine-library-shared-row { flex-direction:column; align-items:stretch; }
+.pine-library-shared-main { display:flex; align-items:center; gap:12px; min-width:0; }
+.pine-library-shared-main .pine-library-name { cursor:default; }
+.pine-library-source { max-height:320px; margin:0; padding:10px 12px; overflow:auto; border:1px solid #2a3a4c; border-radius:6px; background:#0a1019; color:#dae2ef; font:12px/1.6 Consolas, "Courier New", monospace; white-space:pre; tab-size:4; }
 @media(max-width:640px) {
   .pine-library-list li { flex-direction:column; align-items:stretch; }
   .pine-library-row-actions { justify-content:flex-end; }
+}
+@media(max-width:640px) {
+  .pine-library-shared-main { flex-direction:column; align-items:stretch; }
 }
 /* Light theme (2026-12-10): the editor, its completion list, the logs and the
    script library take light colours; the dark ones above stay as they were.
@@ -168,3 +181,5 @@
 :root[data-theme="light"] .pine-library-list li:hover { border-color:#b9c4d2; }
 :root[data-theme="light"] .pine-library-list li[aria-current] { border-color:var(--accent); background:#fbf7ee; }
 :root[data-theme="light"] .pine-library-name small { color:var(--muted); }
+:root[data-theme="light"] .pine-library-note { color:var(--muted); }
+:root[data-theme="light"] .pine-library-source { border-color:var(--line); background:#f7f9fc; color:#1c1f24; }
