@@ -1,9 +1,14 @@
+// Run against TestChartNavigationPreview, whose /__qa/enter opens 2330's daily K
+// (TestSitePreview's opens the overview instead). Serve it first:
+// CHART_PREVIEW=1 CHART_PREVIEW_ADDR=127.0.0.1:8081 PREVIEW_WEB_DIR=<vite build>
+// go test -run '^TestChartNavigationPreview$' ./internal/httpapi, then from web/:
+// node tests/browser/interval-navigation.cjs
 const {ctrlWheel}=require('./ctrl-wheel.cjs')
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 (async()=>{
- const browser=await chromium.launch({headless:true,...(process.env.CHART_QA_CHROME?{executablePath:process.env.CHART_QA_CHROME}:{})});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHART_QA_CHROME||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'});
  const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();
  const errors=[];page.on('pageerror',e=>errors.push(e.stack));
  let chipRequests=0;page.on('request',r=>{if(/indicators\/.*\/history/.test(r.url()))chipRequests++});
@@ -11,7 +16,7 @@ const fs=require('node:fs');
  try{
   await page.goto('http://127.0.0.1:8081/__qa/enter');
   await page.getByTestId('candle-plot').waitFor();
-  await page.waitForFunction(()=>document.querySelectorAll('.chip-window').length===12&&!document.querySelector('.chip-history-readout').textContent.includes('載入籌碼'));
+  await page.waitForFunction(()=>document.querySelectorAll('.chip-window').length===15&&!document.querySelector('.chip-history-readout').textContent.includes('載入籌碼'));
   const plot=page.getByTestId('candle-plot'), chart=page.locator('.price-chart');
   const range=()=>chart.evaluate(el=>({from:el.dataset.visibleFrom,to:el.dataset.visibleTo,count:Number(el.querySelector('.history-visible-range small').textContent.match(/([\d,]+) 根/)[1].replaceAll(',',''))}));
   async function position(locator,x=.5,y=.45){await locator.scrollIntoViewIfNeeded();const b=await locator.boundingBox();const left=Number(await locator.evaluate(e=>e.closest('.price-chart,.intraday-chart-wrap')?.dataset.plotLeft||54));return {x:b.x+left+(b.width-left-65)*x,y:b.y+b.height*y};}
@@ -35,7 +40,7 @@ const fs=require('node:fs');
     assert.equal(await page.locator('.candle-info').getAttribute('data-selected-date'),fixed);
   }
   assert.equal(chipRequests,startCalls,'hover made network requests');
-  for(const [who,values] of [['foreign',[-2,-10,-20,-40]],['trust',[1,5,10,20]],['broker',[1.5,7.5,15,30]]]){
+  for(const [who,values] of [['foreign',[-2,-10,-20,-40]],['trust',[1,5,10,20]],['broker',[2,10,20,40]]]){
     const cards=page.getByTestId('chip-history-'+who).locator('.chip-window');
     for(let i=0;i<4;i++){const text=await cards.nth(i).innerText();assert.ok(text.includes(String(Math.abs(values[i]))),'period net lot text');assert.ok(text.includes('%'));}
   }
@@ -45,7 +50,8 @@ const fs=require('node:fs');
   await chart.getByRole('button',{name:'返回上一範圍',exact:true}).click();await chart.getByRole('button',{name:'返回上一範圍',exact:true}).click();assert.equal((await range()).count,126);
   const beforeCancel=await range(),cancelAt=await position(plot,.3);await page.mouse.move(cancelAt.x,cancelAt.y);await page.mouse.down();await page.mouse.move(cancelAt.x+100,cancelAt.y);await page.keyboard.press('Escape');await page.mouse.up();assert.deepEqual(await range(),beforeCancel);
   await page.getByRole('button',{name:'每日排名累加',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-testid="chip-history-broker"] .chip-window:nth-child(2) strong')?.textContent.includes('5'));
-  await page.getByRole('button',{name:'區間重新排名',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-testid="chip-history-broker"] .chip-window:nth-child(2) strong')?.textContent.includes('7.5'));
+  await page.getByRole('button',{name:'區間重新排名',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-testid="chip-history-broker"] .chip-window:nth-child(2) strong')?.textContent.includes('10'));
+  await page.getByTestId('chip-history-broker').getByRole('button',{name:'原始股數精算',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[data-testid="chip-history-broker"] .chip-window:nth-child(2) strong')?.textContent.includes('7.5'));
   await page.getByTestId('chip-history-broker').getByRole('button',{name:'前15名證據',exact:true}).first().click();await page.locator('.broker-ranking-evidence tbody tr').first().waitFor();assert.match(await page.locator('.broker-ranking-evidence').innerText(),/驗收買方/);
   await page.getByTestId('chip-history-broker').getByRole('button',{name:'收合排名',exact:true}).click();
   report.daily={before,after,zoomed,fixed,chipRequests,tiny};
