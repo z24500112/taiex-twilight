@@ -28,6 +28,17 @@ const exact = name => ({name, exact: true})
     await confirm.getByRole('button', exact('刪除')).click()
     await confirm.waitFor({state: 'detached'})
   }
+  // The dialog keeps its own layout: its title on one line, its buttons as wide as their labels.
+  const checkDialogLayout = async dialog => {
+    const box = await dialog.evaluate(d => {
+      const size = e => e.getBoundingClientRect()
+      const buttons = [...d.querySelectorAll('button')].map(b => [b.textContent.trim(), Math.round(size(b).width)])
+      return {inList: !!d.closest('.strategy-list'), title: size(d.querySelector('h2')), buttons}
+    })
+    assert.equal(box.inList, false, 'the dialog is not inside the list of the member\'s own items')
+    assert.ok(box.title.height < 40 && box.title.width > 120, `the title stays on one line: ${JSON.stringify(box.title)}`)
+    for (const [label, width] of box.buttons) assert.ok(width < 240, `「${label}」 is ${width}px wide`)
+  }
   try {
     await page.goto(base + '/__qa/enter')
     await page.locator('.topbar').waitFor()
@@ -39,6 +50,7 @@ const exact = name => ({name, exact: true})
     await aside.getByRole('button', {name: /^他人分享/}).click()
     let dialog = page.getByRole('dialog', {name: '他人分享的範本'})
     await dialog.waitFor()
+    await checkDialogLayout(dialog)
     let text = await dialog.innerText()
     assert.match(text, /分享的收盤範本/)
     assert.match(text, /分享者：preview_peer/)
@@ -83,6 +95,7 @@ const exact = name => ({name, exact: true})
     await strategies.getByRole('button', {name: /^他人分享/}).click()
     dialog = page.getByRole('dialog', {name: '他人分享的策略'})
     await dialog.waitFor()
+    await checkDialogLayout(dialog)
     text = await dialog.innerText()
     assert.match(text, /分享的均線策略/)
     assert.doesNotMatch(text, /私人策略/)

@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { api, post, type Row } from '../api'
 import { useResource } from './DataHooks'
 import { useConfirm } from './ConfirmDialog'
+import './WatchlistImport.css'
 import './SharedItems.css'
 
 // Sharing a 選股範本 or 策略: the owner switches sharing on for every member,
@@ -67,8 +69,9 @@ export function SharedButton({ kind, noun, summary, onCopied }: {
     <button type="button" className="shared-open" aria-haspopup="dialog" onClick={() => { setOpen(true); void list.reload() }}>
       他人分享{count != null ? `（${count}）` : ''}
     </button>
-    {open && <SharedDialog kind={kind} noun={noun} list={list} summary={summary} onClose={() => setOpen(false)}
-      onCopied={(id, name) => { setOpen(false); onCopied(id, name) }}/>}
+    {/* The dialog goes under <body>: inside the list of the member's own items it would take that list's button styles. */}
+    {open && createPortal(<SharedDialog kind={kind} noun={noun} list={list} summary={summary} onClose={() => setOpen(false)}
+      onCopied={(id, name) => { setOpen(false); onCopied(id, name) }}/>, document.body)}
   </>
 }
 
