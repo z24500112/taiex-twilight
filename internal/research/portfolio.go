@@ -75,6 +75,9 @@ type Portfolio struct {
 	// ScreenedPool: research-v15 tries a stock for entry only on a day its
 	// strategy's 快速選股 template selected it (Bar.Pool).
 	ScreenedPool bool `json:"screened_pool,omitempty"`
+	// DelistingDays: research-v17 takes a stock's delisting day, a day
+	// without a price, for the end of its trading rather than missing data.
+	DelistingDays bool `json:"delisting_days,omitempty"`
 	// HoldAndAdd: research-v16 keeps a stock past its hold days while its
 	// set's hold condition holds, and adds to it when its add condition does.
 	HoldAndAdd bool `json:"hold_and_add,omitempty"`
@@ -750,7 +753,13 @@ func DailyStep(p *Portfolio, d Definition, inputs map[string]Input, date string)
 		if i < len(in.Daily) && in.Daily[i].Date == date {
 			indices[symbol] = i
 			b := in.Daily[i]
-			if b.Gap && b.Values["suspended"] != true && hasMarket(d, b.Market) {
+			if p.DelistingDays && b.Values["terminated"] == true {
+				// A held stock can no longer be sold: it stays at its last
+				// close to the end of the backtest.
+				if _, held := p.Positions[symbol]; held && (i == 0 || in.Daily[i-1].Values["terminated"] != true) {
+					s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "delisted_held", "終止上市：之後無法賣出，持股以最後收盤價計算到回測結束"})
+				}
+			} else if b.Gap && b.Values["suspended"] != true && hasMarket(d, b.Market) {
 				if p.UntradedDays && untraded(b) {
 					s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "untraded_day", "一般交易時段無成交（只有零股），當天不交易"})
 				} else {

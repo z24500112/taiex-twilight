@@ -237,6 +237,7 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 	p.ConditionSets, p.ExitConditions = conditionSets(version), exitConditions(version)
 	p.ScreenedPool = screened
 	p.HoldAndAdd = holdAndAdd(version)
+	p.DelistingDays = delistingDays(version)
 	// A held stock's take-profit and stop-loss conditions read back up to
 	// riskBars bars: the steps hand them its recent bars (history).
 	riskBars := 0

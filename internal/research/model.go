@@ -7,11 +7,17 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v16 a
+// EngineVersion is the current research engine. From research-v17 a
+// stock's delisting day and the days after it are not missing data: the
+// stock no longer trades, and a held one stays at its last close
+// (Portfolio.DelistingDays).
+const EngineVersion = "research-v17-delistings"
+
+// From research-v16 a
 // condition set may keep a stock past its hold days while its hold
 // condition holds, and buy more of it when its add condition holds
 // (Portfolio.HoldAndAdd).
-const EngineVersion = "research-v16-hold-and-add"
+const HoldAddEngineVersion = "research-v16-hold-and-add"
 
 // From research-v15 a
 // strategy's pool may follow a 快速選股 template: each day the template

@@ -34,6 +34,7 @@ const diagnosticText: Record<string, [string, string]> = {
   unknown_exit: ['出場條件缺漏', '條件含缺漏或暖機不足，回測因此停止'],
   unknown_rank: ['排序值缺漏', '排序值缺漏，回測因此停止'],
   daily_gap: ['行情缺漏', '交易日缺行情且沒有停牌證據，回測因此停止'],
+  delisted_held: ['持股終止上市', '終止上市後無法賣出，持股以最後收盤價計算到回測結束'],
   minute_gap: ['分鐘資料缺段', '分鐘資料含未確認缺段，回測因此停止'],
   corporate_action: ['公司行動無法調整', '配股、分割或減資缺資料或比例驗證不過，回測因此停止'],
   corporate_action_applied: ['公司行動已調整', '配股、面額變更或現金減資，已依比例調整持股與現金'],

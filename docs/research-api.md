@@ -505,3 +505,23 @@ TestHoldAndAddMatchTheWholeSeries checks the worker against stepping the
 whole series: 71 trades, including 11 adds and 8 sales of kept stocks,
 trade for trade.
 
+### Delistings
+
+New runs use `research-v17-delistings`. It keeps v16's rules.
+
+A stock delisted within the range (`delisted_on`, the first day it is no
+longer listed) has a row without a price on its delisting day and none after.
+
+- **v16 and before.** That row is missing data on a trading day without a
+  suspension's evidence, and the run stops (`daily_gap`). This includes a
+  stock that was only a candidate: a screened pool's stock selected on some
+  day, or one of a whole market.
+- **v17.** The delisting day ends the stock's trading:
+  - It can no longer be bought or sold.
+  - A stock held then stays at its last close to the end of the run, and
+    its slot stays taken.
+  - The step notes it once as `delisted_held`.
+
+TestDelistingMatchesTheWholeSeries checks this through the worker against
+stepping the whole series.
+
