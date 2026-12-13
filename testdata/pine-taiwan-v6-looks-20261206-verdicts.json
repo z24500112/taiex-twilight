@@ -255,7 +255,7 @@
   {
    "png": "looks-scale-default-webgl2.png",
    "file": "pine-site-taiwan-v6-looks-20261206-scale-default-webgl2.png",
-   "sha256": "dfb976d2260ba1c049965cac4df5e8660f2a502ed189cfb200bc9fc42dabd3a1"
+   "sha256": "2d3658856062a389058df0d11736bda5b4e8cc06a0e67c4b9345c26583ce1361"
   },
   {
    "png": "looks-scale-left-webgl2.png",
@@ -290,7 +290,7 @@
   {
    "png": "looks-steps-canvas2d.png",
    "file": "pine-site-taiwan-v6-looks-20261206-steps-canvas2d.png",
-   "sha256": "f1b7f49e3d7be9b7743b767fe45823fbee7370ca55f55243d07e91ae0ae2d75f"
+   "sha256": "fe7d4f734c870f4246fd050aa841f4cb33257cdfe9a2d1c53f0bf471b7ef7cea"
   },
   {
    "png": "looks-area-canvas2d.png",
@@ -360,7 +360,7 @@
   {
    "png": "looks-axis-default-canvas2d.png",
    "file": "pine-site-taiwan-v6-looks-20261206-axis-default-canvas2d.png",
-   "sha256": "c0afad204f54436c65c94502e990067b9d7635d5592c1955c53af5179e1238b8"
+   "sha256": "725d1412a48912da449bfe5c9f4b3f9a8b04f74fa0924d3b0c5d6beddf5555e5"
   },
   {
    "png": "looks-scale-default-canvas2d.png",
@@ -380,7 +380,7 @@
   {
    "png": "looks-scale-none-canvas2d.png",
    "file": "pine-site-taiwan-v6-looks-20261206-scale-none-canvas2d.png",
-   "sha256": "3d8a503490119568b4b1037a305304d3b7b8d99de9b9f8393745e67c1770ffca"
+   "sha256": "66ad037c934d94d2223c8551898f42e08f3e5f0af0996ca7612c0b2e42af0a0a"
   },
   {
    "png": "looks-display-canvas2d.png",
