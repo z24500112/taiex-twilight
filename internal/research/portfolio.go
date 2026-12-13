@@ -20,6 +20,8 @@ type Position struct {
 	LastPrice  float64 `json:"last_price"`
 	EntryFee   float64 `json:"entry_fee"`
 	Income     float64 `json:"income"`
+	// Set is the condition set the stock entered by; it leaves by that set.
+	Set int `json:"set,omitempty"`
 }
 type Order struct {
 	Symbol   string      `json:"symbol"`
@@ -29,6 +31,8 @@ type Order struct {
 	Budget   float64     `json:"budget"`
 	Rank     float64     `json:"rank"`
 	Evidence Explanation `json:"evidence"`
+	// Set is the condition set a purchase enters by (research-v13).
+	Set int `json:"set,omitempty"`
 }
 type Receivable struct {
 	Symbol string  `json:"symbol"`
@@ -53,6 +57,9 @@ type Portfolio struct {
 	// CorporateActions: research-v11 applies a held stock's stock dividend,
 	// par-value change and cash capital reduction (corporateAction).
 	CorporateActions bool `json:"corporate_actions,omitempty"`
+	// ConditionSets: research-v13 trades by all of the strategy's condition
+	// sets (sets).
+	ConditionSets bool `json:"condition_sets,omitempty"`
 }
 type Trade struct {
 	Symbol   string      `json:"symbol"`
@@ -67,6 +74,8 @@ type Trade struct {
 	HeldDays int         `json:"held_days"`
 	Reason   string      `json:"reason"`
 	Evidence Explanation `json:"evidence"`
+	// Set is the condition set the position entered by.
+	Set int `json:"set,omitempty"`
 }
 type Diagnostic struct {
 	Symbol  string `json:"symbol"`
@@ -206,7 +215,7 @@ func (p *Portfolio) execute(d Definition, b Bar, previousVolume float64, o Order
 		profit := amount - fee - tax - pos.Cost + pos.Income
 		p.Cash += amount - fee - tax
 		p.Fees += fee + tax
-		step.Trades = append(step.Trades, Trade{Symbol: b.Symbol, Side: "sell", Key: b.Key, Signal: o.Signal, Shares: pos.Shares, Price: price, Fee: fee, Tax: tax, Profit: &profit, HeldDays: pos.Days, Reason: o.Reason, Evidence: o.Evidence})
+		step.Trades = append(step.Trades, Trade{Symbol: b.Symbol, Side: "sell", Key: b.Key, Signal: o.Signal, Shares: pos.Shares, Price: price, Fee: fee, Tax: tax, Profit: &profit, HeldDays: pos.Days, Reason: o.Reason, Evidence: o.Evidence, Set: pos.Set})
 		delete(p.Positions, b.Symbol)
 		return true
 	}
@@ -231,8 +240,8 @@ func (p *Portfolio) execute(d Definition, b Bar, previousVolume float64, o Order
 	}
 	p.Cash -= amount + fee
 	p.Fees += fee
-	p.Positions[b.Symbol] = Position{Symbol: b.Symbol, Shares: shares, Cost: amount + fee, EntryPrice: price, EntryDate: b.Date, EntryKey: b.Key, SignalKey: o.Signal, LastPrice: price, EntryFee: fee}
-	step.Trades = append(step.Trades, Trade{Symbol: b.Symbol, Side: "buy", Key: b.Key, Signal: o.Signal, Shares: shares, Price: price, Fee: fee, Reason: o.Reason, Evidence: o.Evidence})
+	p.Positions[b.Symbol] = Position{Symbol: b.Symbol, Shares: shares, Cost: amount + fee, EntryPrice: price, EntryDate: b.Date, EntryKey: b.Key, SignalKey: o.Signal, LastPrice: price, EntryFee: fee, Set: o.Set}
+	step.Trades = append(step.Trades, Trade{Symbol: b.Symbol, Side: "buy", Key: b.Key, Signal: o.Signal, Shares: shares, Price: price, Fee: fee, Reason: o.Reason, Evidence: o.Evidence, Set: o.Set})
 	return true
 }
 func orderedOrders(p *Portfolio, d Definition) []Order {
@@ -244,6 +253,10 @@ func orderedOrders(p *Portfolio, d Definition) []Order {
 		a, b := out[i], out[j]
 		if a.Sell != b.Sell {
 			return a.Sell
+		}
+		// Purchases: an earlier condition set first (research-v13).
+		if !a.Sell && a.Set != b.Set {
+			return a.Set < b.Set
 		}
 		if a.Rank != b.Rank {
 			if d.Descending {
@@ -324,15 +337,18 @@ func (p *Portfolio) events(date string, inputs map[string]Input, s *Step) {
 func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry bool) {
 	b := bars[i]
 	pos, held := p.Positions[b.Symbol]
+	sets := p.sets(d)
 	if held {
-		ex := Evaluate(d.Exit, bars, i)
-		if b.Exit != nil {
-			ex = *b.Exit
+		k := min(max(pos.Set, 0), len(sets)-1)
+		set := sets[k]
+		ex := Evaluate(set.Exit, bars, i)
+		if r := b.setExit(k); r != nil {
+			ex = *r
 		}
 		if ex.Result == nil {
-			if !p.suspensionWindow(d, bars, i, exitWindowMark, d.Exit) {
+			if !p.suspensionWindow(d, bars, i, exitWindowMark, set.Exit) {
 				p.Failed = true
-				s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_exit", "出場條件含缺漏或暖機不足；不能把未知當作不出場"})
+				s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_exit", setLabel(sets, k) + "出場條件含缺漏或暖機不足；不能把未知當作不出場"})
 				return
 			}
 			s.Diagnostics = append(s.Diagnostics, p.window(b, "exit", "計算範圍不足，出場條件暫不判斷；停損、停利與持有天數照常"))
@@ -340,58 +356,86 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 		reason := "出場條件"
 		exit := ex.Result != nil && *ex.Result
 		r := (pos.Shares*b.Close + pos.Income - pos.Cost) / pos.Cost
-		if d.StopLoss > 0 && r <= -d.StopLoss {
+		if set.StopLoss > 0 && r <= -set.StopLoss {
 			exit = true
 			reason = "收盤確認停損"
 		}
-		if d.TakeProfit > 0 && r >= d.TakeProfit {
+		if set.TakeProfit > 0 && r >= set.TakeProfit {
 			exit = true
 			reason = "收盤確認停利"
 		}
-		if d.Type != "intraday" && pos.Days >= d.HoldDays {
+		if d.Type != "intraday" && pos.Days >= set.HoldDays {
 			exit = true
 			reason = "持有期限"
 		}
 		if exit {
-			p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Sell: true, Signal: b.Key, Reason: reason, Evidence: ex}
+			p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Sell: true, Signal: b.Key, Reason: reason, Evidence: ex, Set: k}
 		}
 		return
 	}
 	if !allowEntry {
 		return
 	}
-	entry := Evaluate(d.Entry, bars, i)
-	if b.Entry != nil {
-		entry = *b.Entry
-	}
-	if entry.Result == nil {
-		if p.suspensionWindow(d, bars, i, entryWindowMark, d.Entry, Condition{Left: d.Sort}) {
-			s.Diagnostics = append(s.Diagnostics, p.window(b, "entry", "計算範圍不足，當天不進場"))
+	// The sets are tried in order; the first whose entry holds is the
+	// stock's. One without a value decides as a single entry would: skipped
+	// in a suspension's or listing's window, a stop otherwise.
+	for k, set := range sets {
+		entry := Evaluate(set.Entry, bars, i)
+		if r := b.setEntry(k); r != nil {
+			entry = *r
+		}
+		if entry.Result == nil {
+			if p.suspensionWindow(d, bars, i, entryWindowMark, set.Entry, Condition{Left: d.Sort}) {
+				s.Diagnostics = append(s.Diagnostics, p.window(b, "entry", "計算範圍不足，當天不進場"))
+				return
+			}
+			p.Failed = true
+			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_condition", setLabel(sets, k) + entry.Reason})
 			return
 		}
-		p.Failed = true
-		s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_condition", entry.Reason})
-		return
-	}
-	if !*entry.Result {
-		return
-	}
-	rank, ok := num(Value(bars, i, d.Sort))
-	if b.Rank != nil {
-		rank = *b.Rank
-		ok = true
-	}
-	if !ok {
-		if p.suspensionWindow(d, bars, i, entryWindowMark, d.Entry, Condition{Left: d.Sort}) {
-			s.Diagnostics = append(s.Diagnostics, p.window(b, "entry", "排序值無法計算，當天不進場"))
+		if !*entry.Result {
+			continue
+		}
+		rank, ok := num(Value(bars, i, d.Sort))
+		if b.Rank != nil {
+			rank = *b.Rank
+			ok = true
+		}
+		if !ok {
+			if p.suspensionWindow(d, bars, i, entryWindowMark, set.Entry, Condition{Left: d.Sort}) {
+				s.Diagnostics = append(s.Diagnostics, p.window(b, "entry", "排序值無法計算，當天不進場"))
+				return
+			}
+			p.Failed = true
+			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_rank", "排序值缺漏"})
 			return
 		}
-		p.Failed = true
-		s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_rank", "排序值缺漏"})
+		reason := "入場條件"
+		if len(sets) > 1 {
+			reason = set.Name + "入場條件"
+		}
+		p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Signal: b.Key, Reason: reason, Budget: p.Equity() * d.Allocation, Rank: rank, Evidence: entry, Set: k}
 		return
 	}
-	p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Signal: b.Key, Reason: "入場條件", Budget: p.Equity() * d.Allocation, Rank: rank, Evidence: entry}
 }
+
+// sets are the condition sets a backtest trades by: from research-v13 all of
+// the strategy's, before it the one pair with the strategy's settings.
+func (p *Portfolio) sets(d Definition) []ResolvedSet {
+	if p.ConditionSets {
+		return d.ConditionSets()
+	}
+	return []ResolvedSet{{Name: "第 1 套", Entry: d.Entry, Exit: d.Exit, HoldDays: d.HoldDays, StopLoss: d.StopLoss, TakeProfit: d.TakeProfit}}
+}
+
+// setLabel names set k in a message when there are several.
+func setLabel(sets []ResolvedSet, k int) string {
+	if len(sets) < 2 {
+		return ""
+	}
+	return sets[k].Name + "："
+}
+
 // suspensionWindow: on a daily backtest from research-v9, whether the bars
 // the conditions read back to compute their values hold a day the stock was
 // suspended. A condition without a value then neither stops the backtest

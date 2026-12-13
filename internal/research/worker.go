@@ -167,7 +167,16 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 		if e != nil {
 			return e
 		}
-		entryReach, exitReach := suspensionReach(d, d.Entry, Condition{Left: d.Sort}), suspensionReach(d, d.Exit)
+		// The windows reach as far back as the longest of the sets' conditions.
+		entryConditions, exitConditions := []Condition{{Left: d.Sort}}, []Condition{}
+		sets := []ResolvedSet{{Entry: d.Entry, Exit: d.Exit}}
+		if conditionSets(version) {
+			sets = d.ConditionSets()
+		}
+		for _, set := range sets {
+			entryConditions, exitConditions = append(entryConditions, set.Entry), append(exitConditions, set.Exit)
+		}
+		entryReach, exitReach := suspensionReach(d, entryConditions...), suspensionReach(d, exitConditions...)
 		listing := newListings(version) && listedAt(inst.Listed, in.Daily)
 		saveErr := func() error {
 			data := [][]any{}
@@ -180,6 +189,10 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 						en, ex := Evaluate(d.Entry, bars, i), Evaluate(d.Exit, bars, i)
 						b.Entry = &en
 						b.Exit = &ex
+						for _, set := range sets[1:] {
+							en, ex := Evaluate(set.Entry, bars, i), Evaluate(set.Exit, bars, i)
+							b.Sets = append(b.Sets, SetResult{Entry: &en, Exit: &ex})
+						}
 						if rank, ok := num(Value(bars, i, d.Sort)); ok {
 							b.Rank = &rank
 						}
@@ -253,9 +266,22 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 		}
 	}
 	p.SuspensionWindows, p.UntradedDays, p.CorporateActions = suspensionWindows(version), untradedDays(version), corporateActions(version)
+	p.ConditionSets = conditionSets(version)
 	days, e := w.S.JSON(ctx, `SELECT jsonb_build_object('date',date) FROM (SELECT DISTINCT date FROM backtest_bars WHERE run_id=$1 AND kind='daily')d ORDER BY date`, rid)
 	if e != nil {
 		return e
+	}
+	// The stocks' events, read once: every step hands them to its inputs.
+	eventRows, e := w.S.JSON(ctx, `SELECT jsonb_build_object('symbol',symbol,'events',payload->'events') FROM backtest_inputs WHERE run_id=$1`, rid)
+	if e != nil {
+		return e
+	}
+	events := map[string][]Event{}
+	for _, r := range eventRows {
+		var list []Event
+		b, _ := json.Marshal(r["events"])
+		json.Unmarshal(b, &list)
+		events[text(r["symbol"])] = list
 	}
 	for index, row := range days {
 		date := text(row["date"])
@@ -290,15 +316,9 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 			}
 			inputs[symbol] = in
 		}
-		events, e := w.S.JSON(ctx, `SELECT jsonb_build_object('symbol',symbol,'events',payload->'events') FROM backtest_inputs WHERE run_id=$1`, rid)
-		if e != nil {
-			return e
-		}
-		for _, r := range events {
-			symbol := text(r["symbol"])
+		for symbol, list := range events {
 			in := inputs[symbol]
-			b, _ := json.Marshal(r["events"])
-			json.Unmarshal(b, &in.Events)
+			in.Events = list
 			inputs[symbol] = in
 		}
 		var result Step

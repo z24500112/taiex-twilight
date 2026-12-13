@@ -41,6 +41,7 @@ func (s *Server) strategies(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, "策略名稱需為1～100字")
 		return
 	}
+	body.Definition.Normalize()
 	if e := body.Definition.Validate(); e != nil {
 		fail(w, 400, e.Error())
 		return
@@ -86,8 +87,13 @@ func (s *Server) strategyVersions(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, e)
 		return
 	}
+	d.Normalize()
 	if e = d.Validate(); e != nil {
 		fail(w, 400, e.Error())
+		return
+	}
+	if draft, e = json.Marshal(d); e != nil {
+		s.dbError(w, e)
 		return
 	}
 	if d.WatchOnly {
@@ -141,6 +147,7 @@ func (s *Server) strategyPreview(w http.ResponseWriter, r *http.Request) {
 	if !decode(w, r, &b) {
 		return
 	}
+	b.Definition.Normalize()
 	if e := b.Definition.Validate(); e != nil {
 		fail(w, 400, e.Error())
 		return
@@ -192,7 +199,12 @@ func (s *Server) strategyPreview(w http.ResponseWriter, r *http.Request) {
 		fail(w, 409, "所選交易日尚無可判定的正式行情")
 		return
 	}
-	write(w, 200, map[string]any{"entry": research.Evaluate(d.Entry, bars, i), "exit": research.Evaluate(d.Exit, bars, i), "values": bars[i].Values, "field_info": bars[i].FieldInfo, "date": bars[i].Key, "engine_version": research.EngineVersion, "historical_basis": "依保存修訂重建，不代表當年內容快照"})
+	sets := []map[string]any{}
+	for _, set := range d.ConditionSets() {
+		sets = append(sets, map[string]any{"name": set.Name, "entry": research.Evaluate(set.Entry, bars, i), "exit": research.Evaluate(set.Exit, bars, i),
+			"hold_days": set.HoldDays, "stop_loss": set.StopLoss, "take_profit": set.TakeProfit})
+	}
+	write(w, 200, map[string]any{"entry": research.Evaluate(d.Entry, bars, i), "exit": research.Evaluate(d.Exit, bars, i), "sets": sets, "values": bars[i].Values, "field_info": bars[i].FieldInfo, "date": bars[i].Key, "engine_version": research.EngineVersion, "historical_basis": "依保存修訂重建，不代表當年內容快照"})
 }
 
 type runRequest struct {

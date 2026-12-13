@@ -199,6 +199,10 @@ func NeededFields(d Definition) map[string]bool {
 	}
 	walk(d.Entry)
 	walk(d.Exit)
+	for _, set := range d.Sets {
+		walk(set.Entry)
+		walk(set.Exit)
+	}
 	out[d.Sort.Field] = true
 	return out
 }

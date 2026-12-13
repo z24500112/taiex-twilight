@@ -1,0 +1,104 @@
+/* 策略研究: a numbered section for each part of a strategy, each folding to
+   a line, and a bar of the strategy's actions that stays in view. */
+.strategy-editor.panel { overflow: visible; gap: 0; }
+.strategy-editor h4 { margin: 18px 0 8px; font-size: 13px; font-weight: 600; color: var(--n-85c); }
+.strategy-editor .strategy-section h3 { padding: 0; border: 0; margin: 0; }
+
+.strategy-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 18px; margin-bottom: 12px; }
+.strategy-head h2 { margin: 0 0 4px; font-size: 1.2rem; overflow-wrap: anywhere; }
+.strategy-head .small-note { margin: 0; }
+
+.strategy-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.strategy-steps button { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; font-size: 12px; border-radius: 999px; }
+.strategy-steps button span { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--n-32c); font-size: 10px; color: var(--n-85c); }
+.strategy-steps button.has-problem { border-color: var(--red); }
+.strategy-steps button.has-problem span { background: var(--red); color: var(--n-26); }
+
+.strategy-section { border: 1px solid var(--line); border-radius: 9px; margin: 0 0 12px; background: var(--n-22b); scroll-margin-top: 80px; }
+.strategy-section.has-problem { border-color: var(--red); }
+.strategy-section-head button { width: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 13px 16px; border: 0; background: none; border-radius: 9px; text-align: left; color: inherit; font-size: 14px; }
+.strategy-section-head button:hover { background: var(--n-26b); }
+.strategy-section-head button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.strategy-step { display: inline-grid; place-items: center; flex: 0 0 24px; height: 24px; border-radius: 50%; background: var(--n-32c); color: var(--gold-87b); font-size: 12px; font-weight: 600; }
+.strategy-section-title { flex: 0 0 auto; font-weight: 600; }
+.strategy-section-summary { flex: 1 1 auto; min-width: 0; color: var(--muted); font-size: 12px; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strategy-problem { flex: 0 0 auto; padding: 1px 8px; border-radius: 999px; background: var(--red); color: var(--n-26); font-size: 11px; font-weight: 600; }
+.strategy-chevron { flex: 0 0 auto; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s; margin-right: 4px; }
+.strategy-section.open .strategy-chevron { transform: rotate(45deg); }
+.strategy-section-body { padding: 4px 16px 16px; min-width: 0; }
+.strategy-section-body > .small-note:first-child { margin-top: 0; }
+
+/* The pool: one card for each way of choosing stocks. */
+.strategy-pool-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.strategy-pool-modes label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; margin: 0; }
+.strategy-pool-modes label.selected { border-color: var(--accent); background: var(--n-26b); }
+.strategy-pool-modes input { margin: 0; width: 16px; height: 16px; }
+.strategy-pool-modes small { grid-column: 2; color: var(--muted); font-size: 11px; line-height: 1.5; }
+.strategy-pool .strategy-watch-scope { margin-top: 12px; }
+
+/* The condition sets: a tab for each, the chosen one below. */
+.strategy-set-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.strategy-set-tabs button { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 14px; font-size: 12px; border-radius: 7px; max-width: 220px; }
+.strategy-set-tabs button small { color: var(--muted); font-size: 11px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.strategy-set-tabs button.selected { border-color: var(--accent); color: var(--gold-87b); background: var(--n-26b); }
+.strategy-set-tabs .strategy-set-add { border-style: dashed; justify-content: center; }
+.strategy-set-alert { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+.strategy-set-removed { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+.strategy-set-removed button { padding: 3px 10px; font-size: 12px; }
+.strategy-set-panel { padding: 14px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.strategy-set-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
+.strategy-set-tools label { flex: 1 1 220px; margin: 0; }
+.strategy-set-tools input { margin: 0; min-height: 38px; }
+.strategy-set-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.strategy-set-actions button { padding: 7px 11px; font-size: 12px; }
+.strategy-set-actions button.danger:not(:disabled) { color: var(--red); }
+.strategy-condition-summary { margin: 6px 0 0; overflow-wrap: anywhere; }
+.strategy-set-risk, .strategy-costs, .strategy-glossary { margin-top: 14px; }
+.strategy-set-risk > summary, .strategy-costs > summary, .strategy-glossary > summary { cursor: pointer; font-size: 13px; color: var(--n-85c); }
+.strategy-set-risk .strategy-fields, .strategy-costs .strategy-fields { margin-top: 10px; }
+
+.strategy-sort { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+.strategy-sort > :first-child { flex: 1 1 300px; min-width: 0; }
+.strategy-sort-order { flex: 0 0 auto; display: grid; gap: 4px; margin: 0; font-size: 12px; }
+.strategy-sort-order select { width: auto; margin: 0; }
+.strategy-preview-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.strategy-preview-tools input { flex: 0 1 180px; width: auto; min-width: 0; margin: 0; }
+.strategy-preview-tools button { margin: 0; }
+
+/* 試算: one row a set; the set the stock would enter by is marked. */
+.strategy-preview-decision { margin: 6px 0 10px; padding: 9px 12px; border-left: 3px solid var(--accent); background: var(--n-26b); border-radius: 4px; font-size: 13px; }
+.strategy-preview-set { margin: 0 0 8px; border: 1px solid var(--line); border-radius: 8px; padding: 0 12px; }
+.strategy-preview-set.chosen { border-color: var(--accent); }
+.strategy-preview-set > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 10px 0; cursor: pointer; font-size: 13px; }
+.strategy-preview-set > summary em { font-style: normal; font-weight: 600; }
+.strategy-preview-set .up { color: var(--red); }
+.strategy-preview-set .down { color: var(--teal); }
+.strategy-preview-set .unavailable { color: var(--gold-74); }
+.strategy-preview-set[open] { padding-bottom: 12px; }
+
+/* The bar of the strategy's actions, kept in view at the bottom. */
+.strategy-bar { position: sticky; bottom: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 14px -22px -22px; padding: 12px 22px; border-top: 1px solid var(--line); background: var(--panel); border-radius: 0 0 9px 9px; box-shadow: 0 -6px 16px var(--shade-00-a20); }
+.strategy-bar-text { flex: 1 1 320px; min-width: 0; }
+.strategy-bar-text p { margin: 0 0 3px; font-size: 13px; overflow-wrap: anywhere; }
+.strategy-bar-text small { display: block; font-size: 12px; color: var(--muted); }
+.strategy-bar-text .strategy-bar-dirty { color: var(--gold-74); }
+.strategy-bar-text .strategy-bar-problem { color: var(--red); }
+.strategy-bar .strategy-status { margin: 4px 0 0; padding: 0; border: 0; color: var(--n-85c); }
+.strategy-bar .strategy-actions { display: flex; gap: 8px; margin: 0; }
+.strategy-bar .strategy-actions button { margin: 0; padding: 9px 16px; }
+
+@container (max-width: 720px) {
+  .strategy-pool-modes { grid-template-columns: minmax(0, 1fr); }
+  .strategy-section-summary { display: none; }
+}
+@container (max-width: 420px) {
+  .strategy-section-body { padding: 4px 10px 12px; }
+  .strategy-set-panel { padding: 10px; }
+  .strategy-bar .strategy-actions { width: 100%; }
+  .strategy-bar .strategy-actions button { flex: 1 1 0; }
+}
+/* research.css narrows the editor's padding to 12px at 800px. */
+@media (max-width: 800px) {
+  .strategy-bar { margin: 14px -12px -12px; padding: 10px 12px; }
+  .strategy-bar-text p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}

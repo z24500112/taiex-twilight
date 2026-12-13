@@ -7,10 +7,16 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v12 a daily
-// backtest does not enter a stock listed within its range while the bars
-// since its listing are fewer than its conditions read back, and goes on.
-const EngineVersion = "research-v12-new-listings"
+// EngineVersion is the current research engine. From research-v13 a
+// strategy may have up to five entry and exit pairs (ConditionSet): a stock
+// enters by the first whose entry holds and leaves by that set's exit, hold
+// days, stop loss and take profit; purchases go to earlier sets first.
+const EngineVersion = "research-v13-condition-sets"
+
+// From research-v12 a daily backtest does not enter a stock listed within
+// its range while the bars since its listing are fewer than its conditions
+// read back, and goes on.
+const ListingEngineVersion = "research-v12-new-listings"
 
 // From research-v11 a held
 // stock's stock dividend, par-value change and cash capital reduction adjust
@@ -83,6 +89,69 @@ type Definition struct {
 	LastEntry     string    `json:"last_entry"`
 	Flatten       string    `json:"flatten"`
 	PoolSize      int       `json:"pool_size"`
+	// Sets are the strategy's entry and exit pairs when it has named or more
+	// than one (research-v13). Entry and Exit then hold the first's.
+	Sets []ConditionSet `json:"sets,omitempty"`
+}
+
+// MaxConditionSets is how many entry and exit pairs a strategy may have.
+const MaxConditionSets = 5
+
+// ConditionSet is one of a strategy's entry and exit pairs. A stock entered
+// by a set leaves by its exit, hold days, stop loss and take profit; a blank
+// one takes the strategy's.
+type ConditionSet struct {
+	Name       string    `json:"name,omitempty"`
+	Entry      Condition `json:"entry"`
+	Exit       Condition `json:"exit"`
+	HoldDays   *int      `json:"hold_days,omitempty"`
+	StopLoss   *float64  `json:"stop_loss,omitempty"`
+	TakeProfit *float64  `json:"take_profit,omitempty"`
+}
+
+// ResolvedSet is a condition set with the strategy's settings in its blanks.
+type ResolvedSet struct {
+	Name       string
+	Entry      Condition
+	Exit       Condition
+	HoldDays   int
+	StopLoss   float64
+	TakeProfit float64
+}
+
+// Normalize keeps Entry and Exit the first set's, for the readers of one
+// pair: screening, the stock page's check and the released engines.
+func (d *Definition) Normalize() {
+	if len(d.Sets) > 0 {
+		d.Entry, d.Exit = d.Sets[0].Entry, d.Sets[0].Exit
+	}
+}
+
+// ConditionSets are the strategy's sets in order, resolved; a strategy
+// without Sets has its Entry and Exit as its one.
+func (d Definition) ConditionSets() []ResolvedSet {
+	sets := d.Sets
+	if len(sets) == 0 {
+		sets = []ConditionSet{{Entry: d.Entry, Exit: d.Exit}}
+	}
+	out := make([]ResolvedSet, len(sets))
+	for i, s := range sets {
+		r := ResolvedSet{Name: strings.TrimSpace(s.Name), Entry: s.Entry, Exit: s.Exit, HoldDays: d.HoldDays, StopLoss: d.StopLoss, TakeProfit: d.TakeProfit}
+		if r.Name == "" {
+			r.Name = fmt.Sprintf("第 %d 套", i+1)
+		}
+		if s.HoldDays != nil {
+			r.HoldDays = *s.HoldDays
+		}
+		if s.StopLoss != nil {
+			r.StopLoss = *s.StopLoss
+		}
+		if s.TakeProfit != nil {
+			r.TakeProfit = *s.TakeProfit
+		}
+		out[i] = r
+	}
+	return out
 }
 
 func DefaultDefinition() Definition {
@@ -138,10 +207,35 @@ func (d Definition) Validate() error {
 	if d.LastEntry < "09:00" || d.Flatten > "13:24" || d.LastEntry >= d.Flatten {
 		return fmt.Errorf("停止進場時間須早於平倉時間，且介於09:00至13:24")
 	}
-	count := 0
-	for _, c := range []Condition{d.Entry, d.Exit} {
-		if e := validateCondition(c, 0, &count); e != nil {
-			return e
+	if len(d.Sets) > MaxConditionSets {
+		return fmt.Errorf("進出場條件最多 %d 套", MaxConditionSets)
+	}
+	for i, s := range d.Sets {
+		label := fmt.Sprintf("第 %d 套", i+1)
+		if len([]rune(strings.TrimSpace(s.Name))) > 40 {
+			return fmt.Errorf("%s的名稱最多 40 字", label)
+		}
+		if s.HoldDays != nil && (*s.HoldDays < 1 || *s.HoldDays > 1250) {
+			return fmt.Errorf("%s的持有天數需為 1～1250", label)
+		}
+		for _, n := range []*float64{s.StopLoss, s.TakeProfit} {
+			if n != nil && (math.IsNaN(*n) || math.IsInf(*n, 0) || *n < 0) {
+				return fmt.Errorf("%s的停損、停利需為有效非負數", label)
+			}
+		}
+		if s.StopLoss != nil && *s.StopLoss > 1 || s.TakeProfit != nil && *s.TakeProfit > 10 {
+			return fmt.Errorf("%s的停損或停利超出範圍", label)
+		}
+	}
+	for _, set := range d.ConditionSets() {
+		count := 0
+		for _, c := range []Condition{set.Entry, set.Exit} {
+			if e := validateCondition(c, 0, &count); e != nil {
+				if len(d.Sets) > 1 {
+					return fmt.Errorf("%s：%w", set.Name, e)
+				}
+				return e
+			}
 		}
 	}
 	if e := validateOperand(d.Sort); e != nil {
@@ -282,6 +376,9 @@ type Bar struct {
 	Entry           *Explanation             `json:"entry,omitempty"`
 	Exit            *Explanation             `json:"exit,omitempty"`
 	Rank            *float64                 `json:"rank,omitempty"`
+	// Sets are the second and later condition sets' entry and exit, as the
+	// snapshot computed them (research-v13).
+	Sets []SetResult `json:"sets,omitempty"`
 	Key             string                   `json:"key"`
 	Date            string                   `json:"date"`
 	Symbol          string                   `json:"symbol"`
@@ -313,4 +410,30 @@ func truth(v bool) *bool { return &v }
 func num(v any) (float64, bool) {
 	n, ok := v.(float64)
 	return n, ok && !math.IsNaN(n) && !math.IsInf(n, 0)
+}
+
+// SetResult is a condition set's entry and exit on a bar.
+type SetResult struct {
+	Entry *Explanation `json:"entry,omitempty"`
+	Exit  *Explanation `json:"exit,omitempty"`
+}
+
+// setEntry and setExit are set k's precomputed entry and exit on the bar.
+func (b Bar) setEntry(k int) *Explanation {
+	if k == 0 {
+		return b.Entry
+	}
+	if k-1 < len(b.Sets) {
+		return b.Sets[k-1].Entry
+	}
+	return nil
+}
+func (b Bar) setExit(k int) *Explanation {
+	if k == 0 {
+		return b.Exit
+	}
+	if k-1 < len(b.Sets) {
+		return b.Sets[k-1].Exit
+	}
+	return nil
 }

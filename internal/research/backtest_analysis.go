@@ -25,6 +25,9 @@ type BacktestAnalysis struct {
 	Months      []MonthReturn       `json:"months"`
 	Histogram   []ReturnBin         `json:"histogram"`
 	Reasons     []ReasonSummary     `json:"exit_reasons"`
+	// Sets sum the round trips by the condition set they entered by, when
+	// the strategy has several (research-v13).
+	Sets []SetSummary `json:"sets,omitempty"`
 	Gains       []StockContribution `json:"top_gains"`
 	Losses      []StockContribution `json:"top_losses"`
 	Diagnostics []DiagnosticSummary `json:"diagnostics"`
@@ -96,6 +99,22 @@ type RoundTrip struct {
 	Return     float64 `json:"return"`
 	HeldDays   int     `json:"held_days"`
 	Reason     string  `json:"reason"`
+	// Set is the condition set the trip entered by, named when there are
+	// several.
+	Set     int    `json:"set"`
+	SetName string `json:"set_name,omitempty"`
+}
+
+// SetSummary is a condition set's round trips.
+type SetSummary struct {
+	Set           int     `json:"set"`
+	Name          string  `json:"name"`
+	Count         int     `json:"count"`
+	Wins          int     `json:"wins"`
+	WinRate       float64 `json:"win_rate"`
+	AverageReturn float64 `json:"average_return"`
+	AverageDays   float64 `json:"average_days"`
+	Profit        float64 `json:"profit"`
 }
 
 // OpenPosition is valued at its last valid price, before the fee and tax a
@@ -167,6 +186,8 @@ type analysisInput struct {
 	positions map[string]Position
 	names     map[string]string
 	indices   map[string][]indexPoint
+	// sets name the strategy's condition sets, when it has several.
+	sets []string
 }
 
 // AnalyzeBacktest reads a backtest's steps, its open positions, the stocks'
@@ -180,6 +201,11 @@ func AnalyzeBacktest(ctx context.Context, s *store.Store, run int64) (BacktestAn
 		return BacktestAnalysis{}, err
 	}
 	in.initial = definition.InitialCash
+	if sets := definition.ConditionSets(); len(sets) > 1 {
+		for _, set := range sets {
+			in.sets = append(in.sets, set.Name)
+		}
+	}
 	json.Unmarshal(positions, &in.positions)
 	rows, err := s.DB.Query(ctx, `SELECT equity,trades FROM backtest_steps WHERE run_id=$1 ORDER BY step_key`, run)
 	if err != nil {
@@ -403,7 +429,10 @@ func analyzeBacktest(in analysisInput) BacktestAnalysis {
 			cost := buy.Shares*buy.Price + buy.Fee
 			trip := RoundTrip{Symbol: t.Symbol, Name: in.names[t.Symbol], Signal: buy.Signal, Entry: buy.Key, Exit: t.Key, ExitSignal: t.Signal,
 				Shares: t.Shares, EntryPrice: buy.Price, ExitPrice: t.Price, Cost: cost, Fees: buy.Fee + t.Fee + t.Tax,
-				Profit: *t.Profit, HeldDays: t.HeldDays, Reason: t.Reason}
+				Profit: *t.Profit, HeldDays: t.HeldDays, Reason: t.Reason, Set: buy.Set}
+			if buy.Set < len(in.sets) {
+				trip.SetName = in.sets[buy.Set]
+			}
 			if cost > 0 {
 				trip.Return = trip.Profit / cost
 			}
@@ -413,6 +442,7 @@ func analyzeBacktest(in analysisInput) BacktestAnalysis {
 	a.Trades = tradeStats(a.RoundTrips)
 	a.Histogram = returnBins(a.RoundTrips)
 	a.Reasons = reasonSummaries(a.RoundTrips)
+	a.Sets = setSummaries(a.RoundTrips, in.sets)
 	a.Gains, a.Losses = contributions(a.RoundTrips, in.names)
 	for symbol, p := range in.positions {
 		value := p.Shares * p.LastPrice
@@ -568,4 +598,37 @@ func contributions(trips []RoundTrip, names map[string]string) (gains, losses []
 		return losses[i].Profit < losses[j].Profit || losses[i].Profit == losses[j].Profit && losses[i].Symbol < losses[j].Symbol
 	})
 	return gains[:min(10, len(gains))], losses[:min(10, len(losses))]
+}
+
+// setSummaries sum the round trips by condition set, every set of a strategy
+// with several listed, in order, a set without trips with a count of 0.
+func setSummaries(trips []RoundTrip, names []string) []SetSummary {
+	if len(names) < 2 {
+		return nil
+	}
+	out := make([]SetSummary, len(names))
+	for i, name := range names {
+		out[i] = SetSummary{Set: i, Name: name}
+	}
+	for _, t := range trips {
+		if t.Set < 0 || t.Set >= len(out) {
+			continue
+		}
+		s := &out[t.Set]
+		s.Count++
+		s.Profit += t.Profit
+		s.AverageReturn += t.Return
+		s.AverageDays += float64(t.HeldDays)
+		if t.Profit > 0 {
+			s.Wins++
+		}
+	}
+	for i := range out {
+		if n := float64(out[i].Count); n > 0 {
+			out[i].WinRate = float64(out[i].Wins) / n
+			out[i].AverageReturn /= n
+			out[i].AverageDays /= n
+		}
+	}
+	return out
 }

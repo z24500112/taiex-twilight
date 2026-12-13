@@ -139,6 +139,10 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool) {
 	}
 	walk(d.Entry)
 	walk(d.Exit)
+	for _, set := range d.Sets {
+		walk(set.Entry)
+		walk(set.Exit)
+	}
 	if d.Sort.Period > 0 {
 		periods[d.Sort.Period] = true
 	}

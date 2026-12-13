@@ -61,7 +61,7 @@ export function StrategyInspector({symbol,date,cutoff,link,mode}:{
     {strategy&&!date&&<p>等待可判定的 K 線日期</p>}
     {body&&!response&&<p role="status">計算中…</p>}
     {response?.error&&<p role="alert">{response.error} <button onClick={()=>setRetry(n=>n+1)}>重試</button></p>}
-    {response?.result&&<><p>判定時間 {String(response.result.date).replace('T',' ')}</p><h4>入場</h4><ExplanationTree value={response.result.entry}/><h4>出場</h4><ExplanationTree value={response.result.exit}/></>}
+    {response?.result&&<><p>判定時間 {String(response.result.date).replace('T',' ')}</p>{(response.result.sets?.length>1?response.result.sets:[{entry:response.result.entry,exit:response.result.exit}]).map((s:Row,i:number,all:Row[])=><div key={i} className="strategy-check-set">{all.length>1&&<h4>{s.name}</h4>}<h4>入場</h4><ExplanationTree value={s.entry}/><h4>出場</h4><ExplanationTree value={s.exit}/></div>)}</>}
   </section>
 }
 const releaseState:Record<string,string>={scheduled:'等待派工或前置工作',queued:'佇列中',running:'執行中',waiting:'等待重試',paused:'已暫停',needs_input:'需要設定'}

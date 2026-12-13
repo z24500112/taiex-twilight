@@ -323,3 +323,42 @@ history still stops the backtest. A stock that traded on the emerging
 market before its listing has that history and needs no wait.
 
 The preflight lists the stocks listed within the range (`listings`).
+
+
+### Condition sets
+
+New runs use `research-v13-condition-sets`. It screens like v12, and it
+keeps v12's rules.
+
+A strategy may have up to five entry and exit pairs in `sets`. Each pair is
+a `ConditionSet`: `name`, `entry`, `exit`, and optional `hold_days`,
+`stop_loss` and `take_profit`. A blank one takes the strategy's value, and
+0 turns a stop loss or take profit off. A strategy without `sets` has its
+`entry` and `exit` as its one set. With `sets`, the site keeps `entry` and
+`exit` equal to the first set's (`Definition.Normalize`), for the readers
+of one pair: screening, the stock page and the released engines.
+
+- **Entry.** Each day a stock not held is tried against set 1, set 2, and
+  so on in order. The first set whose entry holds is the stock's, and its
+  order carries the set (`set`).
+- **A set without a value.** It decides as a single entry would. In a
+  suspension's, untraded day's or listing's window the stock is skipped, and
+  the later sets are not tried. Outside such a window the backtest stops,
+  even though a later set would hold.
+- **Exit.** A held stock leaves only by the set it entered with: that set's
+  exit, hold days, stop loss and take profit.
+- **Places.** When more stocks match than there are places, purchases go
+  to earlier sets first, and within a set by the sort value.
+- **Same results for one pair.** A strategy with one set trades exactly as
+  under v12.
+
+The snapshot computes the second and later sets' entry and exit on every
+bar (`sets` of a bar). The suspension and listing windows reach as far back
+as the longest of the sets' conditions.
+
+Trades, round trips and open positions carry `set`. The analysis names a
+round trip's set (`set_name`), and `sets` sums the round trips of each set:
+count, wins, win rate, average return, average days held and profit.
+`POST /strategies/preview` returns `sets`, every set's entry and exit on
+the day with its resolved risk settings, next to the first set's `entry`
+and `exit`.

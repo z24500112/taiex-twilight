@@ -207,6 +207,13 @@ function Charts({ a }: { a: Row }) {
             <td className={tint(r.average_return)}>{signed(r.average_return)}</td><td className={tint(r.profit)}>{money(r.profit)}</td></tr>)}</tbody></table></div>
           : <p className="small-note">尚無已平倉交易。</p>}
       </figure>
+      {a.sets?.length > 1 && <figure className="wide"><figcaption>各套進出場條件</figcaption>
+        <div className="table-scroll"><table className="backtest-compact"><thead><tr><th>套別</th><th>趟數</th><th>勝率</th><th>平均報酬</th><th>平均持有</th><th>損益合計</th></tr></thead>
+          <tbody>{a.sets.map((s: Row) => <tr key={s.set}><td>{s.name}</td><td>{fmt(s.count)}</td><td>{s.count ? pct(s.win_rate) : '—'}</td>
+            <td className={tint(s.average_return)}>{s.count ? signed(s.average_return) : '—'}</td><td>{s.count ? `${fmt(s.average_days, 1)} 天` : '—'}</td>
+            <td className={tint(s.profit)}>{money(s.profit)}</td></tr>)}</tbody></table></div>
+        <p className="small-note">股票用哪一套進場，就依那一套的出場條件與風控出場；趟數為 0 表示這一套在期間內沒有成交。</p>
+      </figure>}
       <figure className="wide"><figcaption>個股貢獻</figcaption><Contributions gains={a.top_gains || []} losses={a.top_losses || []} /></figure>
     </div>
   </div>
@@ -251,26 +258,30 @@ function Details({ id, a, names, openStock }: { id: number; a?: Row; names: Reco
 type Sort = { key: string; desc: boolean }
 function RoundTrips({ id, trips, stock }: { id: number; trips: Row[]; stock: (symbol: string, key: string) => ReactNode }) {
   const [filter, setFilter] = useState(''), [sort, setSort] = useState<Sort>({ key: 'exit', desc: true }), [page, setPage] = useState(1), [open, setOpen] = useState('')
+  const [set, setSet] = useState('')
+  // A strategy with several condition sets names each trip's.
+  const sets = useMemo(() => [...new Map(trips.filter(t => t.set_name).map(t => [t.set, t.set_name])).entries()].sort((a, b) => a[0] - b[0]), [trips])
   const rows = useMemo(() => {
-    const kept = trips.filter(t => filter === 'win' ? t.profit > 0 : filter === 'loss' ? t.profit <= 0 : true)
+    const kept = trips.filter(t => (filter === 'win' ? t.profit > 0 : filter === 'loss' ? t.profit <= 0 : true) && (set === '' || String(t.set) === set))
     return [...kept].sort((x, y) => { const a = x[sort.key], b = y[sort.key]; const c = typeof a === 'number' ? a - b : String(a).localeCompare(String(b)); return sort.desc ? -c : c })
-  }, [trips, filter, sort])
-  useEffect(() => setPage(1), [filter, sort])
+  }, [trips, filter, sort, set])
+  useEffect(() => setPage(1), [filter, sort, set])
   const pages = Math.max(1, Math.ceil(rows.length / pageSize))
   const head = (key: string, label: string) => <th aria-sort={sort.key === key ? (sort.desc ? 'descending' : 'ascending') : undefined}>
     <button className="sort-button" onClick={() => setSort({ key, desc: sort.key === key ? !sort.desc : true })}>{label}{sort.key === key ? (sort.desc ? ' ▼' : ' ▲') : ''}</button></th>
   if (!trips.length) return <p className="small-note">尚無已平倉交易。</p>
   return <>
     <div className="task-toolbar"><span className="small-note">共 {fmt(rows.length)} 趟</span>{[['', '全部'], ['win', '只看獲利'], ['loss', '只看虧損']].map(([k, v]) =>
-      <button key={k} className={filter === k ? 'selected' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}>{v}</button>)}</div>
+      <button key={k} className={filter === k ? 'selected' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}>{v}</button>)}
+      {sets.length > 1 && <select aria-label="套別" value={set} onChange={e => setSet(e.target.value)}><option value="">全部套別</option>{sets.map(([k, v]) => <option key={k} value={String(k)}>{v}</option>)}</select>}</div>
     <div className="table-scroll"><table className="backtest-trips"><thead><tr><th>股票</th>{head('entry', '進場')}{head('exit', '出場')}{head('held_days', '持有')}
-      <th>進出價</th>{head('shares', '張數')}{head('return', '報酬率')}{head('profit', '損益')}{head('reason', '出場原因')}<th aria-label="條件值" /></tr></thead>
+      <th>進出價</th>{head('shares', '張數')}{head('return', '報酬率')}{head('profit', '損益')}{head('reason', '出場原因')}{sets.length > 1 && head('set', '套別')}<th aria-label="條件值" /></tr></thead>
       <tbody>{rows.slice((page - 1) * pageSize, page * pageSize).map(t => { const key = `${t.symbol}|${t.entry}`
         return [<tr key={key}><td>{stock(t.symbol, t.entry)}</td><td>{day(t.entry)}<small>訊號 {day(t.signal)}</small></td><td>{day(t.exit)}<small>訊號 {day(t.exit_signal)}</small></td>
           <td>{fmt(t.held_days)} 天</td><td>{fmt(t.entry_price, 2)} → {fmt(t.exit_price, 2)}</td><td>{fmt(t.shares / 1000, 3)}</td>
-          <td className={tint(t.return)}>{signed(t.return)}</td><td className={tint(t.profit)}>{money(t.profit)}<small>費稅 {fmt(t.fees, 0)}</small></td><td>{t.reason}</td>
+          <td className={tint(t.return)}>{signed(t.return)}</td><td className={tint(t.profit)}>{money(t.profit)}<small>費稅 {fmt(t.fees, 0)}</small></td><td>{t.reason}</td>{sets.length > 1 && <td>{t.set_name}</td>}
           <td><button className="link-button" aria-expanded={open === key} onClick={() => setOpen(open === key ? '' : key)}>{open === key ? '收合' : '條件值'}</button></td></tr>,
-          open === key && <tr key={key + '|evidence'} className="backtest-evidence"><td colSpan={10}><Evidence id={id} trip={t} /></td></tr>]
+          open === key && <tr key={key + '|evidence'} className="backtest-evidence"><td colSpan={sets.length > 1 ? 11 : 10}><Evidence id={id} trip={t} /></td></tr>]
       })}</tbody></table></div>
     {pages > 1 && <div className="pagination"><button disabled={page <= 1} onClick={() => setPage(page - 1)}>上一頁</button><span>{page}／{pages}</span>
       <button disabled={page >= pages} onClick={() => setPage(page + 1)}>下一頁</button></div>}

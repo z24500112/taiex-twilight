@@ -212,14 +212,43 @@ func TestSitePreview(t *testing.T) {
 	}
 	f.sql(t, `UPDATE backtests SET job_id=$1 WHERE id=$2`, backtestJob, run)
 	f.sql(t, `UPDATE jobs SET state='queued' WHERE id=$1`, backtestJob)
+	// Two condition sets: 回測結果 compares them and names each trip's.
+	three := 3
+	sets := research.DefaultDefinition()
+	sets.MaxPositions, sets.Allocation, sets.HoldDays = 5, .2, 10
+	sets.Sets = []research.ConditionSet{
+		{Name: "均線多頭", Entry: sets.Entry, Exit: sets.Exit},
+		{Name: "跌深反彈", Entry: research.Condition{Op: "lt", Left: research.Operand{Field: "close"}, Right: research.Operand{Field: "sma", Period: 20}},
+			Exit: research.Condition{Op: "gt", Left: research.Operand{Field: "close"}, Right: research.Operand{Field: "sma", Period: 20}}, HoldDays: &three},
+	}
+	sets.Normalize()
+	setsRaw, _ := json.Marshal(sets)
+	var setsVersion, setsRun, setsJob int64
+	if err := f.app.S.DB.QueryRow(context.Background(), `WITH s AS (INSERT INTO strategies(user_id,name,draft) VALUES($1,'驗收兩套回測',$2) RETURNING id)
+		INSERT INTO strategy_versions(strategy_id,version,definition) SELECT id,1,$2 FROM s RETURNING id`, f.uid, setsRaw).Scan(&setsVersion); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.app.S.DB.QueryRow(context.Background(), `INSERT INTO backtests(user_id,version_id,start_date,end_date,engine_version)
+		VALUES($1,$2,current_date-365,current_date-1,$3) RETURNING id`, f.uid, setsVersion, research.EngineVersion).Scan(&setsRun); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.app.S.DB.QueryRow(context.Background(), `INSERT INTO jobs(kind,params,created_by,message,state) VALUES('backtest',
+		jsonb_build_object('run_id',$1::bigint,'fill_missing',false,'start',(current_date-365)::text,'end',(current_date-1)::text),$2,'等待資料檢查與回測','paused') RETURNING id`,
+		setsRun, f.uid).Scan(&setsJob); err != nil {
+		t.Fatal(err)
+	}
+	f.sql(t, `UPDATE backtests SET job_id=$1 WHERE id=$2`, setsJob, setsRun)
+	f.sql(t, `UPDATE jobs SET state='queued' WHERE id=$1`, setsJob)
 	backtester, stopBacktests := context.WithCancel(context.Background())
 	backtestsDone := make(chan error, 1)
 	go func() { backtestsDone <- (research.Worker{S: f.app.S}).Run(backtester) }()
 	defer func() { stopBacktests(); <-backtestsDone }()
-	for state, deadline := "", time.Now().Add(3*time.Minute); state != "completed"; time.Sleep(200 * time.Millisecond) {
-		f.app.S.DB.QueryRow(context.Background(), `SELECT state FROM jobs WHERE id=$1`, backtestJob).Scan(&state)
-		if state == "completed_with_errors" || state == "needs_input" || time.Now().After(deadline) {
-			t.Fatal("the preview's backtest", state)
+	for _, job := range []int64{backtestJob, setsJob} {
+		for state, deadline := "", time.Now().Add(3*time.Minute); state != "completed"; time.Sleep(200 * time.Millisecond) {
+			f.app.S.DB.QueryRow(context.Background(), `SELECT state FROM jobs WHERE id=$1`, job).Scan(&state)
+			if state == "completed_with_errors" || state == "needs_input" || time.Now().After(deadline) {
+				t.Fatal("the preview's backtest", job, state)
+			}
 		}
 	}
 	// A backtest waiting on the three data fills it queued, two finished:

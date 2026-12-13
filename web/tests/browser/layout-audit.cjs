@@ -130,6 +130,22 @@ const scenes = [
     await page.locator('.research-table').getByRole('button', {name: /驗收均線回測/}).click()
     await page.locator('.backtest-result .backtest-charts canvas, .backtest-result .backtest-charts svg').first().waitFor(); await settle(page)
   }},
+  {name: '策略研究-多套條件', open: async page => {
+    await openPage(page, '策略研究')
+    await page.getByRole('button', exact('＋新增一套')).click(); await page.getByRole('button', exact('＋新增一套')).click()
+    await page.getByLabel('這一套的名稱').fill('跌深反彈後站回月線的第三套條件')
+    await page.locator('.strategy-set-risk summary').click(); await settle(page)
+  }},
+  {name: '策略研究-全部收合', open: async page => {
+    await openPage(page, '策略研究')
+    for (const head of await page.locator('.strategy-section-head button').all()) await head.click()
+    await settle(page)
+  }},
+  {name: '回測結果-多套條件', open: async page => {
+    await openPage(page, '回測結果')
+    await page.locator('.research-table').getByRole('button', {name: /驗收兩套回測/}).click()
+    await page.locator('.backtest-result figcaption', {hasText: '各套進出場條件'}).waitFor(); await settle(page)
+  }},
   {name: '回測結果-等待補資料', open: async page => {
     await openPage(page, '回測結果')
     await page.locator('.research-table').getByRole('button', {name: /驗收補資料回測/}).click()
