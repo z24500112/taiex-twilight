@@ -160,7 +160,7 @@ func TestScreenLoaderMatchesSingleDayLoads(t *testing.T) {
 	}
 	f.sql(t, `INSERT INTO jobs(kind,state,params) VALUES('screening','completed','{}')`)
 	f.sql(t, `INSERT INTO screening_runs(user_id,job_id,requested_date,date,definition,engine_version,revision)
-		SELECT 1,max(id),'2026-11-06','2026-11-06','{}',$1,1 FROM jobs`, research.EngineVersion)
+		SELECT 1,max(id),'2026-11-06','2026-11-06',$2,$1,1 FROM jobs`, research.EngineVersion, screen)
 	f.sql(t, `INSERT INTO screening_run_days(run_id,date,universe) SELECT max(id),'2026-11-06','[]' FROM screening_runs`)
 	full := map[string]any{"status": "matched", "sources": json.RawMessage(whole), "revisions": payload["revisions"]}
 	f.sql(t, `INSERT INTO screening_results(run_id,date,symbol,status,payload) SELECT max(id),'2026-11-06','2330','matched',$1 FROM screening_runs`, full)
@@ -178,6 +178,15 @@ func TestScreenLoaderMatchesSingleDayLoads(t *testing.T) {
 	if err = f.app.S.DB.QueryRow(ctx, `SELECT (SELECT payload->'sources'=$1::jsonb FROM screening_results WHERE symbol='2330'),
 		(SELECT payload->'sources'=$1::jsonb FROM screening_results WHERE symbol='2331')`, string(summary)).Scan(&same, &untouched); err != nil || !same || !untouched {
 		t.Fatal(err, same, untouched)
+	}
+	// The run's definition screened both ways on every day agrees.
+	var runID int64
+	if err = f.app.S.DB.QueryRow(ctx, `SELECT max(id) FROM screening_runs`).Scan(&runID); err != nil {
+		t.Fatal(err)
+	}
+	report, err := research.CompareScreenRun(ctx, f.app.S, runID, "2026-10-19", "2026-11-06", 4, nil)
+	if err != nil || report["differ"] != 0 || report["compared"] != report["results"] || report["results"].(int) < 30 {
+		t.Fatal(err, report)
 	}
 	if err = research.CompactScreeningSources(ctx, f.app.S, func(_ int64, _ string, n int64) {
 		if n != 0 {

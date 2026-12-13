@@ -175,3 +175,154 @@ func jsonDifference(a, b []byte) string {
 	}
 	return walk("", x, y)
 }
+
+// CompareScreenRun screens a stored run's definition on every screening day
+// from start to end, each day's stocks as a new screen of that day would
+// have, both ways: each date alone, as the worker did before 2026-12-13, and
+// a stock at a time for all its dates, as it does now. It reports how many
+// results differ, apart from when each was evaluated. It only reads.
+func CompareScreenRun(ctx context.Context, s *store.Store, run int64, start, end string, workers int, progress func(done, total int)) (map[string]any, error) {
+	var d ScreenDefinition
+	var version string
+	var owner int64
+	if err := s.DB.QueryRow(ctx, `SELECT definition,engine_version,user_id FROM screening_runs WHERE id=$1`, run).Scan(&d, &version, &owner); err != nil {
+		return nil, err
+	}
+	if d.Pine != nil {
+		return nil, fmt.Errorf("Pine 選股不走這條路")
+	}
+	dates, err := ScreenDates(ctx, s, start, end)
+	if err != nil {
+		return nil, err
+	}
+	bySymbol := map[string][]screenItem{}
+	symbols := []string{}
+	items := 0
+	for _, date := range dates {
+		stocks, err := ScreenUniverse(ctx, s.DB, d, date, owner, nil)
+		if err != nil {
+			return nil, err
+		}
+		for _, inst := range stocks {
+			if bySymbol[inst.Symbol] == nil {
+				symbols = append(symbols, inst.Symbol)
+			}
+			bySymbol[inst.Symbol] = append(bySymbol[inst.Symbol], screenItem{date: date, inst: inst})
+			items++
+		}
+	}
+	definition := d.Research()
+	evaluate := func(in Input, it screenItem) []byte {
+		p := ScreenEvaluate(d, in, it.date)
+		delete(p, "evaluated_at")
+		b, _ := json.Marshal(p)
+		return b
+	}
+	type outcome struct {
+		compared, differ, statusDiffer int
+		matchedAlone, matchedRun       int
+		alone, run                     time.Duration
+		examples                       []string
+		err                            error
+	}
+	queue := make(chan string)
+	results := make(chan outcome)
+	for range workers {
+		go func() {
+			for symbol := range queue {
+				stock := bySymbol[symbol]
+				var o outcome
+				alone := make([][]byte, len(stock))
+				status := make([]string, len(stock))
+				started := time.Now()
+				for i, it := range stock {
+					in := Input{Engine: version, Instrument: it.inst, Daily: []Bar{}, Sources: []map[string]any{}}
+					if it.inst.Market != "unknown" {
+						if in, o.err = LoadScreenVersion(ctx, s, definition, it.inst, it.date, version); o.err != nil {
+							break
+						}
+					}
+					alone[i] = evaluate(in, it)
+					var p struct{ Status string }
+					json.Unmarshal(alone[i], &p)
+					status[i] = p.Status
+					if p.Status == "matched" {
+						o.matchedAlone++
+					}
+				}
+				o.alone = time.Since(started)
+				started = time.Now()
+				loader := NewScreenLoader(s, symbol, stock[len(stock)-1].date)
+				for i, it := range stock {
+					if o.err != nil {
+						break
+					}
+					in := Input{Engine: version, Instrument: it.inst, Daily: []Bar{}, Sources: []map[string]any{}}
+					if it.inst.Market != "unknown" {
+						if in, o.err = loader.Load(ctx, definition, it.inst, it.date, version); o.err != nil {
+							break
+						}
+					}
+					b := evaluate(in, it)
+					var p struct{ Status string }
+					json.Unmarshal(b, &p)
+					if p.Status == "matched" {
+						o.matchedRun++
+					}
+					o.compared++
+					if string(b) != string(alone[i]) {
+						o.differ++
+						if p.Status != status[i] {
+							o.statusDiffer++
+						}
+						if len(o.examples) < 5 {
+							o.examples = append(o.examples, fmt.Sprintf("%s %s %s", symbol, it.date, jsonDifference(alone[i], b)))
+						}
+					}
+				}
+				o.run = time.Since(started)
+				results <- o
+			}
+		}()
+	}
+	go func() {
+		defer close(queue)
+		for _, symbol := range symbols {
+			select {
+			case queue <- symbol:
+			case <-ctx.Done():
+				return
+			}
+		}
+	}()
+	var total outcome
+	examples := []string{}
+	for n := range symbols {
+		o := <-results
+		if o.err != nil && total.err == nil {
+			total.err = o.err
+		}
+		total.compared += o.compared
+		total.differ += o.differ
+		total.statusDiffer += o.statusDiffer
+		total.matchedAlone += o.matchedAlone
+		total.matchedRun += o.matchedRun
+		total.alone += o.alone
+		total.run += o.run
+		for _, e := range o.examples {
+			if len(examples) < 20 {
+				examples = append(examples, e)
+			}
+		}
+		if progress != nil {
+			progress(n+1, len(symbols))
+		}
+	}
+	if total.err != nil {
+		return nil, total.err
+	}
+	return map[string]any{"run": run, "engine_version": version, "from": dates[0], "to": dates[len(dates)-1], "days": len(dates),
+		"stocks": len(symbols), "results": items, "compared": total.compared, "differ": total.differ, "status_differ": total.statusDiffer,
+		"matched_alone": total.matchedAlone, "matched_run": total.matchedRun, "examples": examples,
+		"alone_seconds": total.alone.Seconds(), "run_seconds": total.run.Seconds()}, nil
+}

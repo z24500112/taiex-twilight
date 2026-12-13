@@ -354,6 +354,33 @@ func main() {
 		}
 		return
 	}
+	if mode == "screening-compare" {
+		// Only reads: screens a stored run's definition on every day from
+		// START to END both ways, each date alone and a stock at a time for
+		// all its dates, and reports how many results differ.
+		if len(os.Args) != 5 {
+			log.Fatal("usage: twstock screening-compare RUN START END")
+		}
+		run, err := strconv.ParseInt(os.Args[2], 10, 64)
+		if err != nil {
+			log.Fatal("usage: twstock screening-compare RUN START END")
+		}
+		started := time.Now()
+		report, err := research.CompareScreenRun(ctx, s, run, os.Args[3], os.Args[4], 12, func(done, total int) {
+			if done%100 == 0 || done == total {
+				log.Printf("已比對 %d／%d 檔（%s）", done, total, time.Since(started).Round(time.Second))
+			}
+		})
+		if err != nil {
+			log.Fatal(err)
+		}
+		report["wall_seconds"] = time.Since(started).Seconds()
+		json.NewEncoder(os.Stdout).Encode(report)
+		if report["differ"] != 0 {
+			os.Exit(1)
+		}
+		return
+	}
 	if mode == "compact-screening-sources" {
 		// Rewrites the sources of the screening results stored whole as their
 		// summary (internal/research/screen_sources.go). With "vacuum" it then
