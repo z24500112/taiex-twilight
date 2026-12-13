@@ -182,3 +182,28 @@ func TestUntradedDays(t *testing.T) {
 		t.Fatal("never entered after the window")
 	}
 }
+
+// A stock's bars begin at its listing when the first is within a week of its
+// listing date; a stock listed long before the range begins at its warm-up.
+func TestListedAt(t *testing.T) {
+	bars := []Bar{testBar("2022-08-25", 20), testBar("2022-08-26", 20)}
+	if !listedAt("2022-08-25", bars) || !listedAt("2022-08-22", bars) {
+		t.Fatal("listed at its first bar")
+	}
+	if listedAt("1997-04-16", bars) || listedAt("", bars) || listedAt("2022-08-26", bars) || listedAt("2022-08-25", nil) {
+		t.Fatal("not listed at its first bar")
+	}
+	if newListings(CorporateEngineVersion) || !newListings(EngineVersion) || !corporateActions(EngineVersion) || !untradedDays(EngineVersion) {
+		t.Fatal("research-v12 adds new listings to research-v11's rules")
+	}
+	p := NewPortfolio(DefaultDefinition())
+	b := testBar("2022-08-25", 20)
+	b.Values = map[string]any{listingWindowMark: true}
+	if g := p.window(b, "entry", "計算範圍不足，當天不進場"); g.Code != "listing_entry" || g.Message != "上市後計算範圍不足，當天不進場" {
+		t.Fatal(g)
+	}
+	p.UntradedDays = true
+	if g := p.window(testBar("2022-08-25", 20), "exit", "x"); g.Code != "suspension_exit" || g.Message != "停牌或一般交易時段無成交後x" {
+		t.Fatal(g)
+	}
+}

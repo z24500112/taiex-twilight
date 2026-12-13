@@ -296,3 +296,30 @@ A member's 選股範本, 策略 and Pine 腳本 are their own until they share o
 Only the owner reads a private item, and only the owner edits, shares, deletes,
 publishes or backtests an item, shared or not: anyone else gets 404. Stopping
 sharing or deleting hides an item again; the copies made of it stay.
+
+
+### Stocks listed within the range
+
+New runs use `research-v12-new-listings`. It screens like v11, and it keeps
+v11's rules.
+
+A stock listed within the range, with no prices before its listing, has
+too few bars at first for its conditions. For example, 3715 was listed on
+2022-08-25 when 6251 became a holding company. Its Bollinger and moving
+average conditions have no value for its first 19 trading days. Before v12
+this stops the backtest on its first day.
+
+Under v12 the backtest goes on. A stock's bars begin at its listing when
+the first bar is within a week of its listing date. While its bars are fewer
+than the reach the suspension rules use, a condition without a value
+follows those rules:
+
+- An entry condition or sort value without a value: the stock is not
+  entered (`listing_entry`).
+- An exit condition without a value: a held stock is kept (`listing_exit`).
+
+A stock listed before the range begins at its warm-up, so a gap in its
+history still stops the backtest. A stock that traded on the emerging
+market before its listing has that history and needs no wait.
+
+The preflight lists the stocks listed within the range (`listings`).

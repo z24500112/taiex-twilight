@@ -32,6 +32,9 @@ type Preflight struct {
 	// Untraded are the stocks with days of no regular-session trades (odd
 	// lots only) in the range or the 60 days before it: how many, when.
 	Untraded []map[string]any `json:"untraded"`
+	// Listings are the stocks listed within the range with no prices before
+	// their listing: their first bars cannot fill the conditions' reach.
+	Listings []map[string]any `json:"listings"`
 }
 
 var FieldDataset = map[string]string{
@@ -79,6 +82,9 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 		return out, e
 	}
 	if e = listUntraded(ctx, s, &out, inst, start, end, version); e != nil {
+		return out, e
+	}
+	if e = listListings(ctx, s, &out, inst, start, end, version); e != nil {
 		return out, e
 	}
 	if len(inst) == 0 {
@@ -281,5 +287,41 @@ func listUntraded(ctx context.Context, s *store.Store, out *Preflight, inst []In
 		rule = "這些日子會讓回測停止並標示不完整"
 	}
 	out.Warnings = append(out.Warnings, fmt.Sprintf("區間內有 %d 檔股票共 %d 天一般交易時段無成交（只有零股成交）：%s。%s。", len(rows), days, strings.Join(listed, "、"), rule))
+	return nil
+}
+
+// listListings records the stocks listed within the range with no prices
+// before their listing. research-v12 does not enter them while their bars
+// are fewer than the conditions read back; before it they stop the backtest.
+func listListings(ctx context.Context, s *store.Store, out *Preflight, inst []Instrument, start, end, version string) error {
+	symbols := make([]string, len(inst))
+	for i, in := range inst {
+		symbols[i] = in.Symbol
+	}
+	rows, err := s.JSON(ctx, `SELECT jsonb_build_object('symbol',i.symbol,'name',i.name,'listed',i.listed_on)
+		FROM instruments i WHERE i.symbol=ANY($1) AND i.listed_on BETWEEN $2::date AND $3::date
+		AND NOT EXISTS(SELECT 1 FROM prices p WHERE p.symbol=i.symbol AND p.date<i.listed_on)
+		ORDER BY i.listed_on,i.symbol`, symbols, start, end)
+	if err != nil {
+		return err
+	}
+	out.Listings = rows
+	if len(rows) == 0 {
+		return nil
+	}
+	listed := []string{}
+	for _, r := range rows {
+		if len(listed) < 10 {
+			listed = append(listed, fmt.Sprintf("%s %s %s", text(r["symbol"]), text(r["name"]), text(r["listed"])))
+		}
+	}
+	if len(rows) > 10 {
+		listed = append(listed, "等")
+	}
+	rule := "上市後的 K 棒不足條件所需的長度時不進場"
+	if !newListings(version) {
+		rule = "上市初期條件算不出來，回測會停止並標示不完整"
+	}
+	out.Warnings = append(out.Warnings, fmt.Sprintf("區間內有 %d 檔股票在期間內上市、上市前沒有行情：%s。%s。", len(rows), strings.Join(listed, "、"), rule))
 	return nil
 }

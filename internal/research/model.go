@@ -7,11 +7,16 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v11 a held
+// EngineVersion is the current research engine. From research-v12 a daily
+// backtest does not enter a stock listed within its range while the bars
+// since its listing are fewer than its conditions read back, and goes on.
+const EngineVersion = "research-v12-new-listings"
+
+// From research-v11 a held
 // stock's stock dividend, par-value change and cash capital reduction adjust
 // its shares and cash, from their evidence checked against the exchange's
 // prices (portfolio.go corporateAction), instead of stopping the backtest.
-const EngineVersion = "research-v11-corporate-actions"
+const CorporateEngineVersion = "research-v11-corporate-actions"
 
 // From research-v10 a daily backtest treats a day without regular-session
 // trades (odd lots only, so no close) as it treats a suspended day.

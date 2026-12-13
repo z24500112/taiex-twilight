@@ -168,6 +168,7 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 			return e
 		}
 		entryReach, exitReach := suspensionReach(d, d.Entry, Condition{Left: d.Sort}), suspensionReach(d, d.Exit)
+		listing := newListings(version) && listedAt(inst.Listed, in.Daily)
 		saveErr := func() error {
 			data := [][]any{}
 			add := func(kind string, bars []Bar, calculate bool) {
@@ -199,6 +200,17 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 						}
 						if pausedWithin(bars, i, exitReach, untradedDays(version)) {
 							v[exitWindowMark] = true
+						}
+						// A stock listed within the range: its first bars
+						// are fewer than the conditions read back.
+						if kind == "daily" && listing && i < max(entryReach, exitReach) {
+							v[listingWindowMark] = true
+							if i < entryReach {
+								v[entryWindowMark] = true
+							}
+							if i < exitReach {
+								v[exitWindowMark] = true
+							}
 						}
 					}
 					b.Values = v

@@ -5,6 +5,7 @@ import (
 	"math"
 	"sort"
 	"strings"
+	"time"
 )
 
 type Position struct {
@@ -334,7 +335,7 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 				s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_exit", "出場條件含缺漏或暖機不足；不能把未知當作不出場"})
 				return
 			}
-			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_exit", p.pauses() + "後計算範圍不足，出場條件暫不判斷；停損、停利與持有天數照常"})
+			s.Diagnostics = append(s.Diagnostics, p.window(b, "exit", "計算範圍不足，出場條件暫不判斷；停損、停利與持有天數照常"))
 		}
 		reason := "出場條件"
 		exit := ex.Result != nil && *ex.Result
@@ -365,7 +366,7 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 	}
 	if entry.Result == nil {
 		if p.suspensionWindow(d, bars, i, entryWindowMark, d.Entry, Condition{Left: d.Sort}) {
-			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_entry", p.pauses() + "後計算範圍不足，當天不進場"})
+			s.Diagnostics = append(s.Diagnostics, p.window(b, "entry", "計算範圍不足，當天不進場"))
 			return
 		}
 		p.Failed = true
@@ -382,7 +383,7 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 	}
 	if !ok {
 		if p.suspensionWindow(d, bars, i, entryWindowMark, d.Entry, Condition{Left: d.Sort}) {
-			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_entry", p.pauses() + "後排序值無法計算，當天不進場"})
+			s.Diagnostics = append(s.Diagnostics, p.window(b, "entry", "排序值無法計算，當天不進場"))
 			return
 		}
 		p.Failed = true
@@ -405,6 +406,28 @@ func (p *Portfolio) suspensionWindow(d Definition, bars []Bar, i int, mark strin
 	return bars[i].Values[mark] == true || pausedWithin(bars, i, suspensionReach(d, conditions...), p.UntradedDays)
 }
 
+// window is the diagnostic of a condition without a value on a day a
+// suspension, an untraded day or (research-v12) the stock's listing lies in
+// its reach: listing_entry／listing_exit after a listing,
+// suspension_entry／suspension_exit otherwise.
+func (p *Portfolio) window(b Bar, side, text string) Diagnostic {
+	if b.Values[listingWindowMark] == true {
+		return Diagnostic{b.Symbol, b.Key, "listing_" + side, "上市後" + text}
+	}
+	return Diagnostic{b.Symbol, b.Key, "suspension_" + side, p.pauses() + "後" + text}
+}
+
+// listedAt: whether bars begin at the stock's listing, within a week of its
+// listing date; a stock listed before the range begins at the warm-up.
+func listedAt(listed string, bars []Bar) bool {
+	if listed == "" || len(bars) == 0 {
+		return false
+	}
+	l, e1 := time.Parse("2006-01-02", listed)
+	f, e2 := time.Parse("2006-01-02", bars[0].Date)
+	return e1 == nil && e2 == nil && !f.Before(l) && f.Sub(l) <= 7*24*time.Hour
+}
+
 // pauses names the days a backtest goes on past.
 func (p *Portfolio) pauses() string {
 	if p.UntradedDays {
@@ -422,8 +445,9 @@ func untraded(b Bar) bool {
 // The marks a backtest's snapshot leaves on a day whose entry (with the sort
 // value) or exit conditions read back over a suspended day.
 const (
-	entryWindowMark = "suspension_entry_window"
-	exitWindowMark  = "suspension_exit_window"
+	entryWindowMark   = "suspension_entry_window"
+	exitWindowMark    = "suspension_exit_window"
+	listingWindowMark = "listing_window"
 )
 
 // suspensionReach is how far back to look for a suspension: twice the
