@@ -3,6 +3,7 @@ import { fmt, labels, timeText, type Row } from '../api'
 import { publicText } from '../display'
 import { useResource } from './DataHooks'
 import { JobRetrySchedule } from './JobRetrySchedule'
+import { jobStateText } from './JobFill'
 import { TaskSummary } from './WorkbenchTools'
 import './MyTasks.css'
 
@@ -46,8 +47,8 @@ export function MyTasks({ jobsData, page, pageSize, state, kind, search, onPage,
    {jobsData.loading && !jobsData.data && <p className="loading-row" role="status">讀取我的任務…</p>}
    <div className="jobs-list" aria-busy={jobsData.loading}>
     {jobsData.data?.items?.map((item: Row) => <div className="job-row" key={item.id}>
-     <div className="job-main"><div className="job-title"><button className="link-button" aria-expanded={selected === item.id} aria-controls="my-task-detail" onClick={e => { opener.current = e.currentTarget; setSelected(selected === item.id ? null : item.id) }}>{labels[item.kind]}<small>#{item.id}</small></button><span className={'badge ' + item.state}>{labels[item.state]}</span></div>
-      <p>{publicText(item.message || '等待執行')}</p><JobRetrySchedule state={item.state} nextRun={item.next_run} serverTime={jobsData.data?.server_time}/><Progress job={item}/>
+     <div className="job-main"><div className="job-title"><button className="link-button" aria-expanded={selected === item.id} aria-controls="my-task-detail" onClick={e => { opener.current = e.currentTarget; setSelected(selected === item.id ? null : item.id) }}>{labels[item.kind]}<small>#{item.id}</small></button><span className={'badge ' + item.state}>{jobStateText(item)}</span></div>
+      <p>{publicText(item.message || '等待執行')}</p><JobRetrySchedule state={item.state} nextRun={item.next_run} serverTime={jobsData.data?.server_time} fill={item.fill}/><Progress job={item}/>
      </div><div className="my-task-updated">更新於 <time dateTime={item.updated_at}>{timeText(item.updated_at)}</time></div>
     </div>)}
    </div>
@@ -59,8 +60,8 @@ export function MyTasks({ jobsData, page, pageSize, state, kind, search, onPage,
    <div className="panel-body">
     {detail.error && <p className="notice error" role="alert">{publicText(detail.error)}</p>}
     {detail.loading && !job && <p role="status">讀取任務明細…</p>}
-    {job && <><div className="job-title"><strong>{labels[job.kind]}</strong><span className={'badge ' + job.state}>{labels[job.state]}</span></div><p className="my-task-message">{publicText(job.message || '等待執行')}</p><Progress job={job}/>
-     <JobRetrySchedule state={job.state} nextRun={job.next_run} serverTime={job.server_time}/>
+    {job && <><div className="job-title"><strong>{labels[job.kind]}</strong><span className={'badge ' + job.state}>{jobStateText(job)}</span></div><p className="my-task-message">{publicText(job.message || '等待執行')}</p><Progress job={job}/>
+     <JobRetrySchedule state={job.state} nextRun={job.next_run} serverTime={job.server_time} fill={job.fill}/>
      <dl className="my-task-meta"><div><dt>建立時間（台北）</dt><dd>{timeText(job.created_at)}</dd></div><div><dt>最後更新（台北）</dt><dd>{timeText(job.updated_at)}</dd></div></dl>
      {job.params?.run_id > 0 && (job.kind === 'screening' ? <a className="button" href={`/?screen_run=${job.params.run_id}`}>查看選股結果</a> : <button onClick={() => onBacktest(job.params.run_id)}>查看回測結果</button>)}
     </>}

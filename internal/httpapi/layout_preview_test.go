@@ -222,6 +222,16 @@ func TestSitePreview(t *testing.T) {
 			t.Fatal("the preview's backtest", state)
 		}
 	}
+	// A backtest waiting on the three data fills it queued, two finished:
+	// waiting till tomorrow, so the worker leaves it be.
+	f.sql(t, `WITH s AS (INSERT INTO strategies(user_id,name,draft) VALUES($1,'驗收補資料回測',$2) RETURNING id),
+	v AS (INSERT INTO strategy_versions(strategy_id,version,definition) SELECT id,1,$2 FROM s RETURNING id),
+	b AS (INSERT INTO backtests(user_id,version_id,start_date,end_date,engine_version) SELECT $1,id,current_date-200,current_date-1,$3 FROM v RETURNING id),
+	f AS (INSERT INTO jobs(kind,state,params,message) SELECT 'datasets',s,'{"purpose":"backtest"}','匯入完成' FROM unnest(ARRAY['completed','completed','queued']) s RETURNING id)
+	INSERT INTO jobs(kind,state,params,created_by,message,next_run) SELECT 'backtest','waiting',
+		jsonb_build_object('run_id',(SELECT id FROM b),'fill_missing',true,'dependencies',(SELECT jsonb_agg(id) FROM f)),$1,
+		'等待 1 個資料補抓工作；缺漏明細見回測報告',now()+interval '1 day'`, f.uid, backtestRaw, research.EngineVersion)
+	f.sql(t, `UPDATE backtests b SET job_id=j.id FROM jobs j WHERE j.kind='backtest' AND (j.params->>'run_id')::bigint=b.id AND b.job_id IS NULL`)
 	mux := http.NewServeMux()
 	mux.Handle("/", f.app.Handler())
 	base, _ := url.Parse(f.srv.URL)

@@ -115,6 +115,37 @@ const percent = v => (v > 0 ? '+' : '') + (v * 100).toLocaleString('zh-TW', {min
     await page.waitForTimeout(300)
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'the page fits a phone')
     await shot('backtest-result-390')
+
+    // A backtest waiting on the data fills it queued says so, with how far
+    // they are, and the task list shows their progress, not a retry.
+    await page.setViewportSize({width: 1440, height: 1000})
+    const waitingRun = list.find(r => r.name === '驗收補資料回測')
+    assert.ok(waitingRun && waitingRun.state === 'waiting' && waitingRun.fill.total === 3, JSON.stringify(waitingRun))
+    const row = page.locator('.research-table tbody tr').filter({has: page.getByRole('button', {name: /驗收補資料回測/})})
+    assert.match(await row.innerText(), /等待補資料/)
+    assert.match(await row.locator('.fill-progress').innerText(), /補資料 2／3/)
+    await row.getByRole('button', {name: /驗收補資料回測/}).click()
+    const head = page.locator('.backtest-result .backtest-head')
+    await head.locator('.fill-progress').waitFor()
+    assert.equal(await head.locator('.backtest-state').innerText(), '等待補資料')
+    assert.match(await head.locator('.fill-progress').innerText(), /補資料 2／3[\s\S]*補完後會自動開始回測/)
+    assert.equal(await head.getByRole('progressbar', {name: '補資料進度'}).getAttribute('aria-valuenow'), '2')
+    await shot('backtest-waiting')
+    // The sidebar's closed groups open one at a time: the list shifts as each does.
+    for (let i = 0; i < 5; i++) {
+      const group = page.locator('aside.sidebar [aria-expanded="false"]').first()
+      if (!await group.count()) break
+      await group.click().catch(() => {})
+    }
+    await page.locator('aside.sidebar').getByRole('button', exact('資料中心')).first().click()
+    await page.getByRole('button', exact('排程任務')).click()
+    await page.getByRole('group', {name: '工作範圍'}).getByRole('button', exact('使用者任務')).click()
+    const line = page.locator('.job-line').filter({hasText: '#' + waitingRun.job_id})
+    await line.waitFor()
+    assert.equal(await line.locator('.badge').innerText(), '等待補資料')
+    assert.match(await line.locator('.fill-progress').innerText(), /補資料 2／3/)
+    assert.equal(await line.locator('.job-retry-schedule, .job-retry-inline').count(), 0, 'no retry countdown for a backtest waiting on its fills')
+    await shot('backtest-waiting-task')
     assert.deepEqual(errors, [])
     console.log(JSON.stringify({run: run.id, trips: perf.closed_trades, ok: true}))
   } catch (e) {

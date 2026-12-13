@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
+import { type Row } from '../api'
 import { countdownText, retryClockAnchor, retryClockNow, retrySeconds, retryTimeText } from '../jobs'
+import { FillProgress } from './JobFill'
 
 interface Props {
   state: string
@@ -7,10 +9,13 @@ interface Props {
   serverTime?: string | null
   // One line inside a list row instead of the boxed schedule.
   compact?: boolean
+  // A backtest's data fills (fillProgress): their progress, not a retry.
+  fill?: Row | null
 }
 export function JobRetrySchedule(props: Props) {
   // A paused job can retain an old next_run; it is not an automatic retry schedule.
   if (props.state !== 'waiting') return null
+  if (props.fill?.total) return <FillProgress fill={props.fill} compact={props.compact}/>
   return <WaitingSchedule nextRun={props.nextRun} serverTime={props.serverTime} compact={props.compact}/>
 }
 function WaitingSchedule({ nextRun, serverTime, compact }: Omit<Props, 'state'>) {

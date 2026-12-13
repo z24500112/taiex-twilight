@@ -7,6 +7,7 @@ import { Term } from './Glossary'
 import { EChart } from './EChart'
 import { useManageData } from './Membership'
 import { ExplanationTree, PreflightView } from './Strategies'
+import { FillProgress, jobStateText, waitingOnFills } from './JobFill'
 import './Backtests.css'
 
 const types: Row = { intraday: '當沖', short: '短線', swing: '波段' }
@@ -71,7 +72,7 @@ export function Backtests({ initialID, openStock }: { initialID?: number; openSt
             onChange={e => setCompare(e.target.checked ? [...compare, r.id] : compare.filter(v => v !== r.id))} /></td>
           <td><button className="link-button" onClick={() => setSelected(r.id)}>{r.name} · v{r.version}<small>#{r.id}{r.strategy_deleted ? ' · 策略已刪除' : ''}</small></button></td>
           <td>{types[r.type]}<small>{r.start}～{r.end}</small></td>
-          <td>{labels[r.state] || r.state}<small>{publicText(r.message)}</small></td><td>{r.done}／{r.total}</td></tr>)}</tbody></table></div>
+          <td>{jobStateText(r)}<small>{publicText(r.message)}</small>{waitingOnFills(r) && <FillProgress fill={r.fill} compact />}</td><td>{r.done}／{r.total}</td></tr>)}</tbody></table></div>
       {!list.data?.items?.length && <p className="panel-body">尚無回測；請在策略研究發布版本並建立回測。</p>}
       <div className="pagination"><button disabled={page <= 1} onClick={() => setPage(page - 1)}>上一頁</button><span>{page}／{list.data?.total_pages || 1}</span>
         <button disabled={page >= (list.data?.total_pages || 1)} onClick={() => setPage(page + 1)}>下一頁</button></div></section>
@@ -111,9 +112,10 @@ function BacktestResult({ id, openStock }: { id: number; openStock: (symbol: str
         <h2>{d.name} · 版本{d.version}{d.strategy_deleted && <small className="quiet-label">（策略已刪除）</small>}</h2>
         <p className="backtest-meta"><span>#{id}</span><span>{types[d.definition?.type] || ''}</span><span>{d.start_date?.slice(0, 10)}～{d.end_date?.slice(0, 10)}</span>
           <span className={`backtest-state ${d.state === 'completed' && perf.complete ? 'ok' : d.state === 'completed_with_errors' || d.result && !perf.complete ? 'warn' : ''}`}>
-            {d.state === 'completed' && perf.complete ? '完整績效' : d.result && !perf.complete ? '未完整' : labels[d.state] || d.state}</span>
+            {d.state === 'completed' && perf.complete ? '完整績效' : d.result && !perf.complete ? '未完整' : jobStateText(d)}</span>
           {d.engine_version && <span className="quiet-label">{d.engine_version}</span>}</p>
         <p className="small-note">{publicText(d.message)}</p>
+        {waitingOnFills(d) && <FillProgress fill={d.fill} />}
       </div>
       <div className="backtest-actions">
         {canManage && ['running', 'queued', 'waiting'].includes(d.state) && <button onClick={() => post(`/jobs/${d.job_id}/control`, { action: 'pause' }).then(() => detail.reload())}>暫停</button>}

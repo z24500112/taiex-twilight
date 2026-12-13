@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { dateText, fmt, labels, timeText, type Row } from '../api'
 import { publicText } from '../display'
 import { JobRetrySchedule } from './JobRetrySchedule'
+import { jobStateText } from './JobFill'
 import './JobList.css'
 
 // What a job is for, beside its kind: the scheduler and recovery paths set a
@@ -66,13 +67,13 @@ export function JobList({ items, serverTime, selected, onSelect, onControl, data
           <small>#{j.id}</small>
           {purpose && <span className="job-tag">{purpose}</span>}
           {user && j.creator && <span className="job-tag job-owner" title="建立者">{icon('users', 11)}{j.creator}</span>}
-          <span className={'badge ' + state}>{labels[state] || state}</span>
+          <span className={'badge ' + state}>{j.resolved_at ? labels[state] || state : jobStateText(j)}</span>
         </div>
         <p className="job-line-detail" title={[subject, publicText(j.resolution || j.message || '')].filter(Boolean).join('\n')}>
           {subject && <span className="job-subject">{subject}</span>}
           <span>{publicText(j.resolution || j.message || '等待背景程序處理')}</span>
         </p>
-        <JobRetrySchedule state={j.state} nextRun={j.next_run} serverTime={serverTime} compact/>
+        <JobRetrySchedule state={j.state} nextRun={j.next_run} serverTime={serverTime} compact fill={j.fill}/>
       </div>
       <div className="job-line-progress" title={`${fmt(j.done)} / ${fmt(j.total)} 項`}>
         <div role="progressbar" aria-label="完成進度" aria-valuemin={0} aria-valuemax={100} aria-valuenow={j.total ? Math.round(percent) : undefined}><i style={{ width: percent + '%' }}/></div>

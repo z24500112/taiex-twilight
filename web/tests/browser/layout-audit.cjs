@@ -127,8 +127,13 @@ const scenes = [
   }},
   {name: '回測結果-明細', open: async page => {
     await openPage(page, '回測結果')
-    await page.locator('.research-table').getByRole('button').first().click()
+    await page.locator('.research-table').getByRole('button', {name: /驗收均線回測/}).click()
     await page.locator('.backtest-result .backtest-charts canvas, .backtest-result .backtest-charts svg').first().waitFor(); await settle(page)
+  }},
+  {name: '回測結果-等待補資料', open: async page => {
+    await openPage(page, '回測結果')
+    await page.locator('.research-table').getByRole('button', {name: /驗收補資料回測/}).click()
+    await page.locator('.backtest-result .fill-progress').waitFor(); await settle(page)
   }},
   {name: '對話框-快速套用', open: async page => { await openPage(page, '快速選股'); await page.getByRole('button', exact('快速套用')).click(); await page.getByRole('dialog', {name: '快速套用條件'}).waitFor(); await settle(page) }},
   {name: '對話框-我的帳號', open: async page => { await page.getByRole('button', {name: /我的帳號/}).first().click(); await settle(page) }},
