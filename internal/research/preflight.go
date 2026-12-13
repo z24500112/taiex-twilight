@@ -29,6 +29,9 @@ type Preflight struct {
 	// Suspensions are the trading suspensions of the backtest's stocks in its
 	// range, or close enough before it to reach its first days' conditions.
 	Suspensions []map[string]any `json:"suspensions"`
+	// Untraded are the stocks with days of no regular-session trades (odd
+	// lots only) in the range or the 60 days before it: how many, when.
+	Untraded []map[string]any `json:"untraded"`
 }
 
 var FieldDataset = map[string]string{
@@ -73,6 +76,9 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 	}
 	out.Symbols = len(inst)
 	if e = listSuspensions(ctx, s, &out, inst, start, end, version); e != nil {
+		return out, e
+	}
+	if e = listUntraded(ctx, s, &out, inst, start, end, version); e != nil {
 		return out, e
 	}
 	if len(inst) == 0 {
@@ -237,5 +243,43 @@ func listSuspensions(ctx context.Context, s *store.Store, out *Preflight, inst [
 		rule = "這些股票復牌後計算範圍不足時，回測會停止並標示不完整"
 	}
 	out.Warnings = append(out.Warnings, fmt.Sprintf("區間內有停牌：%s。%s。", strings.Join(listed, "；"), rule))
+	return nil
+}
+
+// listUntraded records the stocks' days without regular-session trades: a
+// price row whose prices are 0 while odd lots traded. research-v10 treats
+// them as suspended days; before it they stop the backtest.
+func listUntraded(ctx context.Context, s *store.Store, out *Preflight, inst []Instrument, start, end, version string) error {
+	symbols := make([]string, len(inst))
+	for i, in := range inst {
+		symbols[i] = in.Symbol
+	}
+	rows, err := s.JSON(ctx, `SELECT jsonb_build_object('symbol',p.symbol,'name',i.name,'days',count(*),'from',min(p.date),'to',max(p.date))
+		FROM prices p JOIN instruments i ON i.symbol=p.symbol
+		WHERE p.symbol=ANY($1) AND p.date BETWEEN $2::date-60 AND $3::date AND p.close<=0 AND p.volume>0
+		GROUP BY p.symbol,i.name ORDER BY count(*) DESC,p.symbol`, symbols, start, end)
+	if err != nil {
+		return err
+	}
+	out.Untraded = rows
+	if len(rows) == 0 {
+		return nil
+	}
+	days := 0
+	listed := []string{}
+	for _, r := range rows {
+		days += int(number(r["days"]))
+		if len(listed) < 10 {
+			listed = append(listed, fmt.Sprintf("%s %s %d 天", text(r["symbol"]), text(r["name"]), int(number(r["days"]))))
+		}
+	}
+	if len(rows) > 10 {
+		listed = append(listed, "等")
+	}
+	rule := "這些日子不交易；計算範圍因此不足的日子不進場，持有中的股票只依停損、停利與持有天數出場"
+	if !untradedDays(version) {
+		rule = "這些日子會讓回測停止並標示不完整"
+	}
+	out.Warnings = append(out.Warnings, fmt.Sprintf("區間內有 %d 檔股票共 %d 天一般交易時段無成交（只有零股成交）：%s。%s。", len(rows), days, strings.Join(listed, "、"), rule))
 	return nil
 }

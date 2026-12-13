@@ -46,6 +46,9 @@ type Portfolio struct {
 	// SuspensionWindows: research-v9 goes on past a condition a trading
 	// suspension leaves without a value (suspensionWindow).
 	SuspensionWindows bool `json:"suspension_windows,omitempty"`
+	// UntradedDays: research-v10 counts a day without regular-session
+	// trades as a suspended one (untraded).
+	UntradedDays bool `json:"untraded_days,omitempty"`
 }
 type Trade struct {
 	Symbol   string      `json:"symbol"`
@@ -306,7 +309,7 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 				s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_exit", "出場條件含缺漏或暖機不足；不能把未知當作不出場"})
 				return
 			}
-			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_exit", "停牌後計算範圍不足，出場條件暫不判斷；停損、停利與持有天數照常"})
+			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_exit", p.pauses() + "後計算範圍不足，出場條件暫不判斷；停損、停利與持有天數照常"})
 		}
 		reason := "出場條件"
 		exit := ex.Result != nil && *ex.Result
@@ -337,7 +340,7 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 	}
 	if entry.Result == nil {
 		if p.suspensionWindow(d, bars, i, entryWindowMark, d.Entry, Condition{Left: d.Sort}) {
-			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_entry", "停牌後計算範圍不足，當天不進場"})
+			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_entry", p.pauses() + "後計算範圍不足，當天不進場"})
 			return
 		}
 		p.Failed = true
@@ -354,7 +357,7 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 	}
 	if !ok {
 		if p.suspensionWindow(d, bars, i, entryWindowMark, d.Entry, Condition{Left: d.Sort}) {
-			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_entry", "停牌後排序值無法計算，當天不進場"})
+			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_entry", p.pauses() + "後排序值無法計算，當天不進場"})
 			return
 		}
 		p.Failed = true
@@ -374,7 +377,21 @@ func (p *Portfolio) suspensionWindow(d Definition, bars []Bar, i int, mark strin
 	if !p.SuspensionWindows || d.Type == "intraday" {
 		return false
 	}
-	return bars[i].Values[mark] == true || suspendedWithin(bars, i, suspensionReach(d, conditions...))
+	return bars[i].Values[mark] == true || pausedWithin(bars, i, suspensionReach(d, conditions...), p.UntradedDays)
+}
+
+// pauses names the days a backtest goes on past.
+func (p *Portfolio) pauses() string {
+	if p.UntradedDays {
+		return "停牌或一般交易時段無成交"
+	}
+	return "停牌"
+}
+
+// untraded: a day the stock traded only odd lots, a price row without a
+// regular-session price and not a confirmed day without trades.
+func untraded(b Bar) bool {
+	return b.Gap && !b.MissingPriceRow && b.Volume > 0
 }
 
 // The marks a backtest's snapshot leaves on a day whose entry (with the sort
@@ -395,9 +412,11 @@ func suspensionReach(d Definition, conditions ...Condition) int {
 	return max(2*n, 40)
 }
 
-func suspendedWithin(bars []Bar, i, n int) bool {
+// pausedWithin: a suspended day, or with untradedDays an untraded one, among
+// the n bars to bars[i].
+func pausedWithin(bars []Bar, i, n int, untradedDays bool) bool {
 	for j := i; j >= 0 && j > i-n; j-- {
-		if bars[j].Values["suspended"] == true {
+		if bars[j].Values["suspended"] == true || untradedDays && untraded(bars[j]) {
 			return true
 		}
 	}
@@ -460,8 +479,12 @@ func DailyStep(p *Portfolio, d Definition, inputs map[string]Input, date string)
 			indices[symbol] = i
 			b := in.Daily[i]
 			if b.Gap && b.Values["suspended"] != true && hasMarket(d, b.Market) {
-				p.Failed = true
-				s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "daily_gap", "市場交易日缺有效行情且沒有停牌證據；停止而不縮短區間"})
+				if p.UntradedDays && untraded(b) {
+					s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "untraded_day", "一般交易時段無成交（只有零股），當天不交易"})
+				} else {
+					p.Failed = true
+					s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "daily_gap", "市場交易日缺有效行情且沒有停牌證據；停止而不縮短區間"})
+				}
 			}
 		}
 	}

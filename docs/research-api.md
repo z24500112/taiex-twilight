@@ -179,8 +179,8 @@ their original rule. `research-v8-p2-horns` screens and tests the same way.
 
 ### Trading suspensions in a backtest
 
-New runs use `research-v9-suspension-windows`. It screens like
-`research-v8-p2-horns`. The difference is in daily backtests.
+`research-v9-suspension-windows` screens like `research-v8-p2-horns`.
+The difference is in daily backtests.
 
 A suspended day has no price row. An indicator restarts its warm-up after
 it. On the days after a stock resumes, its conditions can still lack values.
@@ -197,6 +197,25 @@ suspended day. It reads back twice the condition's reach, at least 40 bars.
 
 Any other missing value still stops the backtest. A daily gap without
 evidence of a suspension stops it too.
+
+### Days without regular-session trades
+
+New runs use `research-v10-untraded-days`. It screens like v9.
+
+On some days a thinly traded stock has no regular-session trades, only odd
+lots. The exchange's row for such a day has prices of 0 and a small volume,
+so the day has no close.
+
+- Under v9 such a day is a daily gap without a suspension, and it stops the
+  backtest.
+- Under v10 it counts as a suspended day:
+  - The stock is not traded that day (`untraded_day`). A pending order waits.
+  - A held stock keeps its last valid price.
+  - The days whose conditions read back over it follow the suspension rules
+    above (`suspension_entry`, `suspension_exit`).
+
+The preflight lists the stocks with such days (`untraded`). It covers the
+range and the 60 days before it.
 
 The preflight lists the stocks' suspensions in `suspensions`. These are the
 suspensions in the range, and those that ended within 60 days before it.

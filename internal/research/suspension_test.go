@@ -74,8 +74,11 @@ func TestSuspensionStopsReleasedEngines(t *testing.T) {
 	if !p.Failed || got["unknown_condition"] != 1 || p.Last != bars[35].Date {
 		t.Fatal(p.Failed, p.Last, got)
 	}
-	if suspensionWindows(P2HornEngineVersion) || !suspensionWindows(EngineVersion) {
-		t.Fatal("only research-v9 goes on past a suspension")
+	if suspensionWindows(P2HornEngineVersion) || !suspensionWindows(SuspensionEngineVersion) || !suspensionWindows(EngineVersion) {
+		t.Fatal("only research-v9 and later go on past a suspension")
+	}
+	if untradedDays(SuspensionEngineVersion) || !untradedDays(EngineVersion) {
+		t.Fatal("only research-v10 goes on past a day without regular-session trades")
 	}
 }
 
@@ -135,5 +138,47 @@ func TestSuspensionKeepsHeldStocksToTheirStops(t *testing.T) {
 	dropped := DailyStep(&p, d, input, bars[36].Date)
 	if p.Failed || !p.Pending["2330"].Sell || p.Pending["2330"].Reason != "收盤確認停損" {
 		t.Fatal("the stop loss", p.Failed, dropped.Diagnostics, p.Pending)
+	}
+}
+
+// A day without regular-session trades: a price row whose prices are 0 while
+// odd lots traded. research-v9 stops on it; research-v10 does not trade that
+// day, does not enter while the conditions' window holds it, and goes on.
+func TestUntradedDays(t *testing.T) {
+	series := func() []Bar {
+		bars := suspendedSeries()
+		for i := 30; i < 35; i++ {
+			bars[i] = testBar(bars[i].Date, 100+float64(i%7))
+		}
+		b := &bars[32]
+		b.Open, b.High, b.Low, b.Close, b.Volume, b.Gap = 0, 0, 0, 0, 450, true
+		b.Values = map[string]any{"close": 0., "previous_volume": 10000000.}
+		return bars
+	}
+	d := suspensionDefinition()
+	stopped := series()
+	Technical(stopped, d)
+	p := NewPortfolio(d)
+	p.SuspensionWindows = true
+	got := codes(runSuspension(&p, d, stopped, 32))
+	if !p.Failed || got["daily_gap"] != 1 || p.Last != stopped[32].Date {
+		t.Fatal("research-v9", p.Failed, p.Last, got)
+	}
+	bars := series()
+	Technical(bars, d)
+	q := NewPortfolio(d)
+	q.SuspensionWindows, q.UntradedDays = true, true
+	diagnostics := runSuspension(&q, d, bars, 32)
+	got = codes(diagnostics)
+	if q.Failed || got["untraded_day"] != 1 || got["suspension_entry"] == 0 {
+		t.Fatal("research-v10", q.Failed, q.Last, got)
+	}
+	for _, g := range diagnostics {
+		if g.Code == "suspension_entry" && !strings.Contains(g.Message, "無成交") {
+			t.Fatal(g)
+		}
+	}
+	if q.Positions["2330"].Shares == 0 && len(q.Pending) == 0 {
+		t.Fatal("never entered after the window")
 	}
 }

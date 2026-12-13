@@ -21,8 +21,9 @@ const diagnosticText: Record<string, [string, string]> = {
   liquidity: ['流動性不足', '前一期成交量不足以平倉，不假設全部成交'],
   slippage_limit: ['滑價超過限制', '加上滑價後超過當日漲跌停價'],
   not_tradable: ['無法交易', '停牌、無成交或行情不完整'],
-  suspension_entry: ['停牌後不進場', '停牌期間或復牌後計算範圍不足，當天不進場'],
-  suspension_exit: ['停牌後暫不判斷出場', '出場條件算不出來，只依停損、停利與持有天數出場'],
+  suspension_entry: ['停牌／無成交後不進場', '停牌或一般交易時段無成交後計算範圍不足，當天不進場'],
+  suspension_exit: ['停牌／無成交後暫不判斷出場', '出場條件算不出來，只依停損、停利與持有天數出場'],
+  untraded_day: ['一般交易時段無成交', '當天只有零股成交、沒有收盤價，當天不交易'],
   market_ineligible: ['市場不在股票池', '該日期的市場不在回測股票池內'],
   missing_limits: ['缺漲跌停價', '缺少當日有效漲跌停價'],
   not_daytrade_eligible: ['不可當沖', '沒有當日可當沖資格證據'],
@@ -125,7 +126,7 @@ function BacktestResult({ id, openStock }: { id: number; openStock: (symbol: str
     </header>
     {pf?.missing && <details className="backtest-preflight"><summary>
       <b>{pf.ready ? '資料檢查通過' : '資料尚未完整'}</b> · {fmt(pf.symbols)} 檔 · {fmt(pf.price_rows)} 筆日行情
-      {!!pf.suspensions?.length && <> · 區間內停牌 {pf.suspensions.length} 檔</>}{!!pf.missing?.length && <> · 缺漏 {pf.missing.length} 項</>}</summary>
+      {!!pf.suspensions?.length && <> · 區間內停牌 {pf.suspensions.length} 檔</>}{!!pf.untraded?.length && <> · 無一般成交 {pf.untraded.length} 檔</>}{!!pf.missing?.length && <> · 缺漏 {pf.missing.length} 項</>}</summary>
       <PreflightView value={pf} /></details>}
     {d.result && <>
       {!perf.complete && <p className="notice error">回測未完整：不可將部分結果視為完整績效。{publicText(d.message)}</p>}

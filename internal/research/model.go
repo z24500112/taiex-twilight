@@ -7,10 +7,15 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v9 a daily
-// backtest goes on past a stock whose conditions cannot be computed because a
-// trading suspension lies in their window (portfolio.go suspensionWindow).
-const EngineVersion = "research-v9-suspension-windows"
+// EngineVersion is the current research engine. From research-v10 a daily
+// backtest treats a day without regular-session trades (odd lots only, so no
+// close) as it treats a suspended day.
+const EngineVersion = "research-v10-untraded-days"
+
+// From research-v9 a daily backtest goes on past a stock whose conditions
+// cannot be computed because a trading suspension lies in their window
+// (portfolio.go suspensionWindow).
+const SuspensionEngineVersion = "research-v9-suspension-windows"
 const P2HornEngineVersion = "research-v8-p2-horns"
 const LegacyHornEngineVersion = "research-v7-bollinger-horns"
 const WholeChipEngineVersion = "research-v6-whole-lot-chips"

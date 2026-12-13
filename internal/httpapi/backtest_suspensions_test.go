@@ -181,3 +181,76 @@ func TestPreflightCorporateActionCoverage(t *testing.T) {
 		}
 	}
 }
+
+// The backtest worker over a day without regular-session trades (odd lots
+// only, its prices 0): research-v9 stops on it, research-v10 does not trade
+// that day nor enter while its conditions read back over it, and completes.
+func TestBacktestGoesOnPastAnUntradedDay(t *testing.T) {
+	f := recoverySetup(t)
+	ctx := context.Background()
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind,listed_on) VALUES('6442','無成交驗收','twse','stock','2015-07-14');
+		INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d,extract(isodow from d)<6,'test' FROM generate_series('2026-05-01'::date,'2026-10-30','1 day')d;
+		INSERT INTO prices(symbol,date,open,high,low,close,volume,amount,market,source,revision)
+		SELECT '6442',c.date,100+n%7,102+n%7,99+n%7,101+n%7,10000000,1000000000,'twse','test',1
+		FROM (SELECT date,row_number() OVER (ORDER BY date) n FROM calendar WHERE is_open) c;
+		UPDATE prices SET open=0,high=0,low=0,close=0,volume=450,amount=16014 WHERE symbol='6442' AND date='2026-10-07';
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+		SELECT 'TaiwanStockPriceLimit',symbol,date,'test',jsonb_build_object('limit_up',1000,'limit_down',1),1 FROM prices;
+		INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status) SELECT '6442',ds,'2026-05-01','2026-10-30','test','no_data'
+		FROM unnest(ARRAY['TaiwanStockDividend','TaiwanStockSplitPrice','TaiwanStockCapitalReductionReferencePrice']) ds;`)
+	d := research.DefaultDefinition()
+	d.Markets = []string{"twse"}
+	d.Symbols = []string{"6442"}
+	d.HoldDays = 3
+	d.Entry = research.Condition{Op: "gte", Left: research.Operand{Field: "boll_position"}, Right: research.Operand{Value: -1e9}}
+	d.Exit = research.Condition{Op: "gt", Left: research.Operand{Field: "ma20_slope"}, Right: research.Operand{Value: 1e9}}
+	var version int64
+	if err := f.app.S.DB.QueryRow(ctx, `WITH s AS (INSERT INTO strategies(user_id,name,draft) SELECT min(id),'無成交驗收',$1 FROM users RETURNING id)
+		INSERT INTO strategy_versions(strategy_id,version,definition) SELECT id,1,$1 FROM s RETURNING id`, d).Scan(&version); err != nil {
+		t.Fatal(err)
+	}
+	pf, err := research.InspectVersion(ctx, f.app.S, d, "2026-09-01", "2026-10-30", research.EngineVersion)
+	if err != nil || len(pf.Untraded) != 1 || pf.Untraded[0]["symbol"] != "6442" || !strings.Contains(strings.Join(pf.Warnings, "\n"), "一般交易時段無成交") {
+		t.Fatal("preflight", err, pf.Untraded, pf.Warnings)
+	}
+	worker, stop := context.WithCancel(ctx)
+	done := make(chan error, 1)
+	go func() { done <- (research.Worker{S: f.app.S}).Run(worker) }()
+	defer func() { stop(); <-done }()
+	run := func(engine string) (state string, codes map[string]int) {
+		t.Helper()
+		var rid, jid int64
+		if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO backtests(user_id,version_id,start_date,end_date,engine_version)
+			SELECT min(id),$1,'2026-09-01','2026-10-30',$2 FROM users RETURNING id`, version, engine).Scan(&rid); err != nil {
+			t.Fatal(err)
+		}
+		if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO jobs(kind,params,created_by,message,state) SELECT 'backtest',
+			jsonb_build_object('run_id',$1::bigint,'fill_missing',false,'start','2026-09-01','end','2026-10-30'),min(id),'等待資料檢查與回測','paused' FROM users RETURNING id`, rid).Scan(&jid); err != nil {
+			t.Fatal(err)
+		}
+		f.sql(t, `UPDATE backtests SET job_id=$1 WHERE id=$2`, jid, rid)
+		f.sql(t, `UPDATE jobs SET state='queued' WHERE id=$1`, jid)
+		for deadline := time.Now().Add(60 * time.Second); time.Now().Before(deadline); time.Sleep(100 * time.Millisecond) {
+			f.app.S.DB.QueryRow(ctx, `SELECT state FROM jobs WHERE id=$1`, jid).Scan(&state)
+			if state == "completed" || state == "completed_with_errors" || state == "needs_input" {
+				break
+			}
+		}
+		codes = map[string]int{}
+		rows, _ := f.app.S.DB.Query(ctx, `SELECT d->>'code' FROM backtest_steps s, jsonb_array_elements(s.diagnostics) d WHERE s.run_id=$1`, rid)
+		for rows.Next() {
+			var code string
+			rows.Scan(&code)
+			codes[code]++
+		}
+		rows.Close()
+		return state, codes
+	}
+	if state, codes := run(research.SuspensionEngineVersion); state != "completed_with_errors" || codes["daily_gap"] != 1 {
+		t.Fatal("research-v9", state, codes)
+	}
+	state, codes := run(research.EngineVersion)
+	if state != "completed" || codes["untraded_day"] != 1 || codes["suspension_entry"]+codes["suspension_exit"] == 0 || codes["daily_gap"] != 0 || codes["unknown_condition"] != 0 || codes["unknown_exit"] != 0 {
+		t.Fatal("research-v10", state, codes)
+	}
+}
