@@ -1,0 +1,89 @@
+/* 回測結果: the chosen backtest in full. Profits are red and losses green,
+   as on Taiwan's market. */
+.backtest-result { padding: 22px; min-width: 0; }
+.backtest-result .up { color: var(--red); }
+.backtest-result .down { color: var(--teal); }
+.backtest-result small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+.backtest-result h4 { margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+.backtest-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; margin-bottom: 14px; }
+.backtest-head h2 { margin: 0 0 6px; font-size: 1.25rem; overflow-wrap: anywhere; }
+.backtest-head .small-note { margin: 6px 0 0; }
+.backtest-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; font-size: 13px; color: var(--muted); }
+.backtest-state { padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.backtest-state.ok { border-color: var(--red); color: var(--red); }
+.backtest-state.warn { border-color: var(--gold-74); color: var(--gold-74); }
+.backtest-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.backtest-actions a { display: inline-flex; align-items: center; padding: 7px 14px; border: 1px solid var(--line); border-radius: 6px; color: inherit; text-decoration: none; }
+.backtest-actions a:hover, .backtest-actions a:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+.backtest-preflight { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; }
+.backtest-preflight > summary { cursor: pointer; color: var(--muted); }
+.backtest-preflight > summary b { color: inherit; }
+.backtest-preflight .strategy-status { margin: 10px 0 0; border: 0; padding: 0; }
+
+.backtest-metric { min-width: 0; padding: 14px 16px; background: var(--n-26b); border-radius: 8px; }
+.backtest-metric .term { font-size: 12px; color: var(--muted); }
+.backtest-metric strong { display: block; margin-top: 6px; font-size: 20px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.backtest-metric small { font-size: 12px; overflow-wrap: anywhere; }
+.backtest-headline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; }
+.backtest-headline .backtest-metric strong { font-size: 28px; }
+.backtest-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 0 0 20px; }
+
+.backtest-charts figure { margin: 0 0 18px; min-width: 0; }
+.backtest-charts figcaption { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.backtest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; }
+.backtest-grid figure { padding: 14px; border: 1px solid var(--line); border-radius: 8px; margin: 0; }
+.backtest-grid figure.wide { grid-column: 1 / -1; }
+
+.backtest-months { width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; border-collapse: separate; border-spacing: 2px; }
+.backtest-months th { padding: 4px; font-weight: 500; color: var(--muted); text-align: center; }
+.backtest-month { padding: 6px 4px; text-align: center; border-radius: 4px; white-space: nowrap; }
+.backtest-month.up { background: color-mix(in srgb, var(--red) calc(var(--strength) * 45%), transparent); }
+.backtest-month.down { background: color-mix(in srgb, var(--teal) calc(var(--strength) * 45%), transparent); }
+.backtest-month:last-child { font-weight: 600; }
+
+.backtest-compact { width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+.backtest-compact th, .backtest-compact td { padding: 6px 8px; text-align: left; }
+
+.backtest-contributions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.backtest-contributions ol { margin: 0; padding: 0; list-style: none; font-size: 12px; }
+.backtest-contributions li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name value" "bar trades"; gap: 2px 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.backtest-contributions li > span:first-child { grid-area: name; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.backtest-contributions li > b { grid-area: value; font-variant-numeric: tabular-nums; }
+.backtest-contributions li > small { grid-area: trades; margin: 0; text-align: right; }
+.backtest-bar { grid-area: bar; align-self: center; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.backtest-bar i { display: block; height: 100%; }
+.backtest-bar i.up { background: var(--red); }
+.backtest-bar i.down { background: var(--teal); }
+
+.backtest-details { margin-top: 8px; }
+.backtest-details .task-toolbar { margin-bottom: 10px; }
+.backtest-details .task-toolbar button.selected { border-color: var(--accent); color: var(--accent); }
+.backtest-trips { width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.backtest-trips th, .backtest-trips td { padding: 8px 10px; text-align: left; vertical-align: top; white-space: nowrap; }
+.backtest-trips .link-button small { color: var(--muted); }
+.backtest-result .sort-button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.backtest-result .sort-button:hover, .backtest-result .sort-button:focus-visible { color: var(--accent); }
+.backtest-evidence > td { white-space: normal; background: var(--n-26b); }
+.backtest-evidence-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.backtest-diagnostic-list { margin-top: 12px; }
+.backtest-diagnostic-list > summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.backtest-compare td small { display: block; color: var(--muted); font-size: 11px; }
+.backtest-compare .up { color: var(--red); }
+.backtest-compare .down { color: var(--teal); }
+
+@media (max-width: 1100px) {
+  .backtest-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .backtest-result { padding: 14px; }
+  .backtest-headline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .backtest-headline .backtest-metric strong { font-size: 22px; }
+  .backtest-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .backtest-grid, .backtest-evidence-body { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .backtest-contributions { grid-template-columns: minmax(0, 1fr); }
+  .backtest-metric { padding: 12px; }
+}

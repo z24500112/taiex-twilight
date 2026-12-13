@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -76,9 +77,10 @@ func TestBacktestGoesOnPastASuspension(t *testing.T) {
 	done := make(chan error, 1)
 	go func() { done <- (research.Worker{S: f.app.S}).Run(worker) }()
 	defer func() { stop(); <-done }()
+	var rid int64
 	run := func(engine string) (state string, codes map[string]int) {
 		t.Helper()
-		var rid, jid int64
+		var jid int64
 		if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO backtests(user_id,version_id,start_date,end_date,engine_version)
 			SELECT min(id),$1,'2026-09-01','2026-10-30',$2 FROM users RETURNING id`, version, engine).Scan(&rid); err != nil {
 			t.Fatal(err)
@@ -111,5 +113,36 @@ func TestBacktestGoesOnPastASuspension(t *testing.T) {
 	state, codes := run(research.EngineVersion)
 	if state != "completed" || codes["suspension_entry"] == 0 || codes["unknown_condition"] != 0 || codes["unknown_exit"] != 0 {
 		t.Fatal("research-v9", state, codes)
+	}
+
+	// 回測結果's analysis of the run: its days, its round trips as the
+	// performance counted them, the skipped days among the diagnostics.
+	code, analysis := otpHTTP(t, f.client, f.srv.URL, "GET", fmt.Sprintf("/backtests/%d/analysis", rid), nil)
+	if code != 200 {
+		t.Fatal(code, analysis)
+	}
+	var days, closed int
+	f.app.S.DB.QueryRow(ctx, `SELECT (SELECT count(*) FROM backtest_steps WHERE run_id=$1),(result->'performance'->>'closed_trades')::int FROM backtests WHERE id=$1`, rid).Scan(&days, &closed)
+	trades := analysis["trades"].(map[string]any)
+	if len(analysis["series"].([]any)) != days || len(analysis["round_trips"].([]any)) != closed || int(trades["closed"].(float64)) != closed {
+		t.Fatal(days, closed, trades)
+	}
+	found := false
+	for _, d := range analysis["diagnostics"].([]any) {
+		found = found || d.(map[string]any)["code"] == "suspension_entry"
+	}
+	if !found {
+		t.Fatal(analysis["diagnostics"])
+	}
+	// One trade by its stock and time, for a round trip's evidence.
+	if closed > 0 {
+		trip := analysis["round_trips"].([]any)[0].(map[string]any)
+		code, one := otpHTTP(t, f.client, f.srv.URL, "GET", fmt.Sprintf("/backtests/%d/trades?symbol=%s&key=%s", rid, trip["symbol"], trip["entry"]), nil)
+		if items, _ := one["items"].([]any); code != 200 || len(items) != 1 || items[0].(map[string]any)["side"] != "buy" {
+			t.Fatal(code, one)
+		}
+	}
+	if code, _ := otpHTTP(t, f.client, f.srv.URL, "GET", "/backtests/999999/analysis", nil); code != 404 {
+		t.Fatal("another member's or a missing backtest", code)
 	}
 }

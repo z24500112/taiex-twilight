@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/jackc/pgx/v5"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 	"twstock/internal/marketdata"
@@ -309,6 +310,27 @@ func (s *Server) backtestResult(w http.ResponseWriter, r *http.Request) {
 	section := r.PathValue("section")
 	if section == "" {
 		write(w, 200, rows[0])
+		return
+	}
+	if section == "analysis" {
+		id, _ := strconv.ParseInt(rid, 10, 64)
+		analysis, err := research.AnalyzeBacktest(r.Context(), s.S, id)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		write(w, 200, analysis)
+		return
+	}
+	// One trade, by its stock and time: a round trip's signal evidence.
+	if q := r.URL.Query(); section == "trades" && q.Get("symbol") != "" && q.Get("key") != "" {
+		data, err := s.S.JSON(r.Context(), `SELECT x FROM backtest_steps s CROSS JOIN LATERAL jsonb_array_elements(s.trades) WITH ORDINALITY a(x,n)
+			WHERE run_id=$1 AND x->>'symbol'=$2 AND x->>'key'=$3 ORDER BY step_key,n`, rid, q.Get("symbol"), q.Get("key"))
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		write(w, 200, map[string]any{"items": data, "page": 1, "page_size": len(data), "has_more": false})
 		return
 	}
 	column := ""

@@ -1,0 +1,324 @@
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { api, post, fmt, pct, labels, type Row } from '../api'
+import { publicText } from '../display'
+import { tone } from '../theme-colors'
+import { useResource } from './DataHooks'
+import { Term } from './Glossary'
+import { EChart } from './EChart'
+import { useManageData } from './Membership'
+import { ExplanationTree, PreflightView } from './Strategies'
+import './Backtests.css'
+
+const types: Row = { intraday: '當沖', short: '短線', swing: '波段' }
+
+/** The diagnostics' codes: a short name and what it means for the backtest. */
+const diagnosticText: Record<string, [string, string]> = {
+  position_limit: ['持股檔數上限', '訊號成立，但持股已滿，沒有下單'],
+  cash_or_volume: ['資金或量能不足', '可用資金或前一期成交量不足一張'],
+  cash: ['資金不足', '可用資金不足以買進'],
+  price_limit: ['漲跌停', '保守模型：漲停不買進、跌停不賣出'],
+  liquidity: ['流動性不足', '前一期成交量不足以平倉，不假設全部成交'],
+  slippage_limit: ['滑價超過限制', '加上滑價後超過當日漲跌停價'],
+  not_tradable: ['無法交易', '停牌、無成交或行情不完整'],
+  suspension_entry: ['停牌後不進場', '停牌期間或復牌後計算範圍不足，當天不進場'],
+  suspension_exit: ['停牌後暫不判斷出場', '出場條件算不出來，只依停損、停利與持有天數出場'],
+  market_ineligible: ['市場不在股票池', '該日期的市場不在回測股票池內'],
+  missing_limits: ['缺漲跌停價', '缺少當日有效漲跌停價'],
+  not_daytrade_eligible: ['不可當沖', '沒有當日可當沖資格證據'],
+  unknown_condition: ['進場條件缺漏', '條件含缺漏或暖機不足，回測因此停止'],
+  unknown_exit: ['出場條件缺漏', '條件含缺漏或暖機不足，回測因此停止'],
+  unknown_rank: ['排序值缺漏', '排序值缺漏，回測因此停止'],
+  daily_gap: ['行情缺漏', '交易日缺行情且沒有停牌證據，回測因此停止'],
+  minute_gap: ['分鐘資料缺段', '分鐘資料含未確認缺段，回測因此停止'],
+  corporate_action: ['公司行動資料不足', '除權息或減資缺少必要資料，回測因此停止'],
+  fractional_action: ['分割產生零股', '分割產生不足一股，回測因此停止'],
+  unclosed_intraday: ['當沖未平倉', '當沖未能在收盤前平倉'],
+}
+
+/** A signed share as text, its sign shown: +6.65% / -23.26%. */
+const signed = (v: unknown) => v == null ? '—' : (Number(v) > 0 ? '+' : '') + pct(v)
+const money = (v: unknown) => v == null ? '—' : (Number(v) > 0 ? '+' : '') + fmt(v, 0)
+const tint = (v: unknown) => v == null || Number(v) === 0 ? '' : Number(v) > 0 ? 'up' : 'down'
+const day = (key: unknown) => String(key || '').slice(0, 10)
+
+function Metric({ label, note, value, sub, kind = '' }: { label: string; note: string; value: string; sub?: ReactNode; kind?: string }) {
+  return <div className="backtest-metric"><Term term={label} description={note} /><strong className={kind}>{value}</strong>{sub && <small>{sub}</small>}</div>
+}
+
+/**
+ * 回測結果: the member's backtests, any four compared side by side, and the
+ * chosen one in full — its performance against the market, the equity and
+ * its drawdown, the months, each round trip, the positions left open and
+ * why orders were not filled.
+ */
+export function Backtests({ initialID, openStock }: { initialID?: number; openStock: (symbol: string, date: string) => void }) {
+  const [page, setPage] = useState(1), [selected, setSelected] = useState(initialID || 0), [compare, setCompare] = useState<number[]>([]), [comparisonRows, setComparisonRows] = useState<Row[]>([])
+  const list = useResource(`/backtests?page=${page}`, 8000)
+  useEffect(() => { if (initialID) setSelected(initialID) }, [initialID])
+  useEffect(() => {
+    let active = true
+    Promise.all(compare.map(async id => {
+      const [run, analysis] = await Promise.all([api<Row>(`/backtests/${id}`), api<Row>(`/backtests/${id}/analysis`).catch(() => null)])
+      return { ...run, analysis }
+    })).then(v => { if (active) setComparisonRows(v) }).catch(() => {})
+    return () => { active = false }
+  }, [compare.join(',')])
+  return <>
+    <section className="panel"><div className="panel-header"><h2>回測紀錄</h2><span>勾選最多4筆比較</span></div>
+      <div className="table-scroll"><table className="research-table"><thead><tr><th>比較</th><th>策略／版本</th><th>類型／期間</th><th>狀態</th><th>進度</th></tr></thead>
+        <tbody>{list.data?.items?.map((r: Row) => <tr key={r.id} aria-current={r.id === selected ? 'true' : undefined}>
+          <td><input aria-label={`比較回測${r.id}`} type="checkbox" checked={compare.includes(r.id)} disabled={compare.length >= 4 && !compare.includes(r.id)}
+            onChange={e => setCompare(e.target.checked ? [...compare, r.id] : compare.filter(v => v !== r.id))} /></td>
+          <td><button className="link-button" onClick={() => setSelected(r.id)}>{r.name} · v{r.version}<small>#{r.id}{r.strategy_deleted ? ' · 策略已刪除' : ''}</small></button></td>
+          <td>{types[r.type]}<small>{r.start}～{r.end}</small></td>
+          <td>{labels[r.state] || r.state}<small>{publicText(r.message)}</small></td><td>{r.done}／{r.total}</td></tr>)}</tbody></table></div>
+      {!list.data?.items?.length && <p className="panel-body">尚無回測；請在策略研究發布版本並建立回測。</p>}
+      <div className="pagination"><button disabled={page <= 1} onClick={() => setPage(page - 1)}>上一頁</button><span>{page}／{list.data?.total_pages || 1}</span>
+        <button disabled={page >= (list.data?.total_pages || 1)} onClick={() => setPage(page + 1)}>下一頁</button></div></section>
+    {comparisonRows.length > 0 && <section className="panel backtest-compare"><div className="panel-header"><h2>版本比較</h2></div><div className="table-scroll"><table>
+      <thead><tr><th>策略</th><th>期間</th><th>總報酬</th><th>同期加權</th><th>年化報酬</th><th>最大回落</th><th>夏普值</th><th>勝率</th><th>獲利因子</th><th>已平倉</th><th>完整性</th></tr></thead>
+      <tbody>{comparisonRows.map(r => { const p = r.result?.performance || {}; const taiex = r.analysis?.benchmarks?.find((b: Row) => b.symbol === 'TAIEX')
+        return <tr key={r.id}><td>{r.name} v{r.version}<small>#{r.id}</small></td><td>{r.start_date?.slice(0, 10)}～{r.end_date?.slice(0, 10)}</td>
+          <td className={tint(p.total_return)}>{signed(p.total_return)}</td><td className={tint(taiex?.return)}>{signed(taiex?.return)}</td>
+          <td className={tint(p.annual_return)}>{signed(p.annual_return)}</td><td className="down">{pct(p.max_drawdown)}</td><td>{fmt(p.sharpe, 2)}</td>
+          <td>{pct(p.win_rate)}</td><td>{fmt(p.profit_factor, 2)}</td><td>{fmt(p.closed_trades)}</td><td>{p.complete ? '完整' : '未完成／資料阻塞'}</td></tr> })}</tbody>
+    </table></div></section>}
+    {selected > 0 && <BacktestResult id={selected} openStock={openStock} />}
+  </>
+}
+
+function BacktestResult({ id, openStock }: { id: number; openStock: (symbol: string, date: string) => void }) {
+  const canManage = useManageData()
+  const detail = useResource(`/backtests/${id}`, 8000)
+  const done = ['completed', 'completed_with_errors'].includes(detail.data?.state)
+  // The analysis reads every step: ask once the run has finished, and again only if it is still running.
+  const analysis = useResource(detail.data?.result ? `/backtests/${id}/analysis` : null, done ? 0 : 8000, detail.data?.completed_at || '')
+  const d = detail.data, perf = d?.result?.performance || {}, a: Row | undefined = analysis.data
+  const names = useMemo(() => {
+    const out: Record<string, string> = {}
+    for (const t of [...(a?.round_trips || []), ...(a?.open_positions || [])]) if (t.name) out[t.symbol] = t.name
+    return out
+  }, [a])
+  if (detail.error) return <p className="notice error">{detail.error}</p>
+  if (!d) return <section className="panel"><p className="panel-body" role="status">載入回測…</p></section>
+  const taiex = a?.benchmarks?.find((b: Row) => b.symbol === 'TAIEX'), tpex = a?.benchmarks?.find((b: Row) => b.symbol === 'TPEx')
+  const stats: Row = a?.trades || {}, dd: Row = a?.drawdown || {}
+  const unrealized = (a?.open_positions || []).reduce((sum: number, p: Row) => sum + p.profit, 0)
+  const pf = d.preflight
+  return <section className="panel backtest-result" aria-label={`回測 #${id}`}>
+    <header className="backtest-head">
+      <div>
+        <h2>{d.name} · 版本{d.version}{d.strategy_deleted && <small className="quiet-label">（策略已刪除）</small>}</h2>
+        <p className="backtest-meta"><span>#{id}</span><span>{types[d.definition?.type] || ''}</span><span>{d.start_date?.slice(0, 10)}～{d.end_date?.slice(0, 10)}</span>
+          <span className={`backtest-state ${d.state === 'completed' && perf.complete ? 'ok' : d.state === 'completed_with_errors' || d.result && !perf.complete ? 'warn' : ''}`}>
+            {d.state === 'completed' && perf.complete ? '完整績效' : d.result && !perf.complete ? '未完整' : labels[d.state] || d.state}</span>
+          {d.engine_version && <span className="quiet-label">{d.engine_version}</span>}</p>
+        <p className="small-note">{publicText(d.message)}</p>
+      </div>
+      <div className="backtest-actions">
+        {canManage && ['running', 'queued', 'waiting'].includes(d.state) && <button onClick={() => post(`/jobs/${d.job_id}/control`, { action: 'pause' }).then(() => detail.reload())}>暫停</button>}
+        {canManage && ['paused', 'needs_input'].includes(d.state) && <button onClick={() => post(`/jobs/${d.job_id}/control`, { action: 'resume' }).then(() => detail.reload())}>續跑</button>}
+        <a className="button-link" href={`/api/v1/backtests/${id}/export`}>下載交易 CSV</a>
+      </div>
+    </header>
+    {pf?.missing && <details className="backtest-preflight"><summary>
+      <b>{pf.ready ? '資料檢查通過' : '資料尚未完整'}</b> · {fmt(pf.symbols)} 檔 · {fmt(pf.price_rows)} 筆日行情
+      {!!pf.suspensions?.length && <> · 區間內停牌 {pf.suspensions.length} 檔</>}{!!pf.missing?.length && <> · 缺漏 {pf.missing.length} 項</>}</summary>
+      <PreflightView value={pf} /></details>}
+    {d.result && <>
+      {!perf.complete && <p className="notice error">回測未完整：不可將部分結果視為完整績效。{publicText(d.message)}</p>}
+      <div className="backtest-headline">
+        <Metric label="總報酬" note="期末淨值相對起始資金的報酬；期末持倉以最後有效價格估值，未扣賣出費稅。" value={signed(perf.total_return)} kind={tint(perf.total_return)}
+          sub={taiex?.return != null ? <>同期加權 <span className={tint(taiex.return)}>{signed(taiex.return)}</span> · 超額 <span className={tint(taiex.excess)}>{signed(taiex.excess)}</span></> : '同期加權：無報酬指數資料'} />
+        <Metric label="年化報酬" note="依回測交易日數（一年 252 日）換算的複合年報酬；期間短時數字波動很大。" value={signed(perf.annual_return)} kind={tint(perf.annual_return)}
+          sub={a?.volatility != null && <>年化波動度 {pct(a.volatility)}</>} />
+        <Metric label="最大回落" note="淨值相對先前最高點的最大跌幅，以及高點、低點與回到高點的日期。" value={pct(perf.max_drawdown)} kind={perf.max_drawdown < 0 ? 'down' : ''}
+          sub={dd.trough && <>{dd.peak || '起始資金'} → {dd.trough}<br />{dd.recovered ? `${dd.recovered} 回到高點` : '尚未回到高點'}</>} />
+        <Metric label="夏普值" note="日淨值報酬平均 ÷ 標準差 × √252，無風險利率以 0 計。" value={fmt(perf.sharpe, 2)}
+          sub={<>獲利因子 {fmt(perf.profit_factor, 2)}</>} />
+      </div>
+      <div className="backtest-stats">
+        <Metric label="勝率" note="獲利的已平倉交易占全部已平倉交易的比例。" value={pct(perf.win_rate)} sub={`${fmt(stats.wins)} 勝 ${fmt(stats.losses)} 敗`} />
+        <Metric label="已平倉交易" note="買進後已賣出的交易趟數。" value={fmt(perf.closed_trades)} sub={`平均持有 ${fmt(perf.average_held_days, 1)} 天`} />
+        <Metric label="平均每筆報酬" note="每一趟已平倉交易報酬率（含買賣費稅）的平均。" value={signed(stats.average_return)} kind={tint(stats.average_return)}
+          sub={`每筆期望損益 ${money(stats.expectancy)} 元`} />
+        <Metric label="平均獲利／虧損" note="獲利交易與虧損交易各自的平均報酬率。" value={`${signed(stats.average_win)}／${signed(stats.average_loss)}`}
+          sub={`賺賠比 ${fmt(stats.payoff, 2)}`} />
+        <Metric label="最大單筆獲利" note="損益金額最大的一趟交易。" value={money(stats.best?.profit)} kind={tint(stats.best?.profit)}
+          sub={stats.best && `${stats.best.symbol} ${stats.best.name || ''} · ${signed(stats.best.return)}`} />
+        <Metric label="最大單筆虧損" note="損益金額最小的一趟交易。" value={money(stats.worst?.profit)} kind={tint(stats.worst?.profit)}
+          sub={stats.worst && `${stats.worst.symbol} ${stats.worst.name || ''} · ${signed(stats.worst.return)}`} />
+        <Metric label="最長連勝／連敗" note="依出場順序，連續獲利與連續虧損的最多趟數。" value={`${fmt(stats.longest_wins)}／${fmt(stats.longest_losses)}`} />
+        <Metric label="平均資金使用率" note="每日持股市值占淨值比例的平均。" value={pct(a?.exposure)} sub={`費稅合計 ${fmt(perf.fees, 0)} 元`} />
+        <Metric label="期末持倉" note="回測結束時仍持有的股票；未強制平倉，以最後有效價格估值。" value={`${fmt(perf.open_positions)} 檔`}
+          sub={a && <>未實現 <span className={tint(unrealized)}>{money(unrealized)}</span> 元</>} />
+        <Metric label="同期櫃買" note="櫃買含息報酬指數同期報酬與策略的超額報酬。" value={signed(tpex?.return)} kind={tint(tpex?.return)}
+          sub={tpex?.excess != null ? <>超額 <span className={tint(tpex.excess)}>{signed(tpex.excess)}</span></> : '無報酬指數資料'} />
+      </div>
+    </>}
+    {analysis.error && <p className="notice error">{analysis.error}</p>}
+    {a && a.series?.length > 0 && <Charts a={a} />}
+    {d.result && <Details id={id} a={a} names={names} openStock={openStock} />}
+  </section>
+}
+
+function Charts({ a }: { a: Row }) {
+  const dates = a.series.map((p: Row) => p.date)
+  const percent = (v: unknown) => v == null ? null : Math.round(Number(v) * 10000) / 100
+  const label = tone('#9db0ca')
+  const axis = { axisLabel: { color: label }, axisLine: { lineStyle: { color: tone('#314258') } } }
+  const split = { splitLine: { lineStyle: { color: tone('#263548') } } }
+  const lines = [['策略', (p: Row) => p.return, tone('#d9bd80')], ['加權含息', (p: Row) => p.benchmarks?.TAIEX, tone('#7ba5d2')], ['櫃買含息', (p: Row) => p.benchmarks?.TPEx, tone('#b39ddb')]] as const
+  const dd = a.drawdown || {}
+  return <div className="backtest-charts">
+    <figure><figcaption>報酬率與大盤</figcaption>
+      <EChart height={300} label="策略與大盤的累積報酬率" option={{ tooltip: { trigger: 'axis', valueFormatter: (v: number) => v == null ? '—' : v.toFixed(2) + '%' },
+        legend: { top: 0, textStyle: { color: label } }, grid: { left: 56, right: 20, top: 36, bottom: 32 },
+        xAxis: { type: 'category', data: dates, ...axis }, yAxis: { type: 'value', scale: true, ...axis, ...split, axisLabel: { color: label, formatter: '{value}%' } },
+        series: lines.filter(([name, pick]) => name === '策略' || a.series.some((p: Row) => pick(p) != null)).map(([name, pick, color]) => ({ name, type: 'line', showSymbol: false,
+          connectNulls: false, data: a.series.map((p: Row) => percent(pick(p))), lineStyle: { color, width: name === '策略' ? 2.2 : 1.4 }, itemStyle: { color } })) }} />
+    </figure>
+    <figure><figcaption>回落（淨值距先前高點）</figcaption>
+      <EChart height={200} label="淨值回落" option={{ tooltip: { trigger: 'axis', valueFormatter: (v: number) => v.toFixed(2) + '%' },
+        grid: { left: 56, right: 20, top: 16, bottom: 32 }, xAxis: { type: 'category', data: dates, ...axis },
+        yAxis: { type: 'value', max: 0, ...axis, ...split, axisLabel: { color: label, formatter: '{value}%' } },
+        series: [{ name: '回落', type: 'line', showSymbol: false, data: a.series.map((p: Row) => percent(p.drawdown)), lineStyle: { color: tone('#62c7aa'), width: 1.2 },
+          areaStyle: { color: tone('#62c7aa'), opacity: .25 }, itemStyle: { color: tone('#62c7aa') },
+          markArea: dd.trough ? { silent: true, itemStyle: { color: tone('#62c7aa'), opacity: .08 }, data: [[{ xAxis: dd.peak || dates[0] }, { xAxis: dd.recovered || dates[dates.length - 1] }]] } : undefined }] }} />
+    </figure>
+    <div className="backtest-grid">
+      <figure className="wide"><figcaption>每月報酬</figcaption><Months months={a.months} /></figure>
+      <figure><figcaption>單筆交易報酬分布</figcaption>
+        {a.trades?.closed ? <EChart height={240} label="單筆交易報酬分布" option={{ tooltip: { trigger: 'axis' }, grid: { left: 40, right: 12, top: 16, bottom: 52 },
+          xAxis: { type: 'category', data: a.histogram.map((b: Row) => b.from == null ? `${percent(b.to)}%以下` : b.to == null ? `${percent(b.from)}%以上` : `${percent(b.from)}～${percent(b.to)}%`), ...axis,
+            axisLabel: { color: label, rotate: 45, fontSize: 10 } }, yAxis: { type: 'value', minInterval: 1, ...axis, ...split },
+          series: [{ name: '交易趟數', type: 'bar', data: a.histogram.map((b: Row) => ({ value: b.count, itemStyle: { color: (b.from ?? -1) >= 0 ? tone('#ee7f87') : tone('#62c7aa') } })) }] }} />
+          : <p className="small-note">尚無已平倉交易。</p>}
+      </figure>
+      <figure><figcaption>出場原因</figcaption>
+        {a.exit_reasons?.length ? <div className="table-scroll"><table className="backtest-compact"><thead><tr><th>原因</th><th>趟數</th><th>勝率</th><th>平均報酬</th><th>損益合計</th></tr></thead>
+          <tbody>{a.exit_reasons.map((r: Row) => <tr key={r.reason}><td>{r.reason}</td><td>{fmt(r.count)}</td><td>{pct(r.win_rate)}</td>
+            <td className={tint(r.average_return)}>{signed(r.average_return)}</td><td className={tint(r.profit)}>{money(r.profit)}</td></tr>)}</tbody></table></div>
+          : <p className="small-note">尚無已平倉交易。</p>}
+      </figure>
+      <figure className="wide"><figcaption>個股貢獻</figcaption><Contributions gains={a.top_gains || []} losses={a.top_losses || []} /></figure>
+    </div>
+  </div>
+}
+
+function Months({ months }: { months: Row[] }) {
+  const years = [...new Set(months.map(m => m.month.slice(0, 4)))]
+  const by = Object.fromEntries(months.map(m => [m.month, m.return]))
+  if (!months.length) return <p className="small-note">尚無資料。</p>
+  return <div className="table-scroll"><table className="backtest-months"><thead><tr><th>年</th>{Array.from({ length: 12 }, (_, i) => <th key={i}>{i + 1}月</th>)}<th>全年</th></tr></thead>
+    <tbody>{years.map(y => {
+      const values = Array.from({ length: 12 }, (_, i) => by[`${y}-${String(i + 1).padStart(2, '0')}`])
+      const year = values.reduce((p: number | null, v) => v == null ? p : (p ?? 1) * (1 + v), null)
+      return <tr key={y}><th>{y}</th>{[...values, year == null ? null : year - 1].map((v, i) => <td key={i} className={`backtest-month ${tint(v)}`}
+        style={{ '--strength': v == null ? 0 : Math.min(1, Math.abs(v) / .1) } as CSSProperties}>{v == null ? '' : signed(v)}</td>)}</tr>
+    })}</tbody></table></div>
+}
+
+function Contributions({ gains, losses }: { gains: Row[]; losses: Row[] }) {
+  const scale = Math.max(1, ...gains.map(g => g.profit), ...losses.map(l => -l.profit))
+  const list = (rows: Row[], title: string) => <div><h4>{title}</h4>{rows.length ? <ol>{rows.map(r => <li key={r.symbol}>
+    <span>{r.symbol} {r.name}</span><span className="backtest-bar"><i className={tint(r.profit)} style={{ width: `${Math.abs(r.profit) / scale * 100}%` }} /></span>
+    <b className={tint(r.profit)}>{money(r.profit)}</b><small>{r.trades} 趟</small></li>)}</ol> : <p className="small-note">無</p>}</div>
+  return <div className="backtest-contributions">{list(gains, '賺最多')}{list(losses, '賠最多')}</div>
+}
+
+const pageSize = 50
+
+function Details({ id, a, names, openStock }: { id: number; a?: Row; names: Record<string, string>; openStock: (symbol: string, date: string) => void }) {
+  const [tab, setTab] = useState('trips')
+  const tabs: [string, string][] = [['trips', `每趟交易${a ? `（${fmt(a.round_trips.length)}）` : ''}`], ['open', `期末持倉${a ? `（${fmt(a.open_positions.length)}）` : ''}`], ['trades', '逐筆買賣'], ['diagnostics', '未成交與診斷']]
+  const stock = (symbol: string, key: string) => <button className="link-button" onClick={() => openStock(symbol, day(key))}>{symbol}<small>{names[symbol] || ''}</small></button>
+  return <div className="backtest-details">
+    <div className="research-tabs" role="tablist" aria-label="回測明細">{tabs.map(([k, v]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{v}</button>)}</div>
+    {tab === 'trips' && (a ? <RoundTrips id={id} trips={a.round_trips} stock={stock} /> : <p role="status">載入分析…</p>)}
+    {tab === 'open' && (a ? <OpenPositions rows={a.open_positions} stock={stock} /> : <p role="status">載入分析…</p>)}
+    {tab === 'trades' && <Trades id={id} stock={stock} />}
+    {tab === 'diagnostics' && <Diagnostics id={id} summary={a?.diagnostics || []} stock={stock} />}
+  </div>
+}
+
+type Sort = { key: string; desc: boolean }
+function RoundTrips({ id, trips, stock }: { id: number; trips: Row[]; stock: (symbol: string, key: string) => ReactNode }) {
+  const [filter, setFilter] = useState(''), [sort, setSort] = useState<Sort>({ key: 'exit', desc: true }), [page, setPage] = useState(1), [open, setOpen] = useState('')
+  const rows = useMemo(() => {
+    const kept = trips.filter(t => filter === 'win' ? t.profit > 0 : filter === 'loss' ? t.profit <= 0 : true)
+    return [...kept].sort((x, y) => { const a = x[sort.key], b = y[sort.key]; const c = typeof a === 'number' ? a - b : String(a).localeCompare(String(b)); return sort.desc ? -c : c })
+  }, [trips, filter, sort])
+  useEffect(() => setPage(1), [filter, sort])
+  const pages = Math.max(1, Math.ceil(rows.length / pageSize))
+  const head = (key: string, label: string) => <th aria-sort={sort.key === key ? (sort.desc ? 'descending' : 'ascending') : undefined}>
+    <button className="sort-button" onClick={() => setSort({ key, desc: sort.key === key ? !sort.desc : true })}>{label}{sort.key === key ? (sort.desc ? ' ▼' : ' ▲') : ''}</button></th>
+  if (!trips.length) return <p className="small-note">尚無已平倉交易。</p>
+  return <>
+    <div className="task-toolbar"><span className="small-note">共 {fmt(rows.length)} 趟</span>{[['', '全部'], ['win', '只看獲利'], ['loss', '只看虧損']].map(([k, v]) =>
+      <button key={k} className={filter === k ? 'selected' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}>{v}</button>)}</div>
+    <div className="table-scroll"><table className="backtest-trips"><thead><tr><th>股票</th>{head('entry', '進場')}{head('exit', '出場')}{head('held_days', '持有')}
+      <th>進出價</th>{head('shares', '張數')}{head('return', '報酬率')}{head('profit', '損益')}{head('reason', '出場原因')}<th aria-label="條件值" /></tr></thead>
+      <tbody>{rows.slice((page - 1) * pageSize, page * pageSize).map(t => { const key = `${t.symbol}|${t.entry}`
+        return [<tr key={key}><td>{stock(t.symbol, t.entry)}</td><td>{day(t.entry)}<small>訊號 {day(t.signal)}</small></td><td>{day(t.exit)}<small>訊號 {day(t.exit_signal)}</small></td>
+          <td>{fmt(t.held_days)} 天</td><td>{fmt(t.entry_price, 2)} → {fmt(t.exit_price, 2)}</td><td>{fmt(t.shares / 1000, 3)}</td>
+          <td className={tint(t.return)}>{signed(t.return)}</td><td className={tint(t.profit)}>{money(t.profit)}<small>費稅 {fmt(t.fees, 0)}</small></td><td>{t.reason}</td>
+          <td><button className="link-button" aria-expanded={open === key} onClick={() => setOpen(open === key ? '' : key)}>{open === key ? '收合' : '條件值'}</button></td></tr>,
+          open === key && <tr key={key + '|evidence'} className="backtest-evidence"><td colSpan={10}><Evidence id={id} trip={t} /></td></tr>]
+      })}</tbody></table></div>
+    {pages > 1 && <div className="pagination"><button disabled={page <= 1} onClick={() => setPage(page - 1)}>上一頁</button><span>{page}／{pages}</span>
+      <button disabled={page >= pages} onClick={() => setPage(page + 1)}>下一頁</button></div>}
+  </>
+}
+
+/** A round trip's entry and exit, as the signals judged them. */
+function Evidence({ id, trip }: { id: number; trip: Row }) {
+  const [trades, setTrades] = useState<Row[] | null>(null), [error, setError] = useState('')
+  useEffect(() => {
+    const one = (key: string) => api<Row>(`/backtests/${id}/trades?${new URLSearchParams({ symbol: trip.symbol, key })}`).then(r => r.items || [])
+    Promise.all([one(trip.entry), one(trip.exit)]).then(([entry, exit]) => setTrades([...entry.filter((t: Row) => t.side === 'buy'), ...exit.filter((t: Row) => t.side === 'sell')]))
+      .catch(e => setError(e.message || '無法載入條件值'))
+  }, [id, trip.symbol, trip.entry, trip.exit])
+  if (error) return <p className="notice error">{error}</p>
+  if (!trades) return <p role="status">載入條件值…</p>
+  return <div className="backtest-evidence-body">{trades.map(t => <div key={t.side}><h4>{t.side === 'buy' ? '進場訊號' : '出場'} · {day(t.signal || t.key)}</h4>
+    {t.evidence?.op ? <ExplanationTree value={t.evidence} /> : <p className="small-note">{t.reason}</p>}</div>)}</div>
+}
+
+function OpenPositions({ rows, stock }: { rows: Row[]; stock: (symbol: string, key: string) => ReactNode }) {
+  if (!rows.length) return <p className="small-note">回測結束時沒有持倉。</p>
+  return <div className="table-scroll"><table className="backtest-trips"><thead><tr><th>股票</th><th>進場</th><th>持有</th><th>成本價</th><th>最後價格</th><th>張數</th><th>未實現報酬</th><th>未實現損益</th></tr></thead>
+    <tbody>{rows.map(p => <tr key={p.symbol}><td>{stock(p.symbol, p.entry)}</td><td>{day(p.entry)}<small>訊號 {day(p.signal)}</small></td><td>{fmt(p.days)} 天</td>
+      <td>{fmt(p.entry_price, 2)}</td><td>{fmt(p.last_price, 2)}</td><td>{fmt(p.shares / 1000, 3)}</td><td className={tint(p.return)}>{signed(p.return)}</td>
+      <td className={tint(p.profit)}>{money(p.profit)}</td></tr>)}</tbody></table>
+    <p className="small-note">以最後有效價格估值，尚未扣除賣出的手續費與交易稅。</p></div>
+}
+
+function Trades({ id, stock }: { id: number; stock: (symbol: string, key: string) => ReactNode }) {
+  const [page, setPage] = useState(1)
+  const rows = useResource(`/backtests/${id}/trades?page=${page}`, 0)
+  return <><div className="table-scroll"><table className="backtest-trips"><thead><tr><th>日期</th><th>股票</th><th>買賣</th><th>張數 × 價格</th><th>費用／稅</th><th>原因</th></tr></thead>
+    <tbody>{rows.data?.items?.map((r: Row, i: number) => <tr key={i}><td>{day(r.key)}{r.key?.length > 10 && <small>{r.key.slice(11, 16)}</small>}<small>訊號 {day(r.signal)}</small></td>
+      <td>{stock(r.symbol, r.key)}</td><td className={r.side === 'buy' ? 'up' : 'down'}>{r.side === 'buy' ? '買進' : '賣出'}</td>
+      <td>{fmt(r.shares / 1000, 3)} 張 × {fmt(r.price, 2)}</td><td>{fmt(r.fee)}／{fmt(r.tax)}</td>
+      <td>{r.reason}{r.profit != null && <small className={tint(r.profit)}>損益 {money(r.profit)}</small>}
+        {r.evidence?.op && <details><summary>訊號條件值</summary><ExplanationTree value={r.evidence} /></details>}</td></tr>)}</tbody></table></div>
+    <div className="pagination"><button disabled={page <= 1} onClick={() => setPage(page - 1)}>上一頁</button><span>第{page}頁</span>
+      <button disabled={!rows.data?.has_more} onClick={() => setPage(page + 1)}>下一頁</button></div></>
+}
+
+function Diagnostics({ id, summary, stock }: { id: number; summary: Row[]; stock: (symbol: string, key: string) => ReactNode }) {
+  const [page, setPage] = useState(1), [open, setOpen] = useState(false)
+  const rows = useResource(open ? `/backtests/${id}/diagnostics?page=${page}` : null, 0)
+  return <>{summary.length ? <div className="table-scroll"><table className="backtest-compact"><thead><tr><th>情況</th><th>說明</th><th>次數</th><th>涉及股票</th></tr></thead>
+    <tbody>{summary.map(s => { const [name, note] = diagnosticText[s.code] || [s.code, publicText(s.message)]
+      return <tr key={s.code}><td>{name}</td><td>{note}</td><td>{fmt(s.count)}</td><td>{fmt(s.symbols)} 檔</td></tr> })}</tbody></table></div>
+    : <p className="small-note">沒有未成交或診斷紀錄。</p>}
+    {summary.length > 0 && <details className="backtest-diagnostic-list" onToggle={e => setOpen(e.currentTarget.open)}><summary>逐筆明細</summary>
+      {open && <><div className="table-scroll"><table className="backtest-trips"><thead><tr><th>日期</th><th>股票</th><th>情況</th><th>說明</th></tr></thead>
+        <tbody>{rows.data?.items?.map((r: Row, i: number) => <tr key={i}><td>{day(r.key)}</td><td>{stock(r.symbol, r.key)}</td>
+          <td>{diagnosticText[r.code]?.[0] || r.code}</td><td>{publicText(r.message)}</td></tr>)}</tbody></table></div>
+        <div className="pagination"><button disabled={page <= 1} onClick={() => setPage(page - 1)}>上一頁</button><span>第{page}頁</span>
+          <button disabled={!rows.data?.has_more} onClick={() => setPage(page + 1)}>下一頁</button></div></>}
+    </details>}</>
+}

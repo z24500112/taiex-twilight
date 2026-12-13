@@ -20,7 +20,28 @@ are isolated by the authenticated user. Foreign-owned identifiers return 404.
   No result is represented as complete while required inputs are missing.
 * `GET /backtests`: owned runs, paginated. `GET /backtests/{id}`: summary.
 * `GET /backtests/{id}/{trades,equity,diagnostics,export}`: immutable results;
-  paginated JSON for rows and safe CSV for export.
+  paginated JSON for rows and safe CSV for export. `trades?symbol=&key=`
+  returns one trade, for a round trip's signal evidence.
+* `GET /backtests/{id}/analysis`: what 回測結果 shows beyond the performance,
+  computed from the saved steps and changing nothing:
+  - `series`: each day's return since the start, its drawdown from the peak
+    and its share in stocks, against the `TAIEX` and `TPEx` total return
+    indices (dividends reinvested). An index counts from its close before
+    the first day. Each benchmark's `return` and `excess` are null where the
+    index has no data for the span (it starts on 2021-11-04).
+  - `drawdown`: the deepest fall, with its peak (empty for the starting
+    cash), trough and recovery dates.
+  - `volatility`: the daily returns' annualised deviation.
+  - `exposure`: the average share in stocks.
+  - `round_trips`: every buy and the sale that closed it. Profit counts both
+    sides' fees, the tax and any dividend, over the cost.
+  - `trades`: their statistics. `payoff` is the average win over the average
+    loss, in money. Streaks count in the order of the exits.
+  - `months` (month-end equity over the previous one); `histogram` (2% bins
+    from -20% to 20%, open beyond); `exit_reasons`; the ten stocks that
+    earned and that lost most.
+  - `open_positions`: at their last valid price, before a sale's costs.
+  - `diagnostics`: counted by code, with the stocks they concern.
 * `GET/PUT /preferences/workbench`: user-specific validated layout JSON.
 * `GET /jobs/schedules`: scheduler metadata, last matching execution and estimated next eligible time.
 
