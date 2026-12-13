@@ -273,11 +273,11 @@ func (p *Portfolio) events(date string, inputs map[string]Input, s *Step) {
 			sort.SliceStable(events, func(i, j int) bool { return events[i].Kind == "dividend" && events[j].Kind != "dividend" })
 		}
 		for _, e := range events {
-			if e.Date != date {
+			if !p.due(e, date) {
 				continue
 			}
 			if e.Block != "" && p.CorporateActions {
-				adjusted, cash, receivable, note, block := corporateAction(pos, e, inputs[symbol].Daily)
+				adjusted, cash, receivable, note, block := corporateAction(pos, e, inputs[symbol].Daily, date)
 				if block == "" {
 					pos = adjusted
 					p.Cash += cash
@@ -577,6 +577,17 @@ func DiagnosticText(d Diagnostic) string {
 	return strings.Join([]string{d.Key, d.Symbol, d.Code, d.Message}, " · ")
 }
 
+// due: whether an event applies on the trading day date. From research-v11
+// an event whose date the market was closed on (a typhoon day) applies on
+// the first trading day after it: an event after the last day stepped, up to
+// date. Before, only an event of the day applies.
+func (p *Portfolio) due(e Event, date string) bool {
+	if !p.CorporateActions {
+		return e.Date == date
+	}
+	return e.Date <= date && e.Date > p.Last
+}
+
 // parValue is the par value the stock dividend and cash capital reduction
 // formulas take. A stock whose par differs fails their checks.
 const parValue = 10.0
@@ -585,12 +596,22 @@ const parValue = 10.0
 // cash capital reduction from its evidence (research-v11), each checked
 // against the exchange's prices. It returns the position, the cash paid now
 // and later, a note, or why the action cannot be applied.
-func corporateAction(pos Position, e Event, bars []Bar) (Position, float64, Receivable, string, string) {
+func corporateAction(pos Position, e Event, bars []Bar, date string) (Position, float64, Receivable, string, string) {
+	pos, cash, receivable, note, block := applyAction(pos, e, bars, date)
+	if block == "" && e.Date != date {
+		note += "（" + e.Date + " 停市，順延至 " + date + "）"
+	}
+	return pos, cash, receivable, note, block
+}
+
+// applyAction is corporateAction on the trading day date, the action's date
+// or, when the market was closed that day, the first one after it.
+func applyAction(pos Position, e Event, bars []Bar, date string) (Position, float64, Receivable, string, string) {
 	ev, _ := e.Evidence.(map[string]any)
 	none := Receivable{}
 	// The day's bar (a backtest step reads only that day's), and the last
 	// valid close before it, which the position carries.
-	i := sort.Search(len(bars), func(i int) bool { return bars[i].Date >= e.Date })
+	i := sort.Search(len(bars), func(i int) bool { return bars[i].Date >= date })
 	previous := pos.LastPrice
 	switch e.Kind {
 	case "stock_dividend":
@@ -600,7 +621,7 @@ func corporateAction(pos Position, e Event, bars []Bar) (Position, float64, Rece
 			cash = number(ev["CashEarningsDistribution"]) + number(ev["CashStatutorySurplus"])
 		}
 		ratio := stock / parValue
-		if i >= len(bars) || bars[i].Date != e.Date || previous <= 0 || ratio <= 0 {
+		if i >= len(bars) || bars[i].Date != date || previous <= 0 || ratio <= 0 {
 			return pos, 0, none, "", "配股缺除權日行情或前一交易日收盤價，無法驗證配股比例"
 		}
 		up, uok := num(bars[i].Values["limit_up"])

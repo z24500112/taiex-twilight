@@ -143,3 +143,50 @@ func TestCashCapitalReduction(t *testing.T) {
 		t.Fatal("a close the prices do not show", p.Failed, s.Diagnostics)
 	}
 }
+
+// 1519 華城 went ex-rights and ex-dividend on 2024-07-25, a day the market
+// was closed for typhoon Gaemi (and the 24th): 1 dollar in stock and 6 in
+// cash a share, after a close of 940 on the 23rd. The exchange applied it on
+// the 26th, limits 933／765. research-v11 applies both there; before, the
+// backtest never stepped the 25th and missed them.
+func TestActionsOfAClosedDayApplyOnTheNextTradingDay(t *testing.T) {
+	evidence := map[string]any{"StockEarningsDistribution": 1., "StockStatutorySurplus": 0., "StockExDividendTradingDate": "2024-07-25",
+		"CashEarningsDistribution": 6., "CashStatutorySurplus": 0., "CashExDividendTradingDate": "2024-07-25", "CashDividendPaymentDate": "2024-08-30"}
+	bars := actionBars("2024-07-23", "2024-07-26", 940, 933, 765)
+	in := map[string]Input{"1519": {Daily: bars, Events: []Event{
+		{Date: "2024-07-25", Kind: "dividend", Cash: 6, PayDate: "2024-08-30", Evidence: evidence},
+		{Date: "2024-07-25", Kind: "stock_dividend", Evidence: evidence, Block: "配股缺完整比例、交付與零股處理證據"},
+	}}}
+	held := func(p *Portfolio) {
+		p.Last = "2024-07-23"
+		p.Positions["1519"] = Position{Symbol: "1519", Shares: 1000, EntryPrice: 900, LastPrice: 940, Cost: 900000}
+	}
+	p := NewPortfolio(DefaultDefinition())
+	p.CorporateActions = true
+	held(&p)
+	s := Step{}
+	p.events("2024-07-26", in, &s)
+	pos := p.Positions["1519"]
+	if p.Failed || pos.Shares != 1100 || pos.Income != 6000 || len(p.Receivables) != 1 || p.Receivables[0].Date != "2024-08-30" {
+		t.Fatal(p.Failed, pos, p.Receivables, s.Diagnostics)
+	}
+	if len(s.Diagnostics) != 1 || !strings.Contains(s.Diagnostics[0].Message, "2024-07-25 停市，順延至 2024-07-26") {
+		t.Fatal(s.Diagnostics)
+	}
+	// Already applied: the next day does not apply them again.
+	p.Last = "2024-07-26"
+	s = Step{}
+	p.events("2024-07-29", in, &s)
+	if p.Positions["1519"].Shares != 1100 || p.Positions["1519"].Income != 6000 {
+		t.Fatal("applied twice", p.Positions["1519"])
+	}
+
+	// research-v10 never steps the 25th: neither applies, nor stops.
+	q := NewPortfolio(DefaultDefinition())
+	held(&q)
+	s = Step{}
+	q.events("2024-07-26", in, &s)
+	if q.Failed || q.Positions["1519"].Shares != 1000 || q.Positions["1519"].Income != 0 {
+		t.Fatal(q.Failed, q.Positions["1519"])
+	}
+}

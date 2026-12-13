@@ -253,6 +253,14 @@ backtest still stops (`corporate_action`, with the reason).
   - The whole shares remain; the refund and the remaining part of a share
     are paid at par on the resume date.
 
+An ex-date can fall on a day the market was closed, such as the typhoon days
+2023-08-03 and 2024-07-24/25. Before v11 a backtest never stepped that day,
+so a held stock's cash and stock dividends of that date were skipped. Under
+v11 every event dated after the last day stepped applies on the next trading
+day, with the checks on that day's prices. The exchange applies it on that
+day too: 1519 went ex-rights on the 25th, and its limits of the 26th are
+ex-rights.
+
 Each applied action is noted in the day's diagnostics
 (`corporate_action_applied`). Other capital reductions, other splits and
 stock dividends that fail the check still stop the backtest.
