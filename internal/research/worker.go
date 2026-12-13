@@ -167,6 +167,7 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 		if e != nil {
 			return e
 		}
+		entryReach, exitReach := suspensionReach(d, d.Entry, Condition{Left: d.Sort}), suspensionReach(d, d.Exit)
 		saveErr := func() error {
 			data := [][]any{}
 			add := func(kind string, bars []Bar, calculate bool) {
@@ -189,6 +190,16 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 					if i > 0 {
 						v["previous_volume"] = bars[i-1].Volume
 						v["previous_amount"] = bars[i-1].Amount
+					}
+					// The steps read this day alone: mark a suspension in the
+					// conditions' reach from the whole history.
+					if calculate && suspensionWindows(version) {
+						if suspendedWithin(bars, i, entryReach) {
+							v[entryWindowMark] = true
+						}
+						if suspendedWithin(bars, i, exitReach) {
+							v[exitWindowMark] = true
+						}
 					}
 					b.Values = v
 					payload, _ := json.Marshal(b)

@@ -301,7 +301,7 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 			ex = *b.Exit
 		}
 		if ex.Result == nil {
-			if !p.suspensionWindow(d, bars, i, d.Exit) {
+			if !p.suspensionWindow(d, bars, i, exitWindowMark, d.Exit) {
 				p.Failed = true
 				s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_exit", "出場條件含缺漏或暖機不足；不能把未知當作不出場"})
 				return
@@ -336,7 +336,7 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 		entry = *b.Entry
 	}
 	if entry.Result == nil {
-		if p.suspensionWindow(d, bars, i, d.Entry) {
+		if p.suspensionWindow(d, bars, i, entryWindowMark, d.Entry, Condition{Left: d.Sort}) {
 			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_entry", "停牌後計算範圍不足，當天不進場"})
 			return
 		}
@@ -353,7 +353,7 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 		ok = true
 	}
 	if !ok {
-		if p.suspensionWindow(d, bars, i, Condition{Left: d.Sort}) {
+		if p.suspensionWindow(d, bars, i, entryWindowMark, d.Entry, Condition{Left: d.Sort}) {
 			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_entry", "停牌後排序值無法計算，當天不進場"})
 			return
 		}
@@ -363,18 +363,39 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 	}
 	p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Signal: b.Key, Reason: "入場條件", Budget: p.Equity() * d.Allocation, Rank: rank, Evidence: entry}
 }
-// suspensionWindow: on a daily backtest from research-v9, whether the bars a
-// condition reads back to compute its value hold a day the stock was
+// suspensionWindow: on a daily backtest from research-v9, whether the bars
+// the conditions read back to compute their values hold a day the stock was
 // suspended. A condition without a value then neither stops the backtest
 // nor counts as met: the stock is not entered that day, and a held one
 // leaves only by its stop loss, take profit or holding period. Other gaps
-// still stop it. The window is twice the condition's reach, as an
-// indicator restarts its warm-up after the gap.
-func (p *Portfolio) suspensionWindow(d Definition, bars []Bar, i int, c Condition) bool {
+// still stop it. A backtest's steps read one bar a day, so its snapshot
+// marks the day (mark) from the stock's whole history.
+func (p *Portfolio) suspensionWindow(d Definition, bars []Bar, i int, mark string, conditions ...Condition) bool {
 	if !p.SuspensionWindows || d.Type == "intraday" {
 		return false
 	}
-	n := max(2*conditionWindow(d, c), 40)
+	return bars[i].Values[mark] == true || suspendedWithin(bars, i, suspensionReach(d, conditions...))
+}
+
+// The marks a backtest's snapshot leaves on a day whose entry (with the sort
+// value) or exit conditions read back over a suspended day.
+const (
+	entryWindowMark = "suspension_entry_window"
+	exitWindowMark  = "suspension_exit_window"
+)
+
+// suspensionReach is how far back to look for a suspension: twice the
+// conditions' reach, as an indicator restarts its warm-up after the gap,
+// and at least 40 bars.
+func suspensionReach(d Definition, conditions ...Condition) int {
+	n := 0
+	for _, c := range conditions {
+		n = max(n, conditionWindow(d, c))
+	}
+	return max(2*n, 40)
+}
+
+func suspendedWithin(bars []Bar, i, n int) bool {
 	for j := i; j >= 0 && j > i-n; j-- {
 		if bars[j].Values["suspended"] == true {
 			return true

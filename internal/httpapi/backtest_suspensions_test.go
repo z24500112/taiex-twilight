@@ -4,6 +4,7 @@ import (
 	"context"
 	"strings"
 	"testing"
+	"time"
 	"twstock/internal/research"
 )
 
@@ -37,5 +38,78 @@ func TestBacktestPreflightListsSuspensions(t *testing.T) {
 		if !strings.Contains(warning, "6173 停牌驗收 2026-10-07 起停止買賣、2026-10-19 復牌（減資換發股票停止買賣）") || !strings.Contains(warning, c.rule) {
 			t.Fatal(c.version, warning)
 		}
+	}
+}
+
+// The backtest worker, snapshot to result: under research-v9 a stock that
+// resumes from a suspension is not entered while its conditions have no
+// value, and the backtest completes; under research-v8 it stops that day.
+func TestBacktestGoesOnPastASuspension(t *testing.T) {
+	f := recoverySetup(t)
+	ctx := context.Background()
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind,listed_on) VALUES('6173','停牌驗收','tpex','stock','2002-04-19'),('6174','正常驗收','tpex','stock','2002-04-19');
+		INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d,extract(isodow from d)<6,'test' FROM generate_series('2026-05-01'::date,'2026-10-30','1 day')d;
+		INSERT INTO prices(symbol,date,open,high,low,close,volume,amount,market,source,revision)
+		SELECT i.symbol,c.date,100+n%7,102+n%7,99+n%7,101+n%7,10000000,1000000000,'tpex','test',1
+		FROM instruments i CROSS JOIN (SELECT date,row_number() OVER (ORDER BY date) n FROM calendar WHERE is_open) c
+		WHERE i.symbol IN ('6173','6174') AND NOT (i.symbol='6173' AND c.date BETWEEN '2026-10-07' AND '2026-10-16');
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+		SELECT 'TaiwanStockPriceLimit',symbol,date,'test',jsonb_build_object('limit_up',1000,'limit_down',1),1 FROM prices;
+		INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status) SELECT s,ds,'2026-05-01','2026-10-30','test','no_data'
+		FROM unnest(ARRAY['6173','6174']) s, unnest(ARRAY['TaiwanStockDividend','TaiwanStockSplitPrice','TaiwanStockCapitalReductionReferencePrice']) ds;
+		INSERT INTO instrument_events(symbol,kind,start_date,resume_date,observed_on,source,source_key,reason)
+		VALUES('6173','suspension','2026-10-07','2026-10-19','2026-10-06','test','reduction','減資換發股票停止買賣');`)
+	d := research.DefaultDefinition()
+	d.Markets = []string{"tpex"}
+	d.Symbols = []string{"6173", "6174"}
+	d.HoldDays = 1000
+	d.Entry = research.Condition{Op: "and", Children: []research.Condition{
+		{Op: "gte", Left: research.Operand{Field: "boll_position"}, Right: research.Operand{Value: -1e9}},
+		{Op: "gt", Left: research.Operand{Field: "ma20_slope"}, Right: research.Operand{Value: -1e9}}}}
+	d.Exit = research.Condition{Op: "gt", Left: research.Operand{Field: "ma20_slope"}, Right: research.Operand{Value: 1e9}}
+	var version int64
+	if err := f.app.S.DB.QueryRow(ctx, `WITH s AS (INSERT INTO strategies(user_id,name,draft) SELECT min(id),'停牌驗收',$1 FROM users RETURNING id)
+		INSERT INTO strategy_versions(strategy_id,version,definition) SELECT id,1,$1 FROM s RETURNING id`, d).Scan(&version); err != nil {
+		t.Fatal(err)
+	}
+	worker, stop := context.WithCancel(ctx)
+	done := make(chan error, 1)
+	go func() { done <- (research.Worker{S: f.app.S}).Run(worker) }()
+	defer func() { stop(); <-done }()
+	run := func(engine string) (state string, codes map[string]int) {
+		t.Helper()
+		var rid, jid int64
+		if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO backtests(user_id,version_id,start_date,end_date,engine_version)
+			SELECT min(id),$1,'2026-09-01','2026-10-30',$2 FROM users RETURNING id`, version, engine).Scan(&rid); err != nil {
+			t.Fatal(err)
+		}
+		if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO jobs(kind,params,created_by,message,state) SELECT 'backtest',
+			jsonb_build_object('run_id',$1::bigint,'fill_missing',false,'start','2026-09-01','end','2026-10-30'),min(id),'等待資料檢查與回測','paused' FROM users RETURNING id`, rid).Scan(&jid); err != nil {
+			t.Fatal(err)
+		}
+		f.sql(t, `UPDATE backtests SET job_id=$1 WHERE id=$2`, jid, rid)
+		f.sql(t, `UPDATE jobs SET state='queued' WHERE id=$1`, jid)
+		for deadline := time.Now().Add(60 * time.Second); time.Now().Before(deadline); time.Sleep(100 * time.Millisecond) {
+			f.app.S.DB.QueryRow(ctx, `SELECT state FROM jobs WHERE id=$1`, jid).Scan(&state)
+			if state == "completed" || state == "completed_with_errors" || state == "needs_input" {
+				break
+			}
+		}
+		codes = map[string]int{}
+		rows, _ := f.app.S.DB.Query(ctx, `SELECT d->>'code' FROM backtest_steps s, jsonb_array_elements(s.diagnostics) d WHERE s.run_id=$1 AND d->>'symbol'='6173'`, rid)
+		for rows.Next() {
+			var code string
+			rows.Scan(&code)
+			codes[code]++
+		}
+		rows.Close()
+		return state, codes
+	}
+	if state, codes := run(research.P2HornEngineVersion); state != "completed_with_errors" || codes["unknown_condition"] != 1 {
+		t.Fatal("research-v8", state, codes)
+	}
+	state, codes := run(research.EngineVersion)
+	if state != "completed" || codes["suspension_entry"] == 0 || codes["unknown_condition"] != 0 || codes["unknown_exit"] != 0 {
+		t.Fatal("research-v9", state, codes)
 	}
 }
