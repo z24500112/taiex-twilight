@@ -291,7 +291,9 @@ func listUntraded(ctx context.Context, s *store.Store, out *Preflight, inst []In
 }
 
 // listListings records the stocks listed within the range with no prices
-// before their listing. research-v12 does not enter them while their bars
+// before their listing. A stock whose first prices are of the emerging
+// market (its listing date there) has that history when it lists, and is
+// not one. research-v12 does not enter them while their bars
 // are fewer than the conditions read back; before it they stop the backtest.
 func listListings(ctx context.Context, s *store.Store, out *Preflight, inst []Instrument, start, end, version string) error {
 	symbols := make([]string, len(inst))
@@ -301,6 +303,7 @@ func listListings(ctx context.Context, s *store.Store, out *Preflight, inst []In
 	rows, err := s.JSON(ctx, `SELECT jsonb_build_object('symbol',i.symbol,'name',i.name,'listed',i.listed_on)
 		FROM instruments i WHERE i.symbol=ANY($1) AND i.listed_on BETWEEN $2::date AND $3::date
 		AND NOT EXISTS(SELECT 1 FROM prices p WHERE p.symbol=i.symbol AND p.date<i.listed_on)
+		AND (SELECT p.market FROM prices p WHERE p.symbol=i.symbol ORDER BY p.date LIMIT 1) IN ('twse','tpex')
 		ORDER BY i.listed_on,i.symbol`, symbols, start, end)
 	if err != nil {
 		return err

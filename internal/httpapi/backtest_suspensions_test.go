@@ -339,19 +339,20 @@ func TestBacktestAppliesAStockDividend(t *testing.T) {
 func TestBacktestWaitsOutANewListing(t *testing.T) {
 	f := recoverySetup(t)
 	ctx := context.Background()
-	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind,listed_on) VALUES('3715','上市驗收','twse','stock','2026-09-15'),('2330','既有驗收','twse','stock','1994-09-05');
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind,listed_on) VALUES('3715','上市驗收','twse','stock','2026-09-15'),('2330','既有驗收','twse','stock','1994-09-05'),('7734','興櫃驗收','twse','stock','2026-09-15');
 		INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d,extract(isodow from d)<6,'test' FROM generate_series('2026-05-01'::date,'2026-12-11','1 day')d;
 		INSERT INTO prices(symbol,date,open,high,low,close,volume,amount,market,source,revision)
 		SELECT i.symbol,c.date,50+n%7,51+n%7,49+n%7,50+n%7,10000000,500000000,'twse','test',1
 		FROM instruments i CROSS JOIN (SELECT date,row_number() OVER (ORDER BY date) n FROM calendar WHERE is_open) c
 		WHERE i.symbol='2330' OR c.date>='2026-09-15';
+		UPDATE prices SET market='emerging' WHERE symbol='7734' AND date<'2026-10-20';
 		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
 		SELECT 'TaiwanStockPriceLimit',symbol,date,'test',jsonb_build_object('limit_up',1000,'limit_down',1),1 FROM prices;
 		INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status) SELECT s,ds,'2026-05-01','2026-12-11','test','no_data'
-		FROM unnest(ARRAY['3715','2330']) s, unnest(ARRAY['TaiwanStockDividend','TaiwanStockSplitPrice','TaiwanStockCapitalReductionReferencePrice']) ds;`)
+		FROM unnest(ARRAY['3715','2330','7734']) s, unnest(ARRAY['TaiwanStockDividend','TaiwanStockSplitPrice','TaiwanStockCapitalReductionReferencePrice']) ds;`)
 	d := research.DefaultDefinition()
 	d.Markets = []string{"twse"}
-	d.Symbols = []string{"3715", "2330"}
+	d.Symbols = []string{"3715", "2330", "7734"}
 	d.HoldDays = 3
 	d.Entry = research.Condition{Op: "gte", Left: research.Operand{Field: "boll_position"}, Right: research.Operand{Value: -1e9}}
 	d.Exit = research.Condition{Op: "gt", Left: research.Operand{Field: "ma20_slope"}, Right: research.Operand{Value: 1e9}}
