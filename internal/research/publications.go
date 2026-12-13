@@ -5,13 +5,12 @@ import (
 	"fmt"
 	"sort"
 	"time"
-	"twstock/internal/store"
 )
 
-// Only rows attached to independently verified publication evidence are eligible.
-// Dataset dates, create_time and fetched_at never stand in for announcement time.
-func applyPublications(ctx context.Context, s *store.Store, in *Input) error {
-	rows, e := s.JSON(ctx, `SELECT jsonb_build_object('dataset',r.dataset,'date',r.date,'record_key',r.record_key,'revision',r.revision,'payload',r.payload,'available_at',p.available_at,'published_at',p.published_at,'source_url',p.source_url,'evidence',p.evidence) FROM dataset_records r JOIN research_publications p ON p.dataset=r.dataset AND p.symbol=r.symbol AND p.period=r.date AND p.record_key=r.record_key AND p.revision=r.revision WHERE r.symbol=$1 AND p.available_at>=p.published_at AND p.source_url<>'' ORDER BY p.available_at,r.date,r.record_key`, in.Instrument.Symbol)
+// The rows come from publicationsSQL: only those attached to independently
+// verified publication evidence.
+func applyPublications(ctx context.Context, src loadSource, in *Input) error {
+	rows, e := src.publications(ctx, in.Instrument.Symbol)
 	if e != nil {
 		return e
 	}

@@ -5,7 +5,6 @@ import (
 	"fmt"
 
 	"twstock/internal/foreigntrust"
-	"twstock/internal/store"
 )
 
 // ForeignTrustID names the field of a period: its share of the capital, or
@@ -39,11 +38,11 @@ func needsForeignTrust(d Definition) bool {
 
 // applyForeignTrustFields sets the eight fields of every bar from the stored
 // rows; a bar without a value carries the reason.
-func applyForeignTrustFields(ctx context.Context, s *store.Store, bars []Bar, inst Instrument) error {
+func applyForeignTrustFields(ctx context.Context, src loadSource, bars []Bar, inst Instrument) error {
 	if len(bars) == 0 {
 		return nil
 	}
-	rows, err := s.JSON(ctx, `SELECT to_jsonb(r) FROM foreign_trust_ranks r WHERE symbol=$1 AND date BETWEEN $2::date AND $3::date`, inst.Symbol, bars[0].Date, bars[len(bars)-1].Date)
+	rows, err := src.foreignTrustRows(ctx, inst.Symbol, bars[0].Date, bars[len(bars)-1].Date)
 	if err != nil {
 		return err
 	}

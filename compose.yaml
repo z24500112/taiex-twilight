@@ -2,6 +2,11 @@ name: twstock
 services:
   postgres:
     image: postgres:18-bookworm
+    # The default 128 MB of shared buffers and 1 GB of WAL between checkpoints
+    # were for a small database; this one is hundreds of gigabytes. Parallel
+    # queries keep their shared memory in /dev/shm, 64 MB by default.
+    command: ["postgres", "-c", "shared_buffers=4GB", "-c", "max_wal_size=4GB"]
+    shm_size: 1gb
     environment:
       POSTGRES_USER: twstock
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/start.ps1 first}

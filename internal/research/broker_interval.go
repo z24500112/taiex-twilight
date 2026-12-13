@@ -82,14 +82,14 @@ func applyIntervalFieldsRounded(bars []Bar, days []analysis.ChipDay, branches ma
 }
 
 func loadIntervalFields(ctx context.Context, s *store.Store, bars []Bar, days []analysis.ChipDay, inst Instrument) (map[string]analysis.BranchDay, error) {
-	return loadIntervalFieldsRounded(ctx, s, bars, days, inst, false)
+	return loadIntervalFieldsRounded(ctx, dbSource{s}, bars, days, inst, false)
 }
 
-func loadIntervalFieldsRounded(ctx context.Context, s *store.Store, bars []Bar, days []analysis.ChipDay, inst Instrument, whole bool) (map[string]analysis.BranchDay, error) {
+func loadIntervalFieldsRounded(ctx context.Context, src loadSource, bars []Bar, days []analysis.ChipDay, inst Instrument, whole bool) (map[string]analysis.BranchDay, error) {
 	if len(days) == 0 {
 		return map[string]analysis.BranchDay{}, nil
 	}
-	branches, err := s.BranchDays(ctx, inst.Symbol, days[0].Date, days[len(days)-1].Date)
+	branches, err := src.branchDays(ctx, inst.Symbol, days[0].Date, days[len(days)-1].Date)
 	if err == nil {
 		applyIntervalFields(bars, days, branches, inst)
 		if whole {

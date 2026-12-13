@@ -227,7 +227,7 @@ func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks
 			applyWholeInstitutionFields(bars, days, inst)
 		}
 		if needsInterval(d) {
-			if _, err = loadIntervalFieldsRounded(ctx, s, bars, days, inst, needsWholeChips(d, true)); err != nil {
+			if _, err = loadIntervalFieldsRounded(ctx, dbSource{s}, bars, days, inst, needsWholeChips(d, true)); err != nil {
 				return nil, err
 			}
 		}

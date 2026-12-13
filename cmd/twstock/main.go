@@ -332,6 +332,57 @@ func main() {
 		fmt.Println("Snapshot saved; inspect /api/v1/realtime/status for source date.")
 		return
 	}
+	if mode == "screening-check" {
+		// Only reads: loads real stocks on the last open days up to END both
+		// ways, each date alone and as one run of those days, and reports any
+		// difference and the time each way took.
+		if len(os.Args) != 5 {
+			log.Fatal("usage: twstock screening-check END DAYS STOCKS")
+		}
+		days, err1 := strconv.Atoi(os.Args[3])
+		stocks, err2 := strconv.Atoi(os.Args[4])
+		if err1 != nil || err2 != nil || days < 1 || stocks < 1 {
+			log.Fatal("usage: twstock screening-check END DAYS STOCKS")
+		}
+		report, err := research.CheckScreenLoader(ctx, s, os.Args[2], days, stocks)
+		if err != nil {
+			log.Fatal(err)
+		}
+		json.NewEncoder(os.Stdout).Encode(report)
+		if report["mismatches"] != 0 {
+			os.Exit(1)
+		}
+		return
+	}
+	if mode == "compact-screening-sources" {
+		// Rewrites the sources of the screening results stored whole as their
+		// summary (internal/research/screen_sources.go). With "vacuum" it then
+		// rewrites the table to return the space, locking it meanwhile.
+		vacuum := len(os.Args) == 3 && os.Args[2] == "vacuum"
+		if len(os.Args) > 3 || len(os.Args) == 3 && !vacuum {
+			log.Fatal("usage: twstock compact-screening-sources [vacuum]")
+		}
+		started, days, rows := time.Now(), 0, int64(0)
+		err := research.CompactScreeningSources(ctx, s, func(run int64, date string, n int64) {
+			days++
+			rows += n
+			if days%100 == 0 {
+				log.Printf("已整理 %d 個選股日、%d 筆結果（%s，目前 %d %s）", days, rows, time.Since(started).Round(time.Second), run, date)
+			}
+		})
+		if err != nil {
+			log.Fatal(err)
+		}
+		log.Printf("整理完成：%d 個選股日、%d 筆結果，%s", days, rows, time.Since(started).Round(time.Second))
+		if vacuum {
+			started = time.Now()
+			if _, err = s.DB.Exec(ctx, `VACUUM (FULL, ANALYZE) screening_results`); err != nil {
+				log.Fatal(err)
+			}
+			log.Printf("已歸還空間，%s", time.Since(started).Round(time.Second))
+		}
+		return
+	}
 	if mode == "screening-worker" {
 		w := research.ScreenWorker{S: s}
 		// The Pine Screener runs the Pine engine's server files from PINE_DIR

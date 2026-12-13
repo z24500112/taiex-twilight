@@ -58,32 +58,44 @@ func TestScreeningRangeDailyParityAndExport(t *testing.T) {
 	if len(days) != 15 || batch["total"] != 420.0 || batch["date"] != "2026-11-20" {
 		t.Fatal(batch, days)
 	}
-	// Pause in the second day after two symbols have been committed.
+	// Pause at the first saved batch. A run computes each stock on all its
+	// days, so no day is complete before the run is.
 	f.sql(t, fmt.Sprintf(`CREATE FUNCTION pause_screen() RETURNS trigger LANGUAGE plpgsql AS $$
 		BEGIN NEW.state:='paused'; RETURN NEW; END $$;
 		CREATE TRIGGER pause_screen BEFORE UPDATE ON jobs FOR EACH ROW
-		WHEN (NEW.id=%.0f AND NEW.done=30 AND OLD.done<>NEW.done) EXECUTE FUNCTION pause_screen()`, batch["job_id"]))
+		WHEN (NEW.id=%.0f AND OLD.done=0 AND NEW.done>0) EXECUTE FUNCTION pause_screen()`, batch["job_id"]))
 	step(batch)
-	if p := progress(); p["state"] != "paused" || p["done"] != 30.0 {
+	p := progress()
+	if done := p["done"].(float64); p["state"] != "paused" || done <= 0 || done >= 420 {
 		t.Fatal(p)
 	}
-	evidenceURL := root + "/results/9701?date=2026-11-03"
-	before := request("GET", evidenceURL, nil, 200)
-	request("GET", root+"/export?format=json&date=2026-11-02", nil, 200)
-	request("GET", root+"/export?format=json&date=2026-11-03", nil, 409)
-	request("GET", root+"/export?scope=range&format=json", nil, 409)
-	child := start(map[string]any{"parent_run_id": batch["id"], "date": "2026-11-02", "definition": d})
-	if child["total"] != 27.0 || child["date"] != "2026-11-02" {
-		t.Fatal(child)
+	for _, day := range p["days"].([]any) {
+		if day.(map[string]any)["completed_at"] != nil {
+			t.Fatal("a day completed before the run", day)
+		}
 	}
-	request("POST", runs, map[string]any{"parent_run_id": batch["id"], "date": "2026-11-03", "definition": d}, 409)
+	var symbol, date string
+	if err := f.app.S.DB.QueryRow(context.Background(), `SELECT symbol,date::text FROM screening_results WHERE run_id=$1 ORDER BY date DESC,symbol LIMIT 1`,
+		int64(batch["id"].(float64))).Scan(&symbol, &date); err != nil {
+		t.Fatal(err)
+	}
+	evidenceURL := root + "/results/" + symbol + "?date=" + date
+	before := request("GET", evidenceURL, nil, 200)
+	request("GET", root+"/export?format=json&date=2026-11-02", nil, 409)
+	request("GET", root+"/export?scope=range&format=json", nil, 409)
+	request("POST", runs, map[string]any{"parent_run_id": batch["id"], "date": "2026-11-02", "definition": d}, 409)
 	step(batch)
 	if after := request("GET", evidenceURL, nil, 200); !reflect.DeepEqual(before, after) {
 		t.Fatal("resume overwrote stored evidence")
 	}
-	p := progress()
+	p = progress()
 	if p["state"] != "completed" || p["done"] != 420.0 || p["days"].([]any)[1].(map[string]any)["matched"] != 0.0 {
 		t.Fatal(p)
+	}
+	request("GET", root+"/export?format=json&date=2026-11-02", nil, 200)
+	child := start(map[string]any{"parent_run_id": batch["id"], "date": "2026-11-02", "definition": d})
+	if child["total"] != 27.0 || child["date"] != "2026-11-02" {
+		t.Fatal(child)
 	}
 	request("GET", root+"/results?date=2026-11-07", nil, 400)
 	request("POST", runs, map[string]any{"parent_run_id": batch["id"], "date": "2026-11-03", "definition": d}, 409)

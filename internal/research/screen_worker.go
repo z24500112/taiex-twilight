@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"github.com/jackc/pgx/v5"
 	"log"
+	"sync"
 	"time"
 	"twstock/internal/store"
 )
@@ -93,6 +94,15 @@ func ScreenLookback(d Definition) int {
 	return maxBars
 }
 
+// A run computes screenWorkers stocks at once and saves its results
+// screenBatch at a time; the worker runs screenJobs runs at once, so a short
+// screen does not wait behind a long one.
+const (
+	screenWorkers = 8
+	screenJobs    = 2
+	screenBatch   = 200
+)
+
 func (w ScreenWorker) Run(ctx context.Context) error {
 	conn, e := w.S.DB.Acquire(ctx)
 	if e != nil {
@@ -110,9 +120,22 @@ func (w ScreenWorker) Run(ctx context.Context) error {
 	if _, e = w.S.DB.Exec(ctx, `UPDATE jobs SET state='queued' WHERE kind='screening' AND state='running'`); e != nil {
 		return e
 	}
+	var wg sync.WaitGroup
+	for range screenJobs {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			w.claim(ctx)
+		}()
+	}
+	wg.Wait()
+	return nil
+}
+
+func (w ScreenWorker) claim(ctx context.Context) {
 	for ctx.Err() == nil {
 		var jid, rid int64
-		e = w.S.DB.QueryRow(ctx, `UPDATE jobs SET state='running',updated_at=now() WHERE id=(SELECT id FROM jobs WHERE kind='screening' AND state IN ('queued','waiting') AND next_run<=now() ORDER BY id FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING id,(params->>'run_id')::bigint`).Scan(&jid, &rid)
+		e := w.S.DB.QueryRow(ctx, `UPDATE jobs SET state='running',updated_at=now() WHERE id=(SELECT id FROM jobs WHERE kind='screening' AND state IN ('queued','waiting') AND next_run<=now() ORDER BY id FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING id,(params->>'run_id')::bigint`).Scan(&jid, &rid)
 		if e == nil {
 			if e = w.Step(ctx, jid, rid); e != nil && ctx.Err() == nil {
 				log.Printf("screening %d: %v", rid, e)
@@ -125,12 +148,12 @@ func (w ScreenWorker) Run(ctx context.Context) error {
 		}
 		select {
 		case <-ctx.Done():
-			return nil
+			return
 		case <-time.After(time.Second):
 		}
 	}
-	return nil
 }
+
 func (w ScreenWorker) Step(ctx context.Context, jid, rid int64) error {
 	var d ScreenDefinition
 	var version string
@@ -149,57 +172,20 @@ func (w ScreenWorker) Step(ctx context.Context, jid, rid int64) error {
 	if err != nil {
 		return err
 	}
-	definition := d.Research()
-	for _, date := range dates {
-		rows, err := w.S.DB.Query(ctx, `SELECT stock FROM screening_run_days d, jsonb_array_elements(d.universe) WITH ORDINALITY AS u(stock,ord)
-			WHERE d.run_id=$1 AND d.date=$2 AND NOT EXISTS (
-				SELECT 1 FROM screening_results r WHERE (r.run_id,r.date)=(d.run_id,d.date) AND r.symbol=stock->>'symbol'
-			) ORDER BY ord`, rid, date)
-		if err != nil {
+	if d.Pine != nil {
+		if running, err := w.stepPine(ctx, jid, rid, d, owner, dates); err != nil || !running {
 			return err
 		}
-		stocks, err := pgx.CollectRows(rows, pgx.RowTo[Instrument])
-		if err != nil {
+	} else {
+		if running, err := w.screenStocks(ctx, jid, rid, d, version); err != nil || !running {
 			return err
 		}
-		for _, inst := range stocks {
-			var result map[string]any
-			if d.Pine != nil {
-				status := "unknown"
-				result = map[string]any{"symbol": inst.Symbol, "name": inst.Name, "market": inst.Market, "error": "查無此股票"}
-				if inst.Market != "unknown" {
-					if status, result, err = w.Pine.Screen(ctx, owner, *d.Pine, inst, date); err != nil {
-						return err
-					}
-				}
-				result["status"], result["sort_value"] = status, nil
-			} else {
-				input := Input{Engine: version, Instrument: inst, Daily: []Bar{}, Sources: []map[string]any{}}
-				if inst.Market != "unknown" {
-					input, err = LoadScreenVersion(ctx, w.S, definition, inst, date, version)
-					if err != nil {
-						return err
-					}
-				}
-				result = ScreenEvaluate(d, input, date)
-			}
-			tag, err := w.S.DB.Exec(ctx, `WITH active AS (
-				SELECT id FROM jobs WHERE id=$1 AND state='running' FOR UPDATE
-			), saved AS (
-				INSERT INTO screening_results(run_id,date,symbol,status,sort_value,payload)
-				SELECT $2,$3::date,$4,$5,$6,$7 FROM active ON CONFLICT DO NOTHING RETURNING 1
-			) UPDATE jobs SET done=done+(SELECT count(*) FROM saved),
-				checkpoint=jsonb_build_object('date',$3::date,'last_symbol',$4::text),
-				message='依本機正式資料逐日選股',updated_at=now() FROM active WHERE jobs.id=active.id`,
-				jid, rid, date, inst.Symbol, result["status"], result["sort_value"], result)
+		for _, date := range dates {
+			tag, err := w.S.DB.Exec(ctx, `UPDATE screening_run_days SET completed_at=now() WHERE run_id=$1 AND date=$2
+				AND EXISTS(SELECT 1 FROM jobs WHERE id=$3 AND state='running' FOR UPDATE)`, rid, date, jid)
 			if err != nil || tag.RowsAffected() == 0 {
 				return err
 			}
-		}
-		tag, err := w.S.DB.Exec(ctx, `UPDATE screening_run_days SET completed_at=now() WHERE run_id=$1 AND date=$2
-			AND EXISTS(SELECT 1 FROM jobs WHERE id=$3 AND state='running' FOR UPDATE)`, rid, date, jid)
-		if err != nil || tag.RowsAffected() == 0 {
-			return err
 		}
 	}
 	tx, e := w.S.DB.Begin(ctx)
@@ -218,4 +204,223 @@ func (w ScreenWorker) Step(ctx context.Context, jid, rid int64) error {
 		return e
 	}
 	return tx.Commit(ctx)
+}
+
+// stepPine runs a Pine Screener a date and a stock at a time: its engine runs
+// one stock at a time. running is false where the job stopped.
+func (w ScreenWorker) stepPine(ctx context.Context, jid, rid int64, d ScreenDefinition, owner int64, dates []string) (running bool, err error) {
+	for _, date := range dates {
+		rows, err := w.S.DB.Query(ctx, `SELECT stock FROM screening_run_days d, jsonb_array_elements(d.universe) WITH ORDINALITY AS u(stock,ord)
+			WHERE d.run_id=$1 AND d.date=$2 AND NOT EXISTS (
+				SELECT 1 FROM screening_results r WHERE (r.run_id,r.date)=(d.run_id,d.date) AND r.symbol=stock->>'symbol'
+			) ORDER BY ord`, rid, date)
+		if err != nil {
+			return false, err
+		}
+		stocks, err := pgx.CollectRows(rows, pgx.RowTo[Instrument])
+		if err != nil {
+			return false, err
+		}
+		for _, inst := range stocks {
+			status := "unknown"
+			result := map[string]any{"symbol": inst.Symbol, "name": inst.Name, "market": inst.Market, "error": "查無此股票"}
+			if inst.Market != "unknown" {
+				if status, result, err = w.Pine.Screen(ctx, owner, *d.Pine, inst, date); err != nil {
+					return false, err
+				}
+			}
+			result["status"], result["sort_value"] = status, nil
+			if running, err := w.save(ctx, jid, rid, []screenResult{{date: date, symbol: inst.Symbol, payload: result}}); err != nil || !running {
+				return false, err
+			}
+		}
+		tag, err := w.S.DB.Exec(ctx, `UPDATE screening_run_days SET completed_at=now() WHERE run_id=$1 AND date=$2
+			AND EXISTS(SELECT 1 FROM jobs WHERE id=$3 AND state='running' FOR UPDATE)`, rid, date, jid)
+		if err != nil || tag.RowsAffected() == 0 {
+			return false, err
+		}
+	}
+	return true, nil
+}
+
+type screenItem struct {
+	date string
+	inst Instrument
+}
+type screenResult struct {
+	date, symbol string
+	payload      map[string]any
+}
+
+// screenStocks computes every result the run still lacks, a stock at a time
+// on all its dates, so a stock's rows are read once (ScreenLoader). running
+// is false where the job stopped.
+func (w ScreenWorker) screenStocks(ctx context.Context, jid, rid int64, d ScreenDefinition, version string) (running bool, err error) {
+	rows, err := w.S.DB.Query(ctx, `SELECT d.date::text, u.stock FROM screening_run_days d, jsonb_array_elements(d.universe) WITH ORDINALITY AS u(stock,ord)
+		WHERE d.run_id=$1 AND d.completed_at IS NULL AND NOT EXISTS (
+			SELECT 1 FROM screening_results r WHERE (r.run_id,r.date)=(d.run_id,d.date) AND r.symbol=stock->>'symbol'
+		) ORDER BY u.stock->>'symbol', d.date, ord`, rid)
+	if err != nil {
+		return false, err
+	}
+	stocks := [][]screenItem{}
+	for rows.Next() {
+		var it screenItem
+		if err = rows.Scan(&it.date, &it.inst); err != nil {
+			rows.Close()
+			return false, err
+		}
+		if n := len(stocks); n > 0 && stocks[n-1][0].inst.Symbol == it.inst.Symbol {
+			stocks[n-1] = append(stocks[n-1], it)
+		} else {
+			stocks = append(stocks, []screenItem{it})
+		}
+	}
+	rows.Close()
+	if err = rows.Err(); err != nil {
+		return false, err
+	}
+	definition := d.Research()
+	work, stop := context.WithCancel(ctx)
+	defer stop()
+	var mu sync.Mutex
+	var failed error
+	fail := func(e error) {
+		mu.Lock()
+		defer mu.Unlock()
+		if failed == nil {
+			failed = e
+			stop()
+		}
+	}
+	failure := func() error {
+		mu.Lock()
+		defer mu.Unlock()
+		return failed
+	}
+	queue := make(chan []screenItem)
+	results := make(chan screenResult, screenBatch)
+	go func() {
+		defer close(queue)
+		for _, items := range stocks {
+			select {
+			case queue <- items:
+			case <-work.Done():
+				return
+			}
+		}
+	}()
+	var wg sync.WaitGroup
+	for range screenWorkers {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for items := range queue {
+				loader := NewScreenLoader(w.S, items[0].inst.Symbol, items[len(items)-1].date)
+				for _, it := range items {
+					input := Input{Engine: version, Instrument: it.inst, Daily: []Bar{}, Sources: []map[string]any{}}
+					if it.inst.Market != "unknown" {
+						var err error
+						if len(items) > 1 {
+							input, err = loader.Load(work, definition, it.inst, it.date, version)
+						} else {
+							input, err = LoadScreenVersion(work, w.S, definition, it.inst, it.date, version)
+						}
+						if err != nil {
+							fail(err)
+							return
+						}
+					}
+					select {
+					case results <- screenResult{date: it.date, symbol: it.inst.Symbol, payload: ScreenEvaluate(d, input, it.date)}:
+					case <-work.Done():
+						return
+					}
+				}
+			}
+		}()
+	}
+	go func() {
+		wg.Wait()
+		close(results)
+	}()
+	running = true
+	batch := []screenResult{}
+	tick := time.NewTicker(2 * time.Second)
+	defer tick.Stop()
+	flush := func() {
+		if len(batch) == 0 || !running || failure() != nil {
+			return
+		}
+		var err error
+		if running, err = w.save(ctx, jid, rid, batch); err != nil {
+			fail(err)
+		} else if !running {
+			stop()
+		}
+		batch = batch[:0]
+	}
+	for open := true; open; {
+		select {
+		case r, ok := <-results:
+			if !ok {
+				open = false
+				break
+			}
+			batch = append(batch, r)
+			if len(batch) >= screenBatch {
+				flush()
+			}
+		case <-tick.C:
+			flush()
+		}
+	}
+	flush()
+	if err := failure(); err != nil {
+		return false, err
+	}
+	if ctx.Err() != nil {
+		return false, ctx.Err()
+	}
+	return running, nil
+}
+
+// save stores results and counts them, while the job still runs; running is
+// false where it stopped.
+func (w ScreenWorker) save(ctx context.Context, jid, rid int64, results []screenResult) (running bool, err error) {
+	tx, err := w.S.DB.Begin(ctx)
+	if err != nil {
+		return false, err
+	}
+	defer tx.Rollback(ctx)
+	var id int64
+	if err = tx.QueryRow(ctx, `SELECT id FROM jobs WHERE id=$1 AND state='running' FOR UPDATE`, jid).Scan(&id); err == pgx.ErrNoRows {
+		return false, nil
+	} else if err != nil {
+		return false, err
+	}
+	batch := &pgx.Batch{}
+	for _, r := range results {
+		batch.Queue(`INSERT INTO screening_results(run_id,date,symbol,status,sort_value,payload) VALUES($1,$2::date,$3,$4,$5,$6) ON CONFLICT DO NOTHING`,
+			rid, r.date, r.symbol, r.payload["status"], r.payload["sort_value"], r.payload)
+	}
+	sent := tx.SendBatch(ctx, batch)
+	saved := int64(0)
+	for range results {
+		tag, err := sent.Exec()
+		if err != nil {
+			sent.Close()
+			return false, err
+		}
+		saved += tag.RowsAffected()
+	}
+	if err = sent.Close(); err != nil {
+		return false, err
+	}
+	last := results[len(results)-1]
+	if _, err = tx.Exec(ctx, `UPDATE jobs SET done=done+$2,checkpoint=jsonb_build_object('date',$3::date,'last_symbol',$4::text),
+		message='依本機正式資料逐日選股',updated_at=now() WHERE id=$1`, jid, saved, last.date, last.symbol); err != nil {
+		return false, err
+	}
+	return true, tx.Commit(ctx)
 }

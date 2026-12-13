@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"maps"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -66,12 +68,14 @@ func LoadScreen(ctx context.Context, s *store.Store, d Definition, inst Instrume
 	return LoadScreenVersion(ctx, s, d, inst, date, EngineVersion)
 }
 func LoadVersion(ctx context.Context, s *store.Store, d Definition, inst Instrument, start, end, version string) (Input, error) {
-	return load(ctx, s, d, inst, start, end, false, version)
+	return load(ctx, s, dbSource{s}, d, inst, start, end, false, version)
 }
 func LoadScreenVersion(ctx context.Context, s *store.Store, d Definition, inst Instrument, date, version string) (Input, error) {
-	return load(ctx, s, d, inst, date, date, true, version)
+	return load(ctx, s, dbSource{s}, d, inst, date, date, true, version)
 }
-func load(ctx context.Context, s *store.Store, d Definition, inst Instrument, start, end string, screen bool, version string) (Input, error) {
+
+// load reads a stock's rows from src; s answers the reads a screen never makes.
+func load(ctx context.Context, s *store.Store, src loadSource, d Definition, inst Instrument, start, end string, screen bool, version string) (Input, error) {
 	if !supportedEngine(version) {
 		return Input{}, fmt.Errorf("不支援此工作記錄的計算版本")
 	}
@@ -83,13 +87,9 @@ func load(ctx context.Context, s *store.Store, d Definition, inst Instrument, st
 			d.HornLookback = 0
 		}
 		if lookback := ScreenLookback(d); lookback > 0 {
-			var finiteStart string
-			eligible := "p.close>0"
 			fields := NeededFields(d)
-			if d.HornLookback > 0 && (fields["boll_bull_horn"] || fields["boll_bear_horn"]) {
-				eligible += " AND NOT EXISTS (SELECT 1 FROM effective_broker_daily b WHERE b.symbol=p.symbol AND b.date=p.date AND b.confirmed_no_trades)"
-			}
-			err := s.DB.QueryRow(ctx, `SELECT coalesce((SELECT p.date::text FROM prices p WHERE p.symbol=$1 AND p.date<=$2::date AND `+eligible+` ORDER BY p.date DESC OFFSET $3 LIMIT 1),$4)`, inst.Symbol, end, lookback, warm).Scan(&finiteStart)
+			horn := d.HornLookback > 0 && (fields["boll_bull_horn"] || fields["boll_bear_horn"])
+			finiteStart, err := src.screenStart(ctx, inst.Symbol, end, lookback, horn, warm)
 			if err != nil {
 				return input, err
 			}
@@ -102,7 +102,7 @@ func load(ctx context.Context, s *store.Store, d Definition, inst Instrument, st
 	if version != LegacyEngineVersion {
 		queryInstrument.Listed = ""
 	}
-	rows, e := loadCoreRows(ctx, s, queryInstrument, warm, end)
+	rows, e := src.coreRows(ctx, queryInstrument, warm, end)
 	if e != nil {
 		return input, e
 	}
@@ -164,8 +164,9 @@ func load(ctx context.Context, s *store.Store, d Definition, inst Instrument, st
 		}
 		input.Daily = append(input.Daily, b)
 	}
-	for source, dates := range sourceDates {
-		input.Sources = append(input.Sources, map[string]any{"dataset": "正式日行情", "source": source, "dates": dates})
+	// By source, in the same order every time.
+	for _, source := range slices.Sorted(maps.Keys(sourceDates)) {
+		input.Sources = append(input.Sources, map[string]any{"dataset": "正式日行情", "source": source, "dates": sourceDates[source]})
 	}
 	for i := range input.Daily {
 		b := &input.Daily[i]
@@ -216,13 +217,13 @@ func load(ctx context.Context, s *store.Store, d Definition, inst Instrument, st
 		input.Sources = append(input.Sources, map[string]any{"dataset": "institution_daily_lots", "algorithm": analysis.InstitutionLotVersion, "days": chipDays(rows)})
 	}
 	if needsForeignTrust(d) {
-		if err := applyForeignTrustFields(ctx, s, input.Daily, inst); err != nil {
+		if err := applyForeignTrustFields(ctx, src, input.Daily, inst); err != nil {
 			return input, err
 		}
 	}
 	if (usesChartVolume(version) || version == IntervalEngineVersion) && needsInterval(d) {
 		whole := usesWholeChips(version) && needsWholeChips(d, true)
-		branches, err := loadIntervalFieldsRounded(ctx, s, input.Daily, chipDays(rows), inst, whole)
+		branches, err := loadIntervalFieldsRounded(ctx, src, input.Daily, chipDays(rows), inst, whole)
 		if err != nil {
 			return input, err
 		}
@@ -236,7 +237,7 @@ func load(ctx context.Context, s *store.Store, d Definition, inst Instrument, st
 	if screen {
 		datasets = ScreenDatasets(d)
 	}
-	ds, e := s.JSON(ctx, `SELECT jsonb_build_object('dataset',dataset,'date',date,'record_key',record_key,'revision',revision,'payload',payload) FROM dataset_records WHERE symbol=$1 AND date<=$2::date AND dataset=ANY($3) ORDER BY date,dataset,record_key`, inst.Symbol, end, datasets)
+	ds, e := src.datasetRecords(ctx, inst.Symbol, end, datasets)
 	if e != nil {
 		return input, e
 	}
@@ -277,7 +278,7 @@ func load(ctx context.Context, s *store.Store, d Definition, inst Instrument, st
 	for _, r := range ds {
 		extractEvents(&input, text(r["dataset"]), r["payload"].(map[string]any))
 	}
-	events, e := s.JSON(ctx, `SELECT to_jsonb(e) FROM instrument_events e WHERE symbol=$1 ORDER BY start_date`, inst.Symbol)
+	events, e := src.instrumentEvents(ctx, inst.Symbol)
 	if e != nil {
 		return input, e
 	}
@@ -290,7 +291,7 @@ func load(ctx context.Context, s *store.Store, d Definition, inst Instrument, st
 		}
 	}
 	if !screen || needsPublications(d) {
-		if e = applyPublications(ctx, s, &input); e != nil {
+		if e = applyPublications(ctx, src, &input); e != nil {
 			return input, e
 		}
 	}
@@ -407,13 +408,5 @@ func validDate(s string) bool {
 func CleanSymbol(s string) string { return strings.TrimSpace(s) }
 
 func loadCoreRows(ctx context.Context, s *store.Store, inst Instrument, start, end string) ([]map[string]any, error) {
-	return s.JSON(ctx, `WITH days AS(SELECT DISTINCT date FROM calendar WHERE is_open AND date BETWEEN $2::date AND $3::date UNION SELECT date FROM prices WHERE symbol=$1 AND date BETWEEN $2::date AND $3::date)
- SELECT jsonb_build_object('date',c.date,'open',p.open,'high',p.high,'low',p.low,'close',p.close,'volume',p.volume,'amount',p.amount,'change',p.change,'market',COALESCE(p.market,mp.market,$4),'revision',GREATEST(p.revision,n.revision,b.revision,sh.revision),'source',p.source,'has_price',p.symbol IS NOT NULL,'institution_source',n.source,'broker_source',b.source,'shares_source',sh.source,
- 'trust_net',n.trust_buy-n.trust_sell,'foreign_net',n.foreign_buy-n.foreign_sell,'dealer_net',n.dealer_buy-n.dealer_sell,'broker_net',b.top_buy-b.top_sell,'issued',sh.issued,'shares_date',sh.date,'confirmed_zero',COALESCE(b.confirmed_no_trades,false),
- 'foreign_buy',n.foreign_buy,'foreign_sell',n.foreign_sell,'trust_buy',n.trust_buy,'trust_sell',n.trust_sell)
- FROM days c LEFT JOIN prices p ON p.symbol=$1 AND p.date=c.date LEFT JOIN institutional n ON n.symbol=$1 AND n.date=c.date
- LEFT JOIN effective_broker_daily b ON b.symbol=$1 AND b.date=c.date
- LEFT JOIN LATERAL(SELECT issued,date,revision,source FROM shares WHERE symbol=$1 AND date<=c.date ORDER BY date DESC LIMIT 1)sh ON true
- LEFT JOIN LATERAL(SELECT market FROM market_periods WHERE symbol=$1 AND from_date<=c.date AND (to_date IS NULL OR to_date>=c.date) ORDER BY from_date DESC LIMIT 1)mp ON true
- WHERE ($5='' OR c.date>=NULLIF($5,'')::date) AND ($6='' OR c.date<=NULLIF($6,'')::date) ORDER BY c.date`, inst.Symbol, start, end, inst.Market, inst.Listed, inst.Delisted)
+	return dbSource{s}.coreRows(ctx, inst, start, end)
 }
