@@ -108,8 +108,18 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 	// Corporate actions must have been queried for the whole requested interval,
 	// including successful empty responses, before a price-only run is accepted.
 	for _, ds := range []string{"TaiwanStockDividend", "TaiwanStockSplitPrice", "TaiwanStockCapitalReductionReferencePrice"} {
-		global := ds != "TaiwanStockDividend"
-		rows, err := s.JSON(ctx, `SELECT jsonb_build_object('symbol',i.symbol,'start',min(p.date),'end',max(p.date),'count',count(*)) FROM instruments i JOIN prices p ON p.symbol=i.symbol WHERE i.symbol=ANY($1) AND p.date BETWEEN $2::date AND $3::date AND NOT EXISTS(SELECT 1 FROM coverage c WHERE (c.symbol=i.symbol OR ($5 AND c.symbol='')) AND c.dataset=$4 AND c.start_date<=p.date AND c.end_date>=p.date AND c.status IN ('fetched','no_data')) GROUP BY i.symbol`, symbols, start, end, ds, global)
+		// A split or capital reduction query may cover the whole market (symbol
+		// ''). Each kind of coverage is its own NOT EXISTS on the stock or the
+		// market: an OR of the two, under a generic plan, made each day of the
+		// prices scan the coverage index across every stock.
+		covered := func(symbol string) string {
+			return `NOT EXISTS(SELECT 1 FROM coverage c WHERE c.symbol=` + symbol + ` AND c.dataset=$4 AND c.start_date<=p.date AND c.end_date>=p.date AND c.status IN ('fetched','no_data'))`
+		}
+		uncovered := covered("i.symbol")
+		if ds != "TaiwanStockDividend" {
+			uncovered += " AND " + covered("''")
+		}
+		rows, err := s.JSON(ctx, `SELECT jsonb_build_object('symbol',i.symbol,'start',min(p.date),'end',max(p.date),'count',count(*)) FROM instruments i JOIN prices p ON p.symbol=i.symbol WHERE i.symbol=ANY($1) AND p.date BETWEEN $2::date AND $3::date AND `+uncovered+` GROUP BY i.symbol`, symbols, start, end, ds)
 		if err != nil {
 			return out, err
 		}

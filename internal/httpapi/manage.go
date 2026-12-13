@@ -219,7 +219,7 @@ func (s *Server) jobs(w http.ResponseWriter, r *http.Request) {
 	}
 	// A single statement keeps counts and page contents in the same database snapshot.
 	rows, e := s.S.JSON(r.Context(), `WITH visible_jobs AS (
- SELECT jobs.*,CASE state
+ SELECT jobs.*,`+fillProgress("jobs")+` AS fill,CASE state
   WHEN 'running' THEN 0 WHEN 'waiting' THEN 1 WHEN 'paused' THEN 2 WHEN 'queued' THEN 3
   WHEN 'completed' THEN 4 WHEN 'completed_with_errors' THEN 4
   WHEN 'needs_input' THEN 5
@@ -319,7 +319,7 @@ func (s *Server) jobDetail(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, "工作編號不正確")
 		return
 	}
-	rows, e := s.S.JSON(r.Context(), "SELECT to_jsonb(j) || "+jobOwnerInfo+" FROM jobs j WHERE id=$1 AND ($3 OR (kind IN ('backtest','screening') AND created_by=$2))", jobID, user(r).ID, user(r).admin())
+	rows, e := s.S.JSON(r.Context(), "SELECT to_jsonb(j) || jsonb_build_object('fill',"+fillProgress("j")+") || "+jobOwnerInfo+" FROM jobs j WHERE id=$1 AND ($3 OR (kind IN ('backtest','screening') AND created_by=$2))", jobID, user(r).ID, user(r).admin())
 	if e != nil {
 		s.dbError(w, e)
 		return

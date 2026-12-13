@@ -146,3 +146,38 @@ func TestBacktestGoesOnPastASuspension(t *testing.T) {
 		t.Fatal("another member's or a missing backtest", code)
 	}
 }
+
+// The preflight's corporate actions: a stock's dividends count only its own
+// coverage, splits and capital reductions the market's as well. Asked again
+// and again, as a waiting backtest does, it answers the same.
+func TestPreflightCorporateActionCoverage(t *testing.T) {
+	f := recoverySetup(t)
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind,listed_on) VALUES('6173','甲','tpex','stock','2002-04-19'),('6174','乙','tpex','stock','2002-04-19');
+		INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d,extract(isodow from d)<6,'test' FROM generate_series('2026-09-01'::date,'2026-10-30','1 day')d;
+		INSERT INTO prices(symbol,date,open,high,low,close,volume,amount,market,source,revision)
+		SELECT i.symbol,c.date,100,101,99,100,1000,100000,'tpex','test',1 FROM instruments i CROSS JOIN calendar c WHERE c.is_open AND i.symbol IN ('6173','6174');
+		INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status) VALUES
+		('6173','TaiwanStockDividend','2026-09-01','2026-10-30','test','fetched'),
+		('','TaiwanStockDividend','2026-09-01','2026-10-30','test','fetched'),
+		('','TaiwanStockSplitPrice','2026-09-01','2026-10-30','test','no_data'),
+		('6173','TaiwanStockCapitalReductionReferencePrice','2026-09-01','2026-10-30','test','no_data'),
+		('','TaiwanStockCapitalReductionReferencePrice','2026-10-01','2026-10-30','test','no_data')`)
+	d := research.DefaultDefinition()
+	d.Markets = []string{"tpex"}
+	d.Symbols = []string{"6173", "6174"}
+	for range 7 {
+		pf, err := research.InspectVersion(context.Background(), f.app.S, d, "2026-10-01", "2026-10-30", research.EngineVersion)
+		if err != nil {
+			t.Fatal(err)
+		}
+		missing := []string{}
+		for _, m := range pf.Missing {
+			if m.Dataset != "TaiwanStockPriceLimit" {
+				missing = append(missing, m.Symbol+" "+m.Dataset)
+			}
+		}
+		if fmt.Sprint(missing) != "[6174 TaiwanStockDividend]" {
+			t.Fatal(missing)
+		}
+	}
+}
