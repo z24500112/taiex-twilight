@@ -217,6 +217,46 @@ so the day has no close.
 The preflight lists the stocks with such days (`untraded`). It covers the
 range and the 60 days before it.
 
+### Corporate actions of a held stock
+
+New runs use `research-v11-corporate-actions`. It screens like v10, and it
+keeps v10's rules on suspended and untraded days.
+
+Before v11, a stock dividend, split or capital reduction of a held stock
+stops the backtest (`corporate_action`). Under v11 three kinds are applied
+from their evidence. Each is checked first, and if the check fails the
+backtest still stops (`corporate_action`, with the reason).
+
+- **Stock dividend.**
+  - Shares per share = (`StockEarningsDistribution` +
+    `StockStatutorySurplus`) ÷ a par value of 10.
+  - Check: the ex-date reference price is (the previous close − a cash
+    dividend of the same day) ÷ (1 + that ratio). It must be within 1% of
+    the midpoint of the exchange's limits that day. On the stocks of
+    backtest 8 the check held 42 of 42 times, with at most 0.17%. A par of
+    2.50 would miss by at least 2.8%.
+  - The whole shares are added on the ex-date.
+  - The remaining part of a share is paid at par, on the cash dividend's
+    payment date if there is one.
+  - The new shares count from the ex-date, although they are delivered
+    about a month later.
+- **Par-value change** (`TaiwanStockSplitPrice` of type 面額變更).
+  - Factor = before ÷ after reference price.
+  - It must be 2, 4 or 10, within 0.1%.
+  - Shares are multiplied by it and prices divided by it.
+- **Cash capital reduction** (reason `Cash refund` or 現金減資).
+  - Par 10 is refunded for each share cancelled. So the cancelled share
+    r = (after − before) ÷ (after − 10), where before is the last close
+    before the reduction and after is the reference price after it.
+  - Check: before must match the last close in the prices within 0.5%.
+  - Check: the opening reference price must match after within a tick.
+  - The whole shares remain; the refund and the remaining part of a share
+    are paid at par on the resume date.
+
+Each applied action is noted in the day's diagnostics
+(`corporate_action_applied`). Other capital reductions, other splits and
+stock dividends that fail the check still stop the backtest.
+
 The preflight lists the stocks' suspensions in `suspensions`. These are the
 suspensions in the range, and those that ended within 60 days before it.
 Each one is listed once, even when two sources record it. A warning names

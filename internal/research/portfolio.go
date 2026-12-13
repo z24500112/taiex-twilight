@@ -49,6 +49,9 @@ type Portfolio struct {
 	// UntradedDays: research-v10 counts a day without regular-session
 	// trades as a suspended one (untraded).
 	UntradedDays bool `json:"untraded_days,omitempty"`
+	// CorporateActions: research-v11 applies a held stock's stock dividend,
+	// par-value change and cash capital reduction (corporateAction).
+	CorporateActions bool `json:"corporate_actions,omitempty"`
 }
 type Trade struct {
 	Symbol   string      `json:"symbol"`
@@ -262,9 +265,31 @@ func (p *Portfolio) events(date string, inputs map[string]Input, s *Step) {
 	}
 	p.Receivables = remain
 	for symbol, pos := range p.Positions {
-		for _, e := range inputs[symbol].Events {
+		events := inputs[symbol].Events
+		if p.CorporateActions {
+			// A cash dividend counts the shares held before a stock dividend
+			// of the same day.
+			events = append([]Event(nil), events...)
+			sort.SliceStable(events, func(i, j int) bool { return events[i].Kind == "dividend" && events[j].Kind != "dividend" })
+		}
+		for _, e := range events {
 			if e.Date != date {
 				continue
+			}
+			if e.Block != "" && p.CorporateActions {
+				adjusted, cash, receivable, note, block := corporateAction(pos, e, inputs[symbol].Daily)
+				if block == "" {
+					pos = adjusted
+					p.Cash += cash
+					if receivable.Amount > 0 {
+						receivable.Symbol = symbol
+						p.Receivables = append(p.Receivables, receivable)
+					}
+					p.Positions[symbol] = pos
+					s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "corporate_action_applied", note})
+					continue
+				}
+				e.Block = block
 			}
 			if e.Block != "" {
 				s.Diagnostics = append(s.Diagnostics, Diagnostic{symbol, date, "corporate_action", e.Block})
@@ -550,4 +575,97 @@ func hasMarket(d Definition, m string) bool {
 }
 func DiagnosticText(d Diagnostic) string {
 	return strings.Join([]string{d.Key, d.Symbol, d.Code, d.Message}, " · ")
+}
+
+// parValue is the par value the stock dividend and cash capital reduction
+// formulas take. A stock whose par differs fails their checks.
+const parValue = 10.0
+
+// corporateAction applies a held stock's stock dividend, par-value change or
+// cash capital reduction from its evidence (research-v11), each checked
+// against the exchange's prices. It returns the position, the cash paid now
+// and later, a note, or why the action cannot be applied.
+func corporateAction(pos Position, e Event, bars []Bar) (Position, float64, Receivable, string, string) {
+	ev, _ := e.Evidence.(map[string]any)
+	none := Receivable{}
+	// The day's bar (a backtest step reads only that day's), and the last
+	// valid close before it, which the position carries.
+	i := sort.Search(len(bars), func(i int) bool { return bars[i].Date >= e.Date })
+	previous := pos.LastPrice
+	switch e.Kind {
+	case "stock_dividend":
+		stock := number(ev["StockEarningsDistribution"]) + number(ev["StockStatutorySurplus"])
+		cash := 0.
+		if text(ev["CashExDividendTradingDate"]) == e.Date {
+			cash = number(ev["CashEarningsDistribution"]) + number(ev["CashStatutorySurplus"])
+		}
+		ratio := stock / parValue
+		if i >= len(bars) || bars[i].Date != e.Date || previous <= 0 || ratio <= 0 {
+			return pos, 0, none, "", "配股缺除權日行情或前一交易日收盤價，無法驗證配股比例"
+		}
+		up, uok := num(bars[i].Values["limit_up"])
+		down, dok := num(bars[i].Values["limit_down"])
+		if !uok || !dok || up <= 0 || down <= 0 {
+			return pos, 0, none, "", "配股缺除權日漲跌停價，無法驗證配股比例"
+		}
+		reference, expected := (up+down)/2, (previous-cash)/(1+ratio)
+		if math.Abs(reference-expected) > .01*expected {
+			return pos, 0, none, "", fmt.Sprintf("配股比例無法以除權參考價驗證：每股配 %.4f 元、面額 %.0f 元推得參考價 %.2f，交易所漲跌停中點 %.2f", stock, parValue, expected, reference)
+		}
+		exact := pos.Shares * ratio
+		added := math.Floor(exact + 1e-9)
+		fraction := math.Round((exact-added)*parValue*100) / 100
+		pos.Shares += added
+		pos.EntryPrice /= 1 + ratio
+		pos.LastPrice /= 1 + ratio
+		pos.Income += fraction
+		note := fmt.Sprintf("配股每股 %.4f 股：增加 %.0f 股，不足一股按面額折現 %.2f 元", ratio, added, fraction)
+		if pay := text(ev["CashDividendPaymentDate"]); fraction > 0 && validDate(pay) && pay > e.Date {
+			return pos, 0, Receivable{Date: pay, Amount: fraction}, note + "（" + pay + " 入帳）", ""
+		}
+		return pos, fraction, none, note, ""
+	case "split":
+		before, after := number(ev["before_price"]), number(ev["after_price"])
+		if text(ev["type"]) != "面額變更" || before <= 0 || after <= 0 {
+			return pos, 0, none, "", "分割不是面額變更或缺變更前後參考價，不推算換股比例"
+		}
+		factor := before / after
+		n := math.Round(factor)
+		if (n != 2 && n != 4 && n != 10) || math.Abs(factor/n-1) > .001 {
+			return pos, 0, none, "", fmt.Sprintf("面額變更前後參考價 %.2f／%.2f 的比例 %.4f 不是 2、4 或 10 倍，不推算換股比例", before, after, factor)
+		}
+		pos.Shares *= n
+		pos.EntryPrice /= n
+		pos.LastPrice /= n
+		return pos, 0, none, fmt.Sprintf("面額變更：1 股換 %.0f 股，持股 %.0f 股", n, pos.Shares), ""
+	case "capital_reduction":
+		reason := text(ev["ReasonforCapitalReduction"])
+		before, after, opening := number(ev["ClosingPriceonTheLastTradingDay"]), number(ev["PostReductionReferencePrice"]), number(ev["OpeningReferencePrice"])
+		if reason != "Cash refund" && reason != "現金減資" {
+			return pos, 0, none, "", "減資不是現金減資（" + reason + "），不推算減資比例"
+		}
+		if before <= 0 || after <= parValue || opening <= 0 {
+			return pos, 0, none, "", "現金減資缺減資前收盤價或減資後參考價，不推算減資比例"
+		}
+		r := (after - before) / (after - parValue)
+		if r <= 0 || r >= 1 {
+			return pos, 0, none, "", fmt.Sprintf("現金減資前後價格 %.2f／%.2f 推得的減資比例 %.4f 不合理", before, after, r)
+		}
+		if previous <= 0 || math.Abs(previous-before) > .005*before || math.Abs(opening-after) > math.Max(Tick(after, "stock"), .005*after) {
+			return pos, 0, none, "", fmt.Sprintf("現金減資的減資前收盤價 %.2f、減資後參考價 %.2f 與行情（前一交易日收盤 %.2f、開盤參考價 %.2f）不符，不推算減資比例", before, after, previous, opening)
+		}
+		remain := pos.Shares * (1 - r)
+		kept := math.Floor(remain + 1e-9)
+		if kept <= 0 {
+			return pos, 0, none, "", "現金減資後持股不足一股"
+		}
+		refund := math.Round((pos.Shares*parValue*r+(remain-kept)*parValue)*100) / 100
+		held := pos.Shares
+		pos.Shares = kept
+		pos.EntryPrice = math.Max((pos.EntryPrice-parValue*r)/(1-r), 0)
+		pos.LastPrice = math.Max((pos.LastPrice-parValue*r)/(1-r), 0)
+		pos.Income += refund
+		return pos, refund, none, fmt.Sprintf("現金減資 %.2f%%：持股 %.0f 股減為 %.0f 股，退還現金 %.2f 元", r*100, held, kept, refund), ""
+	}
+	return pos, 0, none, "", e.Block
 }

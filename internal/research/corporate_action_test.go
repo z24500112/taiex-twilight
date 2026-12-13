@@ -1,0 +1,145 @@
+package research
+
+import (
+	"math"
+	"strings"
+	"testing"
+)
+
+// actionBars: a held stock's bars, the day before an action and its day,
+// with the exchange's limits of that day.
+func actionBars(before, day string, close, up, down float64) []Bar {
+	b0, b1 := testBar(before, close), testBar(day, close)
+	b1.Values = map[string]any{"limit_up": up, "limit_down": down}
+	return []Bar{b0, b1}
+}
+
+// 1815 富喬, ex-rights and ex-dividend on 2022-08-09: 0.599937 cash and
+// 0.2999686 in stock a share, after a close of 13.10, limits 13.35／10.95.
+func TestStockDividendAppliesAndChecksItsRatio(t *testing.T) {
+	evidence := map[string]any{"StockEarningsDistribution": 0.2999686, "StockStatutorySurplus": 0., "StockExDividendTradingDate": "2022-08-09",
+		"CashEarningsDistribution": 0.599937, "CashStatutorySurplus": 0., "CashExDividendTradingDate": "2022-08-09", "CashDividendPaymentDate": "2022-09-28"}
+	bars := actionBars("2022-08-08", "2022-08-09", 13.1, 13.35, 10.95)
+	in := map[string]Input{"1815": {Daily: bars, Events: []Event{
+		// The stock dividend listed first: the cash still counts 1,000 shares.
+		{Date: "2022-08-09", Kind: "stock_dividend", Evidence: evidence, Block: "配股缺完整比例、交付與零股處理證據"},
+		{Date: "2022-08-09", Kind: "dividend", Cash: 0.599937, PayDate: "2022-09-28", Evidence: evidence},
+	}}}
+	p := NewPortfolio(DefaultDefinition())
+	p.CorporateActions = true
+	p.Positions["1815"] = Position{Symbol: "1815", Shares: 1000, EntryPrice: 13, LastPrice: 13.1, Cost: 13000}
+	s := Step{}
+	p.events("2022-08-09", in, &s)
+	pos := p.Positions["1815"]
+	if p.Failed || pos.Shares != 1029 {
+		t.Fatal(p.Failed, pos, s.Diagnostics)
+	}
+	// 1,000 × 0.599937 in cash, and 0.99686 of a share at par: 9.97.
+	if math.Abs(pos.Income-(599.937+9.97)) > 1e-6 || len(p.Receivables) != 2 || p.Receivables[1].Amount != 9.97 || p.Receivables[1].Date != "2022-09-28" {
+		t.Fatal(pos.Income, p.Receivables)
+	}
+	if len(s.Diagnostics) != 1 || s.Diagnostics[0].Code != "corporate_action_applied" || !strings.Contains(s.Diagnostics[0].Message, "增加 29 股") {
+		t.Fatal(s.Diagnostics)
+	}
+
+	// The same dividend on a par of 2.50 would make the reference price
+	// 10.27, not the limits' 12.15: the ratio does not check, so it stops.
+	wrong := map[string]any{}
+	for k, v := range evidence {
+		wrong[k] = v
+	}
+	wrong["StockEarningsDistribution"] = 1.2
+	q := NewPortfolio(DefaultDefinition())
+	q.CorporateActions = true
+	q.Positions["1815"] = Position{Symbol: "1815", Shares: 1000, LastPrice: 13.1, Cost: 13000}
+	s = Step{}
+	q.events("2022-08-09", map[string]Input{"1815": {Daily: bars, Events: []Event{{Date: "2022-08-09", Kind: "stock_dividend", Evidence: wrong, Block: "配股缺完整比例、交付與零股處理證據"}}}}, &s)
+	if !q.Failed || s.Diagnostics[0].Code != "corporate_action" || !strings.Contains(s.Diagnostics[0].Message, "無法以除權參考價驗證") {
+		t.Fatal(q.Failed, s.Diagnostics)
+	}
+
+	// Before research-v11 the stock dividend stops the backtest.
+	r := NewPortfolio(DefaultDefinition())
+	r.Positions["1815"] = Position{Symbol: "1815", Shares: 1000, LastPrice: 13.1, Cost: 13000}
+	s = Step{}
+	r.events("2022-08-09", in, &s)
+	if !r.Failed || r.Positions["1815"].Shares != 1000 {
+		t.Fatal(r.Failed, r.Positions)
+	}
+}
+
+func TestCorporateActionVersions(t *testing.T) {
+	if corporateActions(UntradedEngineVersion) || !corporateActions(EngineVersion) {
+		t.Fatal("only research-v11 applies corporate actions")
+	}
+	if !untradedDays(UntradedEngineVersion) || !untradedDays(EngineVersion) || !suspensionWindows(UntradedEngineVersion) || !p2Horns(UntradedEngineVersion) {
+		t.Fatal("research-v11 keeps research-v10's rules")
+	}
+}
+
+// 6415 矽力-KY changed its par on 2022-07-13: 2,485 before, 621.25 after.
+func TestParValueChange(t *testing.T) {
+	bars := actionBars("2022-07-05", "2022-07-13", 2485, 683, 560)
+	run := func(before, after float64, kind string) (Portfolio, Step) {
+		p := NewPortfolio(DefaultDefinition())
+		p.CorporateActions = true
+		p.Positions["6415"] = Position{Symbol: "6415", Shares: 1000, EntryPrice: 2400, LastPrice: 2485, Cost: 2400000}
+		s := Step{}
+		p.events("2022-07-13", map[string]Input{"6415": {Daily: bars, Events: []Event{{Date: "2022-07-13", Kind: "split", Block: "分割缺正式換股比例",
+			Evidence: map[string]any{"type": kind, "before_price": before, "after_price": after}}}}}, &s)
+		return p, s
+	}
+	p, s := run(2485, 621.25, "面額變更")
+	if pos := p.Positions["6415"]; p.Failed || pos.Shares != 4000 || pos.EntryPrice != 600 || pos.LastPrice != 621.25 {
+		t.Fatal(p.Failed, pos, s.Diagnostics)
+	}
+	if p, s = run(2485, 828.33, "面額變更"); !p.Failed || !strings.Contains(s.Diagnostics[0].Message, "不是 2、4 或 10 倍") {
+		t.Fatal("a threefold change", p.Failed, s.Diagnostics)
+	}
+	if p, _ = run(2485, 621.25, "分割減資"); !p.Failed {
+		t.Fatal("not a par-value change")
+	}
+}
+
+// 2368 金像電 refunded capital in cash: it closed at 77.70 before, its
+// reference price after was 85.22, opening at 85.20: about 10% of its shares
+// for 10 dollars each.
+func TestCashCapitalReduction(t *testing.T) {
+	bars := actionBars("2022-09-06", "2022-09-19", 77.7, 93.7, 76.7)
+	evidence := map[string]any{"ReasonforCapitalReduction": "Cash refund", "ClosingPriceonTheLastTradingDay": 77.7, "PostReductionReferencePrice": 85.22, "OpeningReferencePrice": 85.2}
+	run := func(evidence map[string]any) (Portfolio, Step) {
+		p := NewPortfolio(DefaultDefinition())
+		p.CorporateActions = true
+		p.Cash = 0
+		p.Positions["2368"] = Position{Symbol: "2368", Shares: 1000, EntryPrice: 75, LastPrice: 77.7, Cost: 75000}
+		s := Step{}
+		p.events("2022-09-19", map[string]Input{"2368": {Daily: bars, Events: []Event{{Date: "2022-09-19", Kind: "capital_reduction", Evidence: evidence, Block: "減資缺有效股數比例"}}}}, &s)
+		return p, s
+	}
+	p, s := run(evidence)
+	pos := p.Positions["2368"]
+	// r = (85.22-77.70)/(85.22-10): 900.027 shares remain, 900 kept; 999.73
+	// refunded and 0.027 of a share at par.
+	if p.Failed || pos.Shares != 900 || p.Cash != 1000 || pos.Income != 1000 || math.Abs(pos.LastPrice-85.22) > .01 {
+		t.Fatal(p.Failed, pos, p.Cash, s.Diagnostics)
+	}
+	if !strings.Contains(s.Diagnostics[0].Message, "現金減資 10.00%") {
+		t.Fatal(s.Diagnostics)
+	}
+	losses := map[string]any{}
+	for k, v := range evidence {
+		losses[k] = v
+	}
+	losses["ReasonforCapitalReduction"] = "彌補虧損"
+	if p, _ = run(losses); !p.Failed {
+		t.Fatal("a reduction to cover losses was applied")
+	}
+	stale := map[string]any{}
+	for k, v := range evidence {
+		stale[k] = v
+	}
+	stale["ClosingPriceonTheLastTradingDay"] = 70.
+	if p, s = run(stale); !p.Failed || !strings.Contains(s.Diagnostics[0].Message, "不符") {
+		t.Fatal("a close the prices do not show", p.Failed, s.Diagnostics)
+	}
+}

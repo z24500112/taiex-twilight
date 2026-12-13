@@ -254,3 +254,81 @@ func TestBacktestGoesOnPastAnUntradedDay(t *testing.T) {
 		t.Fatal("research-v10", state, codes)
 	}
 }
+
+// The backtest worker over a held stock's stock dividend: research-v10 stops
+// on it, research-v11 adds its shares and completes.
+func TestBacktestAppliesAStockDividend(t *testing.T) {
+	f := recoverySetup(t)
+	ctx := context.Background()
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind,listed_on) VALUES('1815','配股驗收','tpex','stock','2002-04-19');
+		INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d,extract(isodow from d)<6,'test' FROM generate_series('2026-05-01'::date,'2026-10-30','1 day')d;
+		INSERT INTO prices(symbol,date,open,high,low,close,volume,amount,market,source,revision)
+		SELECT '1815',c.date,50,51,49.5,50,10000000,500000000,'tpex','test',1 FROM calendar c WHERE c.is_open;
+		UPDATE prices SET open=48.5,high=49,low=48,close=48.5 WHERE symbol='1815' AND date>='2026-10-07';
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+		SELECT 'TaiwanStockPriceLimit',symbol,date,'test',CASE WHEN date='2026-10-07' THEN '{"limit_up":53.3,"limit_down":43.7}'::jsonb ELSE '{"limit_up":1000,"limit_down":1}'::jsonb END,1 FROM prices;
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockDividend','1815','2026-10-07','test',
+			'{"StockEarningsDistribution":0.3,"StockStatutorySurplus":0,"StockExDividendTradingDate":"2026-10-07","CashEarningsDistribution":0,"CashExDividendTradingDate":""}',1);
+		INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status) SELECT '1815',ds,'2026-05-01','2026-10-30','test','fetched'
+		FROM unnest(ARRAY['TaiwanStockDividend','TaiwanStockSplitPrice','TaiwanStockCapitalReductionReferencePrice']) ds;`)
+	d := research.DefaultDefinition()
+	d.Markets = []string{"tpex"}
+	d.Symbols = []string{"1815"}
+	d.HoldDays = 1000
+	d.Entry = research.Condition{Op: "gte", Left: research.Operand{Field: "close"}, Right: research.Operand{Value: 0.}}
+	d.Exit = research.Condition{Op: "lt", Left: research.Operand{Field: "close"}, Right: research.Operand{Value: 0.}}
+	var version int64
+	if err := f.app.S.DB.QueryRow(ctx, `WITH s AS (INSERT INTO strategies(user_id,name,draft) SELECT min(id),'配股驗收',$1 FROM users RETURNING id)
+		INSERT INTO strategy_versions(strategy_id,version,definition) SELECT id,1,$1 FROM s RETURNING id`, d).Scan(&version); err != nil {
+		t.Fatal(err)
+	}
+	worker, stop := context.WithCancel(ctx)
+	done := make(chan error, 1)
+	go func() { done <- (research.Worker{S: f.app.S}).Run(worker) }()
+	defer func() { stop(); <-done }()
+	run := func(engine string) (state string, codes map[string]int, shares float64) {
+		t.Helper()
+		var rid, jid int64
+		if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO backtests(user_id,version_id,start_date,end_date,engine_version)
+			SELECT min(id),$1,'2026-09-01','2026-10-30',$2 FROM users RETURNING id`, version, engine).Scan(&rid); err != nil {
+			t.Fatal(err)
+		}
+		if err := f.app.S.DB.QueryRow(ctx, `INSERT INTO jobs(kind,params,created_by,message,state) SELECT 'backtest',
+			jsonb_build_object('run_id',$1::bigint,'fill_missing',false,'start','2026-09-01','end','2026-10-30'),min(id),'等待資料檢查與回測','paused' FROM users RETURNING id`, rid).Scan(&jid); err != nil {
+			t.Fatal(err)
+		}
+		f.sql(t, `UPDATE backtests SET job_id=$1 WHERE id=$2`, jid, rid)
+		f.sql(t, `UPDATE jobs SET state='queued' WHERE id=$1`, jid)
+		for deadline := time.Now().Add(60 * time.Second); time.Now().Before(deadline); time.Sleep(100 * time.Millisecond) {
+			f.app.S.DB.QueryRow(ctx, `SELECT state FROM jobs WHERE id=$1`, jid).Scan(&state)
+			if state == "completed" || state == "completed_with_errors" || state == "needs_input" {
+				break
+			}
+		}
+		codes = map[string]int{}
+		rows, _ := f.app.S.DB.Query(ctx, `SELECT d->>'code' FROM backtest_steps s, jsonb_array_elements(s.diagnostics) d WHERE s.run_id=$1`, rid)
+		for rows.Next() {
+			var code string
+			rows.Scan(&code)
+			codes[code]++
+		}
+		rows.Close()
+		f.app.S.DB.QueryRow(ctx, `SELECT COALESCE((checkpoint->'positions'->'1815'->>'shares')::float8,0) FROM backtests WHERE id=$1`, rid).Scan(&shares)
+		return state, codes, shares
+	}
+	if state, codes, _ := run(research.UntradedEngineVersion); state != "completed_with_errors" || codes["corporate_action"] != 1 {
+		t.Fatal("research-v10", state, codes)
+	}
+	state, codes, shares := run(research.EngineVersion)
+	if state != "completed" || codes["corporate_action_applied"] != 1 || codes["corporate_action"] != 0 || int(shares)%1000 != 30 {
+		var msgs []string
+		rows, _ := f.app.S.DB.Query(ctx, `SELECT d->>'message' FROM backtest_steps s, jsonb_array_elements(s.diagnostics) d, backtests b WHERE b.id=s.run_id AND b.engine_version=$1 AND d->>'code' LIKE 'corporate%'`, research.EngineVersion)
+		for rows.Next() {
+			var m string
+			rows.Scan(&m)
+			msgs = append(msgs, m)
+		}
+		rows.Close()
+		t.Fatal("research-v11", state, codes, shares, msgs)
+	}
+}

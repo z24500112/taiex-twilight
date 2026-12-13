@@ -240,7 +240,7 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 			return e
 		}
 	}
-	p.SuspensionWindows, p.UntradedDays = suspensionWindows(version), untradedDays(version)
+	p.SuspensionWindows, p.UntradedDays, p.CorporateActions = suspensionWindows(version), untradedDays(version), corporateActions(version)
 	days, e := w.S.JSON(ctx, `SELECT jsonb_build_object('date',date) FROM (SELECT DISTINCT date FROM backtest_bars WHERE run_id=$1 AND kind='daily')d ORDER BY date`, rid)
 	if e != nil {
 		return e

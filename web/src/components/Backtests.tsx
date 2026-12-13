@@ -32,7 +32,8 @@ const diagnosticText: Record<string, [string, string]> = {
   unknown_rank: ['排序值缺漏', '排序值缺漏，回測因此停止'],
   daily_gap: ['行情缺漏', '交易日缺行情且沒有停牌證據，回測因此停止'],
   minute_gap: ['分鐘資料缺段', '分鐘資料含未確認缺段，回測因此停止'],
-  corporate_action: ['公司行動資料不足', '除權息或減資缺少必要資料，回測因此停止'],
+  corporate_action: ['公司行動無法調整', '配股、分割或減資缺資料或比例驗證不過，回測因此停止'],
+  corporate_action_applied: ['公司行動已調整', '配股、面額變更或現金減資，已依比例調整持股與現金'],
   fractional_action: ['分割產生零股', '分割產生不足一股，回測因此停止'],
   unclosed_intraday: ['當沖未平倉', '當沖未能在收盤前平倉'],
 }

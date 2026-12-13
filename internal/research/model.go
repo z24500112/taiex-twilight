@@ -7,10 +7,15 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v10 a daily
-// backtest treats a day without regular-session trades (odd lots only, so no
-// close) as it treats a suspended day.
-const EngineVersion = "research-v10-untraded-days"
+// EngineVersion is the current research engine. From research-v11 a held
+// stock's stock dividend, par-value change and cash capital reduction adjust
+// its shares and cash, from their evidence checked against the exchange's
+// prices (portfolio.go corporateAction), instead of stopping the backtest.
+const EngineVersion = "research-v11-corporate-actions"
+
+// From research-v10 a daily backtest treats a day without regular-session
+// trades (odd lots only, so no close) as it treats a suspended day.
+const UntradedEngineVersion = "research-v10-untraded-days"
 
 // From research-v9 a daily backtest goes on past a stock whose conditions
 // cannot be computed because a trading suspension lies in their window

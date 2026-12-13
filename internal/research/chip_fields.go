@@ -265,17 +265,23 @@ func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks
 
 // p2Horns: the P2 horn lookback and its own technical history, from research-v8.
 func p2Horns(version string) bool {
-	return version == EngineVersion || version == SuspensionEngineVersion || version == P2HornEngineVersion
+	return version == EngineVersion || version == UntradedEngineVersion || version == SuspensionEngineVersion || version == P2HornEngineVersion
 }
 
 // suspensionWindows: from research-v9 a backtest skips, rather than stops at,
 // a stock whose conditions a trading suspension leaves without a value.
 func suspensionWindows(version string) bool {
-	return version == EngineVersion || version == SuspensionEngineVersion
+	return version == EngineVersion || version == UntradedEngineVersion || version == SuspensionEngineVersion
 }
 
 // untradedDays: from research-v10 a day without regular-session trades is
 // a suspended day to a backtest.
 func untradedDays(version string) bool {
+	return version == EngineVersion || version == UntradedEngineVersion
+}
+
+// corporateActions: from research-v11 a held stock's stock dividend, par-value
+// change and cash capital reduction are applied, not a stop.
+func corporateActions(version string) bool {
 	return version == EngineVersion
 }
