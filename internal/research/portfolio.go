@@ -25,6 +25,10 @@ type Position struct {
 	// PeakClose is the highest close since the purchase, its price the
 	// first (research-v14): 進場後最高收盤回落 reads it.
 	PeakClose float64 `json:"peak_close,omitempty"`
+	// Adds counts the purchases after the first; Extended: its hold
+	// condition kept it past its hold days (research-v16).
+	Adds     int  `json:"adds,omitempty"`
+	Extended bool `json:"extended,omitempty"`
 }
 type Order struct {
 	Symbol   string      `json:"symbol"`
@@ -36,6 +40,8 @@ type Order struct {
 	Evidence Explanation `json:"evidence"`
 	// Set is the condition set a purchase enters by (research-v13).
 	Set int `json:"set,omitempty"`
+	// Add: a purchase of a stock held, by its set's add condition.
+	Add bool `json:"add,omitempty"`
 }
 type Receivable struct {
 	Symbol string  `json:"symbol"`
@@ -69,6 +75,9 @@ type Portfolio struct {
 	// ScreenedPool: research-v15 tries a stock for entry only on a day its
 	// strategy's 快速選股 template selected it (Bar.Pool).
 	ScreenedPool bool `json:"screened_pool,omitempty"`
+	// HoldAndAdd: research-v16 keeps a stock past its hold days while its
+	// set's hold condition holds, and adds to it when its add condition does.
+	HoldAndAdd bool `json:"hold_and_add,omitempty"`
 }
 type Trade struct {
 	Symbol   string      `json:"symbol"`
@@ -85,6 +94,10 @@ type Trade struct {
 	Evidence Explanation `json:"evidence"`
 	// Set is the condition set the position entered by.
 	Set int `json:"set,omitempty"`
+	// Add: a purchase adding to a stock held; Extended: a sale of a stock
+	// kept past its hold days (research-v16).
+	Add      bool `json:"add,omitempty"`
+	Extended bool `json:"extended,omitempty"`
 }
 type Diagnostic struct {
 	Symbol  string `json:"symbol"`
@@ -234,14 +247,16 @@ func (p *Portfolio) execute(d Definition, b Bar, previousVolume float64, o Order
 		profit := amount - fee - tax - pos.Cost + pos.Income
 		p.Cash += amount - fee - tax
 		p.Fees += fee + tax
-		step.Trades = append(step.Trades, Trade{Symbol: b.Symbol, Side: "sell", Key: b.Key, Signal: o.Signal, Shares: pos.Shares, Price: price, Fee: fee, Tax: tax, Profit: &profit, HeldDays: pos.Days, Reason: o.Reason, Evidence: o.Evidence, Set: pos.Set})
+		step.Trades = append(step.Trades, Trade{Symbol: b.Symbol, Side: "sell", Key: b.Key, Signal: o.Signal, Shares: pos.Shares, Price: price, Fee: fee, Tax: tax, Profit: &profit, HeldDays: pos.Days, Reason: o.Reason, Evidence: o.Evidence, Set: pos.Set, Extended: pos.Extended})
 		delete(p.Positions, b.Symbol)
 		return true
 	}
-	if _, ok := p.Positions[b.Symbol]; ok {
+	held, holding := p.Positions[b.Symbol]
+	if holding != o.Add {
+		// A new entry for a stock held, or an add for one sold since.
 		return true
 	}
-	if len(p.Positions) >= d.MaxPositions {
+	if !holding && len(p.Positions) >= d.MaxPositions {
 		return reject("position_limit", "已達持股檔數上限")
 	}
 	if d.Type == "intraday" && b.Values["daytrade_eligible"] != true {
@@ -250,6 +265,9 @@ func (p *Portfolio) execute(d Definition, b Bar, previousVolume float64, o Order
 	budget := math.Min(o.Budget, p.Cash)
 	shares := math.Min(cap, math.Floor((budget-d.MinimumFee)/(price*(1+d.Commission))/1000)*1000)
 	if shares < 1000 {
+		if o.Add {
+			return reject("cash_or_volume", "加碼：資金或前一期量能不足一張")
+		}
 		return reject("cash_or_volume", "資金或前一期量能不足一張")
 	}
 	amount := shares * price
@@ -259,6 +277,17 @@ func (p *Portfolio) execute(d Definition, b Bar, previousVolume float64, o Order
 	}
 	p.Cash -= amount + fee
 	p.Fees += fee
+	if holding {
+		// An add: the shares and cost sum up, the price is their average.
+		held.EntryPrice = (held.EntryPrice*held.Shares + price*shares) / (held.Shares + shares)
+		held.Shares += shares
+		held.Cost += amount + fee
+		held.EntryFee += fee
+		held.Adds++
+		p.Positions[b.Symbol] = held
+		step.Trades = append(step.Trades, Trade{Symbol: b.Symbol, Side: "buy", Key: b.Key, Signal: o.Signal, Shares: shares, Price: price, Fee: fee, Reason: o.Reason, Evidence: o.Evidence, Set: o.Set, Add: true})
+		return true
+	}
 	bought := Position{Symbol: b.Symbol, Shares: shares, Cost: amount + fee, EntryPrice: price, EntryDate: b.Date, EntryKey: b.Key, SignalKey: o.Signal, LastPrice: price, EntryFee: fee, Set: o.Set}
 	if p.ExitConditions {
 		bought.PeakClose = price
@@ -277,8 +306,12 @@ func orderedOrders(p *Portfolio, d Definition) []Order {
 		if a.Sell != b.Sell {
 			return a.Sell
 		}
-		// Purchases: an earlier condition set first (research-v13).
-		if !a.Sell && a.Set != b.Set {
+		// Purchases: new entries before adds (research-v16), and among new
+		// entries an earlier condition set first (research-v13).
+		if !a.Sell && a.Add != b.Add {
+			return !a.Add
+		}
+		if !a.Sell && !a.Add && a.Set != b.Set {
 			return a.Set < b.Set
 		}
 		if a.Rank != b.Rank {
@@ -399,11 +432,46 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 			reason = "收盤確認停利"
 		}
 		if d.Type != "intraday" && pos.Days >= set.HoldDays {
-			exit = true
-			reason = "持有期限"
+			if p.HoldAndAdd && set.HoldIf != nil {
+				// research-v16: a hold condition that holds keeps the stock;
+				// one without a value in a suspension's window does not. A
+				// sale already decided keeps its reason.
+				if !exit {
+					x, known, ok := p.positionCondition(d, *set.HoldIf, "續抱條件", bars, i, pos, r, s)
+					if !ok {
+						return
+					}
+					if known && *x.Result {
+						if !pos.Extended {
+							pos.Extended = true
+							p.Positions[b.Symbol] = pos
+						}
+					} else {
+						exit, reason = true, "持有期限"
+					}
+				}
+			} else {
+				exit = true
+				reason = "持有期限"
+			}
 		}
 		if exit {
 			p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Sell: true, Signal: b.Key, Reason: reason, Evidence: evidence, Set: k}
+			return
+		}
+		// Kept: an add condition that holds buys more the next open.
+		if p.HoldAndAdd && set.AddIf != nil && pos.Adds < set.MaxAdds {
+			x, known, ok := p.positionCondition(d, *set.AddIf, "加碼條件", bars, i, pos, r, s)
+			if !ok {
+				return
+			}
+			if known && *x.Result {
+				rank, _ := num(Value(bars, i, d.Sort))
+				if b.Rank != nil {
+					rank = *b.Rank
+				}
+				p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Add: true, Signal: b.Key, Reason: "加碼條件", Budget: p.Equity() * d.Allocation * set.AddRatio, Rank: rank, Evidence: x, Set: k}
+			}
 		}
 		return
 	}
@@ -463,24 +531,12 @@ func (p *Portfolio) riskExit(d Definition, set ResolvedSet, bars []Bar, i int, p
 	if len(conditions) == 0 {
 		return false, "", Explanation{}, true
 	}
-	window := 2
+	all := []Condition{}
 	for _, rc := range conditions {
-		window = max(window, conditionWindow(d, rc.Condition)+2)
+		all = append(all, rc.Condition)
 	}
-	from := max(0, i-window)
-	view := append([]Bar(nil), bars[from:i+1]...)
+	view := positionView(d, all, bars, i, pos, r)
 	b := view[len(view)-1]
-	values := make(map[string]any, len(b.Values)+3)
-	for k, v := range b.Values {
-		values[k] = v
-	}
-	drawdown := 0.
-	if pos.PeakClose > 0 && b.Close > 0 {
-		drawdown = (pos.PeakClose - b.Close) / pos.PeakClose
-	}
-	values["position_return"], values["position_days"], values["position_drawdown"] = r, float64(pos.Days), drawdown
-	b.Values = values
-	view[len(view)-1] = b
 	for _, rc := range conditions {
 		x := Evaluate(rc.Condition, view, len(view)-1)
 		if x.Result == nil {
@@ -496,6 +552,50 @@ func (p *Portfolio) riskExit(d Definition, set ResolvedSet, bars []Bar, i int, p
 		}
 	}
 	return hit, why, evidence, true
+}
+
+// positionView is the bars to i the conditions read, as many as the
+// longest reads back plus two, the last with the held position's fields:
+// 持有報酬率 r, 持有天數 and 進場後最高收盤回落.
+func positionView(d Definition, conditions []Condition, bars []Bar, i int, pos Position, r float64) []Bar {
+	window := 2
+	for _, c := range conditions {
+		window = max(window, conditionWindow(d, c)+2)
+	}
+	from := max(0, i-window)
+	view := append([]Bar(nil), bars[from:i+1]...)
+	b := view[len(view)-1]
+	values := make(map[string]any, len(b.Values)+3)
+	for k, v := range b.Values {
+		values[k] = v
+	}
+	drawdown := 0.
+	if pos.PeakClose > 0 && b.Close > 0 {
+		drawdown = (pos.PeakClose - b.Close) / pos.PeakClose
+	}
+	values["position_return"], values["position_days"], values["position_drawdown"] = r, float64(pos.Days), drawdown
+	b.Values = values
+	view[len(view)-1] = b
+	return view
+}
+
+// positionCondition judges a held stock by one of its set's conditions on
+// its position (research-v16): known is false when the condition has no
+// value in a suspension's window; ok is false when one without a value
+// outside such a window stopped the backtest.
+func (p *Portfolio) positionCondition(d Definition, c Condition, reason string, bars []Bar, i int, pos Position, r float64, s *Step) (x Explanation, known, ok bool) {
+	view := positionView(d, []Condition{c}, bars, i, pos, r)
+	x = Evaluate(c, view, len(view)-1)
+	if x.Result != nil {
+		return x, true, true
+	}
+	if p.suspensionWindow(d, bars, i, exitWindowMark, c) {
+		return x, false, true
+	}
+	p.Failed = true
+	b := bars[i]
+	s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_exit", reason + "含缺漏或暖機不足；不能把未知當作不成立"})
+	return x, false, false
 }
 
 // sets are the condition sets a backtest trades by: from research-v13 all of

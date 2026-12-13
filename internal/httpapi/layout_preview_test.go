@@ -219,7 +219,10 @@ func TestSitePreview(t *testing.T) {
 	sets.Sets = []research.ConditionSet{
 		{Name: "均線多頭", Entry: sets.Entry, Exit: sets.Exit},
 		{Name: "跌深反彈", Entry: research.Condition{Op: "lt", Left: research.Operand{Field: "close"}, Right: research.Operand{Field: "sma", Period: 20}},
-			Exit: research.Condition{Op: "gt", Left: research.Operand{Field: "close"}, Right: research.Operand{Field: "sma", Period: 20}}, HoldDays: &three},
+			Exit: research.Condition{Op: "gt", Left: research.Operand{Field: "close"}, Right: research.Operand{Field: "sma", Period: 20}}, HoldDays: &three,
+			// Kept while it closes above the day before, added to while up 1%.
+			HoldIf: &research.Condition{Op: "gt", Left: research.Operand{Field: "close"}, Right: research.Operand{Field: "close", Lag: 1}},
+			AddIf:  &research.Condition{Op: "gte", Left: research.Operand{Field: "position_return"}, Right: research.Operand{Value: .01}}},
 	}
 	sets.Normalize()
 	setsRaw, _ := json.Marshal(sets)

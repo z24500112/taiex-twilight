@@ -104,7 +104,7 @@ func TestExitConditionChecks(t *testing.T) {
 		c := Condition{Op: "consecutive", Window: 3, Children: []Condition{atLeast(positionField("position_return"), 0)}}
 		d.Sets[0].StopLossIf = &c
 	})
-	check("停利、停損條件只支援短線與波段策略", func(d *Definition) {
+	check("停利、停損、續抱、加碼條件只支援短線與波段策略", func(d *Definition) {
 		c := atLeast(positionField("position_return"), .1)
 		d.Type, d.Sets[0].TakeProfitIf = "intraday", &c
 	})

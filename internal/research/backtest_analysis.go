@@ -30,6 +30,8 @@ type BacktestAnalysis struct {
 	Sets []SetSummary `json:"sets,omitempty"`
 	// Pool is a screened pool's selection (research-v15).
 	Pool *PoolSummary `json:"pool,omitempty"`
+	// HoldAdd sums up the adds and the holds kept past their days, when any.
+	HoldAdd *HoldAddSummary `json:"hold_add,omitempty"`
 	Gains       []StockContribution `json:"top_gains"`
 	Losses      []StockContribution `json:"top_losses"`
 	Diagnostics []DiagnosticSummary `json:"diagnostics"`
@@ -105,6 +107,22 @@ type RoundTrip struct {
 	// several.
 	Set     int    `json:"set"`
 	SetName string `json:"set_name,omitempty"`
+	// Adds counts the purchases added to the first; Extended: kept past
+	// its hold days by its hold condition (research-v16).
+	Adds     int  `json:"adds,omitempty"`
+	Extended bool `json:"extended,omitempty"`
+}
+
+// HoldAddSummary compares the round trips added to, and those kept past
+// their hold days, with the rest (research-v16).
+type HoldAddSummary struct {
+	Added          int      `json:"added"`
+	Adds           int      `json:"adds"`
+	AddedReturn    *float64 `json:"added_return"`
+	NotAddedReturn *float64 `json:"not_added_return"`
+	Extended       int      `json:"extended"`
+	ExtendedReturn *float64 `json:"extended_return"`
+	OtherReturn    *float64 `json:"other_return"`
 }
 
 // SetSummary is a condition set's round trips.
@@ -117,6 +135,10 @@ type SetSummary struct {
 	AverageReturn float64 `json:"average_return"`
 	AverageDays   float64 `json:"average_days"`
 	Profit        float64 `json:"profit"`
+	// Added and Extended count the trips added to, and kept past their hold
+	// days (research-v16).
+	Added    int `json:"added,omitempty"`
+	Extended int `json:"extended,omitempty"`
 }
 
 // OpenPosition is valued at its last valid price, before the fee and tax a
@@ -134,6 +156,8 @@ type OpenPosition struct {
 	Profit     float64 `json:"profit"`
 	Return     float64 `json:"return"`
 	Days       int     `json:"days"`
+	Adds       int     `json:"adds,omitempty"`
+	Extended   bool    `json:"extended,omitempty"`
 }
 
 type MonthReturn struct {
@@ -421,24 +445,38 @@ func analyzeBacktest(in analysisInput) BacktestAnalysis {
 		}
 	}
 
-	// Round trips: a stock holds one position at a time, so a sale closes
-	// the stock's last purchase.
-	open := map[string]Trade{}
+	// Round trips: a stock holds one position at a time. A sale closes it
+	// from its first purchase, its adds (research-v16) summed in.
+	type opened struct {
+		buy                Trade
+		shares, cost, fees float64
+		adds               int
+	}
+	open := map[string]opened{}
 	for _, step := range in.steps {
 		for _, t := range step.Trades {
 			if t.Side == "buy" {
-				open[t.Symbol] = t
+				if o, ok := open[t.Symbol]; ok && t.Add {
+					o.shares, o.cost, o.fees, o.adds = o.shares+t.Shares, o.cost+t.Shares*t.Price+t.Fee, o.fees+t.Fee, o.adds+1
+					open[t.Symbol] = o
+					continue
+				}
+				open[t.Symbol] = opened{buy: t, shares: t.Shares, cost: t.Shares*t.Price + t.Fee, fees: t.Fee}
 				continue
 			}
-			buy, ok := open[t.Symbol]
+			o, ok := open[t.Symbol]
 			if !ok || t.Profit == nil {
 				continue
 			}
 			delete(open, t.Symbol)
-			cost := buy.Shares*buy.Price + buy.Fee
+			buy, cost := o.buy, o.cost
+			price := buy.Price
+			if o.adds > 0 {
+				price = (cost - o.fees) / o.shares
+			}
 			trip := RoundTrip{Symbol: t.Symbol, Name: in.names[t.Symbol], Signal: buy.Signal, Entry: buy.Key, Exit: t.Key, ExitSignal: t.Signal,
-				Shares: t.Shares, EntryPrice: buy.Price, ExitPrice: t.Price, Cost: cost, Fees: buy.Fee + t.Fee + t.Tax,
-				Profit: *t.Profit, HeldDays: t.HeldDays, Reason: t.Reason, Set: buy.Set}
+				Shares: t.Shares, EntryPrice: price, ExitPrice: t.Price, Cost: cost, Fees: o.fees + t.Fee + t.Tax,
+				Profit: *t.Profit, HeldDays: t.HeldDays, Reason: t.Reason, Set: buy.Set, Adds: o.adds, Extended: t.Extended}
 			if buy.Set < len(in.sets) {
 				trip.SetName = in.sets[buy.Set]
 			}
@@ -451,12 +489,13 @@ func analyzeBacktest(in analysisInput) BacktestAnalysis {
 	a.Trades = tradeStats(a.RoundTrips)
 	a.Histogram = returnBins(a.RoundTrips)
 	a.Reasons = reasonSummaries(a.RoundTrips)
+	a.HoldAdd = holdAddSummary(a.RoundTrips)
 	a.Sets = setSummaries(a.RoundTrips, in.sets)
 	a.Gains, a.Losses = contributions(a.RoundTrips, in.names)
 	for symbol, p := range in.positions {
 		value := p.Shares * p.LastPrice
 		o := OpenPosition{Symbol: symbol, Name: in.names[symbol], Entry: p.EntryKey, Signal: p.SignalKey, Shares: p.Shares, EntryPrice: p.EntryPrice,
-			LastPrice: p.LastPrice, Cost: p.Cost, Value: value, Profit: value + p.Income - p.Cost, Days: p.Days}
+			LastPrice: p.LastPrice, Cost: p.Cost, Value: value, Profit: value + p.Income - p.Cost, Days: p.Days, Adds: p.Adds, Extended: p.Extended}
 		if p.Cost > 0 {
 			o.Return = o.Profit / p.Cost
 		}
@@ -631,6 +670,12 @@ func setSummaries(trips []RoundTrip, names []string) []SetSummary {
 		if t.Profit > 0 {
 			s.Wins++
 		}
+		if t.Adds > 0 {
+			s.Added++
+		}
+		if t.Extended {
+			s.Extended++
+		}
 	}
 	for i := range out {
 		if n := float64(out[i].Count); n > 0 {
@@ -640,4 +685,39 @@ func setSummaries(trips []RoundTrip, names []string) []SetSummary {
 		}
 	}
 	return out
+}
+
+// holdAddSummary compares the round trips added to and kept past their hold
+// days with the rest; nil when none was.
+func holdAddSummary(trips []RoundTrip) *HoldAddSummary {
+	out := HoldAddSummary{}
+	var added, notAdded, extended, other []float64
+	for _, t := range trips {
+		if t.Adds > 0 {
+			out.Added++
+			out.Adds += t.Adds
+			added = append(added, t.Return)
+		} else {
+			notAdded = append(notAdded, t.Return)
+		}
+		if t.Extended {
+			out.Extended++
+			extended = append(extended, t.Return)
+		} else {
+			other = append(other, t.Return)
+		}
+	}
+	if out.Added == 0 && out.Extended == 0 {
+		return nil
+	}
+	average := func(v []float64) *float64 {
+		if len(v) == 0 {
+			return nil
+		}
+		m := mean(v)
+		return &m
+	}
+	out.AddedReturn, out.NotAddedReturn = average(added), average(notAdded)
+	out.ExtendedReturn, out.OtherReturn = average(extended), average(other)
+	return &out
 }

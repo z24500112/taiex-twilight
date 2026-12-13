@@ -142,7 +142,7 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool) {
 	for _, set := range d.Sets {
 		walk(set.Entry)
 		walk(set.Exit)
-		for _, c := range []*Condition{set.TakeProfitIf, set.StopLossIf} {
+		for _, c := range []*Condition{set.TakeProfitIf, set.StopLossIf, set.HoldIf, set.AddIf} {
 			if c != nil {
 				walk(*c)
 			}

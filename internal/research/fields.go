@@ -211,7 +211,7 @@ func NeededFields(d Definition) map[string]bool {
 	for _, set := range d.Sets {
 		walk(set.Entry)
 		walk(set.Exit)
-		for _, c := range []*Condition{set.TakeProfitIf, set.StopLossIf} {
+		for _, c := range []*Condition{set.TakeProfitIf, set.StopLossIf, set.HoldIf, set.AddIf} {
 			if c != nil {
 				walk(*c)
 			}

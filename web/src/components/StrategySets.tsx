@@ -13,7 +13,18 @@ export const setName = (set: Row, i: number) => (set?.name || '').trim() || `第
 const riskConditions: [string, string, () => Row][] = [
   ['停利條件', 'take_profit_if', () => ({ op: 'gte', left: { field: 'position_return' }, right: { value: .1 } })],
   ['停損條件', 'stop_loss_if', () => ({ op: 'gte', left: { field: 'position_drawdown' }, right: { value: .05 } })],
+  ['續抱條件', 'hold_if', () => ({ op: 'gt', left: { field: 'close' }, right: { field: 'sma', period: 20 } })],
+  ['加碼條件', 'add_if', () => ({ op: 'gte', left: { field: 'position_return' }, right: { value: .05 } })],
 ]
+/** What each condition does, beside its title. */
+const riskNotes: Record<string, string> = {
+  take_profit_if: '成立就在下一個交易日開盤賣出。',
+  stop_loss_if: '成立就在下一個交易日開盤賣出。',
+  hold_if: '持有天數到期那天若成立就繼續持有，之後每天再判斷，不成立的那天才賣出；停損、停利與出場條件照常會賣出。',
+  add_if: '沒有要賣出的日子若成立，就在下一個交易日開盤加碼；持有天數從第一次買進算起，停損、停利以平均成本計算。',
+}
+/** The defaults of a set's adds (research.defaultAddRatio, defaultMaxAdds). */
+const addDefaults = { ratio: .5, times: 2 }
 export const riskConditionKeys = riskConditions.map(([, key]) => key)
 
 /** Why a set cannot be saved, if it cannot. Its take-profit and stop-loss
@@ -40,6 +51,8 @@ export function riskText(set: Row, d: Row): string {
     d.type !== 'intraday' && set.hold_days != null && `持有 ${set.hold_days} 日`,
     set.stop_loss != null && (set.stop_loss ? `停損 ${pct(set.stop_loss)}` : '不停損'),
     set.take_profit != null && (set.take_profit ? `停利 ${pct(set.take_profit)}` : '不停利'),
+    set.hold_if && '可續抱',
+    set.add_if && `加碼最多 ${set.max_adds ?? addDefaults.times} 次、每次 ${pct(set.add_ratio ?? addDefaults.ratio)}`,
   ].filter(Boolean)
   return own.length ? own.join(' · ') : '沿用共用設定'
 }
@@ -58,9 +71,21 @@ function RiskField({ label, value, shared, percent, onChange }: { label: string;
 function RiskCondition({ label, field, start, set, update, fields }: { label: string; field: string; start: () => Row; set: Row; update: (next: Row) => void; fields: Row[] }) {
   const condition = set[field]
   if (!condition) return <button type="button" className="strategy-risk-add" onClick={() => update({ ...set, [field]: groupRoot(start() as any) })}>＋加上{label}</button>
-  const drop = () => { const next = { ...set }; delete next[field]; update(next) }
+  const drop = () => {
+    const next = { ...set }
+    delete next[field]
+    if (field === 'add_if') { delete next.add_ratio; delete next.max_adds }
+    update(next)
+  }
+  const number = (key: string, v: number | undefined) => { const next = { ...set }; if (v == null) delete next[key]; else next[key] = v; update(next) }
   return <div className="strategy-risk-condition">
     <div className="strategy-risk-head"><h4>{label}</h4><button type="button" className="link-button" onClick={drop}>移除{label}</button></div>
+    <p className="small-note">{riskNotes[field]}</p>
+    {field === 'add_if' && <><div className="strategy-fields strategy-add-settings">
+      <RiskField label="每次加碼比例" percent value={set.add_ratio} shared={addDefaults.ratio} onChange={v => number('add_ratio', v)} />
+      <RiskField label="每檔最多加碼次數" value={set.max_adds} shared={addDefaults.times} onChange={v => number('max_adds', v)} />
+    </div>
+    <p className="small-note">每次加碼金額 = 當下淨值 × 每檔資金比例 × 加碼比例；整張買進，資金不足時先買新進場的股票。</p></>}
     <ConditionEditor value={condition} onChange={v => update({ ...set, [field]: v })} fields={fields} />
     <p className="small-note strategy-condition-summary">{describe(condition, fields as any)}</p>
   </div>
@@ -106,10 +131,10 @@ export function StrategySets({ d, change, fields, riskFields }: { d: Row; change
       <ConditionEditor value={set.exit} onChange={exit => update({ ...set, exit })} fields={fields} />
       <p className="small-note strategy-condition-summary">{describe(set.exit, fields as any)}</p>
       {d.type !== 'intraday' ? <div className="strategy-risk-conditions">
-        <h4>停利、停損條件（選填）</h4>
-        <p className="small-note">持有中的股票每天收盤後判斷，成立就在下一個交易日開盤賣出。除了一般欄位，還可以用「持有報酬率」「持有天數」「進場後最高收盤回落」，例如「持有報酬率 ≥ 10% 且收盤跌破 5 日線」。</p>
+        <h4>停利、停損、續抱、加碼條件（選填）</h4>
+        <p className="small-note">持有中的股票每天收盤後判斷。除了一般欄位，還可以用「持有報酬率」「持有天數」「進場後最高收盤回落」，例如「持有報酬率 ≥ 10% 且收盤跌破 5 日線」。</p>
         {riskConditions.map(([label, key, start]) => <RiskCondition key={key} label={label} field={key} start={start} set={set} update={update} fields={riskFields} />)}
-      </div> : <p className="small-note">停利、停損條件只支援短線與波段策略。</p>}
+      </div> : <p className="small-note">停利、停損、續抱、加碼條件只支援短線與波段策略。</p>}
       <details className="strategy-set-risk">
         <summary>這一套的風控：{riskText(set, d)}</summary>
         <p className="small-note">留白就沿用「排序與資金風控」裡的共用設定；填 0 表示這一套不停損或不停利。</p>

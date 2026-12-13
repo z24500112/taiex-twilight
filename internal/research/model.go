@@ -7,11 +7,17 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v15 a
+// EngineVersion is the current research engine. From research-v16 a
+// condition set may keep a stock past its hold days while its hold
+// condition holds, and buy more of it when its add condition holds
+// (Portfolio.HoldAndAdd).
+const EngineVersion = "research-v16-hold-and-add"
+
+// From research-v15 a
 // strategy's pool may follow a 快速選股 template: each day the template
 // selects stocks as the screening page does, and only those are tried for
 // entry; held stocks leave by their sets as before.
-const EngineVersion = "research-v15-screened-pool"
+const ScreenedPoolEngineVersion = "research-v15-screened-pool"
 
 // From research-v14 a
 // condition set may have a take-profit and a stop-loss condition, which may
@@ -135,7 +141,20 @@ type ConditionSet struct {
 	// which may read its position (research-v14).
 	TakeProfitIf *Condition `json:"take_profit_if,omitempty"`
 	StopLossIf   *Condition `json:"stop_loss_if,omitempty"`
+	// HoldIf keeps a held stock past its hold days while it holds; AddIf buys
+	// more of it, AddRatio of a stock's allocation each time, up to MaxAdds
+	// times (research-v16).
+	HoldIf   *Condition `json:"hold_if,omitempty"`
+	AddIf    *Condition `json:"add_if,omitempty"`
+	AddRatio *float64   `json:"add_ratio,omitempty"`
+	MaxAdds  *int       `json:"max_adds,omitempty"`
 }
+
+// The defaults of a set's adds: half a stock's allocation, twice at most.
+const (
+	defaultAddRatio = .5
+	defaultMaxAdds  = 2
+)
 
 // ResolvedSet is a condition set with the strategy's settings in its blanks.
 type ResolvedSet struct {
@@ -147,6 +166,10 @@ type ResolvedSet struct {
 	TakeProfit   float64
 	TakeProfitIf *Condition
 	StopLossIf   *Condition
+	HoldIf       *Condition
+	AddIf        *Condition
+	AddRatio     float64
+	MaxAdds      int
 }
 
 // riskConditions are the set's take-profit and stop-loss conditions with
@@ -167,6 +190,19 @@ type riskCondition struct {
 	Reason    string
 }
 
+// positionConditions are all of the set's conditions that read the held
+// position: take profit, stop loss, hold and add.
+func (s ResolvedSet) positionConditions() []riskCondition {
+	out := s.riskConditions()
+	if s.HoldIf != nil {
+		out = append(out, riskCondition{*s.HoldIf, "續抱條件"})
+	}
+	if s.AddIf != nil {
+		out = append(out, riskCondition{*s.AddIf, "加碼條件"})
+	}
+	return out
+}
+
 // Normalize keeps Entry and Exit the first set's, for the readers of one
 // pair: screening, the stock page's check and the released engines.
 func (d *Definition) Normalize() {
@@ -184,7 +220,14 @@ func (d Definition) ConditionSets() []ResolvedSet {
 	}
 	out := make([]ResolvedSet, len(sets))
 	for i, s := range sets {
-		r := ResolvedSet{Name: strings.TrimSpace(s.Name), Entry: s.Entry, Exit: s.Exit, HoldDays: d.HoldDays, StopLoss: d.StopLoss, TakeProfit: d.TakeProfit, TakeProfitIf: s.TakeProfitIf, StopLossIf: s.StopLossIf}
+		r := ResolvedSet{Name: strings.TrimSpace(s.Name), Entry: s.Entry, Exit: s.Exit, HoldDays: d.HoldDays, StopLoss: d.StopLoss, TakeProfit: d.TakeProfit, TakeProfitIf: s.TakeProfitIf, StopLossIf: s.StopLossIf,
+			HoldIf: s.HoldIf, AddIf: s.AddIf, AddRatio: defaultAddRatio, MaxAdds: defaultMaxAdds}
+		if s.AddRatio != nil {
+			r.AddRatio = *s.AddRatio
+		}
+		if s.MaxAdds != nil {
+			r.MaxAdds = *s.MaxAdds
+		}
 		if r.Name == "" {
 			r.Name = fmt.Sprintf("第 %d 套", i+1)
 		}
@@ -274,6 +317,12 @@ func (d Definition) Validate() error {
 		if s.StopLoss != nil && *s.StopLoss > 1 || s.TakeProfit != nil && *s.TakeProfit > 10 {
 			return fmt.Errorf("%s的停損或停利超出範圍", label)
 		}
+		if s.AddRatio != nil && (math.IsNaN(*s.AddRatio) || *s.AddRatio <= 0 || *s.AddRatio > 5) {
+			return fmt.Errorf("%s的加碼比例需大於 0、最多 500%%", label)
+		}
+		if s.MaxAdds != nil && (*s.MaxAdds < 1 || *s.MaxAdds > 10) {
+			return fmt.Errorf("%s的最多加碼次數需為 1～10", label)
+		}
 	}
 	for _, set := range d.ConditionSets() {
 		count := 0
@@ -289,9 +338,9 @@ func (d Definition) Validate() error {
 				return fmt.Errorf("%s%w", label, e)
 			}
 		}
-		for _, rc := range set.riskConditions() {
+		for _, rc := range set.positionConditions() {
 			if d.Type == "intraday" {
-				return fmt.Errorf("停利、停損條件只支援短線與波段策略")
+				return fmt.Errorf("停利、停損、續抱、加碼條件只支援短線與波段策略")
 			}
 			n := 0
 			if e := validateCondition(rc.Condition, 0, &n); e != nil {

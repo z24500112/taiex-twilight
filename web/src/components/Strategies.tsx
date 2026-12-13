@@ -33,7 +33,7 @@ function wire(d: Row): Row {
     const out: Row = { entry: clean(s.entry), exit: clean(s.exit) }
     const name = (s.name || '').trim()
     if (name) out.name = name
-    for (const key of ['hold_days', 'stop_loss', 'take_profit']) if (s[key] != null) out[key] = s[key]
+    for (const key of ['hold_days', 'stop_loss', 'take_profit', 'add_ratio', 'max_adds']) if (s[key] != null) out[key] = s[key]
     for (const key of riskConditionKeys) if (s[key]) out[key] = clean(s[key])
     return out
   })
@@ -69,7 +69,7 @@ function PreviewResult({ preview, d, fields }: { preview: Row; d: Row; fields: R
     <p className="small-note">{String(preview.date).replace('T', ' ')} · {preview.historical_basis}</p>
     {pool && <p className={'strategy-preview-pool ' + (pool.status === 'matched' ? 'up' : 'down')}>連動快速選股：{poolText}</p>}
     <p className="strategy-preview-decision" role="status">{decision}</p>
-    {d.sets.some((s: Row) => riskConditionKeys.some(key => s[key])) && <p className="small-note">停利、停損條件要用持有後的資料（例如持有報酬率），試算只看進場與出場條件。</p>}
+    {d.sets.some((s: Row) => riskConditionKeys.some(key => s[key])) && <p className="small-note">停利、停損、續抱、加碼條件要用持有後的資料（例如持有報酬率），試算只看進場與出場條件。</p>}
     {results.map((r, i) => {
       const set = d.sets[i] || {}, [entry, entryClass] = verdict(r.entry), [exit, exitClass] = verdict(r.exit)
       return <details key={i} className={'strategy-preview-set' + (i === chosen ? ' chosen' : '')} open={results.length === 1}>
@@ -211,7 +211,7 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
             <NumberField d={d} change={change} field="slippage" label="單邊滑價率" step={.0001} />
             <NumberField d={d} change={change} field="participation" label="前一期成交量參與上限" step={.01} />
           </div>
-          <p className="small-note">整張交易、不加碼、不借款。稅費依生效日期及標的資格核對。</p>
+          <p className="small-note">整張交易、不借款；加碼依各套的加碼條件。稅費依生效日期及標的資格核對。</p>
         </details>
       </StrategySection>
 

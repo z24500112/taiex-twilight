@@ -36,7 +36,9 @@ const lastWeekday = () => { const d = new Date(); do d.setDate(d.getDate() - 1);
     const editor = page.locator('.strategy-editor')
     await editor.locator('.condition-editor').first().waitFor()
     await page.locator('.strategy-list').getByRole('button', exact('＋建立策略')).click()
-    await editor.getByLabel('策略名稱').fill('兩套驗收')
+    // A name of its own: the test can run again on the same preview.
+    const title = '兩套驗收' + String(Date.now()).slice(-6)
+    await editor.getByLabel('策略名稱').fill(title)
 
     // Six numbered sections, each a button that folds it.
     const steps = editor.getByRole('navigation', exact('策略設定步驟')).getByRole('button')
@@ -97,6 +99,15 @@ const lastWeekday = () => { const d = new Date(); do d.setDate(d.getDate() - 1);
     assert.equal(await option(entryEditor, 'position_return').evaluate(o => o.disabled), true)
     assert.match(await option(entryEditor, 'position_return').innerText(), /僅停利、停損條件/)
     assert.equal(await editor.getByRole('button', exact('＋加上停損條件')).count(), 1)
+    // It is kept while it holds a condition, and added to: half each time, once.
+    await editor.getByRole('button', exact('＋加上續抱條件')).click()
+    await editor.getByRole('button', exact('＋加上加碼條件')).click()
+    assert.equal(await editor.locator('.strategy-risk-condition').count(), 3)
+    const adds = editor.locator('.strategy-add-settings')
+    assert.equal(await adds.getByLabel('每檔最多加碼次數').getAttribute('placeholder'), '沿用 2')
+    await adds.getByLabel('每檔最多加碼次數').fill('1')
+    await adds.getByLabel(/每次加碼比例/).fill('50')
+    assert.match(await risk.locator('summary').innerText(), /可續抱 · 加碼最多 1 次、每次 50/)
     await shot('strategy-sets')
 
     // Folded, a section shows its summary.
@@ -116,7 +127,7 @@ const lastWeekday = () => { const d = new Date(); do d.setDate(d.getDate() - 1);
     assert.equal(await save.isDisabled(), true)
     assert.equal(await editor.locator('.strategy-steps button.has-problem').count(), 1)
     assert.match(await bar.innerText(), /請輸入策略名稱/)
-    await editor.getByLabel('策略名稱').fill('兩套驗收')
+    await editor.getByLabel('策略名稱').fill(title)
     assert.equal(await editor.locator('.strategy-steps button.has-problem').count(), 0)
 
     // Saved: the first set is the entry and exit, the sets are listed.
@@ -130,6 +141,9 @@ const lastWeekday = () => { const d = new Date(); do d.setDate(d.getDate() - 1);
     assert.deepEqual(sent.entry, sent.sets[0].entry)
     assert.match(JSON.stringify(sent.sets[1].take_profit_if), /position_return/)
     assert.equal(sent.sets[1].stop_loss_if, undefined)
+    assert.match(JSON.stringify(sent.sets[1].hold_if), /"sma"/)
+    assert.match(JSON.stringify(sent.sets[1].add_if), /position_return/)
+    assert.deepEqual([sent.sets[1].max_adds, sent.sets[1].add_ratio], [1, .5])
     await bar.getByRole('status').filter({hasText: '草稿已保存'}).waitFor()
     assert.match(await bar.innerText(), /草稿已是最新內容/)
     const sid = (await response.json()).id
@@ -138,13 +152,13 @@ const lastWeekday = () => { const d = new Date(); do d.setDate(d.getDate() - 1);
     await page.reload()
     await page.locator('.topbar').waitFor()
     await page.getByRole('button', exact('策略研究')).click()
-    await page.locator('.strategy-list').getByRole('button', {name: /^兩套驗收/}).click()
+    await page.locator('.strategy-list').getByRole('button', {name: new RegExp('^' + title)}).click()
     assert.equal(await tabs.count(), 2)
     await tabs.nth(1).click()
     assert.equal(await editor.getByLabel('這一套的名稱').inputValue(), '回檔')
     assert.match(await editor.locator('.strategy-set-risk summary').innerText(), /持有 3 日 · 停損 5/)
     assert.match(await bar.innerText(), /草稿已是最新內容/)
-    assert.match(await page.locator('.strategy-list').innerText(), /兩套驗收\s*短線 · 2 套/)
+    assert.match(await page.locator('.strategy-list').innerText(), new RegExp(title + '\\s*短線 · 2 套'))
 
     // 試算: each set on the day, and the set the stock would enter by.
     await editor.getByLabel('預覽日期').fill(lastWeekday())

@@ -236,12 +236,13 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 	p.SuspensionWindows, p.UntradedDays, p.CorporateActions = suspensionWindows(version), untradedDays(version), corporateActions(version)
 	p.ConditionSets, p.ExitConditions = conditionSets(version), exitConditions(version)
 	p.ScreenedPool = screened
+	p.HoldAndAdd = holdAndAdd(version)
 	// A held stock's take-profit and stop-loss conditions read back up to
 	// riskBars bars: the steps hand them its recent bars (history).
 	riskBars := 0
 	if p.ExitConditions {
 		for _, set := range d.ConditionSets() {
-			for _, rc := range set.riskConditions() {
+			for _, rc := range set.positionConditions() {
 				riskBars = max(riskBars, conditionWindow(d, rc.Condition)+2)
 			}
 		}
@@ -479,7 +480,7 @@ func snapshotRows(ctx context.Context, s *store.Store, rid int64, d Definition, 
 	for _, set := range sets {
 		entryReachOf, exitReachOf = append(entryReachOf, set.Entry), append(exitReachOf, set.Exit)
 		if exitConditions(version) {
-			for _, rc := range set.riskConditions() {
+			for _, rc := range set.positionConditions() {
 				exitReachOf = append(exitReachOf, rc.Condition)
 			}
 		}
@@ -490,7 +491,7 @@ func snapshotRows(ctx context.Context, s *store.Store, rid int64, d Definition, 
 	riskKeys := map[string]bool{}
 	if exitConditions(version) {
 		for _, set := range sets {
-			for _, rc := range set.riskConditions() {
+			for _, rc := range set.positionConditions() {
 				valueKeys(rc.Condition, riskKeys)
 			}
 		}

@@ -250,11 +250,19 @@ function Charts({ a }: { a: Row }) {
           : <p className="small-note">尚無已平倉交易。</p>}
       </figure>
       {a.sets?.length > 1 && <figure className="wide"><figcaption>各套進出場條件</figcaption>
-        <div className="table-scroll"><table className="backtest-compact"><thead><tr><th>套別</th><th>趟數</th><th>勝率</th><th>平均報酬</th><th>平均持有</th><th>損益合計</th></tr></thead>
+        <div className="table-scroll"><table className="backtest-compact"><thead><tr><th>套別</th><th>趟數</th><th>勝率</th><th>平均報酬</th><th>平均持有</th><th>損益合計</th>{a.hold_add && <><th>加碼趟數</th><th>續抱趟數</th></>}</tr></thead>
           <tbody>{a.sets.map((s: Row) => <tr key={s.set}><td>{s.name}</td><td>{fmt(s.count)}</td><td>{s.count ? pct(s.win_rate) : '—'}</td>
             <td className={tint(s.average_return)}>{s.count ? signed(s.average_return) : '—'}</td><td>{s.count ? `${fmt(s.average_days, 1)} 天` : '—'}</td>
-            <td className={tint(s.profit)}>{money(s.profit)}</td></tr>)}</tbody></table></div>
+            <td className={tint(s.profit)}>{money(s.profit)}</td>{a.hold_add && <><td>{fmt(s.added || 0)}</td><td>{fmt(s.extended || 0)}</td></>}</tr>)}</tbody></table></div>
         <p className="small-note">股票用哪一套進場，就依那一套的出場條件與風控出場；趟數為 0 表示這一套在期間內沒有成交。</p>
+      </figure>}
+      {a.hold_add && <figure className="wide"><figcaption>續抱與加碼</figcaption>
+        <div className="backtest-stats backtest-hold-add">
+          <Metric label="加碼的交易" note="有加碼的已平倉交易趟數，與總共加碼的次數。" value={`${fmt(a.hold_add.added)} 趟`} sub={`共加碼 ${fmt(a.hold_add.adds)} 次`} />
+          <Metric label="有加碼／沒加碼平均報酬" note="有加碼與沒加碼的交易，各自每趟平均報酬率（以全部投入的成本計算）。" value={`${signed(a.hold_add.added_return)}／${signed(a.hold_add.not_added_return)}`} />
+          <Metric label="續抱的交易" note="持有天數到期時因續抱條件成立而繼續持有的已平倉交易。" value={`${fmt(a.hold_add.extended)} 趟`} />
+          <Metric label="續抱／其他平均報酬" note="續抱過的交易與其他交易，各自每趟平均報酬率。" value={`${signed(a.hold_add.extended_return)}／${signed(a.hold_add.other_return)}`} />
+        </div>
       </figure>}
       <figure className="wide"><figcaption>個股貢獻</figcaption><Contributions gains={a.top_gains || []} losses={a.top_losses || []} /></figure>
     </div>
@@ -320,7 +328,7 @@ function RoundTrips({ id, trips, stock }: { id: number; trips: Row[]; stock: (sy
       <th>進出價</th>{head('shares', '張數')}{head('return', '報酬率')}{head('profit', '損益')}{head('reason', '出場原因')}{sets.length > 1 && head('set', '套別')}<th aria-label="條件值" /></tr></thead>
       <tbody>{rows.slice((page - 1) * pageSize, page * pageSize).map(t => { const key = `${t.symbol}|${t.entry}`
         return [<tr key={key}><td>{stock(t.symbol, t.entry)}</td><td>{day(t.entry)}<small>訊號 {day(t.signal)}</small></td><td>{day(t.exit)}<small>訊號 {day(t.exit_signal)}</small></td>
-          <td>{fmt(t.held_days)} 天</td><td>{fmt(t.entry_price, 2)} → {fmt(t.exit_price, 2)}</td><td>{fmt(t.shares / 1000, 3)}</td>
+          <td>{fmt(t.held_days)} 天{t.extended && <small className="backtest-tag">續抱</small>}</td><td>{fmt(t.entry_price, 2)} → {fmt(t.exit_price, 2)}{t.adds > 0 && <small className="backtest-tag">加碼 {t.adds} 次，均價</small>}</td><td>{fmt(t.shares / 1000, 3)}</td>
           <td className={tint(t.return)}>{signed(t.return)}</td><td className={tint(t.profit)}>{money(t.profit)}<small>費稅 {fmt(t.fees, 0)}</small></td><td>{t.reason}</td>{sets.length > 1 && <td>{t.set_name}</td>}
           <td><button className="link-button" aria-expanded={open === key} onClick={() => setOpen(open === key ? '' : key)}>{open === key ? '收合' : '條件值'}</button></td></tr>,
           open === key && <tr key={key + '|evidence'} className="backtest-evidence"><td colSpan={sets.length > 1 ? 11 : 10}><Evidence id={id} trip={t} /></td></tr>]

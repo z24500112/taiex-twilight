@@ -459,3 +459,49 @@ marked `bought` when it was bought the next open.
 TestScreenedPoolBacktest checks that a backtest's daily selections are the
 screening page's for the same template and days.
 
+### Hold and add conditions
+
+New runs use `research-v16-hold-and-add`. It keeps v15's rules.
+
+A condition set may also have `hold_if`, `add_if`, `add_ratio` (default
+0.5, up to 5) and `max_adds` (default 2, 1 to 10). Like the take-profit and
+stop-loss conditions, both conditions may read the held position's fields
+and are only for 短線 and 波段.
+
+- **Hold.** On a held stock's hold days, its hold condition is judged at
+  the close. While it holds, the stock is kept and judged again each close.
+  On the first close it does not hold, the stock is sold at the next open
+  as `持有期限`. The sale is marked `extended`. The exit condition and the
+  stop and take-profit settings and conditions still sell it; a sale they
+  decide keeps its reason. In a suspension's window, a hold condition
+  without a value keeps nothing. Outside one, it stops the backtest.
+- **Add.** On a close a held stock is not to be sold, its add condition
+  is judged while its adds are fewer than `max_adds`. If it holds, the next
+  open buys more (`add`):
+  - Budget: equity × the strategy's allocation × `add_ratio`.
+  - The purchase is in whole lots, within cash and the previous day's
+    volume, and never at limit-up.
+  - The shares and cost sum up, and the price becomes their average. The
+    days held still count from the first purchase. 持有報酬率 and the stops
+    read the whole cost.
+  - An add takes no position slot. On a screened pool it needs no
+    selection.
+- **Order of purchases.** A day's orders go sales first, then new entries
+  (by set, then sort value), then adds by sort value. New entries thus come
+  first when cash is short.
+
+The analysis builds a round trip from its first purchase, with its adds
+summed in. These fields are new:
+
+- On a round trip: `adds` and `extended`; its entry price is the average
+  price.
+- On an open position: `adds` and `extended`.
+- `sets`: the trips added to and kept, per set.
+- `hold_add`: the trips added to and the adds made; the average return of
+  trips with and without adds; the trips kept and the average return of
+  those and the rest.
+
+TestHoldAndAddMatchTheWholeSeries checks the worker against stepping the
+whole series: 71 trades, including 11 adds and 8 sales of kept stocks,
+trade for trade.
+
