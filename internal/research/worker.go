@@ -86,6 +86,36 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 	if m.Engine != "" && m.Engine != version {
 		return fmt.Errorf("回測快照與執行版本不一致")
 	}
+	if len(snapshot) == 0 && screenedPool(version) && d.Screen != nil {
+		// A pool following a 快速選股 template: screen it first; the data
+		// checked, filled and captured are those of the stocks it selected.
+		if d.Screen.Definition == nil {
+			return fmt.Errorf("此版本缺少選股範本內容，請重新發布策略")
+		}
+		done, e := w.screenPool(ctx, jid, rid, *d.Screen.Definition, start, end, version)
+		if e != nil || !done {
+			return e
+		}
+		candidates, e := w.poolCandidates(ctx, rid)
+		if e != nil {
+			return e
+		}
+		d.Symbols = []string{}
+		if len(candidates) > 0 {
+			scope := d
+			scope.Symbols = candidates
+			tradable, e := Universe(ctx, w.S, scope, start, end)
+			if e != nil {
+				return e
+			}
+			for _, inst := range tradable {
+				d.Symbols = append(d.Symbols, inst.Symbol)
+			}
+		}
+		if len(d.Symbols) == 0 {
+			return fmt.Errorf("選股範本在回測期間沒有選出任何可交易的上市、上櫃股票，無法回測")
+		}
+	}
 	if len(snapshot) == 0 {
 		pf, e := InspectVersion(ctx, w.S, d, start, end, version)
 		if e != nil {
@@ -150,118 +180,34 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 		}
 	}
 	// Capture each symbol atomically; interruption resumes at the first unsaved symbol.
+	// A screened pool (research-v15) captures its candidates eight at a time.
+	screened := screenedPool(version) && d.Screen != nil
+	var pools map[string]map[string]bool
+	if screened {
+		if pools, e = w.poolDays(ctx, rid); e != nil {
+			return e
+		}
+		if done, e := w.captureAll(ctx, jid, rid, d, &m, start, end, version, pools); e != nil || !done {
+			return e
+		}
+	}
 	for m.Captured < len(m.Instruments) {
 		if !w.active(ctx, jid) {
 			return nil
 		}
 		inst := m.Instruments[m.Captured]
-		in, e := LoadVersion(ctx, w.S, d, inst, start, end, version)
+		data, meta, e := snapshotRows(ctx, w.S, rid, d, inst, start, end, version, nil)
 		if e != nil {
 			return e
-		}
-		sig := []Bar{}
-		if d.Type == "intraday" {
-			sig = MinuteSignals(in, d)
 		}
 		tx, e := w.S.DB.Begin(ctx)
 		if e != nil {
 			return e
 		}
-		// The windows reach as far back as the longest of the sets' conditions.
-		entryReachOf, exitReachOf := []Condition{{Left: d.Sort}}, []Condition{}
-		sets := []ResolvedSet{{Entry: d.Entry, Exit: d.Exit}}
-		if conditionSets(version) {
-			sets = d.ConditionSets()
-		}
-		for _, set := range sets {
-			entryReachOf, exitReachOf = append(entryReachOf, set.Entry), append(exitReachOf, set.Exit)
-			if exitConditions(version) {
-				for _, rc := range set.riskConditions() {
-					exitReachOf = append(exitReachOf, rc.Condition)
-				}
-			}
-		}
-		entryReach, exitReach := suspensionReach(d, entryReachOf...), suspensionReach(d, exitReachOf...)
-		// The take-profit and stop-loss conditions are judged in the steps,
-		// a held stock's recent bars at hand: they keep the values they read.
-		riskKeys := map[string]bool{}
-		if exitConditions(version) {
-			for _, set := range sets {
-				for _, rc := range set.riskConditions() {
-					valueKeys(rc.Condition, riskKeys)
-				}
-			}
-		}
-		listing := newListings(version) && listedAt(inst.Listed, in.Daily)
 		saveErr := func() error {
-			data := [][]any{}
-			add := func(kind string, bars []Bar, calculate bool) {
-				for i, b := range bars {
-					if b.Date < start || b.Date > end {
-						continue
-					}
-					if calculate {
-						en, ex := Evaluate(d.Entry, bars, i), Evaluate(d.Exit, bars, i)
-						b.Entry = &en
-						b.Exit = &ex
-						for _, set := range sets[1:] {
-							en, ex := Evaluate(set.Entry, bars, i), Evaluate(set.Exit, bars, i)
-							b.Sets = append(b.Sets, SetResult{Entry: &en, Exit: &ex})
-						}
-						if rank, ok := num(Value(bars, i, d.Sort)); ok {
-							b.Rank = &rank
-						}
-					}
-					v := map[string]any{}
-					for _, key := range []string{"limit_up", "limit_down", "daytrade_eligible", "suspended", "terminated", "tax_classification"} {
-						v[key] = b.Values[key]
-					}
-					if i > 0 {
-						v["previous_volume"] = bars[i-1].Volume
-						v["previous_amount"] = bars[i-1].Amount
-					}
-					// The steps read this day alone: mark a suspension in the
-					// conditions' reach from the whole history.
-					if calculate && suspensionWindows(version) {
-						if pausedWithin(bars, i, entryReach, untradedDays(version)) {
-							v[entryWindowMark] = true
-						}
-						if pausedWithin(bars, i, exitReach, untradedDays(version)) {
-							v[exitWindowMark] = true
-						}
-						// A stock listed within the range: its first bars
-						// are fewer than the conditions read back.
-						if kind == "daily" && listing && i < max(entryReach, exitReach) {
-							v[listingWindowMark] = true
-							if i < entryReach {
-								v[entryWindowMark] = true
-							}
-							if i < exitReach {
-								v[exitWindowMark] = true
-							}
-						}
-					}
-					if kind == "daily" {
-						for key := range riskKeys {
-							if value, ok := b.Values[key]; ok {
-								v[key] = value
-							}
-						}
-					}
-					b.Values = v
-					payload, _ := json.Marshal(b)
-					data = append(data, []any{rid, b.Symbol, kind, b.Date, b.Key, payload})
-				}
-			}
-			add("daily", in.Daily, d.Type != "intraday")
-			add("minute", in.Minutes, false)
-			add("signal", sig, true)
 			if _, e = tx.CopyFrom(ctx, pgx.Identifier{"backtest_bars"}, []string{"run_id", "symbol", "kind", "date", "key", "payload"}, pgx.CopyFromRows(data)); e != nil {
 				return e
 			}
-			in.Daily = nil
-			in.Minutes = nil
-			meta, _ := json.Marshal(in)
 			if _, e = tx.Exec(ctx, `INSERT INTO backtest_inputs(run_id,symbol,payload) VALUES($1,$2,$3)`, rid, inst.Symbol, meta); e != nil {
 				return e
 			}
@@ -289,6 +235,7 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 	}
 	p.SuspensionWindows, p.UntradedDays, p.CorporateActions = suspensionWindows(version), untradedDays(version), corporateActions(version)
 	p.ConditionSets, p.ExitConditions = conditionSets(version), exitConditions(version)
+	p.ScreenedPool = screened
 	// A held stock's take-profit and stop-loss conditions read back up to
 	// riskBars bars: the steps hand them its recent bars (history).
 	riskBars := 0
@@ -478,7 +425,15 @@ func (w Worker) complete(ctx context.Context, jid, rid int64, d Definition, p Po
 	if _, e = tx.Exec(ctx, `UPDATE jobs SET state=$2,message=$3,report=$4,updated_at=now() WHERE id=$1 AND state='running'`, jid, state, message, body); e != nil {
 		return e
 	}
-	return tx.Commit(ctx)
+	if e = tx.Commit(ctx); e != nil {
+		return e
+	}
+	if p.ScreenedPool {
+		if e = w.slimPool(ctx, rid); e != nil {
+			log.Printf("backtest %d: slimming its snapshot: %v", rid, e)
+		}
+	}
+	return nil
 }
 
 // recentBars are a stock's last n daily bars of the snapshot before date,
@@ -498,4 +453,130 @@ func (w Worker) recentBars(ctx context.Context, rid int64, symbol, date string, 
 		bars = append(bars, bar)
 	}
 	return bars, nil
+}
+
+// snapshotRows loads a stock's input and makes its snapshot: the rows of
+// backtest_bars, each bar with its sets' entry, exit and rank and the marks
+// the steps read, and its backtest_inputs payload. pool, for a screened pool
+// (research-v15), holds the days the template selected the stock: entries
+// are kept on those days alone, and the rows are lean (no field details,
+// the sources summed up).
+func snapshotRows(ctx context.Context, s *store.Store, rid int64, d Definition, inst Instrument, start, end, version string, pool map[string]bool) ([][]any, []byte, error) {
+	in, e := LoadVersion(ctx, s, d, inst, start, end, version)
+	if e != nil {
+		return nil, nil, e
+	}
+	sig := []Bar{}
+	if d.Type == "intraday" {
+		sig = MinuteSignals(in, d)
+	}
+	// The windows reach as far back as the longest of the sets' conditions.
+	entryReachOf, exitReachOf := []Condition{{Left: d.Sort}}, []Condition{}
+	sets := []ResolvedSet{{Entry: d.Entry, Exit: d.Exit}}
+	if conditionSets(version) {
+		sets = d.ConditionSets()
+	}
+	for _, set := range sets {
+		entryReachOf, exitReachOf = append(entryReachOf, set.Entry), append(exitReachOf, set.Exit)
+		if exitConditions(version) {
+			for _, rc := range set.riskConditions() {
+				exitReachOf = append(exitReachOf, rc.Condition)
+			}
+		}
+	}
+	entryReach, exitReach := suspensionReach(d, entryReachOf...), suspensionReach(d, exitReachOf...)
+	// The take-profit and stop-loss conditions are judged in the steps,
+	// a held stock's recent bars at hand: they keep the values they read.
+	riskKeys := map[string]bool{}
+	if exitConditions(version) {
+		for _, set := range sets {
+			for _, rc := range set.riskConditions() {
+				valueKeys(rc.Condition, riskKeys)
+			}
+		}
+	}
+	listing := newListings(version) && listedAt(inst.Listed, in.Daily)
+	data := [][]any{}
+	add := func(kind string, bars []Bar, calculate bool) {
+		for i, b := range bars {
+			if b.Date < start || b.Date > end {
+				continue
+			}
+			if calculate {
+				en, ex := Evaluate(d.Entry, bars, i), Evaluate(d.Exit, bars, i)
+				b.Entry = &en
+				b.Exit = &ex
+				for _, set := range sets[1:] {
+					en, ex := Evaluate(set.Entry, bars, i), Evaluate(set.Exit, bars, i)
+					b.Sets = append(b.Sets, SetResult{Entry: &en, Exit: &ex})
+				}
+				if rank, ok := num(Value(bars, i, d.Sort)); ok {
+					b.Rank = &rank
+				}
+			}
+			v := map[string]any{}
+			for _, key := range []string{"limit_up", "limit_down", "daytrade_eligible", "suspended", "terminated", "tax_classification"} {
+				v[key] = b.Values[key]
+			}
+			if i > 0 {
+				v["previous_volume"] = bars[i-1].Volume
+				v["previous_amount"] = bars[i-1].Amount
+			}
+			// The steps read this day alone: mark a suspension in the
+			// conditions' reach from the whole history.
+			if calculate && suspensionWindows(version) {
+				if pausedWithin(bars, i, entryReach, untradedDays(version)) {
+					v[entryWindowMark] = true
+				}
+				if pausedWithin(bars, i, exitReach, untradedDays(version)) {
+					v[exitWindowMark] = true
+				}
+				// A stock listed within the range: its first bars
+				// are fewer than the conditions read back.
+				if kind == "daily" && listing && i < max(entryReach, exitReach) {
+					v[listingWindowMark] = true
+					if i < entryReach {
+						v[entryWindowMark] = true
+					}
+					if i < exitReach {
+						v[exitWindowMark] = true
+					}
+				}
+			}
+			if kind == "daily" {
+				for key := range riskKeys {
+					if value, ok := b.Values[key]; ok {
+						v[key] = value
+					}
+				}
+			}
+			b.Values = v
+			if pool != nil {
+				// A screened pool: entries only on the days selected,
+				// and no field details (the conditions' are inside).
+				if kind == "daily" && calculate {
+					b.Pool = pool[b.Date]
+					if !b.Pool {
+						b.Entry, b.Rank = nil, nil
+						for k := range b.Sets {
+							b.Sets[k].Entry = nil
+						}
+					}
+				}
+				b.FieldInfo = nil
+			}
+			payload, _ := json.Marshal(b)
+			data = append(data, []any{rid, b.Symbol, kind, b.Date, b.Key, payload})
+		}
+	}
+	add("daily", in.Daily, d.Type != "intraday")
+	add("minute", in.Minutes, false)
+	add("signal", sig, true)
+	in.Daily = nil
+	in.Minutes = nil
+	if pool != nil {
+		in.Sources = summarizeSources(in.Sources)
+	}
+	meta, _ := json.Marshal(in)
+	return data, meta, nil
 }

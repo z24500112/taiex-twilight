@@ -38,9 +38,9 @@ const exact = name => ({name, exact: true})
     const editor = page.locator('.strategy-editor')
     await editor.locator('.condition-editor').first().waitFor()
     await editor.getByLabel('策略名稱').fill('自選股策略驗收')
-    // The pool is chosen among three cards; the watchlist is one of them.
+    // The pool is chosen among four cards; the watchlist is one of them.
     const modes = editor.getByRole('radiogroup', exact('股票池來源')).getByRole('radio')
-    assert.equal(await modes.count(), 3)
+    assert.equal(await modes.count(), 4)
     assert.equal(await editor.locator('.strategy-watch-scope').count(), 0)
     await editor.getByRole('radio', {name: /^自選股/}).check()
     const scope = editor.locator('.strategy-watch-scope')

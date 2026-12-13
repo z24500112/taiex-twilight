@@ -401,3 +401,61 @@ plus two. A run through the worker therefore trades as stepping the
 stocks' whole series does; TestExitConditionsMatchTheWholeSeries checks
 this trade for trade.
 
+### A pool that follows a 快速選股 template
+
+New runs use `research-v15-screened-pool`. It keeps v14's rules.
+
+A strategy's `screen` links its pool to one of the member's rule templates
+(`screener_id`, `name`); a Pine template cannot be linked. Only 短線 and
+波段 strategies can link one. A draft follows the template as it is now. On
+publishing, the template's definition is pinned in the version
+(`screen.definition`):
+
+- A watchlist scope is fixed into the stocks watched then.
+- The strategy's markets become the template's listed and OTC markets.
+- Later edits to the template leave the version as it is.
+
+A linked backtest has its own stages:
+
+1. **Screening.** The template is screened over the range, as the screening
+   page screens it: `ScreenUniverse` gives each day's scope, and each stock
+   is loaded and judged day by day with `NewScreenLoader` and
+   `ScreenEvaluate`. Eight stocks are screened at once.
+   `backtest_screen_stocks` keeps, for each stock, the days it was selected
+   (`matched`) and the days it could not be judged (`unknown`).
+   `backtest_pools` keeps each day's scope. The screening resumes at the
+   first stock without a row. A stock the template cannot judge is not
+   selected, as on the screening page; it never stops the backtest.
+2. **The data check and fills.** These run only for the stocks ever
+   selected that trade on the strategy's markets.
+3. **The snapshot.** It is captured eight stocks at a time. A bar carries
+   `pool` on the days its stock was selected. Only those days keep the
+   sets' entries and rank. No bar keeps field details, and the sources are
+   summed up.
+4. **The steps.** A stock not held is tried for entry only on a day its
+   bar has `pool`. A held stock leaves by its set on any day.
+5. **After the backtest.** The rows of stocks never bought, on days they
+   were not selected, are deleted.
+
+`POST /backtests/preflight` answers a linked version with `screened`,
+`symbols` (the template's scope on the last day), `days` and
+`estimated_minutes`. The estimate assumes 90 stock-days a second.
+`POST /strategies/preview` adds `pool`: `status` (`matched`, `unmatched`,
+`unknown`, or `out` of the template's scope), with the explanation.
+
+The analysis adds `pool`:
+
+- the template's name and definition;
+- the days screened;
+- the selections a day (average, min, max), and the days without any;
+- the stocks in scope a day, and the stocks unknown a day;
+- the stocks ever selected and the stocks bought;
+- `series`, each day's count;
+- `unverified` when the template reads holder fields, whose publication time
+  is not verified.
+
+`GET /backtests/{id}/pool?date=` lists a day's selection, each stock
+marked `bought` when it was bought the next open.
+TestScreenedPoolBacktest checks that a backtest's daily selections are the
+screening page's for the same template and days.
+

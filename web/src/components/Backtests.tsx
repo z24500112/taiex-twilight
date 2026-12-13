@@ -8,6 +8,7 @@ import { EChart } from './EChart'
 import { useManageData } from './Membership'
 import { ExplanationTree, PreflightView } from './Strategies'
 import { FillProgress, jobStateText, waitingOnFills } from './JobFill'
+import { describe, groupRoot } from '../conditions'
 import './Backtests.css'
 
 const types: Row = { intraday: '當沖', short: '短線', swing: '波段' }
@@ -163,8 +164,49 @@ function BacktestResult({ id, openStock }: { id: number; openStock: (symbol: str
       </div>
     </>}
     {analysis.error && <p className="notice error">{analysis.error}</p>}
+    {a?.pool && <PoolSection id={id} pool={a.pool} />}
     {a && a.series?.length > 0 && <Charts a={a} />}
     {d.result && <Details id={id} a={a} names={names} openStock={openStock} />}
+  </section>
+}
+
+/** A screened pool's selection: the template, how many stocks it selected
+ * each day, and a day's list with the stocks bought the next open. */
+function PoolSection({ id, pool }: { id: number; pool: Row }) {
+  const catalog = useResource('/rule-fields')
+  const series: Row[] = pool.series || []
+  const lastSelected = [...series].reverse().find(p => p.matched > 0)?.date || series[series.length - 1]?.date || ''
+  const [day, setDay] = useState(lastSelected)
+  const list = useResource(day ? `/backtests/${id}/pool?date=${day}` : null)
+  const label = tone('#9db0ca')
+  const axis = { axisLabel: { color: label }, axisLine: { lineStyle: { color: tone('#314258') } } }
+  const condition = pool.definition?.condition
+  return <section className="backtest-pool" aria-label="連動快速選股">
+    <h3>連動快速選股：{pool.name}</h3>
+    {condition && <p className="small-note">選股條件：{describe(groupRoot(condition), (catalog.data?.items || []) as any)}</p>}
+    <p className="small-note">每天收盤後先用這個範本選股（和快速選股頁的算法相同），只在當天入選的股票裡判斷進場條件；持有中的股票照常依各套條件出場。</p>
+    {pool.unverified && <p className="notice">選股範本用到集保大戶持股等公布時間未驗證的欄位，算法與快速選股頁相同；回測結果僅供研究參考。</p>}
+    <div className="backtest-stats backtest-pool-stats">
+      <Metric label="每天入選" note="每個交易日範本選出的股票檔數。" value={`平均 ${fmt(pool.average, 1)} 檔`} sub={`最少 ${fmt(pool.min)}～最多 ${fmt(pool.max)} 檔`} />
+      <Metric label="沒有入選的日子" note="範本一檔都沒選出的交易日，那天不會有新的進場。" value={`${fmt(pool.empty)} 天`} sub={`共 ${fmt(pool.days)} 個交易日`} />
+      <Metric label="曾經入選" note="期間內至少入選過一天的股票；只有這些股票會被判斷進場。" value={`${fmt(pool.candidates)} 檔`} sub={`實際買過 ${fmt(pool.bought)} 檔`} />
+      <Metric label="每天選股範圍" note="範本的市場、股本級距等範圍內，每天平均的股票檔數。" value={`${fmt(pool.scope, 0)} 檔`}
+        sub={pool.unknown > 0 ? `每天平均 ${fmt(pool.unknown, 1)} 檔資料不足、未入選` : '沒有資料不足的股票'} />
+    </div>
+    {series.length > 0 && <figure className="backtest-pool-chart"><figcaption>每天入選檔數</figcaption>
+      <EChart height={180} label="每天入選檔數" option={{ tooltip: { trigger: 'axis' }, grid: { left: 44, right: 16, top: 12, bottom: 32 },
+        xAxis: { type: 'category', data: series.map(p => p.date), ...axis }, yAxis: { type: 'value', minInterval: 1, ...axis, splitLine: { lineStyle: { color: tone('#263548') } } },
+        series: [{ name: '入選檔數', type: 'bar', data: series.map(p => p.matched), itemStyle: { color: tone('#d9bd80') } }] }} />
+    </figure>}
+    <div className="backtest-pool-day">
+      <label>查看某一天的入選名單<input type="date" value={day} min={series[0]?.date} max={series[series.length - 1]?.date} onChange={e => setDay(e.target.value)} /></label>
+      {list.error && <p className="notice error">{list.error}</p>}
+      {list.data && (!list.data.trading_day ? <p className="small-note">這天不是回測期間的交易日。</p>
+        : !list.data.matched.length ? <p className="small-note">這天範本沒有選出任何股票（範圍 {fmt(list.data.scope)} 檔）。</p>
+          : <div className="table-scroll"><table className="backtest-compact"><caption className="small-note">{list.data.date}：範圍 {fmt(list.data.scope)} 檔，入選 {fmt(list.data.matched.length)} 檔{list.data.unknown ? `，${fmt(list.data.unknown)} 檔資料不足` : ''}</caption>
+            <thead><tr><th>股票</th><th>名稱</th><th>隔天開盤</th></tr></thead>
+            <tbody>{list.data.matched.map((s: Row) => <tr key={s.symbol}><td>{s.symbol}</td><td>{s.name}</td><td>{s.bought ? <b className="up">買進</b> : <span className="small-note">未買進</span>}</td></tr>)}</tbody></table></div>)}
+    </div>
   </section>
 }
 

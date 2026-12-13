@@ -59,11 +59,15 @@ function PreviewResult({ preview, d, fields }: { preview: Row; d: Row; fields: R
   const results: Row[] = preview.sets?.length ? preview.sets : [{ entry: preview.entry, exit: preview.exit }]
   const chosen = results.findIndex(s => s.entry?.result === true)
   const blocked = results.findIndex(s => s.entry?.result == null)
-  const decision = blocked >= 0 && (chosen < 0 || blocked < chosen)
+  const pool: Row | undefined = preview.pool
+  const poolText = pool && ({ matched: '這天範本有選出這檔股票。', unmatched: '這天範本沒有選出這檔股票，不會判斷進場。', unknown: '這天範本算不出這檔股票（資料不足），不會判斷進場。', out: '這檔股票不在範本的選股範圍內。' } as Row)[pool.status]
+  const decision = pool && pool.status !== 'matched' ? '範本這天沒有選出這檔股票，所以不判斷進場；持有中的股票仍照各套條件出場。'
+    : blocked >= 0 && (chosen < 0 || blocked < chosen)
     ? `${setName(d.sets[blocked], blocked)}的進場條件算不出來，這天不會判斷後面的套別。`
     : chosen >= 0 ? `這天會用「${setName(d.sets[chosen], chosen)}」進場，之後依這一套出場。` : '這天沒有任何一套的進場條件成立。'
   return <div className="strategy-preview">
     <p className="small-note">{String(preview.date).replace('T', ' ')} · {preview.historical_basis}</p>
+    {pool && <p className={'strategy-preview-pool ' + (pool.status === 'matched' ? 'up' : 'down')}>連動快速選股：{poolText}</p>}
     <p className="strategy-preview-decision" role="status">{decision}</p>
     {d.sets.some((s: Row) => riskConditionKeys.some(key => s[key])) && <p className="small-note">停利、停損條件要用持有後的資料（例如持有報酬率），試算只看進場與出場條件。</p>}
     {results.map((r, i) => {
@@ -92,6 +96,8 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   const reloadVersions = useRef(versions.reload); reloadVersions.current = versions.reload
   // 僅自選股：the member's groups for the pool, and the stocks the chosen version was published with.
   const watchGroups = useResource(d?.watch_only ? '/watchlist-groups' : null)
+  // 快速選股範本：the member's templates, for a pool that follows one.
+  const templates = useResource('/screeners')
   const snapshot = (n: string, def: Row) => JSON.stringify([n, wire(def)])
   function open(sid: number | null, n: string, draft: Row) {
     const next = editable(structuredClone(draft))
@@ -118,7 +124,8 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   const watchError = d?.watch_only && d.watch_group_ids ? (!d.watch_group_ids.length ? '請至少選擇一個自選群組' : watchGroups.error || (!watchGroups.data ? '正在載入自選群組' : d.watch_group_ids.some((g: number) => !watchGroups.data.items.some((item: Row) => item.id === g)) ? '原選擇的群組已無法使用，請重新選擇群組' : '')) : ''
   const setProblem = d ? d.sets.map((s: Row, i: number) => { const e = setError(s, fields, riskFields); return e && `${setName(s, i)}：${e}` }).find(Boolean) || '' : ''
   const nameProblem = !name.trim() ? '請輸入策略名稱' : ''
-  const problem = nameProblem || watchError || setProblem
+  const poolProblem = watchError || (d?.screen && !(d.screen.screener_id > 0) ? '請選擇要連動的快速選股範本' : '')
+  const problem = nameProblem || poolProblem || setProblem
   const pinned = versions.data?.items?.find((v: Row) => v.id === version)?.definition
   const current: Row | undefined = list.data?.items?.find((s: Row) => s.id === id)
   // Another member's strategy, as 他人分享 shows it.
@@ -144,12 +151,12 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   const jump = (key: string) => { setClosed(c => ({ ...c, [key]: false })); requestAnimationFrame(() => document.getElementById(key)?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }
   const sets: Row[] = d.sets
   const steps: [string, string, string][] = [
-    ['strategy-basics', '基本設定', nameProblem], ['strategy-pool', '股票池', watchError], ['strategy-sets', '進出場條件', setProblem],
+    ['strategy-basics', '基本設定', nameProblem], ['strategy-pool', '股票池', poolProblem], ['strategy-sets', '進出場條件', setProblem],
     ['strategy-money', '排序與資金風控', ''], ['strategy-preview', '試算', ''], ['strategy-run', '發布與回測', ''],
   ]
   const sortField = fields.find(f => f.id === d.sort?.field)?.name || '固定值'
   return <div className="strategy-layout">
-    <aside className="strategy-list panel"><button className="primary" onClick={fresh}>＋建立策略</button>{list.data?.items?.map((s: Row) => <button key={s.id} className={s.id === id ? 'selected' : ''} onClick={() => open(s.id, s.name, s.draft)}>{s.name}{s.shared_at && <span className="shared-tag">已分享</span>}<small>{strategyTypes[s.draft.type]}{s.draft.sets?.length > 1 ? ` · ${s.draft.sets.length} 套` : ''}</small></button>)}
+    <aside className="strategy-list panel"><button className="primary" onClick={fresh}>＋建立策略</button>{list.data?.items?.map((s: Row) => <button key={s.id} className={s.id === id ? 'selected' : ''} onClick={() => open(s.id, s.name, s.draft)}>{s.name}{s.shared_at && <span className="shared-tag">已分享</span>}<small>{strategyTypes[s.draft.type]}{s.draft.sets?.length > 1 ? ` · ${s.draft.sets.length} 套` : ''}{s.draft.screen ? ' · 連動選股' : ''}</small></button>)}
       <SharedButton kind="strategies" noun="策略" summary={sharedSummary} onCopied={async (copy, copied) => { setMessage(''); try { const all = await api<Row>('/strategies'); const s = all.items.find((x: Row) => x.id === copy); if (s) open(s.id, s.name, s.draft); list.reload(); setMessage(`已複製「${copied}」到你的策略`) } catch (e) { setMessage((e as Error).message) } }} /></aside>
     <section className="strategy-editor panel">
       <AdminOnly><div className="research-readonly">視覺化策略與既有 Excel 分析規則各自保存。條件中的百分比直接輸入百分比數值，例如 1 表示 1%。資金與費用欄位另有單位標示。</div></AdminOnly>
@@ -169,8 +176,8 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
         <p className="small-note">{d.type === 'intraday' ? '當沖：已完成的分鐘 K 確認訊號，下一分鐘開盤執行，當日平倉。' : d.type === 'swing' ? '波段：正式日線收盤確認，次一交易日開盤執行，預設持有 20 個交易日。' : '短線：正式日線收盤確認，次一交易日開盤執行，預設持有 5 個交易日。'}</p>
       </StrategySection>
 
-      <StrategySection n={2} id={sectionIds[1]} title="股票池" open={isOpen(sectionIds[1])} onToggle={() => toggle(sectionIds[1])} problem={watchError} summary={poolText(d)}>
-        <StrategyPool d={d} change={change} strategyKey={String(id || 'new')} watchGroups={watchGroups} watchError={watchError} />
+      <StrategySection n={2} id={sectionIds[1]} title="股票池" open={isOpen(sectionIds[1])} onToggle={() => toggle(sectionIds[1])} problem={poolProblem} summary={poolText(d)}>
+        <StrategyPool d={d} change={change} strategyKey={String(id || 'new')} watchGroups={watchGroups} watchError={watchError} templates={templates} fields={riskFields} />
       </StrategySection>
 
       <StrategySection n={3} id={sectionIds[2]} title="進出場條件" open={isOpen(sectionIds[2])} onToggle={() => toggle(sectionIds[2])} problem={setProblem}
@@ -227,4 +234,7 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
     </section>
   </div>
 }
-export function PreflightView({ value }: { value: Row }) { return <div className="strategy-status"><b>{value.ready ? '資料檢查通過' : '資料尚未完整'}</b><p>{fmt(value.symbols)}檔 · {fmt(value.price_rows)}筆日行情 · 待補抓約 {fmt(value.estimated_requests)} 次請求</p>{value.warnings?.map((w: string) => <p key={w} className="small-note">{publicText(w)}</p>)}{!!value.missing?.length && <details open><summary>缺漏與阻塞原因（{value.missing.length}項）</summary><div className="table-scroll" style={{ maxHeight: 320 }}><table><thead><tr><th>股票</th><th>資料</th><th>原因</th><th>處理</th></tr></thead><tbody>{value.missing.map((x: Row, i: number) => <tr key={i}><td>{x.symbol || '—'}</td><td>{publicText(x.dataset || '證據')}<small>{x.start}～{x.end}</small></td><td>{publicText(x.reason)}</td><td>{x.downloadable ? '可排程補抓' : '需補足證據'}</td></tr>)}</tbody></table></div></details>}</div> }
+export function PreflightView({ value }: { value: Row }) {
+  if (value.screened) return <div className="strategy-status"><b>連動快速選股：選股後檢查入選股票的資料</b><p>選股範圍約 {fmt(value.symbols)} 檔 · {fmt(value.days)} 個交易日 · 預估選股約 {fmt(value.estimated_minutes)} 分鐘</p>{value.warnings?.map((w: string) => <p key={w} className="small-note">{publicText(w)}</p>)}</div>
+  return <div className="strategy-status"><b>{value.ready ? '資料檢查通過' : '資料尚未完整'}</b><p>{fmt(value.symbols)}檔 · {fmt(value.price_rows)}筆日行情 · 待補抓約 {fmt(value.estimated_requests)} 次請求</p>{value.warnings?.map((w: string) => <p key={w} className="small-note">{publicText(w)}</p>)}{!!value.missing?.length && <details open><summary>缺漏與阻塞原因（{value.missing.length}項）</summary><div className="table-scroll" style={{ maxHeight: 320 }}><table><thead><tr><th>股票</th><th>資料</th><th>原因</th><th>處理</th></tr></thead><tbody>{value.missing.map((x: Row, i: number) => <tr key={i}><td>{x.symbol || '—'}</td><td>{publicText(x.dataset || '證據')}<small>{x.start}～{x.end}</small></td><td>{publicText(x.reason)}</td><td>{x.downloadable ? '可排程補抓' : '需補足證據'}</td></tr>)}</tbody></table></div></details>}</div>
+}

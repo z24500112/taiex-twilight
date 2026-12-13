@@ -7,11 +7,17 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v14 a
+// EngineVersion is the current research engine. From research-v15 a
+// strategy's pool may follow a 快速選股 template: each day the template
+// selects stocks as the screening page does, and only those are tried for
+// entry; held stocks leave by their sets as before.
+const EngineVersion = "research-v15-screened-pool"
+
+// From research-v14 a
 // condition set may have a take-profit and a stop-loss condition, which may
 // read the held position: its return, days held and fall from its highest
 // close (ResolvedSet.riskConditions, Portfolio.ExitConditions).
-const EngineVersion = "research-v14-exit-conditions"
+const ExitConditionEngineVersion = "research-v14-exit-conditions"
 
 // From research-v13 a strategy may have up to five entry and exit pairs
 // (ConditionSet): a stock enters by the first whose entry holds and leaves by
@@ -98,6 +104,18 @@ type Definition struct {
 	// Sets are the strategy's entry and exit pairs when it has named or more
 	// than one (research-v13). Entry and Exit then hold the first's.
 	Sets []ConditionSet `json:"sets,omitempty"`
+	// Screen links the pool to a 快速選股 template (research-v15): each day
+	// only the stocks it selects are tried for entry.
+	Screen *PoolScreen `json:"screen,omitempty"`
+}
+
+// PoolScreen is the template a strategy's pool follows. A draft names it;
+// a published version holds its definition as it was then, a watchlist
+// scope fixed into symbols.
+type PoolScreen struct {
+	ScreenerID int64             `json:"screener_id"`
+	Name       string            `json:"name"`
+	Definition *ScreenDefinition `json:"definition,omitempty"`
 }
 
 // MaxConditionSets is how many entry and exit pairs a strategy may have.
@@ -289,6 +307,28 @@ func (d Definition) Validate() error {
 			return fmt.Errorf("%s只能用在停利、停損條件", f.Name)
 		}
 	}
+	if d.Screen != nil {
+		if d.Type == "intraday" {
+			return fmt.Errorf("連動快速選股只支援短線與波段策略")
+		}
+		if d.Screen.ScreenerID <= 0 {
+			return fmt.Errorf("請選擇快速選股範本")
+		}
+		if d.WatchOnly {
+			return fmt.Errorf("連動快速選股時，股票範圍由範本決定")
+		}
+		if s := d.Screen.Definition; s != nil {
+			if s.Pine != nil {
+				return fmt.Errorf("Pine 腳本選股範本不能連動策略")
+			}
+			if s.WatchOnly {
+				return fmt.Errorf("範本的自選股範圍須在發布時固定")
+			}
+			if e := s.Validate(); e != nil {
+				return fmt.Errorf("選股範本：%w", e)
+			}
+		}
+	}
 	if e := validateOperand(d.Sort); e != nil {
 		return e
 	}
@@ -430,6 +470,9 @@ type Bar struct {
 	// Sets are the second and later condition sets' entry and exit, as the
 	// snapshot computed them (research-v13).
 	Sets []SetResult `json:"sets,omitempty"`
+	// Pool: the strategy's 快速選股 template selected the stock this day
+	// (research-v15).
+	Pool bool `json:"pool,omitempty"`
 	Key             string                   `json:"key"`
 	Date            string                   `json:"date"`
 	Symbol          string                   `json:"symbol"`

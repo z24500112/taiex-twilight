@@ -141,6 +141,16 @@ const scenes = [
     await page.getByRole('button', exact('＋加上停利條件')).click(); await page.getByRole('button', exact('＋加上停損條件')).click()
     await page.locator('.strategy-risk-condition').nth(1).scrollIntoViewIfNeeded(); await settle(page)
   }},
+  {name: '策略研究-連動快速選股', open: async page => {
+    await openPage(page, '策略研究')
+    await page.getByRole('radio', {name: /^快速選股範本/}).check()
+    await page.locator('.strategy-screen-summary').waitFor(); await settle(page)
+  }},
+  {name: '回測結果-連動快速選股', open: async page => {
+    await openPage(page, '回測結果')
+    await page.locator('.research-table').getByRole('button', {name: /驗收連動選股回測/}).click()
+    await page.locator('.backtest-pool .backtest-pool-day table, .backtest-pool .backtest-pool-day .small-note').first().waitFor(); await settle(page)
+  }},
   {name: '策略研究-全部收合', open: async page => {
     await openPage(page, '策略研究')
     for (const head of await page.locator('.strategy-section-head button').all()) await head.click()

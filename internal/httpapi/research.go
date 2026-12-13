@@ -96,6 +96,18 @@ func (s *Server) strategyVersions(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, e)
 		return
 	}
+	if d.Screen != nil {
+		// The version keeps the template as it is now, its watchlist scope
+		// fixed into symbols: later edits to the template leave it be.
+		if msg := s.pinScreen(r, tx, &d); msg != "" {
+			fail(w, 400, msg)
+			return
+		}
+		if draft, e = json.Marshal(d); e != nil {
+			s.dbError(w, e)
+			return
+		}
+	}
 	if d.WatchOnly {
 		// The version keeps the stocks watched now: its pool, like its
 		// conditions, no longer changes. Symbols typed with it narrow it.
@@ -199,12 +211,24 @@ func (s *Server) strategyPreview(w http.ResponseWriter, r *http.Request) {
 		fail(w, 409, "所選交易日尚無可判定的正式行情")
 		return
 	}
+	var pool map[string]any
+	if d.Screen != nil {
+		sd, msg := s.screenOf(r, d)
+		if msg != "" {
+			fail(w, 400, msg)
+			return
+		}
+		if pool, e = research.PoolStatus(r.Context(), s.S, sd, b.Symbol, b.Date, user(r).ID); e != nil {
+			s.dbError(w, e)
+			return
+		}
+	}
 	sets := []map[string]any{}
 	for _, set := range d.ConditionSets() {
 		sets = append(sets, map[string]any{"name": set.Name, "entry": research.Evaluate(set.Entry, bars, i), "exit": research.Evaluate(set.Exit, bars, i),
 			"hold_days": set.HoldDays, "stop_loss": set.StopLoss, "take_profit": set.TakeProfit})
 	}
-	write(w, 200, map[string]any{"entry": research.Evaluate(d.Entry, bars, i), "exit": research.Evaluate(d.Exit, bars, i), "sets": sets, "values": bars[i].Values, "field_info": bars[i].FieldInfo, "date": bars[i].Key, "engine_version": research.EngineVersion, "historical_basis": "依保存修訂重建，不代表當年內容快照"})
+	write(w, 200, map[string]any{"entry": research.Evaluate(d.Entry, bars, i), "exit": research.Evaluate(d.Exit, bars, i), "sets": sets, "pool": pool, "values": bars[i].Values, "field_info": bars[i].FieldInfo, "date": bars[i].Key, "engine_version": research.EngineVersion, "historical_basis": "依保存修訂重建，不代表當年內容快照"})
 }
 
 type runRequest struct {
@@ -235,6 +259,15 @@ func (s *Server) backtestPreflight(w http.ResponseWriter, r *http.Request) {
 	d, e := s.ownedVersion(r, b.VersionID)
 	if e != nil {
 		fail(w, 404, "找不到策略版本")
+		return
+	}
+	if d.Screen != nil {
+		result, e := research.InspectScreened(r.Context(), s.S, d, b.Start, b.End, user(r).ID)
+		if e != nil {
+			fail(w, 400, e.Error())
+			return
+		}
+		write(w, 200, result)
 		return
 	}
 	result, e := research.Inspect(r.Context(), s.S, d, b.Start, b.End)
@@ -322,6 +355,16 @@ func (s *Server) backtestResult(w http.ResponseWriter, r *http.Request) {
 	section := r.PathValue("section")
 	if section == "" {
 		write(w, 200, rows[0])
+		return
+	}
+	if section == "pool" {
+		id, _ := strconv.ParseInt(rid, 10, 64)
+		day, err := research.PoolDay(r.Context(), s.S, id, r.URL.Query().Get("date"))
+		if err != nil {
+			fail(w, 400, err.Error())
+			return
+		}
+		write(w, 200, day)
 		return
 	}
 	if section == "analysis" {
@@ -554,4 +597,69 @@ func (s *Server) jobSchedules(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	write(w, 200, map[string]any{"items": items, "counts": counts, "server_time": now, "postclose_priority": priority})
+}
+
+// screenOf is the template a strategy's pool follows: a version's, as it was
+// published, or a draft's as the member's template is now.
+func (s *Server) screenOf(r *http.Request, d research.Definition) (research.ScreenDefinition, string) {
+	if d.Screen.Definition != nil {
+		return *d.Screen.Definition, ""
+	}
+	var raw []byte
+	if err := s.S.DB.QueryRow(r.Context(), `SELECT definition FROM screeners WHERE id=$1 AND user_id=$2`, d.Screen.ScreenerID, user(r).ID).Scan(&raw); err != nil {
+		return research.ScreenDefinition{}, "找不到策略連動的選股範本，請重新選擇自己的範本"
+	}
+	var sd research.ScreenDefinition
+	json.Unmarshal(raw, &sd)
+	if sd.Pine != nil {
+		return sd, "Pine 腳本選股範本不能連動策略"
+	}
+	return sd, ""
+}
+
+// pinScreen puts a published version's template into it, as it is now: a
+// watchlist scope fixed into the stocks watched now, the strategy's markets
+// those of the template's that trade. It returns why it cannot.
+func (s *Server) pinScreen(r *http.Request, tx pgx.Tx, d *research.Definition) string {
+	var name string
+	var raw []byte
+	if err := tx.QueryRow(r.Context(), `SELECT name,definition FROM screeners WHERE id=$1 AND user_id=$2`, d.Screen.ScreenerID, user(r).ID).Scan(&name, &raw); err != nil {
+		return "找不到策略連動的選股範本，請重新選擇自己的範本"
+	}
+	var sd research.ScreenDefinition
+	if err := json.Unmarshal(raw, &sd); err != nil {
+		return "選股範本內容無法讀取"
+	}
+	if sd.Pine != nil {
+		return "Pine 腳本選股範本不能連動策略"
+	}
+	if sd.WatchOnly {
+		if sd.Symbols == nil {
+			sd.Symbols = []string{}
+		}
+		var symbols []string
+		if err := tx.QueryRow(r.Context(), `SELECT COALESCE(array_agg(i.symbol ORDER BY i.symbol),'{}') FROM instruments i
+			WHERE i.kind IN ('stock','etf') AND ($3 OR i.kind<>'etf') AND (cardinality($4::text[])=0 OR i.symbol=ANY($4))
+			AND CASE WHEN $2::bigint[] IS NULL THEN EXISTS(SELECT 1 FROM watchlists w WHERE w.symbol=i.symbol AND w.user_id=$1)
+			ELSE EXISTS(SELECT 1 FROM watchlist_group_members m WHERE m.user_id=$1 AND m.symbol=i.symbol AND m.group_id=ANY($2)) END`,
+			user(r).ID, sd.WatchGroupIDs, sd.IncludeETF, sd.Symbols).Scan(&symbols); err != nil || len(symbols) == 0 {
+			return "選股範本的自選股範圍目前沒有股票，無法發布"
+		}
+		sd.Symbols, sd.WatchOnly, sd.WatchGroupIDs = symbols, false, nil
+	}
+	markets := []string{}
+	for _, m := range sd.Markets {
+		if m == "twse" || m == "tpex" {
+			markets = append(markets, m)
+		}
+	}
+	if len(markets) == 0 {
+		return "選股範本的市場沒有上市或上櫃，回測無法交易"
+	}
+	d.Markets, d.IncludeETF, d.Symbols, d.WatchOnly, d.WatchGroupIDs = markets, sd.IncludeETF, []string{}, false, nil
+	d.Screen.Name, d.Screen.Definition = name, &sd
+	if err := d.Validate(); err != nil {
+		return err.Error()
+	}
+	return ""
 }

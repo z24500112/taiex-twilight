@@ -109,3 +109,16 @@
   .strategy-bar { margin: 14px -12px -12px; padding: 10px 12px; }
   .strategy-bar-text p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* A pool following a 快速選股 template: the template chosen, its scope and condition. */
+.strategy-pool-modes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.strategy-screen label { display: grid; gap: 4px; max-width: 420px; margin: 0 0 10px; }
+.strategy-screen select { margin: 0; }
+.strategy-screen-summary { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--n-26b); font-size: 13px; }
+.strategy-screen-summary p { margin: 0 0 4px; overflow-wrap: anywhere; }
+.strategy-screen-summary p:last-child { margin: 0; }
+.strategy-preview-pool { margin: 6px 0 0; font-size: 13px; font-weight: 600; }
+.strategy-preview-pool.up { color: var(--red); }
+.strategy-preview-pool.down { color: var(--teal); }
+@container (max-width: 980px) { .strategy-pool-modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 520px) { .strategy-pool-modes { grid-template-columns: minmax(0, 1fr); } }

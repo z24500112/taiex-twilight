@@ -66,6 +66,9 @@ type Portfolio struct {
 	// ExitConditions: research-v14 sells a held stock when its set's
 	// take-profit or stop-loss condition holds (riskExit).
 	ExitConditions bool `json:"exit_conditions,omitempty"`
+	// ScreenedPool: research-v15 tries a stock for entry only on a day its
+	// strategy's 快速選股 template selected it (Bar.Pool).
+	ScreenedPool bool `json:"screened_pool,omitempty"`
 }
 type Trade struct {
 	Symbol   string      `json:"symbol"`
@@ -404,7 +407,7 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 		}
 		return
 	}
-	if !allowEntry {
+	if !allowEntry || p.ScreenedPool && !b.Pool {
 		return
 	}
 	// The sets are tried in order; the first whose entry holds is the

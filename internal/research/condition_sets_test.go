@@ -207,3 +207,26 @@ func TestEquityIsTheSameSum(t *testing.T) {
 		}
 	}
 }
+
+// A screened pool (research-v15) tries a stock for entry only on a day its
+// template selected it; a held stock leaves by its set on any day.
+func TestScreenedPoolEntersOnSelectedDays(t *testing.T) {
+	d := setDefinition(ConditionSet{Entry: closeAbove(0), Exit: closeAbove(150)})
+	bars := setBars("2330", 6, func(i int) float64 { return []float64{100, 100, 100, 160, 100, 100}[i] })
+	bars[2].Pool = true
+	p := NewPortfolio(d)
+	p.ConditionSets, p.ScreenedPool = true, true
+	trades := stepAll(&p, d, map[string]Input{"2330": {Daily: bars}}, bars)
+	if len(trades) != 2 || trades[0].Signal != bars[2].Key || trades[1].Side != "sell" || trades[1].Signal != bars[3].Key {
+		t.Fatal(trades)
+	}
+	if !screenedPool(EngineVersion) || screenedPool(ExitConditionEngineVersion) || !exitConditions(EngineVersion) {
+		t.Fatal("research-v15 adds the screened pool to research-v14's rules")
+	}
+	s := setDefinition(ConditionSet{Entry: closeAbove(0), Exit: closeBelow(0)})
+	s.Screen = &PoolScreen{ScreenerID: 1}
+	s.Type = "intraday"
+	if e := s.Validate(); e == nil || !strings.Contains(e.Error(), "連動快速選股只支援短線與波段策略") {
+		t.Fatal(e)
+	}
+}

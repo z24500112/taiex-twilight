@@ -28,6 +28,8 @@ type BacktestAnalysis struct {
 	// Sets sum the round trips by the condition set they entered by, when
 	// the strategy has several (research-v13).
 	Sets []SetSummary `json:"sets,omitempty"`
+	// Pool is a screened pool's selection (research-v15).
+	Pool *PoolSummary `json:"pool,omitempty"`
 	Gains       []StockContribution `json:"top_gains"`
 	Losses      []StockContribution `json:"top_losses"`
 	Diagnostics []DiagnosticSummary `json:"diagnostics"`
@@ -268,6 +270,13 @@ func AnalyzeBacktest(ctx context.Context, s *store.Store, run int64) (BacktestAn
 		indices.Close()
 	}
 	a := analyzeBacktest(in)
+	if definition.Screen != nil {
+		pool, err := poolSummary(ctx, s, run, definition)
+		if err != nil {
+			return a, err
+		}
+		a.Pool = pool
+	}
 	diagnostics, err := s.DB.Query(ctx, `SELECT d->>'code',min(d->>'message'),count(*),count(DISTINCT d->>'symbol')
 		FROM backtest_steps s, jsonb_array_elements(s.diagnostics) d WHERE s.run_id=$1 GROUP BY 1 ORDER BY 3 DESC,1`, run)
 	if err != nil {

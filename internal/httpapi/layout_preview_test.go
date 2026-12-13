@@ -239,11 +239,36 @@ func TestSitePreview(t *testing.T) {
 	}
 	f.sql(t, `UPDATE backtests SET job_id=$1 WHERE id=$2`, setsJob, setsRun)
 	f.sql(t, `UPDATE jobs SET state='queued' WHERE id=$1`, setsJob)
+	// A pool following 驗收共用範本 (research-v15): 回測結果 shows its selection.
+	var poolScreener, pooledVersion, pooledRun, pooledJob int64
+	if err := f.app.S.DB.QueryRow(context.Background(), `SELECT id FROM screeners WHERE user_id=$1 AND name='驗收共用範本'`, f.uid).Scan(&poolScreener); err != nil {
+		t.Fatal(err)
+	}
+	screenDef := research.DefaultScreen()
+	pooled := research.DefaultDefinition()
+	pooled.MaxPositions, pooled.Allocation, pooled.HoldDays = 3, .3, 5
+	pooled.Screen = &research.PoolScreen{ScreenerID: poolScreener, Name: "驗收共用範本", Definition: &screenDef}
+	pooledRaw, _ := json.Marshal(pooled)
+	if err := f.app.S.DB.QueryRow(context.Background(), `WITH s AS (INSERT INTO strategies(user_id,name,draft) VALUES($1,'驗收連動選股回測',$2) RETURNING id)
+		INSERT INTO strategy_versions(strategy_id,version,definition) SELECT id,1,$2 FROM s RETURNING id`, f.uid, pooledRaw).Scan(&pooledVersion); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.app.S.DB.QueryRow(context.Background(), `INSERT INTO backtests(user_id,version_id,start_date,end_date,engine_version)
+		VALUES($1,$2,current_date-200,current_date-1,$3) RETURNING id`, f.uid, pooledVersion, research.EngineVersion).Scan(&pooledRun); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.app.S.DB.QueryRow(context.Background(), `INSERT INTO jobs(kind,params,created_by,message,state) VALUES('backtest',
+		jsonb_build_object('run_id',$1::bigint,'fill_missing',false,'start',(current_date-200)::text,'end',(current_date-1)::text),$2,'等待資料檢查與回測','paused') RETURNING id`,
+		pooledRun, f.uid).Scan(&pooledJob); err != nil {
+		t.Fatal(err)
+	}
+	f.sql(t, `UPDATE backtests SET job_id=$1 WHERE id=$2`, pooledJob, pooledRun)
+	f.sql(t, `UPDATE jobs SET state='queued' WHERE id=$1`, pooledJob)
 	backtester, stopBacktests := context.WithCancel(context.Background())
 	backtestsDone := make(chan error, 1)
 	go func() { backtestsDone <- (research.Worker{S: f.app.S}).Run(backtester) }()
 	defer func() { stopBacktests(); <-backtestsDone }()
-	for _, job := range []int64{backtestJob, setsJob} {
+	for _, job := range []int64{backtestJob, setsJob, pooledJob} {
 		for state, deadline := "", time.Now().Add(3*time.Minute); state != "completed"; time.Sleep(200 * time.Millisecond) {
 			f.app.S.DB.QueryRow(context.Background(), `SELECT state FROM jobs WHERE id=$1`, job).Scan(&state)
 			if state == "completed_with_errors" || state == "needs_input" || time.Now().After(deadline) {
