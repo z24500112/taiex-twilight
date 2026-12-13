@@ -44,7 +44,7 @@ func usesChartVolume(version string) bool {
 }
 
 func usesWholeChips(version string) bool {
-	return version == EngineVersion || version == LegacyHornEngineVersion || version == WholeChipEngineVersion
+	return p2Horns(version) || version == LegacyHornEngineVersion || version == WholeChipEngineVersion
 }
 
 // Stored with results so a historical explanation retains its effective shares,
@@ -261,4 +261,15 @@ func inspectChipFields(ctx context.Context, s *store.Store, d Definition, stocks
 		}
 	}
 	return out, nil
+}
+
+// p2Horns: the P2 horn lookback and its own technical history, from research-v8.
+func p2Horns(version string) bool {
+	return version == EngineVersion || version == P2HornEngineVersion
+}
+
+// suspensionWindows: from research-v9 a backtest skips, rather than stops at,
+// a stock whose conditions a trading suspension leaves without a value.
+func suspensionWindows(version string) bool {
+	return version == EngineVersion
 }

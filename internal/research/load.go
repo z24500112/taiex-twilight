@@ -83,7 +83,7 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 	from, _ := time.Parse("2006-01-02", start)
 	warm := from.AddDate(0, 0, -2000).Format("2006-01-02")
 	if screen {
-		if version != EngineVersion {
+		if !p2Horns(version) {
 			d.HornLookback = 0
 		}
 		if lookback := ScreenLookback(d); lookback > 0 {

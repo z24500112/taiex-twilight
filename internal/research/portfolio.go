@@ -43,6 +43,9 @@ type Portfolio struct {
 	Fees        float64             `json:"fees"`
 	Failed      bool                `json:"failed"`
 	Last        string              `json:"last"`
+	// SuspensionWindows: research-v9 goes on past a condition a trading
+	// suspension leaves without a value (suspensionWindow).
+	SuspensionWindows bool `json:"suspension_windows,omitempty"`
 }
 type Trade struct {
 	Symbol   string      `json:"symbol"`
@@ -298,9 +301,12 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 			ex = *b.Exit
 		}
 		if ex.Result == nil {
-			p.Failed = true
-			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_exit", "出場條件含缺漏或暖機不足；不能把未知當作不出場"})
-			return
+			if !p.suspensionWindow(d, bars, i, d.Exit) {
+				p.Failed = true
+				s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_exit", "出場條件含缺漏或暖機不足；不能把未知當作不出場"})
+				return
+			}
+			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_exit", "停牌後計算範圍不足，出場條件暫不判斷；停損、停利與持有天數照常"})
 		}
 		reason := "出場條件"
 		exit := ex.Result != nil && *ex.Result
@@ -330,6 +336,10 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 		entry = *b.Entry
 	}
 	if entry.Result == nil {
+		if p.suspensionWindow(d, bars, i, d.Entry) {
+			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_entry", "停牌後計算範圍不足，當天不進場"})
+			return
+		}
 		p.Failed = true
 		s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_condition", entry.Reason})
 		return
@@ -343,12 +353,72 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 		ok = true
 	}
 	if !ok {
+		if p.suspensionWindow(d, bars, i, Condition{Left: d.Sort}) {
+			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "suspension_entry", "停牌後排序值無法計算，當天不進場"})
+			return
+		}
 		p.Failed = true
 		s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_rank", "排序值缺漏"})
 		return
 	}
 	p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Signal: b.Key, Reason: "入場條件", Budget: p.Equity() * d.Allocation, Rank: rank, Evidence: entry}
 }
+// suspensionWindow: on a daily backtest from research-v9, whether the bars a
+// condition reads back to compute its value hold a day the stock was
+// suspended. A condition without a value then neither stops the backtest
+// nor counts as met: the stock is not entered that day, and a held one
+// leaves only by its stop loss, take profit or holding period. Other gaps
+// still stop it. The window is twice the condition's reach, as an
+// indicator restarts its warm-up after the gap.
+func (p *Portfolio) suspensionWindow(d Definition, bars []Bar, i int, c Condition) bool {
+	if !p.SuspensionWindows || d.Type == "intraday" {
+		return false
+	}
+	n := max(2*conditionWindow(d, c), 40)
+	for j := i; j >= 0 && j > i-n; j-- {
+		if bars[j].Values["suspended"] == true {
+			return true
+		}
+	}
+	return false
+}
+
+// conditionWindow is how many bars a condition reads back, its indicators'
+// warm-up included.
+func conditionWindow(d Definition, c Condition) int {
+	n := 0
+	operand := func(o Operand, extra int) {
+		if o.Field == "" {
+			return
+		}
+		f, _ := FieldByID(o.Field)
+		w := f.Warmup
+		if o.Period > 0 {
+			w = max(w, o.Period)
+		}
+		if o.Field == "boll_bull_horn" || o.Field == "boll_bear_horn" {
+			w = 21 + d.HornLookback
+		}
+		if o.Window > 0 {
+			w += o.Window - 1
+		}
+		n = max(n, w+o.Lag+extra+1)
+	}
+	var visit func(Condition, int)
+	visit = func(c Condition, extra int) {
+		if c.Op == "count" || c.Op == "consecutive" {
+			extra += c.Window - 1
+		}
+		operand(c.Left, extra)
+		operand(c.Right, extra)
+		for _, child := range c.Children {
+			visit(child, extra)
+		}
+	}
+	visit(c, 0)
+	return n
+}
+
 func finish(p *Portfolio, date string, s *Step) {
 	eq := p.Equity()
 	p.Peak = math.Max(p.Peak, eq)

@@ -154,7 +154,33 @@ Templates and new runs store the lookback. Opening a P2 screen result uses
 that run's lookback for the daily chart. A copied strategy carries the same
 setting. Existing strategy definitions without this setting retain the
 two-band opening rule. Runs saved as `research-v7-bollinger-horns` replay
-their original rule. New runs use `research-v8-p2-horns`.
+their original rule. `research-v8-p2-horns` screens and tests the same way.
+
+### Trading suspensions in a backtest
+
+New runs use `research-v9-suspension-windows`. It screens like
+`research-v8-p2-horns`. The difference is in daily backtests.
+
+A suspended day has no price row. An indicator restarts its warm-up after
+it. On the days after a stock resumes, its conditions can still lack values.
+Under `research-v8-p2-horns` such a value stops the backtest as incomplete.
+
+Under v9 the backtest goes on when the bars a condition reads back hold a
+suspended day. It reads back twice the condition's reach, at least 40 bars.
+
+- An entry condition, or the sort value, without a value: the stock is not
+  entered that day (`suspension_entry`).
+- An exit condition without a value: a held stock is kept
+  (`suspension_exit`). It leaves only by its stop loss, take profit or
+  holding period.
+
+Any other missing value still stops the backtest. A daily gap without
+evidence of a suspension stops it too.
+
+The preflight lists the stocks' suspensions in `suspensions`. These are the
+suspensions in the range, and those that ended within 60 days before it.
+Each one is listed once, even when two sources record it. A warning names
+them and says what the run's engine version does on those days.
 
 ## Sharing
 

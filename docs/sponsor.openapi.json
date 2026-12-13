@@ -4357,7 +4357,7 @@
     "/screening-runs": {
       "post": {
         "summary": "建立/screening-runs",
-        "description": "需要登入；範本、工作及結果按使用者隔離。寫入檢查 X-CSRF-Token。選股只讀本機正式日線，不自動補抓；結果三態為 matched / unmatched / unknown。 布林多空喇叭欄位 boll_bull_horn 和 boll_bear_horn 使用正式日 K 的 P2 條件。horn_lookback 可選 60 或 120，預設 60，分別自第 81 或 141 根有效 K 棒開始判定。新執行使用 research-v8-p2-horns；舊執行依原引擎版本續跑。條件與排序的 operands.info 記錄統計週及比較週。最近統計距截止日超過14天視為未知。大戶週資料限研究選股，不能宣稱為當時已知的回測資料。",
+        "description": "需要登入；範本、工作及結果按使用者隔離。寫入檢查 X-CSRF-Token。選股只讀本機正式日線，不自動補抓；結果三態為 matched / unmatched / unknown。 布林多空喇叭欄位 boll_bull_horn 和 boll_bear_horn 使用正式日 K 的 P2 條件。horn_lookback 可選 60 或 120，預設 60，分別自第 81 或 141 根有效 K 棒開始判定。新執行使用 research-v9-suspension-windows（選股與 research-v8-p2-horns 相同）；舊執行依原引擎版本續跑。條件與排序的 operands.info 記錄統計週及比較週。最近統計距截止日超過14天視為未知。大戶週資料限研究選股，不能宣稱為當時已知的回測資料。",
         "responses": {
           "202": {
             "description": "成功"

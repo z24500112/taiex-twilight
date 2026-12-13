@@ -57,8 +57,8 @@ func Technical(bars []Bar, d Definition) {
 }
 
 func TechnicalVersion(bars []Bar, d Definition, version string) {
-	p2 := version == EngineVersion && d.HornLookback > 0
-	computeTechnical(bars, d, version == LegacyHornEngineVersion || (version == EngineVersion && !p2))
+	p2 := p2Horns(version) && d.HornLookback > 0
+	computeTechnical(bars, d, version == LegacyHornEngineVersion || (p2Horns(version) && !p2))
 	if p2 {
 		applyP2Horns(bars, d.HornLookback)
 	}

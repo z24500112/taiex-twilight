@@ -3,6 +3,7 @@ package research
 import (
 	"context"
 	"fmt"
+	"strings"
 	"time"
 	"twstock/internal/store"
 )
@@ -25,6 +26,9 @@ type Preflight struct {
 	Missing           []Missing `json:"missing"`
 	Warnings          []string  `json:"warnings"`
 	Engine            string    `json:"engine_version"`
+	// Suspensions are the trading suspensions of the backtest's stocks in its
+	// range, or close enough before it to reach its first days' conditions.
+	Suspensions []map[string]any `json:"suspensions"`
 }
 
 var FieldDataset = map[string]string{
@@ -68,6 +72,9 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 		return out, e
 	}
 	out.Symbols = len(inst)
+	if e = listSuspensions(ctx, s, &out, inst, start, end, version); e != nil {
+		return out, e
+	}
 	if len(inst) == 0 {
 		out.Ready = false
 		out.Missing = append(out.Missing, Missing{Reason: "範圍內沒有正式行情，請先於資料中心補抓"})
@@ -181,4 +188,44 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 	}
 	out.Ready = len(out.Missing) == 0
 	return out, nil
+}
+
+// listSuspensions records the stocks' suspensions in the range, and those
+// that ended within 60 days before it, and warns what the backtest does on
+// those days. Two sources may record one suspension: it is listed once.
+func listSuspensions(ctx context.Context, s *store.Store, out *Preflight, inst []Instrument, start, end, version string) error {
+	symbols := make([]string, len(inst))
+	for i, in := range inst {
+		symbols[i] = in.Symbol
+	}
+	rows, err := s.JSON(ctx, `SELECT jsonb_build_object('symbol',e.symbol,'name',i.name,'start',e.start_date,'resume',e.resume_date,'reason',e.reason)
+		FROM (SELECT DISTINCT ON (symbol,start_date) symbol,start_date,resume_date,reason FROM instrument_events
+			WHERE kind='suspension' AND symbol=ANY($1) AND start_date<=$3::date AND (resume_date IS NULL OR resume_date>$2::date-60)
+			ORDER BY symbol,start_date,resume_date DESC NULLS FIRST) e
+		JOIN instruments i ON i.symbol=e.symbol ORDER BY e.start_date,e.symbol`, symbols, start, end)
+	if err != nil {
+		return err
+	}
+	out.Suspensions = rows
+	if len(rows) == 0 {
+		return nil
+	}
+	listed := []string{}
+	for _, r := range rows {
+		if len(listed) == 10 {
+			listed = append(listed, fmt.Sprintf("等共 %d 筆", len(rows)))
+			break
+		}
+		until := "尚未復牌"
+		if r["resume"] != nil {
+			until = text(r["resume"]) + " 復牌"
+		}
+		listed = append(listed, fmt.Sprintf("%s %s %s 起停止買賣、%s（%s）", text(r["symbol"]), text(r["name"]), text(r["start"]), until, text(r["reason"])))
+	}
+	rule := "停牌期間與復牌後計算範圍不足的日子不進場；持有中的股票在這些日子只依停損、停利與持有天數出場"
+	if !suspensionWindows(version) {
+		rule = "這些股票復牌後計算範圍不足時，回測會停止並標示不完整"
+	}
+	out.Warnings = append(out.Warnings, fmt.Sprintf("區間內有停牌：%s。%s。", strings.Join(listed, "；"), rule))
+	return nil
 }
