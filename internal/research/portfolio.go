@@ -22,6 +22,9 @@ type Position struct {
 	Income     float64 `json:"income"`
 	// Set is the condition set the stock entered by; it leaves by that set.
 	Set int `json:"set,omitempty"`
+	// PeakClose is the highest close since the purchase, its price the
+	// first (research-v14): 進場後最高收盤回落 reads it.
+	PeakClose float64 `json:"peak_close,omitempty"`
 }
 type Order struct {
 	Symbol   string      `json:"symbol"`
@@ -60,6 +63,9 @@ type Portfolio struct {
 	// ConditionSets: research-v13 trades by all of the strategy's condition
 	// sets (sets).
 	ConditionSets bool `json:"condition_sets,omitempty"`
+	// ExitConditions: research-v14 sells a held stock when its set's
+	// take-profit or stop-loss condition holds (riskExit).
+	ExitConditions bool `json:"exit_conditions,omitempty"`
 }
 type Trade struct {
 	Symbol   string      `json:"symbol"`
@@ -99,9 +105,19 @@ type Step struct {
 func NewPortfolio(d Definition) Portfolio {
 	return Portfolio{Cash: d.InitialCash, Peak: d.InitialCash, Positions: map[string]Position{}, Pending: map[string]Order{}, Receivables: []Receivable{}}
 }
+// Equity is the cash, the positions at their last prices and the cash to
+// come. The positions are summed in symbol order: a map's order changes from
+// run to run, and with it the last bits of a sum, which a purchase's budget
+// could carry to a share count.
 func (p Portfolio) Equity() float64 {
 	v := p.Cash
-	for _, x := range p.Positions {
+	symbols := make([]string, 0, len(p.Positions))
+	for symbol := range p.Positions {
+		symbols = append(symbols, symbol)
+	}
+	sort.Strings(symbols)
+	for _, symbol := range symbols {
+		x := p.Positions[symbol]
 		v += x.Shares * x.LastPrice
 	}
 	for _, x := range p.Receivables {
@@ -240,7 +256,11 @@ func (p *Portfolio) execute(d Definition, b Bar, previousVolume float64, o Order
 	}
 	p.Cash -= amount + fee
 	p.Fees += fee
-	p.Positions[b.Symbol] = Position{Symbol: b.Symbol, Shares: shares, Cost: amount + fee, EntryPrice: price, EntryDate: b.Date, EntryKey: b.Key, SignalKey: o.Signal, LastPrice: price, EntryFee: fee, Set: o.Set}
+	bought := Position{Symbol: b.Symbol, Shares: shares, Cost: amount + fee, EntryPrice: price, EntryDate: b.Date, EntryKey: b.Key, SignalKey: o.Signal, LastPrice: price, EntryFee: fee, Set: o.Set}
+	if p.ExitConditions {
+		bought.PeakClose = price
+	}
+	p.Positions[b.Symbol] = bought
 	step.Trades = append(step.Trades, Trade{Symbol: b.Symbol, Side: "buy", Key: b.Key, Signal: o.Signal, Shares: shares, Price: price, Fee: fee, Reason: o.Reason, Evidence: o.Evidence, Set: o.Set})
 	return true
 }
@@ -329,6 +349,7 @@ func (p *Portfolio) events(date string, inputs map[string]Input, s *Step) {
 				pos.Shares = shares
 				pos.EntryPrice /= e.Factor
 				pos.LastPrice /= e.Factor
+				pos.PeakClose /= e.Factor
 			}
 			p.Positions[symbol] = pos
 		}
@@ -356,6 +377,16 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 		reason := "出場條件"
 		exit := ex.Result != nil && *ex.Result
 		r := (pos.Shares*b.Close + pos.Income - pos.Cost) / pos.Cost
+		evidence := ex
+		if p.ExitConditions {
+			hit, why, x, ok := p.riskExit(d, set, bars, i, pos, r, s)
+			if !ok {
+				return
+			}
+			if hit {
+				exit, reason, evidence = true, why, x
+			}
+		}
 		if set.StopLoss > 0 && r <= -set.StopLoss {
 			exit = true
 			reason = "收盤確認停損"
@@ -369,7 +400,7 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 			reason = "持有期限"
 		}
 		if exit {
-			p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Sell: true, Signal: b.Key, Reason: reason, Evidence: ex, Set: k}
+			p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Sell: true, Signal: b.Key, Reason: reason, Evidence: evidence, Set: k}
 		}
 		return
 	}
@@ -417,6 +448,51 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 		p.Pending[b.Symbol] = Order{Symbol: b.Symbol, Signal: b.Key, Reason: reason, Budget: p.Equity() * d.Allocation, Rank: rank, Evidence: entry, Set: k}
 		return
 	}
+}
+
+// riskExit judges a held stock by its set's take-profit and stop-loss
+// conditions (research-v14), its position's fields on the day's bar:
+// 持有報酬率 r, 持有天數 and 進場後最高收盤回落. hit is a condition that holds,
+// why its reason; ok is false when one without a value stopped the backtest.
+// Without a value in a suspension's window a condition does not sell.
+func (p *Portfolio) riskExit(d Definition, set ResolvedSet, bars []Bar, i int, pos Position, r float64, s *Step) (hit bool, why string, evidence Explanation, ok bool) {
+	conditions := set.riskConditions()
+	if len(conditions) == 0 {
+		return false, "", Explanation{}, true
+	}
+	window := 2
+	for _, rc := range conditions {
+		window = max(window, conditionWindow(d, rc.Condition)+2)
+	}
+	from := max(0, i-window)
+	view := append([]Bar(nil), bars[from:i+1]...)
+	b := view[len(view)-1]
+	values := make(map[string]any, len(b.Values)+3)
+	for k, v := range b.Values {
+		values[k] = v
+	}
+	drawdown := 0.
+	if pos.PeakClose > 0 && b.Close > 0 {
+		drawdown = (pos.PeakClose - b.Close) / pos.PeakClose
+	}
+	values["position_return"], values["position_days"], values["position_drawdown"] = r, float64(pos.Days), drawdown
+	b.Values = values
+	view[len(view)-1] = b
+	for _, rc := range conditions {
+		x := Evaluate(rc.Condition, view, len(view)-1)
+		if x.Result == nil {
+			if p.suspensionWindow(d, bars, i, exitWindowMark, rc.Condition) {
+				continue
+			}
+			p.Failed = true
+			s.Diagnostics = append(s.Diagnostics, Diagnostic{b.Symbol, b.Key, "unknown_exit", rc.Reason + "含缺漏或暖機不足；不能把未知當作不出場"})
+			return false, "", Explanation{}, false
+		}
+		if *x.Result && !hit {
+			hit, why, evidence = true, rc.Reason, x
+		}
+	}
+	return hit, why, evidence, true
 }
 
 // sets are the condition sets a backtest trades by: from research-v13 all of
@@ -617,6 +693,9 @@ func DailyStep(p *Portfolio, d Definition, inputs map[string]Input, date string)
 			pos.Days++
 			if b.Close > 0 {
 				pos.LastPrice = b.Close
+				if p.ExitConditions {
+					pos.PeakClose = math.Max(pos.PeakClose, b.Close)
+				}
 			}
 			p.Positions[symbol] = pos
 		}
@@ -707,6 +786,7 @@ func applyAction(pos Position, e Event, bars []Bar, date string) (Position, floa
 		pos.Shares += added
 		pos.EntryPrice /= 1 + ratio
 		pos.LastPrice /= 1 + ratio
+		pos.PeakClose /= 1 + ratio
 		pos.Income += fraction
 		note := fmt.Sprintf("配股每股 %.4f 股：增加 %.0f 股，不足一股按面額折現 %.2f 元", ratio, added, fraction)
 		if pay := text(ev["CashDividendPaymentDate"]); fraction > 0 && validDate(pay) && pay > e.Date {
@@ -726,6 +806,7 @@ func applyAction(pos Position, e Event, bars []Bar, date string) (Position, floa
 		pos.Shares *= n
 		pos.EntryPrice /= n
 		pos.LastPrice /= n
+		pos.PeakClose /= n
 		return pos, 0, none, fmt.Sprintf("面額變更：1 股換 %.0f 股，持股 %.0f 股", n, pos.Shares), ""
 	case "capital_reduction":
 		reason := text(ev["ReasonforCapitalReduction"])
@@ -753,6 +834,9 @@ func applyAction(pos Position, e Event, bars []Bar, date string) (Position, floa
 		pos.Shares = kept
 		pos.EntryPrice = math.Max((pos.EntryPrice-parValue*r)/(1-r), 0)
 		pos.LastPrice = math.Max((pos.LastPrice-parValue*r)/(1-r), 0)
+		if pos.PeakClose > 0 {
+			pos.PeakClose = math.Max((pos.PeakClose-parValue*r)/(1-r), 0)
+		}
 		pos.Income += refund
 		return pos, refund, none, fmt.Sprintf("現金減資 %.2f%%：持股 %.0f 股減為 %.0f 股，退還現金 %.2f 元", r*100, held, kept, refund), ""
 	}

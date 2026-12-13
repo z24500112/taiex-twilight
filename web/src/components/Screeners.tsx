@@ -74,7 +74,8 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const results=useResource(run&&resultDate?`/screening-runs/${run}/results?`+new URLSearchParams({date:resultDate,status,page:String(page),page_size:String(size),sort,direction}):null,dayComplete?0:2500)
  useEffect(()=>{if(catalog.data?.screening_defaults&&!d)load(catalog.data.screening_defaults,true)},[catalog.data])
  const load=(value:Row,prefilled=false)=>{setD({...editable(value),_prefilled:prefilled});setSymbolText((value.symbols||[]).join(', '))}
- const fields:Row[]=catalog.data?.items||[]
+ // A position's fields (持有報酬率…) need a held stock: a strategy's take-profit and stop-loss conditions only.
+ const fields:Row[]=(catalog.data?.items||[]).map((f:Row)=>f.position?{...f,disabled:true}:f)
  const act=async(f:()=>Promise<void>)=>{setBusy(true);setMessage('');try{await f()}catch(e){setMessage((e as Error).message);if(d?.watch_group_ids)groups.reload()}finally{setBusy(false)}}
  const [mode,setMode]=useState<'rules'|'pine'>(()=>new URLSearchParams(location.search).get('screen_mode')==='pine'?'pine':'rules')
  const modes=<div className="research-tabs screener-mode" role="tablist" aria-label="選股方式">{([['rules','條件選股'],['pine','Pine 選股器']] as const).map(([id,label])=><button key={id} role="tab" aria-selected={mode===id} className={mode===id?'active':''} onClick={()=>setMode(id)}>{label}</button>)}</div>

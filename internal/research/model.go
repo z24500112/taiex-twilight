@@ -7,11 +7,17 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v13 a
-// strategy may have up to five entry and exit pairs (ConditionSet): a stock
-// enters by the first whose entry holds and leaves by that set's exit, hold
-// days, stop loss and take profit; purchases go to earlier sets first.
-const EngineVersion = "research-v13-condition-sets"
+// EngineVersion is the current research engine. From research-v14 a
+// condition set may have a take-profit and a stop-loss condition, which may
+// read the held position: its return, days held and fall from its highest
+// close (ResolvedSet.riskConditions, Portfolio.ExitConditions).
+const EngineVersion = "research-v14-exit-conditions"
+
+// From research-v13 a strategy may have up to five entry and exit pairs
+// (ConditionSet): a stock enters by the first whose entry holds and leaves by
+// that set's exit, hold days, stop loss and take profit; purchases go to
+// earlier sets first.
+const ConditionSetEngineVersion = "research-v13-condition-sets"
 
 // From research-v12 a daily backtest does not enter a stock listed within
 // its range while the bars since its listing are fewer than its conditions
@@ -107,6 +113,10 @@ type ConditionSet struct {
 	HoldDays   *int      `json:"hold_days,omitempty"`
 	StopLoss   *float64  `json:"stop_loss,omitempty"`
 	TakeProfit *float64  `json:"take_profit,omitempty"`
+	// TakeProfitIf and StopLossIf are conditions a held stock leaves by,
+	// which may read its position (research-v14).
+	TakeProfitIf *Condition `json:"take_profit_if,omitempty"`
+	StopLossIf   *Condition `json:"stop_loss_if,omitempty"`
 }
 
 // ResolvedSet is a condition set with the strategy's settings in its blanks.
@@ -114,9 +124,29 @@ type ResolvedSet struct {
 	Name       string
 	Entry      Condition
 	Exit       Condition
-	HoldDays   int
-	StopLoss   float64
-	TakeProfit float64
+	HoldDays     int
+	StopLoss     float64
+	TakeProfit   float64
+	TakeProfitIf *Condition
+	StopLossIf   *Condition
+}
+
+// riskConditions are the set's take-profit and stop-loss conditions with
+// the reason a sale by each is given.
+func (s ResolvedSet) riskConditions() []riskCondition {
+	out := []riskCondition{}
+	if s.TakeProfitIf != nil {
+		out = append(out, riskCondition{*s.TakeProfitIf, "停利條件"})
+	}
+	if s.StopLossIf != nil {
+		out = append(out, riskCondition{*s.StopLossIf, "停損條件"})
+	}
+	return out
+}
+
+type riskCondition struct {
+	Condition Condition
+	Reason    string
 }
 
 // Normalize keeps Entry and Exit the first set's, for the readers of one
@@ -136,7 +166,7 @@ func (d Definition) ConditionSets() []ResolvedSet {
 	}
 	out := make([]ResolvedSet, len(sets))
 	for i, s := range sets {
-		r := ResolvedSet{Name: strings.TrimSpace(s.Name), Entry: s.Entry, Exit: s.Exit, HoldDays: d.HoldDays, StopLoss: d.StopLoss, TakeProfit: d.TakeProfit}
+		r := ResolvedSet{Name: strings.TrimSpace(s.Name), Entry: s.Entry, Exit: s.Exit, HoldDays: d.HoldDays, StopLoss: d.StopLoss, TakeProfit: d.TakeProfit, TakeProfitIf: s.TakeProfitIf, StopLossIf: s.StopLossIf}
 		if r.Name == "" {
 			r.Name = fmt.Sprintf("第 %d 套", i+1)
 		}
@@ -229,13 +259,34 @@ func (d Definition) Validate() error {
 	}
 	for _, set := range d.ConditionSets() {
 		count := 0
+		label := ""
+		if len(d.Sets) > 1 {
+			label = set.Name + "："
+		}
 		for _, c := range []Condition{set.Entry, set.Exit} {
 			if e := validateCondition(c, 0, &count); e != nil {
-				if len(d.Sets) > 1 {
-					return fmt.Errorf("%s：%w", set.Name, e)
-				}
-				return e
+				return fmt.Errorf("%s%w", label, e)
 			}
+			if e := noPositionFields(c); e != nil {
+				return fmt.Errorf("%s%w", label, e)
+			}
+		}
+		for _, rc := range set.riskConditions() {
+			if d.Type == "intraday" {
+				return fmt.Errorf("停利、停損條件只支援短線與波段策略")
+			}
+			n := 0
+			if e := validateCondition(rc.Condition, 0, &n); e != nil {
+				return fmt.Errorf("%s%s：%w", label, rc.Reason, e)
+			}
+			if e := positionFieldsNow(rc.Condition, false); e != nil {
+				return fmt.Errorf("%s%s：%w", label, rc.Reason, e)
+			}
+		}
+	}
+	if d.Sort.Field != "" {
+		if f, _ := FieldByID(d.Sort.Field); f.Position {
+			return fmt.Errorf("%s只能用在停利、停損條件", f.Name)
 		}
 	}
 	if e := validateOperand(d.Sort); e != nil {
@@ -434,6 +485,50 @@ func (b Bar) setExit(k int) *Explanation {
 	}
 	if k-1 < len(b.Sets) {
 		return b.Sets[k-1].Exit
+	}
+	return nil
+}
+
+// noPositionFields: a held position's fields are for the take-profit and
+// stop-loss conditions alone; elsewhere there is no position to read.
+func noPositionFields(c Condition) error {
+	for _, o := range []Operand{c.Left, c.Right} {
+		if o.Field == "" {
+			continue
+		}
+		if f, _ := FieldByID(o.Field); f.Position {
+			return fmt.Errorf("%s只能用在停利、停損條件", f.Name)
+		}
+	}
+	for _, child := range c.Children {
+		if e := noPositionFields(child); e != nil {
+			return e
+		}
+	}
+	return nil
+}
+
+// positionFieldsNow: a position is known on the day it is judged, not
+// before: its fields take no lag, window or aggregate, and sit in no count,
+// consecutive or cross condition. within is whether c is inside one.
+func positionFieldsNow(c Condition, within bool) error {
+	within = within || c.Op == "count" || c.Op == "consecutive" || c.Op == "cross_up" || c.Op == "cross_down"
+	for _, o := range []Operand{c.Left, c.Right} {
+		if o.Field == "" {
+			continue
+		}
+		f, _ := FieldByID(o.Field)
+		if !f.Position {
+			continue
+		}
+		if within || o.Lag != 0 || o.Window > 1 || o.Aggregate != "" {
+			return fmt.Errorf("%s只能比較當天的值，不能往前取值、做期間統計或交叉判斷", f.Name)
+		}
+	}
+	for _, child := range c.Children {
+		if e := positionFieldsNow(child, within); e != nil {
+			return e
+		}
 	}
 	return nil
 }

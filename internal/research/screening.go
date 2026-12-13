@@ -130,8 +130,14 @@ func (d ScreenDefinition) Validate() error {
 	if e := validateCondition(d.Condition, 0, &n); e != nil {
 		return e
 	}
+	if e := noPositionFields(d.Condition); e != nil {
+		return e
+	}
 	if d.SortCapital {
 		return nil
+	}
+	if f, _ := FieldByID(d.Sort.Field); f.Position {
+		return fmt.Errorf("%s只能用在策略的停利、停損條件", f.Name)
 	}
 	if e := validateOperand(d.Sort); e != nil {
 		return e

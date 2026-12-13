@@ -1,6 +1,7 @@
 package research
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -187,5 +188,22 @@ func TestConditionSetChecks(t *testing.T) {
 	}
 	if conditionSets(ListingEngineVersion) || !conditionSets(EngineVersion) || !newListings(EngineVersion) {
 		t.Fatal("research-v13 adds condition sets to research-v12's rules")
+	}
+}
+
+// The same portfolio sums to the same equity, bit for bit, every time: a
+// map's order, which changes from one range to the next, does not reach it.
+func TestEquityIsTheSameSum(t *testing.T) {
+	p := NewPortfolio(DefaultDefinition())
+	p.Cash = 120168.60948
+	for i, price := range []float64{33.15, 101.5, 7.83, 245.5, 18.05, 66.6, 12.35, 540, 91.2, 29.95, 0.1, 1e-3} {
+		symbol := fmt.Sprintf("%04d", 1101+i*37)
+		p.Positions[symbol] = Position{Symbol: symbol, Shares: float64(1000*(i+1)) + .3, LastPrice: price * 1.0000001}
+	}
+	first := p.Equity()
+	for range 500 {
+		if v := p.Equity(); v != first {
+			t.Fatal(first, v)
+		}
 	}
 }

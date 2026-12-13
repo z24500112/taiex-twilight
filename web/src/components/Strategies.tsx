@@ -11,7 +11,7 @@ import { GlossaryText } from './Glossary'
 import { OperandEditor } from './ConditionEditor'
 import { OwnItemTools, SharedButton } from './SharedItems'
 import { comparison, groups, groupRoot, clean, describe, type Condition } from '../conditions'
-import { StrategySets, setError, setName, riskText } from './StrategySets'
+import { StrategySets, setError, setName, riskText, riskConditionKeys } from './StrategySets'
 import { StrategyPool, poolText } from './StrategyPool'
 import { StrategyBar, StrategySection, strategyTypes } from './StrategySummary'
 import './Strategies.css'
@@ -19,7 +19,11 @@ import './Strategies.css'
 /** The editor keeps every strategy as condition sets: one without sets has
  * its entry and exit as its first. */
 function editable(d: Row): Row {
-  const sets = (d.sets?.length ? d.sets : [{ entry: d.entry, exit: d.exit }]).map((s: Row) => ({ ...s, entry: groupRoot(s.entry), exit: groupRoot(s.exit) }))
+  const sets = (d.sets?.length ? d.sets : [{ entry: d.entry, exit: d.exit }]).map((s: Row) => {
+    const set: Row = { ...s, entry: groupRoot(s.entry), exit: groupRoot(s.exit) }
+    for (const key of riskConditionKeys) if (s[key]) set[key] = groupRoot(s[key])
+    return set
+  })
   return { ...d, sets }
 }
 /** The definition as saved: entry and exit are the first set's, and sets are
@@ -30,6 +34,7 @@ function wire(d: Row): Row {
     const name = (s.name || '').trim()
     if (name) out.name = name
     for (const key of ['hold_days', 'stop_loss', 'take_profit']) if (s[key] != null) out[key] = s[key]
+    for (const key of riskConditionKeys) if (s[key]) out[key] = clean(s[key])
     return out
   })
   const { sets: _, ...rest } = d
@@ -60,6 +65,7 @@ function PreviewResult({ preview, d, fields }: { preview: Row; d: Row; fields: R
   return <div className="strategy-preview">
     <p className="small-note">{String(preview.date).replace('T', ' ')} · {preview.historical_basis}</p>
     <p className="strategy-preview-decision" role="status">{decision}</p>
+    {d.sets.some((s: Row) => riskConditionKeys.some(key => s[key])) && <p className="small-note">停利、停損條件要用持有後的資料（例如持有報酬率），試算只看進場與出場條件。</p>}
     {results.map((r, i) => {
       const set = d.sets[i] || {}, [entry, entryClass] = verdict(r.entry), [exit, exitClass] = verdict(r.exit)
       return <details key={i} className={'strategy-preview-set' + (i === chosen ? ' chosen' : '')} open={results.length === 1}>
@@ -93,7 +99,9 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   }
   useEffect(() => { if (catalog.data?.defaults && !d) open(null, '我的均線策略', catalog.data.defaults) }, [catalog.data])
   useEffect(() => { const sid = Number(sessionStorage.getItem('open-strategy')); const found = list.data?.items?.find((s: Row) => s.id === sid); if (found) { open(found.id, found.name, found.draft); sessionStorage.removeItem('open-strategy') } }, [list.data])
-  const fields: Row[] = (catalog.data?.items || []).map((f: Row) => ({ ...f, disabled: f.screen_only || (!!d?.include_etf && f.stock_only) }))
+  // A held position's fields (持有報酬率…) are for the take-profit and stop-loss conditions alone.
+  const riskFields: Row[] = (catalog.data?.items || []).map((f: Row) => ({ ...f, disabled: f.screen_only || (!!d?.include_etf && f.stock_only) }))
+  const fields: Row[] = riskFields.map(f => f.position ? { ...f, disabled: true } : f)
   function change(next: Row) { setD(next); setVersion(0); setPreflight(null); setPreview(null) }
   async function save(publish = false) {
     if (!d) return
@@ -108,7 +116,7 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   async function check() { setBusy(true); try { setPreflight(await post('/backtests/preflight', { version_id: version, start, end })) } catch (e) { setMessage((e as Error).message) } finally { setBusy(false) } }
   async function run() { setBusy(true); try { const r = await post('/backtests', { version_id: version, start, end, fill_missing: canManage }); notify(`回測 #${r.id} 已排入工作 #${r.job_id}`); onRun(r.id) } catch (e) { setMessage((e as Error).message) } finally { setBusy(false) } }
   const watchError = d?.watch_only && d.watch_group_ids ? (!d.watch_group_ids.length ? '請至少選擇一個自選群組' : watchGroups.error || (!watchGroups.data ? '正在載入自選群組' : d.watch_group_ids.some((g: number) => !watchGroups.data.items.some((item: Row) => item.id === g)) ? '原選擇的群組已無法使用，請重新選擇群組' : '')) : ''
-  const setProblem = d ? d.sets.map((s: Row, i: number) => { const e = setError(s, fields); return e && `${setName(s, i)}：${e}` }).find(Boolean) || '' : ''
+  const setProblem = d ? d.sets.map((s: Row, i: number) => { const e = setError(s, fields, riskFields); return e && `${setName(s, i)}：${e}` }).find(Boolean) || '' : ''
   const nameProblem = !name.trim() ? '請輸入策略名稱' : ''
   const problem = nameProblem || watchError || setProblem
   const pinned = versions.data?.items?.find((v: Row) => v.id === version)?.definition
@@ -167,7 +175,7 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
 
       <StrategySection n={3} id={sectionIds[2]} title="進出場條件" open={isOpen(sectionIds[2])} onToggle={() => toggle(sectionIds[2])} problem={setProblem}
         summary={sets.length > 1 ? `${sets.length} 套：${sets.map((s, i) => setName(s, i)).join('、')}` : '1 套'}>
-        <StrategySets d={d} change={change} fields={fields} />
+        <StrategySets d={d} change={change} fields={fields} riskFields={riskFields} />
       </StrategySection>
 
       <StrategySection n={4} id={sectionIds[3]} title="排序與資金風控" open={isOpen(sectionIds[3])} onToggle={() => toggle(sectionIds[3])}

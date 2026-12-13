@@ -53,6 +53,13 @@
 .strategy-set-actions button { padding: 7px 11px; font-size: 12px; }
 .strategy-set-actions button.danger:not(:disabled) { color: var(--red); }
 .strategy-condition-summary { margin: 6px 0 0; overflow-wrap: anywhere; }
+/* A set's take-profit and stop-loss conditions: a button until added. */
+.strategy-risk-conditions { margin-top: 18px; padding-top: 4px; border-top: 1px dashed var(--line); }
+.strategy-risk-conditions > h4 { margin-top: 14px; }
+.strategy-risk-add { margin: 4px 8px 0 0; padding: 7px 12px; font-size: 12px; border-style: dashed; }
+.strategy-risk-condition { margin-top: 10px; }
+.strategy-risk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.strategy-risk-head h4 { margin: 8px 0; }
 .strategy-set-risk, .strategy-costs, .strategy-glossary { margin-top: 14px; }
 .strategy-set-risk > summary, .strategy-costs > summary, .strategy-glossary > summary { cursor: pointer; font-size: 13px; color: var(--n-85c); }
 .strategy-set-risk .strategy-fields, .strategy-costs .strategy-fields { margin-top: 10px; }

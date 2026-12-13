@@ -8,6 +8,9 @@ import (
 
 type Field struct {
 	ScreenOnly   bool   `json:"screen_only,omitempty"`
+	// Position: a held stock's own value (持有報酬率…), for a strategy's
+	// take-profit and stop-loss conditions alone (research-v14).
+	Position bool `json:"position,omitempty"`
 	DisplayUnit  string `json:"display_unit"`
 	Implemented  bool   `json:"implemented"`
 	ID           string `json:"id"`
@@ -31,6 +34,8 @@ func init() {
 		}
 	}
 	add("價格與量能", "元", "prices / official_minutes", "bar", 1, "open", "開盤價", "high", "最高價", "low", "最低價", "close", "收盤價")
+	add("持有部位", "小數比例", "回測持倉", "position", 1, "position_return", "持有報酬率", "position_drawdown", "進場後最高收盤回落")
+	add("持有部位", "交易日", "回測持倉", "position", 1, "position_days", "持有天數")
 	add("價格與量能", "小數比例", "prices", "daily", 1, "change_rate", "來源當日漲跌幅", "amplitude", "振幅")
 	add("價格與量能", "張", "prices / official_minutes", "bar", 1, "volume_lots", "成交張數")
 	add("價格與量能", "元", "prices", "daily", 1, "amount", "成交金額")
@@ -87,6 +92,10 @@ func init() {
 	for i := range Fields {
 		f := &Fields[i]
 		f.Implemented = true
+		if f.Frequency == "position" {
+			f.Position = true
+			f.Availability = "只能用在策略的停利、停損條件：依回測中這檔持股當天收盤計算，不能往前取值或做期間統計"
+		}
 		if f.ID == "boll_bull_horn" || f.ID == "boll_bear_horn" {
 			f.Availability = "快速選股採 P2 布林 20 期、2 倍標準差。前一根帶寬排名 ≤ 20%，當根收盤達到上升的上軌為多喇叭，達到下降的下軌為空喇叭。回看 60／120 根分別需要 81／141 根有效 K 棒。"
 		}
@@ -202,7 +211,18 @@ func NeededFields(d Definition) map[string]bool {
 	for _, set := range d.Sets {
 		walk(set.Entry)
 		walk(set.Exit)
+		for _, c := range []*Condition{set.TakeProfitIf, set.StopLossIf} {
+			if c != nil {
+				walk(*c)
+			}
+		}
 	}
 	out[d.Sort.Field] = true
+	// A held position's fields load nothing.
+	for key := range out {
+		if f, _ := FieldByID(key); f.Position {
+			delete(out, key)
+		}
+	}
 	return out
 }

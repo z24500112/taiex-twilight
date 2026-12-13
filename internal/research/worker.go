@@ -168,15 +168,30 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 			return e
 		}
 		// The windows reach as far back as the longest of the sets' conditions.
-		entryConditions, exitConditions := []Condition{{Left: d.Sort}}, []Condition{}
+		entryReachOf, exitReachOf := []Condition{{Left: d.Sort}}, []Condition{}
 		sets := []ResolvedSet{{Entry: d.Entry, Exit: d.Exit}}
 		if conditionSets(version) {
 			sets = d.ConditionSets()
 		}
 		for _, set := range sets {
-			entryConditions, exitConditions = append(entryConditions, set.Entry), append(exitConditions, set.Exit)
+			entryReachOf, exitReachOf = append(entryReachOf, set.Entry), append(exitReachOf, set.Exit)
+			if exitConditions(version) {
+				for _, rc := range set.riskConditions() {
+					exitReachOf = append(exitReachOf, rc.Condition)
+				}
+			}
 		}
-		entryReach, exitReach := suspensionReach(d, entryConditions...), suspensionReach(d, exitConditions...)
+		entryReach, exitReach := suspensionReach(d, entryReachOf...), suspensionReach(d, exitReachOf...)
+		// The take-profit and stop-loss conditions are judged in the steps,
+		// a held stock's recent bars at hand: they keep the values they read.
+		riskKeys := map[string]bool{}
+		if exitConditions(version) {
+			for _, set := range sets {
+				for _, rc := range set.riskConditions() {
+					valueKeys(rc.Condition, riskKeys)
+				}
+			}
+		}
 		listing := newListings(version) && listedAt(inst.Listed, in.Daily)
 		saveErr := func() error {
 			data := [][]any{}
@@ -226,6 +241,13 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 							}
 						}
 					}
+					if kind == "daily" {
+						for key := range riskKeys {
+							if value, ok := b.Values[key]; ok {
+								v[key] = value
+							}
+						}
+					}
 					b.Values = v
 					payload, _ := json.Marshal(b)
 					data = append(data, []any{rid, b.Symbol, kind, b.Date, b.Key, payload})
@@ -266,7 +288,18 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 		}
 	}
 	p.SuspensionWindows, p.UntradedDays, p.CorporateActions = suspensionWindows(version), untradedDays(version), corporateActions(version)
-	p.ConditionSets = conditionSets(version)
+	p.ConditionSets, p.ExitConditions = conditionSets(version), exitConditions(version)
+	// A held stock's take-profit and stop-loss conditions read back up to
+	// riskBars bars: the steps hand them its recent bars (history).
+	riskBars := 0
+	if p.ExitConditions {
+		for _, set := range d.ConditionSets() {
+			for _, rc := range set.riskConditions() {
+				riskBars = max(riskBars, conditionWindow(d, rc.Condition)+2)
+			}
+		}
+	}
+	history := map[string][]Bar{}
 	days, e := w.S.JSON(ctx, `SELECT jsonb_build_object('date',date) FROM (SELECT DISTINCT date FROM backtest_bars WHERE run_id=$1 AND kind='daily')d ORDER BY date`, rid)
 	if e != nil {
 		return e
@@ -321,11 +354,29 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 			in.Events = list
 			inputs[symbol] = in
 		}
+		if riskBars > 0 {
+			for symbol := range p.Positions {
+				if _, ok := history[symbol]; !ok {
+					if history[symbol], e = w.recentBars(ctx, rid, symbol, date, riskBars); e != nil {
+						return e
+					}
+				}
+				in := inputs[symbol]
+				in.Daily = append(append([]Bar(nil), history[symbol]...), in.Daily...)
+				inputs[symbol] = in
+				history[symbol] = in.Daily[max(0, len(in.Daily)-riskBars):]
+			}
+		}
 		var result Step
 		if d.Type == "intraday" {
 			result = IntradayStep(&p, d, inputs, signals, date)
 		} else {
 			result = DailyStep(&p, d, inputs, date)
+		}
+		for symbol := range history {
+			if _, held := p.Positions[symbol]; !held {
+				delete(history, symbol)
+			}
 		}
 		pb, _ := json.Marshal(p)
 		eq, _ := json.Marshal(result.Equity)
@@ -428,4 +479,23 @@ func (w Worker) complete(ctx context.Context, jid, rid int64, d Definition, p Po
 		return e
 	}
 	return tx.Commit(ctx)
+}
+
+// recentBars are a stock's last n daily bars of the snapshot before date,
+// oldest first.
+func (w Worker) recentBars(ctx context.Context, rid int64, symbol, date string, n int) ([]Bar, error) {
+	rows, err := w.S.JSON(ctx, `SELECT payload FROM (SELECT date,payload FROM backtest_bars WHERE run_id=$1 AND symbol=$2 AND kind='daily' AND date<$3::date ORDER BY date DESC LIMIT $4) x ORDER BY date`, rid, symbol, date, n)
+	if err != nil {
+		return nil, err
+	}
+	bars := make([]Bar, 0, len(rows))
+	for _, r := range rows {
+		b, _ := json.Marshal(r["payload"])
+		var bar Bar
+		if err = json.Unmarshal(b, &bar); err != nil {
+			return nil, err
+		}
+		bars = append(bars, bar)
+	}
+	return bars, nil
 }

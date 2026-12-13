@@ -136,6 +136,11 @@ const scenes = [
     await page.getByLabel('這一套的名稱').fill('跌深反彈後站回月線的第三套條件')
     await page.locator('.strategy-set-risk summary').click(); await settle(page)
   }},
+  {name: '策略研究-停利停損條件', open: async page => {
+    await openPage(page, '策略研究')
+    await page.getByRole('button', exact('＋加上停利條件')).click(); await page.getByRole('button', exact('＋加上停損條件')).click()
+    await page.locator('.strategy-risk-condition').nth(1).scrollIntoViewIfNeeded(); await settle(page)
+  }},
   {name: '策略研究-全部收合', open: async page => {
     await openPage(page, '策略研究')
     for (const head of await page.locator('.strategy-section-head button').all()) await head.click()

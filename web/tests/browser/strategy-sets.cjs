@@ -85,6 +85,18 @@ const lastWeekday = () => { const d = new Date(); do d.setDate(d.getDate() - 1);
     await risk.getByLabel('持有幾個交易日後出場').fill('3')
     await risk.getByLabel('收盤確認停損（%）').fill('5')
     assert.match(await risk.locator('summary').innerText(), /持有 3 日 · 停損 5/)
+
+    // 回檔 also takes profit by a condition; a position's fields are for it alone.
+    await editor.getByRole('button', exact('＋加上停利條件')).click()
+    const take = editor.locator('.strategy-risk-condition')
+    assert.equal(await take.count(), 1)
+    assert.equal(await take.getByLabel('欄位或常數').first().inputValue(), 'position_return')
+    const option = (scope, id) => scope.getByLabel('欄位或常數').first().locator(`option[value="${id}"]`)
+    assert.equal(await option(take, 'position_drawdown').evaluate(o => o.disabled), false)
+    const entryEditor = editor.locator('.condition-editor').first()
+    assert.equal(await option(entryEditor, 'position_return').evaluate(o => o.disabled), true)
+    assert.match(await option(entryEditor, 'position_return').innerText(), /僅停利、停損條件/)
+    assert.equal(await editor.getByRole('button', exact('＋加上停損條件')).count(), 1)
     await shot('strategy-sets')
 
     // Folded, a section shows its summary.
@@ -116,6 +128,8 @@ const lastWeekday = () => { const d = new Date(); do d.setDate(d.getDate() - 1);
     assert.equal(sent.sets.length, 2)
     assert.deepEqual({name: sent.sets[1].name, hold: sent.sets[1].hold_days, stop: sent.sets[1].stop_loss, take: sent.sets[1].take_profit}, {name: '回檔', hold: 3, stop: .05, take: undefined})
     assert.deepEqual(sent.entry, sent.sets[0].entry)
+    assert.match(JSON.stringify(sent.sets[1].take_profit_if), /position_return/)
+    assert.equal(sent.sets[1].stop_loss_if, undefined)
     await bar.getByRole('status').filter({hasText: '草稿已保存'}).waitFor()
     assert.match(await bar.innerText(), /草稿已是最新內容/)
     const sid = (await response.json()).id

@@ -19,10 +19,7 @@ func Value(bars []Bar, i int, o Operand) any {
 			return nil
 		}
 	}
-	key := o.Field
-	if (key == "sma" || key == "ema" || key == "bias" || key == "rsi" || key == "atr" || key == "volume_ratio_pct") && o.Period > 0 {
-		key = periodKey(key, o.Period)
-	}
+	key := operandKey(o)
 	if o.Aggregate == "" {
 		return bars[i].Values[key]
 	}
@@ -205,4 +202,31 @@ func Evaluate(c Condition, bars []Bar, i int) Explanation {
 	}
 	x.Result = truth(result)
 	return x
+}
+
+// operandKey is the bar value a field operand reads: a period's own for the
+// indicators that take one.
+func operandKey(o Operand) string {
+	key := o.Field
+	if (key == "sma" || key == "ema" || key == "bias" || key == "rsi" || key == "atr" || key == "volume_ratio_pct") && o.Period > 0 {
+		key = periodKey(key, o.Period)
+	}
+	return key
+}
+
+// valueKeys adds the bar values c's operands read to out, a held position's
+// fields aside.
+func valueKeys(c Condition, out map[string]bool) {
+	for _, o := range []Operand{c.Left, c.Right} {
+		if o.Field == "" {
+			continue
+		}
+		if f, _ := FieldByID(o.Field); f.Position {
+			continue
+		}
+		out[operandKey(o)] = true
+	}
+	for _, child := range c.Children {
+		valueKeys(child, out)
+	}
 }

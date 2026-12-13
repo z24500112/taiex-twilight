@@ -362,3 +362,42 @@ count, wins, win rate, average return, average days held and profit.
 `POST /strategies/preview` returns `sets`, every set's entry and exit on
 the day with its resolved risk settings, next to the first set's `entry`
 and `exit`.
+
+### Take-profit and stop-loss conditions
+
+New runs use `research-v14-exit-conditions`. It screens like v13, and it
+keeps v13's rules.
+
+A condition set may also have `take_profit_if` and `stop_loss_if`. Each is
+a condition, written in the editor like the entry and exit. A held stock is
+judged by them at each close, and one that holds sells it at the next open.
+The trade's reason is 停利條件 or 停損條件. When the exit condition, a
+condition and the percentage stop loss, take profit or hold days all hold
+on the same day, the reason is the last of these in that order: exit
+condition, condition, stop loss, take profit, hold days.
+
+Besides the usual fields, the conditions can read the held position. These
+are the fields of group 持有部位 (`position: true` in the catalog):
+
+| Field | Value on the day it is judged |
+|---|---|
+| `position_return` 持有報酬率 | (shares × close + income − cost) ÷ cost, as the percentage stop loss reads it. |
+| `position_days` 持有天數 | Trading days held, the purchase day being the first. |
+| `position_drawdown` 進場後最高收盤回落 | (highest close since the purchase − close) ÷ that highest close. The purchase price is where the highest starts. Corporate actions adjust the highest as they adjust the last price. |
+
+A position is known only on the day it is judged. So a position's field
+takes no lag, window or aggregate, and sits in no count, consecutive or
+cross condition. Entry and exit conditions, the sort and screening cannot
+read these fields. The conditions are only for 短線 and 波段 strategies.
+
+A condition without a value follows the exit rules. In a suspension's or
+listing's window it does not sell. Outside such a window it stops the
+backtest (`unknown_exit`).
+
+The backtest worker's steps read one day's bars. For the conditions, the
+snapshot keeps on every daily bar the values their operands read. A step
+hands each held stock its last bars: as many as the conditions read back,
+plus two. A run through the worker therefore trades as stepping the
+stocks' whole series does; TestExitConditionsMatchTheWholeSeries checks
+this trade for trade.
+
