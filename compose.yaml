@@ -138,7 +138,8 @@ services:
     command: ["screening-worker"]
     environment:
       <<: *app_environment
-      GOMEMLIMIT: 768MiB
+      # Two runs of eight stocks at once hold a stock's rows each.
+      GOMEMLIMIT: 1536MiB
     volumes:
       - app_secrets:/var/lib/twstock
     depends_on:
