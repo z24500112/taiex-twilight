@@ -116,6 +116,15 @@ const scenes = [
     await dialog.getByRole('button', {name: /^檢視 .* 的原始碼$/}).first().click()
     await dialog.locator('.pine-library-source').waitFor(); await settle(page)
   }},
+  {name: '對話框-選股條件', open: async page => {
+    await openPage(page, '快速選股')
+    const history = page.locator('.screening-history')
+    if (!await history.evaluate(d => d.open)) await history.locator('summary').click()
+    const condition = history.locator('.screening-history-condition-button').first()
+    if (!await condition.count()) await page.getByRole('button', exact('開始選股')).click()
+    await condition.click()
+    await page.getByRole('dialog', {name: /選股條件$/}).waitFor(); await settle(page)
+  }},
   {name: '對話框-快速套用', open: async page => { await openPage(page, '快速選股'); await page.getByRole('button', exact('快速套用')).click(); await page.getByRole('dialog', {name: '快速套用條件'}).waitFor(); await settle(page) }},
   {name: '對話框-我的帳號', open: async page => { await page.getByRole('button', {name: /我的帳號/}).first().click(); await settle(page) }},
   {name: '選單-樣式', open: async page => { await page.locator('.topbar .theme-more').click(); await page.getByRole('menu', {name: '樣式'}).waitFor() }},

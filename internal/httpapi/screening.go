@@ -108,6 +108,9 @@ type screeningRequest struct {
 	Start      *string                   `json:"start"`
 	End        *string                   `json:"end"`
 	Definition research.ScreenDefinition `json:"definition"`
+	// Name is the 選股範本's name in the editor; a refinement without one
+	// keeps its parent's.
+	Name string `json:"name"`
 }
 
 func (s *Server) screeningDates(w http.ResponseWriter, r *http.Request, b screeningRequest) []string {
@@ -186,7 +189,7 @@ func (s *Server) screeningDates(w http.ResponseWriter, r *http.Request, b screen
 func (s *Server) screeningRuns(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	page, size := boundedInt(q.Get("page"), 1, 1, 100000), boundedInt(q.Get("page_size"), 10, 1, 50)
-	items, err := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',s.id,'created_at',s.created_at,'date',s.date,
+	items, err := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',s.id,'name',s.name,'created_at',s.created_at,'date',s.date,
 		'range_start',s.range_start,'range_end',s.range_end,'parent_run_id',s.parent_run_id,'definition',s.definition,
 		'completed_at',s.completed_at,'state',j.state,'done',j.done,'total',j.total,
 		'days',(SELECT count(*) FROM screening_run_days d WHERE d.run_id=s.id),
@@ -258,6 +261,10 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, err.Error())
 		return
 	}
+	if b.Name = strings.TrimSpace(b.Name); len([]rune(b.Name)) > 100 {
+		fail(w, 400, "範本名稱最多100字")
+		return
+	}
 	if b.Definition.Pine != nil && (b.Recent != nil || b.Start != nil || b.End != nil) {
 		fail(w, 400, "Pine 選股器計算一個分析日期，請改用分析日期")
 		return
@@ -308,9 +315,10 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 		requested = last
 	}
 	var rid, jid int64
-	err = tx.QueryRow(r.Context(), `INSERT INTO screening_runs(user_id,requested_date,date,range_start,range_end,definition,engine_version,revision,parent_run_id)
-		VALUES($1,$2,$3,$4,$5,$6,$7,(SELECT last_value FROM data_revision_seq),$8) RETURNING id`,
-		user(r).ID, requested, last, b.Start, b.End, b.Definition, version, b.ParentRunID).Scan(&rid)
+	err = tx.QueryRow(r.Context(), `INSERT INTO screening_runs(user_id,requested_date,date,range_start,range_end,definition,engine_version,revision,parent_run_id,name)
+		VALUES($1,$2,$3,$4,$5,$6,$7,(SELECT last_value FROM data_revision_seq),$8,
+			COALESCE(NULLIF($9,''),(SELECT p.name FROM screening_runs p WHERE p.id=$8 AND p.user_id=$1),'')) RETURNING id`,
+		user(r).ID, requested, last, b.Start, b.End, b.Definition, version, b.ParentRunID, b.Name).Scan(&rid)
 	if err != nil {
 		s.dbError(w, err)
 		return

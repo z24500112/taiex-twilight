@@ -111,6 +111,17 @@
 .screening-history-table td small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
 .screening-history-table tr[aria-current] { background: var(--n-27); }
 .screening-history-condition { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 220px; max-width: 520px; white-space: normal; overflow-wrap: anywhere; }
+.screening-history-name { min-width: 96px; max-width: 220px; }
+.screening-history-name > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; overflow-wrap: anywhere; }
+/* The conditions open whole in a dialog: a button that reads as the text. */
+.screening-history-table button.screening-history-condition-button {
+  display: block; width: auto; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none;
+  color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.screening-history-table button.screening-history-condition-button:hover .screening-history-condition,
+.screening-history-table button.screening-history-condition-button:focus-visible .screening-history-condition { text-decoration: underline; }
+.screening-condition-dialog { width: min(640px, calc(100% - 24px)); }
+.screening-condition-full { margin: 0; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .screening-history .pagination { margin-top: 10px; }
 .quick-apply-row .quick-apply-applied { color: var(--muted); font-size: 12px; }
 .quick-apply { width: min(560px, calc(100% - 24px)); }

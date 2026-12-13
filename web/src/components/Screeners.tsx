@@ -137,7 +137,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  }
  const screenRequest=()=>({
    ...(dateMode==='range'?{start,end}:dateMode==='single'?{date}:dateMode==='recent'?{recent:recentDays}:{}),
-   definition:wire(d)
+   definition:wire(d),name
  })
  const startRun=()=>act(async()=>{
 
