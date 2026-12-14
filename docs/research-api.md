@@ -525,3 +525,33 @@ longer listed) has a row without a price on its delisting day and none after.
 TestDelistingMatchesTheWholeSeries checks this through the worker against
 stepping the whole series.
 
+
+### Market index fields
+
+New runs use `research-v18-market-index`. It keeps v17's rules.
+
+A condition may read the market: group 大盤, unit 點.
+
+- **Fields.**
+  - `taiex_close` and `tpex_close` are the TAIEX's and the TPEx index's
+    official daily close (`market_bars`, `resolution='day'`,
+    `source_kind='official'`; sampled bars are not read).
+  - `taiex_sma{N}` and `tpex_sma{N}`, N 5, 10, 20, 60, 120 or 240, are the
+    simple average of the index's last N closes, the day's included.
+- **Values.**
+  - A stock's day takes the values of its date, the same for every stock.
+  - A minute strategy takes the day before's, as with any daily value.
+  - An average has no value before N closes or over one that is not
+    positive. A day without the index's close has none either.
+  - The fields compare with one another (both are 點), not with a stock's
+    prices.
+- **Preflight.** A run whose conditions read the market reports these as
+  missing, none downloadable:
+  - each open day of the range without the index's official close;
+  - an average whose N − 1 closes before the start are not all there (the
+    data begin 2020-11-19);
+  - a run on a version before v18.
+
+TestMarketIndexMatchesTheWholeSeries checks this through the worker against
+stepping the whole series: every purchase's signal day had the TAIEX above
+its 20-day average.

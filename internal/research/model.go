@@ -7,11 +7,17 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v17 a
+// EngineVersion is the current research engine. From research-v18 a
+// condition may read the market: the TAIEX's and the TPEx index's official
+// daily close and their moving averages (marketFields), the same for every
+// stock on a day.
+const EngineVersion = "research-v18-market-index"
+
+// From research-v17 a
 // stock's delisting day and the days after it are not missing data: the
 // stock no longer trades, and a held one stays at its last close
 // (Portfolio.DelistingDays).
-const EngineVersion = "research-v17-delistings"
+const DelistingEngineVersion = "research-v17-delistings"
 
 // From research-v16 a
 // condition set may keep a stock past its hold days while its hold

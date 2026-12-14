@@ -295,6 +295,11 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 			return input, e
 		}
 	}
+	if marketIndex(version) {
+		if e = applyMarketFields(ctx, src, input.Daily, d); e != nil {
+			return input, e
+		}
+	}
 	TechnicalVersion(input.Daily, d, version)
 	if d.Type == "intraday" {
 		mins, e := s.JSON(ctx, `SELECT to_jsonb(m) FROM official_minutes m WHERE symbol=$1 AND date BETWEEN $2::date AND $3::date AND session='regular' ORDER BY minute`, inst.Symbol, from.AddDate(0, 0, -90).Format("2006-01-02"), end)

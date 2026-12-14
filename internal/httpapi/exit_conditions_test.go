@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 	"twstock/internal/research"
@@ -17,7 +18,8 @@ type wholeSeriesTrade struct {
 }
 
 // matchWholeSeries seeds two swinging stocks and a third, 6806, delisted on
-// 2026-08-17 (its last trade the day before), backtests d over 2026-06-01 to
+// 2026-08-17 (its last trade the day before), the TAIEX's official daily
+// close swinging over 18 weeks (and a sampled one besides), backtests d over 2026-06-01 to
 // 10-30 through the worker, whose steps read one day's bars and hand a held
 // stock its recent ones, and steps a portfolio over the stocks' whole series
 // in memory with the engine's rules: the trades must agree, trade for trade.
@@ -37,7 +39,10 @@ func matchWholeSeries(t *testing.T, d research.Definition) ([]wholeSeriesTrade, 
 		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
 		SELECT 'TaiwanStockPriceLimit',symbol,date,'test',jsonb_build_object('limit_up',1000,'limit_down',1),1 FROM prices;
 		INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status) SELECT s,ds,'2026-03-02','2026-10-30','test','no_data'
-		FROM unnest(ARRAY['1101','2330','6806']) s, unnest(ARRAY['TaiwanStockDividend','TaiwanStockSplitPrice','TaiwanStockCapitalReductionReferencePrice']) ds;`)
+		FROM unnest(ARRAY['1101','2330','6806']) s, unnest(ARRAY['TaiwanStockDividend','TaiwanStockSplitPrice','TaiwanStockCapitalReductionReferencePrice']) ds;
+		INSERT INTO market_bars(product,contract,resolution,session,trading_date,start_time,source_kind,payload)
+		SELECT 'TAIEX','','day','day',c.date,c.date+time '09:00',x.source,jsonb_build_object('close',round((20000+1500*sin(c.n/9.0))::numeric,2),'forming',false)
+		FROM (SELECT date,row_number() OVER (ORDER BY date) n FROM calendar WHERE is_open) c, (VALUES ('official'),('sampled')) x(source);`)
 	d.Markets = []string{"twse"}
 	if len(d.Symbols) == 0 {
 		d.Symbols = []string{"1101", "2330"}
@@ -224,3 +229,84 @@ func TestDelistingMatchesTheWholeSeries(t *testing.T) {
 	t.Logf("%d trades; 6806 held at %v", len(trades), last)
 }
 
+
+// A market condition (research-v18) reads the TAIEX's official close and its
+// 20-day average, the same through the worker as over the whole series: every
+// purchase's signal day had the index above its average, which some days of
+// the range did not.
+func TestMarketIndexMatchesTheWholeSeries(t *testing.T) {
+	set := swingSet()
+	set.Entry = research.Condition{Op: "and", Children: []research.Condition{set.Entry,
+		{Op: "gt", Left: research.Operand{Field: "taiex_close"}, Right: research.Operand{Field: "taiex_sma20"}}}}
+	d := research.DefaultDefinition()
+	d.HoldDays, d.MaxPositions, d.Allocation = 3, 2, .4
+	d.Sets = []research.ConditionSet{set}
+	trades, rid, f := matchWholeSeries(t, d)
+	ctx := context.Background()
+	const above = `(SELECT (payload->>'close')::float > (SELECT avg((payload->>'close')::float) FROM (SELECT payload FROM market_bars WHERE product='TAIEX' AND source_kind='official' AND trading_date<=b.trading_date ORDER BY trading_date DESC LIMIT 20) w)
+		FROM market_bars b WHERE product='TAIEX' AND source_kind='official' AND trading_date=$1::date)`
+	var buys, below int
+	rows, err := f.app.S.DB.Query(ctx, `SELECT x->>'signal' FROM backtest_steps s, jsonb_array_elements(s.trades) x WHERE s.run_id=$1 AND x->>'side'='buy'`, rid)
+	if err != nil {
+		t.Fatal(err)
+	}
+	signals := []string{}
+	for rows.Next() {
+		var day string
+		rows.Scan(&day)
+		signals = append(signals, day)
+	}
+	rows.Close()
+	for _, day := range signals {
+		var up bool
+		if err := f.app.S.DB.QueryRow(ctx, `SELECT `+above, day).Scan(&up); err != nil {
+			t.Fatal(day, err)
+		}
+		if !up {
+			t.Fatal("bought on a signal with the index below its average", day)
+		}
+		buys++
+	}
+	f.app.S.DB.QueryRow(ctx, `SELECT count(*) FROM calendar c WHERE is_open AND date BETWEEN '2026-06-01' AND '2026-10-30' AND NOT `+strings.Replace(above, "$1::date", "c.date", 1)).Scan(&below)
+	if buys == 0 || below == 0 {
+		t.Fatal("the condition should buy on some days and not on others", buys, below)
+	}
+	// A stored day's entry evidence shows the index's close that day.
+	var stored, matched int
+	f.app.S.DB.QueryRow(ctx, `SELECT count(*), count(*) FILTER (WHERE (x.payload->'entry'->'children'->1->>'left')::float=(SELECT (payload->>'close')::float FROM market_bars WHERE product='TAIEX' AND source_kind='official' AND trading_date=x.date))
+		FROM backtest_bars x WHERE x.run_id=$1 AND x.kind='daily' AND x.payload->'entry'->'children'->1 ? 'left'`, rid).Scan(&stored, &matched)
+	if stored == 0 || matched != stored {
+		t.Fatal("the stored evidence should show the index's close", stored, matched)
+	}
+
+	// The preflight wants the index's close on every open day, and an
+	// average's days before the start.
+	inspect := func(start string) []research.Missing {
+		t.Helper()
+		p, err := research.Inspect(ctx, f.app.S, d, start, "2026-10-30")
+		if err != nil {
+			t.Fatal(err)
+		}
+		out := []research.Missing{}
+		for _, m := range p.Missing {
+			if m.Dataset == "加權指數正式日線" {
+				out = append(out, m)
+			}
+		}
+		return out
+	}
+	if m := inspect("2026-06-01"); len(m) != 0 {
+		t.Fatal(m)
+	}
+	if m := inspect("2026-03-16"); len(m) != 1 || m[0].Count != 9 || !strings.Contains(m[0].Reason, "20 日均線") {
+		t.Fatal("ten closes before 03-16 are not 19", m)
+	}
+	f.sql(t, `DELETE FROM market_bars WHERE product='TAIEX' AND source_kind='official' AND trading_date='2026-07-15'`)
+	if m := inspect("2026-06-01"); len(m) != 1 || m[0].Count != 1 || m[0].Start != "2026-07-15" {
+		t.Fatal(m)
+	}
+	if p, _ := research.InspectVersion(ctx, f.app.S, d, "2026-06-01", "2026-10-30", research.DelistingEngineVersion); p.Ready {
+		t.Fatal("v17 cannot read the market")
+	}
+	t.Logf("%d trades, %d purchases, %d days below the average", len(trades), buys, below)
+}

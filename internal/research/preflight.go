@@ -208,6 +208,11 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 		}
 		out.Missing = append(out.Missing, missing...)
 	}
+	missing, err := inspectMarketFields(ctx, s, d, start, end, version)
+	if err != nil {
+		return out, err
+	}
+	out.Missing = append(out.Missing, missing...)
 	out.Ready = len(out.Missing) == 0
 	return out, nil
 }

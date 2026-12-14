@@ -23,6 +23,8 @@ type loadSource interface {
 	datasetRecords(ctx context.Context, symbol, end string, datasets []string) ([]map[string]any, error)
 	instrumentEvents(ctx context.Context, symbol string) ([]map[string]any, error)
 	publications(ctx context.Context, symbol string) ([]map[string]any, error)
+	// indexCloses is an index's official daily closes up to end, in order.
+	indexCloses(ctx context.Context, product, end string) ([]indexClose, error)
 }
 
 type dbSource struct{ s *store.Store }
@@ -176,6 +178,7 @@ type screenCache struct {
 	records  *cachedRows
 	events   *cachedRows
 	pubs     *cachedRows
+	indices  map[string][]indexClose
 }
 
 // ScreenLoader reads one stock on the dates of a screening run up to end,

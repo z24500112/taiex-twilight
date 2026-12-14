@@ -89,9 +89,21 @@ func init() {
 	add("事件及市場", "日", "官方掛牌事件", "daily", 1, "listing_days", "掛牌經過日數")
 	add("事件及市場", "分類", "當時市場紀錄", "daily", 1, "market", "市場別", "industry", "具歷史證據的產業分類")
 	add("事件及市場", "布林值", "官方公告／交易資格", "daily", 1, "suspended", "停止交易", "terminated", "已終止交易", "disposition", "處置期間", "ex_dividend", "除權息日", "daytrade_eligible", "當沖資格")
+	for _, m := range marketIndices {
+		add("大盤", "點", m.Name+"正式日線", "daily", 1, m.ID+"_close", m.Name+"收盤")
+		for _, n := range marketPeriods {
+			add("大盤", "點", m.Name+"正式日線", "daily", 1, fmt.Sprintf("%s_sma%d", m.ID, n), fmt.Sprintf("%s %d 日均線", m.Name, n))
+		}
+	}
 	for i := range Fields {
 		f := &Fields[i]
 		f.Implemented = true
+		if _, n, ok := marketField(f.ID); ok {
+			f.Availability = "指數當天的正式收盤，每檔股票同一天的值相同；資料自 2020-11-19 起。當沖使用前一交易日的數值"
+			if n > 0 {
+				f.Availability = fmt.Sprintf("指數最近 %d 個交易日正式收盤的簡單平均（含當天），每檔股票同一天的值相同；需 %d 個指數交易日，資料自 2020-11-19 起。當沖使用前一交易日的數值", n, n)
+			}
+		}
 		if f.Frequency == "position" {
 			f.Position = true
 			f.Availability = "只能用在策略的停利、停損條件：依回測中這檔持股當天收盤計算，不能往前取值或做期間統計"
