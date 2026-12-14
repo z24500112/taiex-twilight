@@ -1,6 +1,6 @@
 {
   "runtime_sha256": "b71af68e07dbdd0c862abcb3d04cac3a760a8897fccf69545d8734573316cc00",
-  "renderer_sha256": "503914e9352b97190f0a9b3e0fc0d2ef8a3e862baa7f141702ccc76bc5ea2493",
+  "renderer_sha256": "90201f99c63bffd88d54843cddca0407701870205f0f790bcc094292bbd9cbc1",
   "fixture_sha256": "99db86ea560dde27c21b54b9475e4a881c42327b8c4dca415901f7da69e56ede",
   "cutoff": "2026-11-26",
   "cases": [
