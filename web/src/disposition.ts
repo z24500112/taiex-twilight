@@ -3,6 +3,9 @@
 // figures (internal/disposition); NextDayText in internal/jobs words the
 // evening mail the same way.
 
+// Its own date wording, as api's dateText: the tests load this file alone.
+const dateText = (v: string) => v ? v.slice(0, 10).replaceAll('-', '/') : ''
+
 export type DispositionOption = {
   clause: number; up: boolean; window?: number; price: number; percent: number
   reachable: boolean; lots?: number; met?: boolean; counts: boolean; note?: string
@@ -11,6 +14,28 @@ export type DispositionThresholds = {
   reference?: number; limit_up?: number; limit_down?: number; five?: number; lots?: number
   options?: DispositionOption[]; easiest?: DispositionOption
 }
+
+// A stock's disposition before the one in view, or its latest by the day:
+// gap is the business days from its announcement to the one in view; state
+// whether it is yet to start, running or over by the day, ended the business
+// days since it ended, repeat_until the last day a new one
+// would be a repeat (the 29th business day after its announcement) and
+// repeat_next whether the next business day's would be.
+export type PriorDisposition = {
+  announced_on: string; start: string; end: string; condition: string; repeat: boolean
+  gap?: number; ended?: number; repeat_until?: string | null; repeat_next?: boolean
+  state?: 'upcoming' | 'active' | 'ended'
+}
+
+// A period as 2026/12/01～12/05, the year once when both days share it.
+export function periodText(start: string, end: string): string {
+  const s = dateText(start), e = dateText(end)
+  return s.slice(0, 4) === e.slice(0, 4) ? `${s}～${e.slice(5)}` : `${s}～${e}`
+}
+
+// Whether a disposition announced next would be a repeat, in words.
+export const nextKindText = (p?: PriorDisposition | null) =>
+  p?.repeat_next ? `若處置為再次處置：全部預收款券${p.repeat_until ? `（${dateText(p.repeat_until)} 前公告都算）` : ''}` : '若處置為第一次處置'
 
 const numerals: Record<number, string> = {1: '一', 2: '二', 3: '三', 4: '四', 5: '五', 6: '六', 7: '七', 8: '八', 13: '十三'}
 export const clauseName = (n: number) => `第${numerals[n] ?? n}款`
@@ -67,4 +92,37 @@ export const levelOf = (list: LevelRecord[] | undefined, level: string) => list?
 export function rateText(r?: LevelRecord): string {
   if (!r || !r.cases) return '—'
   return `${r.hits.toLocaleString('zh-TW')}／${r.cases.toLocaleString('zh-TW')}（${Math.round(r.hits / r.cases * 100)}%）`
+}
+
+// A stock's 融資融券 status by a day (creditSQL): the exchange's notes of
+// its latest margin record, which state the next business day's status, the
+// record's date, whether the stock is a margin-trading security, and its
+// short-sale stops (停券) not over.
+export type CreditStop = {start: string; end: string; reason: string}
+export type Credit = {date?: string | null; note?: string; known?: boolean; eligible?: boolean; stops?: CreditStop[]}
+export type CreditItem = {text: string; tone: 'stop' | 'limit'}
+
+// TPEx's letters after a lowered margin ratio: why it was lowered.
+const creditReasons: Record<string, string> = {A: '股價波動過度劇烈', B: '股權過度集中', C: '成交量過度異常', D: '監視第二次處置'}
+
+// What the notes say, as badges (停止 in red, limits in gold), the plain
+// words when there are none, and the stops ahead. next is the business day
+// the status is for: a stop running then stops 融券 too.
+export function creditStatus(c: Credit | null | undefined, next?: string | null): {items: CreditItem[]; plain: string; ahead: string[]} {
+  if (!c?.known) return {items: [], plain: '沒有融資融券資料', ahead: []}
+  if (!c.eligible) return {items: [], plain: '非融資融券標的', ahead: []}
+  const note = c.note ?? '', items: CreditItem[] = []
+  if (note.includes('!')) items.push({text: '停止買賣', tone: 'stop'})
+  if (note.includes('O')) items.push({text: '停止融資', tone: 'stop'})
+  const stopping = (c.stops ?? []).find(s => next && s.start <= next && next <= s.end)
+  if (note.includes('X')) items.push({text: '停止融券', tone: 'stop'})
+  else if (stopping) items.push({text: `停止融券（${stopping.reason}）`, tone: 'stop'})
+  if (note.includes('@')) items.push({text: '融資分配', tone: 'limit'})
+  if (note.includes('%')) items.push({text: '融券分配', tone: 'limit'})
+  if (note.includes('*')) items.push({text: '融券達融資六成', tone: 'limit'})
+  const reasons = [...note].filter(ch => creditReasons[ch]).map(ch => creditReasons[ch])
+  if (/\d/.test(note) || reasons.length) items.push({text: '調降融資比率、提高融券保證金' + (reasons.length ? `（${reasons.join('、')}）` : ''), tone: 'limit'})
+  const ahead = (c.stops ?? []).filter(s => s !== stopping && (!next || s.start > next))
+    .map(s => `${periodText(s.start, s.end)} 停止融券（${s.reason}），${dateText(s.start)} 為最後回補日`)
+  return {items, plain: items.length ? '' : '可融資、可融券', ahead}
 }

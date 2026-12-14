@@ -65,6 +65,15 @@ const exact = name => ({name, exact: true})
       assert.match(await rows.first().innerText(), /明日開始/)
       const evergreen = rows.filter({hasText: '驗收長榮'})
       assert.match(await evergreen.innerText(), /再次處置[\s\S]*含當沖標準，處置 7 個交易日[\s\S]*全部預收款券/)
+      // Its disposition before, 14 business days earlier; 元太's first.
+      assert.match(await evergreen.innerText(), /距這次公告 14 個營業日；近一年 2 次/)
+      assert.match(await rows.filter({hasText: '驗收元太'}).innerText(), /這次之前沒有紀錄/)
+      assert.match(await rows.first().locator('.stock-code').innerText(), /^8069 · 上櫃$/)
+      // 融資融券 the next day: 長榮 on 融資分配, 元太's ratio lowered, 大立光's
+      // short sales stopped for its meeting.
+      assert.match(await evergreen.innerText(), /融資分配/)
+      assert.match(await rows.filter({hasText: '驗收元太'}).innerText(), /調降融資比率、提高融券保證金（成交量過度異常）/)
+      assert.match(await rows.filter({hasText: '驗收大立光'}).innerText(), /停止融券（股東常會）/)
       await shot('active')
 
       // 可能進入處置: 鴻海 (第一款, the exchange's list, watchlist), 環球晶
@@ -78,7 +87,44 @@ const exact = name => ({name, exact: true})
       assert.equal(await hon.locator('.watched-mark').count(), 1)
       assert.match(await watch.locator('tbody tr', {hasText: '驗收環球晶'}).innerText(), /連續4日[\s\S]*再一次第一～八款任一款[\s\S]*未列入/)
       assert.match(await watch.locator('tbody tr', {hasText: '驗收台泥'}).innerText(), /十日內5次/)
+      // 鴻海 was disposed 16 business days ago: one the next day would be a
+      // repeat. 台泥's was 60 days ago, 環球晶 has none.
+      assert.match(await hon.innerText(), /結束後 \d+ 個交易日；近一年 1 次[\s\S]*若處置為再次處置：全部預收款券/)
+      assert.match(await watch.locator('tbody tr', {hasText: '驗收台泥'}).innerText(), /若處置為第一次處置/)
+      assert.match(await watch.locator('tbody tr', {hasText: '驗收環球晶'}).innerText(), /近期沒有處置/)
+      // 融資融券: 鴻海 stops both, 環球晶 is not a margin security, 台泥 can
+      // but stops later for its dividend.
+      assert.match(await hon.innerText(), /停止融資\s*停止融券/)
+      assert.match(await watch.locator('tbody tr', {hasText: '驗收環球晶'}).innerText(), /非融資融券標的/)
+      assert.match(await watch.locator('tbody tr', {hasText: '驗收台泥'}).innerText(), /可融資、可融券[\s\S]*停止融券（除息），[\d/]+ 為最後回補日/)
       await shot('watch')
+
+      // 鴻海's record beside the page: its disposition, its two attention
+      // days, a repeat if announced next; Escape closes it.
+      await hon.getByRole('button', {name: '2317 驗收鴻海的處置紀錄'}).click()
+      const drawer = page.getByRole('dialog', {name: /驗收鴻海 2317/})
+      await drawer.locator('.disposition-timeline li').first().waitFor()
+      assert.equal(await drawer.locator('.disposition-timeline li').count(), 1)
+      assert.equal(await drawer.locator('.disposition-attention li').count(), 2)
+      assert.match(await drawer.locator('.disposition-summary').innerText(), /近一年處置\s*1 次[\s\S]*若下一個交易日處置\s*再次處置[\s\S]*下一個交易日融資融券[\s\S]*停止融資/)
+      await shot('history')
+      await page.keyboard.press('Escape')
+      assert.equal(await drawer.count(), 0)
+      // The lookup: part of a name asks which stock, then shows it.
+      await page.getByLabel('查個股處置紀錄').fill('驗收長')
+      await page.getByRole('button', exact('查處置紀錄')).click()
+      const found = page.getByRole('dialog', {name: /驗收長榮 2603/})
+      await found.locator('.disposition-timeline li').nth(1).waitFor()
+      assert.match(await found.locator('.disposition-timeline li').first().innerText(), /再次處置[\s\S]*距前一次公告 14 個營業日/)
+      await found.getByRole('button', exact('關閉個股處置紀錄')).click()
+      await page.getByLabel('查個股處置紀錄').fill('驗收')
+      await page.getByRole('button', exact('查處置紀錄')).click()
+      const choices = page.getByRole('dialog').locator('.disposition-choices button')
+      await choices.first().waitFor()
+      assert.ok(await choices.count() > 1)
+      await choices.filter({hasText: '驗收台泥'}).click()
+      await page.getByRole('dialog', {name: /驗收台泥 1101/}).locator('.disposition-timeline li').first().waitFor()
+      await page.getByRole('dialog').getByRole('button', exact('關閉個股處置紀錄')).click()
 
       // 隔日推論: a level each, the record of the day before (元太 was
       // announced the next day), and each clause's threshold on demand.

@@ -57,7 +57,9 @@ async function sideTab(page, name) {
   await settle(page)
 }
 async function tab(page, name) {
-  const target = page.getByRole('tab', exact(name)).or(page.getByRole('button', exact(name))).first()
+  // A tab may carry its count after the name, as 處置股's do (可能進入處置3).
+  const counted = new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*\\d*$')
+  const target = page.getByRole('tab', {name: counted}).or(page.getByRole('button', exact(name))).first()
   await target.click()
   await settle(page)
 }
@@ -75,6 +77,18 @@ const scenes = [
   {name: '處置股-各款門檻', open: async page => {
     await openPage(page, '處置股'); await tab(page, '隔日推論')
     await page.getByRole('button', exact('各款門檻')).first().click()
+    await settle(page)
+  }},
+  {name: '處置股-處置紀錄', open: async page => {
+    await openPage(page, '處置股'); await tab(page, '可能進入處置')
+    await page.getByRole('button', {name: /驗收鴻海的處置紀錄/}).click()
+    await page.getByRole('dialog').locator('.disposition-timeline li').first().waitFor()
+    await settle(page)
+  }},
+  {name: '處置股-選擇股票', open: async page => {
+    await openPage(page, '處置股')
+    await page.getByLabel('查個股處置紀錄').fill('驗收'); await page.getByRole('button', exact('查處置紀錄')).click()
+    await page.getByRole('dialog').locator('.disposition-choices button').first().waitFor()
     await settle(page)
   }},
   ...['缺漏追蹤', '資料覆蓋', '資料目錄'].map(name => ({name: '資料中心-' + name, open: async page => { await openPage(page, '資料中心'); await tab(page, name) }})),

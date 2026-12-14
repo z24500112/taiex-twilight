@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {clauseName, levelOf, levelRecord, measureText, nextDayText, optionText, rateText, signed} from '../src/disposition.ts'
+import {clauseName, creditStatus, levelOf, levelRecord, measureText, nextDayText, nextKindText, optionText, periodText, rateText, signed} from '../src/disposition.ts'
 
 test('the next day is worded by which way and how far the close has to go', () => {
  // 力特 on 12/10: a fall of up to 3.66% still announced 第一款.
@@ -41,3 +41,33 @@ test("a version's record reads hits over cases by level", () => {
  assert.equal(rateText(levelOf(list, '低')), '—')
  assert.equal(rateText({level: '高', cases: 2563, hits: 1815}), '1,815／2,563（71%）')
 })
+
+test('a period names its year once, and a disposition next is a repeat within 29 business days', () => {
+ assert.equal(periodText('2026-12-14', '2026-12-18'), '2026/12/14～12/18')
+ assert.equal(periodText('2026-12-28', '2027-01-05'), '2026/12/28～2027/01/05')
+ assert.equal(nextKindText(null), '若處置為第一次處置')
+ assert.equal(nextKindText({announced_on: '2026-12-11', start: '2026-12-14', end: '2026-12-18', condition: '', repeat: false, repeat_next: true, repeat_until: '2027-01-21'}),
+  '若處置為再次處置：全部預收款券（2027/01/21 前公告都算）')
+ assert.equal(nextKindText({announced_on: '2026-11-23', start: '2026-11-24', end: '2026-11-30', condition: '', repeat: false, repeat_next: true, repeat_until: null}),
+  '若處置為再次處置：全部預收款券')
+})
+
+test('the margin notes say what is stopped or limited the next business day', () => {
+ const day = {date: '2026-12-11', known: true, eligible: true, stops: []}
+ assert.deepEqual(creditStatus({...day, note: ' '}), {items: [], plain: '可融資、可融券', ahead: []})
+ // TWSE: O and X stop both, ! stops trading.
+ assert.deepEqual(creditStatus({...day, note: 'OX!'}).items.map(i => i.text), ['停止買賣', '停止融資', '停止融券'])
+ // TPEx: the digits lower the margin ratio, the letters say why.
+ const tpex = creditStatus({...day, note: '62     CD'})
+ assert.deepEqual(tpex.items, [{text: '調降融資比率、提高融券保證金（成交量過度異常、監視第二次處置）', tone: 'limit'}])
+ assert.deepEqual(creditStatus({...day, note: '@ '}).items, [{text: '融資分配', tone: 'limit'}])
+ // A stop running the next day stops 融券; one ahead is listed.
+ const stops = [{start: '2026-12-14', end: '2026-12-18', reason: '股東常會'}, {start: '2026-12-23', end: '2026-12-29', reason: '除息'}]
+ const s = creditStatus({...day, note: '', stops}, '2026-12-14')
+ assert.deepEqual(s.items, [{text: '停止融券（股東常會）', tone: 'stop'}])
+ assert.deepEqual(s.ahead, ['2026/12/23～12/29 停止融券（除息），2026/12/23 為最後回補日'])
+ // Without a record on the margin day the stock is not a margin security.
+ assert.equal(creditStatus({known: true, eligible: false, note: '', stops: []}).plain, '非融資融券標的')
+ assert.equal(creditStatus(null).plain, '沒有融資融券資料')
+})
+

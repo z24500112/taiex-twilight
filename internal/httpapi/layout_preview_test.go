@@ -144,7 +144,9 @@ func TestSitePreview(t *testing.T) {
 	// list too, and in the fixture member's watchlist), 驗收環球晶 four counted
 	// days running, 驗收台泥 five of the last nine; 驗收元太 was one away the
 	// day before and is announced on the last day; 驗收大立光 and 驗收長榮 are
-	// under disposition.
+	// under disposition. Earlier dispositions: 鴻海 16 business days ago
+	// (a disposition the next day would be a repeat), 長榮 14 before its
+	// current one, 台泥 60 days ago.
 	f.sql(t, `WITH days AS(SELECT date,row_number() OVER(ORDER BY date DESC) n FROM calendar WHERE market='all' AND is_open AND date<=$1::date)
 	INSERT INTO exchange_attention(market,date,symbol,name,clauses,counted,description)
 	SELECT 'twse',date,'2317','驗收鴻海','{1}'::smallint[],true,'最近六個營業日累積收盤價漲幅達33.10%﹝第一款﹞。' FROM days WHERE n IN (1,2)
@@ -156,8 +158,19 @@ func TestSitePreview(t *testing.T) {
 	INSERT INTO exchange_dispositions(market,announced_on,symbol,name,condition,measure,period_start,period_end,repeat,day_trade,match_minutes,prepay,content)
 	SELECT 'tpex',date,'8069','驗收元太','連續3個營業日','第一次處置',date+3,date+9,false,false,2,'partial','' FROM days WHERE n=1
 	UNION ALL SELECT 'twse',date,'3008','驗收大立光','連續三次','第一次處置',date+1,date+7,false,false,2,'partial','' FROM days WHERE n=3
-	UNION ALL SELECT 'twse',date,'2603','驗收長榮','連續三次及當日沖銷標準','第二次處置',date+1,date+11,true,true,2,'all','' FROM days WHERE n=6`, to)
+	UNION ALL SELECT 'twse',date,'2603','驗收長榮','連續三次及當日沖銷標準','第二次處置',date+1,date+11,true,true,2,'all','' FROM days WHERE n=6
+	UNION ALL SELECT 'twse',date,'2317','驗收鴻海','連續三次','第一次處置',date+1,date+7,false,false,2,'partial','' FROM days WHERE n=16
+	UNION ALL SELECT 'twse',date,'2603','驗收長榮','最近十個營業日已有六次','第一次處置',date+1,date+7,false,false,2,'partial','' FROM days WHERE n=20
+	UNION ALL SELECT 'twse',date,'1101','驗收台泥','連續五次','第一次處置',date+1,date+7,false,false,2,'partial','' FROM days WHERE n=60`, to)
 	f.sql(t, `INSERT INTO exchange_disposition_candidates(market,date,symbol,name,situation) VALUES('twse',$1::date,'2317','驗收鴻海','連續二次')`, to)
+	// 融資融券 on the last day (the next day's status): 鴻海 stops both, 長榮
+	// on 融資分配, 元太's ratio lowered for its volume, 大立光 and 台泥 with a
+	// stop (停券) next and later; 環球晶 is not a margin security.
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+	SELECT 'TaiwanStockMarginPurchaseShortSale',s,$1::date,'preview',jsonb_build_object('Note',n),1 FROM (VALUES('2330',' '),('2317','OX '),('2603','@ '),('8069','11     C'),('3008',' '),('1101',' ')) v(s,n)
+	UNION ALL SELECT 'TaiwanStockMarginShortSaleSuspension','3008',$1::date+1,'preview',jsonb_build_object('end_date',$1::date+7,'reason','股東常會'),1
+	UNION ALL SELECT 'TaiwanStockMarginShortSaleSuspension','1101',$1::date+20,'preview',jsonb_build_object('end_date',$1::date+26,'reason','除息'),1
+	ON CONFLICT DO NOTHING`, to)
 	f.sql(t, `INSERT INTO watchlists(user_id,symbol) VALUES($1,'2317') ON CONFLICT DO NOTHING`, f.uid)
 	// Another member shares a template, a strategy and a script, and keeps
 	// one of each private (他人分享, sharing.go).

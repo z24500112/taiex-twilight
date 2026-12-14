@@ -3,9 +3,11 @@
 // need for that announcement, with the chips around it and how often each
 // level was followed by a disposition. The server computes it every evening
 // (internal/disposition).
-import {useEffect, useState} from 'react'
+import {useCallback, useEffect, useState} from 'react'
 import {api, dateText, labels, post, timeText, type Row} from '../api'
-import {clauseName, levelRecord, levelOf, measureText, nextDayText, optionText, rateText, routeNames, signed, type DispositionThresholds} from '../disposition'
+import {clauseName, levelRecord, levelOf, measureText, nextDayText, nextKindText, optionText, periodText, rateText, routeNames, signed,
+  type DispositionThresholds, type PriorDisposition} from '../disposition'
+import {CreditBadges, DispositionHistory} from './DispositionHistory'
 
 type Tab = 'active' | 'watch' | 'predict' | 'verify'
 const tabs: [Tab, string][] = [['active', '處置中'], ['watch', '可能進入處置'], ['predict', '隔日推論'], ['verify', '推論驗證']]
@@ -16,8 +18,20 @@ const levelClass: Record<string, string> = {高: 'high', 中: 'mid', 低: 'low'}
 
 function StockCell({row, openStock}: {row: Row; openStock: (s: string) => void}) {
   return <td className="stock-cell"><button type="button" className="link-button disposition-stock" onClick={() => openStock(row.symbol)}
-    aria-label={`開啟 ${row.symbol} ${row.name}`}><span className="stock-name">{row.name}</span><span className="stock-code">{row.symbol}</span></button>
+    aria-label={`開啟 ${row.symbol} ${row.name}`}><span className="stock-name">{row.name}</span>
+    <span className="stock-code">{row.symbol}{row.market && ` · ${labels[row.market] ?? row.market}`}</span></button>
     {row.watched && <span className="badge watched-mark">自選</span>}</td>
+}
+
+// The stock's disposition before the one in view (處置中) or its latest
+// (the candidates), with its count in the year to the day.
+function PriorCell({label, prior, year, candidate}: {label: string; prior?: PriorDisposition | null; year?: number; candidate?: boolean}) {
+  if (!prior) return <td data-label={label}><span className="muted">{candidate ? '近期沒有處置' : '這次之前沒有紀錄'}</span>
+    {candidate && <small className="block-note">若處置為第一次處置</small>}</td>
+  const ended = prior.state === 'upcoming' ? '，下一個交易日開始' : prior.state === 'active' ? '，處置中' : prior.ended ? `，結束後 ${prior.ended} 個交易日` : ''
+  return <td data-label={label}><span className="disposition-prior">{periodText(prior.start, prior.end)}</span>
+    <small className="block-note">{candidate ? `${dateText(prior.announced_on)} 公告${ended}` : `距這次公告 ${prior.gap} 個營業日`}{year ? `；近一年 ${year} 次` : ''}</small>
+    {candidate && <small className={'block-note' + (prior.repeat_next ? ' up' : '')}>{nextKindText(prior)}</small>}</td>
 }
 
 export default function DispositionPage({openStock, notify}: {openStock: (s: string) => void; notify?: (s: string) => void}) {
@@ -29,6 +43,11 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
   const [mail, setMail] = useState<boolean | null>(null)
   const [version, setVersion] = useState(storedVersion)
   const [verification, setVerification] = useState<Row | null>(null)
+  // The stock whose record is open beside the page, and the lookup's text.
+  const [history, setHistory] = useState(''), [lookup, setLookup] = useState('')
+  const closeHistory = useCallback(() => setHistory(''), [])
+  const record = (symbol: string, name: string) => <button type="button" className="text-button" onClick={() => setHistory(symbol)}
+    aria-label={`${symbol} ${name}的處置紀錄`}>處置紀錄</button>
   useEffect(() => {
     let live = true
     setLoading(true)
@@ -72,7 +91,12 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
       </select></label>}
       {data?.date && <div className="disposition-facts"><span>{dateText(data.date)} 收盤後</span><span>下一個交易日 {data.next ? dateText(data.next) : '尚未排定'}</span>
         {data.computed_at && <span>計算於 {timeText(data.computed_at)}</span>}</div>}
+      <form className="disposition-lookup" role="search" onSubmit={e => { e.preventDefault(); if (lookup.trim()) setHistory(lookup.trim()) }}>
+        <input type="search" aria-label="查個股處置紀錄" placeholder="代號或名稱" value={lookup} onChange={e => setLookup(e.target.value)}/>
+        <button type="submit" disabled={!lookup.trim()}>查處置紀錄</button>
+      </form>
     </section>
+    {history && <DispositionHistory query={history} date={data?.date} onClose={closeHistory} onPick={setHistory} openStock={openStock}/>}
     {error && <p className="notice error">{error}</p>}
     {data?.message && <p className="notice">{data.message}</p>}
     <div className="research-tabs disposition-tabs" role="tablist" aria-label="處置股分類">
@@ -82,31 +106,34 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
       {tab === 'active' && <section className="panel" role="tabpanel" aria-label="處置中">
         <div className="panel-header"><div><h2>處置中</h2><p>處置期間包含這一天，或今天公告、下一個交易日開始的股票</p></div></div>
         {active.length === 0 ? <p className="empty-line">這一天沒有處置中的股票</p> :
-          <div className="table-scroll"><table className="stock-table disposition-table"><thead><tr>
-            <th className="stock-col">股票</th><th>市場</th><th>次別</th><th>處置條件</th><th>處置期間</th><th className="num">剩餘交易日</th><th>撮合與預收</th><th>公告日</th>
+          <div className="table-scroll"><table className="stock-table disposition-table disposition-cards"><thead><tr>
+            <th className="stock-col">股票</th><th>次別</th><th>處置條件</th><th>處置期間</th><th className="num">剩餘交易日</th><th>撮合與預收</th><th>融資融券</th><th>上一次處置</th><th/>
           </tr></thead><tbody>{active.map(a => <tr key={a.symbol + a.start}>
             <StockCell row={a} openStock={openStock}/>
-            <td>{labels[a.market] ?? a.market}</td>
-            <td><span className={'badge ' + (a.repeat ? 'failed' : 'waiting')}>{a.repeat ? '再次處置' : '第一次處置'}</span>{a.starts_next && <span className="badge running">明日開始</span>}</td>
-            <td>{a.condition}{a.day_trade && <small className="block-note">含當沖標準，處置 7 個交易日</small>}</td>
-            <td>{dateText(a.start)}～{dateText(a.end)}</td>
-            <td className="num">{a.remaining}</td>
-            <td><small>{measureText(a.match_minutes, a.prepay)}</small></td>
-            <td>{dateText(a.announced_on)}</td>
+            <td data-label="次別"><span className={'badge ' + (a.repeat ? 'failed' : 'waiting')}>{a.repeat ? '再次處置' : '第一次處置'}</span>{a.starts_next && <span className="badge running">明日開始</span>}</td>
+            <td data-label="處置條件">{a.condition}{a.day_trade && <small className="block-note">含當沖標準，處置 7 個交易日</small>}</td>
+            <td data-label="處置期間">{periodText(a.start, a.end)}<small className="block-note">{dateText(a.announced_on)} 公告</small></td>
+            <td data-label="剩餘交易日" className="num">{a.remaining}</td>
+            <td data-label="撮合與預收"><small>{measureText(a.match_minutes, a.prepay)}</small></td>
+            <td data-label="融資融券"><CreditBadges credit={a.credit} next={data?.next}/></td>
+            <PriorCell label="上一次處置" prior={a.previous} year={a.year_count}/>
+            <td className="disposition-actions-cell">{record(a.symbol, a.name)}</td>
           </tr>)}</tbody></table></div>}
       </section>}
       {tab === 'watch' && <section className="panel" role="tabpanel" aria-label="可能進入處置">
         <div className="panel-header"><div><h2>可能進入處置</h2><p>再被列一次計入的注意（第一～八款），下一個交易日就會公告處置</p></div></div>
         {watch.length === 0 ? <p className="empty-line">這一天沒有只差一次就處置的股票</p> :
-          <div className="table-scroll"><table className="stock-table disposition-table"><thead><tr>
-            <th className="stock-col">股票</th><th>市場</th><th>目前累計</th><th>還差</th><th>交易所名單</th><th>最近一次注意</th>
+          <div className="table-scroll"><table className="stock-table disposition-table disposition-cards"><thead><tr>
+            <th className="stock-col">股票</th><th>目前累計</th><th>還差</th><th>交易所名單</th><th>最近一次注意</th><th>融資融券</th><th>上次處置</th><th/>
           </tr></thead><tbody>{watch.map(w => <tr key={w.symbol}>
             <StockCell row={w} openStock={openStock}/>
-            <td>{labels[w.market] ?? w.market}</td>
-            <td>{w.situation || '—'}{w.routes?.length > 0 && <small className="block-note">{w.routes.map((r: string) => routeNames[r] ?? r).join('、')}</small>}</td>
-            <td>{w.needs_first ? '再一次第一款' : w.routes?.length ? '再一次第一～八款任一款' : '—'}</td>
-            <td>{w.official ? <span className="badge waiting">已列入</span> : <span className="muted">未列入</span>}</td>
-            <td>{w.last_attention ? <>{dateText(w.last_attention)}<small className="block-note">{w.last_description}</small></> : '—'}</td>
+            <td data-label="目前累計">{w.situation || '—'}{w.routes?.length > 0 && <small className="block-note">{w.routes.map((r: string) => routeNames[r] ?? r).join('、')}</small>}</td>
+            <td data-label="還差">{w.needs_first ? '再一次第一款' : w.routes?.length ? '再一次第一～八款任一款' : '—'}</td>
+            <td data-label="交易所名單">{w.official ? <span className="badge waiting">已列入</span> : <span className="muted">未列入</span>}</td>
+            <td data-label="最近一次注意">{w.last_attention ? <>{dateText(w.last_attention)}<small className="block-note">{w.last_description}</small></> : '—'}</td>
+            <td data-label="融資融券"><CreditBadges credit={w.credit} next={data?.next}/></td>
+            <PriorCell label="上次處置" prior={w.last_disposition} year={w.year_count} candidate/>
+            <td className="disposition-actions-cell">{record(w.symbol, w.name)}</td>
           </tr>)}</tbody></table></div>}
       </section>}
       {tab === 'predict' && <section className="panel" role="tabpanel" aria-label="隔日推論">
@@ -118,21 +145,24 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
         {current && <details className="disposition-rules"><summary>{current.id}「{current.name}」的規則（{dateText(current.released)} 發布）</summary>
           <ul>{current.rules.map((r: string) => <li key={r}>{r}</li>)}</ul></details>}
         {watch.length === 0 ? <p className="empty-line">這一天沒有只差一次就處置的股票</p> :
-          <div className="table-scroll"><table className="stock-table disposition-table"><thead><tr>
+          <div className="table-scroll"><table className="stock-table disposition-table disposition-cards"><thead><tr>
             <th className="stock-col">股票</th><th>等級</th><th>明天怎樣會觸發</th><th>當沖</th><th>籌碼佐證</th><th/>
           </tr></thead><tbody>{watch.map(w => { const th: DispositionThresholds = w.thresholds ?? {}, ev: Row = w.evidence ?? {}; const expanded = open === w.symbol
             return [<tr key={w.symbol}>
               <StockCell row={w} openStock={openStock}/>
-              <td><span className={'level-badge ' + levelClass[w.level]}>{w.level}</span>{w.disposed_next && <small className="block-note up">隔天已公告處置</small>}</td>
-              <td>{th.reference ? nextDayText(th.easiest) : '這一天沒有收盤價'}{th.reference && <small className="block-note">今日收盤 {th.reference.toFixed(2)}，漲停 {th.limit_up?.toFixed(2)}／跌停 {th.limit_down?.toFixed(2)}；近五日累計 {signed(th.five, '%')}</small>}</td>
-              <td>{ev.clause13 ? <span className="badge failed">達第十三款</span> : <span className="muted">未達</span>}<small className="block-note">當日 {ev.day_trade == null ? '—' : ev.day_trade.toFixed(1) + '%'}，六日 {ev.day_trade_six == null ? '—' : ev.day_trade_six.toFixed(1) + '%'}</small>{ev.clause13 && <small className="block-note">若處置，期間為 7 個交易日</small>}</td>
-              <td><ul className="chip-list">
+              <td data-label="等級"><span className={'level-badge ' + levelClass[w.level]}>{w.level}</span>{w.disposed_next && <small className="block-note up">隔天已公告處置</small>}
+                {w.last_disposition?.repeat_next && <small className="block-note up">若處置為再次處置，全部預收</small>}</td>
+              <td data-label="明天怎樣會觸發">{th.reference ? nextDayText(th.easiest) : '這一天沒有收盤價'}{th.reference && <small className="block-note">今日收盤 {th.reference.toFixed(2)}，漲停 {th.limit_up?.toFixed(2)}／跌停 {th.limit_down?.toFixed(2)}；近五日累計 {signed(th.five, '%')}</small>}</td>
+              <td data-label="當沖">{ev.clause13 ? <span className="badge failed">達第十三款</span> : <span className="muted">未達</span>}<small className="block-note">當日 {ev.day_trade == null ? '—' : ev.day_trade.toFixed(1) + '%'}，六日 {ev.day_trade_six == null ? '—' : ev.day_trade_six.toFixed(1) + '%'}</small>{ev.clause13 && <small className="block-note">若處置，期間為 7 個交易日</small>}</td>
+              <td data-label="籌碼佐證"><ul className="chip-list">
                 <li>今日 {signed(ev.percent, '%')}，三日 {signed(ev.three, '%')}{ev.limit_close === 'up' ? '，收漲停' : ev.limit_close === 'down' ? '，收跌停' : ''}</li>
                 <li>主力 {signed(ev.main_net, ' 張')}，外資投信 {signed(ev.inst_net, ' 張')}</li>
+                <li className="credit-line">明日 <CreditBadges credit={w.credit} next={data?.next}/></li>
                 <li>融資 {signed(ev.margin_change, ' 張')}{ev.margin_use != null && `，使用率 ${ev.margin_use.toFixed(1)}%`}{ev.short_margin != null && `，券資比 ${ev.short_margin.toFixed(1)}%`}</li>
                 {th.easiest && <li className={ev.aligned ? 'up' : 'muted'}>{ev.aligned ? '籌碼與所需方向一致' : '籌碼未明顯同向'}</li>}
               </ul></td>
-              <td><button type="button" className="text-button" aria-expanded={expanded} onClick={() => setOpen(expanded ? '' : w.symbol)}>{expanded ? '收合' : '各款門檻'}</button></td>
+              <td className="disposition-actions-cell"><div className="disposition-row-actions"><button type="button" className="text-button" aria-expanded={expanded} onClick={() => setOpen(expanded ? '' : w.symbol)}>{expanded ? '收合' : '各款門檻'}</button>
+                {record(w.symbol, w.name)}</div></td>
             </tr>, expanded && <tr key={w.symbol + '-options'} className="disposition-options"><td colSpan={6}><ul>
               {(th.options ?? []).map((o, i) => <li key={i} className={o.counts && o.reachable && o.met !== false ? '' : 'muted'}>{optionText(o)}</li>)}
               {(!th.options || th.options.length === 0) && <li className="muted">資料不足，無法推算</li>}
@@ -170,6 +200,7 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
         <li>依證交所與櫃買中心「公布或通知注意交易資訊暨處置作業要點」（115/08/03 修正、08/10 施行）：第一款連續三個營業日，或第一～八款連續五日、十日內六日、三十日內十二日，就會公告處置；第九～十三款不計入。</li>
         <li>處置期間 5 個交易日；計數期間內有第十三款（當沖）且是連續三日或連續五日的情形，延長為 7 個交易日。30 個營業日內再次處置，全部預收款券。</li>
         <li>資料來源：兩個交易所每天公布的注意股、處置股與「可能達處置標準」名單，收盤後每半小時更新到 23 點。</li>
+        <li>融資融券狀態取自交易所每天的融資融券餘額表註記（代表下一個交易日的狀況：停止融資、停止融券、融資券分配、停止買賣；上櫃另有調降融資比率與原因），以及停券預告表的停止融券期間；當天沒有融資融券紀錄的股票不是融資融券標的。</li>
         <li>推論是依規則與當天資料的估算，與大盤、同類股的差幅用前五日平均估計；實際以交易所公告為準，僅供參考。</li>
       </ul>
       {mail !== null && <label className="disposition-mail"><input type="checkbox" checked={mail} onChange={e => toggleMail(e.target.checked)}/>自選股有變化時寄信給我（每天晚上 22:30 後一封）</label>}

@@ -21,10 +21,10 @@ func TestDispositionDay(t *testing.T) {
 	if out := call("GET", "/disposition", nil, 200); out["date"] != nil || len(out["watch"].([]any)) != 0 {
 		t.Fatal("nothing computed yet", out)
 	}
-	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('3051','力特','twse','stock'),('2485','兆赫','twse','stock'),('8155','博智','tpex','stock'),('6213','聯茂','twse','stock')`)
+	f.sql(t, `INSERT INTO instruments(symbol,name,market,kind) VALUES('3051','力特','twse','stock'),('2485','兆赫','twse','stock'),('8155','博智','tpex','stock'),('6213','聯茂','twse','stock'),('3052','力特光電','tpex','stock')`)
 	f.sql(t, `INSERT INTO calendar(market,date,is_open,source) SELECT 'all',d::date,extract(isodow FROM d)<6,'test' FROM generate_series('2026-12-01'::date,'2026-12-11'::date,interval '1 day') d`)
 	// The days ahead are in the holiday schedule only.
-	f.sql(t, `INSERT INTO market_calendar(date,is_open,night_open,source) SELECT d::date,extract(isodow FROM d)<6,false,'test' FROM generate_series('2026-12-01'::date,'2026-12-31'::date,interval '1 day') d
+	f.sql(t, `INSERT INTO market_calendar(date,is_open,night_open,source) SELECT d::date,extract(isodow FROM d)<6,false,'test' FROM generate_series('2026-12-01'::date,'2027-01-31'::date,interval '1 day') d
  ON CONFLICT(date) DO UPDATE SET is_open=excluded.is_open`)
 	f.sql(t, fmt.Sprintf(`INSERT INTO watchlists(user_id,symbol) VALUES(%d,'2485')`, f.uid))
 	f.sql(t, `INSERT INTO exchange_dispositions(market,announced_on,symbol,name,condition,measure,period_start,period_end,repeat,day_trade,match_minutes,prepay,content) VALUES
@@ -39,6 +39,15 @@ func TestDispositionDay(t *testing.T) {
  ('2026-12-11','v1','3051','twse','力特','{ten6}',false,false,'十日內五次','高',1,'{}','{}')`)
 	f.sql(t, `INSERT INTO disposition_watch_days(date,version,signature,row_count) VALUES('2026-12-10','v1','x',2),('2026-12-11','v1','y',2)`)
 	f.sql(t, `INSERT INTO exchange_attention(market,date,symbol,name,clauses,counted,description) VALUES('twse','2026-12-11','2485','兆赫','{1}',true,'漲幅達34.04%﹝第一款﹞')`)
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES
+ ('TaiwanStockMarginPurchaseShortSale','2330','2026-12-11','test','{"Note":" "}',1),
+ ('TaiwanStockMarginPurchaseShortSale','3051','2026-12-11','test','{"Note":"OX "}',1),
+ ('TaiwanStockMarginPurchaseShortSale','6213','2026-12-11','test','{"Note":"@ "}',1),
+ ('TaiwanStockMarginPurchaseShortSale','8155','2026-12-11','test','{"Note":"11     C"}',1),
+ ('TaiwanStockMarginPurchaseShortSale','2485','2026-12-10','test','{"Note":""}',1),
+ ('TaiwanStockMarginShortSaleSuspension','3051','2026-12-14','test','{"end_date":"2026-12-18","reason":"股東常會"}',1),
+ ('TaiwanStockMarginShortSaleSuspension','6213','2026-12-23','test','{"end_date":"2026-12-29","reason":"除息"}',1),
+ ('TaiwanStockMarginShortSaleSuspension','6213','2026-06-23','test','{"end_date":"2026-06-29","reason":"除息"}',1)`)
 
 	out := call("GET", "/disposition?date=2026-12-11", nil, 200)
 	if out["date"] != "2026-12-11" || out["next"] != "2026-12-14" {
@@ -88,6 +97,86 @@ func TestDispositionDay(t *testing.T) {
 	if m := out["mail"].(map[string]any); m["enabled"] != true || m["site"] != false {
 		t.Fatal(m)
 	}
+	// Each stock's disposition before: 聯茂's second came 4 business days
+	// after its first (a repeat), two in the year. 力特's latest is the one
+	// announced that day, starting next: one announced on 12/14 would be a
+	// repeat up to the 29th business day after it, 2027-01-21. 兆赫 has none.
+	for _, a := range active {
+		if m := a.(map[string]any); m["symbol"] == "6213" {
+			if fmt.Sprint(m["previous"]) != "map[announced_on:2026-12-01 condition:連續三次 end:2026-12-08 gap:4 repeat:false start:2026-12-02]" || m["year_count"].(float64) != 2 {
+				t.Fatal(m["previous"], m["year_count"])
+			}
+		}
+	}
+	if p := watch[0].(map[string]any); fmt.Sprint(p["last_disposition"]) != "map[announced_on:2026-12-11 condition:連續三次 end:2026-12-18 ended:0 repeat:false repeat_next:true repeat_until:2027-01-21 start:2026-12-14 state:upcoming]" ||
+		p["year_count"].(float64) != 1 {
+		t.Fatal(p["last_disposition"], p["year_count"])
+	}
+	if zh["last_disposition"] != nil || zh["year_count"].(float64) != 0 {
+		t.Fatal(zh["last_disposition"], zh["year_count"])
+	}
+
+	// 融資融券 by the margin day (2330's, 12/11): 力特 stops both, its 股東常會
+	// stop (停券) ahead; 聯茂 on 融資分配 with a 除息 stop later; 兆赫 had no
+	// record on 12/11, not a margin security.
+	credit := func(m map[string]any) map[string]any { return m["credit"].(map[string]any) }
+	for _, a := range active {
+		m := a.(map[string]any)
+		c := credit(m)
+		switch m["symbol"] {
+		case "3051":
+			if c["note"] != "OX " || c["eligible"] != true || c["date"] != "2026-12-11" || fmt.Sprint(c["stops"]) != "[map[end:2026-12-18 reason:股東常會 start:2026-12-14]]" {
+				t.Fatal(c)
+			}
+		case "6213":
+			if c["note"] != "@ " || fmt.Sprint(c["stops"]) != "[map[end:2026-12-29 reason:除息 start:2026-12-23]]" {
+				t.Fatal(c)
+			}
+		case "8155":
+			if c["note"] != "11     C" || c["eligible"] != true {
+				t.Fatal(c)
+			}
+		}
+	}
+	if c := credit(zh); c["eligible"] != false || c["known"] != true || c["date"] != "2026-12-10" {
+		t.Fatal(c)
+	}
+
+	// A stock's record by a day: 聯茂's two, newest first with the business
+	// days from the one before, still running on 12/11, a repeat if announced
+	// the next day.
+	h := call("GET", "/disposition/history?q=聯茂&date=2026-12-11", nil, 200)
+	if fmt.Sprint(h["stock"]) != "map[market:twse name:聯茂 symbol:6213]" || h["date"] != "2026-12-11" {
+		t.Fatal(h["stock"], h["date"])
+	}
+	list := h["dispositions"].([]any)
+	if len(list) != 2 || list[0].(map[string]any)["gap"].(float64) != 4 || list[1].(map[string]any)["gap"] != nil ||
+		list[0].(map[string]any)["days"].(float64) != 7 || list[0].(map[string]any)["repeat"] != true {
+		t.Fatal(list)
+	}
+	if s := h["summary"].(map[string]any); s["total"].(float64) != 2 || s["year"].(float64) != 2 || s["repeat_next"] != true ||
+		s["repeat_until"] != "2027-01-15" || s["active"] != true || s["next"] != "2026-12-14" || s["attention"].(float64) != 0 {
+		t.Fatal(s)
+	}
+	// 兆赫 by its code: no disposition, one counted attention.
+	h = call("GET", "/disposition/history?q=2485&date=2026-12-11", nil, 200)
+	if s := h["summary"].(map[string]any); len(h["dispositions"].([]any)) != 0 || s["attention"].(float64) != 1 || s["counted"].(float64) != 1 ||
+		s["repeat_next"] != nil || s["since"] != "2026-12-01" {
+		t.Fatal(h)
+	}
+	// An exact name wins; part of two names asks which; none is not found.
+	if h := call("GET", "/disposition/history?q=力特&date=2026-12-11", nil, 200); fmt.Sprint(h["stock"]) != "map[market:twse name:力特 symbol:3051]" {
+		t.Fatal(h)
+	}
+	if h := call("GET", "/disposition/history?q=力&date=2026-12-11", nil, 200); len(h["choices"].([]any)) != 2 || h["stock"] != nil {
+		t.Fatal(h)
+	}
+	if c := call("GET", "/disposition/history?q=3051&date=2026-12-11", nil, 200)["credit"].(map[string]any); c["note"] != "OX " || c["eligible"] != true {
+		t.Fatal(c)
+	}
+	call("GET", "/disposition/history?q=9999", nil, 404)
+	call("GET", "/disposition/history?q=", nil, 400)
+	call("GET", "/disposition/history?q=2485&date=12-11", nil, 400)
 	// Without a date the latest computed day; a weekend asks for Friday's.
 	if out := call("GET", "/disposition?date=2026-12-13", nil, 200); out["date"] != "2026-12-11" {
 		t.Fatal(out["date"])

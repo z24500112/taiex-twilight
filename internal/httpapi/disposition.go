@@ -68,14 +68,29 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
 		StartsNext   bool   `json:"starts_next"`
 		Remaining    int    `json:"remaining"`
 		Watched      bool   `json:"watched"`
+		// Previous is the stock's disposition before this one, with the
+		// business days from its announcement to this one's (gap): 29 or
+		// fewer make this one a repeat.
+		Previous json.RawMessage `json:"previous"`
+		// Year counts the stock's dispositions announced in the year to the day.
+		Year int `json:"year_count"`
+		// Credit is its 融資融券 status (creditSQL).
+		Credit json.RawMessage `json:"credit"`
 	}
+	margin := s.marginDay(ctx, day)
 	rows, err := s.S.DB.Query(ctx, `SELECT d.symbol,COALESCE(i.name,d.name),d.market,d.announced_on::text,d.condition,d.measure,d.period_start::text,d.period_end::text,
  d.repeat,d.day_trade,d.match_minutes,d.prepay,d.period_start>$1::date,
  (SELECT count(*) FROM market_calendar c WHERE c.is_open AND c.date BETWEEN GREATEST($1::date,d.period_start) AND d.period_end)::int,
- EXISTS(SELECT 1 FROM watchlists x WHERE x.user_id=$2 AND x.symbol=d.symbol) OR EXISTS(SELECT 1 FROM watchlist_group_members x WHERE x.user_id=$2 AND x.symbol=d.symbol)
+ EXISTS(SELECT 1 FROM watchlists x WHERE x.user_id=$2 AND x.symbol=d.symbol) OR EXISTS(SELECT 1 FROM watchlist_group_members x WHERE x.user_id=$2 AND x.symbol=d.symbol),
+ (SELECT jsonb_build_object('announced_on',p.announced_on,'start',p.period_start,'end',p.period_end,'condition',p.condition,'repeat',p.repeat,
+  'gap',(SELECT count(*) FROM market_calendar c WHERE c.is_open AND c.date>p.announced_on AND c.date<=d.announced_on))
+  FROM exchange_dispositions p WHERE p.symbol=d.symbol AND p.condition NOT LIKE '%公司債%' AND (p.announced_on,p.period_start)<(d.announced_on,d.period_start)
+  ORDER BY p.announced_on DESC,p.period_start DESC LIMIT 1),
+ (SELECT count(*) FROM exchange_dispositions y WHERE y.symbol=d.symbol AND y.condition NOT LIKE '%公司債%' AND y.announced_on>$1::date-365 AND y.announced_on<=$1::date)::int,
+ `+creditSQL("d.symbol", "$1::date", "$3")+`
  FROM exchange_dispositions d JOIN instruments i ON i.symbol=d.symbol AND i.kind IN ('stock','etf')
  WHERE d.announced_on<=$1::date AND d.period_end>=$1::date AND d.condition NOT LIKE '%公司債%'
- ORDER BY d.period_start>$1::date DESC,d.period_end,d.symbol`, day, uid)
+ ORDER BY d.period_start>$1::date DESC,d.period_end,d.symbol`, day, uid, margin)
 	if err != nil {
 		s.dbError(w, err)
 		return
@@ -84,7 +99,7 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
 	for rows.Next() {
 		var a active
 		if err = rows.Scan(&a.Symbol, &a.Name, &a.Market, &a.Announced, &a.Condition, &a.Measure, &a.Start, &a.End, &a.Repeat, &a.DayTrade,
-			&a.MatchMinutes, &a.Prepay, &a.StartsNext, &a.Remaining, &a.Watched); err != nil {
+			&a.MatchMinutes, &a.Prepay, &a.StartsNext, &a.Remaining, &a.Watched, &a.Previous, &a.Year, &a.Credit); err != nil {
 			rows.Close()
 			s.dbError(w, err)
 			return
@@ -109,15 +124,32 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
 		Last       *string         `json:"last_attention"`
 		LastText   *string         `json:"last_description"`
 		Disposed   bool            `json:"disposed_next"`
+		// LastDisposition is the stock's latest disposition announced by the
+		// day: the business days since it ended (ended), the last day a new
+		// one would be a repeat (repeat_until, the 29th business day after
+		// its announcement) and whether the next day's would be (repeat_next).
+		LastDisposition json.RawMessage `json:"last_disposition"`
+		Year            int             `json:"year_count"`
+		Credit          json.RawMessage `json:"credit"`
 	}
 	rows, err = s.S.DB.Query(ctx, `SELECT w.symbol,COALESCE(i.name,w.name),w.market,w.routes,w.needs_first,w.official,w.situation,w.level,w.distance,w.thresholds,w.evidence,
  EXISTS(SELECT 1 FROM watchlists x WHERE x.user_id=$2 AND x.symbol=w.symbol) OR EXISTS(SELECT 1 FROM watchlist_group_members x WHERE x.user_id=$2 AND x.symbol=w.symbol),
  a.date::text,a.description,
- EXISTS(SELECT 1 FROM exchange_dispositions d WHERE d.symbol=w.symbol AND d.announced_on=$3::date AND d.condition NOT LIKE '%公司債%')
+ EXISTS(SELECT 1 FROM exchange_dispositions d WHERE d.symbol=w.symbol AND d.announced_on=$3::date AND d.condition NOT LIKE '%公司債%'),
+ CASE WHEN p.symbol IS NOT NULL THEN jsonb_build_object('announced_on',p.announced_on,'start',p.period_start,'end',p.period_end,'condition',p.condition,'repeat',p.repeat,
+  'state',CASE WHEN p.period_start>w.date THEN 'upcoming' WHEN p.period_end>=w.date THEN 'active' ELSE 'ended' END,
+  'ended',(SELECT count(*) FROM market_calendar c WHERE c.is_open AND c.date>p.period_end AND c.date<=w.date),
+  'repeat_until',u.date,'repeat_next',$3::date IS NOT NULL AND
+  (SELECT count(*) FROM market_calendar c WHERE c.is_open AND c.date>p.announced_on AND c.date<=$3::date)<=29) END,
+ (SELECT count(*) FROM exchange_dispositions y WHERE y.symbol=w.symbol AND y.condition NOT LIKE '%公司債%' AND y.announced_on>w.date-365 AND y.announced_on<=w.date)::int,
+ `+creditSQL("w.symbol", "w.date", "$5")+`
  FROM disposition_watch w LEFT JOIN instruments i ON i.symbol=w.symbol
  LEFT JOIN LATERAL(SELECT date,description FROM exchange_attention a WHERE a.symbol=w.symbol AND a.date<=w.date ORDER BY a.date DESC LIMIT 1) a ON true
+ LEFT JOIN LATERAL(SELECT * FROM exchange_dispositions p WHERE p.symbol=w.symbol AND p.condition NOT LIKE '%公司債%' AND p.announced_on<=w.date
+  ORDER BY p.announced_on DESC,p.period_start DESC LIMIT 1) p ON true
+ LEFT JOIN LATERAL(SELECT c.date FROM market_calendar c WHERE c.is_open AND c.date>p.announced_on ORDER BY c.date OFFSET 28 LIMIT 1) u ON true
  WHERE w.date=$1::date AND w.version=$4
- ORDER BY array_position(ARRAY['高','中','低'],w.level),w.distance NULLS LAST,w.symbol`, day, uid, next, alg.ID)
+ ORDER BY array_position(ARRAY['高','中','低'],w.level),w.distance NULLS LAST,w.symbol`, day, uid, next, alg.ID, margin)
 	if err != nil {
 		s.dbError(w, err)
 		return
@@ -126,7 +158,7 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
 	for rows.Next() {
 		var x watch
 		if err = rows.Scan(&x.Symbol, &x.Name, &x.Market, &x.Routes, &x.NeedsFirst, &x.Official, &x.Situation, &x.Level, &x.Distance,
-			&x.Thresholds, &x.Evidence, &x.Watched, &x.Last, &x.LastText, &x.Disposed); err != nil {
+			&x.Thresholds, &x.Evidence, &x.Watched, &x.Last, &x.LastText, &x.Disposed, &x.LastDisposition, &x.Year, &x.Credit); err != nil {
 			rows.Close()
 			s.dbError(w, err)
 			return
