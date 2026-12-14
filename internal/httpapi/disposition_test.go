@@ -47,7 +47,8 @@ func TestDispositionDay(t *testing.T) {
  ('TaiwanStockMarginPurchaseShortSale','2485','2026-12-10','test','{"Note":""}',1),
  ('TaiwanStockMarginShortSaleSuspension','3051','2026-12-14','test','{"end_date":"2026-12-18","reason":"股東常會"}',1),
  ('TaiwanStockMarginShortSaleSuspension','6213','2026-12-23','test','{"end_date":"2026-12-29","reason":"除息"}',1),
- ('TaiwanStockMarginShortSaleSuspension','6213','2026-06-23','test','{"end_date":"2026-06-29","reason":"除息"}',1)`)
+ ('TaiwanStockMarginShortSaleSuspension','6213','2026-06-23','test','{"end_date":"2026-06-29","reason":"除息"}',1),
+ ('TaiwanStockMarginShortSaleSuspension','6213','2026-12-04','test','{"end_date":"","reason":"減資"}',1)`)
 
 	out := call("GET", "/disposition?date=2026-12-11", nil, 200)
 	if out["date"] != "2026-12-11" || out["next"] != "2026-12-14" {

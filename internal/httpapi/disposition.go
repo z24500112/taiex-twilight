@@ -107,6 +107,12 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
 		actives = append(actives, a)
 	}
 	rows.Close()
+	// A query failing while it runs ends the rows without a row: say so
+	// rather than show an empty list.
+	if err = rows.Err(); err != nil {
+		s.dbError(w, err)
+		return
+	}
 
 	type watch struct {
 		Symbol     string          `json:"symbol"`
@@ -166,6 +172,10 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
 		watches = append(watches, x)
 	}
 	rows.Close()
+	if err = rows.Err(); err != nil {
+		s.dbError(w, err)
+		return
+	}
 
 	// Each level's history: the days before the latest computed one, and
 	// whether the stock was announced for disposition the next business day.

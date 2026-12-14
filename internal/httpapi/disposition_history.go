@@ -113,6 +113,10 @@ func (s *Server) dispositionHistory(w http.ResponseWriter, r *http.Request) {
 		dispositions[len(dispositions)-1].Gap = &gap
 	}
 	rows.Close()
+	if err = rows.Err(); err != nil {
+		s.dbError(w, err)
+		return
+	}
 	if n := len(dispositions); n > 0 && n < 200 {
 		dispositions[n-1].Gap = nil
 	}
@@ -151,6 +155,10 @@ func (s *Server) dispositionHistory(w http.ResponseWriter, r *http.Request) {
 		attentions = append(attentions, x)
 	}
 	rows.Close()
+	if err = rows.Err(); err != nil {
+		s.dbError(w, err)
+		return
+	}
 
 	summary := map[string]any{"total": len(dispositions), "attention": len(attentions), "counted": counted, "since": since}
 	var year int
@@ -195,7 +203,9 @@ func (s *Server) dispositionHistory(w http.ResponseWriter, r *http.Request) {
 // on TPEx, * and A～D with digits for a lowered margin ratio), the record's
 // date, whether the stock had one on the margin data's day (eligible: a
 // stock without is not a margin-trading security), and its short-sale stops
-// (停券, start being the last day to cover) not over by the day. sym and day
+// (停券, start being the last day to cover) not over by the day; a stop
+// without an end date (448 so far, mostly 股東常會, 減資, 現金增資) is left
+// out, its stop being in the notes (X) while it runs. sym and day
 // are SQL expressions of the query; marginDay the parameter holding the
 // margin data's latest day by the day (marginDay), none when unknown.
 func creditSQL(sym, day, marginDay string) string {
@@ -203,7 +213,7 @@ func creditSQL(sym, day, marginDay string) string {
  'eligible',m.date IS NOT NULL AND m.date>=` + marginDay + `::date,
  'stops',COALESCE((SELECT jsonb_agg(jsonb_build_object('start',s.date,'end',s.payload->>'end_date','reason',s.payload->>'reason') ORDER BY s.date)
   FROM dataset_records s WHERE s.dataset='TaiwanStockMarginShortSaleSuspension' AND s.symbol=` + sym + `
-  AND (s.payload->>'end_date')::date>` + day + ` AND s.date<=` + day + `+60),'[]'::jsonb))
+  AND CASE WHEN s.payload->>'end_date'~'^\d{4}-\d{2}-\d{2}$' THEN (s.payload->>'end_date')::date END>` + day + ` AND s.date<=` + day + `+60),'[]'::jsonb))
  FROM (SELECT 1) one LEFT JOIN LATERAL(SELECT r.date,r.payload->>'Note' note FROM dataset_records r
   WHERE r.dataset='TaiwanStockMarginPurchaseShortSale' AND r.symbol=` + sym + ` AND r.date<=` + day + ` ORDER BY r.date DESC LIMIT 1) m ON true)`
 }
