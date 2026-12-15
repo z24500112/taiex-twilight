@@ -197,7 +197,8 @@ const exact = name => ({name, exact: true})
     assert.equal(await records.count(), listed.items.length)
     // Compared without white space: a cell's second line and its tag sit beside the text.
     const flat = text => text.replace(/\s+/g, '')
-    const cells = row => row.locator('td').evaluateAll(tds => tds.map(td => td.innerText.replace(/\s+/g, '')))
+    // Columns: 編號, 名稱, 執行時間, 分析日期, 條件, 結果 (名稱 since 2026-12-13): 執行時間 is left out.
+    const cells = row => row.locator('td').evaluateAll(tds => tds.map(td => td.innerText.replace(/\s+/g, '')).filter((_, i) => i !== 2))
     const range = flat(`${first.days[0].date} ～ ${first.days[4].date} 5 個交易日`)
     let shown = await cells(records.nth(0))
     assert.equal(shown[0], `#${child.id}目前查看`)
@@ -225,7 +226,7 @@ const exact = name => ({name, exact: true})
     await page.locator('.screening-history tbody tr').first().waitFor()
     await page.evaluate(() => localStorage.removeItem('twstock:screening-history'))
     // The refinement again, for the checks below.
-    await page.locator('.screening-history tbody tr').first().getByRole('button').click()
+    await page.locator('.screening-history tbody tr').first().getByRole('button', {name: /^開啟選股結果/}).click()
     await result.getByRole('heading', {name: '二次篩選結果 #' + child.id, exact: true}).waitFor()
 
     // The day's own buttons still work on the day on screen.

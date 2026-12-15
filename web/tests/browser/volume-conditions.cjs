@@ -10,7 +10,7 @@ const fs=require('node:fs');
   await page.goto('http://127.0.0.1:8081/');
   await page.getByRole('button',{name:'快速選股',exact:true}).click();
   const editor=page.locator('.screener-editor');await editor.waitFor();
-  const root=editor.locator(':scope > .condition-group');
+  const root=editor.locator('.condition-editor > .condition-group');
   const options=await root.getByLabel('欄位或常數').first().locator('option').evaluateAll(els=>els.map(e=>({id:e.value,text:e.textContent})));
   const chips=options.filter(o=>/^volume_sma(5_pct|5_lots|20_lots)$/.test(o.id));
   assert.equal(chips.length,3);assert.equal(new Set(chips.map(o=>o.id)).size,3);

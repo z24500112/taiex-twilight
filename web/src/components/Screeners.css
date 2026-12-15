@@ -134,3 +134,108 @@
 .quick-apply .quick-apply-item small { font-size: 11px; line-height: 1.5; color: var(--muted); white-space: normal; }
 .quick-apply .horn-lookback { margin: 4px 0 0 32px; font-size: 12px; }
 .quick-apply > footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* 快速選股 layout (2026-12-15): the editor in numbered parts with 開始選股
+   always in reach, the result before the record list, summary cards, a day
+   chart for date ranges and the long conditions folded to two lines. */
+.screener-editor.panel { overflow: visible; }
+.screener-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin-bottom: 12px; }
+.screener-head .screener-name { flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.screener-head .screener-name input { margin: 0; min-height: 38px; }
+.screener-save { display: flex; flex-wrap: wrap; gap: 8px; }
+.screener-editor .research-readonly { margin: 0 0 12px; }
+.screener-step { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.screener-step > header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px 16px; border-bottom: 1px solid var(--n-29); }
+.screener-step > header h3 { margin: 0; font-size: 14px; }
+.screener-step-n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--n-32); color: var(--gold-82); font-size: 12px; font-weight: 650; flex: none; }
+.screener-step-note { margin-left: auto; min-width: 0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; text-align: right; }
+.screener-step-body { display: grid; gap: 12px; padding: 14px 16px; min-width: 0; }
+.screener-step-body > * { min-width: 0; }
+.screener-step-body .strategy-fields { margin: 0; }
+.screener-step-body .horn-shortcuts { margin: 0; }
+.screener-step-body .condition-summary { margin: 0; }
+.screener-scope-row { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 8px 12px; }
+.screener-row-label { font-size: 12px; color: var(--muted); }
+/* 股本級距 reads like the rows above it: its name in the label column. */
+.screener-step-body .capital-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.screener-step-body .capital-filter legend { float: left; width: 64px; margin: 0; padding: 0; font-size: 12px; color: var(--muted); }
+.screener-step-body .screener-watch-scope { margin: 0 0 0 76px; }
+.screener-step-body .strategy-fields.screener-symbols { grid-template-columns: minmax(0, 1fr); }
+.screener-field-notes > summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+.screener-field-notes p { margin: 8px 0 0; }
+.screener-sort-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; align-items: start; gap: 12px; }
+.screener-sort-row > label { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.screener-sort-row select { width: 100%; min-height: 38px; }
+.screener-sort-operand { min-width: 0; }
+.screener-sort-operand .operand-card > label { margin-bottom: 0; }
+.screener-bridge { margin: 4px 0 12px; }
+.screener-bridge > summary { cursor: pointer; font-size: 13px; padding: 4px 0; }
+.screener-bridge .strategy-fields { margin-top: 10px; }
+.screener-runbar { position: sticky; bottom: 0; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  margin: 8px -20px -20px; padding: 12px 20px; border-top: 1px solid var(--line); border-radius: 0 0 9px 9px; background: var(--panel); box-shadow: 0 -10px 18px -14px var(--shade-00-a53); }
+.screener-runbar-text { display: grid; gap: 2px; min-width: 0; }
+.screener-runbar-text b { font-size: 13px; }
+.screener-runbar-text span { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.screener-runbar-text .small-note { margin: 2px 0 0; color: var(--gold-82); }
+.screener-runbar .primary { min-width: 140px; }
+
+.screening-state { font-size: 12px; color: var(--muted); }
+.screening-state.running { color: var(--gold-82); }
+.screening-state.done { color: var(--green-79, var(--muted)); }
+.screening-progress { height: 4px; margin: -6px 0 14px; border-radius: 4px; background: var(--n-34b); overflow: hidden; }
+.screening-progress i { display: block; height: 100%; background: var(--accent); transition: width .4s; }
+.screening-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 10px; margin: 0 0 14px; }
+.screening-card { display: grid; align-content: start; gap: 4px; min-width: 0; margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; background: var(--n-24); text-align: left; color: inherit; }
+.screening-card > span { font-size: 12px; color: var(--muted); }
+.screening-card > b { font-size: 20px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+.screening-card > small { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.screening-card-date { grid-column: span 2; }
+.screening-card-date > b { font-size: 16px; }
+button.screening-card { cursor: pointer; justify-content: stretch; }
+button.screening-card:hover { border-color: var(--n-48); }
+button.screening-card.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+button.screening-card.is-matched > b { color: var(--accent); }
+.screening-days { margin: 0 0 14px; padding: 10px 12px 4px; border: 1px solid var(--line); border-radius: 9px; }
+.screening-days-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.screening-days-head b { font-size: 13px; }
+.screening-days-head .small-note { margin: 0; }
+.screening-days-head label { display: flex; align-items: center; gap: 8px; margin: 0 0 0 auto; }
+.screening-days-head select { max-width: 100%; }
+.screening-condition { margin: 0 0 12px; }
+.screening-condition-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.screening-condition-text .refine-summary { display: contents; }
+.screening-condition-text .condition-summary { margin: 0; line-height: 1.7; }
+.screening-condition.open .screening-condition-text { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.screening-condition .link-button { margin-top: 4px; font-size: 12px; }
+.screening-message { margin: 0 0 8px; }
+.screening-action-groups { display: grid; gap: 10px; margin: 0 0 14px; }
+.screening-action-groups .screener-actions { margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 9px; }
+.screening-action-groups .range-actions { border-style: dashed; margin-top: 0; }
+.screening-action-groups .screener-actions > b { flex-basis: 100%; font-size: 13px; font-weight: 600; }
+.screening-action-groups .small-note { margin: 0; }
+.screening-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 16px; margin: 0 0 10px; }
+.screening-toolbar .task-toolbar { margin: 0; padding: 0; border: 0; }
+.screening-toolbar .screening-export { margin: 0; align-items: flex-end; }
+.screening-export-formats { display: inline-flex; gap: 6px; }
+.screening-export-formats button { padding: 7px 12px; }
+.screening-empty { display: grid; gap: 6px; margin: 12px 0; padding: 18px; border: 1px dashed var(--line); border-radius: 9px; text-align: center; }
+.screening-empty b { font-size: 14px; font-weight: 600; }
+.screening-empty span { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+@container (max-width: 720px) {
+  .screener-sort-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .screener-sort-operand { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 640px) {
+  .screener-step > header, .screener-step-body { padding-inline: 12px; }
+  .screener-step-note { flex-basis: 100%; margin-left: 32px; text-align: left; }
+  .screener-scope-row { grid-template-columns: minmax(0, 1fr); }
+  .screener-step-body .capital-filter { flex-wrap: wrap; }
+  .screener-step-body .screener-watch-scope { margin-left: 0; }
+  .screener-runbar { margin: 8px -17px -17px; padding: 10px 14px; }
+  .screener-runbar .primary { flex: 1 1 100%; }
+  .screening-card-date { grid-column: 1 / -1; }
+  .screening-days-head label { margin-left: 0; flex-basis: 100%; }
+  .screening-days-head select { flex: 1; }
+  .screening-toolbar { align-items: stretch; }
+}

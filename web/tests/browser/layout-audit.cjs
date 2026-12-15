@@ -185,6 +185,36 @@ const scenes = [
     await page.locator('.research-table').getByRole('button', {name: /驗收補資料回測/}).click()
     await page.locator('.backtest-result .fill-progress').waitFor(); await settle(page)
   }},
+  {name: '回測結果-分享與留言', open: async page => {
+    await openPage(page, '回測結果')
+    await page.locator('.research-table').getByRole('button', {name: /驗收均線回測/}).click()
+    const thread = page.locator('.backtest-comments')
+    await thread.locator('li').first().waitFor(); await thread.scrollIntoViewIfNeeded(); await settle(page)
+  }},
+  {name: '回測結果-他人分享', open: async page => {
+    await openPage(page, '回測結果')
+    await page.getByRole('tab', {name: /^他人分享/}).click()
+    await page.locator('.shared-backtests').getByRole('button', {name: /驗收兩套回測/}).click()
+    await page.locator('.backtest-owner').waitFor(); await page.locator('.backtest-version').scrollIntoViewIfNeeded(); await settle(page)
+  }},
+  {name: '快速選股-單日結果', open: async page => {
+    await openPage(page, '快速選股')
+    await page.getByRole('button', exact('開始選股')).click()
+    await page.locator('.screening-result .screening-cards').waitFor()
+    await page.locator('.screening-result .screening-state.done').waitFor({timeout: 60000}); await settle(page)
+  }},
+  {name: '快速選股-日期區間結果', open: async page => {
+    await openPage(page, '快速選股')
+    await page.getByLabel('日期模式').selectOption('recent')
+    await page.getByLabel(/^天數/).selectOption('5')
+    await page.getByRole('button', exact('開始選股')).click()
+    await page.locator('.screening-result .screening-days canvas').waitFor()
+    await page.locator('.screening-result .screening-state.done').waitFor({timeout: 60000}); await settle(page)
+  }},
+  {name: '快速選股-編輯區操作列', open: async page => {
+    await openPage(page, '快速選股')
+    await page.locator('.screener-step').nth(2).scrollIntoViewIfNeeded(); await settle(page)
+  }},
   {name: '對話框-快速套用', open: async page => { await openPage(page, '快速選股'); await page.getByRole('button', exact('快速套用')).click(); await page.getByRole('dialog', {name: '快速套用條件'}).waitFor(); await settle(page) }},
   {name: '對話框-我的帳號', open: async page => { await page.getByRole('button', {name: /我的帳號/}).first().click(); await settle(page) }},
   {name: '選單-樣式', open: async page => { await page.locator('.topbar .theme-more').click(); await page.getByRole('menu', {name: '樣式'}).waitFor() }},

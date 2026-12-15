@@ -3,7 +3,7 @@ import { CapitalFilter,CapitalValue } from './Capital'
 import { AdminOnly } from './AdminOnly'
 import {formatConditionValue,fieldEvidenceText} from '../conditions'
 import {publicText} from '../display'
-import React,{useEffect,useRef,useState} from 'react'
+import React,{useEffect,useMemo,useRef,useState} from 'react'
 // The Pine Screener calculates on the server, so every build offers it.
 const PineScreener=React.lazy(()=>import('./PineScreener'))
 import {api,post,fmt,pct,today,labels,type Row} from '../api'
@@ -15,6 +15,8 @@ import { ScreeningRefineDialog, splitRefinement, type RefineSource } from './Scr
 import { ScreeningWatchDialog, type ScreeningWatchSource } from './ScreeningWatchDialog'
 import { ScreeningHistory } from './ScreeningHistory'
 import './Screeners.css'
+import { EChart } from './EChart'
+import { tone } from '../theme-colors'
 import {GroupChoices} from './WatchGroups'
 import {applyShortcuts,hornFields,groupRoot,clean,describe,operandText,conditionError,foreignTrustShortcuts,type Condition} from '../conditions'
 import { QuickApplyDialog, appliedShortcutNames } from './QuickApplyDialog'
@@ -143,7 +145,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const startRun=()=>act(async()=>{
 
    const r=await post('/screening-runs',screenRequest())
-   selectRun(r.id);notify(`快速選股 #${r.id} 已排入工作 #${r.job_id}`)
+   selectRun(r.id);setOpened(n=>n+1);notify(`快速選股 #${r.id} 已排入工作 #${r.job_id}`)
  })
  const download=async(format:string)=>{
    setExporting(true);setExportError('')
@@ -173,70 +175,114 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
    {!!x.symbols?.length&&<p>指定代號：{x.symbols.join('、')}</p>}
    <p>條件：{x.condition?describe(groupRoot(x.condition),fields as any)||'無':'無'}</p>
  </>}
- return <>{modes}<div className="strategy-layout"><aside className="strategy-list panel"><button onClick={fresh}>＋新增選股範本</button>{templates.data?.items?.map((s:Row)=><button key={s.id} className={id===s.id?'selected':''} onClick={()=>{setId(s.id);setName(s.name);load(s.definition)}}>{s.name}{s.shared_at&&<span className="shared-tag">已分享</span>}</button>)}
+ const leaves=(c?:Condition):number=>!c?0:c.children?.length?c.children.reduce((n,x)=>n+leaves(x),0):c.op&&!['and','or','not'].includes(c.op)?1:0
+ const conditionCount=leaves(d.condition)
+ const dateText=dateMode==='latest'?'最新正式資料日':dateMode==='single'?(date||'未選日期'):dateMode==='recent'?`最近 ${recentDays} 個交易日`:(start&&end?`${start}～${end}`:'未選區間')
+ const scopeText=d.watch_only?(groupIds?`自選群組 ${groupIds.length} 個`:'全部自選股'):d.markets.map((m:string)=>labels[m]||m).join('、')||'未選市場'
+ const runReason=dateError||error||(!d.markets.length?'請至少選擇一個市場':'')
+ const state=progress.data?.state as string|undefined
+ const running=!!state&&!['completed','completed_with_errors'].includes(state)
+ const statusCounts:[string,string][]=[['matched','符合'],['unmatched','未符合'],['unknown','未知'],['','全部']]
+ return <>{modes}<div className="strategy-layout screener-layout"><aside className="strategy-list panel"><button onClick={fresh}>＋新增選股範本</button>{templates.data?.items?.map((s:Row)=><button key={s.id} className={id===s.id?'selected':''} onClick={()=>{setId(s.id);setName(s.name);load(s.definition)}}>{s.name}{s.shared_at&&<span className="shared-tag">已分享</span>}</button>)}
  <SharedButton kind="screeners" noun="範本" summary={sharedSummary} onCopied={(copy,copied)=>act(async()=>{const t=await api<Row>(`/screeners/${copy}`);setId(t.id);setName(t.name);load(t.definition);templates.reload();setMessage(`已複製「${copied}」到你的選股範本`)})}/></aside><section className="screener-editor panel" ref={editor} tabIndex={-1} aria-label="選股條件編輯器">
- <AdminOnly><p className="research-readonly">正式日線選股 · 使用已匯入資料。缺少公告證據的財報、營收及未完成資料列為未知。</p></AdminOnly><div className="strategy-fields"><label>範本名稱<input value={name} maxLength={100} onChange={e=>setName(e.target.value)}/></label>
- <>
-   <label>日期模式<select value={dateMode} onChange={e=>setDateMode(e.target.value as typeof dateMode)}>
-     <option value="latest">最新正式資料日</option><option value="single">指定單日</option><option value="range">日期區間</option><option value="recent">固定天數（最後開盤日往前）</option>
-   </select></label>
-   {dateMode==='single'&&<label>分析日期<input type="date" value={date} max={today()} onChange={e=>setDate(e.target.value)}/></label>}
-   {dateMode==='recent'&&<><label>天數<select value={recentDays} onChange={e=>setRecentDays(Number(e.target.value))}>
-     {[5,10,20,30,60,90,120].map(n=><option key={n} value={n}>{n} 個交易日</option>)}
-   </select></label>
-   <p className="small-note recent-span" role="status">{recentSpan.data?`${recentSpan.data.start} ～ ${recentSpan.data.end} · ${recentSpan.data.count} 個交易日`:recentSpan.error||'計算日期中…'}</p></>}
-   {dateMode==='range'&&<><label>選股起日<input type="date" value={start} max={end||today()} onChange={e=>setStart(e.target.value)}/></label>
-   <label>選股迄日<input type="date" value={end} min={start} max={today()} onChange={e=>setEnd(e.target.value)}/></label></>}
- </>
- <label>指定代號（逗號或空格分隔）<input value={symbolText} onChange={e=>{setSymbolText(e.target.value);setD({...d,symbols:e.target.value.split(/[,，\s]+/).filter(Boolean)})}}/></label></div><div className="condition-scope">{['twse','tpex','emerging'].map(m=><label key={m}><input type="checkbox" checked={d.markets.includes(m)} onChange={e=>setD({...d,markets:e.target.checked?[...d.markets,m]:d.markets.filter((x:string)=>x!==m)})}/>{labels[m]}</label>)}<label><input type="checkbox" checked={d.include_etf||false} onChange={e=>setD({...d,include_etf:e.target.checked})}/>包含 ETF</label><label><input type="checkbox" checked={d.watch_only||false} onChange={e=>setD({...d,watch_only:e.target.checked,watch_group_ids:undefined})}/>僅自選股</label></div>
- {d.watch_only&&<div className="screener-watch-scope">
-   <div className="condition-scope" role="radiogroup" aria-label="自選股範圍">
-     <label><input type="radio" name="watch-scope" checked={!groupIds} onChange={()=>setD({...d,watch_group_ids:undefined})}/>全部自選股</label>
-     <label><input type="radio" name="watch-scope" checked={!!groupIds} onChange={()=>setD({...d,watch_group_ids:[]})}/>指定群組</label>
-   </div>
-   {groupIds&&<>
-     <GroupChoices items={groupItems} value={groupIds} legend="選擇群組（可複選，重複股票只計一次）" onChange={ids=>setD({...d,watch_group_ids:ids})}/>
-     {groupError&&<p role="status" className="small-note">{groupError}</p>}
-     {groups.error&&<button type="button" onClick={groups.reload}>重新載入群組</button>}
-     {!!groups.data&&missingGroups.length>0&&<button type="button" onClick={()=>setD({...d,watch_group_ids:groupIds.filter(id=>!missingGroups.includes(id))})}>移除失效群組</button>}
-   </>}
- </div>}
- <CapitalFilter value={d.capital_tiers||[]} onChange={capital_tiers=>setD({...d,capital_tiers})}/><h3>多條件選股</h3>
- <div className="horn-shortcuts quick-apply-row">
-   <button type="button" aria-haspopup="dialog" disabled={busy} onClick={e=>setQuickApply(e.currentTarget)}>快速套用</button>
-   <span className="quick-apply-applied">{quickNames.length?`已套用：${quickNames.join('、')}`:'布林喇叭、外投本比前 15 名等常用條件，在這裡一次勾選'}</span>
-   {hornFields.some(field=>currentFields.has(field))&&<label className="horn-lookback">P2 喇叭回看
-     <select value={d.horn_lookback??60} disabled={busy} onChange={e=>setD({...d,horn_lookback:Number(e.target.value)})}>
-       <option value={60}>60 根</option><option value={120}>120 根</option>
-     </select>
-   </label>}
+ <div className="screener-head">
+   <label className="screener-name">範本名稱<input value={name} maxLength={100} onChange={e=>setName(e.target.value)}/></label>
+   <div className="screener-save"><button disabled={busy||!!error} onClick={()=>save()}>保存範本</button><button disabled={busy||!!error} onClick={()=>save(true)}>另存新範本</button></div>
  </div>
- <AdminOnly><p className="small-note">大戶比例輸入百分比，週增減輸入百分點；五期均量百分比 150% 代表當根量為含當根均5的 1.5 倍；成交量均5／均20以張輸入。原「前20根均量」條件不含當根。大戶週資料依統計日對齊，未驗證歷史發布時間，僅供研究選股；前 N 期及期間運算依日 K 根數。</p></AdminOnly><ConditionEditor value={d.condition} onChange={condition=>setD({...d,_prefilled:false,condition})} fields={fields}/><p className="condition-summary">{describe(d.condition,fields as any)}</p><h3>預設排序</h3><select aria-label="預設排序依據" value={d.sort_capital?"capital":"operand"} onChange={e=>setD({...d,sort_capital:e.target.value==="capital"})}><option value="operand">條件欄位</option><option value="capital">股本</option></select>{!d.sort_capital&&<OperandEditor value={d.sort} onChange={sort=>setD({...d,sort})} fields={fields}/>}<select aria-label="選股排序方向" value={String(d.descending)} onChange={e=>setD({...d,descending:e.target.value==='true'})}><option value="true">由大到小</option><option value="false">由小到大</option></select>
- {dateError&&<p role="status" className="small-note">{dateError}</p>}
- <div className="screener-actions"><button disabled={busy||!!error} onClick={()=>save()}>保存範本</button><button disabled={busy||!!error} onClick={()=>save(true)}>另存新範本</button><button className="primary" disabled={busy||!!error||!!dateError||!d.markets.length} onClick={startRun}>開始選股</button></div>
  {current&&<OwnItemTools kind="screeners" item={current} noun="範本" deleteNote="刪除後無法復原。用這個範本跑過的選股紀錄會保留。" onChanged={templates.reload} onDeleted={deleted=>{fresh();templates.reload();setMessage(`已刪除選股範本「${deleted}」`)}}/>}
- <details><summary>與策略研究互通</summary><div className="strategy-fields"><label>來源策略<select value={source} onChange={e=>{setSource(Number(e.target.value));setVersion(0)}}><option value="0">請選擇</option>{strategies.data?.items?.map((s:Row)=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><label>內容版本<select value={version} onChange={e=>setVersion(Number(e.target.value))}><option value="0">目前草稿</option>{versions.data?.items?.map((v:Row)=><option key={v.id} value={v.id}>版本 {v.version}</option>)}</select></label></div><div className="screener-actions"><button disabled={!source||busy} onClick={()=>{const s=version?versions.data?.items?.find((v:Row)=>v.id===version)?.definition:strategies.data?.items?.find((s:Row)=>s.id===source)?.draft;if(!s)return;if(s.type==='intraday'){setMessage('分鐘策略不能直接套用日線選股，請選擇日線策略');return};load({horn_lookback:s.horn_lookback??60,markets:s.markets,symbols:s.symbols,include_etf:s.include_etf,condition:s.entry,sort:s.sort,descending:s.descending});setMessage('已載入策略入場條件；未修改來源策略')}}>載入入場條件</button><button disabled={busy||!!error} onClick={()=>act(async()=>{if(d.sort_capital||d.capital_tiers?.length)throw new Error('請先移除股本級距與股本排序，再轉為策略草稿');if([...currentFields].some(k=>fields.find(f=>f.id===k)?.screen_only)||fields.find(f=>f.id===d.sort?.field)?.screen_only)throw new Error('大戶週資料尚未驗證歷史發布時間，請移除這些條件後再轉為交易策略');if(d.markets.includes('emerging'))throw new Error('交易回測不支援興櫃，請先明確取消興櫃市場');let symbols=d.symbols||[];if(d.watch_only){const scope=await post('/screening-universe',screenRequest());symbols=scope.symbols;if(!symbols.length)throw new Error('目前選股範圍內沒有可複製的股票')}const definition={...catalog.data.defaults,...(hornFields.some(field=>currentFields.has(field))?{horn_lookback:d.horn_lookback??60}:{}),markets:d.markets,symbols,include_etf:d.include_etf,entry:clean(d.condition),sort:d.sort,descending:d.descending};const r=await post('/strategies',{name:name+'（選股轉策略）',definition});notify('已建立策略草稿；請檢查預設出場條件、資金與成本');onStrategy(r.id)})}>複製成策略草稿</button></div></details>{message&&<p role="status" className="strategy-status">{message}</p>}</section></div>
- <ScreeningHistory current={run} fields={fields} refresh={`${run}:${finishedRun}`} onOpen={next=>{selectRun(next);setOpened(n=>n+1)}}/>
- {run>0&&<section className="screening-result panel" ref={resultSection}><div className="panel-header"><h2>{progress.data?.parent_run_id?'二次篩選結果':'選股結果'} #{run}</h2><span>{labels[progress.data?.state]||progress.data?.state} · {progress.data?.done||0}／{progress.data?.total||0}</span></div><div className="panel-body">
+ <AdminOnly><p className="research-readonly">正式日線選股 · 使用已匯入資料。缺少公告證據的財報、營收及未完成資料列為未知。</p></AdminOnly>
+ <ScreenerStep n={1} title="日期" note={dateText}>
+   <div className="strategy-fields screener-date-fields">
+     <label>日期模式<select value={dateMode} onChange={e=>setDateMode(e.target.value as typeof dateMode)}>
+       <option value="latest">最新正式資料日</option><option value="single">指定單日</option><option value="range">日期區間</option><option value="recent">固定天數（最後開盤日往前）</option>
+     </select></label>
+     {dateMode==='single'&&<label>分析日期<input type="date" value={date} max={today()} onChange={e=>setDate(e.target.value)}/></label>}
+     {dateMode==='recent'&&<><label>天數<select value={recentDays} onChange={e=>setRecentDays(Number(e.target.value))}>
+       {[5,10,20,30,60,90,120].map(n=><option key={n} value={n}>{n} 個交易日</option>)}
+     </select></label>
+     <p className="small-note recent-span" role="status">{recentSpan.data?`${recentSpan.data.start} ～ ${recentSpan.data.end} · ${recentSpan.data.count} 個交易日`:recentSpan.error||'計算日期中…'}</p></>}
+     {dateMode==='range'&&<><label>選股起日<input type="date" value={start} max={end||today()} onChange={e=>setStart(e.target.value)}/></label>
+     <label>選股迄日<input type="date" value={end} min={start} max={today()} onChange={e=>setEnd(e.target.value)}/></label></>}
+   </div>
+ </ScreenerStep>
+ <ScreenerStep n={2} title="股票範圍" note={scopeText+(d.capital_tiers?.length?` · 股本 ${d.capital_tiers.length} 級`:'')+(d.symbols?.length?` · 指定 ${d.symbols.length} 檔`:'')}>
+   <div className="screener-scope-row"><span className="screener-row-label">市場</span><div className="condition-scope">{['twse','tpex','emerging'].map(m=><label key={m}><input type="checkbox" checked={d.markets.includes(m)} onChange={e=>setD({...d,markets:e.target.checked?[...d.markets,m]:d.markets.filter((x:string)=>x!==m)})}/>{labels[m]}</label>)}<label><input type="checkbox" checked={d.include_etf||false} onChange={e=>setD({...d,include_etf:e.target.checked})}/>包含 ETF</label></div></div>
+   <div className="screener-scope-row"><span className="screener-row-label">自選股</span><div className="condition-scope"><label><input type="checkbox" checked={d.watch_only||false} onChange={e=>setD({...d,watch_only:e.target.checked,watch_group_ids:undefined})}/>僅自選股</label></div></div>
+   {d.watch_only&&<div className="screener-watch-scope">
+     <div className="condition-scope" role="radiogroup" aria-label="自選股範圍">
+       <label><input type="radio" name="watch-scope" checked={!groupIds} onChange={()=>setD({...d,watch_group_ids:undefined})}/>全部自選股</label>
+       <label><input type="radio" name="watch-scope" checked={!!groupIds} onChange={()=>setD({...d,watch_group_ids:[]})}/>指定群組</label>
+     </div>
+     {groupIds&&<>
+       <GroupChoices items={groupItems} value={groupIds} legend="選擇群組（可複選，重複股票只計一次）" onChange={ids=>setD({...d,watch_group_ids:ids})}/>
+       {groupError&&<p role="status" className="small-note">{groupError}</p>}
+       {groups.error&&<button type="button" onClick={groups.reload}>重新載入群組</button>}
+       {!!groups.data&&missingGroups.length>0&&<button type="button" onClick={()=>setD({...d,watch_group_ids:groupIds.filter(id=>!missingGroups.includes(id))})}>移除失效群組</button>}
+     </>}
+   </div>}
+   <CapitalFilter value={d.capital_tiers||[]} onChange={capital_tiers=>setD({...d,capital_tiers})}/>
+   <div className="strategy-fields screener-symbols"><label>指定代號（逗號或空格分隔）<input value={symbolText} placeholder="留白代表範圍內全部股票，例如 2330, 2317" onChange={e=>{setSymbolText(e.target.value);setD({...d,symbols:e.target.value.split(/[,，\s]+/).filter(Boolean)})}}/></label></div>
+ </ScreenerStep>
+ <ScreenerStep n={3} title="選股條件" note={conditionCount?`${conditionCount} 個條件`:'尚未設定條件'}>
+   <div className="horn-shortcuts quick-apply-row">
+     <button type="button" aria-haspopup="dialog" disabled={busy} onClick={e=>setQuickApply(e.currentTarget)}>快速套用</button>
+     <span className="quick-apply-applied">{quickNames.length?`已套用：${quickNames.join('、')}`:'布林喇叭、外投本比前 15 名等常用條件，在這裡一次勾選'}</span>
+     {hornFields.some(field=>currentFields.has(field))&&<label className="horn-lookback">P2 喇叭回看
+       <select value={d.horn_lookback??60} disabled={busy} onChange={e=>setD({...d,horn_lookback:Number(e.target.value)})}>
+         <option value={60}>60 根</option><option value={120}>120 根</option>
+       </select>
+     </label>}
+   </div>
+   <AdminOnly><details className="screener-field-notes"><summary>欄位單位說明</summary><p className="small-note">大戶比例輸入百分比，週增減輸入百分點；五期均量百分比 150% 代表當根量為含當根均5的 1.5 倍；成交量均5／均20以張輸入。原「前20根均量」條件不含當根。大戶週資料依統計日對齊，未驗證歷史發布時間，僅供研究選股；前 N 期及期間運算依日 K 根數。</p></details></AdminOnly>
+   <ConditionEditor value={d.condition} onChange={condition=>setD({...d,_prefilled:false,condition})} fields={fields}/>
+   <p className="condition-summary">{describe(d.condition,fields as any)}</p>
+ </ScreenerStep>
+ <ScreenerStep n={4} title="結果排序" note={(d.sort_capital?'股本':operandText(d.sort||{},fields as any))+(d.descending?' · 由大到小':' · 由小到大')}>
+   <div className="screener-sort-row">
+     <label>排序依據<select aria-label="預設排序依據" value={d.sort_capital?"capital":"operand"} onChange={e=>setD({...d,sort_capital:e.target.value==="capital"})}><option value="operand">條件欄位</option><option value="capital">股本</option></select></label>
+     {!d.sort_capital&&<div className="screener-sort-operand"><OperandEditor value={d.sort} onChange={sort=>setD({...d,sort})} fields={fields}/></div>}
+     <label>排序方向<select aria-label="選股排序方向" value={String(d.descending)} onChange={e=>setD({...d,descending:e.target.value==='true'})}><option value="true">由大到小</option><option value="false">由小到大</option></select></label>
+   </div>
+ </ScreenerStep>
+ <details className="screener-bridge"><summary>與策略研究互通</summary><div className="strategy-fields"><label>來源策略<select value={source} onChange={e=>{setSource(Number(e.target.value));setVersion(0)}}><option value="0">請選擇</option>{strategies.data?.items?.map((s:Row)=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><label>內容版本<select value={version} onChange={e=>setVersion(Number(e.target.value))}><option value="0">目前草稿</option>{versions.data?.items?.map((v:Row)=><option key={v.id} value={v.id}>版本 {v.version}</option>)}</select></label></div><div className="screener-actions"><button disabled={!source||busy} onClick={()=>{const s=version?versions.data?.items?.find((v:Row)=>v.id===version)?.definition:strategies.data?.items?.find((s:Row)=>s.id===source)?.draft;if(!s)return;if(s.type==='intraday'){setMessage('分鐘策略不能直接套用日線選股，請選擇日線策略');return};load({horn_lookback:s.horn_lookback??60,markets:s.markets,symbols:s.symbols,include_etf:s.include_etf,condition:s.entry,sort:s.sort,descending:s.descending});setMessage('已載入策略入場條件；未修改來源策略')}}>載入入場條件</button><button disabled={busy||!!error} onClick={()=>act(async()=>{if(d.sort_capital||d.capital_tiers?.length)throw new Error('請先移除股本級距與股本排序，再轉為策略草稿');if([...currentFields].some(k=>fields.find(f=>f.id===k)?.screen_only)||fields.find(f=>f.id===d.sort?.field)?.screen_only)throw new Error('大戶週資料尚未驗證歷史發布時間，請移除這些條件後再轉為交易策略');if(d.markets.includes('emerging'))throw new Error('交易回測不支援興櫃，請先明確取消興櫃市場');let symbols=d.symbols||[];if(d.watch_only){const scope=await post('/screening-universe',screenRequest());symbols=scope.symbols;if(!symbols.length)throw new Error('目前選股範圍內沒有可複製的股票')}const definition={...catalog.data.defaults,...(hornFields.some(field=>currentFields.has(field))?{horn_lookback:d.horn_lookback??60}:{}),markets:d.markets,symbols,include_etf:d.include_etf,entry:clean(d.condition),sort:d.sort,descending:d.descending};const r=await post('/strategies',{name:name+'（選股轉策略）',definition});notify('已建立策略草稿；請檢查預設出場條件、資金與成本');onStrategy(r.id)})}>複製成策略草稿</button></div></details>
+ {message&&<p role="status" className="strategy-status">{message}</p>}
+ <div className="screener-runbar" role="group" aria-label="執行選股">
+   <div className="screener-runbar-text"><b>{dateText}</b><span>{scopeText} · {conditionCount} 個條件</span>
+     {runReason&&<p role="status" className="small-note">{runReason}</p>}</div>
+   <button className="primary" disabled={busy||!!runReason} onClick={startRun}>開始選股</button>
+ </div>
+ </section></div>
+ {run>0&&<section className="screening-result panel" ref={resultSection}><div className="panel-header"><h2>{progress.data?.parent_run_id?'二次篩選結果':'選股結果'} #{run}</h2>
+   <span className={'screening-state'+(running?' running':state==='completed'?' done':'')}>{labels[state||'']||state||'讀取中'}{running&&` · ${fmt(progress.data?.done||0)}／${fmt(progress.data?.total||0)}`}</span></div><div className="panel-body">
+ {running&&<div className="screening-progress" role="progressbar" aria-label="選股進度" aria-valuemin={0} aria-valuemax={Number(progress.data?.total)||0} aria-valuenow={Number(progress.data?.done)||0}><i style={{width:`${progress.data?.total?Math.min(100,100*progress.data.done/progress.data.total):0}%`}}/></div>}
  {lineage.length>0&&<nav className="refine-lineage" aria-label="篩選歷程"><span>篩選歷程</span><ol>
    {lineage.map(({run:id,data:r})=><li key={id}><button className="link-button" disabled={busy||exporting} onClick={()=>selectRun(id,resultDate)}>
      #{id} {r.parent_run_id?'二次篩選':'選股'} · 符合 {(r.days||[]).find((x:Row)=>x.date===resultDate)?.matched??'—'} 檔</button></li>)}
    <li aria-current="page"><b>#{run} 二次篩選 · 符合 {matched} 檔</b></li>
  </ol></nav>}
- {rangeRun?<div className="task-toolbar"><span>選股區間 {progress.data.range_start} ～ {progress.data.range_end} · {days.length} 個交易日</span>
-   <label>查看交易日<select value={resultDate} disabled={busy||exporting} onChange={e=>changeResultDate(e.target.value)}>
-     {days.map(item=><option key={item.date} value={item.date}>{item.date} · 符合 {item.matched} 檔{item.completed_at?'':'（未完成）'}</option>)}
-   </select></label></div>:<p>分析日期 {progress.data?.date} {progress.data?.requested_date!==progress.data?.date&&`（原指定 ${progress.data?.requested_date}，採前一市場交易日）`}</p>}{(()=>{
+ <div className="screening-cards">
+   <div className="screening-card screening-card-date"><span>{rangeRun?'選股區間':'分析日期'}</span>
+     <b>{rangeRun?`${progress.data.range_start} ～ ${progress.data.range_end}`:progress.data?.date||'—'}</b>
+     <small>{rangeRun?`${days.length} 個交易日 · 正在看 ${resultDate}`:progress.data?.requested_date&&progress.data.requested_date!==progress.data.date?`原指定 ${progress.data.requested_date}，採前一市場交易日`:'單日選股'}</small></div>
+   {range&&<div className="screening-card"><span>整個區間</span><b>{range.symbols==null?'—':`${fmt(range.symbols)} 檔`}</b><small>每日符合合計 {fmt(range.matched)} 筆</small></div>}
+   {statusCounts.map(([key,label])=><button key={key} type="button" className={'screening-card screening-count'+(status===key?' selected':'')+(key==='matched'?' is-matched':'')}
+     aria-pressed={status===key} aria-label={`${label} · ${counts[key||'done']||0}`} onClick={()=>{setStatus(key);setPage(1)}}>
+     <span>{rangeRun?`當日${label}`:label}</span><b>{fmt(counts[key||'done']||0)}</b><small>{key===''?'已判斷的股票':key==='unknown'?'資料不足無法判斷':key==='matched'?'點一下只看符合':'點一下查看'}</small></button>)}
+ </div>
+ {rangeRun&&<RangeDays days={days} value={resultDate} disabled={busy||exporting} onPick={changeResultDate}/>}
+ {(()=>{
    const definition=progress.data?.definition
    if(!definition)return null
    const tail=resultLookback?` · P2 喇叭回看 ${resultLookback} 根`:''
    const split=splitRefinement(definition.condition,lineage.at(-1)?.data?.definition?.condition)
-   return split?<div className="refine-summary">
+   return <ConditionText>{split?<div className="refine-summary">
      <p className="condition-summary"><span className="refine-tag">沿用 #{progress.data.parent_run_id}</span>{describe(split.inherited,fields as any)}</p>
      <p className="condition-summary"><span className="refine-tag added">本輪新增</span>{describe(split.added,fields as any)}{tail}</p>
-   </div>:<p className="condition-summary">{describe(definition.condition,fields as any)}{tail}</p>
- })()}{progress.data?.data_updated&&<p className="notice">行情資料已有修訂。此清單保留原執行結果，再篩選時會用修訂後的資料判斷。</p>}<p>{publicText(progress.data?.message)}</p>{canManage&&!['completed','completed_with_errors'].includes(progress.data?.state)&&<button onClick={()=>act(async()=>{await post(`/jobs/${progress.data.job_id}/control`,{action:progress.data.state==='running'||progress.data.state==='queued'?'pause':'resume'});progress.reload()})}>{['running','queued'].includes(progress.data?.state)?'暫停':'續跑／重試'}</button>}
- <div className="screener-actions refine-actions">
+   </div>:<p className="condition-summary">{describe(definition.condition,fields as any)}{tail}</p>}</ConditionText>
+ })()}{progress.data?.data_updated&&<p className="notice">行情資料已有修訂。此清單保留原執行結果，再篩選時會用修訂後的資料判斷。</p>}{progress.data?.message&&<p className="small-note screening-message">{publicText(progress.data.message)}</p>}{canManage&&!['completed','completed_with_errors'].includes(progress.data?.state)&&<button onClick={()=>act(async()=>{await post(`/jobs/${progress.data.job_id}/control`,{action:progress.data.state==='running'||progress.data.state==='queued'?'pause':'resume'});progress.reload()})}>{['running','queued'].includes(progress.data?.state)?'暫停':'續跑／重試'}</button>}
+ <div className="screening-action-groups">
+ <div className="screener-actions refine-actions" role="group" aria-label={rangeRun?`${resultDate} 這一天`:'這次選股'}>
+   {rangeRun&&<b>{resultDate} · 符合 {fmt(matched)} 檔</b>}
    {progress.data?.parent_run_id&&!lineage.length&&<button disabled={busy||exporting} onClick={()=>selectRun(progress.data.parent_run_id,progress.data.date)}>返回上一輪 #{progress.data.parent_run_id}</button>}
    <button className="primary" disabled={busy||exporting||!!refineReason} onClick={e=>setRefineSource({run,date:resultDate,matched,definition:progress.data.definition,trigger:e.currentTarget,range:rangeReason?undefined:range})}>
      二次篩選：從符合的 {matched} 檔再加條件</button>
@@ -252,15 +298,18 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
      批次加入自選群組{range.symbols==null?'':`（${range.symbols} 檔）`}</button>
    <span className="small-note">{rangeReason||'每個交易日的結果一次處理；同一檔在多天符合，只加入自選一次。'}</span>
  </div>}
- <div className="screening-counts">{[['matched','符合'],['unmatched','未符合'],['unknown','未知'],['','全部']].map(([key,label])=><button key={key} className={status===key?'selected':''} onClick={()=>{setStatus(key);setPage(1)}}>{label} · {counts[key||'done']||0}</button>)}</div><div className="task-toolbar"><label>每頁<select value={size} onChange={e=>{setSize(Number(e.target.value));setPage(1)}}>{[25,50,100].map(n=><option key={n}>{n}</option>)}</select></label><label>結果排序<select aria-label="結果排序" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}}>{[['sort_value','範本預設'],['paid_capital','股本'],['symbol','股票代號'],['close','收盤價'],['change_rate','漲跌幅'],['volume_lots','成交張數'],['amount','成交金額']].map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label><label>排序方向<select aria-label="結果排序方向" value={direction} onChange={e=>{setDirection(e.target.value);setPage(1)}}><option value="">範本預設</option><option value="desc">由大到小</option><option value="asc">由小到大</option></select></label></div>
- {(dayComplete||rangeRun)&&<div className="screener-actions screening-export" aria-label="匯出選股結果" role="group">
-   {rangeRun&&<label>匯出範圍<select disabled={exporting} value={exportScope} onChange={e=>{setExportScope(e.target.value as typeof exportScope);setExportError('')}}>
-     <option value="day">匯出當天</option><option value="range">匯出整個區間</option></select></label>}
-   <span>匯出{({matched:'符合',unmatched:'未符合',unknown:'未知','':'全部'} as Record<string,string>)[status]} · 共 {exportCount} 筆</span>
-   {['xlsx','csv','json'].map(format=><button key={format} disabled={exporting||!(rangeExport?complete:dayComplete)} onClick={()=>download(format)}>{format==='xlsx'?'Excel':format.toUpperCase()}</button>)}
-   {!(rangeExport?complete:dayComplete)&&<span className="small-note">{rangeExport?'整個區間完成後可匯出':'當日完成後可匯出'}</span>}
-   {exporting&&<span role="status">準備下載中…</span>}
- </div>}
+ </div>
+ <div className="screening-toolbar">
+   <div className="task-toolbar"><label>每頁<select value={size} onChange={e=>{setSize(Number(e.target.value));setPage(1)}}>{[25,50,100].map(n=><option key={n}>{n}</option>)}</select></label><label>結果排序<select aria-label="結果排序" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}}>{[['sort_value','範本預設'],['paid_capital','股本'],['symbol','股票代號'],['close','收盤價'],['change_rate','漲跌幅'],['volume_lots','成交張數'],['amount','成交金額']].map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label><label>排序方向<select aria-label="結果排序方向" value={direction} onChange={e=>{setDirection(e.target.value);setPage(1)}}><option value="">範本預設</option><option value="desc">由大到小</option><option value="asc">由小到大</option></select></label></div>
+   {(dayComplete||rangeRun)&&<div className="screener-actions screening-export" aria-label="匯出選股結果" role="group">
+     {rangeRun&&<label>匯出範圍<select disabled={exporting} value={exportScope} onChange={e=>{setExportScope(e.target.value as typeof exportScope);setExportError('')}}>
+       <option value="day">匯出當天</option><option value="range">匯出整個區間</option></select></label>}
+     <span>匯出{({matched:'符合',unmatched:'未符合',unknown:'未知','':'全部'} as Record<string,string>)[status]} · 共 {exportCount} 筆</span>
+     <div className="screening-export-formats">{['xlsx','csv','json'].map(format=><button key={format} disabled={exporting||!(rangeExport?complete:dayComplete)} onClick={()=>download(format)}>{format==='xlsx'?'Excel':format.toUpperCase()}</button>)}</div>
+     {!(rangeExport?complete:dayComplete)&&<span className="small-note">{rangeExport?'整個區間完成後可匯出':'當日完成後可匯出'}</span>}
+     {exporting&&<span role="status">準備下載中…</span>}
+   </div>}
+ </div>
  {exportError&&<p className="notice error" role="alert">{exportError}</p>}
  {(progress.error||results.error)&&<p className="notice error">{progress.error||results.error}</p>}
  <div className="table-scroll"><table className="screening-table" role="table">
@@ -281,17 +330,56 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
        onClick={e=>setDetail({symbol:r.symbol,name:r.name,date:r.date,trigger:e.currentTarget})}>逐條判斷</button></td>
    </tr>)}</tbody>
  </table></div>
- {!results.data?.items?.length&&<p>目前此分類沒有標的{!dayComplete?'，仍在計算中':''}。</p>}
+ {!results.data?.items?.length&&<div className="screening-empty"><b>目前此分類沒有標的{!dayComplete?'，仍在計算中':''}。</b>
+   <span>{!dayComplete?'選股完成的交易日會先顯示，請稍候。':status==='matched'&&range&&rangeMatched>0?`這一天沒有符合的股票；整個區間共有 ${range.symbols??rangeMatched} 檔符合，可以在上方長條圖點其他交易日，或用「批次加入自選群組」一次加入。`:status==='matched'?'可以放寬條件後再選一次，或點「未知」查看資料不足的股票。':'可以切換上方的分類查看其他股票。'}</span></div>}
  <div className="pagination"><button disabled={page<=1} onClick={()=>setPage(page-1)}>上一頁</button>
    <span>{page}／{results.data?.total_pages||1} · 共 {results.data?.total||0} 檔</span>
    <button disabled={page>=(results.data?.total_pages||1)} onClick={()=>setPage(page+1)}>下一頁</button></div>
  </div></section>}
+ <ScreeningHistory current={run} fields={fields} refresh={`${run}:${finishedRun}`} onOpen={next=>{selectRun(next);setOpened(n=>n+1)}}/>
  {detail&&<ScreeningDetailDialog run={run} selection={detail} condition={progress.data?.definition?.condition}
    fields={fields} onClose={()=>setDetail(null)} openStock={openResultStock}/>}
  {refineSource&&<ScreeningRefineDialog source={refineSource} fields={fields} onClose={()=>setRefineSource(null)}
-   onStarted={(next,job)=>{selectRun(next,refineSource.date);notify(`二次篩選 #${next} 已排入工作 #${job}`)}}/>}
+   onStarted={(next,job)=>{selectRun(next,refineSource.date);setOpened(n=>n+1);notify(`二次篩選 #${next} 已排入工作 #${job}`)}}/>}
  {quickApply&&<QuickApplyDialog condition={d.condition} fields={fields} trigger={quickApply}
    lookback={{value:d.horn_lookback??60,editable:true}} onClose={()=>setQuickApply(null)} onApply={applyQuick}/>}
  {watchSource&&<ScreeningWatchDialog source={watchSource} onClose={()=>setWatchSource(null)} onDone={notify}/>}
  </>
+}
+
+/** One numbered part of the template editor, its current setting beside the title. */
+function ScreenerStep({n,title,note,children}:{n:number;title:string;note?:string;children:React.ReactNode}){
+ return <section className="screener-step" aria-labelledby={`screener-step-${n}`}>
+   <header><span className="screener-step-n" aria-hidden="true">{n}</span><h3 id={`screener-step-${n}`}>{title}</h3>{note&&<span className="screener-step-note">{note}</span>}</header>
+   <div className="screener-step-body">{children}</div>
+ </section>
+}
+
+/** A run's conditions, two lines until opened whole. */
+function ConditionText({children}:{children:React.ReactNode}){
+ const [open,setOpen]=useState(false),[long,setLong]=useState(false),box=useRef<HTMLDivElement>(null)
+ useEffect(()=>{const node=box.current;if(!node)return;const check=()=>setLong(node.scrollHeight>node.clientHeight+2||open);check();const observer=new ResizeObserver(check);observer.observe(node);return()=>observer.disconnect()},[children,open])
+ return <div className={'screening-condition'+(open?' open':'')}>
+   <div className="screening-condition-text" ref={box}>{children}</div>
+   {(long||open)&&<button type="button" className="link-button" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'收合條件':'展開完整條件'}</button>}
+ </div>
+}
+
+/** A date-range run's days: how many stocks matched each, a click to look at one. */
+function RangeDays({days,value,disabled,onPick}:{days:Row[];value:string;disabled:boolean;onPick:(date:string)=>void}){
+ const option=useMemo(()=>{
+   const label=tone('#9db0ca'),grid=tone('#263548'),bar=tone('#5d6f88'),pick=tone('#d9bd80')
+   return {animation:false,tooltip:{trigger:'axis',formatter:(p:any)=>{const x=days[p[0]?.dataIndex];return x?`${x.date}<br/>符合 ${x.matched} 檔${x.completed_at?'':'（未完成）'}`:''}},
+     grid:{left:36,right:10,top:10,bottom:24},
+     xAxis:{type:'category',data:days.map(x=>x.date.slice(5)),axisLabel:{color:label,fontSize:10},axisLine:{lineStyle:{color:grid}},axisTick:{show:false}},
+     yAxis:{type:'value',minInterval:1,axisLabel:{color:label,fontSize:10},splitLine:{lineStyle:{color:grid}}},
+     series:[{type:'bar',barMaxWidth:18,data:days.map(x=>({value:Number(x.matched||0),itemStyle:{color:x.date===value?pick:bar,opacity:x.completed_at?1:.45}}))}]}
+ },[days,value])
+ return <div className="screening-days">
+   <div className="screening-days-head"><b>每天符合檔數</b><span className="small-note">點長條切換交易日；顏色較亮的是目前查看的那一天</span>
+     <label>查看交易日<select value={value} disabled={disabled} onChange={e=>onPick(e.target.value)}>
+       {days.map(item=><option key={item.date} value={item.date}>{item.date} · 符合 {item.matched} 檔{item.completed_at?'':'（未完成）'}</option>)}
+     </select></label></div>
+   <EChart height={150} label="每天符合檔數" option={option} events={{click:e=>{const x=days[e.dataIndex];if(x&&!disabled)onPick(x.date)}}}/>
+ </div>
 }
