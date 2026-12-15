@@ -8,7 +8,7 @@ export const constantChoice = '$constant'
 export const constantName = '固定數值／文字'
 
 /** Why a field cannot be chosen here, or that its data is not ready yet. */
-export const fieldNote = (f: Field) => f.disabled ? (f.screen_only ? '（僅快速選股）' : f.position ? '（僅停利、停損條件）' : '（不適用）') : f.implemented === false ? '（待資料介接）' : ''
+export const fieldNote = (f: Pick<Field, 'disabled' | 'screen_only' | 'position' | 'implemented'>) => f.disabled ? (f.screen_only ? '（僅快速選股）' : f.position ? '（僅停利、停損條件）' : '（不適用）') : f.implemented === false ? '（待資料介接）' : ''
 
 /** Full-width letters, digits and signs read as their half-width forms; case is ignored. */
 export const normalize = (s: string) => s.normalize('NFKC').toLowerCase()
