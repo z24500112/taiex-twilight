@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -90,6 +91,16 @@ func TestParseInsiderHistory(t *testing.T) {
 	// A company that has left public offering has no page for any month.
 	if _, err := ParseInsiderHistory([]byte("<html><body><div id=\"div01\"><center><h3>該 8183 公開發行公司不繼續公開發行！</h3></div></body></html>"), "8183", "2026-09-30"); err != ErrNoInsiderReport {
 		t.Fatal("left public offering", err)
+	}
+	// A delisted company has no page for any month, even one it was listed in
+	// (3682 亞太電 was delisted on 2023-12-15; job 172026 asked for 2023-05).
+	for _, page := range []string{
+		"<html><body><div id=\"div01\"><center><h3>該 3682 上市公司已下市！</h3></div></body></html>",
+		"<html><body><div id=\"div01\"><center><h3>該 8418 上櫃公司已下櫃！</h3></div></body></html>",
+	} {
+		if _, err := ParseInsiderHistory([]byte(page), "3682", "2023-05-31"); !errors.Is(err, ErrInsiderDelisted) || !errors.Is(err, ErrNoInsiderReport) {
+			t.Fatal("delisted", page, err)
+		}
 	}
 	if _, err := ParseInsiderHistory([]byte("<html><body>Please try again later</body></html>"), "6182", "2026-09-30"); err == nil || err == ErrNoInsiderReport {
 		t.Fatal("unknown page taken as no report", err)

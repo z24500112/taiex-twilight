@@ -174,7 +174,11 @@ func (w *Worker) mopsInsiderStep(ctx context.Context, j job) error {
 		rows, err = provider.ParseInsiderHistory(page, symbol, date)
 	}
 	if errors.Is(err, provider.ErrNoInsiderReport) {
-		return w.itemSourceResult(ctx, j, id, symbol, InsiderHoldingsDataset, date, date, "no_data", 0, "觀測站查無該月董監事持股申報", "mops")
+		message := "觀測站查無該月董監事持股申報"
+		if errors.Is(err, provider.ErrInsiderDelisted) {
+			message = "觀測站不提供已下市（櫃）公司的董監事持股歷史"
+		}
+		return w.itemSourceResult(ctx, j, id, symbol, InsiderHoldingsDataset, date, date, "no_data", 0, message, "mops")
 	}
 	var cooldown *store.SourceCooldownError
 	if errors.As(err, &cooldown) || err != nil && page != nil {

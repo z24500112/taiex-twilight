@@ -161,12 +161,20 @@ const InsiderHistoryURL = "https://mopsov.twse.com.tw/mops/web/ajax_stapap1"
 // company for the month.
 var ErrNoInsiderReport = errors.New("觀測站查無該月董監事持股申報")
 
+// ErrInsiderDelisted reports a company MOPS has no page for because it has
+// been delisted: "該 3682 上市公司已下市！" (亞太電, delisted 2023-12-15),
+// whatever the month asked. It is a kind of ErrNoInsiderReport.
+var ErrInsiderDelisted = fmt.Errorf("觀測站不提供已下市（櫃）公司的董監事持股歷史：%w", ErrNoInsiderReport)
+
 var (
 	insiderHistoryMonth = regexp.MustCompile(`資料年月[:：]\s*(\d{5})`)
 	insiderHistoryRow   = regexp.MustCompile(`(?is)<tr class='(?:odd|even)'[^>]*>(.*?)</tr>`)
 	// "不繼續公開發行": a company that has left public offering (8183 精星
 	// on 2026-12-10) has no page for any month.
 	insiderHistoryEmpty = []string{"查無", "僅提供", "無此公司", "不存在", "尚未申報", "無應揭露", "不繼續公開發行"}
+	// A delisted company's page, for any month: "上市公司已下市！" or
+	// "上櫃公司已下櫃！".
+	insiderHistoryDelisted = []string{"已下市", "已下櫃"}
 )
 
 // ParseInsiderHistory reads a stapap1 page of symbol for the month ending on
@@ -177,6 +185,11 @@ func ParseInsiderHistory(page []byte, symbol, monthEnd string) ([]InsiderHolding
 	text := string(page)
 	m := insiderHistoryMonth.FindStringSubmatch(text)
 	if m == nil {
+		for _, phrase := range insiderHistoryDelisted {
+			if strings.Contains(text, phrase) {
+				return nil, ErrInsiderDelisted
+			}
+		}
 		for _, phrase := range insiderHistoryEmpty {
 			if strings.Contains(text, phrase) {
 				return nil, ErrNoInsiderReport
