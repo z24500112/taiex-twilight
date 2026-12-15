@@ -30,7 +30,7 @@ function MenuButton({label,tooltip=true,tooltipText,children,onClick,className,c
 
 function savedCollapse(key:string,fallback:boolean){try{const saved=localStorage.getItem(key);return saved==='true'?true:saved==='false'?false:fallback}catch{return fallback}}
 
-export function Sidebar({userID,username,displayName,role,groups,view,activeJob,logo,icon,navigate,logout,onAccount}:{userID:string|number;username:string;displayName:string;role:string;groups:NavigationGroup[];view:string;activeJob:boolean;logo:ReactNode;icon:(name:string)=>ReactNode;navigate:(view:string)=>void;logout:()=>void;onAccount:()=>void}) {
+export function Sidebar({userID,username,displayName,role,groups,view,activeJob,badges={},logo,icon,navigate,logout,onAccount}:{userID:string|number;username:string;displayName:string;role:string;groups:NavigationGroup[];view:string;activeJob:boolean;badges?:Record<string,number>;logo:ReactNode;icon:(name:string)=>ReactNode;navigate:(view:string)=>void;logout:()=>void;onAccount:()=>void}) {
  const prefix=`twstock:sidebar:${userID}:`,navID=useId()
  const [narrow,setNarrow]=useState(()=>window.matchMedia('(max-width:960px)').matches)
  const [desktopCollapsed,setDesktopCollapsed]=useState(()=>savedCollapse(prefix+'desktop',false))
@@ -59,9 +59,9 @@ export function Sidebar({userID,username,displayName,role,groups,view,activeJob,
    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d={collapsed?'m13 9 3 3-3 3':'m17 9-3 3 3 3'}/></svg>
   </MenuButton></div>
   <nav id={navID} aria-label="網站功能">{groups.map(group=><section className={'sidebar-group '+(currentGroup===group.id?'contains-current':'')} key={group.id} aria-label={group.label}>
-   <MenuButton label={group.label} tooltip={false} className="sidebar-group-toggle" expanded={!!openGroups[group.id]} controls={navID+'-'+group.id} onClick={()=>changeGroup(group.id,!openGroups[group.id])}><span>{group.label}</span>{group.id==='management'&&activeJob&&!openGroups[group.id]&&<span className="nav-dot"/>}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d={openGroups[group.id]?'m6 15 6-6 6 6':'m6 9 6 6 6-6'}/></svg></MenuButton>
+   <MenuButton label={group.label} tooltip={false} className="sidebar-group-toggle" expanded={!!openGroups[group.id]} controls={navID+'-'+group.id} onClick={()=>changeGroup(group.id,!openGroups[group.id])}><span>{group.label}</span>{group.id==='management'&&activeJob&&!openGroups[group.id]&&<span className="nav-dot"/>}{!openGroups[group.id]&&group.items.some(item=>badges[item.id])&&<span className="nav-dot"/>}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d={openGroups[group.id]?'m6 15 6-6 6 6':'m6 9 6 6 6-6'}/></svg></MenuButton>
    {(collapsed||openGroups[group.id])&&<div id={navID+'-'+group.id} className="sidebar-group-items">{group.items.map(item=><div className="sidebar-nav-item" key={item.id}>
-    <MenuButton label={item.label} tooltipText={group.label+'／'+item.label} tooltip={collapsed} className={view===item.id?'active':''} current={view===item.id} onClick={()=>{navigate(item.id);if(narrow)change(true)}}>{icon(item.icon)}<span className="nav-text">{item.label}</span>{item.id==='data'&&activeJob&&<span className="nav-dot"/>}</MenuButton>
+    <MenuButton label={item.label} tooltipText={group.label+'／'+item.label} tooltip={collapsed} className={view===item.id?'active':''} current={view===item.id} onClick={()=>{navigate(item.id);if(narrow)change(true)}}>{icon(item.icon)}<span className="nav-text">{item.label}</span>{item.id==='data'&&activeJob&&<span className="nav-dot"/>}{!!badges[item.id]&&<span className="nav-count" aria-label={`${badges[item.id]} 則新留言`}>{badges[item.id]>99?'99+':badges[item.id]}</span>}</MenuButton>
    </div>)}</div>}
   </section>)}</nav>
   <div className="sidebar-bottom"><div className="local-badge"><span className="live-dot"/>會員研究工作台</div><p>專屬研究空間<br/>研究持續累積</p>

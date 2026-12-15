@@ -9,6 +9,8 @@ import { useManageData } from './Membership'
 import { ExplanationTree, PreflightView } from './Strategies'
 import { FillProgress, jobStateText, waitingOnFills } from './JobFill'
 import { describe, groupRoot } from '../conditions'
+import { BacktestComments, BacktestShare, BacktestVersion, CommentCount, SharedBacktestList, commentsReadEvent } from './BacktestSharing'
+import { sharedTime } from './SharedItems'
 import './Backtests.css'
 
 const types: Row = { intraday: '當沖', short: '短線', swing: '波段' }
@@ -58,9 +60,21 @@ function Metric({ label, note, value, sub, kind = '' }: { label: string; note: s
  * its drawdown, the months, each round trip, the positions left open and
  * why orders were not filled.
  */
-export function Backtests({ initialID, openStock }: { initialID?: number; openStock: (symbol: string, date: string) => void }) {
+export function Backtests({ initialID, openStock, onStrategy }: { initialID?: number; openStock: (symbol: string, date: string) => void; onStrategy: (id: number) => void }) {
   const [page, setPage] = useState(1), [selected, setSelected] = useState(initialID || 0), [compare, setCompare] = useState<number[]>([]), [comparisonRows, setComparisonRows] = useState<Row[]>([])
   const list = useResource(`/backtests?page=${page}`, 8000)
+  // 我的回測 or 他人分享: what other members share, with their comments.
+  const [tab, setTab] = useState<'mine' | 'shared'>('mine')
+  const shared = useResource<{ items: Row[] }>('/shared/backtests', 60000)
+  const sharedUnread = (shared.data?.items || []).reduce((sum, r) => sum + Number(r.unread || 0), 0)
+  const mineUnread = (list.data?.items || []).reduce((sum: number, r: Row) => sum + Number(r.unread || 0), 0)
+  // Reading a thread refreshes the counts beside each backtest.
+  const reloadList = list.reload, reloadShared = shared.reload
+  useEffect(() => {
+    const refresh = () => { void reloadList(); void reloadShared() }
+    window.addEventListener(commentsReadEvent, refresh)
+    return () => window.removeEventListener(commentsReadEvent, refresh)
+  }, [reloadList, reloadShared])
   useEffect(() => { if (initialID) setSelected(initialID) }, [initialID])
   useEffect(() => {
     let active = true
@@ -71,17 +85,25 @@ export function Backtests({ initialID, openStock }: { initialID?: number; openSt
     return () => { active = false }
   }, [compare.join(',')])
   return <>
-    <section className="panel"><div className="panel-header"><h2>回測紀錄</h2><span>勾選最多4筆比較</span></div>
-      <div className="table-scroll"><table className="research-table"><thead><tr><th>比較</th><th>策略／版本</th><th>類型／期間</th><th>狀態</th><th>進度</th></tr></thead>
+    <section className="panel backtest-records"><div className="panel-header"><h2>回測紀錄</h2>
+      <div className="backtest-list-tabs" role="tablist" aria-label="回測紀錄範圍">
+        <button type="button" role="tab" aria-selected={tab === 'mine'} onClick={() => setTab('mine')}>我的回測{mineUnread > 0 && <b className="comment-unread">{mineUnread}</b>}</button>
+        <button type="button" role="tab" aria-selected={tab === 'shared'} onClick={() => { setTab('shared'); void shared.reload() }}>
+          他人分享{shared.data ? `（${shared.data.items.length}）` : ''}{sharedUnread > 0 && <b className="comment-unread">{sharedUnread}</b>}</button>
+      </div>
+      <span>{tab === 'mine' ? '勾選最多4筆比較' : '其他會員打開分享的回測'}</span></div>
+      {tab === 'shared' ? <SharedBacktestList list={shared} selected={selected} onSelect={setSelected} /> : <>
+      <div className="table-scroll"><table className="research-table"><thead><tr><th>比較</th><th>策略／版本</th><th>類型／期間</th><th>狀態</th><th>進度</th><th>分享／留言</th></tr></thead>
         <tbody>{list.data?.items?.map((r: Row) => <tr key={r.id} aria-current={r.id === selected ? 'true' : undefined}>
           <td><input aria-label={`比較回測${r.id}`} type="checkbox" checked={compare.includes(r.id)} disabled={compare.length >= 4 && !compare.includes(r.id)}
             onChange={e => setCompare(e.target.checked ? [...compare, r.id] : compare.filter(v => v !== r.id))} /></td>
           <td><button className="link-button" onClick={() => setSelected(r.id)}>{r.name} · v{r.version}<small>#{r.id}{r.strategy_deleted ? ' · 策略已刪除' : ''}</small></button></td>
           <td>{types[r.type]}<small>{r.start}～{r.end}</small></td>
-          <td>{jobStateText(r)}<small>{publicText(r.message)}</small>{waitingOnFills(r) && <FillProgress fill={r.fill} compact />}</td><td>{r.done}／{r.total}</td></tr>)}</tbody></table></div>
+          <td>{jobStateText(r)}<small>{publicText(r.message)}</small>{waitingOnFills(r) && <FillProgress fill={r.fill} compact />}</td><td>{r.done}／{r.total}</td>
+          <td>{r.shared_at ? <span className="backtest-shared-tag">已分享</span> : <span className="quiet-label">未分享</span>}<small><CommentCount comments={r.comments} unread={r.unread} /></small></td></tr>)}</tbody></table></div>
       {!list.data?.items?.length && <p className="panel-body">尚無回測；請在策略研究發布版本並建立回測。</p>}
       <div className="pagination"><button disabled={page <= 1} onClick={() => setPage(page - 1)}>上一頁</button><span>{page}／{list.data?.total_pages || 1}</span>
-        <button disabled={page >= (list.data?.total_pages || 1)} onClick={() => setPage(page + 1)}>下一頁</button></div></section>
+        <button disabled={page >= (list.data?.total_pages || 1)} onClick={() => setPage(page + 1)}>下一頁</button></div></>}</section>
     {comparisonRows.length > 0 && <section className="panel backtest-compare"><div className="panel-header"><h2>版本比較</h2></div><div className="table-scroll"><table>
       <thead><tr><th>策略</th><th>期間</th><th>總報酬</th><th>同期加權</th><th>年化報酬</th><th>最大回落</th><th>夏普值</th><th>勝率</th><th>獲利因子</th><th>已平倉</th><th>完整性</th></tr></thead>
       <tbody>{comparisonRows.map(r => { const p = r.result?.performance || {}; const taiex = r.analysis?.benchmarks?.find((b: Row) => b.symbol === 'TAIEX')
@@ -90,11 +112,11 @@ export function Backtests({ initialID, openStock }: { initialID?: number; openSt
           <td className={tint(p.annual_return)}>{signed(p.annual_return)}</td><td className="down">{pct(p.max_drawdown)}</td><td>{fmt(p.sharpe, 2)}</td>
           <td>{pct(p.win_rate)}</td><td>{fmt(p.profit_factor, 2)}</td><td>{fmt(p.closed_trades)}</td><td>{p.complete ? '完整' : '未完成／資料阻塞'}</td></tr> })}</tbody>
     </table></div></section>}
-    {selected > 0 && <BacktestResult id={selected} openStock={openStock} />}
+    {selected > 0 && <BacktestResult id={selected} openStock={openStock} onStrategy={onStrategy} onShared={() => { void list.reload(); void shared.reload() }} />}
   </>
 }
 
-function BacktestResult({ id, openStock }: { id: number; openStock: (symbol: string, date: string) => void }) {
+function BacktestResult({ id, openStock, onStrategy, onShared }: { id: number; openStock: (symbol: string, date: string) => void; onStrategy: (id: number) => void; onShared: () => void }) {
   const canManage = useManageData()
   const detail = useResource(`/backtests/${id}`, 8000)
   const done = ['completed', 'completed_with_errors'].includes(detail.data?.state)
@@ -120,15 +142,18 @@ function BacktestResult({ id, openStock }: { id: number; openStock: (symbol: str
           <span className={`backtest-state ${d.state === 'completed' && perf.complete ? 'ok' : d.state === 'completed_with_errors' || d.result && !perf.complete ? 'warn' : ''}`}>
             {d.state === 'completed' && perf.complete ? '完整績效' : d.result && !perf.complete ? '未完整' : jobStateText(d)}</span>
           {d.engine_version && <span className="quiet-label">{d.engine_version}</span>}</p>
+        {!d.mine && <p className="backtest-owner">分享者：<b>{d.owner}</b>{d.shared_at && <> · 分享於 {sharedTime(d.shared_at)}</>}</p>}
         <p className="small-note">{publicText(d.message)}</p>
         {waitingOnFills(d) && <FillProgress fill={d.fill} />}
       </div>
       <div className="backtest-actions">
-        {canManage && ['running', 'queued', 'waiting'].includes(d.state) && <button onClick={() => post(`/jobs/${d.job_id}/control`, { action: 'pause' }).then(() => detail.reload())}>暫停</button>}
-        {canManage && ['paused', 'needs_input'].includes(d.state) && <button onClick={() => post(`/jobs/${d.job_id}/control`, { action: 'resume' }).then(() => detail.reload())}>續跑</button>}
+        {canManage && d.mine && ['running', 'queued', 'waiting'].includes(d.state) && <button onClick={() => post(`/jobs/${d.job_id}/control`, { action: 'pause' }).then(() => detail.reload())}>暫停</button>}
+        {canManage && d.mine && ['paused', 'needs_input'].includes(d.state) && <button onClick={() => post(`/jobs/${d.job_id}/control`, { action: 'resume' }).then(() => detail.reload())}>續跑</button>}
         <a className="button-link" href={`/api/v1/backtests/${id}/export`}>下載交易 CSV</a>
       </div>
     </header>
+    {d.mine && <BacktestShare id={id} d={d} onChanged={() => { void detail.reload(); onShared() }} />}
+    <BacktestVersion id={id} d={d} onStrategy={onStrategy} />
     {pf?.missing && <details className="backtest-preflight"><summary>
       <b>{pf.ready ? '資料檢查通過' : '資料尚未完整'}</b> · {fmt(pf.symbols)} 檔 · {fmt(pf.price_rows)} 筆日行情
       {!!pf.suspensions?.length && <> · 區間內停牌 {pf.suspensions.length} 檔</>}{!!pf.untraded?.length && <> · 無一般成交 {pf.untraded.length} 檔</>}{!!pf.listings?.length && <> · 期間內上市 {pf.listings.length} 檔</>}{!!pf.missing?.length && <> · 缺漏 {pf.missing.length} 項</>}</summary>
@@ -168,6 +193,7 @@ function BacktestResult({ id, openStock }: { id: number; openStock: (symbol: str
     {a?.pool && <PoolSection id={id} pool={a.pool} />}
     {a && a.series?.length > 0 && <Charts a={a} />}
     {d.result && <Details id={id} a={a} names={names} openStock={openStock} />}
+    <BacktestComments id={id} d={d} />
   </section>
 }
 

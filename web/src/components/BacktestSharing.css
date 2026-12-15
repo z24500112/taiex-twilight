@@ -1,0 +1,60 @@
+/* A backtest's version, sharing and discussion (BacktestSharing.tsx). */
+.backtest-list-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.backtest-list-tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+.backtest-list-tabs .comment-unread { margin-left: 6px; }
+.backtest-shared-tag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--accent); border-radius: 10px; font-size: 11px; line-height: 18px; color: var(--accent); vertical-align: 1px; }
+.comment-count { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; white-space: nowrap; }
+.comment-unread { display: inline-block; padding: 0 7px; border-radius: 10px; background: var(--accent); color: var(--n-26); font-size: 11px; font-weight: 600; line-height: 18px; }
+.shared-backtests td small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+
+.backtest-owner { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.backtest-owner b { color: inherit; font-weight: 600; }
+.backtest-share { margin: 12px 0 0; }
+
+.backtest-version { margin: 16px 0 0; border: 1px solid var(--line); border-radius: 10px; }
+.backtest-version > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 16px; cursor: pointer; }
+.backtest-version > summary b { font-size: 15px; }
+.backtest-version > summary span { font-size: 12px; color: var(--muted); }
+.backtest-version-body { display: grid; gap: 12px; padding: 0 16px 16px; min-width: 0; }
+.backtest-version-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 18px; margin: 0; }
+.backtest-version-grid > div { min-width: 0; }
+.backtest-version-grid dt { margin: 0 0 3px; font-size: 12px; color: var(--muted); }
+.backtest-version-grid dd { margin: 0; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.backtest-version-set { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.backtest-version-set h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 2px; font-size: 14px; }
+.backtest-version-set h4 small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.backtest-version-line { margin: 0; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.backtest-version-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.backtest-version-actions .small-note { margin: 0; }
+.backtest-version-actions .notice { flex-basis: 100%; margin: 0; }
+
+.backtest-comments { margin: 24px 0 0; padding: 16px; border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+.backtest-comments > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.backtest-comments h3 { margin: 0; font-size: 15px; }
+.backtest-comments > header span { font-size: 12px; color: var(--muted); }
+.backtest-comment-list { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.backtest-comment-list li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--n-24); min-width: 0; }
+.backtest-comment-list li.mine { border-color: var(--tint-80-a8, var(--line)); }
+.backtest-comment-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12px; }
+.backtest-comment-head time { color: var(--muted); }
+.backtest-comment-head .link-button { margin-left: auto; font-size: 12px; }
+.backtest-comment-list p { margin: 6px 0 0; font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.backtest-comment-form { display: grid; gap: 6px; }
+.backtest-comment-form label { margin: 0; font-size: 13px; }
+.backtest-comment-form textarea { width: 100%; min-height: 76px; margin: 0; resize: vertical; font: inherit; line-height: 1.6; }
+.backtest-comment-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.backtest-comment-actions .over { color: var(--red-79, #e05d5d); }
+@media (max-width: 640px) {
+  .backtest-version > summary, .backtest-version-body { padding-inline: 12px; }
+  .backtest-comments { padding: 12px; }
+}
+.backtest-version-line .refine-tag { min-width: 60px; text-align: center; }
+/* 回測紀錄's header: its title, the 我的回測／他人分享 tabs and a hint; on a
+   phone the tabs take a row of their own. */
+.backtest-records > .panel-header { flex-wrap: wrap; }
+.backtest-records > .panel-header h2 { white-space: nowrap; }
+@media (max-width: 640px) {
+  .backtest-records > .panel-header .backtest-list-tabs { order: 3; flex-basis: 100%; }
+  .backtest-records > .panel-header .backtest-list-tabs button { flex: 1 1 0; }
+  .backtest-records > .panel-header > span { margin-left: auto; font-size: 12px; }
+}

@@ -297,6 +297,42 @@ Only the owner reads a private item, and only the owner edits, shares, deletes,
 publishes or backtests an item, shared or not: anyone else gets 404. Stopping
 sharing or deleting hides an item again; the copies made of it stay.
 
+A strategy copied from someone else that follows a 快速選股 template brings a
+copy of that template into the member's templates, named 「範本名（複製自
+帳號）」, since a strategy links only its owner's templates.
+
+### Shared backtests and their discussion
+
+* `PUT /backtests/{id}/sharing` `{shared}`: the owner shares a backtest with
+  every active member, or stops. `GET /backtests` lists the owner's with
+  `shared_at`, `comments` and `unread`.
+* `GET /shared/backtests`: the backtests other active members share, newest
+  first, with `owner`, `shared_at`, the strategy `name` and `version`, the
+  period, `performance`, `comments` and `unread`.
+* `GET /backtests/{id}` and each of its sections (analysis, pool, trades,
+  equity, diagnostics, export): the owner's, or a shared one of an active
+  member. The result carries `owner`, `mine` and `shared_at`.
+* `POST /backtests/{id}/copy-strategy`: saves the version the backtest ran as
+  a new strategy draft of the member's (201 `{id, name}`), named 「策略名
+  v版本（回測 #id）」, plus 「，複製自 帳號」 for someone else's backtest. The
+  strategy the version belongs to and its draft are left alone.
+  * A copy of someone else's leaves out their watchlist groups.
+  * The stocks a 僅自選股 version fixed at publishing are left out, so
+    publishing the draft fixes the member's own watchlist again.
+  * A version follows the template as it was when published. The member's
+    own template is linked again while it is unchanged; otherwise that
+    definition is copied as a new template 「範本名（回測 #id）」 or
+    「範本名（複製自 帳號）」.
+* `GET /backtests/{id}/comments`: the thread, oldest first, each with `user`,
+  `body`, `created_at`, `mine` and `can_delete`, and `open` (whether new
+  comments are taken). Reading it marks it read for the member.
+* `POST /backtests/{id}/comments` `{body}`: 1–2000 characters of plain text,
+  trimmed. Only while the backtest is shared (409 otherwise).
+* `DELETE /backtest-comments/{id}`: by its author or the backtest's owner.
+* `GET /backtest-comments/unread`: `{total, items:[{backtest_id, unread}]}`.
+  These are others' comments written after the member last read the thread,
+  on the member's own backtests and on those they commented on.
+
 
 ### Stocks listed within the range
 

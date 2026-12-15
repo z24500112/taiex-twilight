@@ -292,6 +292,24 @@ func TestSitePreview(t *testing.T) {
 			}
 		}
 	}
+	// Shared backtests (2026-12-15): the member's first one is shared and
+	// discussed, its last comment unread; another member shares a copy of the
+	// two-set one.
+	var peer int64
+	if err := f.app.S.DB.QueryRow(context.Background(), `INSERT INTO users(username,password_hash,display_name,status,role)
+		VALUES('peer_trader','unused','同好','active','member') RETURNING id`).Scan(&peer); err != nil {
+		t.Fatal(err)
+	}
+	f.sql(t, `UPDATE backtests SET shared_at=now()-interval '2 hour' WHERE id=$1`, run)
+	f.sql(t, `INSERT INTO backtest_comments(backtest_id,user_id,body,created_at) VALUES
+		($1,$2,'停損 8% 會不會太緊？我改成 12% 之後勝率比較穩。',now()-interval '90 minute'),
+		($1,$3,'有道理，我再跑一版 12% 比較看看。',now()-interval '60 minute'),
+		($1,$2,'另外持有 10 天可以試 15 天，'||chr(10)||'波段股常常第 11 天才發動。',now()-interval '10 minute')`, run, peer, f.uid)
+	f.sql(t, `INSERT INTO backtest_comment_reads(user_id,backtest_id,read_at) VALUES($1,$2,now()-interval '30 minute')`, f.uid, run)
+	f.sql(t, `WITH j AS (INSERT INTO jobs(kind,state,done,total,created_by,message) SELECT kind,state,done,total,$2,message FROM jobs WHERE id=$3 RETURNING id),
+		b AS (INSERT INTO backtests(user_id,version_id,job_id,start_date,end_date,preflight,result,engine_version,completed_at,shared_at)
+			SELECT $2,x.version_id,j.id,x.start_date,x.end_date,x.preflight,x.result,x.engine_version,x.completed_at,now()-interval '1 day' FROM backtests x,j WHERE x.id=$1 RETURNING id)
+		INSERT INTO backtest_steps(run_id,step_key,equity,trades,diagnostics) SELECT (SELECT id FROM b),step_key,equity,trades,diagnostics FROM backtest_steps WHERE run_id=$1`, setsRun, peer, setsJob)
 	// A backtest waiting on the three data fills it queued, two finished:
 	// waiting till tomorrow, so the worker leaves it be.
 	f.sql(t, `WITH s AS (INSERT INTO strategies(user_id,name,draft) VALUES($1,'驗收補資料回測',$2) RETURNING id),

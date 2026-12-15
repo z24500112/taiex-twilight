@@ -1,11 +1,14 @@
 package httpapi
 
 import (
+	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
 	"time"
+	"unicode/utf8"
 
 	"github.com/jackc/pgx/v5"
 	"twstock/internal/research"
@@ -30,6 +33,7 @@ var (
 	sharedScreeners  = sharedKind{table: "screeners", notFound: "找不到選股範本"}
 	sharedStrategies = sharedKind{table: "strategies", notFound: "找不到策略", live: " AND t.deleted_at IS NULL"}
 	sharedPine       = sharedKind{table: "pine_scripts", notFound: "找不到腳本"}
+	sharedBacktests  = sharedKind{table: "backtests", notFound: "找不到回測"}
 )
 
 // sharedBy joins the owner of a shared item that another active member sees.
@@ -118,10 +122,11 @@ func (s *Server) sharedPineScript(w http.ResponseWriter, r *http.Request) {
 func (s *Server) copyShared(kind sharedKind) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		ctx, uid := r.Context(), user(r).ID
-		var name, content, importPath string
+		var name, content, importPath, ownerName string
+		var owner int64
 		columns := map[string]string{"screeners": "t.definition::text,''", "strategies": "t.draft::text,''", "pine_scripts": "t.source,t.import_path"}[kind.table]
-		err := s.S.DB.QueryRow(ctx, `SELECT t.name,`+columns+` FROM `+kind.table+` t`+sharedBy+kind.live+` AND t.id=$2`,
-			uid, pathID(r)).Scan(&name, &content, &importPath)
+		err := s.S.DB.QueryRow(ctx, `SELECT t.name,`+columns+`,t.user_id,u.username FROM `+kind.table+` t`+sharedBy+kind.live+` AND t.id=$2`,
+			uid, pathID(r)).Scan(&name, &content, &importPath, &owner, &ownerName)
 		if errors.Is(err, pgx.ErrNoRows) {
 			fail(w, 404, kind.notFound)
 			return
@@ -142,9 +147,7 @@ func (s *Server) copyShared(kind sharedKind) http.HandlerFunc {
 		case "strategies":
 			var d research.Definition
 			if err = json.Unmarshal([]byte(content), &d); err == nil {
-				d.WatchGroupIDs, d.WatchedOn = nil, ""
-				raw, _ := json.Marshal(d)
-				err = s.S.DB.QueryRow(ctx, `INSERT INTO strategies(user_id,name,draft) VALUES($1,$2,$3) RETURNING id`, uid, name, raw).Scan(&id)
+				id, err = s.copyStrategyTx(ctx, uid, name, d, strategySource{owner: owner, ownerName: ownerName})
 			}
 		default:
 			err = s.S.DB.QueryRow(ctx, `INSERT INTO pine_scripts(user_id,name,source,import_path) VALUES($1,$2,$3,$4) RETURNING id`,
@@ -160,6 +163,113 @@ func (s *Server) copyShared(kind sharedKind) http.HandlerFunc {
 		}
 		write(w, 201, map[string]any{"id": id, "name": name})
 	}
+}
+
+// strategySource is where a strategy copy comes from: its owner, and the
+// backtest it was read from (0 for a shared draft).
+type strategySource struct {
+	owner     int64
+	ownerName string
+	run       int64
+}
+
+// copyStrategyTx makes a strategy definition the member's own in one
+// transaction; see copyStrategy.
+func (s *Server) copyStrategyTx(ctx context.Context, uid int64, name string, d research.Definition, src strategySource) (int64, error) {
+	tx, err := s.S.DB.Begin(ctx)
+	if err != nil {
+		return 0, err
+	}
+	defer tx.Rollback(ctx)
+	id, err := copyStrategy(ctx, tx, uid, name, d, src)
+	if err == nil {
+		err = tx.Commit(ctx)
+	}
+	return id, err
+}
+
+// copyStrategy saves a strategy definition as a new draft of the member's.
+//   - Someone else's watchlist groups are left out, so a 僅自選股 pool follows
+//     the member's own watchlist; the stocks a published version fixed from
+//     a watchlist are left out too, since publishing the draft fixes them
+//     again.
+//   - A strategy links only its owner's 快速選股 templates, so a pool that
+//     follows another member's template gets a copy of it in the member's
+//     templates. A published version holds its template as it was then: the
+//     member's own template is linked again while it is unchanged, and
+//     copied as it was otherwise, so the draft selects the same stocks.
+func copyStrategy(ctx context.Context, tx pgx.Tx, uid int64, name string, d research.Definition, src strategySource) (int64, error) {
+	own := src.owner == uid
+	if !own {
+		d.WatchGroupIDs = nil
+	}
+	if d.WatchOnly && d.WatchedOn != "" {
+		d.Symbols = nil
+	}
+	d.WatchedOn = ""
+	if d.Screen != nil {
+		screen := *d.Screen
+		pinned := screen.Definition
+		var template *research.ScreenDefinition
+		switch {
+		case pinned != nil && own:
+			var raw []byte
+			if tx.QueryRow(ctx, `SELECT definition FROM screeners WHERE id=$1 AND user_id=$2`, screen.ScreenerID, uid).Scan(&raw) == nil {
+				var now research.ScreenDefinition
+				a, _ := json.Marshal(pinned)
+				if json.Unmarshal(raw, &now) == nil {
+					if b, _ := json.Marshal(now); bytes.Equal(a, b) {
+						break
+					}
+				}
+			}
+			template = pinned
+		case pinned != nil:
+			template = pinned
+		case !own:
+			// A shared draft names the sharer's template as it is now.
+			var raw []byte
+			var current research.ScreenDefinition
+			if err := tx.QueryRow(ctx, `SELECT name,definition FROM screeners WHERE id=$1 AND user_id=$2`, screen.ScreenerID, src.owner).Scan(&screen.Name, &raw); err == nil && json.Unmarshal(raw, &current) == nil {
+				template = &current
+			} else {
+				screen.ScreenerID = 0
+			}
+		}
+		if template != nil {
+			t := *template
+			t.WatchGroupIDs, t.Pine = nil, nil
+			raw, _ := json.Marshal(t)
+			tname := screen.Name
+			if own {
+				tname += "（回測 #" + strconv.FormatInt(src.run, 10) + "）"
+			} else {
+				tname += "（複製自 " + src.ownerName + "）"
+			}
+			if err := tx.QueryRow(ctx, `INSERT INTO screeners(user_id,name,definition) VALUES($1,$2,$3) RETURNING id`,
+				uid, clip(tname, 100), raw).Scan(&screen.ScreenerID); err != nil {
+				return 0, err
+			}
+			screen.Name = clip(tname, 100)
+		}
+		screen.Definition = nil
+		d.Screen = &screen
+	}
+	raw, err := json.Marshal(d)
+	if err != nil {
+		return 0, err
+	}
+	var id int64
+	err = tx.QueryRow(ctx, `INSERT INTO strategies(user_id,name,draft) VALUES($1,$2,$3) RETURNING id`, uid, clip(name, 100), raw).Scan(&id)
+	return id, err
+}
+
+// clip shortens a name to n characters.
+func clip(name string, n int) string {
+	if utf8.RuneCountInString(name) <= n {
+		return name
+	}
+	return string([]rune(name)[:n])
 }
 
 // deleteScreener deletes the member's own template. Screening runs keep

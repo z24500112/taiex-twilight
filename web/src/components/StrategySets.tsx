@@ -10,7 +10,7 @@ export const maxSets = 5
 export const setName = (set: Row, i: number) => (set?.name || '').trim() || `第 ${i + 1} 套`
 
 /** A set's take-profit and stop-loss conditions: label, key, and the condition a new one starts as. */
-const riskConditions: [string, string, () => Row][] = [
+export const riskConditions: [string, string, () => Row][] = [
   ['停利條件', 'take_profit_if', () => ({ op: 'gte', left: { field: 'position_return' }, right: { value: .1 } })],
   ['停損條件', 'stop_loss_if', () => ({ op: 'gte', left: { field: 'position_drawdown' }, right: { value: .05 } })],
   ['續抱條件', 'hold_if', () => ({ op: 'gt', left: { field: 'close' }, right: { field: 'sma', period: 20 } })],

@@ -281,7 +281,8 @@ func (s *Server) backtests(w http.ResponseWriter, r *http.Request) {
 	if r.Method == "GET" {
 		page := boundedInt(r.URL.Query().Get("page"), 1, 1, 100000)
 		size := 20
-		rows, e := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',b.id,'name',s.name,'strategy_deleted',s.deleted_at IS NOT NULL,'version',v.version,'type',v.definition->>'type','start',b.start_date,'end',b.end_date,'state',j.state,'message',j.message,'done',j.done,'total',j.total,'job_id',j.id,'created_at',b.created_at,'result',b.result,'fill',`+fillProgress("j")+`) FROM backtests b JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id JOIN jobs j ON j.id=b.job_id WHERE b.user_id=$1 ORDER BY b.id DESC LIMIT $2 OFFSET $3`, user(r).ID, size, (page-1)*size)
+		rows, e := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',b.id,'name',s.name,'strategy_deleted',s.deleted_at IS NOT NULL,'version',v.version,'type',v.definition->>'type','start',b.start_date,'end',b.end_date,'state',j.state,'message',j.message,'done',j.done,'total',j.total,'job_id',j.id,'created_at',b.created_at,'result',b.result,'fill',`+fillProgress("j")+`,
+			'shared_at',b.shared_at,'comments',(SELECT count(*) FROM backtest_comments c WHERE c.backtest_id=b.id),'unread',`+unreadComments+`) FROM backtests b JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id JOIN jobs j ON j.id=b.job_id WHERE b.user_id=$1 ORDER BY b.id DESC LIMIT $2 OFFSET $3`, user(r).ID, size, (page-1)*size)
 		if e != nil {
 			s.dbError(w, e)
 			return
@@ -341,9 +342,14 @@ func (s *Server) backtests(w http.ResponseWriter, r *http.Request) {
 	}
 	write(w, 202, map[string]any{"id": rid, "job_id": jid})
 }
+// backtestVisible is who reads backtest b: its owner ($2), and every member
+// while it is shared by an active member.
+const backtestVisible = `(b.user_id=$2 OR (b.shared_at IS NOT NULL AND EXISTS(SELECT 1 FROM users o WHERE o.id=b.user_id AND o.status='active')))`
+
 func (s *Server) backtestResult(w http.ResponseWriter, r *http.Request) {
 	rid := r.PathValue("id")
-	rows, e := s.S.JSON(r.Context(), `SELECT (to_jsonb(b)-'checkpoint'-'snapshot')||jsonb_build_object('state',j.state,'message',j.message,'done',j.done,'total',j.total,'definition',v.definition,'name',s.name,'strategy_deleted',s.deleted_at IS NOT NULL,'version',v.version,'fill',`+fillProgress("j")+`) FROM backtests b JOIN jobs j ON j.id=b.job_id JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id WHERE b.id=$1 AND b.user_id=$2`, rid, user(r).ID)
+	rows, e := s.S.JSON(r.Context(), `SELECT (to_jsonb(b)-'checkpoint'-'snapshot'-'user_id')||jsonb_build_object('state',j.state,'message',j.message,'done',j.done,'total',j.total,'definition',v.definition,'name',s.name,'strategy_deleted',s.deleted_at IS NOT NULL,'version',v.version,'fill',`+fillProgress("j")+`,
+		'owner',u.username,'mine',b.user_id=$2,'comments',(SELECT count(*) FROM backtest_comments c WHERE c.backtest_id=b.id)) FROM backtests b JOIN jobs j ON j.id=b.job_id JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id JOIN users u ON u.id=b.user_id WHERE b.id=$1 AND `+backtestVisible, rid, user(r).ID)
 	if e != nil {
 		s.dbError(w, e)
 		return
