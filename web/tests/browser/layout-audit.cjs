@@ -221,6 +221,18 @@ const scenes = [
     await field.scrollIntoViewIfNeeded(); await field.click()
     await page.locator('.field-picker-popup').getByRole('combobox', exact('搜尋欄位')).fill('外資 5日'); await settle(page)
   }},
+  {name: '快速選股-盤中價', open: async page => {
+    await openPage(page, '快速選股')
+    const leaf = page.locator('.screener-editor .is-leaf').first()
+    const field = leaf.getByRole('combobox', exact('欄位或常數')).first()
+    await field.scrollIntoViewIfNeeded(); await field.click()
+    const popup = page.locator('.field-picker-popup')
+    await popup.getByRole('combobox', exact('搜尋欄位')).fill('盤中價')
+    await popup.locator('[role=option][data-value="intraday_price"]').click(); await popup.waitFor({state: 'detached'})
+    await leaf.getByRole('combobox', exact('時間點')).selectOption('custom')
+    await page.locator('.screener-editor').getByLabel('日期模式').selectOption('intraday')
+    await leaf.getByRole('combobox', exact('時間點')).scrollIntoViewIfNeeded(); await settle(page)
+  }},
   {name: '策略研究-欄位搜尋', open: async page => {
     await openPage(page, '策略研究')
     const field = page.locator('.strategy-editor .condition-editor').first().locator('.is-leaf').first().getByRole('combobox', exact('欄位或常數')).first()

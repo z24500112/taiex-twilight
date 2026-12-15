@@ -1,21 +1,21 @@
 // Keyword search over the condition fields (/rule-fields), for the field
 // list of a condition operand (components/FieldPicker.tsx).
 
-type Field = { id: string; name: string; group?: string; disabled?: boolean; screen_only?: boolean; position?: boolean; implemented?: boolean }
+type Field = { id: string; name: string; group?: string; disabled?: boolean; screen_only?: boolean; position?: boolean; implemented?: boolean; intraday?: boolean }
 
 /** The option that turns an operand into a fixed value. */
 export const constantChoice = '$constant'
 export const constantName = '固定數值／文字'
 
 /** Why a field cannot be chosen here, or that its data is not ready yet. */
-export const fieldNote = (f: Pick<Field, 'disabled' | 'screen_only' | 'position' | 'implemented'>) => f.disabled ? (f.screen_only ? '（僅快速選股）' : f.position ? '（僅停利、停損條件）' : '（不適用）') : f.implemented === false ? '（待資料介接）' : ''
+export const fieldNote = (f: Pick<Field, 'disabled' | 'screen_only' | 'position' | 'implemented' | 'intraday'>) => f.disabled ? (f.screen_only || f.intraday ? '（僅快速選股）' : f.position ? '（僅停利、停損條件）' : '（不適用）') : f.implemented === false ? '（待資料介接）' : ''
 
 /** Full-width letters, digits and signs read as their half-width forms; case is ignored. */
 export const normalize = (s: string) => s.normalize('NFKC').toLowerCase()
 
 // Words traders type that the field names spell another way.
 const aliases: Record<string, string[]> = {
-  kd: ['隨機指標'], macd: ['dif', 'osc'], 漲幅: ['漲跌幅'], 跌幅: ['漲跌幅'], 均線: ['sma', 'ema'],
+  kd: ['隨機指標'], macd: ['dif', 'osc'], 即時: ['盤中'], 現價: ['盤中價'], vwap: ['盤中均價'], 漲幅: ['漲跌幅'], 跌幅: ['漲跌幅'], 均線: ['sma', 'ema'],
   量: ['張數'], 固定: [constantName], 常數: [constantName], 數值: [constantName],
 }
 

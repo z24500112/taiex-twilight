@@ -165,6 +165,9 @@ func operandInfo(bars []Bar, i int, o Operand) *ChipFieldInfo {
 	if i < 0 || i >= len(bars) {
 		return nil
 	}
+	if info, ok := bars[i].FieldInfo[operandKey(o)]; ok {
+		return &info
+	}
 	if info, ok := bars[i].FieldInfo[o.Field]; ok {
 		return &info
 	}
@@ -187,6 +190,9 @@ func operandMissingReason(bars []Bar, i int, o Operand) string {
 		return "期間運算暖機資料不足"
 	}
 	for j := start; j <= i; j++ {
+		if info, ok := bars[j].FieldInfo[operandKey(o)]; ok && info.Reason != "" {
+			return info.Reason
+		}
 		if info, ok := bars[j].FieldInfo[o.Field]; ok && info.Reason != "" {
 			return info.Reason
 		}

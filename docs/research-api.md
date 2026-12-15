@@ -101,6 +101,18 @@ marks results stale without rewriting them. The research engine represents store
 not a claim of recovering the original vintage of historical source data.
 Canonical proportion values remain decimal; the shared editor displays percentage points.
 
+### 盤中價 fields and live screening (intraday-fields-v1)
+
+The 盤中價 group (`intraday_price`, `intraday_change`, `intraday_high`, `intraday_low`, `intraday_volume_lots`, `intraday_volume_ratio`, `intraday_vwap`) reads a stock's day from the open up to a time. Each operand of these fields carries `at`: `latest` or `HH:MM` from 09:01 to 13:30 (13:30 is the close, the closing auction included). Other fields take no `at`. A 盤中價 operand takes no lag, window, aggregate or period, and sits in no count, consecutive or cross condition.
+
+- A past day reads the official 1-minute K, regular session to 13:30. A day whose quiet minutes the tape evidence has not certified (`minute_evidence_checks` not `verified`/`not_needed`, and some minute 09:00–13:24 absent) is unknown. `latest` is the whole session.
+- `intraday_change` divides by the day's reference price (TaiwanStockPriceLimit `reference_price`). `intraday_volume_ratio` divides by the mean of the same time on the 5 trading days before, all of which must be complete. A past day's `intraday_vwap` weighs each minute's close by its volume: official minutes have no amount.
+- A screening whose condition or sort reads a 盤中價 field judges each date at their time: every other field reads the trading day before. Results add `daily_from`, that day.
+
+`POST /screening-runs` with `intraday: true` (no dates) screens today on the live quotes: a trading day from 09:00 until the day's official prices are in, with a quote under 90 s old during the session, and a condition reading a 盤中價 field. The worker reads `realtime_quotes` once and keeps their time as the run's `data_time`. `latest` is the quote (after the close, its volume is the 13:30 sample's); an earlier time reads the 10-second samples (`sampled_minutes`), whose high and low may miss a moment's extreme; a time not yet reached is unknown. A refinement of a live run is live too, on its day only. Strategies cannot read 盤中價 fields yet, and a 快速選股 template that does cannot be a strategy's pool.
+
+Known unit gap: the official minutes of 00636K, 00657K, 00668K and 00687C report ten times the daily volume, so their `intraday_volume_lots` reads ten times too high; their ratio, prices and high/low agree.
+
 ## Daily chip conditions (research-v2-chip-capital)
 
 The shared catalog exposes 24 fields: `foreign`, `trust`, `broker` combined with

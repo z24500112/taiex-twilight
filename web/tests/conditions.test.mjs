@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {fresh,groupRoot,clean,changeGroup,describe,conditionError,formatConditionValue,fieldEvidenceText,applyHornShortcut,hornShortcut,foreignTrustShortcuts,toggleForeignTrustShortcut,quickShortcuts,appliedShortcuts,applyShortcuts,dropProblem,moveCondition,neighbourPlace} from '../src/conditions.ts'
+import {fresh,groupRoot,clean,changeGroup,describe,conditionError,formatConditionValue,fieldEvidenceText,applyHornShortcut,hornShortcut,foreignTrustShortcuts,toggleForeignTrustShortcut,quickShortcuts,appliedShortcuts,applyShortcuts,dropProblem,moveCondition,neighbourPlace,usesIntraday,validIntradayTime,intradayTimes} from '../src/conditions.ts'
 const fields=[{id:'close',name:'收盤',unit:'元'},{id:'sma',name:'SMA',unit:'元'},{id:'m10',name:'主10',unit:'小數比例'},{id:'k',name:'K',unit:'0～100'}]
 test('horn shortcuts distinguish prefilled, saved and manually authored conditions',()=>{
  const first=groupRoot(fresh()), bull='boll_bull_horn',bear='boll_bear_horn'
@@ -183,4 +183,18 @@ test('the keyboard walks a block through every place in reading order',()=>{
  while(step(-1))back.push(names(state.root))
  assert.deepEqual(back,seen.slice(0,-1).reverse())
  assert.equal(neighbourPlace(state.root,state.path,-1),null)
+})
+
+test('盤中價 operands show their time and take a valid one only',()=>{
+ const intraday=[...fields,{id:'intraday_price',name:'盤中價',unit:'元',intraday:true}]
+ const c={op:'gt',left:{field:'intraday_price',at:'10:00'},right:{field:'close'}}
+ assert.equal(describe(c,intraday),'盤中價（10:00） 大於 收盤')
+ assert.equal(describe({...c,left:{field:'intraday_price',at:'latest'}},intraday),'盤中價（最新） 大於 收盤')
+ assert.equal(conditionError(c,intraday),'')
+ for(const at of [undefined,'09:00','13:31','9:30','10:60'])assert.match(conditionError({...c,left:{field:'intraday_price',at}},intraday),/時間點/,String(at))
+ for(const at of ['latest','09:01','12:59','13:30',...intradayTimes])assert.ok(validIntradayTime(at),at)
+ assert.match(conditionError({...c,left:{field:'intraday_price',at:'10:00',lag:1}},intraday),/不能往前取值/)
+ assert.match(conditionError({...c,op:'cross_up'},intraday),/交叉/)
+ assert.ok(usesIntraday(groupRoot(c),intraday))
+ assert.ok(!usesIntraday(groupRoot(fresh()),intraday))
 })

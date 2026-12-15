@@ -40,6 +40,10 @@ type Input struct {
 	Minutes    []Bar            `json:"minutes,omitempty"`
 	Events     []Event          `json:"events"`
 	Sources    []map[string]any `json:"sources"`
+	// Intraday are a screening's 盤中價 values by date, keyed as the
+	// operands read them, and why each unknown one is (intraday-fields-v1).
+	Intraday     map[string]map[string]any           `json:"intraday,omitempty"`
+	IntradayInfo map[string]map[string]ChipFieldInfo `json:"intraday_info,omitempty"`
 }
 
 func Universe(ctx context.Context, s *store.Store, d Definition, start, end string) ([]Instrument, error) {

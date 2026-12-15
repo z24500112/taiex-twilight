@@ -77,6 +77,8 @@ type Operand struct {
 	Window    int    `json:"window,omitempty"`
 	Aggregate string `json:"aggregate,omitempty"`
 	Period    int    `json:"period,omitempty"`
+	// At is a 盤中價 field's time: IntradayLatest or HH:MM (intraday-fields-v1).
+	At string `json:"at,omitempty"`
 }
 type Condition struct {
 	Op       string      `json:"op"`
@@ -170,9 +172,9 @@ const (
 
 // ResolvedSet is a condition set with the strategy's settings in its blanks.
 type ResolvedSet struct {
-	Name       string
-	Entry      Condition
-	Exit       Condition
+	Name         string
+	Entry        Condition
+	Exit         Condition
 	HoldDays     int
 	StopLoss     float64
 	TakeProfit   float64
@@ -388,6 +390,9 @@ func (d Definition) Validate() error {
 			if e := s.Validate(); e != nil {
 				return fmt.Errorf("選股範本：%w", e)
 			}
+			if s.HasIntraday() {
+				return fmt.Errorf("含盤中價欄位的快速選股範本不能連動為策略的選股池")
+			}
 		}
 	}
 	if e := validateOperand(d.Sort); e != nil {
@@ -395,6 +400,11 @@ func (d Definition) Validate() error {
 	}
 	if operandType(d.Sort) != "number" {
 		return fmt.Errorf("排序欄位必須為數值")
+	}
+	for key := range NeededFields(d) {
+		if f, _ := FieldByID(key); f.Intraday {
+			return fmt.Errorf("%s目前只能用在快速選股；策略研究的盤中進出場將在下一階段開放", f.Name)
+		}
 	}
 	for key := range NeededFields(d) {
 		f, _ := FieldByID(key)
@@ -533,22 +543,22 @@ type Bar struct {
 	Sets []SetResult `json:"sets,omitempty"`
 	// Pool: the strategy's 快速選股 template selected the stock this day
 	// (research-v15).
-	Pool bool `json:"pool,omitempty"`
-	Key             string                   `json:"key"`
-	Date            string                   `json:"date"`
-	Symbol          string                   `json:"symbol"`
-	Market          string                   `json:"market"`
-	Kind            string                   `json:"kind"`
-	Open            float64                  `json:"open"`
-	High            float64                  `json:"high"`
-	Low             float64                  `json:"low"`
-	Close           float64                  `json:"close"`
-	Volume          float64                  `json:"volume"`
-	Amount          float64                  `json:"amount"`
-	Values          map[string]any           `json:"values"`
-	Revision        int64                    `json:"revision"`
-	Gap             bool                     `json:"gap"`
-	ConfirmedZero   bool                     `json:"confirmed_zero"`
+	Pool          bool           `json:"pool,omitempty"`
+	Key           string         `json:"key"`
+	Date          string         `json:"date"`
+	Symbol        string         `json:"symbol"`
+	Market        string         `json:"market"`
+	Kind          string         `json:"kind"`
+	Open          float64        `json:"open"`
+	High          float64        `json:"high"`
+	Low           float64        `json:"low"`
+	Close         float64        `json:"close"`
+	Volume        float64        `json:"volume"`
+	Amount        float64        `json:"amount"`
+	Values        map[string]any `json:"values"`
+	Revision      int64          `json:"revision"`
+	Gap           bool           `json:"gap"`
+	ConfirmedZero bool           `json:"confirmed_zero"`
 }
 type Explanation struct {
 	LeftInfo  *ChipFieldInfo `json:"left_info,omitempty"`

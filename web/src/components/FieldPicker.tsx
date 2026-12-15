@@ -116,7 +116,7 @@ export function FieldPicker({ value, fields, onChange, label = '欄位或常數'
     if (e.nativeEvent.isComposing) return
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); move(e.key === 'ArrowDown' ? 1 : -1) }
     else if (e.key === 'PageDown' || e.key === 'PageUp') { e.preventDefault(); move(e.key === 'PageDown' ? 8 : -8) }
-    else if (e.key === 'Enter') { e.preventDefault(); const c = enabled.find(c => c.id === active); if (c) pick(c) }
+    else if (e.key === 'Enter') { e.preventDefault(); const c = enabled.find(c => c.id === active) ?? enabled[0]; if (c) pick(c) }
     // Escape closes the list only, never the dialog the editor sits in.
     else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close() }
     else if (e.key === 'Tab') { e.preventDefault(); close() }

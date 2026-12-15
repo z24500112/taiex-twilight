@@ -106,7 +106,7 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   useEffect(() => { if (catalog.data?.defaults && !d) open(null, '我的均線策略', catalog.data.defaults) }, [catalog.data])
   useEffect(() => { const sid = Number(sessionStorage.getItem('open-strategy')); const found = list.data?.items?.find((s: Row) => s.id === sid); if (found) { open(found.id, found.name, found.draft); sessionStorage.removeItem('open-strategy') } }, [list.data])
   // A held position's fields (持有報酬率…) are for the take-profit and stop-loss conditions alone.
-  const riskFields: Row[] = (catalog.data?.items || []).map((f: Row) => ({ ...f, disabled: f.screen_only || (!!d?.include_etf && f.stock_only) }))
+  const riskFields: Row[] = (catalog.data?.items || []).map((f: Row) => ({ ...f, disabled: f.screen_only || f.intraday || (!!d?.include_etf && f.stock_only) }))
   const fields: Row[] = riskFields.map(f => f.position ? { ...f, disabled: true } : f)
   function change(next: Row) { setD(next); setVersion(0); setPreflight(null); setPreview(null) }
   async function save(publish = false) {

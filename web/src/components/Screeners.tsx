@@ -18,7 +18,7 @@ import './Screeners.css'
 import { EChart } from './EChart'
 import { tone } from '../theme-colors'
 import {GroupChoices} from './WatchGroups'
-import {applyShortcuts,hornFields,groupRoot,clean,describe,operandText,conditionError,foreignTrustShortcuts,type Condition} from '../conditions'
+import {applyShortcuts,hornFields,groupRoot,clean,describe,operandText,conditionError,foreignTrustShortcuts,usesIntraday,type Condition} from '../conditions'
 import { QuickApplyDialog, appliedShortcutNames } from './QuickApplyDialog'
 import { OwnItemTools, SharedButton } from './SharedItems'
 function editable(d:Row){return {horn_lookback:60,...d,condition:groupRoot(d.condition)}}
@@ -47,7 +47,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const canManage=useManageData(),administrator=useIsAdministrator()
  const catalog=useResource('/rule-fields'),templates=useResource('/screeners'),strategies=useResource('/strategies')
  const [d,setD]=useState<Row|null>(null),[id,setId]=useState(0),[name,setName]=useState('我的選股條件'),[date,setDate]=useState(''),[run,setRun]=useState(Number(new URLSearchParams(location.search).get('screen_run'))||0),[page,setPage]=useState(1),[size,setSize]=useState(50),[status,setStatus]=useState('matched'),[sort,setSort]=useState('sort_value'),[direction,setDirection]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[detail,setDetail]=useState<ScreeningSelection|null>(null),[symbolText,setSymbolText]=useState(''),[source,setSource]=useState(0),[version,setVersion]=useState(0)
- const [dateMode,setDateMode]=useState<'latest'|'single'|'range'|'recent'>('latest'),[start,setStart]=useState(''),[end,setEnd]=useState('')
+ const [dateMode,setDateMode]=useState<'latest'|'single'|'range'|'recent'|'intraday'>('latest'),[start,setStart]=useState(''),[end,setEnd]=useState('')
  // A fixed span: that many trading days back from the latest market day.
  const [recentDays,setRecentDays]=useState(20)
  const recentSpan=useResource(dateMode==='recent'?`/screening-dates?recent=${recentDays}`:null)
@@ -120,7 +120,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const range=rangeRun?{start:progress.data.range_start as string,end:progress.data.range_end as string,days:days.length,matched:rangeMatched,symbols:progress.data.matched_symbols as number|undefined}:undefined
  const rangeReason=!rangeRun?'':!complete?'整個區間選股完成後可一次處理':rangeMatched===0?'整個區間沒有符合的股票':''
  const watchKind=progress.data?.parent_run_id?'refine' as const:'rules' as const
- const dateError=dateMode==='latest'||dateMode==='recent'?'':dateMode==='single'?
+ const dateError=dateMode==='intraday'?(usesIntraday(d.condition,fields)||usesIntraday({op:'gt',left:d.sort},fields)?'':'今天盤中需要至少一個盤中價欄位'):dateMode==='latest'||dateMode==='recent'?'':dateMode==='single'?
    (!date?'請選擇分析日期':date>today()?'分析日期不可晚於今天':''):
    !start||!end?'請選擇起日與迄日':start>end?'起日須早於或等於迄日':end>today()?'迄日不可晚於今天':''
  const rangeExport=rangeRun&&exportScope==='range'
@@ -139,7 +139,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
    setSelectedDate(date);setExportScope('day');updateURL(next,date)
  }
  const screenRequest=()=>({
-   ...(dateMode==='range'?{start,end}:dateMode==='single'?{date}:dateMode==='recent'?{recent:recentDays}:{}),
+   ...(dateMode==='intraday'?{intraday:true}:dateMode==='range'?{start,end}:dateMode==='single'?{date}:dateMode==='recent'?{recent:recentDays}:{}),
    definition:wire(d),name
  })
  const startRun=()=>act(async()=>{
@@ -177,7 +177,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  </>}
  const leaves=(c?:Condition):number=>!c?0:c.children?.length?c.children.reduce((n,x)=>n+leaves(x),0):c.op&&!['and','or','not'].includes(c.op)?1:0
  const conditionCount=leaves(d.condition)
- const dateText=dateMode==='latest'?'最新正式資料日':dateMode==='single'?(date||'未選日期'):dateMode==='recent'?`最近 ${recentDays} 個交易日`:(start&&end?`${start}～${end}`:'未選區間')
+ const dateText=dateMode==='intraday'?'今天盤中（即時報價）':dateMode==='latest'?'最新正式資料日':dateMode==='single'?(date||'未選日期'):dateMode==='recent'?`最近 ${recentDays} 個交易日`:(start&&end?`${start}～${end}`:'未選區間')
  const scopeText=d.watch_only?(groupIds?`自選群組 ${groupIds.length} 個`:'全部自選股'):d.markets.map((m:string)=>labels[m]||m).join('、')||'未選市場'
  const runReason=dateError||error||(!d.markets.length?'請至少選擇一個市場':'')
  const state=progress.data?.state as string|undefined
@@ -194,8 +194,9 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  <ScreenerStep n={1} title="日期" note={dateText}>
    <div className="strategy-fields screener-date-fields">
      <label>日期模式<select value={dateMode} onChange={e=>setDateMode(e.target.value as typeof dateMode)}>
-       <option value="latest">最新正式資料日</option><option value="single">指定單日</option><option value="range">日期區間</option><option value="recent">固定天數（最後開盤日往前）</option>
+       <option value="latest">最新正式資料日</option><option value="single">指定單日</option><option value="range">日期區間</option><option value="recent">固定天數（最後開盤日往前）</option><option value="intraday">今天盤中（即時）</option>
      </select></label>
+     {dateMode==='intraday'&&<p className="small-note screener-intraday-note">開盤後到今天正式日資料匯入前可用。條件須含「盤中價」欄位；其他日資料（收盤價、均線、籌碼…）取前一交易日。</p>}
      {dateMode==='single'&&<label>分析日期<input type="date" value={date} max={today()} onChange={e=>setDate(e.target.value)}/></label>}
      {dateMode==='recent'&&<><label>天數<select value={recentDays} onChange={e=>setRecentDays(Number(e.target.value))}>
        {[5,10,20,30,60,90,120].map(n=><option key={n} value={n}>{n} 個交易日</option>)}
@@ -263,7 +264,8 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  <div className="screening-cards">
    <div className="screening-card screening-card-date"><span>{rangeRun?'選股區間':'分析日期'}</span>
      <b>{rangeRun?`${progress.data.range_start} ～ ${progress.data.range_end}`:progress.data?.date||'—'}</b>
-     <small>{rangeRun?`${days.length} 個交易日 · 正在看 ${resultDate}`:progress.data?.requested_date&&progress.data.requested_date!==progress.data.date?`原指定 ${progress.data.requested_date}，採前一市場交易日`:'單日選股'}</small></div>
+     <small>{rangeRun?`${days.length} 個交易日 · 正在看 ${resultDate}`:progress.data?.intraday?`盤中資料 ${progress.data.data_time?new Date(progress.data.data_time).toLocaleTimeString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'}):'讀取中'}（即時報價）· 日資料取前一交易日`:progress.data?.requested_date&&progress.data.requested_date!==progress.data.date?`原指定 ${progress.data.requested_date}，採前一市場交易日`:'單日選股'}</small>
+     {progress.data?.intraday&&!progress.data?.parent_run_id&&!running&&<button type="button" className="link-button" disabled={busy} onClick={()=>act(async()=>{const r=await post('/screening-runs',{intraday:true,definition:progress.data.definition,name:progress.data.name});selectRun(r.id);setOpened(n=>n+1);notify(`快速選股 #${r.id} 已排入工作 #${r.job_id}`)})}>用最新報價重新選股</button>}</div>
    {range&&<div className="screening-card"><span>整個區間</span><b>{range.symbols==null?'—':`${fmt(range.symbols)} 檔`}</b><small>每日符合合計 {fmt(range.matched)} 筆</small></div>}
    {statusCounts.map(([key,label])=><button key={key} type="button" className={'screening-card screening-count'+(status===key?' selected':'')+(key==='matched'?' is-matched':'')}
      aria-pressed={status===key} aria-label={`${label} · ${counts[key||'done']||0}`} onClick={()=>{setStatus(key);setPage(1)}}>

@@ -207,6 +207,9 @@ func Evaluate(c Condition, bars []Bar, i int) Explanation {
 // operandKey is the bar value a field operand reads: a period's own for the
 // indicators that take one.
 func operandKey(o Operand) string {
+	if intradayField(o.Field) {
+		return intradayKeyOf(o)
+	}
 	key := o.Field
 	if (key == "sma" || key == "ema" || key == "bias" || key == "rsi" || key == "atr" || key == "volume_ratio_pct") && o.Period > 0 {
 		key = periodKey(key, o.Period)

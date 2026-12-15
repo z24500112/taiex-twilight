@@ -111,6 +111,9 @@ type screeningRequest struct {
 	// Name is the 選股範本's name in the editor; a refinement without one
 	// keeps its parent's.
 	Name string `json:"name"`
+	// Intraday runs the screening on today's live quotes (今天盤中); a
+	// refinement of such a run is one too (intraday-fields-v1).
+	Intraday bool `json:"intraday"`
 }
 
 func (s *Server) screeningDates(w http.ResponseWriter, r *http.Request, b screeningRequest) []string {
@@ -120,6 +123,22 @@ func (s *Server) screeningDates(w http.ResponseWriter, r *http.Request, b screen
 	}
 	if b.Scope == "range" {
 		return s.screeningParentDays(w, r, b)
+	}
+	if b.Intraday {
+		if b.Recent != nil || b.Start != nil || b.End != nil || b.Date != "" || b.ParentRunID != nil || b.Definition.Pine != nil {
+			fail(w, 400, "今天盤中只能用條件選股，日期固定為今天")
+			return nil
+		}
+		if !b.Definition.HasIntraday() {
+			fail(w, 400, "今天盤中需要至少一個盤中價欄位")
+			return nil
+		}
+		date, err := research.IntradayScreenDate(r.Context(), s.S, store.TaipeiNow())
+		if err != nil {
+			fail(w, 400, err.Error())
+			return nil
+		}
+		return []string{date}
 	}
 	if b.Recent != nil {
 		if b.Start != nil || b.End != nil || b.Date != "" || b.ParentRunID != nil {
@@ -190,7 +209,7 @@ func (s *Server) screeningRuns(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	page, size := boundedInt(q.Get("page"), 1, 1, 100000), boundedInt(q.Get("page_size"), 10, 1, 50)
 	items, err := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',s.id,'name',s.name,'created_at',s.created_at,'date',s.date,
-		'range_start',s.range_start,'range_end',s.range_end,'parent_run_id',s.parent_run_id,'definition',s.definition,
+		'range_start',s.range_start,'range_end',s.range_end,'parent_run_id',s.parent_run_id,'definition',s.definition,'intraday',s.intraday,'data_time',s.data_time,
 		'completed_at',s.completed_at,'state',j.state,'done',j.done,'total',j.total,
 		'days',(SELECT count(*) FROM screening_run_days d WHERE d.run_id=s.id),
 		'matched',(SELECT count(*) FROM screening_results x WHERE x.run_id=s.id AND x.date=s.date AND x.status='matched'),
@@ -269,6 +288,22 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, "Pine 選股器計算一個分析日期，請改用分析日期")
 		return
 	}
+	// A refinement of a live run reads the live quotes again, on its day only.
+	intraday := b.Intraday
+	if b.ParentRunID != nil && !intraday {
+		var parentDate string
+		err := s.S.DB.QueryRow(r.Context(), `SELECT intraday,date::text FROM screening_runs WHERE id=$1 AND user_id=$2`, *b.ParentRunID, user(r).ID).Scan(&intraday, &parentDate)
+		if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+			s.dbError(w, err)
+			return
+		}
+		if intraday {
+			if today, err := research.IntradayScreenDate(r.Context(), s.S, store.TaipeiNow()); err != nil || today != parentDate || !b.Definition.HasIntraday() {
+				fail(w, 409, "盤中選股只能在當天、正式日資料匯入前做二次篩選，且條件須含盤中價欄位")
+				return
+			}
+		}
+	}
 	dates := s.screeningDates(w, r, b)
 	if len(dates) == 0 {
 		return
@@ -315,10 +350,10 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 		requested = last
 	}
 	var rid, jid int64
-	err = tx.QueryRow(r.Context(), `INSERT INTO screening_runs(user_id,requested_date,date,range_start,range_end,definition,engine_version,revision,parent_run_id,name)
+	err = tx.QueryRow(r.Context(), `INSERT INTO screening_runs(user_id,requested_date,date,range_start,range_end,definition,engine_version,revision,parent_run_id,name,intraday)
 		VALUES($1,$2,$3,$4,$5,$6,$7,(SELECT last_value FROM data_revision_seq),$8,
-			COALESCE(NULLIF($9,''),(SELECT p.name FROM screening_runs p WHERE p.id=$8 AND p.user_id=$1),'')) RETURNING id`,
-		user(r).ID, requested, last, b.Start, b.End, b.Definition, version, b.ParentRunID, b.Name).Scan(&rid)
+			COALESCE(NULLIF($9,''),(SELECT p.name FROM screening_runs p WHERE p.id=$8 AND p.user_id=$1),''),$10) RETURNING id`,
+		user(r).ID, requested, last, b.Start, b.End, b.Definition, version, b.ParentRunID, b.Name, intraday).Scan(&rid)
 	if err != nil {
 		s.dbError(w, err)
 		return

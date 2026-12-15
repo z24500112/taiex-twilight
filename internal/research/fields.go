@@ -11,6 +11,8 @@ type Field struct {
 	// Position: a held stock's own value (持有報酬率…), for a strategy's
 	// take-profit and stop-loss conditions alone (research-v14).
 	Position bool `json:"position,omitempty"`
+	// Intraday: a 盤中價 field, the day up to a time (intraday-fields-v1).
+	Intraday bool `json:"intraday,omitempty"`
 	DisplayUnit  string `json:"display_unit"`
 	Implemented  bool   `json:"implemented"`
 	ID           string `json:"id"`
@@ -44,6 +46,10 @@ func init() {
 	add("價格與量能", "小數比例", "正式行情／官方分鐘資料", "bar", 5, "volume_sma5_pct", "五期均量百分比（含當根）")
 	add("價格與量能", "張", "正式行情／官方分鐘資料", "bar", 5, "volume_sma5_lots", "成交量均5（含當根，張）")
 	add("價格與量能", "張", "正式行情／官方分鐘資料", "bar", 20, "volume_sma20_lots", "成交量均20（含當根，張）")
+	add("盤中價", "元", "官方分鐘 K／即時報價", "intraday", 1, "intraday_price", "盤中價", "intraday_high", "盤中最高價", "intraday_low", "盤中最低價", "intraday_vwap", "盤中均價")
+	add("盤中價", "小數比例", "官方分鐘 K／即時報價與平盤參考價", "intraday", 1, "intraday_change", "盤中漲跌幅")
+	add("盤中價", "張", "官方分鐘 K／即時報價", "intraday", 1, "intraday_volume_lots", "盤中累計成交張數")
+	add("盤中價", "倍", "官方分鐘 K／即時報價", "intraday", 6, "intraday_volume_ratio", "盤中量比（對前5日同時段）")
 	add("技術指標", "元", "未還原正式價格", "bar", 20, "sma", "簡單移動平均線 SMA", "ema", "指數移動平均線 EMA", "boll_upper", "布林上軌", "boll_middle", "布林中軌", "boll_lower", "布林下軌", "atr", "平均真實波幅 ATR")
 	add("技術指標", "小數比例", "未還原正式價格", "bar", 20, "bias", "價格乖離率", "bandwidth", "布林帶寬")
 	add("技術指標", "位階", "未還原正式價格", "bar", 20, "boll_position", "布林位階")
@@ -102,6 +108,21 @@ func init() {
 			f.Availability = "指數當天的正式收盤，每檔股票同一天的值相同；資料自 2020-11-19 起。當沖使用前一交易日的數值"
 			if n > 0 {
 				f.Availability = fmt.Sprintf("指數最近 %d 個交易日正式收盤的簡單平均（含當天），每檔股票同一天的值相同；需 %d 個指數交易日，資料自 2020-11-19 起。當沖使用前一交易日的數值", n, n)
+			}
+		}
+		if f.Frequency == "intraday" {
+			f.Intraday = true
+			f.Algorithm = IntradayAlgorithm
+			f.Availability = "選一個時間點，取當天開盤到該時間為止的值；過去日期用官方 1 分鐘 K，今天盤中用每 10 秒的即時報價。條件用到盤中欄位時，其他日資料一律取前一交易日。到該時間前沒有成交、分鐘資料有未確認缺段時為未知"
+			switch f.ID {
+			case "intraday_change":
+				f.Availability += "。漲跌幅以當日平盤參考價計算，除權息日已調整"
+			case "intraday_vwap":
+				f.Availability += "。過去日期的官方分鐘 K 沒有成交金額，均價以每分鐘收盤價依成交量加權近似；今天盤中用交易所均價"
+			case "intraday_high", "intraday_low":
+				f.Availability += "。今天盤中選過去的時間點時，最高、最低來自每 10 秒的取樣，可能漏掉瞬間高低"
+			case "intraday_volume_ratio":
+				f.Availability += "。量比＝到該時間的累計量 ÷ 前 5 個交易日同一時間累計量的平均，前 5 日資料須完整"
 			}
 		}
 		if f.Frequency == "position" {

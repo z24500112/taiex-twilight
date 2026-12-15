@@ -1,4 +1,10 @@
-export type Operand={field?:string;value?:number|string|boolean;period?:number;lag?:number;window?:number;aggregate?:string}
+export type Operand={field?:string;value?:number|string|boolean;period?:number;lag?:number;window?:number;aggregate?:string;at?:string}
+// 盤中價 fields take a time: 'latest' (最新) or HH:MM, 09:01–13:30.
+export const intradayTimes=['09:05','09:15','09:30','10:00','10:30','11:00','12:00','13:00','13:25']
+export const intradayTimeText=(at?:string)=>at==='latest'?'最新':at||'—'
+export const validIntradayTime=(at?:string)=>at==='latest'||(!!at&&/^(09:(0[1-9]|[1-5]\d)|1[0-2]:[0-5]\d|13:([0-2]\d|30))$/.test(at))
+// Whether a condition reads a 盤中價 field anywhere.
+export function usesIntraday(c:Condition|undefined,fields:{id?:string;intraday?:boolean}[]):boolean{if(!c)return false;return [c.left,c.right].some(o=>!!o?.field&&!!fields.find(f=>f.id===o.field)?.intraday)||(c.children||[]).some(x=>usesIntraday(x,fields))}
 export type Condition={op:string;children?:Condition[];left?:Operand;right?:Operand;upper?:number;window?:number;count?:number;_key?:string;shortcut?:'boll_horn'}
 export const comparison:Record<string,string>={gt:'大於',gte:'大於等於',lt:'小於',lte:'小於等於',eq:'等於',neq:'不等於',between:'介於',cross_up:'向上交叉',cross_down:'向下交叉'}
 export const groups:Record<string,string>={and:'全部符合 AND',or:'任一符合 OR',not:'不符合 NOT',consecutive:'連續成立',count:'期間成立次數'}
@@ -170,15 +176,15 @@ export function changeGroup(c:Condition,op:string):Condition{
  if((op==='and'||op==='or')&&(c.op==='and'||c.op==='or'))return {...c,op}
  return keyed({op,children:[c],...(['count','consecutive'].includes(op)?{window:5,count:3}:{})})
 }
-type Field={id:string;name:string;unit:string;disabled?:boolean}
-export function operandText(o:Operand,fields:Field[],unit?:string):string{if(!o.field)return typeof o.value==='number'&&unit==='小數比例'?`${Number((o.value*100).toPrecision(12))}%`:typeof o.value==='number'&&unit==='名'?`第 ${o.value} 名`:String(o.value??'—');let v=fields.find(f=>f.id===o.field)?.name||o.field;if(o.period)v+=`(${o.period})`;if(o.lag)v=`前${o.lag}期 ${v}`;if(o.aggregate)v=`最近${o.window||1}根${({sum:'合計',mean:'平均',min:'最低',max:'最高'} as Record<string,string>)[o.aggregate]} ${v}`;return v}
+type Field={id:string;name:string;unit:string;disabled?:boolean;intraday?:boolean}
+export function operandText(o:Operand,fields:Field[],unit?:string):string{if(!o.field)return typeof o.value==='number'&&unit==='小數比例'?`${Number((o.value*100).toPrecision(12))}%`:typeof o.value==='number'&&unit==='名'?`第 ${o.value} 名`:String(o.value??'—');let v=fields.find(f=>f.id===o.field)?.name||o.field;if(o.at)v+=`（${intradayTimeText(o.at)}）`;if(o.period)v+=`(${o.period})`;if(o.lag)v=`前${o.lag}期 ${v}`;if(o.aggregate)v=`最近${o.window||1}根${({sum:'合計',mean:'平均',min:'最低',max:'最高'} as Record<string,string>)[o.aggregate]} ${v}`;return v}
 export function describe(c:Condition,fields:Field[]):string{if(groups[c.op])return `${groups[c.op]}${c.window?`(${c.window}根)`:''}（${(c.children||[]).map(x=>describe(x,fields)).join(c.op==='or'?' 或 ':' 且 ')}）`;const unit=fields.find(f=>f.id===c.left?.field)?.unit;return `${operandText(c.left||{},fields)} ${comparison[c.op]} ${operandText(c.right||{},fields,unit)}${c.op==='between'?`～${operandText({value:c.upper},fields,unit)}`:''}`}
 export function conditionError(c:Condition,fields:Field[],depth=0):string{
  if(depth===0){let nodes=0;const visit=(x:Condition)=>{nodes++;x.children?.forEach(visit)};visit(c);if(nodes>100)return '條件最多 100 節點'}
  if(depth>8)return '條件最多 8 層'
  if(groups[c.op]){if(!c.children?.length)return '請新增至少一條條件';if(c.children.length>20)return '群組最多 20 項';if(['count','consecutive'].includes(c.op)&&(!c.window||c.window<1||c.window>1250|| (c.op==='count'&&((c.count??0)<0||(c.count??0)>c.window))))return '請檢查期間與成立次數';return c.children.map(x=>conditionError(x,fields,depth+1)).find(Boolean)||''}
  const type=(o?:Operand)=>o?.field?(fields.find(f=>f.id===o.field)?.unit==='布林值'?'boolean':fields.find(f=>f.id===o.field)?.unit==='分類'?'string':'number'):typeof o?.value
- for(const o of [c.left,c.right]){if(!o||(!o.field&&o.value===undefined))return '請填寫比較值';if(o.field&&!fields.some(f=>f.id===o.field))return '未知欄位';if(fields.find(f=>f.id===o.field)?.disabled)return '此欄位不適用目前股票範圍';if(o.aggregate&&(!o.window||o.window<1))return '請填寫運算根數'}
+ for(const o of [c.left,c.right]){if(!o||(!o.field&&o.value===undefined))return '請填寫比較值';if(o.field&&!fields.some(f=>f.id===o.field))return '未知欄位';if(fields.find(f=>f.id===o.field)?.disabled)return '此欄位不適用目前股票範圍';if(o.aggregate&&(!o.window||o.window<1))return '請填寫運算根數';if(o.field&&fields.find(f=>f.id===o.field)?.intraday){if(!validIntradayTime(o.at))return '盤中價的時間點須為「最新」或 09:01～13:30';if(o.lag||o.aggregate)return '盤中價只取當天到該時間的值，不能往前取值或做期間統計';if(c.op==='cross_up'||c.op==='cross_down')return '盤中價不能做交叉判斷'}}
  if(type(c.left)!==type(c.right))return '兩側資料型別不相容'
  if(c.left?.field&&c.right?.field&&fields.find(f=>f.id===c.left?.field)?.unit!==fields.find(f=>f.id===c.right?.field)?.unit)return '比較欄位的單位不同，請選擇相同單位'
  if(type(c.left)!=='number'&&!['eq','neq'].includes(c.op))return '文字與是／否僅支援等於或不等於'

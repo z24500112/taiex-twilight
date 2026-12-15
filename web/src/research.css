@@ -279,3 +279,5 @@ body.condition-dragging,body.condition-dragging *{cursor:grabbing!important;user
 .chip-list .credit-line{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 .disposition-summary-wide{grid-column:1/-1}
 .disposition-credit{display:flex;flex-direction:column;gap:4px;font-size:13px}
+/* 盤中價 fields: their time (intraday-fields-v1). */
+.operand-time{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.operand-time small{grid-column:1/-1;font-size:12px;line-height:1.5;color:var(--n-79)}.screener-intraday-note{flex-basis:100%;margin:0}

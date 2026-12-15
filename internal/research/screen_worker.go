@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"github.com/jackc/pgx/v5"
 	"log"
+	"slices"
 	"sync"
 	"time"
 	"twstock/internal/store"
@@ -158,7 +159,8 @@ func (w ScreenWorker) Step(ctx context.Context, jid, rid int64) error {
 	var d ScreenDefinition
 	var version string
 	var owner int64
-	if err := w.S.DB.QueryRow(ctx, `SELECT definition,engine_version,user_id FROM screening_runs WHERE id=$1 AND job_id=$2 AND completed_at IS NULL`, rid, jid).Scan(&d, &version, &owner); err != nil {
+	var live bool
+	if err := w.S.DB.QueryRow(ctx, `SELECT definition,engine_version,user_id,intraday FROM screening_runs WHERE id=$1 AND job_id=$2 AND completed_at IS NULL`, rid, jid).Scan(&d, &version, &owner, &live); err != nil {
 		return err
 	}
 	if d.Pine != nil && w.Pine == nil {
@@ -177,7 +179,11 @@ func (w ScreenWorker) Step(ctx context.Context, jid, rid int64) error {
 			return err
 		}
 	} else {
-		if running, err := w.screenStocks(ctx, jid, rid, d, version); err != nil || !running {
+		intraday, err := w.intradayContext(ctx, rid, d, dates, live)
+		if err != nil {
+			return err
+		}
+		if running, err := w.screenStocks(ctx, jid, rid, d, version, intraday); err != nil || !running {
 			return err
 		}
 		for _, date := range dates {
@@ -255,7 +261,48 @@ type screenResult struct {
 // screenStocks computes every result the run still lacks, a stock at a time
 // on all its dates, so a stock's rows are read once (ScreenLoader). running
 // is false where the job stopped.
-func (w ScreenWorker) screenStocks(ctx context.Context, jid, rid int64, d ScreenDefinition, version string) (running bool, err error) {
+// screenIntraday is what a screening with 盤中價 fields reads them from:
+// the operands, the market's trading days and, for a live run, today's quotes.
+type screenIntraday struct {
+	operands []Operand
+	days     []string
+	live     *IntradayLive
+}
+
+// intradayContext reads a screening's 盤中價 context once for all its stocks;
+// nil if it reads none. A live run's quotes are read once and their time kept
+// as the run's data time.
+func (w ScreenWorker) intradayContext(ctx context.Context, rid int64, d ScreenDefinition, dates []string, live bool) (*screenIntraday, error) {
+	if !d.HasIntraday() || len(dates) == 0 {
+		return nil, nil
+	}
+	c := &screenIntraday{operands: intradayOperands(d.Condition, d.Sort)}
+	days, err := IntradayTradingDays(ctx, w.S.DB, dates[0], dates[len(dates)-1])
+	if err != nil {
+		return nil, err
+	}
+	c.days = days
+	if live {
+		date := dates[len(dates)-1]
+		if c.live, err = ReadIntradayLive(ctx, w.S.DB, date); err != nil {
+			return nil, err
+		}
+		if !c.live.Time.IsZero() {
+			if _, err = w.S.DB.Exec(ctx, `UPDATE screening_runs SET data_time=$2 WHERE id=$1 AND data_time IS NULL`, rid, c.live.Time); err != nil {
+				return nil, err
+			}
+		}
+		// The results list shows a live run's price, change and volume.
+		for _, field := range []string{"intraday_price", "intraday_change", "intraday_volume_lots"} {
+			if o := (Operand{Field: field, At: IntradayLatest}); !slices.Contains(c.operands, o) {
+				c.operands = append(c.operands, o)
+			}
+		}
+	}
+	return c, nil
+}
+
+func (w ScreenWorker) screenStocks(ctx context.Context, jid, rid int64, d ScreenDefinition, version string, intraday *screenIntraday) (running bool, err error) {
 	rows, err := w.S.DB.Query(ctx, `SELECT d.date::text, u.stock FROM screening_run_days d, jsonb_array_elements(d.universe) WITH ORDINALITY AS u(stock,ord)
 		WHERE d.run_id=$1 AND d.completed_at IS NULL AND NOT EXISTS (
 			SELECT 1 FROM screening_results r WHERE (r.run_id,r.date)=(d.run_id,d.date) AND r.symbol=stock->>'symbol'
@@ -317,6 +364,19 @@ func (w ScreenWorker) screenStocks(ctx context.Context, jid, rid int64, d Screen
 			defer wg.Done()
 			for items := range queue {
 				loader := NewScreenLoader(w.S, items[0].inst.Symbol, items[len(items)-1].date)
+				var values map[string]map[string]any
+				var info map[string]map[string]ChipFieldInfo
+				if intraday != nil && items[0].inst.Market != "unknown" {
+					dates := make([]string, len(items))
+					for k, it := range items {
+						dates[k] = it.date
+					}
+					var err error
+					if values, info, err = LoadIntraday(work, w.S.DB, items[0].inst.Symbol, dates, intraday.days, intraday.operands, intraday.live); err != nil {
+						fail(err)
+						return
+					}
+				}
 				for _, it := range items {
 					input := Input{Engine: version, Instrument: it.inst, Daily: []Bar{}, Sources: []map[string]any{}}
 					if it.inst.Market != "unknown" {
@@ -331,6 +391,7 @@ func (w ScreenWorker) screenStocks(ctx context.Context, jid, rid int64, d Screen
 							return
 						}
 					}
+					input.Intraday, input.IntradayInfo = values, info
 					select {
 					case results <- screenResult{date: it.date, symbol: it.inst.Symbol, payload: ScreenEvaluate(d, input, it.date)}:
 					case <-work.Done():

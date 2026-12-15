@@ -133,6 +133,12 @@ func (d ScreenDefinition) Validate() error {
 	if e := noPositionFields(d.Condition); e != nil {
 		return e
 	}
+	if e := intradayFieldsNow(d.Condition, false); e != nil {
+		return e
+	}
+	if e := intradayOperandNow(d.Sort, false); e != nil {
+		return e
+	}
 	if d.SortCapital {
 		return nil
 	}
@@ -173,6 +179,37 @@ func PineScreenDate(ctx context.Context, s *store.Store, requested string, now t
 	}
 	if closed {
 		return "", fmt.Errorf("今天休市，沒有盤中行情可以掃描")
+	}
+	return today, nil
+}
+
+// IntradayScreenDate is the day a live 快速選股 (今天盤中) judges: today,
+// a trading day, from 09:00 until its official day data is in; the live
+// quotes must be current (intraday-fields-v1).
+func IntradayScreenDate(ctx context.Context, s *store.Store, now time.Time) (string, error) {
+	now = now.In(store.TaipeiNow().Location())
+	today := now.Format("2006-01-02")
+	if now.Hour() < 9 {
+		return "", fmt.Errorf("今天盤中選股從 09:00 開盤後開始")
+	}
+	var closed, official bool
+	var quoted *time.Time
+	if e := s.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM market_holidays WHERE date=$1::date)
+ OR EXISTS(SELECT 1 FROM calendar WHERE date=$1::date AND market='all' AND NOT is_open)
+ OR (EXTRACT(ISODOW FROM $1::date)>=6 AND NOT EXISTS(SELECT 1 FROM calendar WHERE date=$1::date AND is_open)),
+ EXISTS(SELECT 1 FROM prices WHERE date=$1::date),
+ (SELECT max(source_time) FROM realtime_quotes WHERE trading_date=$1::date)`, today).Scan(&closed, &official, &quoted); e != nil {
+		return "", e
+	}
+	switch {
+	case closed:
+		return "", fmt.Errorf("今天休市，沒有盤中行情可以選股")
+	case official:
+		return "", fmt.Errorf("今天的正式日資料已匯入，請改用「最新正式資料日」")
+	case quoted == nil:
+		return "", fmt.Errorf("還沒有今天的即時報價，請稍後再試")
+	case now.Hour()*60+now.Minute() <= 13*60+30 && now.Sub(*quoted) > 90*time.Second:
+		return "", fmt.Errorf("即時報價暫停，無法盤中選股")
 	}
 	return today, nil
 }
@@ -320,6 +357,9 @@ func (d ScreenDefinition) ResultOperands() []Operand {
 func ScreenEvaluate(d ScreenDefinition, input Input, date string) map[string]any {
 	values := map[string]any{}
 	missing := []string{}
+	// A screening with 盤中價 fields judges the date at their time: every
+	// other field reads the trading day before (intraday-fields-v1).
+	intraday := d.HasIntraday()
 	i := -1
 	for j := range input.Daily {
 		if input.Daily[j].Date == date {
@@ -333,7 +373,9 @@ func ScreenEvaluate(d ScreenDefinition, input Input, date string) map[string]any
 	if i < 0 {
 		input.Daily = append(input.Daily, Bar{Date: date, Key: date, Gap: true, Values: values})
 		i = len(input.Daily) - 1
-		missing = append(missing, "該日行情缺漏，不使用其他日期替代")
+		if !intraday {
+			missing = append(missing, "該日行情缺漏，不使用其他日期替代")
+		}
 	}
 	if !applicable {
 		input.Daily[i].Values = values
@@ -348,7 +390,11 @@ func ScreenEvaluate(d ScreenDefinition, input Input, date string) map[string]any
 		}
 	}
 	values = input.Daily[i].Values
-	exp := Evaluate(d.Condition, input.Daily, i)
+	bars, k := input.Daily, i
+	if intraday {
+		bars, k = intradayView(input.Daily, date, input.Intraday[date], input.IntradayInfo[date])
+	}
+	exp := Evaluate(d.Condition, bars, k)
 	status := "unknown"
 	if applicable && exp.Result != nil {
 		if *exp.Result {
@@ -370,10 +416,14 @@ func ScreenEvaluate(d ScreenDefinition, input Input, date string) map[string]any
 	operands := []map[string]any{}
 	for _, o := range d.ResultOperands() {
 		f, _ := FieldByID(o.Field)
-		value := Value(input.Daily, i, o)
-		operands = append(operands, map[string]any{"operand": o, "value": value, "unit": f.Unit, "info": operandInfo(input.Daily, i, o)})
+		value := Value(bars, k, o)
+		operands = append(operands, map[string]any{"operand": o, "value": value, "unit": f.Unit, "info": operandInfo(bars, k, o)})
 		if value == nil {
-			reason := f.Name + "：" + operandMissingReason(input.Daily, i, o)
+			name := f.Name
+			if f.Intraday {
+				name += "（" + intradayText(o.At) + "）"
+			}
+			reason := name + "：" + operandMissingReason(bars, k, o)
 			if f.Frequency == "published" {
 				reason = f.Name + "：缺少指定日期前可驗證的公告資料"
 			}
@@ -397,7 +447,7 @@ func ScreenEvaluate(d ScreenDefinition, input Input, date string) map[string]any
 			sortValue = *input.Instrument.PaidCapital
 		}
 	} else {
-		sortValue = Value(input.Daily, i, d.Sort)
+		sortValue = Value(bars, k, d.Sort)
 	}
 	if sortValue == nil {
 		missing = append(missing, "排序欄位資料缺漏，置於清單末尾")
@@ -410,5 +460,16 @@ func ScreenEvaluate(d ScreenDefinition, input Input, date string) map[string]any
 	if version == "" {
 		version = EngineVersion
 	}
-	return map[string]any{"paid_capital": input.Instrument.PaidCapital, "capital_date": input.Instrument.CapitalDate, "capital_tier": input.Instrument.CapitalTier, "symbol": input.Instrument.Symbol, "name": input.Instrument.Name, "market": input.Instrument.Market, "kind": input.Instrument.Kind, "date": date, "status": status, "close": values["close"], "change_rate": values["change_rate"], "volume_lots": values["volume_lots"], "amount": values["amount"], "values": values, "operands": operands, "explanation": exp, "missing": missing, "sort_value": sortValue, "revisions": revisions, "sources": summarizeSources(input.Sources), "evaluated_at": time.Now(), "engine_version": version}
+	result := map[string]any{"paid_capital": input.Instrument.PaidCapital, "capital_date": input.Instrument.CapitalDate, "capital_tier": input.Instrument.CapitalTier, "symbol": input.Instrument.Symbol, "name": input.Instrument.Name, "market": input.Instrument.Market, "kind": input.Instrument.Kind, "date": date, "status": status, "close": values["close"], "change_rate": values["change_rate"], "volume_lots": values["volume_lots"], "amount": values["amount"], "values": values, "operands": operands, "explanation": exp, "missing": missing, "sort_value": sortValue, "revisions": revisions, "sources": summarizeSources(input.Sources), "evaluated_at": time.Now(), "engine_version": version}
+	if intraday {
+		if k < len(bars) && bars[k].Date != date {
+			result["daily_from"] = bars[k].Date
+		}
+		if input.Daily[i].Gap {
+			// Today before its official day: the live price stands in.
+			live := input.Intraday[date]
+			result["close"], result["change_rate"], result["volume_lots"], result["amount"] = live["intraday_price@latest"], live["intraday_change@latest"], live["intraday_volume_lots@latest"], nil
+		}
+	}
+	return result
 }
