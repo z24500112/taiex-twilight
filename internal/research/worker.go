@@ -238,6 +238,7 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 	p.ScreenedPool = screened
 	p.HoldAndAdd = holdAndAdd(version)
 	p.DelistingDays = delistingDays(version)
+	p.IntradayConditions = intradayConditions(version) && d.Type != "intraday"
 	// A held stock's take-profit and stop-loss conditions read back up to
 	// riskBars bars: the steps hand them its recent bars (history).
 	riskBars := 0
@@ -487,6 +488,34 @@ func snapshotRows(ctx context.Context, s *store.Store, rid int64, d Definition, 
 		}
 	}
 	entryReach, exitReach := suspensionReach(d, entryReachOf...), suspensionReach(d, exitReachOf...)
+	// research-v19: each day's 盤中價 values and where an order decided at
+	// each time fills; the sets' 盤中價 entries and exits are judged on them.
+	var timed *strategyIntraday
+	var dayValues map[string]map[string]any
+	var dayInfo map[string]map[string]ChipFieldInfo
+	if intradayConditions(version) && d.Type != "intraday" {
+		if timed = intradayOfStrategy(sets); timed != nil {
+			dates := []string{}
+			for _, b := range in.Daily {
+				if b.Date >= start && b.Date <= end {
+					dates = append(dates, b.Date)
+				}
+			}
+			days, e := IntradayTradingDays(ctx, s.DB, start, end)
+			if e != nil {
+				return nil, nil, e
+			}
+			var fills map[string]map[string]IntradayFill
+			if dayValues, dayInfo, fills, e = LoadIntradayTrading(ctx, s.DB, inst.Symbol, dates, days, timed.operands, timed.times, nil); e != nil {
+				return nil, nil, e
+			}
+			for i := range in.Daily {
+				if f, ok := fills[in.Daily[i].Date]; ok {
+					in.Daily[i].Fills = f
+				}
+			}
+		}
+	}
 	// The take-profit and stop-loss conditions are judged in the steps,
 	// a held stock's recent bars at hand: they keep the values they read.
 	riskKeys := map[string]bool{}
@@ -514,6 +543,9 @@ func snapshotRows(ctx context.Context, s *store.Store, rid int64, d Definition, 
 				}
 				if rank, ok := num(Value(bars, i, d.Sort)); ok {
 					b.Rank = &rank
+				}
+				if timed != nil && kind == "daily" {
+					b.Timed = judgeIntraday(d, sets, bars, i, dayValues[b.Date], dayInfo[b.Date])
 				}
 			}
 			v := map[string]any{}
@@ -550,6 +582,13 @@ func snapshotRows(ctx context.Context, s *store.Store, rid int64, d Definition, 
 					if value, ok := b.Values[key]; ok {
 						v[key] = value
 					}
+				}
+				// The steps judge held stocks' 盤中價 conditions on these.
+				for key, value := range dayValues[b.Date] {
+					v[key] = value
+				}
+				for key, info := range dayInfo[b.Date] {
+					v[intradayReasonKey(key)] = info.Reason
 				}
 			}
 			b.Values = v

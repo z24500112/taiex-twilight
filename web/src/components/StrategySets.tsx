@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { pct, type Row } from '../api'
 import { ConditionEditor } from './ConditionEditor'
-import { clean, conditionError, describe, fresh, groupRoot } from '../conditions'
+import { clean, conditionError, describe, fresh, groupRoot, strategyIntradayError } from '../conditions'
 
 /** The most entry and exit pairs a strategy may have (research.MaxConditionSets). */
 export const maxSets = 5
@@ -30,7 +30,8 @@ export const riskConditionKeys = riskConditions.map(([, key]) => key)
 /** Why a set cannot be saved, if it cannot. Its take-profit and stop-loss
  * conditions are checked against riskFields, which hold the position's. */
 export const setError = (set: Row, fields: Row[], riskFields: Row[] = fields) => conditionError(set.entry, fields as any) || conditionError(set.exit, fields as any)
-  || riskConditions.map(([label, key]) => set[key] && conditionError(set[key], riskFields as any) && `${label}：${conditionError(set[key], riskFields as any)}`).find(Boolean) || ''
+  || strategyIntradayError(set.entry, fields) || strategyIntradayError(set.exit, fields)
+  || riskConditions.map(([label, key]) => set[key] && (conditionError(set[key], riskFields as any) || strategyIntradayError(set[key], riskFields)) && `${label}：${conditionError(set[key], riskFields as any) || strategyIntradayError(set[key], riskFields)}`).find(Boolean) || ''
 
 /** A new set: closes above its 20-day average to enter, below it to leave. */
 function newSet(): Row {

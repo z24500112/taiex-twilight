@@ -125,9 +125,9 @@ func intradayOperandNow(o Operand, within bool) error {
 // minute K, or a minute sampled from the live quotes with the exchange's
 // cumulative volume and average price at its last sample.
 type intradayBar struct {
-	minute                   int // the minute it starts, from midnight
-	high, low, close, volume float64
-	total, average           *float64
+	minute                         int // the minute it starts, from midnight
+	open, high, low, close, volume float64
+	total, average                 *float64
 }
 
 // intradayDay is what a stock's 盤中價 fields are read from on a day.
@@ -342,9 +342,41 @@ var completeMinutes = []string{"verified", "not_needed"}
 // days are the market's trading days, oldest first, back far enough for the
 // volume ratio; live is a live screening's data of today, or nil.
 func LoadIntraday(ctx context.Context, db screenQuery, symbol string, dates, days []string, operands []Operand, live *IntradayLive) (map[string]map[string]any, map[string]map[string]ChipFieldInfo, error) {
-	values, info := map[string]map[string]any{}, map[string]map[string]ChipFieldInfo{}
+	values, info, _, err := LoadIntradayTrading(ctx, db, symbol, dates, days, operands, nil, live)
+	return values, info, err
+}
+
+// IntradayFill is where an order decided at a time fills: the first official
+// minute after that time with a trade, at its open (research-v19; user,
+// 2026-12-16: 10:00 judged, 10:01 filled). Price 0 is no trade to the close;
+// Missing, minutes that cannot be read.
+type IntradayFill struct {
+	Minute  string  `json:"minute,omitempty"`
+	Price   float64 `json:"price,omitempty"`
+	Volume  float64 `json:"volume,omitempty"`
+	Missing string  `json:"missing,omitempty"`
+}
+
+// fill is the day's fill of an order decided at at.
+func (d intradayDay) fill(at string) IntradayFill {
+	if d.reason != "" {
+		return IntradayFill{Missing: d.reason}
+	}
+	m, _ := intradayMinute(at)
+	for _, b := range d.bars {
+		if b.minute > m && b.minute <= intradayClose && b.volume > 0 && b.open > 0 {
+			return IntradayFill{Minute: fmt.Sprintf("%02d:%02d", b.minute/60, b.minute%60), Price: b.open, Volume: b.volume}
+		}
+	}
+	return IntradayFill{}
+}
+
+// LoadIntradayTrading is LoadIntraday with, for a backtest, the fill of an
+// order decided at each of times on each date.
+func LoadIntradayTrading(ctx context.Context, db screenQuery, symbol string, dates, days []string, operands []Operand, times []string, live *IntradayLive) (map[string]map[string]any, map[string]map[string]ChipFieldInfo, map[string]map[string]IntradayFill, error) {
+	values, info, fills := map[string]map[string]any{}, map[string]map[string]ChipFieldInfo{}, map[string]map[string]IntradayFill{}
 	if len(dates) == 0 || len(operands) == 0 {
-		return values, info, nil
+		return values, info, fills, nil
 	}
 	ratio := false
 	for _, o := range operands {
@@ -367,17 +399,17 @@ func LoadIntraday(ctx context.Context, db screenQuery, symbol string, dates, day
 	last := dates[len(dates)-1]
 	official := map[string]*intradayDay{}
 	rows, err := db.Query(ctx, `SELECT date::text,(extract(hour FROM minute AT TIME ZONE 'Asia/Taipei')*60+extract(minute FROM minute AT TIME ZONE 'Asia/Taipei'))::int,
- high::float8,low::float8,close::float8,coalesce(volume,0)::float8 FROM official_minutes
+ open::float8,high::float8,low::float8,close::float8,coalesce(volume,0)::float8 FROM official_minutes
  WHERE symbol=$1 AND date BETWEEN $2::date AND $3::date AND session='regular' ORDER BY minute`, symbol, first, last)
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	for rows.Next() {
 		var date string
 		var b intradayBar
-		if err = rows.Scan(&date, &b.minute, &b.high, &b.low, &b.close, &b.volume); err != nil {
+		if err = rows.Scan(&date, &b.minute, &b.open, &b.high, &b.low, &b.close, &b.volume); err != nil {
 			rows.Close()
-			return nil, nil, err
+			return nil, nil, nil, err
 		}
 		if b.minute > intradayClose {
 			continue
@@ -389,43 +421,43 @@ func LoadIntraday(ctx context.Context, db screenQuery, symbol string, dates, day
 	}
 	rows.Close()
 	if err = rows.Err(); err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	certified := map[string]bool{}
 	rows, err = db.Query(ctx, `SELECT date::text FROM minute_evidence_checks WHERE symbol=$1 AND date BETWEEN $2::date AND $3::date AND status=ANY($4)`, symbol, first, last, completeMinutes)
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	for rows.Next() {
 		var date string
 		if err = rows.Scan(&date); err != nil {
 			rows.Close()
-			return nil, nil, err
+			return nil, nil, nil, err
 		}
 		certified[date] = true
 	}
 	rows.Close()
 	if err = rows.Err(); err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	references := map[string]float64{}
 	rows, err = db.Query(ctx, `SELECT DISTINCT ON (date) date::text,(payload->>'reference_price')::float8 FROM dataset_records
  WHERE dataset='TaiwanStockPriceLimit' AND symbol=$1 AND date BETWEEN $2::date AND $3::date AND payload ? 'reference_price' ORDER BY date,revision DESC`, symbol, first, last)
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	for rows.Next() {
 		var date string
 		var reference float64
 		if err = rows.Scan(&date, &reference); err != nil {
 			rows.Close()
-			return nil, nil, err
+			return nil, nil, nil, err
 		}
 		references[date] = reference
 	}
 	rows.Close()
 	if err = rows.Err(); err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	officialDay := func(date string) intradayDay {
 		d := official[date]
@@ -444,7 +476,7 @@ func LoadIntraday(ctx context.Context, db screenQuery, symbol string, dates, day
 		if live != nil && date == live.Date {
 			day, err = liveDay(ctx, db, symbol, live, operands)
 			if err != nil {
-				return nil, nil, err
+				return nil, nil, nil, err
 			}
 			if r := references[date]; r > 0 {
 				day.reference = r
@@ -457,8 +489,14 @@ func LoadIntraday(ctx context.Context, db screenQuery, symbol string, dates, day
 			}
 		}
 		values[date], info[date] = intradayValues(day, previous, operands)
+		if len(times) > 0 {
+			fills[date] = map[string]IntradayFill{}
+			for _, at := range times {
+				fills[date][at] = day.fill(at)
+			}
+		}
 	}
-	return values, info, nil
+	return values, info, fills, nil
 }
 
 // everyMinute: a regular session with a trade in every continuous minute,
@@ -495,7 +533,7 @@ func liveDay(ctx context.Context, db screenQuery, symbol string, live *IntradayL
 		return day, nil
 	}
 	rows, err := db.Query(ctx, `SELECT (extract(hour FROM minute AT TIME ZONE 'Asia/Taipei')*60+extract(minute FROM minute AT TIME ZONE 'Asia/Taipei'))::int,
- high::float8,low::float8,close::float8,coalesce(volume,0)::float8,last_total::float8,average::float8 FROM sampled_minutes
+ open::float8,high::float8,low::float8,close::float8,coalesce(volume,0)::float8,last_total::float8,average::float8 FROM sampled_minutes
  WHERE date=$1::date AND symbol=$2 AND session='regular' AND minute<=$3 ORDER BY minute`, live.Date, symbol, live.Time)
 	if err != nil {
 		return day, err
@@ -503,7 +541,7 @@ func liveDay(ctx context.Context, db screenQuery, symbol string, live *IntradayL
 	defer rows.Close()
 	for rows.Next() {
 		var b intradayBar
-		if err := rows.Scan(&b.minute, &b.high, &b.low, &b.close, &b.volume, &b.total, &b.average); err != nil {
+		if err := rows.Scan(&b.minute, &b.open, &b.high, &b.low, &b.close, &b.volume, &b.total, &b.average); err != nil {
 			return day, err
 		}
 		day.bars = append(day.bars, b)

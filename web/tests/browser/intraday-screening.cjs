@@ -1,7 +1,7 @@
 // 盤中價 fields in 快速選股 (intraday-fields-v1): a field of the 盤中價 group
 // takes a time (最新, a fixed time or any minute), the summary shows it, the
-// 今天盤中 date mode asks for such a field, and 策略研究 greys them out until
-// its own stage. Against TestSitePreview:
+// 今天盤中 date mode asks for such a field, and 策略研究 takes them at a time
+// from 09:01 to 13:25 (research-v19). Against TestSitePreview:
 // SITE_PREVIEW=1 PREVIEW_WEB_DIR=<vite build> go test -run '^TestSitePreview$' ./internal/httpapi
 // (127.0.0.1:8081), then node tests/browser/intraday-screening.cjs [screenshot dir]
 const {chromium} = require('playwright')
@@ -75,14 +75,23 @@ const shot = async (page, name) => { if (out) await page.screenshot({path: path.
     assert.equal(await start.isDisabled(), true)
     assert.deepEqual(errors, [])
 
-    // 策略研究 lists them greyed out, as 快速選股 only for now.
+    // 策略研究 (research-v19) takes them at a time from 09:01 to 13:25.
     await page.getByRole('button', {name: '策略研究', exact: true}).click()
     const strategy = page.locator('.strategy-editor')
     await strategy.locator('.condition-editor').first().waitFor()
-    const entry = strategy.locator('.condition-editor').first().locator('.is-leaf').first().getByRole('combobox', {name: '欄位或常數'}).first()
+    const entryLeaf = strategy.locator('.condition-editor').first().locator('.is-leaf').first()
+    const entry = entryLeaf.getByRole('combobox', {name: '欄位或常數'}).first()
     const choices = (await fieldOptions(entry)).filter(o => o.group === '盤中價')
     assert.equal(choices.length, 7)
-    assert.ok(choices.every(o => o.disabled && /僅快速選股/.test(o.text)), JSON.stringify(choices))
+    assert.ok(choices.every(o => !o.disabled), JSON.stringify(choices))
+    await pickField(entry, 'intraday_price', '盤中價') // 元, as the 20-day average it is compared with
+    await page.getByText('策略的盤中價須選 09:01～13:25 的時間點').first().waitFor()
+    await entryLeaf.getByRole('combobox', {name: '時間點'}).selectOption('10:00')
+    await page.getByText('策略的盤中價須選 09:01～13:25 的時間點').first().waitFor({state: 'detached'})
+    await shot(page, 'intraday-strategy')
+    // The sort cannot read them.
+    const sort = strategy.locator('.strategy-sort').getByRole('combobox', {name: '欄位或常數'}).first()
+    assert.equal((await fieldOptions(sort)).filter(o => o.group === '盤中價').length, 0)
     assert.deepEqual(errors, [])
 
     // On a phone the time sits under the field, inside the screen.
@@ -95,7 +104,7 @@ const shot = async (page, name) => { if (out) await page.screenshot({path: path.
     assert.ok(box.x >= 0 && box.x + box.width <= 390, JSON.stringify(box))
     await shot(phone.page, 'intraday-phone')
     assert.deepEqual(phone.errors, [])
-    console.log('盤中價 fields take a time in 快速選股, 今天盤中 asks for one, and 策略研究 greys them out.')
+    console.log('盤中價 fields take a time in 快速選股 and 策略研究, and 今天盤中 asks for one.')
   } finally {
     await browser.close()
   }

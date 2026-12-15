@@ -109,7 +109,7 @@ The 盤中價 group (`intraday_price`, `intraday_change`, `intraday_high`, `intr
 - `intraday_change` divides by the day's reference price (TaiwanStockPriceLimit `reference_price`). `intraday_volume_ratio` divides by the mean of the same time on the 5 trading days before, all of which must be complete. A past day's `intraday_vwap` weighs each minute's close by its volume: official minutes have no amount.
 - A screening whose condition or sort reads a 盤中價 field judges each date at their time: every other field reads the trading day before. Results add `daily_from`, that day.
 
-`POST /screening-runs` with `intraday: true` (no dates) screens today on the live quotes: a trading day from 09:00 until the day's official prices are in, with a quote under 90 s old during the session, and a condition reading a 盤中價 field. The worker reads `realtime_quotes` once and keeps their time as the run's `data_time`. `latest` is the quote (after the close, its volume is the 13:30 sample's); an earlier time reads the 10-second samples (`sampled_minutes`), whose high and low may miss a moment's extreme; a time not yet reached is unknown. A refinement of a live run is live too, on its day only. Strategies cannot read 盤中價 fields yet, and a 快速選股 template that does cannot be a strategy's pool.
+`POST /screening-runs` with `intraday: true` (no dates) screens today on the live quotes: a trading day from 09:00 until the day's official prices are in, with a quote under 90 s old during the session, and a condition reading a 盤中價 field. The worker reads `realtime_quotes` once and keeps their time as the run's `data_time`. `latest` is the quote (after the close, its volume is the 13:30 sample's); an earlier time reads the 10-second samples (`sampled_minutes`), whose high and low may miss a moment's extreme; a time not yet reached is unknown. A refinement of a live run is live too, on its day only. A 快速選股 template that reads them cannot be a strategy's pool.
 
 Known unit gap: the official minutes of 00636K, 00657K, 00668K and 00687C report ten times the daily volume, so their `intraday_volume_lots` reads ten times too high; their ratio, prices and high/low agree.
 
@@ -603,3 +603,15 @@ A condition may read the market: group 大盤, unit 點.
 TestMarketIndexMatchesTheWholeSeries checks this through the worker against
 stepping the whole series: every purchase's signal day had the TAIEX above
 its 20-day average.
+
+### 盤中價 conditions in strategies (research-v19-intraday-conditions)
+
+A short or swing strategy's entry, exit, take-profit, stop-loss, hold and add conditions may read 盤中價 fields at a time from 09:01 to 13:25 (not `latest`); the sort may not, and a 當沖 strategy may not use them. Such a condition is the day's: it is judged at the latest time it reads, on the trading days before (every other field reads the day before), and not at the close.
+
+- An order it decides fills at the first official minute after its time with a trade, at that minute's open (10:00 judged, 10:01 filled; 13:25 judged, the 13:30 close). Ticks, limit-up/limit-down, slippage, fees and taxes follow the open's rules; the volume cap is the day before's volume × participation. No trade to the close: no order (`intraday_no_trade`).
+- A day's orders by time: the open's fills, then each time's sales, new entries (by set, then the day before's sort value) and adds, then the close's signals. A stock bought today is not judged for a 盤中 sale today. 持有報酬率 and 進場後最高收盤回落 read the price at the time.
+- A 盤中 hold condition is decided the day after the hold days end, at its time: kept, or sold the minute after. Percentage stops stay close-confirmed.
+- A condition without a value because the stock had not traded by its time is not decided that day; any other missing value stops the backtest, as for daily conditions. The snapshot keeps each set's 盤中 entry and exit result per day (`timed`), the day's 盤中價 values, and the fill of each time (`fills`).
+- The preflight lists the traded stock-days whose official minute K is absent (downloadable) or has quiet minutes not yet certified, and warns when the range starts before the stocks' first minute day. The minute K covers 2026; 2021-12..2025-12 is being backfilled after the chip history.
+
+Versions before research-v19 judge every condition at the close; their results do not change.

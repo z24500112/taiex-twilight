@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {fresh,groupRoot,clean,changeGroup,describe,conditionError,formatConditionValue,fieldEvidenceText,applyHornShortcut,hornShortcut,foreignTrustShortcuts,toggleForeignTrustShortcut,quickShortcuts,appliedShortcuts,applyShortcuts,dropProblem,moveCondition,neighbourPlace,usesIntraday,validIntradayTime,intradayTimes} from '../src/conditions.ts'
+import {fresh,groupRoot,clean,changeGroup,describe,conditionError,formatConditionValue,fieldEvidenceText,applyHornShortcut,hornShortcut,foreignTrustShortcuts,toggleForeignTrustShortcut,quickShortcuts,appliedShortcuts,applyShortcuts,dropProblem,moveCondition,neighbourPlace,usesIntraday,validIntradayTime,intradayTimes,strategyIntradayError} from '../src/conditions.ts'
 const fields=[{id:'close',name:'收盤',unit:'元'},{id:'sma',name:'SMA',unit:'元'},{id:'m10',name:'主10',unit:'小數比例'},{id:'k',name:'K',unit:'0～100'}]
 test('horn shortcuts distinguish prefilled, saved and manually authored conditions',()=>{
  const first=groupRoot(fresh()), bull='boll_bull_horn',bear='boll_bear_horn'
@@ -197,4 +197,11 @@ test('盤中價 operands show their time and take a valid one only',()=>{
  assert.match(conditionError({...c,op:'cross_up'},intraday),/交叉/)
  assert.ok(usesIntraday(groupRoot(c),intraday))
  assert.ok(!usesIntraday(groupRoot(fresh()),intraday))
+})
+test('a strategy takes 盤中價 at a time it can trade after',()=>{
+ const intraday=[...fields,{id:'intraday_price',name:'盤中價',unit:'元',intraday:true}]
+ const at=t=>groupRoot({op:'gt',left:{field:'intraday_price',at:t},right:{field:'close'}})
+ assert.equal(strategyIntradayError(at('10:00'),intraday),'')
+ assert.equal(strategyIntradayError(at('13:25'),intraday),'')
+ for(const t of ['latest','13:26','13:30'])assert.match(strategyIntradayError(at(t),intraday),/09:01～13:25/,t)
 })

@@ -201,6 +201,21 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 		}
 		s.DB.QueryRow(ctx, `SELECT count(*) FROM official_minute_days WHERE symbol=ANY($1) AND date BETWEEN $2::date AND $3::date AND row_count>0`, symbols, start, end).Scan(&out.MinuteDays)
 	}
+	if intradayConditions(version) && d.Type != "intraday" && intradayOfStrategy(d.ConditionSets()) != nil {
+		missing, minuteDays, earliest, err := inspectIntradayMinutes(ctx, s, symbols, start, end)
+		if err != nil {
+			return out, err
+		}
+		out.MinuteDays = minuteDays
+		out.Missing = append(out.Missing, missing...)
+		if earliest == "" || start < earliest {
+			from := earliest
+			if from == "" {
+				from = "（尚無）"
+			}
+			out.Warnings = append(out.Warnings, "盤中價條件需要每檔每天的官方 1 分鐘 K；這些股票最早自 "+from+" 起才有，起日早於此的日期會列為缺漏")
+		}
+	}
 	if version != LegacyEngineVersion {
 		missing, err := inspectChipFields(ctx, s, d, inst, start, end)
 		if err != nil {
@@ -332,4 +347,36 @@ func listListings(ctx context.Context, s *store.Store, out *Preflight, inst []In
 	}
 	out.Warnings = append(out.Warnings, fmt.Sprintf("區間內有 %d 檔股票在期間內上市、上市前沒有行情：%s。%s。", len(rows), strings.Join(listed, "、"), rule))
 	return nil
+}
+
+// inspectIntradayMinutes lists, for a strategy reading 盤中價 fields
+// (research-v19), the traded stock-days of the range whose official minute
+// K is absent (downloadable) or has quiet minutes the tape evidence has not
+// certified yet (the evidence sweep checks them), with the count of complete
+// days and the stocks' earliest minute day.
+func inspectIntradayMinutes(ctx context.Context, s *store.Store, symbols []string, start, end string) ([]Missing, int, string, error) {
+	rows, err := s.JSON(ctx, `WITH days AS (
+ SELECT p.symbol,p.date,m.row_count,EXISTS(SELECT 1 FROM minute_evidence_checks e WHERE e.symbol=p.symbol AND e.date=p.date AND e.status IN ('verified','not_needed')) certified
+ FROM prices p LEFT JOIN official_minute_days m ON m.symbol=p.symbol AND m.date=p.date
+ WHERE p.symbol=ANY($1) AND p.date BETWEEN $2::date AND $3::date AND p.volume>0)
+ SELECT jsonb_build_object('symbol',symbol,'absent',row_count IS NULL OR row_count=0,'start',min(date),'end',max(date),'count',count(*)) FROM days
+ WHERE row_count IS NULL OR row_count=0 OR (NOT certified AND row_count<266) GROUP BY symbol,row_count IS NULL OR row_count=0 ORDER BY symbol`, symbols, start, end)
+	if err != nil {
+		return nil, 0, "", err
+	}
+	out := []Missing{}
+	for _, r := range rows {
+		n := int(number(r["count"]))
+		if r["absent"] == true {
+			out = append(out, Missing{text(r["symbol"]), "TaiwanStockKBar", text(r["start"]), text(r["end"]), n, "盤中價條件需要的官方分鐘 K 尚未下載", true})
+		} else {
+			out = append(out, Missing{text(r["symbol"]), "TaiwanStockKBar", text(r["start"]), text(r["end"]), n, "官方分鐘 K 的無成交分鐘尚未以逐筆成交核對；系統會自動核對", false})
+		}
+	}
+	var complete int
+	var earliest string
+	if err = s.DB.QueryRow(ctx, `SELECT count(*) FILTER (WHERE date>=$2::date),coalesce(min(date)::text,'') FROM official_minute_days WHERE symbol=ANY($1) AND row_count>0 AND date<=$3::date`, symbols, start, end).Scan(&complete, &earliest); err != nil {
+		return nil, 0, "", err
+	}
+	return out, complete, earliest, nil
 }

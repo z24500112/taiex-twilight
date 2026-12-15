@@ -29,6 +29,9 @@ type Position struct {
 	// condition kept it past its hold days (research-v16).
 	Adds     int  `json:"adds,omitempty"`
 	Extended bool `json:"extended,omitempty"`
+	// HoldPending: its hold days ended at a close and its hold condition
+	// reads 盤中價 fields: the next day decides at its time (research-v19).
+	HoldPending bool `json:"hold_pending,omitempty"`
 }
 type Order struct {
 	Symbol   string      `json:"symbol"`
@@ -81,6 +84,9 @@ type Portfolio struct {
 	// HoldAndAdd: research-v16 keeps a stock past its hold days while its
 	// set's hold condition holds, and adds to it when its add condition does.
 	HoldAndAdd bool `json:"hold_and_add,omitempty"`
+	// IntradayConditions: research-v19 judges a condition with 盤中價
+	// fields at its time of the day and fills the next minute (intradayPhase).
+	IntradayConditions bool `json:"intraday_conditions,omitempty"`
 }
 type Trade struct {
 	Symbol   string      `json:"symbol"`
@@ -124,6 +130,7 @@ type Step struct {
 func NewPortfolio(d Definition) Portfolio {
 	return Portfolio{Cash: d.InitialCash, Peak: d.InitialCash, Positions: map[string]Position{}, Pending: map[string]Order{}, Receivables: []Receivable{}}
 }
+
 // Equity is the cash, the positions at their last prices and the cash to
 // come. The positions are summed in symbol order: a map's order changes from
 // run to run, and with it the last bits of a sum, which a purchase's budget
@@ -405,6 +412,10 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 		if r := b.setExit(k); r != nil {
 			ex = *r
 		}
+		if p.intradayTimed(&set.Exit) {
+			// A 盤中價 exit is the day's, judged at its time.
+			ex = Explanation{Op: set.Exit.Op, Result: truth(false)}
+		}
 		if ex.Result == nil {
 			if !p.suspensionWindow(d, bars, i, exitWindowMark, set.Exit) {
 				p.Failed = true
@@ -439,7 +450,11 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 				// research-v16: a hold condition that holds keeps the stock;
 				// one without a value in a suspension's window does not. A
 				// sale already decided keeps its reason.
-				if !exit {
+				if !exit && p.intradayTimed(set.HoldIf) {
+					// research-v19: the next day decides at the condition's time.
+					pos.HoldPending = true
+					p.Positions[b.Symbol] = pos
+				} else if !exit {
 					x, known, ok := p.positionCondition(d, *set.HoldIf, "續抱條件", bars, i, pos, r, s)
 					if !ok {
 						return
@@ -463,7 +478,7 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 			return
 		}
 		// Kept: an add condition that holds buys more the next open.
-		if p.HoldAndAdd && set.AddIf != nil && pos.Adds < set.MaxAdds {
+		if p.HoldAndAdd && set.AddIf != nil && pos.Adds < set.MaxAdds && !p.intradayTimed(set.AddIf) {
 			x, known, ok := p.positionCondition(d, *set.AddIf, "加碼條件", bars, i, pos, r, s)
 			if !ok {
 				return
@@ -485,6 +500,10 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 	// stock's. One without a value decides as a single entry would: skipped
 	// in a suspension's or listing's window, a stop otherwise.
 	for k, set := range sets {
+		if p.intradayTimed(&set.Entry) {
+			// A 盤中價 entry is the day's, judged at its time.
+			continue
+		}
 		entry := Evaluate(set.Entry, bars, i)
 		if r := b.setEntry(k); r != nil {
 			entry = *r
@@ -530,7 +549,13 @@ func (p *Portfolio) signal(d Definition, bars []Bar, i int, s *Step, allowEntry 
 // why its reason; ok is false when one without a value stopped the backtest.
 // Without a value in a suspension's window a condition does not sell.
 func (p *Portfolio) riskExit(d Definition, set ResolvedSet, bars []Bar, i int, pos Position, r float64, s *Step) (hit bool, why string, evidence Explanation, ok bool) {
-	conditions := set.riskConditions()
+	conditions := []riskCondition{}
+	for _, rc := range set.riskConditions() {
+		// A 盤中價 condition is the day's, judged at its time (research-v19).
+		if !p.intradayTimed(&rc.Condition) {
+			conditions = append(conditions, rc)
+		}
+	}
 	if len(conditions) == 0 {
 		return false, "", Explanation{}, true
 	}
@@ -790,6 +815,14 @@ func DailyStep(p *Portfolio, d Definition, inputs map[string]Input, date string)
 		done := p.execute(d, b, prev, o, &s)
 		if done || !o.Sell {
 			delete(p.Pending, o.Symbol)
+		}
+	}
+	if p.IntradayConditions {
+		// research-v19: the day's 盤中價 orders, in time order.
+		p.intradayPhase(d, inputs, indices, date, &s)
+		if p.Failed {
+			finish(p, date, &s)
+			return s
 		}
 	}
 	keys := []string{}

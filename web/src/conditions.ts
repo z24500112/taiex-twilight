@@ -3,6 +3,9 @@ export type Operand={field?:string;value?:number|string|boolean;period?:number;l
 export const intradayTimes=['09:05','09:15','09:30','10:00','10:30','11:00','12:00','13:00','13:25']
 export const intradayTimeText=(at?:string)=>at==='latest'?'最新':at||'—'
 export const validIntradayTime=(at?:string)=>at==='latest'||(!!at&&/^(09:(0[1-9]|[1-5]\d)|1[0-2]:[0-5]\d|13:([0-2]\d|30))$/.test(at))
+// A strategy judges a 盤中價 condition at its time and fills the next minute:
+// 「最新」 and the close are not times it can trade after (research-v19).
+export function strategyIntradayError(c:Condition|undefined,fields:{id?:string;intraday?:boolean}[]):string{if(!c)return '';for(const o of [c.left,c.right])if(o?.field&&fields.find(f=>f.id===o.field)?.intraday&&(o.at==='latest'||(o.at||'')>'13:25'))return '策略的盤中價須選 09:01～13:25 的時間點，在下一分鐘成交';for(const x of c.children||[]){const e=strategyIntradayError(x,fields);if(e)return e}return ''}
 // Whether a condition reads a 盤中價 field anywhere.
 export function usesIntraday(c:Condition|undefined,fields:{id?:string;intraday?:boolean}[]):boolean{if(!c)return false;return [c.left,c.right].some(o=>!!o?.field&&!!fields.find(f=>f.id===o.field)?.intraday)||(c.children||[]).some(x=>usesIntraday(x,fields))}
 export type Condition={op:string;children?:Condition[];left?:Operand;right?:Operand;upper?:number;window?:number;count?:number;_key?:string;shortcut?:'boll_horn'}

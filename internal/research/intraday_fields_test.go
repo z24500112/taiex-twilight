@@ -128,10 +128,15 @@ func TestIntradayValidation(t *testing.T) {
 			t.Error(name, "accepted")
 		}
 	}
+	// research-v19: a strategy takes them at a time, not 「最新」.
 	d := DefaultDefinition()
 	d.Entry = price(Operand{Field: "intraday_price", At: "10:00"})
-	if e := d.Validate(); e == nil || !strings.Contains(e.Error(), "目前只能用在快速選股") {
-		t.Fatal("strategy accepted 盤中價", e)
+	if e := d.Validate(); e != nil {
+		t.Fatal("strategy refused 盤中價 at 10:00", e)
+	}
+	d.Entry = price(Operand{Field: "intraday_price", At: IntradayLatest})
+	if e := d.Validate(); e == nil || !strings.Contains(e.Error(), "09:01～13:25") {
+		t.Fatal("strategy accepted 盤中價 at 最新", e)
 	}
 }
 

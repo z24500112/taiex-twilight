@@ -106,7 +106,7 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   useEffect(() => { if (catalog.data?.defaults && !d) open(null, '我的均線策略', catalog.data.defaults) }, [catalog.data])
   useEffect(() => { const sid = Number(sessionStorage.getItem('open-strategy')); const found = list.data?.items?.find((s: Row) => s.id === sid); if (found) { open(found.id, found.name, found.draft); sessionStorage.removeItem('open-strategy') } }, [list.data])
   // A held position's fields (持有報酬率…) are for the take-profit and stop-loss conditions alone.
-  const riskFields: Row[] = (catalog.data?.items || []).map((f: Row) => ({ ...f, disabled: f.screen_only || f.intraday || (!!d?.include_etf && f.stock_only) }))
+  const riskFields: Row[] = (catalog.data?.items || []).map((f: Row) => ({ ...f, disabled: f.screen_only || (d?.type === 'intraday' && f.intraday) || (!!d?.include_etf && f.stock_only) }))
   const fields: Row[] = riskFields.map(f => f.position ? { ...f, disabled: true } : f)
   function change(next: Row) { setD(next); setVersion(0); setPreflight(null); setPreview(null) }
   async function save(publish = false) {
@@ -173,7 +173,7 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
           <label>交易類型<select value={d.type} onChange={e => { const type = e.target.value; change({ ...d, type, hold_days: type === 'swing' ? 20 : 5 }); if (type === 'intraday') { const a = new Date(yesterday() + 'T12:00:00'); a.setDate(a.getDate() - 90); setStart(a.toISOString().slice(0, 10)) } else setStart(yearsAgo()) }}><option value="intraday">當沖</option><option value="short">短線</option><option value="swing">波段</option></select></label>
           {d.type === 'intraday' && <label>分鐘週期<select value={d.interval} onChange={e => change({ ...d, interval: Number(e.target.value) })}>{[1, 5, 10, 15, 30, 60].map(n => <option key={n} value={n}>{n} 分</option>)}</select></label>}
         </div>
-        <p className="small-note">{d.type === 'intraday' ? '當沖：已完成的分鐘 K 確認訊號，下一分鐘開盤執行，當日平倉。' : d.type === 'swing' ? '波段：正式日線收盤確認，次一交易日開盤執行，預設持有 20 個交易日。' : '短線：正式日線收盤確認，次一交易日開盤執行，預設持有 5 個交易日。'}</p>
+        <p className="small-note">{d.type === 'intraday' ? '當沖：已完成的分鐘 K 確認訊號，下一分鐘開盤執行，當日平倉。' : d.type === 'swing' ? '波段：正式日線收盤確認，次一交易日開盤執行，預設持有 20 個交易日。' : '短線：正式日線收盤確認，次一交易日開盤執行，預設持有 5 個交易日。'}{d.type !== 'intraday' && ' 含「盤中價」欄位的條件改在當天該時間判斷（其他日資料取前一交易日），在下一分鐘以官方分鐘 K 開盤價成交；官方分鐘 K 自 2026 年起，2021-12 起陸續回補。'}</p>
       </StrategySection>
 
       <StrategySection n={2} id={sectionIds[1]} title="股票池" open={isOpen(sectionIds[1])} onToggle={() => toggle(sectionIds[1])} problem={poolProblem} summary={poolText(d)}>
@@ -189,7 +189,7 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
         summary={`${sortField}${d.descending ? '由大到小' : '由小到大'} · 最多 ${fmt(d.max_positions)} 檔 · 每檔 ${pct(d.allocation)}`}>
         <h4>同時入選時的排序</h4>
         <p className="small-note">同一天符合的股票比空位多時{sets.length > 1 ? '，先比套別，同一套內' : ''}依這個欄位排序買進。</p>
-        <div className="strategy-sort"><OperandEditor value={d.sort} onChange={sort => change({ ...d, sort })} fields={fields} /><label className="strategy-sort-order">排序方向<select value={String(d.descending)} onChange={e => change({ ...d, descending: e.target.value === 'true' })}><option value="true">由大到小</option><option value="false">由小到大</option></select></label></div>
+        <div className="strategy-sort"><OperandEditor value={d.sort} onChange={sort => change({ ...d, sort })} fields={fields.filter(f => !f.intraday)} /><label className="strategy-sort-order">排序方向<select value={String(d.descending)} onChange={e => change({ ...d, descending: e.target.value === 'true' })}><option value="true">由大到小</option><option value="false">由小到大</option></select></label></div>
         <h4>共用風控</h4>
         <p className="small-note">各套沒有另外設定時，使用這裡的持有天數、停損與停利。{sets.length > 1 && sets.some(s => riskText(s, d) !== '沿用共用設定') ? '目前有套別使用自己的設定。' : ''}</p>
         <div className="strategy-fields">

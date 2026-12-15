@@ -7,11 +7,18 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v18 a
+// EngineVersion is the current research engine. From research-v19 a
+// short or swing strategy's conditions may read the 盤中價 fields at a time
+// of the day (intraday-fields-v1): such a condition is judged at that time,
+// every other field from the trading day before, and its order fills at the
+// next minute with a trade, the official minute K's open.
+const EngineVersion = "research-v19-intraday-conditions"
+
+// From research-v18 a
 // condition may read the market: the TAIEX's and the TPEx index's official
 // daily close and their moving averages (marketFields), the same for every
 // stock on a day.
-const EngineVersion = "research-v18-market-index"
+const MarketIndexEngineVersion = "research-v18-market-index"
 
 // From research-v17 a
 // stock's delisting day and the days after it are not missing data: the
@@ -401,10 +408,8 @@ func (d Definition) Validate() error {
 	if operandType(d.Sort) != "number" {
 		return fmt.Errorf("排序欄位必須為數值")
 	}
-	for key := range NeededFields(d) {
-		if f, _ := FieldByID(key); f.Intraday {
-			return fmt.Errorf("%s目前只能用在快速選股；策略研究的盤中進出場將在下一階段開放", f.Name)
-		}
+	if e := d.validateIntraday(); e != nil {
+		return e
 	}
 	for key := range NeededFields(d) {
 		f, _ := FieldByID(key)
@@ -543,22 +548,26 @@ type Bar struct {
 	Sets []SetResult `json:"sets,omitempty"`
 	// Pool: the strategy's 快速選股 template selected the stock this day
 	// (research-v15).
-	Pool          bool           `json:"pool,omitempty"`
-	Key           string         `json:"key"`
-	Date          string         `json:"date"`
-	Symbol        string         `json:"symbol"`
-	Market        string         `json:"market"`
-	Kind          string         `json:"kind"`
-	Open          float64        `json:"open"`
-	High          float64        `json:"high"`
-	Low           float64        `json:"low"`
-	Close         float64        `json:"close"`
-	Volume        float64        `json:"volume"`
-	Amount        float64        `json:"amount"`
-	Values        map[string]any `json:"values"`
-	Revision      int64          `json:"revision"`
-	Gap           bool           `json:"gap"`
-	ConfirmedZero bool           `json:"confirmed_zero"`
+	Pool bool `json:"pool,omitempty"`
+	// Timed are the sets' 盤中價 entries and exits judged at their times,
+	// and Fills where an order decided at a time fills (research-v19).
+	Timed         []TimedResult           `json:"timed,omitempty"`
+	Fills         map[string]IntradayFill `json:"fills,omitempty"`
+	Key           string                  `json:"key"`
+	Date          string                  `json:"date"`
+	Symbol        string                  `json:"symbol"`
+	Market        string                  `json:"market"`
+	Kind          string                  `json:"kind"`
+	Open          float64                 `json:"open"`
+	High          float64                 `json:"high"`
+	Low           float64                 `json:"low"`
+	Close         float64                 `json:"close"`
+	Volume        float64                 `json:"volume"`
+	Amount        float64                 `json:"amount"`
+	Values        map[string]any          `json:"values"`
+	Revision      int64                   `json:"revision"`
+	Gap           bool                    `json:"gap"`
+	ConfirmedZero bool                    `json:"confirmed_zero"`
 }
 type Explanation struct {
 	LeftInfo  *ChipFieldInfo `json:"left_info,omitempty"`
