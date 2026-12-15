@@ -55,8 +55,25 @@ func (w *Worker) claimItemAt(ctx context.Context, j job, at time.Time) (download
  RETURNING i.id,i.symbol,i.dataset,i.start_date::text,i.end_date::text,i.attempts,i.retry_kind`, j.ID, it.Token, at).Scan(&it.ID, &it.Symbol, &it.Dataset, &it.Start, &it.End, &it.Attempts, &it.RetryKind)
 	return it, e
 }
+// minuteArchivePurpose backfills the official minute K before 2026,
+// month by month, newest first, once the chip history and the 2026 minute K
+// are done (intraday-fields-v1: 盤中價 on past dates and in backtests).
+const minuteArchivePurpose = "minute-archive"
+
 func (w *Worker) downloadBatch(ctx context.Context, j job) error {
-	if j.Params.Purpose == "minute-history" {
+	if j.Params.Purpose == minuteArchivePurpose {
+		// The minute K before 2026 goes after the chip history and the 2026
+		// minute K (user, 2026-12-16: 「先補完籌碼歷史」).
+		var wait bool
+		if e := w.S.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM jobs WHERE params->>'purpose' IN ('chip-history','minute-history') AND state IN ('queued','running','waiting'))`).Scan(&wait); e != nil {
+			return e
+		}
+		if wait {
+			_, e := w.S.DB.Exec(ctx, `UPDATE jobs SET state='waiting',next_run=now()+interval '10 minutes',message='等待籌碼歷史與 2026 分鐘 K 回補完成後，再補 2025 年以前分鐘 K',lease_until=NULL,updated_at=now() WHERE id=$1 AND state='running'`, j.ID)
+			return e
+		}
+	}
+	if j.Params.Purpose == "minute-history" || j.Params.Purpose == minuteArchivePurpose {
 		// The minute lane shares the FinMind budget with the download lane: the
 		// long history waits while another lane's daily work is ready to run.
 		var busy bool
