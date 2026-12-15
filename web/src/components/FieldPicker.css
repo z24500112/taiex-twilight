@@ -1,0 +1,41 @@
+/* The searchable field list of a condition operand (FieldPicker.tsx). */
+.field-picker {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; max-width: 100%; min-width: 0; min-height: 38px; margin: 0;
+  padding: 6px 10px 6px 12px; text-align: left; font-size: 12px; font-weight: 400;
+  color: var(--n-92); background: var(--n-20b); border: 1px solid var(--n-37b); border-radius: 6px;
+}
+.field-picker:hover { background: var(--n-20b); border-color: var(--n-48); }
+.field-picker[aria-expanded="true"] { border-color: var(--accent); }
+.field-picker > svg { flex: 0 0 auto; color: var(--n-65); }
+.field-picker-value { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.field-picker-value > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.field-picker-value small { flex: 0 0 auto; color: var(--n-65); font-size: 11px; white-space: nowrap; }
+
+.field-picker-popup {
+  position: fixed; z-index: 10000; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
+  background: var(--n-26b); border: 1px solid var(--n-50); border-radius: 10px;
+  box-shadow: 0 12px 36px var(--shade-00-a53); color: var(--n-92); font-size: 13px;
+}
+.field-picker-search { display: flex; align-items: center; gap: 8px; padding: 10px 12px 8px; border-bottom: 1px solid var(--line); color: var(--n-65); }
+.field-picker-search input { margin: 0; flex: 1; min-width: 0; height: 34px; min-height: 34px; padding: 6px 10px; font-size: 13px; }
+.field-picker-search input::placeholder { font-size: 12px; }
+.field-picker-count { margin: 0; padding: 6px 14px; font-size: 11px; color: var(--n-65); }
+.field-picker-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 6px 8px; }
+.field-picker-group {
+  position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; gap: 8px;
+  padding: 8px 8px 4px; background: var(--n-26b); color: var(--n-72b); font-size: 11px; font-weight: 600; letter-spacing: .3px;
+}
+.field-picker-group small { color: var(--n-65); font-weight: 400; }
+.field-picker-option {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; border-radius: 6px; cursor: pointer; line-height: 1.45;
+}
+.field-picker-option.active { background: var(--n-31b); box-shadow: inset 2px 0 0 var(--accent); }
+.field-picker-option[aria-selected="true"] { color: var(--accent); }
+.field-picker-option[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.field-picker-option > svg { flex: 0 0 auto; }
+.field-picker-name { min-width: 0; overflow-wrap: anywhere; }
+.field-picker-name small { margin-left: 4px; color: var(--n-65); font-size: 11px; }
+.field-picker-popup mark { background: none; color: var(--accent); font-weight: 600; }
+.field-picker-list { position: relative; }

@@ -5,6 +5,7 @@
 // (127.0.0.1:8081), then node tests/browser/strategy-watch-scope.cjs [screenshot dir]
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
+const {pickField} = require('./field-picker.cjs')
 const fs = require('node:fs')
 const path = require('node:path')
 
@@ -95,8 +96,8 @@ const exact = name => ({name, exact: true})
     const entry = editors.nth(0), exit = editors.nth(1)
     const block = (scope, id) => scope.locator(`[data-condition-path="${id}"]`)
     await block(entry, '').locator(':scope > .condition-children > .condition-actions').getByRole('button', exact('＋新增條件')).click()
-    await block(entry, '1').getByLabel('欄位或常數').nth(0).selectOption('volume_lots')
-    await block(entry, '1').getByLabel('欄位或常數').nth(1).selectOption('$constant')
+    await pickField(block(entry, '1').getByLabel('欄位或常數').nth(0),'volume_lots')
+    await pickField(block(entry, '1').getByLabel('欄位或常數').nth(1),'$constant')
     const summary = () => editor.locator('h4', {hasText: '進場條件'}).locator('xpath=following-sibling::p[1]').innerText()
     assert.equal(await summary(), '全部符合 AND（收盤價 大於 簡單移動平均線 SMA(20) 且 成交張數 大於 0）')
     const grip = await block(entry, '1').locator(':scope > .condition-top .condition-drag').boundingBox()

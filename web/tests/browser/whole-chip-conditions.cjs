@@ -1,14 +1,15 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const {pickField,fieldOptions}=require('./field-picker.cjs');
 const fs=require('node:fs');
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHART_QA_CHROME||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'});
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[],report={};
  page.on('pageerror',e=>errors.push(e.message));
  async function leaf(node,field,value,op='gte'){
-  await node.getByLabel('欄位或常數').nth(0).selectOption(field);
+  await pickField(node.getByLabel('欄位或常數').nth(0),field);
   await node.getByLabel('比較方式').selectOption(op);
-  await node.getByLabel('欄位或常數').nth(1).selectOption('$constant');
+  await pickField(node.getByLabel('欄位或常數').nth(1),'$constant');
   await node.getByLabel('比較值',{exact:true}).fill(String(value));
  }
  try{
@@ -16,7 +17,7 @@ const fs=require('node:fs');
   await page.goto('http://127.0.0.1:8081/');
   await page.getByRole('button',{name:'快速選股',exact:true}).click();
   const editor=page.locator('.screener-editor'),root=editor.locator('.condition-editor > .condition-group');await root.waitFor();
-  const options=await root.getByLabel('欄位或常數').first().locator('option').evaluateAll(els=>els.map(e=>({id:e.value,text:e.textContent,group:e.parentElement.label})));
+  const options=await fieldOptions(root.getByLabel('欄位或常數').first());
   const whole=options.filter(o=>/^(foreign|trust|broker_interval)_whole_(lots|capital)(1|5|10|20)$/.test(o.id));
   assert.equal(whole.length,24);assert.ok(whole.every(o=>o.text.includes('整張累計')&&o.group==='籌碼整張累計'));
   const exact=options.filter(o=>/^(foreign|trust|broker)_(net_lots|capital)(1|5|10|20)$/.test(o.id)||/^broker_interval_(lots|capital)(1|5|10|20)$/.test(o.id));
@@ -40,7 +41,7 @@ const fs=require('node:fs');
   while([0,6].includes(cutoff.getDay()))cutoff.setDate(cutoff.getDate()-1);
   const cutoffDate=[cutoff.getFullYear(),String(cutoff.getMonth()+1).padStart(2,'0'),String(cutoff.getDate()).padStart(2,'0')].join('-');
   await editor.getByLabel('日期模式').selectOption('single');await editor.getByLabel('分析日期',{exact:true}).fill(cutoffDate);
-  await editor.locator('.screener-sort-operand > .operand-card').getByLabel('欄位或常數').selectOption('broker_interval_whole_lots20');
+  await pickField(editor.locator('.screener-sort-operand > .operand-card').getByLabel('欄位或常數'),'broker_interval_whole_lots20');
   const saved=page.waitForResponse(r=>r.url().endsWith('/api/v1/screeners')&&r.request().method()==='POST');
   await editor.getByRole('button',{name:'保存範本',exact:true}).click();const response=await saved;assert.equal(response.status(),200);
   const payload=response.request().postDataJSON().definition;

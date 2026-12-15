@@ -5,6 +5,7 @@
 // go test -run '^TestSitePreview$' ./internal/httpapi (127.0.0.1:8081).
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
+const {pickField} = require('./field-picker.cjs')
 const path = require('node:path')
 
 const out = process.argv[2] || 'reports'
@@ -40,7 +41,7 @@ const base = 'http://127.0.0.1:8081'
     const editor = page.locator('.screener-editor')
     const result = page.locator('.screening-result')
     await editor.getByLabel('包含 ETF').check()
-    await editor.locator('.is-leaf').getByLabel('欄位或常數').nth(1).selectOption('$constant')
+    await pickField(editor.locator('.is-leaf').getByLabel('欄位或常數').nth(1),'$constant')
     await editor.getByLabel('比較值', {exact:true}).fill('150')
     const started = page.waitForResponse(r => r.url().endsWith('/screening-runs') && r.request().method() === 'POST')
     await button(editor, '開始選股').click()
@@ -85,7 +86,7 @@ const base = 'http://127.0.0.1:8081'
     const refine = page.getByRole('dialog', {name:'二次篩選'})
     const addedCondition = refine.locator('.refine-added')
     await addedCondition.getByRole('button', {name:'＋新增條件'}).click()
-    await addedCondition.locator('.is-leaf').getByLabel('欄位或常數').nth(1).selectOption('$constant')
+    await pickField(addedCondition.locator('.is-leaf').getByLabel('欄位或常數').nth(1),'$constant')
     await addedCondition.getByLabel('比較值', {exact:true}).fill('250')
     const refined = page.waitForResponse(r => r.url().endsWith('/screening-runs') && r.request().method() === 'POST')
     await refine.getByRole('button', {name:/^執行二次篩選/}).click()

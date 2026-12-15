@@ -7,6 +7,7 @@
 // (127.0.0.1:8081), then node tests/browser/strategy-sets.cjs [screenshot dir]
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
+const {fieldValue,fieldOptions} = require('./field-picker.cjs')
 const fs = require('node:fs')
 const path = require('node:path')
 
@@ -92,12 +93,13 @@ const lastWeekday = () => { const d = new Date(); do d.setDate(d.getDate() - 1);
     await editor.getByRole('button', exact('＋加上停利條件')).click()
     const take = editor.locator('.strategy-risk-condition')
     assert.equal(await take.count(), 1)
-    assert.equal(await take.getByLabel('欄位或常數').first().inputValue(), 'position_return')
-    const option = (scope, id) => scope.getByLabel('欄位或常數').first().locator(`option[value="${id}"]`)
-    assert.equal(await option(take, 'position_drawdown').evaluate(o => o.disabled), false)
+    assert.equal(await fieldValue(take.getByLabel('欄位或常數').first()), 'position_return')
+    const option = async (scope, id) => (await fieldOptions(scope.getByLabel('欄位或常數').first())).find(o => o.id === id)
+    assert.equal((await option(take, 'position_drawdown')).disabled, false)
     const entryEditor = editor.locator('.condition-editor').first()
-    assert.equal(await option(entryEditor, 'position_return').evaluate(o => o.disabled), true)
-    assert.match(await option(entryEditor, 'position_return').innerText(), /僅停利、停損條件/)
+    const held = await option(entryEditor, 'position_return')
+    assert.equal(held.disabled, true)
+    assert.match(held.text, /僅停利、停損條件/)
     assert.equal(await editor.getByRole('button', exact('＋加上停損條件')).count(), 1)
     // It is kept while it holds a condition, and added to: half each time, once.
     await editor.getByRole('button', exact('＋加上續抱條件')).click()

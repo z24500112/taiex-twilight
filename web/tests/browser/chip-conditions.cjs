@@ -1,5 +1,6 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
+const {pickField,fieldOptions}=require('./field-picker.cjs');
 const fs=require('node:fs');
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHART_QA_CHROME||'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'});
@@ -11,10 +12,10 @@ const fs=require('node:fs');
   await page.getByRole('button',{name:'快速選股',exact:true}).click();
   const editor=page.locator('.screener-editor');await editor.waitFor();
   const root=editor.locator('.condition-editor > .condition-group');
-  const options=await root.getByLabel('欄位或常數').first().locator('option').evaluateAll(els=>els.map(e=>({id:e.value,text:e.textContent})));
+  const options=await fieldOptions(root.getByLabel('欄位或常數').first());
   const chips=options.filter(o=>/^(foreign|trust|broker)_(net_lots|capital)(1|5|10|20)$/.test(o.id));
   assert.equal(chips.length,24);assert.equal(new Set(chips.map(o=>o.id)).size,24);
-  async function leaf(node,field,value){await node.getByLabel('欄位或常數').nth(0).selectOption(field);await node.getByLabel('比較方式').selectOption('gte');await node.getByLabel('欄位或常數').nth(1).selectOption('$constant');await node.getByLabel('比較值',{exact:true}).fill(String(value));}
+  async function leaf(node,field,value){await pickField(node.getByLabel('欄位或常數').nth(0),field);await node.getByLabel('比較方式').selectOption('gte');await pickField(node.getByLabel('欄位或常數').nth(1),'$constant');await node.getByLabel('比較值',{exact:true}).fill(String(value));}
   await leaf(root.locator('.is-leaf').first(),'foreign_net_lots5',-10);
   await root.locator(':scope > .condition-children > .condition-actions').getByRole('button',{name:'＋新增群組',exact:true}).click();
   const inner=root.locator('.is-group').first();await inner.getByLabel('群組關係').first().selectOption('or');

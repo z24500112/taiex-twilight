@@ -1,5 +1,6 @@
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
+const {pickField} = require('./field-picker.cjs')
 
 async function checkScreeningDetail(page, result, date) {
   const rows = result.locator('tbody tr')
@@ -81,7 +82,7 @@ async function main() {
     const dialog = page.getByRole('dialog',{name:'二次篩選'})
     const lineage = result.getByRole('navigation',{name:'篩選歷程'})
     await editor.getByLabel('包含 ETF').check()
-    await editor.locator('.is-leaf').getByLabel('欄位或常數').nth(1).selectOption('$constant')
+    await pickField(editor.locator('.is-leaf').getByLabel('欄位或常數').nth(1),'$constant')
     const threshold = editor.getByLabel('比較值',{exact:true})
     await threshold.fill('10')
     const first = await submit('開始選股')
@@ -103,7 +104,19 @@ async function main() {
     // The dialog starts without a condition; it cannot run until one is added.
     assert.ok(await dialog.getByRole('button',{name:/^執行二次篩選/}).isDisabled())
     await added.getByRole('button',{name:'＋新增條件'}).click()
-    await added.locator('.is-leaf').getByLabel('欄位或常數').nth(1).selectOption('$constant')
+    // The field list opens over the dialog and can be searched; Escape
+    // closes the list alone and leaves the dialog open.
+    const addedField = added.locator('.is-leaf').getByLabel('欄位或常數').nth(0)
+    await addedField.click()
+    const fieldList = dialog.locator('.field-picker-popup')
+    await fieldList.getByRole('combobox',{name:'搜尋欄位'}).fill('收盤價')
+    assert.deepEqual(await fieldList.locator('[role=option]').evaluateAll(els=>els.map(e=>e.dataset.value)),['close'])
+    await fieldList.getByRole('combobox',{name:'搜尋欄位'}).press('Escape')
+    await fieldList.waitFor({state:'detached'})
+    assert.ok(await dialog.isVisible())
+    assert.ok(await addedField.evaluate(el=>el===document.activeElement))
+    await pickField(addedField,'close','收盤價')
+    await pickField(added.locator('.is-leaf').getByLabel('欄位或常數').nth(1),'$constant')
     await added.getByLabel('比較值',{exact:true}).fill('1')
     const child = await submitIn(dialog,/^執行二次篩選/)
     assert.equal(child.body.parent_run_id,first.run.id)
@@ -137,7 +150,7 @@ async function main() {
     assert.equal(await editor.getByLabel('日期模式').inputValue(),'latest')
     await editor.getByLabel('指定代號（逗號或空格分隔）').fill('')
     await editor.getByLabel('包含 ETF').check()
-    await editor.locator('.is-leaf').getByLabel('欄位或常數').nth(1).selectOption('$constant')
+    await pickField(editor.locator('.is-leaf').getByLabel('欄位或常數').nth(1),'$constant')
     await threshold.fill('10')
     await editor.getByLabel('日期模式').selectOption('range')
     const last=first.run.date

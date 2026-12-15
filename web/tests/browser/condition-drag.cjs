@@ -5,6 +5,7 @@
 // (127.0.0.1:8081), then node tests/browser/condition-drag.cjs [screenshot dir]
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
+const {pickField,fieldValue} = require('./field-picker.cjs')
 const fs = require('node:fs')
 const path = require('node:path')
 
@@ -30,8 +31,8 @@ async function open(browser, options) {
 async function build(editor) {
   const block = id => editor.locator(`[data-condition-path="${id}"]`)
   const operand = async (id, field) => {
-    await block(id).getByLabel('欄位或常數').nth(0).selectOption(field)
-    await block(id).getByLabel('欄位或常數').nth(1).selectOption('$constant')
+    await pickField(block(id).getByLabel('欄位或常數').nth(0),field)
+    await pickField(block(id).getByLabel('欄位或常數').nth(1),'$constant')
   }
   await operand('0', 'close')
   await block('0').getByLabel('比較值', {exact: true}).fill('150')
@@ -85,7 +86,7 @@ async function build(editor) {
     assert.equal(await line.count() + await ghost.count(), 0)
     assert.ok(await handle('0').evaluate(el => el === document.activeElement), 'the moved block keeps the focus')
     // Its values came along.
-    assert.equal(await block('0').getByLabel('欄位或常數').nth(0).inputValue(), 'amount')
+    assert.equal(await fieldValue(block('0').getByLabel('欄位或常數').nth(0)), 'amount')
 
     // The group's last condition goes below 收盤價: the empty group goes with it.
     await carry(handle('2.0'), block('1'), 'bottom')

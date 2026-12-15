@@ -215,6 +215,18 @@ const scenes = [
     await openPage(page, '快速選股')
     await page.locator('.screener-step').nth(2).scrollIntoViewIfNeeded(); await settle(page)
   }},
+  {name: '快速選股-欄位搜尋', open: async page => {
+    await openPage(page, '快速選股')
+    const field = page.locator('.screener-editor .is-leaf').first().getByRole('combobox', exact('欄位或常數')).first()
+    await field.scrollIntoViewIfNeeded(); await field.click()
+    await page.locator('.field-picker-popup').getByRole('combobox', exact('搜尋欄位')).fill('外資 5日'); await settle(page)
+  }},
+  {name: '策略研究-欄位搜尋', open: async page => {
+    await openPage(page, '策略研究')
+    const field = page.locator('.strategy-editor .condition-editor').first().locator('.is-leaf').first().getByRole('combobox', exact('欄位或常數')).first()
+    await field.scrollIntoViewIfNeeded(); await field.click()
+    await page.locator('.field-picker-popup [role=option]').first().waitFor(); await settle(page)
+  }},
   {name: '對話框-快速套用', open: async page => { await openPage(page, '快速選股'); await page.getByRole('button', exact('快速套用')).click(); await page.getByRole('dialog', {name: '快速套用條件'}).waitFor(); await settle(page) }},
   {name: '對話框-我的帳號', open: async page => { await page.getByRole('button', {name: /我的帳號/}).first().click(); await settle(page) }},
   {name: '選單-樣式', open: async page => { await page.locator('.topbar .theme-more').click(); await page.getByRole('menu', {name: '樣式'}).waitFor() }},
