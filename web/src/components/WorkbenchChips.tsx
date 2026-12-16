@@ -5,11 +5,13 @@ import {holderView, lots, marginFormula, marginSummary, percent, signedLots, ton
 import {marginLevelNames, marginTrend, ratioText, signedPoints, type MarginRatioItem} from '../margin-ratio'
 import {useResource} from './DataHooks'
 import {TabList, useStoredChoice} from './TabList'
+import {BrokerChips} from './BrokerChips'
 
 // The stock page's side column: the strategy verdict (the existing content,
-// kept mounted so its draft and chart link survive a tab change), and the
-// day's holder table and margin purchases. All follow the K-line's date.
-const tabs = [['strategy', '策略'], ['holders', '籌碼分布'], ['margin', '融資']] as const
+// kept mounted so its draft and chart link survive a tab change), the main
+// force's branches (籌碼, BrokerChips), and the day's holder table and margin
+// purchases. All follow the K-line's date.
+const tabs = [['strategy', '策略'], ['chips', '籌碼'], ['holders', '籌碼分布'], ['margin', '融資']] as const
 type Tab = typeof tabs[number][0]
 const storageKey = 'twstock:workbench-side-tab'
 // The holder table's share count: the 籌碼K線 app's or the site's.
@@ -22,7 +24,7 @@ export function WorkbenchSide({symbol, date, children}: {symbol: string; date: s
     <TabList label="右側資訊" className="side-tabs" tabs={tabs} value={tab} onChange={setTab} idPrefix="side-tab-" panelId={id => 'side-panel-' + id}/>
     <div id="side-panel-strategy" role="tabpanel" aria-labelledby="side-tab-strategy" hidden={tab !== 'strategy'}>{children}</div>
     {tab !== 'strategy' && <div id={'side-panel-' + tab} role="tabpanel" aria-labelledby={'side-tab-' + tab} className="side-chips">
-      <ChipTables symbol={symbol} date={date} view={tab}/>
+      {tab === 'chips' ? <BrokerChips symbol={symbol} date={date} onHolders={() => setTab('holders')}/> : <ChipTables symbol={symbol} date={date} view={tab}/>}
     </div>}
   </>
 }

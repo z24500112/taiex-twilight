@@ -2,6 +2,8 @@ export type NavigationItem = { id: string; icon: string; label: string }
 export type NavigationGroup = { id: string; label: string; items: NavigationItem[] }
 export const navigationGroups: NavigationGroup[] = [
  {id:'intraday',label:'盤中即時',items:[{id:'realtime',icon:'bolt',label:'即時看盤'},{id:'heatmap',icon:'grid',label:'熱力圖'},{id:'marketdata',icon:'chart',label:'指數／期貨'}]},
+ // 當沖：隔日當沖參考名單（2026-12-17 使用者要求獨立成左側選單的新功能）。
+ {id:'daytrade',label:'當沖',items:[{id:'daytrade',icon:'bolt',label:'隔日當沖名單'}]},
  {id:'afterhours',label:'盤後研究',items:[{id:'overview',icon:'grid',label:'盤後總覽'},{id:'market',icon:'chart',label:'市場篩選'},{id:'disposition',icon:'alert',label:'處置股'},{id:'research',icon:'chart',label:'個股研究'},{id:'watch',icon:'star',label:'自選股'},{id:'screeners',icon:'filter',label:'快速選股'},{id:'pine-notify',icon:'bell',label:'Pine 腳本通知'},{id:'strategies',icon:'sliders',label:'策略研究'},{id:'backtests',icon:'chart',label:'回測結果'}]},
  // 參數設定：分析規則與指標門檻。Excel 分析規則每位會員都看得到；融資比例設定只給有規則管理權限的管理員。
  {id:'parameters',label:'參數設定',items:[{id:'rules',icon:'sliders',label:'Excel 分析規則'},{id:'margin-levels',icon:'sliders',label:'融資比例設定'}]},

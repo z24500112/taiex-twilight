@@ -56,6 +56,7 @@ const HeatmapPage = React.lazy(() => import('./components/Realtime').then(m => (
 const PineWorkspace = pinePreviewEnabled ? React.lazy(() => import('./components/PineWorkspace')) : () => null
 const PineNotify = React.lazy(() => import('./components/PineNotify'))
 const DispositionPage = React.lazy(() => import('./components/DispositionPage'))
+const DaytradePage = React.lazy(() => import('./components/DaytradePage'))
 const IntradayChart = React.lazy(() => import('./components/IntradayChart').then(m => ({ default: m.IntradayChart })))
 const DataExplorer = React.lazy(() => import('./components/DataExplorer').then(m => ({ default: m.DataExplorer })))
 const DatasetCenter = React.lazy(() => import('./components/DataExplorer').then(m => ({ default: m.DatasetCenter })))
@@ -178,6 +179,7 @@ function App() {
   {view === 'overview' && <Overview data={overview.data} error={overview.error} loading={overview.loading} selection={actualSelection} openStock={setSymbol} navigate={navigate} notify={setToast}/>}
   {(view === 'market' || view === 'watch') && <Market key={view} selection={actualSelection} watchOnly={view === 'watch'} openStock={setSymbol} notify={setToast}/>}
   {view === 'disposition' && <React.Suspense fallback={<div className="loading-row" role="status">載入處置股…</div>}><DispositionPage openStock={setSymbol} notify={setToast}/></React.Suspense>}
+  {view === 'daytrade' && <React.Suspense fallback={<div className="loading-row" role="status">載入當沖名單…</div>}><DaytradePage openStock={setSymbol}/></React.Suspense>}
   {view === 'marketdata' && <MarketData initialID={new URLSearchParams(location.search).get('market_id')||'FUT:TX:NEAR'}/>}
   {view === 'realtime' && <RealtimePage openStock={setSymbol}/>}
   {view === 'heatmap' && <HeatmapPage openStock={setSymbol}/>}

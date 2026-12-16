@@ -60,6 +60,23 @@ func TestSitePreview(t *testing.T) {
 	INSERT INTO official_minute_days(symbol,date,row_count,revision) SELECT '2330',d,266,1 FROM generate_series(current_date-4,current_date,'1 day')d;`)
 	// Index and futures bars for the 指數／期貨 page.
 	seedMarket(t, f)
+	// 2330's branches for the stock page's 籌碼 tab: twenty branches of
+	// ten brokers trading odd lots over the last sixty days, each day's
+	// report at two price levels for the average prices.
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+	SELECT 'TaiwanSecuritiesTraderInfo','','2000-01-01',id,jsonb_build_object('securities_trader_id',id,'securities_trader',name),1 FROM (VALUES
+	 ('9200','凱基'),('9268','凱基-台北'),('9227','凱基-城中'),('9800','元大'),('9837','元大-松江'),('1480','美商高盛'),('1560','港商野村'),
+	 ('9600','富邦'),('9666','富邦-南屯'),('5850','統一'),('9300','華南永昌'),('1470','台灣摩根士丹利'),('1440','美林'),('9A00','永豐金'),
+	 ('9A9G','永豐金-天母'),('9B2n','台新-西松'),('7790','國票'),('8150','台新'),('1650','新加坡商瑞銀'),('9100','群益金鼎')) v(id,name);
+	INSERT INTO broker_branch_days(symbol,date,row_count,revision) SELECT '2330',date,20,4 FROM prices WHERE symbol='2330' AND date>=current_date-60;
+	WITH d AS (SELECT date,close,(row_number() OVER (ORDER BY date))::float8 i FROM prices WHERE symbol='2330' AND date>=current_date-60),
+	b AS (SELECT payload->>'securities_trader_id' id,payload->>'securities_trader' name,(row_number() OVER (ORDER BY record_key))::float8 k FROM dataset_records WHERE dataset='TaiwanSecuritiesTraderInfo'),
+	x AS (SELECT d.date,d.close,b.id,replace(b.name,'-','') name,(1000*floor(10+9*sin(d.i*0.7+b.k*1.3))+250)::numeric buy,(1000*floor(10+9*cos(d.i*0.5+b.k*0.9))+120)::numeric sell FROM d,b),
+	saved AS (INSERT INTO broker_branch_daily(symbol,date,branch_id,name,buy,sell,revision) SELECT '2330',date,id,name,buy,sell,4 FROM x RETURNING 1)
+	INSERT INTO raw_data(source,dataset,symbol,date,payload,revision)
+	SELECT 'finmind','TaiwanStockTradingDailyReport','2330',date,jsonb_agg(r),4 FROM (
+	 SELECT date,jsonb_build_object('securities_trader_id',id,'securities_trader',name,'price',close,'buy',buy-1000*floor(buy/2000),'sell',sell-1000*floor(sell/2000)) r FROM x
+	 UNION ALL SELECT date,jsonb_build_object('securities_trader_id',id,'securities_trader',name,'price',close+1,'buy',1000*floor(buy/2000),'sell',1000*floor(sell/2000)) FROM x) z GROUP BY date`)
 	// 2330's holders and margin purchases for the stock page's side tabs:
 	// foreign holdings, a margin balance whose day detail adds up, dealer
 	// flows, the funds' report of the last quarter and two monthly insider

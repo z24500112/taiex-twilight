@@ -1,0 +1,360 @@
+package httpapi
+
+import (
+	"context"
+	"fmt"
+	"net/http"
+	"sort"
+	"sync"
+	"time"
+
+	"twstock/internal/research"
+)
+
+// DaytradeVersion names the rules of the 隔日當沖參考名單 (2026-12-17):
+//   - 資格：近 3 個交易日的平均週轉率大於 4%，即 3 日成交股數各除以當天的
+//     有效股數後加總再除以 3；
+//   - 做多：月線斜率 ≥ 1%、MACD 訊號線 > 0、OSC > 0；
+//   - 做空：月線斜率 ≤ 0.03%、MACD 訊號線 < 0、OSC < 0；
+//   - 兩邊都依近 3 日平均週轉率由大到小排列。
+//
+// The indicators are 快速選股's own: research.LoadScreen on the same
+// unadjusted prices, so a stock's 月線斜率 and MACD read the same on both
+// pages. Turnover's shares are the ones 快速選股 divides by (shares).
+const DaytradeVersion = "daytrade-list-v1"
+
+const (
+	daytradeTurnover  = 0.04
+	daytradeLongSlope = 0.01
+	// 做空 takes the user's 0.03% as written: a flat or falling 月線.
+	daytradeShortSlope = 0.0003
+)
+
+type daytradeDisposition struct {
+	Start        string `json:"start"`
+	End          string `json:"end"`
+	MatchMinutes int    `json:"match_minutes"`
+}
+
+type daytradeSuspension struct {
+	Reason string `json:"reason"`
+	End    string `json:"end"`
+}
+
+type daytradeItem struct {
+	Symbol      string               `json:"symbol"`
+	Name        string               `json:"name"`
+	Market      string               `json:"market"`
+	Close       float64              `json:"close"`
+	ChangeRate  *float64             `json:"change_rate"`
+	VolumeLots  float64              `json:"volume_lots"`
+	Turnover    float64              `json:"turnover"`
+	Turnover3   float64              `json:"turnover3"`
+	MA20Slope   *float64             `json:"ma20_slope"`
+	DIF         *float64             `json:"dif"`
+	MACDSignal  *float64             `json:"macd_signal"`
+	OSC         *float64             `json:"osc"`
+	Disposition *daytradeDisposition `json:"disposition"`
+	Suspension  *daytradeSuspension  `json:"suspension"`
+	Reason      string               `json:"reason,omitempty"`
+}
+
+type daytradeList struct {
+	Date        string         `json:"date"`
+	Latest      string         `json:"latest"`
+	Next        string         `json:"next"`
+	Days        []string       `json:"days"`
+	Algorithm   string         `json:"algorithm"`
+	Revision    int64          `json:"data_version"`
+	GeneratedAt time.Time      `json:"generated_at"`
+	PricesAt    *time.Time     `json:"prices_at"`
+	Eligible    int            `json:"eligible"`
+	Long        []daytradeItem `json:"long"`
+	Short       []daytradeItem `json:"short"`
+	Unknown     []daytradeItem `json:"unknown"`
+}
+
+// daytradeCache keeps the last lists built, by date and data revision: a
+// list reads about a hundred stocks' indicators, so it is built once per
+// change of the data, not once per visit.
+type daytradeCache struct {
+	mu    sync.Mutex
+	lists map[string]daytradeList
+	order []string
+}
+
+func (c *daytradeCache) get(key string) (daytradeList, bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	v, ok := c.lists[key]
+	return v, ok
+}
+
+func (c *daytradeCache) put(key string, v daytradeList) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.lists == nil {
+		c.lists = map[string]daytradeList{}
+	}
+	if _, ok := c.lists[key]; !ok {
+		c.order = append(c.order, key)
+	}
+	c.lists[key] = v
+	for len(c.order) > 8 {
+		delete(c.lists, c.order[0])
+		c.order = c.order[1:]
+	}
+}
+
+// daytrade answers the 當沖 page: the list a day's close gives for the next
+// business day. Without a date, the latest day with prices.
+func (s *Server) daytrade(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
+	var latest string
+	if err := s.S.DB.QueryRow(ctx, `SELECT COALESCE(max(date)::text,'') FROM prices WHERE market IN ('twse','tpex')`).Scan(&latest); err != nil {
+		s.dbError(w, err)
+		return
+	}
+	date := r.URL.Query().Get("date")
+	if date == "" {
+		date = latest
+	}
+	if _, err := time.Parse(time.DateOnly, date); err != nil {
+		fail(w, 400, "日期格式錯誤")
+		return
+	}
+	var open bool
+	if err := s.S.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM calendar WHERE market='all' AND is_open AND date=$1::date)
+ AND EXISTS(SELECT 1 FROM prices WHERE market IN ('twse','tpex') AND date=$1::date)`, date).Scan(&open); err != nil {
+		s.dbError(w, err)
+		return
+	}
+	if !open {
+		fail(w, 404, "這一天沒有收盤資料：請選擇已收盤的交易日")
+		return
+	}
+	revision := s.S.CurrentRevision(ctx)
+	key := fmt.Sprintf("%s:%s:%d", DaytradeVersion, date, revision)
+	list, ok := s.daytradeLists.get(key)
+	if !ok {
+		var err error
+		if list, err = s.buildDaytrade(ctx, date); err != nil {
+			s.dbError(w, err)
+			return
+		}
+		list.Revision = revision
+		s.daytradeLists.put(key, list)
+	}
+	list.Latest = latest
+	write(w, 200, list)
+}
+
+func (s *Server) buildDaytrade(ctx context.Context, date string) (daytradeList, error) {
+	out := daytradeList{Date: date, Algorithm: DaytradeVersion, GeneratedAt: time.Now(), Long: []daytradeItem{}, Short: []daytradeItem{}, Unknown: []daytradeItem{}, Days: []string{}}
+	rows, err := s.S.DB.Query(ctx, `SELECT date::text FROM calendar WHERE market='all' AND is_open AND date<=$1::date ORDER BY date DESC LIMIT 3`, date)
+	if err != nil {
+		return out, err
+	}
+	for rows.Next() {
+		var d string
+		if err = rows.Scan(&d); err != nil {
+			rows.Close()
+			return out, err
+		}
+		out.Days = append([]string{d}, out.Days...)
+	}
+	rows.Close()
+	if err = rows.Err(); err != nil {
+		return out, err
+	}
+	// When the day's prices came in labels the list; the next business day
+	// is the one it is for.
+	if err = s.S.DB.QueryRow(ctx, `SELECT COALESCE((SELECT min(date)::text FROM market_calendar WHERE is_open AND date>$1::date),''),
+ (SELECT max(finished_at) FROM dataset_schedule_runs WHERE dataset='TaiwanStockPrice' AND target_date=$1::date AND state='completed')`, date).Scan(&out.Next, &out.PricesAt); err != nil {
+		return out, err
+	}
+	// Turnover of each session: its volume over the shares in effect that
+	// day. A stock listed within the three sessions has no three-day
+	// average; a session without a price row traded nothing.
+	rows, err = s.S.DB.Query(ctx, `WITH d AS (SELECT date FROM calendar WHERE market='all' AND is_open AND date<=$1::date ORDER BY date DESC LIMIT 3)
+SELECT i.symbol,i.name,i.market,COALESCE(i.listed_on::text,''),COALESCE(i.delisted_on::text,''),
+ sum(COALESCE(p.volume,0)::float8/sh.issued)/3,
+ max(COALESCE(p.volume,0)::float8/sh.issued) FILTER (WHERE d.date=$1::date)
+FROM instruments i CROSS JOIN d
+LEFT JOIN prices p ON p.symbol=i.symbol AND p.date=d.date
+LEFT JOIN LATERAL(SELECT issued FROM shares WHERE symbol=i.symbol AND date<=d.date ORDER BY date DESC LIMIT 1) sh ON true
+WHERE i.kind='stock' AND i.market IN ('twse','tpex') AND (i.listed_on IS NULL OR i.listed_on<=(SELECT min(date) FROM d))
+ AND EXISTS(SELECT 1 FROM prices x WHERE x.symbol=i.symbol AND x.date=$1::date)
+GROUP BY 1,2,3,4,5
+HAVING count(*) FILTER (WHERE sh.issued>0)=3 AND sum(COALESCE(p.volume,0)::float8/sh.issued)/3>$2
+ORDER BY 1`, date, daytradeTurnover)
+	if err != nil {
+		return out, err
+	}
+	type candidate struct {
+		inst      research.Instrument
+		turnover  float64
+		turnover3 float64
+	}
+	var candidates []candidate
+	for rows.Next() {
+		var c candidate
+		var today *float64
+		c.inst.Kind = "stock"
+		if err = rows.Scan(&c.inst.Symbol, &c.inst.Name, &c.inst.Market, &c.inst.Listed, &c.inst.Delisted, &c.turnover3, &today); err != nil {
+			rows.Close()
+			return out, err
+		}
+		if today != nil {
+			c.turnover = *today
+		}
+		candidates = append(candidates, c)
+	}
+	rows.Close()
+	if err = rows.Err(); err != nil {
+		return out, err
+	}
+	out.Eligible = len(candidates)
+	// The three indicators, as 快速選股 computes them on this day.
+	field := func(id string) research.Condition {
+		return research.Condition{Op: ">", Left: research.Operand{Field: id}, Right: research.Operand{Value: 0.0}}
+	}
+	definition := research.Definition{Markets: []string{"twse", "tpex"}, Entry: research.Condition{Op: "and", Children: []research.Condition{field("ma20_slope"), field("macd_signal"), field("osc"), field("dif")}}}
+	items := make([]daytradeItem, len(candidates))
+	errs := make([]error, len(candidates))
+	var wg sync.WaitGroup
+	queue := make(chan int)
+	for range 4 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for i := range queue {
+				c := candidates[i]
+				item := daytradeItem{Symbol: c.inst.Symbol, Name: c.inst.Name, Market: c.inst.Market, Turnover: c.turnover, Turnover3: c.turnover3}
+				input, err := research.LoadScreen(ctx, s.S, definition, c.inst, date)
+				if err != nil {
+					errs[i] = err
+					continue
+				}
+				var bar *research.Bar
+				for k := len(input.Daily) - 1; k >= 0; k-- {
+					if input.Daily[k].Date == date {
+						bar = &input.Daily[k]
+						break
+					}
+				}
+				if bar == nil || bar.Close <= 0 {
+					item.Reason = "這一天沒有收盤價"
+					items[i] = item
+					continue
+				}
+				item.Close, item.VolumeLots = bar.Close, bar.Volume/1000
+				value := func(k string) *float64 {
+					if v, ok := bar.Values[k].(float64); ok {
+						return &v
+					}
+					return nil
+				}
+				item.ChangeRate, item.MA20Slope, item.DIF, item.MACDSignal, item.OSC = value("change_rate"), value("ma20_slope"), value("dif"), value("macd_signal"), value("osc")
+				if item.MA20Slope == nil || item.MACDSignal == nil || item.OSC == nil {
+					item.Reason = "歷史資料不足，無法計算月線斜率或 MACD"
+				}
+				items[i] = item
+			}
+		}()
+	}
+	for i := range candidates {
+		queue <- i
+	}
+	close(queue)
+	wg.Wait()
+	for _, err := range errs {
+		if err != nil {
+			return out, err
+		}
+	}
+	symbols := []string{}
+	for _, item := range items {
+		symbols = append(symbols, item.Symbol)
+	}
+	// What the next business day holds for day trading: a disposition
+	// (matched every N minutes, prepaid) or a suspension of selling first.
+	on := out.Next
+	if on == "" {
+		on = date
+	}
+	dispositions := map[string]daytradeDisposition{}
+	rows, err = s.S.DB.Query(ctx, `SELECT DISTINCT ON (symbol) symbol,period_start::text,period_end::text,match_minutes FROM exchange_dispositions
+ WHERE symbol=ANY($1) AND period_start<=$2::date AND period_end>=$2::date AND condition NOT LIKE '%公司債%' ORDER BY symbol,period_end DESC`, symbols, on)
+	if err != nil {
+		return out, err
+	}
+	for rows.Next() {
+		var symbol string
+		var d daytradeDisposition
+		if err = rows.Scan(&symbol, &d.Start, &d.End, &d.MatchMinutes); err != nil {
+			rows.Close()
+			return out, err
+		}
+		dispositions[symbol] = d
+	}
+	rows.Close()
+	if err = rows.Err(); err != nil {
+		return out, err
+	}
+	suspensions := map[string]daytradeSuspension{}
+	rows, err = s.S.DB.Query(ctx, `SELECT DISTINCT ON (payload->>'stock_id') payload->>'stock_id',COALESCE(payload->>'reason',''),COALESCE(payload->>'end_date','')
+ FROM dataset_records WHERE dataset='TaiwanStockDayTradingSuspension' AND payload->>'stock_id'=ANY($1) AND date<=$2::date
+ AND NULLIF(payload->>'end_date','')::date>=$2::date ORDER BY payload->>'stock_id',payload->>'end_date' DESC`, symbols, on)
+	if err != nil {
+		return out, err
+	}
+	for rows.Next() {
+		var symbol string
+		var d daytradeSuspension
+		if err = rows.Scan(&symbol, &d.Reason, &d.End); err != nil {
+			rows.Close()
+			return out, err
+		}
+		suspensions[symbol] = d
+	}
+	rows.Close()
+	if err = rows.Err(); err != nil {
+		return out, err
+	}
+	for _, item := range items {
+		if d, ok := dispositions[item.Symbol]; ok {
+			item.Disposition = &d
+		}
+		if d, ok := suspensions[item.Symbol]; ok {
+			item.Suspension = &d
+		}
+		switch {
+		case item.Reason != "":
+			out.Unknown = append(out.Unknown, item)
+		case daytradeLong(item):
+			out.Long = append(out.Long, item)
+		case daytradeShort(item):
+			out.Short = append(out.Short, item)
+		}
+	}
+	for _, list := range [][]daytradeItem{out.Long, out.Short} {
+		sort.SliceStable(list, func(i, j int) bool {
+			if list[i].Turnover3 == list[j].Turnover3 {
+				return list[i].Symbol < list[j].Symbol
+			}
+			return list[i].Turnover3 > list[j].Turnover3
+		})
+	}
+	return out, nil
+}
+
+func daytradeLong(item daytradeItem) bool {
+	return item.Turnover3 > daytradeTurnover && item.MA20Slope != nil && *item.MA20Slope >= daytradeLongSlope &&
+		item.MACDSignal != nil && *item.MACDSignal > 0 && item.OSC != nil && *item.OSC > 0
+}
+
+func daytradeShort(item daytradeItem) bool {
+	return item.Turnover3 > daytradeTurnover && item.MA20Slope != nil && *item.MA20Slope <= daytradeShortSlope &&
+		item.MACDSignal != nil && *item.MACDSignal < 0 && item.OSC != nil && *item.OSC < 0
+}

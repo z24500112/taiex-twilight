@@ -42,6 +42,10 @@ type Server struct {
 	limits            map[string][]time.Time
 	// r4Exports keeps the last R4 workbooks built (one build at a time).
 	r4Exports r4ExportCache
+	// daytradeLists keeps the last 當沖 lists built (daytrade.go).
+	daytradeLists daytradeCache
+	// brokerNameList is the exchange's broker list for the 籌碼 tab (broker_chips.go).
+	brokerNameList brokerNameCache
 }
 type identity struct {
 	ID                        int64
@@ -94,6 +98,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/disposition", s.protect(s.dispositionDay))
 	mux.HandleFunc("GET /api/v1/disposition/verification", s.protect(s.dispositionVerification))
 	mux.HandleFunc("GET /api/v1/disposition/history", s.protect(s.dispositionHistory))
+	mux.HandleFunc("GET /api/v1/daytrade", s.protect(s.daytrade))
 	mux.HandleFunc("GET /api/v1/preferences/disposition-mail", s.protect(s.dispositionMailPreference))
 	mux.HandleFunc("PUT /api/v1/preferences/disposition-mail", s.protect(s.dispositionMailPreference))
 	mux.HandleFunc("GET /api/v1/pine-scripts/{id}/inputs", s.protect(s.pineScriptInputs))
@@ -235,6 +240,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/indicators/{symbol}", s.protect(s.indicators))
 	mux.HandleFunc("GET /api/v1/indicators/{symbol}/history", s.protect(s.chipHistory))
 	mux.HandleFunc("GET /api/v1/indicators/{symbol}/broker/{detail}", s.protect(s.chipHistory))
+	mux.HandleFunc("GET /api/v1/indicators/{symbol}/broker-chips", s.protect(s.brokerChips))
 	mux.HandleFunc("POST /api/v1/instruments/{symbol}/research-interest", s.protect(s.researchInterest))
 	mux.HandleFunc("GET /api/v1/indicators/{symbol}/ownership", s.protect(s.ownership))
 	mux.HandleFunc("GET /api/v1/indicators/{symbol}/margin-ratio", s.protect(s.marginRatio))

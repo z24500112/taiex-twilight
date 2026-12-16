@@ -13,6 +13,22 @@ import (
 
 var chartChipPeriods = []int{1, 5, 10, 20, 30}
 
+// chipDaysSQL reads each market session up to $2 with the stock's price,
+// institutional and top-15 broker totals and the shares in effect, with
+// twenty-nine earlier sessions for warm-up, missing rows included.
+const chipDaysSQL = store.ChipCalendarSQL + `
+	SELECT to_jsonb(t) FROM (SELECT d.date,p.date IS NOT NULL has_price,p.volume,
+	(i.foreign_buy-i.foreign_sell) foreign_net,(i.trust_buy-i.trust_sell) trust_net,(b.top_buy-b.top_sell) broker_net,
+	i.foreign_buy,i.foreign_sell,i.trust_buy,i.trust_sell,
+	sh.issued issued_shares,sh.date shares_date,sh.source shares_source,i.source institution_source,b.source broker_source,
+	COALESCE(b.confirmed_no_trades,false) confirmed_no_trades,
+	greatest(COALESCE(p.revision,0),COALESCE(i.revision,0),COALESCE(b.revision,0),COALESCE(sh.revision,0)) revision
+	FROM dates d LEFT JOIN prices p ON p.symbol=$1 AND p.date=d.date
+	LEFT JOIN institutional i ON i.symbol=p.symbol AND i.date=d.date
+	LEFT JOIN effective_broker_daily b ON b.symbol=p.symbol AND b.date=d.date
+	LEFT JOIN LATERAL(SELECT * FROM shares WHERE symbol=$1 AND date<=d.date ORDER BY date DESC LIMIT 1) sh ON true
+	ORDER BY d.date)t`
+
 func (s *Server) chipHistory(w http.ResponseWriter, r *http.Request) {
 	end := r.URL.Query().Get("end")
 	if end == "" {
@@ -72,18 +88,7 @@ func (s *Server) chipHistory(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Include twenty-nine earlier market sessions for warm-up, including missing rows.
-	rows, err := s.S.JSON(r.Context(), store.ChipCalendarSQL+`
-	SELECT to_jsonb(t) FROM (SELECT d.date,p.date IS NOT NULL has_price,p.volume,
-	(i.foreign_buy-i.foreign_sell) foreign_net,(i.trust_buy-i.trust_sell) trust_net,(b.top_buy-b.top_sell) broker_net,
-	i.foreign_buy,i.foreign_sell,i.trust_buy,i.trust_sell,
-	sh.issued issued_shares,sh.date shares_date,sh.source shares_source,i.source institution_source,b.source broker_source,
-	COALESCE(b.confirmed_no_trades,false) confirmed_no_trades,
-	greatest(COALESCE(p.revision,0),COALESCE(i.revision,0),COALESCE(b.revision,0),COALESCE(sh.revision,0)) revision
-	FROM dates d LEFT JOIN prices p ON p.symbol=$1 AND p.date=d.date
-	LEFT JOIN institutional i ON i.symbol=p.symbol AND i.date=d.date
-	LEFT JOIN effective_broker_daily b ON b.symbol=p.symbol AND b.date=d.date
-	LEFT JOIN LATERAL(SELECT * FROM shares WHERE symbol=$1 AND date<=d.date ORDER BY date DESC LIMIT 1) sh ON true
-	ORDER BY d.date)t`, symbol, end)
+	rows, err := s.S.JSON(r.Context(), chipDaysSQL, symbol, end)
 	if err != nil {
 		s.dbError(w, err)
 		return

@@ -43,7 +43,7 @@ async function settle(page) {
 }
 async function openStock(page) {
   // The side column opens on the tab last chosen: start each scene on 策略.
-  await page.evaluate(() => { for (const k of ['twstock:workbench-side-tab', 'twstock:sop-direction-tab']) localStorage.removeItem(k) }).catch(() => {})
+  await page.evaluate(() => { for (const k of ['twstock:workbench-side-tab', 'twstock:sop-direction-tab', 'twstock:broker-chips-group', 'twstock:broker-chips-period']) localStorage.removeItem(k) }).catch(() => {})
   // The address opens a stock's workbench, as a shared link does.
   await page.goto(base + '/?symbol=2330&mode=daily')
   await page.locator('.workbench').waitFor()
@@ -66,7 +66,7 @@ async function tab(page, name) {
 
 // Each scene starts from a fresh page load.
 const scenes = [
-  ...['即時看盤', '熱力圖', '指數／期貨', '盤後總覽', '市場篩選', '處置股', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '融資比例設定', '設定']
+  ...['即時看盤', '熱力圖', '指數／期貨', '隔日當沖名單', '盤後總覽', '市場篩選', '處置股', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '融資比例設定', '設定']
     .map(label => ({name: label, open: page => openPage(page, label)})),
   {name: '快速選股-Pine 選股器', open: async page => { await openPage(page, '快速選股'); await tab(page, 'Pine 選股器') }},
   {name: '市場篩選-欄位設定', open: async page => {
@@ -95,7 +95,17 @@ const scenes = [
   {name: '個股頁', open: openStock},
   ...['主力／分點', '財務營收', '行情估值', '股利事件', '更多資料', '歷史訊號', '資料缺口']
     .map(name => ({name: '個股頁-' + name, open: async page => { await openStock(page); await tab(page, name) }})),
-  ...['籌碼分布', '融資'].map(name => ({name: '個股頁-側欄' + name, open: async page => { await openStock(page); await sideTab(page, name) }})),
+  {name: '隔日當沖名單-做空', open: async page => { await openPage(page, '隔日當沖名單'); await tab(page, '做空') }},
+  ...['籌碼', '籌碼分布', '融資'].map(name => ({name: '個股頁-側欄' + name, open: async page => { await openStock(page); await sideTab(page, name) }})),
+  {name: '個股頁-側欄籌碼券商近5日', open: async page => {
+    await openStock(page); await sideTab(page, '籌碼')
+    await page.getByRole('tablist', {name: '分點或券商'}).getByRole('tab', exact('券商')).click()
+    await page.getByLabel('籌碼期間').selectOption('5'); await settle(page)
+  }},
+  {name: '對話框-集保庫存', open: async page => {
+    await openStock(page); await sideTab(page, '籌碼')
+    await page.getByRole('button', exact('集保庫存')).click(); await page.locator('.depository-dialog').waitFor(); await settle(page)
+  }},
   {name: '個股頁-側欄籌碼K線', open: async page => {
     await openStock(page); await sideTab(page, '籌碼分布')
     await page.getByRole('tablist', {name: '籌碼分布算法'}).getByRole('tab', exact('籌碼K線')).click(); await settle(page)

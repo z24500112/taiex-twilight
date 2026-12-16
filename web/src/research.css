@@ -100,6 +100,38 @@
 .margin-formula span{color:var(--muted)}
 .margin-formula strong{font-size:14px;font-variant-numeric:tabular-nums}
 .side-chips-notes{margin:10px 0 0;padding-left:16px;font-size:11px;line-height:1.6;color:var(--muted)}
+/* 籌碼 tab (BrokerChips): the member's broker app, in the side column. */
+.broker-chips-controls{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.side-chips .broker-chips-controls .basis-tabs{flex:1;margin:0}
+.broker-chips-controls select{width:auto;flex:none;padding:5px 8px;font-size:12px}
+.broker-chips-updated{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;margin:0 0 8px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.broker-chips-summary{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:10px;align-items:center;margin:0 0 10px}
+.broker-direction{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:1px solid var(--n-34b);border-radius:8px}
+.broker-direction span{font-size:12px;color:var(--n-80)}
+.broker-direction strong{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:2px;color:var(--n-92b)}
+.broker-direction strong.up{color:var(--red)}
+.broker-direction strong.down{color:var(--teal)}
+.broker-chips-summary dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;margin:0;font-size:12px}
+.broker-chips-summary dt{color:var(--n-80);white-space:nowrap}
+.broker-chips-summary dd{margin:0;text-align:right;color:var(--n-83);font-variant-numeric:tabular-nums;white-space:nowrap}
+.broker-chips-summary dd.up{color:var(--red)}
+.broker-chips-summary dd.down{color:var(--teal)}
+.broker-chips-links{display:flex;gap:8px;margin:0 0 10px}
+.broker-chips-links button{flex:1 1 0;min-width:0;padding:6px 4px;font-size:12px}
+.broker-chips-table thead th{padding:4px;font-size:11px;font-weight:500;color:var(--muted);text-align:right;background:none;border-bottom:1px solid var(--n-29)}
+.broker-chips-table thead th:first-child{text-align:left}
+.broker-chips-table tbody th{max-width:118px;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.broker-chips-table td.broker-lots{position:relative;width:42%;text-align:left}
+.broker-bar{position:absolute;left:0;top:5px;bottom:5px;min-width:2px;border-radius:2px;opacity:.5}
+.broker-bar.buy{background:var(--red)}
+.broker-bar.sell{background:var(--teal)}
+.broker-lots-text{position:relative;padding-left:6px}
+.broker-basis{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:10px 0 0;font-size:12px;color:var(--n-80)}
+.broker-basis select{width:auto;padding:4px 8px;font-size:12px}
+.depository-dialog{width:min(760px,calc(100% - 24px));max-width:none;max-height:calc(100% - 48px);padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;box-shadow:0 20px 72px var(--shade-00-a53)}
+.depository-dialog::backdrop{background:var(--shade-13-a72)}
+.depository-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.depository-dialog-head h2{margin:0;font-size:1.1rem}
 .side-chips-notes li+li{margin-top:2px}
 .market-column-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 20px 0}
 .market-column-bar .market-column-button{padding:6px 14px;font-size:12px}
@@ -158,6 +190,13 @@ body.condition-dragging,body.condition-dragging *{cursor:grabbing!important;user
 /* 處置股 */
 .disposition-page{display:flex;flex-direction:column;gap:16px}
 .disposition-page>.panel{padding:16px}
+/* 當沖: the 隔日當沖參考名單 shares the 處置股 page's toolbar, tabs and card tables. */
+.daytrade-page{display:flex;flex-direction:column;gap:16px}
+.daytrade-page>.panel{padding:16px}
+.daytrade-page .empty-line{color:var(--muted);padding:12px 0;margin:0}
+.daytrade-table .block-note.down{color:var(--teal)}
+.daytrade-table .daytrade-rank{color:var(--n-71c);font-variant-numeric:tabular-nums}
+.daytrade-notes{display:flex;flex-wrap:wrap;gap:4px}
 .disposition-toolbar{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:6px 12px}
 .disposition-toolbar label{display:flex;align-items:center;gap:8px;margin:0;color:var(--n-78b);font-size:13px}
 .disposition-tabs{margin-bottom:0}

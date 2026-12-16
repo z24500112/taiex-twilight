@@ -26,14 +26,14 @@ test('admin retains Data Center without member navigation mutating the shared ca
 
 test('參數設定 is its own group above 管理與設定: Excel 分析規則 for everyone, 融資比例設定 for rule managers only', () => {
  const admin = navigationForCapabilities({ manage_data: true, manage_members: true, manage_sources: true, manage_rules: true })
- assert.deepEqual(admin.map(group => group.label), ['盤中即時', '盤後研究', '參數設定', '管理與設定'])
+ assert.deepEqual(admin.map(group => group.label), ['盤中即時', '當沖', '盤後研究', '參數設定', '管理與設定'])
  assert.deepEqual(admin.find(group => group.id === 'parameters').items.map(item => item.label), ['Excel 分析規則', '融資比例設定'])
  assert.deepEqual(admin.find(group => group.id === 'management').items.map(item => item.label), ['資料中心', '會員管理', '設定'])
  // 2026-12-15: Excel 分析規則 moved from 盤後研究 into 參數設定.
  assert.equal(admin.find(group => group.id === 'afterhours').items.some(item => item.id === 'rules'), false)
  // Without the rules capability the group keeps Excel 分析規則 alone.
  const operator = navigationForCapabilities({ manage_data: true, manage_members: true, manage_sources: true })
- assert.deepEqual(operator.map(group => group.id), ['intraday', 'afterhours', 'parameters', 'management'])
+ assert.deepEqual(operator.map(group => group.id), ['intraday', 'daytrade', 'afterhours', 'parameters', 'management'])
  assert.deepEqual(operator.find(group => group.id === 'parameters').items.map(item => item.id), ['rules'])
 })
 
@@ -43,4 +43,14 @@ test('處置股 follows 市場篩選 in 盤後研究 for every member', () => {
   assert.equal(items[items.indexOf('market') + 1], 'disposition')
  }
  assert.equal(navigationGroups.flatMap(group => group.items).find(item => item.id === 'disposition').label, '處置股')
+})
+
+test('當沖 is its own menu group with the 隔日當沖名單 for every member', () => {
+ for (const capabilities of [{}, { manage_data: true, manage_members: true, manage_sources: true, manage_rules: true }]) {
+  const groups = navigationForCapabilities(capabilities)
+  const group = groups.find(group => group.id === 'daytrade')
+  assert.deepEqual(group.items.map(item => [item.id, item.label]), [['daytrade', '隔日當沖名單']])
+  assert.equal(groups.indexOf(group), 1)
+  assert.equal(groups.find(group => group.id === 'afterhours').items.some(item => item.id === 'daytrade'), false)
+ }
 })
