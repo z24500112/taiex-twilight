@@ -74,19 +74,27 @@ type daytradeList struct {
 	Unknown     []daytradeItem `json:"unknown"`
 }
 
-// daytradeCache keeps the last lists built, by date and data revision: a
-// list reads about a hundred stocks' indicators, so it is built once per
-// change of the data, not once per visit.
+// daytradeCache keeps the last lists built, by date and a fingerprint of
+// what a list reads: a list reads about a hundred stocks' indicators, a few
+// seconds' work, so it is built once per change of its own data, not once
+// per visit nor on every revision of the site (the minute backfill bumps
+// that every few seconds). Older history it reads too is picked up when a
+// list is half an hour old.
 type daytradeCache struct {
 	mu    sync.Mutex
 	lists map[string]daytradeList
 	order []string
 }
 
+const daytradeCacheAge = 30 * time.Minute
+
 func (c *daytradeCache) get(key string) (daytradeList, bool) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	v, ok := c.lists[key]
+	if ok && time.Since(v.GeneratedAt) > daytradeCacheAge {
+		return v, false
+	}
 	return v, ok
 }
 
@@ -133,8 +141,20 @@ func (s *Server) daytrade(w http.ResponseWriter, r *http.Request) {
 		fail(w, 404, "這一天沒有收盤資料：請選擇已收盤的交易日")
 		return
 	}
+	// The day's and the week's prices, the shares, the dispositions and
+	// suspensions still in force, and the next business day.
+	var fingerprint string
+	if err := s.S.DB.QueryRow(ctx, `SELECT concat_ws(':',
+ (SELECT max(revision) FROM prices WHERE market IN ('twse','tpex') AND date BETWEEN $1::date-7 AND $1::date),
+ (SELECT max(revision) FROM shares WHERE date<=$1::date),
+ (SELECT count(*)||'/'||COALESCE(max(announced_on)::text,'') FROM exchange_dispositions WHERE period_end>=$1::date),
+ (SELECT count(*)||'/'||COALESCE(max(revision),0) FROM dataset_records WHERE dataset='TaiwanStockDayTradingSuspension' AND date>=$1::date-30),
+ (SELECT min(date) FROM market_calendar WHERE is_open AND date>$1::date))`, date).Scan(&fingerprint); err != nil {
+		s.dbError(w, err)
+		return
+	}
 	revision := s.S.CurrentRevision(ctx)
-	key := fmt.Sprintf("%s:%s:%d", DaytradeVersion, date, revision)
+	key := fmt.Sprintf("%s:%s:%s", DaytradeVersion, date, fingerprint)
 	list, ok := s.daytradeLists.get(key)
 	if !ok {
 		var err error

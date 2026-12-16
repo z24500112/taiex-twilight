@@ -62,8 +62,18 @@ func TestDaytradeList(t *testing.T) {
 	if d := sell["disposition"].(map[string]any); d["match_minutes"] != 5. || d["start"] != "2026-11-09" || sell["ma20_slope"].(float64) > .0003 || sell["osc"].(float64) >= 0 {
 		t.Fatal("short", sell)
 	}
-	// A day before the history is a business day without the three sessions
-	// of turnover; a holiday has no list.
+	// The list is kept while what it reads stays: another revision of the
+	// site (the minute backfill's) reuses it, the day's prices rebuild it.
+	built := out["generated_at"]
+	f.sql(t, `SELECT nextval('data_revision_seq')`)
+	if _, again := otpHTTP(t, f.client, f.srv.URL, "GET", "/daytrade", nil); again["generated_at"] != built {
+		t.Fatal("rebuilt on an unrelated revision", again["generated_at"], built)
+	}
+	f.sql(t, `UPDATE prices SET revision=revision+100 WHERE symbol='L1' AND date='2026-11-06'`)
+	if _, again := otpHTTP(t, f.client, f.srv.URL, "GET", "/daytrade", nil); again["generated_at"] == built {
+		t.Fatal("kept after the day's prices changed")
+	}
+	// A holiday has no list.
 	if code, out = otpHTTP(t, f.client, f.srv.URL, "GET", "/daytrade?date=2026-11-07", nil); code != 404 {
 		t.Fatal(code, out)
 	}
