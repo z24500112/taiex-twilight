@@ -66,6 +66,52 @@ export function optionText(o: DispositionOption): string {
   return `${name}：${move}${extra}${state}`
 }
 
+// A candidate's quote on the business day its options are for, as
+// /realtime/quotes gives it: the last trade and the volume so far in shares.
+export type LiveQuote = {close?: number | null; total_volume?: number | null; change_rate?: number | null; source_time?: string}
+
+// What the live quote says of a candidate: the options a close at the last
+// trade would meet with the volume so far (met), and otherwise the one
+// nearest to it (near): gap is the move from the last trade to its close in
+// percent, 0 when the price is there and only volume is short (short lots).
+export type LiveCheck = {price: number; lots: number; met: DispositionOption[]; near?: DispositionOption; gap?: number; short?: number}
+
+// Whether a close at price with lots traded meets the option: the close on
+// its side and, for 第三、四款, the volume; an option that cannot count never.
+export function meets(o: DispositionOption, price: number, lots: number): boolean {
+  if (!o.counts || o.met === false || (o.lots && lots < o.lots)) return false
+  return o.up ? price >= o.price - 1e-9 : price <= o.price + 1e-9
+}
+
+export function liveCheck(th: DispositionThresholds | null | undefined, q: LiveQuote | null | undefined): LiveCheck | null {
+  const price = Number(q?.close)
+  if (!q || !(price > 0)) return null
+  const lots = Math.floor((Number(q.total_volume) || 0) / 1000)
+  const usable = (th?.options ?? []).filter(o => o.counts && o.reachable && o.met !== false)
+  const check: LiveCheck = {price, lots, met: usable.filter(o => meets(o, price, lots))}
+  if (check.met.length) return check
+  for (const o of usable) {
+    const there = o.up ? price >= o.price - 1e-9 : price <= o.price + 1e-9
+    const gap = there ? 0 : Math.round((o.price / price - 1) * 10000) / 100
+    if (check.near && Math.abs(gap) >= Math.abs(check.gap!)) continue
+    check.near = o; check.gap = gap; check.short = there && o.lots ? o.lots - lots : undefined
+  }
+  return check
+}
+
+// The clauses of the options, once each: 第一款、第二款（90 日起迄）.
+export const clausesText = (options: DispositionOption[]) =>
+  [...new Set(options.map(o => clauseName(o.clause) + (o.window ? `（${o.window} 日起迄）` : '')))].join('、')
+
+// A live check in words.
+export function liveText(c: LiveCheck): string {
+  if (c.met.length) return `已達${clausesText(c.met)}：以現價收盤會再列入注意，達處置條件`
+  if (!c.near) return '漲跌停內沒有會計入的情形'
+  const name = clausesText([c.near])
+  if (c.short) return `價格已達${name}，成交量還差 ${c.short.toLocaleString('zh-TW')} 張`
+  return `距${name}還要${c.near.up ? '漲' : '跌'}到 ${price(c.near.price)} 元（${c.gap! > 0 ? '+' : '−'}${Math.abs(c.gap!).toFixed(2)}%）`
+}
+
 // The matching interval and the prepayment of a disposition.
 export function measureText(minutes: number, prepay: string): string {
   const match = minutes > 0 ? `約每 ${minutes} 分鐘撮合` : '人工管制撮合'

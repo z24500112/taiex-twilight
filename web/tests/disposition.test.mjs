@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {clauseName, creditStatus, levelOf, levelRecord, measureText, nextDayText, nextKindText, optionText, periodText, rateText, signed} from '../src/disposition.ts'
+import {clauseName, clausesText, creditStatus, levelOf, levelRecord, liveCheck, liveText, measureText, meets, nextDayText, nextKindText, optionText, periodText, rateText, signed} from '../src/disposition.ts'
 
 test('the next day is worded by which way and how far the close has to go', () => {
  // 力特 on 12/10: a fall of up to 3.66% still announced 第一款.
@@ -71,3 +71,50 @@ test('the margin notes say what is stopped or limited the next business day', ()
  assert.equal(creditStatus(null).plain, '沒有融資融券資料')
 })
 
+
+// 其陽 3564 on 12/15 (five days +39.16%): even a fall to 59.80 still made
+// six days past 32%; 臻鼎-KY 4958 (−29.49%) needed a close at or below
+// 268.50. Their quotes on 12/16 near 10:00.
+const qiyang = {reference: 65.8, limit_up: 72.3, limit_down: 59.3, five: 39.16, options: [
+ {clause: 1, up: true, price: 59.8, percent: -9.12, reachable: true, counts: true},
+ {clause: 3, up: true, price: 59.8, percent: -9.12, reachable: true, lots: 9000, counts: true},
+ {clause: 4, up: true, price: 59.8, percent: -9.12, reachable: true, lots: 2500, counts: true},
+ {clause: 7, up: true, price: 59.8, percent: -9.12, reachable: true, met: false, counts: true},
+ {clause: 1, up: false, price: 59.3, percent: -9.88, reachable: false, counts: true}]}
+
+test('a live quote meets an option on its side of the close, with the volume a clause needs', () => {
+ const [first, third, fourth, seventh] = qiyang.options
+ assert.equal(meets(first, 61.7, 100), true)
+ assert.equal(meets(first, 59.8, 100), true, 'the needed close itself counts')
+ assert.equal(meets(first, 59.7, 100), false)
+ assert.equal(meets(third, 61.7, 8999), false, 'short of five times the 60-day volume')
+ assert.equal(meets(third, 61.7, 9000), true)
+ assert.equal(meets(seventh, 61.7, 99999), false, 'its 券資比 is already known not met')
+ assert.equal(meets({...first, counts: false}, 61.7, 100), false, 'the route needs 第一款')
+ assert.equal(meets({clause: 1, up: false, price: 268.5, percent: -0.37, reachable: true, counts: true}, 246.5, 0), true)
+ assert.equal(meets({clause: 1, up: false, price: 268.5, percent: -0.37, reachable: true, counts: true}, 269, 0), false)
+ const c = liveCheck(qiyang, {close: 61.7, total_volume: 3201000, change_rate: -6.23})
+ assert.deepEqual(c.met.map(o => o.clause), [1, 4])
+ assert.equal(c.lots, 3201)
+ assert.equal(clausesText(c.met), '第一款、第四款')
+ assert.equal(liveText(c), '已達第一款、第四款：以現價收盤會再列入注意，達處置條件')
+})
+
+test('short of every option, the nearest is named with the move or the volume it still needs', () => {
+ const rising = {options: [
+  {clause: 1, up: true, price: 70.7, percent: 2.76, reachable: true, counts: true},
+  {clause: 3, up: true, price: 66, percent: -4.07, reachable: true, lots: 5000, counts: true},
+  {clause: 2, up: true, window: 90, price: 80, percent: 16.28, reachable: false, counts: true}]}
+ let c = liveCheck(rising, {close: 68.7, total_volume: 1200000})
+ assert.equal(c.met.length, 0)
+ assert.equal(c.near.clause, 3)
+ assert.equal(liveText(c), '價格已達第三款，成交量還差 3,800 張')
+ c = liveCheck({options: [rising.options[0], rising.options[2]]}, {close: 68.7, total_volume: 1200000})
+ assert.equal(c.gap, 2.91)
+ assert.equal(liveText(c), '距第一款還要漲到 70.70 元（+2.91%）')
+ c = liveCheck({options: [{clause: 1, up: false, price: 268.5, percent: -0.37, reachable: true, counts: true}]}, {close: 275})
+ assert.equal(liveText(c), '距第一款還要跌到 268.50 元（−2.36%）')
+ assert.equal(liveText(liveCheck({options: [rising.options[2]]}, {close: 68.7})), '漲跌停內沒有會計入的情形')
+ assert.equal(liveCheck(rising, {close: 0, total_volume: 0}), null, 'no trade yet')
+ assert.equal(liveCheck(rising, undefined), null)
+})

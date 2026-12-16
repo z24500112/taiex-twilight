@@ -195,6 +195,19 @@ body.condition-dragging,body.condition-dragging *{cursor:grabbing!important;user
 .disposition-rules summary{cursor:pointer;color:var(--n-87)}
 .disposition-rules ul{margin:6px 0 0;padding-left:18px;line-height:1.8}
 .disposition-subhead{font-size:14px;margin:16px 0 8px}
+/* 處置股 隔日推論: the candidates' live quotes against their thresholds. */
+.disposition-live{display:flex;flex-direction:column;gap:8px;margin:0 0 14px;padding:12px 14px;border:1px solid var(--n-34b);border-radius:8px;font-size:12px;color:var(--n-80)}
+.disposition-live.has-match{border-color:var(--red-78)}
+.disposition-live-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.disposition-live-head b{font-size:14px;color:var(--n-94)}
+.disposition-live-head small,.disposition-live-note{color:var(--n-68);font-size:11px;line-height:1.5}
+.disposition-live-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.disposition-live-list li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.disposition-live-list .link-button{color:var(--n-94);font-weight:600}
+.disposition-live-none{margin:0;color:var(--muted)}
+.disposition-table .block-note.live-line{color:var(--n-80)}
+.disposition-table .block-note.live-line.met{color:var(--red);font-weight:600}
+.disposition-table tr.live-met>td{background:var(--n-22)}
 .disposition-table tr.selected-row td{background:var(--n-22)}
 .disposition-toolbar input,.disposition-toolbar select{height:38px;box-sizing:border-box;padding-top:0;padding-bottom:0;margin:0;vertical-align:middle}
 /* 外資／主力／投信買賣超的趨勢線 */

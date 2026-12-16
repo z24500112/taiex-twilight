@@ -14,6 +14,11 @@ const path = require('node:path')
 const base = 'http://127.0.0.1:8081'
 const out = process.argv[2] || ''
 const exact = name => ({name, exact: true})
+const shot = async (page, name) => {
+  if (!out) return
+  fs.mkdirSync(out, {recursive: true})
+  await page.screenshot({path: path.join(out, name + '.png'), fullPage: true})
+}
 
 ;(async () => {
   const browser = await chromium.launch({headless: true, executablePath: process.env.CHART_QA_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'})
@@ -184,6 +189,85 @@ const exact = name => ({name, exact: true})
       await page.locator('.workbench-header h2', {hasText: '2317 驗收鴻海'}).waitFor()
       assert.deepEqual(errors, [])
       result[mobile ? 'mobile' : 'desktop'] = {active: names.length, watch: watchNames.length}
+    } finally {
+      await context.close()
+    }
+  }
+  // 隔日推論 on its next business day: the page reads the candidates' quotes
+  // every five seconds and lists those a close at the last trade would
+  // announce. The clock is that day at 10:00 and the quotes are set here:
+  // one candidate at the close its first counted option needs (the
+  // fixture's are past the limits: the page is told it is within them), one
+  // with no trade yet, the third without a quote.
+  for (const mobile of [false, true]) {
+    const context = await browser.newContext(mobile ? {viewport: {width: 390, height: 844}, hasTouch: true} : {viewport: {width: 1440, height: 1000}})
+    const page = await context.newPage()
+    const errors = []
+    page.on('pageerror', e => errors.push(e.message))
+    try {
+      await page.goto(base + '/__qa/enter')
+      await page.locator('.topbar').waitFor()
+      const day = await (await page.request.get(base + '/api/v1/disposition')).json()
+      assert.ok(day.next, 'the fixture has a next business day')
+      await page.clock.setFixedTime(new Date(day.next + 'T10:00:05+08:00'))
+      const counted = w => (w.thresholds?.options ?? []).findIndex(o => o.counts && o.met === undefined && !o.lots)
+      const ready = day.watch.find(w => counted(w) >= 0)
+      assert.ok(ready, JSON.stringify(day.watch).slice(0, 300))
+      const at = counted(ready), option = {...ready.thresholds.options[at], reachable: true}
+      const idle = day.watch.find(w => w !== ready)
+      await page.route(/\/api\/v1\/disposition(\?.*)?$/, async route => {
+        const response = await route.fetch(), json = await response.json()
+        const row = json.watch?.find(w => w.symbol === ready.symbol)
+        if (row) row.thresholds.options[at] = option
+        return route.fulfill({response, json})
+      })
+      const reads = []
+      await page.route('**/api/v1/realtime/quotes?*', route => {
+        reads.push(Date.now())
+        const items = [{symbol: ready.symbol, trading_date: day.next, source_time: day.next + 'T10:00:05+08:00', close: option.price, change_rate: option.percent,
+          total_volume: ((option.lots ?? 0) + 1000) * 1000}, {symbol: idle.symbol, trading_date: day.next, source_time: day.next + 'T10:00:00+08:00', close: 0, total_volume: 0}]
+        return route.fulfill({json: {items, date: day.next, volume_unit: 'shares'}})
+      })
+      await page.reload()
+      await page.locator('.topbar').waitFor()
+      if (mobile) {
+        const rail = page.locator('aside.sidebar .sidebar-toggle, aside.sidebar [aria-label*="展開"]').first()
+        if (await rail.isVisible().catch(() => false)) await rail.click()
+      }
+      for (let i = 0; i < 5; i++) {
+        const group = page.locator('aside.sidebar [aria-expanded="false"]').first()
+        if (!await group.count()) break
+        await group.click().catch(() => {})
+      }
+      await page.locator('aside.sidebar').getByRole('button', exact('處置股')).first().click()
+      await page.getByRole('tablist', {name: '處置股分類'}).getByRole('tab', {name: /隔日推論/}).click()
+      const predict = page.getByRole('tabpanel', {name: '隔日推論'})
+      const live = predict.getByRole('region', {name: '盤中即時核對'})
+      await live.locator('.disposition-live-list li').first().waitFor()
+      assert.match(await live.locator('.disposition-live-head').innerText(), /報價時間 10:00:05[\s\S]*每 5 秒更新/)
+      const listed = await live.locator('.disposition-live-list li').allInnerTexts()
+      assert.equal(listed.length, 1, listed.join('|'))
+      const lines = listed[0].split('\n').map(t => t.trim())
+      assert.deepEqual(lines.slice(0, 2), [`${ready.name} ${ready.symbol}`, ready.level])
+      assert.ok(lines[2].startsWith(option.price.toFixed(2) + '（'), lines[2])
+      assert.match(lines[3], /^已達第/)
+      const row = predict.locator('tbody tr', {hasText: ready.name}).first()
+      assert.equal(await row.getAttribute('class'), 'live-met')
+      assert.match(await row.innerText(), /盤中 [\d.]+（[+−]?[\d.]+%）[\s\S]*張：已達第[\s\S]*以現價收盤會再列入注意，達處置條件/)
+      assert.match(await predict.locator('tbody tr', {hasText: idle.name}).first().innerText(), /盤中：今天尚無成交/)
+      await shot(page, (mobile ? 'mobile-' : 'desktop-') + 'live')
+      // Five seconds later the page reads the quotes again.
+      const count = reads.length
+      await page.waitForResponse(r => r.url().includes('/api/v1/realtime/quotes?'), {timeout: 8000})
+      assert.ok(reads.length > count)
+      // Other tabs stop reading.
+      await page.getByRole('tablist', {name: '處置股分類'}).getByRole('tab', {name: /可能進入處置/}).click()
+      await page.waitForTimeout(500)
+      const stopped = reads.length
+      await page.waitForTimeout(6000)
+      assert.equal(reads.length, stopped)
+      assert.deepEqual(errors, [])
+      result[mobile ? 'mobileLive' : 'desktopLive'] = {symbol: ready.symbol, clause: option.clause, reads: stopped}
     } finally {
       await context.close()
     }

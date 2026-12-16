@@ -4,9 +4,9 @@
 // level was followed by a disposition. The server computes it every evening
 // (internal/disposition).
 import {useCallback, useEffect, useState} from 'react'
-import {api, dateText, labels, post, timeText, type Row} from '../api'
-import {clauseName, levelRecord, levelOf, measureText, nextDayText, nextKindText, optionText, periodText, rateText, routeNames, signed,
-  type DispositionThresholds, type PriorDisposition} from '../disposition'
+import {api, dateText, labels, post, timeText, today, type Row} from '../api'
+import {clauseName, clausesText, levelRecord, levelOf, liveCheck, liveText, measureText, nextDayText, nextKindText, optionText, periodText, rateText, routeNames, signed,
+  type DispositionThresholds, type LiveCheck, type LiveQuote, type PriorDisposition} from '../disposition'
 import {CreditBadges, DispositionHistory} from './DispositionHistory'
 
 type Tab = 'active' | 'watch' | 'predict' | 'verify'
@@ -15,6 +15,11 @@ const tabs: [Tab, string][] = [['active', '處置中'], ['watch', '可能進入�
 const versionKey = 'twstock:disposition-version'
 const storedVersion = () => { try { return localStorage.getItem(versionKey) || '' } catch { return '' } }
 const levelClass: Record<string, string> = {高: 'high', 中: 'mid', 低: 'low'}
+// The quotes refresh every five seconds; the collector samples every ten.
+const liveEvery = 5000
+const clock = (v: string) => new Intl.DateTimeFormat('zh-TW', {timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false}).format(new Date(v))
+const moveClass = (v?: number | null) => v == null || v === 0 ? '' : v > 0 ? 'up' : 'down'
+type LiveQuotes = {date: string; at: string; items: Record<string, LiveQuote>}
 
 function StockCell({row, openStock}: {row: Row; openStock: (s: string) => void}) {
   return <td className="stock-cell"><button type="button" className="link-button disposition-stock" onClick={() => openStock(row.symbol)}
@@ -82,6 +87,33 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
   const versions: Row[] = data?.versions ?? []
   const current = versions.find(v => v.id === data?.version)
   const records: Row[] = verification?.records ?? []
+  // 隔日推論 on the day its next business day is today: the candidates'
+  // quotes every five seconds, each against what its close would need.
+  const liveDay = data?.next && data.next === today() ? data.next : ''
+  const symbols = watch.map(w => w.symbol).join(',')
+  const [quotes, setQuotes] = useState<LiveQuotes | null>(null)
+  useEffect(() => {
+    setQuotes(null)
+    if (tab !== 'predict' || !liveDay || !symbols) return
+    let live = true
+    const read = () => {
+      if (document.hidden) return
+      api('/realtime/quotes?symbols=' + symbols).then(r => {
+        if (!live) return
+        const items: Record<string, LiveQuote> = {}
+        let at = ''
+        for (const q of r.items ?? []) { items[q.symbol] = q; if (q.source_time > at) at = q.source_time }
+        setQuotes({date: r.date, at, items})
+      }).catch(() => { /* the next read tries again */ })
+    }
+    read()
+    const timer = setInterval(read, liveEvery)
+    return () => { live = false; clearInterval(timer) }
+  }, [tab, liveDay, symbols])
+  const checks: Record<string, LiveCheck | null> | null = quotes && quotes.date === liveDay
+    ? Object.fromEntries(watch.map(w => [w.symbol, liveCheck(w.thresholds, quotes.items[w.symbol])])) : null
+  const matched = checks ? watch.filter(w => checks[w.symbol]?.met.length) : []
+  const closed = !!quotes?.at && clock(quotes.at) >= '13:30'
   return <div className="disposition-page">
     <section className="panel disposition-toolbar">
       <label>判定日期 <input type="date" aria-label="處置股日期" value={date || data?.date || ''} onChange={e => setDate(e.target.value)}/></label>
@@ -138,6 +170,18 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
       </section>}
       {tab === 'predict' && <section className="panel" role="tabpanel" aria-label="隔日推論">
         <div className="panel-header"><div><h2>隔日推論</h2><p>依今天收盤後的資料，推算下一個交易日要怎樣才會再被列入計入的注意；等級依所需漲跌幅與籌碼方向判斷</p></div></div>
+        {liveDay && <div className={'disposition-live' + (matched.length ? ' has-match' : '')} role="region" aria-label="盤中即時核對">
+          <div className="disposition-live-head"><b>盤中即時核對</b>
+            <span>{quotes?.at ? `${dateText(liveDay)} 報價時間 ${clock(quotes.at)}${closed ? '（已收盤）' : ''}` : `${dateText(liveDay)} 開盤後顯示即時價格`}</span>
+            <small>每 5 秒更新；即時報價約每 10 秒取樣一次</small></div>
+          {checks && quotes?.at && (matched.length ? <ul className="disposition-live-list">{matched.map(w => { const q = quotes.items[w.symbol], c = checks[w.symbol]!
+            return <li key={w.symbol}><button type="button" className="link-button" onClick={() => openStock(w.symbol)}>{w.name} {w.symbol}</button>
+              <span className={'level-badge ' + levelClass[w.level]}>{w.level}</span>
+              <span className={moveClass(q.change_rate)}>{c.price.toFixed(2)}（{signed(q.change_rate, '%')}）</span>
+              <span>已達{clausesText(c.met)}</span></li> })}</ul>
+            : <p className="disposition-live-none">目前沒有候選股以現價收盤會觸發處置</p>)}
+          {checks && quotes?.at && <small className="disposition-live-note">以目前成交價當作今天收盤、目前累計量當作今天成交量判斷；第一款與大盤、同類股的差幅仍用前五日估計，實際以交易所公告為準。</small>}
+        </div>}
         <div className="disposition-levels">{['高', '中', '低'].map(l => { const r = levels.find(x => x.level === l); return <div key={l} className={'disposition-level ' + levelClass[l]}>
           <b>{l}</b><span>{levelRecord(r?.cases ?? 0, r?.hits ?? 0)}</span></div> })}
           {data?.history_from && <small className="small-note">回測期間 {dateText(data.history_from)}～{dateText(data.history_to)}：當天被推論為該等級的股票，下一個交易日真的被公告處置的比例</small>}
@@ -148,11 +192,14 @@ export default function DispositionPage({openStock, notify}: {openStock: (s: str
           <div className="table-scroll"><table className="stock-table disposition-table disposition-cards"><thead><tr>
             <th className="stock-col">股票</th><th>等級</th><th>明天怎樣會觸發</th><th>當沖</th><th>籌碼佐證</th><th/>
           </tr></thead><tbody>{watch.map(w => { const th: DispositionThresholds = w.thresholds ?? {}, ev: Row = w.evidence ?? {}; const expanded = open === w.symbol
-            return [<tr key={w.symbol}>
+            const live = checks?.[w.symbol], quote = quotes?.items[w.symbol]
+            return [<tr key={w.symbol} className={live?.met.length ? 'live-met' : undefined}>
               <StockCell row={w} openStock={openStock}/>
               <td data-label="等級"><span className={'level-badge ' + levelClass[w.level]}>{w.level}</span>{w.disposed_next && <small className="block-note up">隔天已公告處置</small>}
                 {w.last_disposition?.repeat_next && <small className="block-note up">若處置為再次處置，全部預收</small>}</td>
-              <td data-label="明天怎樣會觸發">{th.reference ? nextDayText(th.easiest) : '這一天沒有收盤價'}{th.reference && <small className="block-note">今日收盤 {th.reference.toFixed(2)}，漲停 {th.limit_up?.toFixed(2)}／跌停 {th.limit_down?.toFixed(2)}；近五日累計 {signed(th.five, '%')}</small>}</td>
+              <td data-label="明天怎樣會觸發">{th.reference ? nextDayText(th.easiest) : '這一天沒有收盤價'}{th.reference && <small className="block-note">今日收盤 {th.reference.toFixed(2)}，漲停 {th.limit_up?.toFixed(2)}／跌停 {th.limit_down?.toFixed(2)}；近五日累計 {signed(th.five, '%')}</small>}
+                {live && <small className={'block-note live-line' + (live.met.length ? ' met' : '')}>盤中 <span className={moveClass(quote?.change_rate)}>{live.price.toFixed(2)}（{signed(quote?.change_rate, '%')}）</span>，{live.lots.toLocaleString('zh-TW')} 張：{liveText(live)}</small>}
+                {checks && quotes?.at && !live && <small className="block-note">盤中：今天尚無成交</small>}</td>
               <td data-label="當沖">{ev.clause13 ? <span className="badge failed">達第十三款</span> : <span className="muted">未達</span>}<small className="block-note">當日 {ev.day_trade == null ? '—' : ev.day_trade.toFixed(1) + '%'}，六日 {ev.day_trade_six == null ? '—' : ev.day_trade_six.toFixed(1) + '%'}</small>{ev.clause13 && <small className="block-note">若處置，期間為 7 個交易日</small>}</td>
               <td data-label="籌碼佐證"><ul className="chip-list">
                 <li>今日 {signed(ev.percent, '%')}，三日 {signed(ev.three, '%')}{ev.limit_close === 'up' ? '，收漲停' : ev.limit_close === 'down' ? '，收跌停' : ''}</li>
