@@ -203,7 +203,9 @@ func (d intradayDay) point(at string) (intradayPoint, string) {
 		if b.minute >= cut {
 			break
 		}
-		if b.volume <= 0 && b.total == nil {
+		// A sampled minute whose cumulative volume is still 0 has no trade
+		// yet: its price is the previous close.
+		if b.volume <= 0 && (b.total == nil || *b.total <= 0) {
 			continue
 		}
 		if !traded {

@@ -148,6 +148,26 @@ func TestSponsorStorageAndCollector(t *testing.T) {
 	if count != 1 {
 		t.Fatal("official correction destroyed sampled audit")
 	}
+	// Before 2330's first trade its snapshot shows the previous close (2000)
+	// with no volume; the first trade at 1980 restarts the minute.
+	pre := []map[string]any{{"stock_id": "2330", "date": date + " 09:00:05", "close": 2000., "total_volume": 0.}}
+	if _, e := c.Save(ctx, pre, now); e != nil {
+		t.Fatal(e)
+	}
+	pre[0]["close"], pre[0]["date"], pre[0]["total_volume"] = 1980., date+" 09:00:15", 3000.
+	if _, e := c.Save(ctx, pre, now.Add(10*time.Second)); e != nil {
+		t.Fatal(e)
+	}
+	pre[0]["close"], pre[0]["date"], pre[0]["total_volume"] = 1985., date+" 09:00:25", 3500.
+	if _, e := c.Save(ctx, pre, now.Add(20*time.Second)); e != nil {
+		t.Fatal(e)
+	}
+	if e := s.DB.QueryRow(ctx, `SELECT open,high,low,close,volume FROM sampled_minutes WHERE symbol='2330'`).Scan(&o, &h, &l, &close, &volume); e != nil {
+		t.Fatal(e)
+	}
+	if o != 1980 || h != 1985 || l != 1980 || close != 1985 || volume == nil || *volume != 3500000 {
+		t.Fatalf("the previous close stayed in the minute: %v %v %v %v %v", o, h, l, close, volume)
+	}
 	tick, _ := provider.Lookup("TaiwanStockPriceTick")
 	trade := map[string]any{"stock_id": "0050", "date": date, "Time": "09:00:00", "deal_price": 100., "volume": 1.}
 	if e := w.saveExtended(ctx, tick, "0050", date, []map[string]any{trade, trade}); e != nil {

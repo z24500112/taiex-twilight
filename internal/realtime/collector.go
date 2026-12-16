@@ -274,9 +274,14 @@ func (c *Collector) Save(ctx context.Context, rows []map[string]any, now time.Ti
 		}
 		delta, missing := VolumeDelta(oldPtr, q)
 		minute := now.In(Taipei).Truncate(time.Minute)
+		// Before a stock's first trade of the day its snapshot shows the
+		// previous close with a cumulative volume of 0: the minute keeps the
+		// row, but its first trade restarts the minute's open, high and low.
 		batch.Queue(`INSERT INTO sampled_minutes(date,symbol,minute,session,open,high,low,close,volume,average,last_total,first_at,last_at,missing)
  VALUES($1,$2,$3,$4,$5,$5,$5,$5,$6,$7,$8,$9,$9,$10) ON CONFLICT(date,symbol,minute) DO UPDATE SET
- high=GREATEST(sampled_minutes.high,excluded.high),low=LEAST(sampled_minutes.low,excluded.low),close=excluded.close,
+ open=CASE WHEN COALESCE(sampled_minutes.last_total,0)<=0 AND excluded.last_total>0 THEN excluded.open ELSE sampled_minutes.open END,
+ high=CASE WHEN COALESCE(sampled_minutes.last_total,0)<=0 AND excluded.last_total>0 THEN excluded.high ELSE GREATEST(sampled_minutes.high,excluded.high) END,
+ low=CASE WHEN COALESCE(sampled_minutes.last_total,0)<=0 AND excluded.last_total>0 THEN excluded.low ELSE LEAST(sampled_minutes.low,excluded.low) END,close=excluded.close,
  volume=CASE WHEN sampled_minutes.volume IS NULL OR excluded.volume IS NULL THEN NULL ELSE sampled_minutes.volume+excluded.volume END,
  average=excluded.average,last_total=excluded.last_total,last_at=excluded.last_at,observations=sampled_minutes.observations+1,
  missing=sampled_minutes.missing OR excluded.missing,revision=sampled_minutes.revision+1 WHERE sampled_minutes.last_at<excluded.last_at`, date, symbol, minute, Session(now, info.Market), *q.Close, delta, q.Average, q.TotalVolume, now, missing)

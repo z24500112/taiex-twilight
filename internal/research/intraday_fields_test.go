@@ -82,6 +82,18 @@ func TestIntradayLiveDay(t *testing.T) {
 	if _, reason = (intradayDay{live: true, now: 9 * 60}).point(IntradayLatest); reason != "今天尚無成交" {
 		t.Fatal("no quote", reason)
 	}
+	// Minutes sampled before the first trade carry the previous close with a
+	// cumulative volume of 0: they are not trades.
+	late := intradayDay{live: true, now: 10*60 + 12, bars: []intradayBar{
+		{minute: 9 * 60, high: 13, low: 13, close: 13, total: ptr(0.)},
+		{minute: 9*60 + 30, high: 12, low: 11.8, close: 11.9, volume: 2000, total: ptr(2000.)},
+	}}
+	if p, reason = late.point("10:00"); reason != "" || p.high != 12 || p.low != 11.8 || p.price != 11.9 || p.volume != 2000 {
+		t.Fatal("before the first trade", p, reason)
+	}
+	if _, reason = late.point("09:30"); reason != "到 09:30 前沒有成交" {
+		t.Fatal("no trade before 09:30", reason)
+	}
 }
 
 func TestIntradayValuesChangeAndRatio(t *testing.T) {
