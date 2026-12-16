@@ -8,6 +8,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"twstock/internal/disposition"
+	"twstock/internal/provider"
 	"twstock/internal/store"
 )
 
@@ -169,6 +170,7 @@ func (s *Server) dispositionDay(w http.ResponseWriter, r *http.Request) {
 			s.dbError(w, err)
 			return
 		}
+		x.Situation = provider.CandidateSituation(x.Situation)
 		watches = append(watches, x)
 	}
 	rows.Close()

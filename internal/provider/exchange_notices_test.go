@@ -160,6 +160,25 @@ func TestParseCandidateLists(t *testing.T) {
 	}
 }
 
+func TestCandidateSituationDropsTags(t *testing.T) {
+	for in, want := range map[string]string{
+		// TPEx's list for 7717 on 2026-12-16.
+		"115年12月11日至115年12月16日連續四次<br>115年12月04日至115年12月16日等九個營業日已有五次": "115年12月11日至115年12月16日連續四次，115年12月04日至115年12月16日等九個營業日已有五次",
+		" 連續四次 <BR/> 十日內五次<br />": "連續四次，十日內五次",
+		"<span>連續二次</span>":       "連續二次",
+		"連續二次":                    "連續二次",
+	} {
+		if got := CandidateSituation(in); got != want {
+			t.Errorf("%q: %q", in, got)
+		}
+	}
+	rows, err := candidateRows("tpex", "2026-12-16", []string{"證券代號", "證券名稱", "累計情形"},
+		[][]any{{"7717", "萊德光電-KY", "連續四次<br>已有五次"}})
+	if err != nil || len(rows) != 1 || rows[0].Situation != "連續四次，已有五次" {
+		t.Fatal(rows, err)
+	}
+}
+
 func TestRocDaysAndMinutes(t *testing.T) {
 	for in, want := range map[string]string{"115.12.09": "2026-12-09", "*115/12/11": "2026-12-11", "115年12月11日 公布": "2026-12-11", "99/1/4": "2010-01-04"} {
 		if got, err := rocDay(in); err != nil || got != want {

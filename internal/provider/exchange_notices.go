@@ -235,6 +235,17 @@ func plainText(s string) string {
 	return strings.TrimSpace(s)
 }
 
+var situationBreak = regexp.MustCompile(`(?i)\s*<br\s*/?>\s*`)
+
+// CandidateSituation is a candidate list's 累計情形 as one line of text: TPEx
+// joins a stock's two counts with <br> ("…連續四次<br>…已有五次"), which
+// the page and the evening mail show as "…連續四次，…已有五次".
+func CandidateSituation(s string) string {
+	s = situationBreak.ReplaceAllString(strings.TrimSpace(s), "，")
+	s = tagPattern.ReplaceAllString(s, "")
+	return strings.Trim(strings.TrimSpace(s), "，")
+}
+
 func noticeNumber(s string) *float64 {
 	s = strings.ReplaceAll(strings.TrimSpace(s), ",", "")
 	v, err := strconv.ParseFloat(s, 64)
@@ -479,7 +490,7 @@ func candidateRows(market, date string, fields []string, data [][]any) ([]Dispos
 	var out []DispositionCandidate
 	for _, row := range data {
 		if symbol := cell(row, at["證券代號"]); symbol != "" {
-			out = append(out, DispositionCandidate{Market: market, Date: date, Symbol: symbol, Name: cell(row, at["證券名稱"]), Situation: cell(row, situation)})
+			out = append(out, DispositionCandidate{Market: market, Date: date, Symbol: symbol, Name: cell(row, at["證券名稱"]), Situation: CandidateSituation(cell(row, situation))})
 		}
 	}
 	return out, nil

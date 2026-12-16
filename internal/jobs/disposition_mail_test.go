@@ -28,7 +28,7 @@ func TestDispositionMail(t *testing.T) {
  INSERT INTO exchange_dispositions(market,announced_on,symbol,name,condition,measure,period_start,period_end,repeat,day_trade,match_minutes,prepay,content)
   VALUES('twse','2026-12-11','3051','力特','連續三次','第一次處置','2026-12-14','2026-12-18',false,false,2,'partial','');
  INSERT INTO disposition_watch(date,version,symbol,market,name,routes,needs_first,official,situation,level,distance,thresholds,evidence)
-  VALUES('2026-12-11','v1','2485','twse','兆赫','{run5}',false,true,'連續四次','中',4,'{"easiest":{"clause":1,"up":true,"price":40.1,"percent":4.2,"reachable":true,"counts":true}}','{}'),
+  VALUES('2026-12-11','v1','2485','twse','兆赫','{run5}',false,true,'連續四次<br/>十日內五次','中',4,'{"easiest":{"clause":1,"up":true,"price":40.1,"percent":4.2,"reachable":true,"counts":true}}','{}'),
   ('2026-12-11','v1','2330','twse','台積電','{ten6}',false,false,'十日內五次','低',null,'{}','{}');
  INSERT INTO disposition_watch_days(date,version,signature,row_count) VALUES('2026-12-11','v1','x',2);
  INSERT INTO exchange_notice_imports(market,kind,start_date,end_date,imported_at)
@@ -82,7 +82,7 @@ func TestDispositionMail(t *testing.T) {
 		t.Fatal(err)
 	}
 	if len(sent) != 1 || !strings.Contains(sent[0], "自選股處置提醒｜2026/12/11") || !strings.Contains(sent[0], "3051 力特：2026/12/14～2026/12/18，第一次處置（連續三次），約每 2 分鐘撮合一次") ||
-		!strings.Contains(sent[0], "2485 兆赫：交易所名單「連續四次」；推論中：收盤達 40.10 元以上（漲 4.20%）就會再列第一款") {
+		!strings.Contains(sent[0], "2485 兆赫：交易所名單「連續四次，十日內五次」；推論中：收盤達 40.10 元以上（漲 4.20%）就會再列第一款") {
 		t.Fatal(sent)
 	}
 	var failed string

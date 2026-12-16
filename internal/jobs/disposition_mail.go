@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"twstock/internal/disposition"
+	"twstock/internal/provider"
 )
 
 // MemberMailer mails a member: the address it went to, or an error wrapping
@@ -108,7 +109,7 @@ ORDER BY 1,4,2`, day, disposition.Default().ID)
 			json.Unmarshal(raw, &th)
 			var parts []string
 			if official != "" {
-				parts = append(parts, "交易所名單「"+official+"」")
+				parts = append(parts, "交易所名單「"+provider.CandidateSituation(official)+"」")
 			}
 			parts = append(parts, "推論"+level+"："+NextDayText(th.Easiest))
 			line = fmt.Sprintf("・%s %s：%s", symbol, name, strings.Join(parts, "；"))

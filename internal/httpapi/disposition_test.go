@@ -35,7 +35,7 @@ func TestDispositionDay(t *testing.T) {
 	f.sql(t, `INSERT INTO disposition_watch(date,version,symbol,market,name,routes,needs_first,official,situation,level,distance,thresholds,evidence) VALUES
  ('2026-12-10','v1','3051','twse','力特','{first3}',true,true,'連續二次','高',0,'{"easiest":{"clause":1}}','{"percent":2.71}'),
  ('2026-12-10','v1','2485','twse','兆赫','{run5}',false,false,'連續4日','中',4.2,'{}','{}'),
- ('2026-12-11','v1','2485','twse','兆赫','{run5}',false,true,'連續四次','低',null,'{}','{}'),
+ ('2026-12-11','v1','2485','twse','兆赫','{run5}',false,true,'連續四次<br>十日內五次','低',null,'{}','{}'),
  ('2026-12-11','v1','3051','twse','力特','{ten6}',false,false,'十日內五次','高',1,'{}','{}')`)
 	f.sql(t, `INSERT INTO disposition_watch_days(date,version,signature,row_count) VALUES('2026-12-10','v1','x',2),('2026-12-11','v1','y',2)`)
 	f.sql(t, `INSERT INTO exchange_attention(market,date,symbol,name,clauses,counted,description) VALUES('twse','2026-12-11','2485','兆赫','{1}',true,'漲幅達34.04%﹝第一款﹞')`)
@@ -84,7 +84,8 @@ func TestDispositionDay(t *testing.T) {
 		t.Fatal("高 first", watch)
 	}
 	zh := watch[1].(map[string]any)
-	if zh["watched"] != true || zh["official"] != true || zh["last_description"] != "漲幅達34.04%﹝第一款﹞" || zh["distance"] != nil {
+	if zh["watched"] != true || zh["official"] != true || zh["last_description"] != "漲幅達34.04%﹝第一款﹞" || zh["distance"] != nil ||
+		zh["situation"] != "連續四次，十日內五次" {
 		t.Fatal(zh)
 	}
 	// 12/10's 高 (力特) was announced on 12/11, its 中 (兆赫) was not.
