@@ -14,7 +14,7 @@
   "siteChart": "TWSE:2330",
   "nativeChart": "TWSE_DLY:2330",
   "runtime_sha256": "b71af68e07dbdd0c862abcb3d04cac3a760a8897fccf69545d8734573316cc00",
-  "renderer_sha256": "71d99e7b70ffe1ffb396490c085b70f524e9ab807ce100aad4d12ee03d340f5f",
+  "renderer_sha256": "1528f60cc5829292aa9136e41023d311dd8596e89af87f9a11b7cc8b563e0368",
   "charts": [
     {
       "tag": "FCH",
