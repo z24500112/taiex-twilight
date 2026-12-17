@@ -1,8 +1,17 @@
 package httpapi
 
 import (
+	"bytes"
+	"context"
+	"encoding/csv"
+	"encoding/json"
+	"fmt"
 	"math"
+	"net/http/httptest"
+	"strings"
 	"testing"
+
+	"github.com/xuri/excelize/v2"
 )
 
 // The 當沖 list: a three-session turnover above 4% admits a stock; the
@@ -55,12 +64,72 @@ func TestDaytradeList(t *testing.T) {
 	if slope := first["ma20_slope"].(float64); math.Abs(slope-.02) > 1e-3 || first["macd_signal"].(float64) <= 0 || first["osc"].(float64) <= 0 {
 		t.Fatal("indicators", first)
 	}
+	// 布林位階 is the close against the 20-day bands: middle 0, bands ±10.
+	bollPosition := func(symbol string) float64 {
+		var mid, dev, last float64
+		if err := f.app.S.DB.QueryRow(context.Background(), `WITH w AS (SELECT close::float8 c,date FROM prices WHERE symbol=$1 ORDER BY date DESC LIMIT 20)
+SELECT avg(c),stddev_pop(c),(SELECT c FROM w ORDER BY date DESC LIMIT 1) FROM w`, symbol).Scan(&mid, &dev, &last); err != nil {
+			t.Fatal(err)
+		}
+		return (last - mid) / (2 * dev) * 10
+	}
+	if got, want := first["boll_position"].(float64), bollPosition("L1"); math.Abs(got-want) > 1e-9 || want <= 0 {
+		t.Fatal("boll_position", got, want)
+	}
 	if s := first["suspension"].(map[string]any); s["reason"] != "除息" || s["end"] != "2026-11-12" || first["disposition"] != nil {
 		t.Fatal("suspension", first)
 	}
 	sell := out["short"].([]any)[0].(map[string]any)
 	if d := sell["disposition"].(map[string]any); d["match_minutes"] != 5. || d["start"] != "2026-11-09" || sell["ma20_slope"].(float64) > .0003 || sell["osc"].(float64) >= 0 {
 		t.Fatal("short", sell)
+	}
+	if got, want := sell["boll_position"].(float64), bollPosition("S1"); math.Abs(got-want) > 1e-9 || want >= 0 {
+		t.Fatal("short boll_position", got, want)
+	}
+	// The export: the list shown, in the page's order, as JSON, CSV or Excel.
+	export := func(query string) *httptest.ResponseRecorder {
+		w := httptest.NewRecorder()
+		f.app.daytradeExport(w, httptest.NewRequest("GET", "/api/v1/daytrade/export?"+query, nil))
+		return w
+	}
+	var table struct {
+		Columns []screeningColumn `json:"columns"`
+		Items   []map[string]any  `json:"items"`
+	}
+	w := export("side=long&format=json")
+	if w.Code != 200 || w.Header().Get("Content-Disposition") != `attachment; filename="daytrade-2026-11-06-long.json"` {
+		t.Fatal(w.Code, w.Header(), w.Body)
+	}
+	if err := json.Unmarshal(w.Body.Bytes(), &table); err != nil || len(table.Items) != 2 || table.Items[0]["symbol"] != "L2" || table.Items[1]["symbol"] != "L1" ||
+		table.Items[1]["rank"] != 2. || table.Items[1]["side"] != "做多" || table.Items[1]["suspension"] != "除息，至 2026/11/12" || table.Items[1]["next"] != "2026-11-09" ||
+		table.Items[1]["boll_position"] != first["boll_position"] || table.Items[1]["turnover3"] != first["turnover3"] || table.Columns[15].Label != "布林位階" {
+		t.Fatal(err, table)
+	}
+	// Sorted by a column, each row keeps its rank in the list.
+	w = export("side=long&sort=symbol&dir=asc&format=json")
+	if err := json.Unmarshal(w.Body.Bytes(), &table); err != nil || table.Items[0]["symbol"] != "L1" || table.Items[0]["rank"] != 2. || table.Items[1]["rank"] != 1. {
+		t.Fatal(err, table)
+	}
+	w = export("side=short&format=csv&date=2026-11-06")
+	records, err := csv.NewReader(bytes.NewReader(bytes.TrimPrefix(w.Body.Bytes(), []byte{0xEF, 0xBB, 0xBF}))).ReadAll()
+	if err != nil || len(records) != 2 || records[0][15] != "布林位階" || records[1][0] != "做空" || records[1][2] != "S1" || records[1][4] != "上市" ||
+		records[1][10] != "5%" || records[1][16] != "處置中 2026/11/09～2026/11/20，每 5 分鐘撮合" {
+		t.Fatal(err, records)
+	}
+	w = export("side=long&format=xlsx&sort=boll_position&dir=desc")
+	book, err := excelize.OpenReader(bytes.NewReader(w.Body.Bytes()))
+	if err != nil {
+		t.Fatal(err, w.Code, w.Body.String())
+	}
+	sheet, err := book.GetRows("當沖名單")
+	if err != nil || len(sheet) != 3 || sheet[0][0] != "方向" || sheet[0][15] != "布林位階" {
+		t.Fatal(err, sheet)
+	}
+	for query, code := range map[string]int{"side=long&format=pdf": 400, "side=both&format=csv": 400, "side=long&sort=name&format=csv": 400,
+		"side=long&sort=osc&dir=up&format=csv": 400, "side=long&format=csv&date=2026-11-07": 404} {
+		if w = export(query); w.Code != code {
+			t.Fatal(query, w.Code, w.Body)
+		}
 	}
 	// The list is kept while what it reads stays: another revision of the
 	// site (the minute backfill's) reuses it, the day's prices rebuild it.
@@ -191,6 +260,24 @@ func TestBrokerChipsDirectionAndFirm(t *testing.T) {
 	for in, want := range map[string]string{"凱基-台北": "凱基", "美商高盛": "美商高盛", "華南永昌-麻豆": "華南永昌"} {
 		if got := brokerFirm(in); got != want {
 			t.Fatal(in, got)
+		}
+	}
+}
+
+// The export sorts as the page does: a missing value last either way,
+// equal values in the list's order.
+func TestDaytradeOrder(t *testing.T) {
+	v := func(x float64) *float64 { return &x }
+	items := []daytradeItem{{Symbol: "B", BollPosition: v(3)}, {Symbol: "A"}, {Symbol: "C", BollPosition: v(12)}, {Symbol: "D", BollPosition: v(3)}}
+	for key, want := range map[string][]int{
+		"boll_position desc": {2, 0, 3, 1},
+		"boll_position asc":  {0, 3, 2, 1},
+		"symbol asc":         {1, 0, 2, 3},
+		"rank desc":          {3, 2, 1, 0},
+	} {
+		parts := strings.Fields(key)
+		if got := daytradeOrder(items, parts[0], parts[1]); fmt.Sprint(got) != fmt.Sprint(want) {
+			t.Error(key, got)
 		}
 	}
 }

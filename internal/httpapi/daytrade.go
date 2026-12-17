@@ -18,6 +18,9 @@ import (
 //   - 做空：月線斜率 ≤ 0.03%、MACD 訊號線 < 0、OSC < 0；
 //   - 兩邊都依近 3 日平均週轉率由大到小排列。
 //
+// 布林位階 (2026-12-17) is shown, not a rule: 快速選股's boll_position, the
+// close against the 20-period, 2-deviation bands (middle 0, bands ±10).
+//
 // The indicators are 快速選股's own: research.LoadScreen on the same
 // unadjusted prices, so a stock's 月線斜率 and MACD read the same on both
 // pages. Turnover's shares are the ones 快速選股 divides by (shares).
@@ -42,21 +45,23 @@ type daytradeSuspension struct {
 }
 
 type daytradeItem struct {
-	Symbol      string               `json:"symbol"`
-	Name        string               `json:"name"`
-	Market      string               `json:"market"`
-	Close       float64              `json:"close"`
-	ChangeRate  *float64             `json:"change_rate"`
-	VolumeLots  float64              `json:"volume_lots"`
-	Turnover    float64              `json:"turnover"`
-	Turnover3   float64              `json:"turnover3"`
-	MA20Slope   *float64             `json:"ma20_slope"`
-	DIF         *float64             `json:"dif"`
-	MACDSignal  *float64             `json:"macd_signal"`
-	OSC         *float64             `json:"osc"`
-	Disposition *daytradeDisposition `json:"disposition"`
-	Suspension  *daytradeSuspension  `json:"suspension"`
-	Reason      string               `json:"reason,omitempty"`
+	Symbol     string   `json:"symbol"`
+	Name       string   `json:"name"`
+	Market     string   `json:"market"`
+	Close      float64  `json:"close"`
+	ChangeRate *float64 `json:"change_rate"`
+	VolumeLots float64  `json:"volume_lots"`
+	Turnover   float64  `json:"turnover"`
+	Turnover3  float64  `json:"turnover3"`
+	MA20Slope  *float64 `json:"ma20_slope"`
+	DIF        *float64 `json:"dif"`
+	MACDSignal *float64 `json:"macd_signal"`
+	OSC        *float64 `json:"osc"`
+	// BollPosition is 布林位階: the middle band is 0, the bands ±10.
+	BollPosition *float64             `json:"boll_position"`
+	Disposition  *daytradeDisposition `json:"disposition"`
+	Suspension   *daytradeSuspension  `json:"suspension"`
+	Reason       string               `json:"reason,omitempty"`
 }
 
 type daytradeList struct {
@@ -117,29 +122,39 @@ func (c *daytradeCache) put(key string, v daytradeList) {
 // daytrade answers the 當沖 page: the list a day's close gives for the next
 // business day. Without a date, the latest day with prices.
 func (s *Server) daytrade(w http.ResponseWriter, r *http.Request) {
-	ctx := r.Context()
-	var latest string
-	if err := s.S.DB.QueryRow(ctx, `SELECT COALESCE(max(date)::text,'') FROM prices WHERE market IN ('twse','tpex')`).Scan(&latest); err != nil {
+	list, code, msg, err := s.daytradeList(r.Context(), r.URL.Query().Get("date"))
+	if err != nil {
 		s.dbError(w, err)
 		return
 	}
-	date := r.URL.Query().Get("date")
+	if msg != "" {
+		fail(w, code, msg)
+		return
+	}
+	write(w, 200, list)
+}
+
+// daytradeList is a day's list, from the cache while its data stays; a
+// status and message when the day has none.
+func (s *Server) daytradeList(ctx context.Context, date string) (daytradeList, int, string, error) {
+	var list daytradeList
+	var latest string
+	if err := s.S.DB.QueryRow(ctx, `SELECT COALESCE(max(date)::text,'') FROM prices WHERE market IN ('twse','tpex')`).Scan(&latest); err != nil {
+		return list, 0, "", err
+	}
 	if date == "" {
 		date = latest
 	}
 	if _, err := time.Parse(time.DateOnly, date); err != nil {
-		fail(w, 400, "日期格式錯誤")
-		return
+		return list, 400, "日期格式錯誤", nil
 	}
 	var open bool
 	if err := s.S.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM calendar WHERE market='all' AND is_open AND date=$1::date)
  AND EXISTS(SELECT 1 FROM prices WHERE market IN ('twse','tpex') AND date=$1::date)`, date).Scan(&open); err != nil {
-		s.dbError(w, err)
-		return
+		return list, 0, "", err
 	}
 	if !open {
-		fail(w, 404, "這一天沒有收盤資料：請選擇已收盤的交易日")
-		return
+		return list, 404, "這一天沒有收盤資料：請選擇已收盤的交易日", nil
 	}
 	// The day's and the week's prices, the shares, the dispositions and
 	// suspensions still in force, and the next business day.
@@ -150,8 +165,7 @@ func (s *Server) daytrade(w http.ResponseWriter, r *http.Request) {
  (SELECT count(*)||'/'||COALESCE(max(announced_on)::text,'') FROM exchange_dispositions WHERE period_end>=$1::date),
  (SELECT count(*)||'/'||COALESCE(max(revision),0) FROM dataset_records WHERE dataset='TaiwanStockDayTradingSuspension' AND date>=$1::date-30),
  (SELECT min(date) FROM market_calendar WHERE is_open AND date>$1::date))`, date).Scan(&fingerprint); err != nil {
-		s.dbError(w, err)
-		return
+		return list, 0, "", err
 	}
 	revision := s.S.CurrentRevision(ctx)
 	key := fmt.Sprintf("%s:%s:%s", DaytradeVersion, date, fingerprint)
@@ -159,14 +173,13 @@ func (s *Server) daytrade(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		var err error
 		if list, err = s.buildDaytrade(ctx, date); err != nil {
-			s.dbError(w, err)
-			return
+			return list, 0, "", err
 		}
 		list.Revision = revision
 		s.daytradeLists.put(key, list)
 	}
 	list.Latest = latest
-	write(w, 200, list)
+	return list, 200, "", nil
 }
 
 func (s *Server) buildDaytrade(ctx context.Context, date string) (daytradeList, error) {
@@ -235,11 +248,11 @@ ORDER BY 1`, date, daytradeTurnover)
 		return out, err
 	}
 	out.Eligible = len(candidates)
-	// The three indicators, as 快速選股 computes them on this day.
+	// The three indicators and 布林位階, as 快速選股 computes them on this day.
 	field := func(id string) research.Condition {
 		return research.Condition{Op: ">", Left: research.Operand{Field: id}, Right: research.Operand{Value: 0.0}}
 	}
-	definition := research.Definition{Markets: []string{"twse", "tpex"}, Entry: research.Condition{Op: "and", Children: []research.Condition{field("ma20_slope"), field("macd_signal"), field("osc"), field("dif")}}}
+	definition := research.Definition{Markets: []string{"twse", "tpex"}, Entry: research.Condition{Op: "and", Children: []research.Condition{field("ma20_slope"), field("macd_signal"), field("osc"), field("dif"), field("boll_position")}}}
 	items := make([]daytradeItem, len(candidates))
 	errs := make([]error, len(candidates))
 	var wg sync.WaitGroup
@@ -276,6 +289,7 @@ ORDER BY 1`, date, daytradeTurnover)
 					return nil
 				}
 				item.ChangeRate, item.MA20Slope, item.DIF, item.MACDSignal, item.OSC = value("change_rate"), value("ma20_slope"), value("dif"), value("macd_signal"), value("osc")
+				item.BollPosition = value("boll_position")
 				if item.MA20Slope == nil || item.MACDSignal == nil || item.OSC == nil {
 					item.Reason = "歷史資料不足，無法計算月線斜率或 MACD"
 				}

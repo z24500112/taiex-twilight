@@ -197,6 +197,17 @@ body.condition-dragging,body.condition-dragging *{cursor:grabbing!important;user
 .daytrade-table .block-note.down{color:var(--teal)}
 .daytrade-table .daytrade-rank{color:var(--n-71c);font-variant-numeric:tabular-nums}
 .daytrade-notes{display:flex;flex-wrap:wrap;gap:4px}
+.daytrade-page .daytrade-sorted{margin-top:4px;color:var(--gold-81)}
+.daytrade-page .panel-header{flex-wrap:wrap}
+.daytrade-export{flex-wrap:wrap}
+.daytrade-sorted .link-button{margin-left:8px}
+/* Phones show the rows as cards without the header: a sort menu instead. */
+.daytrade-sort-select{display:none}
+@media(max-width:640px){.daytrade-sort-select{display:flex;align-items:center;gap:8px;margin-bottom:10px}.daytrade-sort-select select{flex:1;min-width:0;width:auto;height:36px;box-sizing:border-box}.daytrade-sort-select button{flex:none;white-space:nowrap;height:36px;box-sizing:border-box}
+/* The cards' labels fit 近 3 日平均週轉率 on one line; 排名 is a labelled
+   cell too, not the table's first column. */
+.daytrade-table.disposition-cards td[data-label]{padding-left:120px}
+.daytrade-table.disposition-cards td[data-label]::before{width:112px}}
 .disposition-toolbar{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:6px 12px}
 .disposition-toolbar label{display:flex;align-items:center;gap:8px;margin:0;color:var(--n-78b);font-size:13px}
 .disposition-tabs{margin-bottom:0}

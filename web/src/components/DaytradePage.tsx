@@ -1,9 +1,12 @@
 // 當沖: the 隔日當沖參考名單 a day's close gives for the next business day
 // (internal/httpapi/daytrade.go). The stocks whose last three sessions
 // turned over more than 4% of their shares a day on average, split by the
-// long and short rules and ordered by that average, largest first.
+// long and short rules and ordered by that average, largest first. Any
+// column but the next day's notes re-sorts the list; 排名 stays the list's.
+// The list shown exports as Excel, CSV or JSON in that order.
 import {useEffect, useState} from 'react'
 import {api, dateText, fmt, labels, timeText, type Row} from '../api'
+import {publicText} from '../display'
 
 type Side = 'long' | 'short'
 const sides: [Side, string][] = [['long', '做多'], ['short', '做空']]
@@ -11,6 +14,28 @@ const percent = (v: unknown, digits = 2) => v == null ? '—' : fmt(Number(v) * 
 const signedPercent = (v: unknown, digits = 2) => v == null ? '—' : (Number(v) > 0 ? '+' : '') + fmt(Number(v) * 100, digits) + '%'
 const signed = (v: unknown, digits = 2) => v == null ? '—' : (Number(v) > 0 ? '+' : '') + fmt(Number(v), digits)
 const tone = (v: unknown) => v == null || Number(v) === 0 ? '' : Number(v) > 0 ? 'up' : 'down'
+// 布林位階: the middle band is 0, the bands ±10; past them the close is
+// outside the channel.
+const bandNote = (v: unknown) => v == null ? '' : Number(v) > 10 ? '在上軌之上' : Number(v) < -10 ? '在下軌之下' : ''
+type SortKey = 'rank' | 'symbol' | 'close' | 'volume_lots' | 'turnover3' | 'turnover' | 'ma20_slope' | 'macd_signal' | 'osc' | 'boll_position'
+type Sort = {key: SortKey; dir: 'asc' | 'desc'}
+const columns: [SortKey, string][] = [['rank', '排名'], ['symbol', '股票'], ['close', '收盤價'], ['volume_lots', '成交張數'], ['turnover3', '近 3 日平均週轉率'],
+  ['turnover', '當日週轉率'], ['ma20_slope', '月線斜率'], ['macd_signal', 'MACD 訊號線'], ['osc', 'OSC'], ['boll_position', '布林位階']]
+const columnName = Object.fromEntries(columns) as Record<SortKey, string>
+// The list's own order: 近 3 日平均週轉率, largest first.
+const defaultSort: Sort = {key: 'turnover3', dir: 'desc'}
+const firstDir = (key: SortKey): Sort['dir'] => key === 'rank' || key === 'symbol' ? 'asc' : 'desc'
+// Rows keep their rank in the list; a missing value goes last either way,
+// equal values keep the list's order.
+function sortDaytrade(rows: Row[], sort: Sort): Row[] {
+  const ranked: Row[] = rows.map((r, i) => ({...r, rank: i + 1}))
+  return ranked.sort((a, b) => {
+    const x = a[sort.key], y = b[sort.key]
+    if (x == null || y == null) return x == null && y == null ? a.rank - b.rank : x == null ? 1 : -1
+    const c = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y))
+    return (sort.dir === 'asc' ? c : -c) || a.rank - b.rank
+  })
+}
 const rules: Record<Side, string> = {
   long: '月線斜率 ≥ 1%、MACD 訊號線 > 0、OSC > 0',
   short: '月線斜率 ≤ 0.03%、MACD 訊號線 < 0、OSC < 0',
@@ -26,14 +51,45 @@ function NextDay({row, next}: {row: Row; next?: string}) {
   return <span className="daytrade-notes">{notes}</span>
 }
 
-function ListTable({side, rows, next, openStock}: {side: Side; rows: Row[]; next?: string; openStock: (s: string) => void}) {
+function SortHead({id, sort, onSort}: {id: SortKey; sort: Sort; onSort: (id: SortKey) => void}) {
+  const active = sort.key === id
+  return <th className={id === 'symbol' ? 'stock-col' : 'num'} aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
+    <button type="button" className={'sort-header' + (active ? ' active' : '')} onClick={() => onSort(id)}>
+      {columnName[id]}<span aria-hidden="true">{active ? (sort.dir === 'asc' ? '▲' : '▼') : '↕'}</span></button></th>
+}
+
+function DaytradeExport({date, side, sort}: {date: string; side: Side; sort: Sort}) {
+  const [busy, setBusy] = useState(''), [error, setError] = useState('')
+  const download = async (format: string) => {
+    setBusy(format); setError('')
+    try {
+      const response = await fetch('/api/v1/daytrade/export?' + new URLSearchParams({date, side, sort: sort.key, dir: sort.dir, format}))
+      if (!response.ok) {
+        if (response.status === 401) window.dispatchEvent(new Event('session-expired'))
+        const body = await response.json().catch(() => ({}))
+        throw new Error(body.error || '匯出失敗，請再試一次')
+      }
+      const file = URL.createObjectURL(await response.blob())
+      const link = document.createElement('a'); link.href = file
+      link.download = response.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1] || `daytrade-${date}-${side}.${format}`
+      link.click(); window.setTimeout(() => URL.revokeObjectURL(file), 1000)
+    } catch (e) { setError(publicText((e as Error).message)) }
+    finally { setBusy('') }
+  }
+  return <div className="market-export daytrade-export" role="group" aria-label={`匯出${side === 'long' ? '做多' : '做空'}名單`}>
+    <span>匯出</span>
+    {[['xlsx', 'Excel'], ['csv', 'CSV'], ['json', 'JSON']].map(([format, label]) =>
+      <button key={format} type="button" disabled={!!busy} onClick={() => void download(format)}>{busy === format ? '匯出中…' : label}</button>)}
+    {error && <span className="notice error" role="alert">{error}</span>}
+  </div>
+}
+
+function ListTable({side, rows, next, sort, onSort, openStock}: {side: Side; rows: Row[]; next?: string; sort: Sort; onSort: (id: SortKey) => void; openStock: (s: string) => void}) {
   if (!rows.length) return <p className="empty-line">這一天沒有符合{side === 'long' ? '做多' : '做空'}條件的股票</p>
   return <div className="table-scroll"><table className="stock-table disposition-table disposition-cards daytrade-table"><thead><tr>
-    <th className="num">排名</th><th className="stock-col">股票</th><th className="num">收盤價</th><th className="num">成交張數</th>
-    <th className="num">近 3 日平均週轉率</th><th className="num">當日週轉率</th><th className="num">月線斜率</th>
-    <th className="num">MACD 訊號線</th><th className="num">OSC</th><th>下一個交易日</th>
-  </tr></thead><tbody>{rows.map((r, i) => <tr key={r.symbol}>
-    <td data-label="排名" className="num daytrade-rank">{i + 1}</td>
+    {columns.map(([id]) => <SortHead key={id} id={id} sort={sort} onSort={onSort}/>)}<th>下一個交易日</th>
+  </tr></thead><tbody>{sortDaytrade(rows, sort).map(r => <tr key={r.symbol}>
+    <td data-label="排名" className="num daytrade-rank">{r.rank}</td>
     <td className="stock-cell"><button type="button" className="link-button disposition-stock" onClick={() => openStock(r.symbol)} aria-label={`開啟 ${r.symbol} ${r.name}`}>
       <span className="stock-name">{r.name}</span><span className="stock-code">{r.symbol}{r.market && ` · ${labels[r.market] ?? r.market}`}</span></button></td>
     <td data-label="收盤價" className="num">{fmt(r.close, 2)}<small className={'block-note ' + tone(r.change_rate)}>{signedPercent(r.change_rate)}</small></td>
@@ -43,6 +99,7 @@ function ListTable({side, rows, next, openStock}: {side: Side; rows: Row[]; next
     <td data-label="月線斜率" className={'num ' + tone(r.ma20_slope)}>{signedPercent(r.ma20_slope, 3)}</td>
     <td data-label="MACD 訊號線" className={'num ' + tone(r.macd_signal)}>{signed(r.macd_signal)}</td>
     <td data-label="OSC" className={'num ' + tone(r.osc)}>{signed(r.osc)}</td>
+    <td data-label="布林位階" className={'num ' + tone(r.boll_position)}>{signed(r.boll_position)}{bandNote(r.boll_position) && <small className="block-note">{bandNote(r.boll_position)}</small>}</td>
     <td data-label="下一個交易日"><NextDay row={r} next={next}/></td>
   </tr>)}</tbody></table></div>
 }
@@ -50,6 +107,9 @@ function ListTable({side, rows, next, openStock}: {side: Side; rows: Row[]; next
 export default function DaytradePage({openStock}: {openStock: (s: string) => void}) {
   const [date, setDate] = useState('')
   const [side, setSide] = useState<Side>('long')
+  const [sort, setSort] = useState<Sort>(defaultSort)
+  const onSort = (key: SortKey) => setSort(s => s.key === key ? {key, dir: s.dir === 'asc' ? 'desc' : 'asc'} : {key, dir: firstDir(key)})
+  const resorted = sort.key !== defaultSort.key || sort.dir !== defaultSort.dir
   const [data, setData] = useState<Row | null>(null)
   const [error, setError] = useState(''), [loading, setLoading] = useState(true)
   useEffect(() => {
@@ -78,8 +138,16 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
     {loading && !data ? <div className="loading-row" role="status"><span className="spinner"/>載入當沖名單</div> :
       <section className="panel" role="tabpanel" aria-label={side === 'long' ? '做多名單' : '做空名單'}>
         <div className="panel-header"><div><h2>隔天當沖參考名單・{side === 'long' ? '做多' : '做空'}</h2>
-          <p>{rules[side]}；近 3 日平均週轉率 &gt; 4%，依近 3 日平均週轉率由大到小排列</p></div></div>
-        <ListTable side={side} rows={lists[side]} next={data?.next} openStock={openStock}/>
+          <p>{rules[side]}；近 3 日平均週轉率 &gt; 4%，依近 3 日平均週轉率由大到小排列</p>
+          {resorted && <p className="daytrade-sorted">目前依「{columnName[sort.key]}」{sort.dir === 'desc' ? '由大到小' : '由小到大'}排列，排名仍是名單原本的名次
+            <button type="button" className="link-button" onClick={() => setSort(defaultSort)}>恢復名單順序</button></p>}</div>
+          {data?.date && lists[side].length > 0 && <DaytradeExport date={data.date} side={side} sort={sort}/>}</div>
+        {lists[side].length > 0 && <div className="daytrade-sort-select">
+          <select aria-label="當沖名單排序" value={sort.key} onChange={e => { const key = e.target.value as SortKey; setSort({key, dir: firstDir(key)}) }}>
+            {columns.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
+          <button type="button" aria-label="切換排序方向" onClick={() => setSort(s => ({...s, dir: s.dir === 'asc' ? 'desc' : 'asc'}))}>{sort.dir === 'desc' ? '由大到小 ▼' : '由小到大 ▲'}</button>
+        </div>}
+        <ListTable side={side} rows={lists[side]} next={data?.next} sort={sort} onSort={onSort} openStock={openStock}/>
       </section>}
     {data && <section className="panel disposition-notes">
       <h3>名單怎麼產生</h3>
@@ -87,6 +155,7 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
         <li>每天收盤資料匯入後（約 17:45）產出，這一天的名單供下一個交易日參考；選過去的資料日可以回看當時的名單。</li>
         <li>資格：近 3 個交易日的平均週轉率大於 4%。週轉率是當天成交股數 ÷ 當天有效股數（與快速選股相同的股本），3 天加總後除以 3。只列上市、上櫃普通股。</li>
         <li>做多：{rules.long}。做空：{rules.short}。月線斜率是今天月線 ÷ 昨天月線 − 1；MACD 為 12／26／9，與快速選股、K 線圖的數值相同。</li>
+        <li>布林位階：布林 20 期、2 倍標準差，月線（中軌）為 0、上軌為 10、下軌為 -10，依收盤價換算；超過 ±10 表示收盤在通道外。與快速選股的「布林位階」相同，只供參考，不是名單條件。</li>
         <li>下一個交易日：標出處置中（分盤撮合、需預收款券）與暫停先賣後買的股票，不會從名單移除。</li>
         {unknown.length > 0 && <li>另有 {unknown.length} 檔週轉率合格但無法判斷：{unknown.map(u => `${u.symbol} ${u.name}（${u.reason}）`).join('、')}。</li>}
         <li>名單依收盤資料自動篩選，只供研究參考，不是投資建議。</li>

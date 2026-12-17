@@ -268,7 +268,12 @@ func writeScreeningCSV(out io.Writer, columns []screeningColumn, items screening
 }
 
 func writeScreeningXLSX(out io.Writer, columns []screeningColumn, items screeningRows) error {
-	const sheet = "選股結果"
+	return writeSheetXLSX(out, "選股結果", columns, items)
+}
+
+// writeSheetXLSX writes the rows as one sheet: a bold header row, 小數比例
+// columns as percentages.
+func writeSheetXLSX(out io.Writer, sheet string, columns []screeningColumn, items screeningRows) error {
 	book := excelize.NewFile()
 	defer book.Close()
 	if err := book.SetSheetName("Sheet1", sheet); err != nil {

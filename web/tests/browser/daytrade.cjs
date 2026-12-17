@@ -1,6 +1,6 @@
 // The 當沖 page and the stock page's 籌碼 tab against TestSitePreview: the
 // menu group of its own, the long and short lists with their rules, an
-// earlier day, opening a stock; then the 籌碼 tab's 分點／券商 lists, the
+// earlier day, 布林位階, sorting by a column and the export, opening a stock; then the 籌碼 tab's 分點／券商 lists, the
 // period, the share-count choice, the 籌碼分佈 link and the 集保庫存 dialog.
 // Serve the fixture first: SITE_PREVIEW=1 PREVIEW_WEB_DIR=<vite build>
 // go test -run '^TestSitePreview$' ./internal/httpapi (127.0.0.1:8081), then
@@ -59,11 +59,67 @@ const exact = name => ({name, exact: true})
         const turnovers = list.long.map(r => r.turnover3)
         assert.deepEqual(turnovers, [...turnovers].sort((a, b) => b - a))
       }
+      // 布林位階, sorting by a column (the header on a desktop, the menu on a
+      // phone; 排名 stays the list's own) and the export of the list shown,
+      // on whichever list has rows.
+      const columns = async (panel, items, side) => {
+        const rows = panel.locator('tbody tr')
+        const order = async () => (await rows.locator('.stock-code').allTextContents()).map(t => t.split(' ')[0])
+        assert.ok((await panel.locator('thead th').allTextContents()).some(t => t.startsWith('布林位階')))
+        const band = (await rows.first().locator('td[data-label="布林位階"]').textContent()).match(/^[+-]?[\d,.]+/)
+        assert.ok(band && items[0].boll_position != null, JSON.stringify(items[0]))
+        assert.ok(Math.abs(Number(band[0].replace(/,/g, '')) - items[0].boll_position) < .006, band[0] + ' ' + items[0].boll_position)
+        // On a phone every label fits its card row, and no value sits under its label.
+        if (mobile) for (const c of await rows.first().locator('td[data-label]').evaluateAll(tds => tds.map(td => {
+          const before = getComputedStyle(td, '::before')
+          return {label: td.dataset.label, cell: td.getBoundingClientRect().height, before: parseFloat(before.height), width: parseFloat(before.width), pad: parseFloat(getComputedStyle(td).paddingLeft)}
+        }))) assert.ok(c.before <= c.cell && c.pad > c.width, JSON.stringify(c))
+        const byBand = dir => items.map((r, i) => ({s: r.symbol, v: r.boll_position, i}))
+          .sort((a, b) => a.v == null || b.v == null ? (a.v == null) - (b.v == null) || a.i - b.i : (dir === 'desc' ? b.v - a.v : a.v - b.v) || a.i - b.i).map(r => r.s)
+        assert.equal(await panel.locator('th[aria-sort="descending"]').textContent(), '近 3 日平均週轉率▼')
+        if (mobile) await page.getByLabel('當沖名單排序').selectOption('boll_position')
+        else await panel.getByRole('button', exact('布林位階')).click()
+        assert.deepEqual(await order(), byBand('desc'))
+        assert.match(await panel.locator('.daytrade-sorted').textContent(), /「布林位階」由大到小/)
+        const top = byBand('desc')[0]
+        assert.equal(await rows.first().locator('.daytrade-rank').textContent(), String(items.findIndex(r => r.symbol === top) + 1))
+        if (mobile) await page.getByRole('button', exact('切換排序方向')).click()
+        else {
+          assert.equal(await panel.locator('th[aria-sort="descending"]').textContent(), '布林位階▼')
+          await panel.getByRole('button', exact('布林位階')).click()
+        }
+        assert.deepEqual(await order(), byBand('asc'))
+        // 股票 sorts by code, smallest first.
+        if (!mobile) {
+          await panel.getByRole('button', exact('股票')).click()
+          assert.deepEqual(await order(), items.map(r => r.symbol).sort())
+          await panel.getByRole('button', exact('布林位階')).click()
+          await panel.getByRole('button', exact('布林位階')).click()
+        }
+        await shot('daytrade-sorted')
+        // The export is the list shown, in that order.
+        const exporter = panel.getByRole('group', {name: `匯出${side === 'long' ? '做多' : '做空'}名單`})
+        const [json] = await Promise.all([page.waitForEvent('download'), exporter.getByRole('button', exact('JSON')).click()])
+        assert.equal(json.suggestedFilename(), `daytrade-${list.date}-${side}.json`)
+        const exported = JSON.parse(fs.readFileSync(await json.path(), 'utf8'))
+        assert.deepEqual(exported.items.map(r => r.symbol), byBand('asc'))
+        assert.ok(exported.columns.some(c => c.label === '布林位階'))
+        const [xlsx] = await Promise.all([page.waitForEvent('download'), exporter.getByRole('button', exact('Excel')).click()])
+        assert.equal(xlsx.suggestedFilename(), `daytrade-${list.date}-${side}.xlsx`)
+        const [csv] = await Promise.all([page.waitForEvent('download'), exporter.getByRole('button', exact('CSV')).click()])
+        assert.match(fs.readFileSync(await csv.path(), 'utf8'), /^\uFEFF方向,排名,代號/)
+        await panel.getByRole('button', exact('恢復名單順序')).click()
+        assert.deepEqual(await order(), items.map(r => r.symbol))
+        assert.equal(await panel.locator('.daytrade-sorted').count(), 0)
+      }
+      assert.ok(list.long.length > 1 || list.short.length > 1, 'a list with rows to sort')
+      if (list.long.length > 1) await columns(panel, list.long, 'long')
       await shot('daytrade-long')
       await tabs.getByRole('tab', {name: /^做空/}).click()
       const shortPanel = page.getByRole('tabpanel', {name: '做空名單'})
       await shortPanel.waitFor()
       assert.equal(await shortPanel.locator('tbody tr').count(), list.short.length)
+      if (list.long.length <= 1) await columns(shortPanel, list.short, 'short')
       await shot('daytrade-short')
       // An earlier day reads that day's list.
       const earlier = page.waitForResponse(r => /\/api\/v1\/daytrade\?date=/.test(r.url()))
