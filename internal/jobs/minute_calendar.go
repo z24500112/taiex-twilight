@@ -14,6 +14,7 @@ const closedMinuteMessage = "休市日，無分鐘行情；依交易日曆略過
 const closedOfficialMessage = "休市日，交易所沒有當日行情可補缺或核對；依交易日曆略過"
 const closedTickMessage = "休市日，無逐筆成交；依交易日曆略過本次下載與重試"
 const idleSessionMessage = "當日成交量為零，沒有分鐘行情與逐筆成交；依日行情略過本次下載"
+const oddLotSessionMessage = "當日只有零股成交，沒有整股分鐘行情與逐筆成交；依日行情略過本次下載"
 
 // sessionDataset reports a per-stock dataset that exists only on trading
 // days: the official minute bars and the tick tape. News and the other

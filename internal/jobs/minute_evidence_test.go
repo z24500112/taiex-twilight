@@ -514,6 +514,25 @@ func TestSessionDatasetsSkipClosedDays(t *testing.T) {
 	if message != idleSessionMessage || hits != 0 {
 		t.Fatal("zero-volume day asked the source", message, hits)
 	}
+	// Nor does a day whose prices are 0 while only odd lots traded: the source
+	// never has a bar for it, and asking spent three attempts (2026-12-18).
+	if _, e = s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('1304','odd lots','twse','stock');
+ INSERT INTO prices(symbol,date,open,high,low,close,volume,amount,market,source,revision) VALUES('1304','2026-12-07',0,0,0,0,612,9000,'twse','official',1)`); e != nil {
+		t.Fatal(e)
+	}
+	s.DB.Exec(ctx, `INSERT INTO job_items(job_id,symbol,dataset,start_date,end_date) VALUES($1,'1304','TaiwanStockKBar','2026-12-07','2026-12-07')`, id)
+	s.DB.Exec(ctx, `UPDATE jobs SET state='running' WHERE id=$1`, id)
+	if it, e = w.claimItem(ctx, j); e != nil {
+		t.Fatal(e)
+	}
+	if e = w.downloadItem(ctx, j, it); e != nil {
+		t.Fatal(e)
+	}
+	var state string
+	s.DB.QueryRow(ctx, `SELECT state,message FROM job_items WHERE id=$1`, it.ID).Scan(&state, &message)
+	if state != "no_data" || message != oddLotSessionMessage || hits != 0 {
+		t.Fatal("odd-lot-only day asked the source", state, message, hits)
+	}
 	s.DB.Exec(ctx, `INSERT INTO job_items(job_id,symbol,dataset,start_date,end_date) VALUES($1,'1303','TaiwanStockKBar','2026-12-07','2026-12-07')`, id)
 	s.DB.Exec(ctx, `UPDATE jobs SET state='running' WHERE id=$1`, id)
 	if it, e = w.claimItem(ctx, j); e != nil {

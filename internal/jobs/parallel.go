@@ -55,6 +55,7 @@ func (w *Worker) claimItemAt(ctx context.Context, j job, at time.Time) (download
  RETURNING i.id,i.symbol,i.dataset,i.start_date::text,i.end_date::text,i.attempts,i.retry_kind`, j.ID, it.Token, at).Scan(&it.ID, &it.Symbol, &it.Dataset, &it.Start, &it.End, &it.Attempts, &it.RetryKind)
 	return it, e
 }
+
 // minuteArchivePurpose backfills the official minute K before 2026,
 // month by month, newest first, once the chip history and the 2026 minute K
 // are done (intraday-fields-v1: 盤中價 on past dates and in backtests).
@@ -237,14 +238,20 @@ func (w *Worker) downloadItem(ctx context.Context, j job, it downloadItem) error
 			}
 			return w.completeDownload(ctx, j, it, "no_data", nil, message, 0, nil)
 		}
-		// The exchange's daily row with zero volume says no trade of any size
-		// happened that day (RefreshRecoveries closes gaps on the same rule).
-		var idle bool
-		if e = w.S.DB.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM prices WHERE symbol=$1 AND date=$2::date AND volume=0)`, it.Symbol, it.Start).Scan(&idle); e != nil {
-			return e
+		// The exchange's daily row says no regular-session trade happened that
+		// day: zero volume, or prices of 0 while only odd lots traded (research's
+		// untraded day). Neither day has a minute bar or a regular tape
+		// (2026-12-18: 12844 K-bar requests for such days, none with a row), so
+		// asking would only spend three attempts (RefreshRecoveries closes gaps
+		// on the same rule).
+		var idle string
+		e = w.S.DB.QueryRow(ctx, `SELECT CASE WHEN volume=0 THEN $3 ELSE $4 END FROM prices
+ WHERE symbol=$1 AND date=$2::date AND (volume=0 OR close<=0)`, it.Symbol, it.Start, idleSessionMessage, oddLotSessionMessage).Scan(&idle)
+		if e == nil {
+			return w.completeDownload(ctx, j, it, "no_data", nil, idle, 0, nil)
 		}
-		if idle {
-			return w.completeDownload(ctx, j, it, "no_data", nil, idleSessionMessage, 0, nil)
+		if e != pgx.ErrNoRows {
+			return e
 		}
 	}
 	c, _, e := w.client(ctx)

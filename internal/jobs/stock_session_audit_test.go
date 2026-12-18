@@ -63,9 +63,15 @@ func TestStockSessionAuditCoversTheWholeMarket(t *testing.T) {
 	if n != 4 {
 		t.Fatal("audit repeated", n)
 	}
-	// A stock with no daily volume traded in no minute.
-	s.DB.Exec(ctx, `INSERT INTO intraday_recovery(kind,symbol,contract,session,trading_date,query_date,dataset,gap_start,gap_end,due_at)
- VALUES('stock','9999','','regular','2026-12-07','2026-12-07','TaiwanStockKBar','2026-12-07 09:00+08','2026-12-07 09:01+08','2026-12-07 16:00+08')`)
+	// A stock with no daily volume traded in no minute, and neither did one
+	// whose daily prices are 0 while only odd lots traded.
+	if _, e = s.DB.Exec(ctx, `INSERT INTO instruments(symbol,name,market,kind) VALUES('8888','odd lots','tpex','stock');
+ INSERT INTO prices(symbol,date,open,high,low,close,volume,amount,market,source,revision) VALUES('8888','2026-12-07',0,0,0,0,612,9000,'tpex','official',1);
+ INSERT INTO intraday_recovery(kind,symbol,contract,session,trading_date,query_date,dataset,gap_start,gap_end,due_at)
+ VALUES('stock','9999','','regular','2026-12-07','2026-12-07','TaiwanStockKBar','2026-12-07 09:00+08','2026-12-07 09:01+08','2026-12-07 16:00+08'),
+ ('stock','8888','','regular','2026-12-07','2026-12-07','TaiwanStockKBar','2026-12-07 09:00+08','2026-12-07 13:25+08','2026-12-07 16:00+08')`); e != nil {
+		t.Fatal(e)
+	}
 	if e = s.RefreshRecoveries(ctx, at("2026-12-07T17:00:00+08:00")); e != nil {
 		t.Fatal(e)
 	}
@@ -73,6 +79,10 @@ func TestStockSessionAuditCoversTheWholeMarket(t *testing.T) {
 	s.DB.QueryRow(ctx, `SELECT state FROM intraday_recovery WHERE symbol='9999'`).Scan(&state)
 	if state != "no_trades" {
 		t.Fatal("zero daily volume left a gap open", state)
+	}
+	s.DB.QueryRow(ctx, `SELECT state FROM intraday_recovery WHERE symbol='8888'`).Scan(&state)
+	if state != "no_trades" {
+		t.Fatal("an odd-lot-only day left a gap open", state)
 	}
 	w := Worker{S: s}
 	if e = w.scheduleMinuteCorrections(ctx, "2026-12-07"); e != nil {
