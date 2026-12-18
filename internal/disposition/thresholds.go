@@ -171,6 +171,13 @@ func Compute(in Input) Thresholds {
 		}
 		add(Option{Clause: 2, Up: true, Window: days, Price: p, Reachable: p <= t.LimitUp, Note: "未計與大盤的差幅"})
 	}
+	t.pick()
+	return t
+}
+
+// pick sets Easiest and Distance from the options.
+func (t *Thresholds) pick() {
+	t.Easiest, t.Distance = nil, math.NaN()
 	for i := range t.Options {
 		o := &t.Options[i]
 		if !o.Counts || !o.Reachable || (o.Met != nil && !*o.Met) || (o.Lots > 0 && t.Lots < o.Lots) {
@@ -184,5 +191,4 @@ func Compute(in Input) Thresholds {
 			t.Easiest, t.Distance = o, d
 		}
 	}
-	return t
 }

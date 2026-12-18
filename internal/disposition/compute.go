@@ -477,17 +477,24 @@ UNION ALL SELECT market,industry,avg(s)::float8 FROM d WHERE industry<>'' GROUP 
 			ev.InstNet = ptr(math.Round((floatsOrNaN0(f.foreign) + floatsOrNaN0(f.trust)) / 1000))
 		}
 		ev.PE, ev.PB = f.pe, f.pb
-		if th.Easiest != nil {
-			sign := 1.0
-			if !th.Easiest.Up {
-				sign = -1
-			}
-			chips := (ev.MainNet != nil && *ev.MainNet*sign > 0) || (ev.InstNet != nil && *ev.InstNet*sign > 0)
-			ev.Aligned = ev.Percent*sign > 0 && chips
-		}
+		ev.Aligned = aligned(th, ev)
 		row.Thresholds, row.Evidence = th, ev
 	}
 	return nil
+}
+
+// aligned is whether D's change and the chips (the main brokers', or the
+// foreign investors' and trusts') lean the way the easiest move goes.
+func aligned(t Thresholds, ev Evidence) bool {
+	if t.Easiest == nil {
+		return false
+	}
+	sign := 1.0
+	if !t.Easiest.Up {
+		sign = -1
+	}
+	chips := (ev.MainNet != nil && *ev.MainNet*sign > 0) || (ev.InstNet != nil && *ev.InstNet*sign > 0)
+	return ev.Percent*sign > 0 && chips
 }
 
 func floatsOrNaN0(v *float64) float64 {
@@ -523,7 +530,7 @@ func Refresh(ctx context.Context, s *store.Store, day string) (bool, error) {
 	for _, alg := range Algorithms {
 		graded := make([]Row, len(rows))
 		for i, r := range rows {
-			r.Level = alg.Grade(r.Thresholds, r.Evidence)
+			r.Thresholds, r.Evidence, r.Level = alg.Apply(r.Thresholds, r.Evidence)
 			graded[i] = r
 		}
 		sig := signature(alg, graded)
