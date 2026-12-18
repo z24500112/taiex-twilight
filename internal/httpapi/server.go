@@ -95,6 +95,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("PUT /api/v1/preferences/theme", s.protect(s.themePreference))
 	mux.HandleFunc("GET /api/v1/preferences/market-columns", s.protect(s.marketColumnsPreference))
 	mux.HandleFunc("PUT /api/v1/preferences/market-columns", s.protect(s.marketColumnsPreference))
+	mux.HandleFunc("GET /api/v1/preferences/table-columns/{page}", s.protect(s.tableColumnsPreference))
+	mux.HandleFunc("PUT /api/v1/preferences/table-columns/{page}", s.protect(s.tableColumnsPreference))
 	mux.HandleFunc("GET /api/v1/disposition", s.protect(s.dispositionDay))
 	mux.HandleFunc("GET /api/v1/disposition/verification", s.protect(s.dispositionVerification))
 	mux.HandleFunc("GET /api/v1/disposition/history", s.protect(s.dispositionHistory))

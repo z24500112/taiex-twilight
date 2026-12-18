@@ -35,11 +35,16 @@ label{display:block;font-size:12px;color:var(--n-78b);margin-bottom:17px}input,s
 .candle-selection-mode{font-size:10px;color:var(--n-72);background:var(--n-32b);border:1px solid var(--n-40);border-radius:4px;padding:2px 6px}
 .candle-selection-mode.pinned{color:var(--gold-83b);border-color:var(--gold-45);background:var(--tint-36-a30)}
 .candle-info-heading .unpin-button{margin-left:auto;font-size:10px;padding:4px 8px;color:var(--gold-83b);background:transparent;border-color:var(--gold-44)}
-.candle-quote-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 12px;margin:0}
+.candle-quote-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px 12px;margin:0}
 .candle-quote-grid>div{min-width:0}
 .candle-quote-grid dt{font-size:11px;color:var(--n-72c);margin:0 0 5px}
 .candle-quote-grid dd{margin:0;color:var(--n-94b);font-size:15px;font-weight:550;white-space:nowrap;font-variant-numeric:tabular-nums}
 .candle-quote-grid dd small,.candle-tooltip dd small{font-size:9px;font-weight:400;color:var(--n-66);margin-left:4px}
+/* 布林帶寬（下軌）'s color scale (bandwidth.ts): 綠底白字, 綠字, 紅字, 紅底白字. The filled ones keep a dark enough red and green for white text in both themes. */
+.bandwidth-level{font-variant-numeric:tabular-nums}.bandwidth-narrow{color:var(--teal)}.bandwidth-wide{color:var(--red)}
+.bandwidth-tight,.bandwidth-extreme{color:#fff;border-radius:4px;padding:1px 6px}.bandwidth-tight{background:#007559}.bandwidth-extreme{background:#b13748}
+.candle-quote-grid dd .bandwidth-narrow{color:var(--teal)}.candle-quote-grid dd .bandwidth-wide{color:var(--red)}.candle-quote-grid dd .bandwidth-tight,.candle-quote-grid dd .bandwidth-extreme{color:#fff}
+.quote-note{display:block;font-style:normal;font-size:11px;font-weight:650;color:var(--red);margin-top:4px}.bandwidth-note{color:var(--red);font-weight:650}
 .candle-emerging-note{font-size:10px;color:var(--n-69);margin:12px 0 0}
 .chart-canvas{position:relative;width:100%;height:300px;min-width:0}
 .chart-canvas>svg{display:block;width:100%;height:300px;touch-action:pan-y;cursor:crosshair;border-radius:5px}

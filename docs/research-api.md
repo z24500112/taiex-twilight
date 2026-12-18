@@ -189,6 +189,25 @@ setting. Existing strategy definitions without this setting retain the
 two-band opening rule. Runs saved as `research-v7-bollinger-horns` replay
 their original rule. `research-v8-p2-horns` screens and tests the same way.
 
+### Two Bollinger bandwidths (2026-12-18)
+
+`bandwidth`, 布林帶寬（國際）, is the international form: the bands' width over
+the middle band, (upper − lower) ÷ middle. `bandwidth_lower`, 布林帶寬（下軌）,
+is the width over the lower band, (upper − lower) ÷ lower; it is unknown
+while the lower band is at or below zero. Both use 20 closes and two
+population standard deviations, read as 小數比例 (shown in percent) and need
+20 valid bars. The squeeze and the horns keep ranking the international
+width; a width over the lower band ranks the same while that band is above
+zero.
+
+The stock page's 所選交易日行情 and the 當沖 list show 布林帶寬（下軌） colored:
+5% or less green with white text, 5.01–9.99% green, 10–19.99% red, 20% or
+more red with white text and 「可做逆勢」. The value is judged at the two
+decimals shown. The 當沖 list also carries the international width, hidden
+until the member turns it on in 欄位設定 (`/api/v1/preferences/table-columns/daytrade`,
+saved per member like the market list's columns). Both are new fields:
+nothing saved before reads them, so no engine version changes.
+
 ### Trading suspensions in a backtest
 
 `research-v9-suspension-windows` screens like `research-v8-p2-horns`.

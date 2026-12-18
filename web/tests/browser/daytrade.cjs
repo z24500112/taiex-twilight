@@ -1,6 +1,7 @@
 // The 當沖 page and the stock page's 籌碼 tab against TestSitePreview: the
 // menu group of its own, the long and short lists with their rules, an
-// earlier day, 布林位階, sorting by a column and the export, opening a stock; then the 籌碼 tab's 分點／券商 lists, the
+// earlier day, 布林位階, 布林帶寬, 欄位設定, sorting by a column and the export, opening a stock and its
+// 布林帶寬（下軌）; then the 籌碼 tab's 分點／券商 lists, the
 // period, the share-count choice, the 籌碼分佈 link and the 集保庫存 dialog.
 // Serve the fixture first: SITE_PREVIEW=1 PREVIEW_WEB_DIR=<vite build>
 // go test -run '^TestSitePreview$' ./internal/httpapi (127.0.0.1:8081), then
@@ -69,6 +70,14 @@ const exact = name => ({name, exact: true})
         const band = (await rows.first().locator('td[data-label="布林位階"]').textContent()).match(/^[+-]?[\d,.]+/)
         assert.ok(band && items[0].boll_position != null, JSON.stringify(items[0]))
         assert.ok(Math.abs(Number(band[0].replace(/,/g, '')) - items[0].boll_position) < .006, band[0] + ' ' + items[0].boll_position)
+        // 布林帶寬（下軌） in percent, colored by its level; the international one is off by default.
+        const heads = await panel.locator('thead th').allTextContents()
+        assert.ok(heads.some(t => t.startsWith('布林帶寬（下軌）')) && !heads.some(t => t.startsWith('布林帶寬（國際）')), heads.join(','))
+        const width = rows.first().locator('td[data-label="布林帶寬（下軌）"] span').first()
+        assert.ok(items[0].bandwidth_lower > 0 && items[0].bandwidth > 0, JSON.stringify(items[0]))
+        assert.ok(Math.abs(Number((await width.textContent()).replace('%', '')) - items[0].bandwidth_lower * 100) < .006, await width.textContent())
+        const percent = items[0].bandwidth_lower * 100, level = percent <= 5 ? 'tight' : percent < 10 ? 'narrow' : percent < 20 ? 'wide' : 'extreme'
+        assert.match(await width.getAttribute('class'), new RegExp('bandwidth-' + level))
         // On a phone every label fits its card row, and no value sits under its label.
         if (mobile) for (const c of await rows.first().locator('td[data-label]').evaluateAll(tds => tds.map(td => {
           const before = getComputedStyle(td, '::before')
@@ -111,6 +120,28 @@ const exact = name => ({name, exact: true})
         await panel.getByRole('button', exact('恢復名單順序')).click()
         assert.deepEqual(await order(), items.map(r => r.symbol))
         assert.equal(await panel.locator('.daytrade-sorted').count(), 0)
+        // 欄位設定: the international 布林帶寬 turns on, a column hides, and both
+        // save to the account; 恢復預設 brings the page's own columns back.
+        const saved = () => page.waitForResponse(r => r.url().endsWith('/api/v1/preferences/table-columns/daytrade') && r.request().method() === 'PUT')
+        await panel.getByRole('button', exact('欄位設定')).click()
+        const dialog = page.getByRole('dialog', {name: '表格欄位'})
+        await dialog.waitFor()
+        assert.deepEqual((await dialog.locator('li.is-fixed').allInnerTexts()).map(t => t.replace(/\s+/g, ' ').trim()), ['排名 固定在第一欄', '股票 固定在第二欄'])
+        const box = name => dialog.getByRole('checkbox', exact(name))
+        assert.equal(await box('布林帶寬（國際）').isChecked(), false)
+        let put = saved(); await box('布林帶寬（國際）').check(); assert.equal((await put).status(), 200)
+        put = saved(); await box('成交張數').uncheck(); assert.equal((await put).status(), 200)
+        await shot('daytrade-columns')
+        await dialog.getByRole('button', exact('完成')).click()
+        const shownHeads = await panel.locator('thead th').allTextContents()
+        assert.ok(shownHeads.some(t => t.startsWith('布林帶寬（國際）')) && !shownHeads.some(t => t.startsWith('成交張數')), shownHeads.join(','))
+        const international = await rows.first().locator('td[data-label="布林帶寬（國際）"]').textContent()
+        assert.ok(Math.abs(Number(international.replace('%', '')) - items[0].bandwidth * 100) < .006, international)
+        await panel.getByRole('button', exact('欄位設定')).click()
+        put = saved(); await dialog.getByRole('button', exact('恢復預設')).click(); assert.equal((await put).status(), 200)
+        await dialog.getByRole('button', exact('完成')).click()
+        const back = await panel.locator('thead th').allTextContents()
+        assert.ok(back.some(t => t.startsWith('成交張數')) && !back.some(t => t.startsWith('布林帶寬（國際）')), back.join(','))
       }
       assert.ok(list.long.length > 1 || list.short.length > 1, 'a list with rows to sort')
       if (list.long.length > 1) await columns(panel, list.long, 'long')
@@ -133,6 +164,14 @@ const exact = name => ({name, exact: true})
       // The stock page's 籌碼 tab.
       await page.goto(base + '/?symbol=2330&mode=daily')
       await page.locator('.workbench').waitFor()
+      // The stock page's 所選交易日行情 shows 布林帶寬（下軌） in its color.
+      const quote = page.locator('.candle-quote-grid [data-field="bandwidth_lower"]')
+      await quote.waitFor()
+      assert.equal(await quote.locator('dt').textContent(), '布林帶寬（下軌）')
+      const shownWidth = await quote.locator('dd > span').first()
+      const text = await shownWidth.textContent()
+      if (text !== '—') assert.match(await shownWidth.getAttribute('class'), /bandwidth-(tight|narrow|wide|extreme)/)
+      result[(mobile ? 'mobile' : 'desktop') + 'Quote'] = text
       if (mobile) await page.getByRole('button', exact('策略／籌碼')).click()
       const side = page.getByRole('tablist', {name: '右側資訊'})
       assert.deepEqual((await side.getByRole('tab').allInnerTexts()).map(t => t.trim()), ['策略', '籌碼', '籌碼分布', '融資'])

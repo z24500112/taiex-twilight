@@ -52,3 +52,37 @@ func TestMarketColumnsPreferenceFollowsTheMember(t *testing.T) {
 		t.Fatal("rows")
 	}
 }
+
+// The 當沖 table's columns follow the member the same way, apart from the
+// market list's; a page without a column setting is not found.
+func TestTableColumnsPreferenceByPage(t *testing.T) {
+	f := recoverySetup(t)
+	call := func(method, path string, body any, want int) map[string]any {
+		t.Helper()
+		code, out := otpHTTP(t, f.client, f.srv.URL, method, path, body)
+		if code != want {
+			t.Fatalf("%s %s %v: %d %v", method, path, body, code, out)
+		}
+		return out
+	}
+	if out := call("GET", "/preferences/table-columns/daytrade", nil, 200); out["columns"] != nil {
+		t.Fatal(out)
+	}
+	arranged := []any{
+		map[string]any{"key": "bandwidth_lower", "visible": true},
+		map[string]any{"key": "close", "visible": false},
+	}
+	call("PUT", "/preferences/table-columns/daytrade", map[string]any{"columns": arranged}, 200)
+	if out := call("GET", "/preferences/table-columns/daytrade", nil, 200); !reflect.DeepEqual(out["columns"], arranged) {
+		t.Fatal(out)
+	}
+	if out := call("GET", "/preferences/market-columns", nil, 200); out["columns"] != nil {
+		t.Fatal("the market list keeps its own columns", out)
+	}
+	call("PUT", "/preferences/table-columns/daytrade", map[string]any{"columns": []any{map[string]any{"key": "close"}}}, 400)
+	call("GET", "/preferences/table-columns/market", nil, 404)
+	call("PUT", "/preferences/table-columns/other", map[string]any{"columns": arranged}, 404)
+	if f.count(t, `SELECT count(*) FROM user_table_columns WHERE page='daytrade'`) != 1 {
+		t.Fatal("rows")
+	}
+}

@@ -17,7 +17,7 @@ import (
 // Excel and CSV, decimals in JSON.
 
 var daytradeSortKeys = map[string]bool{"rank": true, "symbol": true, "close": true, "volume_lots": true, "turnover3": true,
-	"turnover": true, "ma20_slope": true, "macd_signal": true, "osc": true, "boll_position": true}
+	"turnover": true, "ma20_slope": true, "macd_signal": true, "osc": true, "boll_position": true, "bandwidth_lower": true, "bandwidth": true}
 
 // daytradeOrder is the rows' order when sorted by a column as the page sorts
 // them: a missing value goes last either way, equal values keep the list's
@@ -49,6 +49,10 @@ func daytradeOrder(items []daytradeItem, key, dir string) []int {
 			return it.OSC
 		case "boll_position":
 			return it.BollPosition
+		case "bandwidth_lower":
+			return it.BandwidthLower
+		case "bandwidth":
+			return it.Bandwidth
 		}
 		return nil
 	}
@@ -84,6 +88,7 @@ func daytradeExportColumns() []screeningColumn {
 		{Key: "volume_lots", Label: "成交張數"}, {Key: "turnover3", Label: "近 3 日平均週轉率", Unit: "小數比例"},
 		{Key: "turnover", Label: "當日週轉率", Unit: "小數比例"}, {Key: "ma20_slope", Label: "月線斜率", Unit: "小數比例"},
 		{Key: "macd_signal", Label: "MACD 訊號線"}, {Key: "osc", Label: "OSC"}, {Key: "boll_position", Label: "布林位階"},
+		{Key: "bandwidth_lower", Label: "布林帶寬（下軌）", Unit: "小數比例"}, {Key: "bandwidth", Label: "布林帶寬（國際）", Unit: "小數比例"},
 		{Key: "disposition", Label: "處置"}, {Key: "suspension", Label: "暫停先賣後買"},
 	}
 }
@@ -116,7 +121,8 @@ func daytradeExportRows(list daytradeList, side string, key, dir string) []map[s
 		rows = append(rows, map[string]any{"side": name, "rank": i + 1, "symbol": it.Symbol, "name": it.Name, "market": it.Market,
 			"date": list.Date, "next": list.Next, "close": it.Close, "change_rate": number(it.ChangeRate), "volume_lots": it.VolumeLots,
 			"turnover3": it.Turnover3, "turnover": it.Turnover, "ma20_slope": number(it.MA20Slope), "macd_signal": number(it.MACDSignal),
-			"osc": number(it.OSC), "boll_position": number(it.BollPosition), "disposition": disposition, "suspension": suspension})
+			"osc": number(it.OSC), "boll_position": number(it.BollPosition), "bandwidth_lower": number(it.BandwidthLower),
+			"bandwidth": number(it.Bandwidth), "disposition": disposition, "suspension": suspension})
 	}
 	return rows
 }

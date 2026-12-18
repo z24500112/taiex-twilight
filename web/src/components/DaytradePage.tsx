@@ -3,10 +3,16 @@
 // turned over more than 4% of their shares a day on average, split by the
 // long and short rules and ordered by that average, largest first. Any
 // column but the next day's notes re-sorts the list; 排名 stays the list's.
-// The list shown exports as Excel, CSV or JSON in that order.
+// The list shown exports as Excel, CSV or JSON in that order. The columns
+// after 排名 and 股票 show and move as the member arranges them (欄位設定,
+// saved to the account like 市場篩選's).
 import {useEffect, useState} from 'react'
 import {api, dateText, fmt, labels, timeText, type Row} from '../api'
 import {publicText} from '../display'
+import {bandwidthLevel, bandwidthScale, bandwidthText} from '../bandwidth'
+import {daytradeColumnLabels, daytradeFixedColumns, daytradeSortable, defaultDaytradeColumns, normalizeDaytradeColumns, type DaytradeColumnKey, type DaytradeColumnSetting} from '../daytrade-columns'
+import {visibleMarketColumns} from '../market-columns'
+import {ColumnPicker, useColumnLayout, type ColumnStore} from './MarketColumns'
 
 type Side = 'long' | 'short'
 const sides: [Side, string][] = [['long', '做多'], ['short', '做空']]
@@ -17,11 +23,12 @@ const tone = (v: unknown) => v == null || Number(v) === 0 ? '' : Number(v) > 0 ?
 // 布林位階: the middle band is 0, the bands ±10; past them the close is
 // outside the channel.
 const bandNote = (v: unknown) => v == null ? '' : Number(v) > 10 ? '在上軌之上' : Number(v) < -10 ? '在下軌之下' : ''
-type SortKey = 'rank' | 'symbol' | 'close' | 'volume_lots' | 'turnover3' | 'turnover' | 'ma20_slope' | 'macd_signal' | 'osc' | 'boll_position'
+type SortKey = 'rank' | 'symbol' | Exclude<DaytradeColumnKey, 'next'>
 type Sort = {key: SortKey; dir: 'asc' | 'desc'}
-const columns: [SortKey, string][] = [['rank', '排名'], ['symbol', '股票'], ['close', '收盤價'], ['volume_lots', '成交張數'], ['turnover3', '近 3 日平均週轉率'],
-  ['turnover', '當日週轉率'], ['ma20_slope', '月線斜率'], ['macd_signal', 'MACD 訊號線'], ['osc', 'OSC'], ['boll_position', '布林位階']]
-const columnName = Object.fromEntries(columns) as Record<SortKey, string>
+const columnName: Record<SortKey, string> = {rank: '排名', symbol: '股票', ...daytradeColumnLabels}
+const daytradeStore: ColumnStore<DaytradeColumnKey> = {storageKey: 'twstock:daytrade-column-layout', path: '/preferences/table-columns/daytrade', normalize: normalizeDaytradeColumns}
+// The columns a list sorts by: 排名, 股票 and the shown ones but the notes.
+const sortKeys = (shown: DaytradeColumnKey[]): SortKey[] => ['rank', 'symbol', ...shown.filter(daytradeSortable) as SortKey[]]
 // The list's own order: 近 3 日平均週轉率, largest first.
 const defaultSort: Sort = {key: 'turnover3', dir: 'desc'}
 const firstDir = (key: SortKey): Sort['dir'] => key === 'rank' || key === 'symbol' ? 'asc' : 'desc'
@@ -49,6 +56,13 @@ function NextDay({row, next}: {row: Row; next?: string}) {
     暫停先賣後買</span>)
   if (!notes.length) return <span className="muted">{next ? '可正常當沖' : '—'}</span>
   return <span className="daytrade-notes">{notes}</span>
+}
+
+// 布林帶寬 in percent from the list's decimal; 布林帶寬（下軌） in the user's colors.
+function Bandwidth({value, colored}: {value: unknown; colored: boolean}) {
+  const percent = value == null ? null : Number(value) * 100, level = colored ? bandwidthLevel(percent) : null
+  return <><span className={level?.className} title={level?.title}>{bandwidthText(percent)}{percent == null ? '' : '%'}</span>
+    {level?.note && <small className="block-note bandwidth-note">{level.note}</small>}</>
 }
 
 function SortHead({id, sort, onSort}: {id: SortKey; sort: Sort; onSort: (id: SortKey) => void}) {
@@ -84,23 +98,33 @@ function DaytradeExport({date, side, sort}: {date: string; side: Side; sort: Sor
   </div>
 }
 
-function ListTable({side, rows, next, sort, onSort, openStock}: {side: Side; rows: Row[]; next?: string; sort: Sort; onSort: (id: SortKey) => void; openStock: (s: string) => void}) {
+function Cell({id, r, next}: {id: DaytradeColumnKey; r: Row; next?: string}) {
+  const label = daytradeColumnLabels[id]
+  switch (id) {
+    case 'close': return <td data-label={label} className="num">{fmt(r.close, 2)}<small className={'block-note ' + tone(r.change_rate)}>{signedPercent(r.change_rate)}</small></td>
+    case 'volume_lots': return <td data-label={label} className="num">{fmt(r.volume_lots)}</td>
+    case 'turnover3': return <td data-label={label} className="num"><b>{percent(r.turnover3)}</b></td>
+    case 'turnover': return <td data-label={label} className="num">{percent(r.turnover)}</td>
+    case 'ma20_slope': return <td data-label={label} className={'num ' + tone(r.ma20_slope)}>{signedPercent(r.ma20_slope, 3)}</td>
+    case 'macd_signal': return <td data-label={label} className={'num ' + tone(r.macd_signal)}>{signed(r.macd_signal)}</td>
+    case 'osc': return <td data-label={label} className={'num ' + tone(r.osc)}>{signed(r.osc)}</td>
+    case 'boll_position': return <td data-label={label} className={'num ' + tone(r.boll_position)}>{signed(r.boll_position)}{bandNote(r.boll_position) && <small className="block-note">{bandNote(r.boll_position)}</small>}</td>
+    case 'bandwidth_lower': return <td data-label={label} className="num daytrade-bandwidth"><Bandwidth value={r.bandwidth_lower} colored/></td>
+    case 'bandwidth': return <td data-label={label} className="num"><Bandwidth value={r.bandwidth} colored={false}/></td>
+    case 'next': return <td data-label={label}><NextDay row={r} next={next}/></td>
+  }
+}
+
+function ListTable({side, rows, next, sort, onSort, openStock, shown}: {side: Side; rows: Row[]; next?: string; sort: Sort; onSort: (id: SortKey) => void; openStock: (s: string) => void; shown: DaytradeColumnKey[]}) {
   if (!rows.length) return <p className="empty-line">這一天沒有符合{side === 'long' ? '做多' : '做空'}條件的股票</p>
   return <div className="table-scroll"><table className="stock-table disposition-table disposition-cards daytrade-table"><thead><tr>
-    {columns.map(([id]) => <SortHead key={id} id={id} sort={sort} onSort={onSort}/>)}<th>下一個交易日</th>
+    <SortHead id="rank" sort={sort} onSort={onSort}/><SortHead id="symbol" sort={sort} onSort={onSort}/>
+    {shown.map(id => daytradeSortable(id) ? <SortHead key={id} id={id as SortKey} sort={sort} onSort={onSort}/> : <th key={id}>{daytradeColumnLabels[id]}</th>)}
   </tr></thead><tbody>{sortDaytrade(rows, sort).map(r => <tr key={r.symbol}>
     <td data-label="排名" className="num daytrade-rank">{r.rank}</td>
     <td className="stock-cell"><button type="button" className="link-button disposition-stock" onClick={() => openStock(r.symbol)} aria-label={`開啟 ${r.symbol} ${r.name}`}>
       <span className="stock-name">{r.name}</span><span className="stock-code">{r.symbol}{r.market && ` · ${labels[r.market] ?? r.market}`}</span></button></td>
-    <td data-label="收盤價" className="num">{fmt(r.close, 2)}<small className={'block-note ' + tone(r.change_rate)}>{signedPercent(r.change_rate)}</small></td>
-    <td data-label="成交張數" className="num">{fmt(r.volume_lots)}</td>
-    <td data-label="近 3 日平均週轉率" className="num"><b>{percent(r.turnover3)}</b></td>
-    <td data-label="當日週轉率" className="num">{percent(r.turnover)}</td>
-    <td data-label="月線斜率" className={'num ' + tone(r.ma20_slope)}>{signedPercent(r.ma20_slope, 3)}</td>
-    <td data-label="MACD 訊號線" className={'num ' + tone(r.macd_signal)}>{signed(r.macd_signal)}</td>
-    <td data-label="OSC" className={'num ' + tone(r.osc)}>{signed(r.osc)}</td>
-    <td data-label="布林位階" className={'num ' + tone(r.boll_position)}>{signed(r.boll_position)}{bandNote(r.boll_position) && <small className="block-note">{bandNote(r.boll_position)}</small>}</td>
-    <td data-label="下一個交易日"><NextDay row={r} next={next}/></td>
+    {shown.map(id => <Cell key={id} id={id} r={r} next={next}/>)}
   </tr>)}</tbody></table></div>
 }
 
@@ -108,6 +132,13 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
   const [date, setDate] = useState('')
   const [side, setSide] = useState<Side>('long')
   const [sort, setSort] = useState<Sort>(defaultSort)
+  const layout = useColumnLayout(true, daytradeStore), [columnsOpen, setColumnsOpen] = useState(false)
+  const shown = visibleMarketColumns(layout.columns)
+  // A hidden column no longer orders the list.
+  const changeColumns = (next: DaytradeColumnSetting[]) => {
+    layout.save(next)
+    if (!sortKeys(visibleMarketColumns(next)).includes(sort.key)) setSort(defaultSort)
+  }
   const onSort = (key: SortKey) => setSort(s => s.key === key ? {key, dir: s.dir === 'asc' ? 'desc' : 'asc'} : {key, dir: firstDir(key)})
   const resorted = sort.key !== defaultSort.key || sort.dir !== defaultSort.dir
   const [data, setData] = useState<Row | null>(null)
@@ -142,13 +173,19 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
           {resorted && <p className="daytrade-sorted">目前依「{columnName[sort.key]}」{sort.dir === 'desc' ? '由大到小' : '由小到大'}排列，排名仍是名單原本的名次
             <button type="button" className="link-button" onClick={() => setSort(defaultSort)}>恢復名單順序</button></p>}</div>
           {data?.date && lists[side].length > 0 && <DaytradeExport date={data.date} side={side} sort={sort}/>}</div>
+        <div className="market-column-bar daytrade-column-bar"><button type="button" className="market-column-button" aria-haspopup="dialog" onClick={() => setColumnsOpen(true)}>欄位設定</button>
+          <span className="small-note">顯示 {shown.length + daytradeFixedColumns.length}／{layout.columns.length + daytradeFixedColumns.length} 欄</span>
+          {layout.error && <span className="small-note market-column-error" role="alert">{layout.error}</span>}</div>
         {lists[side].length > 0 && <div className="daytrade-sort-select">
           <select aria-label="當沖名單排序" value={sort.key} onChange={e => { const key = e.target.value as SortKey; setSort({key, dir: firstDir(key)}) }}>
-            {columns.map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select>
+            {sortKeys(shown).map(id => <option key={id} value={id}>{columnName[id]}</option>)}</select>
           <button type="button" aria-label="切換排序方向" onClick={() => setSort(s => ({...s, dir: s.dir === 'asc' ? 'desc' : 'asc'}))}>{sort.dir === 'desc' ? '由大到小 ▼' : '由小到大 ▲'}</button>
         </div>}
-        <ListTable side={side} rows={lists[side]} next={data?.next} sort={sort} onSort={onSort} openStock={openStock}/>
+        <ListTable side={side} rows={lists[side]} next={data?.next} sort={sort} onSort={onSort} openStock={openStock} shown={shown}/>
       </section>}
+    {columnsOpen && <ColumnPicker columns={layout.columns} onChange={changeColumns} onClose={() => setColumnsOpen(false)} labels={daytradeColumnLabels}
+      defaults={defaultDaytradeColumns} fixed={daytradeFixedColumns}
+      description="勾選要顯示的欄位；拖曳左側握把或按上移、下移調整順序。設定存在你的帳號，做多、做空兩張表共用；匯出仍包含全部欄位。"/>}
     {data && <section className="panel disposition-notes">
       <h3>名單怎麼產生</h3>
       <ul>
@@ -156,6 +193,7 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
         <li>資格：近 3 個交易日的平均週轉率大於 4%。週轉率是當天成交股數 ÷ 當天有效股數（與快速選股相同的股本），3 天加總後除以 3。只列上市、上櫃普通股。</li>
         <li>做多：{rules.long}。做空：{rules.short}。月線斜率是今天月線 ÷ 昨天月線 − 1；MACD 為 12／26／9，與快速選股、K 線圖的數值相同。</li>
         <li>布林位階：布林 20 期、2 倍標準差，月線（中軌）為 0、上軌為 10、下軌為 -10，依收盤價換算；超過 ±10 表示收盤在通道外。與快速選股的「布林位階」相同，只供參考，不是名單條件。</li>
+        <li>布林帶寬（下軌）：（上軌 − 下軌）÷ 下軌 × 100，色階為{bandwidthScale}。布林帶寬（國際）是（上軌 − 下軌）÷ 中軌 × 100，預設不顯示，可在「欄位設定」打開。兩者與快速選股的同名欄位相同，只供參考，不是名單條件。</li>
         <li>下一個交易日：標出處置中（分盤撮合、需預收款券）與暫停先賣後買的股票，不會從名單移除。</li>
         {unknown.length > 0 && <li>另有 {unknown.length} 檔週轉率合格但無法判斷：{unknown.map(u => `${u.symbol} ${u.name}（${u.reason}）`).join('、')}。</li>}
         <li>名單依收盤資料自動篩選，只供研究參考，不是投資建議。</li>

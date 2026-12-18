@@ -274,7 +274,13 @@ func computeTechnical(bars []Bar, d Definition, includeHorns bool) {
 				previousUpper, previousLower, havePreviousBands = upper, lower, true
 			}
 			width := 4 * dev / mid
+			// 布林帶寬（國際）: the band's width over the middle band.
 			m["bandwidth"] = width
+			// 布林帶寬（下軌） (2026-12-18): the width over the lower band; a
+			// lower band at or below zero leaves it unknown.
+			if lower > 0 {
+				m["bandwidth_lower"] = (upper - lower) / lower
+			}
 			widths = append(widths, width)
 			if len(widths) >= 120 {
 				w := append([]float64{}, widths[len(widths)-120:]...)

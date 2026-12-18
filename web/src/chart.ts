@@ -132,7 +132,7 @@ export function changeTone(value: NullableNumber): 'up' | 'down' | 'muted' {
   const n = finiteNumber(value)
   return n == null || n === 0 ? 'muted' : n > 0 ? 'up' : 'down'
 }
-export interface QuoteField { key: string; label: string; value: string; unit: string; tone?: string }
+export interface QuoteField { key: string; label: string; value: string; unit: string; tone?: string; note?: string; title?: string }
 export function quoteFields(row: CandleRow): QuoteField[] {
   const percent = changePercent(row.close, row.change)
   const fields: QuoteField[] = [

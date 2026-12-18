@@ -19,7 +19,9 @@ import (
 //   - 兩邊都依近 3 日平均週轉率由大到小排列。
 //
 // 布林位階 (2026-12-17) is shown, not a rule: 快速選股's boll_position, the
-// close against the 20-period, 2-deviation bands (middle 0, bands ±10).
+// close against the 20-period, 2-deviation bands (middle 0, bands ±10). So
+// are 布林帶寬（下軌） and the international 布林帶寬 (2026-12-18), 快速選股's
+// bandwidth_lower and bandwidth.
 //
 // The indicators are 快速選股's own: research.LoadScreen on the same
 // unadjusted prices, so a stock's 月線斜率 and MACD read the same on both
@@ -58,10 +60,14 @@ type daytradeItem struct {
 	MACDSignal *float64 `json:"macd_signal"`
 	OSC        *float64 `json:"osc"`
 	// BollPosition is 布林位階: the middle band is 0, the bands ±10.
-	BollPosition *float64             `json:"boll_position"`
-	Disposition  *daytradeDisposition `json:"disposition"`
-	Suspension   *daytradeSuspension  `json:"suspension"`
-	Reason       string               `json:"reason,omitempty"`
+	BollPosition *float64 `json:"boll_position"`
+	// BandwidthLower is 布林帶寬（下軌）, the band's width over the lower band;
+	// Bandwidth is the international one, over the middle band (2026-12-18).
+	BandwidthLower *float64             `json:"bandwidth_lower"`
+	Bandwidth      *float64             `json:"bandwidth"`
+	Disposition    *daytradeDisposition `json:"disposition"`
+	Suspension     *daytradeSuspension  `json:"suspension"`
+	Reason         string               `json:"reason,omitempty"`
 }
 
 type daytradeList struct {
@@ -252,7 +258,7 @@ ORDER BY 1`, date, daytradeTurnover)
 	field := func(id string) research.Condition {
 		return research.Condition{Op: ">", Left: research.Operand{Field: id}, Right: research.Operand{Value: 0.0}}
 	}
-	definition := research.Definition{Markets: []string{"twse", "tpex"}, Entry: research.Condition{Op: "and", Children: []research.Condition{field("ma20_slope"), field("macd_signal"), field("osc"), field("dif"), field("boll_position")}}}
+	definition := research.Definition{Markets: []string{"twse", "tpex"}, Entry: research.Condition{Op: "and", Children: []research.Condition{field("ma20_slope"), field("macd_signal"), field("osc"), field("dif"), field("boll_position"), field("bandwidth"), field("bandwidth_lower")}}}
 	items := make([]daytradeItem, len(candidates))
 	errs := make([]error, len(candidates))
 	var wg sync.WaitGroup
@@ -290,6 +296,7 @@ ORDER BY 1`, date, daytradeTurnover)
 				}
 				item.ChangeRate, item.MA20Slope, item.DIF, item.MACDSignal, item.OSC = value("change_rate"), value("ma20_slope"), value("dif"), value("macd_signal"), value("osc")
 				item.BollPosition = value("boll_position")
+				item.Bandwidth, item.BandwidthLower = value("bandwidth"), value("bandwidth_lower")
 				if item.MA20Slope == nil || item.MACDSignal == nil || item.OSC == nil {
 					item.Reason = "歷史資料不足，無法計算月線斜率或 MACD"
 				}

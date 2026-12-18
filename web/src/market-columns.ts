@@ -7,7 +7,10 @@ export const marketColumnKeys = [
   'ft1', 'ft5', 'ft10', 'ft20', 'signal', 'direction', 'percent_direction',
 ] as const
 export type MarketColumnKey = typeof marketColumnKeys[number]
-export type MarketColumnSetting = {key: MarketColumnKey; visible: boolean}
+// A table's column after its fixed ones: which shows, in the member's order.
+// The market list's and the 當沖 page's (daytrade-columns.ts) take this form.
+export type ColumnSetting<K extends string = string> = {key: K; visible: boolean}
+export type MarketColumnSetting = ColumnSetting<MarketColumnKey>
 
 export const marketColumnLabels: Record<MarketColumnKey, string> = {
   market: '市場', close: '收盤價', change: '漲跌',
@@ -30,21 +33,29 @@ export const isMarketColumnKey = (key: unknown): key is MarketColumnKey => typeo
 // repeated keys are dropped, and a column the page added since is shown after
 // the saved ones. Anything else gives the default.
 export function normalizeMarketColumns(saved: unknown): MarketColumnSetting[] {
-  if (!Array.isArray(saved)) return defaultMarketColumns.map(c => ({...c}))
-  const seen = new Set<string>(), list: MarketColumnSetting[] = []
+  return normalizeColumns(saved, defaultMarketColumns)
+}
+
+// A table's saved arrangement against its default one (every column of the
+// table, in its own order): unknown and repeated keys are dropped, and a
+// column the table added since comes after the saved ones as its default
+// says. Anything else gives the default.
+export function normalizeColumns<K extends string>(saved: unknown, defaults: ColumnSetting<K>[]): ColumnSetting<K>[] {
+  if (!Array.isArray(saved)) return defaults.map(c => ({...c}))
+  const known = new Set<string>(defaults.map(c => c.key)), seen = new Set<string>(), list: ColumnSetting<K>[] = []
   for (const entry of saved) {
     const key = entry?.key, visible = entry?.visible
-    if (!isMarketColumnKey(key) || typeof visible !== 'boolean' || seen.has(key)) continue
+    if (typeof key !== 'string' || !known.has(key) || typeof visible !== 'boolean' || seen.has(key)) continue
     seen.add(key)
-    list.push({key, visible})
+    list.push({key: key as K, visible})
   }
-  if (!list.length) return defaultMarketColumns.map(c => ({...c}))
-  for (const key of marketColumnKeys) if (!seen.has(key)) list.push({key, visible: true})
+  if (!list.length) return defaults.map(c => ({...c}))
+  for (const c of defaults) if (!seen.has(c.key)) list.push({...c})
   return list
 }
 
 // The list with the column at from moved to the place to (both in range).
-export function moveMarketColumn(list: MarketColumnSetting[], from: number, to: number): MarketColumnSetting[] {
+export function moveMarketColumn<S extends ColumnSetting>(list: S[], from: number, to: number): S[] {
   if (from === to || from < 0 || to < 0 || from >= list.length || to >= list.length) return list
   const next = [...list]
   const [moved] = next.splice(from, 1)
@@ -52,13 +63,13 @@ export function moveMarketColumn(list: MarketColumnSetting[], from: number, to: 
   return next
 }
 
-export function showMarketColumn(list: MarketColumnSetting[], key: MarketColumnKey, visible: boolean): MarketColumnSetting[] {
+export function showMarketColumn<S extends ColumnSetting>(list: S[], key: S['key'], visible: boolean): S[] {
   return list.map(c => c.key === key ? {...c, visible} : c)
 }
 
-export const visibleMarketColumns = (list: MarketColumnSetting[]): MarketColumnKey[] => list.filter(c => c.visible).map(c => c.key)
+export const visibleMarketColumns = <K extends string>(list: ColumnSetting<K>[]): K[] => list.filter(c => c.visible).map(c => c.key)
 
-export const sameMarketColumns = (a: MarketColumnSetting[], b: MarketColumnSetting[]) =>
+export const sameMarketColumns = (a: ColumnSetting[], b: ColumnSetting[]) =>
   a.length === b.length && a.every((c, i) => c.key === b[i].key && c.visible === b[i].visible)
 
 // The place a dragged row lands on, given the rows' top and bottom edges in

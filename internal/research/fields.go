@@ -51,7 +51,7 @@ func init() {
 	add("盤中價", "張", "官方分鐘 K／即時報價", "intraday", 1, "intraday_volume_lots", "盤中累計成交張數")
 	add("盤中價", "倍", "官方分鐘 K／即時報價", "intraday", 6, "intraday_volume_ratio", "盤中量比（對前5日同時段）")
 	add("技術指標", "元", "未還原正式價格", "bar", 20, "sma", "簡單移動平均線 SMA", "ema", "指數移動平均線 EMA", "boll_upper", "布林上軌", "boll_middle", "布林中軌", "boll_lower", "布林下軌", "atr", "平均真實波幅 ATR")
-	add("技術指標", "小數比例", "未還原正式價格", "bar", 20, "bias", "價格乖離率", "bandwidth", "布林帶寬")
+	add("技術指標", "小數比例", "未還原正式價格", "bar", 20, "bias", "價格乖離率", "bandwidth", "布林帶寬（國際）", "bandwidth_lower", "布林帶寬（下軌）")
 	add("技術指標", "位階", "未還原正式價格", "bar", 20, "boll_position", "布林位階")
 	add("技術指標", "小數比例", "未還原正式價格", "bar", 21, "ma20_slope", "月線斜率")
 	add("技術指標", "布林值", "未還原正式價格", "bar", 139, "squeeze", "布林帶寬壓縮")
@@ -164,6 +164,12 @@ func init() {
 		}
 		if f.ID == "boll_position" {
 			f.Availability = "布林 20 期、2 倍標準差：月線（中軌）為 0，上軌為 10，下軌為 -10，依收盤價線性換算；收盤在通道外時超過 ±10。需 20 根有效 K 棒"
+		}
+		if f.ID == "bandwidth" {
+			f.Availability = "布林 20 期、2 倍標準差：（上軌 − 下軌）÷ 中軌，以 % 表示，是國際通用的算法。需 20 根有效 K 棒"
+		}
+		if f.ID == "bandwidth_lower" {
+			f.Availability = "布林 20 期、2 倍標準差：（上軌 − 下軌）÷ 下軌，以 % 表示；下軌小於等於 0 時為未知。需 20 根有效 K 棒。個股頁與當沖頁的色階：5% 以下綠底白字、5.01～9.99% 綠字、10～19.99% 紅字、20% 以上紅底白字（可做逆勢）"
 		}
 		if f.ID == "ma20_slope" {
 			f.Availability = "月線（20 期簡單均線）今日／昨日 − 1，以 % 表示。需 21 根有效 K 棒"

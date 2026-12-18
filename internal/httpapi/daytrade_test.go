@@ -76,6 +76,18 @@ SELECT avg(c),stddev_pop(c),(SELECT c FROM w ORDER BY date DESC LIMIT 1) FROM w`
 	if got, want := first["boll_position"].(float64), bollPosition("L1"); math.Abs(got-want) > 1e-9 || want <= 0 {
 		t.Fatal("boll_position", got, want)
 	}
+	// 布林帶寬（下軌） is the bands' width over the lower band, the
+	// international one over the middle band.
+	var mid, dev float64
+	if err := f.app.S.DB.QueryRow(context.Background(), `SELECT avg(c),stddev_pop(c) FROM (SELECT close::float8 c FROM prices WHERE symbol='L1' ORDER BY date DESC LIMIT 20) w`).Scan(&mid, &dev); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := first["bandwidth_lower"].(float64), 4*dev/(mid-2*dev); math.Abs(got-want) > 1e-9 || want <= 0 {
+		t.Fatal("bandwidth_lower", got, want)
+	}
+	if got, want := first["bandwidth"].(float64), 4*dev/mid; math.Abs(got-want) > 1e-9 {
+		t.Fatal("bandwidth", got, want)
+	}
 	if s := first["suspension"].(map[string]any); s["reason"] != "除息" || s["end"] != "2026-11-12" || first["disposition"] != nil {
 		t.Fatal("suspension", first)
 	}
@@ -102,7 +114,8 @@ SELECT avg(c),stddev_pop(c),(SELECT c FROM w ORDER BY date DESC LIMIT 1) FROM w`
 	}
 	if err := json.Unmarshal(w.Body.Bytes(), &table); err != nil || len(table.Items) != 2 || table.Items[0]["symbol"] != "L2" || table.Items[1]["symbol"] != "L1" ||
 		table.Items[1]["rank"] != 2. || table.Items[1]["side"] != "做多" || table.Items[1]["suspension"] != "除息，至 2026/11/12" || table.Items[1]["next"] != "2026-11-09" ||
-		table.Items[1]["boll_position"] != first["boll_position"] || table.Items[1]["turnover3"] != first["turnover3"] || table.Columns[15].Label != "布林位階" {
+		table.Items[1]["boll_position"] != first["boll_position"] || table.Items[1]["turnover3"] != first["turnover3"] || table.Columns[15].Label != "布林位階" ||
+		table.Columns[16].Label != "布林帶寬（下軌）" || table.Items[1]["bandwidth_lower"] != first["bandwidth_lower"] || table.Items[1]["bandwidth"] != first["bandwidth"] {
 		t.Fatal(err, table)
 	}
 	// Sorted by a column, each row keeps its rank in the list.
@@ -113,10 +126,10 @@ SELECT avg(c),stddev_pop(c),(SELECT c FROM w ORDER BY date DESC LIMIT 1) FROM w`
 	w = export("side=short&format=csv&date=2026-11-06")
 	records, err := csv.NewReader(bytes.NewReader(bytes.TrimPrefix(w.Body.Bytes(), []byte{0xEF, 0xBB, 0xBF}))).ReadAll()
 	if err != nil || len(records) != 2 || records[0][15] != "布林位階" || records[1][0] != "做空" || records[1][2] != "S1" || records[1][4] != "上市" ||
-		records[1][10] != "5%" || records[1][16] != "處置中 2026/11/09～2026/11/20，每 5 分鐘撮合" {
+		records[1][10] != "5%" || records[0][16] != "布林帶寬（下軌）" || !strings.HasSuffix(records[1][16], "%") || records[1][18] != "處置中 2026/11/09～2026/11/20，每 5 分鐘撮合" {
 		t.Fatal(err, records)
 	}
-	w = export("side=long&format=xlsx&sort=boll_position&dir=desc")
+	w = export("side=long&format=xlsx&sort=bandwidth_lower&dir=desc")
 	book, err := excelize.OpenReader(bytes.NewReader(w.Body.Bytes()))
 	if err != nil {
 		t.Fatal(err, w.Code, w.Body.String())

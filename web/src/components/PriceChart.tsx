@@ -18,6 +18,7 @@ import { layoutExtrema, visibleExtrema } from '../chart-extrema'
 import { ExtremaMarks } from './ExtremaMarks'
 import { useChartNavigation } from './ChartNavigation'
 import { SubchartTooltip, subchartPoint, type TooltipPoint } from './SubchartTooltip'
+import { bandwidthLevel, bandwidthOverLower, bandwidthText } from '../bandwidth'
 import { chipLineKey, chipLineModes, holdingLots, holdingRange, holdingRatio, runningSum, storedChipLine, trendPath, trendScale, type ChipLineMode } from '../chip-trend'
 import { ChipReadout } from './ChipReadout'
 import type { ChipHistory } from '../chip-history'
@@ -32,7 +33,8 @@ import {
 } from '../chart-window'
 
 function FieldValue({ field }: { field: QuoteField }) {
-  return <><span className={field.tone}>{field.value}</span>{field.value !== '—' && <small>{field.unit}</small>}</>
+  return <><span className={field.tone} title={field.title}>{field.value}</span>{field.value !== '—' && <small>{field.unit}</small>}
+    {field.note && <em className="quote-note">{field.note}</em>}</>
 }
 interface Props {
   strategyLink?: StrategyChartLink
@@ -163,7 +165,10 @@ function InteractivePriceChart({ strategyLink,holdingByDate = new Map(),holderBa
   const pinned = selection.pinnedDate === selected.date
   const inspecting = pinned || selection.hoverDate === selected.date
   const showPriceTooltip = inspecting && activePanel === 'price'
-  const fields = quoteFields(selected)
+  // 布林帶寬（下軌） on the chart's own bands, colored by the user's scale.
+  const bands = technical.get(selected.date), bandwidth = bandwidthOverLower(bands?.upper, bands?.lower), level = bandwidthLevel(bandwidth)
+  const fields = [...quoteFields(selected), { key: 'bandwidth_lower', label: '布林帶寬（下軌）', value: bandwidthText(bandwidth), unit: '%',
+    tone: level?.className, note: level?.note, title: level ? level.title + '；（上軌 − 下軌）÷ 下軌，依圖表的布林參數' : '布林通道資料不足或下軌小於等於 0' }]
   const step = Math.max(1, width - plot.left - plot.right) / rows.length
   const x = (i: number) => plot.left + step * (i + .5)
   const navigation = useChartNavigation(canvasRef, {

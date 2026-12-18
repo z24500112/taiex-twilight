@@ -19,9 +19,50 @@ var marketColumnKey = regexp.MustCompile(`^[a-z0-9_]{1,32}$`)
 // answers null until the member has arranged them.
 func (s *Server) marketColumnsPreference(w http.ResponseWriter, r *http.Request) {
 	uid := user(r).ID
+	s.columnsPreference(w, r,
+		func() ([]byte, error) {
+			var b []byte
+			e := s.S.DB.QueryRow(r.Context(), `SELECT columns FROM user_market_columns WHERE user_id=$1`, uid).Scan(&b)
+			return b, e
+		},
+		func(b []byte) error {
+			_, e := s.S.DB.Exec(r.Context(), `INSERT INTO user_market_columns(user_id,columns) VALUES($1,$2)
+		ON CONFLICT(user_id) DO UPDATE SET columns=excluded.columns,updated_at=now()`, uid, b)
+			return e
+		})
+}
+
+// tableColumnPages are the pages whose table columns a member arranges in
+// user_table_columns: 當沖 (2026-12-18).
+var tableColumnPages = map[string]bool{"daytrade": true}
+
+// tableColumnsPreference reads or saves the member's columns of a page's
+// table, as marketColumnsPreference does the market list's.
+func (s *Server) tableColumnsPreference(w http.ResponseWriter, r *http.Request) {
+	uid, page := user(r).ID, r.PathValue("page")
+	if !tableColumnPages[page] {
+		fail(w, 404, "沒有這個頁面的欄位設定")
+		return
+	}
+	s.columnsPreference(w, r,
+		func() ([]byte, error) {
+			var b []byte
+			e := s.S.DB.QueryRow(r.Context(), `SELECT columns FROM user_table_columns WHERE user_id=$1 AND page=$2`, uid, page).Scan(&b)
+			return b, e
+		},
+		func(b []byte) error {
+			_, e := s.S.DB.Exec(r.Context(), `INSERT INTO user_table_columns(user_id,page,columns) VALUES($1,$2,$3)
+		ON CONFLICT(user_id,page) DO UPDATE SET columns=excluded.columns,updated_at=now()`, uid, page, b)
+			return e
+		})
+}
+
+// columnsPreference answers GET with the saved columns (null when there are
+// none) and checks and saves a PUT's: 1 to 40 columns, each a key of the
+// right shape shown or hidden, no key twice.
+func (s *Server) columnsPreference(w http.ResponseWriter, r *http.Request, read func() ([]byte, error), save func([]byte) error) {
 	if r.Method == "GET" {
-		var b []byte
-		e := s.S.DB.QueryRow(r.Context(), `SELECT columns FROM user_market_columns WHERE user_id=$1`, uid).Scan(&b)
+		b, e := read()
 		if errors.Is(e, pgx.ErrNoRows) {
 			write(w, 200, map[string]any{"columns": nil})
 			return
@@ -61,8 +102,7 @@ func (s *Server) marketColumnsPreference(w http.ResponseWriter, r *http.Request)
 		columns = append(columns, column{c.Key, *c.Visible})
 	}
 	b, _ := json.Marshal(columns)
-	if _, e := s.S.DB.Exec(r.Context(), `INSERT INTO user_market_columns(user_id,columns) VALUES($1,$2)
-		ON CONFLICT(user_id) DO UPDATE SET columns=excluded.columns,updated_at=now()`, uid, b); e != nil {
+	if e := save(b); e != nil {
 		s.dbError(w, e)
 		return
 	}

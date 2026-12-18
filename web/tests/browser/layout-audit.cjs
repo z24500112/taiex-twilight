@@ -96,6 +96,10 @@ const scenes = [
   ...['主力／分點', '財務營收', '行情估值', '股利事件', '更多資料', '歷史訊號', '資料缺口']
     .map(name => ({name: '個股頁-' + name, open: async page => { await openStock(page); await tab(page, name) }})),
   {name: '隔日當沖名單-做空', open: async page => { await openPage(page, '隔日當沖名單'); await tab(page, '做空') }},
+  {name: '隔日當沖名單-欄位設定', open: async page => {
+    await openPage(page, '隔日當沖名單'); await tab(page, '做空'); await tab(page, '欄位設定')
+    await page.getByRole('dialog', {name: '表格欄位'}).waitFor()
+  }},
   ...['籌碼', '籌碼分布', '融資'].map(name => ({name: '個股頁-側欄' + name, open: async page => { await openStock(page); await sideTab(page, name) }})),
   {name: '個股頁-側欄籌碼券商近5日', open: async page => {
     await openStock(page); await sideTab(page, '籌碼')
