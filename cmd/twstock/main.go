@@ -461,6 +461,84 @@ func main() {
 		}
 		return
 	}
+	if mode == "pine-notify-measure" {
+		// Times a Pine script notification's calculation on stocks, one at a
+		// time and the way the notification runs them, to find where the time
+		// goes: each data read's path, size and time, and the engine's own.
+		// With a directory, each read's body is kept there to replay the
+		// engine alone. Writes nothing to the database.
+		//   twstock pine-notify-measure <rule id> <symbol,...> [date] [directory]
+		if len(os.Args) < 4 {
+			log.Fatal("用法：pine-notify-measure <規則編號> <代號,...> [日期] [資料夾]")
+		}
+		var source string
+		var bars int
+		var owner int64
+		if e = s.DB.QueryRow(ctx, `SELECT source,bars,user_id FROM pine_notify_rules WHERE id=$1`, os.Args[2]).Scan(&source, &bars, &owner); e != nil {
+			log.Fatal(e)
+		}
+		date := ""
+		if len(os.Args) > 4 {
+			date = os.Args[4]
+		} else if e = s.DB.QueryRow(ctx, `SELECT max(date)::text FROM prices`).Scan(&date); e != nil {
+			log.Fatal(e)
+		}
+		keep := ""
+		if len(os.Args) > 5 {
+			keep = os.Args[5]
+			if e = os.MkdirAll(keep, 0o755); e != nil {
+				log.Fatal(e)
+			}
+		}
+		webDir := env("WEB_DIR", "web/dist")
+		dir := env("PINE_DIR", webDir)
+		node := env("PINE_NODE", "node")
+		app := &httpapi.Server{S: s, Redis: cache, Vault: vault, WebDir: webDir, PublicOrigin: env("PUBLIC_ORIGIN", "")}
+		reader, err := app.PineScreenReader()(ctx, owner)
+		if err != nil {
+			log.Fatal(err)
+		}
+		host := &pinescreen.Host{Node: node, Script: filepath.Join(dir, "pine-screen-host.cjs"), Args: pinenotify.NodeArgs(ctx, node, dir), Limit: 30 * time.Minute}
+		defer host.Close()
+		for _, symbol := range strings.Split(os.Args[3], ",") {
+			type read struct {
+				path  string
+				bytes int
+				took  time.Duration
+			}
+			reads := []read{}
+			timed := func(ctx context.Context, path string) (int, []byte) {
+				start := time.Now()
+				status, body := reader(ctx, path)
+				reads = append(reads, read{path, len(body), time.Since(start)})
+				if keep != "" {
+					name := filepath.Join(keep, fmt.Sprintf("%s-%03d.json", symbol, len(reads)))
+					_ = os.WriteFile(name, body, 0o644)
+					_ = os.WriteFile(name+".path", []byte(path), 0o644)
+				}
+				return status, body
+			}
+			job := pinescreen.Job{Source: source, Symbol: symbol, Timeframe: pinenotify.Timeframe, Date: date, Bars: bars, Labels: true, Limit: 1800}
+			start := time.Now()
+			result, err := host.Run(ctx, job, timed)
+			wall := time.Since(start)
+			var readTook time.Duration
+			var readBytes int
+			for _, r := range reads {
+				readTook += r.took
+				readBytes += r.bytes
+			}
+			fmt.Printf("%s %s：總共 %s，引擎回報 %d 毫秒，讀取 %d 次 %.1f MB 共 %s，錯誤 %v %s\n", symbol, date, wall.Round(time.Millisecond), result.MS,
+				len(reads), float64(readBytes)/1e6, readTook.Round(time.Millisecond), err, result.Error)
+			for _, r := range reads {
+				fmt.Printf("  讀取 %8.1f KB %8s %s\n", float64(r.bytes)/1e3, r.took.Round(time.Millisecond), r.path)
+			}
+			for _, q := range result.Requests {
+				fmt.Printf("  請求 %s %s：%d 根\n", q.Symbol, q.Timeframe, q.Rows)
+			}
+		}
+		return
+	}
 	if mode == "notify-measure" {
 		// Times one whole-market notification scan (收盤價向上穿越布林上軌,
 		// 上市＋上櫃) on the latest day's live quotes, twice: reading each
