@@ -1,7 +1,9 @@
 // The daily K's chip panels' lines against TestSitePreview, as the 籌碼K線
 // app draws them: 外資／投信／自營商 holdings (庫存, orange, on a scale of
 // their own), the 主力 running sum from the first day on screen (red above
-// the bars' zero, green below), the 自營商 panel with its own trading and
+// the bars' zero, green below) whose readout leads with the total over the
+// days on screen, each day as its 近1日 card counts it (籌碼K線's 統計區間
+// 累計), the 自營商 panel with its own trading and
 // hedging, and one 顯示線／不顯示 choice kept in the browser.
 // Serve the fixture first: SITE_PREVIEW=1 PREVIEW_WEB_DIR=<vite build>
 // go test -run '^TestSitePreview$' ./internal/httpapi (127.0.0.1:8081), then
@@ -28,8 +30,10 @@ const fields = ['foreign_net', 'broker_net', 'trust_net', 'dealer_net']
     await page.locator('.topbar').waitFor()
     await page.evaluate(() => { localStorage.removeItem('twstock:chip-trend-line'); localStorage.removeItem('twstock:workbench-holder-basis') })
     const lines = page.waitForResponse(r => r.url().includes('/holding-lines?'))
+    const chipsLoaded = page.waitForResponse(r => r.url().includes('/indicators/2330/history?'))
     await page.goto(base + '/?symbol=2330&mode=daily')
     const data = await (await lines).json()
+    const chips = await (await chipsLoaded).json()
     for (const field of fields) await panel(field).waitFor()
     // The panels in order: 外資, 主力, (家數差), 投信, 自營商.
     const order = await page.locator('.volume-strip[data-panel]').evaluateAll(ps => ps.map(p => p.dataset.panel))
@@ -62,7 +66,8 @@ const fields = ['foreign_net', 'broker_net', 'trust_net', 'dealer_net']
     // 主力: the running sum, red and green parts, from the first day on screen.
     const broker = panel('broker_net')
     assert.equal(await broker.locator('path[data-trend]').count(), 2)
-    assert.match(await broker.locator('.trend-readout').innerText(), /^累計 [+−]?[\d,.]+ 張（自 \d{4}\/\d{2}\/\d{2}）$/)
+    const interval = /^區間累計 ([+−]?[\d,.]+) 張（(\d{4}\/\d{2}\/\d{2})–(\d{4}\/\d{2}\/\d{2})）(?:，至 (\d{4}\/\d{2}\/\d{2}) ([+−]?[\d,.]+) 張)?$/
+    assert.match(await broker.locator('.trend-readout').innerText(), interval)
     // The broker buys every day in the fixture: its sum rises above zero.
     const up = await points(broker.locator('path[data-trend="up"]'))
     assert.ok(up.length > 20 && up.at(-1)[1] < up[0][1])
@@ -95,7 +100,29 @@ const fields = ['foreign_net', 'broker_net', 'trust_net', 'dealer_net']
     await page.getByRole('button', {name: '1M', exact: true}).click()
     await page.waitForFunction(b => document.querySelector('.volume-strip[data-panel="broker_net"] .trend-readout')?.textContent !== b, before)
     const after = await broker.locator('.trend-readout').innerText()
-    assert.notEqual(after.match(/自 (.+)）/)[1], before.match(/自 (.+)）/)[1], `${before} / ${after}`)
+    assert.notEqual(after.match(/（(.+?)–/)[1], before.match(/（(.+?)–/)[1], `${before} / ${after}`)
+    // 主力's 區間累計 (on 1M, where the fixture has every day's 近1日 card): each
+    // day on screen as its card counts it, added up
+    // (2313 on 籌碼K線, 11/09–12/18: 9,261, where the raw shares give 9,277.75);
+    // a chosen day adds the sum up to it, the total staying the same.
+    const lotsText = n => (n < 0 ? '−' : n > 0 ? '+' : '') + (Math.abs(n) / 1000).toLocaleString('zh-TW', {maximumFractionDigits: 3})
+    const sumUpTo = (from, to) => chips.items.filter(p => p.date >= from.replaceAll('/', '-') && p.date <= to.replaceAll('/', '-'))
+      .reduce((s, p) => s + (p.broker?.find(w => w.period === 1)?.net_shares ?? 0), 0)
+    const whole = (await broker.locator('.trend-readout').innerText()).match(interval)
+    assert.equal(whole[4], undefined, 'the last day is chosen: no running part')
+    assert.equal(whole[1], lotsText(sumUpTo(whole[2], whole[3])), whole[0])
+    const bars = broker.locator('svg[role="img"]')
+    const box = await bars.boundingBox()
+    await bars.click({position: {x: box.width / 2, y: box.height / 2}})
+    const chosen = await broker.getAttribute('data-selected-date')
+    const part = (await broker.locator('.trend-readout').innerText()).match(interval)
+    assert.ok(part && part[4] === chosen.replaceAll('-', '/'), part?.[0])
+    assert.deepEqual(part.slice(1, 4), whole.slice(1, 4))
+    assert.equal(part[5], lotsText(sumUpTo(part[2], part[4])), part[0])
+    await bars.click({position: {x: box.width / 2, y: box.height / 2}})
+    await page.mouse.move(0, 0)
+    await page.waitForFunction(() => !document.querySelector('.volume-strip[data-panel="broker_net"] .trend-readout')?.textContent.includes('，至'))
+
     assert.deepEqual(errors, [])
     console.log(JSON.stringify({before, after}))
   } finally {
