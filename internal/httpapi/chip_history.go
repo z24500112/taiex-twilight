@@ -140,11 +140,13 @@ func (s *Server) chipHistory(w http.ResponseWriter, r *http.Request) {
 			if brokerRounding == "daily_lots" {
 				algorithm = analysis.BrokerIntervalLotVersion
 			}
+			// Every day's windows at once: equal to ranking each day and period
+			// alone, and many times faster over a whole history.
+			series := analysis.RankBrokerIntervalSeries(days, branches, kind, listed, chartChipPeriods, brokerRounding == "daily_lots")
 			for i := range items {
 				items[i].Broker = []analysis.ChipWindow{}
-				for _, period := range chartChipPeriods {
-					v := analysis.RankBrokerIntervalRounded(days, branches, kind, listed, i, period, brokerRounding == "daily_lots")
-					items[i].Broker = append(items[i].Broker, v.ChipWindow)
+				for k := range chartChipPeriods {
+					items[i].Broker = append(items[i].Broker, series[i][k].ChipWindow)
 				}
 			}
 		}
