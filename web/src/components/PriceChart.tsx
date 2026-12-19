@@ -482,7 +482,7 @@ function InteractivePriceChart({ strategyLink,holdingByDate = new Map(),holderBa
         : finiteNumber(row[field])
       const v = valueAt(selected), max = Math.max(1,...rows.map(r=>Math.abs(valueAt(r)??0))), h=60, base=30
       // Hovered, a chip panel reads the day as its 近1日 card counts it (籌碼K線's rounding); the bars keep the raw values.
-      const shown = field === 'broker_branch_counts' || field === 'volume' ? v : chipDayNet(field, v, chipDates.get(selected.date), holdingByDate.get(selected.date), selected.provisional)
+      const shown = field === 'broker_branch_counts' || field === 'volume' || field === 'dealer_net' ? v : chipDayNet(field, v, chipDates.get(selected.date), selected.provisional)
       const quantity = isCount ? v == null ? '—' : (v>0?'+':'')+v : field === 'volume' ? formatLots(v) : field === 'broker_net' ? formatNetLots(shown) : formatInstitutionLots(shown)
       const unit = isCount ? '家' : '張'
       // 外資／投信／自營商: the holdings (庫存) on a scale of their own spanning
@@ -503,8 +503,7 @@ function InteractivePriceChart({ strategyLink,holdingByDate = new Map(),holderBa
       const sumNow = lineOn && field === 'broker_net' ? sum[selectedIndex] ?? null : null
       const lineText = !lineOn ? '' : holdingKey ? `庫存 ${holdingLots(heldLots)} 張${heldRatio == null ? '' : `（${heldRatio.toFixed(2)}%）`}${holdingKey === 'foreign' ? '' : ' 估'}`
         : `累計 ${formatNetLots(sumNow)} 張（自 ${dateText(rows[0]?.date)}）`
-      const splitLots = (n: unknown) => { const v = finiteNumber(n as NullableNumber); return v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v / 1000).toLocaleString('zh-TW', {maximumFractionDigits: 3}) }
-      const dealerSplit = field === 'dealer_net' ? `自行買賣 ${splitLots(held?.dealer_self_lots ?? held?.dealer_self)} · 避險 ${splitLots(held?.dealer_hedge_lots ?? held?.dealer_hedge)}` : ''
+      const dealerSplit = field === 'dealer_net' ? `自行買賣 ${formatInstitutionLots(held?.dealer_self as NullableNumber)} · 避險 ${formatInstitutionLots(held?.dealer_hedge as NullableNumber)}` : ''
       const lineClip = plotId.replace(/[^a-zA-Z0-9_-]/g, '') + '-' + field
       const detail = isCount ? `買家數 ${counts?.buyers??'—'} 家 · 賣家數 ${counts?.sellers??'—'} 家` : ''
       let reason = ''

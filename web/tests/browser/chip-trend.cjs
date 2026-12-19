@@ -56,7 +56,7 @@ const fields = ['foreign_net', 'broker_net', 'trust_net', 'dealer_net']
     // 自營商: bars from the dealers' net, and their own trading and hedging.
     const dealer = panel('dealer_net')
     assert.ok(await dealer.locator('svg rect').count() > 20)
-    assert.match(await dealer.locator('.dealer-split').innerText(), /^自行買賣 [+−]?[\d,.]+ · 避險 [+−]?[\d,.]+$/)
+    assert.match(await dealer.locator('.dealer-split').innerText(), /^自行買賣 [+−]?[\d,]+ · 避險 [+−]?[\d,]+$/)
     assert.equal(await dealer.locator('.chip-history, [data-period]').count(), 0, 'no period cards on the dealer panel')
 
     // 主力: the running sum, red and green parts, from the first day on screen.
@@ -69,7 +69,7 @@ const fields = ['foreign_net', 'broker_net', 'trust_net', 'dealer_net']
     if (out) { fs.mkdirSync(out, {recursive: true}); for (const f of fields) await panel(f).locator('svg').screenshot({path: path.join(out, f + '.png')}) }
 
     // A panel's day reads as its 近1日 card counts it, so it can be checked
-    // against 籌碼K線 (user, 2026-12-19); the dealers' in whole lots.
+    // against 籌碼K線 (user, 2026-12-19); the dealers' raw net rounded to whole lots, as 籌碼K線 shows it.
     for (const field of ['foreign_net', 'broker_net', 'trust_net']) {
       const card = panel(field).locator('.chip-window[data-period="1"] > strong')
       await page.waitForFunction(el => !/^—/.test(el.textContent), await card.elementHandle())

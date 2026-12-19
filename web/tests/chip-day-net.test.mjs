@@ -14,11 +14,6 @@ test('外資／投信／主力 read the 近1日 window under the panel\'s roundi
 test('the raw value stands in until the chips arrive, for a day without a window and for a provisional day', () => {
   assert.equal(chipDayNet('broker_net', 2_548_581, undefined), 2_548_581)
   assert.equal(chipDayNet('broker_net', 2_548_581, { ...point, broker: windows(null) }), 2_548_581)
-  assert.equal(chipDayNet('foreign_net', 123, point, undefined, true), 123)
+  assert.equal(chipDayNet('foreign_net', 123, point, true), 123)
   assert.equal(chipDayNet('trust_net', null, undefined), null)
-})
-
-test('自營商 reads its whole-lot net', () => {
-  assert.equal(chipDayNet('dealer_net', 881_056, point, { dealer_net: 881_056, dealer_net_lots: 881_000 }), 881_000)
-  assert.equal(chipDayNet('dealer_net', 881_056, point, { dealer_net: 881_056 }), 881_056)
 })

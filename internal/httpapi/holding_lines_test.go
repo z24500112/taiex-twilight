@@ -49,13 +49,6 @@ func TestHoldingLines(t *testing.T) {
 		num("dealer") != 38.306 || num("dealer_self") != -23319 || num("dealer_hedge") != -38375 || num("dealer_net") != -61694 || num("issued") != 93076837 {
 		t.Fatal(fmt.Sprint(last))
 	}
-	// In whole lots, buys and sells each floored first: 14 − 75, own 7 − 30, hedging 7 − 45.
-	if num("dealer_net_lots") != -61000 || num("dealer_self_lots") != -23000 || num("dealer_hedge_lots") != -38000 {
-		t.Fatal(fmt.Sprint(last))
-	}
-	if first := items[0].(map[string]any); first["dealer_net_lots"].(float64) != 100000 || first["dealer_self_lots"] != nil {
-		t.Fatal(first)
-	}
 	// A day without a foreign holdings report has no foreign line point.
 	if first := items[0].(map[string]any); first["foreign"] != nil || first["dealer"].(float64) != 100 {
 		t.Fatal(first)

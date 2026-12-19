@@ -369,6 +369,7 @@ func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 	path := filepath.Join(s.WebDir, filepath.FromSlash(strings.TrimPrefix(filepath.Clean("/"+r.URL.Path), "/")))
 	info, e := os.Stat(path)
 	if e == nil && !info.IsDir() {
+		staticCache(w, r.URL.Path)
 		http.ServeFile(w, r, path)
 		return
 	}
@@ -376,7 +377,21 @@ func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	staticCache(w, "/index.html")
 	http.ServeFile(w, r, filepath.Join(s.WebDir, "index.html"))
+}
+
+// staticCache: the page and every file without a content hash in its name
+// are checked with the server on each visit (an unchanged one answers 304),
+// so a new build shows as soon as it is deployed (user, 2026-12-19: a tab
+// kept the previous build until reloaded). Vite's assets/ carry a hash of
+// their content in the name, never change under it, and are kept a year.
+func staticCache(w http.ResponseWriter, urlPath string) {
+	if strings.HasPrefix(urlPath, "/assets/") {
+		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		return
+	}
+	w.Header().Set("Cache-Control", "no-cache")
 }
 func (s *Server) health(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)

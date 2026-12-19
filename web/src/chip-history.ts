@@ -16,16 +16,16 @@ export function chipReason(window?: ChipWindow, provisional = false): string {
   const reasons:Record<string,string>={new_listing:'新掛牌，未滿計算期間',insufficient_history:'歷史資料未滿計算期間',missing_data:`缺少 ${window.missing_dates.length} 個交易日資料`,missing_shares:'缺少當日有效發行股數',not_applicable:'股本比例不適用',complete:''}
   return reasons[window.status]??'資料狀態待確認'
 }
-export type ChipDayField = 'foreign_net'|'trust_net'|'broker_net'|'dealer_net'
+export type ChipDayField = 'foreign_net'|'trust_net'|'broker_net'
 /** The day's net a chip panel reads out when hovered, counted as its 近1日
  *  card counts it, so it can be checked against 籌碼K線 (user, 2026-12-19):
  *  外資／投信／主力 the day's 近1日 window under the panel's method and
- *  rounding; 自營商, which has no cards, the day's buys and sells each
- *  floored to whole lots, then netted. Until those arrive, or where the day
- *  has none, the raw value the bars show. Shares. */
-export function chipDayNet(field:ChipDayField,raw:number|null,point?:ChipPoint,held?:Record<string,unknown>,provisional=false):number|null {
+ *  rounding. Until those arrive, or where the day has none, the raw value
+ *  the bars show. 自營商 has no cards: it reads its raw net, rounded to whole
+ *  lots on display as 籌碼K線 does (its month change on 2330 equals the
+ *  raw holdings rounded at each end, not lots floored day by day). Shares. */
+export function chipDayNet(field:ChipDayField,raw:number|null,point?:ChipPoint,provisional=false):number|null {
   const finite=(n:unknown)=>typeof n==='number'&&Number.isFinite(n)?n:null
-  if (field==='dealer_net') return finite(held?.dealer_net_lots)??raw
   if (provisional) return raw
   const participant=({foreign_net:'foreign',trust_net:'trust',broker_net:'broker'} as const)[field]
   return finite(point?.[participant]?.find(w=>w.period===1)?.net_shares)??raw
