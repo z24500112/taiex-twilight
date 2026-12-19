@@ -99,11 +99,19 @@ type Delivery struct {
 	Body     string    `json:"body"`
 	Sent     int       `json:"sent"`
 	Failed   int       `json:"failed"`
+	// Kinds are where it goes (KindBrowser, KindTelegram, KindDiscord); none
+	// is the browsers alone.
+	Kinds []string `json:"-"`
+	// Only, when set, is the one Telegram or Discord channel it goes to.
+	Only int64 `json:"-"`
 }
 
-// DeviceResult is how one browser took a push.
+// DeviceResult is how one browser, Telegram chat or Discord webhook took a
+// delivery: a browser by its subscription, the others by their channel.
 type DeviceResult struct {
-	Subscription int64  `json:"subscription"`
+	Subscription int64  `json:"subscription,omitempty"`
+	Channel      int64  `json:"channel,omitempty"`
+	Kind         string `json:"kind"`
 	Label        string `json:"label"`
 	Status       int    `json:"status,omitempty"`
 	OK           bool   `json:"ok"`
@@ -119,9 +127,11 @@ type payload struct {
 	Delivery int64  `json:"delivery"`
 }
 
-// Deliver records d and pushes it to each of the member's enabled browsers,
-// then records how each took it. A member without one still gets the record.
-func Deliver(ctx context.Context, s *store.Store, sender *webpush.Sender, d Delivery) (Delivery, error) {
+// Deliver records d and sends it where its kinds say: a push to each of the
+// member's enabled browsers, a message to each enabled Telegram chat and
+// Discord webhook; then records how each took it. A member with none still
+// gets the record.
+func Deliver(ctx context.Context, s *store.Store, sender *webpush.Sender, messenger *Messenger, d Delivery) (Delivery, error) {
 	hits, _ := json.Marshal(d.Hits)
 	if d.Hits == nil {
 		hits = []byte("[]")
@@ -134,7 +144,30 @@ func Deliver(ctx context.Context, s *store.Store, sender *webpush.Sender, d Deli
 		d.UserID, d.RuleID, d.RuleName, d.Date, dataAt, hits, d.Title, d.Body).Scan(&d.ID); err != nil {
 		return d, err
 	}
-	rows, err := s.DB.Query(ctx, `SELECT id,endpoint,p256dh,auth,label FROM notify_subscriptions WHERE user_id=$1 AND disabled_at IS NULL ORDER BY id`, d.UserID)
+	kinds := d.Kinds
+	if len(kinds) == 0 {
+		kinds = []string{KindBrowser}
+	}
+	browsers, others := false, []string{}
+	for _, k := range kinds {
+		if k == KindBrowser {
+			browsers = d.Only == 0
+		} else {
+			others = append(others, k)
+		}
+	}
+	channels := []channel{}
+	if len(others) > 0 && messenger != nil {
+		var err error
+		if channels, err = loadChannels(ctx, s, d.UserID, others, d.Only); err != nil {
+			return d, err
+		}
+	}
+	browserOnly := ""
+	if !browsers || sender == nil {
+		browserOnly = " AND false"
+	}
+	rows, err := s.DB.Query(ctx, `SELECT id,endpoint,p256dh,auth,label FROM notify_subscriptions WHERE user_id=$1 AND disabled_at IS NULL`+browserOnly+` ORDER BY id`, d.UserID)
 	if err != nil {
 		return d, err
 	}
@@ -161,8 +194,18 @@ func Deliver(ctx context.Context, s *store.Store, sender *webpush.Sender, d Deli
 		tag, topic = "notify-rule-"+strconv.FormatInt(*d.RuleID, 10), "rule"+strconv.FormatInt(*d.RuleID, 10)
 	}
 	body, _ := json.Marshal(payload{Title: d.Title, Body: d.Body, URL: "/?notify_delivery=" + strconv.FormatInt(d.ID, 10), Tag: tag, Delivery: d.ID})
-	results := make([]DeviceResult, len(devices))
+	results := make([]DeviceResult, len(devices)+len(channels))
 	var wg sync.WaitGroup
+	if len(channels) > 0 {
+		text := TextOf(d, messenger.Origin)
+		for i, c := range channels {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				results[len(devices)+i] = messenger.send(ctx, s, c, text)
+			}()
+		}
+	}
 	for i, v := range devices {
 		wg.Add(1)
 		go func() {
@@ -176,7 +219,7 @@ func Deliver(ctx context.Context, s *store.Store, sender *webpush.Sender, d Deli
 					r = sender.Send(ctx, v.sub, m)
 				}
 			}
-			results[i] = DeviceResult{Subscription: v.id, Label: v.label, Status: r.Status, OK: r.OK()}
+			results[i] = DeviceResult{Subscription: v.id, Kind: KindBrowser, Label: v.label, Status: r.Status, OK: r.OK()}
 			if r.Err != nil {
 				results[i].Error = r.Err.Error()
 			}

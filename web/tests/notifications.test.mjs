@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { browserLabel, testSteps, deliveryFromURL, deviceState, draftError, draftOf, fromTemplate, keyBytes, newDraft, presets, pushSupport, render,
+import { botTokenError, missingKinds, resultLabel, webhookError, browserLabel, testSteps, deliveryFromURL, deviceState, draftError, draftOf, fromTemplate, keyBytes, newDraft, presets, pushSupport, render,
   sameDraft, sampleMessage, scanTimes, templateError, universeOf, wire, withUniverse } from '../src/notifications.ts'
 import { clean, groupRoot } from '../src/conditions.ts'
 
@@ -66,7 +66,7 @@ test('a draft compares and goes out without the editor\'s keys', () => {
   assert.ok(sameDraft(d, edited, clean))
   assert.ok(!JSON.stringify(wire(edited, clean)).includes('_key'))
   assert.ok(!sameDraft(d, { ...edited, interval_minutes: 1 }, clean))
-  assert.deepEqual(Object.keys(draftOf(d)), ['name', 'enabled', 'definition', 'interval_minutes', 'start_time', 'end_time', 'title_template', 'body_template'])
+  assert.deepEqual(Object.keys(draftOf(d)), ['name', 'enabled', 'definition', 'interval_minutes', 'start_time', 'end_time', 'title_template', 'body_template', 'channels'])
 })
 
 test('browser helpers', () => {
@@ -106,4 +106,26 @@ test('通知測試 checks each step after the one before it', () => {
   assert.match(testSteps({...base, sent: {ok: false, error: '404'}})[3].note, /推播服務沒有收下：404/)
   assert.match(testSteps({...base, sent: {ok: true}, received: 'timeout'})[4].note, /30 秒內沒有收到/)
   assert.match(testSteps({...base, unsupported: '這個瀏覽器不支援網頁推播'})[0].note, /不支援/)
+})
+
+test('Telegram and Discord: what a member pastes, and the kinds a rule picks', () => {
+  const token = '123456789:' + 'A'.repeat(35)
+  assert.equal(botTokenError(token), '')
+  assert.match(botTokenError(''), /請貼上/)
+  assert.match(botTokenError('123:abc'), /格式不對/)
+  const hook = 'https://discord.com/api/webhooks/123456789012345678/' + 'h'.repeat(68)
+  assert.equal(webhookError(hook), '')
+  assert.equal(webhookError(hook + '?thread_id=123456789012345678'), '')
+  for (const bad of ['', 'discord.com/api/webhooks/123456789012345678/' + 'h'.repeat(68), 'https://discord.com/api/webhooks/1/x', hook + '/x', hook + '#x'])
+    assert.notEqual(webhookError(bad), '', bad)
+  const channel = {id: 1, kind: 'telegram', via: 'site', label: 'Telegram・小明', hint: '', created_at: '', last_success_at: null, failures: 0, last_error: '', disabled_at: null}
+  assert.deepEqual(missingKinds(['browser', 'telegram', 'discord'], 0, [channel]), ['browser', 'discord'])
+  assert.deepEqual(missingKinds(['telegram'], 1, [{...channel, disabled_at: '2026-12-19'}]), ['telegram'])
+  assert.equal(resultLabel({kind: 'discord', label: ''}), 'Discord')
+  // A rule from before Telegram and Discord goes to the browsers; the kinds keep their order.
+  const rule = newDraft()
+  delete rule.channels
+  assert.deepEqual(draftOf(rule).channels, ['browser'])
+  assert.deepEqual(draftOf({...newDraft(), channels: ['discord', 'browser']}).channels, ['browser', 'discord'])
+  assert.match(draftError({...newDraft(), channels: []}), /至少選一個通知管道/)
 })

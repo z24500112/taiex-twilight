@@ -31,15 +31,25 @@ type notifyInput struct {
 	End        string                    `json:"end_time"`
 	Title      string                    `json:"title_template"`
 	Body       string                    `json:"body_template"`
+	// Channels are the kinds the rule sends to; a page from before Telegram
+	// and Discord sends none, which is the browsers.
+	Channels []string `json:"channels"`
 }
 
 func (in notifyInput) rule() notify.Rule {
+	channels := in.Channels
+	if channels == nil {
+		channels = []string{notify.KindBrowser}
+	}
+	if kinds, err := notify.NormalizeKinds(channels); err == nil {
+		channels = kinds
+	}
 	return notify.Rule{Name: strings.TrimSpace(in.Name), Enabled: in.Enabled, Definition: in.Definition, Interval: in.Interval,
-		Start: in.Start, End: in.End, Title: strings.TrimSpace(in.Title), Body: strings.TrimSpace(in.Body)}
+		Start: in.Start, End: in.End, Title: strings.TrimSpace(in.Title), Body: strings.TrimSpace(in.Body), Channels: channels}
 }
 
 const notifyRuleJSON = `jsonb_build_object('id',r.id,'name',r.name,'enabled',r.enabled,'definition',r.definition,'interval_minutes',r.interval_minutes,
-	'start_time',r.start_time,'end_time',r.end_time,'title_template',r.title_template,'body_template',r.body_template,
+	'start_time',r.start_time,'end_time',r.end_time,'title_template',r.title_template,'body_template',r.body_template,'channels',r.channels,
 	'last_scan_at',r.last_scan_at,'last_data_at',r.last_data_at,'last_scan_ms',r.last_scan_ms,'last_scan_total',r.last_scan_total,
 	'last_scan_matched',r.last_scan_matched,'last_scan_note',r.last_scan_note,
 	'today_hits',(SELECT count(*) FROM notify_hits h WHERE h.rule_id=r.id AND h.date=(now() AT TIME ZONE 'Asia/Taipei')::date),
@@ -163,12 +173,13 @@ func (s *Server) notifyRuleSave(w http.ResponseWriter, r *http.Request) {
 	status := 200
 	if r.Method == http.MethodPut {
 		_, err = tx.Exec(ctx, `UPDATE notify_rules SET name=$3,enabled=$4,definition=$5,interval_minutes=$6,start_time=$7,end_time=$8,title_template=$9,body_template=$10,
-			last_scan_note=CASE WHEN $4 THEN last_scan_note ELSE '' END,updated_at=now() WHERE id=$1 AND user_id=$2`,
-			id, u.ID, rule.Name, rule.Enabled, rule.Definition, rule.Interval, rule.Start, rule.End, rule.Title, rule.Body)
+			channels=$11,last_scan_note=CASE WHEN $4 THEN last_scan_note ELSE '' END,updated_at=now() WHERE id=$1 AND user_id=$2`,
+			id, u.ID, rule.Name, rule.Enabled, rule.Definition, rule.Interval, rule.Start, rule.End, rule.Title, rule.Body, kindsJSON(rule.Channels))
 	} else {
 		status = 201
-		err = tx.QueryRow(ctx, `INSERT INTO notify_rules(user_id,name,enabled,definition,interval_minutes,start_time,end_time,title_template,body_template)
-			VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id`, u.ID, rule.Name, rule.Enabled, rule.Definition, rule.Interval, rule.Start, rule.End, rule.Title, rule.Body).Scan(&id)
+		err = tx.QueryRow(ctx, `INSERT INTO notify_rules(user_id,name,enabled,definition,interval_minutes,start_time,end_time,title_template,body_template,channels)
+			VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id`, u.ID, rule.Name, rule.Enabled, rule.Definition, rule.Interval, rule.Start, rule.End, rule.Title, rule.Body,
+			kindsJSON(rule.Channels)).Scan(&id)
 	}
 	if err == nil {
 		err = tx.Commit(ctx)
@@ -330,7 +341,7 @@ func (s *Server) notifyTest(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	now := time.Now().In(taipeiZone())
-	d, err := notify.Deliver(ctx, s.S, sender, notify.Delivery{UserID: u.ID, RuleName: "測試通知", Date: now.Format(time.DateOnly), DataAt: now,
+	d, err := notify.Deliver(ctx, s.S, sender, nil, notify.Delivery{UserID: u.ID, RuleName: "測試通知", Date: now.Format(time.DateOnly), DataAt: now,
 		Title: "測試通知", Body: "通知設定已可推播到這個瀏覽器（" + now.Format("15:04:05") + "）"})
 	if err != nil {
 		s.dbError(w, err)

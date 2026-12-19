@@ -51,6 +51,8 @@ type Rule struct {
 	End        string                    `json:"end_time"`
 	Title      string                    `json:"title_template"`
 	Body       string                    `json:"body_template"`
+	// Channels are the kinds it sends to (KindBrowser, KindTelegram, KindDiscord).
+	Channels []string `json:"channels"`
 }
 
 // clock reads HH:MM as minutes from midnight.
@@ -83,6 +85,9 @@ func (r Rule) Validate() error {
 		return fmt.Errorf("名稱須為 1～64 個字")
 	}
 	if err := r.Definition.ValidateLive(); err != nil {
+		return err
+	}
+	if _, err := NormalizeKinds(r.Channels); err != nil {
 		return err
 	}
 	if !slices.Contains(Intervals, r.Interval) {

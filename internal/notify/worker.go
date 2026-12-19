@@ -31,6 +31,8 @@ type Worker struct {
 	Origin string
 	// Sender pushes; Run makes it from the stored keys when it is nil.
 	Sender *webpush.Sender
+	// Messenger sends to Telegram and Discord; Run makes one when it is nil.
+	Messenger *Messenger
 	// Now is the clock, time.Now by default.
 	Now func() time.Time
 	// Parallel is how many stocks a scan loads at once.
@@ -87,8 +89,11 @@ func (w *Worker) Run(ctx context.Context) error {
 			return err
 		}
 	}
+	if w.Messenger == nil {
+		w.Messenger = &Messenger{Vault: w.Vault, Origin: w.Origin}
+	}
 	last := time.Time{}
-	beat, pruned := time.Time{}, time.Time{}
+	beat, pruned, linked := time.Time{}, time.Time{}, time.Time{}
 	for ctx.Err() == nil {
 		now := w.now().In(realtime.Taipei)
 		minute := now.Truncate(time.Minute)
@@ -106,6 +111,13 @@ func (w *Worker) Run(ctx context.Context) error {
 			if _, err := w.S.DB.Exec(ctx, `INSERT INTO settings(key,value) VALUES('notify-worker',jsonb_build_object('parallel',$1::int))
 				ON CONFLICT (key) DO UPDATE SET value=excluded.value,updated_at=now()`, w.parallel()); err != nil && ctx.Err() == nil {
 				log.Printf("notify: %v", err)
+			}
+		}
+		// A member may press the site bot's 開始 after leaving the page.
+		if time.Since(linked) > time.Minute {
+			linked = time.Now()
+			if err := w.Messenger.ProcessUpdates(ctx, w.S); err != nil && ctx.Err() == nil {
+				log.Printf("notify: telegram: %v", err)
 			}
 		}
 		if time.Since(pruned) > time.Hour {
@@ -160,7 +172,7 @@ func tradingDay(ctx context.Context, s *store.Store, date string) (bool, error) 
 
 // enabledRules are the enabled rules, oldest first.
 func enabledRules(ctx context.Context, s *store.Store) ([]Rule, []time.Time, error) {
-	rows, err := s.DB.Query(ctx, `SELECT id,user_id,name,definition,interval_minutes,start_time,end_time,title_template,body_template,coalesce(last_scan_at,'1970-01-01T00:00:00Z'::timestamptz)
+	rows, err := s.DB.Query(ctx, `SELECT id,user_id,name,definition,interval_minutes,start_time,end_time,title_template,body_template,channels,coalesce(last_scan_at,'1970-01-01T00:00:00Z'::timestamptz)
  FROM notify_rules r WHERE enabled AND EXISTS(SELECT 1 FROM users u WHERE u.id=r.user_id AND u.status='active') ORDER BY id`)
 	if err != nil {
 		return nil, nil, err
@@ -169,9 +181,12 @@ func enabledRules(ctx context.Context, s *store.Store) ([]Rule, []time.Time, err
 	out, scanned := []Rule{}, []time.Time{}
 	for rows.Next() {
 		var r Rule
-		var def []byte
+		var def, kinds []byte
 		var at time.Time
-		if err := rows.Scan(&r.ID, &r.UserID, &r.Name, &def, &r.Interval, &r.Start, &r.End, &r.Title, &r.Body, &at); err != nil {
+		if err := rows.Scan(&r.ID, &r.UserID, &r.Name, &def, &r.Interval, &r.Start, &r.End, &r.Title, &r.Body, &kinds, &at); err != nil {
+			return nil, nil, err
+		}
+		if err := json.Unmarshal(kinds, &r.Channels); err != nil {
 			return nil, nil, err
 		}
 		if err := json.Unmarshal(def, &r.Definition); err != nil {
@@ -364,7 +379,8 @@ func (w *Worker) scanRule(ctx context.Context, r Rule, date string, live *resear
 	}
 	msg := Message{Rule: r.Name, Time: live.Time.In(realtime.Taipei), Hits: fresh}
 	id := r.ID
-	d, err := Deliver(ctx, w.S, w.Sender, Delivery{UserID: r.UserID, RuleID: &id, RuleName: r.Name, Date: date, DataAt: live.Time, Hits: fresh, Title: Render(r.Title, msg), Body: Render(r.Body, msg)})
+	d, err := Deliver(ctx, w.S, w.Sender, w.Messenger, Delivery{UserID: r.UserID, RuleID: &id, RuleName: r.Name, Date: date, DataAt: live.Time, Hits: fresh,
+		Title: Render(r.Title, msg), Body: Render(r.Body, msg), Kinds: r.Channels})
 	scan.Delivery = d.ID
 	if d.ID != 0 {
 		symbols := []string{}

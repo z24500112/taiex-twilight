@@ -6,17 +6,50 @@ import type {Condition,Operand} from './conditions'
 import type {NotifyUniverse} from './pine-notify'
 
 export type NotifyDefinition = NotifyUniverse & {condition:Condition;sort:Operand;descending:boolean}
+export type NotifyKind = 'browser'|'telegram'|'discord'
 export type NotifyDraft = {name:string;enabled:boolean;definition:NotifyDefinition;interval_minutes:number
-  start_time:string;end_time:string;title_template:string;body_template:string}
+  start_time:string;end_time:string;title_template:string;body_template:string;channels:NotifyKind[]}
 export type NotifyRule = NotifyDraft & {id:number;last_scan_at:string|null;last_data_at:string|null;last_scan_ms:number|null
   last_scan_total:number|null;last_scan_matched:number|null;last_scan_note:string;today_hits:number}
 export type NotifyHit = {symbol:string;name:string;close?:number;change_rate?:number
   operands?:{operand:Operand;value:unknown;unit?:string}[]}
 export type NotifyDelivery = {id:number;rule_id:number|null;rule_name:string;date:string;data_at:string|null;title:string;body:string
   count:number;sent:number;failed:number;created_at:string;symbols?:NotifyHit[]
-  results?:{subscription:number;label:string;status?:number;ok:boolean;error?:string}[]}
+  results?:{subscription?:number;channel?:number;kind?:NotifyKind;label:string;status?:number;ok:boolean;error?:string}[]}
 export type NotifyDevice = {id:number;endpoint:string;label:string;created_at:string;updated_at:string;last_success_at:string|null
   failures:number;last_error:string;disabled_at:string|null}
+/** A Telegram chat (through the site's bot or the member's own) or a Discord webhook. */
+export type NotifyChannel = {id:number;kind:'telegram'|'discord';via:''|'site'|'own';label:string;hint:string;created_at:string
+  last_success_at:string|null;failures:number;last_error:string;disabled_at:string|null}
+export type ChannelList = {items:NotifyChannel[];limit:number;site_bot:{available:boolean;username?:string};link_minutes:number;list_max:number}
+
+export const kinds:NotifyKind[] = ['browser','telegram','discord']
+export const kindLabels:Record<NotifyKind,string> = {browser:'瀏覽器推播',telegram:'Telegram',discord:'Discord'}
+/** Where a delivery went, in the history: a browser or a channel's own name. */
+export function resultLabel(r:{kind?:NotifyKind;label:string}):string {
+  return r.label||(r.kind?kindLabels[r.kind]:'裝置')
+}
+/** A pasted Discord webhook address, its shape checked before it is sent;
+ *  the server takes Discord's own hosts only. */
+export function webhookError(url:string):string {
+  const text=url.trim()
+  if (!text) return '請貼上 Webhook 網址'
+  if (!/^https?:\/\/[^/?#@]+\/api(?:\/v\d+)?\/webhooks\/\d{5,25}\/[A-Za-z0-9_-]{20,120}(?:\?thread_id=\d{5,25})?$/.test(text))
+    return 'Webhook 網址格式不對：在 Discord 頻道的「編輯頻道 › 整合 › Webhook」按「複製 Webhook 網址」後貼上'
+  return ''
+}
+/** A pasted bot token, checked before it is sent. */
+export function botTokenError(token:string):string {
+  const text=token.trim()
+  if (!text) return '請貼上機器人權杖'
+  if (!/^\d{5,16}:[A-Za-z0-9_-]{30,64}$/.test(text)) return '機器人權杖格式不對：應像「123456789:AA…」，由 BotFather 建立機器人時提供'
+  return ''
+}
+/** The kinds a rule sends to that the member has nowhere to send yet. */
+export function missingKinds(chosen:NotifyKind[],devices:number,channels:NotifyChannel[]):NotifyKind[] {
+  const has=(k:NotifyKind)=>k==='browser'?devices>0:channels.some(c=>c.kind===k&&!c.disabled_at)
+  return chosen.filter(k=>!has(k))
+}
 
 export const intervals = [1,3,5,10,15]
 export const placeholders = ['規則名稱','檔數','時間','名單','第一檔','第一檔價格','第一檔漲跌幅']
@@ -40,7 +73,7 @@ export const presets:{id:string;label:string;condition:Condition}[] = [
 export const newDraft = ():NotifyDraft => ({name:'新的通知規則',enabled:false,
   definition:{markets:['twse','tpex'],symbols:[],include_etf:false,watch_only:false,
     condition:{op:'and',children:[structuredClone(presets[0].condition)]},sort:{field:'change_rate'},descending:true},
-  interval_minutes:5,start_time:sessionOpen,end_time:sessionClose,title_template:defaultTitle,body_template:defaultBody})
+  interval_minutes:5,start_time:sessionOpen,end_time:sessionClose,title_template:defaultTitle,body_template:defaultBody,channels:['browser']})
 
 /** The scope part of a definition, for UniversePicker. */
 export function universeOf(d:NotifyDefinition):NotifyUniverse {
@@ -64,7 +97,8 @@ export function fromTemplate(definition:Record<string,any>):NotifyDefinition {
 /** What the page edits of a rule, in the order it is sent. */
 export const draftOf = (rule:NotifyDraft):NotifyDraft => ({name:rule.name,enabled:rule.enabled,
   definition:{...universeOf(rule.definition),condition:rule.definition.condition,sort:rule.definition.sort,descending:rule.definition.descending},
-  interval_minutes:rule.interval_minutes,start_time:rule.start_time,end_time:rule.end_time,title_template:rule.title_template,body_template:rule.body_template})
+  interval_minutes:rule.interval_minutes,start_time:rule.start_time,end_time:rule.end_time,title_template:rule.title_template,body_template:rule.body_template,
+  channels:kinds.filter(k=>(rule.channels??['browser']).includes(k))})
 export const sameDraft = (a:NotifyDraft,b:NotifyDraft,clean:(c:Condition)=>Condition) =>
   JSON.stringify(wire(a,clean))===JSON.stringify(wire(b,clean))
 /** The draft as the server takes it: the editor's keys stripped from the condition. */
@@ -92,6 +126,7 @@ export function draftError(d:NotifyDraft):string {
   const u=universeOf(d.definition)
   if (!u.markets.length) return '請至少選擇一個市場'
   if (u.watch_only&&u.watch_group_ids&&!u.watch_group_ids.length) return '請至少選擇一個自選群組'
+  if (!d.channels.length) return '請至少選一個通知管道'
   if (!intervals.includes(d.interval_minutes)) return '請選擇掃描頻率'
   const start=minutes(d.start_time),end=minutes(d.end_time)
   if (!(start>=minutes(sessionOpen)&&end<=minutes(sessionClose)&&start<=end)) return '時段須在 09:00～13:30 之間，開始不晚於結束'
@@ -175,11 +210,11 @@ export function testSteps(f:TestFacts):TestStep[] {
   add('瀏覽器支援網頁推播',f.unsupported?'fail':'ok',f.unsupported||'支援')
   add('已允許本站的通知',f.permission==='granted'?'ok':'fail',f.permission==='granted'?'已允許'
     :f.permission==='denied'?'瀏覽器封鎖了本站的通知：在網址列左側的網站設定把「通知」改為允許，再測一次。'
-    :'還沒允許：到「這個瀏覽器與裝置」按「在這個瀏覽器啟用通知」。')
+    :'還沒允許：到「通知方式 › 瀏覽器推播」按「在這個瀏覽器啟用通知」。')
   const d=f.device
   add('這個瀏覽器已登記',d===undefined?'wait':d&&!d.disabled_at?'ok':'fail',d===undefined?'讀取中…'
-    :d===null?'還沒登記：到「這個瀏覽器與裝置」按「在這個瀏覽器啟用通知」。'
-    :d.disabled_at?`推播已停用（${deviceState(d)}）：到「這個瀏覽器與裝置」重新啟用。`:`已登記為「${d.label||'這個瀏覽器'}」`)
+    :d===null?'還沒登記：到「通知方式 › 瀏覽器推播」按「在這個瀏覽器啟用通知」。'
+    :d.disabled_at?`推播已停用（${deviceState(d)}）：到「通知方式 › 瀏覽器推播」重新啟用。`:`已登記為「${d.label||'這個瀏覽器'}」`)
   const s=f.sent
   add('伺服器送出推播',s===null?'todo':s==='sending'?'wait':s.ok?'ok':'fail',s===null?'按「開始測試」送一則測試通知'
     :s==='sending'?'送出中…':s.ok?'瀏覽器的推播服務已收下':`推播服務沒有收下：${s.error||'原因不明'}`)

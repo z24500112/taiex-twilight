@@ -16,6 +16,7 @@ import (
 	"time"
 	"twstock/internal/analysis"
 	"twstock/internal/mailer"
+	"twstock/internal/notify"
 	"twstock/internal/pinescreen"
 	"twstock/internal/security"
 	"twstock/internal/store"
@@ -50,6 +51,9 @@ type Server struct {
 	// notifySender pushes the 通知設定 test notifications (notify.go).
 	notifyMu     sync.Mutex
 	notifySender *webpush.Sender
+	// NotifyMessenger sends to Telegram and Discord; a default one when nil
+	// (tests point it at stand-in services).
+	NotifyMessenger *notify.Messenger
 }
 type identity struct {
 	ID                        int64
@@ -157,6 +161,16 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/v1/notify/universe", s.protect(s.notifyUniverse))
 	mux.HandleFunc("GET /api/v1/notify/key", s.protect(s.notifyKey))
 	mux.HandleFunc("GET /api/v1/notify/subscriptions", s.protect(s.notifySubscriptions))
+	mux.HandleFunc("GET /api/v1/notify/channels", s.protect(s.notifyChannels))
+	mux.HandleFunc("POST /api/v1/notify/channels/discord", s.protect(s.notifyDiscordAdd))
+	mux.HandleFunc("POST /api/v1/notify/channels/telegram", s.protect(s.notifyTelegramAdd))
+	mux.HandleFunc("POST /api/v1/notify/channels/telegram/chats", s.protect(s.notifyTelegramChats))
+	mux.HandleFunc("POST /api/v1/notify/channels/telegram/link", s.protect(s.notifyTelegramLink))
+	mux.HandleFunc("GET /api/v1/notify/channels/telegram/link/{code}", s.protect(s.notifyTelegramLinkState))
+	mux.HandleFunc("DELETE /api/v1/notify/channels/{id}", s.protect(s.notifyChannelDelete))
+	mux.HandleFunc("POST /api/v1/notify/channels/{id}/test", s.protect(s.notifyChannelTest))
+	mux.HandleFunc("PUT /api/v1/notify/telegram-bot", s.protect(s.notifyTelegramBotSet))
+	mux.HandleFunc("DELETE /api/v1/notify/telegram-bot", s.protect(s.notifyTelegramBotDelete))
 	mux.HandleFunc("POST /api/v1/notify/subscriptions", s.protect(s.notifySubscribe))
 	mux.HandleFunc("DELETE /api/v1/notify/subscriptions/{id}", s.protect(s.notifyUnsubscribe))
 	mux.HandleFunc("POST /api/v1/notify/test", s.protect(s.notifyTest))

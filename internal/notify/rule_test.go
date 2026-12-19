@@ -10,7 +10,7 @@ import (
 )
 
 func testRule() Rule {
-	return Rule{Name: "布林上軌突破", Interval: 5, Start: "09:00", End: "13:30", Title: DefaultTitle, Body: DefaultBody,
+	return Rule{Name: "布林上軌突破", Interval: 5, Start: "09:00", End: "13:30", Title: DefaultTitle, Body: DefaultBody, Channels: []string{KindBrowser},
 		Definition: research.ScreenDefinition{Markets: []string{"twse", "tpex"}, Symbols: []string{},
 			Condition: research.Condition{Op: "cross_up", Left: research.Operand{Field: "close"}, Right: research.Operand{Field: "boll_upper"}},
 			Sort:      research.Operand{Field: "change_rate"}, Descending: true}}

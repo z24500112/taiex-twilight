@@ -1,9 +1,10 @@
-import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
+import {useCallback,useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
 import {api,fmt,post,timeText,type Row} from '../api'
 import {clean,conditionError,groupRoot,operandText,formatConditionValue,type Condition} from '../conditions'
-import {browserLabel,deviceState,draftError,draftOf,fromTemplate,intervals,keyBytes,newDraft,placeholders,presets,pushSupport,
-  receiveSeconds,render,sameDraft,sampleMessage,scanTimes,sortChoices,testSteps,universeOf,wire,withUniverse,
-  type NotifyDelivery,type NotifyDevice,type NotifyDraft,type NotifyRule,type TestFacts} from '../notifications'
+import {botTokenError,browserLabel,deviceState,draftError,draftOf,fromTemplate,intervals,keyBytes,kindLabels,kinds,missingKinds,newDraft,placeholders,presets,pushSupport,
+  receiveSeconds,render,resultLabel,sameDraft,sampleMessage,scanTimes,sortChoices,testSteps,universeOf,webhookError,wire,withUniverse,
+  type ChannelList,type NotifyChannel,type NotifyDelivery,type NotifyDevice,type NotifyDraft,type NotifyRule,type TestFacts} from '../notifications'
+import {useAuth} from './AuthContext'
 import {universeError} from '../pine-notify'
 import {ConditionEditor} from './ConditionEditor'
 import {useConfirm} from './ConfirmDialog'
@@ -12,7 +13,9 @@ import {UniversePicker} from './UniversePicker'
 import './PineNotify.css'
 import './Notifications.css'
 
-type Tab = 'rules'|'devices'|'test'|'history'
+type Tab = 'rules'|'methods'|'test'|'history'
+// 通知方式 (user, 2026-12-19: one place for the browsers, Telegram and Discord).
+type Method = 'browser'|'telegram'|'discord'
 type Counted = {total:number;date:string}
 
 /** 通知設定: rules scanned on the live quotes during the session, the
@@ -21,8 +24,10 @@ type Counted = {total:number;date:string}
 export default function Notifications({notify,openStock,delivery}:{notify:(text:string)=>void;openStock:(symbol:string,date:string)=>void;delivery:number}) {
   const [tab,setTab]=useState<Tab>(delivery?'history':'rules')
   const [opened,setOpened]=useState(delivery)
+  const [method,setMethod]=useState<Method>('browser')
   useEffect(()=>{if(delivery){setTab('history');setOpened(delivery)}},[delivery])
-  const tabs:[Tab,string][]=[['rules','通知規則'],['devices','這個瀏覽器與裝置'],['test','通知測試'],['history','通知紀錄']]
+  const tabs:[Tab,string][]=[['rules','通知規則'],['methods','通知方式'],['test','通知測試'],['history','通知紀錄']]
+  const openMethod=(m:Method)=>{setMethod(m);setTab('methods')}
   return <>
     <div className="notice notify-intro"><div>
       <p>設定條件與市場範圍，盤中依你選的頻率掃描。股票從不符合變成符合時，把當次新符合的股票合併成一則通知，推播到你啟用的瀏覽器；Windows 上的 Chrome、Edge 會顯示成 Windows 通知。同一條規則、同一檔股票，一天只通知一次。</p>
@@ -32,14 +37,16 @@ export default function Notifications({notify,openStock,delivery}:{notify:(text:
       {tabs.map(([id,label])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{label}</button>)}
     </div>
     {tab==='rules'&&<Rules notify={notify}/>}
-    {tab==='devices'&&<Devices notify={notify} onTest={()=>setTab('test')}/>}
-    {tab==='test'&&<NotifyTest onDevices={()=>setTab('devices')}/>}
+    {tab==='methods'&&<Methods method={method} onMethod={setMethod} notify={notify} onTest={()=>setTab('test')}/>}
+    {tab==='test'&&<NotifyTest onDevices={()=>openMethod('browser')} onChannels={()=>openMethod('telegram')}/>}
     {tab==='history'&&<History opened={opened} onOpen={setOpened} openStock={openStock}/>}
   </>
 }
 
 function Rules({notify}:{notify:(text:string)=>void}) {
   const list=useResource<Row>('/notify/rules',30000)
+  // Where the member can be reached, to say which picked channel has nowhere to go.
+  const reach=useResource<{items:NotifyDevice[]}>('/notify/subscriptions',60000), channelList=useResource<ChannelList>('/notify/channels',60000)
   const catalog=useResource<Row>('/rule-fields'), templates=useResource<Row>('/screeners')
   const [selected,setSelected]=useState<number|null>(null)
   const [rule,setRule]=useState<NotifyRule|null>(null)
@@ -167,6 +174,19 @@ function Rules({notify}:{notify:(text:string)=>void}) {
         <div className="notify-chips" aria-label="插入到內容">{placeholders.map(p=><button key={p} type="button" onClick={()=>insert('body_template',p)}>{'{'+p+'}'}</button>)}</div>
         <div className="notify-preview" aria-label="通知預覽"><b>{render(draft.title_template,sample)}</b><span>{render(draft.body_template,sample)}</span><small>預覽（示範資料）</small></div>
 
+        <h3>送到哪裡</h3>
+        <div className="notify-kinds" role="group" aria-label="通知管道">
+          {kinds.map(k=><label key={k} className="notify-inline"><input type="checkbox" checked={draft.channels.includes(k)}
+            onChange={e=>setDraft({...draft,channels:kinds.filter(x=>x===k?e.target.checked:draft.channels.includes(x))})}/>{kindLabels[k]}</label>)}
+        </div>
+        {(()=>{
+          if (!reach.data||!channelList.data) return null
+          const missing=missingKinds(draft.channels,reach.data.items.filter(d=>!d.disabled_at).length,channelList.data.items)
+          return missing.length>0&&<p className="small-note notify-warn" role="status">{missing.map(k=>kindLabels[k]).join('、')} 還沒有可用的{missing.length>1?'管道':missing[0]==='browser'?'瀏覽器':'聊天室'}：
+            到「通知方式」加入，否則收不到。</p>
+        })()}
+        <p className="small-note">Telegram 與 Discord 的訊息除了標題與內容，另外附上當次新符合的完整名單（依排序，最多 {channelList.data?.list_max??30} 檔，含價格與漲跌幅）。</p>
+
         <div className="screener-actions notify-actions">
           <button className="primary" disabled={busy||!!invalid||(!dirty&&!!selected)} title={invalid} onClick={()=>void save()}>{selected?'儲存':'建立規則'}</button>
           {!!selected&&<button disabled={busy||!!invalid} onClick={()=>void save({enabled:!draft.enabled})}>{draft.enabled?'停用規則':(dirty?'儲存並啟用':'啟用規則')}</button>}
@@ -205,7 +225,7 @@ function useThisBrowser() {
   return {devices,items,endpoint,setEndpoint,permission,setPermission,unsupported,mine,device}
 }
 
-function Devices({notify,onTest}:{notify:(text:string)=>void;onTest:()=>void}) {
+function Devices({notify,onTest,onChange}:{notify:(text:string)=>void;onTest:()=>void;onChange:()=>void}) {
   const {devices,items,endpoint,setEndpoint,permission,setPermission,unsupported,mine}=useThisBrowser()
   const [busy,setBusy]=useState(false),[error,setError]=useState('')
   const [ask,confirmDialog]=useConfirm()
@@ -231,7 +251,7 @@ function Devices({notify,onTest}:{notify:(text:string)=>void;onTest:()=>void}) {
     const json=subscription.toJSON()
     await post('/notify/subscriptions',{endpoint:subscription.endpoint,p256dh:json.keys?.p256dh,auth:json.keys?.auth,label:browserLabel(navigator.userAgent)})
     setEndpoint(subscription.endpoint)
-    await devices.reload()
+    await devices.reload();onChange()
     notify('這個瀏覽器已啟用通知，可以到「通知測試」確認收不收得到')
   })
   const remove=async (device:NotifyDevice) => {
@@ -243,7 +263,7 @@ function Devices({notify,onTest}:{notify:(text:string)=>void;onTest:()=>void}) {
         setEndpoint('')
       }
       await api('/notify/subscriptions/'+device.id,{method:'DELETE'})
-      await devices.reload()
+      await devices.reload();onChange()
     })
   }
   const state=unsupported?unsupported
@@ -251,28 +271,258 @@ function Devices({notify,onTest}:{notify:(text:string)=>void;onTest:()=>void}) {
     : mine&&!mine.disabled_at?'這個瀏覽器已啟用通知。'
     : mine?'這個瀏覽器的推播已停用：'+deviceState(mine)+'。按下方按鈕重新啟用。'
     : '這個瀏覽器還沒有啟用通知。'
-  return <section className="panel notify-devices" aria-label="這個瀏覽器與裝置">
+  const tone=unsupported||permission==='denied'||mine?.disabled_at?'off':mine?'ok':''
+  return <section className="panel notify-devices" aria-label="瀏覽器推播">
     {confirmDialog}
     {error&&<p className="notice error" role="alert">{error}</p>}
-    <p className={unsupported||permission==='denied'?'notice error':'notice'} role="status">{state}</p>
-    <div className="screener-actions">
-      <button className="primary" disabled={busy||!!unsupported||permission==='denied'} onClick={()=>void enable()}>{mine&&!mine.disabled_at?'重新登記這個瀏覽器':'在這個瀏覽器啟用通知'}</button>
-      <button disabled={busy} onClick={onTest}>通知測試</button>
+    <div className={'notify-hero '+tone}>
+      <span className="notify-method-icon" aria-hidden>{methodIcons.browser}</span>
+      <div><b role="status">{state}</b><p>Windows 上的 Chrome、Edge 會把通知顯示成 Windows 通知；每台電腦、每個瀏覽器各啟用一次，最多 20 個。</p></div>
+      <div className="screener-actions">
+        <button className="primary" disabled={busy||!!unsupported||permission==='denied'} onClick={()=>void enable()}>{mine&&!mine.disabled_at?'重新登記這個瀏覽器':'在這個瀏覽器啟用通知'}</button>
+        <button disabled={busy} onClick={onTest}>通知測試</button>
+      </div>
     </div>
-    <ul className="notify-tips">
-      <li>每台電腦、每個瀏覽器都要各自啟用一次；最多登記 20 個。</li>
-      <li>瀏覽器要在執行中才收得到，分頁可以關掉。Chrome 與 Edge 關閉視窗後仍可在背景執行（設定「關閉後繼續執行背景應用程式」）。</li>
-      <li>Windows 的「專注」或「勿擾」會把通知收進通知中心，不會跳出。</li>
-      <li>點通知會打開那一則的完整名單。</li>
-    </ul>
+    <details className="notify-more">
+      <summary>收不到通知時</summary>
+      <ul className="notify-tips">
+        <li>瀏覽器要在執行中才收得到，分頁可以關掉。Chrome 與 Edge 關閉視窗後仍可在背景執行（設定「關閉後繼續執行背景應用程式」）。</li>
+        <li>Windows 的「專注」或「勿擾」會把通知收進通知中心，不會跳出。</li>
+        <li>到「通知測試」可以一步一步找出卡在哪裡。</li>
+      </ul>
+    </details>
     <h3>已登記的裝置</h3>
-    {items.length?<div className="table-scroll"><table className="notify-runs"><thead><tr><th>裝置</th><th>登記時間</th><th>最近送達</th><th>狀態</th><th/></tr></thead><tbody>
-      {items.map(d=><tr key={d.id} className={d.endpoint===endpoint?'selected':''}>
-        <td>{d.label||'瀏覽器'}{d.endpoint===endpoint&&<small className="notify-this"> （這個瀏覽器）</small>}</td>
-        <td>{timeText(d.created_at)}</td><td>{d.last_success_at?timeText(d.last_success_at):'—'}</td>
-        <td className={d.disabled_at||d.failures?'notify-warn':''}>{deviceState(d)}</td>
-        <td><button disabled={busy} onClick={()=>void remove(d)}>移除</button></td>
-      </tr>)}</tbody></table></div>:<p className="small-note">還沒有登記的裝置。</p>}
+    {items.length?<ul className="notify-method-list">
+      {items.map(d=>{
+        const [text,badge]=d.disabled_at?['已停用','failed']:d.failures?[`最近 ${d.failures} 次失敗`,'waiting']:d.last_success_at?['正常','completed']:['尚未送過','']
+        return <li key={d.id} data-device={d.id} className={d.endpoint===endpoint?'this':''}>
+          <div className="notify-method-main"><b>{d.label||'瀏覽器'}{d.endpoint===endpoint&&<small className="notify-this">（這個瀏覽器）</small>}</b>
+            <small>登記於 {timeText(d.created_at)} · 最近送達 {d.last_success_at?timeText(d.last_success_at):'—'}{(d.disabled_at||d.failures)&&d.last_error?` · ${d.last_error}`:''}</small></div>
+          <span className={'badge '+badge} title={deviceState(d)}>{text}</span>
+          <div className="notify-row-actions"><button disabled={busy} onClick={()=>void remove(d)}>移除</button></div>
+        </li>})}</ul>:<p className="small-note">還沒有登記的裝置。</p>}
+  </section>
+}
+
+/** 通知方式 (user, 2026-12-19): the browsers, Telegram and Discord in one
+ *  place. A card for each says at a glance whether it is set up. */
+const methodIcons:Record<Method,ReactNode>={
+  browser:<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 9h18M8 13h8"/></svg>,
+  telegram:<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M21 4 3 11.5l6.5 2.2L12 20l3.4-4.3L20 19z"/><path d="m9.5 13.7 8-6.2"/></svg>,
+  discord:<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>,
+}
+type Reach = {count:number;off:number}
+function reachText({count,off}:Reach,unit:string):[string,string] {
+  if (!count&&!off) return ['尚未設定','']
+  if (!count) return [`${off} 個已停用`,'failed']
+  return [off?`${count} 個${unit}，${off} 個停用`:`已啟用 ${count} 個${unit}`,off?'waiting':'completed']
+}
+function Methods({method,onMethod,notify,onTest}:{method:Method;onMethod:(m:Method)=>void;notify:(text:string)=>void;onTest:()=>void}) {
+  const devices=useResource<{items:NotifyDevice[]}>('/notify/subscriptions',30000)
+  const channels=useResource<ChannelList>('/notify/channels',30000)
+  const reloadDevices=devices.reload, reloadChannels=channels.reload
+  const refresh=useCallback(()=>{void reloadDevices();void reloadChannels()},[reloadDevices,reloadChannels])
+  const reach=(m:Method):Reach=>{
+    const all:{disabled_at:string|null}[]=m==='browser'?devices.data?.items||[]:(channels.data?.items||[]).filter(c=>c.kind===m)
+    return {count:all.filter(x=>!x.disabled_at).length,off:all.filter(x=>x.disabled_at).length}
+  }
+  const methods:[Method,string,string,string][]=[['browser','瀏覽器推播','顯示成 Windows 通知，免安裝','裝置'],
+    ['telegram','Telegram','手機即時收到，附完整名單','聊天室'],['discord','Discord','傳到你的頻道，附完整名單','頻道']]
+  return <div className="notify-methods">
+    <div className="notify-method-cards" role="tablist" aria-label="通知方式">
+      {methods.map(([id,label,hint,unit])=>{
+        const loaded=id==='browser'?!!devices.data:!!channels.data
+        const [text,tone]=loaded?reachText(reach(id),unit):['讀取中…','']
+        return <button key={id} type="button" role="tab" id={'notify-method-'+id} aria-label={label} aria-describedby={'notify-method-'+id+'-state'}
+          aria-selected={method===id} aria-controls="notify-method-panel" className={'notify-method-card'+(method===id?' active':'')} onClick={()=>onMethod(id)}>
+          <span className="notify-method-icon" aria-hidden>{methodIcons[id]}</span>
+          <span className="notify-method-text"><b>{label}</b><small>{hint}</small></span>
+          <span id={'notify-method-'+id+'-state'} className={'badge '+tone}>{text}</span>
+        </button>})}
+    </div>
+    <div id="notify-method-panel" role="tabpanel" aria-labelledby={'notify-method-'+method}>
+      {method==='browser'?<Devices notify={notify} onTest={onTest} onChange={refresh}/>:<Channels key={method} kind={method} notify={notify} onChange={refresh}/>}
+    </div>
+  </div>
+}
+
+/** Telegram or Discord: the member's chats or webhooks. A Telegram chat is
+ *  linked through the site's bot (open it, press 開始) or added with the
+ *  member's own bot; a Discord webhook is pasted. Tokens and webhook
+ *  addresses go to the server once and never come back. */
+function Channels({notify,kind,onChange}:{notify:(text:string)=>void;kind:'telegram'|'discord';onChange:()=>void}) {
+  const auth=useAuth()
+  const admin=auth?.role==='admin'
+  const list=useResource<ChannelList>('/notify/channels',30000)
+  const [busy,setBusy]=useState(false),[error,setError]=useState('')
+  const [ask,confirmDialog]=useConfirm()
+  const [link,setLink]=useState<{code:string;url:string;bot:string}|null>(null)
+  const [waiting,setWaiting]=useState('')
+  const [botToken,setBotToken]=useState('')
+  const [own,setOwn]=useState({token:'',chat:'',label:''})
+  const [chats,setChats]=useState<{id:string;title:string;type:string}[]|null>(null)
+  const [hook,setHook]=useState({url:'',label:''})
+  const [tested,setTested]=useState<Record<number,string>>({})
+  const [adminOpen,setAdminOpen]=useState<boolean|null>(null)
+  const listReload=list.reload
+  const reload=useCallback(async()=>{await listReload();onChange()},[listReload,onChange])
+  async function act(work:()=>Promise<void>) {
+    setBusy(true);setError('')
+    try {await work()} catch (e) {setError((e as Error).message)} finally {setBusy(false)}
+  }
+  // Waits for the member to press 開始 in Telegram.
+  useEffect(()=>{
+    if (!link) return
+    let stop=false
+    const timer=window.setInterval(()=>{void (async()=>{
+      try {
+        const state=await api<Row>('/notify/channels/telegram/link/'+link.code)
+        if (stop) return
+        if (state.state==='linked') {setLink(null);setWaiting('');void reload();notify(`已連結「${state.channel.label}」`)}
+        else if (state.state==='expired') {setLink(null);setWaiting('連結碼已過期，請重新按「連結 Telegram」。')}
+        else setWaiting(state.problem?`等待中…（${state.problem}）`:'等待你在 Telegram 按「開始」…')
+      } catch (e) {if(!stop)setWaiting((e as Error).message)}
+    })()},2500)
+    return ()=>{stop=true;clearInterval(timer)}
+  },[link,reload,notify])
+  const site=list.data?.site_bot
+  const all=list.data?.items||[]
+  const items=all.filter(c=>c.kind===kind)
+  const full=all.length>=(list.data?.limit??10)
+  const startLink=() => act(async () => {
+    const made=await post('/notify/channels/telegram/link')
+    setLink(made);setWaiting('等待你在 Telegram 按「開始」…')
+    window.open(made.url,'_blank','noopener')
+  })
+  const setBot=() => act(async () => {
+    const problem=botTokenError(botToken)
+    if (problem) throw Error(problem)
+    const bot=await post('/notify/telegram-bot',{token:botToken.trim()},'PUT')
+    setBotToken('');await reload();notify(`網站機器人已設定為 @${bot.username}`)
+  })
+  const removeBot=async () => {
+    if (!await ask({title:'移除網站的 Telegram 機器人？',message:'透過網站機器人連結的聊天室會收不到通知，直到重新設定機器人。',confirm:'移除',danger:true})) return
+    void act(async()=>{await api('/notify/telegram-bot',{method:'DELETE'});await reload()})
+  }
+  const readChats=() => act(async () => {
+    const problem=botTokenError(own.token)
+    if (problem) throw Error(problem)
+    const found=await post('/notify/channels/telegram/chats',{token:own.token.trim()})
+    setChats(found.chats)
+    if (found.chats.length===1) setOwn(o=>({...o,chat:found.chats[0].id}))
+    if (!found.chats.length) throw Error(`@${found.bot.username} 還沒收到任何訊息：請先在 Telegram 打開這個機器人並傳一則訊息（群組或頻道請先把機器人加入並發一則訊息），再按一次。`)
+  })
+  const addOwn=() => act(async () => {
+    const problem=botTokenError(own.token)
+    if (problem) throw Error(problem)
+    if (!own.chat.trim()) throw Error('請選擇或填寫聊天室編號')
+    const added=await post('/notify/channels/telegram',{token:own.token.trim(),chat_id:own.chat.trim(),label:own.label.trim()})
+    setOwn({token:'',chat:'',label:''});setChats(null);await reload();notify(`已加入「${added.label}」`)
+  })
+  const addHook=() => act(async () => {
+    const problem=webhookError(hook.url)
+    if (problem) throw Error(problem)
+    const added=await post('/notify/channels/discord',{url:hook.url.trim(),label:hook.label.trim()})
+    setHook({url:'',label:''});await reload();notify(`已加入「${added.label}」`)
+  })
+  const test=(c:NotifyChannel) => act(async () => {
+    const d:NotifyDelivery=await post('/notify/channels/'+c.id+'/test')
+    const r=d.results?.[0]
+    setTested(old=>({...old,[c.id]:r?.ok?'測試訊息已送出':(r?.error||'沒有送出')}))
+    await reload()
+  })
+  const remove=async (c:NotifyChannel) => {
+    if (!await ask({title:`移除「${c.label||kindLabels[c.kind]}」？`,message:'移除後這裡不會再收到通知；之後可以重新加入。',confirm:'移除',danger:true})) return
+    void act(async()=>{await api('/notify/channels/'+c.id,{method:'DELETE'});await reload()})
+  }
+  const state=(c:NotifyChannel):[string,string]=>c.disabled_at?['已停用','failed']:c.failures?[`最近 ${c.failures} 次失敗`,'waiting']:c.last_success_at?['正常','completed']:['尚未送過','']
+  // The administrator's box starts open until the site has a bot.
+  const showAdmin=adminOpen??(!!list.data&&!site?.available)
+  const listMax=list.data?.list_max??30
+  return <section className="panel notify-devices notify-channels" aria-label={kindLabels[kind]}>
+    {confirmDialog}
+    {error&&<p className="notice error" role="alert">{error}</p>}
+    <p className="small-note notify-lead">{kind==='telegram'
+      ?`規則勾選 Telegram 時，新符合的股票會傳到這裡的聊天室，附上完整名單（最多 ${listMax} 檔）。`
+      :`規則勾選 Discord 時，新符合的股票會傳到這裡的頻道，附上完整名單（最多 ${listMax} 檔）。`}
+      {kind==='telegram'?'機器人權杖':'Webhook 網址'}只保存在伺服器並加密，不會再顯示。</p>
+    <h3>{kind==='telegram'?'已加入的聊天室':'已加入的頻道'}</h3>
+    {list.data&&!items.length&&<p className="small-note">還沒有加入，請用下方的方式加入。Telegram 與 Discord 合計最多 {list.data.limit} 個。</p>}
+    {items.length>0&&<ul className="notify-method-list">{items.map(c=>{
+      const [text,badge]=state(c)
+      return <li key={c.id} data-channel={c.id}>
+        <div className="notify-method-main"><b>{c.label||kindLabels[c.kind]}</b>
+          <small>{c.hint} · 最近送達 {c.last_success_at?timeText(c.last_success_at):'—'}{(c.disabled_at||c.failures)&&c.last_error?` · ${c.last_error}`:''}</small></div>
+        <span className={'badge '+(tested[c.id]?(tested[c.id]==='測試訊息已送出'?'completed':'failed'):badge)}>{tested[c.id]||text}</span>
+        <div className="notify-row-actions"><button disabled={busy} onClick={()=>void test(c)}>送測試訊息</button><button disabled={busy} onClick={()=>void remove(c)}>移除</button></div>
+      </li>})}</ul>}
+
+    {kind==='telegram'&&<>
+    <h3>加入 Telegram</h3>
+    <div className="notify-options">
+      <div className="notify-option recommended">
+        <span className="notify-option-tag">建議</span>
+        <b>用網站的機器人</b>
+        {site?.available?<>
+          <p>打開 Telegram 的 @{site.username}，按「開始」就完成，不用填任何資料。連結碼 {list.data?.link_minutes??10} 分鐘內有效。</p>
+          <div className="screener-actions">
+            <button className="primary" disabled={busy||full||!!link} onClick={()=>void startLink()}>連結 Telegram</button>
+            {link&&<a className="button" href={link.url} target="_blank" rel="noopener noreferrer">再次打開 @{link.bot}</a>}
+            {link&&<button onClick={()=>{setLink(null);setWaiting('')}}>取消</button>}
+          </div>
+          {waiting&&<p className="small-note notify-waiting" role="status">{link&&<span className="spinner tiny" aria-hidden/>}{waiting}</p>}
+        </>:<p>網站的 Telegram 機器人尚未設定{admin?'，請在下方設定':'：請管理員設定，或改用右邊「自己的機器人」'}。</p>}
+      </div>
+      <div className="notify-option">
+        <b>用自己的機器人</b>
+        <p>適合送到自己的群組或頻道，或不想用網站的機器人。</p>
+        <details className="notify-more">
+          <summary>設定自己的機器人</summary>
+          <ol className="notify-tips">
+            <li>在 Telegram 搜尋 @BotFather，傳「/newbot」建立機器人，複製它給的權杖。</li>
+            <li>打開你的機器人傳一則訊息；要送到群組或頻道，先把機器人加入並在那裡發一則訊息。</li>
+            <li>貼上權杖按「讀取聊天室」，選擇要接收通知的聊天室。</li>
+          </ol>
+          <div className="notify-channel-form">
+            <label className="notify-field">機器人權杖<input type="password" autoComplete="off" spellCheck={false} value={own.token} placeholder="123456789:AA…" onChange={e=>{setOwn({...own,token:e.target.value});setChats(null)}}/></label>
+            <div className="screener-actions"><button disabled={busy||!own.token.trim()} onClick={()=>void readChats()}>讀取聊天室</button></div>
+            {chats&&chats.length>0&&<label className="notify-field">聊天室<select value={own.chat} onChange={e=>setOwn({...own,chat:e.target.value})}>
+              <option value="">請選擇</option>{chats.map(c=><option key={c.id} value={c.id}>{(c.title||c.id)+'（'+({private:'私人對話',group:'群組',supergroup:'群組',channel:'頻道'} as Row)[c.type]+'）'}</option>)}</select></label>}
+            <label className="notify-field">聊天室編號<input value={own.chat} spellCheck={false} placeholder="讀取後自動帶入，也可以自己填" onChange={e=>setOwn({...own,chat:e.target.value})}/></label>
+            <label className="notify-field">名稱（選填）<input value={own.label} maxLength={120} onChange={e=>setOwn({...own,label:e.target.value})}/></label>
+            <div className="screener-actions"><button className="primary" disabled={busy||full||!own.token.trim()||!own.chat.trim()} onClick={()=>void addOwn()}>加入 Telegram 聊天室</button></div>
+          </div>
+        </details>
+      </div>
+    </div>
+    {admin&&<details className="notify-admin-bot" aria-label="網站機器人設定" open={showAdmin} onToggle={e=>setAdminOpen(e.currentTarget.open)}>
+      <summary>網站機器人設定（只有管理員看得到）{site?.available&&<span className="badge completed">@{site.username}</span>}</summary>
+      {site?.available?<p className="small-note">目前是 @{site.username}。要更換時貼上新的權杖。</p>
+        :<p className="small-note">在 Telegram 搜尋 @BotFather，傳「/newbot」並依指示命名，把它給的權杖貼在這裡。這個機器人請只給本站使用（不要設定 Webhook，也不要讓其他程式讀取它的訊息）。</p>}
+      <div className="notify-channel-form">
+        <label className="notify-field">機器人權杖<input type="password" autoComplete="off" spellCheck={false} value={botToken} placeholder="123456789:AA…" onChange={e=>setBotToken(e.target.value)}/></label>
+        <div className="screener-actions"><button className="primary" disabled={busy||!botToken.trim()} onClick={()=>void setBot()}>{site?.available?'更換機器人':'設定機器人'}</button>
+          {site?.available&&<button className="notify-danger" disabled={busy} onClick={()=>void removeBot()}>移除機器人</button>}</div>
+      </div>
+    </details>}
+    </>}
+
+    {kind==='discord'&&<>
+    <h3>加入 Discord 頻道</h3>
+    <div className="notify-add-grid">
+      <ol className="notify-tips notify-steps">
+        <li>在 Discord 對要接收通知的頻道按「編輯頻道」。</li>
+        <li>選「整合 › Webhook › 新 Webhook」，可以順便改名字和頭像。</li>
+        <li>按「複製 Webhook 網址」，貼到右邊。</li>
+      </ol>
+      <div className="notify-channel-form">
+        <label className="notify-field">Webhook 網址<input type="password" autoComplete="off" spellCheck={false} value={hook.url} placeholder="https://discord.com/api/webhooks/…" onChange={e=>setHook({...hook,url:e.target.value})}/></label>
+        <label className="notify-field">名稱（選填）<input value={hook.label} maxLength={120} onChange={e=>setHook({...hook,label:e.target.value})}/></label>
+        <div className="screener-actions"><button className="primary" disabled={busy||full||!hook.url.trim()} onClick={()=>void addHook()}>加入 Discord 頻道</button></div>
+      </div>
+    </div>
+    </>}
+    {full&&<p className="small-note notify-warn">Telegram 與 Discord 已達 {list.data?.limit} 個上限，請先移除不用的。</p>}
   </section>
 }
 
@@ -280,7 +530,7 @@ function Devices({notify,onTest}:{notify:(text:string)=>void;onTest:()=>void}) {
  *  so a member sees where it stops: the browser, the site's permission, the
  *  registration, the push service, the arrival (the service worker says so)
  *  and Windows showing it, which only the member can tell. */
-function NotifyTest({onDevices}:{onDevices:()=>void}) {
+function NotifyTest({onDevices,onChannels}:{onDevices:()=>void;onChannels:()=>void}) {
   const browser=useThisBrowser()
   const [sent,setSent]=useState<TestFacts['sent']>(null)
   const [received,setReceived]=useState<TestFacts['received']>(null)
@@ -351,9 +601,39 @@ function NotifyTest({onDevices}:{onDevices:()=>void}) {
     {others&&(others.sent>0||others.failed>0)&&<p className="small-note">同時送到你的其他裝置：成功 {others.sent} 個{others.failed>0&&`，失敗 ${others.failed} 個（到「這個瀏覽器與裝置」查看）`}。</p>}
     <div className="screener-actions">
       <button className="primary" disabled={running||!ready} onClick={()=>void start()}>{sent===null?'開始測試':'重新測試'}</button>
-      {!ready&&browser.device!==undefined&&<button onClick={onDevices}>到「這個瀏覽器與裝置」</button>}
+      {!ready&&browser.device!==undefined&&<button onClick={onDevices}>到「通知方式」啟用</button>}
     </div>
+    <ChannelTests onChannels={onChannels}/>
   </section>
+}
+
+// The member's Telegram chats and Discord webhooks, each with a test message;
+// what arrives can only be seen there.
+function ChannelTests({onChannels}:{onChannels:()=>void}) {
+  const list=useResource<ChannelList>('/notify/channels',0)
+  const [results,setResults]=useState<Record<number,{ok:boolean;text:string}|'sending'>>({})
+  const test=async (c:NotifyChannel) => {
+    setResults(old=>({...old,[c.id]:'sending'}))
+    try {
+      const d:NotifyDelivery=await post('/notify/channels/'+c.id+'/test')
+      const r=d.results?.[0]
+      setResults(old=>({...old,[c.id]:r?.ok?{ok:true,text:'已送出：請到 '+kindLabels[c.kind]+' 確認有沒有收到「測試通知」'}:{ok:false,text:r?.error||'沒有送出'}}))
+    } catch (e) {setResults(old=>({...old,[c.id]:{ok:false,text:(e as Error).message}}))}
+    void list.reload()
+  }
+  const items=list.data?.items||[]
+  return <div className="notify-channel-tests">
+    <h3>Telegram 與 Discord</h3>
+    {list.data&&!items.length&&<p className="small-note">還沒有加入 Telegram 或 Discord。<button className="link-button" onClick={onChannels}>到「通知方式」加入</button></p>}
+    {items.length>0&&<ul className="notify-test-steps">{items.map(c=>{
+      const r=results[c.id]
+      const state=r==='sending'?'wait':r?(r.ok?'ok':'fail'):c.disabled_at?'fail':'todo'
+      return <li key={c.id} className={'notify-test-step '+state} data-state={state} data-channel={c.id}>
+        <span className="notify-test-mark" aria-hidden>{({ok:'✓',fail:'✕',wait:'…',todo:'·'})[state]}</span>
+        <div><b>{c.label||kindLabels[c.kind]}</b><p>{r==='sending'?'送出中…':r?r.text:c.disabled_at?`已停用：${c.last_error||'連續失敗'}。送測試訊息會重新啟用。`:c.hint}</p></div>
+        <button disabled={r==='sending'} onClick={()=>void test(c)}>送測試訊息</button>
+      </li>})}</ul>}
+  </div>
 }
 
 function History({opened,onOpen,openStock}:{opened:number;onOpen:(id:number)=>void;openStock:(symbol:string,date:string)=>void}) {
@@ -389,7 +669,7 @@ function History({opened,onOpen,openStock}:{opened:number;onOpen:(id:number)=>vo
           <td className="notify-values">{(hit.operands||[]).map((o,i)=><span key={i}>{operandText(o.operand,fields)}：{formatConditionValue(o.value,o.unit)}</span>)}</td>
         </tr>)}</tbody></table></div>}
       {!!detail.results?.length&&<details><summary>各裝置送出結果（{detail.results.length}）</summary><ul className="notify-tips">
-        {detail.results.map(r=><li key={r.subscription}>{r.label||'瀏覽器'}：{r.ok?'已送達推播服務':r.error||'失敗'}</li>)}</ul></details>}
+        {detail.results.map(r=><li key={(r.kind??'browser')+':'+(r.subscription??r.channel)}>{resultLabel(r)}：{r.ok?(r.kind&&r.kind!=='browser'?'已送出':'已送達推播服務'):r.error||'失敗'}</li>)}</ul></details>}
     </div>}
   </section>
 }

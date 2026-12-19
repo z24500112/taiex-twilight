@@ -4,15 +4,18 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"os"
 	"strconv"
+	"strings"
 	"sync"
 	"testing"
 	"time"
 	"twstock/internal/disposition"
 	"twstock/internal/foreigntrust"
 	"twstock/internal/jobs"
+	"twstock/internal/notify"
 	"twstock/internal/research"
 )
 
@@ -38,6 +41,24 @@ func TestSitePreview(t *testing.T) {
 	defer func() { cancelWorker(); <-workerDone }()
 	f.app.WebDir = dir
 	f.app.AdditionalOrigins = append(f.app.AdditionalOrigins, "http://127.0.0.1:8081", "http://localhost:8081")
+	// Telegram and Discord stand in on a local server (web/tests/browser/
+	// notify-channels.cjs): the site bot takes 7000001:Q…, a member's own bot
+	// 7000002:Q…, and a member asking for a link presses 開始 at once.
+	stand := &chatStandIn{tokens: map[string]bool{"7000001:" + strings.Repeat("Q", 35): true, "7000002:" + strings.Repeat("Q", 35): true},
+		updates: map[string][]map[string]any{}, sent: map[string][]map[string]any{}, hooks: map[string][]map[string]any{}, blocked: map[string]bool{}, deadHook: "/404000000/"}
+	stand.updates["7000002:"+strings.Repeat("Q", 35)] = []map[string]any{{"update_id": 100.0,
+		"message": map[string]any{"text": "hi", "chat": map[string]any{"id": 8888, "type": "private", "first_name": "會員"}}}}
+	stand.onUpdates = func(token string) []map[string]any {
+		var code string
+		if token != "7000001:"+strings.Repeat("Q", 35) || f.app.S.DB.QueryRow(context.Background(),
+			`SELECT code FROM notify_telegram_links WHERE channel_id IS NULL AND expires_at>now() ORDER BY created_at DESC LIMIT 1`).Scan(&code) != nil {
+			return nil
+		}
+		return []map[string]any{{"message": map[string]any{"text": "/start " + code, "chat": map[string]any{"id": 5551, "type": "private", "first_name": "驗收會員"}}}}
+	}
+	standSrv := httptest.NewServer(stand)
+	defer standSrv.Close()
+	f.app.NotifyMessenger = &notify.Messenger{TelegramAPI: standSrv.URL, DiscordAPI: standSrv.URL, Vault: f.app.Vault, Origin: "http://127.0.0.1:8081", Client: standSrv.Client()}
 	f.sql(t, `UPDATE users SET display_name='驗收管理員' WHERE id=$1`, f.uid)
 	// Ten stocks and an ETF, each with its own price level, so that a
 	// threshold on the close matches some of them.
@@ -363,6 +384,8 @@ func TestSitePreview(t *testing.T) {
 	})
 	done := make(chan struct{})
 	var once sync.Once
+	// The Discord stand-in's address, for a webhook the browser test pastes.
+	mux.HandleFunc("GET /__qa/discord", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte(standSrv.URL)) })
 	mux.HandleFunc("POST /__qa/finish", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(204); once.Do(func() { close(done) }) })
 	server := &http.Server{Addr: "127.0.0.1:8081", Handler: mux, ReadHeaderTimeout: 5 * time.Second}
 	go func() {
