@@ -274,6 +274,40 @@ func TestPineNotifyRulesAndRuns(t *testing.T) {
 	}
 	call("POST", fmt.Sprintf("/pine-notify/runs/%d/cancel", theirRun), nil, 409)
 
+	// The data center's 使用者任務 lists the runs beside screenings and
+	// backtests (user, 2026-12-19): the administrator sees every member's and
+	// opens only their own; the system's jobs do not hold them.
+	tasks := call("GET", "/jobs?scope=user&kind=pine_notify&page_size=100", nil, 200)["items"].([]any)
+	mine, others := 0, 0
+	for _, item := range tasks {
+		task := item.(map[string]any)
+		subject, _ := task["subject"].(map[string]any)
+		switch {
+		case task["kind"] != "pine_notify" || subject == nil || task["total"] == nil:
+			t.Fatal(task)
+		case task["mine"] == true:
+			mine++
+		case task["creator"] == "另一會員" && subject["name"] == "別人的" && subject["date"] == "2026-03-02":
+			others++
+		default:
+			t.Fatal(task)
+		}
+	}
+	if all := f.count(t, `SELECT count(*) FROM pine_notify_runs`); mine == 0 || others != 1 || fmt.Sprint(all) != fmt.Sprint(len(tasks)) {
+		t.Fatal(all, tasks)
+	}
+	if items := call("GET", "/jobs?scope=system&kind=pine_notify", nil, 200)["items"].([]any); len(items) != 0 {
+		t.Fatal(items)
+	}
+	if items := call("GET", fmt.Sprintf("/jobs?q=%d&kind=pine_notify", theirRun), nil, 200)["items"].([]any); len(items) != 1 || items[0].(map[string]any)["id"] != float64(theirRun) {
+		t.Fatal(items)
+	}
+	for _, item := range call("GET", "/jobs?scope=user&state=completed&page_size=100", nil, 200)["items"].([]any) {
+		if task := item.(map[string]any); task["state"] != "completed" {
+			t.Fatal(task)
+		}
+	}
+
 	// Read again on request; the worker's heartbeat shows on the page.
 	if again := call("POST", path+"/analyze", nil, 202); again["analysis_state"] != "pending" {
 		t.Fatal(again)

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { dateText, fmt, labels, timeText, type Row } from '../api'
 import { publicText } from '../display'
+import { runKind, runState, type NotifyRun } from '../pine-notify'
 import { JobRetrySchedule } from './JobRetrySchedule'
 import { jobStateText } from './JobFill'
 import './JobList.css'
@@ -17,7 +18,15 @@ const purposes: Record<string, string> = {
   'chip-repair': '主力分點修補', 'calculation-repair': '重算修補', 'pine-footprint': '進階分析逐筆',
 }
 
-export const userTaskKinds = ['screening', 'backtest']
+export const userTaskKinds = ['screening', 'backtest', 'pine_notify']
+
+// A Pine 腳本通知 run's line in the task list: how it was started and how far
+// it is, as the 腳本通知 page says it; a failed run's own reason.
+export function taskMessage(job: Row): string {
+  if (job.kind !== 'pine_notify') return publicText(job.resolution || job.message || '等待背景程序處理')
+  const run = job as unknown as NotifyRun
+  return `${runKind(run)} · ${job.state === 'failed' && job.error ? publicText(job.error) : runState(run)}`
+}
 
 const range = (start?: string, end?: string) => start && end && start !== end ? `${dateText(start)}～${dateText(end)}` : start || end ? dateText(start || end) : ''
 
@@ -33,6 +42,7 @@ export function jobSubject(job: Row, datasetName: (id: string) => string): strin
     if (!s) return ''
     return [`${s.strategy}${s.version ? ' v' + s.version : ''}`, range(s.start, s.end)].filter(Boolean).join(' · ')
   }
+  if (job.kind === 'pine_notify') return s ? `${s.name} · 交易日 ${dateText(s.date)}` : ''
   const datasets: string[] = Array.isArray(p.datasets) ? p.datasets : []
   const names = datasets.slice(0, 2).map(datasetName).join('、') + (datasets.length > 2 ? ` 等 ${datasets.length} 項` : '')
   const symbols: string[] = Array.isArray(p.symbols) ? p.symbols : []
@@ -46,32 +56,39 @@ type Props = {
   selected: number | null
   onSelect: (id: number | null) => void
   onControl: (id: number, action: string) => void
+  // Opens one's own Pine 腳本通知 run on its page.
+  onOpenPine?: (rule: number, run: number) => void
   datasetName: (id: string) => string
   icon: (name: string, size?: number) => ReactNode
 }
 
 // The data center's job list: one compact row a job, with what it works on,
-// who started a member's task, its state, progress and the next retry.
-export function JobList({ items, serverTime, selected, onSelect, onControl, datasetName, icon }: Props) {
+// who started a member's task, its state, progress and the next retry. A
+// Pine 腳本通知 run opens on its own page, and only for whoever started it.
+export function JobList({ items, serverTime, selected, onSelect, onControl, onOpenPine, datasetName, icon }: Props) {
   return <div className="job-list">{items.map(j => {
     const user = userTaskKinds.includes(j.kind)
+    const pine = j.kind === 'pine_notify'
     const subject = jobSubject(j, datasetName)
     const purpose = purposes[j.params?.purpose] || ''
     const percent = j.total ? Math.min(100, j.done / j.total * 100) : 0
     const state = j.resolved_at ? 'resolved' : j.state
-    return <div className={'job-line' + (selected === j.id ? ' selected' : '') + (user ? ' user-task' : '')} key={j.id}>
-      <div className="job-line-icon" aria-hidden>{icon(user ? (j.kind === 'backtest' ? 'chart' : 'sliders') : j.kind === 'recalculate' ? 'sliders' : 'database', 15)}</div>
+    return <div className={'job-line' + (!pine && selected === j.id ? ' selected' : '') + (user ? ' user-task' : '')} key={j.kind + ':' + j.id} data-kind={j.kind}>
+      <div className="job-line-icon" aria-hidden>{icon(pine ? 'bell' : user ? (j.kind === 'backtest' ? 'chart' : 'sliders') : j.kind === 'recalculate' ? 'sliders' : 'database', 15)}</div>
       <div className="job-line-main">
         <div className="job-line-title">
-          <button className="link-button" aria-expanded={selected === j.id} onClick={() => onSelect(selected === j.id ? null : j.id)}>{labels[j.kind] || j.kind}</button>
+          {pine ? j.mine && j.rule_id && onOpenPine
+            ? <button className="link-button" title="在 Pine 腳本通知頁查看這次執行" onClick={() => onOpenPine(j.rule_id, j.id)}>{labels[j.kind]}</button>
+            : <strong>{labels[j.kind]}</strong>
+            : <button className="link-button" aria-expanded={selected === j.id} onClick={() => onSelect(selected === j.id ? null : j.id)}>{labels[j.kind] || j.kind}</button>}
           <small>#{j.id}</small>
           {purpose && <span className="job-tag">{purpose}</span>}
           {user && j.creator && <span className="job-tag job-owner" title="建立者">{icon('users', 11)}{j.creator}</span>}
           <span className={'badge ' + state}>{j.resolved_at ? labels[state] || state : jobStateText(j)}</span>
         </div>
-        <p className="job-line-detail" title={[subject, publicText(j.resolution || j.message || '')].filter(Boolean).join('\n')}>
+        <p className="job-line-detail" title={[subject, taskMessage(j)].filter(Boolean).join('\n')}>
           {subject && <span className="job-subject">{subject}</span>}
-          <span>{publicText(j.resolution || j.message || '等待背景程序處理')}</span>
+          <span>{taskMessage(j)}</span>
         </p>
         <JobRetrySchedule state={j.state} nextRun={j.next_run} serverTime={serverTime} compact fill={j.fill}/>
       </div>
@@ -81,9 +98,9 @@ export function JobList({ items, serverTime, selected, onSelect, onControl, data
       </div>
       <time className="job-line-time" dateTime={j.updated_at}>{timeText(j.updated_at)}</time>
       <div className="job-line-actions">
-        {['running', 'queued', 'waiting'].includes(j.state) && <button title="暫停" aria-label={`暫停工作 #${j.id}`} onClick={() => onControl(j.id, 'pause')}>{icon('pause', 13)}</button>}
-        {['paused', 'needs_input'].includes(j.state) && <button title="續跑" onClick={() => onControl(j.id, 'resume')}>{icon('play', 13)}續跑</button>}
-        {!j.resolved_at && ['completed', 'completed_with_errors', 'needs_input', 'waiting'].includes(j.state) && !(user && ['completed', 'completed_with_errors'].includes(j.state)) &&
+        {!pine && ['running', 'queued', 'waiting'].includes(j.state) && <button title="暫停" aria-label={`暫停工作 #${j.id}`} onClick={() => onControl(j.id, 'pause')}>{icon('pause', 13)}</button>}
+        {!pine && ['paused', 'needs_input'].includes(j.state) && <button title="續跑" onClick={() => onControl(j.id, 'resume')}>{icon('play', 13)}續跑</button>}
+        {!pine && !j.resolved_at && ['completed', 'completed_with_errors', 'needs_input', 'waiting'].includes(j.state) && !(user && ['completed', 'completed_with_errors'].includes(j.state)) &&
           <button title="重試缺口" onClick={() => onControl(j.id, 'retry')}>{icon('refresh', 13)}重試</button>}
       </div>
     </div>

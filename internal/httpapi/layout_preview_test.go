@@ -204,6 +204,17 @@ func TestSitePreview(t *testing.T) {
 	// The fixture administrator's own, shared: the switch and delete button.
 	f.sql(t, `INSERT INTO screeners(user_id,name,definition,shared_at) VALUES($1,'驗收共用範本',$2,now())`, f.uid, screenRaw)
 	f.sql(t, `INSERT INTO strategies(user_id,name,draft,shared_at) VALUES($1,'驗收共用策略',$2,now())`, f.uid, strategyRaw)
+	// Pine 腳本通知 runs in the data center's 使用者任務: the administrator's
+	// own finished run, which opens on its page, and a member's running one.
+	f.sql(t, `WITH rule AS (INSERT INTO pine_notify_rules(user_id,name,source,universe,analysis_state)
+		SELECT id,name,$2,'{"markets":["twse"],"symbols":[]}'::jsonb,'done' FROM (VALUES($1::bigint,'驗收腳本通知')) v(id,name)
+		UNION ALL SELECT id,'會員的腳本通知',$2,'{"markets":["twse"],"symbols":[]}'::jsonb,'done' FROM users WHERE username='preview_peer' RETURNING *)
+	INSERT INTO pine_notify_runs(rule_id,user_id,trading_date,origin,state,name,source,bars,universe,markers,notify_all,send_mail,send_empty,
+		total,done,hits,started_at,completed_at,mail_state)
+	SELECT id,user_id,current_date,'manual',CASE WHEN user_id=$1 THEN 'completed' ELSE 'running' END,name,source,bars,universe,markers,false,false,true,
+		1995,CASE WHEN user_id=$1 THEN 1995 ELSE 509 END,CASE WHEN user_id=$1 THEN 75 ELSE 0 END,now()-interval '3 minutes',
+		CASE WHEN user_id=$1 THEN now()-interval '1 minute' END,CASE WHEN user_id=$1 THEN 'skipped' ELSE 'pending' END FROM rule`,
+		f.uid, "//@version=6\nindicator(\"驗收腳本通知\")\nplot(close)")
 	var before string
 	f.app.S.DB.QueryRow(context.Background(), `SELECT max(date)::text FROM calendar WHERE market='all' AND is_open AND date<$1::date`, to).Scan(&before)
 	for _, day := range []string{before, to} {

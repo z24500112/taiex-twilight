@@ -16,8 +16,9 @@ type Counted = {total:number;date:string;unknown:string[]}
 /** Pine script notifications: a v6 indicator runs on a stock scope after each
  *  day's import, and the stocks whose latest daily bar shows a ticked phrase
  *  are mailed as a workbook. The server reads the script's texts, calculates
- *  and mails; this page keeps the member's choices and shows the runs. */
-export default function PineNotify({notify,openStock}:{notify:(text:string)=>void;openStock:(symbol:string,date:string)=>void}) {
+ *  and mails; this page keeps the member's choices and shows the runs. Opened
+ *  from the task list with openRun, it shows that run of that notification. */
+export default function PineNotify({notify,openStock,openRun}:{notify:(text:string)=>void;openStock:(symbol:string,date:string)=>void;openRun?:{rule:number;run:number}|null}) {
   const list=useResource<Row>('/pine-notify/rules',20000)
   // The notification being edited: null before the list arrives, 0 for a new one.
   const [selected,setSelected]=useState<number|null>(null)
@@ -66,7 +67,21 @@ export default function PineNotify({notify,openStock}:{notify:(text:string)=>voi
       if (current.current===id) setRuns(history.items)
     } catch (e) {setError((e as Error).message)}
   },[])
-  useEffect(()=>{if(selected===null&&list.data)void open(list.data.items[0]?.id??0)},[selected,list.data,open])
+  const target=useRef(openRun),reveal=useRef(false)
+  useEffect(()=>{
+    if (detail&&reveal.current) {reveal.current=false;document.querySelector('.notify-detail')?.scrollIntoView({block:'start'})}
+  },[detail])
+  useEffect(()=>{
+    if (selected!==null||!list.data) return
+    const wanted=target.current&&list.data.items.some((r:Row)=>r.id===target.current!.rule)?target.current:null
+    target.current=null
+    void open(wanted?.rule??list.data.items[0]?.id??0).then(()=>{
+      if (wanted&&current.current===wanted.rule) void act(async()=>{
+        const shown=await api<Detail>('/pine-notify/runs/'+wanted.run)
+        reveal.current=true;setDetail(shown)
+      })
+    })
+  },[selected,list.data,open])
   // A script being read and a run being calculated are followed until they end.
   useEffect(()=>{
     if (!selected||!watching) return

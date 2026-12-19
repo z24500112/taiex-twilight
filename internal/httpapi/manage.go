@@ -198,6 +198,16 @@ const jobOwnerInfo = `jsonb_build_object(
     WHERE b.job_id=j.id ORDER BY b.id DESC LIMIT 1)
  END)`
 
+// pineNotifyTask is a Pine 腳本通知 run x as a row of the task list: what it
+// calculates, for whom and how far it is; mine says whether the viewer ($6)
+// owns it and can open it on the 腳本通知 page.
+const pineNotifyTask = `jsonb_build_object('id',x.id,'kind','pine_notify','state',x.state,'done',x.done,'total',x.total,
+ 'hits',x.hits,'errors',x.errors,'sample',x.sample,'origin',x.origin,'rule_id',x.rule_id,'error',x.error,'mine',x.user_id=$6,
+ 'created_by',x.user_id,'created_at',x.created_at,'started_at',x.started_at,'completed_at',x.completed_at,
+ 'updated_at',COALESCE(x.completed_at,x.started_at,x.created_at),
+ 'creator',(SELECT COALESCE(NULLIF(u.display_name,''),u.username) FROM users u WHERE u.id=x.user_id),
+ 'subject',jsonb_build_object('name',x.name,'date',x.trading_date))`
+
 func (s *Server) jobs(w http.ResponseWriter, r *http.Request) {
 	page := boundedInt(r.URL.Query().Get("page"), 1, 1, 100000)
 	size := boundedInt(r.URL.Query().Get("page_size"), 10, 1, 100)
@@ -208,8 +218,9 @@ func (s *Server) jobs(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, "不支援的工作狀態")
 		return
 	}
-	// An administrator sees every member's screenings and backtests along
-	// with the system's jobs, and can list either alone.
+	// An administrator sees every member's screenings, backtests and Pine
+	// 腳本通知 runs along with the system's jobs, and can list either alone; a
+	// member sees their own.
 	scope := r.URL.Query().Get("scope")
 	switch scope {
 	case "", "system", "user":
@@ -217,9 +228,11 @@ func (s *Server) jobs(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusBadRequest, "不支援的工作範圍")
 		return
 	}
-	// A single statement keeps counts and page contents in the same database snapshot.
+	// A single statement keeps counts and page contents in the same database
+	// snapshot. The list is ranked on a few columns and only the page's rows
+	// are read whole: the fills read every job's params, 0.7 s over 173,000.
 	rows, e := s.S.JSON(r.Context(), `WITH visible_jobs AS (
- SELECT jobs.*,`+fillProgress("jobs")+` AS fill,CASE state
+ SELECT id,kind,state,created_by,created_at,message,resolved_at,CASE state
   WHEN 'running' THEN 0 WHEN 'waiting' THEN 1 WHEN 'paused' THEN 2 WHEN 'queued' THEN 3
   WHEN 'completed' THEN 4 WHEN 'completed_with_errors' THEN 4
   WHEN 'needs_input' THEN 5
@@ -232,18 +245,30 @@ func (s *Server) jobs(w http.ResponseWriter, r *http.Request) {
  OR ($3='resolved' AND resolved_at IS NOT NULL)
  OR ($3='data_pending' AND EXISTS(SELECT 1 FROM job_items i WHERE i.job_id=ranked_jobs.id AND i.state='pending' AND i.retry_kind IN ('source_missing','publication'))))
  AND ($4::text='' OR kind=$4) AND ($5::text='' OR id::text=$5 OR message ILIKE '%'||$5||'%')
+), pine_runs AS (
+ SELECT x.id,x.created_at,CASE x.state WHEN 'running' THEN 0 WHEN 'queued' THEN 3 WHEN 'completed' THEN 4 ELSE 6 END AS status_order
+ FROM pine_notify_runs x WHERE ($7 OR x.user_id=$6) AND $8::text IN ('','user') AND ($4::text='' OR $4='pine_notify')
+ AND ($3::text='' OR x.state=$3 OR ($3='errors' AND x.state='failed'))
+ AND ($5::text='' OR x.id::text=$5 OR x.name ILIKE '%'||$5||'%')
+), listed AS (
+ SELECT 'job' AS source,id,created_at,status_order FROM filtered_jobs
+ UNION ALL SELECT 'pine_notify',id,created_at,status_order FROM pine_runs
 ), counts AS (
- SELECT count(*)::int AS total FROM filtered_jobs
+ SELECT count(*)::int AS total FROM listed
 ), pagination AS (
  SELECT total, GREATEST(1,(total+$2::int-1)/$2::int) AS total_pages,
  LEAST($1::int,GREATEST(1,(total+$2::int-1)/$2::int)) AS page FROM counts
 )
 SELECT jsonb_build_object(
- 'items',(SELECT COALESCE(jsonb_agg(to_jsonb(j)-'status_order' || `+jobOwnerInfo+` ORDER BY j.status_order,j.id DESC),'[]'::jsonb)
-   FROM (SELECT * FROM filtered_jobs ORDER BY status_order,id DESC LIMIT $2 OFFSET (p.page-1)*$2) j),
+ 'items',(SELECT COALESCE(jsonb_agg(CASE k.source
+   WHEN 'job' THEN (SELECT to_jsonb(j) || `+jobOwnerInfo+` FROM (SELECT jobs.*,`+fillProgress("jobs")+` AS fill FROM jobs WHERE jobs.id=k.id) j)
+   ELSE (SELECT `+pineNotifyTask+` FROM pine_notify_runs x WHERE x.id=k.id) END
+   ORDER BY k.status_order,k.created_at DESC,k.id DESC),'[]'::jsonb)
+   FROM (SELECT * FROM listed ORDER BY status_order,created_at DESC,id DESC LIMIT $2 OFFSET (p.page-1)*$2) k),
  'total',p.total,'page',p.page,'page_size',$2::int,'total_pages',p.total_pages,'state',$3::text,'server_time',clock_timestamp(),
- 'active_job',(SELECT to_jsonb(j)-'status_order' FROM visible_jobs j WHERE state IN ('running','needs_input','waiting','queued')
-   AND (kind NOT IN ('backtest','screening') OR created_by=$6) ORDER BY status_order,id DESC LIMIT 1)
+ 'active_job',(SELECT to_jsonb(j) FROM (SELECT jobs.*,`+fillProgress("jobs")+` AS fill FROM jobs WHERE jobs.id=(SELECT id FROM visible_jobs
+   WHERE state IN ('running','needs_input','waiting','queued') AND (kind NOT IN ('backtest','screening') OR created_by=$6)
+   ORDER BY status_order,id DESC LIMIT 1)) j)
 ) FROM pagination p`, page, size, state, r.URL.Query().Get("kind"), r.URL.Query().Get("q"), user(r).ID, user(r).admin(), scope)
 	if e != nil {
 		s.dbError(w, e)
