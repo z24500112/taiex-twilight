@@ -149,3 +149,45 @@ export function deviceState(d:NotifyDevice):string {
 export function deliveryFromURL(url:string,origin:string):number {
   try {return Number(new URL(url,origin).searchParams.get('notify_delivery'))||0} catch {return 0}
 }
+
+/** 通知測試's checks, in order: each waits for the one before it. */
+export type TestState = 'ok'|'fail'|'wait'|'todo'
+export type TestStep = {label:string;state:TestState;note:string}
+export type TestFacts = {
+  unsupported:string
+  permission:string
+  /** This browser's registration: undefined while it is read, null for none. */
+  device:NotifyDevice|null|undefined
+  /** The server's push to this browser: null before a test, 'sending' meanwhile. */
+  sent:null|'sending'|{ok:boolean;error?:string}
+  received:null|'waiting'|'yes'|'timeout'
+  shown:null|'yes'|'no'
+}
+export const receiveSeconds = 30
+export const windowsTips = '依序檢查：① Windows 設定 › 系統 › 通知：開啟「通知」，並允許 Google Chrome 或 Microsoft Edge；② 關閉「勿擾」與「專注」；③ 按 Windows 鍵＋N 打開通知中心，看通知是不是被收在那裡；④ 在瀏覽器的網站設定確認本站的「通知」是允許。改好後再測一次。'
+export function testSteps(f:TestFacts):TestStep[] {
+  const out:TestStep[]=[]
+  let blocked=false
+  const add=(label:string,state:TestState,note:string)=>{
+    out.push(blocked?{label,state:'todo',note:'前一步通過後才會檢查'}:{label,state,note})
+    if (state!=='ok') blocked=true
+  }
+  add('瀏覽器支援網頁推播',f.unsupported?'fail':'ok',f.unsupported||'支援')
+  add('已允許本站的通知',f.permission==='granted'?'ok':'fail',f.permission==='granted'?'已允許'
+    :f.permission==='denied'?'瀏覽器封鎖了本站的通知：在網址列左側的網站設定把「通知」改為允許，再測一次。'
+    :'還沒允許：到「這個瀏覽器與裝置」按「在這個瀏覽器啟用通知」。')
+  const d=f.device
+  add('這個瀏覽器已登記',d===undefined?'wait':d&&!d.disabled_at?'ok':'fail',d===undefined?'讀取中…'
+    :d===null?'還沒登記：到「這個瀏覽器與裝置」按「在這個瀏覽器啟用通知」。'
+    :d.disabled_at?`推播已停用（${deviceState(d)}）：到「這個瀏覽器與裝置」重新啟用。`:`已登記為「${d.label||'這個瀏覽器'}」`)
+  const s=f.sent
+  add('伺服器送出推播',s===null?'todo':s==='sending'?'wait':s.ok?'ok':'fail',s===null?'按「開始測試」送一則測試通知'
+    :s==='sending'?'送出中…':s.ok?'瀏覽器的推播服務已收下':`推播服務沒有收下：${s.error||'原因不明'}`)
+  const r=f.received
+  add('這個瀏覽器收到推播',r==='yes'?'ok':r==='timeout'?'fail':r==='waiting'?'wait':'todo',r==='yes'?'已收到，並交給 Windows 顯示'
+    :r==='timeout'?`${receiveSeconds} 秒內沒有收到。可能是網路擋住了瀏覽器的推播服務（公司或學校網路常見），或瀏覽器在背景被關閉；換個網路或重新開啟瀏覽器再測一次。`
+    :r==='waiting'?`等待中，最多 ${receiveSeconds} 秒…`:'')
+  add('Windows 顯示通知',f.shown==='yes'?'ok':f.shown==='no'?'fail':'todo',f.shown==='yes'?'正常，盤中的通知也會這樣顯示'
+    :f.shown==='no'?windowsTips:'畫面右下角有跳出「測試通知」嗎？請在下方回答')
+  return out
+}

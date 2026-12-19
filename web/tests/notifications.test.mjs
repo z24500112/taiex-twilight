@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { browserLabel, deliveryFromURL, deviceState, draftError, draftOf, fromTemplate, keyBytes, newDraft, presets, pushSupport, render,
+import { browserLabel, testSteps, deliveryFromURL, deviceState, draftError, draftOf, fromTemplate, keyBytes, newDraft, presets, pushSupport, render,
   sameDraft, sampleMessage, scanTimes, templateError, universeOf, wire, withUniverse } from '../src/notifications.ts'
 import { clean, groupRoot } from '../src/conditions.ts'
 
@@ -82,4 +82,28 @@ test('browser helpers', () => {
   assert.equal(deliveryFromURL('/?symbol=2330', 'https://stock.example.com'), 0)
   assert.equal(deviceState({ disabled_at: '2026-12-21', last_error: '推播服務回應訂閱已失效', failures: 0 }), '已停用：推播服務回應訂閱已失效')
   assert.equal(deviceState({ disabled_at: null, last_error: '', failures: 0, last_success_at: null }), '尚未送過')
+})
+
+test('通知測試 checks each step after the one before it', () => {
+  const device = {id: 1, endpoint: 'https://push.example/1', label: 'Windows Chrome', created_at: '', updated_at: '', last_success_at: null, failures: 0, last_error: '', disabled_at: null}
+  const base = {unsupported: '', permission: 'granted', device, sent: null, received: null, shown: null}
+  const states = facts => testSteps({...base, ...facts}).map(s => s.state).join(' ')
+  assert.equal(states({}), 'ok ok ok todo todo todo')
+  assert.equal(states({sent: 'sending'}), 'ok ok ok wait todo todo')
+  assert.equal(states({sent: {ok: true}, received: 'waiting'}), 'ok ok ok ok wait todo')
+  assert.equal(states({sent: {ok: true}, received: 'yes'}), 'ok ok ok ok ok todo')
+  assert.equal(states({sent: {ok: true}, received: 'yes', shown: 'yes'}), 'ok ok ok ok ok ok')
+  const no = testSteps({...base, sent: {ok: true}, received: 'yes', shown: 'no'})
+  assert.equal(no[5].state, 'fail')
+  assert.match(no[5].note, /Windows 設定 › 系統 › 通知/)
+  // A failing step leaves the ones after it to wait for it.
+  const denied = testSteps({...base, permission: 'denied', sent: {ok: true}})
+  assert.deepEqual(denied.map(s => s.state), ['ok', 'fail', 'todo', 'todo', 'todo', 'todo'])
+  assert.match(denied[1].note, /網站設定把「通知」改為允許/)
+  assert.equal(denied[3].note, '前一步通過後才會檢查')
+  assert.match(testSteps({...base, device: null})[2].note, /還沒登記/)
+  assert.match(testSteps({...base, device: {...device, disabled_at: '2026-12-19', last_error: '410'}})[2].note, /推播已停用/)
+  assert.match(testSteps({...base, sent: {ok: false, error: '404'}})[3].note, /推播服務沒有收下：404/)
+  assert.match(testSteps({...base, sent: {ok: true}, received: 'timeout'})[4].note, /30 秒內沒有收到/)
+  assert.match(testSteps({...base, unsupported: '這個瀏覽器不支援網頁推播'})[0].note, /不支援/)
 })

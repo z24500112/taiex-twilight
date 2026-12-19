@@ -74,10 +74,20 @@ const exact = name => ({name, exact: true})
     const row = devices.locator('tbody tr').first()
     assert.match(await row.innerText(), /Chrome\s*（這個瀏覽器）/)
     assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration('/'))?.active?.scriptURL), base + '/notify-sw.js')
-    // The stand-in endpoint does not exist: the server says the push failed.
+    // 通知測試: the stand-in endpoint does not exist, so the push service step
+    // fails and says why; the steps after it wait for it.
     await page.locator('.toast').waitFor()
-    await devices.getByRole('button', exact('傳送測試通知')).click()
-    await page.waitForFunction(() => /測試通知送出 0 個裝置、失敗 1 個/.test(document.querySelector('.toast')?.textContent || ''))
+    await devices.getByRole('button', exact('通知測試')).click()
+    const check = page.getByRole('region', {name: '通知測試'})
+    const steps = () => check.locator('.notify-test-step').evaluateAll(ls => ls.map(l => l.dataset.state))
+    const stepState = (n, state) => page.waitForFunction(([n, state]) => document.querySelectorAll('.notify-test-step')[n]?.dataset.state === state, [n, state])
+    await stepState(2, 'ok')
+    assert.deepEqual(await steps(), ['ok', 'ok', 'ok', 'todo', 'todo', 'todo'])
+    await check.getByRole('button', exact('開始測試')).click()
+    await stepState(3, 'fail')
+    assert.deepEqual(await steps(), ['ok', 'ok', 'ok', 'fail', 'todo', 'todo'])
+    assert.match(await check.locator('.notify-test-step').nth(3).innerText(), /推播服務沒有收下：/)
+    await page.getByRole('tab', exact('這個瀏覽器與裝置')).click()
     await devices.getByText(/最近 1 次送出失敗/).waitFor()
 
     // The service worker shows a push and, clicked, opens its delivery.
@@ -104,6 +114,53 @@ const exact = name => ({name, exact: true})
     assert.match(page.url(), new RegExp('notify_delivery=' + delivery))
     assert.match(await history.getByLabel('通知內容').innerText(), /^測試通知\n+通知設定已可推播到這個瀏覽器/)
     assert.match(await history.locator('tbody tr').first().innerText(), /測試通知[\s\S]*0／1/)
+
+    // 通知測試 to the end: the push service takes it (stood in for here), the
+    // service worker says it arrived, and the member tells whether Windows showed it.
+    const mine = await page.evaluate(async () => (await (await fetch('/api/v1/notify/subscriptions')).json()).items[0].id)
+    const fake = 900000 + delivery
+    await page.route('**/api/v1/notify/test', route => route.fulfill({json: {id: fake, rule_id: null, rule_name: '測試通知', date: '', data_at: null,
+      title: '測試通知', body: '', count: 0, sent: 1, failed: 0, created_at: new Date().toISOString(), results: [{subscription: mine, label: 'Chrome', ok: true, status: 201}]}}))
+    const arrive = () => worker.evaluate(id => {
+      try { self.dispatchEvent(new PushEvent('push', {data: JSON.stringify({title: '測試通知', body: '通知設定已可推播', url: '/?notify_delivery=' + id, tag: 'notify-test', delivery: id})})) } catch {}
+    }, fake)
+    await page.getByRole('tab', exact('通知測試')).click()
+    await stepState(2, 'ok')
+    await check.getByRole('button', exact('開始測試')).click()
+    await stepState(4, 'wait')
+    await arrive()
+    await check.getByRole('group', {name: 'Windows 是否顯示通知'}).waitFor()
+    assert.deepEqual(await steps(), ['ok', 'ok', 'ok', 'ok', 'ok', 'todo'])
+    await check.getByRole('button', exact('沒看到')).click()
+    assert.equal((await steps())[5], 'fail')
+    assert.match(await check.locator('.notify-test-step').nth(5).innerText(), /Windows 設定 › 系統 › 通知/)
+    await check.getByRole('button', exact('重新測試')).click()
+    await stepState(4, 'wait')
+    await arrive()
+    await check.getByRole('button', exact('有看到')).click()
+    assert.deepEqual(await steps(), ['ok', 'ok', 'ok', 'ok', 'ok', 'ok'])
+    await check.getByText(/^通知正常/).waitFor()
+    await page.unroute('**/api/v1/notify/test')
+
+    // The top bar's speaker opens 通知歷史 on the right; a push opens its list.
+    const bell = page.locator('.topbar').getByRole('button', {name: /^通知歷史/})
+    await bell.click()
+    const drawer = page.getByRole('dialog', {name: '通知歷史'})
+    await drawer.waitFor()
+    assert.equal(await bell.getAttribute('aria-expanded'), 'true')
+    const pushes = drawer.getByRole('list', {name: '最近的通知'}).locator('li')
+    await pushes.first().waitFor()
+    assert.match(await pushes.first().innerText(), /測試通知[\s\S]*送達 0／1 個裝置/)
+    await page.keyboard.press('Escape')
+    await drawer.waitFor({state: 'detached'})
+    assert.equal(await page.evaluate(() => document.activeElement?.classList.contains('notify-bell')), true)
+    await page.getByRole('button', exact('快速選股')).first().click()
+    await bell.click()
+    await pushes.first().getByRole('button').click()
+    await drawer.waitFor({state: 'detached'})
+    await history.getByLabel('通知內容').waitFor()
+    assert.equal(await page.getByRole('tab', exact('通知紀錄')).getAttribute('aria-selected'), 'true')
+    assert.match(page.url(), new RegExp('notify_delivery=' + delivery))
 
     // Leaving the page drops the delivery from the address.
     await page.getByRole('button', exact('快速選股')).first().click()

@@ -11,17 +11,23 @@ self.addEventListener('push', event => {
   } catch {
     data = {body: event.data ? event.data.text() : ''}
   }
-  event.waitUntil(self.registration.showNotification(data.title || '暮盤通知', {
-    body: data.body || '',
-    tag: data.tag || 'notify',
-    // A newer push of the same rule replaces the shown one and still alerts.
-    renotify: true,
-    icon: '/apple-touch-icon.png',
-    badge: '/favicon.svg',
-    lang: 'zh-TW',
-    timestamp: Date.now(),
-    data: {url: data.url || '/', delivery: data.delivery || 0},
-  }))
+  event.waitUntil((async () => {
+    await self.registration.showNotification(data.title || '暮盤通知', {
+      body: data.body || '',
+      tag: data.tag || 'notify',
+      // A newer push of the same rule replaces the shown one and still alerts.
+      renotify: true,
+      icon: '/apple-touch-icon.png',
+      badge: '/favicon.svg',
+      lang: 'zh-TW',
+      timestamp: Date.now(),
+      data: {url: data.url || '/', delivery: data.delivery || 0},
+    })
+    // 通知測試 (web/src/components/Notifications.tsx) waits for this: the push
+    // reached this browser and went to the system to be shown.
+    const windows = await self.clients.matchAll({type: 'window', includeUncontrolled: true})
+    for (const client of windows) client.postMessage({type: 'notify-received', delivery: data.delivery || 0})
+  })())
 })
 
 self.addEventListener('notificationclick', event => {

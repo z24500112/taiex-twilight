@@ -2,8 +2,8 @@ import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
 import {api,fmt,post,timeText,type Row} from '../api'
 import {clean,conditionError,groupRoot,operandText,formatConditionValue,type Condition} from '../conditions'
 import {browserLabel,deviceState,draftError,draftOf,fromTemplate,intervals,keyBytes,newDraft,placeholders,presets,pushSupport,
-  render,sameDraft,sampleMessage,scanTimes,sortChoices,universeOf,wire,withUniverse,
-  type NotifyDelivery,type NotifyDevice,type NotifyDraft,type NotifyRule} from '../notifications'
+  receiveSeconds,render,sameDraft,sampleMessage,scanTimes,sortChoices,testSteps,universeOf,wire,withUniverse,
+  type NotifyDelivery,type NotifyDevice,type NotifyDraft,type NotifyRule,type TestFacts} from '../notifications'
 import {universeError} from '../pine-notify'
 import {ConditionEditor} from './ConditionEditor'
 import {useConfirm} from './ConfirmDialog'
@@ -12,7 +12,7 @@ import {UniversePicker} from './UniversePicker'
 import './PineNotify.css'
 import './Notifications.css'
 
-type Tab = 'rules'|'devices'|'history'
+type Tab = 'rules'|'devices'|'test'|'history'
 type Counted = {total:number;date:string}
 
 /** 通知設定: rules scanned on the live quotes during the session, the
@@ -22,7 +22,7 @@ export default function Notifications({notify,openStock,delivery}:{notify:(text:
   const [tab,setTab]=useState<Tab>(delivery?'history':'rules')
   const [opened,setOpened]=useState(delivery)
   useEffect(()=>{if(delivery){setTab('history');setOpened(delivery)}},[delivery])
-  const tabs:[Tab,string][]=[['rules','通知規則'],['devices','這個瀏覽器與裝置'],['history','通知紀錄']]
+  const tabs:[Tab,string][]=[['rules','通知規則'],['devices','這個瀏覽器與裝置'],['test','通知測試'],['history','通知紀錄']]
   return <>
     <div className="notice notify-intro"><div>
       <p>設定條件與市場範圍，盤中依你選的頻率掃描。股票從不符合變成符合時，把當次新符合的股票合併成一則通知，推播到你啟用的瀏覽器；Windows 上的 Chrome、Edge 會顯示成 Windows 通知。同一條規則、同一檔股票，一天只通知一次。</p>
@@ -32,7 +32,8 @@ export default function Notifications({notify,openStock,delivery}:{notify:(text:
       {tabs.map(([id,label])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{label}</button>)}
     </div>
     {tab==='rules'&&<Rules notify={notify}/>}
-    {tab==='devices'&&<Devices notify={notify}/>}
+    {tab==='devices'&&<Devices notify={notify} onTest={()=>setTab('test')}/>}
+    {tab==='test'&&<NotifyTest onDevices={()=>setTab('devices')}/>}
     {tab==='history'&&<History opened={opened} onOpen={setOpened} openStock={openStock}/>}
   </>
 }
@@ -183,12 +184,12 @@ function Rules({notify}:{notify:(text:string)=>void}) {
   </>
 }
 
-function Devices({notify}:{notify:(text:string)=>void}) {
+// This browser as the notify pages see it: whether it can take pushes, the
+// site's permission, its subscription and the server's devices with it.
+function useThisBrowser() {
   const devices=useResource<{items:NotifyDevice[]}>('/notify/subscriptions',30000)
   const [endpoint,setEndpoint]=useState<string|null>(null)
   const [permission,setPermission]=useState<string>(typeof Notification==='undefined'?'unsupported':Notification.permission)
-  const [busy,setBusy]=useState(false),[error,setError]=useState('')
-  const [ask,confirmDialog]=useConfirm()
   const unsupported=pushSupport({isSecureContext:window.isSecureContext,navigator,PushManager:(window as Row).PushManager,Notification:(window as Row).Notification})
   const readSubscription=useCallback(async ()=>{
     if (unsupported) return
@@ -199,6 +200,15 @@ function Devices({notify}:{notify:(text:string)=>void}) {
   useEffect(()=>{void readSubscription().catch(()=>setEndpoint(''))},[readSubscription])
   const items=devices.data?.items||[]
   const mine=endpoint?items.find(d=>d.endpoint===endpoint):undefined
+  // undefined until both the subscription and the devices are read.
+  const device:NotifyDevice|null|undefined=unsupported?null:endpoint===null||!devices.data?undefined:mine??null
+  return {devices,items,endpoint,setEndpoint,permission,setPermission,unsupported,mine,device}
+}
+
+function Devices({notify,onTest}:{notify:(text:string)=>void;onTest:()=>void}) {
+  const {devices,items,endpoint,setEndpoint,permission,setPermission,unsupported,mine}=useThisBrowser()
+  const [busy,setBusy]=useState(false),[error,setError]=useState('')
+  const [ask,confirmDialog]=useConfirm()
   async function act(work:()=>Promise<void>) {
     setBusy(true);setError('')
     try {await work()} catch (e) {setError((e as Error).message)} finally {setBusy(false)}
@@ -222,12 +232,7 @@ function Devices({notify}:{notify:(text:string)=>void}) {
     await post('/notify/subscriptions',{endpoint:subscription.endpoint,p256dh:json.keys?.p256dh,auth:json.keys?.auth,label:browserLabel(navigator.userAgent)})
     setEndpoint(subscription.endpoint)
     await devices.reload()
-    notify('這個瀏覽器已啟用通知，可以按「傳送測試通知」確認')
-  })
-  const test=() => act(async () => {
-    const result:NotifyDelivery=await post('/notify/test')
-    notify(result.failed?`測試通知送出 ${result.sent} 個裝置、失敗 ${result.failed} 個`:`已送出測試通知到 ${result.sent} 個裝置`)
-    await devices.reload()
+    notify('這個瀏覽器已啟用通知，可以到「通知測試」確認收不收得到')
   })
   const remove=async (device:NotifyDevice) => {
     if (!await ask({title:`移除「${device.label||'這個裝置'}」？`,message:'移除後這個瀏覽器不會再收到通知；之後可以在那個瀏覽器重新啟用。',confirm:'移除',danger:true})) return
@@ -252,7 +257,7 @@ function Devices({notify}:{notify:(text:string)=>void}) {
     <p className={unsupported||permission==='denied'?'notice error':'notice'} role="status">{state}</p>
     <div className="screener-actions">
       <button className="primary" disabled={busy||!!unsupported||permission==='denied'} onClick={()=>void enable()}>{mine&&!mine.disabled_at?'重新登記這個瀏覽器':'在這個瀏覽器啟用通知'}</button>
-      <button disabled={busy||!items.some(d=>!d.disabled_at)} onClick={()=>void test()}>傳送測試通知</button>
+      <button disabled={busy} onClick={onTest}>通知測試</button>
     </div>
     <ul className="notify-tips">
       <li>每台電腦、每個瀏覽器都要各自啟用一次；最多登記 20 個。</li>
@@ -268,6 +273,86 @@ function Devices({notify}:{notify:(text:string)=>void}) {
         <td className={d.disabled_at||d.failures?'notify-warn':''}>{deviceState(d)}</td>
         <td><button disabled={busy} onClick={()=>void remove(d)}>移除</button></td>
       </tr>)}</tbody></table></div>:<p className="small-note">還沒有登記的裝置。</p>}
+  </section>
+}
+
+/** 通知測試: sends a test push and follows it to this browser step by step,
+ *  so a member sees where it stops: the browser, the site's permission, the
+ *  registration, the push service, the arrival (the service worker says so)
+ *  and Windows showing it, which only the member can tell. */
+function NotifyTest({onDevices}:{onDevices:()=>void}) {
+  const browser=useThisBrowser()
+  const [sent,setSent]=useState<TestFacts['sent']>(null)
+  const [received,setReceived]=useState<TestFacts['received']>(null)
+  const [shown,setShown]=useState<TestFacts['shown']>(null)
+  const [others,setOthers]=useState<{sent:number;failed:number}|null>(null)
+  const steps=testSteps({unsupported:browser.unsupported,permission:browser.permission,device:browser.device,sent,received,shown})
+  const ready=steps.slice(0,3).every(step=>step.state==='ok')
+  const running=sent==='sending'||received==='waiting'
+  const start=async () => {
+    const mine=browser.mine
+    if (!mine) return
+    setSent('sending');setReceived(null);setShown(null);setOthers(null)
+    const arrived=new Set<number>()
+    let wanted=0,settle:(ok:boolean)=>void=()=>{}
+    const arrival=new Promise<boolean>(resolve=>{settle=resolve})
+    const listen=(event:MessageEvent)=>{
+      if (event.data?.type!=='notify-received') return
+      const id=Number(event.data.delivery)||0
+      arrived.add(id)
+      if (wanted&&id===wanted) settle(true)
+    }
+    navigator.serviceWorker.addEventListener('message',listen)
+    try {
+      // The latest service worker, the one that says what it receives.
+      const registration=await navigator.serviceWorker.getRegistration('/')
+      await registration?.update().catch(()=>{})
+      const next=registration?.installing??registration?.waiting
+      if (next) await new Promise(resolve=>{
+        next.addEventListener('statechange',()=>{if(next.state==='activated'||next.state==='redundant')resolve(null)})
+        window.setTimeout(resolve,5000)
+      })
+      let result:NotifyDelivery
+      try {result=await post('/notify/test')} catch (e) {setSent({ok:false,error:(e as Error).message});return}
+      const own=result.results?.find(r=>r.subscription===mine.id)
+      setOthers({sent:result.sent-(own?.ok?1:0),failed:result.failed-(own&&!own.ok?1:0)})
+      setSent(own?{ok:own.ok,error:own.error||(own.status?`回應 ${own.status}`:'')}:{ok:false,error:'這個瀏覽器不在這次的送出名單'})
+      void browser.devices.reload()
+      if (!own?.ok) return
+      wanted=result.id
+      if (arrived.has(wanted)) settle(true)
+      setReceived('waiting')
+      const timer=window.setTimeout(()=>settle(false),receiveSeconds*1000)
+      const ok=await arrival
+      clearTimeout(timer)
+      setReceived(ok?'yes':'timeout')
+    } finally {navigator.serviceWorker.removeEventListener('message',listen)}
+  }
+  // Seen on the screen, it arrived, whatever the service worker said.
+  const answer=(seen:'yes'|'no')=>{setShown(seen);if(seen==='yes')setReceived('yes')}
+  const asking=(received==='yes'||received==='timeout')&&shown===null
+  const passed=steps.every(step=>step.state==='ok')
+  const mark={ok:'✓',fail:'✕',wait:'…',todo:'·'}, said={ok:'通過',fail:'未通過',wait:'進行中',todo:'尚未檢查'}
+  return <section className="panel notify-test" aria-label="通知測試">
+    <p className="notice">送一則「測試通知」到你啟用的瀏覽器，一步一步確認；哪一步沒通過，照那一步的說明處理後再測一次。測試通知會記在「通知紀錄」，不算進今天的通知則數。</p>
+    <ol className="notify-test-steps">
+      {steps.map(step=><li key={step.label} className={'notify-test-step '+step.state} data-state={step.state}>
+        <span className="notify-test-mark" aria-hidden>{mark[step.state]}</span>
+        <div><b>{step.label}</b>{step.note&&<p>{step.note}</p>}</div>
+        <span className="notify-test-state">{said[step.state]}</span>
+      </li>)}
+    </ol>
+    {asking&&<div className="notify-test-ask" role="group" aria-label="Windows 是否顯示通知">
+      <p>畫面右下角有跳出「測試通知」嗎？</p>
+      <button onClick={()=>answer('yes')}>有看到</button>
+      <button onClick={()=>answer('no')}>沒看到</button>
+    </div>}
+    {passed&&<p className="notice success" role="status">通知正常：盤中有股票符合條件時，這個瀏覽器會收到推播並顯示成 Windows 通知。</p>}
+    {others&&(others.sent>0||others.failed>0)&&<p className="small-note">同時送到你的其他裝置：成功 {others.sent} 個{others.failed>0&&`，失敗 ${others.failed} 個（到「這個瀏覽器與裝置」查看）`}。</p>}
+    <div className="screener-actions">
+      <button className="primary" disabled={running||!ready} onClick={()=>void start()}>{sent===null?'開始測試':'重新測試'}</button>
+      {!ready&&browser.device!==undefined&&<button onClick={onDevices}>到「這個瀏覽器與裝置」</button>}
+    </div>
   </section>
 }
 

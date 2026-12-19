@@ -1,0 +1,21 @@
+/* 通知歷史: the top bar's speaker button and the panel on the right. */
+.notify-bell{position:relative;color:var(--n-65)}
+.notify-bell[aria-expanded="true"]{color:var(--accent)}
+.notify-bell-count{position:absolute;top:0;right:0;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--accent);color:var(--n-26);font-size:9px;font-weight:650;line-height:15px;text-align:center}
+.notify-drawer-backdrop{position:fixed;inset:0;z-index:80;background:var(--shade-00-a60);opacity:.4}
+.notify-drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(400px,100vw);display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line);box-shadow:0 12px 50px var(--shade-00-a60)}
+.notify-drawer header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.notify-drawer h2{margin:0;font-size:15px;font-weight:550}
+.notify-drawer h2:focus{outline:none}
+.notify-drawer-summary{margin:0;padding:10px 18px 6px;font-size:11px;color:var(--muted)}
+.notify-drawer-list{list-style:none;margin:0;padding:0 10px 10px;overflow-y:auto;flex:1;min-height:0}
+.notify-drawer-list button{display:grid;gap:4px;width:100%;text-align:left;padding:10px;border:1px solid transparent;border-radius:7px;background:transparent;color:inherit}
+.notify-drawer-list button:hover,.notify-drawer-list button:focus-visible{border-color:var(--line);background:transparent}
+.notify-drawer-head{display:flex;justify-content:space-between;gap:10px}
+.notify-drawer-head b{font-weight:550;min-width:0;overflow-wrap:anywhere}
+.notify-drawer-head time{flex-shrink:0;font-size:11px;color:var(--muted)}
+.notify-drawer-body{font-size:12px;line-height:1.6;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.notify-drawer-list small{font-size:11px;color:var(--muted)}
+.notify-drawer-empty{padding:12px 18px;font-size:12px;color:var(--muted);line-height:1.7}
+.notify-drawer-empty p{margin:0 0 6px}
+.notify-drawer footer{padding:12px 18px;border-top:1px solid var(--line)}

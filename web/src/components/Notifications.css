@@ -22,3 +22,22 @@
 .notify-history .num{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:800px){.notify-devices,.notify-history{padding:14px}.notify-values span{white-space:normal}}
 .notify-sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:12px 0}
+
+/* 通知測試: each check with its mark, and the question about Windows. */
+.notify-test{padding:18px 20px}
+.notify-test-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.notify-test-step{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:7px}
+.notify-test-step b{font-weight:550}
+.notify-test-step p{margin:4px 0 0;font-size:12px;line-height:1.7;color:var(--muted)}
+.notify-test-mark{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.notify-test-step.ok .notify-test-mark{color:var(--green-82);border-color:var(--green-41)}
+.notify-test-step.fail{border-color:var(--red-40b)}
+.notify-test-step.fail .notify-test-mark,.notify-test-step.fail p{color:var(--red-80);border-color:var(--red-40b)}
+.notify-test-step.wait .notify-test-mark{color:var(--gold-81b);border-color:var(--gold-38)}
+.notify-test-step.todo b{color:var(--muted);font-weight:500}
+.notify-test-state{font-size:11px;white-space:nowrap;color:var(--muted);padding-top:2px}
+.notify-test-step.ok .notify-test-state{color:var(--green-82)}
+.notify-test-step.fail .notify-test-state{color:var(--red-80)}
+.notify-test-step.wait .notify-test-state{color:var(--gold-81b)}
+.notify-test-ask{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
+.notify-test-ask p{margin:0;flex:1 1 220px}
