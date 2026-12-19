@@ -17,13 +17,13 @@ export function ChipReadout({point,participant,provisional,loading,error,kind,sy
     ?(whole?'每分點每日先彙總全部價位，買進、賣出各自捨去不足一張，再累計區間並選前15名。':'每分點保留原始股數，累計區間後重新選取買超、賣超前15名。')
     :participant==='broker'?'每日前15名累計保留原始股數精度。'
     :whole?'每天的買進、賣出各自捨去不足一張後相減，再累計期間；此為本站計算口徑，未與其他軟體逐項驗證。':'依原始股數加總，換算成張後四捨五入顯示。'
-  const capitalNote=(administrator?precisionNote+' ':'')+'占股本以期間淨額換回股數，除以截止日有效發行股數，不加總或平均每日比例。'+(administrator?'單日柱狀圖、既有選股與策略維持原始精度。':'')
+  const capitalNote=(administrator?precisionNote+' ':'')+'占股本以期間淨額換回股數，除以截止日有效發行股數，不加總或平均每日比例。'+(administrator?'單日柱狀圖、既有選股與策略維持原始精度；滑鼠移上去的單日張數依這裡的口徑，與近 1 日相同。':'')
   const [evidence,setEvidence]=useState<{period:number;date:string}|null>(null)
   const ranking=useResource(participant==='broker'&&method==='interval'&&symbol&&evidence?`/indicators/${symbol}/broker/ranking?end=${evidence.date}&period=${evidence.period}&broker_rounding=${rounding}`:null,30000)
   return <div className="chip-history-readout" data-testid={'chip-history-'+participant}>
     {participant==='broker'&&onMethod&&<div className="segmented small" aria-label="主力期間算法"><button className={method==='interval'?'selected':''} onClick={()=>onMethod('interval')}>區間重新排名</button><button className={method==='daily'?'selected':''} onClick={()=>onMethod('daily')}>每日排名累加</button></div>}
     {onRounding&&<div className="segmented small" aria-label={(participant==='foreign'?'外資':participant==='trust'?'投信':'主力')+'期間計算口徑'}><button className={rounding==='exact'?'selected':''} onClick={()=>onRounding('exact')}>原始股數精算</button><button className={rounding==='daily_lots'?'selected':''} onClick={()=>onRounding('daily_lots')}>每日整張累計</button></div>}
-    <AdminOnly><p className="small-note chip-rounding-note">{precisionNote} 單日柱狀圖、既有選股與策略維持原始精度。</p></AdminOnly>
+    <AdminOnly><p className="small-note chip-rounding-note">{precisionNote} 單日柱狀圖、既有選股與策略維持原始精度；滑鼠移上去的單日張數依這裡的口徑，與近 1 日相同。</p></AdminOnly>
     <div className="chip-window-grid">{[1,5,10,20,30].map(n=>{
       const w=windows?.find(v=>v.period===n), net=provisional?null:w?.net_shares,ratio=provisional?null:w?.ratio
       const reason=error?'籌碼載入失敗':loading&&!point?'載入籌碼中…':chipReason(w,provisional)

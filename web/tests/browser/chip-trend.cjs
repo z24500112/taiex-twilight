@@ -68,11 +68,21 @@ const fields = ['foreign_net', 'broker_net', 'trust_net', 'dealer_net']
     assert.ok(up.length > 20 && up.at(-1)[1] < up[0][1])
     if (out) { fs.mkdirSync(out, {recursive: true}); for (const f of fields) await panel(f).locator('svg').screenshot({path: path.join(out, f + '.png')}) }
 
+    // A panel's day reads as its 近1日 card counts it, so it can be checked
+    // against 籌碼K線 (user, 2026-12-19); the dealers' in whole lots.
+    for (const field of ['foreign_net', 'broker_net', 'trust_net']) {
+      const card = panel(field).locator('.chip-window[data-period="1"] > strong')
+      await page.waitForFunction(el => !/^—/.test(el.textContent), await card.elementHandle())
+      const text = (await card.innerText()).replace(/\s*張$/, '')
+      assert.equal(await panel(field).locator('.volume-readout > strong').innerText(), text, field)
+    }
+    assert.match(await panel('dealer_net').locator('.volume-readout > strong').innerText(), /^[+−]?[\d,]+$/)
+
     // 不顯示: no lines, bars as before, kept after a reload.
     await panel('trust_net').getByRole('button', exact('不顯示')).click()
     for (const field of fields) {
       assert.equal(await panel(field).locator('.chip-line').count(), 0)
-      assert.equal(await panel(field).locator('rect[fill-opacity="0.45"]').count(), 0)
+      assert.equal(await panel(field).locator('rect[fill-opacity="0.85"]').count(), 0)
     }
     await page.reload()
     await panel('dealer_net').waitFor()
