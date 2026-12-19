@@ -54,3 +54,12 @@ test('當沖 is its own menu group with the 隔日當沖名單 for every member'
   assert.equal(groups.find(group => group.id === 'afterhours').items.some(item => item.id === 'daytrade'), false)
  }
 })
+
+test('通知設定 follows Pine 腳本通知 in 盤後研究 for every member', () => {
+ for (const capabilities of [{}, { manage_data: true, manage_members: true, manage_sources: true, manage_rules: true }]) {
+  const items = navigationForCapabilities(capabilities).find(group => group.id === 'afterhours').items
+  const ids = items.map(item => item.id)
+  assert.equal(ids[ids.indexOf('pine-notify') + 1], 'notify')
+  assert.equal(items.find(item => item.id === 'notify').label, '通知設定')
+ }
+})

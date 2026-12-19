@@ -1,0 +1,85 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { browserLabel, deliveryFromURL, deviceState, draftError, draftOf, fromTemplate, keyBytes, newDraft, presets, pushSupport, render,
+  sameDraft, sampleMessage, scanTimes, templateError, universeOf, wire, withUniverse } from '../src/notifications.ts'
+import { clean, groupRoot } from '../src/conditions.ts'
+
+test('a new rule starts from the Bollinger breakout and validates', () => {
+  const d = newDraft()
+  assert.equal(draftError(d), '')
+  assert.deepEqual(d.definition.condition.children[0], presets[0].condition)
+  assert.equal(presets[0].condition.op, 'cross_up')
+  assert.equal(presets[0].condition.right.field, 'boll_upper')
+  // A preset is copied, not shared.
+  d.definition.condition.children[0].op = 'lt'
+  assert.equal(presets[0].condition.op, 'cross_up')
+})
+
+test('draft errors speak the member\'s words', () => {
+  const d = newDraft()
+  const cases = [
+    [{ ...d, name: '  ' }, '請填寫規則名稱'],
+    [{ ...d, interval_minutes: 2 }, '請選擇掃描頻率'],
+    [{ ...d, start_time: '08:59' }, '時段須在 09:00～13:30 之間，開始不晚於結束'],
+    [{ ...d, end_time: '13:31' }, '時段須在 09:00～13:30 之間，開始不晚於結束'],
+    [{ ...d, start_time: '11:00', end_time: '10:00' }, '時段須在 09:00～13:30 之間，開始不晚於結束'],
+    [{ ...d, title_template: '' }, '請填寫通知標題'],
+    [{ ...d, body_template: '{股價}' }, '通知內容的「{股價}」不是可用的代入欄位'],
+    [{ ...d, definition: { ...d.definition, markets: [] } }, '請至少選擇一個市場'],
+  ]
+  for (const [draft, message] of cases) assert.equal(draftError(draft), message)
+  assert.equal(templateError('通知內容', '字'.repeat(301), 300), '通知內容最多 300 個字')
+})
+
+test('render fills placeholders as the server does', () => {
+  const m = sampleMessage('布林上軌突破')
+  assert.equal(render('{規則名稱}', m), '布林上軌突破')
+  assert.equal(render('{時間} 新符合 {檔數} 檔：{名單}', m), '10:12 新符合 3 檔：2330 台積電、2317 鴻海、2454 聯發科')
+  assert.equal(render('{第一檔} {第一檔價格} {第一檔漲跌幅}', m), '2330 台積電 1085 +3.25%')
+  assert.equal(render('{未知}', m), '{未知}')
+  const many = { ...m, hits: Array.from({ length: 7 }, (_, i) => ({ symbol: String(1000 + i), name: '股' + i })) }
+  assert.equal(render('{名單}', many), '1000 股0、1001 股1、1002 股2、1003 股3、1004 股4…')
+})
+
+test('scan times follow the interval from the start', () => {
+  assert.deepEqual(scanTimes({ interval_minutes: 15, start_time: '09:30', end_time: '10:00' }), ['09:30', '09:45', '10:00'])
+  assert.equal(scanTimes({ interval_minutes: 1, start_time: '09:00', end_time: '13:30' }).length, 271)
+  assert.deepEqual(scanTimes({ interval_minutes: 5, start_time: '11:00', end_time: '10:00' }), [])
+})
+
+test('scope and template round trips', () => {
+  const d = newDraft().definition
+  const u = { markets: ['twse'], symbols: ['2330'], include_etf: true, watch_only: true, watch_group_ids: [3] }
+  const next = withUniverse({ ...d, capital_tiers: ['large'] }, u)
+  assert.deepEqual(universeOf(next), u)
+  assert.equal(next.capital_tiers, undefined)
+  assert.deepEqual(next.condition, d.condition)
+  const t = fromTemplate({ markets: ['tpex'], symbols: [], include_etf: false, watch_only: false, condition: { op: 'and', children: [] }, sort_capital: true, descending: false })
+  assert.deepEqual(t.sort, { field: 'change_rate' })
+  assert.equal(t.descending, false)
+  assert.deepEqual(t.markets, ['tpex'])
+})
+
+test('a draft compares and goes out without the editor\'s keys', () => {
+  const d = newDraft()
+  const edited = { ...d, definition: { ...d.definition, condition: groupRoot(d.definition.condition) } }
+  assert.ok(sameDraft(d, edited, clean))
+  assert.ok(!JSON.stringify(wire(edited, clean)).includes('_key'))
+  assert.ok(!sameDraft(d, { ...edited, interval_minutes: 1 }, clean))
+  assert.deepEqual(Object.keys(draftOf(d)), ['name', 'enabled', 'definition', 'interval_minutes', 'start_time', 'end_time', 'title_template', 'body_template'])
+})
+
+test('browser helpers', () => {
+  assert.match(pushSupport({ isSecureContext: false }), /https/)
+  assert.match(pushSupport({ isSecureContext: true, navigator: {} }), /不支援/)
+  assert.equal(pushSupport({ isSecureContext: true, navigator: { serviceWorker: {} }, PushManager: {}, Notification: {} }), '')
+  assert.equal(browserLabel('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 Edg/131.0'), 'Windows Edge')
+  assert.equal(browserLabel('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'), 'Windows Chrome')
+  const key = keyBytes('BP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A8')
+  assert.equal(key.length, 65)
+  assert.equal(key[0], 4)
+  assert.equal(deliveryFromURL('/?notify_delivery=12', 'https://stock.example.com'), 12)
+  assert.equal(deliveryFromURL('/?symbol=2330', 'https://stock.example.com'), 0)
+  assert.equal(deviceState({ disabled_at: '2026-12-21', last_error: '推播服務回應訂閱已失效', failures: 0 }), '已停用：推播服務回應訂閱已失效')
+  assert.equal(deviceState({ disabled_at: null, last_error: '', failures: 0, last_success_at: null }), '尚未送過')
+})

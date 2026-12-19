@@ -355,11 +355,17 @@ func (d ScreenDefinition) ResultOperands() []Operand {
 }
 
 func ScreenEvaluate(d ScreenDefinition, input Input, date string) map[string]any {
-	values := map[string]any{}
-	missing := []string{}
 	// A screening with 盤中價 fields judges the date at their time: every
 	// other field reads the trading day before (intraday-fields-v1).
-	intraday := d.HasIntraday()
+	return screenEvaluate(d, input, date, d.HasIntraday())
+}
+
+// screenEvaluate judges d on date; intraday views the day before with the
+// date's 盤中價 values. A live notification rule instead reads them from
+// today's provisional bar (LiveEvaluate).
+func screenEvaluate(d ScreenDefinition, input Input, date string, intraday bool) map[string]any {
+	values := map[string]any{}
+	missing := []string{}
 	i := -1
 	for j := range input.Daily {
 		if input.Daily[j].Date == date {

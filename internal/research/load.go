@@ -90,7 +90,13 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 		if !p2Horns(version) {
 			d.HornLookback = 0
 		}
-		if lookback := ScreenLookback(d); lookback > 0 {
+		lookback := ScreenLookback(d)
+		if seeded, ok := src.(seededSource); ok && lookback == 0 {
+			// A live notification scan seeds recursive indicators from fewer
+			// rows than a screening's 2000 days (live-daily-v1).
+			lookback = seeded.seedRows()
+		}
+		if lookback > 0 {
 			fields := NeededFields(d)
 			horn := d.HornLookback > 0 && (fields["boll_bull_horn"] || fields["boll_bear_horn"])
 			finiteStart, err := src.screenStart(ctx, inst.Symbol, end, lookback, horn, warm)

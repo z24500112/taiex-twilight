@@ -1,0 +1,151 @@
+// 通知設定's data and rules, apart from its markup. A rule is a 快速選股
+// condition and scope judged during the session on today's provisional daily
+// bar (the live price as today's close); the stocks that newly match are
+// pushed to the member's browsers as one notification (internal/notify).
+import type {Condition,Operand} from './conditions'
+import type {NotifyUniverse} from './pine-notify'
+
+export type NotifyDefinition = NotifyUniverse & {condition:Condition;sort:Operand;descending:boolean}
+export type NotifyDraft = {name:string;enabled:boolean;definition:NotifyDefinition;interval_minutes:number
+  start_time:string;end_time:string;title_template:string;body_template:string}
+export type NotifyRule = NotifyDraft & {id:number;last_scan_at:string|null;last_data_at:string|null;last_scan_ms:number|null
+  last_scan_total:number|null;last_scan_matched:number|null;last_scan_note:string;today_hits:number}
+export type NotifyHit = {symbol:string;name:string;close?:number;change_rate?:number
+  operands?:{operand:Operand;value:unknown;unit?:string}[]}
+export type NotifyDelivery = {id:number;rule_id:number|null;rule_name:string;date:string;data_at:string|null;title:string;body:string
+  count:number;sent:number;failed:number;created_at:string;symbols?:NotifyHit[]
+  results?:{subscription:number;label:string;status?:number;ok:boolean;error?:string}[]}
+export type NotifyDevice = {id:number;endpoint:string;label:string;created_at:string;updated_at:string;last_success_at:string|null
+  failures:number;last_error:string;disabled_at:string|null}
+
+export const intervals = [1,3,5,10,15]
+export const placeholders = ['規則名稱','檔數','時間','名單','第一檔','第一檔價格','第一檔漲跌幅']
+export const defaultTitle = '{規則名稱}'
+export const defaultBody = '{時間} 新符合 {檔數} 檔：{名單}'
+export const listSize = 5
+export const sessionOpen = '09:00', sessionClose = '13:30'
+
+/** The orders a rule may list its stocks in: the first five go in the message. */
+export const sortChoices:{field:string;label:string}[] = [
+  {field:'change_rate',label:'漲跌幅'},{field:'amount',label:'成交金額'},{field:'volume_lots',label:'成交張數'},{field:'volume_ratio',label:'成交量／前20根平均量'}]
+
+/** Ready conditions a rule can start from. */
+export const presets:{id:string;label:string;condition:Condition}[] = [
+  {id:'boll_up',label:'收盤價向上穿越布林上軌',condition:{op:'cross_up',left:{field:'close'},right:{field:'boll_upper'}}},
+  {id:'boll_down',label:'收盤價向下跌破布林下軌',condition:{op:'cross_down',left:{field:'close'},right:{field:'boll_lower'}}},
+  {id:'jump',label:'漲幅超過 5%',condition:{op:'gt',left:{field:'change_rate'},right:{value:0.05}}},
+  {id:'volume',label:'成交量超過前 20 根平均的 2 倍',condition:{op:'gt',left:{field:'volume_ratio'},right:{value:2}}},
+]
+
+export const newDraft = ():NotifyDraft => ({name:'新的通知規則',enabled:false,
+  definition:{markets:['twse','tpex'],symbols:[],include_etf:false,watch_only:false,
+    condition:{op:'and',children:[structuredClone(presets[0].condition)]},sort:{field:'change_rate'},descending:true},
+  interval_minutes:5,start_time:sessionOpen,end_time:sessionClose,title_template:defaultTitle,body_template:defaultBody})
+
+/** The scope part of a definition, for UniversePicker. */
+export function universeOf(d:NotifyDefinition):NotifyUniverse {
+  return {markets:d.markets,symbols:d.symbols??[],include_etf:!!d.include_etf,watch_only:!!d.watch_only,
+    ...(d.watch_only&&d.watch_group_ids?{watch_group_ids:d.watch_group_ids}:{}),...(d.capital_tiers?.length?{capital_tiers:d.capital_tiers}:{})}
+}
+/** A definition with another scope, the condition and order kept. */
+export function withUniverse(d:NotifyDefinition,u:NotifyUniverse):NotifyDefinition {
+  const {watch_group_ids,capital_tiers,...rest}=d
+  return {...rest,...u}
+}
+/** A rule's definition from a saved 快速選股 template: its condition, scope and order. */
+export function fromTemplate(definition:Record<string,any>):NotifyDefinition {
+  const scope={markets:definition.markets?.length?definition.markets:['twse','tpex'],symbols:definition.symbols??[],include_etf:!!definition.include_etf,
+    watch_only:!!definition.watch_only,...(definition.watch_only&&definition.watch_group_ids?{watch_group_ids:definition.watch_group_ids}:{}),
+    ...(definition.capital_tiers?.length?{capital_tiers:definition.capital_tiers}:{})}
+  const sort=definition.sort_capital||!definition.sort?.field ? {field:'change_rate'} : definition.sort
+  return {...scope,condition:definition.condition,sort,descending:definition.descending??true}
+}
+
+/** What the page edits of a rule, in the order it is sent. */
+export const draftOf = (rule:NotifyDraft):NotifyDraft => ({name:rule.name,enabled:rule.enabled,
+  definition:{...universeOf(rule.definition),condition:rule.definition.condition,sort:rule.definition.sort,descending:rule.definition.descending},
+  interval_minutes:rule.interval_minutes,start_time:rule.start_time,end_time:rule.end_time,title_template:rule.title_template,body_template:rule.body_template})
+export const sameDraft = (a:NotifyDraft,b:NotifyDraft,clean:(c:Condition)=>Condition) =>
+  JSON.stringify(wire(a,clean))===JSON.stringify(wire(b,clean))
+/** The draft as the server takes it: the editor's keys stripped from the condition. */
+export const wire = (d:NotifyDraft,clean:(c:Condition)=>Condition):NotifyDraft => {
+  const out=draftOf(d)
+  return {...out,definition:{...out.definition,condition:clean(out.definition.condition)}}
+}
+
+const minutes = (clock:string) => /^\d{2}:\d{2}$/.test(clock) ? Number(clock.slice(0,2))*60+Number(clock.slice(3)) : NaN
+
+export function templateError(label:string,template:string,limit:number):string {
+  const n=[...template.trim()].length
+  if (!n) return `請填寫${label}`
+  if (n>limit) return `${label}最多 ${limit} 個字`
+  for (const m of template.matchAll(/\{([^{}]*)\}/g)) if (!placeholders.includes(m[1])) return `${label}的「{${m[1]}}」不是可用的代入欄位`
+  return ''
+}
+
+/** Why a rule cannot be saved yet, in the member's words; the condition is
+ *  checked by the condition editor's own rules beside this. */
+export function draftError(d:NotifyDraft):string {
+  const name=d.name.trim()
+  if (!name) return '請填寫規則名稱'
+  if ([...name].length>64) return '規則名稱最多 64 個字'
+  const u=universeOf(d.definition)
+  if (!u.markets.length) return '請至少選擇一個市場'
+  if (u.watch_only&&u.watch_group_ids&&!u.watch_group_ids.length) return '請至少選擇一個自選群組'
+  if (!intervals.includes(d.interval_minutes)) return '請選擇掃描頻率'
+  const start=minutes(d.start_time),end=minutes(d.end_time)
+  if (!(start>=minutes(sessionOpen)&&end<=minutes(sessionClose)&&start<=end)) return '時段須在 09:00～13:30 之間，開始不晚於結束'
+  return templateError('通知標題',d.title_template,80)||templateError('通知內容',d.body_template,300)
+}
+
+/** When a rule scans: every interval minutes from its start, within its window. */
+export function scanTimes(d:Pick<NotifyDraft,'interval_minutes'|'start_time'|'end_time'>):string[] {
+  const start=minutes(d.start_time),end=minutes(d.end_time),out:string[]=[]
+  if (!(start<=end)||!d.interval_minutes) return out
+  for (let m=start;m<=end;m+=d.interval_minutes) out.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))
+  return out
+}
+
+export type Message = {rule:string;time:string;hits:NotifyHit[]}
+/** A template with its placeholders filled, as the server fills it (notify.Render). */
+export function render(template:string,m:Message):string {
+  const names=m.hits.slice(0,listSize).map(h=>`${h.symbol} ${h.name}`.trim())
+  if (m.hits.length>listSize&&names.length) names[names.length-1]+='…'
+  const first=m.hits[0]
+  const values:Record<string,string>={'規則名稱':m.rule,'檔數':String(m.hits.length),'時間':m.time,'名單':names.join('、'),
+    '第一檔':first?`${first.symbol} ${first.name}`.trim():'','第一檔價格':first?.close!=null?String(first.close):'',
+    '第一檔漲跌幅':first?.change_rate!=null?`${first.change_rate>=0?'+':''}${(first.change_rate*100).toFixed(2)}%`:''}
+  return template.replace(/\{([^{}]*)\}/g,(whole,key)=>key in values?values[key]:whole)
+}
+/** The preview's made-up stocks. */
+export const sampleMessage = (rule:string):Message => ({rule:rule.trim()||'通知規則',time:'10:12',hits:[
+  {symbol:'2330',name:'台積電',close:1085,change_rate:.0325},{symbol:'2317',name:'鴻海',close:222.5,change_rate:.021},
+  {symbol:'2454',name:'聯發科',close:1395,change_rate:.018}]})
+
+/** What a browser can do with push here, and why not. */
+export function pushSupport(w:{isSecureContext?:boolean;navigator?:{serviceWorker?:unknown};PushManager?:unknown;Notification?:unknown}):string {
+  if (!w.isSecureContext) return '這個網址不是 https，瀏覽器不允許推播；請改用正式網址或本機 localhost 開啟'
+  if (!w.navigator?.serviceWorker||!w.PushManager||!w.Notification) return '這個瀏覽器不支援網頁推播，請改用 Chrome 或 Edge'
+  return ''
+}
+/** The applicationServerKey from the server's base64url public key. */
+export function keyBytes(base64url:string):Uint8Array {
+  const base64=(base64url+'='.repeat((4-base64url.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')
+  return Uint8Array.from(atob(base64),c=>c.charCodeAt(0))
+}
+/** A name for this browser the member can tell apart in the list. */
+export function browserLabel(agent:string):string {
+  const browser=/Edg\//.test(agent)?'Edge':/OPR\//.test(agent)?'Opera':/Chrome\//.test(agent)?'Chrome':/Firefox\//.test(agent)?'Firefox':/Safari\//.test(agent)?'Safari':'瀏覽器'
+  const system=/Windows/.test(agent)?'Windows':/Android/.test(agent)?'Android':/iPhone|iPad/.test(agent)?'iOS':/Mac OS X/.test(agent)?'macOS':/Linux/.test(agent)?'Linux':''
+  return [system,browser].filter(Boolean).join(' ')
+}
+/** A browser's state in the list. */
+export function deviceState(d:NotifyDevice):string {
+  if (d.disabled_at) return d.last_error ? `已停用：${d.last_error}` : '已停用'
+  if (d.failures) return `最近 ${d.failures} 次送出失敗：${d.last_error}`
+  return d.last_success_at ? '正常' : '尚未送過'
+}
+/** The delivery id a notification's link opens (/?notify_delivery=12). */
+export function deliveryFromURL(url:string,origin:string):number {
+  try {return Number(new URL(url,origin).searchParams.get('notify_delivery'))||0} catch {return 0}
+}

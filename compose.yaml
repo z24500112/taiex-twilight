@@ -146,6 +146,23 @@ services:
       api:
         condition: service_healthy
     restart: unless-stopped
+  # 通知設定: the members' rules scanned on the live quotes during the
+  # session, the new matches pushed to their browsers (Web Push). Each
+  # stock's rows up to yesterday are kept in memory for the day.
+  notify:
+    image: twstock-local:latest
+    pull_policy: never
+    command: ["notify-worker"]
+    environment:
+      <<: *app_environment
+      NOTIFY_PARALLEL: ${NOTIFY_PARALLEL:-8}
+      GOMEMLIMIT: 1536MiB
+    volumes:
+      - app_secrets:/var/lib/twstock
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
   # Pine script notifications: after each day's import a member's indicator
   # runs on a stock scope, one stock to a Node process at a time. A heavy
   # multi-timeframe script takes most of a gigabyte in each process.

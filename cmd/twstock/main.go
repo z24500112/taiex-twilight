@@ -21,6 +21,7 @@ import (
 	"twstock/internal/httpapi"
 	"twstock/internal/jobs"
 	"twstock/internal/marketdata"
+	"twstock/internal/notify"
 	"twstock/internal/pinenotify"
 	"twstock/internal/pinescreen"
 	"twstock/internal/provider"
@@ -455,6 +456,35 @@ func main() {
 			// The worker stays up: runs fail saying so, and the page can tell the member.
 			log.Printf("pine notify: no Pine engine in %s", dir)
 		}
+		if e = w.Run(ctx); e != nil && ctx.Err() == nil {
+			log.Fatal(e)
+		}
+		return
+	}
+	if mode == "notify-measure" {
+		// Times one whole-market notification scan (收盤價向上穿越布林上軌,
+		// 上市＋上櫃) on the latest day's live quotes, twice: reading each
+		// stock's rows, then reusing them. Writes and pushes nothing.
+		var date string
+		if e = s.DB.QueryRow(ctx, `SELECT coalesce(max(trading_date)::text,'') FROM realtime_quotes`).Scan(&date); e != nil || date == "" {
+			log.Fatal("沒有即時報價可以量測")
+		}
+		d := research.ScreenDefinition{Markets: []string{"twse", "tpex"}, Symbols: []string{},
+			Condition: research.Condition{Op: "cross_up", Left: research.Operand{Field: "close"}, Right: research.Operand{Field: "boll_upper"}},
+			Sort:      research.Operand{Field: "change_rate"}, Descending: true}
+		parallel, _ := strconv.Atoi(env("NOTIFY_PARALLEL", "8"))
+		took, total, matched, err := notify.Measure(ctx, s, d, date, min(max(parallel, 1), 16))
+		if err != nil {
+			log.Fatal(err)
+		}
+		fmt.Printf("%s 範圍 %d 檔，符合 %d 檔；第一次 %s，第二次 %s\n", date, total, matched, took[0].Round(time.Millisecond), took[1].Round(time.Millisecond))
+		return
+	}
+	if mode == "notify-worker" {
+		// 通知設定: the members' rules scanned on the live quotes during the
+		// session, the new matches pushed to their browsers.
+		parallel, _ := strconv.Atoi(env("NOTIFY_PARALLEL", "8"))
+		w := &notify.Worker{S: s, Vault: vault, Origin: env("PUBLIC_ORIGIN", ""), Parallel: min(max(parallel, 1), 16)}
 		if e = w.Run(ctx); e != nil && ctx.Err() == nil {
 			log.Fatal(e)
 		}

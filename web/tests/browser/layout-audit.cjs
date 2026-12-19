@@ -66,7 +66,7 @@ async function tab(page, name) {
 
 // Each scene starts from a fresh page load.
 const scenes = [
-  ...['即時看盤', '熱力圖', '指數／期貨', '隔日當沖名單', '盤後總覽', '市場篩選', '處置股', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '融資比例設定', '設定']
+  ...['即時看盤', '熱力圖', '指數／期貨', '隔日當沖名單', '盤後總覽', '市場篩選', '處置股', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '通知設定', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '融資比例設定', '設定']
     .map(label => ({name: label, open: page => openPage(page, label)})),
   {name: '快速選股-Pine 選股器', open: async page => { await openPage(page, '快速選股'); await tab(page, 'Pine 選股器') }},
   {name: '市場篩選-欄位設定', open: async page => {
@@ -95,6 +95,7 @@ const scenes = [
   {name: '個股頁', open: openStock},
   ...['主力／分點', '財務營收', '行情估值', '股利事件', '更多資料', '歷史訊號', '資料缺口']
     .map(name => ({name: '個股頁-' + name, open: async page => { await openStock(page); await tab(page, name) }})),
+  ...['這個瀏覽器與裝置', '通知紀錄'].map(name => ({name: '通知設定-' + name, open: async page => { await openPage(page, '通知設定'); await tab(page, name) }})),
   {name: '隔日當沖名單-做空', open: async page => { await openPage(page, '隔日當沖名單'); await tab(page, '做空') }},
   {name: '隔日當沖名單-欄位設定', open: async page => {
     await openPage(page, '隔日當沖名單'); await tab(page, '做空'); await tab(page, '欄位設定')

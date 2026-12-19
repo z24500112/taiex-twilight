@@ -19,6 +19,7 @@ import (
 	"twstock/internal/pinescreen"
 	"twstock/internal/security"
 	"twstock/internal/store"
+	"twstock/internal/webpush"
 )
 
 type Server struct {
@@ -46,6 +47,9 @@ type Server struct {
 	daytradeLists daytradeCache
 	// brokerNameList is the exchange's broker list for the 籌碼 tab (broker_chips.go).
 	brokerNameList brokerNameCache
+	// notifySender pushes the 通知設定 test notifications (notify.go).
+	notifyMu     sync.Mutex
+	notifySender *webpush.Sender
 }
 type identity struct {
 	ID                        int64
@@ -146,6 +150,18 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/pine-notify/runs/{id}/export", s.protect(s.pineNotifyRunExport))
 	mux.HandleFunc("POST /api/v1/pine-notify/runs/{id}/cancel", s.protect(s.pineNotifyRunCancel))
 	mux.HandleFunc("POST /api/v1/pine-notify/runs/{id}/mail", s.protect(s.pineNotifyRunMail))
+	mux.HandleFunc("GET /api/v1/notify/rules", s.protect(s.notifyRules))
+	mux.HandleFunc("POST /api/v1/notify/rules", s.protect(s.notifyRuleSave))
+	mux.HandleFunc("PUT /api/v1/notify/rules/{id}", s.protect(s.notifyRuleSave))
+	mux.HandleFunc("DELETE /api/v1/notify/rules/{id}", s.protect(s.notifyRuleDelete))
+	mux.HandleFunc("POST /api/v1/notify/universe", s.protect(s.notifyUniverse))
+	mux.HandleFunc("GET /api/v1/notify/key", s.protect(s.notifyKey))
+	mux.HandleFunc("GET /api/v1/notify/subscriptions", s.protect(s.notifySubscriptions))
+	mux.HandleFunc("POST /api/v1/notify/subscriptions", s.protect(s.notifySubscribe))
+	mux.HandleFunc("DELETE /api/v1/notify/subscriptions/{id}", s.protect(s.notifyUnsubscribe))
+	mux.HandleFunc("POST /api/v1/notify/test", s.protect(s.notifyTest))
+	mux.HandleFunc("GET /api/v1/notify/deliveries", s.protect(s.notifyDeliveries))
+	mux.HandleFunc("GET /api/v1/notify/deliveries/{id}", s.protect(s.notifyDelivery))
 	mux.HandleFunc("GET /api/v1/pine-data/{symbol}", s.protect(s.pineEventSeries))
 	mux.HandleFunc("GET /api/v1/pine-index/{symbol}", s.protect(s.pineIndexBars))
 	mux.HandleFunc("POST /api/v1/admin/pine-data", s.admin(s.importPineData))

@@ -1,0 +1,24 @@
+/* 通知設定: shares the Pine script notifications' editor and tables
+   (PineNotify.css); these are the parts of its own. */
+.notify-tabs{margin:14px 0}
+.notify-sources select{min-width:200px;max-width:100%}
+.notify-field{display:flex;flex-direction:column;gap:6px;margin:14px 0 6px;font-size:12px;color:var(--n-80b)}
+.notify-field input,.notify-field textarea{width:100%;font:inherit;font-size:14px}
+.notify-field textarea{resize:vertical;min-height:56px}
+.notify-inline{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;color:var(--n-80b)}
+.notify-chips{display:flex;flex-wrap:wrap;gap:6px}
+.notify-chips button{padding:2px 9px;min-height:24px;font-size:12px;border-radius:12px}
+.notify-preview{display:grid;gap:4px;margin:16px 0 0;padding:12px 14px;max-width:420px;border:1px solid var(--n-34b);border-left:3px solid var(--gold-50);border-radius:6px;background:var(--n-22b)}
+.notify-preview b{font-size:14px;overflow-wrap:anywhere}
+.notify-preview span{font-size:13px;overflow-wrap:anywhere}
+.notify-preview small{font-size:11px;color:var(--muted)}
+.notify-last{margin-top:14px}
+.notify-devices,.notify-history{padding:22px}
+.notify-devices h3{margin:26px 0 12px;padding-top:18px;border-top:1px solid var(--n-34b);font-size:15px}
+.notify-tips{margin:14px 0;padding-left:20px;font-size:12px;color:var(--n-80b);line-height:1.8}
+.notify-this{color:var(--muted)}
+.notify-body{display:block;margin-top:2px;color:var(--muted);overflow-wrap:anywhere}
+.notify-values span{display:block;white-space:nowrap}
+.notify-history .num{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.notify-devices,.notify-history{padding:14px}.notify-values span{white-space:normal}}
+.notify-sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:12px 0}
