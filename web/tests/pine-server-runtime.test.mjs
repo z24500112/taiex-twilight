@@ -59,6 +59,91 @@ test('a node shared by several places is judged at every place', ()=>{
   assert.equal(callee.property.name,'init')
 })
 
+test('function parameters and param arrays keep history only when something reads it', ()=>{
+  const program=acorn.parse(`
+    const {ta, math, na, nz, request} = $.pine
+    function f(a, b, c) {
+      const $$ = $.peekCtx();
+      a = $.stockFunctionParameter($$, 0, a);
+      b = $.stockFunctionParameter($$, 1, b);
+      c = $.stockFunctionParameter($$, 2, c);
+      const p1 = ta.param(a, undefined, $.stockCheckStringLength($$.id + 'p1'));
+      const p2 = ta.param(14, undefined, $.stockCheckStringLength($$.id + 'p2'));
+      const t1 = ta.sma(p1, p2);
+      const p3 = ta.param(b, undefined, $.stockCheckStringLength($$.id + 'p3'));
+      const p4 = ta.param(c, undefined, $.stockCheckStringLength($$.id + 'p4'));
+      const t2 = ta.crossover(p3, p4);
+      const p5 = $.param(c, undefined, $.stockCheckStringLength($$.id + 'p5'));
+      const p6 = $.param(2, undefined, $.stockCheckStringLength($$.id + 'p6'));
+      return $.call(g, ["_fn0", "f():3"], p5, p6) + nz($.get(a, 0)) + t1 + t2;
+    }
+    function g(x, y) {
+      const $$ = $.peekCtx();
+      x = $.stockFunctionParameter($$, 0, x);
+      y = $.stockFunctionParameter($$, 1, y);
+      return $.get(x, 1) + $.get(y, 0);
+    }
+    const p7 = math.param(close, undefined, 'p7');
+    const p8 = math.param(open, undefined, 'p8');
+    const m = math.max(p7, p8);
+    const p9 = request.param(close, undefined, 'p9');
+    const p10 = $.param(high, 1, 'p10');
+    x = $.get(p10, 0)`,{ecmaVersion:'latest'})
+  const changed=historyFreePass(program)
+  const stores={},ids={}
+  const walk=n=>{
+    if(!n||typeof n!=='object')return
+    if(Array.isArray(n)){n.forEach(walk);return}
+    if(n.type==='CallExpression'&&/stockFunctionParameter/.test(n.callee.property?.name??''))
+      stores[n.arguments[2].name+(stores[n.arguments[2].name+'']?'2':'')]=n.callee.property.name
+    if(n.type==='Literal'&&typeof n.value==='string'&&/^p\d+~?$/.test(n.value))ids[n.value.replace('~','')]=n.value.endsWith('~')
+    for(const k in n)if(k!=='start'&&k!=='end')walk(n[k])
+  }
+  walk(program)
+  // a: today and a moving average; b, c: a crossover reads the bar before;
+  // x: g reads the bar before; y: today.
+  assert.deepEqual(stores,{a:'stockFunctionParameterFree',b:'stockFunctionParameter',c:'stockFunctionParameter',
+    x:'stockFunctionParameter',y:'stockFunctionParameterFree'})
+  // p3, p4: crossover; p5, p6: passed to g, which copies today's value;
+  // p9: request.param; p10: an offset.
+  assert.deepEqual(ids,{p1:true,p2:true,p3:false,p4:false,p5:true,p6:true,p7:true,p8:true,p9:false,p10:false})
+  assert.equal(changed,8)
+})
+
+test('constants the engine writes as identifiers count as constants', ()=>{
+  const program=acorn.parse(`
+    const {ta} = $.pine
+    const p1 = ta.param(close, undefined, 'p1');
+    const t = ta.sma(p1, 5);
+    $.let.a = $.init($.let.a, 1); x = $.get($.let.a, 0)`,{ecmaVersion:'latest'})
+  // As the engine builds them: 'p1' and 0 as identifiers named by their text.
+  const id=program.body[1].declarations[0].init.arguments
+  id[2]={type:'Identifier',name:"'p1'"}
+  const get=program.body[4].expression.right
+  get.arguments[1]={type:'Identifier',name:'0'}
+  assert.equal(historyFreePass(program),2)
+  assert.equal(id[2].name,"'p1~'")
+  assert.equal(program.body[3].expression.right.callee.property.name,'stockInitFree')
+})
+
+test('a parameter read through a shared node keeps its history', ()=>{
+  const program=acorn.parse(`
+    function f(a) {
+      const $$ = $.peekCtx();
+      a = $.stockFunctionParameter($$, 0, a);
+      return $.get(a, 0) + $.get(a, 1);
+    }`,{ecmaVersion:'latest'})
+  const fn=program.body[0],ret=fn.body.body[2].argument
+  // One identifier node for the parameter, as the engine builds it.
+  const id=fn.params[0]
+  fn.body.body[1].expression.left=id
+  fn.body.body[1].expression.right.arguments[2]=id
+  ret.left.arguments[0]=id
+  ret.right.arguments[0]=id
+  assert.equal(historyFreePass(program),0)
+  assert.equal(fn.body.body[1].expression.right.callee.property.name,'stockFunctionParameter')
+})
+
 test('a tree that holds itself is left as it is', ()=>{
   const program=acorn.parse('$.let.a = $.init($.let.a, 1); x = $.get($.let.a, 0)',{ecmaVersion:'latest'})
   program.body[1].expression.right.arguments.push(program.body[1])
@@ -75,7 +160,8 @@ before(async()=>{
 test('the server finds each change in the engine it builds, or runs it as it is', ()=>{
   assert.equal(server.optimized,true,server.problem)
   assert.ok(server.code.startsWith('globalThis.stockHistoryFree=('))
-  for(const part of ['globalThis.stockHistoryFree&&globalThis.stockHistoryFree(','stockInitFree(a,b,c){','stockInitVarFree(a,b,c){','.stockNoHistory)continue;'])
+  for(const part of ['globalThis.stockHistoryFree&&globalThis.stockHistoryFree(','stockInitFree(a,b,c){','stockInitVarFree(a,b,c){',
+    'stockFunctionParameterFree(a,b,c){','.stockNoHistory)continue;','==="params"&&'])
     assert.equal(server.code.split(part).length-1,1,part)
   const other=serverRuntime('const engine = "another version"')
   assert.equal(other.optimized,false)
@@ -97,13 +183,14 @@ const resource=(kind,args)=>kind==='calendar'?[]:kind==='symbol'?symbol(args[0])
 // A script's whole chart: every series' values and the screener's reading.
 // With count, the variables the server's pass changed are counted too.
 const counting=`Object.defineProperty(globalThis,'stockHistoryFree',{configurable:true,set(f){this.__pass=f},
-  get(){return p=>{const n=this.__pass(p);process.stderr.write('history-free '+n+'\\n');return n}}});`
+  get(){return p=>{const n=this.__pass(p),s=JSON.stringify(p,(k,v)=>k==='parent'?undefined:v);
+    process.stderr.write('history-free '+n+' '+(s.match(/stockFunctionParameterFree/g)||[]).length+' '+(s.match(/p\\d+~/g)||[]).length+'\\n');return n}}});`
 function run(code,source,count=false) {
   return new Promise((resolve,reject)=>{
     const worker=new Worker(`const {parentPort}=require('node:worker_threads');global.self=global;
       self.postMessage=m=>parentPort.postMessage(m);parentPort.on('message',data=>self.onmessage({data}));`+(count?counting:'')+code,{eval:true,stderr:true})
-    let changed=0
-    worker.stderr.on('data',d=>{for(const m of String(d).matchAll(/history-free (\d+)/g))changed+=Number(m[1])})
+    let changed=0,args=0,arrays=0
+    worker.stderr.on('data',d=>{for(const m of String(d).matchAll(/history-free (\d+) (\d+) (\d+)/g)){changed+=Number(m[1]);args+=Number(m[2]);arrays+=Number(m[3])}})
     const timer=setTimeout(()=>finish(Error('worker timed out')),30_000)
     let model
     function finish(error,result){clearTimeout(timer);void worker.terminate();if(error)reject(error);else resolve(result)}
@@ -113,7 +200,7 @@ function run(code,source,count=false) {
       if(m.kind==='model')model=m.value
       if(m.kind==='read')worker.postMessage({kind:'data',id:m.id,value:resource(m.resource,m.args)})
       if(m.kind==='done')worker.postMessage({kind:'screener',id:7})
-      if(m.kind==='reply'&&m.id===7)finish(null,count?{model,view:m.value,changed}:{model,view:m.value})
+      if(m.kind==='reply'&&m.id===7)finish(null,count?{model,view:m.value,changed,args,arrays}:{model,view:m.value})
     })
     worker.postMessage({kind:'execute',source,instanceId:'screen',request:{
       market:{symbol:'TWSE:2330',timeframe:'1D',symbolInfo:{ticker:'2330',tickerid:'TWSE:2330',mintick:0.01,timezone:'Asia/Taipei',currency:'TWD',session:'0900-1330'}},
@@ -180,12 +267,45 @@ plotshape(q > 0, "up")
 alertcondition(q > 0, "Up", "up")
 wk = request.security(syminfo.tickerid, "60", acc + n)
 plot(wk, "weekly")`,
+  'built-ins and function arguments':`//@version=6
+indicator("p")
+score(src, len) =>
+    m = ta.sma(src, len)
+    hi = ta.highest(src, len)
+    lo = ta.lowest(src, len)
+    sd = ta.stdev(src, len)
+    rank = ta.percentrank(src, len)
+    ch = ta.change(src, 2)
+    up = ta.crossover(src, m)
+    bs = ta.barssince(up)
+    base = nz(m, src)
+    (hi - lo) / math.max(sd, 0.0001) + rank / 100 + math.abs(ch) + math.min(bs, 50) + (na(base) ? 0 : base * 0.001)
+prev(x) =>
+    x - nz(x[1])
+both(a, b) =>
+    a > b ? a : b
+flat(v) =>
+    v * 2
+s1 = score(close, 10)
+s2 = prev(close)
+s3 = both(high, low[1])
+s4 = flat(ta.atr(5))
+plot(s1, "score")
+plot(s2, "prev")
+plot(s3, "both")
+plot(s4, "flat")
+[r1, r2, r3, r4] = request.security(syminfo.tickerid, "60", [score(close, 5), prev(hl2), both(high, low), flat(close)])
+plot(r1, "r1")
+plot(r2, "r2")
+plot(r3, "r3")
+plot(r4, "r4")`,
 }
 
 for (const [title,source] of Object.entries(scripts)) {
   test(`the server's engine draws the same chart as the stock page's: ${title}`, async()=>{
-    const [plain,{changed,...fast}]=await Promise.all([run(bundle,source),run(server.code,source,true)])
-    assert.ok(changed>=3,`the pass changed ${changed} variables`)
+    const [plain,{changed,args,arrays,...fast}]=await Promise.all([run(bundle,source),run(server.code,source,true)])
+    assert.ok(changed>=3,`the pass changed ${changed} calls`)
+    if(title==='built-ins and function arguments')assert.ok(args>0&&arrays>0,`arguments ${args}, arrays ${arrays}`)
     assert.deepEqual(fast,plain)
     assert.ok(plain.model.series.length>=5)
   })
