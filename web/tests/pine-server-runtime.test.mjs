@@ -126,6 +126,23 @@ test('constants the engine writes as identifiers count as constants', ()=>{
   assert.equal(program.body[3].expression.right.callee.property.name,'stockInitFree')
 })
 
+test('the old fields of a call moved into a temporary are no use', ()=>{
+  const program=acorn.parse(`
+    const {ta} = $.pine
+    const p1 = ta.param(close, undefined, 'p1');
+    const p2 = ta.param(open, undefined, 'p2');
+    const temp_1 = ta.sma(p1, 5);
+    x = temp_1`,{ecmaVersion:'latest'})
+  // As the engine leaves it: the identifier still holds the call it replaced.
+  const temp=program.body[4].expression.right
+  Object.assign(temp,{callee:acorn.parse('ta.crossover',{ecmaVersion:'latest'}).body[0].expression,
+    arguments:[{type:'Identifier',name:'p1'},{type:'Identifier',name:'p2'}]})
+  assert.equal(historyFreePass(program),2)
+  assert.equal(program.body[1].declarations[0].init.arguments[2].value,'p1~')
+  // p2 is read nowhere but in those old fields: nothing reads its history either.
+  assert.equal(program.body[2].declarations[0].init.arguments[2].value,'p2~')
+})
+
 test('a parameter read through a shared node keeps its history', ()=>{
   const program=acorn.parse(`
     function f(a) {

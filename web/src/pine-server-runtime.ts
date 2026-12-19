@@ -76,6 +76,10 @@ export function historyFreePass(program:any):number {
       if (up) up.kids.push(here)
       places.push(here)
       count.set(n,(count.get(n)||0)+1)
+      // The code writes an identifier's name and a constant's text only. A
+      // call the engine moved into a temporary keeps its old fields on the
+      // identifier left in its place; they are no code.
+      if (n.type==='Identifier'||n.type==='Literal') continue
     }
     const next=[...above,n]
     for (const f in n) if (f!=='loc'&&f!=='range'&&f!=='start'&&f!=='end'&&f!=='parent')
