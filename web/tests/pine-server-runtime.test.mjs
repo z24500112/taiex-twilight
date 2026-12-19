@@ -35,6 +35,37 @@ test('only variables read on their own bar lose their history', ()=>{
   assert.deepEqual(calls,{today:'stockInitFree',back:'init',passed:'init',raw:'init',dynamic:'init',count:'stockInitVarFree',local:'stockInitFree'})
 })
 
+// The engine's tree shares nodes; each place a node sits in is a use.
+test('a node shared by several places is judged at every place', ()=>{
+  const program=acorn.parse(`
+    $.let.a = $.init($.let.a, 1); x = $.get($.let.a, 0); y = $.get($.let.a, 1)
+    $.let.b = $.init($.let.b, 1); x = $.get($.let.b, 0); y = $.get($.let.b, 2)
+    $.let.c = $.init($.let.c, 1); x = $.get($.let.c, 0)`,{ecmaVersion:'latest'})
+  const value=i=>program.body[i].expression.right
+  // $.let.a: one node for today's value and for the bar before.
+  value(2).arguments[0]=value(1).arguments[0]
+  // $.let.b: one node for its storage and for two bars back.
+  value(5).arguments[0]=value(3).arguments[0]
+  // $.let.c: today's value only, read by one call in two places.
+  program.body.push({type:'ExpressionStatement',expression:{type:'AssignmentExpression',operator:'=',left:{type:'Identifier',name:'z'},right:value(7)}})
+  // One callee for the storage of all three.
+  const callee=value(0).callee
+  value(3).callee=callee
+  value(6).callee=callee
+  assert.equal(historyFreePass(program),1)
+  assert.equal(value(0).callee.property.name,'init')
+  assert.equal(value(3).callee.property.name,'init')
+  assert.equal(value(6).callee.property.name,'stockInitFree')
+  assert.equal(callee.property.name,'init')
+})
+
+test('a tree that holds itself is left as it is', ()=>{
+  const program=acorn.parse('$.let.a = $.init($.let.a, 1); x = $.get($.let.a, 0)',{ecmaVersion:'latest'})
+  program.body[1].expression.right.arguments.push(program.body[1])
+  assert.equal(historyFreePass(program),0)
+  assert.equal(program.body[0].expression.right.callee.property.name,'init')
+})
+
 let bundle,server
 before(async()=>{
   bundle=new TextDecoder().decode(await workerBundle())

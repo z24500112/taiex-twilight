@@ -22,7 +22,12 @@ export type ServerRuntime = {code:string;optimized:boolean;problem?:string}
 /** Marks the stored variables of a transpiled program that never have their
  *  history read, so they keep only today's value. Returns how many storage
  *  calls it changed. It runs inside the engine's worker, by itself: it must
- *  use nothing outside its own body. */
+ *  use nothing outside its own body.
+ *
+ *  The engine's tree shares nodes: one `$.let.x` or one `$.get(x, 1)` object
+ *  can sit in several places of the program. Each place is a use of its own,
+ *  so the walk goes through the tree as the code is written out, a shared
+ *  node once for every place it sits in, and judges every place. */
 export function historyFreePass(program:any):number {
   const scopes:Record<string,true>={let:true,var:true,const:true}
   const slot=(n:any):string|null=>n&&n.type==='MemberExpression'&&!n.computed&&n.property&&n.property.type==='Identifier'&&
@@ -31,30 +36,37 @@ export function historyFreePass(program:any):number {
     ?n.object.property.name+'.'+n.property.name:null
   const call=(n:any,name:string)=>n&&n.type==='CallExpression'&&n.callee&&n.callee.type==='MemberExpression'&&!n.callee.computed&&
     n.callee.object&&n.callee.object.type==='Identifier'&&n.callee.object.name==='$'&&n.callee.property&&n.callee.property.name===name
-  const nodes:any[]=[],fine=new Set<any>(),history=new Set<string>(),stores:any[]=[]
-  const seen=new WeakSet<object>(),stack:any[]=[program]
+  // Is the variable at this place used only as its storage or for today's value?
+  const fine=(parent:any,key:string,index:number)=>parent&&(
+    parent.type==='AssignmentExpression'&&parent.operator==='='&&key==='left'||
+    key==='arguments'&&index===0&&(call(parent,'init')||call(parent,'initVar')||call(parent,'set')||
+      call(parent,'get')&&parent.arguments[1]&&parent.arguments[1].type==='Literal'&&parent.arguments[1].value===0))
+  const history=new Set<string>(),stores=new Set<any>()
+  // [node, the node above it, the field it is in, its index in that field, the places above it]
+  const stack:[any,any,string,number,any[]][]=[[program,null,'',-1,[]]]
+  let places=0
   while (stack.length) {
-    const n=stack.pop()
-    if (!n||typeof n!=='object'||seen.has(n)) continue
-    seen.add(n)
-    if (Array.isArray(n)) { for (const c of n) stack.push(c); continue }
-    if (typeof n.type==='string') {
-      nodes.push(n)
-      const zero=n.arguments&&n.arguments[1]&&n.arguments[1].type==='Literal'&&n.arguments[1].value===0
-      if (call(n,'get')&&zero&&slot(n.arguments[0])) fine.add(n.arguments[0])
-      if ((call(n,'init')||call(n,'initVar')||call(n,'set'))&&slot(n.arguments[0])) {
-        fine.add(n.arguments[0])
-        if (!call(n,'set')) stores.push(n)
-      }
-      if (n.type==='AssignmentExpression'&&n.operator==='='&&slot(n.left)) fine.add(n.left)
+    const [n,parent,key,index,above]=stack.pop()!
+    if (!n||typeof n!=='object') continue
+    if (Array.isArray(n)) { for (let i=0;i<n.length;i++) stack.push([n[i],parent,key,i,above]); continue }
+    // A node inside itself would never end; a tree too large to walk is left as it is.
+    if (above.includes(n)||++places>5e6) return 0
+    const node=typeof n.type==='string'
+    if (node) {
+      const k=slot(n)
+      if (k&&!fine(parent,key,index)) history.add(k)
+      if ((call(n,'init')||call(n,'initVar'))&&slot(n.arguments[0])) stores.add(n)
     }
-    for (const k in n) if (k!=='loc'&&k!=='range'&&k!=='start'&&k!=='end'&&k!=='parent') stack.push(n[k])
+    const next=node?[...above,n]:above
+    for (const f in n) if (f!=='loc'&&f!=='range'&&f!=='start'&&f!=='end'&&f!=='parent')
+      stack.push([n[f],node?n:parent,node?f:key,node?-1:index,next])
   }
-  for (const n of nodes) { const k=slot(n); if (k&&!fine.has(n)) history.add(k) }
   let changed=0
   for (const n of stores) {
     if (history.has(slot(n.arguments[0])!)) continue
-    n.callee.property.name=n.callee.property.name==='init'?'stockInitFree':'stockInitVarFree'
+    // A new callee: the old one may be shared with other storage calls.
+    n.callee={type:'MemberExpression',object:n.callee.object,computed:false,optional:false,
+      property:{type:'Identifier',name:n.callee.property.name==='init'?'stockInitFree':'stockInitVarFree'}}
     changed++
   }
   return changed
