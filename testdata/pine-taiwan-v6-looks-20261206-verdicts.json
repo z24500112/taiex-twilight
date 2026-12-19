@@ -255,7 +255,7 @@
   {
    "png": "looks-scale-default-webgl2.png",
    "file": "pine-site-taiwan-v6-looks-20261206-scale-default-webgl2.png",
-   "sha256": "2d3658856062a389058df0d11736bda5b4e8cc06a0e67c4b9345c26583ce1361"
+   "sha256": "dfb976d2260ba1c049965cac4df5e8660f2a502ed189cfb200bc9fc42dabd3a1"
   },
   {
    "png": "looks-scale-left-webgl2.png",
@@ -375,7 +375,7 @@
   {
    "png": "looks-scale-right-canvas2d.png",
    "file": "pine-site-taiwan-v6-looks-20261206-scale-right-canvas2d.png",
-   "sha256": "3c133bcec40c0d148e65cac5bcd3644d46478915efba86e98c3949090aa2f005"
+   "sha256": "cdb691a1feadd2e14f045b290be41ba386fc24b45971ad03d2f9f11d46fc8425"
   },
   {
    "png": "looks-scale-none-canvas2d.png",
