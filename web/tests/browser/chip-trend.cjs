@@ -67,6 +67,8 @@ const fields = ['foreign_net', 'broker_net', 'trust_net', 'dealer_net']
     const broker = panel('broker_net')
     assert.equal(await broker.locator('path[data-trend]').count(), 2)
     const interval = /^區間累計 ([+−]?[\d,.]+) 張（(\d{4}\/\d{2}\/\d{2})–(\d{4}\/\d{2}\/\d{2})）(?:，至 (\d{4}\/\d{2}\/\d{2}) ([+−]?[\d,.]+) 張)?$/
+    // While the 籌碼 history loads it says so, never a raw-share sum.
+    await page.waitForFunction(() => !/讀取籌碼資料中/.test(document.querySelector('.volume-strip[data-panel="broker_net"] .trend-readout')?.textContent || ''))
     assert.match(await broker.locator('.trend-readout').innerText(), interval)
     // The broker buys every day in the fixture: its sum rises above zero.
     const up = await points(broker.locator('path[data-trend="up"]'))

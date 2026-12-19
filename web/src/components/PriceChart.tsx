@@ -507,6 +507,9 @@ function InteractivePriceChart({ strategyLink,holdingByDate = new Map(),holderBa
         : holdingRatio(heldLots, finiteNumber((holderBasis === 'app' ? held?.app_issued : held?.issued) as NullableNumber))
       const sumNow = lineOn && field === 'broker_net' ? sum[selectedIndex] ?? null : null
       const lineText = !lineOn ? '' : holdingKey ? `庫存 ${holdingLots(heldLots)} 張${heldRatio == null ? '' : `（${heldRatio.toFixed(2)}%）`}${holdingKey === 'foreign' ? '' : ' 估'}`
+        // Until the 近1日 figures arrive the sum would be the raw shares, which
+        // 籌碼K線 never shows: say it is coming instead.
+        : chipsLoading ? '區間累計 讀取籌碼資料中…'
         : `區間累計 ${formatNetLots(sumTotal)} 張（${dateText(rows[0]?.date)}–${dateText(rows[rows.length - 1]?.date)}）`
           + (selectedIndex === rows.length - 1 ? '' : `，至 ${dateText(selected.date)} ${formatNetLots(sumNow)} 張`)
       const dealerSplit = field === 'dealer_net' ? `自行買賣 ${formatInstitutionLots(held?.dealer_self as NullableNumber)} · 避險 ${formatInstitutionLots(held?.dealer_hedge as NullableNumber)}` : ''
