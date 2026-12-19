@@ -29,6 +29,7 @@ import {indexSymbolInfo} from './pine-index-symbols.ts'
 import {footprintSource} from './pine-footprints.ts'
 import type {SessionDate} from './pine-periods.ts'
 import {lastBarLabels,type LastLabel} from './pine-last-labels.ts'
+import {serverRuntime} from './pine-server-runtime.ts'
 import type {MarkerAnalysis} from './pine-markers.ts'
 
 type Analyze = {kind:'analyze';id:number;source:string}
@@ -50,7 +51,12 @@ export type ScreenResult = {kind:'result';id:number;ms:number;error?:string;tick
 // then needs more than the page allows one chart.
 const runLimit = 120_000
 const limitOf = (job:Run) => job.limit ? Math.min(Math.max(job.limit,10),900)*1000 : runLimit
-const runtime = readFileSync(join(__dirname,'pine-runtime.js'),'utf8')
+const engine = readFileSync(join(__dirname,'pine-runtime.js'),'utf8')
+// The server's engine keeps no history for variables a script never reads
+// back (src/pine-server-runtime.ts); as it is when that cannot be applied.
+const server = serverRuntime(engine)
+if (!server.optimized) process.stderr.write('Pine 引擎未套用伺服器優化：'+server.problem+'\n')
+const runtime = server.code
 // The reading of a script's texts (src/pine-markers-addon.ts), where installed.
 const markersPath = join(__dirname,'pine-markers-addon.js')
 const markersAddon = existsSync(markersPath) ? readFileSync(markersPath,'utf8') : undefined
@@ -291,4 +297,4 @@ createInterface({input:process.stdin}).on('line',line => {
   else if (message.kind === 'analyze') queue = queue.then(async () => {send(await analyze(message))})
   else if (message.kind === 'prepare') queue = queue.then(async () => {send(await prepareInputs(message))})
 }).on('close',()=>process.exit(0))
-send({kind:'ready',runtime:createHash('sha256').update(runtime).digest('hex')})
+send({kind:'ready',runtime:createHash('sha256').update(engine).digest('hex'),history_free:server.optimized})

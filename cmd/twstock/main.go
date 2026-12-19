@@ -536,6 +536,9 @@ func main() {
 			for _, q := range result.Requests {
 				fmt.Printf("  請求 %s %s：%d 根\n", q.Symbol, q.Timeframe, q.Rows)
 			}
+			// The texts on the last bar, to compare with a notification's own results.
+			labels, _ := json.Marshal(result.Labels)
+			fmt.Printf("  標記 %s %s\n", symbol, labels)
 		}
 		return
 	}
