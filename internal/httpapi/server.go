@@ -141,6 +141,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("PUT /api/v1/pine-scripts/{id}", s.protect(s.savePineScript))
 	mux.HandleFunc("DELETE /api/v1/pine-scripts/{id}", s.protect(s.deletePineScript))
 	mux.HandleFunc("GET /api/v1/pine-libraries/{author}/{name}/{version}", s.protect(s.getPineScript))
+	mux.HandleFunc("GET /api/v1/news", s.protect(s.newsList))
 	mux.HandleFunc("GET /api/v1/pine-notify/rules", s.protect(s.pineNotifyRules))
 	mux.HandleFunc("POST /api/v1/pine-notify/rules", s.protect(s.pineNotifyRuleSave))
 	mux.HandleFunc("GET /api/v1/pine-notify/rules/{id}", s.protect(s.pineNotifyRuleGet))

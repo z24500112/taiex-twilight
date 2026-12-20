@@ -21,6 +21,7 @@ import (
 	"twstock/internal/httpapi"
 	"twstock/internal/jobs"
 	"twstock/internal/marketdata"
+	"twstock/internal/news"
 	"twstock/internal/notify"
 	"twstock/internal/pinenotify"
 	"twstock/internal/pinescreen"
@@ -585,6 +586,12 @@ func main() {
 		}
 	}
 	if mode == "market-worker" {
+		// 盤後總覽's news (user, 2026-12-20), read beside the index and futures.
+		go func() {
+			if e := (&news.Poller{S: s}).Run(ctx); e != nil && ctx.Err() == nil {
+				log.Printf("news: %v", e)
+			}
+		}()
 		w := marketdata.Worker{S: s, Vault: vault}
 		if e = w.Run(ctx); e != nil {
 			log.Fatal(e)
