@@ -13,8 +13,9 @@ import {UniversePicker} from './UniversePicker'
 import './PineNotify.css'
 import './Notifications.css'
 
-type Tab = 'rules'|'methods'|'test'|'history'
-// 通知方式 (user, 2026-12-19: one place for the browsers, Telegram and Discord).
+type Tab = 'rules'|'methods'|'history'
+// 通知方式 (user, 2026-12-19: one place for the browsers, Telegram and Discord;
+// 2026-12-20: with each one's test, no tab of its own).
 type Method = 'browser'|'telegram'|'discord'
 type Counted = {total:number;date:string}
 
@@ -26,8 +27,7 @@ export default function Notifications({notify,openStock,delivery}:{notify:(text:
   const [opened,setOpened]=useState(delivery)
   const [method,setMethod]=useState<Method>('browser')
   useEffect(()=>{if(delivery){setTab('history');setOpened(delivery)}},[delivery])
-  const tabs:[Tab,string][]=[['rules','通知規則'],['methods','通知方式'],['test','通知測試'],['history','通知紀錄']]
-  const openMethod=(m:Method)=>{setMethod(m);setTab('methods')}
+  const tabs:[Tab,string][]=[['rules','通知規則'],['methods','通知方式'],['history','通知紀錄']]
   return <>
     <div className="notice notify-intro"><div>
       <p>設定條件與市場範圍，盤中依你選的頻率掃描。股票從不符合變成符合時，把當次新符合的股票合併成一則通知，推播到你啟用的瀏覽器；Windows 上的 Chrome、Edge 會顯示成 Windows 通知。同一條規則、同一檔股票，一天只通知一次。</p>
@@ -37,8 +37,7 @@ export default function Notifications({notify,openStock,delivery}:{notify:(text:
       {tabs.map(([id,label])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{label}</button>)}
     </div>
     {tab==='rules'&&<Rules notify={notify}/>}
-    {tab==='methods'&&<Methods method={method} onMethod={setMethod} notify={notify} onTest={()=>setTab('test')}/>}
-    {tab==='test'&&<NotifyTest onDevices={()=>openMethod('browser')} onChannels={()=>openMethod('telegram')}/>}
+    {tab==='methods'&&<Methods method={method} onMethod={setMethod} notify={notify}/>}
     {tab==='history'&&<History opened={opened} onOpen={setOpened} openStock={openStock}/>}
   </>
 }
@@ -225,8 +224,9 @@ function useThisBrowser() {
   return {devices,items,endpoint,setEndpoint,permission,setPermission,unsupported,mine,device}
 }
 
-function Devices({notify,onTest,onChange}:{notify:(text:string)=>void;onTest:()=>void;onChange:()=>void}) {
-  const {devices,items,endpoint,setEndpoint,permission,setPermission,unsupported,mine}=useThisBrowser()
+function Devices({notify,onChange}:{notify:(text:string)=>void;onChange:()=>void}) {
+  const browser=useThisBrowser()
+  const {devices,items,endpoint,setEndpoint,permission,setPermission,unsupported,mine}=browser
   const [busy,setBusy]=useState(false),[error,setError]=useState('')
   const [ask,confirmDialog]=useConfirm()
   async function act(work:()=>Promise<void>) {
@@ -252,7 +252,7 @@ function Devices({notify,onTest,onChange}:{notify:(text:string)=>void;onTest:()=
     await post('/notify/subscriptions',{endpoint:subscription.endpoint,p256dh:json.keys?.p256dh,auth:json.keys?.auth,label:browserLabel(navigator.userAgent)})
     setEndpoint(subscription.endpoint)
     await devices.reload();onChange()
-    notify('這個瀏覽器已啟用通知，可以到「通知測試」確認收不收得到')
+    notify('這個瀏覽器已啟用通知，可以按下方「開始測試」確認收不收得到')
   })
   const remove=async (device:NotifyDevice) => {
     if (!await ask({title:`移除「${device.label||'這個裝置'}」？`,message:'移除後這個瀏覽器不會再收到通知；之後可以在那個瀏覽器重新啟用。',confirm:'移除',danger:true})) return
@@ -280,7 +280,6 @@ function Devices({notify,onTest,onChange}:{notify:(text:string)=>void;onTest:()=
       <div><b role="status">{state}</b><p>Windows 上的 Chrome、Edge 會把通知顯示成 Windows 通知；每台電腦、每個瀏覽器各啟用一次，最多 20 個。</p></div>
       <div className="screener-actions">
         <button className="primary" disabled={busy||!!unsupported||permission==='denied'} onClick={()=>void enable()}>{mine&&!mine.disabled_at?'重新登記這個瀏覽器':'在這個瀏覽器啟用通知'}</button>
-        <button disabled={busy} onClick={onTest}>通知測試</button>
       </div>
     </div>
     <details className="notify-more">
@@ -288,9 +287,10 @@ function Devices({notify,onTest,onChange}:{notify:(text:string)=>void;onTest:()=
       <ul className="notify-tips">
         <li>瀏覽器要在執行中才收得到，分頁可以關掉。Chrome 與 Edge 關閉視窗後仍可在背景執行（設定「關閉後繼續執行背景應用程式」）。</li>
         <li>Windows 的「專注」或「勿擾」會把通知收進通知中心，不會跳出。</li>
-        <li>到「通知測試」可以一步一步找出卡在哪裡。</li>
+        <li>用下方的「通知測試」可以一步一步找出卡在哪裡。</li>
       </ul>
     </details>
+    <BrowserTest browser={browser}/>
     <h3>已登記的裝置</h3>
     {items.length?<ul className="notify-method-list">
       {items.map(d=>{
@@ -317,7 +317,7 @@ function reachText({count,off}:Reach,unit:string):[string,string] {
   if (!count) return [`${off} 個已停用`,'failed']
   return [off?`${count} 個${unit}，${off} 個停用`:`已啟用 ${count} 個${unit}`,off?'waiting':'completed']
 }
-function Methods({method,onMethod,notify,onTest}:{method:Method;onMethod:(m:Method)=>void;notify:(text:string)=>void;onTest:()=>void}) {
+function Methods({method,onMethod,notify}:{method:Method;onMethod:(m:Method)=>void;notify:(text:string)=>void}) {
   const devices=useResource<{items:NotifyDevice[]}>('/notify/subscriptions',30000)
   const channels=useResource<ChannelList>('/notify/channels',30000)
   const reloadDevices=devices.reload, reloadChannels=channels.reload
@@ -341,7 +341,7 @@ function Methods({method,onMethod,notify,onTest}:{method:Method;onMethod:(m:Meth
         </button>})}
     </div>
     <div id="notify-method-panel" role="tabpanel" aria-labelledby={'notify-method-'+method}>
-      {method==='browser'?<Devices notify={notify} onTest={onTest} onChange={refresh}/>:<Channels key={method} kind={method} notify={notify} onChange={refresh}/>}
+      {method==='browser'?<Devices notify={notify} onChange={refresh}/>:<Channels key={method} kind={method} notify={notify} onChange={refresh}/>}
     </div>
   </div>
 }
@@ -362,7 +362,8 @@ function Channels({notify,kind,onChange}:{notify:(text:string)=>void;kind:'teleg
   const [own,setOwn]=useState({token:'',chat:'',label:''})
   const [chats,setChats]=useState<{id:string;title:string;type:string}[]|null>(null)
   const [hook,setHook]=useState({url:'',label:''})
-  const [tested,setTested]=useState<Record<number,string>>({})
+  // Each chat's or webhook's test: what arrives can only be seen there.
+  const [tested,setTested]=useState<Record<number,{ok:boolean;text:string}|'sending'>>({})
   const [adminOpen,setAdminOpen]=useState<boolean|null>(null)
   const listReload=list.reload
   const reload=useCallback(async()=>{await listReload();onChange()},[listReload,onChange])
@@ -425,12 +426,15 @@ function Channels({notify,kind,onChange}:{notify:(text:string)=>void;kind:'teleg
     const added=await post('/notify/channels/discord',{url:hook.url.trim(),label:hook.label.trim()})
     setHook({url:'',label:''});await reload();notify(`已加入「${added.label}」`)
   })
-  const test=(c:NotifyChannel) => act(async () => {
-    const d:NotifyDelivery=await post('/notify/channels/'+c.id+'/test')
-    const r=d.results?.[0]
-    setTested(old=>({...old,[c.id]:r?.ok?'測試訊息已送出':(r?.error||'沒有送出')}))
+  const test=async (c:NotifyChannel) => {
+    setTested(old=>({...old,[c.id]:'sending'}))
+    try {
+      const d:NotifyDelivery=await post('/notify/channels/'+c.id+'/test')
+      const r=d.results?.[0]
+      setTested(old=>({...old,[c.id]:r?.ok?{ok:true,text:`已送出測試訊息：請到 ${kindLabels[c.kind]} 確認有沒有收到「測試通知」`}:{ok:false,text:r?.error||'沒有送出'}}))
+    } catch (e) {setTested(old=>({...old,[c.id]:{ok:false,text:(e as Error).message}}))}
     await reload()
-  })
+  }
   const remove=async (c:NotifyChannel) => {
     if (!await ask({title:`移除「${c.label||kindLabels[c.kind]}」？`,message:'移除後這裡不會再收到通知；之後可以重新加入。',confirm:'移除',danger:true})) return
     void act(async()=>{await api('/notify/channels/'+c.id,{method:'DELETE'});await reload()})
@@ -445,16 +449,19 @@ function Channels({notify,kind,onChange}:{notify:(text:string)=>void;kind:'teleg
     <p className="small-note notify-lead">{kind==='telegram'
       ?`規則勾選 Telegram 時，新符合的股票會傳到這裡的聊天室，附上完整名單（最多 ${listMax} 檔）。`
       :`規則勾選 Discord 時，新符合的股票會傳到這裡的頻道，附上完整名單（最多 ${listMax} 檔）。`}
-      {kind==='telegram'?'機器人權杖':'Webhook 網址'}只保存在伺服器並加密，不會再顯示。</p>
+      {kind==='telegram'?'機器人權杖':'Webhook 網址'}只保存在伺服器並加密，不會再顯示。加入後按「送測試訊息」確認收不收得到。</p>
     <h3>{kind==='telegram'?'已加入的聊天室':'已加入的頻道'}</h3>
     {list.data&&!items.length&&<p className="small-note">還沒有加入，請用下方的方式加入。Telegram 與 Discord 合計最多 {list.data.limit} 個。</p>}
     {items.length>0&&<ul className="notify-method-list">{items.map(c=>{
-      const [text,badge]=state(c)
-      return <li key={c.id} data-channel={c.id}>
+      const t=tested[c.id]
+      const [text,badge]=t==='sending'?['送出中…','waiting']:t?(t.ok?['已送出','completed']:['沒有送出','failed']):state(c)
+      return <li key={c.id} data-channel={c.id} data-test={t==='sending'?'wait':t?(t.ok?'ok':'fail'):undefined}>
         <div className="notify-method-main"><b>{c.label||kindLabels[c.kind]}</b>
-          <small>{c.hint} · 最近送達 {c.last_success_at?timeText(c.last_success_at):'—'}{(c.disabled_at||c.failures)&&c.last_error?` · ${c.last_error}`:''}</small></div>
-        <span className={'badge '+(tested[c.id]?(tested[c.id]==='測試訊息已送出'?'completed':'failed'):badge)}>{tested[c.id]||text}</span>
-        <div className="notify-row-actions"><button disabled={busy} onClick={()=>void test(c)}>送測試訊息</button><button disabled={busy} onClick={()=>void remove(c)}>移除</button></div>
+          <small>{c.hint} · 最近送達 {c.last_success_at?timeText(c.last_success_at):'—'}{(c.disabled_at||c.failures)&&c.last_error?` · ${c.last_error}`:''}</small>
+          {t&&t!=='sending'?<small className={'notify-tested '+(t.ok?'ok':'fail')} role="status">{t.text}</small>
+            :c.disabled_at&&!t&&<small className="notify-tested">按「送測試訊息」會重新啟用並送一則測試。</small>}</div>
+        <span className={'badge '+badge}>{text}</span>
+        <div className="notify-row-actions"><button disabled={busy||t==='sending'} onClick={()=>void test(c)}>送測試訊息</button><button disabled={busy||t==='sending'} onClick={()=>void remove(c)}>移除</button></div>
       </li>})}</ul>}
 
     {kind==='telegram'&&<>
@@ -526,12 +533,12 @@ function Channels({notify,kind,onChange}:{notify:(text:string)=>void;kind:'teleg
   </section>
 }
 
-/** 通知測試: sends a test push and follows it to this browser step by step,
- *  so a member sees where it stops: the browser, the site's permission, the
- *  registration, the push service, the arrival (the service worker says so)
- *  and Windows showing it, which only the member can tell. */
-function NotifyTest({onDevices,onChannels}:{onDevices:()=>void;onChannels:()=>void}) {
-  const browser=useThisBrowser()
+/** 通知測試, in 瀏覽器推播 (user, 2026-12-20: with the way it tests): sends a
+ *  test push and follows it to this browser step by step, so a member sees
+ *  where it stops: the browser, the site's permission, the registration, the
+ *  push service, the arrival (the service worker says so) and Windows showing
+ *  it, which only the member can tell. */
+function BrowserTest({browser}:{browser:ReturnType<typeof useThisBrowser>}) {
   const [sent,setSent]=useState<TestFacts['sent']>(null)
   const [received,setReceived]=useState<TestFacts['received']>(null)
   const [shown,setShown]=useState<TestFacts['shown']>(null)
@@ -583,8 +590,9 @@ function NotifyTest({onDevices,onChannels}:{onDevices:()=>void;onChannels:()=>vo
   const asking=(received==='yes'||received==='timeout')&&shown===null
   const passed=steps.every(step=>step.state==='ok')
   const mark={ok:'✓',fail:'✕',wait:'…',todo:'·'}, said={ok:'通過',fail:'未通過',wait:'進行中',todo:'尚未檢查'}
-  return <section className="panel notify-test" aria-label="通知測試">
-    <p className="notice">送一則「測試通知」到你啟用的瀏覽器，一步一步確認；哪一步沒通過，照那一步的說明處理後再測一次。測試通知會記在「通知紀錄」，不算進今天的通知則數。</p>
+  return <section className="notify-test" aria-label="通知測試">
+    <h3>通知測試</h3>
+    <p className="small-note notify-lead">送一則「測試通知」到你啟用的瀏覽器，一步一步確認這個瀏覽器收不收得到；哪一步沒通過，照那一步的說明處理後再測一次。測試通知會記在「通知紀錄」，不算進今天的通知則數。</p>
     <ol className="notify-test-steps">
       {steps.map(step=><li key={step.label} className={'notify-test-step '+step.state} data-state={step.state}>
         <span className="notify-test-mark" aria-hidden>{mark[step.state]}</span>
@@ -598,42 +606,12 @@ function NotifyTest({onDevices,onChannels}:{onDevices:()=>void;onChannels:()=>vo
       <button onClick={()=>answer('no')}>沒看到</button>
     </div>}
     {passed&&<p className="notice success" role="status">通知正常：盤中有股票符合條件時，這個瀏覽器會收到推播並顯示成 Windows 通知。</p>}
-    {others&&(others.sent>0||others.failed>0)&&<p className="small-note">同時送到你的其他裝置：成功 {others.sent} 個{others.failed>0&&`，失敗 ${others.failed} 個（到「這個瀏覽器與裝置」查看）`}。</p>}
+    {others&&(others.sent>0||others.failed>0)&&<p className="small-note">同時送到你的其他裝置：成功 {others.sent} 個{others.failed>0&&`，失敗 ${others.failed} 個（見下方「已登記的裝置」）`}。</p>}
     <div className="screener-actions">
       <button className="primary" disabled={running||!ready} onClick={()=>void start()}>{sent===null?'開始測試':'重新測試'}</button>
-      {!ready&&browser.device!==undefined&&<button onClick={onDevices}>到「通知方式」啟用</button>}
+      {!ready&&browser.device!==undefined&&<span className="small-note">前三步都通過才能測試：照上面沒通過那一步的說明處理。</span>}
     </div>
-    <ChannelTests onChannels={onChannels}/>
   </section>
-}
-
-// The member's Telegram chats and Discord webhooks, each with a test message;
-// what arrives can only be seen there.
-function ChannelTests({onChannels}:{onChannels:()=>void}) {
-  const list=useResource<ChannelList>('/notify/channels',0)
-  const [results,setResults]=useState<Record<number,{ok:boolean;text:string}|'sending'>>({})
-  const test=async (c:NotifyChannel) => {
-    setResults(old=>({...old,[c.id]:'sending'}))
-    try {
-      const d:NotifyDelivery=await post('/notify/channels/'+c.id+'/test')
-      const r=d.results?.[0]
-      setResults(old=>({...old,[c.id]:r?.ok?{ok:true,text:'已送出：請到 '+kindLabels[c.kind]+' 確認有沒有收到「測試通知」'}:{ok:false,text:r?.error||'沒有送出'}}))
-    } catch (e) {setResults(old=>({...old,[c.id]:{ok:false,text:(e as Error).message}}))}
-    void list.reload()
-  }
-  const items=list.data?.items||[]
-  return <div className="notify-channel-tests">
-    <h3>Telegram 與 Discord</h3>
-    {list.data&&!items.length&&<p className="small-note">還沒有加入 Telegram 或 Discord。<button className="link-button" onClick={onChannels}>到「通知方式」加入</button></p>}
-    {items.length>0&&<ul className="notify-test-steps">{items.map(c=>{
-      const r=results[c.id]
-      const state=r==='sending'?'wait':r?(r.ok?'ok':'fail'):c.disabled_at?'fail':'todo'
-      return <li key={c.id} className={'notify-test-step '+state} data-state={state} data-channel={c.id}>
-        <span className="notify-test-mark" aria-hidden>{({ok:'✓',fail:'✕',wait:'…',todo:'·'})[state]}</span>
-        <div><b>{c.label||kindLabels[c.kind]}</b><p>{r==='sending'?'送出中…':r?r.text:c.disabled_at?`已停用：${c.last_error||'連續失敗'}。送測試訊息會重新啟用。`:c.hint}</p></div>
-        <button disabled={r==='sending'} onClick={()=>void test(c)}>送測試訊息</button>
-      </li>})}</ul>}
-  </div>
 }
 
 function History({opened,onOpen,openStock}:{opened:number;onOpen:(id:number)=>void;openStock:(symbol:string,date:string)=>void}) {

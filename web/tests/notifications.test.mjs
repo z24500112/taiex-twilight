@@ -101,7 +101,9 @@ test('通知測試 checks each step after the one before it', () => {
   assert.deepEqual(denied.map(s => s.state), ['ok', 'fail', 'todo', 'todo', 'todo', 'todo'])
   assert.match(denied[1].note, /網站設定把「通知」改為允許/)
   assert.equal(denied[3].note, '前一步通過後才會檢查')
-  assert.match(testSteps({...base, device: null})[2].note, /還沒登記/)
+  // The way to enable it is the button above the test, in 通知方式 › 瀏覽器推播.
+  assert.match(testSteps({...base, device: null})[2].note, /還沒登記：按上方「在這個瀏覽器啟用通知」/)
+  assert.match(testSteps({...base, permission: 'default'})[1].note, /按上方「在這個瀏覽器啟用通知」/)
   assert.match(testSteps({...base, device: {...device, disabled_at: '2026-12-19', last_error: '410'}})[2].note, /推播已停用/)
   assert.match(testSteps({...base, sent: {ok: false, error: '404'}})[3].note, /推播服務沒有收下：404/)
   assert.match(testSteps({...base, sent: {ok: true}, received: 'timeout'})[4].note, /30 秒內沒有收到/)

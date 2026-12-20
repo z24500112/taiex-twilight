@@ -185,7 +185,7 @@ export function deliveryFromURL(url:string,origin:string):number {
   try {return Number(new URL(url,origin).searchParams.get('notify_delivery'))||0} catch {return 0}
 }
 
-/** 通知測試's checks, in order: each waits for the one before it. */
+/** 通知測試's checks (通知方式 › 瀏覽器推播), in order: each waits for the one before it. */
 export type TestState = 'ok'|'fail'|'wait'|'todo'
 export type TestStep = {label:string;state:TestState;note:string}
 export type TestFacts = {
@@ -210,11 +210,11 @@ export function testSteps(f:TestFacts):TestStep[] {
   add('瀏覽器支援網頁推播',f.unsupported?'fail':'ok',f.unsupported||'支援')
   add('已允許本站的通知',f.permission==='granted'?'ok':'fail',f.permission==='granted'?'已允許'
     :f.permission==='denied'?'瀏覽器封鎖了本站的通知：在網址列左側的網站設定把「通知」改為允許，再測一次。'
-    :'還沒允許：到「通知方式 › 瀏覽器推播」按「在這個瀏覽器啟用通知」。')
+    :'還沒允許：按上方「在這個瀏覽器啟用通知」。')
   const d=f.device
   add('這個瀏覽器已登記',d===undefined?'wait':d&&!d.disabled_at?'ok':'fail',d===undefined?'讀取中…'
-    :d===null?'還沒登記：到「通知方式 › 瀏覽器推播」按「在這個瀏覽器啟用通知」。'
-    :d.disabled_at?`推播已停用（${deviceState(d)}）：到「通知方式 › 瀏覽器推播」重新啟用。`:`已登記為「${d.label||'這個瀏覽器'}」`)
+    :d===null?'還沒登記：按上方「在這個瀏覽器啟用通知」。'
+    :d.disabled_at?`推播已停用（${deviceState(d)}）：按上方「在這個瀏覽器啟用通知」重新啟用。`:`已登記為「${d.label||'這個瀏覽器'}」`)
   const s=f.sent
   add('伺服器送出推播',s===null?'todo':s==='sending'?'wait':s.ok?'ok':'fail',s===null?'按「開始測試」送一則測試通知'
     :s==='sending'?'送出中…':s.ok?'瀏覽器的推播服務已收下':`推播服務沒有收下：${s.error||'原因不明'}`)

@@ -74,11 +74,12 @@ const exact = name => ({name, exact: true})
     const row = devices.locator('li[data-device]').first()
     assert.match(await row.innerText(), /Chrome\s*（這個瀏覽器）/)
     assert.equal(await page.evaluate(async () => (await navigator.serviceWorker.getRegistration('/'))?.active?.scriptURL), base + '/notify-sw.js')
-    // 通知測試: the stand-in endpoint does not exist, so the push service step
-    // fails and says why; the steps after it wait for it.
-    await page.locator('.toast').waitFor()
-    await devices.getByRole('button', exact('通知測試')).click()
-    const check = page.getByRole('region', {name: '通知測試'})
+    // 通知測試 sits under the browser it tests (no tab of its own): the
+    // stand-in endpoint does not exist, so the push service step fails and
+    // says why; the steps after it wait for it.
+    await page.waitForFunction(() => /按下方「開始測試」/.test(document.querySelector('.toast')?.textContent || ''))
+    assert.equal(await page.getByRole('tab', exact('通知測試')).count(), 0)
+    const check = devices.getByRole('region', {name: '通知測試'})
     const steps = () => check.locator('ol.notify-test-steps > .notify-test-step').evaluateAll(ls => ls.map(l => l.dataset.state))
     const stepState = (n, state) => page.waitForFunction(([n, state]) => document.querySelectorAll('ol.notify-test-steps > .notify-test-step')[n]?.dataset.state === state, [n, state])
     await stepState(2, 'ok')
@@ -87,7 +88,6 @@ const exact = name => ({name, exact: true})
     await stepState(3, 'fail')
     assert.deepEqual(await steps(), ['ok', 'ok', 'ok', 'fail', 'todo', 'todo'])
     assert.match(await check.locator('ol.notify-test-steps > .notify-test-step').nth(3).innerText(), /推播服務沒有收下：/)
-    await page.getByRole('tab', exact('通知方式')).click()
     await devices.getByText(/最近 1 次失敗/).waitFor()
 
     // The service worker shows a push and, clicked, opens its delivery.
@@ -124,7 +124,7 @@ const exact = name => ({name, exact: true})
     const arrive = () => worker.evaluate(id => {
       try { self.dispatchEvent(new PushEvent('push', {data: JSON.stringify({title: '測試通知', body: '通知設定已可推播', url: '/?notify_delivery=' + id, tag: 'notify-test', delivery: id})})) } catch {}
     }, fake)
-    await page.getByRole('tab', exact('通知測試')).click()
+    await page.getByRole('tab', exact('通知方式')).click()
     await stepState(2, 'ok')
     await check.getByRole('button', exact('開始測試')).click()
     await stepState(4, 'wait')

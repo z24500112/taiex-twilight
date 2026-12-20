@@ -110,7 +110,8 @@ const siteToken = '7000001:' + 'Q'.repeat(35), ownToken = '7000002:' + 'Q'.repea
     await discordRow.waitFor()
     assert.equal(await discordPanel.locator('li[data-channel]').count(), 1)
     await discordRow.getByRole('button', exact('送測試訊息')).click()
-    await discordRow.getByText('測試訊息已送出').waitFor()
+    await discordRow.getByText(/已送出測試訊息：請到 Discord 確認有沒有收到「測試通知」/).waitFor()
+    assert.equal(await discordRow.getAttribute('data-test'), 'ok')
     await shot('notify-discord')
     // Nothing the server keeps sealed comes back.
     const text = await page.content()
@@ -135,16 +136,17 @@ const siteToken = '7000001:' + 'Q'.repeat(35), ownToken = '7000002:' + 'Q'.repea
     await kinds.getByLabel('Discord').uncheck()
     assert.match(await page.locator('.notify-actions').innerText(), /請至少選一個通知管道/)
 
-    // 通知測試 tests each chat and webhook too.
-    await page.getByRole('tab', exact('通知測試')).click()
-    const tests = page.locator('.notify-channel-tests')
-    const site = tests.locator('li').filter({hasText: 'Telegram・驗收會員'})
+    // Each chat tests from its own row in 通知方式; there is no 通知測試 tab.
+    assert.equal(await page.getByRole('tab', exact('通知測試')).count(), 0)
+    await page.getByRole('tab', exact('通知方式')).click()
+    await cards.getByRole('tab', exact('Telegram')).click()
+    const site = rows.filter({hasText: 'Telegram・驗收會員'})
     await site.getByRole('button', exact('送測試訊息')).click()
-    await site.getByText(/已送出：請到 Telegram 確認有沒有收到「測試通知」/).waitFor()
-    assert.equal(await site.getAttribute('data-state'), 'ok')
+    await site.getByText(/已送出測試訊息：請到 Telegram 確認有沒有收到「測試通知」/).waitFor()
+    assert.equal(await site.getAttribute('data-test'), 'ok')
+    assert.equal(await site.locator('.badge').innerText(), '已送出')
 
     // Removing the webhook, then the site's bot.
-    await page.getByRole('tab', exact('通知方式')).click()
     await cards.getByRole('tab', exact('Discord')).click()
     await discordRow.getByRole('button', exact('移除')).click()
     await page.getByRole('dialog').getByRole('button', exact('移除')).click()

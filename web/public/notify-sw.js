@@ -23,7 +23,7 @@ self.addEventListener('push', event => {
       timestamp: Date.now(),
       data: {url: data.url || '/', delivery: data.delivery || 0},
     })
-    // 通知測試 (web/src/components/Notifications.tsx) waits for this: the push
+    // 通知測試 (通知方式 › 瀏覽器推播, web/src/components/Notifications.tsx) waits for this: the push
     // reached this browser and went to the system to be shown.
     const windows = await self.clients.matchAll({type: 'window', includeUncontrolled: true})
     for (const client of windows) client.postMessage({type: 'notify-received', delivery: data.delivery || 0})
