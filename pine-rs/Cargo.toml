@@ -1,0 +1,28 @@
+# The Pine Script v6 engine of the Pine script notifications, in Rust
+# (user, 2026-12-21). The JavaScript engine (web/dist/pine-runtime.js,
+# PineTS 0.13.1 with this site's changes) stays the reference: a script
+# moves to this engine only once a whole market's results are the same.
+[workspace]
+resolver = "2"
+members = [
+    "pine-num",
+    "pine-syntax",
+    "pine-sema",
+    "pine-vm",
+    "pine-std",
+    "pine-draw",
+    "pine-request",
+    "pine-host",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.90"
+license = "AGPL-3.0-only"
+publish = false
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
