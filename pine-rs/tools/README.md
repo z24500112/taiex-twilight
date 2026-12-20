@@ -11,6 +11,14 @@ Rust Pine 引擎的對照工具。JavaScript 引擎（`web/dist/pine-runtime.js`
 | `capture-engine.cjs` | 記錄伺服器（`pine-screen-host`）與引擎之間的訊息 |
 | `parse-compare.mjs`、`parse-oracle.mjs`、`parse-fuzz.mjs` | 剖析器對照 |
 | `gen-intel-libm.mjs`、`intel-libm-vectors.mjs` | 數學函式向量 |
+| `engine-oracle.cjs` | 一個引擎（JavaScript worker 或 Rust `pine-host`）連續做多次靜態執行；可取得轉譯後的 JavaScript、原始 `context.plots`、Rust 各階段耗時 |
+| `dump-transpiled.mjs` | 印出引擎實際執行的 JavaScript（DESIGN.md §0.3）、原始 plots 與模型 |
+| `diff-run.mjs` | 差異比對：同一腳本、同一批 K 棒，兩個引擎的原始 plots（數值逐位元）、模型、錯誤文字；也是其他工具共用的模組 |
+| `gen-phase1.mjs`、`fuzz-phase1.mjs` | M2 第 1 階段的語法產生器，與「產生的腳本 × 多組 K 棒」的大量對照 |
+| `corpus-phase1.mjs` | `testdata/*.pine` 中 Rust 前端支援的 v6 腳本，用各自擷取的 K 棒對照 |
+| `schedule-phase1.mjs` | L3：比對轉譯後 JavaScript 與 Rust IR 提前計算的內建函式呼叫順序 |
+| `bench-phase1.mjs` | 一支較重的第 1 階段腳本在 7,859 根日 K 上，兩個引擎的執行時間 |
+| `tostring-vectors.mjs` | JavaScript `String(x)` 與 `pine_num::js::number_to_string` 逐值比對（需先建置 `pine-num` 的 `js_tostring` 範例） |
 
 ## 不用瀏覽器重播探測
 
@@ -176,3 +184,42 @@ out {kind:'done'}
 ### 對話紀錄（transcript）
 
 `--transcript <目錄>` 讓每次 `executeChart()` 寫一個 `<名稱>-<序號>.ndjson`（`--transcript-gzip` 則為 `.ndjson.gz`；`probe-headless.cjs` 以報告名稱當名稱，例如 `pine-v6-probe-security-003.ndjson.gz` 是該探測的第三個擷取），格式與 `capture-engine.cjs` 相同：每行 `{"dir":"in"|"out","m":訊息}`，`in` 是主機給引擎、`out` 是引擎給主機，數值與 `undefined` 的寫法同上（`capture-engine.cjs` 把 `-0` 寫成 `0`、陣列裡的 `undefined` 寫成 `null`，這裡分別寫成 `{"$num":"-0"}`、`{"$undef":true}`）。內容包括 `prepare`、`execute`（含全部 K 棒）、每個 `read` 與主機的 `data`、`logs`、`model`、`done`，正是 Rust 引擎重播需要的輸入與 JavaScript 引擎的答案。沙箱自己產生的 `connected`、`fatal`、`dispose` 不記。`node-engine.cjs` 的 `readTranscript(檔案)` 可讀回。
+
+## M2 第 0、1 階段的對照（Rust 引擎）
+
+`pine-host` 目前支援 M2 第 1 階段（DESIGN.md §3）：全域宣告、`:=` 與複合指定、運算式、內建價格序列、`barstate.*`、`na`／`nz`／`int`／`float`／`bool`、不帶狀態的 `math.*`、`plot(series, title, color, linewidth)`。其他功能一律回 `{kind:'error', message:'not supported yet: <功能> at 行:欄'}`，對照工具把它算成「略過」而不是「不同」。
+
+`pine-host` 另外的選項與訊息（只給對照工具用，伺服器不會送）：
+
+| 選項／訊息 | 作用 |
+| --- | --- |
+| `--raw-plots` | 每個 `model` 之前多送 `{kind:'__raw', plots:[{key, title, data:[[time, value, color], …]}]}`，即模型轉換前的 `context.plots` |
+| `--timing` | `done` 之前多送 `{kind:'__timing', compile, run, model}`（微秒） |
+| `--ir <腳本>` | 印出編譯後的 IR 與提前計算的呼叫 |
+| `{kind:'__ir', id, source}` | 以 `reply` 回 `{hoisted, dump}` |
+
+JavaScript 這一側由 `engine-oracle.cjs` 的前置程式碼攔下 `new Function` 產生的程式，記住最後一次 K 棒迴圈的 `$`（圖表 Context），在 `model` 之前送出同樣格式的 `__raw`；`__labels__` 等繪圖物件的容器不比對（模型裡會比）。
+
+```sh
+# 先建置
+cargo build --release --manifest-path pine-rs/Cargo.toml
+
+# 單一腳本對照（K 棒：synthetic:<根數>[:<種子>]、edge:<根數>[:<種子>]、capture:<擷取檔.json.gz>）
+node pine-rs/tools/diff-run.mjs --bars edge:400 my.pine
+
+# 產生的腳本 × 三組 K 棒（邊界值、隨機漫步、math 探測的 7,859 根日 K），前 200 個也讓 JavaScript 跑兩次確認結果不變
+node pine-rs/tools/fuzz-phase1.mjs --count 3000 --seed 3 --js-twice 200 --out <暫存目錄>
+
+# testdata 語料
+node pine-rs/tools/corpus-phase1.mjs --out <暫存目錄>
+
+# L3 呼叫順序
+node pine-rs/tools/schedule-phase1.mjs --count 2000
+
+# 計時
+node pine-rs/tools/bench-phase1.mjs --rounds 7
+
+# 數字轉字串
+cargo build --release --manifest-path pine-rs/Cargo.toml -p pine-num --example js_tostring
+node pine-rs/tools/tostring-vectors.mjs 500000
+```

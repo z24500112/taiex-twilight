@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+//! `na`, `nz`, `int`, `float`, `bool` as the bundle runs them (PineTS
+//! `Core.ts` with the site's patches, `web/pine-execution-build.ts:146-153,
+//! 185-186`; DESIGN.md §1.8.7, §4 T12).
+
+use pine_vm::ir::CallSite;
+use pine_vm::{RunError, State, Value};
+
+type Result = std::result::Result<Value, RunError>;
+
+fn first(args: &[Value]) -> Value {
+    args.first().cloned().unwrap_or(Value::Undef)
+}
+
+/// `na(x)` (`na.any`): `null`/`undefined`, a non-finite number and `""`
+/// are na.
+pub fn na(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+    Ok(Value::Bool(is_na(&first(args))))
+}
+
+pub fn is_na(v: &Value) -> bool {
+    match v {
+        Value::Undef | Value::Null => true,
+        Value::Num(n) => !n.is_finite(),
+        Value::Str(s) => s.is_empty(),
+        Value::Bool(_) => false,
+    }
+}
+
+/// `nz(x, r = 0)`: `x == null || (typeof x == "number" && !isFinite(x)) ? r : x`.
+pub fn nz(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+    let x = first(args);
+    let replacement = match args.get(1) {
+        None | Some(Value::Undef) => Value::Num(0.0),
+        Some(r) => r.clone(),
+    };
+    Ok(match x {
+        Value::Undef | Value::Null => replacement,
+        Value::Num(n) if !n.is_finite() => replacement,
+        other => other,
+    })
+}
+
+/// `int(x)`: `Math.trunc`; a non-number throws.
+pub fn int(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+    match first(args) {
+        Value::Num(n) => Ok(Value::Num(n.trunc())),
+        other => Err(RunError::new(format!(
+            "Cannot call \"int\" with argument \"x\"=\"{other}\". An argument of \"literal string\" type was used but a \"simple int\" is expected."
+        ))),
+    }
+}
+
+/// `float(x)`: the number itself; a non-number throws.
+pub fn float(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+    match first(args) {
+        Value::Num(n) => Ok(Value::Num(n)),
+        other => Err(RunError::new(format!(
+            "Cannot call \"float\" with argument \"x\"=\"{other}\". An argument of \"literal string\" type was used but a \"const float\" is expected."
+        ))),
+    }
+}
+
+/// `bool(x)` in v6: na is `false`; a number is `x !== 0`; a string is
+/// `!isNaN(x)` (it never equals 0 strictly).
+pub fn bool(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+    let x = first(args);
+    Ok(Value::Bool(match &x {
+        Value::Undef | Value::Null => false,
+        Value::Num(n) => !n.is_nan() && *n != 0.0,
+        Value::Bool(b) => *b,
+        Value::Str(_) => !x.to_number().is_nan(),
+    }))
+}
+
+/// A constant getter called as a function (`math.pi()`, `color.red()`):
+/// the compiler passes the constant's value.
+pub fn getter(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+    Ok(first(args))
+}

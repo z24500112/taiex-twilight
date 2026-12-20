@@ -1,0 +1,168 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// One engine (the JavaScript worker or the Rust pine-host) kept running for a
+// sequence of static executions: the batch runner of DESIGN.md §3 phase 0.
+//
+//   const {Oracle} = require('./engine-oracle.cjs')
+//   const js = new Oracle({engine: 'js', dump: true, raw: true})
+//   const run = await js.run(source, bars, market)   // {model, error, raw, code, ms}
+//   js.close()
+//
+// Each run posts one `execute` (mode 'static', instanceId 'screener' as the
+// server sends it) and waits for `done` or `error`. Reads are answered with
+// the error the browser harness gives for data it does not have.
+//
+// raw: the plots as the engine holds them before the model turns them into
+// chart points (DESIGN.md §3, L1 "raw context.plots"): for each key of
+// context.plots in order, {key, title, data: [[time, value, color], ...]}.
+// The JavaScript side takes them from the chart Context of the last bar loop
+// (the prelude wraps the transpiled program to see its `$`); the Rust host
+// prints the same message, {kind: '__raw', plots}, before `model` when
+// started with --raw-plots.
+//
+// dump: the transpiled JavaScript of each run (DESIGN.md §0.3), JS only.
+'use strict'
+const path = require('node:path')
+const {startJsEngine, startRustEngine, defaultPreview} = require('./node-engine.cjs')
+
+const root = path.resolve(__dirname, '..', '..')
+const defaultRuntime = path.join(root, 'web', 'dist', 'pine-runtime.js')
+
+// Captures the generated code and the chart Context. `new Function(..., code)`
+// returns a factory whose result is the script's async arrow `$ => {...}`;
+// the arrow is wrapped to remember its argument. Kept minimal: the bundle
+// sees the same Function (prototype, instanceof) it always does.
+function oraclePrelude({dump, raw}) {
+  return `{
+const NativeFunction = Function;
+let lastContext;
+const isProgram = code => typeof code === 'string' && code.startsWith('var _r');
+const wrapFactory = factory => function (...args) {
+  const program = Reflect.apply(factory, this, args);
+  if (typeof program !== 'function') return program;
+  return function (...inner) {
+    const context = inner[0];
+    if (context && typeof context === 'object' && context.plots && !context.isSecondaryContext) lastContext = context;
+    return Reflect.apply(program, this, inner);
+  };
+};
+const OracleFunction = function (...args) {
+  const code = args[args.length - 1];
+  if (isProgram(code) && ${dump ? 'true' : 'false'}) self.postMessage({kind: '__code', code});
+  const made = Reflect.construct(NativeFunction, args);
+  return isProgram(code) ? wrapFactory(made) : made;
+};
+OracleFunction.prototype = NativeFunction.prototype;
+globalThis.Function = OracleFunction;
+const primitive = v => v === null || (typeof v !== 'object' && typeof v !== 'function') ? v : '<' + typeof v + '>';
+const rawPlots = context => Object.entries(context.plots ?? {}).map(([key, p]) => ({key, title: primitive(p?.title),
+  data: Array.isArray(p?.data) ? p.data.map(d => [d.time, primitive(d.value), primitive(d.options?.color)]) : []}));
+const post = self.postMessage;
+self.postMessage = message => {
+  if (${raw ? 'true' : 'false'} && message && message.kind === 'model') {
+    try { post({kind: '__raw', plots: lastContext ? rawPlots(lastContext) : null}) }
+    catch (error) { post({kind: '__raw', plots: null, error: String(error)}) }
+  }
+  if (message && (message.kind === 'model' || message.kind === 'error')) lastContext = undefined;
+  return post(message);
+};
+}
+`
+}
+
+class Oracle {
+  /**
+   * engine: 'js' | 'rust'; runtime: the worker bundle (js); rustHost: the
+   * pine-host executable (rust); dump, raw: see above; timing: the Rust
+   * host's own microseconds per stage (result.timing); console: show the
+   * worker's console output.
+   */
+  constructor({engine = 'js', runtime = defaultRuntime, rustHost, dump = false, raw = false, timing = false, console = false} = {}) {
+    this.engine = engine
+    this.queue = Promise.resolve()
+    this.pending = undefined
+    this.closed = false
+    const settings = {runtime: path.resolve(runtime), rustHost, rustArgs: [...raw ? ['--raw-plots'] : [], ...timing ? ['--timing'] : []], console}
+    const deliver = m => this.pending?.message(m)
+    const fail = message => {
+      this.dead = message
+      this.pending?.message({kind: 'fatal', message})
+    }
+    this.channel = engine === 'rust'
+      ? startRustEngine(settings, undefined, deliver, fail)
+      : startJsEngine(settings, oraclePrelude({dump, raw}), deliver, fail)
+  }
+
+  /** Runs one static execution; resolves to {model, error, raw, code, ms}. */
+  run(source, bars, market, {timeout = 120_000, instanceId = 'screener', props = {}, inputs = {}} = {}) {
+    const job = this.queue.then(() => this.#run(source, bars, market, timeout, instanceId, props, inputs))
+    this.queue = job.catch(() => {})
+    return job
+  }
+
+  #run(source, bars, market, timeout, instanceId, props, inputs) {
+    if (this.dead) return Promise.resolve({error: this.dead, fatal: true})
+    return new Promise(resolve => {
+      const result = {model: undefined, error: undefined, raw: undefined, code: [], ms: 0}
+      const started = process.hrtime.bigint()
+      const finish = () => {
+        clearTimeout(timer)
+        result.ms = Number(process.hrtime.bigint() - started) / 1e6
+        this.pending = undefined
+        resolve(result)
+      }
+      const timer = setTimeout(() => { result.error = 'timeout'; result.timeout = true; finish() }, timeout)
+      this.pending = {
+        message: m => {
+          switch (m.kind) {
+            case '__code': result.code.push(m.code); break
+            case '__raw': result.raw = m.plots; break
+            case '__timing': result.timing = m; break
+            case 'model': result.model = m.value; break
+            case 'done': finish(); break
+            case 'error': result.error = m.message; finish(); break
+            case 'fatal': result.error = m.message; result.fatal = true; finish(); break
+            case 'read':
+              this.channel.post({kind: 'data', id: m.id,
+                error: '測試行情未提供此外部資源 (' + [m.resource, ...(m.args ?? []).slice(0, 2).map(String)].join(' ') + ')'})
+              break
+            default: break
+          }
+        },
+      }
+      this.channel.post({kind: 'execute', source, instanceId,
+        request: {mode: 'static', bars, market, props, inputs, requestLimit: 40}})
+    })
+  }
+
+  /** Sends `prepare`; resolves to the reply ({value} or {error}). */
+  prepare(source, {timeout = 60_000} = {}) {
+    const job = this.queue.then(() => this.dead ? {error: this.dead, fatal: true} : new Promise(resolve => {
+      const timer = setTimeout(() => { this.pending = undefined; resolve({error: 'timeout'}) }, timeout)
+      this.pending = {message: m => {
+        if (m.kind === 'reply' || m.kind === 'fatal' || m.kind === 'error') {
+          clearTimeout(timer)
+          this.pending = undefined
+          resolve(m.kind === 'reply' ? {value: m.value, error: m.error} : {error: m.message})
+        }
+      }}
+      this.channel.post({kind: 'prepare', id: 1, source, instanceId: 'corpus'})
+    }))
+    this.queue = job.catch(() => {})
+    return job
+  }
+
+  close() {
+    if (this.closed) return
+    this.closed = true
+    this.channel.close()
+  }
+}
+
+// The market of DESIGN.md §0.3's probe, the server's shape.
+const defaultMarket = {symbol: 'TWSE:2330', timeframe: '1D', symbolInfo: {ticker: '2330', tickerid: 'TWSE:2330', prefix: 'TWSE',
+  root: '2330', description: '2330', type: 'stock', currency: 'TWD', timezone: 'Asia/Taipei', session: '0900-1330',
+  session_extended: '0900-1330', pricescale: 100, minmove: 1, mintick: 0.01, pointvalue: 1, mincontract: 1, country: 'TW',
+  volumetype: 'n/a', timeframes: {finest: '1S', default: '1D'}}}
+
+module.exports = {Oracle, defaultMarket, defaultRuntime, defaultPreview, oraclePrelude}

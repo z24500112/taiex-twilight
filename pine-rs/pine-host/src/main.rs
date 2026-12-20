@@ -1,4 +1,245 @@
-//! The engine as a process: reads jobs and data on standard input, writes reads
-//! and results on standard output, one line of JSON each.
+// SPDX-License-Identifier: AGPL-3.0-only
 
-fn main() {}
+//! The engine as a process (DESIGN.md §2.2, `pine-rs/tools/README.md`): one
+//! JSON message a line on standard input (`prepare`, `execute`, ...), the
+//! engine's messages on standard output (`reply`, `logs`, `model`, `done`,
+//! `error`), in the place of the JavaScript worker.
+//!
+//! ```text
+//! pine-host [--raw-plots] [--timing]     the protocol on stdin/stdout
+//! pine-host --ir <script.pine>           print the compiled program
+//! ```
+//!
+//! `--raw-plots` adds `{kind:'__raw', plots}` (context.plots before the
+//! model) ahead of each `model`, `--timing` adds `{kind:'__timing', ...}`
+//! (microseconds spent compiling, running, building the model) ahead of
+//! `done`; both for the comparison harness (`pine-rs/tools/diff-run.mjs`). The
+//! message `{kind:'__ir', id, source}` is answered with the compiled program
+//! (`{hoisted, dump}`, `pine-rs/tools/schedule-phase1.mjs`).
+//! A script using what this engine does not support yet is answered with
+//! `error` "not supported yet: <feature> at line:column".
+
+use std::io::{self, BufRead, BufWriter, Write};
+use std::time::Instant;
+
+use pine_draw::model::{build_model, prepare_reply, raw_plots};
+use pine_draw::Json;
+use pine_vm::{Bar, BarData, Vm};
+use serde_json::Value as JsonValue;
+
+mod wire;
+
+struct Options {
+    raw_plots: bool,
+    timing: bool,
+}
+
+fn main() {
+    let mut args = std::env::args().skip(1);
+    let mut options = Options {
+        raw_plots: false,
+        timing: false,
+    };
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--raw-plots" => options.raw_plots = true,
+            "--timing" => options.timing = true,
+            "--ir" => {
+                let path = args.next().expect("--ir <script.pine>");
+                let source = std::fs::read_to_string(&path).expect("script");
+                match pine_sema::compile(&source) {
+                    Ok(program) => {
+                        print!("{}", program.dump());
+                        println!("hoisted {}", program.hoisted_calls().join(" "));
+                    }
+                    Err(e) => println!("error {e}"),
+                }
+                return;
+            }
+            other => {
+                eprintln!("pine-host: unknown option {other}");
+                std::process::exit(2);
+            }
+        }
+    }
+    let stdin = io::stdin();
+    let stdout = io::stdout();
+    let mut out = BufWriter::new(stdout.lock());
+    for line in stdin.lock().lines() {
+        let Ok(line) = line else { break };
+        if line.trim().is_empty() {
+            continue;
+        }
+        let message: JsonValue = match serde_json::from_str(&line) {
+            Ok(m) => m,
+            Err(e) => {
+                send(
+                    &mut out,
+                    &error(&format!("pine-host: unreadable message: {e}")),
+                );
+                continue;
+            }
+        };
+        handle(&message, &options, &mut out);
+        let _ = out.flush();
+    }
+}
+
+fn send(out: &mut impl Write, message: &Json) {
+    let mut text = message.to_line();
+    text.push('\n');
+    let _ = out.write_all(text.as_bytes());
+}
+
+/// The Pine Logs of a whole recalculation (none yet).
+fn logs() -> Json {
+    Json::obj()
+        .with("kind", "logs")
+        .with("value", Json::Arr(Vec::new()))
+        .with("replace", true)
+}
+
+fn error(message: &str) -> Json {
+    Json::obj().with("kind", "error").with("message", message)
+}
+
+fn handle(message: &JsonValue, options: &Options, out: &mut impl Write) {
+    let kind = message
+        .get("kind")
+        .and_then(JsonValue::as_str)
+        .unwrap_or("");
+    let id = message.get("id").cloned();
+    match kind {
+        "prepare" => {
+            let source = message
+                .get("source")
+                .and_then(JsonValue::as_str)
+                .unwrap_or("");
+            let reply = Json::obj().with("kind", "reply").with("id", wire::id(&id));
+            let reply = match pine_sema::prepare(source) {
+                Ok(decl) => reply.with("value", prepare_reply(&decl)),
+                Err(e) => reply.with("error", e.to_string()),
+            };
+            send(out, &reply);
+        }
+        "execute" => execute(message, options, out),
+        // The compiled program, for the schedule check (DESIGN.md §3, L3).
+        "__ir" => {
+            let source = message
+                .get("source")
+                .and_then(JsonValue::as_str)
+                .unwrap_or("");
+            let reply = Json::obj().with("kind", "reply").with("id", wire::id(&id));
+            let reply = match pine_sema::compile(source) {
+                Ok(program) => reply.with(
+                    "value",
+                    Json::obj()
+                        .with(
+                            "hoisted",
+                            program
+                                .hoisted_calls()
+                                .into_iter()
+                                .map(Json::from)
+                                .collect::<Vec<_>>(),
+                        )
+                        .with("dump", program.dump()),
+                ),
+                Err(e) => reply.with("error", e.to_string()),
+            };
+            send(out, &reply);
+        }
+        // Reads are never made yet.
+        "data" => {}
+        "context" | "screener" => send(
+            out,
+            &Json::obj()
+                .with("kind", "reply")
+                .with("id", wire::id(&id))
+                .with("error", format!("{}{kind}", pine_sema::UNSUPPORTED)),
+        ),
+        other => send(
+            out,
+            &error(&format!("{}the {other} message", pine_sema::UNSUPPORTED)),
+        ),
+    }
+}
+
+fn execute(message: &JsonValue, options: &Options, out: &mut impl Write) {
+    let source = message
+        .get("source")
+        .and_then(JsonValue::as_str)
+        .unwrap_or("");
+    let instance_id = message
+        .get("instanceId")
+        .and_then(JsonValue::as_str)
+        .unwrap_or("");
+    let request = message.get("request").cloned().unwrap_or(JsonValue::Null);
+    let unsupported = |what: &str| error(&format!("{}{what}", pine_sema::UNSUPPORTED));
+    if request.get("mode").and_then(JsonValue::as_str) != Some("static") {
+        return send(out, &unsupported("live mode"));
+    }
+    for key in ["props", "inputs"] {
+        if request
+            .get(key)
+            .and_then(JsonValue::as_object)
+            .is_some_and(|o| !o.is_empty())
+        {
+            return send(out, &unsupported(&format!("request.{key}")));
+        }
+    }
+    if request.get("historyState").and_then(JsonValue::as_str) == Some("backfill") {
+        return send(out, &unsupported("deferred history"));
+    }
+    let started = Instant::now();
+    let program = match pine_sema::compile(source) {
+        Ok(p) => p,
+        // Errors of the transpilation come after the run's first `logs`,
+        // as the worker sends them; type errors and refusals alone.
+        Err(e @ pine_sema::CompileError::Error(_)) => {
+            send(out, &logs());
+            return send(out, &error(&e.to_string()));
+        }
+        Err(e) => return send(out, &error(&e.to_string())),
+    };
+    let compiled = started.elapsed();
+    let bars = match wire::bars(request.get("bars")) {
+        Ok(b) => b,
+        Err(what) => return send(out, &unsupported(&what)),
+    };
+    if bars.is_empty() {
+        return send(out, &unsupported("a run without bars"));
+    }
+    let anchor = bars.first().map(|b: &Bar| b.time);
+    let run_started = Instant::now();
+    let mut vm = Vm::new(&program, BarData::new(bars));
+    let outcome = vm.run();
+    let ran = run_started.elapsed();
+    send(out, &logs());
+    if let Err(e) = outcome {
+        return send(out, &error(&e.message));
+    }
+    let state = vm.into_state();
+    let model_started = Instant::now();
+    let model = build_model(instance_id, &program.decl, &state.plots, anchor);
+    let modelled = model_started.elapsed();
+    if options.raw_plots {
+        send(
+            out,
+            &Json::obj()
+                .with("kind", "__raw")
+                .with("plots", raw_plots(&state.plots)),
+        );
+    }
+    send(out, &Json::obj().with("kind", "model").with("value", model));
+    if options.timing {
+        send(
+            out,
+            &Json::obj()
+                .with("kind", "__timing")
+                .with("compile", compiled.as_micros() as f64)
+                .with("run", ran.as_micros() as f64)
+                .with("model", modelled.as_micros() as f64),
+        );
+    }
+    send(out, &Json::obj().with("kind", "done"));
+}

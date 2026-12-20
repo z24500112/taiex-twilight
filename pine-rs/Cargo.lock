@@ -59,10 +59,20 @@ dependencies = [
 [[package]]
 name = "pine-draw"
 version = "0.1.0"
+dependencies = [
+ "pine-std",
+ "pine-vm",
+]
 
 [[package]]
 name = "pine-host"
 version = "0.1.0"
+dependencies = [
+ "pine-draw",
+ "pine-sema",
+ "pine-vm",
+ "serde_json",
+]
 
 [[package]]
 name = "pine-num"
@@ -79,10 +89,21 @@ version = "0.1.0"
 [[package]]
 name = "pine-sema"
 version = "0.1.0"
+dependencies = [
+ "pine-draw",
+ "pine-num",
+ "pine-std",
+ "pine-syntax",
+ "pine-vm",
+]
 
 [[package]]
 name = "pine-std"
 version = "0.1.0"
+dependencies = [
+ "pine-num",
+ "pine-vm",
+]
 
 [[package]]
 name = "pine-syntax"
@@ -94,6 +115,9 @@ dependencies = [
 [[package]]
 name = "pine-vm"
 version = "0.1.0"
+dependencies = [
+ "pine-num",
+]
 
 [[package]]
 name = "proc-macro2"

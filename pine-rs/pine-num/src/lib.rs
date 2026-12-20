@@ -5,6 +5,8 @@
 //!
 //! - [`math`]: `sin`, `cos`, `tan`, `exp`, `log`, `log10`, `pow`, `asin`,
 //!   `acos`, `atan` with the bits of java.lang.Math (also re-exported here).
+//! - [`js`]: JavaScript number semantics the engine relies on
+//!   (`Number.prototype.toString`, `Math.round`, `Math.max`, ...).
 //! - [`numbers`]: the number helpers of the JavaScript engine (finite results,
 //!   multiplication, sum residuals, the legacy logarithm).
 //!
@@ -17,6 +19,7 @@ mod intel;
 #[rustfmt::skip]
 #[allow(clippy::all)]
 mod intel_program;
+pub mod js;
 pub mod math;
 pub mod numbers;
 

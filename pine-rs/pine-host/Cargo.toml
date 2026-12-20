@@ -5,3 +5,9 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 publish.workspace = true
+
+[dependencies]
+pine-sema = { path = "../pine-sema" }
+pine-vm = { path = "../pine-vm" }
+pine-draw = { path = "../pine-draw" }
+serde_json = { version = "1", features = ["float_roundtrip"] }

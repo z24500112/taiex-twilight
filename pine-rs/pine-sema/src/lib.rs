@@ -1,2 +1,253 @@
-//! Types and qualifiers (const, input, simple, series), overloads, user types,
-//! methods, enums, imports and the v6 rules (no na booleans, lazy and/or).
+// SPDX-License-Identifier: AGPL-3.0-only
+
+//! Everything between the syntax tree and the IR (DESIGN.md §2.2): source
+//! normalisation, the version check, PineTS's re-association, the
+//! compile-time checks this phase can meet, name resolution and static
+//! types, the evaluation schedule, lowering.
+//!
+//! M2 phases 0 and 1. A script using anything beyond them is refused with
+//! [`CompileError::Unsupported`] ("not supported yet: <feature> at
+//! line:column"), so the host can leave it to the JavaScript engine.
+
+use std::collections::HashMap;
+use std::fmt;
+
+use pine_syntax::ast::{self, ExprKind, StmtKind};
+use pine_vm::ir::Declaration;
+use pine_vm::Program;
+
+mod fold;
+mod lower;
+mod order;
+mod reassoc;
+
+pub use reassoc::reassociate;
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CompileError {
+    /// A feature of a later phase.
+    Unsupported {
+        feature: String,
+        line: u32,
+        column: i32,
+    },
+    /// A type error the JavaScript engine reports while it prepares the
+    /// script (`PineTypeError`: coded `第 L 行，第 C 欄：… (CEnnnnn)`
+    /// errors); the worker answers it with `error` alone.
+    TypeError(String),
+    /// An error of the transpilation (`Failed to transpile …`) or of the
+    /// plot budget; the worker sends `logs` before it.
+    Error(String),
+}
+
+impl CompileError {
+    pub fn is_unsupported(&self) -> bool {
+        matches!(self, CompileError::Unsupported { .. })
+    }
+}
+
+/// The prefix of an [`CompileError::Unsupported`] message.
+pub const UNSUPPORTED: &str = "not supported yet: ";
+
+impl fmt::Display for CompileError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            CompileError::Unsupported {
+                feature,
+                line,
+                column,
+            } => write!(f, "{UNSUPPORTED}{feature} at {line}:{column}"),
+            CompileError::TypeError(text) | CompileError::Error(text) => f.write_str(text),
+        }
+    }
+}
+
+/// The transpiler's prefix of a compile error (`Failed to transpile …`).
+const TRANSPILE: &str = "Failed to transpile Pine Script version 6: ";
+
+/// `lowerPineSeeds`' first step (§4 T52): CR LF and CR become LF.
+pub fn normalize_source(source: &str) -> String {
+    source.replace("\r\n", "\n").replace('\r', "\n")
+}
+
+/// openpinescript's `detectVersion`: the first
+/// `/^\s*\/\/\s*@version\s*=\s*(\d+)\s*$/im` line.
+pub fn detect_version(source: &str) -> Option<u64> {
+    source
+        .split(['\n', '\u{2028}', '\u{2029}'])
+        .find_map(|line| {
+            let s = line.trim_matches(pine_vm::value::is_js_space);
+            let s = s
+                .strip_prefix("//")?
+                .trim_start_matches(pine_vm::value::is_js_space);
+            let s = s
+                .strip_prefix("@version")?
+                .trim_start_matches(pine_vm::value::is_js_space);
+            let s = s
+                .strip_prefix('=')?
+                .trim_start_matches(pine_vm::value::is_js_space);
+            if s.is_empty() || !s.bytes().all(|b| b.is_ascii_digit()) {
+                return None;
+            }
+            s.parse().ok()
+        })
+}
+
+/// Compiles a script. `source` is the text the host sent.
+pub fn compile(source: &str) -> Result<Program, CompileError> {
+    compile_with(source, true).map(|(program, _)| program)
+}
+
+/// The declaration as the worker's `prepare` reports it. The constant
+/// checks (`Division by zero`, the `math.round` precision) belong to the
+/// transpilation: `prepare` does not fail on them, but its scan of the
+/// declaration's settings does, and it then reports the title alone with
+/// every setting at its default.
+pub fn prepare(source: &str) -> Result<Declaration, CompileError> {
+    let (program, constants) = compile_with(source, false)?;
+    Ok(match constants {
+        Ok(()) => program.decl,
+        Err(_) => Declaration {
+            title: program.decl.title,
+            ..Declaration::default()
+        },
+    })
+}
+
+/// Compiles; with `constant_checks` also runs the transpilation's checks
+/// (constants, plot budget) and fails on them, without it returns the
+/// constant checks' outcome beside the program.
+fn compile_with(
+    source: &str,
+    constant_checks: bool,
+) -> Result<(Program, Result<(), CompileError>), CompileError> {
+    let source = normalize_source(source);
+    match detect_version(&source) {
+        Some(6) => {}
+        Some(v) => {
+            return Err(CompileError::Unsupported {
+                feature: format!("Pine Script version {v}"),
+                line: 1,
+                column: 1,
+            })
+        }
+        None => {
+            return Err(CompileError::Unsupported {
+                feature: "a script without //@version".into(),
+                line: 1,
+                column: 1,
+            })
+        }
+    }
+    let program = pine_syntax::parse(&source).map_err(|e| syntax_error(&e))?;
+    // The type checks (pine-booleans.ts, stage 3) come before the constant
+    // checks (pine-request-rules.ts, stage 6): lower first.
+    let lowered = lower_settled(&program.body)?;
+    let constants = check_constants(&program.body);
+    if !constant_checks {
+        return Ok((lowered, constants));
+    }
+    constants?;
+    // `requirePinePlotLimit` (`web/src/pine-plot-budget.ts`).
+    if lowered.plot_count > PLOT_LIMIT {
+        return Err(CompileError::Error(format!(
+            "RE10140 · The script creates too many plots ({}). The limit is {PLOT_LIMIT}.",
+            lowered.plot_count
+        )));
+    }
+    Ok((lowered, Ok(())))
+}
+
+/// The most plots a script may have.
+const PLOT_LIMIT: u32 = 64;
+
+/// A parser error as the worker reports it (`stockPineParserMessage`,
+/// `web/pine-strings-build.ts:115-127`): a `PineTypeError` (a coded error,
+/// a reserved name, the parser's own `第 L 行` errors, a field assignment on
+/// a call) as the type checks report theirs, any other inside `Failed to
+/// transpile …`.
+fn syntax_error(e: &pine_syntax::SyntaxError) -> CompileError {
+    let message = e.engine_message();
+    let type_error = e.code.is_some()
+        || message != e.text
+        || e.text.starts_with("第 ")
+        || e.message
+            .starts_with("Unable to determine the object for the field assignment.");
+    if type_error {
+        CompileError::TypeError(message)
+    } else {
+        CompileError::Error(format!("{TRANSPILE}{}", e.text))
+    }
+}
+
+/// Lowers the script; variable types widen with their assignments, so it
+/// lowers again until they settle.
+fn lower_settled(body: &[ast::Stmt]) -> Result<Program, CompileError> {
+    let mut known: HashMap<String, pine_std::Ty> = HashMap::new();
+    for _ in 0..8 {
+        let (result, learnt) = lower::Lowering::new(known.clone()).run(body);
+        if result.is_err() || learnt == known {
+            return result;
+        }
+        known = learnt;
+    }
+    Err(CompileError::Unsupported {
+        feature: "variable types that do not settle".into(),
+        line: 1,
+        column: 1,
+    })
+}
+
+/// The constant checks (`fold.rs`) over the whole tree.
+fn check_constants(body: &[ast::Stmt]) -> Result<(), CompileError> {
+    let mut bindings = HashMap::new();
+    let mut written = Vec::new();
+    let mut expressions = Vec::new();
+    collect(body, &mut bindings, &mut written, &mut expressions);
+    for name in written {
+        if let Some(b) = bindings.get_mut(&name) {
+            let b: &mut fold::Binding = b;
+            b.foldable = false;
+        }
+    }
+    let folder = fold::Folder { bindings };
+    fold::check(&folder, &expressions).map_err(|m| CompileError::Error(format!("{TRANSPILE}{m}")))
+}
+
+fn collect<'a>(
+    body: &'a [ast::Stmt],
+    bindings: &mut HashMap<String, fold::Binding<'a>>,
+    written: &mut Vec<String>,
+    expressions: &mut Vec<&'a ast::Expr>,
+) {
+    for stmt in body {
+        match &stmt.kind {
+            StmtKind::Sequence(items) => collect(items, bindings, written, expressions),
+            StmtKind::VarDecl(decl) => {
+                for d in &decl.declarators {
+                    let annotated = d.ty.as_deref().is_some_and(|t| {
+                        t.split_whitespace().any(|w| w == "simple" || w == "series")
+                    });
+                    bindings.insert(
+                        d.name.text.clone(),
+                        fold::Binding {
+                            initial: &d.init,
+                            foldable: !annotated,
+                        },
+                    );
+                    expressions.push(&d.init);
+                }
+            }
+            StmtKind::Assign(a) => {
+                if let ExprKind::Ident { name, .. } = &a.target.kind {
+                    written.push(name.clone());
+                }
+                expressions.push(&a.target);
+                expressions.push(&a.value);
+            }
+            StmtKind::Expr(e) => expressions.push(e),
+            // Other statements are refused by the lowering.
+            _ => {}
+        }
+    }
+}
