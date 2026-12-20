@@ -1,0 +1,21 @@
+//@version=6
+indicator("P v6 lower depth nested", overlay = false)
+// The 墓盤 script's shape: a 1-minute request whose expression requests the
+// 5-minute timeframe in turn, with no calc_bars_count anywhere. Logs how many
+// bars each context has and the time of its first bar.
+depth() =>
+    var int first = time
+    [bar_index, first]
+nested() =>
+    [i5, f5] = request.security(syminfo.tickerid, "5", depth())
+    var int first = time
+    [bar_index, first, i5, f5]
+fmt(t) => na(t) ? "na" : str.format_time(t, "yyyy-MM-dd HH:mm", "Asia/Taipei")
+[i1, f1, i5, f5] = request.security(syminfo.tickerid, "1", nested())
+var int chartFirst = time
+if barstate.islast
+    log.info("chart {0} bars from {1}", bar_index + 1, fmt(chartFirst))
+    log.info("1m outer {0} bars from {1}", i1 + 1, fmt(f1))
+    log.info("5m inner {0} bars from {1}", i5 + 1, fmt(f5))
+plot(i1 + 1, "1m bars")
+plot(i5 + 1, "5m inner bars")

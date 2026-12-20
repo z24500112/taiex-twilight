@@ -1,0 +1,13 @@
+//@version=6
+indicator("P v6 lower depth explicit", overlay = false)
+// The control: the same 1-minute request with calc_bars_count = 100000.
+depth() =>
+    var int first = time
+    [bar_index, first]
+fmt(t) => na(t) ? "na" : str.format_time(t, "yyyy-MM-dd HH:mm", "Asia/Taipei")
+[i1, f1] = request.security(syminfo.tickerid, "1", depth(), calc_bars_count = 100000)
+var int chartFirst = time
+if barstate.islast
+    log.info("chart {0} bars from {1}", bar_index + 1, fmt(chartFirst))
+    log.info("1m explicit {0} bars from {1}", i1 + 1, fmt(f1))
+plot(i1 + 1, "1m bars")

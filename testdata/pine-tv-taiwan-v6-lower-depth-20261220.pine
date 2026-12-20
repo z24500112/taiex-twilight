@@ -1,0 +1,24 @@
+//@version=6
+indicator("P v6 lower depth", overlay = false)
+// How many bars request.security() gives a lower timeframe when the call has
+// no calc_bars_count, and from when: each request context's last bar_index
+// and the time of its first bar, logged on the chart's last bar.
+depth() =>
+    var int first = time
+    [bar_index, first]
+fmt(t) => na(t) ? "na" : str.format_time(t, "yyyy-MM-dd HH:mm", "Asia/Taipei")
+[i1, f1] = request.security(syminfo.tickerid, "1", depth())
+[i5, f5] = request.security(syminfo.tickerid, "5", depth())
+[i15, f15] = request.security(syminfo.tickerid, "15", depth())
+[i60, f60] = request.security(syminfo.tickerid, "60", depth())
+var int chartFirst = time
+if barstate.islast
+    log.info("chart {0} bars from {1}", bar_index + 1, fmt(chartFirst))
+    log.info("1m {0} bars from {1}", i1 + 1, fmt(f1))
+    log.info("5m {0} bars from {1}", i5 + 1, fmt(f5))
+    log.info("15m {0} bars from {1}", i15 + 1, fmt(f15))
+    log.info("60m {0} bars from {1}", i60 + 1, fmt(f60))
+plot(i1 + 1, "1m bars")
+plot(i5 + 1, "5m bars")
+plot(i15 + 1, "15m bars")
+plot(i60 + 1, "60m bars")

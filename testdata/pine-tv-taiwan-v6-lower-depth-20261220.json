@@ -1,0 +1,104 @@
+{
+  "version": 6,
+  "url": "https://www.tradingview.com/chart/G09bibgs/",
+  "layout": "Pine 相容性驗證",
+  "captured": "2026-12-20",
+  "timezone": "Asia/Taipei",
+  "marketState": "closed",
+  "barReplay": false,
+  "note": "Pine Logs of each probe on the chart's last bar (2026-12-18), the chart scrolled to its first bar first. No probe sets calc_bars_count except the explicit control.",
+  "runs": [
+    {
+      "probe": "pine-tv-taiwan-v6-lower-depth-20261220.pine",
+      "chart": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "logs": [
+        "chart 7,870 bars from 1994-09-05 09:00",
+        "1m 100,000 bars from 2025-06-05 10:59",
+        "5m 100,000 bars from 2019-03-21 09:40",
+        "15m 78,724 bars from 2009-02-02 09:00",
+        "60m 21,868 bars from 2009-02-02 09:00"
+      ]
+    },
+    {
+      "probe": "pine-tv-taiwan-v6-lower-depth-nested-20261220.pine",
+      "chart": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "logs": [
+        "chart 7,870 bars from 1994-09-05 09:00",
+        "1m outer 100,000 bars from 2025-06-05 10:59",
+        "5m inner 10,070 bars from 2026-03-16 09:00"
+      ]
+    },
+    {
+      "probe": "pine-tv-taiwan-v6-lower-depth-explicit-20261220.pine",
+      "chart": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "logs": [
+        "chart 7,870 bars from 1994-09-05 09:00",
+        "1m explicit 100,000 bars from 2025-06-05 10:59"
+      ]
+    },
+    {
+      "probe": "pine-tv-taiwan-v6-lower-depth-nested-all-20261220.pine",
+      "chart": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "logs": [
+        "1m outer 100,000 bars from 2025-06-05 10:59",
+        "5m inner 10,070 bars from 2026-03-16 09:00",
+        "15m inner 6,666 bars from 2025-06-16 12:00",
+        "60m inner 1,666 bars from 2025-08-06 13:00",
+        "D inner 69 bars from 2026-09-08 09:00"
+      ]
+    },
+    {
+      "probe": "pine-tv-taiwan-v6-lower-depth-caps-20261220.pine",
+      "chart": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "logs": [
+        "1m outer 100,000 bars",
+        "3m inner 10,146 bars from 2026-07-06 09:00",
+        "10m inner 10,000 bars from 2025-06-16 11:50",
+        "30m inner 3,333 bars from 2025-06-16 12:00",
+        "W 1,663 bars from 1994-09-05 09:00",
+        "M 387 bars from 1994-09-01 09:00"
+      ]
+    },
+    {
+      "probe": "pine-tv-taiwan-v6-lower-depth-20261220.pine",
+      "chart": "TWSE_DLY:1457",
+      "resolution": "1D",
+      "logs": [
+        "chart 5,202 bars from 2005-06-30 09:00",
+        "1m 100,000 bars from 2020-04-08 09:02",
+        "5m 100,000 bars from 2015-07-27 09:45",
+        "15m 71,447 bars from 2009-02-02 09:00",
+        "60m 21,662 bars from 2009-02-02 09:00"
+      ]
+    },
+    {
+      "probe": "pine-tv-taiwan-v6-lower-depth-20261220.pine",
+      "chart": "TWSE_DLY:2330",
+      "resolution": "60",
+      "logs": [
+        "chart 10,890 bars from 2018-01-02 09:00",
+        "1m 100,000 bars from 2025-06-05 10:59",
+        "5m 100,000 bars from 2019-03-21 09:40",
+        "15m 40,320 bars from 2017-10-02 09:00",
+        "60m 10,890 bars from 2018-01-02 09:00"
+      ]
+    },
+    {
+      "probe": "pine-tv-taiwan-v6-lower-depth-mixed-20261220.pine",
+      "chart": "TWSE_DLY:2330",
+      "resolution": "1D",
+      "logs": [
+        "1m outer 100,000 bars",
+        "5m inner 100,000 bars from 2019-03-21 09:40",
+        "D inner 7,870 bars from 1994-09-05 09:00",
+        "5m chart 100,000 bars from 2019-03-21 09:40",
+        "D chart 7,870 bars from 1994-09-05 09:00"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+//@version=6
+indicator("P v6 lower depth caps", overlay = false)
+// The cap on a nested request (3, 10 and 30 minutes inside a 1-minute
+// request: 33,333, 10,000 and 3,333 bars by conversion) and the depth of
+// higher timeframes requested from the chart (W, M), no calc_bars_count.
+depth() =>
+    var int first = time
+    [bar_index, first]
+nested() =>
+    [i3, f3] = request.security(syminfo.tickerid, "3", depth())
+    [i10, f10] = request.security(syminfo.tickerid, "10", depth())
+    [i30, f30] = request.security(syminfo.tickerid, "30", depth())
+    [bar_index, i3, f3, i10, f10, i30, f30]
+fmt(t) => na(t) ? "na" : str.format_time(t, "yyyy-MM-dd HH:mm", "Asia/Taipei")
+[i1, i3, f3, i10, f10, i30, f30] = request.security(syminfo.tickerid, "1", nested())
+[iW, fW] = request.security(syminfo.tickerid, "W", depth())
+[iM, fM] = request.security(syminfo.tickerid, "M", depth())
+if barstate.islast
+    log.info("1m outer {0} bars", i1 + 1)
+    log.info("3m inner {0} bars from {1}", i3 + 1, fmt(f3))
+    log.info("10m inner {0} bars from {1}", i10 + 1, fmt(f10))
+    log.info("30m inner {0} bars from {1}", i30 + 1, fmt(f30))
+    log.info("W {0} bars from {1}", iW + 1, fmt(fW))
+    log.info("M {0} bars from {1}", iM + 1, fmt(fM))
+plot(i1 + 1, "1m bars")

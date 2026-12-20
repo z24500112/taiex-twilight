@@ -1,0 +1,23 @@
+//@version=6
+indicator("P v6 lower depth nested all", overlay = false)
+// The 墓盤 script's full shape: one 1-minute request whose expression
+// requests the 5, 15 and 60-minute and daily timeframes, no calc_bars_count.
+depth() =>
+    var int first = time
+    [bar_index, first]
+nested() =>
+    [i5, f5] = request.security(syminfo.tickerid, "5", depth())
+    [i15, f15] = request.security(syminfo.tickerid, "15", depth())
+    [i60, f60] = request.security(syminfo.tickerid, "60", depth())
+    [iD, fD] = request.security(syminfo.tickerid, "D", depth())
+    var int first = time
+    [bar_index, first, i5, f5, i15, f15, i60, f60, iD, fD]
+fmt(t) => na(t) ? "na" : str.format_time(t, "yyyy-MM-dd HH:mm", "Asia/Taipei")
+[i1, f1, i5, f5, i15, f15, i60, f60, iD, fD] = request.security(syminfo.tickerid, "1", nested())
+if barstate.islast
+    log.info("1m outer {0} bars from {1}", i1 + 1, fmt(f1))
+    log.info("5m inner {0} bars from {1}", i5 + 1, fmt(f5))
+    log.info("15m inner {0} bars from {1}", i15 + 1, fmt(f15))
+    log.info("60m inner {0} bars from {1}", i60 + 1, fmt(f60))
+    log.info("D inner {0} bars from {1}", iD + 1, fmt(fD))
+plot(i1 + 1, "1m bars")

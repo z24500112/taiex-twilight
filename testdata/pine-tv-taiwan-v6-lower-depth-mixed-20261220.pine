@@ -1,0 +1,23 @@
+//@version=6
+indicator("P v6 lower depth mixed", overlay = false)
+// The same timeframes requested from the chart and inside a 1-minute
+// request (5 minutes and daily), no calc_bars_count: whether the two
+// windows are kept apart.
+depth() =>
+    var int first = time
+    [bar_index, first]
+nested() =>
+    [i5, f5] = request.security(syminfo.tickerid, "5", depth())
+    [iD, fD] = request.security(syminfo.tickerid, "D", depth())
+    [bar_index, i5, f5, iD, fD]
+fmt(t) => na(t) ? "na" : str.format_time(t, "yyyy-MM-dd HH:mm", "Asia/Taipei")
+[i1, n5, nf5, nD, nfD] = request.security(syminfo.tickerid, "1", nested())
+[t5, tf5] = request.security(syminfo.tickerid, "5", depth())
+[tD, tfD] = request.security(syminfo.tickerid, "D", depth())
+if barstate.islast
+    log.info("1m outer {0} bars", i1 + 1)
+    log.info("5m inner {0} bars from {1}", n5 + 1, fmt(nf5))
+    log.info("D inner {0} bars from {1}", nD + 1, fmt(nfD))
+    log.info("5m chart {0} bars from {1}", t5 + 1, fmt(tf5))
+    log.info("D chart {0} bars from {1}", tD + 1, fmt(tfD))
+plot(i1 + 1, "1m bars")
