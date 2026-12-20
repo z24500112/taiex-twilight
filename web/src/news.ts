@@ -14,8 +14,10 @@ export const newsColumns:NewsColumn[] = [
   {id:'tw-market',title:'投顧新聞',note:'台股',feeds:[{id:'advisor',label:'投顧觀點',source:'Google 新聞'},{id:'tw',label:'台股要聞',source:'鉅亨網'}]},
   {id:'world',title:'國際新聞',note:'全世界',feeds:[{id:'world_finance',label:'國際財經',source:'鉅亨網'},{id:'world',label:'國際要聞',source:'Google 新聞'}]},
 ]
-/** How many headlines a column shows before 顯示更多, and after it. */
+/** How many headlines a column shows without scrolling, and at most. */
 export const newsShown = 8, newsMax = 30
+/** How many tagged stocks a headline's row has room for; the rest are counted. */
+export const stocksShown = 2
 
 const taipei = (iso:string) => {
   const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})

@@ -1,8 +1,10 @@
 // 盤後總覽's news (user, 2026-12-20) against TestSitePreview, whose news are
-// made-up headlines (layout_preview_test.go): two columns above 市場觀察,
-// each with two feeds that the arrow keys move between and that the page
-// remembers, 顯示更多, headlines opening at their source, and a tagged stock
-// opening its page.
+// made-up headlines (layout_preview_test.go): two columns above 市場觀察
+// of the same height whatever they hold (user: 要對稱), each with two feeds
+// that the arrow keys move between and that the page remembers, eight rows
+// and the rest scrolling, headlines opening at their source, and a tagged
+// stock opening its page. Also 籌碼訊號分布 and 資料進度 in an accordion,
+// closed at first (user, 2026-12-20).
 // Serve the fixture first: SITE_PREVIEW=1 PREVIEW_WEB_DIR=<vite build>
 // go test -run '^TestSitePreview$' ./internal/httpapi (127.0.0.1:8081), then
 // node tests/browser/news.cjs [screenshot dir]
@@ -38,25 +40,51 @@ const exact = name => ({name, exact: true})
     assert.ok(l.y + l.height <= w.y && r.y + r.height <= w.y, '新聞要在市場觀察上方')
     assert.ok(Math.abs(l.y - r.y) < 1 && l.x + l.width <= r.x, '兩欄要並排')
     assert.match(await left.locator('.panel-header p').innerText(), /^台股 · 更新於 /)
+    // The same height, whatever each shows.
+    const even = async why => { const [a, b] = [await left.boundingBox(), await right.boundingBox()]; assert.ok(Math.abs(a.height - b.height) < 1 && Math.abs(a.y - b.y) < 1, why + `：${a.height} 對 ${b.height}`) }
+    await even('兩欄要一樣高')
+    const rows = column => column.locator('.news-item').evaluateAll(ls => [...new Set(ls.map(l => Math.round(l.getBoundingClientRect().height)))])
+
+    // 籌碼訊號分布 and 資料進度: closed at first, summed up in the heading.
+    const fold = page.getByRole('button', {name: /^籌碼訊號分布與資料進度/})
+    assert.equal(await fold.getAttribute('aria-expanded'), 'false')
+    assert.match(await fold.innerText(), /閃電發動點 \d+ · 續抱 \d+ · 主力斜率改善 \d+ · 籌碼轉空 \d+ · 行情 \d+ 檔/)
+    assert.equal(await page.getByRole('heading', exact('籌碼訊號分布')).isVisible(), false)
+    assert.ok((await fold.boundingBox()).y < l.y, '折疊區塊在新聞上方')
+    await fold.click()
+    assert.equal(await fold.getAttribute('aria-expanded'), 'true')
+    await page.getByRole('heading', exact('籌碼訊號分布')).waitFor()
+    assert.ok(await page.getByRole('heading', exact('資料進度')).isVisible())
+    await fold.click()
+    assert.equal(await page.getByRole('heading', exact('籌碼訊號分布')).isVisible(), false)
 
     // 投顧觀點 first: the outlets that carried a piece.
     const leftTabs = left.getByRole('tablist'), rightTabs = right.getByRole('tablist')
     assert.equal(await leftTabs.getByRole('tab', exact('投顧觀點')).getAttribute('aria-selected'), 'true')
     assert.deepEqual((await titles(left)).length, 5)
     assert.match(await left.locator('.news-item').first().innerText(), /驗收投顧 1：示範看法[\s\S]*甲報 等 3 家/)
-    assert.match(await left.locator('.news-foot').innerText(), /資料來源：Google 新聞 · 每 10 分鐘更新/)
+    assert.match(await left.locator('.news-foot').innerText(), /資料來源：Google 新聞 · 每 10 分鐘更新\s*共 5 則$/)
 
-    // 台股要聞: eight, then all twelve; a summary on one line.
+    // 台股要聞: twelve, eight in sight and the rest scrolling; every row the
+    // same height, the headline and the summary cut to one line each.
     await leftTabs.getByRole('tab', exact('台股要聞')).click()
-    assert.equal((await titles(left)).length, 8)
-    const more = left.getByRole('button', {name: /^顯示更多/})
-    assert.equal(await more.innerText(), '顯示更多（共 12 則）')
-    await more.click()
     assert.equal((await titles(left)).length, 12)
-    assert.equal(await left.getByRole('button', exact('收合')).getAttribute('aria-expanded'), 'true')
-    const summary = left.locator('.news-summary').first()
-    assert.ok(await summary.evaluate(e => e.scrollWidth > e.clientWidth && getComputedStyle(e).textOverflow === 'ellipsis'), '摘要要截成一行')
-    assert.match(await left.locator('.news-foot').innerText(), /資料來源：鉅亨網/)
+    await even('台股要聞和國際財經也要一樣高')
+    assert.deepEqual(await rows(left), [64])
+    assert.deepEqual(await rows(right), [64])
+    const list = left.locator('.news-list')
+    assert.ok(await list.evaluate(e => e.scrollHeight > e.clientHeight + 200 && Math.round(e.clientHeight) === 8 * 64), '八列以外要在清單裡捲動')
+    await list.hover()
+    await page.mouse.wheel(0, 300)
+    await page.waitForFunction(() => document.querySelector('[aria-label="投顧新聞"] .news-list').scrollTop > 0)
+    for (const cut of [left.locator('.news-title').first(), left.locator('.news-summary').first()])
+      assert.ok(await cut.evaluate(e => e.scrollWidth > e.clientWidth && getComputedStyle(e).textOverflow === 'ellipsis'), '標題和摘要都截成一行')
+    assert.match(await left.locator('.news-foot').innerText(), /資料來源：鉅亨網 · 每 10 分鐘更新\s*共 12 則，捲動看更多/)
+    // Two tagged stocks fit a row; the third is counted.
+    const first = left.locator('.news-item').first()
+    assert.equal(await first.locator('.news-stock').count(), 2)
+    assert.equal(await first.locator('.news-more-stocks').innerText(), '+1')
+    assert.equal(await first.locator('.news-more-stocks').getAttribute('title'), '1102 驗收亞泥')
 
     // A headline opens at its source, in a new tab.
     const link = left.locator('.news-title').first()
@@ -68,12 +96,13 @@ const exact = name => ({name, exact: true})
     // The arrow keys move between 國際財經 and 國際要聞.
     await rightTabs.getByRole('tab', exact('國際財經')).focus()
     assert.equal((await titles(right)).length, 6)
-    assert.equal(await right.getByRole('button', {name: /^顯示更多/}).count(), 0)
+    assert.match(await right.locator('.news-foot').innerText(), /共 6 則$/)
     await page.keyboard.press('ArrowRight')
     assert.equal(await rightTabs.getByRole('tab', exact('國際要聞')).getAttribute('aria-selected'), 'true')
     assert.equal(await page.evaluate(() => document.activeElement?.textContent), '國際要聞')
-    assert.equal((await titles(right)).length, 8)
+    assert.equal((await titles(right)).length, 9)
     assert.match(await right.locator('.news-foot').innerText(), /資料來源：Google 新聞/)
+    await even('切換後仍一樣高')
 
     // Each column remembers its feed.
     await page.reload()
@@ -82,7 +111,8 @@ const exact = name => ({name, exact: true})
     await left.locator('.news-title').first().waitFor()
     assert.equal(await leftTabs.getByRole('tab', exact('台股要聞')).getAttribute('aria-selected'), 'true')
     assert.equal(await rightTabs.getByRole('tab', exact('國際要聞')).getAttribute('aria-selected'), 'true')
-    assert.equal((await titles(left)).length, 8, '換頁後回到先顯示 8 則')
+    assert.equal(await left.locator('.news-list').evaluate(e => e.scrollTop), 0, '重新整理後從頭顯示')
+    assert.equal(await fold.getAttribute('aria-expanded'), 'false', '折疊區塊每次都先收合')
 
     // A stock a headline is about opens its page.
     await left.locator('.news-item').first().getByRole('button', exact('2330 驗收台積')).click()

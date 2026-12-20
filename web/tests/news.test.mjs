@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { newsColumns, newsMax, newsShown, newsTime, nextTab, saveFeed, savedFeed } from '../src/news.ts'
+import { newsColumns, newsMax, newsShown, newsTime, nextTab, saveFeed, savedFeed, stocksShown } from '../src/news.ts'
 
 test('盤後總覽 news: two columns, each with its two feeds (user, 2026-12-20)', () => {
   assert.deepEqual(newsColumns.map(c => [c.title, c.feeds.map(f => f.label)]),
@@ -8,6 +8,7 @@ test('盤後總覽 news: two columns, each with its two feeds (user, 2026-12-20)
   assert.deepEqual(newsColumns.flatMap(c => c.feeds.map(f => f.id)), ['advisor', 'tw', 'world_finance', 'world'])
   assert.equal(newsShown, 8)
   assert.equal(newsMax, 30)
+  assert.equal(stocksShown, 2)
 })
 
 test('a headline\'s time is Taipei\'s: the time today, the date before', () => {

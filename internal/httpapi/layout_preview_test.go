@@ -82,12 +82,13 @@ func TestSitePreview(t *testing.T) {
 	// Index and futures bars for the 指數／期貨 page.
 	seedMarket(t, f)
 	// 盤後總覽's news: made-up headlines for each feed, a dozen in 台股要聞
-	// for 顯示更多, two of them about listed stocks. The links go nowhere.
+	// to scroll, two of them about listed stocks (one about three, more than a
+	// row has room for). The links go nowhere.
 	f.sql(t, `INSERT INTO news_items(feed,external_id,title,summary,url,publisher,published_at,stocks)
-	SELECT 'tw',n::text,'驗收要聞 '||n||'：示範標題，長度足以在窄螢幕換行，用來檢查兩行截斷的樣子是否正常',
+	SELECT 'tw',n::text,'驗收要聞 '||n||'：示範標題，長度在寬螢幕也放不下一行，用來檢查截斷、滑鼠移上顯示完整標題，以及手機上兩行截斷的樣子是否正常',
 	 CASE WHEN n<=3 THEN '驗收摘要 '||n||'，只顯示一行，超過的部分以省略號結束。這一段文字刻意寫長一點，確定會被截斷。' ELSE '' END,
 	 'https://news.invalid/tw/'||n,'鉅亨網',now()-n*interval '37 minute',
-	 CASE WHEN n=1 THEN '[{"symbol":"2330","name":"驗收台積"},{"symbol":"2317","name":"驗收鴻海"}]'::jsonb WHEN n=2 THEN '[{"symbol":"1101","name":"驗收台泥"}]' ELSE '[]' END
+	 CASE WHEN n=1 THEN '[{"symbol":"2330","name":"驗收台積"},{"symbol":"2317","name":"驗收鴻海"},{"symbol":"1102","name":"驗收亞泥"}]'::jsonb WHEN n=2 THEN '[{"symbol":"1101","name":"驗收台泥"}]' ELSE '[]' END
 	FROM generate_series(1,12) n;
 	INSERT INTO news_items(feed,external_id,title,url,publisher,published_at)
 	SELECT 'advisor','a'||n,'驗收投顧 '||n||'：示範看法','https://news.invalid/advisor/'||n,CASE WHEN n=1 THEN '甲報 等 3 家' ELSE '乙報' END,now()-n*interval '3 hour' FROM generate_series(1,5) n
