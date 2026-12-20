@@ -22,6 +22,19 @@ async function open(browser, options, address) {
   await page.goto(base + address)
   return {context, page, errors}
 }
+// The wheel scrolls the list under a pointer that stays still (user, 2026-12-20:
+// it stuck, as the highlighted field pulled the list back into sight).
+async function wheelScrolls(page, list) {
+  const box = await list.locator(".field-picker-list").boundingBox()
+  await page.mouse.move(box.x + box.width / 2, box.y + 40)
+  const tops = []
+  for (let i = 0; i < 6; i++) {
+    await page.mouse.wheel(0, 300)
+    await page.waitForTimeout(200)
+    tops.push(await list.locator(".field-picker-list").evaluate(el => el.scrollTop))
+  }
+  assert.ok(tops.every((top, i) => i === 0 ? top > 0 : top > tops[i - 1]) && tops.at(-1) > 1000, "scrollTop " + tops.join(","))
+}
 const shot = async (page, name) => { if (out) await page.screenshot({path: path.join(out, name + '.png')}) }
 
 ;(async () => {
@@ -48,6 +61,7 @@ const shot = async (page, name) => { if (out) await page.screenshot({path: path.
     assert.equal(await list.locator('[role=option][aria-selected=true]').getAttribute('data-value'), 'close')
     const groups = await list.locator('.field-picker-group').evaluateAll(els => els.map(e => e.firstChild.textContent))
     assert.ok(groups.includes('法人與主力') && groups.includes('技術指標'), groups.join('、'))
+    await wheelScrolls(page, list)
 
     // Several words must all match; the matched words are marked.
     await search.fill('外資 5日')
@@ -112,6 +126,7 @@ const shot = async (page, name) => { if (out) await page.screenshot({path: path.
     await strategy.locator('.condition-editor').first().waitFor()
     const entry = strategy.locator('.condition-editor').first().locator('.is-leaf').first().getByRole('combobox', {name: '欄位或常數'}).first()
     await entry.click()
+    await wheelScrolls(page, list)
     await search.fill('持有報酬')
     const held = list.locator('[role=option][data-value="position_return"]')
     assert.equal(await held.getAttribute('aria-disabled'), 'true')

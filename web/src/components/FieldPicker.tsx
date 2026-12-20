@@ -25,6 +25,9 @@ export function FieldPicker({ value, fields, onChange, label = '欄位或常數'
   const [active, setActive] = useState<string | null>(null)
   const [place, setPlace] = useState<Place | null>(null)
   const button = useRef<HTMLButtonElement>(null), popup = useRef<HTMLDivElement>(null), search = useRef<HTMLInputElement>(null), list = useRef<HTMLDivElement>(null)
+  // Whether the highlighted field moved by the pointer, which is over it and
+  // needs no scrolling (the list may be scrolling under a still pointer).
+  const byPointer = useRef(false)
   const id = useId(), listId = id + '-list', optionId = (choice: string) => `${id}-o-${choice.replace(/[^\w-]/g, '_')}`
   const current = value === constantChoice ? undefined : fields.find(f => f.id === value)
   const words = useMemo(() => searchTerms(query), [query])
@@ -79,19 +82,23 @@ export function FieldPicker({ value, fields, onChange, label = '欄位或常數'
   useEffect(() => {
     if (open && !enabled.some(c => c.id === active)) setActive(enabled[0]?.id ?? null)
   }, [open, choices])
-  // Keep the highlighted field in sight below its sticky group heading,
-  // scrolling the list alone and never the page.
+  // Keep the highlighted field in sight below its sticky group heading when
+  // the list opens or the keys move it, scrolling the list alone and never
+  // the page. The list's own scrolling (the wheel with a still pointer, user
+  // 2026-12-20: it stuck) and the pointer leave it where it is.
   useEffect(() => {
+    if (byPointer.current) { byPointer.current = false; return }
     const box = list.current, el = active ? document.getElementById(optionId(active)) : null
     if (!open || !box || !el) return
     const head = (el.closest('[role=group]')?.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0
     const top = el.offsetTop, bottom = top + el.offsetHeight
     if (top - head < box.scrollTop) box.scrollTop = top - head
     else if (bottom > box.scrollTop + box.clientHeight) box.scrollTop = bottom - box.clientHeight
-  }, [open, active, place])
+  }, [open, active])
   useLayoutEffect(() => {
     if (!open) return
-    const update = () => setPlace(measure())
+    // The page moving places the list again; the list scrolling does not.
+    const update = (e?: Event) => { if (!(e?.target instanceof Node && popup.current?.contains(e.target))) setPlace(measure()) }
     search.current?.focus({ preventScroll: true })
     window.addEventListener('resize', update)
     window.addEventListener('scroll', update, true)
@@ -142,7 +149,7 @@ export function FieldPicker({ value, fields, onChange, label = '欄位或常數'
       <div ref={list} id={listId} role="listbox" aria-label="可選欄位" className="field-picker-list">
         {groups.map((g, i) => {
           const items = g.items.map(c => <div key={c.id} id={optionId(c.id)} role="option" data-value={c.id} aria-selected={c.id === value} aria-disabled={c.disabled || undefined}
-            className={'field-picker-option' + (c.id === active ? ' active' : '')} onPointerMove={() => { if (!c.disabled && c.id !== active) setActive(c.id) }}
+            className={'field-picker-option' + (c.id === active ? ' active' : '')} onPointerMove={() => { if (!c.disabled && c.id !== active) { byPointer.current = true; setActive(c.id) } }}
             onMouseDown={e => e.preventDefault()} onClick={() => pick(c)}>
             <span className="field-picker-name"><Highlight text={c.name} words={words} />{c.note && <small>{c.note}</small>}</span>
             {c.id === value && <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>}
