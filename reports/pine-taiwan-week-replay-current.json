@@ -4,11 +4,11 @@
   "verificationStart": "2021-01-01",
   "through": "2026-11-24",
   "runtime_sha256": "b71af68e07dbdd0c862abcb3d04cac3a760a8897fccf69545d8734573316cc00",
-  "renderer_sha256": "2fcdf93f339641e7a9953f3f06ef7f3827c868cc3bd392d92f0caa8c9c956fbd",
+  "renderer_sha256": "504b3d0b7b0201b188e5b8b2cee6b73e55c47f313ec498651841cedc49a09079",
   "prior_runtime_sha256": "ba72b19b37245720d6b822f335d57ecb24c974c23b38241c51a6c9569940d86e",
   "workspace": {
     "file": "pine-site-taiwan-week-replay-20261208-workspace.json",
-    "sha256": "7a6ab65ac424fc7cdcde3d30ed7743a0e0a184db52ebc6dfeaf7f4c4e6a7a967"
+    "sha256": "2337e190f90a59fbc820cb3cd3375571a1c8284771f0d213ff205d45e6ab926b"
   },
   "editor_sha256": {
     "values": "0985c019c71b745613d71724b748a3d234d7c104c519c2f48c1c528f698dc29f",
