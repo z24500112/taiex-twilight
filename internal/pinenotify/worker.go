@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"slices"
 	"sync"
 	"time"
 
@@ -35,13 +36,20 @@ var errEnded = errors.New("run ended")
 
 const mailTries = 3
 
-// Worker runs the notifications. Batch calculates a whole scope, one stock
-// to a runner at a time; Quick reads scripts' texts and calculates trials, so
-// neither waits behind a scope of thousands.
+// Worker runs the notifications, one stock to a runner at a time. The Batch
+// runners are shared: a run takes one for each stock and gives it back when
+// the stock is done, so runs going on at once take turns. A trial also has
+// Quick, which reads scripts' texts as well: it never waits behind a scope
+// of thousands, and with the Batch runners free it calculates as many stocks
+// at once as a whole scope does (user, 2026-12-20: a trial is for measuring
+// the speed and the results).
 type Worker struct {
 	S     *store.Store
 	Batch []Runner
 	Quick Runner
+	// The Batch runners free for a stock.
+	pool     chan Runner
+	poolOnce sync.Once
 	// Read answers a runner's data reads as the notification's owner.
 	Read func(ctx context.Context, owner int64) (pinescreen.Reader, error)
 	Mail Mailer
@@ -145,8 +153,19 @@ func (w *Worker) QuickStep(ctx context.Context) (bool, error) {
 	return w.claim(ctx, true, []Runner{w.Quick})
 }
 
-// BatchStep calculates the next whole scope that waits.
-func (w *Worker) BatchStep(ctx context.Context) (bool, error) { return w.claim(ctx, false, w.Batch) }
+// BatchStep calculates the next whole scope that waits, on the shared runners.
+func (w *Worker) BatchStep(ctx context.Context) (bool, error) { return w.claim(ctx, false, nil) }
+
+// shared hands out the Batch runners that are free.
+func (w *Worker) shared() chan Runner {
+	w.poolOnce.Do(func() {
+		w.pool = make(chan Runner, len(w.Batch))
+		for _, runner := range w.Batch {
+			w.pool <- runner
+		}
+	})
+	return w.pool
+}
 
 func (w *Worker) analyze(ctx context.Context) (bool, error) {
 	var id, owner int64
@@ -182,7 +201,7 @@ func (w *Worker) analyze(ctx context.Context) (bool, error) {
 	return true, err
 }
 
-func (w *Worker) claim(ctx context.Context, trial bool, runners []Runner) (bool, error) {
+func (w *Worker) claim(ctx context.Context, trial bool, own []Runner) (bool, error) {
 	var id int64
 	err := w.S.DB.QueryRow(ctx, `UPDATE pine_notify_runs SET state='running',started_at=coalesce(started_at,now()),lease_until=now()+interval '15 minutes'
 		WHERE id=(SELECT id FROM pine_notify_runs WHERE state='queued' AND (sample>0)=$1 ORDER BY id FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING id`, trial).Scan(&id)
@@ -192,7 +211,7 @@ func (w *Worker) claim(ctx context.Context, trial bool, runners []Runner) (bool,
 	if err != nil {
 		return false, err
 	}
-	err = w.execute(ctx, id, runners)
+	err = w.execute(ctx, id, own)
 	if err == nil || ctx.Err() != nil {
 		// A worker that is stopping leaves the run to go on when it starts again.
 		return true, nil
@@ -210,12 +229,14 @@ type outcome struct {
 	notes           Notes
 }
 
-// execute calculates the stocks of a run that are not done and completes it.
-func (w *Worker) execute(ctx context.Context, id int64, runners []Runner) error {
+// execute calculates the stocks of a run that are not done and completes it,
+// each stock on the first runner free: one of the run's own, or a shared one.
+func (w *Worker) execute(ctx context.Context, id int64, own []Runner) error {
 	run, err := LoadRun(ctx, w.S.DB, id)
 	if err != nil {
 		return err
 	}
+	runners := slices.Concat(own, w.Batch)
 	if len(runners) == 0 {
 		return fmt.Errorf("這個版本沒有安裝 Pine 執行環境")
 	}
@@ -260,38 +281,54 @@ func (w *Worker) execute(ctx context.Context, id int64, runners []Runner) error 
 	var failure error
 	var once sync.Once
 	stop := func(err error) { once.Do(func() { failure = err; cancel() }) }
-	queue := make(chan Target)
-	var wg sync.WaitGroup
-	for _, runner := range runners {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			for target := range queue {
-				if calculation.Err() != nil {
-					continue
-				}
-				result := calculate(calculation, runner, run, target, read)
-				if calculation.Err() != nil {
-					continue
-				}
-				if err := w.record(calculation, run, result); err != nil {
-					stop(err)
-				}
-			}
-		}()
+	mine := make(chan Runner, len(own))
+	for _, runner := range own {
+		mine <- runner
 	}
+	var borrowed chan Runner
+	if len(w.Batch) > 0 {
+		borrowed = w.shared()
+	}
+	var wg sync.WaitGroup
 feed:
 	for _, target := range run.Symbols {
 		if done[target.Symbol] {
 			continue
 		}
-		select {
-		case queue <- target:
-		case <-calculation.Done():
-			break feed
+		var runner Runner
+		var back chan Runner
+		for runner == nil {
+			select {
+			case runner = <-mine:
+				back = mine
+			case runner = <-borrowed:
+				back = borrowed
+				// A runner that is also one of the run's own (one host for
+				// both) is never used for two stocks at once.
+				if slices.Contains(own, runner) {
+					borrowed <- runner
+					borrowed, runner = nil, nil
+				}
+			case <-calculation.Done():
+				break feed
+			}
 		}
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			defer func() { back <- runner }()
+			if calculation.Err() != nil {
+				return
+			}
+			result := calculate(calculation, runner, run, target, read)
+			if calculation.Err() != nil {
+				return
+			}
+			if err := w.record(calculation, run, result); err != nil {
+				stop(err)
+			}
+		}()
 	}
-	close(queue)
 	wg.Wait()
 	if ctx.Err() != nil {
 		return ctx.Err()

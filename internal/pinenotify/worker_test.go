@@ -472,18 +472,71 @@ func TestARunGoesOnWhereItStoppedAndATrialTakesTheFirstStocks(t *testing.T) {
 		t.Fatal("unknown symbol")
 	}
 
-	// A trial is the quick runner's and stops at its number of stocks.
+	// A trial is the quick runner's, which a whole scope never holds up, and
+	// with the shared runners free it calculates as many stocks at once as a
+	// scope does: each runner waits here until the other has started. It stops
+	// at its number of stocks.
 	trial := f.run(rule, "manual", false, 2)
-	quick := &runner{}
-	w = f.worker([]Runner{host}, quick, &postbox{})
+	var gate sync.WaitGroup
+	gate.Add(2)
+	together := make(chan struct{})
+	go func() { gate.Wait(); close(together) }()
+	meet := func(string) {
+		gate.Done()
+		select {
+		case <-together:
+		case <-time.After(5 * time.Second):
+		}
+	}
+	quick, shared := &runner{onRun: meet}, &runner{onRun: meet}
+	w = f.worker([]Runner{shared}, quick, &postbox{})
 	if worked, err := w.BatchStep(ctx); worked || err != nil {
 		t.Fatal(worked, err)
+	}
+	began := time.Now()
+	if worked, err := w.QuickStep(ctx); !worked || err != nil {
+		t.Fatal(worked, err)
+	}
+	both := slices.Sorted(slices.Values(slices.Concat(quick.symbols(), shared.symbols())))
+	if run = f.load(trial); run.State != "completed" || run.Total != 2 || run.Done != 2 || !slices.Equal(both, []string{"0050", "2317"}) ||
+		len(quick.symbols()) != 1 || len(shared.symbols()) != 1 || time.Since(began) > 4*time.Second {
+		t.Fatalf("%+v %q %q %v", run, quick.symbols(), shared.symbols(), time.Since(began))
+	}
+}
+
+// A scope going on does not hold up a trial: the trial has the quick runner,
+// and both take the shared runners in turn, one stock at a time.
+func TestATrialGoesOnBesideAScope(t *testing.T) {
+	f := setup(t)
+	ctx := context.Background()
+	f.sql(`INSERT INTO instruments(symbol,name,market,kind,listed_on) SELECT (1101+n)::text,'水泥'||n,'twse','stock','2000-01-01' FROM generate_series(0,5) n`)
+	rule := f.rule(ruleOptions{universe: Universe{Markets: []string{"twse"}}})
+	scope := f.run(rule, "manual", false, 0)
+	trial := f.run(rule, "manual", false, 2)
+	// The scope holds the shared runner, and its stocks wait until the trial is done.
+	release, started := make(chan struct{}), make(chan struct{}, 64)
+	shared := &runner{onRun: func(string) { started <- struct{}{}; <-release }}
+	quick := &runner{}
+	w := f.worker([]Runner{shared}, quick, &postbox{})
+	scoped := make(chan error, 1)
+	go func() { _, err := w.BatchStep(ctx); scoped <- err }()
+	select {
+	case <-started:
+	case <-time.After(10 * time.Second):
+		t.Fatal("the scope did not start")
 	}
 	if worked, err := w.QuickStep(ctx); !worked || err != nil {
 		t.Fatal(worked, err)
 	}
-	if run = f.load(trial); run.State != "completed" || run.Total != 2 || run.Done != 2 || !slices.Equal(quick.symbols(), []string{"0050", "2317"}) {
+	if run := f.load(trial); run.State != "completed" || run.Done != 2 || len(quick.symbols()) != 2 {
 		t.Fatalf("%+v %q", run, quick.symbols())
+	}
+	close(release)
+	if err := <-scoped; err != nil {
+		t.Fatal(err)
+	}
+	if run := f.load(scope); run.State != "completed" || run.Done != run.Total || run.Total < 6 {
+		t.Fatalf("%+v", run)
 	}
 }
 
