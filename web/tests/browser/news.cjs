@@ -63,7 +63,7 @@ const exact = name => ({name, exact: true})
     assert.equal(await leftTabs.getByRole('tab', exact('投顧觀點')).getAttribute('aria-selected'), 'true')
     assert.deepEqual((await titles(left)).length, 5)
     assert.match(await left.locator('.news-item').first().innerText(), /驗收投顧 1：示範看法[\s\S]*甲報 等 3 家/)
-    assert.match(await left.locator('.news-foot').innerText(), /資料來源：Google 新聞 · 每 10 分鐘更新\s*共 5 則$/)
+    assert.match(await left.locator('.news-foot').innerText(), /資料來源：Google 新聞、Yahoo股市 · 每 10 分鐘更新\s*共 5 則$/)
 
     // 台股要聞: twelve, eight in sight and the rest scrolling; every row the
     // same height, the headline and the summary cut to one line each.
@@ -79,7 +79,7 @@ const exact = name => ({name, exact: true})
     await page.waitForFunction(() => document.querySelector('[aria-label="投顧新聞"] .news-list').scrollTop > 0)
     for (const cut of [left.locator('.news-title').first(), left.locator('.news-summary').first()])
       assert.ok(await cut.evaluate(e => e.scrollWidth > e.clientWidth && getComputedStyle(e).textOverflow === 'ellipsis'), '標題和摘要都截成一行')
-    assert.match(await left.locator('.news-foot').innerText(), /資料來源：鉅亨網 · 每 10 分鐘更新\s*共 12 則，捲動看更多/)
+    assert.match(await left.locator('.news-foot').innerText(), /資料來源：鉅亨網、Yahoo股市、經濟日報、MoneyDJ、工商時報 · 每 10 分鐘更新\s*共 12 則，捲動看更多/)
     // Two tagged stocks fit a row; the third is counted.
     const first = left.locator('.news-item').first()
     assert.equal(await first.locator('.news-stock').count(), 2)
@@ -93,16 +93,29 @@ const exact = name => ({name, exact: true})
     assert.match(await link.getAttribute('rel'), /noopener/)
     await shot('news-1440')
 
-    // The arrow keys move between 國際財經 and 國際要聞.
+    // The arrow keys move between 國際財經, 國際要聞 and 英文媒體 (user,
+    // 2026-12-21), the sources behind each named on one line.
     await rightTabs.getByRole('tab', exact('國際財經')).focus()
+    assert.deepEqual(await rightTabs.getByRole('tab').allInnerTexts(), ['國際財經', '國際要聞', '英文媒體'])
     assert.equal((await titles(right)).length, 6)
-    assert.match(await right.locator('.news-foot').innerText(), /共 6 則$/)
+    assert.match(await right.locator('.news-foot').innerText(), /資料來源：鉅亨網、Yahoo股市 · 每 10 分鐘更新\s*共 6 則$/)
     await page.keyboard.press('ArrowRight')
     assert.equal(await rightTabs.getByRole('tab', exact('國際要聞')).getAttribute('aria-selected'), 'true')
     assert.equal(await page.evaluate(() => document.activeElement?.textContent), '國際要聞')
     assert.equal((await titles(right)).length, 9)
-    assert.match(await right.locator('.news-foot').innerText(), /資料來源：Google 新聞/)
+    assert.match(await right.locator('.news-foot').innerText(), /資料來源：Google 新聞、BBC 中文、自由時報/)
     await even('切換後仍一樣高')
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await rightTabs.getByRole('tab', exact('英文媒體')).getAttribute('aria-selected'), 'true')
+    assert.equal(await right.locator('.news-list').getAttribute('lang'), 'en')
+    assert.equal((await titles(right)).length, 10)
+    assert.match((await titles(right))[0], /^Sample world headline 1: /)
+    const source = right.locator('.news-source')
+    assert.match(await source.innerText(), /資料來源：CNBC、BBC、MarketWatch、Investing.com、紐約時報、衛報/)
+    assert.ok(await source.evaluate(e => e.getBoundingClientRect().height < 20), '來源說明只佔一行')
+    await even('英文媒體也一樣高')
+    await page.keyboard.press('ArrowLeft')
+    assert.equal(await rightTabs.getByRole('tab', exact('國際要聞')).getAttribute('aria-selected'), 'true')
 
     // Each column remembers its feed.
     await page.reload()

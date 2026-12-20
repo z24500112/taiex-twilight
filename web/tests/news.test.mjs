@@ -4,10 +4,13 @@ import { newsColumns, newsMax, newsShown, newsTime, nextTab, saveFeed, savedFeed
 
 test('盤後總覽 news: two columns, each with its two feeds (user, 2026-12-20)', () => {
   assert.deepEqual(newsColumns.map(c => [c.title, c.feeds.map(f => f.label)]),
-    [['投顧新聞', ['投顧觀點', '台股要聞']], ['國際新聞', ['國際財經', '國際要聞']]])
-  assert.deepEqual(newsColumns.flatMap(c => c.feeds.map(f => f.id)), ['advisor', 'tw', 'world_finance', 'world'])
+    [['投顧新聞', ['投顧觀點', '台股要聞']], ['國際新聞', ['國際財經', '國際要聞', '英文媒體']]])
+  assert.deepEqual(newsColumns.flatMap(c => c.feeds.map(f => f.id)), ['advisor', 'tw', 'world_finance', 'world', 'english'])
+  // 英文媒體 (user, 2026-12-21) is English; the sources behind each feed show.
+  assert.deepEqual(newsColumns.flatMap(c => c.feeds.filter(f => f.lang).map(f => f.id + ':' + f.lang)), ['english:en'])
+  assert.equal(newsColumns[0].feeds[1].source, '鉅亨網、Yahoo股市、經濟日報、MoneyDJ、工商時報')
   assert.equal(newsShown, 8)
-  assert.equal(newsMax, 30)
+  assert.equal(newsMax, 50)
   assert.equal(stocksShown, 2)
 })
 

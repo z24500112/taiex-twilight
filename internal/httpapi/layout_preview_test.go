@@ -93,7 +93,9 @@ func TestSitePreview(t *testing.T) {
 	INSERT INTO news_items(feed,external_id,title,url,publisher,published_at)
 	SELECT 'advisor','a'||n,'驗收投顧 '||n||'：示範看法','https://news.invalid/advisor/'||n,CASE WHEN n=1 THEN '甲報 等 3 家' ELSE '乙報' END,now()-n*interval '3 hour' FROM generate_series(1,5) n
 	UNION ALL SELECT 'world_finance','f'||n,'驗收國際財經 '||n,'https://news.invalid/finance/'||n,'鉅亨網',now()-n*interval '50 minute' FROM generate_series(1,6) n
-	UNION ALL SELECT 'world','w'||n,'驗收國際要聞 '||n,'https://news.invalid/world/'||n,'丙報',now()-n*interval '2 hour' FROM generate_series(1,9) n;
+	UNION ALL SELECT 'world','w'||n,'驗收國際要聞 '||n,'https://news.invalid/world/'||n,'丙報',now()-n*interval '2 hour' FROM generate_series(1,9) n
+	UNION ALL SELECT 'english','e'||n,'Sample world headline '||n||': markets weigh the latest figures as leaders meet','https://news.invalid/english/'||n,
+	 (ARRAY['CNBC','BBC','MarketWatch','Investing.com','紐約時報','衛報'])[1+n%6],now()-n*interval '25 minute' FROM generate_series(1,10) n;
 	INSERT INTO news_feeds(feed,last_attempt_at,last_success_at,item_count) SELECT feed,now(),now()-interval '4 minute',count(*) FROM news_items GROUP BY feed;`)
 	// 2330's branches for the stock page's 籌碼 tab: twenty branches of
 	// ten brokers trading odd lots over the last sixty days, each day's

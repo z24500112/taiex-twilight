@@ -30,7 +30,8 @@
 .news-error{color:var(--red-80)}
 .news-body>.loading-row{margin:auto}
 .news-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:42px;padding:0 20px;border-top:1px solid var(--n-29);font-size:11px;color:var(--n-61b)}
-.news-count{color:var(--n-63)}
+.news-source{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.news-count{flex-shrink:0;color:var(--n-63)}
 @media(max-width:1024px){.news-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
 /* A phone: two lines of headline, the list as tall as it needs up to a limit. */
 @media(max-width:600px){

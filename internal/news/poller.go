@@ -80,7 +80,10 @@ func (p *Poller) Poll(ctx context.Context) map[string]error {
 		if ctx.Err() != nil {
 			return out
 		}
-		if err != nil {
+		var partial *PartialError
+		if errors.As(err, &partial) {
+			counts += fmt.Sprintf(" %s %d 則（%v）", feed, n, err)
+		} else if err != nil {
 			counts += fmt.Sprintf(" %s 失敗（%v）", feed, err)
 		} else {
 			counts += fmt.Sprintf(" %s %d 則", feed, n)
@@ -100,6 +103,13 @@ func (p *Poller) poll(ctx context.Context, feed string) (int, error) {
 		return 0, err
 	}
 	items, err := Fetch(ctx, p.client(), feed, now)
+	// Some sources missed this time: the others' headlines are kept, and
+	// which missed is noted without counting the feed as failed.
+	note := ""
+	var partial *PartialError
+	if errors.As(err, &partial) {
+		note, err = partial.Error(), nil
+	}
 	if err == nil && len(items) == 0 {
 		err = &SourceError{"來源沒有回傳新聞"}
 	}
@@ -117,7 +127,10 @@ func (p *Poller) poll(ctx context.Context, feed string) (int, error) {
 		}
 		return 0, err
 	}
-	_, err = p.S.DB.Exec(ctx, `UPDATE news_feeds SET last_success_at=$2,last_error='',item_count=$3 WHERE feed=$1`, feed, now, len(items))
+	_, err = p.S.DB.Exec(ctx, `UPDATE news_feeds SET last_success_at=$2,last_error=left($4,200),item_count=$3 WHERE feed=$1`, feed, now, len(items), note)
+	if err == nil && note != "" {
+		err = partial
+	}
 	return len(items), err
 }
 

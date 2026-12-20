@@ -3,19 +3,25 @@
 // feeds every ten minutes (internal/news); only headlines, 鉅亨網's short
 // summaries and links are shown, the article stays at its source.
 
-export type NewsFeedID = 'advisor'|'tw'|'world_finance'|'world'
+export type NewsFeedID = 'advisor'|'tw'|'world_finance'|'world'|'english'
 export type NewsStock = {symbol:string;name:string}
 export type NewsItem = {id:number;title:string;summary:string;url:string;publisher:string;published_at:string;stocks:NewsStock[]}
 export type NewsFeed = {items:NewsItem[];updated_at:string|null;error:string}
 export type NewsList = {feeds:Record<NewsFeedID,NewsFeed>;interval_minutes:number}
 
-export type NewsColumn = {id:'tw-market'|'world';title:string;note:string;feeds:{id:NewsFeedID;label:string;source:string}[]}
+export type NewsColumn = {id:'tw-market'|'world';title:string;note:string;feeds:{id:NewsFeedID;label:string;source:string;lang?:string}[]}
+// The sources behind each feed (user, 2026-12-20 and 12-21; internal/news Sources).
 export const newsColumns:NewsColumn[] = [
-  {id:'tw-market',title:'投顧新聞',note:'台股',feeds:[{id:'advisor',label:'投顧觀點',source:'Google 新聞'},{id:'tw',label:'台股要聞',source:'鉅亨網'}]},
-  {id:'world',title:'國際新聞',note:'全世界',feeds:[{id:'world_finance',label:'國際財經',source:'鉅亨網'},{id:'world',label:'國際要聞',source:'Google 新聞'}]},
+  {id:'tw-market',title:'投顧新聞',note:'台股',feeds:[
+    {id:'advisor',label:'投顧觀點',source:'Google 新聞、Yahoo股市'},
+    {id:'tw',label:'台股要聞',source:'鉅亨網、Yahoo股市、經濟日報、MoneyDJ、工商時報'}]},
+  {id:'world',title:'國際新聞',note:'全世界',feeds:[
+    {id:'world_finance',label:'國際財經',source:'鉅亨網、Yahoo股市'},
+    {id:'world',label:'國際要聞',source:'Google 新聞、BBC 中文、自由時報'},
+    {id:'english',label:'英文媒體',source:'CNBC、BBC、MarketWatch、Investing.com、紐約時報、衛報',lang:'en'}]},
 ]
 /** How many headlines a column shows without scrolling, and at most. */
-export const newsShown = 8, newsMax = 30
+export const newsShown = 8, newsMax = 50
 /** How many tagged stocks a headline's row has room for; the rest are counted. */
 export const stocksShown = 2
 

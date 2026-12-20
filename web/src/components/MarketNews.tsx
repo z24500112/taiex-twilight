@@ -30,7 +30,7 @@ function NewsPanel({column,list,error,openStock}:{column:NewsColumn;list:NewsLis
     tabs.current[next]?.focus()
   }
   const data = list?.feeds[feed]
-  const source = column.feeds.find(f=>f.id===feed)!.source
+  const meta = column.feeds.find(f=>f.id===feed)!, source = meta.source
   const items = data?.items ?? []
   const shown = items.slice(0,newsMax)
   const panel = `news-${column.id}-panel`
@@ -48,7 +48,7 @@ function NewsPanel({column,list,error,openStock}:{column:NewsColumn;list:NewsLis
       {!list&&error&&<p className="news-empty news-error" role="status">{error}</p>}
       {data?.error&&<p className="news-warn" role="status">新聞暫時無法更新（{data.error}），下面是之前讀到的。</p>}
       {list&&!items.length&&<p className="news-empty">{data?.updated_at?'目前沒有新聞。':`新聞還沒讀到：伺服器每 ${list.interval_minutes} 分鐘更新一次。`}</p>}
-      {shown.length>0&&<ul className="news-list" key={feed} tabIndex={0} aria-label={column.feeds.find(f=>f.id===feed)!.label}>
+      {shown.length>0&&<ul className="news-list" key={feed} tabIndex={0} aria-label={meta.label} lang={meta.lang}>
         {shown.map(item=>{
           const tagged=item.stocks.slice(0,stocksShown), hidden=item.stocks.slice(stocksShown)
           return <li key={item.id} className="news-item">
@@ -64,7 +64,7 @@ function NewsPanel({column,list,error,openStock}:{column:NewsColumn;list:NewsLis
       </ul>}
     </div>
     <div className="news-foot">
-      <span>資料來源：{source} · 每 {list?.interval_minutes??10} 分鐘更新</span>
+      <span className="news-source" title={'資料來源：'+source}>資料來源：{source} · 每 {list?.interval_minutes??10} 分鐘更新</span>
       {items.length>0&&<span className="news-count">共 {shown.length} 則{shown.length>newsShown?'，捲動看更多':''}</span>}
     </div>
   </section>

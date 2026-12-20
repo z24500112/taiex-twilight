@@ -8,8 +8,9 @@ import (
 	"twstock/internal/news"
 )
 
-// newsPerFeed is how many headlines of each feed the page gets.
-const newsPerFeed = 30
+// newsPerFeed is how many headlines of each feed the page gets: more sources
+// (user, 2026-12-21) fill thirty within hours.
+const newsPerFeed = 50
 
 // newsStale is how long a feed may fail before the page says so: one or two
 // missed reads are not worth a word.
