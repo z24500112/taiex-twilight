@@ -1,0 +1,100 @@
+//@version=6
+// @description Every construct the parser knows.
+indicator("Features 特徵", overlay = true, max_bars_back = 500)
+import TradingView/ta/7 as tvta
+import user/lib/12
+
+//@function Adds.
+add(a, b = 1) => a + b
+float scale(series float x, simple int n = 2) =>
+    y = x * n
+    y
+method double(float self) => self * 2
+method float half(array<float> self, int i) => self.get(i) / 2
+
+type Point
+    float price = na
+    int bar_index
+    varip int hits = 0
+    label lbl = na
+    chart.point cp
+    array<float> values
+    map<string, int> counts
+    count = 3
+    ratio = -1.5
+    on = true
+    tint = color.red
+
+enum Side
+    long = "Long"
+    short = "Short"
+    flat
+
+var float level = na
+varip int ticks = 0
+var array<float> buf = array.new<float>()
+var map<string, float> m = map.new<string, float>()
+var label lb = na, var line ln = na
+float[] xs = array.new_float(0)
+series float s1 = close, s2 = open
+const int K = 3
+chart.point[] cps = array.new<chart.point>()
+matrix<int> mx = matrix.new<int>(2, 2, 0)
+x = close
+x := x + 1
+x += 1, x -= 1
+x *= 2
+x /= 2
+x %= 2
+[a, b, _] = ta.macd(close, 12, 26, 9)
+[mid, up, dn] = ta.bb(close, 20, 2)
+p = Point.new(close, bar_index)
+p.price := high
+cond = not na(x) and x > 0 or x < -1 and close != open
+t = cond ? 1 : x == 2 ? 2 : 3
+h = close[1] + high[2] - low[x]
+c = #ff0000
+c2 = #FF000080
+str = 'it\'s "quoted"\n' + "tab\there"
+ml = """first
+  second\
+third"""
+lit = .5 + 1. + 1e3 + 2.5e-2
+q = if close > open
+    1
+else if close < open
+    -1
+else
+    0
+sw = switch
+    close > open => "up"
+    close < open =>
+        z = 1
+        "down"
+    => "flat"
+sw2 = switch Side.long
+    Side.long => 1
+    Side.short => 2
+total = 0.0
+for i = 0 to 10
+    total += i
+for i = 10 to 0 by 2
+    if i == 4
+        continue
+    if i == 2
+        break
+for v in xs
+    total += v
+for [i, v] in xs
+    total += i * v
+while total > 100
+    total /= 2
+r = for i = 0 to 3
+    i * 2
+if barstate.islast
+    label.new(bar_index, high, str.tostring(total), style = label.style_label_down)
+else
+    na
+plot(add(close, b = 2), "Add", color = c)
+plotshape(cond, title = "C", location = location.abovebar)
+alertcondition(cond, "Alert", "Message")

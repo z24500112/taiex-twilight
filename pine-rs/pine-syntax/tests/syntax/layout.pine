@@ -1,0 +1,23 @@
+//@version=6
+indicator("Layout",
+  overlay = true)
+x = close +
+  open -
+     high
+y = close
+   + open
+z = (close
+    + open)
+w = math.max(1,
+     2,  // comment inside parens
+     3)
+v = close > open and
+    high > low
+a = 1, b = 2
+if x > y
+    // comment line
+  // misaligned comment
+    a := 3
+
+    b := 4
+plot(x + y + z + w + (v ? 1 : 0) + a + b)

@@ -1,0 +1,7 @@
+//@version=6
+indicator("中文標題 😀")
+// 註解 😀
+a = "😀 表情" + "中文"
+b = '🎉'
+plot(close, "收盤價 😀", color = #00ff00)
+c = 1 + "😀😀".length

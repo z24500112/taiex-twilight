@@ -1,0 +1,4 @@
+//@version=6
+indicator("x")
+f() => [1, 2]
+x = f()

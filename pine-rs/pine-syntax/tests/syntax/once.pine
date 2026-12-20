@@ -1,0 +1,12 @@
+//@version=6
+indicator("Once")
+var int n = 0
+once
+    n := 1
+once close > open
+    n += 1
+f(x) =>
+    once
+        n := x
+    n
+plot(f(n))

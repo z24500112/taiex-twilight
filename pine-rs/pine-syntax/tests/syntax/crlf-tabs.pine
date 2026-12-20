@@ -1,0 +1,9 @@
+//@version=6
+indicator("CRLF")
+f(x) =>
+	y = x * 2
+	y
+if close > open
+	label.new(bar_index, high, "a")
+plot(f(close))
+z = "a" + "b"

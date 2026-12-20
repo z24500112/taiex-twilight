@@ -1,0 +1,11 @@
+//@version=6
+// @description A library.
+library("Lib", overlay = true)
+export add(float a, float b) => a + b
+export method twice(float self) => self * 2
+export type Box
+    float top
+    float bottom
+export enum Mode
+    a
+    b = "B"

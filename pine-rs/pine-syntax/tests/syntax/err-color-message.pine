@@ -1,0 +1,3 @@
+//@version=6
+indicator("x")
+c = #abcdef #123456

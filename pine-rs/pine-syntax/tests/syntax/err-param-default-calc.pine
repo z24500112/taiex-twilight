@@ -1,0 +1,3 @@
+//@version=6
+indicator("x")
+f(series float a = 2 + 2) => a

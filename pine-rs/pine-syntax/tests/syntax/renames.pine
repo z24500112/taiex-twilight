@@ -1,0 +1,13 @@
+//@version=6
+indicator("Renames")
+type level
+    float price
+f(x) => x * 2
+g(level) => level
+f = 3
+level = level.new(1.0)
+position = 1
+pos = position.top_right
+[f, h] = ta.macd(close, 1, 2, 3)
+v = f + f(2) + level.price
+plot(v)

@@ -1,0 +1,3 @@
+//@version=6
+indicator("x")
+f(a = math.max(1, 2)) => a
