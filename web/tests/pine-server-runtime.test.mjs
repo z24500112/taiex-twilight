@@ -110,6 +110,43 @@ test('function parameters and param arrays keep history only when something read
   assert.equal(changed,8)
 })
 
+// Which param arrays keep their history, by id, for a program of one version.
+function arrays(code,version) {
+  const program=acorn.parse(code,{ecmaVersion:'latest'})
+  historyFreePass(program,version)
+  const ids={}
+  const walk=n=>{
+    if(!n||typeof n!=='object')return
+    if(Array.isArray(n)){n.forEach(walk);return}
+    if(n.type==='Literal'&&typeof n.value==='string'&&/^p\d+~?$/.test(n.value))ids[n.value.replace('~','')]=n.value.endsWith('~')
+    for(const k in n)if(k!=='start'&&k!=='end')walk(n[k])
+  }
+  walk(program)
+  return ids
+}
+
+test("ta.change reads its source's past bars only before version 6", ()=>{
+  const code=`
+    const {ta, math} = $.pine
+    const p1 = ta.param(close, undefined, 'p1'), p2 = ta.param(2, undefined, 'p2');
+    const c = ta.change(p1, p2);
+    const p3 = ta.param(close, undefined, 'p3'), p4 = ta.param(3, undefined, 'p4');
+    const r = ta.roc(p3, p4);
+    const p5 = ta.param(close, undefined, 'p5'), p6 = ta.param(12, undefined, 'p6'), p7 = ta.param(26, undefined, 'p7'), p8 = ta.param(9, undefined, 'p8');
+    const [m] = ta.macd(p5, p6, p7, p8);
+    const p9 = ta.param(close, undefined, 'p9'), p10 = ta.param(5, undefined, 'p10');
+    const e = ta.ema(p9, p10);
+    const p11 = math.param(close, undefined, 'p11'), p12 = math.param(1, undefined, 'p12'), p13 = math.param(open, undefined, 'p13');
+    const k = math.round(p11, p12) + math.floor(p13);
+    const p14 = math.param(close, undefined, 'p14'), p15 = math.param(3, undefined, 'p15');
+    const s = math.sum(p14, p15);`
+  // roc's and math.sum's source: a window filled from the past bars.
+  const always={p2:true,p3:false,p4:true,p5:true,p6:true,p7:true,p8:true,p9:true,p10:true,p11:true,p12:true,p13:true,p14:false,p15:true}
+  assert.deepEqual(arrays(code,6),{p1:true,...always})
+  assert.deepEqual(arrays(code,5),{p1:false,...always})
+  assert.deepEqual(arrays(code,null),{p1:false,...always})
+})
+
 test('constants the engine writes as identifiers count as constants', ()=>{
   const program=acorn.parse(`
     const {ta} = $.pine
@@ -180,6 +217,9 @@ test('the server finds each change in the engine it builds, or runs it as it is'
   for(const part of ['globalThis.stockHistoryFree&&globalThis.stockHistoryFree(','stockInitFree(a,b,c){','stockInitVarFree(a,b,c){',
     'stockFunctionParameterFree(a,b,c){','.stockNoHistory)continue;','==="params"&&'])
     assert.equal(server.code.split(part).length-1,1,part)
+  // The pass is given the tree and the script's version.
+  const [,tree,version]=server.code.match(/globalThis\.stockHistoryFree\(([\w$]+),([\w$]+)\);let /)
+  assert.ok(server.code.includes(`${version}===null?`)&&tree!==version)
   const other=serverRuntime('const engine = "another version"')
   assert.equal(other.optimized,false)
   assert.equal(other.code,'const engine = "another version"')
@@ -198,14 +238,15 @@ const resource=(kind,args)=>kind==='calendar'?[]:kind==='symbol'?symbol(args[0])
   kind==='bars'&&args[1]==='60'?hourly.filter(b=>(args[2]?.from==null||b.time>=args[2].from)&&(args[2]?.to==null||b.time<=args[2].to)):null
 
 // A script's whole chart: every series' values and the screener's reading.
-// With count, the variables the server's pass changed are counted too.
-const counting=`Object.defineProperty(globalThis,'stockHistoryFree',{configurable:true,set(f){this.__pass=f},
-  get(){return p=>{const n=this.__pass(p),s=JSON.stringify(p,(k,v)=>k==='parent'?undefined:v);
+// With count, the variables the server's pass changed are counted too; with a
+// version, the pass is told that version instead of the script's.
+const counting=version=>`Object.defineProperty(globalThis,'stockHistoryFree',{configurable:true,set(f){this.__pass=f},
+  get(){return (p,version)=>{const n=this.__pass(p,${version??'version'}),s=JSON.stringify(p,(k,v)=>k==='parent'?undefined:v);
     process.stderr.write('history-free '+n+' '+(s.match(/stockFunctionParameterFree/g)||[]).length+' '+(s.match(/p\\d+~/g)||[]).length+'\\n');return n}}});`
-function run(code,source,count=false) {
+function run(code,source,count=false,version) {
   return new Promise((resolve,reject)=>{
     const worker=new Worker(`const {parentPort}=require('node:worker_threads');global.self=global;
-      self.postMessage=m=>parentPort.postMessage(m);parentPort.on('message',data=>self.onmessage({data}));`+(count?counting:'')+code,{eval:true,stderr:true})
+      self.postMessage=m=>parentPort.postMessage(m);parentPort.on('message',data=>self.onmessage({data}));`+(count?counting(version):'')+code,{eval:true,stderr:true})
     let changed=0,args=0,arrays=0
     worker.stderr.on('data',d=>{for(const m of String(d).matchAll(/history-free (\d+) (\d+) (\d+)/g)){changed+=Number(m[1]);args+=Number(m[2]);arrays+=Number(m[3])}})
     const timer=setTimeout(()=>finish(Error('worker timed out')),30_000)
@@ -317,6 +358,38 @@ plot(r2, "r2")
 plot(r3, "r3")
 plot(r4, "r4")`,
 }
+
+// ta.change first called on the fourth bar, of a value kept in a param array:
+// on a first call version 5 may fill its window from the source's past bars,
+// version 6 reads today's value only.
+const versioned=version=>`//@version=${version}
+indicator("v")
+lvl(src) =>
+    r = math.round(src, 1) + math.floor(src) + math.ceil(src * 1.5) + math.round_to_mintick(src)
+    [m, sg, hist] = ta.macd(src, 6, 13, 5)
+    roc = ta.roc(src, 3)
+    e = ta.ema(src, 4)
+    float ch = na
+    if bar_index % 4 == 3
+        ch := ta.change(src * 2, 2)
+    r + nz(m) + nz(sg) + nz(hist) + nz(roc) + nz(e) + nz(ch) + math.sum(src, 3) + math.avg(src, open) + math.pow(src, 1.01) + math.sign(src - open) + math.sqrt(src)
+s = lvl(close)
+plot(s, "lvl")
+plot(ta.change(close, 3), "change")
+wk = request.security(syminfo.tickerid, "60", lvl(hl2))
+plot(wk, "lvl 60")`
+
+test("the server's engine draws the same chart in version 5 and 6, where ta.change's source keeps no history", async()=>{
+  const chart=({model,view})=>({model,view})
+  const [plain5,fast5,plain6,fast6,asIf5]=await Promise.all([run(bundle,versioned(5)),run(server.code,versioned(5),true),
+    run(bundle,versioned(6)),run(server.code,versioned(6),true),run(server.code,versioned(6),true,5)])
+  assert.deepEqual(chart(fast5),plain5)
+  assert.deepEqual(chart(fast6),plain6)
+  assert.deepEqual(chart(asIf5),plain6)
+  // The same version 6 script keeps more arrays when the pass reads it as version 5.
+  assert.ok(fast6.arrays>asIf5.arrays,`as version 6 ${fast6.arrays} arrays, as version 5 ${asIf5.arrays}`)
+  assert.ok(plain6.model.series.length>=3)
+})
 
 for (const [title,source] of Object.entries(scripts)) {
   test(`the server's engine draws the same chart as the stock page's: ${title}`, async()=>{

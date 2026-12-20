@@ -33,7 +33,11 @@ export type ServerRuntime = {code:string;optimized:boolean;problem?:string}
  *  - passing x to a user function that copies that parameter on entry
  *    (x = $.stockFunctionParameter($$, k, x) reads x.get(0));
  *  - the built-in arguments below, each read by the engine as L.from(x).get(0)
- *    (a moving window such as ta.sma's keeps its own values);
+ *    (a moving window such as ta.sma's keeps its own values, and ta.ema
+ *    its last average); ta.change's source only in version 6: in version 5
+ *    its first call fills its window from the source's past bars. The
+ *    version is the script's, which the engine gives the projected
+ *    program's context too;
  *  - $.param, math.param or ta.param with no offset: they return the series
  *    they are given, so x keeps its history when that result needs it.
  *  request.param is never changed: request.security reads its arrays by bar.
@@ -43,7 +47,7 @@ export type ServerRuntime = {code:string;optimized:boolean;problem?:string}
  *  written out, a shared node once for every place it sits in, and judges
  *  every place; only a node that sits in one place is changed in place, and a
  *  changed call gets a callee of its own. */
-export function historyFreePass(program:any):number {
+export function historyFreePass(program:any,version?:unknown):number {
   const scopes:Record<string,true>={let:true,var:true,const:true}
   const isId=(n:any,name?:string)=>!!n&&n.type==='Identifier'&&(name===undefined||n.name===name)
   const slot=(n:any):string|null=>n&&n.type==='MemberExpression'&&!n.computed&&isId(n.property)&&
@@ -121,9 +125,13 @@ export function historyFreePass(program:any):number {
   // param() that passes a series on as it is, and keeps any other value in an
   // array of the script's context named by its third argument.
   const passes:Record<string,boolean>={$:true,math:pine.math,ta:pine.ta}
+  // The arguments each built-in reads on today's bar only (true: all of them),
+  // as the engine's code (pine-runtime.js b71af68e) reads them.
   const builtins:Record<string,Record<string,true|number[]>>={
-    math:{abs:true,max:true,min:true},
-    ta:{sma:[0,1],highest:[0,1],lowest:[0,1],stdev:[0,1,2],percentrank:[1],change:[1],atr:[0],barssince:[0]},
+    math:{abs:true,max:true,min:true,avg:true,ceil:true,floor:true,round:true,round_to_mintick:true,pow:true,sign:true,sqrt:true,
+      exp:true,ln:true,log:true,log10:true,sin:true,cos:true,tan:true,todegrees:true,sum:[1]},
+    ta:{sma:[0,1],ema:[0,1],macd:[0,1,2,3],highest:[0,1],lowest:[0,1],stdev:[0,1,2],percentrank:[1],
+      change:version===6?[0,1]:[1],roc:[1],atr:[0],barssince:[0]},
   }
   const builtin=(n:any,index:number)=>{
     if (isId(n.callee,'nz')) return pine.nz&&index<=1
@@ -260,8 +268,10 @@ export function historyFreePass(program:any):number {
 }
 
 const name='[\\w$]+'
-// Where the engine generates a script's code from its tree.
-const hook=new RegExp(`globalThis\\.stockProjectPineRequestCapture\\((${name}),(${name})\\)&&${name}\\(\\1\\);`,'g')
+// Where the engine generates a script's code from its tree, followed by the
+// code for the script's Pine version (null when it has none).
+const hook=new RegExp(`globalThis\\.stockProjectPineRequestCapture\\((${name}),(${name})\\)&&${name}\\(\\1\\);`+
+  `(?=let (${name})=${name}\\(\\1\\),${name}=\`var _r = \\$\\{(${name})===null\\?\\3:${name}\\(\\3,\\4\\)\\})`,'g')
 // A series' storage, a function's copy of an argument, and the class of a series.
 const initVar=new RegExp(`(?<![\\w$.])initVar\\((${name}),(${name}),(${name})=!1\\)\\{if\\(\\1\\)return \\1;`,'g')
 const init=new RegExp(`(?<![\\w$.])init\\((${name}),(${name}),(${name})=0\\)\\{let (${name});return \\2 instanceof (${name})\\?`,'g')
@@ -287,7 +297,7 @@ export function serverRuntime(runtime:string):ServerRuntime {
   let code=runtime
   // Later positions first, so the earlier ones stay where they were found.
   const edits=[
-    {at:hm.index!,length:hm[0].length,text:hm[0]+`globalThis.stockHistoryFree&&globalThis.stockHistoryFree(${hm[1]});`},
+    {at:hm.index!,length:hm[0].length,text:hm[0]+`globalThis.stockHistoryFree&&globalThis.stockHistoryFree(${hm[1]},${hm[4]});`},
     {at:vm.index!,length:0,text:`stockInitFree(a,b,c){let s=this.init(a,b,c);return s instanceof ${series}&&(s.stockNoHistory=1),s}`+
       `stockInitVarFree(a,b,c){let s=this.initVar(a,b,c);return s instanceof ${series}&&(s.stockNoHistory=1),s}`},
     {at:am.index!,length:0,text:`stockFunctionParameterFree(a,b,c){let s=this.stockFunctionParameter(a,b,c);return s instanceof ${series}&&(s.stockNoHistory=1),s}`},
