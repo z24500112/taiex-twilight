@@ -1,0 +1,178 @@
+# pine-rs/tools
+
+Rust Pine 引擎的對照工具。JavaScript 引擎（`web/dist/pine-runtime.js`）是基準：Rust 引擎要對同樣的輸入給出同樣的結果，才能取代它。
+
+| 檔案 | 用途 |
+| --- | --- |
+| `node-engine.cjs` | 不用瀏覽器執行引擎：與 `web/tests/browser/pine-test-browser.cjs` 相同的 `executeChart()`，引擎改在 Node 的 worker thread（或 Rust `pine-host` 子程序）裡跑；可選擇把整段對話記成 ndjson |
+| `headless.cjs` | 讓原本靠瀏覽器的腳本（`scripts/pine-v6-probe.cjs`、`pine-v6-logs.cjs`、`pine-taiwan-v6-realtime.cjs`、`pine-taiwan-*.cjs`）不經修改改用 `node-engine.cjs` |
+| `probe-headless.cjs` | 依序重播 `testdata` 裡全部 TradingView v6 原生探測，並與 `reports/` 裡已提交的報告逐欄比對 |
+| `js-pine-host.cjs` | `pine-host` 的替身：JavaScript 引擎套上 Rust 主機的 stdin/stdout 協定，用來驗證協定與 `rust` 路徑本身 |
+| `capture-engine.cjs` | 記錄伺服器（`pine-screen-host`）與引擎之間的訊息 |
+| `parse-compare.mjs`、`parse-oracle.mjs`、`parse-fuzz.mjs` | 剖析器對照 |
+| `gen-intel-libm.mjs`、`intel-libm-vectors.mjs` | 數學函式向量 |
+
+## 不用瀏覽器重播探測
+
+瀏覽器版（`scripts/pine-v6-reports.mjs` → `pine-v6-probe.cjs`）只有 `executeChart()` 這一步需要 Playwright＋Chromium：它把 `pine-runtime.js` 放進沙箱 iframe 的 Web Worker 執行。`node-engine.cjs` 把同一份 `pine-runtime.js` 放進 `node:worker_threads` 的 Worker，主機這一側（回答讀取、收集模型、組成結果）逐行照抄瀏覽器版，所以探測腳本完全不用改。
+
+為了和瀏覽器的 Worker 一致，Worker 的前置程式碼另外做了這些事：
+
+- `self`、`postMessage`、`onmessage`、`addEventListener('message')`（重播時鐘用）。
+- `fetch` 一律失敗、移除 `WebSocket`／`EventSource`：沙箱的 `connect-src 'none'` 本來就禁止網路。
+- 未處理的 Promise 拒絕不讓 Worker 結束（瀏覽器只在主控台記一筆）。
+- Worker 的環境變數是空的（瀏覽器沒有 `process.env`），主控台輸出丟棄（`--engine-console` 可看）。
+
+```sh
+# 單一探測（輸出到暫存目錄，不要寫進 reports/）
+node pine-rs/tools/headless.cjs scripts/pine-v6-probe.cjs web/dist/pine-preview \
+  testdata/pine-tv-taiwan-v6-math-20261203.json <暫存目錄>/pine-v6-probe-math.json
+
+# Pine Logs 探測
+node pine-rs/tools/headless.cjs scripts/pine-v6-logs.cjs web/dist/pine-preview \
+  testdata/pine-tv-taiwan-v6-logs-20261204.json <暫存目錄>/pine-v6-logs-logs.json
+
+# 全部探測依序重播，並與 reports/ 比對（摘要寫在 <暫存目錄>/summary.json）
+# --kinds 預設 probe,logs，可加 realtime；--only 用主題的正規式篩選
+node pine-rs/tools/probe-headless.cjs --out <暫存目錄> --kinds probe,logs,realtime
+
+# 只比對已產生的報告
+node pine-rs/tools/probe-headless.cjs --out <暫存目錄> --compare-only
+
+# 同時記下每次執行的完整對話，供 Rust 引擎重播
+node pine-rs/tools/probe-headless.cjs --out <暫存目錄> --only '^math$' --transcript <紀錄目錄> [--transcript-gzip]
+
+# 改用 Rust 引擎（pine-host 尚未完成時會明確失敗）
+node pine-rs/tools/probe-headless.cjs --out <暫存目錄> --engine rust --rust-host pine-rs/target/release/pine-host.exe
+
+# 用 JavaScript 替身走一遍 rust 路徑，驗證 ndjson 協定不會遺失資訊
+node pine-rs/tools/probe-headless.cjs --out <暫存目錄> --engine rust --rust-host pine-rs/tools/js-pine-host.cjs
+```
+
+`headless.cjs` 的選項放在腳本名稱前面：`--engine js|rust`、`--rust-host <exe>`、`--runtime <pine-runtime.js>`、`--transcript <目錄>`、`--transcript-name <名稱>`、`--transcript-gzip`、`--engine-console`。也可以用環境變數 `PINE_ENGINE`、`PINE_RUST_HOST`、`PINE_RUNTIME`、`PINE_TRANSCRIPT_DIR`、`PINE_TRANSCRIPT_NAME`、`PINE_TRANSCRIPT_GZIP=1`、`PINE_ENGINE_CONSOLE=1`。腳本會匯入 `web/src/*.ts`，`headless.cjs` 會自動加上 `--experimental-strip-types` 重新啟動自己。
+
+在程式裡直接用：
+
+```js
+const {withPineEngine, executeChart} = require('./pine-rs/tools/node-engine.cjs')
+await withPineEngine('web/dist/pine-preview', async (page, hash) => {
+  const run = await executeChart(page, source, bars, market, false, titles, feeds, events, 'static', {}, [],
+    {fullDiagnostic: true, calendars, transcript: '<紀錄目錄>'})
+}, {engine: 'js'})   // 或 {engine: 'rust', rustHost: '<pine-host 執行檔>'}
+```
+
+`withPineEngine` 給 `run` 的 `hash`：`js` 是 `pine-runtime.js` 的 sha256，`rust` 是 `pine-host` 執行檔的 sha256；報告的 `runtime_sha256` 就是它，比對時忽略這一欄。
+
+### 實測結果（2026-12-21，預覽版引擎 `b71af68e…`，與 `reports/` 相同）
+
+| 種類 | 探測數 | 與已提交報告完全相同（`runtime_sha256` 以外） |
+| --- | --- | --- |
+| 逐列探測（`pine-v6-probe-*`） | 45 | 45 |
+| Pine Logs（`pine-v6-logs-*`） | 12 個證據檔、11 份報告 | 11；`pine-tv-taiwan-v6-future-events-20261207.json` 沒有 `bars`，`pine-v6-logs.cjs` 在用到引擎之前就停止（瀏覽器版一樣），已提交的報告來自 20261204 那份 |
+| 即時一分鐘（`pine-v6-realtime-*`） | 1 | 1 |
+
+- 依序全部重播（無瀏覽器、JavaScript 引擎）：708 秒，其中 `time-functions` 一個就 323 秒。
+- 同一台機器上瀏覽器版與無瀏覽器版：`math` 15.4 秒對 4.4 秒、`chart-state` 172.5 秒對 27.0 秒。
+- 走 Rust 路徑的 JavaScript 替身（`js-pine-host.cjs`，經 ndjson）：同樣 57／58 相同，862 秒。
+- 舊的重播腳本也能用 `headless.cjs` 跑（例如 `scripts/pine-taiwan-boolean.cjs`，除了需要網站資料參數的欄位外與已提交報告相同）。
+
+## 主機與引擎之間的訊息協定
+
+以下是 `web/src/pine-worker.ts`（引擎）與 `web/tests/browser/pine-test-browser.cjs`、`web/src/pine-screen-host.ts`（主機）實際交換的訊息。Rust `pine-host` 只要說同樣的訊息，就能放在 Worker 的位置。
+
+### 傳輸
+
+- **JavaScript 引擎**：`worker.postMessage(訊息)`／`worker.on('message')`，以結構化複製傳遞（保留 `NaN`、`±Infinity`、`-0`、`undefined`）。
+- **Rust `pine-host`**：一個執行一個子程序。主機寫到 stdin、引擎寫到 stdout，每行一個 JSON 物件（UTF-8，`\n` 結尾）。JSON 表達不了的數值寫成 `{"$num":"NaN"}`、`{"$num":"Infinity"}`、`{"$num":"-Infinity"}`、`{"$num":"-0"}`；值為 `undefined` 的物件欄位省略；**陣列裡的 `undefined` 寫成 `{"$undef":true}`**（JSON 會把它變成 `null`）。後者是必要的：引擎讀 `events` 時 `args` 是 `[種類, 代號, 欄位, undefined]`，主機用 `===` 比對期間，變成 `null` 就找不到資料（實測 `events`、`missing-data` 兩個探測因此失敗，加上標記後相同）。Rust 主機在 `args` 結尾的缺值也可以直接不寫。stderr 只放診斷文字，主機原樣轉到自己的 stderr。主機結束時關閉 stdin，引擎應自行結束（兩秒後仍在就強制結束）。
+- 引擎在 stdout 印出非 JSON 的一行、或在完成前結束，主機都視為 `fatal`。
+
+### 處理順序
+
+- `prepare`、`execute`、`context`、`screener`、`update`、`bars`、`range` 依收到的順序一個一個處理（前一個的非同步工作，例如匯入程式庫，做完才處理下一個）。
+- `data`（讀取的答覆）不排隊，收到就交給等待中的讀取。執行中會有多個讀取同時等待答覆，答覆的順序不一定。
+- 一次靜態執行可能為了補齊資料（`request.*`、行事曆）重算整段歷史好幾次；只有最後一次的結果會送出 `logs`、`model`、`done`。
+
+### 主機 → 引擎
+
+| `kind` | 欄位 | 說明 |
+| --- | --- | --- |
+| `prepare` | `id`、`source`、`instanceId` | 剖析腳本。以 `reply`（同一個 `id`）回覆 `value`＝`{language, inputs, props?, meta, reactsToViewport, token:null}`，失敗時回覆 `error`（字串；編譯錯誤含「第 N 行，第 M 欄：」）。準備時只會讀 `library`。 |
+| `execute` | `source`、`instanceId`、`request`、`replayAt?` | 開始執行（不回 `reply`）。會重新剖析 `source`（所以 `library` 會再讀一次）。`request` 見下。`replayAt` 只給瀏覽器的重播時鐘用。 |
+| `data` | `id`，加上 `value`，或 `error`（字串）與 `status?`（數字） | 回答引擎的 `read`。 |
+| `context` | `id`、`select`（如 `['strategy','trades']`、`['plots']`） | 以 `reply` 回覆執行內容的快照 `{language, phase, barIndex, meta, plots?, variables, strategy?, trades?, warnings}`（只含 `select` 列出的部分），尚未執行時為 `null`。 |
+| `screener` | `id` | 以 `reply` 回覆 `{plots:[{id,title,screener}], alerts:[{id,title,bar,value,previous?}]}`（伺服器選股用）。 |
+| `update` | `inputs`、`props?` | 合併參數後重算，之後再送 `model`、`done`。 |
+| `bars` | `bars`、`reason`（測試主機送 `update`；另有 `backfill`、`complete`、`secondary`）、`replayAt?` | 換上新的整段 K 棒（即時模式的每一筆），之後再送 `model`。`backfill`、`complete` 會清掉保留的 `request` 結果。 |
+| `range` | `range`（`{left,right}` 毫秒） | 可見範圍改變。 |
+
+瀏覽器沙箱另有兩則不進引擎的訊息：沙箱建好 Worker 後回 `{kind:'connected'}`，主機結束時送 `{kind:'dispose'}` 讓沙箱終止 Worker。Rust 主機用關閉 stdin 代替 `dispose`。
+
+`execute.request` 的欄位：
+
+| 欄位 | 說明 |
+| --- | --- |
+| `mode` | `'static'`（算完整段歷史，最後送 `done`）或 `'live'`（之後還會收到 `bars`） |
+| `bars` | 圖表的 K 棒：`{time, open, high, low, close, volume, closeTime?, forming?}`，時間為開盤時刻的 epoch 毫秒；缺值為 `null` |
+| `market` | `{symbol, timeframe, session?, symbolInfo}`；`symbolInfo` 是 `syminfo.*` 的來源（`ticker`、`tickerid`、`prefix`、`root`、`description`、`type`、`currency`、`timezone`、`session`、`session_extended`、`pricescale`、`minmove`、`mintick`、`pointvalue`、`mincontract`、`country`、`volumetype`、`timeframes`…） |
+| `props` | 宣告屬性的覆寫（策略的 `initial_capital` 等），探測一律 `{}` |
+| `inputs` | 以參數標題為鍵的覆寫值，可省略 |
+| `requestLimit` | `40` 或 `64`（v6 才接受 64），預設 40 |
+| `chartTheme` | `'light'` 或 `'dark'`（預設），決定 `chart.bg_color`、`chart.fg_color` |
+| `historyState` | `'backfill'` 時先不執行，回 `{kind:'deferred'}`，等 `bars` 的 `complete` |
+| `visibleRange` | `{left,right}`，可省略 |
+
+### 引擎 → 主機
+
+| `kind` | 欄位 | 說明 |
+| --- | --- | --- |
+| `read` | `id`、`resource`、`args` | 向主機要資料，等同一個 `id` 的 `data`。`id` 在同一個引擎裡由 1 起遞增。 |
+| `logs` | `value`：`[{level:'log'｜'warn'｜'error', text}]`、`replace?:true` | Pine Logs。整段重算的第一批帶 `replace:true`（即使是空陣列），表示取代先前的紀錄；即時新增的不帶。總是在同一次結果的 `model` 之前。 |
+| `warning` | `value`：`{message, method?, bar}` | 執行警告。 |
+| `alert` | `value`：`{id, message, title?, time, barIndex, freq?}` | `alert()`／`alertcondition()` 在即時 K 棒觸發。在該次 `model` 之後送出。 |
+| `model` | `value`：圖表模型 | 每次（重新）計算的完整結果，見下。 |
+| `done` | — | 靜態執行完成（在 `model` 之後）。 |
+| `error` | `message` | 執行期錯誤或編譯錯誤（沒有 `id` 的指令出錯也用它）。主機視為診斷結束。 |
+| `reply` | `id`，加上 `value` 或 `error` | 回覆 `prepare`、`context`、`screener`。 |
+| `deferred` | — | `historyState:'backfill'` 的執行已延後。 |
+
+沙箱在 Worker 無法啟動或拋出未捕捉的錯誤時另外送 `{kind:'fatal', message}`；Node 版把 Worker 的 `error`、意外結束，Rust 版把子程序無法啟動、意外結束、輸出不是 JSON，都轉成同樣的 `fatal`。
+
+`model.value` 的頂層欄位（實測）：`id`、`title`、`overlay`、`paneHint`、`series`、`fills`、`backgrounds`、`priceLines`、`lines`、`boxes`、`labels`、`polylines`、`linefills`、`tables`、`inputs`、`inputValues`、`precision`、`format`、`props`、`propValues`、`anchorTime`，有 `barcolor()` 時另有 `barColors`。`series[]` 每項為 `{id, title, paneId, kind, points:[{time, value, color?}], style:{color,…}, visible, display}`，`plotcandle`／`plotbar` 另有 `bars`、`barColors`。主機會讀的有：`series`、`lines`、`boxes`、`linefills`、`polylines`、`labels`、`tables`、`fills`（`{fromSeriesId, toSeriesId, color, colors?}`）、`backgrounds`（`{from, to, color}`）、`barColors`（`{time, color}`）、`priceLines`（`hline`：`{title, price, color, width, lineStyle}`）、`anchorTime`、`inputs`、`inputValues`、`format`。`points` 的時間已經是畫的位置（`offset` 已套用，超出最後一根的時間由交易行事曆推算）。
+
+### `read` 的資源
+
+| `resource` | `args` | 應答的 `value` | 失敗時 |
+| --- | --- | --- | --- |
+| `calendar` | `[年]`（數字） | 該年每天 `[{date:'YYYY-MM-DD', open:true｜false｜null, multi_day_open?}]` | `error`；繪圖時鐘會當作空陣列 |
+| `library` | `[作者, 名稱, 版本]` | 程式庫原始碼字串，找不到為 `null` | `error` |
+| `bars` | `[代號, 週期, 範圍]`，範圍 `{from?, to?, limit?, session?, …}` | K 棒陣列，同 `execute.request.bars` 的形狀；先依 `from`／`to`（含）篩選，再取最後 `limit` 根 | `error`＋`status`；`404` 時引擎改寫成 `Invalid symbol: …` |
+| `symbol` | `[代號]` | 該代號的 `symbolInfo` | `error`＋`status` |
+| `events` | `[種類, 代號, 欄位, 期間]` | `request.financial`／`dividends`／`earnings`／`splits`／`economic` 等的資料集 | `error`＋`status` |
+| `footprints` | `[代號, 週期, 範圍]`，範圍含 `ticksPerRow` | 成交量分布列 | `error` |
+| `seed` | `[來源, 代號]` | Pine Seeds K 棒 `[{openTime, closeTime, open, high, low, close, volume, availableAt}]` | `error`＋`status`（`404` 且可忽略時當作空的） |
+
+瀏覽器測試主機（`node-engine.cjs` 照抄）只用測試資料回答；資料裡沒有的讀取回 `{error:'測試行情未提供此外部資源 (…)'}`，並把這次執行標成 `fixture-data`。伺服器主機（`pine-screen-host.ts`）則從網站 API 讀。
+
+### 一次靜態執行的實際順序
+
+`security` 探測（`request.security` 取週線與日線）的紀錄，節錄：
+
+```
+in  {kind:'prepare', id:1, source, instanceId:'corpus'}
+out {kind:'reply', id:1, value:{language:'pine', inputs:[…], props:[…], meta:{…}, reactsToViewport, token:null}}
+in  {kind:'execute', source, instanceId:'corpus', request:{mode:'static', bars:[…], market:{symbol, session, timeframe, symbolInfo}, props:{}}}
+out {kind:'read', id:1, resource:'bars', args:['TWSE_DLY:2330','W',{to:1798694700000, limit:44285}]}
+in  {kind:'data', id:1, value:[{time, open, high, low, close, volume, closeTime}, …]}
+out {kind:'read', id:3, resource:'bars', args:['TWSE_DLY:2330','W',{to:778726799999, limit:1}]}
+in  {kind:'data', id:3, value:[]}
+…（共 14 個讀取）
+out {kind:'logs', value:[], replace:true}
+out {kind:'model', value:{id, title, series:[…], lines:[…], …}}
+out {kind:'done'}
+```
+
+有 `import` 的腳本在 `reply` 之前、以及 `execute` 之後各讀一次 `library`。策略在 `done` 之後由主機送 `{kind:'context', id:2, select:['strategy','trades']}`，引擎以 `{kind:'reply', id:2, value:{strategy, trades:[…]}}` 回覆。
+
+### 對話紀錄（transcript）
+
+`--transcript <目錄>` 讓每次 `executeChart()` 寫一個 `<名稱>-<序號>.ndjson`（`--transcript-gzip` 則為 `.ndjson.gz`；`probe-headless.cjs` 以報告名稱當名稱，例如 `pine-v6-probe-security-003.ndjson.gz` 是該探測的第三個擷取），格式與 `capture-engine.cjs` 相同：每行 `{"dir":"in"|"out","m":訊息}`，`in` 是主機給引擎、`out` 是引擎給主機，數值與 `undefined` 的寫法同上（`capture-engine.cjs` 把 `-0` 寫成 `0`、陣列裡的 `undefined` 寫成 `null`，這裡分別寫成 `{"$num":"-0"}`、`{"$undef":true}`）。內容包括 `prepare`、`execute`（含全部 K 棒）、每個 `read` 與主機的 `data`、`logs`、`model`、`done`，正是 Rust 引擎重播需要的輸入與 JavaScript 引擎的答案。沙箱自己產生的 `connected`、`fatal`、`dispose` 不記。`node-engine.cjs` 的 `readTranscript(檔案)` 可讀回。
