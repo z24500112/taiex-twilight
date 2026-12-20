@@ -1,7 +1,9 @@
 /* 通知歷史: the top bar's speaker button and the panel on the right. */
-.notify-bell{position:relative;color:var(--n-65)}
-.notify-bell[aria-expanded="true"]{color:var(--accent)}
-.notify-bell-count{position:absolute;top:0;right:0;min-width:15px;height:15px;padding:0 3px;border-radius:8px;background:var(--accent);color:var(--n-26);font-size:9px;font-weight:650;line-height:15px;text-align:center}
+/* Framed like the theme switch beside it (user, 2026-12-20: the bare icon was easy to miss). */
+.icon-button.notify-bell{position:relative;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--n-65)}
+.icon-button.notify-bell:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.icon-button.notify-bell[aria-expanded="true"]{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+.notify-bell-count{position:absolute;top:-7px;right:-7px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--accent);color:var(--n-26);font-size:9px;font-weight:650;line-height:16px;text-align:center;box-shadow:0 0 0 2px var(--panel)}
 .notify-drawer-backdrop{position:fixed;inset:0;z-index:80;background:var(--shade-00-a60);opacity:.4}
 .notify-drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(400px,100vw);display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line);box-shadow:0 12px 50px var(--shade-00-a60)}
 .notify-drawer header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
