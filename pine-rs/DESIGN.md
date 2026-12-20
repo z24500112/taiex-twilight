@@ -1,0 +1,1467 @@
+# pine-rs: design of the language core (milestone M2)
+
+This document specifies what the Rust engine must reproduce of the current
+JavaScript engine, and how the Rust engine is organised to do it. It is the
+reference for milestone M2 (the language core: values, variables, history,
+functions, control flow, the core built-ins, plots and labels) and fixes the
+shape the later milestones (request.*, strategies, the rest of the library)
+plug into.
+
+The acceptance rule of the whole project is: **for every stock, the Rust
+engine's output is identical to the JavaScript engine's** (plot values and
+label texts bit for bit, the same errors). The reference is therefore not
+TradingView and not upstream PineTS, but the engine as this site builds it.
+Where the two disagree with the Pine manual, this document follows the
+engine and says so.
+
+Contents
+
+0. Reference, conventions, tools
+1. Execution model of the current engine
+2. Proposed Rust architecture
+3. M2 implementation phases
+4. Known traps (the checklist)
+5. Open questions
+
+---
+
+## 0. Reference, conventions, tools
+
+### 0.1 What "the JavaScript engine" is
+
+| Layer | Where | Notes |
+|---|---|---|
+| PineTS 0.13.1 (LuxAlgo, AGPL-3.0-only) | `web/node_modules/pinets/dist/*.js`; its TypeScript extracted from the source map at `…/scratchpad/pinets-src/src/` (441 files) | Referred to below as **PTS** (`PTS/Context.class.ts:695`). The extracted TS is *upstream*: the site rewrites the bundled JS at build time, so the TS is not always what runs. |
+| `@luxalgo/vela-pinets`, `@luxalgo/vela` | `web/node_modules/@luxalgo/vela-pinets/dist/index.js` | Runs PineTS and turns `ctx.plots` into the chart *model* (`pineCtxToModel`, `toScene`, `toLabels`, `markersToLabels`). |
+| Build-time string patches (~900) | `web/pine-worker-build.ts` (`workerBundle()`, 45-1099), `web/pine-execution-build.ts`, `web/pine-math-build.ts`, `web/pine-window-build.ts`, `web/pine-collections-build.ts`, `web/pine-strings-build.ts`, `web/pine-direction-build.ts`, `web/pine-drawing-build.ts`, `web/pine-tick-build.ts`, `web/pine-realtime-build.ts`, `web/pine-display-build.ts`, `web/pine-screener-build.ts`, `web/pine-broker-build.ts` (`pine-legacy-*-build.ts` are v1–v5 only) | Each patch is an exact-string (or regex) replacement in the minified bundle; the build fails if a site is not found exactly once. |
+| The site's own modules | `web/src/pine-*.ts` (~7,500 lines) | Called from the patched bundle through `globalThis.stock*` hooks: compile checks (`pine-booleans.ts`, `pine-overloads.ts`, `pine-format-diagnostics.ts`, `pine-request-rules.ts`, `pine-order-types.ts`), program rewrites (`pine-unused.ts`, `pine-loop-writes.ts`, `pine-request-expressions.ts`, `pine-seed.ts`), runtime helpers (`pine-numbers.ts`, `pine-libm.ts`, `pine-moments.ts`, `pine-colors.ts`, `pine-timestamp.ts`, `pine-clock.ts`, …). |
+| Server load-time patch | `web/src/pine-server-runtime.ts` (`serverRuntime`, `historyFreePass`) | Applied by `pine-screen-host.ts` to `pine-runtime.js`; see §1.14. |
+| **The artefact** | `web/dist/pine-runtime.js` (worker bundle), `web/dist/pine-screen-host.cjs` (Node host) | **When the TS, a patch and the bundle seem to disagree, the bundle is right.** Example: `PTS/Context.class.ts:807` rounds every `precision(x)` to 1e-10, but `web/pine-math-build.ts:20-21` makes `precision(x)` the identity unless a digit count is passed. |
+
+### 0.2 Conventions
+
+- `$` is the chart `Context` inside generated code, `$$` the local frame of a
+  user-function call (`$.peekCtx()`), `y`/`L` the minified `Series` class.
+- "na" means JavaScript `NaN` unless stated: the engine has no other na (§1.8).
+- "Path" is a user-function call path (`"_fn0|_fn3"`), "call site" a
+  syntactic call, "record" a series the engine keeps for an expression
+  (`$.param(...)` storage), "slot" a variable's storage, "carry" the
+  end-of-bar copy of every series' current value into the next bar's slot.
+- File references are `path:line`; for a patch, the line of the patch in the
+  site's build file (the bundle itself is minified).
+
+### 0.3 Tool: see the code the engine really runs
+
+The generated JavaScript is the most precise statement of the semantics. The
+real (patched) generated code can be captured by running the built worker in
+Node and intercepting `new Function`:
+
+```js
+// node dump.mjs web/dist/pine-runtime.js script.pine [bars]
+import {readFile} from 'node:fs/promises'
+import {Worker} from 'node:worker_threads'
+const [runtimePath, scriptPath, n = '12'] = process.argv.slice(2)
+const runtime = await readFile(runtimePath, 'utf8'), source = await readFile(scriptPath, 'utf8')
+const day = 86400000, t0 = Date.UTC(2026, 0, 5, 1)
+const bars = Array.from({length: +n}, (_, i) => ({time: t0 + i * day, closeTime: t0 + i * day + 16200000,
+  open: 100 + i, high: 102 + i + i % 3, low: 98 + i - i % 2, close: 98 + i + (i * 7) % 5, volume: 1000 + 10 * i}))
+const market = {symbol: 'TWSE:2330', timeframe: '1D', symbolInfo: {ticker: '2330', tickerid: 'TWSE:2330',
+  prefix: 'TWSE', timezone: 'Asia/Taipei', session: '0900-1330', type: 'stock', currency: 'TWD', mintick: 0.01}}
+const w = new Worker(`const {parentPort}=require('node:worker_threads');global.self=global;
+const F=Function,H=function(...a){const b=a.at(-1);if(typeof b==='string'&&b.startsWith('var _r'))
+parentPort.postMessage({kind:'__code',code:b});return F(...a)};H.prototype=F.prototype;globalThis.Function=H;
+self.postMessage=m=>parentPort.postMessage(m);parentPort.on('message',data=>self.onmessage({data}));\n` + runtime, {eval: true})
+w.on('message', m => {
+  if (m.kind === '__code') console.log(m.code)
+  else if (m.kind === 'model' || m.kind === 'error' || m.kind === 'fatal') { console.log(JSON.stringify(m.value ?? m.message)); w.terminate() }
+})
+w.postMessage({kind: 'execute', source, instanceId: 'x', request: {mode: 'live', market, bars}})
+```
+
+Every example of generated code in this document was produced this way (the
+static mode used by the server is `mode:'static'`, §1.12). It should become
+`pine-rs/tools/dump-transpiled.mjs` and the Rust compiler should be able to
+print its IR in a comparable shape (§3, phase 0).
+
+### 0.4 Scope of the Rust engine
+
+- Only `//@version=6` scripts. Anything else stays on the JavaScript engine.
+- Static mode only: all bars are historical and confirmed, each bar runs once.
+  Realtime ticks, `varip` rollback, `updateTail`, `calc_on_every_tick` are
+  noted where the design must leave room, and deferred.
+- M2 excludes `request.*` (M3), strategies, libraries (`import`), footprints.
+  A script that uses them is refused by the Rust front end with an
+  "unsupported" status so the host can fall back to the JavaScript engine
+  until the later milestones land.
+
+---
+
+## 1. Execution model of the current engine
+
+### 1.1 The pipeline
+
+For a v6 script the worker (`web/src/pine-worker.ts`) runs, in this order:
+
+| # | Stage | Where | Effect that matters for execution |
+|---|---|---|---|
+| 1 | Text rewrite | `pine-seed.ts:51-71` (`lowerPineSeeds`, `pine-worker.ts:155`) | CR LF and CR become LF; `request.seed(...)` is rewritten into `request.security("__PINE_SEED__~…", "1D", …)`. Every later column refers to the rewritten text. |
+| 2 | Parse | PineTS `pineToJS/parser.ts` + parser patches | Already ported: `pine-syntax` (same tree, same errors). PineTS lowers while parsing: range loops, `once`, if-expressions (`ConditionalExpression` with `_stockIfBlock`/`needsIIFE`), loop values (`_stockLoopResult` temporaries). |
+| 3 | `resolvePineBooleans` | `pine-booleans.ts:36` via `pine-worker-build.ts:368-375` | v6 type checks (compile errors) **and runtime rewrites**: else-less bool if → `false`, string `na` branches → `""`, carry-if, bool switch default `false`, object-field guards, tint folding (§1.8, §4). Returns the plot count. |
+| 4 | Link libraries | PineTS `linker.ts` | (M2: no libraries.) |
+| 5 | `resolvePineOverloads` | `pine-overloads.ts` | Renames overloads `name$overloadN`, rewrites method calls into plain calls, clones untyped functions per call signature (§1.11). |
+| 6 | Validators | `pine-order-types.ts`, `pine-strings-build.ts` (`stockValidatePineStrings`), `pine-study-timeframe.ts`, `pine-request-rules.ts` | Compile errors only; `pine-request-rules.ts:229-240` also tags `x[n]` nodes with `_stockHistoryLimit` (§1.4). |
+| 7 | `analyzeInputs` | PineTS `inputs/analyzeInputs.ts` + `pine-declaration.ts` | Binds `indicator()` arguments in TradingView's positional order, folds `calc_bars_count`/`timeframe`/`timeframe_gaps`. |
+| 8 | Code generation to "PineTS syntax" JS | PineTS `pineToJS/codegen.ts`, after `prunePineLoopWrites` (`pine-execution-build.ts:135`) | **Re-associates operators** (`a + (b + c)` is emitted `a + b + c`, §4 T1); drops for-in writes TradingView drops (`pine-loop-writes.ts`). |
+| 9 | Transpile | `PTS/transpiler/index.ts:122-298` | acorn parse → `AnalysisPass` (scopes, UDT registry) → `TypeInferencePass` (v6: only `array.from` element typing) → `LazyOperandPass` → `runTransformationPass` (hoisting, `$.get`, `$.init`, call ids) → `transformEqualityChecks` → display arithmetic → async propagation. |
+| 10 | Site post-passes | `pine-execution-build.ts` | `*` → `$.stockPineMultiply`, `+`/`+=` → `$.stockCheckStringLength`, history offsets → `$.stockHistoryOffset`, function parameters → `$.stockFunctionParameter`, loop guards → `$.stockLoopDeadline`/`$.stockCheckLoop`, object-field guards → `$.stockObjectReceiver`. |
+| 11 | Dead-code removal | `pine-unused.ts:749-891` (`removeUnusedPineCode`, wired at `pine-worker-build.ts:516-534`) | Removes every statement no output depends on (§1.11.4). **Observable.** |
+| 12 | Request projections | `pine-request-expressions.ts`, `pine-unused.ts` | M3. |
+| 13 | Compile | `new Function` | Plot budget checked before the first bar: `RE10140` above 64 plots (`pine-plot-budget.ts:34-37`). |
+| 14 | Run | `PineTS._runComplete` → `_executeIterations` | §1.2. Discovery passes may restart the whole run (§1.13). |
+| 15 | Model | vela `pineCtxToModel`/`toScene` (patched in `pine-worker-build.ts:63-283`) | §1.12. |
+
+The Rust engine collapses stages 2–12 into: parse (done) → semantic analysis
+→ IR. Stages 3, 5, 8 (re-association, loop-write pruning), 10 and 11 change
+what runs; they are not optional.
+
+### 1.2 The bar loop
+
+`PTS/PineTS.class.ts:1283-1412` (`_executeIterations`), loop head patched by
+`web/pine-realtime-build.ts:135-168` (strategy and live parts only):
+
+For each bar `i` from `startIdx` to `endIdx-1`:
+
+1. `context.idx = i`; `context._execTick++`.
+2. Push the bar into the context's built-in series (`PineTS.class.ts:1290-1301`):
+   `close, open, high, low, volume, hl2, hlc3, ohlc4, hlcc4, openTime,
+   closeTime` and `bar_index` (pushes `i`). These are `Series` whose `data`
+   holds every bar since the first. `time` and `time_close` are
+   `TimeHelper`s over `openTime`/`closeTime`.
+3. Strategy order processing (not M2).
+4. `const result = await transpiledFn(context)` (`:1334`). The script body is
+   one async arrow; it returns nothing for a Pine script, so the result
+   collection at `:1351-1377` is inert. Outputs are side effects on
+   `context.plots` (plots, markers) and on the drawing helpers.
+5. Every drawing helper's `syncToPlot()` serialises the live objects into
+   `context.plots['__labels__']` etc. (`:1379-1385`).
+6. **The carry** (`:1387-1410`): for the main context and for **every** local
+   frame ever created (`context.lctx`, one per user-function call path), for
+   each container `const`, `var`, `let`, `params`, for every entry:
+   a `Series` gets `data.push(series.get(0))`; a plain array (the scalar
+   records of `$.param`) gets `push(last)`. Every variable therefore gets a
+   new slot per bar that starts as a copy of the current value, whether or not
+   its declaration ran on that bar.
+
+`_runComplete` (`PineTS.class.ts:523-556`, patched) runs bars `0..n-2`, takes
+a var snapshot, then runs the last bar. In static mode the snapshot has no
+observable effect.
+
+Bars. The bars are the host's (daily bars for the notification service, 500
+by default; §1.12.5), after the `calc_bars_count` window
+(`pine-declaration.ts:52-82`): `bar_index` 0 is the first bar of the window
+and `model.anchorTime` its time.
+
+Built-in variables read per bar (static mode):
+
+| Variable | Value | Source |
+|---|---|---|
+| `bar_index` | `i` | `Context.class.ts:283-285` |
+| `last_bar_index`, `last_bar_time` | per-bar series of the right edge as seen on that bar; constant in static mode (`marketData.length-1`, last bar's open time) | `web/pine-tick-build.ts:9-18` |
+| `barstate.isfirst` / `islast` / `ishistory` / `isrealtime` | `idx === 0` / `idx === length-1` / `idx < length-1` / `idx === length-1` (sic: the last historical bar is "realtime") | `PTS/namespaces/Barstate.ts` |
+| `barstate.isnew` | `true` (no live ticks) | same |
+| `barstate.isconfirmed`, `islastconfirmedhistory` | **compare `closeTime` with `Date.now()`** | same; `fixnan`'s state commit depends on it (`pine-execution-build.ts:154-168`) |
+| `timenow` | `Date.now()` | `Context.class.ts:309-311` |
+| `time_tradingday` | midnight UTC of the close's date in the symbol's time zone (series) | `pine-tick-build.ts:23-36` |
+
+`Date.now()` must be a host input in Rust (§2.9).
+
+### 1.3 Storage: containers and names
+
+Every Pine variable lives in an object keyed by a generated name:
+
+| Pine construct | Generated storage | Example |
+|---|---|---|
+| global declaration `x = …`, `float x = …` | `$.let.glb1_x = $.init($.let.glb1_x, …)` | |
+| `var x = …` / `varip x = …` | `$.var.glb1_x = $.initVar($.var.glb1_x, …[, true])` | varip sets `series.varip` |
+| `type T` | `$.const.glb1_T = $.init($.const.glb1_T, Type({...}, "T"))` | |
+| `enum E` | `$.let.glb1_E = $.init($.let.glb1_E, {up: 'Up', down: 'down'})` | members are their **titles** (§1.8) |
+| declaration in a statement block (`if`, `for`, `while` statements; the branches of an if-expression that initialises a declaration, which is lowered to an `if` statement) | `$.let.if2_t`, `$.let.for1_x`, … | its own slot, distinct from a same-named global |
+| declaration inside an IIFE (a `switch` arm, an if-expression in any other position, a loop used as a value) | **plain JavaScript `let`**, no series | `t[1]` there reads `undefined` (§4 T7) |
+| declaration in a function | `$$.let.fn1_x`, `$$.var.fn1_c`, block inside a function `$$.let.if2_t` | `$$ = $.peekCtx()`, one frame per call path |
+| function parameter | `x = $.stockFunctionParameter($$, k, x)` → `$$.let["$argument_k"]` | §1.6 |
+| tuple declaration `[a, b] = f()` | `$.let.glb1_temp_1 = $.init(…, $.toTuple(f(), 2))`, then `$.let.glb1_a = $.init(…, $.get(temp_1, 0)[0])` | the tuple itself is a slot |
+| expression record `(e)[n]`, call argument `f(e)` | `const pN = $.param(e, undefined, 'pN')` → `$.params.pN` (array) | inside a function the key is `$$.id + 'pN'` but the array still lives in the **global** `$.params` |
+| `for i = a to b` counter, `for x in xs` element | **plain JavaScript `let`/`const`**, no series | `i[1]` is JavaScript `undefined` (§4 T7) |
+
+Names are `${scopeType}${scopeCount}_${name}` (`PTS/transpiler/analysis/ScopeManager.ts:555-568`).
+The counts are per scope type over the whole script, so every lexical
+declaration gets its own storage; the Rust engine needs the identity, not the
+spelling.
+
+### 1.4 The life of a value: init, initVar, set, get, param, carry
+
+| Operation | Generated for | Semantics (static mode, v6) | Source |
+|---|---|---|---|
+| `$.init(trg, src)` | every execution of a plain declaration | value = `src.get(0)` if `src` is a Series; `src[0]` if `src` is `[[…]]` (a tuple); `src[len-1]` for a flat array; else `src`. If `trg` is undefined: new `Series([value])` (first execution creates the slot). Else **overwrite the last element** (`data[len-1] = value`). A v6 boolean value sets `beforeStart = false`. No rounding. | `PTS/Context.class.ts:695-735` |
+| `$.initVar(trg, src, varip)` | `var`/`varip` | If `trg` exists: return it (the carry already copied the last value). Else evaluate `src` if it is a thunk (drawings in `var` initialisers are wrapped `() => label.new(…)`; UDT field thunks are forced), then create `Series([value])`. `precision(value)` is the identity (`pine-math-build.ts:20-21`). **The initialiser expression's hoisted parts run on every bar** (§1.5). | `PTS/Context.class.ts:752-796`; loop initialisers: `pine-execution-build.ts:620-636, 935-944` |
+| `$.set(trg, v)` | `:=`, `+=`, … | `data[len-1] = v` (v6: no rounding, `pine-execution-build.ts:639-640`). | `PTS/Context.class.ts:890-905` |
+| `$.get(src, n)` | every read | `n` null/NaN → 0; fractional `n` → `Math.trunc`; Series → `series.get(n)`; flat array → `arr[len-1-n]` or NaN; anything else (a scalar, a JS loop counter) → returned as is, **`n` ignored**. | `PTS/Context.class.ts:858-887` |
+| `Series.get(n)` | | `k = len-1-(offset+n)`; `k < 0` → `beforeStart` (NaN, or `false` for a v6 bool series); `k ≥ len` (negative offset) → NaN. | `PTS/Series.ts:9-24` |
+| `$.param(src, n, name)` | every call argument, every `(expr)[n]` record | a string → returned as is; a Series → returned (or a **view** with `offset += n`, sharing the data); a scalar helper → its value; any other object → returned as is; an array → a `Series` over it; a scalar → stored in `$.params[name]`: first call pushes, later calls **overwrite the last element**; returns a Series over that array. | `PTS/Context.class.ts:825-850`; site version with a 4th "record history" flag in the bundle |
+| carry | end of every bar | `data.push(get(0))` for every Series and record, in every frame. | `PTS/PineTS.class.ts:1387-1410` |
+
+Consequences:
+
+- A series' length is the number of bars since its first execution. `x[k]`
+  with `k` ≥ that length reads `beforeStart`.
+- A variable whose declaration did not run on a bar still advances: its value
+  on that bar is the previous bar's (carry-forward). `x[1]` inside a block
+  that runs every other bar reads the value carried from the previous bar,
+  not the block's previous execution. Probe (`if bar_index % 2 == 0` /
+  `t = bar_index * 10` / `a := t[1]`) gives `[na, -, 0, -, 20, -, 40, …]`.
+- `$.param` with a series argument aliases it: `f(close)` passes the `close`
+  Series object itself; `nz(c1[1])` passes a view of `c1` at offset 1.
+  `$.param` with a computed argument creates a record keyed by the call
+  site's `pN` (plus the path inside a function).
+- Storage is never truncated: series grow by one element per bar for the whole
+  run (§1.14 for the server's exception).
+
+History bounds. `pine-request-rules.ts:229-240` tags each `x[n]` in a v6
+script with a limit: 10000 when `x` is an unshadowed built-in price/time
+series (`open high low close volume time time_close hl2 hlc3 ohlc4 hlcc4`),
+5000 otherwise; a literal `n` within `[0, limit]` is not tagged. A tagged
+offset is evaluated by `$.stockHistoryOffset(n, limit, "f():line")`
+(`pine-execution-build.ts:221-230`), which throws `RE10007` ("…between 0
+and 10000") or `RE10008` ("…too far from the current bar (N bars back)…
+between 0 and 5000") for `n < 0` or `n > limit`. A literal out of range is
+therefore a runtime error on the first bar that executes it, not a compile
+error. There is no limit on how much history is kept.
+
+### 1.5 Evaluation schedule: hoisting, records, laziness
+
+The transformer does not evaluate expressions where they are written. For
+each statement it emits a prelude of `const` temporaries, then the statement:
+
+```
+const p1 = ta.param(x, undefined, $$.id + 'p1');      // argument record or alias
+const p2 = ta.param(3, undefined, $$.id + 'p2');
+const temp_1 = ta.sma(p1, p2, $$.id + "_ta0");          // the call itself
+$.set($$.let.fn1_r, $.get($$.let.if2_t, 1) + temp_1);   // the statement
+```
+
+Rules (`PTS/transpiler/transformers/ExpressionTransformer.ts`,
+`StatementTransformer.ts`, `ScopeManager.ts:642-760`, `LazyOperandPass.ts`):
+
+1. **Namespace calls** (`ta.*`, `math.*`, `str.*`, `array.*`, `label.*`,
+   `plot`, …) and their argument records are hoisted, in left-to-right
+   source order, ahead of the statement that contains them.
+2. **User-function calls** are not hoisted: `$.call(f, id, p3)` stays inline,
+   but its argument records (`const p3 = $.param(close, …)`) are hoisted
+   (inside a lazy operand they stay inline too:
+   `c ? $.call(f, "_fn0", $.param(bar_index, undefined, 'p1')) : -1`).
+3. **Lazy operands are not hoisted**: both branches of `?:` (and of an
+   if-expression lowered to `?:`), the right operand of `and`/`or` (v6), a
+   `while` condition (`StatementTransformer.ts:1037-1046`; a `for` header too,
+   `:852-1007`). Calls in them are emitted inline, so they run only when the
+   operand is evaluated. A `ta.sma` in the untaken branch of `?:` does not
+   see that bar (probe: `cond ? ta.sma(close,2) : ta.sma(open,2)` →
+   both calls inline with ids `_ta1`, `_ta2`).
+4. `request.*` calls are never lazy (`LazyOperandPass.ts:75-89`).
+5. **History records are eager even in lazy operands**: `(e)[n]` becomes
+   `const pN = $.param(e, …)` hoisted with `addEagerHoistedStatement`
+   (`ExpressionTransformer.ts:591-640`), so the record is taken on every bar
+   the enclosing statement runs, then `$.get(pN, n)`. Not in a loop
+   condition. In an `else if` condition the record goes to the frame of the
+   first `if` of the chain (`ScopeManager.ts:652-664`), i.e. it is taken
+   whenever the whole `if` statement runs.
+6. A built-in *variable* with history (`ta.obv[1]`) is recorded at the script
+   body's top level on every bar (`namespaceVariableHistory`,
+   `ExpressionTransformer.ts:546-576`).
+7. UDT field history `b.c[n]`: for a per-bar (`let`) instance, `$.get(b, n).c`
+   (the object stored n bars ago, as it is *now*: objects are references);
+   for a `var` instance or a parameter, a record of `b.c` hoisted to the
+   function's or script's top-level statement (`udtFieldHistory`,
+   `ExpressionTransformer.ts:222-260`).
+8. Switch bodies, loop-value bodies and if-expressions with statement
+   branches (except when they initialise a declaration, which is lowered to an
+   `if` statement assigning the variable, §1.10) become IIFEs with their own
+   hoisting scope; they run only when selected.
+9. Dead-code removal (§1.11.4) runs after all this and may delete any of the
+   hoisted statements whose value no output needs.
+
+The Rust IR must carry this schedule explicitly (§2.4): which sub-expressions
+run in a statement's prelude, in which order, and which stay inline.
+
+### 1.6 User functions and call paths
+
+Generated shape (patched):
+
+```
+function f(x) {
+  const $$ = $.peekCtx();
+  x = $.stockFunctionParameter($$, 0, x);
+  $$.var.fn1_n = $.initVar($$.var.fn1_n, 0);
+  …
+  return …;
+}
+… $.call(f, ["_fn0", "#main():12"], p3) …
+```
+
+- **Call id.** Each written call gets `_fnN` (`ScopeManager.getNextUserCallId`),
+  plus a frame label used only to extend error messages. `$.call`
+  (`PTS/Context.class.ts:1039-1050`, replaced by `pine-execution-build.ts:328-339`)
+  pushes the id; the **path** is the parent path joined with `|`
+  (`Context.class.ts:969-978`). It calls the function, turns an `undefined`
+  result into NaN, appends the frame to a thrown error and pops.
+- **Frame.** `$.peekCtx()` (`Context.class.ts:996-1011`) returns
+  `lctx.get(path)`, creating `{id: path, let: {}, const: {}, var: {}}` on the
+  first call. A frame lives for the rest of the run and is carried every bar
+  (§1.2 step 6). One frame per **path**: a function called from two places,
+  or from the same place through two different callers, has independent
+  `var`s, argument histories and built-in states; a call inside a loop uses
+  one path for all iterations.
+- **Arguments.** `stockFunctionParameter(frame, k, source)`
+  (`pine-execution-build.ts:140-145`) stores the argument's current value
+  (`Series.from(source).get(0)`) with `$.init` into `frame.let["$argument_k"]`
+  and rebinds the parameter to that Series. So `x[1]` inside the function is
+  the argument's value at the previous bar *for this path* (carried when the
+  path was not called). Probe: `f` called every third bar with `bar_index`
+  returns `x[1]` = 0, 3, 6 on bars 3, 6, 9.
+  Default values are evaluated by JavaScript default parameters before the
+  binding (`stockBindFunctionParameters`, `pine-execution-build.ts:798-…`).
+- **State keys inside functions.** Built-in call sites use
+  `$$.id + "_taN"`, argument records `$$.id + 'pN'`, i.e. the path string
+  concatenated with the site's id.
+- **Return.** The last statement's value; an `if` with no `else` whose test is
+  false gives `undefined` → NaN. Tuples are returned as `[[a, b]]` and
+  unpacked with `$.toTuple(value, arity)` (`Context.class.ts:680-688`): a flat
+  array (from an if/switch value) is wrapped, a non-array (a block that
+  returned nothing) becomes `[NaN × arity]`.
+- **Methods.** A user method on a UDT receiver is a plain function marked
+  `__pineMethod__`; calls are `$.call($M_name, id, receiverRecord, …)`
+  (`receiverRecord = $.param($.get(p, 0))`). Where the receiver's type is not
+  known statically, `$.callMethod` (`Context.class.ts:1060-1080`) dispatches at
+  runtime: an na receiver → `undefined`; a matching user method → `$.call`;
+  else the built-in method if its name is in `BUILTIN_METHOD_NAMES`.
+  Overloaded functions are renamed and specialised before this (§1.11.3).
+- **History of outer values inside a function.** `stockScopeFunctionHistory`
+  (`pine-execution-build.ts:813-861`) rewrites every `$.get(X, n)` /
+  `$.param(X, n)` with `n ≠ 0` in a function body, where `X` is `bar_index`,
+  `session.isX` or a global Pine variable, to read a local series initialised
+  at function entry with `$.stockFunctionParameter($$, "<key>", X)`. So
+  `bar_index[1]` or `myGlobal[2]` inside a function is the value captured when
+  this path last *entered* the function (carried on bars it was not called),
+  while `close[1]` still reads the real bar history.
+- **Recursion.** Pine forbids it; PineTS would grow the path. Out of scope
+  (open question 5.6).
+
+### 1.7 Built-in stateful functions (`ta.*` and friends)
+
+**Keying.** The transformer appends a call-site id as the last positional
+argument of every `ta.*` call, `math.random`, `math.sum` and (site)
+`timeframe.change` (`PTS/transpiler/transformers/ExpressionTransformer.ts:1919-1950`,
+`pine-execution-build.ts:307-313`): the literal `"_taN"` in the script body,
+`$$.id + "_taN"` anywhere inside a user function (including its `if`/`for`
+blocks). `fixnan` gets `"fixnan#N"` / `$$.id + "fixnan#N"`
+(`pine-execution-build.ts:170-177`). The state lives in
+`context.taState[key]`. So the key is **(call path, static site)**: two
+calls of a function from different sites have separate states, a call inside
+a loop shares one state for all iterations. Exceptions with a literal key
+even inside functions (shared by every path): built-in *variables*
+auto-called without parentheses (`ta.tr`, `ta.obv`, `ta.vwap`, …) and their
+history `ta.obv[1]` (`ExpressionTransformer.ts:1495-1530, 541-560`). The site
+also appends a source-frame argument after the id for `ta.range`,
+`percentrank`, `percentile_*`, `pivot_point_levels`, `mom`, `roc`, `change`
+(error messages only).
+
+**Bar protocol.** Most states hold a committed part (end of the previous bar
+the site ran) and a tentative part (this bar):
+`if (context.idx > state.lastIdx) { prev = current; lastIdx = idx }`, then the
+call computes from `prev` and overwrites `current` (`ema.ts:30-39`, `rma`,
+`rsi`, `atr`, `cum`, `barssince`, `valuewhen`; windows truncate back to
+`savedEnd`, `nonNaWindow.ts:147-170`; `CarryHistory`, `history.ts:411-434`).
+Consequences: **a second call on the same bar recomputes from the bar's
+starting state and the last call wins** (probe: `for i = 0 to 2` / `s +=
+ta.sma(close, 3)` equals `3 * ta.sma(close, 3)`); **a bar on which the site
+does not run does not exist for it** (lazy operands, untaken branches,
+functions not called): windows hold only values from bars where the call
+ran — except the `CarryHistory`-based ones (`ta.change`, `mom`, `roc`, `dev`),
+which fill the skipped bars with the site's last value. Two exceptions (`PTS/namespaces/ta/utils/naAware.ts:13-29`,
+`percentileArray.ts:40-71`): the cross family and `rising`/`falling` use
+`barState`; a second call with the same key in the same execution tick sets
+`state.shared = true` **for good**, after which every call walks the source
+series' history instead of using state; percentile arrays accumulate repeated
+calls.
+
+**Window sums.** `nonNaWindow`/`History` (`PTS/namespaces/ta/utils/history.ts:37-202`)
+keep prefix sums in double-double form. Push (`:87-120`):
+`y = na ? 0 : x; a = ph[p]; s = a + y; bb = s - a; e = (a - (s - bb)) + (y - bb) + pl[p]; hi = s + e; ph[p+1] = hi; pl[p+1] = e - (hi - s)`.
+Window sum (`:171-186`): the same two-sum between `ph[p]` and `-ph[p-n]`,
+plus `pl[p] - pl[p-n]`. **The prefix starts at the site's first push and is
+never rebased**, so the rounding of `ta.sma` depends on the whole history of
+the site. `wsum` (`:189-201`) uses Dekker's `twoProdLo`
+(`SPLIT = 134217729`). `at(i)` keeps `max(5000, 2*length)` values. Windows
+push only **finite** values (`pine-window-build.ts:50`); their first-call
+backfill from the source series is removed (`pine-worker-build.ts:1046-1051`),
+but `wma`, `dev`'s carry, `linreg`/`rci` and percentiles still backfill from
+the source history (inconsistent, copy it).
+
+Exact behaviour of the four examples (v6, after patches):
+
+| Function | State and warm-up | Value | na / ±Inf input | Refs |
+|---|---|---|---|---|
+| `ta.sma(src, len)` | `nonNaWindow(key, src, len)` of finite values pushed on bars the site runs | `win.sum / len` (double-double window sum, no rounding); NaN while fewer than `len` values or `!(len >= 1)` | not pushed; once the window is full the previous average is returned again | `sma.ts:6-17`, `pine-execution-build.ts:471-472` |
+| `ta.ema(src, len)` | `{lastIdx, prevEma, prevInitSum, prevInitCount, prevResidual, current…}`; seeding over the first `len` finite inputs: `residual += pine_sum_residual(sum, x, sum + x)`, `sum += x`; at `count == len`: `(sum + residual) / len` | after the seed `prev + (2/(len+1)) * (x - prev)` (this form, not `α·x + (1-α)·prev`) | returns NaN, `current = prev` (state unchanged) | `ema.ts`, `pine-window-build.ts:53-68` |
+| `ta.change(src, len = 1)` | `CarryHistory`, **no backfill in v6**: history starts at the site's first evaluation; bars the site skipped repeat its last value | `x - h.at(len)`; NaN while `h.size <= len`. A bool source gives a **number** (`true - false`), e.g. `str.tostring(ta.change(c))` prints `0`/`1`/`-1` | NaN arithmetic | `change.ts`, `pine-window-build.ts:13-16, 69`; errors RE10003 (na length), RE10001 (≤ 0), RE10004 (> 5000), `:135-160` |
+| `ta.crossover(a, b)` | `crossPair`: the previous pair is the site's last *valid* pair from an earlier bar (carried through na and skipped bars); first evaluation has none | `p1 <= p2 && c1 > c2` with **plain JS comparisons, no 1e-10 tolerance** | current na → `false` (v6); previous na → `false` | `crossover.ts`, `naAware.ts:66-104`, `pine-window-build.ts:19-25` |
+
+Other built-ins in the first set (each implementation cites its source and
+patch):
+
+- `ta.rma`: seed is the plain `sum / len` (not compensated), then
+  `(prev * (len - 1) + x) / len`; non-finite input → NaN, state kept
+  (`pine-math-build.ts:25`, `pine-window-build.ts:59-60`).
+- `ta.rsi`: seed averages are `reduce((a, b) => a + b, 0)` over the first
+  `len - 1` committed gains plus the current one, `/ len`; then RMA;
+  result `|down| <= 1e-10 ? 100 : |up| <= 1e-10 ? 0 : 100 - 100 / (1 + up/down)`
+  (`rsi.ts`, `pine-math-build.ts:30-31`).
+- `ta.stdev`/`ta.variance`: `pineWindowVariance(values newest first,
+  win.sum, biased)` (`pine-moments.ts:21-27`): Neumaier sum of squares,
+  `q/n - m*m` or `q/(n-1) - (sum*m)/(n-1)`, `max(0, ·)`; `stdev` = `Math.sqrt`
+  (`pine-worker-build.ts:329-345`).
+- `ta.highest`/`ta.lowest`: NaN while `context.idx < len - 1` (**the bar
+  index, not the number of calls**); then the extreme of the newest
+  `min(len, size)` values the site saw; `highestbars` returns `-0` when the
+  current bar wins (`highest.ts`, `history.ts:294-376`, `extremeBars.ts:19-20`).
+- `ta.valuewhen`: commits the previous call's pending value on a new bar;
+  `occurrence` fractional indexes `values[1.5]` → `undefined` (`valuewhen.ts`).
+- `ta.barssince`: `cond ? 0 : prev + 1` **per call, not per bar**; NaN until
+  the first true (`pine-worker-build.ts:1056-1066`).
+- `ta.cum`: naive `prev + x`; non-finite → NaN with the sum kept.
+- `ta.tr`: **default `handle_na` is `false`** (`pine-direction-build.ts:81`):
+  NaN on bar 0; `ta.atr` uses `high - low` on bar 0 and reads `close[1]` from
+  the chart data directly.
+- `ta.rising`/`ta.falling`: compare with the value at the site's previous
+  evaluation (`pine-worker-build.ts:1054-1063`).
+- `fixnan`: per-site `{bar, previous, current}`; `current` is committed only
+  when `barstate.isconfirmed` (`pine-execution-build.ts:154-168`).
+- `ta.dmi`, `ta.supertrend`: replaced by `web/src/pine-direction.ts`.
+
+The Rust `BuiltinState` of a site reproduces exactly these structures (the
+double-double prefix included); the catalogue records, per built-in, which
+of the three repeat-call behaviours it has (recompute, shared walk,
+accumulate) and whether it backfills.
+
+### 1.8 Types and values
+
+#### 1.8.1 Numbers: int and float
+
+There is no runtime integer type. Every number is an IEEE double; `int` is a
+static type only. Consequences:
+
+- `/` is JavaScript division in v6 (`PTS/transpiler/index.ts:186-188`:
+  truncating division only for v5 const ints): `int a = 7, int b = 2, a / b`
+  is `3.5`.
+- `TypeInferencePass` (`PTS/transpiler/analysis/TypeInferencePass.ts`) has one
+  v6 effect: `array.from(...)` with all-int arguments becomes
+  `array.__from_int` (an int array, which `array.join` prints with
+  `Math.trunc` and whose `push`/`set` reject non-integers), plus the site's
+  extra int rules (`pine-worker-build.ts:464-492`).
+- `int(x)` is `Math.trunc` (NaN stays NaN); `float(x)` is the identity.
+- `str.tostring(1)` and `str.tostring(1.0)` are both `"1"`.
+- `pine-overloads.ts` types `int / int` as float when it chooses overloads.
+
+#### 1.8.2 Booleans (v6)
+
+- A bool series reads `false` before its first value (`Series.beforeStart`,
+  set by `init`/`initVar`/`typedSeries` when the stored value is a JS
+  boolean, `Context.class.ts:722, 737-741`; copied to argument series,
+  `pine-execution-build.ts:143`).
+- Comparisons never return na in v6 (§1.9). `bool(na)` is `false`
+  (`pine-execution-build.ts:185-186`); `bool(x)` of a number is `x !== 0`,
+  of `""` is `true`.
+- An else-less if-expression of type bool yields `false`
+  (`pine-booleans.ts:667-668`); a bool `switch` without a default arm yields
+  `false` (`pine-booleans.ts:692`, `pine-execution-build.ts:435-436`).
+- But: a tuple whose `if` produced nothing is `[NaN, NaN]`, bool slots
+  included (`Context.toTuple`); `ta.change(bool)` is a number; a function's
+  bool result that fell off the end is NaN. Truthiness then decides.
+- `bool x = na` is a compile error.
+
+#### 1.8.3 `and`, `or`, `not`
+
+v6 emits JavaScript `&&`/`||` with the right operand lazy
+(`LazyOperandPass.ts:95-100`). The value is JavaScript's: the left operand if
+it decides, else the right operand — not necessarily a boolean (`NaN && x`
+is `NaN`). `not x` is `!x` (a boolean). Truthiness: `false`, `0`, `-0`,
+`NaN`, `""`, `null`, `undefined` are false. Comparisons in v6 always give
+booleans, so in typical code the operands are booleans.
+
+#### 1.8.4 Strings
+
+- JavaScript strings: UTF-16 code units for `str.length`, `str.substring`,
+  `str.pos`, the 40960-unit limit of `+`/`+=`
+  (`pine-execution-build.ts:563-568`).
+- The na string is `""` for `na()`, `string(na)`, string `?:` branches
+  (`pine-booleans.ts:670-676`), map `get` of a missing key in a string map;
+  but a variable assigned `na` holds `NaN` and prints `"NaN"`.
+- `str.tostring(x)` without format: `formatFloat`
+  (`PTS/namespaces/numberFormat.ts:156-177`): non-finite → `String(x)`
+  (`"NaN"`); |x| ≥ 1e21 → mantissa rounded half-up to 10 digits, `d.dddE21`;
+  otherwise JS shortest digits of |x|, rounded to 10 fraction digits
+  **half-even on the exact binary value** (`roundDecimal 'halfEven'`,
+  `:52-75`, exact comparison via BigInt `:24-42`), trailing zeros stripped,
+  `"0"` without sign if nothing is left. Probes: `0.1+0.2` → `0.3`,
+  `1e-7` → `0.0000001`, `123456789.123456789` → `123456789.12345679`,
+  `2/3` → `0.6666666667`, `5e-11` → `0`, `-0.0` → `0`, `1e20` →
+  `100000000000000000000`, `1e21` → `1E21`.
+- With a pattern (`"#.##"`, `"0.000"`, `"#,###.##"`): Java `DecimalFormat`
+  emulation (`numberFormat.ts:121-150`), **half-up on the shortest decimal
+  digits** (`"#"`: 0.5 → `1`, 1.5 → `2`, 2.5 → `3`).
+  `format.mintick`: `stockFormatMinTick` (`pine-execution-build.ts:862-878`),
+  snapping to the tick grid. `format.percent`: `0.00` + `%` (no ×100).
+  `format.volume`: K/M/B/T. **`format.price` and `format.inherit` are treated
+  as patterns without digits: `str.tostring(2.5, format.price)` is
+  `"price3"`** (probe).
+- `str.format`: Java `MessageFormat`; a plain `{0}` number uses
+  `#,##0.###` half-even on the exact value; `{1,number,#.#}` of 2.25 is
+  `2.2`; dates in UTC (`PTS/namespaces/Str.ts:176-245`,
+  `pine-strings-build.ts`).
+- `array.join` of a float array uses Java `Double.toString` (`5.0`,
+  `1.0E7`).
+- Concatenating a non-string with `+` uses JavaScript `ToString`
+  (`"a" + undefined` is `"aundefined"`); the checker normally prevents it.
+
+#### 1.8.5 Colours
+
+Strings, upper case `#RRGGBBAA` in v6 (literals normalised by the lexer
+patch; constants via `pineColorLiteral`, `pine-worker-build.ts:771-787`).
+`color.new(c, t)`: `t` clamped to 0..100, **not truncated**, na → 100;
+alpha byte `Math.round((1 - t/100) * 255)` (`pine-colors.ts:6-10`); na colour
+→ `#000000`. Truncation of `t` happens only through compile-time tint folding
+(`_stockTint`, const shade and const alpha, or a "straight" user function
+called with const arguments; `pine-booleans.ts:259-354`,
+`pine-worker-build.ts:799-805`). `color.rgb`: components packed with
+JavaScript `|`/`<<` (ToInt32, no clamping; an out-of-range component spills
+into the next byte; `pine-colors.ts:53-64`). `color.from_gradient`:
+premultiplied, `Math.trunc` (`pine-colors.ts:66-78`). Colours compare as
+strings (`===`).
+
+#### 1.8.6 Objects
+
+| Kind | Semantics | Refs |
+|---|---|---|
+| UDT | JavaScript object, **reference semantics** (assignment and history share the object). `T.new(...)`: positional in field order or named; missing fields take the default evaluated at construction; without a default: string `""`, v6 bool `false`, **int/float NaN** (site), **anything else `undefined`**. `copy()` is shallow. Field access on an na object throws `Cannot access the 'T.f' field of an undefined object. The object is 'na'.` where sema knows the type (`_stockObjectField`). | `PTS/namespaces/Core.ts:517-615`, `pine-worker-build.ts:807-811`, `pine-execution-build.ts:557-562` |
+| array | `PineArrayObject {array, type}`, reference semantics. v6 negative indices count from the end; `array.set` out of range RE10045; `first()` of empty RE10108; method on na RE10052; size limit 100,000; `slice` is a **live view** onto the parent (writes go through; access after the parent shrank throws); `includes`/`indexof` compare numbers with `<= 1e-10`; `sort` stable, na last; `avg` plain sum/n; for-in iterates the live array (elements appended during the loop are visited). | `PTS/namespaces/array/*`, `pine-collections-build.ts` |
+| map | JavaScript `Map`: SameValueZero keys (NaN = NaN), insertion order; `get` of a missing key → `""` for string maps else NaN; `map.size(na)` is 0, other methods on na RE10037. `map.new<string, float>()` is generated as `map.new('float', 'string')` (value type first; the patched `map.new` reads it that way, `pine-collections-build.ts:48-59`). | `PTS/namespaces/map/*`, `pine-collections-build.ts:48-59` |
+| matrix | `any[][]`; site replacements for `det`, `inv`, `pinv`, `eigen*` (ml-matrix's JAMA algorithms for the non-symmetric case). Iteration yields rows lazily. | `pine-matrix.ts`, `pine-math-build.ts:87-88` |
+| enum | A plain object `{member: title ?? "member"}`: **members are their title strings**; equality is string `===` (two members with the same title are equal); `str.tostring(E.m)` prints the title. | `PTS/transpiler/pineToJS/parser.ts:733-776` |
+| tuple | JavaScript arrays; functions return `[[a, b]]`; `$.toTuple` for if/switch/loop values (no value → all NaN). | `Context.class.ts:680-688` |
+| drawings | objects in the drawing helpers; styles are short codes (`label.style_label_down` is `"ldn"`, `xloc.bar_index` `"bi"`), visible to `str.tostring` and `==`; getters on na return NaN / `""`. | `pine-drawing-build.ts:3-12, 83-95`, `Context.class.ts:46-51` |
+
+#### 1.8.7 na by type
+
+There is one na, `NaN`, whatever the declared type (`float x = na`,
+`string s = na`, `label l = na` all hold NaN). What differs is how it is
+*seen*:
+
+| Test / use | NaN | ±Infinity | `""` | `undefined`/`null` | `false` |
+|---|---|---|---|---|---|
+| `na(x)` | true | **true** | **true** | true | false |
+| `nz(x, r)` | r | **r** | `""` | r | false |
+| comparison operand (v6) | "missing" | a number | a string | "missing" | a bool |
+| ta windows, ema/rma/cum | skipped | **skipped** | — | — | — |
+| plot value | null | null (≥ 1e100 too) | — | — | 0/1 for shapes |
+| `str.tostring` | `"NaN"` | `"Infinity"` | `""` | — | `"false"` |
+
+### 1.9 Operators
+
+| Pine | Generated | Semantics |
+|---|---|---|
+| `a + b` | `$.stockCheckStringLength(a + b)` | JavaScript `+` (number addition or string concatenation), then a string result longer than 40960 UTF-16 units throws `Error on bar N: String is too long L, max allowed length is 40960.` |
+| `a - b`, `a / b`, `a % b` | native | IEEE; `/` fractional; `%` is fmod with the dividend's sign (`-7 % 3` is `-1`) |
+| `a * b` | `$.stockPineMultiply(a, b)` | finite × finite overflowing → NaN; an infinite operand keeps its infinity (`pine-numbers.ts`, `pine_num::pine_multiply`) |
+| `a *= b` | native `a * b` | **no overflow-to-na** (`_stockCompoundProduct`, `pine-execution-build.ts:475-488`) |
+| `a += b`, `-=`, `/=`, `%=` | `$.set(a, a OP b)` (`+=` wrapped by the string check) | |
+| `-a`, `+a` | native | `+a` is ToNumber |
+| `==`, `!=`, `<`, `<=`, `>`, `>=` | `$.pine.math.__eq` … | two numbers: tolerance **`abs(a-b) <= 1e-10`** (equal; `<`/`>` false; `<=`/`>=` true), else native comparison; `Inf == Inf` is false (Inf−Inf is NaN). v6 missing operand (null/undefined/NaN): if the other operand is a boolean the missing one becomes `false`, otherwise the result is `false`. Non-numbers: `===`/native (`pine-execution-build.ts:96-118`, `PTS/namespaces/math/methods/__eq.ts` etc.) |
+| comparisons in a `for` header, a `while` condition | native | no tolerance, NaN → false (`PTS/transpiler/transformers/MainTransformer.ts:180-203`) |
+| `switch x` arm matching | native JS `switch` | **strict `===`**, no tolerance, NaN never matches (probe: `switch 0.1 + 0.2` / `0.3 =>` does not match) |
+| `cond ? a : b` | native `?:` | test by truthiness; branches lazy |
+| `and`, `or`, `not` | `&&`, `\|\|`, `!` | §1.8.3 |
+| `a + (b + c)`, `a + (b - c)`, `a * (b * c)`, `a * (b / c)` | `a + b + c`, `a + b - c`, `(a*b)*c`, `(a*b)/c` | **re-associated by PineTS's code generator**: a right operand of the same precedence is parenthesised only for `-`, `/`, `%` (`PTS/transpiler/pineToJS/codegen.ts:1578-1590`; site adds `%` under `*`, `pine-direction-build.ts:86-87`). The re-parsed JavaScript evaluates left to right. Probe: `x = a + (b + c)` is generated `(a + b) + c`. |
+| `x[n]` | `$.get(x, n)` / `$.get(pN, n)` | §1.4 |
+| `math.exp/log/log10/pow` | `stockFinitePineNumber(stockLibm.f(x))` | java.lang.Math, ±Inf → NaN (`pine-execution-build.ts:119-127`); `sin`…`atan` Java without the wrapper |
+| `math.round(x)` | `sign(x) * Math.round(abs(x))` | half away from zero; `Math.sign(-0)` is `-0` |
+| `math.round(x, n)` | `pineRoundDecimals` | half away from zero on the shortest decimal digits (`pine-moments.ts:74-90`) |
+| `math.todegrees/toradians` | `x*180/π`, `x*π/180` | multiply first (`pine-math-build.ts:16-17`) |
+| `hl2`, `hlc3`, `ohlc4`, `hlcc4` | precomputed per bar | `(h+l)/2`, `(h+l+c)/3`, `(o+h+l+c)/4`, `(h+l+2*c)/4`, left to right (`pine-worker-build.ts:319-328`) |
+
+### 1.10 Control flow
+
+| Construct | Generated | Value / semantics |
+|---|---|---|
+| `if` statement | JS `if (test)`; test by truthiness (`__gt` etc. give booleans) | blocks get their own slots (`if2_x`) |
+| if-expression with simple branches | JS `?:` (`_stockIfBlock`) | **no `else` → JavaScript `null`** (`c ? close : null`): `na(c)` is true and it plots as na, but **`c + 1` is `1`** (ToNumber(null) = 0; probe). Except bool (`false`, `pine-booleans.ts:667-668`) and carry-if (below). String branches that are literally `na` → `""` |
+| if-expression with statements, as a declaration's initialiser | `x = $.init(x, NaN)` then `if (c) {…; $.set(x, v)} else {$.set(x, false)}` | **no `else` assigns `false`**, whatever the type (`PTS/transpiler/pineToJS/codegen.ts:962-975, 1150-1160, 1274-1283, 1363-1372`). Probe: `x = if close > open` / `y = close * 2` / `y + 1` gives `x = false` on down bars: `na(x)` false, `str.tostring(x)` `"false"`, plotted as null. Block locals are slots (`if2_y`) |
+| if-expression with statements elsewhere (`:=`, argument, function return position inside an expression), `switch` with statement arms | IIFE `(() => { if (…) { let y = …; return v } else { return false } })()` | same `false` default for `if`; **locals declared in the IIFE body are JavaScript `let`s, not series**: `y[1]` resolves to `$.get($.let.y, 1)` on an undefined global and yields `undefined` (probe: a `switch` arm `t = close * 2` / `t[1]` plots null) |
+| carry-if | `x = if c ⏎ v`, no else, int/float/bool, and some `x[k>0]` with literal k | lowered to `var x = na` (or `false`) + `if (c) x := v`: **keeps the previous value** when `c` is false (`pine-booleans.ts:570-631`, `pine-execution-build.ts:437-446`) |
+| `switch x` | IIFE with a JS `switch` and `return` per arm | strict `===`; no match → `$.get(na.__value, 0)` (NaN), or `false` for a bool switch |
+| `switch` (no discriminant) | IIFE with `if … else if …` | first truthy arm; no default → NaN / `false` |
+| `for i = a to b [by s]` | `for (let i = a, [__for_read$N = () => b,] __for_up = i <= b, [__for_step$N = $.stockLoopStep(s)]; up ? i <= b : i >= b; up ? i += s : i -= s)` | v6: `b` re-evaluated before **every** test when it is not an identifier or literal (`b` runs iterations + 2 times; an identifier changed in the body takes effect); direction fixed once; native comparisons; `s <= 0` throws `'step' in loop must be greater than zero.`; NaN step runs once; `i` is a JS local (`pine-execution-build.ts:450-466`) |
+| `for x in coll`, `for [i, x] in coll` | `for (const x of $.iter(coll))`, `$.entries(coll)` | live iteration over the JS array / Map; a matrix yields rows lazily (`pine-execution-build.ts:597-613`) |
+| `while c` | JS `while` | native comparisons in `c`; calls in `c` inline (not hoisted) |
+| loop as a value | IIFE, `let __result = NaN`, assigned after each iteration when the body's last statement is an expression | zero iterations → NaN |
+| `var x = <loop>` | the loop's tail becomes `result = {value}; break;` | the first iteration reaching the tail gives the value; no result → NaN **pending**: the initialiser runs again on later bars until it produces one or `x` is assigned (`pine-execution-build.ts:614-636, 893-944`) |
+| `break`, `continue` | native | |
+| `once` | `var __once_N = false; if (!__once_N) { __once_N := true; … }` | |
+| loop time limit | `let g = $.stockLoopDeadline()` before the loop (now + 500 ms), `$.stockCheckLoop(g)` at the start of each iteration and once after the loop | throws `Loop is too long (> 500 ms)`; the clock excludes host-read waits and secondary-context time (`pine-execution-build.ts:1-7, 548-583`). No iteration cap. **Not deterministic.** |
+
+### 1.11 The compile-time front end: checks and rewrites
+
+Why it matters: a compile error fails the script on every stock with the same
+text, which the notification service stores and mails (§1.12.6); the
+rewrites change what runs.
+
+#### 1.11.1 Types and qualifiers as the checks see them
+
+There is no general type checker. `pine-booleans.ts` (`typeOf`, 144-251, on
+top of PineTS's `inferQualified`, `inputs/qualifiers.ts:93`) infers a
+`{type, qual}` where it can: literals are `const`, `na` is `simple na`, UDT
+fields and indexed values are `series`, `int / int` is float in v6
+(`pine-overloads.ts:186, 246`), `for` counters are always `series` in v6
+(`pine-booleans.ts:518-529`), user-function returns only for single-`return`
+bodies, a reassigned colour/display/ticker-option binding becomes `series`.
+**A check fires only when the operand's type is known**; unknown types pass
+and JavaScript semantics apply at run time. The Rust sema needs a qualifier
+lattice (`const < input < simple < series`) for exactly these checks, not a
+stricter one: rejecting a script the JavaScript engine accepts is a
+difference.
+
+#### 1.11.2 Errors raised (v6) that real scripts hit
+
+All are `第 L 行，第 C 欄：message (CEnnnnn)` (`pine-booleans.ts:356-370`);
+the first failure in traversal order is thrown, except internal-name and
+format diagnostics, which are collected and joined with `\n` (846-847).
+
+| Check | Message (template) | Where |
+|---|---|---|
+| condition not bool (if/while/`?:`/and/or/not) | `The condition of the "if" statement must evaluate to a "bool" value.` / `Cannot call "operator and" with argument "expr0"=… An argument of "Q T" type was used but a "series bool" is expected.` | 457-463, 648-657 |
+| typed declaration mismatch | `Cannot assign a value of the "Q float" type to the "x" variable. The variable is declared with the "Q' int" type. (CE10173)`; `bool x = na` (no code) | 573-579 |
+| branch types | `Return type of one of the "if" or "switch" blocks is not compatible with return type of other block(s) (…) (CE10235)` | 465-480 |
+| enums | duplicate member/title CE10283; `==` across enum types CE10123 | 545-565, 641-647 |
+| `ta.mom/roc/change` arguments | CE10115, CE10120, CE10165, CE10123 | 376-402 |
+| `ta.rsi`/`rci` length `simple int`; `ta.trix` unknown (CE10271) | | 749-775 |
+| `plot*` `offset` simple int; `plot` title const string; `display` | CE10123, CE10068 | 825-835 |
+| `na/nz/fixnan` of bool | argument errors | 20-24, 780-783 |
+| internal PineTS names (`FLOAT_TOLERANCE`, `color_*`, …) | `Undeclared identifier "X" (CE10272)` | 491-496, `pine-name-resolution.ts` |
+| `str.tostring`/`str.format`/`log.*` argument types | CE10123, CE10118, CE10122 | `pine-format-diagnostics.ts` |
+| `timestamp("…")` literal not parseable | CE10275 | 711-715 |
+| `str.repeat` negative literal | CE10039 | `pine-strings-build.ts` |
+| overloads | `函式 NAME() 的引數無法對應任何覆載`, `無法判定函式 NAME() 的覆載` | `pine-overloads.ts:284-288` |
+| declaration | `KIND() 的位置參數過多`, `KIND() 重複指定 NAME`, `calc_bars_count 必須是 const int`, … | `pine-declaration.ts:14-37` |
+| parser | already in `pine-syntax` | |
+
+#### 1.11.3 Overloads and specialisation (`pine-overloads.ts`)
+
+Active only when a name is declared more than once, or a user method shares
+a built-in method's name. Variants are renamed `name$overloadN`; a call binds
+positional and named arguments, rejects unknown/duplicate names, prefers the
+fewest int→float casts then the fewest unknown types; inside variant k only
+earlier variants are candidates; a member call `x.m(a)` to a user group
+becomes `m$overloadK(x, a)`; with no match on a built-in method name the
+built-in is kept. **Specialisation**: an untyped function whose body
+(transitively) calls an overloaded name is cloned per distinct argument-type
+signature (`name$typeN`), call identity still per written call site
+(`pine-overloads.ts:94-116, 343-373`). The Rust sema reproduces the renaming
+only as far as it changes behaviour (which variant runs); the clones share
+nothing at run time anyway (different functions, same per-site paths).
+
+#### 1.11.4 Dead-code removal (`pine-unused.ts`)
+
+`removeUnusedPineCode` (749-891) works on the final JavaScript. A statement is
+**live** if it has an effect or a live statement reads a value it writes
+(JavaScript bindings and the `let`/`var`/`const` slots); enclosing statements,
+loop guards and the functions a live call activates follow. Everything else is
+deleted (a removed `else` becomes `null`).
+
+- **Pure** (removable): `na nz fixnan int float bool string timestamp
+  dayofweek … second`; the context methods `get param init initVar precision
+  toTuple entries peekCtx stockCollectionReceiver stockFinitePineNumber
+  stockPineMultiply stockLoopDeadline stockLoopStep stockRequestEvaluation
+  stockRequestAccountCurrency drawingOrNa`; every `*.param`; the query methods
+  of array/matrix/map/footprint/volume_row; `array/matrix/map.new*`; **every
+  `ta.*`, `str.*`, `color.*`, and `math.*` except `math.random`**; every
+  `request.*` data call (15-31, 260-292).
+- **Effects**: `$.call` (every user-function call), `label/line/box/…`,
+  `plot*`, `alertcondition`, `log.*`, `runtime.error`, `math.random`,
+  `$.stockObjectReceiver` (guarded field reads), `$.stockHistoryOffset`,
+  `return`, `throw`, unknown statements.
+
+Observable consequences: errors in dead pure code never fire (`array.get`
+out of range, `str.substring` errors, `ta.change` length errors,
+`stockCheckStringLength`…); dead loops (with their 500 ms guard) disappear;
+**an unused `var lb = label.new(…)` is deleted and the label never exists**
+(probe; a non-`var` unused `label.new` is kept because the call itself is an
+effect statement); dead `request.*` calls neither fetch nor count. A user
+function with a live call keeps all its effectful statements.
+
+#### 1.11.5 for-in write pruning (`pine-loop-writes.ts`)
+
+v6, global `for x in A` over a top-level plain `let` array (`array.new*` /
+`from` / alias): a standalone `A.push(atom)`, `A.pop()`, `A.set(atom, atom)`
+(or a one-statement helper doing it) inside the loop becomes `if (false) {…}`
+when `A` does not escape and nothing later reads it (31-122). The write is
+dropped; its compile diagnostics remain.
+
+#### 1.11.6 Declaration, inputs, plot budget
+
+- `indicator()` arguments are bound in TradingView's positional order
+  (`pine-declaration.ts:5-9`), `calc_bars_count`/`timeframe`/
+  `timeframe_gaps` folded; `calc_bars_count` executes only the last N bars
+  (`calculationWindow`, 52-82).
+- Inputs: the server sends `inputs: {}`, so every `input.*` returns its
+  default (`input.source` returns the series); the input "active" argument is
+  evaluated once per call site (`pine-worker-build.ts:393-406`).
+- Plot budget: counted per written call site, dead code included
+  (`pine-plot-budget.ts:5-31`); above 64 → `RE10140 · The script creates too
+  many plots (N). The limit is 64.` before the first bar.
+
+### 1.12 The output model and what the host reads
+
+#### 1.12.1 Plots
+
+`plot`, `plotshape`, `plotchar`, `plotarrow`, `plotbar`, `plotcandle`, …
+(`PTS/namespaces/Plots.ts:228-420`) push, on every bar they run,
+`{title, time: marketData[idx].openTime, value: Series.from(series).get(0),
+options}` onto `ctx.plots[key].data`. The key (`_resolvePlotKey`, 158-170) is
+the title, or `title + callsiteId` when another call site already took the
+title, or the call-site id (`"#N"`, `"plotshape#N"`) without a title.
+`Object.entries` order puts integer-like keys first. The model's
+`series[].points[].value` is `stockPinePlotNumber(v)`: null for non-numbers,
+NaN, ±Inf and |v| ≥ 1e100; booleans become 0/1 for shape/char plots
+(`pine-worker-build.ts:180-181`); points are de-duplicated by time keeping the
+last (`vela index.js:22-33`).
+
+#### 1.12.2 Labels (`label.new`)
+
+After each bar `LabelHelper.syncToPlot` writes the live labels into
+`ctx.plots['__labels__']` (`PTS/namespaces/label/LabelHelper.ts:46-74`); the
+model's `labels` come from the last data point (vela `toLabels`,
+`index.js:483-515`). A label is **dropped** from the model when it is
+deleted, its `x` is not finite, or its `yloc` is `price` and `y` is not
+finite (`label.new(bar_index, na, "X")` never reaches the notification).
+`text`/`tooltip` are kept only when non-empty strings. Each label shows its
+**final** state (setters mutate it). Collection: when live labels exceed
+`max_labels_count + 5` (default 50), the oldest are deleted down to
+`max_labels_count` (`pine-worker-build.ts:709-719`). v6 defaults: colour
+`#2962ff`, text `#ffffff` (`pine-drawing-build.ts:72-78`). `x` with
+`xloc.bar_index` is `context.idx` (counted from the window's first bar).
+
+#### 1.12.3 Markers as labels
+
+vela `markersToLabels` (`index.js:1030-1074`, patched at
+`pine-worker-build.ts:184-225`) turns each `plotshape`/`plotchar` data point
+into a label when the plot's `display` includes the pane, the value is `true`
+or a finite non-zero number (shapes skip 0), and the colour (per-bar option,
+else the plot's) is undefined or visible (not `na`, not alpha 00).
+`plotshape` text is its `text`; `plotchar` text is `char + "\n" + text`, or
+just `char` (default `★`) — and **plotchar's text is frozen at its first
+call** (per-bar options carry no `text`, `Plots.ts:229-256`). Position:
+`{xloc: 'bar_time', x: bar open time}` (offset applied), or `bar_index`
+when the offset goes past the last bar. Model order: marker labels in
+`ctx.plots` key order (each by bar), then `__labels__` in creation order.
+
+#### 1.12.4 Alerts
+
+Patched `alertcondition` calls `stockAlertCondition("alertcondition_k",
+title, cond, idx)` on every call (k counts calls in this execution;
+`pine-screener-build.ts:11-15`); the worker keeps the last value and the
+previous bar's (`pine-worker.ts:46-52`). Not used by the notification.
+
+#### 1.12.5 How the server drives a run
+
+`internal/pinenotify/worker.go:359-388` sends each stock to one of
+`PINE_NOTIFY_PARALLEL` (default 4) Node hosts; each host
+(`web/src/pine-screen-host.ts`) creates a **new worker thread per stock**
+(no state survives between stocks) and posts
+`{kind:'execute', source, instanceId:'screener', request:{mode:'static',
+bars, market:{symbol, timeframe:'1D', symbolInfo}, props:{}, inputs:{},
+requestLimit:40}}` with the last N daily bars (500 by default; 500/1000/
+2000/5000 offered), trailing forming bars removed; Node time-out
+`min(max(limit,10),900)` s (360 s for the notification), process kill at
+420 s. Bars: `{time, closeTime, open, high, low, close, volume, flags…}`, a
+null price or volume becomes NaN; `symbolInfo.mintick` follows the Taiwan
+tick grid of the reference price. Data reads (`read` messages) go through the
+host to Go.
+
+#### 1.12.6 What the notification service needs
+
+`ScreenResult` (`pine-screen-host.ts:42-45, 159-197`), of which
+`internal/pinenotify` uses:
+
+| Field | Meaning | Exactness needed |
+|---|---|---|
+| `error` | any engine or host error; stored and mailed; if every stock fails with one error the run aborts (`worker.go:425-441`) | exact text |
+| `time` | the last host bar's time (not engine output) | — |
+| `labels[]` | `lastBarLabels(model, bars)` (`pine-last-labels.ts:11-26`): labels whose `x` ≥ the last bar (time or index from `anchorTime`), in model order, `{text, tooltip?, xloc, x}` | exact text, tooltip, order, duplicates (`match.go` splits on `\n`, trims, de-duplicates in order) |
+| `requests[]` | `{symbol, timeframe, rows}` summed over every `read('bars')`, including discarded discovery passes; only `rows == 0` for minute timeframes matters (`match.go:64-73`) | zero vs non-zero |
+
+`plots`/`alerts` are the Pine Screener's (same host). A null model (the
+script never called `indicator()`) is `'腳本沒有輸出'`.
+
+### 1.13 request.security (high level; milestone M3)
+
+- Lowering: the requested expression becomes
+  `const pN = request.param(expr, undefined, $$.id + 'pN')`, a record in the
+  *secondary* context; `request.*` calls are never lazy
+  (`LazyOperandPass.ts:75-89`); a same-symbol same-timeframe request returns
+  the expression directly (`security.ts:204-209`).
+- Secondary contexts: a new `PineTS` on the other symbol/timeframe, run over
+  its own bars with either the call site's **slice** (the script prefix up to
+  the call, `transpiler/slicing/buildLtfSlices.ts`, after
+  `removeUnusedPineCode(slice, site)`) or the full script, or no script at all
+  for builtin-only expressions (`stockRunDirectSecurity`,
+  `pine-requests.ts:83-95`). The value for a chart bar is
+  `secContext.params[name][idx]` at the index chosen by `findSecContextIdx`
+  (lookahead off: the last *closed* requested bar) or the Taiwan calendar
+  overrides (`pine-requests.ts:700-760`).
+- Site machinery: request projections and deferred expressions
+  (`pine-request-expressions.ts`), reuse of identical requests in a block
+  (`pine-unused.ts:545-736`), request budget 40 (`pine-requests.ts:121-129`),
+  bool/string merges (`pine-booleans.ts:791-802`), the record written at the
+  source bar index (`pine-worker-build.ts:849-858`), discovery passes that
+  restart the whole run when data is missing (`pine-worker.ts:300-308`).
+- Design consequence for M2: the VM's `Context` must support several
+  independent runs (chart and secondaries) sharing the compiled program, with
+  a record-capture hook per request site and a `RequestProvider` trait.
+
+### 1.14 The server's history-free optimisation
+
+`web/src/pine-server-runtime.ts` (`serverRuntime` 289-310, `historyFreePass`)
+is installed by the server host only, and **only at the code-generation site
+of request slices** (the main chart program is not processed). It walks the
+generated JavaScript and classifies every slot (`$.let/var/const.x`), every
+function-argument copy (`$argument_k`) and every `pN = X.param(…)` record:
+a use is "today" if it is `$.get(x, 0)`, an `init`/`initVar` source, a
+qualifying `$.call` argument, `nz(x, y)`, `na.param`, a `math.*` argument,
+or one of the listed argument positions of `ta.sma/ema/highest/lowest/macd/
+stdev/percentrank/roc/atr/barssince/change` (130-135, 198-213); anything else
+(`$.get(x, n)`, a bare read, a return, an unknown call) keeps history, which
+also flows back from a record to its sources. Values without history get
+`stockInitFree`/`stockFunctionParameterFree`/`'pN~'`, and the carry loop
+skips them (no `push`; one slot overwritten each bar). It never changes a
+value. The Rust engine gets the same effect, everywhere, from the static
+history analysis of §2.6.
+
+### 1.15 Runtime errors, limits, non-determinism
+
+| Item | Behaviour | Source |
+|---|---|---|
+| Error text | `CODE · Error on bar N: message（第 L 行）` + ` at #main():L` for some built-ins + ` at frame` per user-call level | `pine-execution-build.ts:728-743` |
+| History offset | RE10007 / RE10008 (§1.4) | `pine-execution-build.ts:221-230` |
+| String length | 40960 UTF-16 units on `+`/`+=` | `pine-execution-build.ts:563-568` |
+| Loops | 500 ms wall-clock per loop execution; `step <= 0` error | `pine-execution-build.ts:1-7` |
+| na object field | `Cannot access the 'T.f' field of an undefined object. The object is 'na'.` | `pine-execution-build.ts:557-562` |
+| Collections | RE10045, RE10052, RE10053, RE10037, RE10108, 100,000 elements | `pine-collections-build.ts` |
+| `runtime.error` | RE10142 | `pine-execution-build.ts:372-379` |
+| Plots | RE10140 above 64 | `pine-plot-budget.ts` |
+| Clock reads | `barstate.isconfirmed`, `islastconfirmedhistory`, `timenow`, `fixnan`, `timeframe.change`, `pine-clock.ts` `forecastStart` | §1.2 |
+| Time zones | `Intl` for every zone except UTC/GMT offsets | `pine-session-clock.ts:12-41` |
+| `timestamp("…")` | V8 `Date.parse` heuristics; v6 rejects `YYYY-MM-DDTHH:MMZ`; strings without offset are UTC | `pine-timestamp.ts:10-17` |
+| Host time-out | `'Pine 執行逾時，已停止該腳本'` | `pine-screen-host.ts:162-165` |
+
+---
+
+## 2. Proposed Rust architecture
+
+### 2.1 Principles
+
+1. **Copy the engine, not the manual.** The unit of truth is the generated
+   JavaScript of §1 plus the patched runtime. Every rule in §1 and §4 is a
+   requirement; anything not covered is decided by running the JavaScript
+   engine (§0.3), not by reading the Pine reference.
+2. **Resolve everything once.** Names, slots, call sites, record ids, the
+   evaluation schedule, the history each slot needs and every per-site state
+   are fixed at compile time. Nothing is looked up by string at run time.
+3. **Dynamic values, static fast paths.** PineTS is dynamically typed
+   JavaScript; values of unexpected types do reach operators (`undefined` from
+   `i[1]`, NaN in bool positions, strings where a number was declared but the
+   checker did not know the type, §4). The interpreter carries a JS-like
+   `Value` everywhere; sema proves types where it can and the IR then uses
+   typed operations, which must give the same result as the dynamic ones.
+4. **Every source of non-determinism is an input**: the clock (`Date.now`,
+   loop deadlines), the time-zone database, the random seed, the bars, the
+   symbol info. The engine is a pure function of them.
+5. **One run, one thread.** A run (one script on one stock) is
+   single-threaded (`Rc`, `RefCell`, no locks); the host runs many stocks on a
+   pool of threads, one VM per stock.
+
+### 2.2 Crates
+
+Dependencies (`A → B`: A depends on B):
+
+```
+pine-num                                   (none)
+pine-syntax                                (none)
+pine-vm      → pine-num                    values, IR, interpreter
+pine-std     → pine-vm, pine-num           built-ins + their catalogue
+pine-draw    → pine-vm, pine-std           outputs, drawings, model
+pine-request → pine-vm                     M3
+pine-sema    → pine-syntax, pine-vm, pine-std, pine-draw   (IR types, catalogues)
+pine-host    → all of the above
+```
+
+| Crate | Responsibility |
+|---|---|
+| `pine-num` (done) | java.lang.Math bit for bit, `pine-numbers.ts`. To add: JavaScript number semantics used by the engine itself (§2.8): `Number.prototype.toString`, `toFixed`, `toPrecision`, `toExponential`, `Math.round`, JS `Math.min/max`, `Math.sign`, ToInt32, V8's own `Math.pow`/`Math.exp`/`Math.log` where the bundle still calls them, Neumaier/Kahan helpers of `pine-moments.ts`. |
+| `pine-syntax` (done) | Lexer, parser, AST (`ast.rs`), identical to PineTS's parser on the corpus. M2 adds `lower_seeds` (stage 1) if `request.seed` is ever supported. |
+| `pine-sema` | Everything between the tree and the IR: scopes and slots (§1.3), type and qualifier inference, the site's compile checks with their exact messages (§1.11), overload resolution and specialisation, the semantic rewrites (bool/string branch defaults, carry-if, bool switch default, re-association, loop-write pruning, dead-code removal), the evaluation schedule (§1.5), call-site and record numbering, history analysis (§2.6), lowering to IR. |
+| `pine-vm` | The IR types, `Value`, series storage, frames and call paths, the interpreter loop, the bar loop, runtime errors (message format), loop guards, the trace hook used by the comparison harness. |
+| `pine-std` | Built-ins: `ta.*`, `math.*`, `str.*`, `array/map/matrix.*`, `color.*`, `na/nz/fixnan/int/float/bool/string`, time and calendar functions, `input.*` (defaults and supplied values), `syminfo/timeframe/barstate/chart` variables, `runtime.error`, `log.*`. Also the **catalogue**: each built-in's signature(s), qualifiers, purity class (for dead-code removal), hoisting class, and the shape of its per-site state. |
+| `pine-draw` | Output side: `plot*`, `bgcolor`, `fill`, `hline`, `alertcondition`, label/line/box/table/polyline/linefill objects with their limits and collection (`max_labels_count + 5`), and the model serialisation the host reads (§1.12). |
+| `pine-request` | M3: `request.security` and friends, secondary runs, slices. M2 defines only the trait the VM calls. |
+| `pine-host` | The process: the same JSON messages as the worker (`execute` with bars and symbol info → `read`s → `model`, `screener`, `context` answers), so `pine-rs/tools/capture-engine.cjs` captures replay against it; plus a batch mode for the comparison harness. |
+
+The IR lives in `pine-vm` (`pine_vm::ir`); sema depends on `pine-vm` and on the
+catalogue in `pine-std`. Built-in implementations do not depend on sema.
+
+### 2.3 Values
+
+```rust
+/// A JavaScript value as the engine sees it. 16 bytes.
+pub enum Value {
+    Num(f64),          // int and float alike; na is Num(NaN)
+    Bool(bool),
+    Str(JsStr),        // Rc<[u16]>-backed, UTF-16 semantics (length, substring, limits)
+    Undef,             // JavaScript undefined (a few escapes, §4 T7)
+    Null,              // JavaScript null (resolved drawing arguments)
+    Obj(ObjRef),       // Rc<RefCell<Object>>: UDT, array, map, matrix, label, line, …
+    Tuple(Rc<[Value]>),// a function's [[a, b]] / a request tuple
+}
+```
+
+| Pine type | Representation | na | Notes |
+|---|---|---|---|
+| `int` | `Num(f64)` holding an integral value | `Num(NaN)` | **Not i64.** PineTS ints are JS doubles: `int` overflow, `int/int` (always fractional in v6), `2^53` rounding, `-0` all behave as doubles. `int(x)` is `Math.trunc`. |
+| `float` | `Num(f64)` | `Num(NaN)`; ±Infinity is "na" for `na()`/`nz()`/`fixnan`/windows but not for comparisons (§4 T12) | |
+| `bool` | `Bool` | v6 has no na bool: `beforeStart` is `false`, comparisons with na give `false`, `bool(na)` is `false`. A `Num(NaN)` can still reach a bool position through untyped paths; truthiness then applies. | |
+| `string` | `Str` | `Num(NaN)` (`na` is NaN for every type); `na(x)` is also true for `""` (`pine-execution-build.ts:148-153`) | `str.tostring(na)` is `"NaN"`. String `?:` branches that are literally `na` become `""` (§4 T4). |
+| `color` | `Str` (`#RRGGBBAA`, upper case in v6) | `Num(NaN)` | §1.8.5 |
+| `enum` | `Str` holding the member's **title** (member name if untitled) | `Num(NaN)` | §4 T9 |
+| UDT | `Obj` (shared reference); `.copy()` is shallow | `Num(NaN)`; field access on na throws (`stockObjectReceiver`) | |
+| `array/map/matrix` | `Obj` | `Num(NaN)` | reference semantics, live slice views (§1.8) |
+| drawings | `Obj` | `Num(NaN)` (or a deleted object) | getters on na return na / `""` (`NA_DRAWING`, `Context.class.ts:46-51`) |
+| tuple | `Tuple` | `[NaN × n]` | |
+
+`Null` and `Undef` exist because the engine produces them (§4 T4, T7, T41):
+they must follow JavaScript exactly — ToNumber(`null`) is 0 (so an else-less
+if-expression's `null` plus 1 is 1), ToNumber(`undefined`) is NaN,
+ToString gives `"null"`/`"undefined"`, both are na for `na()`/`nz()`, both
+plot as null, and `===` distinguishes them from NaN.
+
+Typed fast paths: where sema proves a slot is always `Num`, it uses an
+`F64` ring and `f64` arithmetic; `Bool` likewise. The dynamic path is the
+specification (it implements JavaScript's `+`, ToNumber, ToString, truthiness
+exactly) and the typed path must be observationally equal; a debug build can
+run both and assert.
+
+### 2.4 The IR
+
+A tree IR over arenas, fully resolved:
+
+```rust
+pub struct Program {
+    pub main: Body,                    // the script body
+    pub functions: Vec<Function>,      // after overload specialisation
+    pub slots: SlotTable,              // every variable/record/argument slot
+    pub sites: SiteTable,              // every built-in call site with state, record, plot, label, …
+    pub consts: ConstPool,
+    pub decl: Declaration,             // indicator() arguments, folded
+}
+pub struct Body { pub stmts: Vec<Stmt> }
+pub struct Stmt { pub prelude: Vec<Step>, pub kind: StmtKind, pub line: u32 }
+pub enum Step {                        // the hoisted part, in emission order
+    Temp { id: TempId, expr: ExprId },             // const temp_N = ns.call(…)
+    Record { site: RecordId, expr: ExprId },       // const pN = $.param(expr) (scalar → record)
+    Alias { site: RecordId, of: SeriesRef, offset: ExprId },  // $.param(series[, n]) (view)
+}
+pub enum StmtKind {
+    Init { slot: SlotId, value: ExprId },          // $.init / declaration
+    InitVar { slot: SlotId, value: ExprId, thunk: bool },
+    Set { target: Place, value: ExprId },          // := and compound
+    Expr(ExprId),
+    If { test: ExprId, then: Body, otherwise: Option<Body> },
+    For { counter: LocalId, from, to, step, body: Body, value: Option<SlotId> },
+    ForIn { … }, While { … }, Switch { … }, Once { flag: SlotId, body: Body },
+    Break, Continue, Return(ExprId),
+}
+pub enum Expr {
+    Const(ConstId), Local(LocalId),                 // JS locals: loop counters, temps
+    Read { series: SeriesRef, offset: Offset },     // $.get(x, n)
+    Unary(..), Binary { op: BinOp, l, r },          // op already PineTS's: Mul = stockPineMultiply, …
+    Logical { and: bool, l, r },                    // lazy, JS value semantics
+    Cond { test, then, otherwise },                 // lazy branches
+    Block(Body, ResultSlot),                        // an IIFE (if/switch/loop value)
+    CallUser { func: FuncId, site: CallSiteId, args: Vec<ExprId> },
+    CallBuiltin { f: BuiltinId, site: Option<StateSiteId>, args: Vec<Arg> },
+    Field { obj, field: FieldId, guard: Option<Str> }, // stockObjectReceiver when guarded
+    …
+}
+pub enum Arg { Value(ExprId), Series(SeriesRef) }  // a built-in that reads history gets a SeriesRef
+pub struct SeriesRef { pub slot: SlotId, pub offset: i32 }  // slot in the current frame or global
+```
+
+- **Places.** `SlotId` is an index into the frame's slot vector; global slots
+  live in the main frame. Each slot has a kind (`Let`, `Var`, `Varip`,
+  `Argument(k)`, `Record`, `Tuple`), a static type (if known), and a history
+  need (§2.6).
+- **Schedule.** `Stmt.prelude` reproduces §1.5 exactly; lazily evaluated
+  operands keep their calls inside the expression tree. A record's `Step`
+  carries the identity the JavaScript engine uses (`pN` and its frame), so
+  traces line up (§3).
+- **Statement granularity** is that of the generated JavaScript, including the
+  IIFEs: an if-expression is `Expr::Block`, not a statement-level `If`.
+
+Why a tree-walking interpreter over this IR, not bytecode or a JIT:
+
+- Per bar the cost is dominated by built-ins (ta windows, strings, drawings),
+  by user-function calls and by loops; the JavaScript engine spends its time
+  on `Series` objects, string-keyed `lctx`/`params` maps and closures, which
+  the resolved IR removes. A resolved tree walker is expected to be one to two
+  orders of magnitude faster than the current engine, which is the goal.
+- Exactness depends on evaluation order, laziness and JavaScript value rules.
+  A tree IR keeps the one-to-one correspondence with the generated JavaScript
+  that the comparison harness and debugging rely on.
+- A later step can compile the IR into closures (`Box<dyn Fn(&mut Vm) -> Value>`)
+  without changing its semantics, if profiling says so.
+
+### 2.5 Frames and call paths
+
+```rust
+struct PathTable { child: HashMap<(PathId, CallSiteId), PathId> }   // interned call paths
+struct Frame {
+    func: FuncId,
+    slots: Vec<SeriesStore>,      // Let/Var/Argument/Record/Tuple slots of this function
+    states: Vec<BuiltinState>,    // one per stateful built-in site in the function
+    records: Vec<SeriesStore>,    // $$.id + 'pN' records
+    born_bar: u32, last_bar: u32,
+}
+```
+
+- A call resolves `(current path, call site)` to a `PathId` (hash once, then
+  cached per call site per caller frame), creates the `Frame` on first use
+  and keeps it for the run, exactly like `lctx`.
+- **Carry without touching every frame.** The JavaScript engine copies every
+  series of every frame at the end of each bar. The same values are obtained
+  lazily: each store remembers the last bar it was advanced to; on first
+  access in a later bar it repeats its last value for the missing bars
+  (bounded by its capacity). This is exact because the carry only ever copies
+  the current value. Frames of paths not called on a bar cost nothing.
+- Global records keyed `pN` and frame records keyed `path + 'pN'` are the same
+  mechanism with the frame chosen by the IR.
+- Loops: a call inside a loop uses the same path every iteration; built-in
+  states and frames are shared across iterations (§1.7: a second evaluation
+  on the same bar recomputes from the bar's starting state).
+
+### 2.6 Series storage and history analysis
+
+```rust
+enum SeriesStore {
+    Scalar { cur: Value, before_start: Value },             // no history read anywhere
+    Ring   { buf: Box<[Value]>, len: u64, before_start: Value }, // capacity = max lookback + 1
+    Full   { buf: Vec<Value>, before_start: Value },        // dynamic offsets (≤ 5000 / 10000)
+    F64Ring { … }, BoolRing { … },                          // typed variants
+}
+```
+
+Sema computes, for every slot and record, the maximum offset any read uses:
+
+- `x[k]` with a literal `k` → `k`.
+- `x[expr]` (dynamic) → the limit of §1.4 (5000, or 10000 for the built-in
+  price series) — a `Ring` of that size or `Full`.
+- An alias passes the need to the aliased slot (`nz(c1[1])`: `c1` needs 1).
+- A slot passed as `Arg::Series` to a built-in needs what that built-in reads
+  (`ta.change(x, n)` needs nothing from `x` in v6 — it keeps its own state —
+  but a built-in that reads `src.get(length)` needs `length`, dynamic if
+  `length` is not constant). The catalogue declares each built-in's history
+  needs per argument.
+- Function arguments: `x[k]` in the body gives `$argument_i` that need, per
+  function (all paths share the layout). The entry captures of
+  `bar_index`/globals/`session.isX` (§1.6) are argument-like slots with the
+  need of their reads.
+- Built-in price series (`close`, …) are kept in full; they are shared and
+  cheap.
+
+`beforeStart` is NaN, or `false` for a slot that a v6 boolean initialised
+(decided at the first `init`, as in `Context.class.ts:695-744`; sema can
+usually decide it statically).
+
+This generalises the server's `historyFreePass` (§1.14), which applies the
+same idea to request slices only.
+
+### 2.7 Built-in call sites and their state
+
+Every stateful built-in call site gets a `StateSiteId` at compile time; its
+state lives in the frame of the path that executes it (`states[i]`), or in the
+main frame. A state is a Rust struct per function family:
+
+```rust
+enum BuiltinState { Sma(SmaState), Ema(EmaState), Change(ChangeState), Cross(CrossState), … }
+trait BarState { fn begin(&mut self, bar: u32); /* commit-on-new-bar, recompute-on-same-bar */ }
+```
+
+The rules each state must copy (seeding, warm-up, na handling, summation
+order, what a second call on the same bar does) are in §1.7 and §4; each
+built-in's implementation cites the PineTS function and the patch it copies.
+
+### 2.8 Exact floating point
+
+- Rust never contracts `a*b+c` into an FMA unless asked; never call
+  `mul_add`, never enable fast-math style flags; keep `-C target-cpu`
+  generic for the release build (no behavioural effect on scalar IEEE ops, but
+  it prevents surprises in vectorised code).
+- Evaluate in the order of the generated JavaScript, including PineTS's
+  re-association (§4 T1) and the order of the patched built-ins' sums.
+- JavaScript functions with no Rust equivalent are ported, not approximated:
+  - `Math.round(x)` = round half up towards +∞ (`-2.5 → -2`), with `-0`
+    preserved; not `f64::round` (half away from zero).
+  - `Math.max/min`: NaN if any argument is NaN, `-0 < +0`; not `f64::max`.
+  - `Math.sign(-0)` is `-0` (`f64::signum(-0.0)` is `-1.0`).
+  - `%` is IEEE `fmod` with the dividend's sign in both languages (`-7 % 3`
+    is `-1`): Rust `%` on `f64` matches.
+  - `Math.trunc/floor/ceil/abs/sqrt` match Rust.
+  - Number to string: `String(x)` (shortest round-trip, ECMAScript
+    Number::toString: exponent form from 1e21 and below 1e-6) and
+    `toFixed(n)` (exact decimal expansion, ties away from zero on the exact
+    binary value; Rust's `{:.n}` rounds ties to even, so `(2.5).toFixed(0)`
+    is `"3"` in JS and `"2"` in Rust).
+  - The bundle's remaining `Math.pow`, `Math.exp`, `Math.log`, `Math.hypot`
+    calls inside built-ins are V8's implementations (fdlibm ports in
+    `v8/src/base/ieee754.cc`), not java.lang.Math; `pine-num` needs both
+    families and the catalogue must record which one each built-in uses
+    (the site routed `math.*`, `ta.alma`'s weights and a few others to Java,
+    `pine-math-build.ts:9-23`, `pine-execution-build.ts:119-127`).
+- Integer conversions: `int(x)` is `Math.trunc`; anything in the bundle using
+  `|0`, `>>>`, `<<` (e.g. `color.rgb` byte packing) is ToInt32/ToUint32.
+
+### 2.9 Inputs that must be explicit
+
+| Input | JavaScript source | Rust |
+|---|---|---|
+| Wall clock | `Date.now()` in `barstate.isconfirmed`, `islastconfirmedhistory`, `timenow`, `fixnan`'s commit, `forecastStart` of `pine-clock.ts` | `RunInput.now_ms`, captured once per run by the host and recorded in captures |
+| Loop deadline clock | `globalThis.stockLoopClock()`, read-waiting time excluded (`pine-worker.ts:62-65`) | a monotonic clock, see §4 T57 and open question 5.1 |
+| Time zones | V8 `Intl` (ICU tzdata of the Node build) | `chrono-tz` or an embedded zoneinfo **pinned to the same tzdata version** as the deployed Node |
+| `Date.parse` | V8 | a port of the formats §1.8 lists (and a test corpus) |
+| Random | `math.random` (seeded per the site's patch) | same generator, same seed |
+| Bars, symbol info, inputs | `execute` message | same message |
+
+### 2.10 Errors
+
+Runtime errors are values of one Rust type carrying the code (`RE10008`,
+…), the bar index and the message *exactly* as the JavaScript engine builds
+it (`stockBuiltinRuntimeError`, `pine-execution-build.ts:728-743`: `CODE ·
+Error on bar N: message（第 L 行）[ at frame…]`), because the notification
+service stores and mails the error text (§1.12.6). Compile errors likewise
+carry PineTS's `第 L 行，第 C 欄：message (CEnnnnn)` text.
+
+The VM stops the run at the first runtime error (the JavaScript engine
+throws out of the bar loop); outputs already produced are discarded by the
+host, which reports only the error.
+
+### 2.11 Room left for realtime (deferred)
+
+Static mode runs each bar once. What realtime would add, and where the
+design leaves room for it:
+
+| Realtime behaviour (JavaScript engine) | Where | Design hook |
+|---|---|---|
+| Re-running the last bar on each tick: restore every `var`/`let`/record to the pre-bar snapshot, except `varip` slots and `varip` UDT fields | `PineTS._snapshotVarState`/`_restoreVarState` (`PineTS.class.ts:1019-1106`), `pine-execution-build.ts:644-683`, `pine-collections-build.ts:62-74` | stores keep "last committed" and "current" separately (the built-in states already do); `SlotKind::Varip` is kept distinct from `Var` |
+| Drawings created on a discarded tick are rolled back | `rollbackDrawings` | drawing ids carry their creation bar |
+| `barstate.isnew`, `isrealtime`, `isconfirmed` per tick; `fixnan`/`timeframe.change` commit on confirmed ticks | `Barstate.ts`, `pine-realtime-build.ts` | `BarContext { confirmed, live, tick }` passed to built-ins |
+| Same-bar recomputation of built-in states | §1.7 bar protocol | already the static rule (recompute from the committed part) |
+| `calc_on_every_tick`, strategies on ticks, `request.*` updates | `pine-realtime-build.ts:76-331` | out of scope |
+
+---
+
+## 3. M2 implementation phases
+
+Every phase ends with a differential check against the JavaScript engine on
+the same bars. The Node harness (assumed) runs `web/dist/pine-runtime.js`
+exactly as `pine-screen-host.ts` does (`mode:'static'`), and the Rust host
+reads the same `execute` message. Three levels of comparison, from coarse to
+fine:
+
+| Level | Compared | Equality |
+|---|---|---|
+| L1 output | `model.series[].points[].value`, the raw `context.plots[*].data[*].value`, `model.labels`, the `ScreenResult` of the notification job, error text | numbers by bit pattern (NaN = NaN; ±0 distinguished where the channel keeps it), strings byte for byte, arrays in order |
+| L2 trace | per bar, every slot write (`init`/`initVar`/`set`), every record (`param`), every built-in call with its state key and result, every user call with its path | first divergence reported as (bar, statement line, slot, JS value, Rust value) |
+| L3 schedule | per statement, the ordered list of hoisted steps and their ids (`pN`, `_taN`, `_fnN`) | static, no bars needed |
+
+The trace is produced on the JavaScript side by wrapping `Context.prototype`'s
+`init`, `initVar`, `set`, `param`, `call` and the namespace objects inside
+the worker (the harness already evaluates the runtime with a prelude, §0.3);
+slot names are PineTS's (`glb1_x`, `fn2_s`), which `pine-sema` can compute
+(`pine_syntax::ast::Name::pinets_name` already spells the `_var` suffix). L3
+compares the Rust IR dump with the generated JavaScript parsed by acorn.
+
+Corpora: (a) generated scripts per phase (a small grammar-based generator over
+the phase's feature set, many bars of synthetic data with edge values: NaN
+volume, flat stretches, ties within 1e-10, huge/tiny magnitudes, ±0);
+(b) the v6 scripts of `testdata/*.pine` (2,520 files; 1,237 v6) restricted to
+the phase's features, using the bars their JSON fixtures carry; (c) the
+scripts in `web/tests`; (d) the user's notification rules on captured stocks
+(`tools/capture-engine.cjs`, `twstock pine-notify-measure`), run locally and
+never committed. A script that the Rust front end does not yet support is
+skipped with a reason, and the skip count is reported per phase.
+
+### Phase 0: oracle and plumbing
+
+- `pine-rs/tools/dump-transpiled.mjs` (§0.3), a batch runner that returns
+  model, `context.plots` and (opt-in) the L2 trace, and a differ.
+- `pine-host` reads the `execute` message and writes a `model`; `pine-vm` has
+  `Value`, the bar loop and the built-in price series.
+- Verification: the JavaScript engine run twice on the same input gives the
+  same L1/L2 output (flags scripts depending on `Date.now()`, §2.9); an empty
+  `indicator()` script gives the same model in both engines.
+
+### Phase 1: expressions over bars, `plot()`
+
+- Sema: global plain declarations, `:=` and compound assignment, literals,
+  colours as strings, built-in series (`open … hlcc4` with the patched
+  `ohlc4`/`hlcc4` sums, `bar_index`, `time`, `time_close`, `last_bar_index`,
+  `barstate.*`).
+- Operators exactly as §1.9: PineTS re-association, `*` → `pine_multiply`
+  except `*=`, `/` always fractional, `%`, unary minus/plus, string `+` with
+  the 40960 limit, comparisons with the inclusive 1e-10 tolerance and the v6
+  na rules (and native comparisons in loop headers later), `and`/`or` with
+  JavaScript value semantics and laziness, `not`, `?:` lazy.
+- `na`, `na()`, `nz()`, `int()`, `float()`, `bool()`, `math.*` (Java libm,
+  `math.round` both forms, `max/min/abs/sign/avg/sum…`).
+- `plot(series, title, color, …)` into `context.plots` and the model's series.
+- Verify (L1, L3): generated expression scripts (depth ≤ 6, int/float/na/bool
+  mixes) × synthetic bars; corpus scripts made of these features only.
+
+### Phase 2: history and persistence
+
+- `x[n]` on variables, built-ins and expressions (records), aliasing views
+  (`nz(c1[1])`), the carry, `beforeStart` (`false` for v6 bools), `var`,
+  `varip` (as `var` in static mode), `once`, tuple declarations,
+  `$.stockHistoryOffset` limits and errors, the history analysis and store
+  sizing of §2.6.
+- Verify (L2): slot-by-slot trace on generated scripts with literal and
+  dynamic offsets, offsets inside conditional blocks, `var` re-assignment
+  patterns; the RE10007/RE10008 texts.
+
+### Phase 3: control flow
+
+- `if`/`else` statements, if-expressions (IIFE scopes; v6 bool `false`
+  default; string `na` → `""`; carry-if), `switch` with and without
+  discriminant (bool switch default `false`), `for … to … by`, `for … in`
+  (both forms, live iteration), `while`, `break`, `continue`, loop values
+  (`__result`), `var` loop initialisers (pending), block-local slots,
+  `prunePineLoopWrites`, `stockLoopStep` errors, the loop deadline.
+- Verify (L2): generated control-flow scripts; corpus scripts with loops;
+  a loop that times out in JavaScript is reported, not compared.
+
+### Phase 4: user functions
+
+- Declarations, `_fnN` ids, call paths and frames (§2.5), argument series
+  (`$argument_k`), captured external history at function entry, default
+  arguments, returns (tuples, implicit na), methods (static dispatch and the
+  `callMethod` fallback), overload renaming and specialisation, field guards
+  on na objects.
+- Verify (L2 keyed by path): functions with `var`s and `x[n]` called from
+  several sites, conditionally, in loops and through wrappers.
+
+### Phase 5: types, objects, strings, colours
+
+- UDTs (`new` with defaults, NaN numeric fields, `false` bool fields, field
+  guards, `copy`, field history), enums (titles), arrays/maps/matrices (the
+  operations the corpus uses first; v6 negative indices, error codes, slice
+  views, iteration), strings (`str.*` with UTF-16 semantics, `str.tostring`
+  and `str.format` with the Java `DecimalFormat` rules), colours
+  (`color.new/rgb/from_gradient`, constants, tint folding).
+- Verify (L1 with label texts, L2): generated scripts that print values into
+  labels; error-path scripts.
+
+### Phase 6: the core `ta.*`
+
+- Per-site state in the executing frame (§2.7): `sma`, `ema`, `rma`, `wma`,
+  `change`, `mom`, `roc`, `crossover`, `crossunder`, `cross`, `highest`,
+  `lowest`, `highestbars`, `lowestbars`, `stdev`, `variance`, `dev`,
+  `valuewhen`, `barssince`, `cum`, `rsi`, `tr`, `atr`, `rising`, `falling`,
+  `fixnan`, then the rest of the built-ins the user's scripts call (about 60
+  for MuPan V2.8).
+- Verify: per-function differential tests over random arguments (lengths 0,
+  1, negative, fractional, na, > 5000) and random sources with NaN/±Inf runs,
+  calls under `?:`/`and`/`or`, in loops (same-bar re-evaluation), in
+  functions called from several paths; then real stocks.
+
+### Phase 7: outputs and the notification contract
+
+- `label.*` (defaults, style codes, setters/getters, `delete`, collection at
+  `max_labels_count + 5`), `plotshape`/`plotchar`/`plotarrow` records and the
+  marker-to-label conversion, `alertcondition` records, `bgcolor`, `fill`,
+  `hline` (model only), `lastBarLabels`, `'腳本沒有輸出'`.
+- Dead-code removal (§1.11.4), which decides whether unused drawings exist and
+  whether errors in unused code fire.
+- Runtime error texts with frames.
+- Verify (L1): the whole model and the `ScreenResult` of the notification job
+  on captured stocks; the label order.
+
+### Phase 8: front-end parity
+
+- The compile checks of `pine-booleans.ts`, `pine-overloads.ts`,
+  `pine-format-diagnostics.ts`, `pine-declaration.ts`, `pine-request-rules.ts`
+  (v6 parts), the plot budget, with PineTS's message text and position.
+- Verify: accept/reject and message on the whole corpus plus mutated scripts
+  (the parser's fuzzer, `tools/parse-fuzz.mjs`, extended to type errors).
+
+### Phase 9: market scale
+
+- The user's rules that use no `request.*` on every stock and date of a
+  replay set; performance (expect ≥ 20× on rule-sized scripts) and memory
+  (stores sized by §2.6).
+- Exit criterion of M2: every result identical, or explained by an entry of
+  §5 that the user accepted.
+
+---
+
+## 4. Known traps (the checklist)
+
+Each entry is behaviour of the JavaScript engine that a straightforward Pine
+implementation would get wrong. "Probe" means verified by running
+`web/dist/pine-runtime.js` (§0.3) on 2026-12-21. The Rust code implementing an
+entry should cite its number.
+
+### 4.1 Expressions and operators
+
+| # | Trap | Source |
+|---|---|---|
+| T1 | **Re-association.** A right operand of the same precedence is not parenthesised for `+` and `*`: `a + (b + c)` → `(a + b) + c`, `a + (b - c)` → `(a + b) - c`, `a * (b * c)` → `(a * b) * c`, `a * (b / c)` → `(a * b) / c`. `-`, `/`, `%` (and `%` under `*`) keep their parentheses. Lower the AST the same way before anything else. Probe. | `PTS/transpiler/pineToJS/codegen.ts:1578-1590`; `pine-direction-build.ts:86-87` |
+| T2 | `*` is `pine_multiply` (finite overflow → NaN); `*=` is a raw product (→ ±Inf). | `pine-execution-build.ts:475-488` |
+| T3 | Comparisons: tolerance `abs(a-b) <= 1e-10` (inclusive); `Inf == Inf` is false; v6 na operand → `false`, or `false` substituted when the other side is a boolean; non-numbers compare with `===`. **Native** comparisons (no tolerance) in `for` headers and `while` conditions, in `switch` arm matching (`===`) and inside the built-ins (crossover etc.). | `pine-execution-build.ts:96-118`; `MainTransformer.ts:180-203` |
+| T4 | Else-less if-expressions: simple branches → **`null`** (acts as 0 in arithmetic, na for `na()`, null when plotted); statement branches → **`false`** for any type; bool type → `false`; string branches that are literally `na` → `""`. | `pine-booleans.ts:667-676`; `codegen.ts:962-975, 1150-1160, 1274-1283, 1363-1372`; probes |
+| T5 | **Carry-if**: `x = if c ⏎ v` (no else, int/float/bool) with any `x[k]`, literal `k > 0`, becomes `var x = na/false; if c: x := v` and keeps its last value. | `pine-booleans.ts:570-631`; `pine-execution-build.ts:437-446` |
+| T6 | `and`/`or` return JavaScript operand values (`NaN && x` is NaN), not booleans; right operand lazy in v6. | `LazyOperandPass.ts:95-100` |
+| T7 | **History of a JavaScript local.** `for` counters and `for … in` elements are JS locals: `i[1]` is `i[1]` on a number → `undefined` (probe: `s += i[1] + f(close)` plots na). Locals declared inside IIFE bodies (switch arms, if-expressions not in a declaration) are JS `let`s and `t[1]` reads `$.get($.let.t, 1)` → `undefined` (probe). `$.get(scalar, n)` returns the scalar and ignores `n`. | `ScopeManager.ts:585-597`; `Context.class.ts:858-887` |
+| T8 | `int` is a double: `/` fractional in v6, `int()` truncates, `1` and `1.0` print the same, overflow follows doubles. | `PTS/transpiler/index.ts:186-188` |
+| T9 | **Enums are their title strings** (`Dir.up` is `"Up"`); members with equal titles are equal; `str.tostring` prints the title. | `parser.ts:733-776`; probe |
+| T10 | **No 10-decimal rounding anywhere.** Upstream PineTS rounds `precision()` results, `$.set`, function returns and `ta.sma`; the site removed all of it (the TS source is misleading here). | `pine-math-build.ts:20-21`; `pine-execution-build.ts:468-472, 639-640` |
+| T11 | `hl2/hlc3/ohlc4/hlcc4` are `(h+l)/2`, `(h+l+c)/3`, `(o+h+l+c)/4`, `(h+l+2*c)/4`, left to right. | `pine-worker-build.ts:319-328` |
+| T12 | **±Infinity is na** for `na()`, `nz()`, `fixnan`, windows, `ema`, `rma`, `cum`, plots — but not for comparisons and arithmetic. `""` is na for `na()`. | `pine-execution-build.ts:146-153`; `pine-window-build.ts:50-71` |
+| T13 | `math.round(x)` = `sign(x) * Math.round(abs(x))` (half away from zero; `Math.sign(-0)` is `-0`); `math.round(x, n)` rounds half away from zero on the **shortest decimal digits** (`-1.005` → `-1.01`). JS `Math.round` (half up towards +∞) is used inside built-ins (colour alpha). | `math/methods/round.ts`; `pine-moments.ts:74-90` |
+| T14 | `math.exp/log/log10/pow` are java.lang.Math with ±Inf → NaN; `sin…atan` java without the wrapper; `todegrees` = `x*180/π`. Other `Math.pow/exp/log` calls inside built-ins are V8's. | `pine-execution-build.ts:119-127`; `pine-math-build.ts:9-23` |
+| T15 | String `+`/`+=` longer than 40960 UTF-16 units throws; checked only where the `+` survives dead-code removal. | `pine-execution-build.ts:491-516, 563-568` |
+
+### 4.2 Variables, history, scopes
+
+| # | Trap | Source |
+|---|---|---|
+| T16 | **Carry-forward.** Every series of every frame gets a new slot each bar holding the previous value, whether or not its declaration ran. `x[1]` in a block that ran two bars ago reads the value carried through the skipped bar. | `PineTS.class.ts:1387-1410`; probe |
+| T17 | A series starts at its first execution: older offsets read `beforeStart` (NaN, `false` for v6 bools). | `Series.ts:9-24`; `Context.class.ts:695-744` |
+| T18 | `x[na]` is `x[0]`; fractional offsets truncate; negative offsets and offsets above 5000 (10000 for the built-in price/time series) throw RE10008/RE10007 at run time, also for literals. | `Series.ts:9-24`; `pine-request-rules.ts:229-240`; `pine-execution-build.ts:221-230` |
+| T19 | `$.param` aliases a series argument (no copy): `nz(c1[1])` is a view of `c1`; a computed argument is a record keyed by the site. A string argument is returned as is (no history) except for namespace history reads. | `Context.class.ts:825-850`; `pine-strings-build.ts:72-75` |
+| T20 | `(expr)[n]` records `expr` **eagerly** ahead of the statement, even in a lazy operand; in an `else if` condition, ahead of the whole `if`. Plain calls in lazy operands stay lazy. | `ExpressionTransformer.ts:591-640`; `ScopeManager.ts:652-664` |
+| T21 | `var` initialisers: the hoisted parts (calls, records) run on **every** bar (a `ta.sma` in a `var` initialiser updates its state every bar); only the final value is used once. Drawing constructors in `var` initialisers are thunked (first bar only). A loop initialiser stays *pending* until it yields a value. | `Context.class.ts:752-796`; `pine-execution-build.ts:614-636, 935-944`; probe |
+| T22 | UDT field history: per-bar instance → the object stored n bars ago *as it is now*; `var` instance → a per-bar record of the field. | `ExpressionTransformer.ts:222-260` |
+| T23 | Tuples from an `if` that produced nothing are `[NaN, …]`, bool slots included (`str.tostring(b)` is `"NaN"`, probe). | `Context.class.ts:680-688` |
+
+### 4.3 Functions and call sites
+
+| # | Trap | Source |
+|---|---|---|
+| T24 | State (frames, `var`s, argument series, built-in states, records) is per **call path**: same function from two sites (or via two callers) → independent; same site in a loop → shared. Frames live for the whole run and are carried every bar. | `Context.class.ts:969-1011` |
+| T25 | Parameters are re-bound to per-path series of argument values (`$argument_k`): `x[1]` is the argument at this path's previous bar, carried when the path was not called. | `pine-execution-build.ts:140-145` |
+| T26 | Inside a function, `bar_index[n]`, `global[n]`, `session.isX[n]` with `n ≠ 0` read a **per-path copy captured at function entry** (`stockScopeFunctionHistory`), while `close[n]` reads the real bar history. | `pine-execution-build.ts:813-861` |
+| T27 | Auto-called built-in variables (`ta.tr`, `ta.obv`, …) and their history use literal ids even inside functions: one state shared by all paths. | `ExpressionTransformer.ts:1495-1530, 541-560` |
+| T28 | A function falling off the end returns NaN (`undefined` → NaN in `$.call`); an IIFE falling off returns `undefined`. | `pine-execution-build.ts:328-339` |
+| T29 | Overloads are renamed and untyped callers cloned per argument signature; with no match the built-in method of the same name wins. | `pine-overloads.ts:85-373` |
+
+### 4.4 Built-ins
+
+| # | Trap | Source |
+|---|---|---|
+| T30 | A built-in call site only sees bars on which it ran (lazy operands, untaken branches, uncalled functions). Windows hold only those values: **no first-call backfill** for `sma/stdev/variance/highest/lowest/*bars/median/mode/vwma/correlation/math.sum/pivots/stoch/wpr` and `ta.change` (v6); **backfill still present** for `wma`, `dev`, `linreg`, `rci`, percentiles. | `pine-worker-build.ts:1046-1051`; `pine-window-build.ts:13` |
+| T31 | Same-bar repeat calls recompute from the bar's starting state (last call wins), except cross/rising/falling (switch permanently to a series walk) and percentiles (accumulate). | `naAware.ts:13-29`; `percentileArray.ts:40-71` |
+| T32 | Window sums are double-double prefix sums from the site's first push, never rebased. | `history.ts:87-186` |
+| T33 | `ta.ema`: compensated seed `(sum + residual)/n`, then `prev + α(x - prev)`; non-finite input → NaN, state kept. `ta.rma`: plain seed, `(prev(n-1)+x)/n`. `ta.rsi`: 1e-10 thresholds. | `pine-window-build.ts:53-68`; `pine-math-build.ts:25-31` |
+| T34 | `ta.crossover/crossunder/cross`: first evaluation `false`; previous pair = the site's last valid pair; plain comparisons; `cross` skips ties. | `naAware.ts:66-104`; `pine-window-build.ts:19-25` |
+| T35 | `ta.highest/lowest` warm up by **bar index** (`idx < len - 1` → NaN); `ta.barssince` counts **calls**; `highestbars` can return `-0`. | `highest.ts`; `pine-worker-build.ts:1056-1066` |
+| T36 | `ta.tr` defaults to `handle_na = false` (NaN on bar 0); `ta.atr` uses `high - low` on bar 0. | `pine-direction-build.ts:81`; `atr.ts` |
+| T37 | `ta.change(bool)` returns a number. | `change.ts`; probe |
+| T38 | `fixnan` and `timeframe.change` commit state only when `barstate.isconfirmed` (wall clock). | `pine-execution-build.ts:154-168`; `pine-worker-build.ts:826-839` |
+| T39 | `ta.dmi`/`ta.supertrend` are the site's (`wilder()` holds through NaN; supertrend 0/1 at bar 0, direction 1 until `idx >= length`). | `pine-direction.ts`; `pine-direction-build.ts` |
+| T40 | Arrays: v6 negative indices; live `slice` views; numeric `includes` with tolerance; `array.from` of ints is an int array (`join` truncates); RE10045/10052/10108; `map.size(na)` = 0. | `pine-collections-build.ts`; `TypeInferencePass.ts:249-251` |
+| T41 | UDT fields without defaults: numbers NaN, strings `""`, v6 bools `false`, **everything else `undefined`**. | `pine-worker-build.ts:807-811`; `Core.ts:517-615` |
+
+### 4.5 Strings, colours, time
+
+| # | Trap | Source |
+|---|---|---|
+| T42 | `str.tostring(x)`: 10 fraction digits **half-even on the exact binary value**, from JS shortest digits; `1e21` → `1E21`; `-0` → `0`; NaN → `"NaN"`. Patterns: Java `DecimalFormat`, **half-up on the shortest digits**. `format.price`/`format.inherit` print `"price3"`/`"inherit3"` for 2.5. `format.mintick` snaps to the tick grid. | `numberFormat.ts:10-177`; `pine-execution-build.ts:862-878`; probes |
+| T43 | `str.format`: `MessageFormat`, `#,##0.###` half-even; dates/times in UTC. `array.join` of floats: Java `Double.toString`. | `Str.ts:176-245`; `pine-strings-build.ts` |
+| T44 | Strings are UTF-16; `str.trim` strips only U+0000–U+0020; `str.substring` uses `Number(x) \|\| 0` and RE10124; `str.replace_all` is literal. | `pine-strings-build.ts:68-110` |
+| T45 | A variable set to `na` holds NaN even when declared `string`; `str.tostring(na)` is `"NaN"`; `na("")` is true. | `Core.ts:79-107`; probe |
+| T46 | Colours: `color.new` transparency not truncated (only tint folding truncates); alpha `Math.round((1 - t/100) * 255)`; `color.rgb` packs with ToInt32 (spill between bytes); upper-case `#RRGGBBAA`. | `pine-colors.ts:6-78`; `pine-booleans.ts:259-354` |
+| T47 | `timestamp("…")`: V8 `Date.parse` heuristics, strings without offset are UTC; v6 rejects `…THH:MMZ`; components: na → 0 and JavaScript `Date` overflow normalisation; Julian correction before 1582. | `pine-timestamp.ts` |
+| T48 | Time zones come from ICU (`Intl`); pin the same tzdata. | `pine-session-clock.ts:12-41` |
+| T49 | `barstate.isrealtime` is true on the last historical bar; `barstate.isconfirmed` compares `closeTime` with `Date.now()`; `last_bar_index`/`last_bar_time`/`time_tradingday` are series. | `Barstate.ts`; `pine-tick-build.ts` |
+
+### 4.6 Program-level rewrites and outputs
+
+| # | Trap | Source |
+|---|---|---|
+| T50 | **Dead-code removal** decides what exists: an unused `var l = label.new(…)` is deleted (no label); errors in removed code never fire; removed loops never time out. Purity table: `pine-unused.ts:15-31, 260-292`. | `pine-unused.ts:749-891`; probe |
+| T51 | for-in write pruning (`if (false)` around unobserved writes to the iterated array). | `pine-loop-writes.ts:31-122` |
+| T52 | Source normalisation (CRLF → LF; `request.seed` rewrite) before parsing; positions refer to the rewritten text. | `pine-seed.ts:51-71` |
+| T53 | Plot values: null for NaN, ±Inf, non-numbers and \|v\| ≥ 1e100; plot keys by title with call-site suffix on collision; integer-like titles sort first. | `Plots.ts:158-170`; `pine-worker-build.ts:180-181` |
+| T54 | Labels: dropped from the model when `x` is not finite or `yloc` is price and `y` is not finite; collection at `max + 5`; final state shown; default colours. | vela `index.js:483-515`; `pine-worker-build.ts:709-719` |
+| T55 | Markers: `plotchar` text frozen at its first call, default char `★`, label text `char + "\n" + text`; shapes skip 0; invisible colour drops the marker; offset from the last data point. | `Plots.ts:229-331`; `pine-worker-build.ts:184-225` |
+| T56 | Error texts (compile and run time) are stored and mailed; they include the bar index, the Chinese line suffix and call frames. | `pine-execution-build.ts:728-743` |
+| T57 | Loop limit is 500 ms of wall clock per loop execution; there is no iteration limit. | `pine-execution-build.ts:1-7, 548-583` |
+
+---
+
+## 5. Open questions
+
+1. **Loop time-outs.** The JavaScript limit is 500 ms of wall clock per loop
+   (T57). The Rust engine will be much faster, so a script that times out in
+   JavaScript will finish in Rust, and an identical result is impossible for
+   it. Proposal: keep a 500 ms deadline in Rust (as a safety net), and let the
+   harness classify a JavaScript time-out as "not comparable". Needs the
+   user's agreement, since the acceptance rule is "every stock identical".
+2. **The wall clock.** `barstate.isconfirmed` (and with it `fixnan`,
+   `timeframe.change`), `timenow` and `pine-clock.ts`'s forecast read
+   `Date.now()`. At what time do notification runs happen relative to the
+   close (is the last daily bar always confirmed)? The host should pass `now`
+   to both engines and captures should record it.
+3. **tzdata.** Which Node/ICU version runs in production (Docker image)?
+   The Rust build must pin the same IANA data.
+4. **V8 `Math.pow/exp/log/hypot`** inside built-ins (not routed to Java): are
+   they bit-identical to fdlibm, i.e. to a pure-Rust port? Needs a vector
+   test like `tools/intel-libm-vectors.mjs`.
+5. **Which built-ins first.** About 60 for MuPan V2.8; the full list of
+   built-ins the user's rules call should be extracted (from the syntax trees,
+   locally) to order phase 6 and the M3/M4 work.
+6. **Recursion.** Pine forbids it; it is not known whether the site rejects
+   it before run time or PineTS runs it (paths growing with depth). A probe
+   decides what the Rust front end does.
+7. **Fractional `ta` lengths** reach float-indexed arrays (`values[1.5]` →
+   `undefined`) in several built-ins; the exact results need probing per
+   built-in before deciding whether sema can reject them (it cannot if the
+   JavaScript engine accepts them).
+8. **`str.format` edge cases**: `{n,date}`/`{n,time}` without a pattern, the
+   `choice` sub-format.
+9. **Compile-error parity.** Must every compile-error text match (it is
+   stored and mailed), or only accept/reject? The design assumes full parity.
+10. **Libraries.** Do any of the user's rules `import` libraries? M2 excludes
+    them; if they do, the linker becomes part of M3.
+11. **Discovery passes and request rows** (§1.13): `requests[].rows` sums
+    reads from discarded passes; the Rust host must reproduce the passes or
+    the counting. To settle in M3.
+12. **`str.tostring(x, format.price)` printing `"price3"`** is a PineTS bug
+    that the Rust engine copies by default; if the user prefers TradingView's
+    behaviour, both engines must change together (and the JavaScript one
+    first).
