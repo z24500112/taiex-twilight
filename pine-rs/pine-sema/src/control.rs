@@ -203,7 +203,15 @@ impl Lowering {
                         }
                     }
                     tails.js.push(self.js_type(e));
-                    let v = self.value(e, Cx::STATEMENT, tail == Tail::Return)?;
+                    // §4 T126: the arms of a switch statement at a
+                    // function's top level return their values through the
+                    // transform of a function's `return` (walked twice).
+                    let twice = tail == Tail::Discard && self.discard_twice;
+                    let saved_twice = self.funcs.return_expr;
+                    self.funcs.return_expr |= twice;
+                    let v = self.value(e, Cx::STATEMENT, tail == Tail::Return);
+                    self.funcs.return_expr = saved_twice;
+                    let v = v?;
                     let tail = if tail == Tail::Discard {
                         Tail::Return
                     } else {
@@ -724,7 +732,18 @@ impl Lowering {
                 }
             }
         }
+        // §4 T126: a switch statement with a discriminant directly in a
+        // function's body (or directly in an arm of one) returns its arms'
+        // values through a twice-walked `return`.
+        let twice_arms = statement
+            && sw.discriminant.is_some()
+            && self.funcs.current.is_some()
+            && (self.scopes.len() == 2
+                || self
+                    .exempt_switches
+                    .contains(&(sw as *const ast::SwitchExpr as usize)));
         let saved_bare = std::mem::replace(&mut self.bare_records, statement && !function_top);
+        let saved_twice = std::mem::replace(&mut self.discard_twice, twice_arms);
         let body = self.iife(Storage::Local, |me| {
             let mut body = Body::default();
             // The discriminant and every arm's test, hoisted at the start.
@@ -818,6 +837,7 @@ impl Lowering {
             Ok(body)
         });
         self.bare_records = saved_bare;
+        self.discard_twice = saved_twice;
         let body = body?;
         Ok(Valued {
             expr: Expr::Block(Box::new(body)),
@@ -1348,6 +1368,32 @@ impl Lowering {
             seen.push(&n.text);
         }
         let init = t.init.pinets_node();
+        // `[m, s, h] = ta.macd(...)`: the built-in returns `[[m, s, h]]` (M2
+        // phase 6, `ta.rs`).
+        // Its arguments re-associated like any expression (§4 T1; phase-6
+        // fuzzer `seed 6` script 313).
+        let reassociated = reassociate(&t.init);
+        if let ExprKind::Call { callee, args, .. } = &reassociated.pinets_node().kind {
+            if let Some(def) = crate::lower::callee_name(callee)
+                .filter(|n| !self.funcs.declared(n))
+                .and_then(|n| pine_std::ta::function(&n))
+            {
+                let (expr, n) = self.ta_tuple_call(reassociated.pinets_node(), def, args)?;
+                if n != arity {
+                    return Err(unsupported(
+                        "a tuple of another size than the built-in returns",
+                        t.init.pos,
+                    ));
+                }
+                return self.finish_tuple(
+                    t,
+                    stmt,
+                    body,
+                    Valued::plain((expr, Ty::Unknown)),
+                    vec![vec![Ty::Float; n]],
+                );
+            }
+        }
         // `[a, b] = f(x)`: the function returns `[[a, b]]`.
         let user = match &init.kind {
             ExprKind::Call { callee, args, .. } => {
@@ -1381,6 +1427,19 @@ impl Lowering {
                 t.init.pos,
             ));
         }
+        self.finish_tuple(t, stmt, body, v, literals)
+    }
+
+    /// The tuple slot and the declared names of a tuple declaration.
+    fn finish_tuple(
+        &mut self,
+        t: &ast::TupleDecl,
+        stmt: &ast::Stmt,
+        body: &mut Body,
+        v: Valued,
+        literals: Vec<Vec<Ty>>,
+    ) -> Result<(), CompileError> {
+        let arity = t.names.len();
         if literals.is_empty() || literals.iter().any(|l| l.len() != arity) {
             return Err(unsupported(
                 "a tuple whose branches are not tuples of its size",

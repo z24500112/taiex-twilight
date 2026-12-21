@@ -180,6 +180,8 @@ pub(crate) struct Functions {
     lowered: Vec<Option<Function>>,
     /// Each function's frame slots.
     slots: Vec<Vec<u32>>,
+    /// Each function's stateful built-in sites (`$$.id + "_taN"`).
+    pub ta_states: Vec<u32>,
     /// The function whose body is being lowered.
     pub current: Option<u32>,
     pub cx: Option<FuncCx>,
@@ -238,6 +240,7 @@ struct Saved {
     in_test: u32,
     in_offset: bool,
     in_param: u32,
+    in_hoisted_param: u32,
     bare_records: bool,
     return_expr: bool,
     new_args_twice: bool,
@@ -617,6 +620,7 @@ impl Lowering {
         let func = self.funcs.lowered.len() as u32;
         self.funcs.lowered.push(None);
         self.funcs.slots.push(Vec::new());
+        self.funcs.ta_states.push(0);
         self.funcs.active.push(name.to_string());
         let saved = self.enter_function(declared, func);
         let result = self.function_body(declared, &types, pos);
@@ -629,6 +633,7 @@ impl Lowering {
             params,
             captures: cx.captures,
             body,
+            ta_states: self.funcs.ta_states[func as usize],
         });
         let spec = Spec { func, ty, tuple };
         self.funcs.specs.insert(key, spec.clone());
@@ -645,6 +650,7 @@ impl Lowering {
             in_test: std::mem::replace(&mut self.in_test, 0),
             in_offset: std::mem::replace(&mut self.in_offset, false),
             in_param: std::mem::replace(&mut self.in_param, 0),
+            in_hoisted_param: std::mem::replace(&mut self.in_hoisted_param, 0),
             bare_records: std::mem::replace(&mut self.bare_records, false),
             return_expr: std::mem::replace(&mut self.funcs.return_expr, false),
             new_args_twice: std::mem::replace(&mut self.new_args_twice, false),
@@ -663,6 +669,7 @@ impl Lowering {
         self.in_test = saved.in_test;
         self.in_offset = saved.in_offset;
         self.in_param = saved.in_param;
+        self.in_hoisted_param = saved.in_hoisted_param;
         self.bare_records = saved.bare_records;
         self.funcs.return_expr = saved.return_expr;
         self.new_args_twice = saved.new_args_twice;
@@ -958,8 +965,11 @@ impl Lowering {
         // `math.pi`, also a branch's) is left uncalled: the function returns
         // the getter function itself (§4 T86, probe).
         if let ExprKind::Member { .. } = &node.kind {
+            // `f() => ta.vwap` too (phase-6 fuzzer `seed 6` script 639).
             if crate::lower::callee_name(node).is_some_and(|n| {
-                pine_std::math_constant(&n).is_some() || pine_std::color_constant(&n).is_some()
+                pine_std::math_constant(&n).is_some()
+                    || pine_std::color_constant(&n).is_some()
+                    || pine_std::ta::function(&n).is_some_and(|d| d.getter.is_some())
             }) {
                 return Err(unsupported(
                     "a function returning a constant getter (the getter function itself)",

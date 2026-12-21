@@ -511,6 +511,36 @@ double-double prefix included); the catalogue records, per built-in, which
 of the three repeat-call behaviours it has (recompute, shared walk,
 accumulate) and whether it backfills.
 
+Completed in M2 phase 6 (read from the pretty-printed bundle — `acorn` +
+`astring` over `web/dist/pine-runtime.js`, the `ta` factories `RW` … `dY`
+and their helpers `wr`/`ux`/`td` (windows), `Os` (carried history), `Ku`
+(carried ring), `VS`/`ub`/`jS` (cross and trend), `xm` (percentiles),
+`ox`/`hm` (mode), `dp`/`Zf`/`Jf` (`pine-direction.ts`); then the fuzzer):
+
+- **Arguments.** Every argument is `ta.param(x, n, 'pN')` (`AG`; `math.sum`
+  uses `math.param`, the same here): a variable's, a parameter's or a
+  price series' `Series` is passed as is (`n` makes a view, whose
+  `beforeStart` is NaN), anything else is a record of the value (strings
+  and booleans too, no `typedSeries`). No entry capture inside functions
+  (`stockScopeFunctionHistory` rewrites `$.param`, not `ta.param`).
+  Named arguments are moved to their parameter (`["source", "length"]`
+  tables of the bundle, line ~42340 of the pretty print). `fixnan(x)` takes
+  a `$.param` argument and runs in place (`fixnan(p24, "fixnan#0")`).
+- **Bar protocol** as above for every state; the exact rules of each
+  built-in are in `pine-std/src/ta.rs` beside its port (cited by the
+  bundle's name). Notable ones: `fixnan` replaces NaN only (±Infinity
+  passes, correcting T12); `ta.change(bool)` stores `Number(x)` and returns
+  `x - h.at(n)`; the windows of `wr` push finite numbers only (a boolean is
+  not `Number.isFinite`); `ta.dev`, `ta.cci` take the mean from that window
+  but the deviations from the carried history (NaN kept); `ta.stoch` keeps
+  its previous value through a NaN result; `ta.cci` repeats its previous
+  value (0 at first) on a zero deviation; `ta.obv` is NaN on bar 0.
+- **History read back** (a source store kept whole, `store::FULL_HISTORY`):
+  the first-call backfill of `Os` (`ta.roc`, `dev`, `cci`, `alma`, `cog`,
+  `wma`, `hma`'s two WMAs, `linreg`, `percentrank`, the percentiles,
+  `swma` through `Ku`'s `wH`), the series walks of the shared cross and
+  trend sites, `math.sum` with a fractional length.
+
 ### 1.8 Types and values
 
 #### 1.8.1 Numbers: int and float
@@ -1233,6 +1263,25 @@ The rules each state must copy (seeding, warm-up, na handling, summation
 order, what a second call on the same bar does) are in §1.7 and §4; each
 built-in's implementation cites the PineTS function and the patch it copies.
 
+**As implemented (M2 phase 6).** `Expr::Ta { f, site, state, main, args }`
+(`pine-vm/src/ir.rs`): the arguments are `TaArg { source, offset, dynamic }` (a
+literal offset, or a checked computed one, T114) with
+`TaSource::Series` (a price series), `Slot` (a variable's or parameter's
+store), `Record` (a value recorded in its own store, the `pN` record) or
+`Value` (no history: `fixnan`'s `$.param` value, a hoisted getter). The
+interpreter evaluates and records the arguments in order, takes the site's
+state out of the running frame (`Frame.ta`, or the script's `Vm.ta` when
+`main`: the built-in variables every path shares), calls the built-in with a
+`TaCall` (`pine-vm/src/ta.rs`: the bar, the site, the state as
+`Option<Box<dyn Any>>`, the arguments as `TaSeries` views implementing
+`L.get`) and puts the state back. `Program.ta_states` and
+`Function.ta_states` size the state vectors; sema allocates a state per
+written call in the function being lowered (`pine-sema/src/ta.rs`), so a
+state is per (call path, site) exactly like `$$.id + "_taN"`. The built-ins
+and their catalogue (`TaDef`: parameters, accepted kinds, result type,
+which arguments' history they read, the call's shape) are
+`pine-std/src/ta.rs`.
+
 ### 2.8 Exact floating point
 
 - Rust never contracts `a*b+c` into an FMA unless asked; never call
@@ -1526,6 +1575,36 @@ skipped with a reason, and the skip count is reported per phase.
   1, negative, fractional, na, > 5000) and random sources with NaN/±Inf runs,
   calls under `?:`/`and`/`or`, in loops (same-bar re-evaluation), in
   functions called from several paths; then real stocks.
+- **Done** (the code read from the pretty-printed bundle, §1.7; then
+  probes and the fuzzer): `pine-std/src/ta.rs` (the built-ins and their
+  catalogue `TaDef`), `pine-sema/src/ta.rs` (binding, `ta.param`
+  arguments, states per site, getters, tuples), `pine-vm/src/ta.rs` and
+  `Expr::Ta` (§2.7), `store::FULL_HISTORY`. Supported: `ta.sma ema rma wma
+  change mom roc crossover crossunder cross highest lowest highestbars
+  lowestbars stdev variance dev valuewhen barssince cum rsi tr atr rising
+  falling vwma swma hma alma linreg macd bb bbw kc kcw stoch cci mfi
+  supertrend dmi sar pivothigh pivotlow percentrank
+  percentile_linear_interpolation percentile_nearest_rank median mode
+  range correlation cog tsi wpr cmo max min rci`, the built-in variables
+  `ta.tr obv accdist nvi pvi pvt wad iii wvad vwap` (and `ta.vwap(source[,
+  anchor[, stdev_mult]])`), `fixnan`, `math.sum`; named arguments; the
+  tuple ones in tuple declarations. Traps T112–T128 (§4.10).
+  Verification: `tools/gen-phase6.mjs` through `fuzz-phase23.mjs
+  --generator gen-phase6.mjs --trace`, `tools/stocks-phase6.mjs` on the
+  captured stocks; results in `tools/README.md`. Not supported yet
+  (refused with a position, or at run time with `not supported yet`):
+  `ta.pivot_point_levels`, a `ta.*` call in a loop header, a
+  computed history offset on a local or in a function's twice-walked
+  `return` (T114), `time`,
+  `time_close`, `last_bar_index`, `last_bar_time` as `ta.*` arguments, the
+  history of a built-in variable (`ta.obv[1]`), a stateful built-in
+  variable written as an argument outside a statement of the script body
+  or inside an argument's expression (T113), named arguments that leave a
+  gap, `ta.vwap()` with parentheses and no source, `ta.change(bool)` as a
+  condition (T115), momentum calls and `ta.rsi` lengths whose types the
+  type checker would refuse (T122), `ta.mode`/`ta.percentrank` of a
+  fractional length (T120), `ta.vwap` sessions in a time zone other than
+  UTC, `UTC±h[:mm]` and `Asia/Taipei` from 1980 (T125).
 
 ### Phase 7: outputs and the notification contract
 
@@ -1579,7 +1658,7 @@ entry should cite its number.
 | T9 | **Enums are their title strings** (`Dir.up` is `"Up"`); members with equal titles are equal; `str.tostring` prints the title. | `parser.ts:733-776`; probe |
 | T10 | **No 10-decimal rounding anywhere.** Upstream PineTS rounds `precision()` results, `$.set`, function returns and `ta.sma`; the site removed all of it (the TS source is misleading here). | `pine-math-build.ts:20-21`; `pine-execution-build.ts:468-472, 639-640` |
 | T11 | `hl2/hlc3/ohlc4/hlcc4` are `(h+l)/2`, `(h+l+c)/3`, `(o+h+l+c)/4`, `(h+l+2*c)/4`, left to right. | `pine-worker-build.ts:319-328` |
-| T12 | **±Infinity is na** for `na()`, `nz()`, `fixnan`, windows, `ema`, `rma`, `cum`, plots — but not for comparisons and arithmetic. `""` is na for `na()`. | `pine-execution-build.ts:146-153`; `pine-window-build.ts:50-71` |
+| T12 | **±Infinity is na** for `na()`, `nz()`, windows, `ema`, `rma`, `cum`, plots — but not for comparisons and arithmetic, and not for `fixnan`, which replaces NaN only (M2 phase 6, the bundle's `fixnan`: `i == null \|\| Number.isNaN(i)`). `""` is na for `na()`. | `pine-execution-build.ts:146-153`; `pine-window-build.ts:50-71` |
 | T13 | `math.round(x)` = `sign(x) * Math.round(abs(x))` (half away from zero; `Math.sign(-0)` is `-0`); `math.round(x, n)` rounds half away from zero on the **shortest decimal digits** (`-1.005` → `-1.01`). JS `Math.round` (half up towards +∞) is used inside built-ins (colour alpha). | `math/methods/round.ts`; `pine-moments.ts:74-90` |
 | T14 | `math.exp/log/log10/pow` are java.lang.Math with ±Inf → NaN; `sin…atan` java without the wrapper; `todegrees` = `x*180/π`. Other `Math.pow/exp/log` calls inside built-ins are V8's. | `pine-execution-build.ts:119-127`; `pine-math-build.ts:9-23` |
 | T15 | String `+`/`+=` longer than 40960 UTF-16 units throws; checked only where the `+` survives dead-code removal. | `pine-execution-build.ts:491-516, 563-568` |
@@ -1734,6 +1813,35 @@ in `pine-sema/tests/phase5.rs`.
 | T109 | **`str.format_time(time, format, timezone)`** (`R_`): a na time is 0 (the epoch), a missing format `yyyy-MM-dd'T'HH:mm:ssZ`, a na one `""`; a missing zone is `syminfo.timezone` (the `execute` message's `market.symbolInfo.timezone`, now in `State::syminfo`) when `lT` accepts it, else `"UTC"`; a na zone is `""` (invalid). The pattern (`AQ`) is Java `SimpleDateFormat`'s letters `GyMdkHmsSEDFwWahKzZYuXL` (another letter, `XXXX` or an open quote: ``Invalid `format` value for the str.format_time() function: `…`.``; `''` is a quote, in quotes too), over the proleptic Gregorian calendar with the US weeks (`w`, `W`, `Y`: weeks from Sunday, week 1 holds January 1st); `z` is the zone's short name (`zzzz` long), `Z` `+0800`, `X`/`XX`/`XXX` `+08`/`+0800`/`+08:00` or `Z` at offset 0. Zones (`lT`): `Z` (`UTC`), `UTC…` read as `GMT…`, `GMT`/`UT` (`GMT`, `Greenwich Mean Time`), `GMT±h[h][[:]mm]`, `GMT±hh:mm:ss`, `GMT±hhmmss` up to 18 hours (named `GMT+05:30`; zero is `GMT`; beyond: ``Incorrect `timezone` value …``), or an IANA name resolved through `Intl` with the bundle's name table. Only `Asia/Taipei` is modelled (`CST`, `Taipei Standard Time`, +08:00 at 1970-01-01 and from 1980 on; another time is refused at run time); other IANA names are refused (a literal one by the compiler), named arguments too. `str.format`'s `{n,date,pattern}` and `{n,time,pattern}` format a finite number with the same `R_` in `"UTC"` (the pattern as written, a leading space kept); without a pattern, or of another value, the placeholder stays as written. | `R_`, `AQ`, `lT`; probes |
 | T110 | **Functions returning objects and arrays** need nothing special at run time (a `var` one inside the function is the same object every call, a per-bar one new), but the transformer marks variables as objects **by name** (`markVariableAsUdtInstance`) only when `Wp` types the declaration: `T.new(...)`, `T.copy(...)`, a call of a function whose returned expressions all are (`getFunctionReturnType`, to a fixed point), a conditional of two of one type, or a declaration annotated with the type. `o = make()` with `make` returning a local variable, `c = o.copy()` (a method call) and `x = cond ? T.new() : na` are untyped: `h = c.a[1]` is then `$.init(h, $.get(c, 0).a, 1)`, which is the current value (`init` ignores the index of a number), while a typed one reads the history; the history of an untyped object's field is refused (`js_object_names`, `udt.rs`; the copy case was wrong before). Arrays returned by a function are not typed by name (`zx`): their method calls are the optional form (T91). Maps and matrices returned by a function are refused. | `Wp`, `AJ`, `zx`; probes |
 | T111 | **V8's longest string** is 2^29 − 24 UTF-16 code units: a built-in producing a longer one throws `RangeError: Invalid string length`, reported as that bare message. `+` stops far earlier (40960, `stockCheckStringLength`), but `str.tostring` of an array that holds its own earlier text, `str.format`, `array.join`, `str.replace`/`replace_all` (an empty target inserts between every character) can grow exponentially; the Rust engine checks their results (`string::limited`; an array's text is measured before it is built, so no string JavaScript could not hold is allocated; large comparison `seed 5` script 578, where Rust had kept going until the oracle's timeout and then aborted on memory). | probe; V8 `String::kMaxLength` |
+
+### 4.10 Stateful built-ins (found in M2 phase 6)
+
+Read from the pretty-printed bundle and probed with
+`pine-rs/tools/dump-transpiled.mjs`, then the fuzzer (`tools/gen-phase6.mjs`);
+implemented in `pine-std/src/ta.rs`, `pine-sema/src/ta.rs`,
+`pine-vm/src/ta.rs`; tests in `pine-sema/tests/phase6.rs`. T112, T116–T119,
+T126–T128 are earlier phases' behaviour the phase-5 and phase-6 fuzzers
+met.
+
+| # | Trap | Source |
+|---|---|---|
+| T112 | **`stockValidatePineStrings` walks the whole tree** (stage 6, after the type checks): a `str.repeat` whose `repeat` — the named argument, else the second positional one — is a negative number literal or `-literal` is CE10039 (no position) even in a function or method that is never called, or in a field default. The Rust check runs once lowering succeeded (`check_string_repeats`, `lib.rs`); it no longer happens in `builtin_checks` (phase-5 fuzzer `seed 55` script 18). | `web/pine-strings-build.ts:127-153`; fuzzer |
+| T113 | **A built-in variable of `ta` written as an argument itself** (`ta.sma(ta.accdist, 3)`, `nz(ta.pvt)`, `plot(ta.obv)`) is hoisted with the site's key (`const temp_1 = ta.accdist("_ta0")`), out of lazy operands, blocks, loops, IIFEs **and function bodies** to the script body's statement that encloses it (it runs on every bar that statement runs); anywhere else it is `ta.accdist()` in place, whose state is the script's single key (`"accdist"`, `"nvi"`, `"pvi"`, `"pvt"`, `"wad"`, `"vwap_0"`). `ta.obv` ignores the key: one state for the whole script. The Rust engine refuses a stateful one written as an argument anywhere but in a statement of the script body, and inside an argument's expression (`ta.sma(ta.wad * 2, 3)`); `ta.tr`, `ta.iii`, `ta.wvad` have no state (phase-6 fuzzer `seed 61` scripts 145, 190). | probes; fuzzer |
+| T114 | **`ta.param`** passes a variable's, a parameter's or a price series' `Series` itself (no entry capture in functions, unlike `$.param`); a written offset makes a view whose `beforeStart` is NaN; a computed one is `$.stockHistoryOffset(...)` hoisted apart (a dead-code unit of its own, T79) whose value is passed as is (`ta.param(close, temp)`: na is the series itself, a fraction a view that `get` truncates); the history of a literal `(1.5)[k]` is `ta.param(1.5, k)`, a record of it; anything else (strings and booleans included) is a record with NaN `beforeStart`. In the lazy operands of a function's own `return` (walked twice, T84) a parameter or a price series is `ta.param($.get(x, 0), k)`: a record of its current value, viewed `k` back. `time`/`time_close` are `time.__value` (refused), `last_bar_index`/`last_bar_time` too. | probes |
+| T115 | **`ta.change(bool)` is typed float by the `?:` check** (`Cannot call "operator ?:" with argument "expr0"=…`), while `typeOf` gives the source's type (`momentumCall`): the Rust static type is float, so a condition made of it is refused (phase-6 fuzzer `seed 6` script 14). | fuzzer |
+| T116 | **`c := color.new(c, t)` folds**: `pine-booleans.ts` scans an assignment's value before it marks the target written, so the tint folding of T89 still sees `c` constant there (only later uses see it `series`). The Rust lowering marks it after lowering the value (phase-6 fuzzer `seed 6` script 27). | fuzzer |
+| T117 | **`array.mode`** counts in a JavaScript `Map`, whose key `-0` is `+0`: the mode of `[-0, 0]` is `+0` (T105; phase-5 large comparison `seed 302` script 69). | `BV` in the bundle; fuzzer |
+| T118 | **The constant checks walk `for … in` bodies too** (`x / -0.0` in one is `Division by zero`; phase-6 fuzzer `seed 6` script 213). | fuzzer |
+| T119 | **T84's capture of a global passed as is** happens for a user call in the inline record of a lazy call (`c ? color.rgb(300, f(arr), 0, 0) : x` captures `arr`), not inside a hoisted record's expression (`color.param(c ? g(a) : x)`, T84): the Rust lowering counts the hoisted records apart (`in_hoisted_param`; phase-6 fuzzer `seed 6` script 61). | fuzzer |
+| T120 | **The windows** (`wr`): only finite numbers are pushed (`Number.isFinite`, no coercion: a boolean is not); a length that is not `>= 1` gives NaN without pushing; `"bars"` mode (`highest`, `lowest`, `*bars`, `pivot*`, `stoch`, `wpr`) is ready from bar `length - 1` on with `min(length, size)` values, `"values"` mode when `size >= length`; the extremes are the newest among equal values (the monotonic deques pop equal values); a fractional length reads its window from `ceil(end - length)`, and an array made of it (`values()`: `stdev`, `variance`, `bb`, `bbw`, `correlation`) is `Invalid array length`; `median` of a fractional length is `undefined` (`hm.sync` reads fractional indices), `mode`'s and `percentrank`'s are refused at run time. | `wr`, `ux`, `dm`, `hm` |
+| T121 | **The carried histories** (`Os`): `push(idx, value, length, series)` fills the bars the site skipped with its last value (at most `max(5000, 2 (length + 1))`, NaN for a na length: none) and backfills from the source series on the first call (same bound) unless no series is passed — `ta.change`/`mom` in v6 pass none, `roc`, `dev`, `cci`, `alma`, `cog`, `wma` (with `uY`: non-finite values replaced by the last one), `linreg`, `percentrank`, the percentiles do; values are `Number(x)` (`null`/`undefined` NaN). `ta.dev`/`ta.cci` take the mean from the window of finite values but the deviations from the carried history (NaN kept); `cci` repeats its previous value (0 at first) on a zero deviation. | `Os`, `YW`, `DW` |
+| T122 | **Momentum lengths** (`G_`, v6): na is RE10003 `… in the ''change'' function. It must not be na` (no period), `<= 0` RE10001 `… (L) … It must be > 0.`, `> 5000` RE10004 `The 'change' / 'mom'->'change' / 'roc'->'offset' function references too many historical candles (L), the limit is 5000.` — `roc` of a price written as is (`directPrice`, `_stockRocPrice`) says `The roc function …`; the error names the `#main()` frame at once. `ta.mom` is `ta.change` of the same site (its wrapper runs twice, the inner one without frame). `ta.range`, `ta.percentrank` (and the percentiles, but na passes) have the same RE10003/RE10001 checks (`$0`). The type checker's CE10123 on a momentum call (source not float/int/na — bool for `change` —, length not int/na) and on `ta.rsi`'s and `ta.rci`'s length (not a simple int) are refused unless the types are known to pass. | `G_`, `$0`, `validateMomentum` |
+| T123 | **Repeated calls on one bar**: every state recomputes from the bar's committed part (`t.idx > lastIdx`), but the cross and trend sites switch for good to walking the sources' histories when called twice in one tick (`VS`), the percentiles accumulate (`xm` rolls back only on a new tick), and `ta.macd`'s signal EMA runs only on bars where the MACD line is a number. | `VS`, `xm`, `hG` |
+| T124 | **`ta.supertrend` / `ta.dmi`** keep `{index, previous, current}` per site (`pine-direction.ts`): the factor of the first call is kept; a non-positive factor or ATR length on the first call is the plain `Error on bar N: Invalid value of the 'factor' argument (X) in the ''supertrend'' function. It must be > 0.`; `x \|\| 0` for the previous bands. `ta.stoch` keeps its previous value through a NaN result (`S_`), `ta.obv` is NaN on bar 0, `ta.pvt` NaN on bar 0. | `Jf`, `Zf`, `ZG` |
+| T125 | **`ta.vwap`**'s sessions are the calendar days of the bar's open time in `syminfo.timezone` (`Ll`: UTC, `UTC±h[:mm]`, else `Intl`): the Rust engine models UTC, fixed offsets and `Asia/Taipei` from 1980 on, and stops with `not supported yet` otherwise. `ta.vwap(source, anchor, stdev_mult)` is a tuple. | `sY`, `Ll` |
+| T126 | **The arms of a switch statement with a discriminant directly in a function's body** (or directly in an arm of one, recursively — the switches T83 exempts, not one in an `if` block, a loop or an IIFE) return their values (`return <value>` of the IIFE, discarded) through the transform of a function's own `return`: walked twice, with T84's consequences (a global passed as is in a lazy operand is captured at entry, `nz($.param($stock_history_0, $.get(undefined, 0), …))`; a parameter's or a price series' history there is a record of its current value). The Rust lowering sets `return_expr` for those arms' last values (`discard_twice`; phase-6 fuzzer `seed 63` script 154, an L2 difference only). | probes; fuzzer |
+| T127 | **`math.asin` / `math.atan` return their argument itself** below 2^-26 / 2^-27 (fdlibm's `if (1e300 + t > 1) return t`, `m6`/`y6` in the bundle): `math.atan(false)` is `false`, of `null` `null` (a variable declared float that holds a boolean; phase-6 fuzzer `seed 63` script 286, an L2 difference). | `m6`, `y6`; fuzzer |
+| T128 | **Earlier phases' gaps the phase-6 fuzzer met.** A tuple declaration's call (`[a, b, c] = ta.kc(x + (y + 7), …)`) has its arguments re-associated like any expression (T1; the Rust tuple path had lowered the raw tree: `seed 6` script 313, last bits). In the arguments of a function's returned `T.new(...)` (T84), `time[k]`/`time_close[k]` are `$.get(time.__value, k)`: their real history, not the current value (`seed 6` script 801). A function whose returned value is a built-in variable of `ta` (`f() => ta.vwap`) returns the getter function itself, like T86's constant getters: refused (`seed 6` script 639). The history of a literal as a `ta.*` argument is `ta.param(1.5, k)` (T114; the Rust lowering had read `(1.5)[0]` as T58's `undefined`, `seed 6` script 43). | probes; fuzzer |
 
 ---
 

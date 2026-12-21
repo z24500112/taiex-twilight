@@ -56,6 +56,10 @@ pub struct Program {
     pub calls: u32,
     /// User-defined types (`type T`), in declaration order.
     pub types: Vec<UdtInfo>,
+    /// The states of the stateful built-in sites of the script body
+    /// (`context.taState["_taN"]`, DESIGN.md §2.7), and of the built-in
+    /// variables every path shares (`ta.obv`, §4 T27).
+    pub ta_states: u32,
 }
 
 /// A user-defined type (`Type(fields)` of the bundle).
@@ -99,6 +103,9 @@ pub struct Function {
     /// bound before the parameters.
     pub captures: Vec<(SlotId, Capture)>,
     pub body: Body,
+    /// The states of the stateful built-in sites of the body, one set per
+    /// call path (`$$.id + "_taN"`).
+    pub ta_states: u32,
 }
 
 /// What a function captures at entry (§4 T26).
@@ -286,6 +293,32 @@ pub struct ForInLoop {
     pub body: Body,
 }
 
+/// An argument of a stateful built-in: `ta.param(source, offset, 'pN')`
+/// (`AG` in the bundle, `crate::ta`).
+#[derive(Debug, Clone)]
+pub struct TaArg {
+    pub source: TaSource,
+    /// The literal history offset written (`ta.param(close, 1)` for
+    /// `close[1]`).
+    pub offset: f64,
+    /// A computed one instead (`close[i]`): `$.stockHistoryOffset(...)`
+    /// hoisted apart, its value passed as is (a na offset is the series
+    /// itself, a fraction a view truncated by `get`).
+    pub dynamic: Option<Offset>,
+}
+
+#[derive(Debug, Clone)]
+pub enum TaSource {
+    /// A built-in price series (`close`).
+    Series(BuiltinSeries),
+    /// A variable's or a parameter's series.
+    Slot(SlotId),
+    /// Any other value, recorded in its `$.params` record.
+    Record { slot: SlotId, value: Box<Expr> },
+    /// A plain value (`fixnan`'s `$.param` argument, already a value).
+    Value(Box<Expr>),
+}
+
 /// A history offset (`x[n]`, §4 T18).
 #[derive(Debug, Clone)]
 pub enum Offset {
@@ -436,6 +469,17 @@ pub enum Expr {
     SetSlot {
         slot: SlotId,
         value: Box<Expr>,
+    },
+    /// A stateful built-in (`ta.sma(p1, p2, "_ta0")`, `fixnan(p, "fixnan#0")`):
+    /// the arguments are taken in order (records written), then `f` runs
+    /// with the site's state `state` of the running frame, or of the script
+    /// body when `main` (the built-in variables every path shares).
+    Ta {
+        f: crate::ta::TaFn,
+        site: SiteId,
+        state: u32,
+        main: bool,
+        args: Vec<TaArg>,
     },
     /// `$.call(f, "_fnN", ...args)`: the function runs in the frame of the
     /// path `caller path | call`; `undefined` comes back as NaN.
@@ -636,7 +680,7 @@ impl Program {
         for stmt in &body.stmts {
             for step in &stmt.prelude {
                 if let Step::Temp {
-                    expr: Expr::Call { site, .. },
+                    expr: Expr::Call { site, .. } | Expr::Ta { site, .. },
                     ..
                 } = step
                 {
@@ -857,6 +901,43 @@ impl fmt::Display for ExprDump<'_> {
                 p.slots[*slot as usize].name,
                 ExprDump(value, p)
             ),
+            Expr::Ta {
+                site,
+                state,
+                main,
+                args,
+                ..
+            } => {
+                let site = &p.sites[*site as usize];
+                write!(
+                    f,
+                    "{}[{}state{state}](",
+                    site.name,
+                    if *main { "main " } else { "" }
+                )?;
+                for (i, arg) in args.iter().enumerate() {
+                    if i > 0 {
+                        f.write_str(", ")?;
+                    }
+                    if let Some(name) = site.params.get(i) {
+                        write!(f, "{name}=")?;
+                    }
+                    match &arg.source {
+                        TaSource::Series(s) => write!(f, "{}", s.name())?,
+                        TaSource::Slot(s) => write!(f, "{}", p.slots[*s as usize].name)?,
+                        TaSource::Record { slot, value } => {
+                            write!(f, "{}:{}", p.slots[*slot as usize].name, ExprDump(value, p))?
+                        }
+                        TaSource::Value(value) => write!(f, "{}", ExprDump(value, p))?,
+                    }
+                    if let Some(o) = &arg.dynamic {
+                        write!(f, "[{}]", OffsetDump(o, p))?;
+                    } else if arg.offset != 0.0 {
+                        write!(f, "[{}]", arg.offset)?;
+                    }
+                }
+                f.write_str(")")
+            }
             Expr::CallUser {
                 func, call, args, ..
             } => {

@@ -256,6 +256,11 @@ fn days_from_civil(y: f64, m: f64, d: f64) -> f64 {
 }
 
 /// `NQ(c)`: the civil date of a day.
+/// `civil_from_days` for the other built-ins (`ta.vwap`'s sessions).
+pub(crate) fn civil_from_days_pub(t: f64) -> (f64, f64, f64) {
+    civil_from_days(t)
+}
+
 fn civil_from_days(t: f64) -> (f64, f64, f64) {
     let e = t + 719_468.0;
     let r = (e / 146_097.0).floor();

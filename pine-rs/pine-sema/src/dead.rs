@@ -24,7 +24,7 @@
 //!
 //! Phase 7 extends the purity table with the other built-ins and drawings.
 
-use pine_vm::ir::{Body, Capture, Expr, Offset, Program, Step, Stmt, StmtKind};
+use pine_vm::ir::{Body, Capture, Expr, Offset, Program, Step, Stmt, StmtKind, TaSource};
 use pine_vm::{BuiltinSeries, Value};
 
 #[derive(Default)]
@@ -276,6 +276,24 @@ impl Analysis<'_> {
                 offset: o @ Offset::Checked { value, .. },
                 ..
             } if !self.has_effect(value) => out.push(Part::Check(o)),
+            // Each `ta.param` is a record of its own, a computed offset
+            // hoisted apart (§4 T79, T114).
+            Expr::Ta { args, .. } => {
+                for a in args {
+                    if let Some(o @ Offset::Checked { value, .. }) = &a.dynamic {
+                        if self.has_effect(value) {
+                            self.effect_parts(value, out);
+                        } else {
+                            out.push(Part::Check(o));
+                        }
+                    }
+                    if let TaSource::Record { value, .. } | TaSource::Value(value) = &a.source {
+                        if self.has_effect(value) {
+                            self.effect_parts(value, out);
+                        }
+                    }
+                }
+            }
             _ => out.push(Part::Whole(e)),
         }
     }
@@ -320,6 +338,15 @@ impl Analysis<'_> {
             // `x = T.new(...)` stays).
             Expr::New { .. } | Expr::CopyObject(_) => found = true,
             Expr::Block(_) | Expr::CallUser { .. } => found = true,
+            // `const temp = $.stockHistoryOffset(...)` of a `ta.param`.
+            Expr::Ta { args, .. } => {
+                if args
+                    .iter()
+                    .any(|a| matches!(a.dynamic, Some(Offset::Checked { .. })))
+                {
+                    found = true
+                }
+            }
             Expr::Read { offset, .. }
             | Expr::Series { offset, .. }
             | Expr::RecordRead { offset, .. }
@@ -356,6 +383,14 @@ impl Analysis<'_> {
                 Expr::Local(l) | Expr::AssignLocal { local: l, .. } => mark(locals, *l, changed),
                 Expr::Temp(t) => mark(temps, *t, changed),
                 Expr::CallUser { func, .. } => mark(functions, *func, changed),
+                // `ta.param($.let.x)`: the series itself.
+                Expr::Ta { args, .. } => {
+                    for a in args {
+                        if let TaSource::Slot(slot) | TaSource::Record { slot, .. } = &a.source {
+                            mark(slots, *slot, changed);
+                        }
+                    }
+                }
                 Expr::Block(body) => blocks.push(&**body),
                 _ => {}
             });
@@ -536,6 +571,16 @@ fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
             }
         }
         Expr::Field { object, .. } | Expr::CopyObject(object) => visit(object, f),
+        Expr::Ta { args, .. } => {
+            for a in args {
+                if let Some(o) = &a.dynamic {
+                    offset(o, f);
+                }
+                if let TaSource::Record { value, .. } | TaSource::Value(value) = &a.source {
+                    visit(value, f);
+                }
+            }
+        }
         Expr::Const(_) | Expr::Temp(_) | Expr::Local(_) | Expr::BarState(_) | Expr::Block(_) => {}
     }
 }

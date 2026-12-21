@@ -62,8 +62,14 @@ for (let i = start; i < start + count; i++) {
     const js = await pair.js.run(source, set.bars, defaultMarket)
     const rust = await pair.rust.run(source, set.bars, defaultMarket)
     let result = compareRuns(js, rust, set.bars)
-    // A JavaScript loop time-out (or a run time-out) cannot be compared.
+    // A JavaScript loop time-out (or a run time-out) cannot be compared,
+    // nor a Rust output line too long for Node to read (node-engine.cjs).
     if (js.error === LOOP_TOO_LONG || js.timeout) result = {status: 'not-comparable', detail: js.error}
+    if (rust.fatal && /超過 Node 能處理的長度/.test(rust.error ?? '')) {
+      result = {status: 'not-comparable', detail: rust.error}
+      pair.close()
+      pair = engines({rustHost, trace})
+    }
     const t = tally[set.spec]
     t.scripts++
     t.jsMs += js.ms

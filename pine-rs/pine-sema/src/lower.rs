@@ -319,12 +319,20 @@ pub struct Lowering {
     /// transformer leaves names unwrapped in a nested history offset
     /// (§4 T60, T72).
     pub(crate) in_param: u32,
+    /// Inside the expression of a hoisted (not lazy) `param` record: the
+    /// user calls in its lazy operands are not walked twice (§4 T84).
+    pub(crate) in_hoisted_param: u32,
     /// Lowering the arms of a switch statement whose discarded values keep
     /// the names of a history record bare (§4 T83).
     pub(crate) bare_records: bool,
     /// The switch statements (by address) whose arms keep their names
     /// (§4 T83: nested directly in a function's top-level switch).
     pub(crate) exempt_switches: HashSet<usize>,
+    /// Lowering the arms of a switch statement with a discriminant at a
+    /// function's top level (or directly in an arm of one): their returned
+    /// values are transformed twice, like the function's own `return`
+    /// (§4 T84, T126).
+    pub(crate) discard_twice: bool,
     /// User functions (`func.rs`): the declarations by name, their
     /// specialisations, the lowered functions and the one being lowered.
     pub(crate) funcs: crate::func::Functions,
@@ -353,6 +361,11 @@ pub struct Lowering {
     /// qualifies `simple` (an initialiser naming `na`, whose qualifier is
     /// `simple`): not constant for tint folding.
     pub(crate) js_nonconst: HashSet<String>,
+    /// The stateful built-in sites of the script body (`"_taN"`, `ta.rs`).
+    pub(crate) ta_states: u32,
+    /// The states of the built-in variables every path shares (`ta.obv`,
+    /// key `"obv"`), by name.
+    pub(crate) shared_ta: HashMap<&'static str, u32>,
 }
 
 pub(crate) fn unsupported(feature: impl Into<String>, pos: Pos) -> CompileError {
@@ -376,6 +389,8 @@ impl Lowering {
             from_int: HashSet::new(),
             udts: Default::default(),
             js_nonconst: HashSet::new(),
+            ta_states: 0,
+            shared_ta: HashMap::new(),
             scopes: Vec::new(),
             scope_serial: 0,
             known,
@@ -402,8 +417,10 @@ impl Lowering {
             sandbox: None,
             in_offset: false,
             in_param: 0,
+            in_hoisted_param: 0,
             bare_records: false,
             exempt_switches: HashSet::new(),
+            discard_twice: false,
             statement_arms: 0,
             in_test: 0,
             js_types: HashMap::new(),
@@ -465,6 +482,7 @@ impl Lowering {
             functions,
             calls,
             types: std::mem::take(&mut self.udts.infos),
+            ta_states: self.ta_states,
         })
     }
 
@@ -1192,8 +1210,17 @@ impl Lowering {
                 return Err(unsupported("assigning a parameter", assign.target.pos));
             }
         }
+        let value = reassociate(&assign.value);
+        let string = self.string_vars.get(name).copied().unwrap_or(false);
+        let rhs = if assign.op == AssignOp::Reassign && string && is_na(&value) {
+            Valued::plain((Expr::Const(Value::str("")), Ty::Na))
+        } else {
+            self.value(&value, Cx::STATEMENT, false)?
+        };
         // `written.add(assigned)` (`pine-booleans.ts`): an assigned colour
-        // is series for every later plot.
+        // is series for every later plot. The value is scanned first: a
+        // `color.new(c, t)` in it still sees `c` constant and folds (§4 T89;
+        // phase-6 fuzzer `seed 6` script 27).
         if let Binding::Slot {
             ty: Ty::Color,
             constant: true,
@@ -1209,13 +1236,6 @@ impl Lowering {
                 *constant = false;
             }
         }
-        let value = reassociate(&assign.value);
-        let string = self.string_vars.get(name).copied().unwrap_or(false);
-        let rhs = if assign.op == AssignOp::Reassign && string && is_na(&value) {
-            Valued::plain((Expr::Const(Value::str("")), Ty::Na))
-        } else {
-            self.value(&value, Cx::STATEMENT, false)?
-        };
         if rhs.raw {
             return Err(unsupported(
                 "assigning a built-in series returned by a switch, if or loop",
@@ -1850,6 +1870,14 @@ impl Lowering {
             if let Some(hoisted) = self.getter(node) {
                 return Ok(hoisted);
             }
+            // A built-in variable of `ta` written as an argument itself:
+            // hoisted with the site's key (`ta.rs`).
+            if let Some(def) = callee_name(node)
+                .and_then(|n| pine_std::ta::function(&n))
+                .filter(|d| d.getter.is_some())
+            {
+                return self.ta_getter_argument(def, node.pos, node_id(node));
+            }
         }
         if let ExprKind::Index { object, index } = &node.kind {
             // The argument itself: `$.param(x, offset)`.
@@ -1868,7 +1896,11 @@ impl Lowering {
         }
         // Not inside a hoisted record's expression (`color.param(c ? f(g)
         // : x)` keeps the global: phase-5 fuzzer `seed 201`).
-        if param == ArgParam::Dollar && twice && self.in_param == 0 {
+        // Not inside a hoisted record's expression (`color.param(c ? g(a)
+        // : x)` keeps `a`, `seed 201`), while the inline records of a lazy
+        // call do capture (`c ? color.rgb(300, f(a)) : x`, phase-6 fuzzer
+        // `seed 6` script 61).
+        if param == ArgParam::Dollar && twice && self.in_hoisted_param == 0 {
             if let ExprKind::Ident { name, .. } = &node.kind {
                 if let Some(Binding::Slot { slot, .. }) = self.lookup(name).cloned() {
                     if self.captured_global(slot) {
@@ -1883,7 +1915,10 @@ impl Lowering {
     /// An expression inside a `param` record (see [`Lowering::in_param`]).
     pub(crate) fn param_expr(&mut self, e: &ast::Expr, cx: Cx) -> Result<Lowered, CompileError> {
         self.in_param += 1;
+        let hoisted = u32::from(!cx.lazy);
+        self.in_hoisted_param += hoisted;
         let result = self.expr(e, cx);
+        self.in_hoisted_param -= hoisted;
         self.in_param -= 1;
         result
     }
@@ -2041,6 +2076,12 @@ impl Lowering {
         if let Some(c) = pine_std::color_constant(&name) {
             return Ok((Expr::Const(Value::str(c)), Ty::Color));
         }
+        // `ta.tr`: a built-in variable, `ta.tr()` in place.
+        if let Some(def) = pine_std::ta::function(&name) {
+            if def.getter.is_some() {
+                return self.ta_getter(def, e.pos);
+            }
+        }
         // `order.*`: plain members of the namespace (`order.descending`).
         match name.as_str() {
             "order.ascending" => return Ok((Expr::Const(Value::Num(1.0)), Ty::Int)),
@@ -2078,6 +2119,9 @@ impl Lowering {
                         ty,
                     )),
                     Some(_) => None,
+                    // `time` is `$.get(time.__value, k)`: its real history
+                    // (phase-6 fuzzer `seed 6` script 801, §4 T84).
+                    None if matches!(name.as_str(), "time" | "time_close") => None,
                     None if PRICE_SERIES.contains(&name.as_str()) => BuiltinSeries::from_name(name)
                         .map(|series| {
                             (
@@ -2600,6 +2644,12 @@ impl Lowering {
         } else {
             args
         };
+        // The stateful built-ins (`ta.rs`, M2 phase 6).
+        if let Some(def) = pine_std::ta::function(&name) {
+            if !self.funcs.declared(&name) {
+                return self.ta_call(e, def, args, cx);
+            }
+        }
         if self.funcs.declared(&name) {
             let call = self.user_call(e, &name, args, cx)?;
             if call.tuple.is_some() {
@@ -2739,9 +2789,10 @@ impl Lowering {
 
 impl Lowering {
     /// The compile-time checks of the string built-ins that real scripts
-    /// can meet: `str.repeat` with a negative literal count (CE10039,
-    /// `stockValidatePineStrings`), `str.format` with fewer than two
-    /// arguments (CE10118, refused).
+    /// can meet: `str.format` with fewer than two arguments (CE10118,
+    /// refused). (`str.repeat` with a negative literal count, CE10039, is
+    /// checked over the whole tree once lowering succeeded:
+    /// `check_string_repeats`, §4 T112.)
     fn builtin_checks(
         &self,
         def: &FunctionDef,
@@ -2749,26 +2800,6 @@ impl Lowering {
         pos: Pos,
     ) -> Result<(), CompileError> {
         match def.name {
-            "str.repeat" => {
-                if let Some(count) = args.get(1) {
-                    let negative = match &count.value.pinets_node().kind {
-                        ExprKind::Number { value, .. } => *value < 0.0,
-                        ExprKind::Unary {
-                            op: UnaryOp::Neg,
-                            operand,
-                        } => matches!(
-                            operand.pinets_node().kind,
-                            ExprKind::Number { value, .. } if value > 0.0
-                        ),
-                        _ => false,
-                    };
-                    if negative {
-                        return Err(CompileError::TypeError(
-                            "The \"str.repeat()\" function cannot have a negative \"repeat\" value. Use a positive value in the function call. (CE10039)".into(),
-                        ));
-                    }
-                }
-            }
             "str.format" if args.len() < 2 => {
                 return Err(unsupported(
                     "str.format() with fewer than two arguments",
@@ -2904,7 +2935,7 @@ impl Lowering {
     }
 
     /// Whether an expression calls a user function or method.
-    fn calls_user_function(&self, e: &ast::Expr) -> bool {
+    pub(crate) fn calls_user_function(&self, e: &ast::Expr) -> bool {
         let mut found = false;
         crate::walk::expression(e, &mut |x| {
             if let ExprKind::Call { callee, .. } = &x.kind {

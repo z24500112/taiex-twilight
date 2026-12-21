@@ -4,7 +4,8 @@
 //! compiler reads (parameters, accepted and returned types, schedule).
 //!
 //! Milestone M2: `na`, `nz`, `int`, `float`, `bool`, the stateless
-//! `math.*` (phase 1), `str.*` and `color.*` (phase 5).
+//! `math.*` (phase 1), `str.*` and `color.*` (phase 5), the stateful
+//! `ta.*`, `fixnan` and `math.sum` (phase 6, `ta.rs`).
 
 pub mod array;
 pub mod catalogue;
@@ -16,6 +17,7 @@ pub mod map;
 pub mod math;
 pub mod matrix;
 pub mod string;
+pub mod ta;
 
 pub use catalogue::{
     color_constant, format_constant, function, math_constant, Elem, FunctionDef, Ty,

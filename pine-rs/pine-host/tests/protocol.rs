@@ -63,14 +63,17 @@ fn prepare_and_unsupported_scripts() {
     let messages = converse(
         &(prepare.to_string()
             + "\n"
-            + &execute("//@version=6\nindicator(\"T\")\nplot(ta.sma(close, 2))\n")),
+            + &execute("//@version=6\nindicator(\"T\")\nplot(ta.trix(close, 2))\n")),
         &[],
     );
     assert_eq!(messages[0]["kind"], "reply");
     assert_eq!(messages[0]["value"]["meta"]["overlay"], true);
     assert_eq!(messages[0]["value"]["props"][0]["defval"], true);
     assert_eq!(messages[1]["kind"], "error");
-    assert_eq!(messages[1]["message"], "not supported yet: ta.sma() at 3:6");
+    assert_eq!(
+        messages[1]["message"],
+        "not supported yet: ta.trix() at 3:6"
+    );
 }
 
 #[test]

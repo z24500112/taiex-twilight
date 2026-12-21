@@ -15,6 +15,11 @@
 
 use crate::value::Value;
 
+/// A store that keeps every value since its creation: the source of a
+/// `ta.*` call that reads its history back (a first-call backfill, a
+/// series walk; DESIGN.md §1.7, §4 T30, T31).
+pub const FULL_HISTORY: u32 = u32::MAX;
+
 #[derive(Debug, Clone)]
 pub struct Store {
     /// The JavaScript slot exists (`$.let.x` is a `Series`): its declaration
@@ -32,18 +37,23 @@ pub struct Store {
     ring: Vec<Value>,
     /// The ring index of the current value.
     head: usize,
+    /// Every value is kept ([`FULL_HISTORY`]): the ring grows by one value
+    /// a bar.
+    full: bool,
 }
 
 impl Store {
     /// A store whose reads use offsets up to `history`.
     pub fn new(history: u32) -> Store {
+        let full = history == FULL_HISTORY;
         Store {
             created: false,
             pending: false,
             before_start: Value::NA,
             len: 0,
-            ring: vec![Value::Undef; history as usize + 1],
+            ring: vec![Value::Undef; if full { 1 } else { history as usize + 1 }],
             head: 0,
+            full,
         }
     }
 
@@ -65,6 +75,9 @@ impl Store {
     }
 
     fn create(&mut self, value: Value) {
+        if self.full {
+            self.ring.truncate(1);
+        }
         self.created = true;
         self.len = 1;
         self.head = 0;
@@ -142,6 +155,9 @@ impl Store {
     /// calls overwrite the last element (`PTS/Context.class.ts:825-850`).
     pub fn record(&mut self, value: Value) {
         if !self.created {
+            if self.full {
+                self.ring.truncate(1);
+            }
             self.created = true;
             self.len = 1;
             self.head = 0;
@@ -172,6 +188,9 @@ impl Store {
             return before_start.clone();
         }
         let k = offset as usize;
+        if self.full {
+            return self.ring[self.head - k].clone();
+        }
         debug_assert!(
             k < self.ring.len(),
             "history analysis: offset {k} beyond the ring"
@@ -194,6 +213,12 @@ impl Store {
             return;
         }
         self.len += 1;
+        if self.full {
+            let current = self.ring[self.head].clone();
+            self.ring.push(current);
+            self.head += 1;
+            return;
+        }
         let cap = self.ring.len();
         if cap > 1 {
             let next = (self.head + 1) % cap;

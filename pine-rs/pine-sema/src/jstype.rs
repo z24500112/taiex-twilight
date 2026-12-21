@@ -124,6 +124,21 @@ impl Lowering {
                 match name.as_str() {
                     "na" | "bool" => return Some(Ty::Bool),
                     "nz" | "fixnan" => return self.js_type(&args.first()?.value),
+                    // `momentumCall`: `ta.change` has its source's type, `ta.mom`
+                    // and `ta.roc` are float; `ta.valuewhen` its source's
+                    // type (else `inferQualified`: float).
+                    "ta.change" | "ta.valuewhen" => {
+                        let i = usize::from(name == "ta.valuewhen");
+                        // `arg(node, i, "source")`: named, else positional.
+                        let source = args
+                            .iter()
+                            .find(|a| a.name.as_ref().is_some_and(|n| n.text == "source"))
+                            .or_else(|| args.iter().filter(|a| a.name.is_none()).nth(i));
+                        if let Some(t) = source.and_then(|a| self.js_type(&a.value)) {
+                            return Some(t);
+                        }
+                    }
+                    "ta.mom" | "ta.roc" => return Some(Ty::Float),
                     "str.tostring" => return Some(Ty::Str),
                     // Every argument (named ones too) typed.
                     "color.new" | "color.rgb" | "color.from_gradient" => {

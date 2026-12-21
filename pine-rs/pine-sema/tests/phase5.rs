@@ -1073,3 +1073,44 @@ fn plain_records_keep_the_arguments_order() {
     );
     assert_eq!(values(&p[0]), ["1|1", "2|2"]);
 }
+
+/// §4 T112: `stockValidatePineStrings` walks the whole tree after the type
+/// checks: a negative literal `repeat` (positional or named) in a function
+/// that is never called, a method, or a field default is CE10039 (phase-5
+/// fuzzer `seed 55` script 18).
+#[test]
+fn negative_repeat_anywhere_in_the_tree() {
+    const CE10039: &str = "The \"str.repeat()\" function cannot have a negative \"repeat\" value. Use a positive value in the function call. (CE10039)";
+    for body in [
+        "f(x) => str.repeat(\"a\", -1, \" \")\nplot(close)",
+        "type T\n    string s\nmk(x) => T.new(str.repeat(\"a\", -1, \" \"))\nplot(close)",
+        "f() => str.repeat(\"a\", repeat = -2)\nplot(close)",
+        "type T\n    string s = str.repeat(\"a\", -3)\nplot(close)",
+        "x = close > 0 ? \"\" : str.repeat(\"a\", -(1))\nplot(close)",
+    ] {
+        match compile(&source(body)) {
+            Err(CompileError::TypeError(m)) => assert_eq!(m, CE10039, "{body}"),
+            Err(e) if e.is_unsupported() => {}
+            other => panic!("{body}: {other:?}"),
+        }
+    }
+    // `-0` and a computed count are no error at compile time.
+    for body in [
+        "f() => str.repeat(\"a\", -0)\nplot(close)",
+        "f(n) => str.repeat(\"a\", n - 2)\nplot(close)",
+    ] {
+        assert!(compile(&source(body)).is_ok(), "{body}");
+    }
+}
+
+/// §4 T105: `array.mode` counts in a JavaScript `Map`, whose key `-0` is
+/// `+0`: the mode of `[-0, 0]` is `+0` (phase-5 fuzzer `seed 302` script
+/// 69).
+#[test]
+fn array_mode_of_negative_zero() {
+    let p = run(
+        "a = array.from(-0.0, 0.0, 1.0)\nplot(1 / a.mode(), \"m\")",
+        1,
+    );
+    assert_eq!(values(&p[0]), ["Infinity"]);
+}

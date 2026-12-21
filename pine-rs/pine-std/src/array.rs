@@ -988,7 +988,14 @@ pub fn mode(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
                     *c
                 }
                 None => {
-                    counts.push((x.clone(), 1));
+                    // A `Map` key of `-0` is `+0` (`Map.prototype.set`):
+                    // the mode of `[-0, 0]` is `0` (phase-5 fuzzer `seed
+                    // 302` script 69, §4 T105).
+                    let key = match x {
+                        Value::Num(n) if *n == 0.0 => Value::Num(0.0),
+                        other => other.clone(),
+                    };
+                    counts.push((key, 1));
                     1
                 }
             };

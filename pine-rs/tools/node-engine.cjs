@@ -140,6 +140,10 @@ function requireRustHost(exe) {
 
 // A host written in JavaScript (js-pine-host.cjs, the protocol's stand-in)
 // runs on this Node.
+/** The longest line of the Rust host's output read (below V8's string limit). */
+const MAX_LINE = 400 * 1024 * 1024
+const LINE_TOO_LONG = 'Rust pine-host 輸出的一行超過 Node 能處理的長度'
+
 function startRustEngine(settings, prelude, deliver, fail) {
   const exe = requireRustHost(settings.rustHost)
   if (prelude) throw Error('Rust pine-host 尚不支援重播時鐘（replayStartAt）')
@@ -151,12 +155,35 @@ function startRustEngine(settings, prelude, deliver, fail) {
   child.on('close', (code, signal) => { if (!closed) fail(`Rust pine-host 意外結束（代碼 ${code ?? signal}），尚未完成這次執行`) })
   child.stdin.on('error', () => {}) // a host that exited early; "close" reports it
   child.stderr.on('data', chunk => process.stderr.write(chunk))
-  createInterface({input: child.stdout, crlfDelay: Infinity}).on('line', line => {
+  // Lines split by hand: a line longer than a JavaScript string can be
+  // (a script printing a string that doubles every bar, with --raw-plots and
+  // --trace) ends the engine with `LINE_TOO_LONG` instead of crashing Node.
+  let parts = [], length = 0, dropped = false
+  const onLine = line => {
     if (closed || !line.trim()) return
     let m
     try { m = decodeLine(line) }
     catch { return fail('Rust pine-host 輸出的不是一行 JSON：' + line.slice(0, 200)) }
     deliver(m)
+  }
+  child.stdout.on('data', chunk => {
+    let from = 0
+    for (;;) {
+      const nl = chunk.indexOf(10, from)
+      const end = nl < 0 ? chunk.length : nl
+      if (!dropped) {
+        length += end - from
+        if (length > MAX_LINE) {
+          dropped = true
+          parts = []
+          if (!closed) { fail(LINE_TOO_LONG); child.kill() }
+        } else parts.push(chunk.subarray(from, end))
+      }
+      if (nl < 0) break
+      if (!dropped) onLine(Buffer.concat(parts).toString('utf8').replace(/\r$/, ''))
+      parts = []; length = 0; dropped = false
+      from = nl + 1
+    }
   })
   return {
     post: m => { if (!closed && child.stdin.writable) child.stdin.write(encodeLine(m)) },

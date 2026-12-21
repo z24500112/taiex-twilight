@@ -5,8 +5,9 @@
 //! compile-time checks this phase can meet, name resolution and static
 //! types, the evaluation schedule, lowering.
 //!
-//! M2 phases 0 to 5 (user functions: `func.rs`; arrays: `collections.rs`;
-//! user-defined types and enums: `udt.rs`). A script using anything beyond
+//! M2 phases 0 to 6 (user functions: `func.rs`; arrays: `collections.rs`;
+//! user-defined types and enums: `udt.rs`; the stateful built-ins:
+//! `ta.rs`). A script using anything beyond
 //! them is refused with
 //! [`CompileError::Unsupported`] ("not supported yet: <feature> at
 //! line:column"), so the host can leave it to the JavaScript engine.
@@ -27,6 +28,7 @@ mod jstype;
 mod lower;
 mod order;
 mod reassoc;
+mod ta;
 mod udt;
 mod walk;
 
@@ -152,6 +154,9 @@ fn compile_with(
     // The type checks (pine-booleans.ts, stage 3) come before the constant
     // checks (pine-request-rules.ts, stage 6): lower first.
     let (mut lowered, sandbox) = lower_settled(&program.body, frames_on(&source))?;
+    // `stockValidatePineStrings` (stage 6, after the type checks): every
+    // `str.repeat` of the tree, called or not (§4 T112).
+    check_string_repeats(&program.body)?;
     dead::remove_dead_code(&mut lowered);
     let constants = check_constants(&program.body);
     if !constant_checks {
@@ -260,6 +265,62 @@ fn lower_settled(
     })
 }
 
+/// `stockValidatePineStrings` (`web/pine-strings-build.ts:127-153`, §4
+/// T112): the whole syntax tree is walked (functions and methods that are
+/// never called, field defaults included) and every `str.repeat` call whose
+/// `repeat` argument — the named one, else the second positional — is a
+/// negative number literal or `-literal` is CE10039, without a position.
+pub(crate) fn check_string_repeats(body: &[ast::Stmt]) -> Result<(), CompileError> {
+    fn negative(args: &[ast::Arg]) -> bool {
+        let repeat = args
+            .iter()
+            .find(|a| a.name.as_ref().is_some_and(|n| n.text == "repeat"))
+            .or_else(|| args.iter().filter(|a| a.name.is_none()).nth(1))
+            .map(|a| a.value.pinets_node());
+        match repeat.map(|e| &e.kind) {
+            Some(ExprKind::Number { value, .. }) => *value < 0.0,
+            Some(ExprKind::Unary {
+                op: ast::UnaryOp::Neg,
+                operand,
+            }) => matches!(
+                operand.pinets_node().kind,
+                ExprKind::Number { value, .. } if -value < 0.0
+            ),
+            _ => false,
+        }
+    }
+    let mut found = false;
+    let mut check = |e: &ast::Expr| {
+        if let ExprKind::Call { callee, args, .. } = &e.kind {
+            if let ExprKind::Member { object, property } = &callee.kind {
+                if property == "repeat"
+                    && matches!(&object.kind, ExprKind::Ident { name, .. } if name == "str")
+                    && negative(args)
+                {
+                    found = true;
+                }
+            }
+        }
+    };
+    walk::expressions(body, &mut check);
+    // Field defaults are expressions of the tree as well.
+    walk::statements(body, &mut |s| {
+        if let StmtKind::Type(t) = &s.kind {
+            for field in &t.fields {
+                if let Some(d) = &field.default {
+                    walk::expression(d, &mut check);
+                }
+            }
+        }
+    });
+    if found {
+        return Err(CompileError::TypeError(
+            "The \"str.repeat()\" function cannot have a negative \"repeat\" value. Use a positive value in the function call. (CE10039)".into(),
+        ));
+    }
+    Ok(())
+}
+
 /// The constant checks (`fold.rs`) over the whole tree.
 fn check_constants(body: &[ast::Stmt]) -> Result<(), CompileError> {
     let mut bindings = HashMap::new();
@@ -365,6 +426,18 @@ fn collect_in<'a>(
             StmtKind::While(w) => {
                 own.push(&w.test);
                 collect_in(&w.body, bindings, written, expressions, declared);
+            }
+            // `for x in a` (M2 phase 5): its body too (phase-6 fuzzer
+            // `seed 6` script 213, `/ -0.0` in a `for … in` body).
+            StmtKind::ForIn(f) => {
+                match &f.target {
+                    ast::ForTarget::Name(n) => written.push(n.text.clone()),
+                    ast::ForTarget::Tuple(names) => {
+                        written.extend(names.iter().map(|n| n.text.clone()))
+                    }
+                }
+                own.push(&f.iterable);
+                collect_in(&f.body, bindings, written, expressions, declared);
             }
             StmtKind::Once(o) => {
                 if let Some(t) = &o.test {

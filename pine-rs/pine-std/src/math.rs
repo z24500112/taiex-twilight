@@ -55,8 +55,19 @@ pub fn tan(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
     unary(args, pine_num::tan)
 }
 
+/// fdlibm's `asin` and `atan` (`m6`, `y6` in the bundle) return their
+/// argument itself below 2^-26 / 2^-27 (`if (1e300 + t > 1) return t`): a
+/// `false` or `null` argument (0 there) comes back as is (§4 T127; phase-6
+/// fuzzer `seed 63` script 286, `math.atan` of a variable holding `false`).
+fn tiny_identity(args: &[Value], f: fn(f64) -> f64) -> Result {
+    match args.first() {
+        Some(v @ (Value::Bool(false) | Value::Null)) => Ok(v.clone()),
+        _ => unary(args, f),
+    }
+}
+
 pub fn asin(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
-    unary(args, pine_num::asin)
+    tiny_identity(args, pine_num::asin)
 }
 
 pub fn acos(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
@@ -64,7 +75,7 @@ pub fn acos(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
 }
 
 pub fn atan(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
-    unary(args, pine_num::atan)
+    tiny_identity(args, pine_num::atan)
 }
 
 /// `stockFinitePineNumber(stockLibm.exp(x))`: an infinity is na.
@@ -238,5 +249,31 @@ mod tests {
         assert_eq!(r(123.456, 5.0), 123.456);
         assert!(r(1.25, 1.5).is_nan());
         assert_eq!(r(0.06, 1.0), 0.1);
+    }
+
+    /// §4 T127: fdlibm's tiny branch returns the argument itself.
+    #[test]
+    fn atan_and_asin_of_false() {
+        let site = pine_vm::ir::CallSite {
+            name: "math.atan".into(),
+            id: "".into(),
+            params: vec!["angle"],
+            line: 1,
+            frame: None,
+        };
+        let mut state = State::new(pine_vm::BarData::new(Vec::new()));
+        for f in [atan, asin] {
+            assert!(matches!(
+                f(&mut state, &site, &[Value::Bool(false)]),
+                Ok(Value::Bool(false))
+            ));
+            assert!(matches!(
+                f(&mut state, &site, &[Value::Null]),
+                Ok(Value::Null)
+            ));
+            assert!(
+                matches!(f(&mut state, &site, &[Value::Bool(true)]), Ok(Value::Num(n)) if n > 0.7)
+            );
+        }
     }
 }

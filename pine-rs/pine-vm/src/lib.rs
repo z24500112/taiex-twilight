@@ -4,12 +4,12 @@
 //! values, the IR with its evaluation schedule, the operators, the bar loop,
 //! the built-in series and `context.plots`.
 //!
-//! Milestone M2, phases 0 to 5: declarations and assignments, expressions,
+//! Milestone M2, phases 0 to 6: declarations and assignments, expressions,
 //! `plot()`, series history and persistence (`x[n]`, records, `var`, the
 //! carry), control flow (`if`, `switch`, loops, the JavaScript IIFEs), user
 //! functions (frames per call path, `interp.rs`), objects (arrays and
-//! user-defined types, `object.rs`). The stateful built-ins come with the
-//! later phases (DESIGN.md §3).
+//! user-defined types, `object.rs`), the states of the stateful built-ins
+//! per call path and site (phase 6, `ta.rs`).
 
 pub mod bars;
 pub mod interp;
@@ -18,6 +18,7 @@ pub mod object;
 pub mod ops;
 pub mod plots;
 pub mod store;
+pub mod ta;
 pub mod value;
 
 pub use bars::{Bar, BarData, BarState, BuiltinSeries};

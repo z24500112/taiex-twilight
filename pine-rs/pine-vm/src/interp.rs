@@ -9,12 +9,14 @@ use std::time::{Duration, Instant};
 use crate::bars::BarData;
 use crate::ir::{
     Body, CallSite, Capture, Expr, ForInLoop, FuncId, Offset, Program, SlotId, Step, StmtKind,
+    TaArg, TaSource,
 };
 use crate::ir::{FieldKind, UdtInfo};
 use crate::object::{ElemKind, Object, UdtObject};
 use crate::ops::{self, BinOp};
 use crate::plots::PlotStore;
 use crate::store::Store;
+use crate::ta::{TaCall, TaSeries, TaState};
 use crate::value::Value;
 
 /// A built-in's implementation: the run state, the call site, the argument
@@ -162,6 +164,8 @@ pub struct Frame {
     pub func: FuncId,
     /// The function's slots, in frame order.
     pub stores: Vec<Store>,
+    /// The states of the function's stateful built-in sites on this path.
+    pub ta: Vec<TaState>,
 }
 
 /// The frame a call path's code runs in.
@@ -184,6 +188,8 @@ pub struct Vm<'p> {
     paths: HashMap<(u32, u32), u32>,
     /// The frame of the code running now (`MAIN` for the script body).
     frame: u32,
+    /// The states of the script body's stateful built-in sites.
+    ta: Vec<TaState>,
 }
 
 impl<'p> Vm<'p> {
@@ -202,6 +208,7 @@ impl<'p> Vm<'p> {
             frames: Vec::new(),
             paths: HashMap::new(),
             frame: MAIN,
+            ta: (0..program.ta_states).map(|_| None).collect(),
         }
     }
 
@@ -241,6 +248,7 @@ impl<'p> Vm<'p> {
                         .iter()
                         .map(|s| Store::new(program.slots[*s as usize].history))
                         .collect(),
+                    ta: (0..function.ta_states).map(|_| None).collect(),
                 });
                 self.paths.insert((caller, call), f);
                 f
@@ -649,6 +657,33 @@ impl<'p> Vm<'p> {
         Ok(step)
     }
 
+    /// `$.stockHistoryOffset(value, limit, frame)`: the value itself, after
+    /// the range check (RE10007/RE10008).
+    fn checked_offset(
+        &mut self,
+        value: &'p Expr,
+        limit: u32,
+        frame: &Rc<str>,
+    ) -> Result<f64, RunError> {
+        let v = self.eval(value)?;
+        let n = v.to_number();
+        if n < 0.0 || n > f64::from(limit) {
+            let (code, message) = if limit == 10000 {
+                ("RE10007", "Invalid number of bars back specified in the history-referencing operator. It accepts a value between 0 and 10000.".to_string())
+            } else {
+                ("RE10008", format!("The script attempts to reference historical data that is too far from the current bar ({} bars back). The history-referencing length for the expression must be a value between 0 and 5000.", v.to_js_string()))
+            };
+            return Err(RunError::builtin(
+                self.state.idx,
+                code,
+                &message,
+                "[]",
+                Some(frame),
+            ));
+        }
+        Ok(n)
+    }
+
     /// An offset as `$.get` uses it: `$.stockHistoryOffset`'s check for a
     /// tagged one, then na → 0 and truncation.
     fn offset(&mut self, offset: &'p Offset) -> Result<f64, RunError> {
@@ -877,6 +912,13 @@ impl<'p> Vm<'p> {
                 self.store_mut(*slot).set(v);
                 Value::Undef
             }
+            Expr::Ta {
+                f,
+                site,
+                state,
+                main,
+                args,
+            } => self.ta_call(*f, *site, *state, *main, args)?,
             Expr::CallUser {
                 func,
                 call,
@@ -891,6 +933,88 @@ impl<'p> Vm<'p> {
                     .map_err(|e| e.through_call(frame.as_ref()))?
             }
         })
+    }
+
+    /// A stateful built-in (`crate::ta`): `ta.param` of every argument in
+    /// order (records written), then the built-in with its site's state.
+    fn ta_call(
+        &mut self,
+        f: crate::ta::TaFn,
+        site: u32,
+        state: u32,
+        main: bool,
+        args: &'p [TaArg],
+    ) -> Result<Value, RunError> {
+        let mut values: Vec<Option<Value>> = Vec::with_capacity(args.len());
+        let mut offsets: Vec<f64> = Vec::with_capacity(args.len());
+        for arg in args {
+            // `const temp = $.stockHistoryOffset(...)` first, then
+            // `ta.param(x, temp)`: na is the series itself (offset 0).
+            offsets.push(match &arg.dynamic {
+                Some(Offset::Checked {
+                    value,
+                    limit,
+                    frame,
+                }) => {
+                    let n = self.checked_offset(value, *limit, frame)?;
+                    if n.is_nan() {
+                        0.0
+                    } else {
+                        n
+                    }
+                }
+                Some(Offset::Const(n)) => *n,
+                None => arg.offset,
+            });
+            values.push(match &arg.source {
+                TaSource::Record { slot, value } => {
+                    let v = self.eval(value)?;
+                    self.store_mut(*slot).record(v);
+                    None
+                }
+                TaSource::Value(value) => Some(self.eval(value)?),
+                TaSource::Series(_) | TaSource::Slot(_) => None,
+            });
+        }
+        let frame = if main { MAIN } else { self.frame };
+        let mut taken = match frame {
+            MAIN => std::mem::take(&mut self.ta[state as usize]),
+            f => std::mem::take(&mut self.frames[f as usize].ta[state as usize]),
+        };
+        let idx = self.state.idx;
+        let series: Vec<TaSeries<'_>> = args
+            .iter()
+            .zip(values)
+            .zip(offsets)
+            .map(|((arg, value), offset)| match (&arg.source, value) {
+                (_, Some(v)) => TaSeries::Value(v),
+                (TaSource::Series(series), None) => TaSeries::Bars {
+                    bars: &self.state.bars,
+                    idx,
+                    series: *series,
+                    offset,
+                },
+                (TaSource::Slot(slot) | TaSource::Record { slot, .. }, None) => TaSeries::Store {
+                    store: self.store(*slot),
+                    offset,
+                },
+                (TaSource::Value(_), None) => TaSeries::Value(Value::Undef),
+            })
+            .collect();
+        let result = f(&mut TaCall {
+            idx,
+            bars: &self.state.bars,
+            site: &self.program.sites[site as usize],
+            state: &mut taken,
+            args: &series,
+            timezone: self.state.syminfo.timezone.as_deref(),
+        });
+        drop(series);
+        match frame {
+            MAIN => self.ta[state as usize] = taken,
+            f => self.frames[f as usize].ta[state as usize] = taken,
+        }
+        result
     }
 
     /// `$.stockCheckStringLength` (`web/pine-execution-build.ts:563-568`,

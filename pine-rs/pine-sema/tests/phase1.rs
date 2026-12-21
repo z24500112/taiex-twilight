@@ -119,7 +119,7 @@ fn later_features_are_refused_with_a_position() {
             "the matrix method pinv() at 4:5",
         ),
         ("if close > open\n    plot(1)", "plot() in a block at 4:5"),
-        ("plot(ta.sma(close, 3))", "ta.sma() at 3:6"),
+        ("plot(ta.trix(close, 3))", "ta.trix() at 3:6"),
         (
             "plot(barstate.isfirst[1] ? 1 : 0)",
             "the history of a namespace value at 3:6",
