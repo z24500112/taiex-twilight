@@ -1,5 +1,6 @@
 import {firstMonday,multiDayOpen,parsePineTimeframe,periodBounds,type SessionDate} from './pine-periods'
 import {projectExplicitSession,zonedPeriod} from './pine-session-clock'
+import {noteUnreadData} from './pine-request-reuse'
 
 const day = 86_400_000, week = 7*day, minute = 60_000
 type Period = ReturnType<typeof parsePineTimeframe>
@@ -43,7 +44,7 @@ export function createPineClock(readYear:(year:number)=>Promise<SessionDate[]>, 
   const waiting=Symbol('pending schedule')
   function onSessionDate(stamp:number,multiDay:boolean) {
     const year=new Date(stamp).getUTCFullYear(), dates=years.get(year)
-    if(!dates){pending.add(year);throw waiting}
+    if(!dates){pending.add(year);noteUnreadData();throw waiting}
     const entry=dates.get(dateKey(stamp))
     const state=entry && (multiDay?multiDayOpen(entry):entry.open)
     if(state==null)throw Error('Pine 時間投影缺少已確認的交易日曆 · '+dateKey(stamp))

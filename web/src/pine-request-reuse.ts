@@ -17,6 +17,12 @@ type Context = {
 type Kept = {start: number | undefined; end: number; pineTS: unknown; context: unknown}
 
 const kept = new Map<string, Kept>()
+// Reads of a calendar year or an event dataset that is not loaded yet. They
+// give na, and the script starts over once the data is there: a context
+// calculated meanwhile must not serve that next pass.
+let unreadData = 0
+const begunAt = new Map<string, number>()
+export function noteUnreadData() { unreadData++ }
 const requestSite = (id: string) => id.match(/p\d+$/)?.[0] ?? id
 
 // A request without a fixed first bar loads a number of bars back from its
@@ -34,15 +40,19 @@ function keyOf(ctx: Context, key: string) {
  *  calculation needs: the same start, and an end at or after this one. */
 export function keptRequest(ctx: Context, key: string, expression: string, start: number | undefined, end: number) {
   if (!reusable(ctx, expression, start)) return undefined
-  const entry = kept.get(keyOf(ctx, key))
-  return entry && entry.start === start && end <= entry.end ? entry : undefined
+  const name = keyOf(ctx, key), entry = kept.get(name)
+  if (entry && entry.start === start && end <= entry.end) return entry
+  begunAt.set(name, unreadData)
+  return undefined
 }
 
-/** Keeps a newly calculated context, unless a longer one is already kept. */
+/** Keeps a newly calculated context, unless a longer one is already kept or
+ *  it read data that is not loaded yet. */
 export function keepRequest(ctx: Context, key: string, expression: string, start: number | undefined, end: number,
   pineTS: unknown, context: unknown) {
   if (!reusable(ctx, expression, start)) return
   const name = keyOf(ctx, key), entry = kept.get(name)
+  if (begunAt.get(name) !== unreadData) return
   if (entry && entry.start === start && entry.end >= end) return
   kept.set(name, {start, end, pineTS, context})
 }
@@ -50,4 +60,5 @@ export function keepRequest(ctx: Context, key: string, expression: string, start
 /** New inputs, properties or history make every kept context stale. */
 export function clearKeptRequests() {
   kept.clear()
+  begunAt.clear()
 }
