@@ -26,6 +26,9 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
   const [draft,setDraft]=useState<NotifyDraft>(newDraft)
   const [runs,setRuns]=useState<NotifyRun[]>([])
   const [detail,setDetail]=useState<Detail|null>(null)
+  // A run opened from the data center whose notification is not in the list:
+  // another member's, read by an administrator, or one whose notification was deleted.
+  const [foreign,setForeign]=useState<Detail|null>(null)
   const [seen,setSeen]=useState<SeenPhrase[]>([])
   const [busy,setBusy]=useState(false),[error,setError]=useState('')
   const [counted,setCounted]=useState<Counted|null>(null)
@@ -74,6 +77,10 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
   useEffect(()=>{
     if (selected!==null||!list.data) return
     const wanted=target.current&&list.data.items.some((r:Row)=>r.id===target.current!.rule)?target.current:null
+    if (target.current&&!wanted) {
+      const run=target.current.run
+      void api<Detail>('/pine-notify/runs/'+run).then(setForeign).catch(e=>setError((e as Error).message))
+    }
     target.current=null
     void open(wanted?.rule??list.data.items[0]?.id??0).then(()=>{
       if (wanted&&current.current===wanted.rule) void act(async()=>{
@@ -149,6 +156,21 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
   const addKeyword=() => {if(keyword.trim()){mark(keyword,true);setKeyword('')}}
 
   if (!list.data) return <p className={list.error?'notice error':'loading-row'} role="status">{list.error||'載入 Pine 腳本通知…'}</p>
+  if (foreign) {
+    const run=foreign.run
+    return <>
+      <div className="notice notify-intro" role="status"><p>{run.mine
+        ? <>這次執行所屬的通知「{run.name}」已刪除，只能檢視結果與下載 Excel。</>
+        : <>這是 <b>{run.owner}</b> 的腳本通知「{run.name}」的執行結果。系統管理員可以檢視與下載 Excel，不能修改、執行或寄信。</>}</p></div>
+      <section className="screener-editor panel notify-editor" aria-label="執行結果檢視">
+        <div className="form-actions">
+          <button onClick={()=>setForeign(null)}>回到我的腳本通知</button>
+          {run.state==='completed'&&<a className="button-link" href={'/api/v1/pine-notify/runs/'+run.id+'/export'} download>下載 Excel</a>}
+        </div>
+        <RunDetail detail={foreign} openStock={openStock} markers={Array.isArray(run.markers)?run.markers:[]}/>
+      </section>
+    </>
+  }
   const enabledCount=list.data.items.filter((item:Row)=>item.enabled).length
   return <>
     {confirmDialog}
@@ -265,7 +287,8 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
   </>
 }
 
-function RunDetail({detail,openStock,onMark,markers}:{detail:Detail;openStock:(symbol:string,date:string)=>void;onMark:(text:string,on:boolean)=>void;markers:string[]}) {
+// Without onMark the run is only read: no phrase is added to a notification.
+function RunDetail({detail,openStock,onMark,markers}:{detail:Detail;openStock:(symbol:string,date:string)=>void;onMark?:(text:string,on:boolean)=>void;markers:string[]}) {
   const {run,listed,careful,phrases,summary}=detail
   const percent=(row:Row) => row.close==null||row.change==null||row.close-row.change<=0 ? '—' : fmt(row.change/(row.close-row.change)*100,2)+'%'
   const careWord=(row:Row) => row.status==='error'?'執行失敗':row.status==='stale'?'無當日 K 棒':'缺分鐘 K'
@@ -286,7 +309,7 @@ function RunDetail({detail,openStock,onMark,markers}:{detail:Detail;openStock:(s
     {phrases.length>0&&<details><summary>這次 K 線上出現的所有文字（{phrases.length} 種）</summary>
       <ul className="notify-seen-list">{phrases.map(phrase=>{
         const covered=markers.some(marker=>phrase.text.includes(marker))
-        return <li key={phrase.text}>{covered?<span className="notify-covered">✓</span>:<button title="把這一行加入要通知的文字" onClick={()=>onMark(phrase.text,true)}>＋</button>}{phrase.text}<small> · {phrase.stocks} 檔</small></li>
+        return <li key={phrase.text}>{covered?<span className="notify-covered">✓</span>:onMark&&<button title="把這一行加入要通知的文字" onClick={()=>onMark(phrase.text,true)}>＋</button>}{phrase.text}<small> · {phrase.stocks} 檔</small></li>
       })}</ul></details>}
     {careful.length>0&&<details><summary>未完成與備註（{careful.length} 檔）</summary>
       <div className="table-scroll"><table><thead><tr><th>代號</th><th>名稱</th><th>狀況</th><th>說明</th></tr></thead><tbody>

@@ -342,14 +342,20 @@ func (s *Server) backtests(w http.ResponseWriter, r *http.Request) {
 	}
 	write(w, 202, map[string]any{"id": rid, "job_id": jid})
 }
+
 // backtestVisible is who reads backtest b: its owner ($2), and every member
 // while it is shared by an active member.
 const backtestVisible = `(b.user_id=$2 OR (b.shared_at IS NOT NULL AND EXISTS(SELECT 1 FROM users o WHERE o.id=b.user_id AND o.status='active')))`
 
+// backtestReadable adds an administrator ($3), who reads every member's
+// backtest from the data center (user, 2026-12-21): the report and its
+// comments, never copying, commenting or sharing for its owner.
+const backtestReadable = `($3 OR ` + backtestVisible + `)`
+
 func (s *Server) backtestResult(w http.ResponseWriter, r *http.Request) {
 	rid := r.PathValue("id")
 	rows, e := s.S.JSON(r.Context(), `SELECT (to_jsonb(b)-'checkpoint'-'snapshot'-'user_id')||jsonb_build_object('state',j.state,'message',j.message,'done',j.done,'total',j.total,'definition',v.definition,'name',s.name,'strategy_deleted',s.deleted_at IS NOT NULL,'version',v.version,'fill',`+fillProgress("j")+`,
-		'owner',u.username,'mine',b.user_id=$2,'comments',(SELECT count(*) FROM backtest_comments c WHERE c.backtest_id=b.id)) FROM backtests b JOIN jobs j ON j.id=b.job_id JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id JOIN users u ON u.id=b.user_id WHERE b.id=$1 AND `+backtestVisible, rid, user(r).ID)
+		'owner',u.username,'mine',b.user_id=$2,'comments',(SELECT count(*) FROM backtest_comments c WHERE c.backtest_id=b.id)) FROM backtests b JOIN jobs j ON j.id=b.job_id JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id JOIN users u ON u.id=b.user_id WHERE b.id=$1 AND `+backtestReadable, rid, user(r).ID, user(r).admin())
 	if e != nil {
 		s.dbError(w, e)
 		return

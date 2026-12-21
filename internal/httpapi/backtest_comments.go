@@ -88,7 +88,7 @@ func (s *Server) backtestComments(w http.ResponseWriter, r *http.Request) {
 	ctx, uid, id := r.Context(), user(r).ID, pathID(r)
 	var owner int64
 	var shared bool
-	err := s.S.DB.QueryRow(ctx, `SELECT b.user_id,b.shared_at IS NOT NULL FROM backtests b WHERE b.id=$1 AND `+backtestVisible, id, uid).Scan(&owner, &shared)
+	err := s.S.DB.QueryRow(ctx, `SELECT b.user_id,b.shared_at IS NOT NULL FROM backtests b WHERE b.id=$1 AND `+backtestReadable, id, uid, user(r).admin()).Scan(&owner, &shared)
 	if errors.Is(err, pgx.ErrNoRows) {
 		fail(w, 404, sharedBacktests.notFound)
 		return

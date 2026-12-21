@@ -1,4 +1,4 @@
-.job-list .job-line{display:grid;grid-template-columns:30px minmax(0,1fr) 190px 76px 118px;align-items:center;gap:14px;padding:11px 20px;border-bottom:1px solid var(--n-31b)}
+.job-list .job-line{display:grid;grid-template-columns:30px minmax(0,1fr) 190px 76px 164px;align-items:center;gap:14px;padding:11px 20px;border-bottom:1px solid var(--n-31b)}
 .job-list .job-line:last-child{border-bottom:0}
 .job-list .job-line:hover{background:var(--n-22b)}
 .job-list .job-line.selected{background:var(--n-24);box-shadow:inset 3px 0 0 var(--gold-80)}
@@ -23,7 +23,7 @@
 .job-line-progress span{font-size:10px;color:var(--n-65b);font-variant-numeric:tabular-nums;text-align:right}
 .job-line-time{font-size:10px;color:var(--n-63);text-align:right;font-variant-numeric:tabular-nums}
 .job-line-actions{display:flex;gap:6px;justify-content:flex-end;align-items:center}
-.job-line-actions button{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:5px 8px}
+.job-line-actions button{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:5px 8px;white-space:nowrap}
 .job-scope{display:inline-flex;border:1px solid var(--n-35d);border-radius:7px;overflow:hidden;flex-shrink:0}
 .job-scope button{border:0;border-radius:0;background:transparent;color:var(--n-72b);font-size:12px;padding:8px 13px}
 .job-scope button+button{border-left:1px solid var(--n-35d)}

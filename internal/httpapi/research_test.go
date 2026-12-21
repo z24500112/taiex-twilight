@@ -123,7 +123,19 @@ func testResearchAPI(t *testing.T, s *store.Store, request testRequest) {
 	}
 	s.DB.QueryRow(ctx, `INSERT INTO jobs(kind,created_by) VALUES('backtest',$1) RETURNING id`, owner).Scan(&foreignJob)
 	s.DB.QueryRow(ctx, `INSERT INTO backtests(user_id,version_id,job_id,start_date,end_date,engine_version) VALUES($1,$2,$3,'2026-10-16','2026-10-20','test') RETURNING id`, owner, vid, foreignJob).Scan(&foreignRun)
+	// The administrator reads every member's backtest from the data center
+	// (user, 2026-12-21); a member reads only their own and shared ones.
+	code, out = request("GET", fmt.Sprintf("/backtests/%d", foreignRun), nil, false, "")
+	if code != 200 || out["mine"] != false || out["owner"] != "research-other" {
+		t.Fatal("administrator reads", code, out)
+	}
+	code, _ = request("POST", fmt.Sprintf("/backtests/%d/copy-strategy", foreignRun), nil, true, "")
+	if code != 404 {
+		t.Fatal("administrator copies a private version", code)
+	}
+	exec(`UPDATE users SET role='member' WHERE username='tester'`)
 	code, _ = request("GET", fmt.Sprintf("/backtests/%d", foreignRun), nil, false, "")
+	exec(`UPDATE users SET role='admin' WHERE username='tester'`)
 	if code != 404 {
 		t.Fatal("run ownership", code)
 	}
