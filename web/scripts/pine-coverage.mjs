@@ -5909,7 +5909,7 @@ export function taiwanRegularMinuteEvidence(report,hash,rendererHash) {
   const digest = '8e6d06612363bb03a8de57af5fcbed8b864df9dfd209d49fe63a3c588a8ad829'
   if (report?.fixture !== fixture || report.fixture_sha256 !== digest ||
       hash && report.runtime_sha256 !== hash || rendererHash && report.renderer_sha256 !== rendererHash ||
-      sha256(JSON.stringify(report)) !== '14428fc860662583d5466831eef57c714f1b21510ed26f3f982647fdf70a7048') return
+      sha256(JSON.stringify(report)) !== '89a990719195fceb0aac091460c5027dc34579fbd7e4315edff475c10536cc16') return
   const read = ref => verifiedTaiwanReplayInput(ref.file,ref.sha256)
   const originals = verifiedTaiwanReplayInput(fixture,digest), warmup = read(report.lookback)
   const market = read(report.market), minutes = read(report.minutes)
@@ -5950,7 +5950,7 @@ export function taiwanMinuteVolumeEvidence(report,hash,rendererHash) {
   const digest='7a469b92ba299e65cb4e778864f7d5fd4e597cbab837e86beb18878a0eaf2165'
   if (report?.fixture!==fixture || report.fixture_sha256!==digest ||
       hash && hash!==report.runtime_sha256 || rendererHash && rendererHash!==report.renderer_sha256 ||
-      sha256(JSON.stringify(report))!=='ae0895704bc2e0c083199153d9ac809b8b6231e93e36f12d42bfe1c8ab621953' ||
+      sha256(JSON.stringify(report))!=='3abd385dd1e7234b2bc33bdc4bac9f884456b61261c9bd87e236949ad36b9242' ||
       !report.backend.every(financialSourceAtRecordedScope)) return
   const read=ref=>verifiedTaiwanReplayInput(ref.file,ref.sha256)
   const raw=verifiedTaiwanReplayInput(fixture,digest)
@@ -6004,7 +6004,7 @@ export function taiwanMomentumEvidence(report,hash,rendererHash) {
   const digest='752bbdc623274081a56924e6a0f70cb0818ff8b496b872c48b510b4c819bbd5a'
   if(report?.fixture!==fixture||report.fixture_sha256!==digest||
     (hash&&report.runtime_sha256!==hash)||(rendererHash&&report.renderer_sha256!==rendererHash)||
-    sha256(JSON.stringify(report))!=='a2cc1c12414b2ab4cab9ef63d29636f47e6d433792d96c2f4939bc091b3bb58e')return
+    sha256(JSON.stringify(report))!=='b1a706f26d0b6bba85fdbd5f0fd87d1f9ce3167956072721cbefd9a286ca424a')return
   const bytes=verifiedTaiwanReplayInput(fixture,digest)
   if(!bytes)return
   const spec=JSON.parse(bytes),read=ref=>verifiedTaiwanReplayInput(ref.file,ref.sha256)
@@ -6068,7 +6068,7 @@ export function taiwanHistoryBufferEvidence(report, hash, rendererHash) {
   const digest = '58681105268c494e4d01226d664b6eba6213b8ebe41297439b90cf012f24c5aa'
   if (report?.fixture !== fixture || report.fixture_sha256 !== digest ||
       (hash && report.runtime_sha256 !== hash) || (rendererHash && report.renderer_sha256 !== rendererHash) ||
-      sha256(JSON.stringify(report)) !== 'b21a2d7952cee5ed663d1a6fd8947ea6012a35fbfbb1739d463009dd14624029') return
+      sha256(JSON.stringify(report)) !== 'ca614451ed8cb10dc3e7b45fb962af4dcfe1a058a612ebb6fe4cf9b7a29f5791') return
   const manifest = verifiedTaiwanReplayInput(fixture, digest)
   const baseline = verifiedTaiwanReplayInput('pine-site-taiwan-history-buffers-20261129-before.json.gz',
     'de48821a73d3583b3c4aca910b264aef028b3c2cbc58cd7e4527264b919d0d79')
@@ -7056,7 +7056,7 @@ export function taiwanDisplayChartEvidence(report,chart,hash,rendererHash) {
   if(!chart||chart.fixture!==displayFixture||chart.fixture_sha256!==displayDigest||chart.runtime_sha256!==report?.runtime_sha256||
     (hash&&chart.runtime_sha256!==hash)||!/^[a-f0-9]{64}$/.test(chart.renderer_sha256)||
     (rendererHash&&rendererHash!==chart.renderer_sha256)||chart.cases?.length!==8||
-    sha256(JSON.stringify(chart))!=='864cac9c584c7535f7ce6d279f1655c44ad1836ecca6f1b6cfe25c2d624bee72')return false
+    sha256(JSON.stringify(chart))!=='649bd67fdd60066a074af1296a1ebaec8c7f13b4dd01c7716ca3b34bf5d99976')return false
   const bytes=verifiedTaiwanReplayInput(displayFixture,displayDigest)
   if(!bytes)return false
   const spec=JSON.parse(bytes)
