@@ -18,7 +18,8 @@
 .notify-drawer-list li.unread .notify-drawer-head b{color:var(--n-92)}
 .notify-drawer-dot{display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--accent);vertical-align:middle}
 .notify-drawer-list{list-style:none;margin:0;padding:0 10px 10px;overflow-y:auto;flex:1;min-height:0}
-.notify-drawer-list button{display:grid;gap:4px;width:100%;text-align:left;padding:10px;border:1px solid transparent;border-radius:7px;background:transparent;color:inherit}
+/* One full-width column: the site's buttons center their content. */
+.notify-drawer-list button{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:4px;width:100%;text-align:left;padding:10px;border:1px solid transparent;border-radius:7px;background:transparent;color:inherit}
 .notify-drawer-list button:hover,.notify-drawer-list button:focus-visible{border-color:var(--line);background:transparent}
 .notify-drawer-head{display:flex;justify-content:space-between;gap:10px}
 .notify-drawer-head b{font-weight:550;min-width:0;overflow-wrap:anywhere}

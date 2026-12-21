@@ -194,8 +194,13 @@ const exact = name => ({name, exact: true})
         await route.fulfill({response, json: {...body, next: todayTW}})
       })
       await page.route(/\/api\/v1\/realtime\/quotes\?/, route => { quoteReads++; route.fulfill({json: {date: todayTW, items: items.map(quoteOf), change_rate_unit: 'percentage_points'}}) })
-      await page.reload()
-      await page.locator('.topbar').waitFor()
+      // Read the list again (an earlier day, then back) with the routes on.
+      const again = page.waitForResponse(r => /\/api\/v1\/daytrade\?date=/.test(r.url()))
+      await page.getByLabel('當沖名單資料日').fill(previous.toISOString().slice(0, 10))
+      await again
+      const latest = page.waitForResponse(r => /\/api\/v1\/daytrade(\?|$)/.test(r.url()) && !/date=\d/.test(r.url()))
+      await page.getByRole('button', exact('回到最新')).click()
+      await latest
       const livePanel = page.getByRole('tabpanel', {name: '做多名單'})
       const liveSide = list.long.length ? livePanel : page.getByRole('tabpanel', {name: '做空名單'})
       if (!list.long.length) await tabs.getByRole('tab', {name: /^做空/}).click()
