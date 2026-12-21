@@ -6,6 +6,7 @@
 package news
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"encoding/xml"
@@ -322,7 +323,7 @@ type rss struct {
 // usable date or link is left out.
 func ParseRSS(body []byte, src Source, now time.Time) ([]Item, error) {
 	var feed rss
-	if err := xml.Unmarshal(body, &feed); err != nil {
+	if err := xml.Unmarshal(xmlSafe(body), &feed); err != nil {
 		return nil, &SourceError{src.Name + "的格式無法解析"}
 	}
 	zone := src.Zone
@@ -366,6 +367,18 @@ func ParseRSS(body []byte, src Source, now time.Time) ([]Item, error) {
 		return nil, &SourceError{src.Name + "的格式無法解析"}
 	}
 	return out, nil
+}
+
+// xmlSafe drops the characters XML 1.0 does not allow: 自由時報 once wrote a
+// backspace into a description (2026-12-21), and encoding/xml then rejects
+// the whole feed. Tab, line feed and carriage return stay.
+func xmlSafe(body []byte) []byte {
+	return bytes.Map(func(r rune) rune {
+		if (r < 0x20 && r != '\t' && r != '\n' && r != '\r') || r == 0xFFFE || r == 0xFFFF {
+			return -1
+		}
+		return r
+	}, body)
 }
 
 // allOld is whether every dated item of a feed is past the days kept: a
