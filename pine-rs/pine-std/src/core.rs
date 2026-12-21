@@ -24,7 +24,7 @@ pub fn is_na(v: &Value) -> bool {
         Value::Undef | Value::Null => true,
         Value::Num(n) => !n.is_finite(),
         Value::Str(s) => s.is_empty(),
-        Value::Bool(_) | Value::Tuple(_) => false,
+        Value::Bool(_) | Value::Tuple(_) | Value::Obj(_) => false,
     }
 }
 
@@ -72,7 +72,7 @@ pub fn bool(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
         Value::Undef | Value::Null => false,
         Value::Num(n) => !n.is_nan() && *n != 0.0,
         Value::Bool(b) => *b,
-        Value::Str(_) | Value::Tuple(_) => !x.to_number().is_nan(),
+        Value::Str(_) | Value::Tuple(_) | Value::Obj(_) => !x.to_number().is_nan(),
     }))
 }
 

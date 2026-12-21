@@ -128,7 +128,16 @@ pub(crate) enum ArgParam {
 
 impl ArgParam {
     pub fn of(name: &str) -> ArgParam {
-        if name == "na" || name == "plot" {
+        // `str.param`, `color.param`, `array.param`: `Series.from(x).get(n)`
+        // too (no record, no capture of `bar_index`).
+        if name == "na"
+            || name == "plot"
+            || name.starts_with("str.")
+            || name.starts_with("color.")
+            || name.starts_with("array.")
+            || name.starts_with("map.")
+            || name.starts_with("matrix.")
+        {
             ArgParam::Plain
         } else if name.starts_with("math.") {
             ArgParam::Math
@@ -257,7 +266,7 @@ pub struct Lowering {
     /// Types learnt in this pass.
     pub(crate) learnt: HashMap<String, Ty>,
     pub(crate) slots: Vec<SlotInfo>,
-    sites: Vec<CallSite>,
+    pub(crate) sites: Vec<CallSite>,
     pub(crate) temps: u32,
     pub(crate) locals: u32,
     plots: usize,
@@ -313,9 +322,37 @@ pub struct Lowering {
     /// Lowering the arms of a switch statement whose discarded values keep
     /// the names of a history record bare (§4 T83).
     pub(crate) bare_records: bool,
+    /// The switch statements (by address) whose arms keep their names
+    /// (§4 T83: nested directly in a function's top-level switch).
+    pub(crate) exempt_switches: HashSet<usize>,
     /// User functions (`func.rs`): the declarations by name, their
     /// specialisations, the lowered functions and the one being lowered.
     pub(crate) funcs: crate::func::Functions,
+    /// The source names one of the framed built-ins' words
+    /// (`stockBuiltinFrames`, [`crate::frames_on`]): user calls and framed
+    /// built-ins carry their source frame.
+    pub(crate) frames_on: bool,
+    /// The names bound while the type checker's view of a user call is
+    /// computed (`jstype.rs`).
+    pub(crate) js_env: std::cell::RefCell<crate::jstype::JsEnv>,
+    /// The names the transformer types `array` or `map` (`collections.rs`).
+    pub(crate) static_arrays: HashMap<String, &'static str>,
+    /// The names the transformer marks as objects (`udt.rs`).
+    pub(crate) js_objects: HashSet<String>,
+    /// The `var` slots set to `undefined` every bar (§4 T66).
+    pub(crate) destroyed_slots: HashSet<u32>,
+    /// Lowering the arguments of `T.new(...)` in a function's own `return`
+    /// (§4 T84).
+    pub(crate) new_args_twice: bool,
+
+    /// The `array.from` calls written `array.__from_int` (by position).
+    pub(crate) from_int: HashSet<(u32, i32)>,
+    /// User-defined types (`udt.rs`).
+    pub(crate) udts: crate::udt::Udts,
+    /// Bindings `constant` for the plot budget whose value the type checker
+    /// qualifies `simple` (an initialiser naming `na`, whose qualifier is
+    /// `simple`): not constant for tint folding.
+    pub(crate) js_nonconst: HashSet<String>,
 }
 
 pub(crate) fn unsupported(feature: impl Into<String>, pos: Pos) -> CompileError {
@@ -327,8 +364,18 @@ pub(crate) fn unsupported(feature: impl Into<String>, pos: Pos) -> CompileError 
 }
 
 impl Lowering {
-    pub fn new(known: HashMap<String, Ty>) -> Lowering {
+    pub fn new(known: HashMap<String, Ty>, frames_on: bool) -> Lowering {
         Lowering {
+            frames_on,
+            js_env: Default::default(),
+            static_arrays: HashMap::new(),
+            js_objects: HashSet::new(),
+            destroyed_slots: HashSet::new(),
+            new_args_twice: false,
+
+            from_int: HashSet::new(),
+            udts: Default::default(),
+            js_nonconst: HashSet::new(),
             scopes: Vec::new(),
             scope_serial: 0,
             known,
@@ -356,6 +403,7 @@ impl Lowering {
             in_offset: false,
             in_param: 0,
             bare_records: false,
+            exempt_switches: HashSet::new(),
             statement_arms: 0,
             in_test: 0,
             js_types: HashMap::new(),
@@ -385,6 +433,9 @@ impl Lowering {
     }
 
     fn program(&mut self, stmts: &[ast::Stmt]) -> Result<Program, CompileError> {
+        self.static_arrays = crate::collections::static_arrays(stmts);
+        self.js_objects = crate::udt::js_object_names(stmts);
+        self.from_int = crate::collections::from_int_sites(stmts);
         crate::walk::statements(stmts, &mut |s| collect_assigned(s, &mut self.assigned));
         crate::walk::expressions(stmts, &mut |e| {
             collect_history_reads(e, &mut self.history_reads)
@@ -413,6 +464,7 @@ impl Lowering {
             plot_count: self.plot_count,
             functions,
             calls,
+            types: std::mem::take(&mut self.udts.infos),
         })
     }
 
@@ -608,10 +660,13 @@ impl Lowering {
             }
             AstStmt::Once(o) => self.once(o, stmt, body),
             AstStmt::Function(f) => self.function_declaration(f, stmt),
-            AstStmt::ForIn(_) => Err(unsupported(
-                "for…in loops (arrays come with phase 5)",
-                stmt.start,
-            )),
+            AstStmt::Type(t) => self.type_declaration(t, stmt),
+            AstStmt::Enum(e) => self.enum_declaration(e, stmt, body),
+            AstStmt::ForIn(f) => {
+                let kind = self.for_in_statement(f)?;
+                self.finish(kind, stmt.line, body);
+                Ok(())
+            }
             other => Err(unsupported(statement_name(other), stmt.start)),
         }
     }
@@ -654,7 +709,7 @@ impl Lowering {
         let declared = match &d.ty {
             None => None,
             Some(t) => Some(
-                annotation(t)
+                self.annotation_ty(t)
                     .ok_or_else(|| unsupported(format!("the type \"{t}\""), d.name.pos))?,
             ),
         };
@@ -709,6 +764,9 @@ impl Lowering {
             .is_some_and(|t| t.split_whitespace().any(|w| w == "simple" || w == "series"))
             && self.is_const(&init);
         let key = self.binding_key(name);
+        if constant && !self.is_const_js(&init) {
+            self.js_nonconst.insert(key.clone());
+        }
         match d.mode {
             DeclMode::Plain => {
                 if let Some(ty) = self.carry_if(d, &init, declared) {
@@ -773,6 +831,7 @@ impl Lowering {
                     ExprKind::If(ifx) if needs_iife(ifx) => {
                         // `$.var.x = undefined` then assignments that do
                         // nothing (the slot is not a series).
+                        self.destroyed_slots.insert(slot);
                         self.finish(StmtKind::Destroy { slot }, line, body);
                         self.if_assign(ifx, init.pos, slot, line, body)?
                     }
@@ -1068,6 +1127,9 @@ impl Lowering {
                             Ty::Float
                         }
                     }
+                    Returns::Str => Ty::Str,
+                    Returns::Color => Ty::Color,
+                    _ => return None,
                 }
             }
             ExprKind::Member { .. } => {
@@ -1102,6 +1164,9 @@ impl Lowering {
         pos: Pos,
     ) -> Result<StmtKind, CompileError> {
         let ExprKind::Ident { name, .. } = &assign.target.kind else {
+            if let ExprKind::Member { object, property } = &assign.target.pinets_node().kind {
+                return self.field_assignment(assign, object, property);
+            }
             return Err(unsupported(
                 "assigning to a field or element",
                 assign.target.pos,
@@ -1351,14 +1416,78 @@ impl Lowering {
         Ok(lowered)
     }
 
-    fn site(&mut self, name: &str, id: String, params: Vec<&'static str>, line: u32) -> u32 {
+    pub(crate) fn site(
+        &mut self,
+        name: &str,
+        id: String,
+        params: Vec<&'static str>,
+        line: u32,
+    ) -> u32 {
+        // `stockFramedBuiltin` (`web/pine-execution-build.ts:762-765`):
+        // these get their source frame as a last argument.
+        let framed = matches!(
+            name,
+            "array.first" | "array.set" | "str.substring" | "str.repeat"
+        ) || name.starts_with("array.")
+            || name.starts_with("map.")
+            || name.starts_with("matrix.");
+        let frame = (framed && self.frames_on).then(|| self.source_frame(line));
         self.sites.push(CallSite {
             name: Rc::from(name),
             id: Rc::from(id),
             params,
             line,
+            frame,
         });
         (self.sites.len() - 1) as u32
+    }
+
+    /// The source frame of a line in the code being lowered
+    /// (`(stockSourceFunction ?? "#main") + "():" + line`).
+    /// The declaration a method call names: an overload by the receiver's
+    /// type.
+    fn method_key(
+        &self,
+        property: &str,
+        object: &ast::Expr,
+        pos: Pos,
+    ) -> Result<String, CompileError> {
+        let id = self.udt_of(object);
+        let Some(list) = self.funcs.overloads.get(property) else {
+            // A built-in method's name on something else than an object of
+            // the method's type is the built-in's (or `$.callMethod`'s).
+            if crate::func::is_builtin_method(property) {
+                let own = self.funcs.declared.get(property).and_then(|d| {
+                    d.decl
+                        .params
+                        .first()?
+                        .ty
+                        .as_deref()?
+                        .split_whitespace()
+                        .last()
+                        .map(str::to_string)
+                });
+                let ty = id.map(|id| self.udts.infos[id as usize].name.to_string());
+                if own.is_none() || own != ty {
+                    return Err(unsupported(format!("{property}() on this receiver"), pos));
+                }
+            }
+            return Ok(property.to_string());
+        };
+        let ty = id.map(|id| self.udts.infos[id as usize].name.to_string());
+        list.iter()
+            .find(|(t, _)| Some(t) == ty.as_ref())
+            .map(|(_, k)| k.clone())
+            .ok_or_else(|| unsupported(format!("{property}() on this receiver"), pos))
+    }
+
+    pub(crate) fn source_frame(&self, line: u32) -> Rc<str> {
+        // A method's frame is its Pine name too (`bump():8`, probe).
+        let function = self.funcs.active.last().map_or("#main".to_string(), |f| {
+            // An overload's key `m#T`.
+            f.split('#').next().unwrap_or(f).to_string()
+        });
+        Rc::from(format!("{function}():{line}"))
     }
 
     /// `indicator(title, shorttitle, overlay, format, precision)` with
@@ -1521,10 +1650,7 @@ impl Lowering {
             ExprKind::If(ifx) => self.if_value(ifx, node.pos, cx, tail),
             ExprKind::Switch(sw) => self.switch_value(sw, node.pos, false),
             ExprKind::ForRange(_) | ExprKind::While(_) => self.loop_value(node, false),
-            ExprKind::ForIn(_) => Err(unsupported(
-                "for…in loops (arrays come with phase 5)",
-                node.pos,
-            )),
+            ExprKind::ForIn(_) => Err(unsupported("a for…in loop as a value", node.pos)),
             ExprKind::Ident { name, .. } if tail && self.lookup(name).is_none() => {
                 match BuiltinSeries::from_name(name) {
                     Some(BuiltinSeries::Time | BuiltinSeries::TimeClose) => Err(unsupported(
@@ -1592,7 +1718,7 @@ impl Lowering {
             ExprKind::Bool(b) => (Expr::Const(Value::Bool(*b)), Ty::Bool),
             ExprKind::Color { value, .. } => (Expr::Const(Value::str(value)), Ty::Color),
             ExprKind::Ident { name, .. } => self.identifier(name, e.pos)?,
-            ExprKind::Member { .. } => self.member(e)?,
+            ExprKind::Member { .. } => self.member(e, cx)?,
             ExprKind::Unary { op, operand } => {
                 let (arg, ty) = self.expr(operand, cx)?;
                 match op {
@@ -1740,7 +1866,9 @@ impl Lowering {
         if param == ArgParam::Dollar && !twice && crate::func::is_bar_index(self, node) {
             self.capture(Capture::BarIndex);
         }
-        if param == ArgParam::Dollar && twice {
+        // Not inside a hoisted record's expression (`color.param(c ? f(g)
+        // : x)` keeps the global: phase-5 fuzzer `seed 201`).
+        if param == ArgParam::Dollar && twice && self.in_param == 0 {
             if let ExprKind::Ident { name, .. } = &node.kind {
                 if let Some(Binding::Slot { slot, .. }) = self.lookup(name).cloned() {
                     if self.captured_global(slot) {
@@ -1806,7 +1934,52 @@ impl Lowering {
                 then,
                 otherwise,
             } => self.is_const(test) && self.is_const(then) && self.is_const(otherwise),
-            ExprKind::Call { args, .. } => args.iter().all(|a| self.is_const(&a.value)),
+            // A user function's result follows its arguments (`returnedType`
+            // of a constant colour, corpus: plot-budget function-constant-color).
+            ExprKind::Call { callee, args, .. } => {
+                (const_by_arguments(callee)
+                    || callee_name(callee).is_some_and(|n| self.funcs.declared(&n)))
+                    && args.iter().all(|a| self.is_const(&a.value))
+            }
+            _ => false,
+        }
+    }
+
+    /// The type checker's `const` qualifier (`typeOf(...).qual`): as
+    /// [`Self::is_const`], but `na` is `simple`.
+    pub(crate) fn is_const_js(&self, e: &ast::Expr) -> bool {
+        let e = e.pinets_node();
+        match &e.kind {
+            ExprKind::Number { .. }
+            | ExprKind::String { .. }
+            | ExprKind::Bool(_)
+            | ExprKind::Color { .. } => true,
+            ExprKind::Ident { name, .. } => match self.lookup(name) {
+                Some(Binding::Slot {
+                    constant: true,
+                    key,
+                    ..
+                }) => !self.js_nonconst.contains(key),
+                _ => false,
+            },
+            ExprKind::Member { .. } => callee_name(e).is_some_and(|n| {
+                pine_std::math_constant(&n).is_some() || pine_std::color_constant(&n).is_some()
+            }),
+            ExprKind::Unary { operand, .. } => self.is_const_js(operand),
+            ExprKind::Binary { left, right, .. } => {
+                self.is_const_js(left) && self.is_const_js(right)
+            }
+            ExprKind::Ternary {
+                test,
+                then,
+                otherwise,
+            } => self.is_const_js(test) && self.is_const_js(then) && self.is_const_js(otherwise),
+            // The calls `typeOf` qualifies by their arguments; any other is
+            // `series` (`color.from_gradient`), at least `simple`
+            // (`str.format`) or untyped (fuzzer).
+            ExprKind::Call { callee, args, .. } => {
+                const_by_arguments(callee) && args.iter().all(|a| self.is_const_js(&a.value))
+            }
             _ => false,
         }
     }
@@ -1843,7 +2016,16 @@ impl Lowering {
         Err(unsupported(format!("the name \"{name}\""), pos))
     }
 
-    fn member(&mut self, e: &ast::Expr) -> Result<Lowered, CompileError> {
+    fn member(&mut self, e: &ast::Expr, cx: Cx) -> Result<Lowered, CompileError> {
+        // A field of an object, an enum member (M2 phase 5, `udt.rs`).
+        if let ExprKind::Member { object, property } = &e.kind {
+            if let Some(udt) = self.udt_of(object) {
+                return self.field_read(object, property, udt, cx, e.pos);
+            }
+        }
+        if let Some(member) = self.enum_member(e) {
+            return member;
+        }
         if self.hoisted_getters.contains(&node_id(e)) {
             if let Some(hoisted) = self.getter(e) {
                 return Ok(hoisted);
@@ -1858,6 +2040,12 @@ impl Lowering {
         }
         if let Some(c) = pine_std::color_constant(&name) {
             return Ok((Expr::Const(Value::str(c)), Ty::Color));
+        }
+        // `order.*`: plain members of the namespace (`order.descending`).
+        match name.as_str() {
+            "order.ascending" => return Ok((Expr::Const(Value::Num(1.0)), Ty::Int)),
+            "order.descending" => return Ok((Expr::Const(Value::Num(0.0)), Ty::Int)),
+            _ => {}
         }
         Err(unsupported(format!("\"{name}\""), e.pos))
     }
@@ -1876,6 +2064,46 @@ impl Lowering {
         if let ExprKind::Ident { name, .. } = &node.kind {
             if name == "na" {
                 return Err(unsupported("na[...]", pos));
+            }
+            // §4 T84: in the arguments of `T.new(...)` in a function's own
+            // `return`, `x[k]` of a parameter or a price series is
+            // `$.get($.get(x, 0), k)`: the current value (probe).
+            if argument.is_none() && self.new_args_twice {
+                let current = match self.lookup(name).cloned() {
+                    Some(Binding::Slot { slot, ty, .. }) if self.is_parameter(slot) => Some((
+                        Expr::Read {
+                            slot,
+                            offset: Offset::Const(0.0),
+                        },
+                        ty,
+                    )),
+                    Some(_) => None,
+                    None if PRICE_SERIES.contains(&name.as_str()) => BuiltinSeries::from_name(name)
+                        .map(|series| {
+                            (
+                                Expr::Series {
+                                    series,
+                                    offset: Offset::Const(0.0),
+                                },
+                                if series.is_int() { Ty::Int } else { Ty::Float },
+                            )
+                        }),
+                    None => {
+                        return Err(unsupported(
+                            format!("the history of \"{name}\" in a returned T.new()"),
+                            pos,
+                        ))
+                    }
+                };
+                if let Some(read) = current {
+                    if literal_offset(index, 10000).is_none() {
+                        return Err(unsupported(
+                            "a computed history offset in a returned T.new()",
+                            pos,
+                        ));
+                    }
+                    return Ok(read);
+                }
             }
             // §4 T84: in a function's twice-walked `return`, a lazy
             // argument `x[k]` of a JavaScript name (a parameter, a built-in
@@ -1921,6 +2149,22 @@ impl Lowering {
                 }
             }
             if let Some(binding) = self.lookup(name).cloned() {
+                // §4 T66: a `var` the transformer sets to `undefined` every
+                // bar is no series: `$.param(undefined, k)` records the
+                // value (NaN on the first bar, `undefined` after).
+                if let (Binding::Slot { slot, ty, .. }, Some(param)) = (&binding, argument) {
+                    if self.destroyed_slots.contains(slot) {
+                        let k = literal_offset(index, 5000).ok_or_else(|| {
+                            unsupported("a computed history offset of this variable", pos)
+                        })?;
+                        // `Series.from(undefined)` is empty: NaN (`plot.param`,
+                        // `math.param`, probe).
+                        if param != ArgParam::Dollar {
+                            return Ok((Expr::Const(Value::NA), *ty));
+                        }
+                        return Ok((self.param_value(Expr::Const(Value::Undef), k, param), *ty));
+                    }
+                }
                 return match binding {
                     Binding::Slot { slot, ty, .. } => {
                         let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
@@ -1961,7 +2205,10 @@ impl Lowering {
                 // it names as bare JavaScript names, which the sandbox does
                 // not know (§4 T72; `close[i]` is fine, so are loop
                 // counters and parameters).
+                // Not in a lazy operand there (a `?:` branch: phase-5 fuzzer
+                // `seed 183`).
                 if self.in_param > 0
+                    && !cx.lazy
                     && matches!(series, BuiltinSeries::Time | BuiltinSeries::TimeClose)
                     && literal_offset(index, 10000).is_none()
                 {
@@ -1990,7 +2237,14 @@ impl Lowering {
             }
             return Err(unsupported(format!("the name \"{name}\""), node.pos));
         }
-        if let ExprKind::Member { .. } = node.kind {
+        if let ExprKind::Member {
+            object: owner,
+            property,
+        } = &node.kind
+        {
+            if let Some(read) = self.field_history(owner, property, index, cx, pos)? {
+                return Ok(read);
+            }
             return Err(unsupported("the history of a namespace value", pos));
         }
         // A literal is indexed as a JavaScript value (`true[1]`): a tagged
@@ -2133,7 +2387,7 @@ impl Lowering {
             Offset::Checked {
                 value: Box::new(value),
                 limit,
-                line,
+                frame: self.source_frame(line),
             },
             DYNAMIC_HISTORY.min(limit),
         ))
@@ -2172,6 +2426,21 @@ impl Lowering {
         }
         let (l, tl) = self.expr(left, cx)?;
         let (r, tr) = self.expr(right, cx)?;
+        // `==` across enum types is CE10123 (`pine-booleans.ts`).
+        if let (Ty::Enum(a), Ty::Enum(b)) = (tl, tr) {
+            if a != b {
+                return Err(unsupported("comparing members of two enums", left.pos));
+            }
+        }
+        if matches!(tl, Ty::Enum(_)) != matches!(tr, Ty::Enum(_))
+            && matches!(op, BinaryOp::Eq | BinaryOp::Ne)
+            && !(is_na(left) || is_na(right))
+        {
+            return Err(unsupported(
+                "comparing an enum member with another value",
+                left.pos,
+            ));
+        }
         let bin = match op {
             BinaryOp::Add => BinOp::Add,
             BinaryOp::Sub => BinOp::Sub,
@@ -2218,10 +2487,119 @@ impl Lowering {
         cx: Cx,
     ) -> Result<Lowered, CompileError> {
         let pos = e.pos;
-        let name = callee_name(callee).ok_or_else(|| unsupported("this call", pos))?;
+        // `id.method(...)` on an array (M2 phase 5, `collections.rs`),
+        // `T.new(...)`, `obj.copy()` (`udt.rs`).
+        if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
+            if let Some(lowered) = self.method_call(object, property, args, cx, pos)? {
+                return Ok(lowered);
+            }
+            if let Some(lowered) = self.udt_call(object, property, args, cx, pos)? {
+                return Ok(lowered);
+            }
+            // `x.m(...)` of a user method.
+            if self.funcs.is_method(property)
+                && !matches!(&object.pinets_node().kind, ExprKind::Ident { name, .. }
+                    if self.lookup(name).is_none()
+                        && (self.udts.by_name.contains_key(name)
+                            || crate::lower::RESERVED.contains(&name.as_str())
+                                && BuiltinSeries::from_name(name).is_none()))
+            {
+                let key = self.method_key(property, object, pos)?;
+                let call = self.method_user_call(e, &key, object, args, cx)?;
+                if call.tuple.is_some() {
+                    return Err(unsupported(
+                        format!("the tuple of {property}() outside a tuple declaration"),
+                        pos,
+                    ));
+                }
+                return Ok((call.expr, call.ty));
+            }
+        }
+        let generic = match &e.kind {
+            ExprKind::Call { generic, .. } => generic.as_ref(),
+            _ => None,
+        };
+        let mut name = ast::pinets_callee_name(callee, generic)
+            .ok_or_else(|| unsupported("this call", pos))?;
+        // `TypeInferencePass`: `array.from` of ints is an int array.
+        if name == "array.from" && self.from_int.contains(&(pos.line, pos.column)) {
+            name = "array.__from_int".to_string();
+        }
         if name == "plot" || name == "indicator" {
             return Err(unsupported(format!("{name}() inside an expression"), pos));
         }
+        // A method named like a built-in one, or overloaded, called as a
+        // function.
+        if self.funcs.overloads.contains_key(&name)
+            || self.funcs.declared.get(&name).is_some_and(|d| d.method)
+                && crate::func::is_builtin_method(&name)
+        {
+            return Err(unsupported(format!("{name}() called as a function"), pos));
+        }
+        // `array.new<T>` of a user-defined type: `array.new(size, initial)`.
+        let mut array_type = None;
+        if name == "array.new" {
+            let first = generic.and_then(|g| g.first_name().map(str::to_string));
+            match first.and_then(|t| self.udts.by_name.get(&t).copied()) {
+                Some(id) => array_type = Some(Ty::Array(pine_std::Elem::Udt(id))),
+                None => return Err(unsupported("array.new() of this type", pos)),
+            }
+        }
+        // Sorting objects goes by their first field (`sh`): refused.
+        if matches!(
+            name.as_str(),
+            "array.sort"
+                | "array.sort_indices"
+                | "array.binary_search"
+                | "array.binary_search_leftmost"
+                | "array.binary_search_rightmost"
+        ) {
+            if let Some(ExprKind::Ident { name: id, .. }) =
+                args.first().map(|a| &a.value.pinets_node().kind)
+            {
+                if matches!(
+                    self.lookup(id).map(|b| b.ty()),
+                    Some(Ty::Array(pine_std::Elem::Udt(_)))
+                ) {
+                    return Err(unsupported(format!("{name}() of an array of objects"), pos));
+                }
+            }
+        }
+        // `map.new<K, V>()`: `map.new('V', 'K')` (value type first).
+        let mut map_type = None;
+        let map_args: Vec<ast::Arg>;
+        let args: &[ast::Arg] = if name == "map.new" {
+            let types = generic.map(|g| g.types()).unwrap_or_default();
+            let (Some(k), Some(v), true) = (types.first(), types.get(1), args.is_empty()) else {
+                return Err(unsupported("map.new() without its two types", pos));
+            };
+            let elem = |t: &str| {
+                pine_std::Elem::from_name(t)
+                    .ok_or_else(|| unsupported(format!("a map of {t}"), pos))
+            };
+            // Values may be objects of a user-defined type (`map<string, T>`).
+            let value = match self.udts.by_name.get(v.as_str()) {
+                Some(&id) => pine_std::Elem::Udt(id),
+                None => elem(v)?,
+            };
+            map_type = Some(Ty::Map(elem(k)?, value));
+            let literal = |text: &str| ast::Arg {
+                name: None,
+                value: ast::Expr {
+                    kind: ExprKind::String {
+                        value: text.to_string(),
+                        multiline: false,
+                    },
+                    pos,
+                    group_start: None,
+                },
+                start: pos,
+            };
+            map_args = vec![literal(v), literal(k)];
+            &map_args
+        } else {
+            args
+        };
         if self.funcs.declared(&name) {
             let call = self.user_call(e, &name, args, cx)?;
             if call.tuple.is_some() {
@@ -2254,11 +2632,19 @@ impl Lowering {
                 pos,
             ));
         }
+        self.builtin_checks(def, args, pos)?;
         let mut values = Vec::with_capacity(args.len());
         let mut types = Vec::with_capacity(args.len());
         let mut params = Vec::with_capacity(args.len());
         for (i, arg) in args.iter().enumerate() {
-            if ArgParam::of(def.name) == ArgParam::Dollar
+            // §4 T75: also the namespace calls of phase 5 (`str.tostring(b
+            // and x[0])` prints "undefined", fuzzer).
+            if (ArgParam::of(def.name) == ArgParam::Dollar
+                || def.name.starts_with("str.")
+                || def.name.starts_with("color.")
+                || def.name.starts_with("array.")
+                || def.name.starts_with("map.")
+                || def.name.starts_with("matrix."))
                 && crate::func::logical_history_operand(&arg.value)
             {
                 return Err(unsupported(
@@ -2266,12 +2652,29 @@ impl Lowering {
                     arg.start,
                 ));
             }
-            let (v, ty) = self.ordered_argument(&arg.value, cx, ArgParam::of(def.name))?;
-            let ok = match def.accepts {
-                Accepts::Numeric => ty.is_numeric(),
-                Accepts::NotBool => !matches!(ty, Ty::Bool | Ty::Unknown),
-                Accepts::NumericOrBool => ty.is_numeric() || ty == Ty::Bool,
+            let kind = def.kind(i);
+            let (v, ty) = if kind == Accepts::Pattern {
+                self.pattern_argument(def.name, &arg.value, cx)?
+            } else {
+                self.ordered_argument(&arg.value, cx, ArgParam::of(def.name))?
             };
+            // `const pN = color.param(<expr>)` runs in the arguments' order:
+            // an argument calling a user function keeps its place before a
+            // later argument's hoisted calls (the frames' order; large
+            // comparison `seed 5` script 811).
+            let v = if !cx.lazy
+                && def.schedule == Schedule::Hoisted
+                && ArgParam::of(def.name) == ArgParam::Plain
+                && !matches!(v, Expr::Const(_) | Expr::Temp(_))
+                && self.calls_user_function(&arg.value)
+            {
+                Expr::Temp(self.temp(v, node_id(&arg.value)))
+            } else {
+                v
+            };
+            let ok = crate::collections::accepts(kind, ty)
+                && (kind != Accepts::Element
+                    || crate::collections::element_fits(types.first().copied(), ty));
             if !ok {
                 return Err(unsupported(
                     format!("{name}() of a {} value", ty.name()),
@@ -2282,28 +2685,26 @@ impl Lowering {
             types.push(ty);
             params.push(*def.params.get(i).unwrap_or(def.params.last().unwrap()));
         }
-        let ty = match def.returns {
-            Returns::Bool => Ty::Bool,
-            Returns::Int => Ty::Int,
-            Returns::Float => Ty::Float,
-            Returns::Numeric => {
-                if types.iter().all(|t| *t == Ty::Int) {
-                    Ty::Int
-                } else {
-                    Ty::Float
-                }
-            }
-            Returns::First => match types[0] {
-                Ty::Na => types.get(1).copied().unwrap_or(Ty::Float),
-                t => t,
-            },
-            Returns::Round => {
-                if types.len() == 1 {
-                    Ty::Int
-                } else {
-                    Ty::Float
-                }
-            }
+        if !crate::collections::matrix_ok(def.name, &types) {
+            return Err(unsupported(format!("{name}() of these types"), pos));
+        }
+        let matrix_ty = crate::collections::matrix_result(def.name, &types);
+        let ty = match def.name {
+            _ if matrix_ty.is_some() => matrix_ty.unwrap_or(Ty::Unknown),
+            "array.from" | "array.__from_int" => Ty::Array(crate::collections::from_elem(
+                &types,
+                def.name == "array.__from_int",
+            )),
+            "map.new" => map_type.unwrap_or(Ty::Unknown),
+            "array.new" => array_type.unwrap_or(Ty::Unknown),
+            _ => crate::collections::returns(def, &types),
+        };
+        // `color.new` of a constant shade and transparency is
+        // `color._stockTint(shade, transp, true)` (§4 T46).
+        let def: &'static FunctionDef = if def.name == "color.new" && self.folded_tint(args, pos)? {
+            &pine_std::catalogue::TINT_FOLDED
+        } else {
+            def
         };
         let site = self.site(def.name, String::new(), params, callee.pos.line);
         // The arguments of a call evaluated in place (`nz`, `int`, ...) are
@@ -2334,6 +2735,227 @@ impl Lowering {
             Ok((call, ty))
         }
     }
+}
+
+impl Lowering {
+    /// The compile-time checks of the string built-ins that real scripts
+    /// can meet: `str.repeat` with a negative literal count (CE10039,
+    /// `stockValidatePineStrings`), `str.format` with fewer than two
+    /// arguments (CE10118, refused).
+    fn builtin_checks(
+        &self,
+        def: &FunctionDef,
+        args: &[ast::Arg],
+        pos: Pos,
+    ) -> Result<(), CompileError> {
+        match def.name {
+            "str.repeat" => {
+                if let Some(count) = args.get(1) {
+                    let negative = match &count.value.pinets_node().kind {
+                        ExprKind::Number { value, .. } => *value < 0.0,
+                        ExprKind::Unary {
+                            op: UnaryOp::Neg,
+                            operand,
+                        } => matches!(
+                            operand.pinets_node().kind,
+                            ExprKind::Number { value, .. } if value > 0.0
+                        ),
+                        _ => false,
+                    };
+                    if negative {
+                        return Err(CompileError::TypeError(
+                            "The \"str.repeat()\" function cannot have a negative \"repeat\" value. Use a positive value in the function call. (CE10039)".into(),
+                        ));
+                    }
+                }
+            }
+            "str.format" if args.len() < 2 => {
+                return Err(unsupported(
+                    "str.format() with fewer than two arguments",
+                    pos,
+                ))
+            }
+            // A zone the bundle resolves through `Intl` (§4 T109).
+            "str.format_time" => {
+                if let Some(zone) = args.get(2) {
+                    if let ExprKind::String { value, .. } = &zone.value.pinets_node().kind {
+                        if pine_std::datetime::resolve(value)
+                            == pine_std::datetime::Resolved::Unsupported
+                        {
+                            return Err(unsupported(
+                                format!("str.format_time() in the time zone \"{value}\""),
+                                zone.start,
+                            ));
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+
+    /// A pattern argument: `str.tostring`'s format (a string literal or a
+    /// `format.*` constant; `format.mintick` needs the symbol's tick and is
+    /// refused), `str.format`'s pattern (a string literal without a date or
+    /// time placeholder).
+    fn pattern_argument(
+        &mut self,
+        function: &str,
+        e: &ast::Expr,
+        cx: Cx,
+    ) -> Result<Lowered, CompileError> {
+        let node = e.pinets_node();
+        match &node.kind {
+            ExprKind::String { value, .. } => {
+                if function == "str.format" && pine_std::string::pattern_needs_dates(value) {
+                    return Err(unsupported(
+                        "a str.format() pattern with a date, time or unknown placeholder",
+                        e.pos,
+                    ));
+                }
+                self.ordered_argument(e, cx, ArgParam::Plain)
+            }
+            ExprKind::Member { .. } if function == "str.tostring" => {
+                let name = callee_name(node).unwrap_or_default();
+                match pine_std::format_constant(&name) {
+                    None => Err(unsupported(format!("str.tostring() with {name}"), e.pos)),
+                    Some(format) => Ok((Expr::Const(Value::str(format)), Ty::Str)),
+                }
+            }
+            _ => Err(unsupported(
+                format!("a {function}() pattern that is not a literal"),
+                e.pos,
+            )),
+        }
+    }
+
+    /// Whether `color.new(shade, transp)` is a folded tint: the type checker
+    /// sees a `const` colour and a `const` number (`constantTintAlpha`).
+    /// Folding truncates the transparency and keeps a na shade na; where
+    /// that could change the colour and the constness depends on what the
+    /// compiler does not follow (a user function's result, a parameter of a
+    /// straight function, whose constant arguments plan a fold per call),
+    /// the call is refused.
+    fn folded_tint(&self, args: &[ast::Arg], pos: Pos) -> Result<bool, CompileError> {
+        let (Some(shade), Some(alpha)) = (args.first(), args.get(1)) else {
+            return Ok(false);
+        };
+        let (shade, alpha) = (&shade.value, &alpha.value);
+        let integer_alpha = match &alpha.pinets_node().kind {
+            ExprKind::Number { value, .. } => value.fract() == 0.0,
+            ExprKind::Unary { operand, .. } => matches!(
+                &operand.pinets_node().kind,
+                ExprKind::Number { value, .. } if value.fract() == 0.0
+            ),
+            _ => false,
+        };
+        // A constant colour is never na (literals and getters are not, a
+        // tint of them neither; a na shade is not typed `const color`), so
+        // the fold only truncates the transparency: harmless for an integer
+        // literal.
+        let harmless = integer_alpha;
+        let calls_user = |e: &ast::Expr| {
+            let mut found = false;
+            crate::walk::expression(e, &mut |x| {
+                if let ExprKind::Call { callee, .. } = &x.kind {
+                    if callee_name(callee).is_some_and(|n| self.funcs.declared(&n)) {
+                        found = true;
+                    }
+                }
+            });
+            found
+        };
+        if harmless {
+            return Ok(false);
+        }
+        if calls_user(alpha) {
+            return Err(unsupported(
+                "color.new() of a user function's result (constant tint folding)",
+                pos,
+            ));
+        }
+        if self.funcs.current.is_some() && self.mentions_parameter(alpha) {
+            return Err(unsupported(
+                "color.new() with a transparency from a parameter (planned tint folding)",
+                pos,
+            ));
+        }
+        let alpha_const =
+            matches!(self.js_type(alpha), Some(Ty::Int | Ty::Float)) && self.is_const_js(alpha);
+        if !alpha_const {
+            return Ok(false);
+        }
+        if calls_user(shade) {
+            return Err(unsupported(
+                "color.new() of a user function's result (constant tint folding)",
+                pos,
+            ));
+        }
+        // A shade from a parameter: folded per call when the argument is
+        // constant (`withPineColorPlan`, fuzzer `seed 91` script 16).
+        if self.funcs.current.is_some() && self.mentions_parameter(shade) {
+            return Err(unsupported(
+                "color.new() of a parameter's colour (planned tint folding)",
+                pos,
+            ));
+        }
+        Ok(self.js_type(shade) == Some(Ty::Color) && self.is_const_js(shade))
+    }
+
+    /// Whether an expression calls a user function or method.
+    fn calls_user_function(&self, e: &ast::Expr) -> bool {
+        let mut found = false;
+        crate::walk::expression(e, &mut |x| {
+            if let ExprKind::Call { callee, .. } = &x.kind {
+                let user = match &callee.pinets_node().kind {
+                    ExprKind::Member { property, .. } => self.funcs.is_method(property),
+                    _ => callee_name(callee).is_some_and(|n| self.funcs.declared(&n)),
+                };
+                found |= user;
+            }
+        });
+        found
+    }
+
+    /// Whether an expression names a parameter of the function being
+    /// lowered.
+    fn mentions_parameter(&self, e: &ast::Expr) -> bool {
+        let mut found = false;
+        crate::walk::expression(e, &mut |x| {
+            if let ExprKind::Ident { name, .. } = &x.kind {
+                if let Some(Binding::Slot { slot, .. }) = self.lookup(name) {
+                    if self.is_parameter(*slot) {
+                        found = true;
+                    }
+                }
+            }
+        });
+        found
+    }
+}
+
+/// The calls `typeOf` qualifies by their arguments; any other is `series`
+/// (`color.from_gradient`), at least `simple` (`str.format`) or untyped (a
+/// user function is followed by neither, fuzzer).
+fn const_by_arguments(callee: &ast::Expr) -> bool {
+    let name = callee_name(callee).unwrap_or_default();
+    matches!(
+        name.as_str(),
+        "color.new"
+            | "color.rgb"
+            | "color.r"
+            | "color.g"
+            | "color.b"
+            | "color.t"
+            | "str.tostring"
+            | "na"
+            | "bool"
+            | "nz"
+            | "fixnan"
+            | "int"
+            | "float"
+    ) || (name.starts_with("math.") && name != "math.random")
 }
 
 /// A history offset written as a number literal within `[0, limit]` (not
@@ -2478,6 +3100,15 @@ pub(crate) fn arithmetic_type(op: BinOp, a: Ty, b: Ty) -> Ty {
 
 /// A declared type the compiler checks: `[const|simple|series] int|float|bool|string|color`.
 pub(crate) fn annotation(text: &str) -> Option<Ty> {
+    if let Some(elem) = crate::collections::array_annotation(text) {
+        return Some(Ty::Array(elem));
+    }
+    if let Some((k, v)) = crate::collections::map_annotation(text) {
+        return Some(Ty::Map(k, v));
+    }
+    if let Some(elem) = crate::collections::matrix_annotation(text) {
+        return Some(Ty::Matrix(elem));
+    }
     let mut words = text.split_whitespace().collect::<Vec<_>>();
     if words.len() == 2 && matches!(words[0], "const" | "simple" | "series") {
         words.remove(0);
@@ -2504,6 +3135,9 @@ pub(crate) fn assignable(declared: Ty, value: Ty) -> bool {
         Ty::Bool => value == Ty::Bool,
         Ty::Str => matches!(value, Ty::Str | Ty::Na),
         Ty::Color => matches!(value, Ty::Color | Ty::Na),
+        Ty::Array(_) | Ty::Udt(_) | Ty::Enum(_) | Ty::Map(..) | Ty::Matrix(_) => {
+            value == declared || value == Ty::Na
+        }
         _ => false,
     }
 }

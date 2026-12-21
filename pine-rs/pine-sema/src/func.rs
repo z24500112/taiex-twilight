@@ -37,9 +37,7 @@ use pine_vm::ir::{Body, Capture, Expr, Function, Offset, SlotKind, StmtKind};
 use pine_vm::{BuiltinSeries, Value};
 
 use crate::control::{Tail, Tails};
-use crate::lower::{
-    annotation, assignable, is_na, unsupported, Binding, Cx, Lowering, Scope, Storage,
-};
+use crate::lower::{assignable, is_na, unsupported, Binding, Cx, Lowering, Scope, Storage};
 use crate::order::node_id;
 use crate::reassoc::reassociate;
 use crate::CompileError;
@@ -54,7 +52,102 @@ pub(crate) struct Declared {
     pub globals: Scope,
     /// `isStringVariable` at the declaration.
     pub string_vars: HashMap<String, bool>,
+    /// A method (`method m(T this, ...)`, the JavaScript function `$M_m`).
+    pub method: bool,
 }
+
+/// Whether a method's name is a built-in method's (`Ju`, the drawing
+/// setters and getters).
+pub(crate) fn is_builtin_method(n: &str) -> bool {
+    BUILTIN_METHODS.contains(&n)
+        || n.starts_with("set_")
+        || n.starts_with("get_")
+        || n.starts_with("cell_")
+        || n.starts_with("is_")
+}
+
+/// `Ju` of the bundle: the built-in method names. A user method with one of
+/// these names is dispatched at run time (`$.callMethod`): refused.
+const BUILTIN_METHODS: &[&str] = &[
+    "abs",
+    "add_col",
+    "add_row",
+    "avg",
+    "binary_search",
+    "binary_search_leftmost",
+    "binary_search_rightmost",
+    "buy_volume",
+    "cell",
+    "clear",
+    "col",
+    "columns",
+    "concat",
+    "contains",
+    "copy",
+    "covariance",
+    "delete",
+    "delta",
+    "det",
+    "diff",
+    "down_price",
+    "eigenvalues",
+    "eigenvectors",
+    "elements_count",
+    "every",
+    "fill",
+    "first",
+    "get",
+    "get_price",
+    "includes",
+    "indexof",
+    "insert",
+    "inv",
+    "join",
+    "keys",
+    "kron",
+    "last",
+    "lastindexof",
+    "max",
+    "median",
+    "min",
+    "mode",
+    "mult",
+    "percentile_linear_interpolation",
+    "percentile_nearest_rank",
+    "percentrank",
+    "pinv",
+    "poc",
+    "pop",
+    "pow",
+    "push",
+    "put",
+    "put_all",
+    "range",
+    "rank",
+    "remove",
+    "remove_col",
+    "remove_row",
+    "reshape",
+    "reverse",
+    "row",
+    "rows",
+    "sell_volume",
+    "set",
+    "shift",
+    "size",
+    "slice",
+    "some",
+    "sort",
+    "sort_indices",
+    "standardize",
+    "stdev",
+    "sum",
+    "trace",
+    "transpose",
+    "unshift",
+    "values",
+    "variance",
+];
 
 /// One specialisation of a function.
 #[derive(Clone)]
@@ -79,6 +172,9 @@ pub(crate) struct FuncCx {
 #[derive(Default)]
 pub(crate) struct Functions {
     pub declared: HashMap<String, Rc<Declared>>,
+    /// Overloaded methods: per name, the receiver type and the key of each
+    /// declaration in `declared` (`m#T`).
+    pub overloads: HashMap<String, Vec<(String, String)>>,
     specs: HashMap<(String, String), Spec>,
     /// The lowered functions (`None` while a body is being lowered).
     lowered: Vec<Option<Function>>,
@@ -88,7 +184,7 @@ pub(crate) struct Functions {
     pub current: Option<u32>,
     pub cx: Option<FuncCx>,
     /// The functions whose bodies are being lowered (recursion).
-    active: Vec<String>,
+    pub active: Vec<String>,
     /// Written calls so far (`_fnN`).
     pub calls: u32,
     /// PineTS's `fn` scope count (`fn1_x`): one per declaration.
@@ -103,6 +199,11 @@ pub(crate) struct Functions {
 impl Functions {
     pub fn declared(&self, name: &str) -> bool {
         self.declared.contains_key(name)
+    }
+
+    /// A user method of this name (overloaded or not).
+    pub fn is_method(&self, name: &str) -> bool {
+        self.overloads.contains_key(name) || self.declared.get(name).is_some_and(|d| d.method)
     }
 
     /// Adds a slot to function `f`'s frame; returns its index there.
@@ -139,6 +240,7 @@ struct Saved {
     in_param: u32,
     bare_records: bool,
     return_expr: bool,
+    new_args_twice: bool,
     string_vars: HashMap<String, bool>,
     current: Option<u32>,
     cx: Option<FuncCx>,
@@ -159,7 +261,27 @@ impl Lowering {
             ));
         }
         if f.method {
-            return Err(unsupported("methods (they come with phase 5)", pos));
+            if f.params.first().and_then(|p| p.ty.as_ref()).is_none() {
+                return Err(unsupported("a method without a typed receiver", pos));
+            }
+            // A built-in method's name (or a `set_*`/`get_*`/`cell_*` drawing
+            // one) on an object: called statically on a variable of the type
+            // (`$M_m$overload1`, probe), else `$.callMethod` decides at run
+            // time (refused where it is called); `copy` is the object's own.
+            let n = f.name.text.as_str();
+            if is_builtin_method(n) {
+                let receiver = f.params[0].ty.as_deref().unwrap_or("");
+                let on_object = receiver
+                    .split_whitespace()
+                    .last()
+                    .is_some_and(|t| self.udts.by_name.contains_key(t));
+                if !on_object || n == "copy" {
+                    return Err(unsupported(
+                        format!("a method named like a built-in method (\"{n}\")"),
+                        pos,
+                    ));
+                }
+            }
         }
         if f.exported {
             return Err(unsupported("exported functions", pos));
@@ -169,7 +291,39 @@ impl Lowering {
         }
         let name = &f.name.text;
         self.check_new_name(name, pos)?;
-        if self.funcs.declared(name) {
+        // Overloaded methods (`$M_m$overloadN`): resolved by the receiver's
+        // type where they are called (§4 T103); each its own declaration.
+        let receiver_type = |d: &ast::FunctionDecl| {
+            d.params
+                .first()
+                .and_then(|p| p.ty.as_deref())
+                .and_then(|t| t.split_whitespace().last())
+                .filter(|t| self.udts.by_name.contains_key(*t))
+                .map(str::to_string)
+        };
+        let mut key = name.clone();
+        if f.method && self.funcs.is_method(name) {
+            let Some(own) = receiver_type(f) else {
+                return Err(unsupported(format!("overloads of \"{name}\""), pos));
+            };
+            if let Some(first) = self.funcs.declared.remove(name) {
+                let Some(t) = receiver_type(&first.decl) else {
+                    return Err(unsupported(format!("overloads of \"{name}\""), pos));
+                };
+                let k = format!("{name}#{t}");
+                self.funcs.declared.insert(k.clone(), first);
+                self.funcs.overloads.insert(name.clone(), vec![(t, k)]);
+            }
+            let list = self.funcs.overloads.get_mut(name).expect("overloads");
+            if list.iter().any(|(t, _)| *t == own) {
+                return Err(unsupported(
+                    format!("overloads of \"{name}\" on one type"),
+                    pos,
+                ));
+            }
+            key = format!("{name}#{own}");
+            list.push((own, key.clone()));
+        } else if self.funcs.declared(name) || self.funcs.overloads.contains_key(name) {
             return Err(unsupported(format!("overloads of \"{name}\""), pos));
         }
         if pine_std::function(name).is_some() {
@@ -192,7 +346,7 @@ impl Lowering {
             }
             seen.push(&p.name.text);
             if let Some(t) = &p.ty {
-                annotation(t)
+                self.annotation_ty(t)
                     .ok_or_else(|| unsupported(format!("a parameter of type \"{t}\""), p.start))?;
             }
             if let Some(d) = &p.default {
@@ -206,12 +360,13 @@ impl Lowering {
         }
         self.funcs.declarations += 1;
         self.funcs.declared.insert(
-            name.clone(),
+            key,
             Rc::new(Declared {
                 decl: f.clone(),
                 rank: self.funcs.declarations,
                 globals: self.scopes[0].clone(),
                 string_vars: self.string_vars.clone(),
+                method: f.method,
             }),
         );
         Ok(())
@@ -227,6 +382,40 @@ impl Lowering {
         name: &str,
         args: &[ast::Arg],
         cx: Cx,
+    ) -> Result<Call, CompileError> {
+        self.user_call_with(e, name, args, cx, false)
+    }
+
+    /// `x.m(args)` of a user method: `$.call($M_m, id, x, args...)`, the
+    /// arguments' records hoisted before the receiver's (probe).
+    pub(crate) fn method_user_call(
+        &mut self,
+        e: &ast::Expr,
+        name: &str,
+        receiver: &ast::Expr,
+        args: &[ast::Arg],
+        cx: Cx,
+    ) -> Result<Call, CompileError> {
+        if args.iter().any(|a| a.name.is_some()) {
+            return Err(unsupported("named arguments of a method call", e.pos));
+        }
+        let mut all = Vec::with_capacity(args.len() + 1);
+        all.push(ast::Arg {
+            name: None,
+            value: receiver.clone(),
+            start: receiver.pos,
+        });
+        all.extend(args.iter().cloned());
+        self.user_call_with(e, name, &all, cx, true)
+    }
+
+    fn user_call_with(
+        &mut self,
+        e: &ast::Expr,
+        name: &str,
+        args: &[ast::Arg],
+        cx: Cx,
+        receiver_last: bool,
     ) -> Result<Call, CompileError> {
         let declared = Rc::clone(&self.funcs.declared[name]);
         let params = &declared.decl.params;
@@ -283,9 +472,14 @@ impl Lowering {
                 e.pos,
             ));
         }
-        let mut values = Vec::with_capacity(params.len());
-        let mut types = Vec::with_capacity(params.len());
-        for (param, arg) in params.iter().zip(&bound) {
+        let mut slots: Vec<Option<(Expr, Ty)>> = vec![None; params.len()];
+        let order: Vec<usize> = if receiver_last && !params.is_empty() {
+            (1..params.len()).chain(0..1).collect()
+        } else {
+            (0..params.len()).collect()
+        };
+        for k in order {
+            let (param, arg) = (&params[k], &bound[k]);
             let (value, ty) = match arg {
                 Some(arg) => {
                     let value = reassociate(&arg.value);
@@ -318,7 +512,7 @@ impl Lowering {
                     default_value(d).expect("checked at the declaration")
                 }
             };
-            let ty = match param.ty.as_deref().and_then(annotation) {
+            let ty = match param.ty.as_deref().and_then(|t| self.annotation_ty(t)) {
                 Some(declared) => {
                     if !assignable(declared, ty) {
                         return Err(unsupported(
@@ -334,17 +528,22 @@ impl Lowering {
                 }
                 None => ty,
             };
-            values.push(value);
-            types.push(ty);
+            slots[k] = Some((value, ty));
         }
+        let (values, types): (Vec<Expr>, Vec<Ty>) = slots
+            .into_iter()
+            .map(|s| s.expect("every parameter"))
+            .unzip();
         let spec = self.specialize(name, &declared, types, e.pos)?;
         let call = self.funcs.calls;
         self.funcs.calls += 1;
+        let frame = self.frames_on.then(|| self.source_frame(e.pos.line));
         Ok(Call {
             expr: Expr::CallUser {
                 func: spec.func,
                 call,
                 args: values,
+                frame,
             },
             ty: spec.ty,
             tuple: spec.tuple,
@@ -448,6 +647,7 @@ impl Lowering {
             in_param: std::mem::replace(&mut self.in_param, 0),
             bare_records: std::mem::replace(&mut self.bare_records, false),
             return_expr: std::mem::replace(&mut self.funcs.return_expr, false),
+            new_args_twice: std::mem::replace(&mut self.new_args_twice, false),
             string_vars: std::mem::replace(&mut self.string_vars, declared.string_vars.clone()),
             current: self.funcs.current.replace(func),
             cx: self.funcs.cx.replace(FuncCx::default()),
@@ -465,6 +665,7 @@ impl Lowering {
         self.in_param = saved.in_param;
         self.bare_records = saved.bare_records;
         self.funcs.return_expr = saved.return_expr;
+        self.new_args_twice = saved.new_args_twice;
         self.string_vars = saved.string_vars;
         self.funcs.current = saved.current;
         std::mem::replace(&mut self.funcs.cx, saved.cx).unwrap_or_default()
@@ -485,7 +686,7 @@ impl Lowering {
             let mut params = Vec::with_capacity(decl.params.len());
             for (k, (p, ty)) in decl.params.iter().zip(types).enumerate() {
                 let slot = me.new_slot(format!("$argument_{k}"), SlotKind::Let);
-                let annotated = p.ty.as_deref().and_then(annotation);
+                let annotated = p.ty.as_deref().and_then(|t| me.annotation_ty(t));
                 let key = me.binding_key(&p.name.text);
                 me.js_types.insert(key.clone(), annotated);
                 me.learnt.insert(key.clone(), *ty);
@@ -504,13 +705,46 @@ impl Lowering {
             if let Some(cx) = me.funcs.cx.as_mut() {
                 cx.params = params.clone();
             }
+            // `setFunctionParamStaticTypes`: inside the body an annotated
+            // collection parameter is typed by its annotation (method calls
+            // on it check the receiver, §4 T91); the names' outer types come
+            // back afterwards.
+            let mut saved_kinds = Vec::new();
+            for p in &decl.params {
+                let kind = p.ty.as_deref().and_then(|t| {
+                    if crate::collections::array_annotation(t).is_some() {
+                        Some("array")
+                    } else if crate::collections::map_annotation(t).is_some() {
+                        Some("map")
+                    } else if crate::collections::matrix_annotation(t).is_some() {
+                        Some("matrix")
+                    } else {
+                        None
+                    }
+                });
+                if let Some(kind) = kind {
+                    let old = me.static_arrays.insert(p.name.text.clone(), kind);
+                    saved_kinds.push((p.name.text.clone(), old));
+                }
+            }
             let stmts = flatten(&decl.body);
             let mut body = Body::default();
             let (last, rest) = stmts.split_last().expect("a non-empty body");
             for stmt in rest {
                 me.statement(stmt, &mut body)?;
             }
-            let (ty, tuple) = me.function_tail(last, &mut body, pos)?;
+            let tail = me.function_tail(last, &mut body, pos);
+            for (name, old) in saved_kinds.into_iter().rev() {
+                match old {
+                    Some(kind) => {
+                        me.static_arrays.insert(name, kind);
+                    }
+                    None => {
+                        me.static_arrays.remove(&name);
+                    }
+                }
+            }
+            let (ty, tuple) = tail?;
             me.scopes.pop();
             Ok((body, params, ty, tuple))
         })
@@ -565,11 +799,15 @@ impl Lowering {
         if falls_off {
             ty = ty.join(Ty::Na);
         }
-        if matches!(ty, Ty::Str | Ty::Color) {
+        if matches!(ty, Ty::Map(..) | Ty::Matrix(_)) {
+            return Err(unsupported("a function returning a map or a matrix", pos));
+        }
+        if matches!(ty, Ty::Str | Ty::Color) && !typed_tail(stmt) {
             // The type checker types such calls (`returnedType`,
-            // `stringReturns`); not reproduced yet.
+            // `stringReturns`, `jstype.rs`): reproduced for a body ending
+            // in an expression only.
             return Err(unsupported(
-                format!("a function returning a {}", ty.name()),
+                format!("a function returning a {} from this statement", ty.name()),
                 pos,
             ));
         }
@@ -603,10 +841,7 @@ impl Lowering {
             }
             AstStmt::If(s) => self.if_statement_tail(s, stmt.line, body, tails),
             AstStmt::ForRange(_) | AstStmt::While(_) => self.loop_tail(stmt, body, tails),
-            AstStmt::ForIn(_) => Err(unsupported(
-                "for…in loops (arrays come with phase 5)",
-                stmt.start,
-            )),
+            AstStmt::ForIn(_) => Err(unsupported("a for…in loop ending a function", stmt.start)),
             _ => Err(unsupported(
                 "this statement as the last of a function",
                 stmt.start,
@@ -719,6 +954,19 @@ impl Lowering {
         nested: bool,
     ) -> Result<Expr, CompileError> {
         let node = e.pinets_node();
+        // A bare constant getter as the returned value (`f() => color.red`,
+        // `math.pi`, also a branch's) is left uncalled: the function returns
+        // the getter function itself (§4 T86, probe).
+        if let ExprKind::Member { .. } = &node.kind {
+            if crate::lower::callee_name(node).is_some_and(|n| {
+                pine_std::math_constant(&n).is_some() || pine_std::color_constant(&n).is_some()
+            }) {
+                return Err(unsupported(
+                    "a function returning a constant getter (the getter function itself)",
+                    node.pos,
+                ));
+            }
+        }
         if let ExprKind::Index { object, index } = &node.kind {
             if let Some(expr) = self.returned_history(object, index, node.pos, tails, nested)? {
                 return Ok(expr);
@@ -768,7 +1016,13 @@ impl Lowering {
                 Ok(Expr::Tuple(vec![expr]))
             }
             ExprKind::Switch(sw) => {
-                let v = self.switch_value(sw, node.pos, false)?;
+                // The function's own `switch` is its `return (() => {…})()`:
+                // all of it is walked twice, the arms' blocks too (§4 T84,
+                // probe); not a branch's.
+                let saved = std::mem::replace(&mut self.funcs.return_expr, !nested);
+                let v = self.switch_value(sw, node.pos, false);
+                self.funcs.return_expr = saved;
+                let v = v?;
                 tails.raw |= v.raw;
                 tails.types.push(v.ty);
                 Ok(v.expr)
@@ -981,13 +1235,17 @@ fn default_value(e: &ast::Expr) -> Option<(Expr, Ty)> {
             _ => return None,
         },
         _ if is_na(e) => (Expr::Const(Value::NA), Ty::Na),
+        // A JavaScript default parameter holding the literal (a colour is
+        // already upper case `#RRGGBBAA`, the lexer's).
+        ExprKind::String { value, .. } => (Expr::Const(Value::str(value)), Ty::Str),
+        ExprKind::Color { value, .. } => (Expr::Const(Value::str(value)), Ty::Color),
         _ => return None,
     })
 }
 
 /// A function body with its comma sequences flattened (PineTS flattens
 /// them into the body).
-fn flatten(stmts: &[ast::Stmt]) -> Vec<&ast::Stmt> {
+pub(crate) fn flatten(stmts: &[ast::Stmt]) -> Vec<&ast::Stmt> {
     let mut out = Vec::new();
     for s in stmts {
         match &s.kind {
@@ -996,6 +1254,23 @@ fn flatten(stmts: &[ast::Stmt]) -> Vec<&ast::Stmt> {
         }
     }
     out
+}
+
+/// A last statement whose value the type checker's `returnedType` and
+/// `stringReturns` see as the Rust compiler does (`jstype.rs`): an
+/// expression that is not an if, switch or loop.
+fn typed_tail(stmt: &ast::Stmt) -> bool {
+    match &stmt.kind {
+        AstStmt::Expr(e) => !matches!(
+            e.pinets_node().kind,
+            ExprKind::If(_)
+                | ExprKind::Switch(_)
+                | ExprKind::ForRange(_)
+                | ExprKind::ForIn(_)
+                | ExprKind::While(_)
+        ),
+        _ => false,
+    }
 }
 
 /// Whether the last statement may end without a value (an `if` without

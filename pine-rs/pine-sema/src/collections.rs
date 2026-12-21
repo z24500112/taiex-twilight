@@ -1,0 +1,1298 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+//! Arrays in the compiler (M2 phase 5; DESIGN.md §1.8.6, §1.11.5, §4 T40,
+//! T51): the two passes of the JavaScript transformer that decide how array
+//! code is written, method calls, and `for … in`.
+//!
+//! - PineTS's `TypeInferencePass` (`PJ` in the bundle) follows which names
+//!   hold integers, in source order, and turns `array.from(...)` of int
+//!   arguments into `array.__from_int(...)` (an int array: `join`
+//!   truncates, a pushed fraction is an error). [`from_int_sites`].
+//! - The static receiver types (`setVarStaticType` over every declaration,
+//!   by name, `zx`/`jx`): a name declared with `array.new*`, `array.from`,
+//!   `array.copy` (or a `?:` of two of them) or annotated `array<T>`/`T[]`
+//!   is an array everywhere. A method call on it is
+//!   `$.stockCollectionReceiver(id, "array", "get", frame).get(args)` (the
+//!   receiver checked, RE10052 for na); on any other receiver it is
+//!   `$.get(id, 0)?.get?.(args)` (na gives `undefined`). [`static_arrays`].
+//! - A method call stays where it is written (not hoisted) and passes its
+//!   arguments as values; the namespace form (`array.get(id, i)`) is
+//!   hoisted with `array.param` records, like every namespace call.
+
+use std::collections::{HashMap, HashSet};
+
+use pine_std::catalogue::{Accepts, FunctionDef, Returns};
+use pine_std::{Elem, Ty};
+use pine_syntax::ast::{
+    self, BinaryOp, DeclMode, Else, ElseExpr, ExprKind, ForTarget, Pos, StmtKind as AstStmt,
+    UnaryOp,
+};
+use pine_vm::ir::{Body, Expr, ForInLoop, Offset, StmtKind};
+use pine_vm::BuiltinFn;
+
+use crate::control::Tails;
+use crate::lower::{unsupported, Binding, Cx, Lowering, Storage};
+use crate::CompileError;
+
+// ---------------------------------------------------------------------
+// TypeInferencePass (`PJ`).
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum IntNess {
+    Not,
+    Int,
+    Const,
+}
+
+fn hx(a: IntNess, b: IntNess) -> IntNess {
+    if a != IntNess::Not && b != IntNess::Not {
+        IntNess::Int
+    } else {
+        IntNess::Not
+    }
+}
+
+/// `NJ`: the built-in names that hold integers.
+const INT_NAMES: &[&str] = &[
+    "aggressor_side",
+    "time_tradingday",
+    "last_bar_time",
+    "bar_index",
+    "last_bar_index",
+    "time",
+    "time_close",
+    "timenow",
+    "year",
+    "month",
+    "weekofyear",
+    "dayofmonth",
+    "dayofweek",
+    "hour",
+    "minute",
+    "second",
+];
+
+/// `RJ`: the calls that return integers.
+const INT_CALLS: &[&str] = &[
+    "input.int",
+    "math.floor",
+    "math.ceil",
+    "array.size",
+    "matrix.rows",
+    "matrix.columns",
+    "str.length",
+    "timestamp",
+    "ta.barssince",
+    "ta.highestbars",
+    "ta.lowestbars",
+];
+
+struct Pj {
+    stack: Vec<HashMap<String, IntNess>>,
+    assigned: HashSet<String>,
+    sites: HashSet<(u32, i32)>,
+    zero: HashMap<String, bool>,
+}
+
+/// The positions of the `array.from(...)` calls PineTS writes
+/// `array.__from_int(...)`.
+pub(crate) fn from_int_sites(stmts: &[ast::Stmt]) -> HashSet<(u32, i32)> {
+    let mut assigned = HashSet::new();
+    crate::walk::statements(stmts, &mut |s| match &s.kind {
+        AstStmt::Assign(a) => {
+            if let ExprKind::Ident { name, .. } = &a.target.kind {
+                assigned.insert(name.clone());
+            }
+        }
+        AstStmt::ForRange(f) => {
+            assigned.insert(f.var.text.clone());
+        }
+        _ => {}
+    });
+    // Loops used as values hold their counters too.
+    crate::walk::expressions(stmts, &mut |e| {
+        if let ExprKind::ForRange(f) = &e.kind {
+            assigned.insert(f.var.text.clone());
+        }
+    });
+    let mut pj = Pj {
+        stack: vec![HashMap::new()],
+        assigned,
+        sites: HashSet::new(),
+        zero: HashMap::new(),
+    };
+    pj.stmts(stmts);
+    pj.sites
+}
+
+impl Pj {
+    fn get(&self, name: &str) -> Option<IntNess> {
+        self.stack.iter().rev().find_map(|s| s.get(name).copied())
+    }
+
+    fn set(&mut self, name: &str, v: IntNess) {
+        self.stack
+            .last_mut()
+            .expect("a scope")
+            .insert(name.to_string(), v);
+    }
+
+    fn assign(&mut self, name: &str, v: IntNess) {
+        for scope in self.stack.iter_mut().rev() {
+            if let Some(old) = scope.get_mut(name) {
+                *old = hx(*old, v);
+                return;
+            }
+        }
+        self.set(name, hx(v, v));
+    }
+
+    fn stmts(&mut self, stmts: &[ast::Stmt]) {
+        for s in stmts {
+            self.stmt(s);
+        }
+    }
+
+    fn stmt(&mut self, s: &ast::Stmt) {
+        match &s.kind {
+            AstStmt::Expr(e) => {
+                self.expr(e);
+            }
+            AstStmt::VarDecl(d) => {
+                for x in &d.declarators {
+                    let mut p = self.expr(&x.init);
+                    if p == IntNess::Const
+                        && (x.mode != DeclMode::Plain || self.assigned.contains(&x.name.text))
+                    {
+                        p = IntNess::Int;
+                    }
+                    self.set(&x.name.text, p);
+                }
+            }
+            AstStmt::Assign(a) => {
+                let h = self.expr(&a.value);
+                match &a.target.kind {
+                    ExprKind::Ident { name, .. } => self.assign(name, h),
+                    _ => {
+                        self.expr(&a.target);
+                    }
+                }
+            }
+            AstStmt::Tuple(t) => {
+                self.expr(&t.init);
+            }
+            AstStmt::Function(f) => {
+                self.stack.push(HashMap::new());
+                for p in &f.params {
+                    self.set(&p.name.text, IntNess::Not);
+                }
+                let body = crate::func::flatten(&f.body);
+                let mut last = IntNess::Not;
+                for (i, st) in body.iter().enumerate() {
+                    if i + 1 == body.len() {
+                        if let AstStmt::Expr(e) = &st.kind {
+                            last = self.expr(e);
+                            continue;
+                        }
+                    }
+                    self.stmt(st);
+                }
+                self.stack.pop();
+                if f.params.is_empty() {
+                    let name = &f.name.text;
+                    let int = !self.zero.contains_key(name)
+                        && body.len() == 1
+                        && matches!(body[0].kind, AstStmt::Expr(_))
+                        && last != IntNess::Not;
+                    self.zero.insert(name.clone(), int);
+                }
+            }
+            AstStmt::If(i) => self.if_stmt(i),
+            AstStmt::ForRange(f) => self.for_range(f),
+            AstStmt::ForIn(f) => self.for_in(f),
+            AstStmt::While(w) => {
+                self.expr(&w.test);
+                self.stmts(&w.body);
+            }
+            AstStmt::Once(o) => {
+                if let Some(t) = &o.test {
+                    self.expr(t);
+                }
+                self.stmts(&o.body);
+            }
+            AstStmt::Sequence(items) => self.stmts(items),
+            _ => {}
+        }
+    }
+
+    fn if_stmt(&mut self, i: &ast::IfStmt) {
+        self.expr(&i.test);
+        self.stmts(&i.then);
+        match i.otherwise.as_deref() {
+            Some(Else::If(inner)) => self.if_stmt(inner),
+            Some(Else::Block(b)) => self.stmts(b),
+            None => {}
+        }
+    }
+
+    /// `for (let i = from; i <= to; i++)`: the counter is assigned, so a
+    /// constant start makes it an int.
+    fn for_range(&mut self, f: &ast::ForRange) {
+        let mut p = self.expr(&f.from);
+        if p == IntNess::Const {
+            p = IntNess::Int;
+        }
+        self.set(&f.var.text, p);
+        self.expr(&f.to);
+        if let Some(s) = &f.step {
+            self.expr(s);
+        }
+        self.stmts(&f.body);
+    }
+
+    fn for_in(&mut self, f: &ast::ForIn) {
+        if let ForTarget::Name(n) = &f.target {
+            self.set(&n.text, IntNess::Not);
+        }
+        self.expr(&f.iterable);
+        self.stmts(&f.body);
+    }
+
+    fn expr(&mut self, e: &ast::Expr) -> IntNess {
+        let e = e.pinets_node();
+        match &e.kind {
+            ExprKind::Number { value, raw } => {
+                if value.is_finite() && value.fract() == 0.0 && !raw.contains(['.', 'e', 'E']) {
+                    IntNess::Const
+                } else {
+                    IntNess::Not
+                }
+            }
+            ExprKind::Ident { name, .. } => {
+                if INT_NAMES.contains(&name.as_str()) {
+                    IntNess::Int
+                } else {
+                    self.get(name).unwrap_or(IntNess::Not)
+                }
+            }
+            ExprKind::Unary { op, operand } => {
+                let k = self.expr(operand);
+                match op {
+                    UnaryOp::Neg | UnaryOp::Plus => k,
+                    _ => IntNess::Not,
+                }
+            }
+            ExprKind::Binary { op, left, right } => {
+                let h = self.expr(left);
+                let p = self.expr(right);
+                match op {
+                    BinaryOp::Add | BinaryOp::Sub | BinaryOp::Mul | BinaryOp::Mod => {
+                        if h == IntNess::Const && p == IntNess::Const {
+                            IntNess::Const
+                        } else {
+                            hx(h, p)
+                        }
+                    }
+                    _ => IntNess::Not,
+                }
+            }
+            ExprKind::Ternary {
+                test,
+                then,
+                otherwise,
+            } => {
+                self.expr(test);
+                let a = self.expr(then);
+                let b = self.expr(otherwise);
+                hx(a, b)
+            }
+            ExprKind::Call {
+                callee,
+                generic,
+                args,
+            } => {
+                if let ExprKind::Member { object, .. } = &callee.pinets_node().kind {
+                    self.expr(object);
+                }
+                let mut kinds = Vec::new();
+                let mut named = false;
+                for a in args {
+                    let k = self.expr(&a.value);
+                    if a.name.is_some() {
+                        named = true;
+                    } else {
+                        kinds.push(k);
+                    }
+                }
+                // Named arguments are one object literal: not an int.
+                if named {
+                    kinds.push(IntNess::Not);
+                }
+                let name = ast::pinets_callee_name(callee, generic.as_ref()).unwrap_or_default();
+                if name == "array.from"
+                    && !kinds.is_empty()
+                    && kinds.iter().all(|k| *k != IntNess::Not)
+                {
+                    self.sites.insert((e.pos.line, e.pos.column));
+                }
+                if name == "int"
+                    || INT_CALLS.contains(&name.as_str())
+                    || (args.is_empty() && self.zero.get(&name) == Some(&true))
+                {
+                    IntNess::Int
+                } else {
+                    IntNess::Not
+                }
+            }
+            ExprKind::Index { object, index } => {
+                self.expr(object);
+                self.expr(index);
+                IntNess::Not
+            }
+            ExprKind::Member { object, .. } => {
+                self.expr(object);
+                IntNess::Not
+            }
+            ExprKind::Tuple(items) => {
+                for i in items {
+                    self.expr(i);
+                }
+                IntNess::Not
+            }
+            ExprKind::If(ifx) => {
+                self.if_expr(ifx);
+                IntNess::Not
+            }
+            ExprKind::Switch(sw) => {
+                if let Some(d) = &sw.discriminant {
+                    self.expr(d);
+                }
+                for c in &sw.cases {
+                    if let Some(t) = &c.test {
+                        self.expr(t);
+                    }
+                    self.stmts(&c.body);
+                }
+                IntNess::Not
+            }
+            ExprKind::ForRange(f) => {
+                self.for_range(f);
+                IntNess::Not
+            }
+            ExprKind::ForIn(f) => {
+                self.for_in(f);
+                IntNess::Not
+            }
+            ExprKind::While(w) => {
+                self.expr(&w.test);
+                self.stmts(&w.body);
+                IntNess::Not
+            }
+            _ => IntNess::Not,
+        }
+    }
+
+    fn if_expr(&mut self, ifx: &ast::IfExpr) {
+        self.expr(&ifx.test);
+        self.stmts(&ifx.then);
+        match &ifx.otherwise {
+            Some(ElseExpr::If(x)) => {
+                self.expr(x);
+            }
+            Some(ElseExpr::Block(b)) => self.stmts(b),
+            None => {}
+        }
+    }
+}
+
+// ---------------------------------------------------------------------
+// Static receiver types (`zx`, `jx`).
+
+/// `zx(init)`: a constructor of a collection namespace.
+fn constructs_array(e: &ast::Expr) -> bool {
+    let e = e.pinets_node();
+    match &e.kind {
+        ExprKind::Call {
+            callee, generic, ..
+        } => {
+            let name = ast::pinets_callee_name(callee, generic.as_ref()).unwrap_or_default();
+            match name.strip_prefix("array.") {
+                Some(m) => m == "new" || m == "copy" || m == "from" || m.starts_with("new_"),
+                None => false,
+            }
+        }
+        ExprKind::Ternary {
+            then, otherwise, ..
+        } => constructs_array(then) && constructs_array(otherwise),
+        _ => false,
+    }
+}
+
+/// `jx(type)` is `array`: `array<T>`, `T[]`.
+pub(crate) fn array_annotation(text: &str) -> Option<Elem> {
+    let t = text.trim();
+    let t = t
+        .strip_prefix("const ")
+        .or_else(|| t.strip_prefix("simple "))
+        .or_else(|| t.strip_prefix("series "))
+        .unwrap_or(t)
+        .trim();
+    if let Some(inner) = t.strip_suffix("[]") {
+        return Elem::from_name(inner.trim());
+    }
+    let inner = t.strip_prefix("array<")?.strip_suffix('>')?;
+    Elem::from_name(inner.trim())
+}
+
+/// `matrix<T>` annotations.
+pub(crate) fn matrix_annotation(text: &str) -> Option<Elem> {
+    let t = text.trim();
+    let t = t
+        .strip_prefix("const ")
+        .or_else(|| t.strip_prefix("simple "))
+        .or_else(|| t.strip_prefix("series "))
+        .unwrap_or(t)
+        .trim();
+    let inner = t.strip_prefix("matrix<")?.strip_suffix('>')?;
+    Elem::from_name(inner.trim())
+}
+
+/// `map<K, V>` annotations.
+pub(crate) fn map_annotation(text: &str) -> Option<(Elem, Elem)> {
+    let t = text.trim();
+    let t = t
+        .strip_prefix("const ")
+        .or_else(|| t.strip_prefix("simple "))
+        .or_else(|| t.strip_prefix("series "))
+        .unwrap_or(t)
+        .trim();
+    let inner = t.strip_prefix("map<")?.strip_suffix('>')?;
+    let (k, v) = inner.split_once(',')?;
+    Some((Elem::from_name(k.trim())?, Elem::from_name(v.trim())?))
+}
+
+/// The names the transformer types `array` or `map` (by name, over the
+/// whole script; a later declaration of another collection kind wins).
+pub(crate) fn static_arrays(stmts: &[ast::Stmt]) -> HashMap<String, &'static str> {
+    let mut out = HashMap::new();
+    crate::walk::statements(stmts, &mut |s| {
+        if let AstStmt::VarDecl(d) = &s.kind {
+            for x in &d.declarators {
+                let typed = x.ty.as_deref().and_then(|t| {
+                    let t = t.trim();
+                    if t.ends_with("[]") {
+                        return Some("array");
+                    }
+                    match t.split('<').next().unwrap_or("").split_whitespace().last() {
+                        Some("array") => Some("array"),
+                        Some("map") => Some("map"),
+                        Some("matrix") => Some("matrix"),
+                        _ => None,
+                    }
+                });
+                if let Some(kind) = typed.or_else(|| constructs(&x.init)) {
+                    out.insert(x.name.text.clone(), kind);
+                }
+            }
+        }
+    });
+    out
+}
+
+/// `zx(init)` for arrays and maps.
+fn constructs(e: &ast::Expr) -> Option<&'static str> {
+    if constructs_array(e) {
+        return Some("array");
+    }
+    let e = e.pinets_node();
+    match &e.kind {
+        ExprKind::Call {
+            callee, generic, ..
+        } => {
+            let name = ast::pinets_callee_name(callee, generic.as_ref()).unwrap_or_default();
+            let constructor =
+                |m: &str| m == "new" || m == "copy" || m == "from" || m.starts_with("new_");
+            match (name.strip_prefix("map."), name.strip_prefix("matrix.")) {
+                (Some(m), _) if constructor(m) => Some("map"),
+                (_, Some(m)) if constructor(m) => Some("matrix"),
+                _ => None,
+            }
+        }
+        ExprKind::Ternary {
+            then, otherwise, ..
+        } => {
+            let a = constructs(then)?;
+            (constructs(otherwise) == Some(a)).then_some(a)
+        }
+        _ => None,
+    }
+}
+
+/// The array methods a script may call (the namespace functions with the
+/// array first).
+fn is_method(m: &str) -> bool {
+    !(m == "new" || m.starts_with("new_") || m == "from" || m == "__from_int")
+}
+
+impl Lowering {
+    /// `id.method(args)` on a name holding an array: in place, the
+    /// receiver checked first (or `?.method?.()` for a receiver the
+    /// transformer does not type), the arguments as values.
+    pub(crate) fn method_call(
+        &mut self,
+        object: &ast::Expr,
+        property: &str,
+        args: &[ast::Arg],
+        cx: Cx,
+        pos: Pos,
+    ) -> Result<Option<(Expr, Ty)>, CompileError> {
+        // A method of a call's collection (`m.values().size()`): a plain
+        // call (no check, no frame; the result is never na).
+        if let ExprKind::Call { callee, .. } = &object.pinets_node().kind {
+            let user = crate::lower::callee_name(callee).is_some_and(|n| self.funcs.declared(&n));
+            if !user && !self.funcs.is_method(property) {
+                return self.chained_method_call(object, property, args, cx, pos);
+            }
+            return Ok(None);
+        }
+        // A collection field of an object (`o.items.push(x)`).
+        if let ExprKind::Member {
+            object: owner,
+            property: field,
+        } = &object.pinets_node().kind
+        {
+            return self.field_method_call(object, owner, field, property, args, cx, pos);
+        }
+        let ExprKind::Ident { name, .. } = &object.pinets_node().kind else {
+            return Ok(None);
+        };
+        let Some(binding) = self.lookup(name).cloned() else {
+            return Ok(None);
+        };
+        let kind = match binding.ty() {
+            Ty::Array(_) => "array",
+            Ty::Map(..) => "map",
+            Ty::Matrix(_) => "matrix",
+            _ => {
+                if self.static_arrays.contains_key(name) {
+                    return Err(unsupported(
+                        format!("a method call on \"{name}\" (typed a collection by name)"),
+                        pos,
+                    ));
+                }
+                return Ok(None);
+            }
+        };
+        if matches!(binding.ty(), Ty::Array(Elem::Udt(_)))
+            && matches!(
+                property,
+                "sort"
+                    | "sort_indices"
+                    | "binary_search"
+                    | "binary_search_leftmost"
+                    | "binary_search_rightmost"
+            )
+        {
+            return Err(unsupported(
+                format!("{property}() of an array of objects (by a field)"),
+                pos,
+            ));
+        }
+        let def_name = format!("{kind}.{property}");
+        let def: &'static FunctionDef = match pine_std::function(&def_name) {
+            Some(d) if is_method(property) => d,
+            _ => return Err(unsupported(format!("the {kind} method {property}()"), pos)),
+        };
+        if let Some(a) = args.iter().find(|a| a.name.is_some()) {
+            return Err(unsupported(
+                format!("named arguments of {def_name}()"),
+                a.start,
+            ));
+        }
+        if args.len() + 1 < def.min_args || args.len() + 1 > def.params.len() {
+            return Err(unsupported(
+                format!("{def_name}() with {} arguments", args.len() + 1),
+                pos,
+            ));
+        }
+        let receiver = match &binding {
+            Binding::Slot { slot, .. } => Expr::Read {
+                slot: *slot,
+                offset: Offset::Const(0.0),
+            },
+            Binding::Local { local, .. } => Expr::Local(*local),
+        };
+        let mut values = Vec::with_capacity(args.len());
+        let mut types = vec![binding.ty()];
+        let mut params = vec![def.params[0]];
+        for (i, a) in args.iter().enumerate() {
+            let (v, ty) = self.method_argument(&a.value, cx)?;
+            if !accepts(def.kind(i + 1), ty)
+                || (def.kind(i + 1) == Accepts::Element
+                    && !element_fits(types.first().copied(), ty))
+            {
+                return Err(unsupported(
+                    format!("{def_name}() of a {} value", ty.name()),
+                    a.start,
+                ));
+            }
+            values.push(v);
+            types.push(ty);
+            params.push(def.params[i + 1]);
+        }
+        if !matrix_ok(&def_name, &types) {
+            return Err(unsupported(format!("{def_name}() of these types"), pos));
+        }
+        let ty = matrix_result(&def_name, &types).unwrap_or_else(|| returns(def, &types));
+        let f: BuiltinFn = if kind == "array" && property == "first" {
+            pine_std::array::first_method
+        } else {
+            def.f
+        };
+        let optional = self.static_arrays.get(name) != Some(&kind);
+        // A user method of this name: the transformer may dispatch an
+        // untyped receiver's call at run time (`$.callMethod`), and calls
+        // it on an array of objects (`$M_last$overload1`, probe).
+        let objects = matches!(
+            binding.ty(),
+            Ty::Array(Elem::Udt(_)) | Ty::Map(_, Elem::Udt(_))
+        );
+        if (optional || objects)
+            && (self.funcs.declared(property) || self.funcs.overloads.contains_key(property))
+        {
+            return Err(unsupported(
+                format!("{property}() on \"{name}\" with a user method of the same name"),
+                pos,
+            ));
+        }
+        let site = self.site(&def_name, String::new(), params, pos.line);
+        // `id?.set?.(...)` calls the array's own method: no source frame
+        // reaches it (an `array.set` error has no line, fuzzer).
+        if optional {
+            self.sites[site as usize].frame = None;
+        }
+        Ok(Some((
+            Expr::Method {
+                f,
+                site,
+                receiver: Box::new(receiver),
+                args: values,
+                optional,
+            },
+            ty,
+        )))
+    }
+
+    /// An argument of a collection method, inline: when it reads a history
+    /// (`x[k]`), an IIFE's local named in it is `$.get($.let.t, 0)`,
+    /// `undefined` (§4 T60; `for i … ⏎ a.indexof(i % v[1])` in a loop
+    /// value, phase-5 fuzzer `seed 5`).
+    fn method_argument(&mut self, e: &ast::Expr, cx: Cx) -> Result<(Expr, Ty), CompileError> {
+        let mut history = false;
+        crate::walk::expression(e, &mut |x| {
+            if matches!(x.kind, ExprKind::Index { .. }) {
+                history = true;
+            }
+        });
+        let saved = self.in_offset;
+        self.in_offset = saved || history;
+        let lowered = self.expr(&crate::reassoc::reassociate(e), cx);
+        self.in_offset = saved;
+        lowered
+    }
+
+    /// `call(...).m(args)` of a collection a built-in returns.
+    fn chained_method_call(
+        &mut self,
+        object: &ast::Expr,
+        property: &str,
+        args: &[ast::Arg],
+        cx: Cx,
+        pos: Pos,
+    ) -> Result<Option<(Expr, Ty)>, CompileError> {
+        let (receiver, ty) = self.expr(object, cx)?;
+        let kind = match ty {
+            Ty::Array(_) => "array",
+            Ty::Map(..) => "map",
+            Ty::Matrix(_) => "matrix",
+            _ => return Err(unsupported("a method call on this expression", pos)),
+        };
+        if matches!(ty, Ty::Array(Elem::Udt(_)))
+            && (property.starts_with("sort") || property.starts_with("binary_search"))
+        {
+            return Err(unsupported(format!("{property}() of this array"), pos));
+        }
+        let def_name = format!("{kind}.{property}");
+        let def: &'static FunctionDef = match pine_std::function(&def_name) {
+            Some(d) if is_method(property) => d,
+            _ => return Err(unsupported(format!("the {kind} method {property}()"), pos)),
+        };
+        if let Some(a) = args.iter().find(|a| a.name.is_some()) {
+            return Err(unsupported(
+                format!("named arguments of {def_name}()"),
+                a.start,
+            ));
+        }
+        if args.len() + 1 < def.min_args || args.len() + 1 > def.params.len() {
+            return Err(unsupported(
+                format!("{def_name}() with {} arguments", args.len() + 1),
+                pos,
+            ));
+        }
+        let mut values = Vec::with_capacity(args.len());
+        let mut types = vec![ty];
+        let mut params = vec![def.params[0]];
+        for (i, a) in args.iter().enumerate() {
+            let (v, t) = self.method_argument(&a.value, cx)?;
+            if !accepts(def.kind(i + 1), t)
+                || (def.kind(i + 1) == Accepts::Element && !element_fits(types.first().copied(), t))
+            {
+                return Err(unsupported(
+                    format!("{def_name}() of a {} value", t.name()),
+                    a.start,
+                ));
+            }
+            values.push(v);
+            types.push(t);
+            params.push(def.params[i + 1]);
+        }
+        if !matrix_ok(&def_name, &types) {
+            return Err(unsupported(format!("{def_name}() of these types"), pos));
+        }
+        let result = matrix_result(&def_name, &types).unwrap_or_else(|| returns(def, &types));
+        let f: BuiltinFn = if kind == "array" && property == "first" {
+            pine_std::array::first_method
+        } else {
+            def.f
+        };
+        // Marked for the dead-code analysis (`dead.rs`).
+        let site = self.site(&def_name, "chained".to_string(), params, pos.line);
+        self.sites[site as usize].frame = None;
+        Ok(Some((
+            Expr::Method {
+                f,
+                site,
+                receiver: Box::new(receiver),
+                args: values,
+                optional: false,
+            },
+            result,
+        )))
+    }
+
+    /// `o.f.m(args)` of a collection field `f`: checked like a variable
+    /// typed by name when the transformer types `o` by name (`s.items.get(0)`
+    /// is `$.stockCollectionReceiver(s.items, "array", "get", frame)`),
+    /// else the optional form (`this.items?.push?.(v)` in a method, probe).
+    #[allow(clippy::too_many_arguments)]
+    fn field_method_call(
+        &mut self,
+        object: &ast::Expr,
+        owner: &ast::Expr,
+        field: &str,
+        property: &str,
+        args: &[ast::Arg],
+        cx: Cx,
+        pos: Pos,
+    ) -> Result<Option<(Expr, Ty)>, CompileError> {
+        // A field of a variable only (a nested field's form is not known).
+        if !matches!(&owner.pinets_node().kind, ExprKind::Ident { .. }) {
+            return Ok(None);
+        }
+        let Some(udt) = self.udt_of(owner) else {
+            return Ok(None);
+        };
+        let Some((_, ty)) = self.udts.field(udt, field) else {
+            return Ok(None);
+        };
+        let kind = match ty {
+            Ty::Array(_) => "array",
+            Ty::Map(..) => "map",
+            Ty::Matrix(_) => "matrix",
+            _ => return Ok(None),
+        };
+        let typed = matches!(&owner.pinets_node().kind,
+            ExprKind::Ident { name, .. } if self.js_objects.contains(name));
+        let optional = !typed;
+        if matches!(ty, Ty::Array(Elem::Udt(_)))
+            && matches!(
+                property,
+                "sort"
+                    | "sort_indices"
+                    | "binary_search"
+                    | "binary_search_leftmost"
+                    | "binary_search_rightmost"
+            )
+        {
+            return Err(unsupported(
+                format!("{property}() of an array of objects (by a field)"),
+                pos,
+            ));
+        }
+        let def_name = format!("{kind}.{property}");
+        let def: &'static FunctionDef = match pine_std::function(&def_name) {
+            Some(d) if is_method(property) => d,
+            _ => return Err(unsupported(format!("the {kind} method {property}()"), pos)),
+        };
+        if optional
+            && (self.funcs.declared(property) || self.funcs.overloads.contains_key(property))
+        {
+            return Err(unsupported(
+                format!("{property}() on a field with a user method of the same name"),
+                pos,
+            ));
+        }
+        if let Some(a) = args.iter().find(|a| a.name.is_some()) {
+            return Err(unsupported(
+                format!("named arguments of {def_name}()"),
+                a.start,
+            ));
+        }
+        if args.len() + 1 < def.min_args || args.len() + 1 > def.params.len() {
+            return Err(unsupported(
+                format!("{def_name}() with {} arguments", args.len() + 1),
+                pos,
+            ));
+        }
+        let (receiver, _) = self.expr(object, cx)?;
+        let mut values = Vec::with_capacity(args.len());
+        let mut types = vec![ty];
+        let mut params = vec![def.params[0]];
+        for (i, a) in args.iter().enumerate() {
+            let (v, t) = self.method_argument(&a.value, cx)?;
+            if !accepts(def.kind(i + 1), t)
+                || (def.kind(i + 1) == Accepts::Element && !element_fits(types.first().copied(), t))
+            {
+                return Err(unsupported(
+                    format!("{def_name}() of a {} value", t.name()),
+                    a.start,
+                ));
+            }
+            values.push(v);
+            types.push(t);
+            params.push(def.params[i + 1]);
+        }
+        if !matrix_ok(&def_name, &types) {
+            return Err(unsupported(format!("{def_name}() of these types"), pos));
+        }
+        let result = matrix_result(&def_name, &types).unwrap_or_else(|| returns(def, &types));
+        let f: BuiltinFn = if kind == "array" && property == "first" {
+            pine_std::array::first_method
+        } else {
+            def.f
+        };
+        let site = self.site(&def_name, String::new(), params, pos.line);
+        if optional {
+            self.sites[site as usize].frame = None;
+        }
+        Ok(Some((
+            Expr::Method {
+                f,
+                site,
+                receiver: Box::new(receiver),
+                args: values,
+                optional,
+            },
+            result,
+        )))
+    }
+
+    /// `for x in id`, `for [i, x] in id` over a name holding an array
+    /// (`for (const x of $.iter(id))`, `$.entries(id)`).
+    pub(crate) fn for_in_statement(&mut self, f: &ast::ForIn) -> Result<StmtKind, CompileError> {
+        // A collection field of a variable (`for x in o.items`: the field
+        // read, guarded as any, then `$.iter`).
+        if let ExprKind::Member { object, property } = &f.iterable.pinets_node().kind {
+            if let ExprKind::Ident { name: owner, .. } = &object.pinets_node().kind {
+                let ty = self
+                    .udt_of(object)
+                    .and_then(|id| self.udts.field(id, property))
+                    .map(|(_, t)| t);
+                if let Some(ty @ (Ty::Array(_) | Ty::Map(..) | Ty::Matrix(_))) = ty {
+                    if mentions_name(&f.body, owner) {
+                        return Err(unsupported(
+                            "for…in over a field whose object the body names",
+                            f.iterable.pos,
+                        ));
+                    }
+                    let (index_ty, value_ty) = for_in_types(ty, f, f.iterable.pos)?;
+                    let (iterable, _) = self.expr(&f.iterable, Cx::STATEMENT)?;
+                    return self.for_in_loop(f, iterable, index_ty, value_ty);
+                }
+            }
+        }
+        let ExprKind::Ident { name, .. } = &f.iterable.pinets_node().kind else {
+            return Err(unsupported(
+                "for…in over an expression that is not a variable",
+                f.iterable.pos,
+            ));
+        };
+        let Some(binding) = self.lookup(name).cloned() else {
+            return Err(unsupported(format!("the name \"{name}\""), f.iterable.pos));
+        };
+        let (index_ty, value_ty) = for_in_types(binding.ty(), f, f.iterable.pos)?;
+        // `prunePineLoopWrites` (§4 T51): a write to the iterated array
+        // inside the loop may be dropped; refused.
+        let kind = if matches!(binding.ty(), Ty::Matrix(_)) {
+            "matrix"
+        } else {
+            "array"
+        };
+        if matches!(binding.ty(), Ty::Array(_) | Ty::Matrix(_)) && writes_array(&f.body, name, kind)
+        {
+            return Err(unsupported(
+                "for…in whose body changes the array it iterates",
+                f.iterable.pos,
+            ));
+        }
+        let iterable = match &binding {
+            Binding::Slot { slot, .. } => Expr::Read {
+                slot: *slot,
+                offset: Offset::Const(0.0),
+            },
+            Binding::Local { local, .. } => Expr::Local(*local),
+        };
+        self.for_in_loop(f, iterable, index_ty, value_ty)
+    }
+
+    /// The loop of `for … in` over a lowered collection.
+    fn for_in_loop(
+        &mut self,
+        f: &ast::ForIn,
+        iterable: Expr,
+        index_ty: Ty,
+        value_ty: Ty,
+    ) -> Result<StmtKind, CompileError> {
+        let names: Vec<&ast::Name> = match &f.target {
+            ForTarget::Name(n) => vec![n],
+            ForTarget::Tuple(items) if items.len() == 2 => items.iter().collect(),
+            ForTarget::Tuple(_) => {
+                return Err(unsupported(
+                    "for…in with other than two names",
+                    f.iterable.pos,
+                ))
+            }
+        };
+        for n in &names {
+            self.check_new_name(&n.text, n.pos)?;
+            if self.lookup(&n.text).is_some() {
+                return Err(unsupported(
+                    format!("a loop variable \"{}\" shadowing a variable", n.text),
+                    n.pos,
+                ));
+            }
+        }
+        let storage = self.nested_storage();
+        let index = (names.len() == 2).then(|| self.new_local());
+        let value = self.new_local();
+        let loop_body = self.nested(|me| {
+            me.push_scope(storage, "for");
+            let bound: Vec<(&ast::Name, u32, Ty)> = match index {
+                Some(i) => vec![(names[0], i, index_ty), (names[1], value, value_ty)],
+                None => vec![(names[0], value, value_ty)],
+            };
+            for (n, local, ty) in bound {
+                let key = me.binding_key(&n.text);
+                me.js_types.insert(key.clone(), None);
+                me.bind(
+                    &n.text,
+                    Binding::Local {
+                        local,
+                        ty,
+                        declared: None,
+                        key,
+                        counter: true,
+                        iife: storage == Storage::Local,
+                    },
+                );
+            }
+            let in_loop = std::mem::replace(&mut me.in_loop, true);
+            let mut out = Body::default();
+            let mut tails = Tails::default();
+            let result =
+                me.tail_statements(&f.body, crate::control::Tail::None, &mut tails, &mut out);
+            me.in_loop = in_loop;
+            me.scopes.pop();
+            result.map(|()| out)
+        })?;
+        Ok(StmtKind::ForIn(Box::new(ForInLoop {
+            iterable,
+            index,
+            value,
+            entries: names.len() == 2,
+            body: loop_body,
+        })))
+    }
+}
+
+/// An array's index and element, a map's key and value, a matrix's row
+/// index and rows (copies, `_matrixRows`).
+fn for_in_types(ty: Ty, f: &ast::ForIn, pos: Pos) -> Result<(Ty, Ty), CompileError> {
+    Ok(match ty {
+        Ty::Array(elem) => (Ty::Int, elem.ty()),
+        Ty::Map(k, v) if matches!(f.target, ForTarget::Tuple(_)) => (k.ty(), v.ty()),
+        Ty::Matrix(elem) => (Ty::Int, Ty::Array(elem)),
+        other => return Err(unsupported(format!("for…in over a {}", other.name()), pos)),
+    })
+}
+
+/// Whether statements name `name` at all (conservative: any write to the
+/// object or its fields could be pruned, T51).
+fn mentions_name(stmts: &[ast::Stmt], name: &str) -> bool {
+    let mut found = false;
+    crate::walk::expressions(stmts, &mut |e| {
+        if matches!(&e.kind, ExprKind::Ident { name: n, .. } if n == name) {
+            found = true;
+        }
+    });
+    found
+}
+
+/// Whether statements call a mutating array method or function on `name`.
+fn writes_array(stmts: &[ast::Stmt], name: &str, kind: &str) -> bool {
+    let mut found = false;
+    crate::walk::expressions(stmts, &mut |e| {
+        if let ExprKind::Call {
+            callee,
+            generic,
+            args,
+        } = &e.kind
+        {
+            let names_it = |x: &ast::Expr| matches!(&x.pinets_node().kind, ExprKind::Ident { name: n, .. } if n == name);
+            match &callee.pinets_node().kind {
+                ExprKind::Member { object, property } if names_it(object) => {
+                    if pine_std::catalogue::has_effect(&format!("{kind}.{property}")) {
+                        found = true;
+                    }
+                }
+                _ => {
+                    let callee =
+                        ast::pinets_callee_name(callee, generic.as_ref()).unwrap_or_default();
+                    if pine_std::catalogue::has_effect(&callee)
+                        && args.first().is_some_and(|a| names_it(&a.value))
+                    {
+                        found = true;
+                    }
+                }
+            }
+        }
+    });
+    found
+}
+
+/// Whether a value of type `ty` may be passed where `kind` is expected.
+pub(crate) fn accepts(kind: Accepts, ty: Ty) -> bool {
+    match kind {
+        Accepts::Numeric => ty.is_numeric(),
+        Accepts::NotBool => !matches!(ty, Ty::Bool | Ty::Unknown),
+        Accepts::NumericOrBool => ty.is_numeric() || ty == Ty::Bool,
+        Accepts::Str => matches!(ty, Ty::Str | Ty::Na),
+        Accepts::Color => matches!(ty, Ty::Color | Ty::Na),
+        // A colour is CE10123 where the type checker types it.
+        Accepts::Printable => {
+            ty.is_numeric()
+                || matches!(
+                    ty,
+                    Ty::Bool | Ty::Str | Ty::Array(_) | Ty::Enum(_) | Ty::Matrix(_) | Ty::Udt(_)
+                )
+        }
+        Accepts::Pattern => true,
+        Accepts::Array => matches!(ty, Ty::Array(_) | Ty::Na),
+        Accepts::Map => matches!(ty, Ty::Map(..) | Ty::Na),
+        Accepts::Matrix => matches!(ty, Ty::Matrix(_) | Ty::Na),
+        Accepts::MatrixOrNumeric => {
+            ty.is_numeric()
+                || matches!(
+                    ty,
+                    Ty::Matrix(Elem::Int | Elem::Float) | Ty::Array(Elem::Int | Elem::Float)
+                )
+        }
+        Accepts::Element => !matches!(ty, Ty::Unknown | Ty::Array(_) | Ty::Map(..) | Ty::Matrix(_)),
+    }
+}
+
+/// Objects in arrays: an array of objects takes objects of its type (or
+/// `na`), and other arrays take no objects (the type checker's errors,
+/// which the JavaScript runtime does not make: refused).
+pub(crate) fn element_fits(receiver: Option<Ty>, ty: Ty) -> bool {
+    match receiver {
+        Some(Ty::Matrix(e)) => matrix_value_fits(e, ty),
+        Some(Ty::Array(Elem::Udt(id))) => matches!(ty, Ty::Na) || ty == Ty::Udt(id),
+        Some(Ty::Array(_)) => !matches!(ty, Ty::Udt(_)),
+        _ => true,
+    }
+}
+
+/// A value a matrix of `elem` holds without a type checker's error (the
+/// bundle stores anything).
+pub(crate) fn matrix_value_fits(elem: Elem, ty: Ty) -> bool {
+    match elem {
+        Elem::Float => ty.is_numeric(),
+        Elem::Int => matches!(ty, Ty::Int | Ty::Na),
+        Elem::Bool => ty == Ty::Bool,
+        Elem::Str => matches!(ty, Ty::Str | Ty::Na),
+        Elem::Color => matches!(ty, Ty::Color | Ty::Na),
+        Elem::Udt(_) | Elem::Any => false,
+    }
+}
+
+/// The checks of the matrix built-ins beyond their arguments' kinds: the
+/// constructors' initial value and the lines `add_row`/`add_col` insert
+/// fit the element type; `sum`, `diff`, `avg`, `min`, `max` take numbers.
+pub(crate) fn matrix_ok(name: &str, types: &[Ty]) -> bool {
+    // A map of objects takes objects of its type (or na) as values.
+    if name == "map.put" {
+        if let (Some(Ty::Map(_, v)), Some(value)) = (types.first(), types.get(2)) {
+            return match v {
+                Elem::Udt(id) => matches!(value, Ty::Na) || *value == Ty::Udt(*id),
+                _ => !matches!(value, Ty::Udt(_)),
+            };
+        }
+        return true;
+    }
+    let Some(m) = name.strip_prefix("matrix.") else {
+        return true;
+    };
+    if let Some(t) = m.strip_prefix("new_") {
+        let Some(elem) = Elem::from_name(t) else {
+            return false;
+        };
+        return types.get(2).is_none_or(|ty| matrix_value_fits(elem, *ty));
+    }
+    let Some(Ty::Matrix(elem)) = types.first().copied() else {
+        // A na receiver: RE10053 at run time.
+        return types.first() == Some(&Ty::Na);
+    };
+    match m {
+        "add_row" | "add_col" => match types.get(2) {
+            None | Some(Ty::Na) => true,
+            Some(Ty::Array(e)) => *e == elem || (elem == Elem::Float && *e == Elem::Int),
+            Some(_) => false,
+        },
+        // `sum`/`diff` add an array as a string: refused.
+        "sum" | "diff" if matches!(types.get(1), Some(Ty::Array(_))) => false,
+        "sum" | "diff" | "avg" | "min" | "max" | "trace" | "median" | "mode" | "det" | "rank"
+        | "pow" | "inv" => {
+            matches!(elem, Elem::Int | Elem::Float)
+        }
+        m if m.starts_with("is_") => matches!(elem, Elem::Int | Elem::Float),
+        // Sorted by a number column (strings sort by `<` as arrays do).
+        "sort" => matches!(elem, Elem::Int | Elem::Float | Elem::Str),
+        // A numeric matrix by a numeric matrix, array or number.
+        "mult" | "kron" => {
+            matches!(elem, Elem::Int | Elem::Float)
+                && match types.get(1) {
+                    Some(Ty::Matrix(e) | Ty::Array(e)) => matches!(e, Elem::Int | Elem::Float),
+                    Some(t) => m == "mult" && t.is_numeric(),
+                    None => false,
+                }
+        }
+        "concat" => match types.get(1) {
+            Some(Ty::Matrix(e)) => *e == elem,
+            _ => true,
+        },
+        _ => true,
+    }
+}
+
+/// `matrix.sum`/`matrix.diff`: int only when both operands are.
+pub(crate) fn matrix_result(name: &str, types: &[Ty]) -> Option<Ty> {
+    // `mult` by an array is a float array.
+    if name == "matrix.mult" && matches!(types.get(1), Some(Ty::Array(_))) {
+        return Some(Ty::Array(Elem::Float));
+    }
+    // An inverse is fractional.
+    if name == "matrix.inv" {
+        return Some(Ty::Matrix(Elem::Float));
+    }
+    if !matches!(
+        name,
+        "matrix.sum" | "matrix.diff" | "matrix.mult" | "matrix.kron"
+    ) {
+        return None;
+    }
+    let int = types.first() == Some(&Ty::Matrix(Elem::Int))
+        && matches!(types.get(1), Some(Ty::Int | Ty::Matrix(Elem::Int)));
+    Some(Ty::Matrix(if int { Elem::Int } else { Elem::Float }))
+}
+
+/// The static type of a built-in's result.
+pub(crate) fn returns(def: &FunctionDef, types: &[Ty]) -> Ty {
+    let first = types.first().copied().unwrap_or(Ty::Unknown);
+    match def.returns {
+        Returns::Bool => Ty::Bool,
+        Returns::Int => Ty::Int,
+        Returns::Float => Ty::Float,
+        Returns::Numeric => {
+            if types.iter().all(|t| *t == Ty::Int) {
+                Ty::Int
+            } else {
+                Ty::Float
+            }
+        }
+        Returns::First => match first {
+            Ty::Na => types.get(1).copied().unwrap_or(Ty::Float),
+            t => t,
+        },
+        Returns::Round => {
+            if types.len() == 1 {
+                Ty::Int
+            } else {
+                Ty::Float
+            }
+        }
+        Returns::Str => Ty::Str,
+        Returns::Color => Ty::Color,
+        Returns::Elem => match first {
+            Ty::Array(e) | Ty::Matrix(e) => e.ty(),
+            _ => Ty::Unknown,
+        },
+        Returns::SameArray => match first {
+            Ty::Array(_) | Ty::Map(..) | Ty::Matrix(_) => first,
+            _ => Ty::Unknown,
+        },
+        Returns::MatrixOf(e) => Ty::Matrix(e),
+        Returns::MatrixLine => match first {
+            Ty::Matrix(e) => Ty::Array(e),
+            _ => Ty::Unknown,
+        },
+        Returns::MapValue => match first {
+            Ty::Map(_, v) => v.ty(),
+            _ => Ty::Unknown,
+        },
+        Returns::MapKeys => match first {
+            Ty::Map(k, _) => Ty::Array(k),
+            _ => Ty::Unknown,
+        },
+        Returns::MapValues => match first {
+            Ty::Map(_, v) => Ty::Array(v),
+            _ => Ty::Unknown,
+        },
+        Returns::ArrayOf(e) => Ty::Array(e),
+        Returns::Void => Ty::Unknown,
+    }
+}
+
+/// `array.from(...)`'s element type from its arguments' types.
+pub(crate) fn from_elem(types: &[Ty], int: bool) -> Elem {
+    if int {
+        return Elem::Int;
+    }
+    if types.iter().all(|t| t.is_numeric()) {
+        Elem::Float
+    } else if types.iter().all(|t| *t == Ty::Str) {
+        Elem::Str
+    } else if types.iter().all(|t| *t == Ty::Bool) {
+        Elem::Bool
+    } else if types.iter().all(|t| *t == Ty::Color) {
+        Elem::Color
+    } else if let Some(Ty::Udt(id)) = types.first() {
+        if types.iter().all(|t| *t == Ty::Udt(*id)) {
+            Elem::Udt(*id)
+        } else {
+            Elem::Any
+        }
+    } else {
+        Elem::Any
+    }
+}

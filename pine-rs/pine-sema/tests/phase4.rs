@@ -193,7 +193,12 @@ fn constant_checks_inside_functions() {
 fn refusals() {
     for (body, what) in [
         ("f(x) => f(x - 1)\nplot(f(1))", "recursion"),
-        ("method m(float x) => x\nplot(close.m())", "methods"),
+        // Methods came with phase 5; one named like a built-in method is
+        // dispatched at run time.
+        (
+            "method push(float x) => x\nplot(close.push())",
+            "built-in method",
+        ),
         ("f(x) => x\nf(x, y) => x\nplot(f(1))", "overloads"),
         (
             "g = 0.0\nf(x) =>\n    g := x\n    x\nplot(f(1))",

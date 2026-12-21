@@ -16,6 +16,7 @@ Rust Pine 引擎的對照工具。JavaScript 引擎（`web/dist/pine-runtime.js`
 | `diff-run.mjs` | 差異比對：同一腳本、同一批 K 棒，兩個引擎的原始 plots（數值逐位元）、模型、錯誤文字；也是其他工具共用的模組 |
 | `gen-phase1.mjs`、`fuzz-phase1.mjs` | M2 第 1 階段的語法產生器，與「產生的腳本 × 多組 K 棒」的大量對照 |
 | `gen-phase4.mjs` | M2 第 4 階段（使用者函式）的語法產生器：以 `gen-phase23.mjs` 為基礎，加上函式宣告（參數、型別標註、預設值）、多處呼叫、`?:` 裡的條件呼叫、迴圈裡的呼叫、包裝函式、具名引數、元組函式；用 `fuzz-phase23.mjs --generator gen-phase4.mjs` 執行 |
+| `gen-phase5.mjs` | M2 第 5 階段（字串、顏色、陣列、對照表、矩陣、自訂型別、方法、列舉）的語法產生器：以 `gen-phase4.mjs` 為基礎，加上 `str.*`（含 `str.tostring` 的格式與 `format.mintick`、`str.format`、`str.format_time`）、`color.*`（常數與計算的色彩、會被折疊的 `color.new`）、陣列（建構、方法呼叫與命名空間呼叫、統計函式、`for … in`、陣列參數）、`map.*`（含物件的對照表）、`matrix.*`（含 `for row in m`、行列式、反矩陣、乘法與次方）、`type` 與 `T.new`、物件陣列、回傳物件或陣列的函式、欄位讀寫與歷史、`copy()`、使用者方法（含與內建方法同名、依型別多載）、`enum`、`str.format` 的日期格式，以及會走錯誤路徑的寫法（索引越界、`str.substring`／`str.repeat` 的錯誤、na 物件的欄位）；字串、顏色直接畫成 plot 的值（原始 plots 會帶文字），陣列經 `str.tostring`；用 `fuzz-phase23.mjs --generator gen-phase5.mjs` 執行 |
 | `gen-phase23.mjs`、`fuzz-phase23.mjs` | M2 第 2、3 階段（歷史參照、`var`、流程控制）的語法產生器與大量對照；`--generator gen-phase1.mjs` 可用同一套對照重跑第 1 階段；JavaScript 迴圈超過 500 毫秒的執行算「無法比較」，不算不同 |
 | `corpus-phase1.mjs` | `testdata/*.pine` 中 Rust 前端支援的 v6 腳本，用各自擷取的 K 棒對照 |
 | `schedule-phase1.mjs` | L3：比對轉譯後 JavaScript 與 Rust IR 提前計算的內建函式呼叫順序 |
@@ -189,7 +190,7 @@ out {kind:'done'}
 
 ## M2 第 0～4 階段的對照（Rust 引擎）
 
-`pine-host` 目前支援 M2 第 1～4 階段（DESIGN.md §3）：使用者函式（宣告、預設參數、具名引數、每條呼叫路徑各自的 frame、參數歷史、函式進入時擷取的 `bar_index`／全域變數歷史、回傳值與元組）之外，還有宣告（含 `var`／`varip`、區塊內的宣告）、`:=` 與複合指定、運算式、內建價格序列、`barstate.*`、`na`／`nz`／`int`／`float`／`bool`、不帶狀態的 `math.*`、`plot(series, title, color, linewidth)`；歷史參照 `x[n]`（變數、內建序列、運算式紀錄、常數與動態位移、超出範圍的 RE10007／RE10008）；`if`／`switch`（敘述與值）、`for … to … by`、`while`、`break`／`continue`、迴圈的值、`var x = <迴圈>`、`once`、元組宣告。其他功能一律回 `{kind:'error', message:'not supported yet: <功能> at 行:欄'}`，對照工具把它算成「略過」而不是「不同」。
+`pine-host` 目前支援 M2 第 1～5 階段（DESIGN.md §3）：字串（`str.*`，含 `format.mintick`、`str.format_time`）、顏色（`color.*`）、陣列（`array.*`、方法呼叫、`for … in`、物件陣列）、對照表（`map.*`）、矩陣（`matrix.*` 的常用函式）、自訂型別（`type`、`T.new`、欄位、`copy()`）、使用者方法、列舉；使用者函式（宣告、預設參數、具名引數、每條呼叫路徑各自的 frame、參數歷史、函式進入時擷取的 `bar_index`／全域變數歷史、回傳值與元組）之外，還有宣告（含 `var`／`varip`、區塊內的宣告）、`:=` 與複合指定、運算式、內建價格序列、`barstate.*`、`na`／`nz`／`int`／`float`／`bool`、不帶狀態的 `math.*`、`plot(series, title, color, linewidth)`；歷史參照 `x[n]`（變數、內建序列、運算式紀錄、常數與動態位移、超出範圍的 RE10007／RE10008）；`if`／`switch`（敘述與值）、`for … to … by`、`while`、`break`／`continue`、迴圈的值、`var x = <迴圈>`、`once`、元組宣告。其他功能一律回 `{kind:'error', message:'not supported yet: <功能> at 行:欄'}`，對照工具把它算成「略過」而不是「不同」。
 
 `pine-host` 另外的選項與訊息（只給對照工具用，伺服器不會送）：
 
@@ -257,3 +258,17 @@ L2 是全域變數（`$.let/var.glb1_*`）每根 K 棒結束時的存在與數�
 
 第 4 階段的對照另外找到並修正了第 2、3 階段的四個問題（DESIGN.md §4 T60、T72、T79、T83）：`seed 22` 的第 1173、1536 號腳本（`fuzz-phase23.mjs --count 2000 --seed 22 --start 1000` 找到）重跑後三組 K 棒都相同；同一段（第 1000～2999 支，分 20 批各 100 支、`--trace`）全部重跑：相同 1731／1746／1735、相同錯誤 132／126／135、不支援 91、**不同 0**、無法比較 46／37／39，L2 **0 不同**。
 
+
+## M2 第 5 階段的驗證結果（2026-12-22）
+
+| 項目 | 結果 |
+| --- | --- |
+| L1＋L2 大量對照（`fuzz-phase23.mjs --generator gen-phase5.mjs --seed 5 --trace`，第 0～999 支，分 10 批各 100 支、最多 3 批同時跑，三組 K 棒） | edge／synthetic（各 400 根）／math 擷取（7,859 根）：相同 611／622／617、相同錯誤 168／165／170、不支援 194／188／188、**不同 0**、無法比較 27／25／25；L2（全域變數＋各呼叫路徑 frame 的變數）611／622／617 支，**0 不同** |
+| 第 1 階段回歸（`--generator gen-phase1.mjs --count 300 --seed 11`） | 三組 K 棒各 267 相同＋22 相同錯誤、11 不支援、**0 不同**（與第 4 階段結束時相同） |
+| 第 2、3 階段回歸（`--count 300 --seed 22 --trace`） | 相同 265／266／266、相同錯誤 19／18／18、不支援 13、**不同 0**、無法比較 3；L2 **0 不同** |
+| 第 4 階段回歸（`--generator gen-phase4.mjs --count 300 --seed 4 --trace`） | 相同 232／236／233、相同錯誤 33／30／32、不支援 22、**不同 0**、無法比較 13／12／13；L2 **0 不同** |
+| testdata 語料（`corpus-phase1.mjs`） | v6 1,237 支中 35 支可編譯（第 4 階段 28 支），**35 支完全相同**；新增的是對照表、矩陣、`format.mintick`、na 陣列與 na 矩陣的腳本，其餘仍先被第 5 階段以外的功能擋下（`indicator(calc_bars_count=)` 480、`strategy()` 108、`request.security()` 68、`max_polylines_count` 68 等） |
+| `cargo test --workspace`（145 個測試）、`clippy -D warnings`、`fmt --check`、`build --release` | 全部通過 |
+| 速度（同一次對照，只算執行） | 7,859 根：JavaScript 每支平均 819 毫秒（含編譯與模型），Rust 執行 261 毫秒；400 根：約 100 毫秒對 12.7 毫秒。第 5 階段的腳本以字串、陣列與物件為主，Rust 的時間比第 4 階段（128 毫秒）長 |
+
+產生器的集合一律有上限（`size() < 40` 才加入），因為 7,859 根的 K 棒上每根都印出整個陣列會讓輸出呈平方成長；物件的 JSON 只在最後的 plot 印出（物件欄位存放自己的 JSON 時兩個引擎都會呈指數成長）。這次對照找到並修正的問題見 DESIGN.md §4：T60（迴圈值裡集合方法的引數讀取歷史時，IIFE 的區域變數是 `undefined`）、T83（IIFE 與函式內 switch 的例外）、T84（函式回傳的 `T.new` 引數、全域擷取）、T66、T72、T90（`color.param` 的求值順序）、T96（物件印出的欄位）、T103、T111（V8 字串長度上限）。

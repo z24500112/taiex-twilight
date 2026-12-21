@@ -3,11 +3,20 @@
 //! The built-ins (DESIGN.md §2.2): implementations and the catalogue the
 //! compiler reads (parameters, accepted and returned types, schedule).
 //!
-//! Phase 1 of milestone M2: `na`, `nz`, `int`, `float`, `bool` and the
-//! stateless `math.*`.
+//! Milestone M2: `na`, `nz`, `int`, `float`, `bool`, the stateless
+//! `math.*` (phase 1), `str.*` and `color.*` (phase 5).
 
+pub mod array;
 pub mod catalogue;
+pub use pine_num::format;
+pub mod color;
 pub mod core;
+pub mod datetime;
+pub mod map;
 pub mod math;
+pub mod matrix;
+pub mod string;
 
-pub use catalogue::{color_constant, format_constant, function, math_constant, FunctionDef, Ty};
+pub use catalogue::{
+    color_constant, format_constant, function, math_constant, Elem, FunctionDef, Ty,
+};

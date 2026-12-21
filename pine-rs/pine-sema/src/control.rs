@@ -703,7 +703,27 @@ impl Lowering {
         let mut arm_types: Vec<Option<Ty>> = Vec::new();
         // §4 T83: a switch statement's arms (not at a function's top level)
         // return a history record's expression with bare names.
-        let function_top = self.funcs.current.is_some() && self.scopes.len() == 2;
+        // So is a switch statement written directly in an arm of such a
+        // switch (probe: `f() => switch … => switch … => (12 - v0)[2]`).
+        // Nor one inside an IIFE (a loop value, a tuple-valued `if`: phase-5
+        // large comparison `seed 5` script 373, probe).
+        let function_top = self.funcs.current.is_some() && self.scopes.len() == 2
+            || self
+                .exempt_switches
+                .contains(&(sw as *const ast::SwitchExpr as usize))
+            || self.scope().storage == Storage::Local;
+        if function_top {
+            for case in &sw.cases {
+                for stmt in &case.body {
+                    if let ast::StmtKind::Expr(e) = &stmt.kind {
+                        if let ExprKind::Switch(inner) = &e.pinets_node().kind {
+                            self.exempt_switches
+                                .insert(&**inner as *const ast::SwitchExpr as usize);
+                        }
+                    }
+                }
+            }
+        }
         let saved_bare = std::mem::replace(&mut self.bare_records, statement && !function_top);
         let body = self.iife(Storage::Local, |me| {
             let mut body = Body::default();

@@ -7,7 +7,11 @@ use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use crate::bars::BarData;
-use crate::ir::{Body, CallSite, Capture, Expr, FuncId, Offset, Program, SlotId, Step, StmtKind};
+use crate::ir::{
+    Body, CallSite, Capture, Expr, ForInLoop, FuncId, Offset, Program, SlotId, Step, StmtKind,
+};
+use crate::ir::{FieldKind, UdtInfo};
+use crate::object::{ElemKind, Object, UdtObject};
 use crate::ops::{self, BinOp};
 use crate::plots::PlotStore;
 use crate::store::Store;
@@ -21,13 +25,69 @@ pub type BuiltinFn = fn(&mut State, &CallSite, &[Value]) -> Result<Value, RunErr
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RunError {
     pub message: String,
+    /// `error.stockBuiltinFrames`: the source frames (`"f():4"`) of an error
+    /// raised by `stockBuiltinRuntimeError` with a location, to which every
+    /// tagged `$.call` the error crosses appends its own
+    /// (`stockAppendBuiltinFrame`, `web/pine-execution-build.ts:728-743`).
+    /// Empty for any other error.
+    pub frames: Vec<Rc<str>>,
 }
 
 impl RunError {
     pub fn new(message: impl Into<String>) -> RunError {
         RunError {
             message: message.into(),
+            frames: Vec::new(),
         }
+    }
+
+    /// `stockBuiltinRuntimeError(context, code, message, operation, frame)`:
+    /// `CODE · Error on bar N: message（第 L 行）`, plus ` at frame` for the
+    /// few operations that name their `#main()` frame at once.
+    pub fn builtin(
+        bar: usize,
+        code: &str,
+        message: &str,
+        operation: &str,
+        frame: Option<&Rc<str>>,
+    ) -> RunError {
+        let line = frame.and_then(|f| f.rsplit(':').next());
+        let location = line.map_or(String::new(), |l| format!("（第 {l} 行）"));
+        let main = match frame {
+            Some(f)
+                if (operation == "array.set"
+                    || matches!(operation, "ta.mom" | "ta.roc" | "ta.change")
+                    || operation.starts_with("table.cell_set_"))
+                    && f.starts_with("#main():") =>
+            {
+                format!(" at {f}")
+            }
+            _ => String::new(),
+        };
+        RunError {
+            message: format!("{code} · Error on bar {bar}: {message}{location}{main}"),
+            frames: frame.map(|f| vec![Rc::clone(f)]).unwrap_or_default(),
+        }
+    }
+
+    /// `stockAppendBuiltinFrame(error, frame)`: a tagged user call the error
+    /// leaves names the builtin's frame (the first time) and its own.
+    pub fn through_call(mut self, frame: Option<&Rc<str>>) -> RunError {
+        let Some(frame) = frame else {
+            return self;
+        };
+        if self.frames.is_empty() {
+            return self;
+        }
+        if self.frames.len() == 1 {
+            let first = Rc::clone(&self.frames[0]);
+            self.message.push_str(" at ");
+            self.message.push_str(&first);
+        }
+        self.message.push_str(" at ");
+        self.message.push_str(frame);
+        self.frames.push(Rc::clone(frame));
+        self
     }
 }
 
@@ -55,6 +115,19 @@ pub struct State {
     pub bars: BarData,
     pub idx: usize,
     pub plots: PlotStore,
+    /// The symbol's quotation (`syminfo.mintick`, `minmove`, `pricescale`
+    /// of the `execute` message's `market.symbolInfo`).
+    pub syminfo: SymInfo,
+}
+
+/// What `format.mintick` reads of the symbol (`yre` in the bundle).
+#[derive(Debug, Default, Clone)]
+pub struct SymInfo {
+    pub mintick: Option<f64>,
+    pub minmove: Option<f64>,
+    pub pricescale: Option<f64>,
+    /// `syminfo.timezone` (`str.format_time`'s default zone).
+    pub timezone: Option<Rc<str>>,
 }
 
 impl State {
@@ -63,6 +136,7 @@ impl State {
             bars,
             idx: 0,
             plots: PlotStore::default(),
+            syminfo: SymInfo::default(),
         }
     }
 
@@ -286,6 +360,14 @@ impl<'p> Vm<'p> {
                     let value = self.eval(value)?;
                     self.locals[*local as usize] = value;
                 }
+                StmtKind::SetField {
+                    object,
+                    udt,
+                    field,
+                    value,
+                    guard,
+                    op,
+                } => self.set_field(object, *udt, *field, value, *guard, *op)?,
                 StmtKind::Destroy { slot } => self.store_mut(*slot).destroy(),
                 StmtKind::Expr(expr) => {
                     self.eval(expr)?;
@@ -348,6 +430,11 @@ impl<'p> Vm<'p> {
                     }
                     check_loop(deadline)?;
                 }
+                StmtKind::ForIn(f) => {
+                    if let Some(v) = self.for_in(f)? {
+                        return Ok(v);
+                    }
+                }
                 StmtKind::While { test, body } => {
                     let deadline = Instant::now() + LOOP_LIMIT;
                     while self.eval(test)?.truthy() {
@@ -371,6 +458,186 @@ impl<'p> Vm<'p> {
         Ok(Flow::Normal)
     }
 
+    /// `for (const x of $.iter(id))`: the array iterator reads the live
+    /// array at every step. `Some(flow)` when the body returned.
+    fn for_in(&mut self, f: &'p ForInLoop) -> Result<Option<Flow>, RunError> {
+        let collection = self.eval(&f.iterable)?;
+        let deadline = Instant::now() + LOOP_LIMIT;
+        let object = match collection {
+            Value::Obj(o) => o,
+            Value::Undef | Value::Null => {
+                check_loop(deadline)?;
+                return Ok(None);
+            }
+            _ if f.entries => {
+                check_loop(deadline)?;
+                return Ok(None);
+            }
+            _ => {
+                return Err(RunError::new(
+                    "$.iter is not a function or its return value is not iterable",
+                ))
+            }
+        };
+        let mut i = 0usize;
+        loop {
+            // The next element (with its index), or the next live entry of
+            // a map (with its key).
+            let item = match &*object.borrow() {
+                Object::Array(a) => a.items.get(i).map(|v| (Value::Num(i as f64), v.clone())),
+                Object::Map(m) => {
+                    let mut next = None;
+                    while i < m.entries.len() {
+                        if let Some((k, v)) = &m.entries[i] {
+                            next = Some((k.clone(), v.clone()));
+                            break;
+                        }
+                        i += 1;
+                    }
+                    next
+                }
+                // A matrix's rows: `row(n)`, a copy typed by its first
+                // element (`Ic`).
+                Object::Matrix(m) => m.rows.get(i).map(|r| {
+                    let kind = match r.first() {
+                        Some(Value::Num(n)) if n.is_finite() && n.fract() == 0.0 => ElemKind::Int,
+                        Some(Value::Num(_)) => ElemKind::Float,
+                        Some(Value::Str(_)) => ElemKind::Str,
+                        Some(Value::Bool(_)) => ElemKind::Bool,
+                        _ => ElemKind::Any,
+                    };
+                    (
+                        Value::Num(i as f64),
+                        crate::object::PineArray::new(r.clone(), kind).into_value(),
+                    )
+                }),
+                Object::Udt(_) => {
+                    return Err(RunError::new(
+                        "$.iter is not a function or its return value is not iterable",
+                    ))
+                }
+            };
+            let Some((key, item)) = item else {
+                break;
+            };
+            check_loop(deadline)?;
+            if let Some(ix) = f.index {
+                self.locals[ix as usize] = key;
+            }
+            self.locals[f.value as usize] = item;
+            i += 1;
+            match self.exec(&f.body)? {
+                Flow::Break => break,
+                Flow::Return(v) => return Ok(Some(Flow::Return(v))),
+                Flow::Normal | Flow::Continue => {}
+            }
+        }
+        check_loop(deadline)?;
+        Ok(None)
+    }
+
+    /// `T.new(args)`: the written fields, then the defaults, then the
+    /// type's completion of missing values (`Type.new` of the bundle).
+    fn new_object(&mut self, udt: u32, args: &'p [(u32, Expr)]) -> Result<Value, RunError> {
+        let info: &UdtInfo = &self.program.types[udt as usize];
+        let mut supplied: Vec<Option<Value>> = vec![None; info.fields.len()];
+        for (field, arg) in args {
+            let v = self.eval(arg)?;
+            supplied[*field as usize] = Some(v);
+        }
+        let values = info
+            .fields
+            .iter()
+            .zip(supplied)
+            .map(|(f, v)| {
+                let v = v.or_else(|| f.default.clone()).unwrap_or(Value::Undef);
+                match f.kind {
+                    FieldKind::Str if v.is_missing() => Value::str(""),
+                    FieldKind::Num if matches!(v, Value::Undef) => Value::NA,
+                    FieldKind::Bool if v.is_missing() => Value::Bool(false),
+                    _ => v,
+                }
+            })
+            .collect();
+        Ok(UdtObject::new(udt, info.names.clone(), values).into_value())
+    }
+
+    /// `$.stockObjectReceiver(obj, "T.f")`: na is an error.
+    fn object_guard(&self, object: &Value, udt: u32, field: u32) -> Result<(), RunError> {
+        if object.is_missing() {
+            let t = &self.program.types[udt as usize];
+            return Err(RunError::new(format!(
+                "Error on bar {}: Cannot access the '{}.{}' field of an undefined object. The object is 'na'.",
+                self.state.idx, t.name, t.names[field as usize]
+            )));
+        }
+        Ok(())
+    }
+
+    /// A JavaScript member read `object.name`.
+    fn member(&self, object: &Value, name: &str) -> Result<Value, RunError> {
+        match object {
+            Value::Obj(o) => Ok(match &*o.borrow() {
+                Object::Udt(u) => u
+                    .names
+                    .iter()
+                    .position(|n| &**n == name)
+                    .map_or(Value::Undef, |i| u.values[i].clone()),
+                Object::Array(_) | Object::Map(_) | Object::Matrix(_) => Value::Undef,
+            }),
+            Value::Undef | Value::Null => Err(RunError::new(format!(
+                "Cannot read properties of {object} (reading '{name}')"
+            ))),
+            _ => Ok(Value::Undef),
+        }
+    }
+
+    fn set_field(
+        &mut self,
+        object: &'p Expr,
+        udt: u32,
+        field: u32,
+        value: &'p Expr,
+        guard: bool,
+        op: Option<BinOp>,
+    ) -> Result<(), RunError> {
+        let target = self.eval(object)?;
+        if guard {
+            self.object_guard(&target, udt, field)?;
+        }
+        let name = self.program.types[udt as usize].names[field as usize].clone();
+        let v = match op {
+            None => {
+                let v = self.eval(value)?;
+                if matches!(target, Value::Undef | Value::Null) {
+                    return Err(RunError::new(format!(
+                        "Cannot set properties of {target} (setting '{name}')"
+                    )));
+                }
+                v
+            }
+            Some(op) => {
+                let current = self.member(&target, &name)?;
+                let rhs = self.eval(value)?;
+                let v = ops::binary(op, &current, &rhs);
+                if op == BinOp::Add {
+                    self.check_string_length(&v)?;
+                }
+                v
+            }
+        };
+        // A primitive's property is not kept (sloppy mode).
+        if let Value::Obj(o) = &target {
+            if let Object::Udt(u) = &mut *o.borrow_mut() {
+                if let Some(i) = u.names.iter().position(|n| *n == name) {
+                    u.values[i] = v;
+                    u.own[i] = true;
+                }
+            }
+        }
+        Ok(())
+    }
+
     /// `$.stockLoopStep(step)`.
     fn loop_step(&self, step: Value) -> Result<Value, RunError> {
         if ops::native_compare(BinOp::Le, &step, &Value::Num(0.0)) {
@@ -387,7 +654,11 @@ impl<'p> Vm<'p> {
     fn offset(&mut self, offset: &'p Offset) -> Result<f64, RunError> {
         match offset {
             Offset::Const(n) => Ok(*n),
-            Offset::Checked { value, limit, line } => {
+            Offset::Checked {
+                value,
+                limit,
+                frame,
+            } => {
                 let v = self.eval(value)?;
                 let n = v.to_number();
                 if n < 0.0 || n > f64::from(*limit) {
@@ -396,10 +667,13 @@ impl<'p> Vm<'p> {
                     } else {
                         ("RE10008", format!("The script attempts to reference historical data that is too far from the current bar ({} bars back). The history-referencing length for the expression must be a value between 0 and 5000.", v.to_js_string()))
                     };
-                    return Err(RunError::new(format!(
-                        "{code} · Error on bar {}: {message}（第 {line} 行）",
-                        self.state.idx
-                    )));
+                    return Err(RunError::builtin(
+                        self.state.idx,
+                        code,
+                        &message,
+                        "[]",
+                        Some(frame),
+                    ));
                 }
                 Ok(if n.is_nan() { 0.0 } else { n.trunc() })
             }
@@ -518,6 +792,56 @@ impl<'p> Vm<'p> {
                 Flow::Return(v) => v,
                 _ => Value::Undef,
             },
+            Expr::New { udt, args } => self.new_object(*udt, args)?,
+            Expr::Field {
+                object,
+                udt,
+                field,
+                guard,
+            } => {
+                let o = self.eval(object)?;
+                if *guard {
+                    self.object_guard(&o, *udt, *field)?;
+                }
+                let name = self.program.types[*udt as usize].names[*field as usize].clone();
+                self.member(&o, &name)?
+            }
+            Expr::CopyObject(object) => match self.eval(object)? {
+                Value::Obj(o) => match &*o.borrow() {
+                    Object::Udt(u) => u.copy().into_value(),
+                    Object::Array(_) | Object::Map(_) | Object::Matrix(_) => Value::Undef,
+                },
+                _ => Value::Undef,
+            },
+            Expr::Method {
+                f,
+                site,
+                receiver,
+                args,
+                optional,
+            } => {
+                let object = self.eval(receiver)?;
+                let site = &self.program.sites[*site as usize];
+                if *optional {
+                    // `$.get(id, 0)?.get?.(...)`: only an object has the
+                    // method.
+                    if !matches!(object, Value::Obj(_)) {
+                        return Ok(Value::Undef);
+                    }
+                } else if object.is_missing() {
+                    // `stockNaMap`: the size of a na map is 0.
+                    if &*site.name == "map.size" {
+                        return Ok(Value::Num(0.0));
+                    }
+                    return Err(collection_na(self.state.idx, site));
+                }
+                let mut values = Vec::with_capacity(args.len() + 1);
+                values.push(object);
+                for arg in args {
+                    values.push(self.eval(arg)?);
+                }
+                f(&mut self.state, site, &values)?
+            }
             Expr::Tuple(items) => {
                 let mut values = Vec::with_capacity(items.len());
                 for item in items {
@@ -553,12 +877,18 @@ impl<'p> Vm<'p> {
                 self.store_mut(*slot).set(v);
                 Value::Undef
             }
-            Expr::CallUser { func, call, args } => {
+            Expr::CallUser {
+                func,
+                call,
+                args,
+                frame,
+            } => {
                 let mut values = Vec::with_capacity(args.len());
                 for arg in args {
                     values.push(self.eval(arg)?);
                 }
-                self.call_user(*func, *call, values)?
+                self.call_user(*func, *call, values)
+                    .map_err(|e| e.through_call(frame.as_ref()))?
             }
         })
     }
@@ -586,6 +916,24 @@ impl<'p> Vm<'p> {
     pub fn into_state(self) -> State {
         self.state
     }
+}
+
+/// `stockCollectionReceiver` of a na collection: RE10052 (array), RE10053
+/// (matrix), RE10037 (map), with the call's frame.
+pub fn collection_na(bar: usize, site: &CallSite) -> RunError {
+    let kind = site.name.split('.').next().unwrap_or("array");
+    let code = match kind {
+        "matrix" => "RE10053",
+        "map" => "RE10037",
+        _ => "RE10052",
+    };
+    RunError::builtin(
+        bar,
+        code,
+        &format!("Cannot call {kind} methods when id of {kind} is na."),
+        &site.name,
+        site.frame.as_ref(),
+    )
 }
 
 /// `$.stockCheckLoop(deadline)`.

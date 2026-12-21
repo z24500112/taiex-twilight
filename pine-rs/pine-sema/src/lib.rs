@@ -5,8 +5,9 @@
 //! compile-time checks this phase can meet, name resolution and static
 //! types, the evaluation schedule, lowering.
 //!
-//! M2 phases 0 to 4 (user functions: `func.rs`). A script using anything
-//! beyond them is refused with
+//! M2 phases 0 to 5 (user functions: `func.rs`; arrays: `collections.rs`;
+//! user-defined types and enums: `udt.rs`). A script using anything beyond
+//! them is refused with
 //! [`CompileError::Unsupported`] ("not supported yet: <feature> at
 //! line:column"), so the host can leave it to the JavaScript engine.
 
@@ -17,6 +18,7 @@ use pine_syntax::ast::{self, ExprKind, StmtKind};
 use pine_vm::ir::Declaration;
 use pine_vm::Program;
 
+mod collections;
 mod control;
 mod dead;
 mod fold;
@@ -25,6 +27,7 @@ mod jstype;
 mod lower;
 mod order;
 mod reassoc;
+mod udt;
 mod walk;
 
 pub use reassoc::reassociate;
@@ -148,7 +151,7 @@ fn compile_with(
     let program = pine_syntax::parse(&source).map_err(|e| syntax_error(&e))?;
     // The type checks (pine-booleans.ts, stage 3) come before the constant
     // checks (pine-request-rules.ts, stage 6): lower first.
-    let (mut lowered, sandbox) = lower_settled(&program.body)?;
+    let (mut lowered, sandbox) = lower_settled(&program.body, frames_on(&source))?;
     dead::remove_dead_code(&mut lowered);
     let constants = check_constants(&program.body);
     if !constant_checks {
@@ -167,6 +170,51 @@ fn compile_with(
         )));
     }
     Ok((lowered, Ok(())))
+}
+
+/// `this.stockBuiltinFrames` of the code generator
+/// (`web/pine-execution-build.ts:267`): the source text (comments and
+/// strings included) has one of these words, between JavaScript word
+/// boundaries (ASCII letters, digits, `_`). Then every user call and every
+/// framed built-in carries its source frame, which errors name.
+pub fn frames_on(source: &str) -> bool {
+    const WORDS: &[&str] = &[
+        "box",
+        "set_left",
+        "set_right",
+        "set_lefttop",
+        "set_rightbottom",
+        "set_top_left_point",
+        "set_bottom_right_point",
+        "set_xloc",
+        "get_price",
+        "table",
+        "first",
+        "set",
+        "substring",
+        "repeat",
+        "in_seconds",
+        "runtime",
+        "range",
+        "percentrank",
+        "percentile_nearest_rank",
+        "percentile_linear_interpolation",
+        "pivot_point_levels",
+        "mom",
+        "roc",
+        "change",
+        "array",
+        "matrix",
+        "map",
+    ];
+    source
+        .split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+        .any(|word| {
+            WORDS.contains(&word)
+                || word.strip_prefix("cell_set_").is_some_and(|rest| {
+                    !rest.is_empty() && rest.bytes().all(|b| b.is_ascii_lowercase() || b == b'_')
+                })
+        })
 }
 
 /// The most plots a script may have.
@@ -193,10 +241,13 @@ fn syntax_error(e: &pine_syntax::SyntaxError) -> CompileError {
 
 /// Lowers the script; variable types widen with their assignments, so it
 /// lowers again until they settle.
-fn lower_settled(body: &[ast::Stmt]) -> Result<(Program, Option<String>), CompileError> {
+fn lower_settled(
+    body: &[ast::Stmt],
+    frames: bool,
+) -> Result<(Program, Option<String>), CompileError> {
     let mut known: HashMap<String, pine_std::Ty> = HashMap::new();
     for _ in 0..8 {
-        let (result, learnt, sandbox) = lower::Lowering::new(known.clone()).run(body);
+        let (result, learnt, sandbox) = lower::Lowering::new(known.clone(), frames).run(body);
         if result.is_err() || learnt == known {
             return result.map(|p| (p, sandbox));
         }

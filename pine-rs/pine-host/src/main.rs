@@ -218,6 +218,22 @@ fn execute(message: &JsonValue, options: &Options, out: &mut impl Write) {
     let anchor = bars.first().map(|b: &Bar| b.time);
     let run_started = Instant::now();
     let mut vm = Vm::new(&program, BarData::new(bars));
+    // `syminfo.mintick` and friends (`format.mintick`).
+    let info = request
+        .get("market")
+        .and_then(|m| m.get("symbolInfo"))
+        .cloned()
+        .unwrap_or(JsonValue::Null);
+    let number = |key: &str| info.get(key).and_then(JsonValue::as_f64);
+    vm.state.syminfo = pine_vm::SymInfo {
+        mintick: number("mintick"),
+        minmove: number("minmove"),
+        pricescale: number("pricescale"),
+        timezone: info
+            .get("timezone")
+            .and_then(JsonValue::as_str)
+            .map(std::rc::Rc::from),
+    };
     // The L2 trace: every global variable that exists, after each bar
     // (then the frames, below).
     let traced: Vec<(usize, &str)> = program

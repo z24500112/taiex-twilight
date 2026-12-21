@@ -30,7 +30,7 @@ pub fn plot(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value,
             // array leaves the series unbound: `undefined`.
             "series" => {
                 series = match value {
-                    Value::Null | Value::Tuple(_) => Value::Undef,
+                    Value::Null | Value::Tuple(_) | Value::Obj(_) => Value::Undef,
                     v => v.clone(),
                 }
             }

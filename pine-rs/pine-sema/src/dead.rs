@@ -64,7 +64,13 @@ struct Analysis<'a> {
 /// Deletes the statements no output depends on.
 pub fn remove_dead_code(program: &mut Program) {
     let sites = &program.sites;
-    let is_plot = |site: u32| &*sites[site as usize].name == "plot";
+    // `plot` and the array methods that are not queries (M2 phase 5).
+    // A method of a call's collection (`m.keys().size()`): `hasEffects`
+    // does not know its namespace, so it is an effect (probe).
+    let is_plot = |site: u32| {
+        let s = &sites[site as usize];
+        pine_std::catalogue::has_effect(&s.name) || &*s.id == "chained"
+    };
     let is_plain = |site: u32| {
         matches!(
             &*sites[site as usize].name,
@@ -145,6 +151,7 @@ impl Analysis<'_> {
                 }
             }
             StmtKind::For(f) => self.body(&f.body, alive),
+            StmtKind::ForIn(f) => self.body(&f.body, alive),
             StmtKind::While { body, .. } => self.body(body, alive),
             _ => {}
         }
@@ -166,6 +173,10 @@ impl Analysis<'_> {
             | StmtKind::SetLocal { value, .. }
             | StmtKind::Expr(value)
             | StmtKind::Return(value) => self.reads(value),
+            StmtKind::SetField { object, value, .. } => {
+                self.reads(object);
+                self.reads(value);
+            }
             StmtKind::If { test, .. } | StmtKind::While { test, .. } => self.reads(test),
             StmtKind::For(f) => {
                 self.reads(&f.from);
@@ -174,6 +185,7 @@ impl Analysis<'_> {
                     self.reads(s);
                 }
             }
+            StmtKind::ForIn(f) => self.reads(&f.iterable),
             StmtKind::Destroy { .. } | StmtKind::Break | StmtKind::Continue => {}
         }
     }
@@ -202,6 +214,8 @@ impl Analysis<'_> {
                 is(&live.locals, *local) || self.has_effect(value)
             }
             StmtKind::Destroy { slot } => is(&live.slots, *slot),
+            // An assignment to a member is an effect (`hasEffects`).
+            StmtKind::SetField { .. } => true,
             StmtKind::Expr(e) => self.has_effect(e),
             // Inside IIFEs only, which are kept whole.
             StmtKind::Return(_) => true,
@@ -225,6 +239,9 @@ impl Analysis<'_> {
                     || self.any_live(&f.body, false)
             }
             StmtKind::While { test, body } => self.has_effect(test) || self.any_live(body, false),
+            // `$.iter(...)` is not a known pure call (an effect); `$.entries`
+            // is (`contextReads`).
+            StmtKind::ForIn(f) => !f.entries || self.any_live(&f.body, false),
         }
     }
 
@@ -293,6 +310,15 @@ impl Analysis<'_> {
         let mut found = false;
         visit(e, &mut |x| match x {
             Expr::Call { site, .. } if (self.is_plot)(*site) => found = true,
+            // `?.get?.()` is no known pure call; a receiver call is pure for
+            // the queries.
+            Expr::Method { site, optional, .. } if *optional || (self.is_plot)(*site) => {
+                found = true
+            }
+            // `$.get(T, 0)?.new?.(...)`, `obj?.copy?.()`: calls on an
+            // optional chain, unknown to `hasEffects` (probe: an unused
+            // `x = T.new(...)` stays).
+            Expr::New { .. } | Expr::CopyObject(_) => found = true,
             Expr::Block(_) | Expr::CallUser { .. } => found = true,
             Expr::Read { offset, .. }
             | Expr::Series { offset, .. }
@@ -369,6 +395,7 @@ impl Analysis<'_> {
                     }
                 }
                 StmtKind::For(f) => self.all_reads(&f.body),
+                StmtKind::ForIn(f) => self.all_reads(&f.body),
                 StmtKind::While { body, .. } => self.all_reads(body),
                 _ => {}
             }
@@ -418,6 +445,7 @@ impl Analysis<'_> {
                     }
                 }
                 StmtKind::For(f) => self.prune(&mut f.body, true),
+                StmtKind::ForIn(f) => self.prune(&mut f.body, true),
                 StmtKind::While { body, .. } => self.prune(body, true),
                 _ => {}
             }
@@ -492,10 +520,22 @@ fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
                 visit(a, f);
             }
         }
+        Expr::Method { receiver, args, .. } => {
+            visit(receiver, f);
+            for a in args {
+                visit(a, f);
+            }
+        }
         Expr::ToTuple { value, .. }
         | Expr::TupleGet { tuple: value, .. }
         | Expr::AssignLocal { value, .. }
         | Expr::SetSlot { value, .. } => visit(value, f),
+        Expr::New { args, .. } => {
+            for (_, a) in args {
+                visit(a, f);
+            }
+        }
+        Expr::Field { object, .. } | Expr::CopyObject(object) => visit(object, f),
         Expr::Const(_) | Expr::Temp(_) | Expr::Local(_) | Expr::BarState(_) | Expr::Block(_) => {}
     }
 }

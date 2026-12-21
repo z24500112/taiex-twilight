@@ -9,12 +9,15 @@
 //!   (`Number.prototype.toString`, `Math.round`, `Math.max`, ...).
 //! - [`numbers`]: the number helpers of the JavaScript engine (finite results,
 //!   multiplication, sum residuals, the legacy logarithm).
+//! - [`format`]: the engine's number formatting (`str.tostring`, Java
+//!   `DecimalFormat` patterns, `Double.toString`).
 //!
 //! Everything is pure Rust with no platform libm, so Windows and Linux builds
 //! give the same bits, and every function is reentrant: the engine may call
 //! them from several threads at once.
 
 mod fdlibm;
+pub mod format;
 mod intel;
 #[rustfmt::skip]
 #[allow(clippy::all)]

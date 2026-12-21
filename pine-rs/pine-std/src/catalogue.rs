@@ -7,7 +7,7 @@
 
 use pine_vm::BuiltinFn;
 
-use crate::{core, math};
+use crate::{array, color, core, datetime, map, math, matrix, string};
 
 /// A static type as far as the compiler tracks one (DESIGN.md §1.11.1). The
 /// runtime is dynamically typed; these decide which scripts the compiler
@@ -23,6 +23,70 @@ pub enum Ty {
     Na,
     /// Not known statically (a mixed-type JavaScript result).
     Unknown,
+    /// `array<T>` (M2 phase 5).
+    Array(Elem),
+    /// An object of a user-defined type (its index in the program's types).
+    Udt(u32),
+    /// A member of an enum (a title string at run time, §4 T9).
+    Enum(u32),
+    /// `map<K, V>`.
+    Map(Elem, Elem),
+    /// `matrix<T>`.
+    Matrix(Elem),
+}
+
+/// The element type of an array as the compiler tracks it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Elem {
+    Int,
+    Float,
+    Bool,
+    Str,
+    Color,
+    /// Objects of a user-defined type.
+    Udt(u32),
+    /// Mixed or unknown elements.
+    Any,
+}
+
+impl Elem {
+    /// The element type of values of type `t`.
+    pub fn of(t: Ty) -> Elem {
+        match t {
+            Ty::Int => Elem::Int,
+            Ty::Float | Ty::Na => Elem::Float,
+            Ty::Bool => Elem::Bool,
+            Ty::Str => Elem::Str,
+            Ty::Color => Elem::Color,
+            Ty::Udt(id) => Elem::Udt(id),
+            _ => Elem::Any,
+        }
+    }
+
+    /// The type of one element.
+    pub fn ty(self) -> Ty {
+        match self {
+            Elem::Int => Ty::Int,
+            Elem::Float => Ty::Float,
+            Elem::Bool => Ty::Bool,
+            Elem::Str => Ty::Str,
+            Elem::Color => Ty::Color,
+            Elem::Udt(id) => Ty::Udt(id),
+            Elem::Any => Ty::Unknown,
+        }
+    }
+
+    /// `int`, `float`, ... as written in `array<…>`.
+    pub fn from_name(name: &str) -> Option<Elem> {
+        Some(match name {
+            "int" => Elem::Int,
+            "float" => Elem::Float,
+            "bool" => Elem::Bool,
+            "string" => Elem::Str,
+            "color" => Elem::Color,
+            _ => return None,
+        })
+    }
 }
 
 impl Ty {
@@ -39,6 +103,18 @@ impl Ty {
             Ty::Color => "color",
             Ty::Na => "na",
             Ty::Unknown => "unknown",
+            Ty::Array(e) => match e {
+                Elem::Int => "array<int>",
+                Elem::Float => "array<float>",
+                Elem::Bool => "array<bool>",
+                Elem::Str => "array<string>",
+                Elem::Color => "array<color>",
+                Elem::Udt(_) | Elem::Any => "array",
+            },
+            Ty::Udt(_) => "object",
+            Ty::Enum(_) => "enum",
+            Ty::Map(..) => "map",
+            Ty::Matrix(_) => "matrix",
         }
     }
 
@@ -77,6 +153,28 @@ pub enum Accepts {
     NotBool,
     /// Numeric or bool.
     NumericOrBool,
+    /// A string (or na): `rr(x)` of the string built-ins.
+    Str,
+    /// A colour (or na).
+    Color,
+    /// Numeric, bool or a string: a value `str.tostring` or `str.format`
+    /// prints (a colour is a compile error there, CE10123).
+    Printable,
+    /// A literal pattern: `str.tostring`'s format (a string literal or a
+    /// `format.*` constant other than `format.mintick`), `str.format`'s
+    /// pattern (a string literal); checked by the compiler.
+    Pattern,
+    /// An array (or na: RE10052 at run time).
+    Array,
+    /// A map (or na: RE10037 at run time).
+    Map,
+    /// A matrix (or na: RE10053 at run time).
+    Matrix,
+    /// A number or a matrix (`matrix.sum(id1, id2)`).
+    MatrixOrNumeric,
+    /// A value of a known type (an array element: the array checks it at
+    /// run time, `gd`).
+    Element,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -90,6 +188,27 @@ pub enum Returns {
     First,
     /// `math.round`: int with one argument, float with two.
     Round,
+    Str,
+    Color,
+    /// The element type of the first argument's array.
+    Elem,
+    /// The first argument's array type.
+    SameArray,
+    /// A new array of these elements.
+    ArrayOf(Elem),
+    /// `undefined` (a mutation): only a statement may use it.
+    Void,
+    /// The value type of the first argument's map.
+    MapValue,
+    /// An array of the first argument's map's keys.
+    MapKeys,
+    /// An array of the first argument's map's values.
+    MapValues,
+    /// A new matrix of these elements.
+    MatrixOf(Elem),
+    /// An array of the first argument's matrix's elements (a row, a
+    /// column).
+    MatrixLine,
 }
 
 pub struct FunctionDef {
@@ -99,6 +218,9 @@ pub struct FunctionDef {
     /// The last parameter repeats (`math.max(number0, number1, ...)`).
     pub variadic: bool,
     pub accepts: Accepts,
+    /// Per parameter, when they differ (the last one repeats for a
+    /// variadic function); empty: `accepts` for every argument.
+    pub kinds: &'static [Accepts],
     pub returns: Returns,
     pub schedule: Schedule,
     pub f: BuiltinFn,
@@ -112,11 +234,80 @@ macro_rules! def {
             min_args: $min,
             variadic: $var,
             accepts: Accepts::$acc,
+            kinds: &[],
             returns: Returns::$ret,
             schedule: Schedule::$sched,
             f: $f,
         }
     };
+}
+
+/// A return kind, `ArrayOfFloat` for `Returns::ArrayOf(Elem::Float)`.
+macro_rules! ret {
+    (ArrayOfFloat) => {
+        Returns::ArrayOf(Elem::Float)
+    };
+    (ArrayOfInt) => {
+        Returns::ArrayOf(Elem::Int)
+    };
+    (ArrayOfBool) => {
+        Returns::ArrayOf(Elem::Bool)
+    };
+    (ArrayOfStr) => {
+        Returns::ArrayOf(Elem::Str)
+    };
+    (ArrayOfColor) => {
+        Returns::ArrayOf(Elem::Color)
+    };
+    (MatrixOfFloat) => {
+        Returns::MatrixOf(Elem::Float)
+    };
+    (MatrixOfInt) => {
+        Returns::MatrixOf(Elem::Int)
+    };
+    (MatrixOfBool) => {
+        Returns::MatrixOf(Elem::Bool)
+    };
+    (MatrixOfStr) => {
+        Returns::MatrixOf(Elem::Str)
+    };
+    (MatrixOfColor) => {
+        Returns::MatrixOf(Elem::Color)
+    };
+    ($r:ident) => {
+        Returns::$r
+    };
+}
+
+/// A namespace built-in with a kind per parameter, hoisted.
+macro_rules! ns {
+    ($name:literal, [$($p:literal : $k:ident),*], $min:expr, $var:expr, $ret:ident, $f:path) => {
+        FunctionDef {
+            name: $name,
+            params: &[$($p),*],
+            min_args: $min,
+            variadic: $var,
+            accepts: Accepts::Numeric,
+            kinds: &[$(Accepts::$k),*],
+            returns: ret!($ret),
+            schedule: Schedule::Hoisted,
+            f: $f,
+        }
+    };
+}
+
+impl FunctionDef {
+    /// What argument `i` accepts.
+    pub fn kind(&self, i: usize) -> Accepts {
+        if self.kinds.is_empty() {
+            self.accepts
+        } else {
+            *self
+                .kinds
+                .get(i)
+                .unwrap_or(self.kinds.last().expect("kinds"))
+        }
+    }
 }
 
 static FUNCTIONS: &[FunctionDef] = &[
@@ -362,7 +553,358 @@ static FUNCTIONS: &[FunctionDef] = &[
         Hoisted,
         math::avg
     ),
+    // `str.*` (DESIGN.md §1.8.4; `string.rs`).
+    ns!("str.tostring", ["value": Printable, "format": Pattern], 1, false, Str, string::tostring),
+    ns!("str.tonumber", ["string": Str], 1, false, Float, string::tonumber),
+    ns!("str.length", ["string": Str], 1, false, Int, string::length),
+    ns!("str.lower", ["source": Str], 1, false, Str, string::lower),
+    ns!("str.upper", ["source": Str], 1, false, Str, string::upper),
+    ns!("str.trim", ["source": Str], 1, false, Str, string::trim),
+    ns!("str.contains", ["source": Str, "str": Str], 2, false, Bool, string::contains),
+    ns!("str.startswith", ["source": Str, "str": Str], 2, false, Bool, string::startswith),
+    ns!("str.endswith", ["source": Str, "str": Str], 2, false, Bool, string::endswith),
+    ns!("str.pos", ["source": Str, "str": Str], 2, false, Int, string::pos),
+    ns!(
+        "str.substring",
+        ["source": Str, "begin_pos": Numeric, "end_pos": Numeric],
+        2,
+        false,
+        Str,
+        string::substring
+    ),
+    ns!(
+        "str.repeat",
+        ["source": Str, "repeat": Numeric, "separator": Str],
+        2,
+        false,
+        Str,
+        string::repeat
+    ),
+    ns!(
+        "str.replace",
+        ["source": Str, "target": Str, "replacement": Str, "occurrence": Numeric],
+        3,
+        false,
+        Str,
+        string::replace
+    ),
+    ns!(
+        "str.replace_all",
+        ["source": Str, "target": Str, "replacement": Str],
+        3,
+        false,
+        Str,
+        string::replace_all
+    ),
+    ns!(
+        "str.format",
+        ["formatString": Pattern, "arg0": Printable],
+        1,
+        true,
+        Str,
+        string::format
+    ),
+    // `color.*` (DESIGN.md §1.8.5; `color.rs`).
+    ns!("color.new", ["color": Color, "transp": Numeric], 2, false, Color, color::new),
+    ns!(
+        "color.rgb",
+        ["red": Numeric, "green": Numeric, "blue": Numeric, "transp": Numeric],
+        3,
+        false,
+        Color,
+        color::rgb
+    ),
+    ns!(
+        "color.from_gradient",
+        [
+            "value": Numeric,
+            "bottom_value": Numeric,
+            "top_value": Numeric,
+            "bottom_color": Color,
+            "top_color": Color
+        ],
+        5,
+        false,
+        Color,
+        color::from_gradient
+    ),
+    ns!("color.r", ["color": Color], 1, false, Float, color::r),
+    ns!("color.g", ["color": Color], 1, false, Float, color::g),
+    ns!("color.b", ["color": Color], 1, false, Float, color::b),
+    ns!("color.t", ["color": Color], 1, false, Float, color::t),
+    ns!(
+        "str.format_time",
+        ["time": Numeric, "format": Str, "timezone": Str],
+        1,
+        false,
+        Str,
+        datetime::format_time
+    ),
+    // `str.split` makes a string array.
+    ns!("str.split", ["string": Str, "separator": Str], 2, false, ArrayOfStr, array::split),
+    // `array.*` (DESIGN.md §1.8.6; `array.rs`). Constructors.
+    ns!("array.new_float", ["size": Numeric, "initial_value": Numeric], 0, false, ArrayOfFloat, array::new_float),
+    ns!("array.new_int", ["size": Numeric, "initial_value": Numeric], 0, false, ArrayOfInt, array::new_int),
+    ns!("array.new_bool", ["size": Numeric, "initial_value": NumericOrBool], 0, false, ArrayOfBool, array::new_bool),
+    ns!("array.new_string", ["size": Numeric, "initial_value": Str], 0, false, ArrayOfStr, array::new_string),
+    ns!("array.new_color", ["size": Numeric, "initial_value": Color], 0, false, ArrayOfColor, array::new_color),
+    ns!("array.from", ["arg0": Element], 0, true, Void, array::from),
+    // `array.new<T>` of a user-defined type (`pj`: no element type).
+    ns!("array.new", ["size": Numeric, "initial_value": Element], 0, false, Void, array::new_any),
+    ns!("array.__from_int", ["arg0": Element], 0, true, ArrayOfInt, array::from_int),
+    // Queries.
+    ns!("array.size", ["id": Array], 1, false, Int, array::size),
+    ns!("array.get", ["id": Array, "index": Numeric], 2, false, Elem, array::get),
+    ns!("array.first", ["id": Array], 1, false, Elem, array::first),
+    ns!("array.last", ["id": Array], 1, false, Elem, array::last),
+    ns!("array.includes", ["id": Array, "value": Element], 2, false, Bool, array::includes),
+    ns!("array.indexof", ["id": Array, "value": Element], 2, false, Int, array::indexof),
+    ns!("array.lastindexof", ["id": Array, "value": Element], 2, false, Int, array::lastindexof),
+    ns!("array.sum", ["id": Array], 1, false, Float, array::sum),
+    ns!("array.avg", ["id": Array], 1, false, Float, array::avg),
+    ns!("array.max", ["id": Array, "nth": Numeric], 1, false, Elem, array::max),
+    ns!("array.min", ["id": Array, "nth": Numeric], 1, false, Elem, array::min),
+    ns!("array.join", ["id": Array, "separator": Str], 1, false, Str, array::join),
+    ns!("array.copy", ["id": Array], 1, false, SameArray, array::copy),
+    ns!("array.stdev", ["id": Array, "biased": NumericOrBool], 1, false, Float, array::stdev),
+    ns!("array.variance", ["id": Array, "biased": NumericOrBool], 1, false, Float, array::variance),
+    ns!("array.range", ["id": Array], 1, false, Float, array::range),
+    ns!("array.median", ["id": Array], 1, false, Elem, array::median),
+    ns!("array.mode", ["id": Array], 1, false, Elem, array::mode),
+    ns!("array.percentrank", ["id": Array, "index": Numeric], 2, false, Float, array::percentrank),
+    ns!(
+        "array.percentile_nearest_rank",
+        ["id": Array, "percentage": Numeric],
+        2,
+        false,
+        Float,
+        array::percentile_nearest_rank
+    ),
+    ns!(
+        "array.percentile_linear_interpolation",
+        ["id": Array, "percentage": Numeric],
+        2,
+        false,
+        Float,
+        array::percentile_linear_interpolation
+    ),
+    ns!(
+        "array.covariance",
+        ["id1": Array, "id2": Array, "biased": NumericOrBool],
+        2,
+        false,
+        Float,
+        array::covariance
+    ),
+    ns!("array.standardize", ["id": Array], 1, false, ArrayOfFloat, array::standardize),
+    ns!("array.sort_indices", ["id": Array, "order": Numeric], 1, false, ArrayOfInt, array::sort_indices),
+    ns!("array.binary_search", ["id": Array, "val": Element], 2, false, Int, array::binary_search),
+    ns!(
+        "array.binary_search_leftmost",
+        ["id": Array, "val": Element],
+        2,
+        false,
+        Int,
+        array::binary_search_leftmost
+    ),
+    ns!(
+        "array.binary_search_rightmost",
+        ["id": Array, "val": Element],
+        2,
+        false,
+        Int,
+        array::binary_search_rightmost
+    ),
+    ns!("array.some", ["id": Array], 1, false, Bool, array::some),
+    ns!("array.every", ["id": Array], 1, false, Bool, array::every),
+    // Mutations.
+    ns!("array.abs", ["id": Array], 1, false, SameArray, array::abs),
+    ns!("array.push", ["id": Array, "value": Element], 2, false, Void, array::push),
+    ns!("array.unshift", ["id": Array, "value": Element], 2, false, Void, array::unshift),
+    ns!("array.pop", ["id": Array], 1, false, Elem, array::pop),
+    ns!("array.shift", ["id": Array], 1, false, Elem, array::shift),
+    ns!("array.set", ["id": Array, "index": Numeric, "value": Element], 3, false, Void, array::set),
+    ns!("array.insert", ["id": Array, "index": Numeric, "value": Element], 3, false, Void, array::insert),
+    ns!("array.remove", ["id": Array, "index": Numeric], 2, false, Elem, array::remove),
+    ns!("array.clear", ["id": Array], 1, false, Void, array::clear),
+    ns!("array.reverse", ["id": Array], 1, false, Void, array::reverse),
+    ns!("array.sort", ["id": Array, "order": Numeric], 1, false, Void, array::sort),
+    ns!("array.concat", ["id1": Array, "id2": Array], 2, false, SameArray, array::concat),
+    // `map.*` (DESIGN.md §1.8.6; `map.rs`). `map.new<K, V>` is written
+    // `map.new('V', 'K')`: the compiler passes the type names.
+    ns!("map.new", ["valueType": Str, "keyType": Str], 2, false, Void, map::new),
+    ns!("map.size", ["id": Map], 1, false, Int, map::size),
+    ns!("map.get", ["id": Map, "key": Element], 2, false, MapValue, map::get),
+    ns!("map.contains", ["id": Map, "key": Element], 2, false, Bool, map::contains),
+    ns!("map.keys", ["id": Map], 1, false, MapKeys, map::keys),
+    ns!("map.values", ["id": Map], 1, false, MapValues, map::values),
+    ns!("map.copy", ["id": Map], 1, false, SameArray, map::copy),
+    ns!("map.put", ["id": Map, "key": Element, "value": Element], 3, false, MapValue, map::put),
+    ns!("map.remove", ["id": Map, "key": Element], 2, false, MapValue, map::remove),
+    ns!("map.clear", ["id": Map], 1, false, Void, map::clear),
+    ns!("map.put_all", ["id": Map, "id2": Map], 2, false, Void, map::put_all),
+    ns!(
+        "array.fill",
+        ["id": Array, "value": Element, "index_from": Numeric, "index_to": Numeric],
+        2,
+        false,
+        Void,
+        array::fill
+    ),
+    // `matrix.*` (DESIGN.md §1.8.6; `matrix.rs`). `matrix.new<T>` is
+    // `matrix.new_T`, one constructor for every type (`sa`).
+    ns!("matrix.new_float", ["rows": Numeric, "columns": Numeric, "initial_value": Numeric], 0, false, MatrixOfFloat, matrix::new),
+    ns!("matrix.new_int", ["rows": Numeric, "columns": Numeric, "initial_value": Numeric], 0, false, MatrixOfInt, matrix::new),
+    ns!("matrix.new_bool", ["rows": Numeric, "columns": Numeric, "initial_value": NumericOrBool], 0, false, MatrixOfBool, matrix::new),
+    ns!("matrix.new_string", ["rows": Numeric, "columns": Numeric, "initial_value": Str], 0, false, MatrixOfStr, matrix::new),
+    ns!("matrix.new_color", ["rows": Numeric, "columns": Numeric, "initial_value": Color], 0, false, MatrixOfColor, matrix::new),
+    ns!("matrix.get", ["id": Matrix, "row": Numeric, "column": Numeric], 3, false, Elem, matrix::get),
+    ns!("matrix.set", ["id": Matrix, "row": Numeric, "column": Numeric, "value": Element], 4, false, Void, matrix::set),
+    ns!("matrix.rows", ["id": Matrix], 1, false, Int, matrix::rows),
+    ns!("matrix.columns", ["id": Matrix], 1, false, Int, matrix::columns),
+    ns!("matrix.elements_count", ["id": Matrix], 1, false, Int, matrix::elements_count),
+    ns!("matrix.row", ["id": Matrix, "row": Numeric], 2, false, MatrixLine, matrix::row),
+    ns!("matrix.col", ["id": Matrix, "column": Numeric], 2, false, MatrixLine, matrix::col),
+    ns!("matrix.remove_row", ["id": Matrix, "row": Numeric], 1, false, MatrixLine, matrix::remove_row),
+    ns!("matrix.remove_col", ["id": Matrix, "column": Numeric], 1, false, MatrixLine, matrix::remove_col),
+    ns!("matrix.add_row", ["id": Matrix, "row": Numeric, "array_id": Array], 1, false, Void, matrix::add_row),
+    ns!("matrix.add_col", ["id": Matrix, "column": Numeric, "array_id": Array], 1, false, Void, matrix::add_col),
+    ns!(
+        "matrix.fill",
+        ["id": Matrix, "value": Element, "from_row": Numeric, "to_row": Numeric, "from_column": Numeric, "to_column": Numeric],
+        2,
+        false,
+        Void,
+        matrix::fill
+    ),
+    ns!("matrix.copy", ["id": Matrix], 1, false, SameArray, matrix::copy),
+    ns!("matrix.transpose", ["id": Matrix], 1, false, SameArray, matrix::transpose),
+    ns!("matrix.reverse", ["id": Matrix], 1, false, Void, matrix::reverse),
+    ns!("matrix.swap_rows", ["id": Matrix, "row1": Numeric, "row2": Numeric], 3, false, Void, matrix::swap_rows),
+    ns!("matrix.swap_columns", ["id": Matrix, "column1": Numeric, "column2": Numeric], 3, false, Void, matrix::swap_columns),
+    ns!("matrix.reshape", ["id": Matrix, "rows": Numeric, "columns": Numeric], 3, false, Void, matrix::reshape),
+    ns!(
+        "matrix.submatrix",
+        ["id": Matrix, "from_row": Numeric, "to_row": Numeric, "from_column": Numeric, "to_column": Numeric],
+        1,
+        false,
+        SameArray,
+        matrix::submatrix
+    ),
+    ns!("matrix.concat", ["id1": Matrix, "id2": Matrix], 2, false, SameArray, matrix::concat),
+    ns!("matrix.sum", ["id1": Matrix, "id2": MatrixOrNumeric], 2, false, SameArray, matrix::sum),
+    ns!("matrix.diff", ["id1": Matrix, "id2": MatrixOrNumeric], 2, false, SameArray, matrix::diff),
+    ns!("matrix.avg", ["id": Matrix], 1, false, Float, matrix::avg),
+    ns!("matrix.max", ["id": Matrix], 1, false, Elem, matrix::max),
+    ns!("matrix.min", ["id": Matrix], 1, false, Elem, matrix::min),
+    ns!("matrix.trace", ["id": Matrix], 1, false, Elem, matrix::trace),
+    ns!("matrix.det", ["id": Matrix], 1, false, Float, matrix::det),
+    ns!("matrix.inv", ["id": Matrix], 1, false, SameArray, matrix::inv),
+    ns!("matrix.rank", ["id": Matrix], 1, false, Int, matrix::rank),
+    ns!("matrix.kron", ["id1": Matrix, "id2": Matrix], 2, false, SameArray, matrix::kron),
+    ns!("matrix.mult", ["id1": Matrix, "id2": MatrixOrNumeric], 2, false, SameArray, matrix::mult),
+    ns!("matrix.pow", ["id": Matrix, "power": Numeric], 2, false, SameArray, matrix::pow),
+    ns!("matrix.median", ["id": Matrix], 1, false, Float, matrix::median),
+    ns!("matrix.mode", ["id": Matrix], 1, false, Elem, matrix::mode),
+    ns!("matrix.sort", ["id": Matrix, "column": Numeric, "order": Numeric], 1, false, Void, matrix::sort),
+    ns!("matrix.is_square", ["id": Matrix], 1, false, Bool, matrix::is_square),
+    ns!("matrix.is_zero", ["id": Matrix], 1, false, Bool, matrix::is_zero),
+    ns!("matrix.is_binary", ["id": Matrix], 1, false, Bool, matrix::is_binary),
+    ns!("matrix.is_symmetric", ["id": Matrix], 1, false, Bool, matrix::is_symmetric),
+    ns!("matrix.is_antisymmetric", ["id": Matrix], 1, false, Bool, matrix::is_antisymmetric),
+    ns!("matrix.is_diagonal", ["id": Matrix], 1, false, Bool, matrix::is_diagonal),
+    ns!("matrix.is_antidiagonal", ["id": Matrix], 1, false, Bool, matrix::is_antidiagonal),
+    ns!("matrix.is_identity", ["id": Matrix], 1, false, Bool, matrix::is_identity),
+    ns!("matrix.is_triangular", ["id": Matrix], 1, false, Bool, matrix::is_triangular),
+    ns!("matrix.is_stochastic", ["id": Matrix], 1, false, Bool, matrix::is_stochastic),
 ];
+
+/// Whether a built-in has an effect for dead-code removal
+/// (`hasEffects`, `web/src/pine-unused.ts`): `plot`, and the array methods
+/// that are not queries (`push`, `set`, `pop`, `sort`, `abs`, ...).
+pub fn has_effect(name: &str) -> bool {
+    if name == "plot" {
+        return true;
+    }
+    if let Some(m) = name.strip_prefix("matrix.") {
+        return !(MATRIX_QUERIES.contains(&m) || m == "new" || m.starts_with("new_"));
+    }
+    if let Some(m) = name.strip_prefix("map.") {
+        return !matches!(
+            m,
+            "get" | "size" | "contains" | "keys" | "values" | "copy" | "new"
+        );
+    }
+    match name.strip_prefix("array.") {
+        Some(m) => !(ARRAY_QUERIES.contains(&m) || m == "new" || m.starts_with("new_")),
+        None => false,
+    }
+}
+
+/// `queries.matrix` of `web/src/pine-unused.ts`.
+const MATRIX_QUERIES: &[&str] = &[
+    "get",
+    "rows",
+    "columns",
+    "elements_count",
+    "row",
+    "col",
+    "submatrix",
+    "copy",
+    "det",
+    "trace",
+    "avg",
+    "max",
+    "min",
+    "sum",
+    "diff",
+    "mult",
+    "transpose",
+];
+
+/// `queries.array` of `web/src/pine-unused.ts`.
+const ARRAY_QUERIES: &[&str] = &[
+    "get",
+    "size",
+    "first",
+    "last",
+    "includes",
+    "indexof",
+    "lastindexof",
+    "binary_search",
+    "binary_search_leftmost",
+    "binary_search_rightmost",
+    "avg",
+    "min",
+    "max",
+    "sum",
+    "median",
+    "mode",
+    "range",
+    "join",
+    "stdev",
+    "variance",
+    "covariance",
+    "percentrank",
+    "percentile_linear_interpolation",
+    "percentile_nearest_rank",
+    "sort_indices",
+    "copy",
+    "slice",
+    "from",
+    "__from_int",
+];
+
+/// `color._stockTint(shade, transp, true)`: `color.new` of a constant shade
+/// and transparency (`pine-booleans.ts`, DESIGN.md §4 T46).
+pub static TINT_FOLDED: FunctionDef = ns!(
+    "color.new",
+    ["color": Color, "transp": Numeric],
+    2,
+    false,
+    Color,
+    color::tint_folded
+);
 
 /// A built-in function by its Pine name.
 pub fn function(name: &str) -> Option<&'static FunctionDef> {

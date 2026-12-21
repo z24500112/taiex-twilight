@@ -9,10 +9,12 @@ use std::cmp::Ordering;
 use std::fmt;
 use std::rc::Rc;
 
+use crate::object::{ObjRef, Object};
+
 /// A JavaScript value. Every Pine type maps onto these (DESIGN.md §2.3):
 /// `int` and `float` are `Num`, `na` is `Num(NaN)`, colours are `Str`.
 ///
-/// `Obj` of the design arrives with the phase that creates objects.
+/// `Obj` holds the objects of M2 phase 5 (arrays).
 #[derive(Clone, Debug)]
 pub enum Value {
     Num(f64),
@@ -25,6 +27,8 @@ pub enum Value {
     /// A JavaScript array: a tuple (`[a, b]` of an if/switch value, the
     /// slot of a tuple declaration), compared by reference.
     Tuple(Rc<[Value]>),
+    /// An object with reference semantics (`object.rs`).
+    Obj(ObjRef),
 }
 
 impl Value {
@@ -41,7 +45,7 @@ impl Value {
             Value::Bool(_) => "boolean",
             Value::Str(_) => "string",
             Value::Undef => "undefined",
-            Value::Null | Value::Tuple(_) => "object",
+            Value::Null | Value::Tuple(_) | Value::Obj(_) => "object",
         }
     }
 
@@ -70,7 +74,7 @@ impl Value {
             Value::Bool(b) => *b,
             Value::Str(s) => !s.is_empty(),
             Value::Undef | Value::Null => false,
-            Value::Tuple(_) => true,
+            Value::Tuple(_) | Value::Obj(_) => true,
         }
     }
 
@@ -82,8 +86,9 @@ impl Value {
             Value::Str(s) => string_to_number(s.as_str()),
             Value::Undef => f64::NAN,
             Value::Null => 0.0,
-            // ToPrimitive of an array is its `join()`.
-            Value::Tuple(_) => string_to_number(&self.to_string_lossless()),
+            // ToPrimitive of an array is its `join()`, of an object its
+            // `toString()`.
+            Value::Tuple(_) | Value::Obj(_) => string_to_number(&self.to_string_lossless()),
         }
     }
 
@@ -111,6 +116,12 @@ impl Value {
                 })
                 .collect::<Vec<_>>()
                 .join(","),
+            Value::Obj(o) => match &*o.borrow() {
+                Object::Array(a) => a.to_text(),
+                Object::Udt(u) => u.to_text(),
+                Object::Map(m) => format!("PineMapObject({})", m.len()),
+                Object::Matrix(m) => m.to_text(),
+            },
         }
     }
 
@@ -122,6 +133,7 @@ impl Value {
             (Value::Str(a), Value::Str(b)) => a == b,
             (Value::Undef, Value::Undef) | (Value::Null, Value::Null) => true,
             (Value::Tuple(a), Value::Tuple(b)) => Rc::ptr_eq(a, b),
+            (Value::Obj(a), Value::Obj(b)) => Rc::ptr_eq(a, b),
             _ => false,
         }
     }

@@ -158,7 +158,7 @@ impl From<&Value> for Json {
             Value::Undef => Json::Undef,
             Value::Null => Json::Null,
             // The comparison harness prints objects as `<typeof>`.
-            Value::Tuple(_) => Json::Str("<object>".into()),
+            Value::Tuple(_) | Value::Obj(_) => Json::Str("<object>".into()),
         }
     }
 }

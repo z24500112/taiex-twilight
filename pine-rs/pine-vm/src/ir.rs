@@ -54,6 +54,34 @@ pub struct Program {
     /// Number of written user-function calls (`_fnN`): a call path is the
     /// caller's path and the call's number.
     pub calls: u32,
+    /// User-defined types (`type T`), in declaration order.
+    pub types: Vec<UdtInfo>,
+}
+
+/// A user-defined type (`Type(fields)` of the bundle).
+#[derive(Debug, Clone)]
+pub struct UdtInfo {
+    pub name: Rc<str>,
+    pub names: Rc<[Rc<str>]>,
+    pub fields: Vec<UdtField>,
+}
+
+#[derive(Debug, Clone)]
+pub struct UdtField {
+    pub kind: FieldKind,
+    /// The default (a constant), `None` without one.
+    pub default: Option<Value>,
+}
+
+/// How `T.new` completes a field (`Type.new`): a string field's na is
+/// `""`, a number field without value NaN, a v6 bool field's na `false`;
+/// any other field keeps `undefined`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FieldKind {
+    Num,
+    Str,
+    Bool,
+    Other,
 }
 
 /// A user function: `function f(x) { const $$ = $.peekCtx(); ... }`
@@ -120,6 +148,10 @@ pub struct CallSite {
     /// arguments resolved by the compiler).
     pub params: Vec<&'static str>,
     pub line: u32,
+    /// The source frame (`"#main():12"`, `"f():4"`) the transformer appends
+    /// to the framed built-ins (`stockFramedBuiltin`,
+    /// `web/pine-execution-build.ts:762-765`): their errors name it.
+    pub frame: Option<Rc<str>>,
 }
 
 /// `indicator(...)`'s arguments after binding and folding.
@@ -186,6 +218,19 @@ pub enum StmtKind {
         slot: SlotId,
         value: Expr,
     },
+    /// `obj.f = value` / `obj.f op= value`, guarded
+    /// (`$.stockObjectReceiver(obj, "T.f").f = value`) where the type
+    /// checker knows the object's type. The object is evaluated (and
+    /// checked) before the value.
+    SetField {
+        object: Expr,
+        udt: u32,
+        field: u32,
+        value: Expr,
+        guard: bool,
+        /// The compound operator (`+=` is string-checked).
+        op: Option<BinOp>,
+    },
     /// A JavaScript local's `let x = value` or `x = value`.
     SetLocal {
         local: LocalId,
@@ -203,6 +248,8 @@ pub enum StmtKind {
         otherwise: Option<Body>,
     },
     For(Box<ForLoop>),
+    /// `for (const x of $.iter(id))` / `for (const [i, x] of $.entries(id))`.
+    ForIn(Box<ForInLoop>),
     While {
         test: Expr,
         body: Body,
@@ -226,17 +273,31 @@ pub struct ForLoop {
     pub body: Body,
 }
 
+/// `for x in id` / `for [i, x] in id` over an array, live (elements
+/// appended during the loop are visited): `$.iter(na)` is not iterable (a
+/// TypeError), `$.entries(na)` iterates nothing.
+#[derive(Debug, Clone)]
+pub struct ForInLoop {
+    pub iterable: Expr,
+    pub index: Option<LocalId>,
+    pub value: LocalId,
+    /// The `[i, x]` form (`$.entries`).
+    pub entries: bool,
+    pub body: Body,
+}
+
 /// A history offset (`x[n]`, §4 T18).
 #[derive(Debug, Clone)]
 pub enum Offset {
     /// A literal within the limit (already truncated).
     Const(f64),
     /// `$.stockHistoryOffset(value, limit, "#main():line")`: RE10007/RE10008
-    /// when the value is negative or above the limit.
+    /// when the value is negative or above the limit; `frame` is the source
+    /// frame (`"f():4"`) the error names.
     Checked {
         value: Box<Expr>,
         limit: u32,
-        line: u32,
+        frame: Rc<str>,
     },
 }
 
@@ -322,6 +383,36 @@ pub enum Expr {
     /// An IIFE (`(() => {...})()`): the value of its `return`, `undefined`
     /// when it falls off the end.
     Block(Box<Body>),
+    /// `T.new(...)` (`$.get($.const.T, 0)?.new?.(args)`): the supplied
+    /// fields in the order written, the others by default.
+    New {
+        udt: u32,
+        args: Vec<(u32, Expr)>,
+    },
+    /// `obj.f`: guarded (`$.stockObjectReceiver(obj, "T.f").f`, an error on
+    /// na) where the type checker knows the object's type, else a plain
+    /// JavaScript member (`undefined` of a primitive).
+    Field {
+        object: Box<Expr>,
+        udt: u32,
+        field: u32,
+        guard: bool,
+    },
+    /// `obj?.copy?.()`: a shallow copy of an object, `undefined` otherwise.
+    CopyObject(Box<Expr>),
+    /// A collection's method call, in place
+    /// (`$.stockCollectionReceiver(id, "array", "get", frame).get(args)`):
+    /// the receiver is evaluated and checked (RE10052 for na) before the
+    /// arguments; `optional` (`$.get(id, 0)?.get?.(args)`, a receiver the
+    /// transformer does not type): no check, `undefined` unless the
+    /// receiver is an object. `f` gets the receiver first.
+    Method {
+        f: BuiltinFn,
+        site: SiteId,
+        receiver: Box<Expr>,
+        args: Vec<Expr>,
+        optional: bool,
+    },
     /// `[a, b]`
     Tuple(Vec<Expr>),
     /// `$.toTuple(value, arity)` and `$.init`'s unwrapping: an array stays,
@@ -352,6 +443,11 @@ pub enum Expr {
         func: FuncId,
         call: u32,
         args: Vec<Expr>,
+        /// `$.call(f, ["_fnN", "#main():12"], ...)`: the frame an error
+        /// raised with a location appends when it leaves the call; only when
+        /// the source mentions one of the framed built-ins' words
+        /// (`stockBuiltinFrames`, `web/pine-execution-build.ts:267`).
+        frame: Option<Rc<str>>,
     },
 }
 
@@ -453,6 +549,25 @@ impl Program {
                 StmtKind::Destroy { slot } => {
                     let _ = writeln!(out, "{pad}{line}: destroy {}", name(slot));
                 }
+                StmtKind::SetField {
+                    object,
+                    udt,
+                    field,
+                    value,
+                    guard,
+                    op,
+                } => {
+                    let t = &self.types[*udt as usize];
+                    let _ = writeln!(
+                        out,
+                        "{pad}{line}: setfield {}{}.{} {}= {}",
+                        if *guard { "guarded " } else { "" },
+                        ExprDump(object, self),
+                        t.names[*field as usize],
+                        op.map_or("", |o| o.name()),
+                        ExprDump(value, self)
+                    );
+                }
                 StmtKind::Expr(e) => {
                     let _ = writeln!(out, "{pad}{line}: expr {}", ExprDump(e, self));
                 }
@@ -467,6 +582,16 @@ impl Program {
                         let _ = writeln!(out, "{pad}else");
                         self.dump_body(o, depth + 1, out);
                     }
+                }
+                StmtKind::ForIn(f) => {
+                    let _ = writeln!(
+                        out,
+                        "{pad}{line}: for {}local{} in {}",
+                        f.index.map_or(String::new(), |i| format!("local{i}, ")),
+                        f.value,
+                        ExprDump(&f.iterable, self)
+                    );
+                    self.dump_body(&f.body, depth + 1, out);
                 }
                 StmtKind::For(f) => {
                     let _ = writeln!(
@@ -525,6 +650,7 @@ impl Program {
                 | StmtKind::Set { value, .. }
                 | StmtKind::SetLocal { value, .. }
                 | StmtKind::Expr(value)
+                | StmtKind::SetField { value, .. }
                 | StmtKind::Return(value) => self.hoisted_in_expr(value, out),
                 StmtKind::If {
                     then, otherwise, ..
@@ -535,6 +661,7 @@ impl Program {
                     }
                 }
                 StmtKind::For(f) => self.hoisted_in(&f.body, out),
+                StmtKind::ForIn(f) => self.hoisted_in(&f.body, out),
                 StmtKind::While { body, .. } => self.hoisted_in(body, out),
                 StmtKind::Destroy { .. } | StmtKind::Break | StmtKind::Continue => {}
             }
@@ -558,8 +685,12 @@ impl fmt::Display for OffsetDump<'_> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self.0 {
             Offset::Const(n) => write!(f, "{n}"),
-            Offset::Checked { value, limit, line } => {
-                write!(f, "checked({}, {limit}, {line})", ExprDump(value, self.1))
+            Offset::Checked {
+                value,
+                limit,
+                frame,
+            } => {
+                write!(f, "checked({}, {limit}, {frame})", ExprDump(value, self.1))
             }
         }
     }
@@ -657,6 +788,52 @@ impl fmt::Display for ExprDump<'_> {
                 p.dump_body(body, 3, &mut text);
                 write!(f, "(() => {{\n{text}    }})()")
             }
+            Expr::New { udt, args } => {
+                write!(f, "{}.new(", p.types[*udt as usize].name)?;
+                for (i, (field, arg)) in args.iter().enumerate() {
+                    if i > 0 {
+                        f.write_str(", ")?;
+                    }
+                    write!(
+                        f,
+                        "{}={}",
+                        p.types[*udt as usize].names[*field as usize],
+                        ExprDump(arg, p)
+                    )?;
+                }
+                f.write_str(")")
+            }
+            Expr::Field {
+                object,
+                udt,
+                field,
+                guard,
+            } => write!(
+                f,
+                "{}{}{}",
+                ExprDump(object, p),
+                if *guard { "!." } else { "." },
+                p.types[*udt as usize].names[*field as usize]
+            ),
+            Expr::CopyObject(object) => write!(f, "{}?.copy()", ExprDump(object, p)),
+            Expr::Method {
+                site,
+                receiver,
+                args,
+                optional,
+                ..
+            } => {
+                let site = &p.sites[*site as usize];
+                let dot = if *optional { "?." } else { "." };
+                write!(f, "{}{dot}{}(", ExprDump(receiver, p), site.name)?;
+                for (i, arg) in args.iter().enumerate() {
+                    if i > 0 {
+                        f.write_str(", ")?;
+                    }
+                    write!(f, "{}", ExprDump(arg, p))?;
+                }
+                f.write_str(")")
+            }
             Expr::Tuple(items) => {
                 f.write_str("[")?;
                 for (i, item) in items.iter().enumerate() {
@@ -680,7 +857,9 @@ impl fmt::Display for ExprDump<'_> {
                 p.slots[*slot as usize].name,
                 ExprDump(value, p)
             ),
-            Expr::CallUser { func, call, args } => {
+            Expr::CallUser {
+                func, call, args, ..
+            } => {
                 write!(f, "{}[_fn{call}](", p.functions[*func as usize].name)?;
                 for (i, arg) in args.iter().enumerate() {
                     if i > 0 {

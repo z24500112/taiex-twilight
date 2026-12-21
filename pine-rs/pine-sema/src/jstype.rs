@@ -10,11 +10,22 @@
 //! untyped, a history reference inside an operator is untyped, `x / y` of
 //! two ints is int. `None` is "untyped".
 
+use std::collections::HashMap;
+
 use pine_std::Ty;
-use pine_syntax::ast::{self, BinaryOp, ElseExpr, ExprKind, UnaryOp};
+use pine_syntax::ast::{self, BinaryOp, ElseExpr, ExprKind, StmtKind, UnaryOp};
 use pine_vm::BuiltinSeries;
 
 use crate::lower::{callee_name, single_value, Lowering};
+
+/// The names a user function's body binds while the type checker types a
+/// call of it (`bindCall`, the body's declarations), and the functions
+/// being typed (`activeFunctions`).
+#[derive(Default)]
+pub(crate) struct JsEnv {
+    pub frames: Vec<HashMap<String, Option<Ty>>>,
+    pub active: Vec<String>,
+}
 
 fn numeric(t: Ty) -> bool {
     matches!(t, Ty::Int | Ty::Float)
@@ -33,6 +44,11 @@ impl Lowering {
     /// The JavaScript type checker's type of a name: `Some(None)` for a
     /// variable it could not type, `None` for a name it does not bind.
     fn js_name(&self, name: &str) -> Option<Option<Ty>> {
+        if let Some(frame) = self.js_env.borrow().frames.last() {
+            if let Some(t) = frame.get(name) {
+                return Some(*t);
+            }
+        }
         let key = match self.lookup(name)? {
             crate::lower::Binding::Slot { key, .. } | crate::lower::Binding::Local { key, .. } => {
                 key
@@ -50,6 +66,20 @@ impl Lowering {
             ExprKind::Ident { name, .. } if name == "na" => return Some(Ty::Na),
             // A history reference has its object's type.
             ExprKind::Index { object, .. } => return self.js_type(object),
+            // A field of a typed object: the field's type; an enum member:
+            // the enum.
+            ExprKind::Member { object, property } => {
+                if let ExprKind::Ident { name, .. } = &object.pinets_node().kind {
+                    if self.lookup(name).is_none() {
+                        if let Some((id, _, _)) = self.udts.enums.get(name) {
+                            return Some(Ty::Enum(*id));
+                        }
+                    }
+                }
+                if let Some(Ty::Udt(id)) = self.js_type(object) {
+                    return self.udts.field(id, property).map(|(_, t)| t);
+                }
+            }
             ExprKind::Binary {
                 op: BinaryOp::Add,
                 left,
@@ -95,7 +125,22 @@ impl Lowering {
                     "na" | "bool" => return Some(Ty::Bool),
                     "nz" | "fixnan" => return self.js_type(&args.first()?.value),
                     "str.tostring" => return Some(Ty::Str),
+                    // Every argument (named ones too) typed.
+                    "color.new" | "color.rgb" | "color.from_gradient" => {
+                        if !args.is_empty() && args.iter().all(|a| self.js_type(&a.value).is_some())
+                        {
+                            return Some(Ty::Color);
+                        }
+                    }
+                    "color.r" | "color.g" | "color.b" | "color.t" => return Some(Ty::Float),
+                    n if self.funcs.declared(n) => return self.returned_type(n, args),
                     _ => {}
+                }
+                // `T.new(...)`: an object of T.
+                if let Some(t) = name.strip_suffix(".new") {
+                    if let Some(&id) = self.udts.by_name.get(t) {
+                        return Some(Ty::Udt(id));
+                    }
                 }
             }
             _ => {}
@@ -122,6 +167,75 @@ impl Lowering {
             } => Some(Ty::Bool),
             _ => None,
         }
+    }
+
+    /// `returnedType(call)`: a function of one expression is typed by that
+    /// expression with its parameters bound (declared type, else the
+    /// argument's or the default's), and only a colour or a string counts;
+    /// a longer body is a string when its last expression is one, the
+    /// parameters typed by their declarations alone (`stringReturns`).
+    fn returned_type(&self, name: &str, args: &[ast::Arg]) -> Option<Ty> {
+        let declared = std::rc::Rc::clone(self.funcs.declared.get(name)?);
+        if self.js_env.borrow().active.iter().any(|a| a == name) {
+            return None;
+        }
+        let decl = &declared.decl;
+        let stmts = crate::func::flatten(&decl.body);
+        let mut env: HashMap<String, Option<Ty>> = HashMap::new();
+        let single = stmts.len() == 1;
+        for (k, p) in decl.params.iter().enumerate() {
+            let ty = match p.ty.as_deref().and_then(|t| self.annotation_ty(t)) {
+                Some(t) => Some(t),
+                None if single => {
+                    let supplied = args
+                        .iter()
+                        .find(|a| a.name.as_ref().is_some_and(|n| n.text == p.name.text))
+                        .or_else(|| args.get(k).filter(|a| a.name.is_none()));
+                    match supplied {
+                        Some(a) => self.js_type(&a.value),
+                        None => p.default.as_ref().and_then(|d| self.js_type(d)),
+                    }
+                }
+                None => None,
+            };
+            env.insert(p.name.text.clone(), ty);
+        }
+        {
+            let mut js = self.js_env.borrow_mut();
+            js.active.push(name.to_string());
+            js.frames.push(env);
+        }
+        let result = (|| {
+            let (last, rest) = stmts.split_last()?;
+            for stmt in rest {
+                if let StmtKind::VarDecl(d) = &stmt.kind {
+                    for x in &d.declarators {
+                        let ty =
+                            x.ty.as_deref()
+                                .and_then(|t| self.annotation_ty(t))
+                                .or_else(|| self.js_type(&x.init));
+                        if let Some(frame) = self.js_env.borrow_mut().frames.last_mut() {
+                            frame.insert(x.name.text.clone(), ty);
+                        }
+                    }
+                }
+            }
+            let StmtKind::Expr(e) = &last.kind else {
+                return None;
+            };
+            let ty = self.js_type(e)?;
+            if single {
+                matches!(ty, Ty::Str | Ty::Color).then_some(ty)
+            } else {
+                (ty == Ty::Str).then_some(ty)
+            }
+        })();
+        {
+            let mut js = self.js_env.borrow_mut();
+            js.active.pop();
+            js.frames.pop();
+        }
+        result
     }
 
     /// `typeOf` of a `?:` (`otherwise`: `None` for an empty branch).
