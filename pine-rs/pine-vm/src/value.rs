@@ -12,8 +12,7 @@ use std::rc::Rc;
 /// A JavaScript value. Every Pine type maps onto these (DESIGN.md §2.3):
 /// `int` and `float` are `Num`, `na` is `Num(NaN)`, colours are `Str`.
 ///
-/// `Obj` and `Tuple` of the design arrive with the phases that create
-/// objects and tuples.
+/// `Obj` of the design arrives with the phase that creates objects.
 #[derive(Clone, Debug)]
 pub enum Value {
     Num(f64),
@@ -23,6 +22,9 @@ pub enum Value {
     Undef,
     /// JavaScript `null` (else-less if-expressions, §4 T4).
     Null,
+    /// A JavaScript array: a tuple (`[a, b]` of an if/switch value, the
+    /// slot of a tuple declaration), compared by reference.
+    Tuple(Rc<[Value]>),
 }
 
 impl Value {
@@ -39,7 +41,7 @@ impl Value {
             Value::Bool(_) => "boolean",
             Value::Str(_) => "string",
             Value::Undef => "undefined",
-            Value::Null => "object",
+            Value::Null | Value::Tuple(_) => "object",
         }
     }
 
@@ -68,6 +70,7 @@ impl Value {
             Value::Bool(b) => *b,
             Value::Str(s) => !s.is_empty(),
             Value::Undef | Value::Null => false,
+            Value::Tuple(_) => true,
         }
     }
 
@@ -79,6 +82,8 @@ impl Value {
             Value::Str(s) => string_to_number(s.as_str()),
             Value::Undef => f64::NAN,
             Value::Null => 0.0,
+            // ToPrimitive of an array is its `join()`.
+            Value::Tuple(_) => string_to_number(&self.to_string_lossless()),
         }
     }
 
@@ -97,6 +102,15 @@ impl Value {
             Value::Str(s) => s.as_str().to_string(),
             Value::Undef => "undefined".to_string(),
             Value::Null => "null".to_string(),
+            // `Array.prototype.join`: null and undefined elements are empty.
+            Value::Tuple(items) => items
+                .iter()
+                .map(|v| match v {
+                    Value::Undef | Value::Null => String::new(),
+                    other => other.to_string_lossless(),
+                })
+                .collect::<Vec<_>>()
+                .join(","),
         }
     }
 
@@ -107,6 +121,7 @@ impl Value {
             (Value::Bool(a), Value::Bool(b)) => a == b,
             (Value::Str(a), Value::Str(b)) => a == b,
             (Value::Undef, Value::Undef) | (Value::Null, Value::Null) => true,
+            (Value::Tuple(a), Value::Tuple(b)) => Rc::ptr_eq(a, b),
             _ => false,
         }
     }
@@ -157,58 +172,94 @@ pub fn js_less_than(left: &Value, right: &Value) -> Option<bool> {
 /// An immutable JavaScript string. Lengths, comparisons and limits follow
 /// UTF-16 code units, as in JavaScript; the text is kept as UTF-8 (scripts
 /// and the host exchange UTF-8, and Pine string literals cannot spell a lone
-/// surrogate).
-#[derive(Clone, PartialEq, Eq, Hash)]
-pub struct JsStr(Rc<str>);
+/// surrogate). The UTF-16 length is kept beside the text: `+` checks it
+/// on every concatenation (the 40960 limit), which would otherwise rescan
+/// the whole string each time a loop appends to it.
+#[derive(Clone)]
+pub struct JsStr {
+    text: Rc<str>,
+    utf16: usize,
+}
+
+impl PartialEq for JsStr {
+    fn eq(&self, other: &Self) -> bool {
+        self.text == other.text
+    }
+}
+
+impl Eq for JsStr {}
+
+impl std::hash::Hash for JsStr {
+    fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        self.text.hash(state)
+    }
+}
 
 impl JsStr {
     pub fn as_str(&self) -> &str {
-        &self.0
+        &self.text
     }
 
     pub fn is_empty(&self) -> bool {
-        self.0.is_empty()
+        self.text.is_empty()
     }
 
     /// `length`: UTF-16 code units.
     pub fn utf16_len(&self) -> usize {
-        self.0.chars().map(char::len_utf16).sum()
+        self.utf16
     }
 
     /// The order of JavaScript's `<` on strings: by UTF-16 code units.
     pub fn cmp_utf16(&self, other: &JsStr) -> Ordering {
-        self.0.encode_utf16().cmp(other.0.encode_utf16())
+        self.text.encode_utf16().cmp(other.text.encode_utf16())
     }
 
     pub fn concat(&self, other: &JsStr) -> JsStr {
-        let mut text = String::with_capacity(self.0.len() + other.0.len());
-        text.push_str(&self.0);
-        text.push_str(&other.0);
-        JsStr(Rc::from(text))
+        let mut text = String::with_capacity(self.text.len() + other.text.len());
+        text.push_str(&self.text);
+        text.push_str(&other.text);
+        JsStr {
+            text: Rc::from(text),
+            utf16: self.utf16 + other.utf16,
+        }
+    }
+}
+
+fn utf16_len(text: &str) -> usize {
+    if text.is_ascii() {
+        text.len()
+    } else {
+        text.chars().map(char::len_utf16).sum()
     }
 }
 
 impl From<&str> for JsStr {
     fn from(text: &str) -> Self {
-        JsStr(Rc::from(text))
+        JsStr {
+            utf16: utf16_len(text),
+            text: Rc::from(text),
+        }
     }
 }
 
 impl From<String> for JsStr {
     fn from(text: String) -> Self {
-        JsStr(Rc::from(text))
+        JsStr {
+            utf16: utf16_len(&text),
+            text: Rc::from(text),
+        }
     }
 }
 
 impl fmt::Debug for JsStr {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        fmt::Debug::fmt(&*self.0, f)
+        fmt::Debug::fmt(&*self.text, f)
     }
 }
 
 impl fmt::Display for JsStr {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(&self.0)
+        f.write_str(&self.text)
     }
 }
 

@@ -24,15 +24,17 @@ pub fn is_na(v: &Value) -> bool {
         Value::Undef | Value::Null => true,
         Value::Num(n) => !n.is_finite(),
         Value::Str(s) => s.is_empty(),
-        Value::Bool(_) => false,
+        Value::Bool(_) | Value::Tuple(_) => false,
     }
 }
 
 /// `nz(x, r = 0)`: `x == null || (typeof x == "number" && !isFinite(x)) ? r : x`.
+/// A written replacement reaches `nz` as a series (`$.param`), so only a
+/// missing one defaults to 0; an `undefined` value stays `undefined`.
 pub fn nz(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
     let x = first(args);
     let replacement = match args.get(1) {
-        None | Some(Value::Undef) => Value::Num(0.0),
+        None => Value::Num(0.0),
         Some(r) => r.clone(),
     };
     Ok(match x {
@@ -70,7 +72,7 @@ pub fn bool(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
         Value::Undef | Value::Null => false,
         Value::Num(n) => !n.is_nan() && *n != 0.0,
         Value::Bool(b) => *b,
-        Value::Str(_) => !x.to_number().is_nan(),
+        Value::Str(_) | Value::Tuple(_) => !x.to_number().is_nan(),
     }))
 }
 

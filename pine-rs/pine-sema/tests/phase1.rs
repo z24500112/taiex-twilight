@@ -114,10 +114,13 @@ fn constant_checks() {
 #[test]
 fn later_features_are_refused_with_a_position() {
     for (body, feature) in [
-        ("plot(close[1])", "the history operator [] at 3:6"),
-        ("if close > open\n    plot(1)", "if statements at 3:1"),
+        ("f(x) => x\nplot(f(1))", "user functions at 3:1"),
+        ("if close > open\n    plot(1)", "plot() in a block at 4:5"),
         ("plot(ta.sma(close, 3))", "ta.sma() at 3:6"),
-        ("var x = 0\nplot(x)", "var declaration at 3:5"),
+        (
+            "plot(barstate.isfirst[1] ? 1 : 0)",
+            "the history of a namespace value at 3:6",
+        ),
         ("x = 1 and true\nplot(1)", "`and` on a int value at 3:5"),
     ] {
         let err = compile(&format!("//@version=6\nindicator(\"T\")\n{body}\n")).unwrap_err();

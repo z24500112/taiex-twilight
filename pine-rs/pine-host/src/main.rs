@@ -6,14 +6,16 @@
 //! `error`), in the place of the JavaScript worker.
 //!
 //! ```text
-//! pine-host [--raw-plots] [--timing]     the protocol on stdin/stdout
+//! pine-host [--raw-plots] [--timing] [--trace]   the protocol on stdin/stdout
 //! pine-host --ir <script.pine>           print the compiled program
 //! ```
 //!
 //! `--raw-plots` adds `{kind:'__raw', plots}` (context.plots before the
 //! model) ahead of each `model`, `--timing` adds `{kind:'__timing', ...}`
 //! (microseconds spent compiling, running, building the model) ahead of
-//! `done`; both for the comparison harness (`pine-rs/tools/diff-run.mjs`). The
+//! `done`, `--trace` adds `{kind:'__trace', bars}` (the L2 trace: after each
+//! bar, `[name, value]` of every global variable that exists) ahead of
+//! `model`; all for the comparison harness (`pine-rs/tools/diff-run.mjs`). The
 //! message `{kind:'__ir', id, source}` is answered with the compiled program
 //! (`{hoisted, dump}`, `pine-rs/tools/schedule-phase1.mjs`).
 //! A script using what this engine does not support yet is answered with
@@ -32,6 +34,7 @@ mod wire;
 struct Options {
     raw_plots: bool,
     timing: bool,
+    trace: bool,
 }
 
 fn main() {
@@ -39,11 +42,13 @@ fn main() {
     let mut options = Options {
         raw_plots: false,
         timing: false,
+        trace: false,
     };
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--raw-plots" => options.raw_plots = true,
             "--timing" => options.timing = true,
+            "--trace" => options.trace = true,
             "--ir" => {
                 let path = args.next().expect("--ir <script.pine>");
                 let source = std::fs::read_to_string(&path).expect("script");
@@ -212,7 +217,37 @@ fn execute(message: &JsonValue, options: &Options, out: &mut impl Write) {
     let anchor = bars.first().map(|b: &Bar| b.time);
     let run_started = Instant::now();
     let mut vm = Vm::new(&program, BarData::new(bars));
-    let outcome = vm.run();
+    // The L2 trace: every global variable that exists, after each bar.
+    let traced: Vec<(usize, &str)> = program
+        .slots
+        .iter()
+        .enumerate()
+        .filter(|(_, s)| {
+            options.trace
+                && s.kind != pine_vm::ir::SlotKind::Record
+                && s.name.starts_with("glb1_")
+                && !s.name.starts_with("glb1_temp_")
+                && !s.name.contains("___once_")
+        })
+        .map(|(i, s)| (i, s.name.as_str()))
+        .collect();
+    let mut trace: Vec<Json> = Vec::new();
+    let outcome = vm.run_with(|vm| {
+        if traced.is_empty() {
+            return;
+        }
+        let mut bar: Vec<(&str, Json)> = traced
+            .iter()
+            .filter(|(i, _)| vm.stores()[*i].created())
+            .map(|(i, name)| (*name, Json::from(vm.stores()[*i].current())))
+            .collect();
+        bar.sort_by(|a, b| a.0.cmp(b.0));
+        trace.push(Json::Arr(
+            bar.into_iter()
+                .map(|(name, v)| Json::Arr(vec![Json::from(name), v]))
+                .collect(),
+        ));
+    });
     let ran = run_started.elapsed();
     send(out, &logs());
     if let Err(e) = outcome {
@@ -228,6 +263,14 @@ fn execute(message: &JsonValue, options: &Options, out: &mut impl Write) {
             &Json::obj()
                 .with("kind", "__raw")
                 .with("plots", raw_plots(&state.plots)),
+        );
+    }
+    if options.trace {
+        send(
+            out,
+            &Json::obj()
+                .with("kind", "__trace")
+                .with("bars", Json::Arr(trace)),
         );
     }
     send(out, &Json::obj().with("kind", "model").with("value", model));

@@ -25,7 +25,15 @@ pub fn plot(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value,
     let mut options: Vec<(&'static str, Value)> = Vec::new();
     for (name, value) in site.params.iter().zip(args) {
         match *name {
-            "series" => series = value.clone(),
+            // The argument binder (`sr`, `rx.series`) takes a number, a
+            // string or a bool; `null` (an else-less if-expression) or an
+            // array leaves the series unbound: `undefined`.
+            "series" => {
+                series = match value {
+                    Value::Null | Value::Tuple(_) => Value::Undef,
+                    v => v.clone(),
+                }
+            }
             "title" => {
                 title = match value {
                     Value::Str(s) => Some(s.clone()),

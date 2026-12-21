@@ -351,6 +351,32 @@ fn collect<'e>(e: &'e Expr, divisions: &mut Vec<&'e Expr>, rounds: &mut Vec<&'e 
                 collect(i, divisions, rounds);
             }
         }
+        // The tests and headers of if/switch/loop expressions (their
+        // statements are collected by the caller).
+        ExprKind::If(ifx) => {
+            collect(&ifx.test, divisions, rounds);
+            if let Some(pine_syntax::ast::ElseExpr::If(e)) = &ifx.otherwise {
+                collect(e, divisions, rounds);
+            }
+        }
+        ExprKind::Switch(sw) => {
+            if let Some(d) = &sw.discriminant {
+                collect(d, divisions, rounds);
+            }
+            for c in &sw.cases {
+                if let Some(t) = &c.test {
+                    collect(t, divisions, rounds);
+                }
+            }
+        }
+        ExprKind::ForRange(f) => {
+            collect(&f.from, divisions, rounds);
+            collect(&f.to, divisions, rounds);
+            if let Some(s) = &f.step {
+                collect(s, divisions, rounds);
+            }
+        }
+        ExprKind::While(w) => collect(&w.test, divisions, rounds),
         _ => {}
     }
 }

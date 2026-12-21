@@ -142,6 +142,20 @@ pub fn pine_compare(op: BinOp, a: &Value, b: &Value) -> bool {
     }
 }
 
+/// A JavaScript relational operator as written (`<`, `<=`, `>`, `>=`):
+/// no tolerance, an undefined comparison (a NaN operand) is false. The
+/// generated JavaScript keeps these in loop headers and `while` conditions
+/// (DESIGN.md §4 T3).
+pub fn native_compare(op: BinOp, a: &Value, b: &Value) -> bool {
+    match op {
+        BinOp::Lt => js_less_than(a, b) == Some(true),
+        BinOp::Gt => js_less_than(b, a) == Some(true),
+        BinOp::Le => js_less_than(b, a) == Some(false),
+        BinOp::Ge => js_less_than(a, b) == Some(false),
+        _ => unreachable!("not a relational operator: {op:?}"),
+    }
+}
+
 /// A binary operator on two evaluated operands. `Add` is the raw `+`; the
 /// string length check is the interpreter's (it needs the bar).
 pub fn binary(op: BinOp, a: &Value, b: &Value) -> Value {

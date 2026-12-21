@@ -167,13 +167,15 @@ Built-in variables read per bar (static mode):
 |---|---|---|
 | `bar_index` | `i` | `Context.class.ts:283-285` |
 | `last_bar_index`, `last_bar_time` | per-bar series of the right edge as seen on that bar; constant in static mode (`marketData.length-1`, last bar's open time) | `web/pine-tick-build.ts:9-18` |
-| `barstate.isfirst` / `islast` / `ishistory` / `isrealtime` | `idx === 0` / `idx === length-1` / `idx < length-1` / `idx === length-1` (sic: the last historical bar is "realtime") | `PTS/namespaces/Barstate.ts` |
+| `barstate.isfirst` / `islast` | `idx === 0` / `idx === length-1` | `PTS/namespaces/Barstate.ts`; `islast` redefined by `installBarState` (`web/src/pine-requests.ts:338-372`), same value without a live tick |
+| `barstate.ishistory` / `isrealtime` | a static run has no forming bar and no live chart: `ishistory` is `true` and `isrealtime` `false` on **every** bar (PineTS's own getters, which made the last bar "realtime", are replaced) | `installBarState`, `web/src/pine-requests.ts:338-372` |
 | `barstate.isnew` | `true` (no live ticks) | same |
-| `barstate.isconfirmed`, `islastconfirmedhistory` | **compare `closeTime` with `Date.now()`** | same; `fixnan`'s state commit depends on it (`pine-execution-build.ts:154-168`) |
+| `barstate.isconfirmed` | `!bar.forming`: `true` on every bar of a static run (the server removes trailing forming bars, §1.12.5); **no clock** | same; `fixnan`'s state commit depends on it (`pine-execution-build.ts:154-168`) |
+| `barstate.islastconfirmedhistory` | `idx === length-1` (nothing forming): the last bar only | same |
 | `timenow` | `Date.now()` | `Context.class.ts:309-311` |
 | `time_tradingday` | midnight UTC of the close's date in the symbol's time zone (series) | `pine-tick-build.ts:23-36` |
 
-`Date.now()` must be a host input in Rust (§2.9).
+`Date.now()` (`timenow`, `pine-clock.ts`) must be a host input in Rust (§2.9); `barstate.*` reads no clock in a static run.
 
 ### 1.3 Storage: containers and names
 
@@ -185,8 +187,9 @@ Every Pine variable lives in an object keyed by a generated name:
 | `var x = …` / `varip x = …` | `$.var.glb1_x = $.initVar($.var.glb1_x, …[, true])` | varip sets `series.varip` |
 | `type T` | `$.const.glb1_T = $.init($.const.glb1_T, Type({...}, "T"))` | |
 | `enum E` | `$.let.glb1_E = $.init($.let.glb1_E, {up: 'Up', down: 'down'})` | members are their **titles** (§1.8) |
-| declaration in a statement block (`if`, `for`, `while` statements; the branches of an if-expression that initialises a declaration, which is lowered to an `if` statement) | `$.let.if2_t`, `$.let.for1_x`, … | its own slot, distinct from a same-named global |
-| declaration inside an IIFE (a `switch` arm, an if-expression in any other position, a loop used as a value) | **plain JavaScript `let`**, no series | `t[1]` there reads `undefined` (§4 T7) |
+| declaration in a statement block (`if`, `for`, `while`, `once` statements, the arms of a `switch` statement without discriminant; the `then`/`else` branches of an if-expression that initialises a declaration, which is lowered to an `if` statement) | `$.let.if2_t`, `$.let.for1_x`, `$.var.for1_c`, … | its own slot, distinct from a same-named global (a block local may shadow an outer name) |
+| declaration in an arm of a `switch` statement **with** a discriminant (an IIFE whose value is discarded) | `$.let.glb1_t`: a slot of the **enclosing** block, by name | every arm (and every such switch) declaring `t` in that block shares the slot (§4 T65) |
+| declaration inside an IIFE (a `switch` used as a value, an if-expression with statements in any other position, the `else if` part of a declaration's if-expression, a loop used as a value, and every block nested in them) | **plain JavaScript `let`**, no series | `t[1]` there reads `undefined`; named in a history offset `t` is `undefined` too (§4 T7, T60) |
 | declaration in a function | `$$.let.fn1_x`, `$$.var.fn1_c`, block inside a function `$$.let.if2_t` | `$$ = $.peekCtx()`, one frame per call path |
 | function parameter | `x = $.stockFunctionParameter($$, k, x)` → `$$.let["$argument_k"]` | §1.6 |
 | tuple declaration `[a, b] = f()` | `$.let.glb1_temp_1 = $.init(…, $.toTuple(f(), 2))`, then `$.let.glb1_a = $.init(…, $.get(temp_1, 0)[0])` | the tuple itself is a slot |
@@ -207,7 +210,10 @@ spelling.
 | `$.set(trg, v)` | `:=`, `+=`, … | `data[len-1] = v` (v6: no rounding, `pine-execution-build.ts:639-640`). | `PTS/Context.class.ts:890-905` |
 | `$.get(src, n)` | every read | `n` null/NaN → 0; fractional `n` → `Math.trunc`; Series → `series.get(n)`; flat array → `arr[len-1-n]` or NaN; anything else (a scalar, a JS loop counter) → returned as is, **`n` ignored**. | `PTS/Context.class.ts:858-887` |
 | `Series.get(n)` | | `k = len-1-(offset+n)`; `k < 0` → `beforeStart` (NaN, or `false` for a v6 bool series); `k ≥ len` (negative offset) → NaN. | `PTS/Series.ts:9-24` |
-| `$.param(src, n, name)` | every call argument, every `(expr)[n]` record | a string → returned as is; a Series → returned (or a **view** with `offset += n`, sharing the data); a scalar helper → its value; any other object → returned as is; an array → a `Series` over it; a scalar → stored in `$.params[name]`: first call pushes, later calls **overwrite the last element**; returns a Series over that array. | `PTS/Context.class.ts:825-850`; site version with a 4th "record history" flag in the bundle |
+| `$.param(src, n, name)` | the arguments of `nz`, `int`, `float`, `bool` and user calls, every `(expr)[n]` record | a string → returned as is; a Series → returned (or a **view** with `offset += n`, sharing the data); a scalar helper → its value; any other object (`null`) → returned as is; an array → a `Series` over it; a scalar → stored in `$.params[name]`: first call pushes, later calls **overwrite the last element**; returns `typedSeries` over that array (`beforeStart` `false` when this call's value is a boolean). | `PTS/Context.class.ts:825-850`; site version with a 4th "record history" flag in the bundle |
+| `math.param(src, n, name)` | the arguments of `math.*` | the same record, without `typedSeries` (`beforeStart` NaN) | `rH`, bundle |
+| `na.param`, `plot.param(src, n)` | the arguments of `na()`, `plot()` | `Series.from(src).get(n)`: a series' value `n` back; anything else is itself at `n = 0` and NaN (`beforeStart`) further back — no record | bundle (`Vi`, `da` classes) |
+| `$.init(trg, src, k)` | a declaration whose value is `(literal)[k]` or `(x[a])[k]` with a literal `k` | `init` ignores `k` for a non-array: the value is the literal (or `x[a]`) itself (§4 T58) | probe |
 | carry | end of every bar | `data.push(get(0))` for every Series and record, in every frame. | `PTS/PineTS.class.ts:1387-1410` |
 
 Consequences:
@@ -220,7 +226,10 @@ Consequences:
   not the block's previous execution. Probe (`if bar_index % 2 == 0` /
   `t = bar_index * 10` / `a := t[1]`) gives `[na, -, 0, -, 20, -, 40, …]`.
 - `$.param` with a series argument aliases it: `f(close)` passes the `close`
-  Series object itself; `nz(c1[1])` passes a view of `c1` at offset 1.
+  Series object itself; `nz(c1[1])` passes a view of `c1` at offset 1. A
+  history reference of something that is not a series, written as an
+  argument, depends on the namespace (§4 T59): `nz(i[1])` records `i`,
+  `na(i[1])` is NaN.
   `$.param` with a computed argument creates a record keyed by the call
   site's `pN` (plus the path inside a function).
 - Storage is never truncated: series grow by one element per bar for the whole
@@ -253,8 +262,19 @@ Rules (`PTS/transpiler/transformers/ExpressionTransformer.ts`,
 `StatementTransformer.ts`, `ScopeManager.ts:642-760`, `LazyOperandPass.ts`):
 
 1. **Namespace calls** (`ta.*`, `math.*`, `str.*`, `array.*`, `label.*`,
-   `plot`, …) and their argument records are hoisted, in left-to-right
-   source order, ahead of the statement that contains them.
+   `plot`, …) and their argument records are hoisted ahead of the statement
+   that contains them, left to right, inner calls first. Inside a call's
+   arguments the order is `transformFunctionArgument`'s
+   (`ExpressionTransformer.ts:1002-1225`): the nested expressions of an
+   argument are transformed before the calls at its own level, so
+   `math.max(math.abs(c) - (math.floor(o) - 1), 1)` hoists `math.floor`
+   before `math.abs`; a constant getter written as an argument itself
+   (`math.max(math.e, 1)`, `plot(x, color=color.red)`) is always hoisted
+   (`const temp_N = math.e()`), even inside a lazy operand, while one
+   inside an argument's expression is called in place by the walk that
+   reaches it and hoisted by the next enclosing walk, if any; nothing inside
+   the arguments of a deferred (lazy) call is hoisted
+   (`pine-sema/src/order.rs`).
 2. **User-function calls** are not hoisted: `$.call(f, id, p3)` stays inline,
    but its argument records (`const p3 = $.param(close, …)`) are hoisted
    (inside a lazy operand they stay inline too:
@@ -273,7 +293,9 @@ Rules (`PTS/transpiler/transformers/ExpressionTransformer.ts`,
    the enclosing statement runs, then `$.get(pN, n)`. Not in a loop
    condition. In an `else if` condition the record goes to the frame of the
    first `if` of the chain (`ScopeManager.ts:652-664`), i.e. it is taken
-   whenever the whole `if` statement runs.
+   whenever the whole `if` statement runs — together with what its own
+   expression hoisted (`(nz(v[1]) > x)[k]`: `const p3 = $.param(v, 1)` goes
+   along, ahead of the record; probe and fuzzer, M2 phase 3).
 6. A built-in *variable* with history (`ta.obv[1]`) is recorded at the script
    body's top level on every bar (`namespaceVariableHistory`,
    `ExpressionTransformer.ts:546-576`).
@@ -503,8 +525,14 @@ booleans, so in typical code the operands are booleans.
   `str.pos`, the 40960-unit limit of `+`/`+=`
   (`pine-execution-build.ts:563-568`).
 - The na string is `""` for `na()`, `string(na)`, string `?:` branches
-  (`pine-booleans.ts:670-676`), map `get` of a missing key in a string map;
-  but a variable assigned `na` holds `NaN` and prints `"NaN"`.
+  (`pine-booleans.ts:670-676`), map `get` of a missing key in a string map,
+  and string variables: PineTS's code generator writes a literal `na` as
+  `""` in `string s = na` (declared `string`, or undeclared with a string
+  literal), in `s := na` when the latest declaration of that name in source
+  order was a string one (`isStringVariable`, `stringVarScopes`; not
+  updated by a declaration it writes as an `if` statement, §1.10), and in a
+  literal `na` branch of a string `?:`/if-expression. A colour declared
+  `na` stays NaN; `str.tostring(na)` of a non-string is `"NaN"`.
 - `str.tostring(x)` without format: `formatFloat`
   (`PTS/namespaces/numberFormat.ts:156-177`): non-finite → `String(x)`
   (`"NaN"`); |x| ≥ 1e21 → mantissa rounded half-up to 10 digits, `d.dddE21`;
@@ -562,8 +590,9 @@ strings (`===`).
 #### 1.8.7 na by type
 
 There is one na, `NaN`, whatever the declared type (`float x = na`,
-`string s = na`, `label l = na` all hold NaN). What differs is how it is
-*seen*:
+`color c = na`, `label l = na` all hold NaN), except that a literal `na`
+assigned to a string variable is written `""` (§1.8.4, §4 T45). What
+differs is how it is *seen*:
 
 | Test / use | NaN | ±Infinity | `""` | `undefined`/`null` | `false` |
 |---|---|---|---|---|---|
@@ -599,23 +628,34 @@ There is one na, `NaN`, whatever the declared type (`float x = na`,
 
 ### 1.10 Control flow
 
+What PineTS's code generator writes (`generateIfStatementWithAssignment`,
+`generateIIFEIfBlock`, `generateSwitchExpression`, `generateSwitchAsIfElse`,
+`generateLoopAsExpression`, the site's `rangeHeader` and
+`writeNaForMissingDefault` patches, `web/pine-execution-build.ts:425-470`),
+then what the transformer makes of it; every row was probed with
+`pine-rs/tools/dump-transpiled.mjs` (M2 phase 3) and is implemented in
+`pine-sema/src/control.rs`.
+
 | Construct | Generated | Value / semantics |
 |---|---|---|
-| `if` statement | JS `if (test)`; test by truthiness (`__gt` etc. give booleans) | blocks get their own slots (`if2_x`) |
-| if-expression with simple branches | JS `?:` (`_stockIfBlock`) | **no `else` → JavaScript `null`** (`c ? close : null`): `na(c)` is true and it plots as na, but **`c + 1` is `1`** (ToNumber(null) = 0; probe). Except bool (`false`, `pine-booleans.ts:667-668`) and carry-if (below). String branches that are literally `na` → `""` |
-| if-expression with statements, as a declaration's initialiser | `x = $.init(x, NaN)` then `if (c) {…; $.set(x, v)} else {$.set(x, false)}` | **no `else` assigns `false`**, whatever the type (`PTS/transpiler/pineToJS/codegen.ts:962-975, 1150-1160, 1274-1283, 1363-1372`). Probe: `x = if close > open` / `y = close * 2` / `y + 1` gives `x = false` on down bars: `na(x)` false, `str.tostring(x)` `"false"`, plotted as null. Block locals are slots (`if2_y`) |
-| if-expression with statements elsewhere (`:=`, argument, function return position inside an expression), `switch` with statement arms | IIFE `(() => { if (…) { let y = …; return v } else { return false } })()` | same `false` default for `if`; **locals declared in the IIFE body are JavaScript `let`s, not series**: `y[1]` resolves to `$.get($.let.y, 1)` on an undefined global and yields `undefined` (probe: a `switch` arm `t = close * 2` / `t[1]` plots null) |
-| carry-if | `x = if c ⏎ v`, no else, int/float/bool, and some `x[k>0]` with literal k | lowered to `var x = na` (or `false`) + `if (c) x := v`: **keeps the previous value** when `c` is false (`pine-booleans.ts:570-631`, `pine-execution-build.ts:437-446`) |
-| `switch x` | IIFE with a JS `switch` and `return` per arm | strict `===`; no match → `$.get(na.__value, 0)` (NaN), or `false` for a bool switch |
-| `switch` (no discriminant) | IIFE with `if … else if …` | first truthy arm; no default → NaN / `false` |
-| `for i = a to b [by s]` | `for (let i = a, [__for_read$N = () => b,] __for_up = i <= b, [__for_step$N = $.stockLoopStep(s)]; up ? i <= b : i >= b; up ? i += s : i -= s)` | v6: `b` re-evaluated before **every** test when it is not an identifier or literal (`b` runs iterations + 2 times; an identifier changed in the body takes effect); direction fixed once; native comparisons; `s <= 0` throws `'step' in loop must be greater than zero.`; NaN step runs once; `i` is a JS local (`pine-execution-build.ts:450-466`) |
-| `for x in coll`, `for [i, x] in coll` | `for (const x of $.iter(coll))`, `$.entries(coll)` | live iteration over the JS array / Map; a matrix yields rows lazily (`pine-execution-build.ts:597-613`) |
-| `while c` | JS `while` | native comparisons in `c`; calls in `c` inline (not hoisted) |
-| loop as a value | IIFE, `let __result = NaN`, assigned after each iteration when the body's last statement is an expression | zero iterations → NaN |
-| `var x = <loop>` | the loop's tail becomes `result = {value}; break;` | the first iteration reaching the tail gives the value; no result → NaN **pending**: the initialiser runs again on later bars until it produces one or `x` is assigned (`pine-execution-build.ts:614-636, 893-944`) |
-| `break`, `continue` | native | |
-| `once` | `var __once_N = false; if (!__once_N) { __once_N := true; … }` | |
-| loop time limit | `let g = $.stockLoopDeadline()` before the loop (now + 500 ms), `$.stockCheckLoop(g)` at the start of each iteration and once after the loop | throws `Loop is too long (> 500 ms)`; the clock excludes host-read waits and secondary-context time (`pine-execution-build.ts:1-7, 548-583`). No iteration cap. **Not deterministic.** |
+| `if` statement | JS `if (test)`; test by truthiness (`__gt` etc. give booleans), its calls hoisted ahead of the `if` | blocks get their own slots (`if2_x`, `els1_x`). `else if c2` is `else { <c2's prelude>; if (c2) … }`, except history records of `c2` (`(e)[n]`), which go ahead of the whole statement (§1.5 rule 5) |
+| if-expression of one expression per branch | `test ? a : b` (`needsIIFE` false: no branch has more than one statement or an `if`/`for`/`while`) | lazy branches, wrapped reads (`$.get(close, 0)`). **No `else` → `null`** (`c + 1` is `1`; plotted, `null` is unbound: `undefined`, T63), except a bool consequent → `false` (`pine-booleans.ts:667-668`) and carry-if (below). A string-typed one writes literal `na` branches `""`. `else if` nests another `?:` (or an IIFE). A one-statement branch that is a declaration or an assignment is not a value (`c ? (b = 1) : 2` → sandbox error, T62) |
+| if-expression with statements, as a plain declaration's value | `let x;` → `$.init(x, NaN)`, then `if (c) {…; x = v} else {…; x = w}` | branch blocks are slots (`if2_t`, `els1_t`). A branch ending in an expression assigns it; one ending in an `if` statement assigns in that `if`'s branches (`generateNestedIfWithAssignments`, nothing when it has no `else`); one ending otherwise assigns nothing (`x` stays NaN). **No `else` assigns `false`, whatever the type.** **`else if` assigns the value of the rest of the chain, an IIFE** (its locals are JS lets) or a `?:`. A branch ending in `b := v` is `x = b = v`: sandbox error `Undeclared identifier "b"` (T62). Not recorded for `isStringVariable` |
+| the same with `var x = if …` | `$.var.x = undefined` on every bar, then the same `if` | `x` is never a series: every read is `undefined`, the assignments do nothing (T66) |
+| if-expression with statements elsewhere (`:=`, a switch arm's or an IIFE's value, the `else if` above, a tuple) | IIFE `(() => { if (c) {…; return v} else {…; return w} })()` | locals (and those of blocks nested in them) are JS `let`s (T7). No `else` returns **`false`**. A branch ending in an `if` statement returns from its branches and otherwise falls off (`undefined`). In `return`, a bare built-in series (`return close`, also as a `?:` branch) is the series object (T61) |
+| carry-if | `x = if c ⏎ v` (plain declaration, one expression, no `else`, type int/float/bool declared or inferred) and some `x[k]`, literal `k > 0`, later | lowered to `var x = na` (or `false`) + `if (c) x := v`: **keeps the previous value** when `c` is false (`pine-booleans.ts:570-631`, `pine-execution-build.ts:437-446`) |
+| `x = switch …` (a value) | IIFE; the hoisted parts of the discriminant **and of every arm's test** first, then `switch (d) { case t: {…; return v} … }` or `if (t1) {…} else if …` | strict `===` against the discriminant, NaN never matches; tests evaluated in order up to the match. An arm ending in an expression returns it; in `x := v` returns `$.set(…)` (`undefined`); in an `if` statement returns from its branches then `null`; in anything else returns `null` (a trailing loop is rewritten by `_valueOfTrailingLoop`). Arm locals are JS lets. **No default arm**: `false` when every arm's value is a bool (`_stockBooleanSwitch`), `""` when every arm's value is a string (or colour) literal, na otherwise |
+| `switch d` as a statement | the same IIFE, its value discarded | **arm declarations are slots of the enclosing block, shared by name** across arms and switches (`$.let.glb1_t`) — inside an IIFE (a loop value's body) they are JS lets; **built-in series in the discriminant and the arm tests stay series objects** inside operators (`switch bar_index % 3` → `Series % 3`, the current value through `toPrimitive`; `close + 1` → `"[object Object]1"`; `close * 1` → a raw product) (T65) |
+| `switch` (no discriminant) as a statement | a plain `if`/`else if`/`else` chain (`generateSwitchAsIfElse`) | arms are blocks with slots, like `if` statements |
+| `for i = a to b [by s]` | `for (let i = a, [__for_read$N = () => b,] __for_up = i <= b, [__for_step$N = $.stockLoopStep(s)]; up ? i <= b : i >= b; up ? i += s : i -= s)` (`i++`/`i--` without `by`) | evaluation order: `a`, `b` (direction), `s`; `b` re-evaluated before **every** test when it is not an identifier or a literal, and an identifier is re-read (iterations + 2 evaluations); direction fixed once; **native** comparisons in the header (no tolerance, NaN → false); calls inline; `s <= 0` throws `Error on bar N: 'step' in loop must be greater than zero.`, a NaN step runs once; `i` is a JS local (`pine-execution-build.ts:450-466`) |
+| `for x in coll`, `for [i, x] in coll` | `for (const x of $.iter(coll))`, `$.entries(coll)` | live iteration over the JS array / Map; a matrix yields rows lazily (`pine-execution-build.ts:597-613`); M2 phase 5 |
+| `while c` | JS `while` | in `c`, **`<`, `<=`, `>`, `>=` are native, `==`/`!=` the engine's** (tolerance, `__eq`/`__neq`), `and`/`or`/`not` as everywhere; calls inline (not hoisted) |
+| loop as a value | IIFE, `let __result = NaN`; a body ending in an expression statement gets `__result = <it>` | zero iterations → NaN; a `break` before the tail keeps the previous iteration's value; a body ending in `t := v` on one of its own locals is `__result = t = v`; on anything else, sandbox error `Undeclared identifier "s"` (T62); a body ending otherwise leaves `__result` NaN. Body declarations are JS lets |
+| `var x = <loop>` | `$.stockInitializedLoop(x) \|\| $.stockInitLoopResult(x, (() => {…; _$0 = {value: <tail>}; break; …; return _$0})(), varip)` | the first iteration reaching the tail gives the value; no value → slot NaN, **pending**: the initialiser runs again on later bars until it yields one or `x` is assigned (`$.set` clears it); once resolved, the loop never runs again (`pine-execution-build.ts:614-636, 893-944`) |
+| `break`, `continue` | native | not across an IIFE |
+| `once` | `var __once_N = false; if (!__once_N) { __once_N := true; … }` | PineTS syntax, not TradingView's |
+| `[a, b] = <if/switch>` | `{ $.let.glb1_temp_N = $.init(…, $.toTuple(<value>, 2)); $.let.glb1_a = $.init(…, $.get(temp, 0)[0]); … }` | a tuple literal on the right is a syntax error; an else-less branch (`null`) or any non-array value gives `[NaN, NaN]` (T23); a bare built-in in a tuple literal is the series object, read by `$.init` |
+| loop time limit | `let g = $.stockLoopDeadline()` before the loop (now + 500 ms), `$.stockCheckLoop(g)` at the start of each iteration and once after the loop | throws `Loop is too long (> 500 ms)` (no `Error on bar`); the clock excludes host-read waits and secondary-context time (`pine-execution-build.ts:1-7, 548-583`). No iteration cap. **Not deterministic** (§5.1) |
 
 ### 1.11 The compile-time front end: checks and rewrites
 
@@ -705,6 +745,20 @@ out of range, `str.substring` errors, `ta.change` length errors,
 (probe; a non-`var` unused `label.new` is kept because the call itself is an
 effect statement); dead `request.*` calls neither fetch nor count. A user
 function with a live call keeps all its effectful statements.
+
+Probed in M2 phase 3 (implemented for phases 1–3 in `pine-sema/src/dead.rs`):
+liveness is a fixpoint over readers — a declaration read only by a dead one
+is dead too; a dead `t = s + s` inside a live loop is removed (no string
+error); a dead loop is removed with its `'step' … greater than zero` error
+and its time-out; an unused declaration whose value is an IIFE (a switch, an
+if-expression with statements, a loop value) is **kept** (the IIFE call is
+an effect), and the IIFE is not looked into: every statement in it stays,
+and everything it reads anywhere is read (a dead `var` inside a switch
+statement's arm still exists); a statement holding `$.stockHistoryOffset`
+is kept (`y = s[-1]` unused still throws RE10008); `break`/`continue` are
+live when their loop is (they do not make it live) and keep their enclosing
+`if`s. `$.init($.let.x, v)`/`$.initVar`/`stockInitializedLoop` read `x` itself, so a kept initialiser (an IIFE value) keeps every `x := …` (probe: `x = switch …` unused, `x := s + s` still fails). Only statement units are pruned (`removeUnusedPineCode`: the
+script body, blocks, loop bodies).
 
 #### 1.11.5 for-in write pruning (`pine-loop-writes.ts`)
 
@@ -866,7 +920,7 @@ history analysis of §2.6.
 | Collections | RE10045, RE10052, RE10053, RE10037, RE10108, 100,000 elements | `pine-collections-build.ts` |
 | `runtime.error` | RE10142 | `pine-execution-build.ts:372-379` |
 | Plots | RE10140 above 64 | `pine-plot-budget.ts` |
-| Clock reads | `barstate.isconfirmed`, `islastconfirmedhistory`, `timenow`, `fixnan`, `timeframe.change`, `pine-clock.ts` `forecastStart` | §1.2 |
+| Clock reads | `timenow`, `pine-clock.ts` `forecastStart` (`barstate.isconfirmed`, and with it `fixnan`/`timeframe.change`, is `!forming` in a static run, §1.2) | §1.2 |
 | Time zones | `Intl` for every zone except UTC/GMT offsets | `pine-session-clock.ts:12-41` |
 | `timestamp("…")` | V8 `Date.parse` heuristics; v6 rejects `YYYY-MM-DDTHH:MMZ`; strings without offset are UTC | `pine-timestamp.ts:10-17` |
 | Host time-out | `'Pine 執行逾時，已停止該腳本'` | `pine-screen-host.ts:162-165` |
@@ -1100,6 +1154,24 @@ usually decide it statically).
 This generalises the server's `historyFreePass` (§1.14), which applies the
 same idea to request slices only.
 
+**As implemented (M2 phase 2, `pine-vm/src/store.rs`).** One `Store` per
+slot, record and tuple slot: a ring of `history + 1` `Value`s, the count of
+values since creation (`Series.data.length`), `beforeStart`, a `created`
+flag (before its declaration first runs, a read is `undefined` and `$.set`
+does nothing; `var x = if …` with statements destroys it every bar) and
+the pending flag of a `var` loop initialiser. `history` is the largest
+literal offset of any read of the store, or 5000 when an offset is dynamic
+(`$.stockHistoryOffset` throws above 5000, so 5000 values always suffice,
+§4 T70); a store nobody reads back keeps one value. The carry is eager: at
+the end of each bar every created store moves its ring head and copies the
+current value (no copy at all for a one-value store). Records written in
+place (`nz(i[1])`, `math.abs(i[1])`, `Expr::Record`) and hoisted ones
+(`(e)[n]`, `Step::Record`) are stores like slots; a record's
+`beforeStart` is computed at each read from the value just written
+(`typedSeries`). The built-in series read the host's bars directly.
+Typed rings (`F64Ring`, `BoolRing`) and the lazy carry of §2.5 are left
+for when profiling asks for them.
+
 ### 2.7 Built-in call sites and their state
 
 Every stateful built-in call site gets a `StateSiteId` at compile time; its
@@ -1149,7 +1221,7 @@ built-in's implementation cites the PineTS function and the patch it copies.
 
 | Input | JavaScript source | Rust |
 |---|---|---|
-| Wall clock | `Date.now()` in `barstate.isconfirmed`, `islastconfirmedhistory`, `timenow`, `fixnan`'s commit, `forecastStart` of `pine-clock.ts` | `RunInput.now_ms`, captured once per run by the host and recorded in captures |
+| Wall clock | `Date.now()` in `timenow` and `forecastStart` of `pine-clock.ts` (static runs: `barstate.*` reads `forming`, not the clock, §1.2) | `RunInput.now_ms`, captured once per run by the host and recorded in captures |
 | Loop deadline clock | `globalThis.stockLoopClock()`, read-waiting time excluded (`pine-worker.ts:62-65`) | a monotonic clock, see §4 T57 and open question 5.1 |
 | Time zones | V8 `Intl` (ICU tzdata of the Node build) | `chrono-tz` or an embedded zoneinfo **pinned to the same tzdata version** as the deployed Node |
 | `Date.parse` | V8 | a port of the formats §1.8 lists (and a test corpus) |
@@ -1252,6 +1324,15 @@ skipped with a reason, and the skip count is reported per phase.
 - Verify (L2): slot-by-slot trace on generated scripts with literal and
   dynamic offsets, offsets inside conditional blocks, `var` re-assignment
   patterns; the RE10007/RE10008 texts.
+- **Done** (with phase 3): `pine-vm/src/store.rs`, `pine-sema/src/lower.rs`
+  (`index`, `offset`, `param_value`, declarations), §4 T58–T64, T70.
+  `once` is PineTS syntax (no condition form). Verification: L1 on
+  generated scripts that plot every global variable, and an L2 trace of the
+  global slots (`$.let/var.glb1_*`: existence and value after every bar,
+  `engine-oracle.cjs` `trace`, `pine-host --trace`,
+  `fuzz-phase23.mjs --trace`). Block slots are not traced by name (PineTS's
+  scope counters, `if2_`, `for1_`, are not reproduced: only identity
+  matters); they feed the globals. Results in `tools/README.md`.
 
 ### Phase 3: control flow
 
@@ -1263,6 +1344,20 @@ skipped with a reason, and the skip count is reported per phase.
   `prunePineLoopWrites`, `stockLoopStep` errors, the loop deadline.
 - Verify (L2): generated control-flow scripts; corpus scripts with loops;
   a loop that times out in JavaScript is reported, not compared.
+- **Done**: `pine-sema/src/control.rs`, `pine-vm/src/interp.rs` (`Flow`,
+  loops, IIFE blocks), §1.10 rewritten from the generated code, §4 T58–T70.
+  `for … in` and `prunePineLoopWrites` need arrays (phase 5) and are refused
+  until then. Dead-code removal is implemented as far as phases 1–3 can
+  observe it (`pine-sema/src/dead.rs`, §1.11.4), and the value-changing
+  rewrites use the type checker's types (`jstype.rs`, T71). Not supported
+  yet (refused with a position): the raw built-in series of T61 stored by
+  `:=` or kept in a local, `time`/`time_close` as an IIFE's value, history
+  records in loop headers, `once` with a condition, tuple declarations
+  inside IIFEs and switch statements, loops as the last statement of an
+  if/switch branch, the history of a history other than as a plain
+  declaration's value, a computed history offset on a literal or a local,
+  switch statements over operators of built-in series other than `%`, `-`,
+  `/`, unary `-` (T65).
 
 ### Phase 4: user functions
 
@@ -1345,7 +1440,7 @@ entry should cite its number.
 | T4 | Else-less if-expressions: simple branches → **`null`** (acts as 0 in arithmetic, na for `na()`, null when plotted); statement branches → **`false`** for any type; bool type → `false`; string branches that are literally `na` → `""`. | `pine-booleans.ts:667-676`; `codegen.ts:962-975, 1150-1160, 1274-1283, 1363-1372`; probes |
 | T5 | **Carry-if**: `x = if c ⏎ v` (no else, int/float/bool) with any `x[k]`, literal `k > 0`, becomes `var x = na/false; if c: x := v` and keeps its last value. | `pine-booleans.ts:570-631`; `pine-execution-build.ts:437-446` |
 | T6 | `and`/`or` return JavaScript operand values (`NaN && x` is NaN), not booleans; right operand lazy in v6. | `LazyOperandPass.ts:95-100` |
-| T7 | **History of a JavaScript local.** `for` counters and `for … in` elements are JS locals: `i[1]` is `i[1]` on a number → `undefined` (probe: `s += i[1] + f(close)` plots na). Locals declared inside IIFE bodies (switch arms, if-expressions not in a declaration) are JS `let`s and `t[1]` reads `$.get($.let.t, 1)` → `undefined` (probe). `$.get(scalar, n)` returns the scalar and ignores `n`. | `ScopeManager.ts:585-597`; `Context.class.ts:858-887` |
+| T7 | **History of a JavaScript local.** `for` counters and `for … in` elements are JS locals: `i[n]` is `i[n]` on a number → `undefined` (probe: `s += i[1] + f(close)` plots na). Locals declared inside IIFE bodies (switch value arms, if-expressions with statements outside a declaration, loop values, and every block nested in them) are JS `let`s and `t[n]` reads `$.get($.let.t, n)` → `undefined` (probe). `$.get(scalar, n)` returns the scalar and ignores `n`. **As a call argument** `x[n]` of a local is a record instead (T59). **Named inside a history offset** (`v[i]`, `v[t - 1]`) in an IIFE, a local is `$.get($.let.i, 0)` → `undefined` → offset 0 (T60); in a statement loop or a switch statement's arm the counter is itself. A tagged (dynamic) offset on a statement loop's counter is a computed member: sandbox error. | `ScopeManager.ts:585-597`; `Context.class.ts:858-887`; probes |
 | T8 | `int` is a double: `/` fractional in v6, `int()` truncates, `1` and `1.0` print the same, overflow follows doubles. | `PTS/transpiler/index.ts:186-188` |
 | T9 | **Enums are their title strings** (`Dir.up` is `"Up"`); members with equal titles are equal; `str.tostring` prints the title. | `parser.ts:733-776`; probe |
 | T10 | **No 10-decimal rounding anywhere.** Upstream PineTS rounds `precision()` results, `$.set`, function returns and `ta.sma`; the site removed all of it (the TS source is misleading here). | `pine-math-build.ts:20-21`; `pine-execution-build.ts:468-472, 639-640` |
@@ -1391,7 +1486,7 @@ entry should cite its number.
 | T35 | `ta.highest/lowest` warm up by **bar index** (`idx < len - 1` → NaN); `ta.barssince` counts **calls**; `highestbars` can return `-0`. | `highest.ts`; `pine-worker-build.ts:1056-1066` |
 | T36 | `ta.tr` defaults to `handle_na = false` (NaN on bar 0); `ta.atr` uses `high - low` on bar 0. | `pine-direction-build.ts:81`; `atr.ts` |
 | T37 | `ta.change(bool)` returns a number. | `change.ts`; probe |
-| T38 | `fixnan` and `timeframe.change` commit state only when `barstate.isconfirmed` (wall clock). | `pine-execution-build.ts:154-168`; `pine-worker-build.ts:826-839` |
+| T38 | `fixnan` and `timeframe.change` commit state only when `barstate.isconfirmed`, which in a static run is `!forming`: always (`installBarState`; no wall clock). | `pine-execution-build.ts:154-168`; `pine-worker-build.ts:826-839`; `web/src/pine-requests.ts:338-372` |
 | T39 | `ta.dmi`/`ta.supertrend` are the site's (`wilder()` holds through NaN; supertrend 0/1 at bar 0, direction 1 until `idx >= length`). | `pine-direction.ts`; `pine-direction-build.ts` |
 | T40 | Arrays: v6 negative indices; live `slice` views; numeric `includes` with tolerance; `array.from` of ints is an int array (`join` truncates); RE10045/10052/10108; `map.size(na)` = 0. | `pine-collections-build.ts`; `TypeInferencePass.ts:249-251` |
 | T41 | UDT fields without defaults: numbers NaN, strings `""`, v6 bools `false`, **everything else `undefined`**. | `pine-worker-build.ts:807-811`; `Core.ts:517-615` |
@@ -1403,17 +1498,17 @@ entry should cite its number.
 | T42 | `str.tostring(x)`: 10 fraction digits **half-even on the exact binary value**, from JS shortest digits; `1e21` → `1E21`; `-0` → `0`; NaN → `"NaN"`. Patterns: Java `DecimalFormat`, **half-up on the shortest digits**. `format.price`/`format.inherit` print `"price3"`/`"inherit3"` for 2.5. `format.mintick` snaps to the tick grid. | `numberFormat.ts:10-177`; `pine-execution-build.ts:862-878`; probes |
 | T43 | `str.format`: `MessageFormat`, `#,##0.###` half-even; dates/times in UTC. `array.join` of floats: Java `Double.toString`. | `Str.ts:176-245`; `pine-strings-build.ts` |
 | T44 | Strings are UTF-16; `str.trim` strips only U+0000–U+0020; `str.substring` uses `Number(x) \|\| 0` and RE10124; `str.replace_all` is literal. | `pine-strings-build.ts:68-110` |
-| T45 | A variable set to `na` holds NaN even when declared `string`; `str.tostring(na)` is `"NaN"`; `na("")` is true. | `Core.ts:79-107`; probe |
+| T45 | **String `na` is `""`**: `string s = na`, `s := na` on a string variable (the latest same-named declaration in source order decides), and a literal `na` branch of a string `?:`/if-expression are written `""` by the code generator; a colour declared `na` stays NaN; `str.tostring(na)` is `"NaN"`; `na("")` is true. | `codegen.ts` (`isStringVariable`, `generateVariableDeclaration`); `pine-booleans.ts:670-676`; probes |
 | T46 | Colours: `color.new` transparency not truncated (only tint folding truncates); alpha `Math.round((1 - t/100) * 255)`; `color.rgb` packs with ToInt32 (spill between bytes); upper-case `#RRGGBBAA`. | `pine-colors.ts:6-78`; `pine-booleans.ts:259-354` |
 | T47 | `timestamp("…")`: V8 `Date.parse` heuristics, strings without offset are UTC; v6 rejects `…THH:MMZ`; components: na → 0 and JavaScript `Date` overflow normalisation; Julian correction before 1582. | `pine-timestamp.ts` |
 | T48 | Time zones come from ICU (`Intl`); pin the same tzdata. | `pine-session-clock.ts:12-41` |
-| T49 | `barstate.isrealtime` is true on the last historical bar; `barstate.isconfirmed` compares `closeTime` with `Date.now()`; `last_bar_index`/`last_bar_time`/`time_tradingday` are series. | `Barstate.ts`; `pine-tick-build.ts` |
+| T49 | Static runs (`installBarState`): `barstate.isrealtime` is `false` and `ishistory` `true` on every bar; `isconfirmed` is `!forming` (no clock), `true` everywhere; `islastconfirmedhistory` is true on the last bar only; `isnew` is `true`. `last_bar_index`/`last_bar_time`/`time_tradingday` are series. | `web/src/pine-requests.ts:338-372`; `pine-tick-build.ts` |
 
 ### 4.6 Program-level rewrites and outputs
 
 | # | Trap | Source |
 |---|---|---|
-| T50 | **Dead-code removal** decides what exists: an unused `var l = label.new(…)` is deleted (no label); errors in removed code never fire; removed loops never time out. Purity table: `pine-unused.ts:15-31, 260-292`. | `pine-unused.ts:749-891`; probe |
+| T50 | **Dead-code removal** decides what exists: an unused `var l = label.new(…)` is deleted (no label); errors in removed code never fire (a dead `t = s + s` over 40960 units, a dead loop's step error); removed loops never time out; an unused IIFE value and anything with `$.stockHistoryOffset` are kept (§1.11.4). Purity table: `pine-unused.ts:15-31, 260-292`. | `pine-unused.ts:749-891`; probes |
 | T51 | for-in write pruning (`if (false)` around unobserved writes to the iterated array). | `pine-loop-writes.ts:31-122` |
 | T52 | Source normalisation (CRLF → LF; `request.seed` rewrite) before parsing; positions refer to the rewritten text. | `pine-seed.ts:51-71` |
 | T53 | Plot values: null for NaN, ±Inf, non-numbers and \|v\| ≥ 1e100; plot keys by title with call-site suffix on collision; integer-like titles sort first. | `Plots.ts:158-170`; `pine-worker-build.ts:180-181` |
@@ -1421,6 +1516,31 @@ entry should cite its number.
 | T55 | Markers: `plotchar` text frozen at its first call, default char `★`, label text `char + "\n" + text`; shapes skip 0; invisible colour drops the marker; offset from the last data point. | `Plots.ts:229-331`; `pine-worker-build.ts:184-225` |
 | T56 | Error texts (compile and run time) are stored and mailed; they include the bar index, the Chinese line suffix and call frames. | `pine-execution-build.ts:728-743` |
 | T57 | Loop limit is 500 ms of wall clock per loop execution; there is no iteration limit. | `pine-execution-build.ts:1-7, 548-583` |
+
+### 4.7 History and control flow (found in M2 phases 2 and 3)
+
+All probed with `pine-rs/tools/dump-transpiled.mjs` and the differential
+fuzzer (`tools/fuzz-phase23.mjs`); implemented in `pine-sema/src/lower.rs`,
+`control.rs` and `pine-vm/src/interp.rs`, `store.rs`.
+
+| # | Trap | Source |
+|---|---|---|
+| T58 | **History of a literal or of a history** (`(5)[1]`, `(true)[2]`, `(x[1])[2]`) is a JavaScript member, not a record: as a plain declaration's value it is `$.init(x, lit, k)`, i.e. the literal (or `x[1]`) itself; anywhere else (`var x = …` included) `lit[k]` → `undefined`; a tagged offset (`(5)[-1]`, `(5)[bar_index % 3]`) makes a computed member: the sandbox refuses the program (`dynamic computed member access is not allowed`) when it is compiled, after the constant checks (`prepare` succeeds). `(-5)[1]` (a unary expression) is a record. | probes |
+| T59 | **An argument `x[n]` whose `x` is not a series** (a loop counter, an IIFE local, a literal) depends on the callee's `param`: `nz`/`int`/`float`/`bool` (`$.param`) and `math.*` (`math.param`) **record** the value under the call site's `pN` and read it `n` back (carried every bar, NaN — `false` for a boolean in `$.param` — before the record's start); `na()` and `plot()` (`Series.from(x).get(n)`) give the value at `n = 0` and NaN further back. Not as an argument, `x[n]` is `undefined` (T7). | `Context.class.ts:825-850`; `rH`, `Vi.param`, `da.param` in the bundle |
+| T60 | **An IIFE's local named in a history offset** (`v[i]`, `v[t - 1]` inside a loop value or a switch value, not as a call argument and not inside a lazy operand such as a `?:` branch) is written `$.get($.let.i, 0)` → `undefined` → offset 0. As an argument (`nz(v[i])`) the offset is hoisted with `$.param(i)` and is the counter's value; in a statement loop or a switch statement's arm the counter is itself. | probes |
+| T61 | **A bare built-in series in an IIFE's `return`** (a switch arm `0 => close`, `c ? a : close` in an arm or an if-expression IIFE, a loop value's tail, a tuple literal element, `let k = close`) is the series object. `$.init`/`$.initVar` read its value, so a declaration gets the right number; `$.set` (`x := switch …`) **stores the object**, whose later reads (the carry copies the object) give the *current* bar's value and whose `+` is `"[object Object]…"`; a bare `time`/`time_close` is a `TimeHelper` object even for `$.init`. The Rust engine refuses these assignments. | probes |
+| T62 | **An assignment used as a value** keeps its target a bare JavaScript name: a loop value's last statement `s += 1` (`__result = s = …`), a declaration-form if-expression's branch ending in `b := 1` (`x = b = 1`), a one-statement if-expression branch `b := 1`. Unless the target is a JavaScript local, the sandbox refuses the program: `Undeclared identifier "s"` (compile time, after the constant checks). A switch arm ending in `b := 1` is `return $.set(…)` (fine, `undefined`). | probes; sandbox validator (`fa` errors) |
+| T63 | `plot(x)` of `null` (an else-less if-expression's value) or of an array: the argument binder (`sr`, `rx.series`) leaves the series unbound, so the raw point is `undefined` (the model shows null). | bundle `plot.any`; probe |
+| T64 | `nz(x, r)` with a written `r` whose value is `undefined` returns `undefined`: the argument is a record (`$.param`), so `nz`'s default `r = 0` applies only when `r` is missing. | bundle `nz`; probe |
+| T65 | **`switch` statements with a discriminant**: the arms' declarations are slots of the enclosing block shared by name; built-in series inside operators of the discriminant and of the arm tests are series objects (`%`, `-`, `/` and unary `-` give the value; `+` concatenates `"[object Object]"`; `*` is a raw product without the overflow rule; comparisons lose the tolerance). The Rust engine accepts the safe operators only. | probes |
+| T66 | `var x = if c ⏎ <statements>` sets `$.var.x = undefined` on every bar: `x` reads `undefined` forever and the branches' assignments do nothing (the branches still run). | probe |
+| T67 | Loop headers: `for` bounds and steps are evaluated in place (calls not hoisted), relational operators native; `while` conditions likewise, but `==`/`!=` keep the engine's tolerance. A history record in a header (`(e)[n]`) is not hoisted there (not supported by the Rust engine). | probes |
+| T68 | Value switches hoist the calls of **every** arm test at the IIFE's start (evaluated even when an earlier arm matches); tests themselves run in order. `default` must be last (Pine); a switch whose only arm is the default is written `{ … }`. | probe |
+| T69 | `string` na rules follow the code generator's single map of names (`isStringVariable`): a declaration written as an `if` statement (an if-expression with statements, a carry-if) does not record its name, tuple declarations neither. | `codegen.ts` (`generateVariableDeclaration`) |
+| T70 | A declaration's slot exists only once its statement ran (`$.get($.let.x, n)` before that is `undefined`, `$.set` does nothing); from then on the carry gives it a value every bar. A dynamic offset beyond the values so far reads `beforeStart`; `$.stockHistoryOffset` refuses an offset above 5000 (10000 for the built-in price/time series), so 5000 values of history suffice for any slot or record. | `Context.class.ts:695-905`; `Series.ts:9-24` |
+| T71 | **The rewrites that change values use the type checker's types, not real ones** (`typeOf` of `pine-booleans.ts` over PineTS's `inferQualified`): a name whose initialiser it cannot type (`v = na * low`) stays untyped, and so is everything built from it; a history reference is typed only as a whole (`x[1]` has `x`'s type) but is untyped as an operand (`x[1] + 1`); `a / b` of two ints is int; comparisons, `and`/`or`/`not` are bool whatever their operands. So the carry-if rewrite needs a *typed* int/float/bool consequent (`x = if c ⏎ (v1 + v0) / 2` with an untyped `v0` is not rewritten), the else-less if-expression's `false` needs a consequent typed bool, the string `na` → `""` needs the whole `?:` typed string, a bool switch needs every arm's value typed bool. Implemented in `pine-sema/src/jstype.rs`. | `pine-booleans.ts:144-251`; `vi` in the bundle; fuzzer |
+| T72 | **Inside a history record's expression** (`(e)[n]`), the argument of a nested `$.stockHistoryOffset` keeps Pine variables as bare names: `(2 * time[math.abs(v1) % 6])[1]` fails to compile with `Undeclared identifier "v1"` (built-ins and loop counters there are declared JavaScript names and work); one fuzzed script with the same shape (inside a loop value in a switch statement's arm) compiled, so the exact rule is not known: the Rust engine refuses the pattern. | probes; fuzzer |
+| T73 | **The plot budget's colour qualifiers** (`pinePlotCount` over `pine-booleans.ts` `typeOf`): a declaration takes its annotation's qualifier, else its value's, whatever the mode (`var color c = color.lime` stays const); `c := …` on a colour makes it series only for the plots that come after it in source order. | testdata plot-budget v6 |
 
 ---
 
@@ -1432,11 +1552,15 @@ entry should cite its number.
    it. Proposal: keep a 500 ms deadline in Rust (as a safety net), and let the
    harness classify a JavaScript time-out as "not comparable". Needs the
    user's agreement, since the acceptance rule is "every stock identical".
-2. **The wall clock.** `barstate.isconfirmed` (and with it `fixnan`,
-   `timeframe.change`), `timenow` and `pine-clock.ts`'s forecast read
-   `Date.now()`. At what time do notification runs happen relative to the
-   close (is the last daily bar always confirmed)? The host should pass `now`
-   to both engines and captures should record it.
+   *Implemented that way in phase 3* (`LOOP_LIMIT` in `pine-vm/src/interp.rs`,
+   `fuzz-phase23.mjs`). The speeds are not uniformly in Rust's favour: an
+   endless loop appending to a string reaches the 40960 limit in JavaScript
+   (ropes) long before 500 ms; the Rust `JsStr` copies on every `+` and keeps
+   its UTF-16 length so that the same loop also reaches the limit first.
+2. **The wall clock.** `timenow` and `pine-clock.ts`'s forecast read
+   `Date.now()`. (`barstate.isconfirmed` does not in a static run: it is
+   `!forming`, and the server removes forming bars, §1.2.) The host should
+   pass `now` to both engines and captures should record it.
 3. **tzdata.** Which Node/ICU version runs in production (Docker image)?
    The Rust build must pin the same IANA data.
 4. **V8 `Math.pow/exp/log/hypot`** inside built-ins (not routed to Java): are

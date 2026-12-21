@@ -84,6 +84,13 @@ pub fn reassociate(e: &Expr) -> Expr {
                 })
                 .collect(),
         },
+        // A member's object and a history offset are generated (and
+        // re-parsed) like any other expression: `(a * (b * c))[1]`.
+        ExprKind::Index { object, index } => ExprKind::Index {
+            object: Box::new(reassociate(object)),
+            index: Box::new(reassociate(index)),
+        },
+        ExprKind::Tuple(items) => ExprKind::Tuple(items.iter().map(reassociate).collect()),
         other => other.clone(),
     };
     Expr {
@@ -154,6 +161,8 @@ mod tests {
             ExprKind::Unary { op, operand } => {
                 format!("{}{}", op.pinets_operator(), shape(operand))
             }
+            ExprKind::Index { object, index } => format!("{}[{}]", shape(object), shape(index)),
+            ExprKind::Number { raw, .. } => raw.clone(),
             _ => "?".into(),
         }
     }
@@ -183,5 +192,6 @@ mod tests {
         assert_eq!(js("a * (b + c)"), "(a * (b + c))");
         assert_eq!(js("x - (a + (b + c))"), "(x - ((a + b) + c))");
         assert_eq!(js("(a + b) * (c * d)"), "(((a + b) * c) * d)");
+        assert_eq!(js("x[1] + (a * (b * c))[2]"), "(x[1] + ((a * b) * c)[2])");
     }
 }

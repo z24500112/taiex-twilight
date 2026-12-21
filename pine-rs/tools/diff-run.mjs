@@ -182,6 +182,26 @@ export function compareRuns(js, rust, bars) {
   return {status: 'same'}
 }
 
+/**
+ * Compares the L2 traces (the global variables after every bar, DESIGN.md
+ * §3): undefined when identical, else the first difference {bar, name, js, rust}.
+ */
+export function compareTraces(jsTrace, rustTrace) {
+  if (!jsTrace || !rustTrace) return {bar: -1, name: '(trace)', js: jsTrace ? 'trace' : 'none', rust: rustTrace ? 'trace' : 'none'}
+  if (jsTrace.length !== rustTrace.length) return {bar: -1, name: '(bars)', js: jsTrace.length, rust: rustTrace.length}
+  for (let bar = 0; bar < jsTrace.length; bar++) {
+    const a = jsTrace[bar], b = rustTrace[bar]
+    const names = [...new Set([...a.map(x => x[0]), ...b.map(x => x[0])])].sort()
+    const of = (list, name) => list.find(x => x[0] === name)
+    for (const name of names) {
+      const x = of(a, name), y = of(b, name)
+      if (!x || !y) return {bar, name, js: x ? show(x[1]) : '(absent)', rust: y ? show(y[1]) : '(absent)'}
+      if (!Object.is(x[1], y[1])) return {bar, name, js: show(x[1]), rust: show(y[1])}
+    }
+  }
+  return undefined
+}
+
 /** Compares the two engines' replies to `prepare` (settings and metadata). */
 export function comparePrepare(js, rust) {
   if (rust.error?.startsWith(UNSUPPORTED)) return {status: 'unsupported'}
@@ -193,9 +213,9 @@ export function comparePrepare(js, rust) {
 // ---------------------------------------------------------------------------
 // Engines.
 
-export function engines({rustHost = defaultRustHost, raw = true, timing = true} = {}) {
-  const js = new Oracle({engine: 'js', raw})
-  const rust = new Oracle({engine: 'rust', rustHost, raw, timing})
+export function engines({rustHost = defaultRustHost, raw = true, timing = true, trace = false} = {}) {
+  const js = new Oracle({engine: 'js', raw, trace})
+  const rust = new Oracle({engine: 'rust', rustHost, raw, timing, trace})
   return {js, rust, close() { js.close(); rust.close() }}
 }
 

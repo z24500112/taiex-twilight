@@ -2,10 +2,14 @@
 
 //! The interpreter and the bar loop (DESIGN.md §1.2, §2.4).
 
+use std::rc::Rc;
+use std::time::{Duration, Instant};
+
 use crate::bars::BarData;
-use crate::ir::{Body, CallSite, Expr, Program, Step, StmtKind};
+use crate::ir::{Body, CallSite, Expr, Offset, Program, Step, StmtKind};
 use crate::ops::{self, BinOp};
 use crate::plots::PlotStore;
+use crate::store::Store;
 use crate::value::Value;
 
 /// A built-in's implementation: the run state, the call site, the argument
@@ -35,6 +39,15 @@ impl std::fmt::Display for RunError {
 /// The longest string `+` may build in v6 (`stockCheckStringLength`).
 pub const MAX_STRING_LENGTH: usize = 40960;
 
+/// The wall-clock limit of one loop execution (`$.stockLoopDeadline`,
+/// `web/pine-execution-build.ts:1-7`; §4 T57). The Rust engine keeps it as a
+/// safety net only: it is much faster, so a loop the JavaScript engine stops
+/// usually finishes here (DESIGN.md §5.1).
+pub const LOOP_LIMIT: Duration = Duration::from_millis(500);
+
+/// The message of a loop over its time limit (`loopError`).
+pub const LOOP_TOO_LONG: &str = "Loop is too long (> 500 ms)";
+
 /// What built-ins see and change: the bars, the current bar, the outputs.
 #[derive(Debug, Default)]
 pub struct State {
@@ -58,12 +71,24 @@ impl State {
     }
 }
 
+/// How a statement list ended.
+enum Flow {
+    Normal,
+    Break,
+    Continue,
+    Return(Value),
+}
+
 /// One run of a program over the bars.
 pub struct Vm<'p> {
     program: &'p Program,
     pub state: State,
-    slots: Vec<Value>,
+    stores: Vec<Store>,
     temps: Vec<Value>,
+    /// For each record temporary: `$.param` returned its argument itself (a
+    /// string or `null`), not a series over the record.
+    passed: Vec<bool>,
+    locals: Vec<Value>,
 }
 
 impl<'p> Vm<'p> {
@@ -71,46 +96,262 @@ impl<'p> Vm<'p> {
         Vm {
             program,
             state: State::new(bars),
-            slots: vec![Value::NA; program.slots.len()],
+            stores: program
+                .slots
+                .iter()
+                .map(|s| Store::new(s.history))
+                .collect(),
             temps: vec![Value::Undef; program.temps as usize],
+            passed: vec![false; program.temps as usize],
+            locals: vec![Value::Undef; program.locals as usize],
         }
     }
 
     /// Runs every bar, first to last.
     pub fn run(&mut self) -> Result<(), RunError> {
+        self.run_with(|_| {})
+    }
+
+    /// Runs every bar, calling `after_bar` at the end of each (before the
+    /// carry): the L2 trace of the comparison harness (DESIGN.md §3).
+    pub fn run_with(&mut self, mut after_bar: impl FnMut(&Self)) -> Result<(), RunError> {
         for idx in 0..self.state.bars.len() {
             self.state.idx = idx;
             self.exec(&self.program.main)?;
+            after_bar(self);
+            // The carry (`PTS/PineTS.class.ts:1387-1410`, §4 T16).
+            for store in &mut self.stores {
+                store.carry();
+            }
         }
         Ok(())
     }
 
-    fn exec(&mut self, body: &'p Body) -> Result<(), RunError> {
+    fn exec(&mut self, body: &'p Body) -> Result<Flow, RunError> {
         for stmt in &body.stmts {
             for step in &stmt.prelude {
-                let Step::Temp { id, expr } = step;
-                let value = self.eval(expr)?;
-                self.temps[*id as usize] = value;
+                match step {
+                    Step::Temp { id, expr } => {
+                        let value = self.eval(expr)?;
+                        self.temps[*id as usize] = value;
+                    }
+                    Step::Record { slot, temp, expr } => {
+                        let value = self.eval(expr)?;
+                        let passed = matches!(value, Value::Str(_) | Value::Null);
+                        if !passed {
+                            self.stores[*slot as usize].record(value.clone());
+                        }
+                        self.passed[*temp as usize] = passed;
+                        self.temps[*temp as usize] = value;
+                    }
+                }
             }
             match &stmt.kind {
-                StmtKind::Init { slot, value } | StmtKind::Set { slot, value } => {
+                StmtKind::Init { slot, value } => {
                     let value = self.eval(value)?;
-                    self.slots[*slot as usize] = value;
+                    self.stores[*slot as usize].init(value);
                 }
+                StmtKind::InitVar { slot, value } => {
+                    let value = self.eval(value)?;
+                    self.stores[*slot as usize].init_var(value);
+                }
+                StmtKind::InitVarLoop { slot, value } => {
+                    let store = &self.stores[*slot as usize];
+                    if !store.created() || store.pending {
+                        let result = self.eval(value)?;
+                        let store = &mut self.stores[*slot as usize];
+                        match result {
+                            Value::Tuple(items) => store
+                                .resolve_pending(items.first().cloned().unwrap_or(Value::Undef)),
+                            _ => {
+                                store.init_var(Value::NA);
+                                store.pending = true;
+                            }
+                        }
+                    }
+                }
+                StmtKind::Set { slot, value } => {
+                    let value = self.eval(value)?;
+                    self.stores[*slot as usize].set(value);
+                }
+                StmtKind::SetLocal { local, value } => {
+                    let value = self.eval(value)?;
+                    self.locals[*local as usize] = value;
+                }
+                StmtKind::Destroy { slot } => self.stores[*slot as usize].destroy(),
                 StmtKind::Expr(expr) => {
                     self.eval(expr)?;
                 }
+                StmtKind::If {
+                    test,
+                    then,
+                    otherwise,
+                } => {
+                    let flow = if self.eval(test)?.truthy() {
+                        self.exec(then)?
+                    } else if let Some(otherwise) = otherwise {
+                        self.exec(otherwise)?
+                    } else {
+                        Flow::Normal
+                    };
+                    if !matches!(flow, Flow::Normal) {
+                        return Ok(flow);
+                    }
+                }
+                StmtKind::For(f) => {
+                    let mut i = self.eval(&f.from)?;
+                    let to = self.eval(&f.to)?;
+                    let up = ops::native_compare(BinOp::Le, &i, &to);
+                    let step = match &f.step {
+                        Some(s) => {
+                            let s = self.eval(s)?;
+                            Some(self.loop_step(s)?)
+                        }
+                        None => None,
+                    };
+                    let deadline = Instant::now() + LOOP_LIMIT;
+                    loop {
+                        let to = self.eval(&f.to)?;
+                        let go = if up {
+                            ops::native_compare(BinOp::Le, &i, &to)
+                        } else {
+                            ops::native_compare(BinOp::Ge, &i, &to)
+                        };
+                        if !go {
+                            break;
+                        }
+                        check_loop(deadline)?;
+                        self.locals[f.counter as usize] = i.clone();
+                        match self.exec(&f.body)? {
+                            Flow::Break => break,
+                            Flow::Return(v) => return Ok(Flow::Return(v)),
+                            Flow::Normal | Flow::Continue => {}
+                        }
+                        i = match (&step, up) {
+                            (Some(s), true) => {
+                                let v = ops::js_add(&i, s);
+                                self.check_string_length(&v)?;
+                                v
+                            }
+                            (Some(s), false) => Value::Num(ops::arith(BinOp::Sub, &i, s)),
+                            (None, true) => Value::Num(i.to_number() + 1.0),
+                            (None, false) => Value::Num(i.to_number() - 1.0),
+                        };
+                    }
+                    check_loop(deadline)?;
+                }
+                StmtKind::While { test, body } => {
+                    let deadline = Instant::now() + LOOP_LIMIT;
+                    while self.eval(test)?.truthy() {
+                        check_loop(deadline)?;
+                        match self.exec(body)? {
+                            Flow::Break => break,
+                            Flow::Return(v) => return Ok(Flow::Return(v)),
+                            Flow::Normal | Flow::Continue => {}
+                        }
+                    }
+                    check_loop(deadline)?;
+                }
+                StmtKind::Break => return Ok(Flow::Break),
+                StmtKind::Continue => return Ok(Flow::Continue),
+                StmtKind::Return(expr) => {
+                    let value = self.eval(expr)?;
+                    return Ok(Flow::Return(value));
+                }
             }
         }
-        Ok(())
+        Ok(Flow::Normal)
+    }
+
+    /// `$.stockLoopStep(step)`.
+    fn loop_step(&self, step: Value) -> Result<Value, RunError> {
+        if ops::native_compare(BinOp::Le, &step, &Value::Num(0.0)) {
+            return Err(RunError::new(format!(
+                "Error on bar {}: 'step' in loop must be greater than zero.",
+                self.state.idx
+            )));
+        }
+        Ok(step)
+    }
+
+    /// An offset as `$.get` uses it: `$.stockHistoryOffset`'s check for a
+    /// tagged one, then na → 0 and truncation.
+    fn offset(&mut self, offset: &'p Offset) -> Result<f64, RunError> {
+        match offset {
+            Offset::Const(n) => Ok(*n),
+            Offset::Checked { value, limit, line } => {
+                let v = self.eval(value)?;
+                let n = v.to_number();
+                if n < 0.0 || n > f64::from(*limit) {
+                    let (code, message) = if *limit == 10000 {
+                        ("RE10007", "Invalid number of bars back specified in the history-referencing operator. It accepts a value between 0 and 10000.".to_string())
+                    } else {
+                        ("RE10008", format!("The script attempts to reference historical data that is too far from the current bar ({} bars back). The history-referencing length for the expression must be a value between 0 and 5000.", v.to_js_string()))
+                    };
+                    return Err(RunError::new(format!(
+                        "{code} · Error on bar {}: {message}（第 {line} 行）",
+                        self.state.idx
+                    )));
+                }
+                Ok(if n.is_nan() { 0.0 } else { n.trunc() })
+            }
+        }
     }
 
     fn eval(&mut self, expr: &'p Expr) -> Result<Value, RunError> {
         Ok(match expr {
             Expr::Const(v) => v.clone(),
             Expr::Temp(id) => self.temps[*id as usize].clone(),
-            Expr::Slot(slot) => self.slots[*slot as usize].clone(),
-            Expr::Series(series) => Value::Num(self.state.bars.series(*series, self.state.idx)),
+            Expr::Local(id) => self.locals[*id as usize].clone(),
+            Expr::Read { slot, offset } => {
+                let k = self.offset(offset)?;
+                self.stores[*slot as usize].get(k)
+            }
+            Expr::Series { series, offset } => {
+                let k = self.offset(offset)?;
+                let idx = self.state.idx as f64;
+                if k < 0.0 || k > idx {
+                    // Past the end, or before the first bar (`beforeStart`).
+                    Value::NA
+                } else {
+                    Value::Num(self.state.bars.series(*series, (idx - k) as usize))
+                }
+            }
+            Expr::RecordRead { slot, temp, offset } => {
+                let k = self.offset(offset)?;
+                if self.passed[*temp as usize] {
+                    self.temps[*temp as usize].clone()
+                } else {
+                    let store = &self.stores[*slot as usize];
+                    let before = if matches!(store.current(), Value::Bool(_)) {
+                        Value::Bool(false)
+                    } else {
+                        Value::NA
+                    };
+                    store.get_with(k, &before)
+                }
+            }
+            Expr::Record {
+                slot,
+                value,
+                offset,
+                typed,
+            } => {
+                let v = self.eval(value)?;
+                let k = self.offset(offset)?;
+                if matches!(v, Value::Str(_) | Value::Null) {
+                    v
+                } else {
+                    let before = if *typed && matches!(v, Value::Bool(_)) {
+                        Value::Bool(false)
+                    } else {
+                        Value::NA
+                    };
+                    let store = &mut self.stores[*slot as usize];
+                    store.record(v);
+                    store.get_with(k, &before)
+                }
+            }
             Expr::BarState(state) => Value::Bool(self.state.bars.bar_state(*state, self.state.idx)),
             Expr::Unary { op, arg } => {
                 let a = self.eval(arg)?;
@@ -124,6 +365,16 @@ impl<'p> Vm<'p> {
                     self.check_string_length(&value)?;
                 }
                 value
+            }
+            Expr::Native { op, left, right } => {
+                let a = self.eval(left)?;
+                let b = self.eval(right)?;
+                Value::Bool(ops::native_compare(*op, &a, &b))
+            }
+            Expr::StrictEq { left, right } => {
+                let a = self.eval(left)?;
+                let b = self.eval(right)?;
+                Value::Bool(a.strict_eq(&b))
             }
             Expr::Logical { and, left, right } => {
                 let a = self.eval(left)?;
@@ -155,6 +406,45 @@ impl<'p> Vm<'p> {
                     &values,
                 )?
             }
+            Expr::Block(body) => match self.exec(body)? {
+                Flow::Return(v) => v,
+                _ => Value::Undef,
+            },
+            Expr::Tuple(items) => {
+                let mut values = Vec::with_capacity(items.len());
+                for item in items {
+                    values.push(self.eval(item)?);
+                }
+                Value::Tuple(Rc::from(values))
+            }
+            Expr::ToTuple { value, arity } => match self.eval(value)? {
+                Value::Tuple(items) => match items.first() {
+                    Some(Value::Tuple(inner)) => Value::Tuple(Rc::clone(inner)),
+                    _ => Value::Tuple(items),
+                },
+                _ => Value::Tuple(Rc::from(vec![Value::NA; *arity])),
+            },
+            Expr::TupleGet { tuple, index } => match self.eval(tuple)? {
+                Value::Tuple(items) => items.get(*index).cloned().unwrap_or(Value::Undef),
+                // A JavaScript member of `undefined`/`null` is a TypeError.
+                v @ (Value::Undef | Value::Null) => {
+                    return Err(RunError::new(format!(
+                        "Cannot read properties of {} (reading '{index}')",
+                        v
+                    )))
+                }
+                _ => Value::Undef,
+            },
+            Expr::AssignLocal { local, value } => {
+                let v = self.eval(value)?;
+                self.locals[*local as usize] = v.clone();
+                v
+            }
+            Expr::SetSlot { slot, value } => {
+                let v = self.eval(value)?;
+                self.stores[*slot as usize].set(v);
+                Value::Undef
+            }
         })
     }
 
@@ -173,16 +463,29 @@ impl<'p> Vm<'p> {
         Ok(())
     }
 
+    /// The program's series stores, by slot.
+    pub fn stores(&self) -> &[Store] {
+        &self.stores
+    }
+
     pub fn into_state(self) -> State {
         self.state
     }
+}
+
+/// `$.stockCheckLoop(deadline)`.
+fn check_loop(deadline: Instant) -> Result<(), RunError> {
+    if Instant::now() > deadline {
+        return Err(RunError::new(LOOP_TOO_LONG));
+    }
+    Ok(())
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::bars::Bar;
-    use crate::ir::{SlotInfo, Stmt};
+    use crate::ir::{SlotInfo, SlotKind, Stmt};
 
     fn one_bar() -> BarData {
         BarData::new(vec![Bar {
@@ -216,7 +519,10 @@ mod tests {
                             slot: 0,
                             value: Expr::Binary {
                                 op: BinOp::Add,
-                                left: Box::new(Expr::Slot(0)),
+                                left: Box::new(Expr::Read {
+                                    slot: 0,
+                                    offset: Offset::Const(0.0),
+                                }),
                                 right: Box::new(Expr::Const(Value::str("é"))),
                             },
                         },
@@ -226,6 +532,8 @@ mod tests {
             },
             slots: vec![SlotInfo {
                 name: "glb1_s".into(),
+                kind: SlotKind::Let,
+                history: 0,
             }],
             ..Program::default()
         };

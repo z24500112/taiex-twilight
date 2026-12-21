@@ -5,7 +5,7 @@
 //! compile-time checks this phase can meet, name resolution and static
 //! types, the evaluation schedule, lowering.
 //!
-//! M2 phases 0 and 1. A script using anything beyond them is refused with
+//! M2 phases 0 to 3. A script using anything beyond them is refused with
 //! [`CompileError::Unsupported`] ("not supported yet: <feature> at
 //! line:column"), so the host can leave it to the JavaScript engine.
 
@@ -16,10 +16,14 @@ use pine_syntax::ast::{self, ExprKind, StmtKind};
 use pine_vm::ir::Declaration;
 use pine_vm::Program;
 
+mod control;
+mod dead;
 mod fold;
+mod jstype;
 mod lower;
 mod order;
 mod reassoc;
+mod walk;
 
 pub use reassoc::reassociate;
 
@@ -142,12 +146,17 @@ fn compile_with(
     let program = pine_syntax::parse(&source).map_err(|e| syntax_error(&e))?;
     // The type checks (pine-booleans.ts, stage 3) come before the constant
     // checks (pine-request-rules.ts, stage 6): lower first.
-    let lowered = lower_settled(&program.body)?;
+    let (mut lowered, sandbox) = lower_settled(&program.body)?;
+    dead::remove_dead_code(&mut lowered);
     let constants = check_constants(&program.body);
     if !constant_checks {
         return Ok((lowered, constants));
     }
     constants?;
+    // The sandbox's validation of the generated JavaScript.
+    if let Some(message) = sandbox {
+        return Err(CompileError::Error(message));
+    }
     // `requirePinePlotLimit` (`web/src/pine-plot-budget.ts`).
     if lowered.plot_count > PLOT_LIMIT {
         return Err(CompileError::Error(format!(
@@ -182,12 +191,12 @@ fn syntax_error(e: &pine_syntax::SyntaxError) -> CompileError {
 
 /// Lowers the script; variable types widen with their assignments, so it
 /// lowers again until they settle.
-fn lower_settled(body: &[ast::Stmt]) -> Result<Program, CompileError> {
+fn lower_settled(body: &[ast::Stmt]) -> Result<(Program, Option<String>), CompileError> {
     let mut known: HashMap<String, pine_std::Ty> = HashMap::new();
     for _ in 0..8 {
-        let (result, learnt) = lower::Lowering::new(known.clone()).run(body);
+        let (result, learnt, sandbox) = lower::Lowering::new(known.clone()).run(body);
         if result.is_err() || learnt == known {
-            return result;
+            return result.map(|p| (p, sandbox));
         }
         known = learnt;
     }
@@ -214,15 +223,39 @@ fn check_constants(body: &[ast::Stmt]) -> Result<(), CompileError> {
     fold::check(&folder, &expressions).map_err(|m| CompileError::Error(format!("{TRANSPILE}{m}")))
 }
 
+/// Every declaration, assignment and expression of the script, nested
+/// blocks included (`pine-request-rules.ts` checks every division of the
+/// tree). A name declared more than once is not folded (scope resolution
+/// by name being out of reach here); one declared inside a loop is, unless
+/// it is assigned (`binding.loops` only grows with writes).
 fn collect<'a>(
     body: &'a [ast::Stmt],
     bindings: &mut HashMap<String, fold::Binding<'a>>,
     written: &mut Vec<String>,
     expressions: &mut Vec<&'a ast::Expr>,
 ) {
+    let mut declared: HashMap<String, usize> = HashMap::new();
+    collect_in(body, bindings, written, expressions, &mut declared);
+    for (name, count) in declared {
+        if count > 1 {
+            written.push(name);
+        }
+    }
+}
+
+fn collect_in<'a>(
+    body: &'a [ast::Stmt],
+    bindings: &mut HashMap<String, fold::Binding<'a>>,
+    written: &mut Vec<String>,
+    expressions: &mut Vec<&'a ast::Expr>,
+    declared: &mut HashMap<String, usize>,
+) {
     for stmt in body {
+        let mut own: Vec<&'a ast::Expr> = Vec::new();
         match &stmt.kind {
-            StmtKind::Sequence(items) => collect(items, bindings, written, expressions),
+            StmtKind::Sequence(items) => {
+                collect_in(items, bindings, written, expressions, declared)
+            }
             StmtKind::VarDecl(decl) => {
                 for d in &decl.declarators {
                     let annotated = d.ty.as_deref().is_some_and(|t| {
@@ -235,19 +268,95 @@ fn collect<'a>(
                             foldable: !annotated,
                         },
                     );
-                    expressions.push(&d.init);
+                    own.push(&d.init);
                 }
             }
             StmtKind::Assign(a) => {
                 if let ExprKind::Ident { name, .. } = &a.target.kind {
                     written.push(name.clone());
                 }
-                expressions.push(&a.target);
-                expressions.push(&a.value);
+                own.push(&a.target);
+                own.push(&a.value);
             }
-            StmtKind::Expr(e) => expressions.push(e),
+            StmtKind::Expr(e) => own.push(e),
+            StmtKind::Tuple(t) => {
+                for n in &t.names {
+                    written.push(n.text.clone());
+                }
+                own.push(&t.init);
+            }
+            StmtKind::If(i) => {
+                let mut next = Some(&**i);
+                while let Some(s) = next {
+                    own.push(&s.test);
+                    collect_in(&s.then, bindings, written, expressions, declared);
+                    next = match s.otherwise.as_deref() {
+                        Some(ast::Else::If(inner)) => Some(inner),
+                        Some(ast::Else::Block(b)) => {
+                            collect_in(b, bindings, written, expressions, declared);
+                            None
+                        }
+                        None => None,
+                    };
+                }
+            }
+            StmtKind::ForRange(f) => {
+                written.push(f.var.text.clone());
+                own.push(&f.from);
+                own.push(&f.to);
+                if let Some(s) = &f.step {
+                    own.push(s);
+                }
+                collect_in(&f.body, bindings, written, expressions, declared);
+            }
+            StmtKind::While(w) => {
+                own.push(&w.test);
+                collect_in(&w.body, bindings, written, expressions, declared);
+            }
+            StmtKind::Once(o) => {
+                if let Some(t) = &o.test {
+                    own.push(t);
+                }
+                collect_in(&o.body, bindings, written, expressions, declared);
+            }
             // Other statements are refused by the lowering.
             _ => {}
         }
+        for e in own {
+            expressions.push(e);
+            // Statements inside if/switch/loop expressions.
+            let mut blocks: Vec<&'a [ast::Stmt]> = Vec::new();
+            expression_blocks(e, &mut blocks);
+            for b in blocks {
+                collect_in(b, bindings, written, expressions, declared);
+            }
+        }
+        if let StmtKind::VarDecl(decl) = &stmt.kind {
+            for d in &decl.declarators {
+                *declared.entry(d.name.text.clone()).or_default() += 1;
+            }
+        }
+    }
+}
+
+/// The statement blocks of if/switch/loop expressions in an expression.
+fn expression_blocks<'a>(e: &'a ast::Expr, out: &mut Vec<&'a [ast::Stmt]>) {
+    match &e.pinets_node().kind {
+        ExprKind::If(ifx) => {
+            out.push(&ifx.then);
+            match &ifx.otherwise {
+                Some(ast::ElseExpr::If(x)) => expression_blocks(x, out),
+                Some(ast::ElseExpr::Block(b)) => out.push(b),
+                None => {}
+            }
+        }
+        ExprKind::Switch(sw) => {
+            for c in &sw.cases {
+                out.push(&c.body);
+            }
+        }
+        ExprKind::ForRange(f) => out.push(&f.body),
+        ExprKind::While(w) => out.push(&w.body),
+        _ => {}
     }
 }

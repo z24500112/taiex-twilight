@@ -15,6 +15,7 @@ Rust Pine 引擎的對照工具。JavaScript 引擎（`web/dist/pine-runtime.js`
 | `dump-transpiled.mjs` | 印出引擎實際執行的 JavaScript（DESIGN.md §0.3）、原始 plots 與模型 |
 | `diff-run.mjs` | 差異比對：同一腳本、同一批 K 棒，兩個引擎的原始 plots（數值逐位元）、模型、錯誤文字；也是其他工具共用的模組 |
 | `gen-phase1.mjs`、`fuzz-phase1.mjs` | M2 第 1 階段的語法產生器，與「產生的腳本 × 多組 K 棒」的大量對照 |
+| `gen-phase23.mjs`、`fuzz-phase23.mjs` | M2 第 2、3 階段（歷史參照、`var`、流程控制）的語法產生器與大量對照；`--generator gen-phase1.mjs` 可用同一套對照重跑第 1 階段；JavaScript 迴圈超過 500 毫秒的執行算「無法比較」，不算不同 |
 | `corpus-phase1.mjs` | `testdata/*.pine` 中 Rust 前端支援的 v6 腳本，用各自擷取的 K 棒對照 |
 | `schedule-phase1.mjs` | L3：比對轉譯後 JavaScript 與 Rust IR 提前計算的內建函式呼叫順序 |
 | `bench-phase1.mjs` | 一支較重的第 1 階段腳本在 7,859 根日 K 上，兩個引擎的執行時間 |
@@ -185,9 +186,9 @@ out {kind:'done'}
 
 `--transcript <目錄>` 讓每次 `executeChart()` 寫一個 `<名稱>-<序號>.ndjson`（`--transcript-gzip` 則為 `.ndjson.gz`；`probe-headless.cjs` 以報告名稱當名稱，例如 `pine-v6-probe-security-003.ndjson.gz` 是該探測的第三個擷取），格式與 `capture-engine.cjs` 相同：每行 `{"dir":"in"|"out","m":訊息}`，`in` 是主機給引擎、`out` 是引擎給主機，數值與 `undefined` 的寫法同上（`capture-engine.cjs` 把 `-0` 寫成 `0`、陣列裡的 `undefined` 寫成 `null`，這裡分別寫成 `{"$num":"-0"}`、`{"$undef":true}`）。內容包括 `prepare`、`execute`（含全部 K 棒）、每個 `read` 與主機的 `data`、`logs`、`model`、`done`，正是 Rust 引擎重播需要的輸入與 JavaScript 引擎的答案。沙箱自己產生的 `connected`、`fatal`、`dispose` 不記。`node-engine.cjs` 的 `readTranscript(檔案)` 可讀回。
 
-## M2 第 0、1 階段的對照（Rust 引擎）
+## M2 第 0～3 階段的對照（Rust 引擎）
 
-`pine-host` 目前支援 M2 第 1 階段（DESIGN.md §3）：全域宣告、`:=` 與複合指定、運算式、內建價格序列、`barstate.*`、`na`／`nz`／`int`／`float`／`bool`、不帶狀態的 `math.*`、`plot(series, title, color, linewidth)`。其他功能一律回 `{kind:'error', message:'not supported yet: <功能> at 行:欄'}`，對照工具把它算成「略過」而不是「不同」。
+`pine-host` 目前支援 M2 第 1～3 階段（DESIGN.md §3）：宣告（含 `var`／`varip`、區塊內的宣告）、`:=` 與複合指定、運算式、內建價格序列、`barstate.*`、`na`／`nz`／`int`／`float`／`bool`、不帶狀態的 `math.*`、`plot(series, title, color, linewidth)`；歷史參照 `x[n]`（變數、內建序列、運算式紀錄、常數與動態位移、超出範圍的 RE10007／RE10008）；`if`／`switch`（敘述與值）、`for … to … by`、`while`、`break`／`continue`、迴圈的值、`var x = <迴圈>`、`once`、元組宣告。其他功能一律回 `{kind:'error', message:'not supported yet: <功能> at 行:欄'}`，對照工具把它算成「略過」而不是「不同」。
 
 `pine-host` 另外的選項與訊息（只給對照工具用，伺服器不會送）：
 
@@ -210,7 +211,13 @@ node pine-rs/tools/diff-run.mjs --bars edge:400 my.pine
 # 產生的腳本 × 三組 K 棒（邊界值、隨機漫步、math 探測的 7,859 根日 K），前 200 個也讓 JavaScript 跑兩次確認結果不變
 node pine-rs/tools/fuzz-phase1.mjs --count 3000 --seed 3 --js-twice 200 --out <暫存目錄>
 
-# testdata 語料
+# 第 2、3 階段：產生的腳本 × 三組 K 棒（--start 可接續跑同一個種子的後段）
+node pine-rs/tools/fuzz-phase23.mjs --count 3000 --seed 3 --out <暫存目錄>
+
+# 用同一套對照重跑第 1 階段的產生器（回歸測試）
+node pine-rs/tools/fuzz-phase23.mjs --generator gen-phase1.mjs --count 300 --seed 11 --out <暫存目錄>
+
+# testdata 語料（各階段共用：由 Rust 前端判斷是否支援）
 node pine-rs/tools/corpus-phase1.mjs --out <暫存目錄>
 
 # L3 呼叫順序
@@ -223,3 +230,16 @@ node pine-rs/tools/bench-phase1.mjs --rounds 7
 cargo build --release --manifest-path pine-rs/Cargo.toml -p pine-num --example js_tostring
 node pine-rs/tools/tostring-vectors.mjs 500000
 ```
+
+## M2 第 2、3 階段的驗證結果（2026-12-21）
+
+| 項目 | 結果 |
+| --- | --- |
+| L1＋L2 大量對照（`fuzz-phase23.mjs --seed 22 --trace`，第 0～999 支腳本 × 三組 K 棒；第 1000～2999 支只在較早的版本跑過一部分） | edge／synthetic／math 擷取（7,859 根）：相同 859／864／859、相同錯誤 70／67／70、不支援 47／47／47、**不同 0**、無法比較 24／22／24；L2 逐根全域變數 859／864／859 支，**0 不同** |
+| JavaScript 自身重跑兩次（前 100 支） | 100 支，0 不同 |
+| 第 1 階段回歸（`--generator gen-phase1.mjs --count 300 --seed 11`，三組 K 棒） | 三組 K 棒各 267 相同＋22 相同錯誤、11 不支援、**0 不同** |
+| L3 呼叫順序（`schedule-phase1.mjs --count 300`） | 比較 272，272 相同，0 不同（跳過 28） |
+| testdata 語料（`corpus-phase1.mjs`） | v6 1,237 支中 28 支可編譯，**28 支完全相同** |
+| `cargo test --workspace`、`clippy -D warnings`、`fmt --check`、`build --release` | 全部通過 |
+
+L2 是全域變數（`$.let/var.glb1_*`）每根 K 棒結束時的存在與數值（`engine-oracle.cjs` 的 `trace`、`pine-host --trace`）；區塊內的變數不逐一比對名稱（PineTS 的區塊編號不重現），它們的值經由全域變數比對到。「無法比較」是 JavaScript 迴圈超過 500 毫秒（DESIGN.md §5.1）。Rust 前端拒絕（「不支援」）的語法見 DESIGN.md §3 第 3 階段。

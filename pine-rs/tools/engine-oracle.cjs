@@ -21,6 +21,11 @@
 // started with --raw-plots.
 //
 // dump: the transpiled JavaScript of each run (DESIGN.md §0.3), JS only.
+//
+// trace: the L2 trace of DESIGN.md §3 for the global variables: after every
+// bar, each `$.let.glb1_x`/`$.var.glb1_x` that exists and its current value
+// ({kind: '__trace', bars: [[[name, value], ...], ...]}, before `model`);
+// the Rust host prints the same with --trace. Objects are '<object>'.
 'use strict'
 const path = require('node:path')
 const {startJsEngine, startRustEngine, defaultPreview} = require('./node-engine.cjs')
@@ -32,10 +37,22 @@ const defaultRuntime = path.join(root, 'web', 'dist', 'pine-runtime.js')
 // returns a factory whose result is the script's async arrow `$ => {...}`;
 // the arrow is wrapped to remember its argument. Kept minimal: the bundle
 // sees the same Function (prototype, instanceof) it always does.
-function oraclePrelude({dump, raw}) {
+function oraclePrelude({dump, raw, trace}) {
   return `{
 const NativeFunction = Function;
 let lastContext;
+let traceBars = [];
+const traced = name => /^glb1_/.test(name) && !/^glb1_temp_|___once_/.test(name);
+const snapshot = context => {
+  const bar = [];
+  for (const kind of ['let', 'var']) for (const [name, series] of Object.entries(context[kind] ?? {})) {
+    if (!traced(name) || !series || typeof series.get !== 'function') continue;
+    const v = series.get(0);
+    bar.push([name, v === null || (typeof v !== 'object' && typeof v !== 'function') ? v : '<' + typeof v + '>']);
+  }
+  bar.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+  traceBars.push(bar);
+};
 const isProgram = code => typeof code === 'string' && code.startsWith('var _r');
 const wrapFactory = factory => function (...args) {
   const program = Reflect.apply(factory, this, args);
@@ -43,7 +60,9 @@ const wrapFactory = factory => function (...args) {
   return function (...inner) {
     const context = inner[0];
     if (context && typeof context === 'object' && context.plots && !context.isSecondaryContext) lastContext = context;
-    return Reflect.apply(program, this, inner);
+    const result = Reflect.apply(program, this, inner);
+    if (${trace ? 'true' : 'false'} && context === lastContext) return Promise.resolve(result).then(value => { snapshot(context); return value });
+    return result;
   };
 };
 const OracleFunction = function (...args) {
@@ -63,7 +82,8 @@ self.postMessage = message => {
     try { post({kind: '__raw', plots: lastContext ? rawPlots(lastContext) : null}) }
     catch (error) { post({kind: '__raw', plots: null, error: String(error)}) }
   }
-  if (message && (message.kind === 'model' || message.kind === 'error')) lastContext = undefined;
+  if (${trace ? 'true' : 'false'} && message && message.kind === 'model') post({kind: '__trace', bars: traceBars});
+  if (message && (message.kind === 'model' || message.kind === 'error')) { lastContext = undefined; traceBars = [] }
   return post(message);
 };
 }
@@ -77,12 +97,12 @@ class Oracle {
    * host's own microseconds per stage (result.timing); console: show the
    * worker's console output.
    */
-  constructor({engine = 'js', runtime = defaultRuntime, rustHost, dump = false, raw = false, timing = false, console = false} = {}) {
+  constructor({engine = 'js', runtime = defaultRuntime, rustHost, dump = false, raw = false, timing = false, trace = false, console = false} = {}) {
     this.engine = engine
     this.queue = Promise.resolve()
     this.pending = undefined
     this.closed = false
-    const settings = {runtime: path.resolve(runtime), rustHost, rustArgs: [...raw ? ['--raw-plots'] : [], ...timing ? ['--timing'] : []], console}
+    const settings = {runtime: path.resolve(runtime), rustHost, rustArgs: [...raw ? ['--raw-plots'] : [], ...timing ? ['--timing'] : [], ...trace ? ['--trace'] : []], console}
     const deliver = m => this.pending?.message(m)
     const fail = message => {
       this.dead = message
@@ -90,7 +110,7 @@ class Oracle {
     }
     this.channel = engine === 'rust'
       ? startRustEngine(settings, undefined, deliver, fail)
-      : startJsEngine(settings, oraclePrelude({dump, raw}), deliver, fail)
+      : startJsEngine(settings, oraclePrelude({dump, raw, trace}), deliver, fail)
   }
 
   /** Runs one static execution; resolves to {model, error, raw, code, ms}. */
@@ -117,6 +137,7 @@ class Oracle {
           switch (m.kind) {
             case '__code': result.code.push(m.code); break
             case '__raw': result.raw = m.plots; break
+            case '__trace': result.trace = m.bars; break
             case '__timing': result.timing = m; break
             case 'model': result.model = m.value; break
             case 'done': finish(); break

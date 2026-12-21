@@ -2,9 +2,11 @@
 
 //! The program the VM runs (DESIGN.md §2.4): fully resolved, with the
 //! evaluation schedule of the generated JavaScript explicit. Each statement
-//! has a prelude of hoisted steps (`const temp_N = ns.f(...)`), run in order
-//! before the statement; calls inside lazy operands stay in the expression
-//! tree.
+//! has a prelude of hoisted steps (`const temp_N = ns.f(...)`, `const pN =
+//! $.param(...)`), run in order before the statement; calls inside lazy
+//! operands stay in the expression tree. Blocks of statements (`if`, loops)
+//! and the JavaScript IIFEs of switches, if-expressions with statements and
+//! loops used as values are statements and expressions of their own.
 
 use std::fmt::{self, Write as _};
 use std::rc::Rc;
@@ -14,20 +16,31 @@ use crate::interp::BuiltinFn;
 use crate::ops::{BinOp, UnOp};
 use crate::value::Value;
 
+/// A series store: a variable's slot, a record, a tuple slot.
 pub type SlotId = u32;
 pub type TempId = u32;
+/// A JavaScript local (`let` in an IIFE, a loop counter, a switch
+/// discriminant, a loop's `__result`).
+pub type LocalId = u32;
 pub type SiteId = u32;
+
+/// The largest offset `$.stockHistoryOffset` lets through for a variable or
+/// a record (§1.4): the history a dynamic offset needs.
+pub const DYNAMIC_HISTORY: u32 = 5000;
 
 /// A compiled script.
 #[derive(Debug, Default)]
 pub struct Program {
     pub main: Body,
-    /// Global variable slots (`$.let.glb1_x`), in declaration order.
+    /// Series stores: variables (`$.let.glb1_x`, `$.var.if2_c`), records
+    /// (`$.params.pN`), tuple slots, in creation order.
     pub slots: Vec<SlotInfo>,
     /// Built-in call sites, in source order.
     pub sites: Vec<CallSite>,
     /// Number of hoisted temporaries.
     pub temps: u32,
+    /// Number of JavaScript locals.
+    pub locals: u32,
     /// The script's declaration (`indicator(...)`), folded.
     pub decl: Declaration,
     /// The plots the budget counts (`pinePlotCount`, `web/src/pine-plot-budget.ts`):
@@ -35,10 +48,24 @@ pub struct Program {
     pub plot_count: u32,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SlotKind {
+    /// `$.let.x`
+    Let,
+    /// `$.var.x` (`var`, and `varip` in static mode)
+    Var,
+    /// `$.params.pN`
+    Record,
+}
+
 #[derive(Debug, Clone)]
 pub struct SlotInfo {
-    /// PineTS's storage name (`glb1_x`).
+    /// PineTS's storage name (`glb1_x`, `if2_t`, `p3`), for dumps.
     pub name: String,
+    pub kind: SlotKind,
+    /// The largest offset a read of this store uses (DESIGN.md §2.6): the
+    /// store keeps `history + 1` values.
+    pub history: u32,
 }
 
 /// A written call of a built-in: what the generated JavaScript passes
@@ -79,22 +106,99 @@ pub struct Stmt {
     pub line: u32,
 }
 
-/// A hoisted step (DESIGN.md §1.5 rule 1).
+/// A hoisted step (DESIGN.md §1.5 rules 1 and 5).
 #[derive(Debug)]
 pub enum Step {
     /// `const temp_N = <call>`.
     Temp { id: TempId, expr: Expr },
+    /// `const pN = $.param(<expr>, undefined, 'pN')`: a scalar is written
+    /// into the record `slot`; a string (or `null`) passes through as the
+    /// parameter itself (`temp` keeps what `$.param` returned).
+    Record {
+        slot: SlotId,
+        temp: TempId,
+        expr: Expr,
+    },
 }
 
 #[derive(Debug)]
 pub enum StmtKind {
     /// `$.let.x = $.init($.let.x, value)`
-    Init { slot: SlotId, value: Expr },
+    Init {
+        slot: SlotId,
+        value: Expr,
+    },
+    /// `$.var.x = $.initVar($.var.x, value)`: the value is evaluated on
+    /// every execution, stored on the first.
+    InitVar {
+        slot: SlotId,
+        value: Expr,
+    },
+    /// `$.var.x = $.stockInitializedLoop($.var.x) || $.stockInitLoopResult(
+    /// $.var.x, <loop>, varip)`: the loop runs until it yields a value. The
+    /// loop expression returns a one-element tuple holding the value, or
+    /// `undefined` when no iteration reached the tail.
+    InitVarLoop {
+        slot: SlotId,
+        value: Expr,
+    },
     /// `$.set($.let.x, value)` (`:=` and compound assignments)
-    Set { slot: SlotId, value: Expr },
-    /// An expression evaluated for its effect (a hoisted plot call leaves
-    /// only its temporary here).
+    Set {
+        slot: SlotId,
+        value: Expr,
+    },
+    /// A JavaScript local's `let x = value` or `x = value`.
+    SetLocal {
+        local: LocalId,
+        value: Expr,
+    },
+    /// `$.var.x = undefined`.
+    Destroy {
+        slot: SlotId,
+    },
+    /// An expression evaluated for its effect.
     Expr(Expr),
+    If {
+        test: Expr,
+        then: Body,
+        otherwise: Option<Body>,
+    },
+    For(Box<ForLoop>),
+    While {
+        test: Expr,
+        body: Body,
+    },
+    Break,
+    Continue,
+    /// `return value` of an IIFE.
+    Return(Expr),
+}
+
+/// `for (let i = from, [__for_read = () => to,] __for_up = i <= to, [__for_step
+/// = $.stockLoopStep(step)]; up ? i <= to : i >= to; up ? i += step : i -= step)`
+/// (`web/pine-execution-build.ts:450-466`), with the 500 ms guard.
+#[derive(Debug)]
+pub struct ForLoop {
+    pub counter: LocalId,
+    pub from: Expr,
+    /// Evaluated for the direction and again before every test.
+    pub to: Expr,
+    pub step: Option<Expr>,
+    pub body: Body,
+}
+
+/// A history offset (`x[n]`, §4 T18).
+#[derive(Debug)]
+pub enum Offset {
+    /// A literal within the limit (already truncated).
+    Const(f64),
+    /// `$.stockHistoryOffset(value, limit, "#main():line")`: RE10007/RE10008
+    /// when the value is negative or above the limit.
+    Checked {
+        value: Box<Expr>,
+        limit: u32,
+        line: u32,
+    },
 }
 
 #[derive(Debug)]
@@ -102,10 +206,36 @@ pub enum Expr {
     Const(Value),
     /// A hoisted temporary of this statement's prelude.
     Temp(TempId),
-    /// `$.get($.let.x, 0)`
-    Slot(SlotId),
-    /// `$.get(close, 0)`, `bar_index`, `time`, ...
-    Series(BuiltinSeries),
+    /// A JavaScript local.
+    Local(LocalId),
+    /// `$.get($.let.x, offset)`
+    Read {
+        slot: SlotId,
+        offset: Offset,
+    },
+    /// `$.get(close, offset)`, `bar_index`, `time`, ...
+    Series {
+        series: BuiltinSeries,
+        offset: Offset,
+    },
+    /// `$.get(pN, offset)` of the record a `Step::Record` took (`temp` holds
+    /// what `$.param` returned).
+    RecordRead {
+        slot: SlotId,
+        temp: TempId,
+        offset: Offset,
+    },
+    /// `$.param(value, offset, 'pN')` (or `math.param`) of a value that is not
+    /// a series, in place: a scalar is written into the record `slot`, then
+    /// read `offset` back; a string or `null` is itself. `typed`: a
+    /// boolean value makes the record's `beforeStart` `false` (`$.param`'s
+    /// `typedSeries`, not `math.param`'s).
+    Record {
+        slot: SlotId,
+        value: Box<Expr>,
+        offset: Offset,
+        typed: bool,
+    },
     /// `barstate.*`
     BarState(BarState),
     Unary {
@@ -115,6 +245,19 @@ pub enum Expr {
     /// `+` results go through the string length check.
     Binary {
         op: BinOp,
+        left: Box<Expr>,
+        right: Box<Expr>,
+    },
+    /// A JavaScript relational operator as written (`<`, `<=`, `>`, `>=`),
+    /// without the engine's tolerance: loop headers and `while` conditions
+    /// (§4 T3).
+    Native {
+        op: BinOp,
+        left: Box<Expr>,
+        right: Box<Expr>,
+    },
+    /// `a === b`: a switch arm against its discriminant.
+    StrictEq {
         left: Box<Expr>,
         right: Box<Expr>,
     },
@@ -137,6 +280,33 @@ pub enum Expr {
         site: SiteId,
         args: Vec<Expr>,
     },
+    /// An IIFE (`(() => {...})()`): the value of its `return`, `undefined`
+    /// when it falls off the end.
+    Block(Box<Body>),
+    /// `[a, b]`
+    Tuple(Vec<Expr>),
+    /// `$.toTuple(value, arity)` and `$.init`'s unwrapping: an array stays,
+    /// anything else becomes `[NaN × arity]`.
+    ToTuple {
+        value: Box<Expr>,
+        arity: usize,
+    },
+    /// `value[index]` of a tuple (`undefined` past its end).
+    TupleGet {
+        tuple: Box<Expr>,
+        index: usize,
+    },
+    /// `local = value` used as a value (a loop value's `__result = t = v`).
+    AssignLocal {
+        local: LocalId,
+        value: Box<Expr>,
+    },
+    /// `$.set(slot, value)` used as a value (a switch arm's `return
+    /// $.set(...)`): `undefined`.
+    SetSlot {
+        slot: SlotId,
+        value: Box<Expr>,
+    },
 }
 
 impl Program {
@@ -146,51 +316,187 @@ impl Program {
     pub fn dump(&self) -> String {
         let mut out = String::new();
         let _ = writeln!(out, "declaration {:?}", self.decl);
-        for stmt in &self.main.stmts {
-            for step in &stmt.prelude {
-                let Step::Temp { id, expr } = step;
-                let _ = writeln!(out, "  temp_{id} = {}", ExprDump(expr, self));
-            }
-            let text = match &stmt.kind {
-                StmtKind::Init { slot, value } => {
-                    format!(
-                        "init {} = {}",
-                        self.slots[*slot as usize].name,
-                        ExprDump(value, self)
-                    )
-                }
-                StmtKind::Set { slot, value } => {
-                    format!(
-                        "set {} = {}",
-                        self.slots[*slot as usize].name,
-                        ExprDump(value, self)
-                    )
-                }
-                StmtKind::Expr(e) => format!("expr {}", ExprDump(e, self)),
-            };
-            let _ = writeln!(out, "{:>4}: {text}", stmt.line);
+        for (i, slot) in self.slots.iter().enumerate() {
+            let _ = writeln!(
+                out,
+                "slot {i} {} {:?} history {}",
+                slot.name, slot.kind, slot.history
+            );
         }
+        self.dump_body(&self.main, 1, &mut out);
         out
     }
 
-    /// The hoisted built-in calls in execution order (`math.max`,
-    /// `plot`, ...): the L3 schedule the comparison harness checks against
-    /// the generated JavaScript's `const temp_N = ns.f(...)` lines.
-    pub fn hoisted_calls(&self) -> Vec<String> {
-        let mut out = Vec::new();
-        for stmt in &self.main.stmts {
+    fn dump_body(&self, body: &Body, depth: usize, out: &mut String) {
+        let pad = "  ".repeat(depth);
+        for stmt in &body.stmts {
             for step in &stmt.prelude {
-                let Step::Temp { expr, .. } = step;
-                if let Expr::Call { site, .. } = expr {
-                    out.push(self.sites[*site as usize].name.to_string());
+                match step {
+                    Step::Temp { id, expr } => {
+                        let _ = writeln!(out, "{pad}temp_{id} = {}", ExprDump(expr, self));
+                    }
+                    Step::Record { slot, temp, expr } => {
+                        let _ = writeln!(
+                            out,
+                            "{pad}{} (temp_{temp}) = param {}",
+                            self.slots[*slot as usize].name,
+                            ExprDump(expr, self)
+                        );
+                    }
+                }
+            }
+            let name = |s: &SlotId| self.slots[*s as usize].name.clone();
+            let line = stmt.line;
+            match &stmt.kind {
+                StmtKind::Init { slot, value } => {
+                    let _ = writeln!(
+                        out,
+                        "{pad}{line}: init {} = {}",
+                        name(slot),
+                        ExprDump(value, self)
+                    );
+                }
+                StmtKind::InitVar { slot, value } => {
+                    let _ = writeln!(
+                        out,
+                        "{pad}{line}: initvar {} = {}",
+                        name(slot),
+                        ExprDump(value, self)
+                    );
+                }
+                StmtKind::InitVarLoop { slot, value } => {
+                    let _ = writeln!(
+                        out,
+                        "{pad}{line}: initvar-loop {} = {}",
+                        name(slot),
+                        ExprDump(value, self)
+                    );
+                }
+                StmtKind::Set { slot, value } => {
+                    let _ = writeln!(
+                        out,
+                        "{pad}{line}: set {} = {}",
+                        name(slot),
+                        ExprDump(value, self)
+                    );
+                }
+                StmtKind::SetLocal { local, value } => {
+                    let _ = writeln!(out, "{pad}{line}: local{local} = {}", ExprDump(value, self));
+                }
+                StmtKind::Destroy { slot } => {
+                    let _ = writeln!(out, "{pad}{line}: destroy {}", name(slot));
+                }
+                StmtKind::Expr(e) => {
+                    let _ = writeln!(out, "{pad}{line}: expr {}", ExprDump(e, self));
+                }
+                StmtKind::If {
+                    test,
+                    then,
+                    otherwise,
+                } => {
+                    let _ = writeln!(out, "{pad}{line}: if {}", ExprDump(test, self));
+                    self.dump_body(then, depth + 1, out);
+                    if let Some(o) = otherwise {
+                        let _ = writeln!(out, "{pad}else");
+                        self.dump_body(o, depth + 1, out);
+                    }
+                }
+                StmtKind::For(f) => {
+                    let _ = writeln!(
+                        out,
+                        "{pad}{line}: for local{} = {} to {} by {}",
+                        f.counter,
+                        ExprDump(&f.from, self),
+                        ExprDump(&f.to, self),
+                        f.step
+                            .as_ref()
+                            .map_or("1".to_string(), |s| ExprDump(s, self).to_string())
+                    );
+                    self.dump_body(&f.body, depth + 1, out);
+                }
+                StmtKind::While { test, body } => {
+                    let _ = writeln!(out, "{pad}{line}: while {}", ExprDump(test, self));
+                    self.dump_body(body, depth + 1, out);
+                }
+                StmtKind::Break => {
+                    let _ = writeln!(out, "{pad}{line}: break");
+                }
+                StmtKind::Continue => {
+                    let _ = writeln!(out, "{pad}{line}: continue");
+                }
+                StmtKind::Return(e) => {
+                    let _ = writeln!(out, "{pad}{line}: return {}", ExprDump(e, self));
                 }
             }
         }
+    }
+
+    /// The hoisted built-in calls in the order the generated JavaScript
+    /// writes them (`math.max`, `plot`, ...): the L3 schedule the comparison
+    /// harness checks against its `const temp_N = ns.f(...)` lines.
+    pub fn hoisted_calls(&self) -> Vec<String> {
+        let mut out = Vec::new();
+        self.hoisted_in(&self.main, &mut out);
         out
+    }
+
+    fn hoisted_in(&self, body: &Body, out: &mut Vec<String>) {
+        for stmt in &body.stmts {
+            for step in &stmt.prelude {
+                if let Step::Temp {
+                    expr: Expr::Call { site, .. },
+                    ..
+                } = step
+                {
+                    out.push(self.sites[*site as usize].name.to_string());
+                }
+            }
+            match &stmt.kind {
+                StmtKind::Init { value, .. }
+                | StmtKind::InitVar { value, .. }
+                | StmtKind::InitVarLoop { value, .. }
+                | StmtKind::Set { value, .. }
+                | StmtKind::SetLocal { value, .. }
+                | StmtKind::Expr(value)
+                | StmtKind::Return(value) => self.hoisted_in_expr(value, out),
+                StmtKind::If {
+                    then, otherwise, ..
+                } => {
+                    self.hoisted_in(then, out);
+                    if let Some(o) = otherwise {
+                        self.hoisted_in(o, out);
+                    }
+                }
+                StmtKind::For(f) => self.hoisted_in(&f.body, out),
+                StmtKind::While { body, .. } => self.hoisted_in(body, out),
+                StmtKind::Destroy { .. } | StmtKind::Break | StmtKind::Continue => {}
+            }
+        }
+    }
+
+    fn hoisted_in_expr(&self, e: &Expr, out: &mut Vec<String>) {
+        match e {
+            Expr::Block(body) => self.hoisted_in(body, out),
+            Expr::ToTuple { value, .. } => self.hoisted_in_expr(value, out),
+            _ => {}
+        }
     }
 }
 
 struct ExprDump<'a>(&'a Expr, &'a Program);
+
+struct OffsetDump<'a>(&'a Offset, &'a Program);
+
+impl fmt::Display for OffsetDump<'_> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self.0 {
+            Offset::Const(n) => write!(f, "{n}"),
+            Offset::Checked { value, limit, line } => {
+                write!(f, "checked({}, {limit}, {line})", ExprDump(value, self.1))
+            }
+        }
+    }
+}
 
 impl fmt::Display for ExprDump<'_> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -199,8 +505,35 @@ impl fmt::Display for ExprDump<'_> {
             Expr::Const(Value::Str(s)) => write!(f, "{s:?}"),
             Expr::Const(v) => write!(f, "{v}"),
             Expr::Temp(id) => write!(f, "temp_{id}"),
-            Expr::Slot(slot) => write!(f, "{}", p.slots[*slot as usize].name),
-            Expr::Series(s) => write!(f, "{}", s.name()),
+            Expr::Local(id) => write!(f, "local{id}"),
+            Expr::Read { slot, offset } => match offset {
+                Offset::Const(n) if *n == 0.0 => write!(f, "{}", p.slots[*slot as usize].name),
+                o => write!(f, "{}[{}]", p.slots[*slot as usize].name, OffsetDump(o, p)),
+            },
+            Expr::Series { series, offset } => match offset {
+                Offset::Const(n) if *n == 0.0 => write!(f, "{}", series.name()),
+                o => write!(f, "{}[{}]", series.name(), OffsetDump(o, p)),
+            },
+            Expr::RecordRead { slot, offset, .. } => {
+                write!(
+                    f,
+                    "{}[{}]",
+                    p.slots[*slot as usize].name,
+                    OffsetDump(offset, p)
+                )
+            }
+            Expr::Record {
+                slot,
+                value,
+                offset,
+                ..
+            } => write!(
+                f,
+                "param({}, {}, {})",
+                ExprDump(value, p),
+                OffsetDump(offset, p),
+                p.slots[*slot as usize].name
+            ),
             Expr::BarState(s) => write!(f, "barstate.{}", s.name()),
             Expr::Unary { op, arg } => write!(f, "{}({})", op.name(), ExprDump(arg, p)),
             Expr::Binary { op, left, right } => write!(
@@ -210,6 +543,16 @@ impl fmt::Display for ExprDump<'_> {
                 op.name(),
                 ExprDump(right, p)
             ),
+            Expr::Native { op, left, right } => write!(
+                f,
+                "({} native{} {})",
+                ExprDump(left, p),
+                op.name(),
+                ExprDump(right, p)
+            ),
+            Expr::StrictEq { left, right } => {
+                write!(f, "({} === {})", ExprDump(left, p), ExprDump(right, p))
+            }
             Expr::Logical { and, left, right } => write!(
                 f,
                 "({} {} {})",
@@ -242,6 +585,34 @@ impl fmt::Display for ExprDump<'_> {
                 }
                 f.write_str(")")
             }
+            Expr::Block(body) => {
+                let mut text = String::new();
+                p.dump_body(body, 3, &mut text);
+                write!(f, "(() => {{\n{text}    }})()")
+            }
+            Expr::Tuple(items) => {
+                f.write_str("[")?;
+                for (i, item) in items.iter().enumerate() {
+                    if i > 0 {
+                        f.write_str(", ")?;
+                    }
+                    write!(f, "{}", ExprDump(item, p))?;
+                }
+                f.write_str("]")
+            }
+            Expr::ToTuple { value, arity } => {
+                write!(f, "toTuple({}, {arity})", ExprDump(value, p))
+            }
+            Expr::TupleGet { tuple, index } => write!(f, "{}[{index}]", ExprDump(tuple, p)),
+            Expr::AssignLocal { local, value } => {
+                write!(f, "(local{local} = {})", ExprDump(value, p))
+            }
+            Expr::SetSlot { slot, value } => write!(
+                f,
+                "set({}, {})",
+                p.slots[*slot as usize].name,
+                ExprDump(value, p)
+            ),
         }
     }
 }
