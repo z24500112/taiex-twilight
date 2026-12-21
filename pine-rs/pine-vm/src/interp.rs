@@ -2,11 +2,12 @@
 
 //! The interpreter and the bar loop (DESIGN.md §1.2, §2.4).
 
+use std::collections::HashMap;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use crate::bars::BarData;
-use crate::ir::{Body, CallSite, Expr, Offset, Program, Step, StmtKind};
+use crate::ir::{Body, CallSite, Capture, Expr, FuncId, Offset, Program, SlotId, Step, StmtKind};
 use crate::ops::{self, BinOp};
 use crate::plots::PlotStore;
 use crate::store::Store;
@@ -79,6 +80,19 @@ enum Flow {
     Return(Value),
 }
 
+/// The local frame of a user-function call path (`$.peekCtx()`,
+/// `PTS/Context.class.ts:996-1011`; DESIGN.md §2.5): created by the path's
+/// first call, kept and carried for the rest of the run.
+#[derive(Debug)]
+pub struct Frame {
+    pub func: FuncId,
+    /// The function's slots, in frame order.
+    pub stores: Vec<Store>,
+}
+
+/// The frame a call path's code runs in.
+const MAIN: u32 = u32::MAX;
+
 /// One run of a program over the bars.
 pub struct Vm<'p> {
     program: &'p Program,
@@ -89,6 +103,13 @@ pub struct Vm<'p> {
     /// string or `null`), not a series over the record.
     passed: Vec<bool>,
     locals: Vec<Value>,
+    /// The frames of the call paths, in creation order (`context.lctx`).
+    frames: Vec<Frame>,
+    /// `(caller's frame, call)` to the callee's frame: the interned call
+    /// paths (`parent + '|' + id`).
+    paths: HashMap<(u32, u32), u32>,
+    /// The frame of the code running now (`MAIN` for the script body).
+    frame: u32,
 }
 
 impl<'p> Vm<'p> {
@@ -99,12 +120,93 @@ impl<'p> Vm<'p> {
             stores: program
                 .slots
                 .iter()
-                .map(|s| Store::new(s.history))
+                .map(|s| Store::new(if s.func.is_none() { s.history } else { 0 }))
                 .collect(),
             temps: vec![Value::Undef; program.temps as usize],
             passed: vec![false; program.temps as usize],
             locals: vec![Value::Undef; program.locals as usize],
+            frames: Vec::new(),
+            paths: HashMap::new(),
+            frame: MAIN,
         }
+    }
+
+    /// The store of a slot: the script's, or the running frame's.
+    fn store(&self, slot: SlotId) -> &Store {
+        let info = &self.program.slots[slot as usize];
+        match info.func {
+            None => &self.stores[slot as usize],
+            Some(_) => &self.frames[self.frame as usize].stores[info.index as usize],
+        }
+    }
+
+    fn store_mut(&mut self, slot: SlotId) -> &mut Store {
+        let info = &self.program.slots[slot as usize];
+        match info.func {
+            None => &mut self.stores[slot as usize],
+            Some(_) => &mut self.frames[self.frame as usize].stores[info.index as usize],
+        }
+    }
+
+    /// `$.call(f, id, ...args)` (`web/pine-execution-build.ts:328-339`):
+    /// the callee runs in the frame of the path `caller | call`, binds the
+    /// captured outer values and its parameters
+    /// (`$.stockFunctionParameter`), and an `undefined` result is NaN.
+    fn call_user(&mut self, func: FuncId, call: u32, args: Vec<Value>) -> Result<Value, RunError> {
+        let program = self.program;
+        let function = &program.functions[func as usize];
+        let caller = self.frame;
+        let frame = match self.paths.get(&(caller, call)) {
+            Some(&f) => f,
+            None => {
+                let f = self.frames.len() as u32;
+                self.frames.push(Frame {
+                    func,
+                    stores: function
+                        .slots
+                        .iter()
+                        .map(|s| Store::new(program.slots[*s as usize].history))
+                        .collect(),
+                });
+                self.paths.insert((caller, call), f);
+                f
+            }
+        };
+        // The captures read the caller's view of the globals and the bar.
+        let mut captured = Vec::with_capacity(function.captures.len());
+        for (slot, capture) in &function.captures {
+            let (value, before_false) = match capture {
+                Capture::BarIndex => (Value::Num(self.state.idx as f64), false),
+                Capture::Global(g) => {
+                    let store = &self.stores[*g as usize];
+                    let value = if store.created() {
+                        store.current().clone()
+                    } else {
+                        Value::Undef
+                    };
+                    (value, store.created() && store.before_start_is_false())
+                }
+            };
+            captured.push((*slot, value, before_false));
+        }
+        self.frame = frame;
+        for (slot, value, before_false) in captured {
+            self.store_mut(slot).bind(value, before_false);
+        }
+        for (slot, value) in function.params.iter().zip(args) {
+            self.store_mut(*slot).bind(value, false);
+        }
+        let result = self.exec(&function.body);
+        self.frame = caller;
+        Ok(match result? {
+            Flow::Return(Value::Undef) | Flow::Normal | Flow::Break | Flow::Continue => Value::NA,
+            Flow::Return(v) => v,
+        })
+    }
+
+    /// The frames of the call paths, in creation order, for the L2 trace.
+    pub fn frames(&self) -> &[Frame] {
+        &self.frames
     }
 
     /// Runs every bar, first to last.
@@ -119,9 +221,15 @@ impl<'p> Vm<'p> {
             self.state.idx = idx;
             self.exec(&self.program.main)?;
             after_bar(self);
-            // The carry (`PTS/PineTS.class.ts:1387-1410`, §4 T16).
+            // The carry (`PTS/PineTS.class.ts:1387-1410`, §4 T16), every
+            // frame included.
             for store in &mut self.stores {
                 store.carry();
+            }
+            for frame in &mut self.frames {
+                for store in &mut frame.stores {
+                    store.carry();
+                }
             }
         }
         Ok(())
@@ -139,7 +247,7 @@ impl<'p> Vm<'p> {
                         let value = self.eval(expr)?;
                         let passed = matches!(value, Value::Str(_) | Value::Null);
                         if !passed {
-                            self.stores[*slot as usize].record(value.clone());
+                            self.store_mut(*slot).record(value.clone());
                         }
                         self.passed[*temp as usize] = passed;
                         self.temps[*temp as usize] = value;
@@ -149,17 +257,17 @@ impl<'p> Vm<'p> {
             match &stmt.kind {
                 StmtKind::Init { slot, value } => {
                     let value = self.eval(value)?;
-                    self.stores[*slot as usize].init(value);
+                    self.store_mut(*slot).init(value);
                 }
                 StmtKind::InitVar { slot, value } => {
                     let value = self.eval(value)?;
-                    self.stores[*slot as usize].init_var(value);
+                    self.store_mut(*slot).init_var(value);
                 }
                 StmtKind::InitVarLoop { slot, value } => {
-                    let store = &self.stores[*slot as usize];
+                    let store = self.store(*slot);
                     if !store.created() || store.pending {
                         let result = self.eval(value)?;
-                        let store = &mut self.stores[*slot as usize];
+                        let store = self.store_mut(*slot);
                         match result {
                             Value::Tuple(items) => store
                                 .resolve_pending(items.first().cloned().unwrap_or(Value::Undef)),
@@ -172,13 +280,13 @@ impl<'p> Vm<'p> {
                 }
                 StmtKind::Set { slot, value } => {
                     let value = self.eval(value)?;
-                    self.stores[*slot as usize].set(value);
+                    self.store_mut(*slot).set(value);
                 }
                 StmtKind::SetLocal { local, value } => {
                     let value = self.eval(value)?;
                     self.locals[*local as usize] = value;
                 }
-                StmtKind::Destroy { slot } => self.stores[*slot as usize].destroy(),
+                StmtKind::Destroy { slot } => self.store_mut(*slot).destroy(),
                 StmtKind::Expr(expr) => {
                     self.eval(expr)?;
                 }
@@ -305,7 +413,7 @@ impl<'p> Vm<'p> {
             Expr::Local(id) => self.locals[*id as usize].clone(),
             Expr::Read { slot, offset } => {
                 let k = self.offset(offset)?;
-                self.stores[*slot as usize].get(k)
+                self.store(*slot).get(k)
             }
             Expr::Series { series, offset } => {
                 let k = self.offset(offset)?;
@@ -322,7 +430,7 @@ impl<'p> Vm<'p> {
                 if self.passed[*temp as usize] {
                     self.temps[*temp as usize].clone()
                 } else {
-                    let store = &self.stores[*slot as usize];
+                    let store = self.store(*slot);
                     let before = if matches!(store.current(), Value::Bool(_)) {
                         Value::Bool(false)
                     } else {
@@ -347,7 +455,7 @@ impl<'p> Vm<'p> {
                     } else {
                         Value::NA
                     };
-                    let store = &mut self.stores[*slot as usize];
+                    let store = self.store_mut(*slot);
                     store.record(v);
                     store.get_with(k, &before)
                 }
@@ -442,8 +550,15 @@ impl<'p> Vm<'p> {
             }
             Expr::SetSlot { slot, value } => {
                 let v = self.eval(value)?;
-                self.stores[*slot as usize].set(v);
+                self.store_mut(*slot).set(v);
                 Value::Undef
+            }
+            Expr::CallUser { func, call, args } => {
+                let mut values = Vec::with_capacity(args.len());
+                for arg in args {
+                    values.push(self.eval(arg)?);
+                }
+                self.call_user(*func, *call, values)?
             }
         })
     }
@@ -534,6 +649,8 @@ mod tests {
                 name: "glb1_s".into(),
                 kind: SlotKind::Let,
                 history: 0,
+                func: None,
+                index: 0,
             }],
             ..Program::default()
         };

@@ -16,17 +16,24 @@
 //!   reads anywhere is read by its statement;
 //! - `break`/`continue` are live when their loop is (they do not make it
 //!   live), and then make their enclosing `if`s live;
-//! - hoisted temporaries are units of their own (read by their statement).
+//! - hoisted temporaries are units of their own (read by their statement);
+//! - a user-function call (`$.call`) is an effect, and the bodies of the
+//!   functions a live call reaches are pruned the same way, their `return`s
+//!   being effects (M2 phase 4, probe: an unused `var` in a function body
+//!   is removed).
 //!
 //! Phase 7 extends the purity table with the other built-ins and drawings.
 
-use pine_vm::ir::{Body, Expr, Offset, Program, Step, Stmt, StmtKind};
+use pine_vm::ir::{Body, Capture, Expr, Offset, Program, Step, Stmt, StmtKind};
+use pine_vm::{BuiltinSeries, Value};
 
 #[derive(Default)]
 struct Live {
     slots: Vec<bool>,
     locals: Vec<bool>,
     temps: Vec<bool>,
+    /// User functions called from live code.
+    functions: Vec<bool>,
     changed: bool,
 }
 
@@ -48,19 +55,41 @@ fn is(set: &[bool], i: u32) -> bool {
 struct Analysis<'a> {
     live: Live,
     is_plot: &'a dyn Fn(u32) -> bool,
+    /// `na`, `nz`, `int`, `float`, `bool`: in a `for` header they are
+    /// written `$.get(int, 0)(...)`, a call the analysis cannot see into
+    /// (§4 T85).
+    is_plain: &'a dyn Fn(u32) -> bool,
 }
 
 /// Deletes the statements no output depends on.
 pub fn remove_dead_code(program: &mut Program) {
     let sites = &program.sites;
     let is_plot = |site: u32| &*sites[site as usize].name == "plot";
+    let is_plain = |site: u32| {
+        matches!(
+            &*sites[site as usize].name,
+            "na" | "nz" | "int" | "float" | "bool"
+        )
+    };
     let mut analysis = Analysis {
         live: Live::default(),
         is_plot: &is_plot,
+        is_plain: &is_plain,
     };
     loop {
         analysis.live.changed = false;
         analysis.body(&program.main, false);
+        for (i, f) in program.functions.iter().enumerate() {
+            if is(&analysis.live.functions, i as u32) {
+                // The entry captures read their globals on every call.
+                for (_, capture) in &f.captures {
+                    if let Capture::Global(g) = capture {
+                        mark(&mut analysis.live.slots, *g, &mut analysis.live.changed);
+                    }
+                }
+                analysis.body(&f.body, false);
+            }
+        }
         if !analysis.live.changed {
             break;
         }
@@ -68,6 +97,11 @@ pub fn remove_dead_code(program: &mut Program) {
     let mut main = std::mem::take(&mut program.main);
     analysis.prune(&mut main, false);
     program.main = main;
+    for f in &mut program.functions {
+        let mut body = std::mem::take(&mut f.body);
+        analysis.prune(&mut body, false);
+        f.body = body;
+    }
 }
 
 impl Analysis<'_> {
@@ -84,14 +118,21 @@ impl Analysis<'_> {
         if alive {
             self.own_reads(stmt);
         }
-        // The statement's hoisted temporaries: live when read.
+        // The statement's hoisted temporaries: units of their own, live
+        // when read or when they have an effect (`const temp_1 =
+        // $.stockHistoryOffset(...)` stays when its statement goes).
         for step in &stmt.prelude {
-            let (temp, expr) = match step {
-                Step::Temp { id, expr } => (*id, expr),
-                Step::Record { temp, expr, .. } => (*temp, expr),
-            };
-            if alive || is(&self.live.temps, temp) {
+            let (temp, expr) = step_parts(step);
+            if is(&self.live.temps, temp) {
                 self.reads(expr);
+            } else if self.has_effect(expr) {
+                // Kept for its effect alone: only the hoisted units that
+                // hold the effect stay (`effect_parts`).
+                let mut parts = Vec::new();
+                self.effect_parts(expr, &mut parts);
+                for part in &parts {
+                    self.part_reads(part);
+                }
             }
         }
         match &stmt.kind {
@@ -137,16 +178,21 @@ impl Analysis<'_> {
         }
     }
 
-    /// Whether a statement is live with what is known to be read so far.
+    /// Whether a hoisted step is live.
+    fn step_live(&self, step: &Step) -> bool {
+        let (temp, expr) = step_parts(step);
+        is(&self.live.temps, temp) || self.has_effect(expr)
+    }
+
+    /// Whether a statement or one of its hoisted steps stays.
+    fn keeps(&self, stmt: &Stmt, in_live_loop: bool) -> bool {
+        self.is_live(stmt, in_live_loop) || stmt.prelude.iter().any(|s| self.step_live(s))
+    }
+
+    /// Whether a statement itself is live with what is known to be read so
+    /// far (its hoisted steps are units of their own).
     fn is_live(&self, stmt: &Stmt, in_live_loop: bool) -> bool {
         let live = &self.live;
-        let prelude = stmt.prelude.iter().any(|step| match step {
-            Step::Temp { id, expr } => is(&live.temps, *id) || self.has_effect(expr),
-            Step::Record { temp, expr, .. } => is(&live.temps, *temp) || self.has_effect(expr),
-        });
-        if prelude {
-            return true;
-        }
         match &stmt.kind {
             StmtKind::Init { slot, value }
             | StmtKind::InitVar { slot, value }
@@ -173,9 +219,9 @@ impl Analysis<'_> {
             }
             // A loop's own `break`s do not make it live.
             StmtKind::For(f) => {
-                self.has_effect(&f.from)
-                    || self.has_effect(&f.to)
-                    || f.step.as_ref().is_some_and(|s| self.has_effect(s))
+                self.header_effect(&f.from)
+                    || self.header_effect(&f.to)
+                    || f.step.as_ref().is_some_and(|s| self.header_effect(s))
                     || self.any_live(&f.body, false)
             }
             StmtKind::While { test, body } => self.has_effect(test) || self.any_live(body, false),
@@ -183,7 +229,63 @@ impl Analysis<'_> {
     }
 
     fn any_live(&self, body: &Body, in_live_loop: bool) -> bool {
-        body.stmts.iter().any(|s| self.is_live(s, in_live_loop))
+        body.stmts.iter().any(|s| self.keeps(s, in_live_loop))
+    }
+
+    /// The parts of a hoisted step that the JavaScript engine keeps when
+    /// only their effect is needed: each argument of a built-in is a
+    /// `$.param` record of its own, and the computed offset of an argument
+    /// `x[i]` is hoisted apart (`const temp = $.stockHistoryOffset(...)`,
+    /// then a pure `$.param(x, temp)`), so the history read itself goes and
+    /// only the offset check stays.
+    fn effect_parts<'e>(&self, e: &'e Expr, out: &mut Vec<Part<'e>>) {
+        match e {
+            Expr::Call { site, args, .. } if !(self.is_plot)(*site) => {
+                for a in args {
+                    if self.has_effect(a) {
+                        self.effect_parts(a, out);
+                    }
+                }
+            }
+            Expr::Read {
+                offset: o @ Offset::Checked { value, .. },
+                ..
+            }
+            | Expr::Series {
+                offset: o @ Offset::Checked { value, .. },
+                ..
+            }
+            | Expr::RecordRead {
+                offset: o @ Offset::Checked { value, .. },
+                ..
+            } if !self.has_effect(value) => out.push(Part::Check(o)),
+            _ => out.push(Part::Whole(e)),
+        }
+    }
+
+    fn part_reads(&mut self, part: &Part<'_>) {
+        match part {
+            Part::Whole(e) => self.reads(e),
+            Part::Check(Offset::Checked { value, .. }) => self.reads(value),
+            Part::Check(Offset::Const(_)) => {}
+        }
+    }
+
+    /// `hasEffects` of a `for` header, where `na`/`nz`/`int`/`float`/
+    /// `bool` calls are `$.get(int, 0)(...)`: unknown calls, effects.
+    fn header_effect(&self, e: &Expr) -> bool {
+        if self.has_effect(e) {
+            return true;
+        }
+        let mut found = false;
+        visit(e, &mut |x| {
+            if let Expr::Call { site, .. } = x {
+                if (self.is_plain)(*site) {
+                    found = true;
+                }
+            }
+        });
+        found
     }
 
     /// `hasEffects` for the expressions of phases 1 to 3.
@@ -191,7 +293,7 @@ impl Analysis<'_> {
         let mut found = false;
         visit(e, &mut |x| match x {
             Expr::Call { site, .. } if (self.is_plot)(*site) => found = true,
-            Expr::Block(_) => found = true,
+            Expr::Block(_) | Expr::CallUser { .. } => found = true,
             Expr::Read { offset, .. }
             | Expr::Series { offset, .. }
             | Expr::RecordRead { offset, .. }
@@ -214,6 +316,7 @@ impl Analysis<'_> {
                 slots,
                 locals,
                 temps,
+                functions,
                 changed,
             } = &mut self.live;
             visit(e, &mut |x| match x {
@@ -226,6 +329,7 @@ impl Analysis<'_> {
                 }
                 Expr::Local(l) | Expr::AssignLocal { local: l, .. } => mark(locals, *l, changed),
                 Expr::Temp(t) => mark(temps, *t, changed),
+                Expr::CallUser { func, .. } => mark(functions, *func, changed),
                 Expr::Block(body) => blocks.push(&**body),
                 _ => {}
             });
@@ -244,6 +348,17 @@ impl Analysis<'_> {
                 }
             }
             self.own_reads(stmt);
+            // `referenceKeys` sees the targets of `$.set` too: a variable
+            // assigned inside a kept IIFE stays (M2 phase 4, fuzzer).
+            match &stmt.kind {
+                StmtKind::Set { slot, .. } | StmtKind::Destroy { slot } => {
+                    mark(&mut self.live.slots, *slot, &mut self.live.changed)
+                }
+                StmtKind::SetLocal { local, .. } => {
+                    mark(&mut self.live.locals, *local, &mut self.live.changed)
+                }
+                _ => {}
+            }
             match &stmt.kind {
                 StmtKind::If {
                     then, otherwise, ..
@@ -263,8 +378,36 @@ impl Analysis<'_> {
     /// Deletes the dead statements (not inside IIFEs). A loop that stays is
     /// live, so its `break`s stay.
     fn prune(&self, body: &mut Body, in_live_loop: bool) {
-        body.stmts.retain(|s| self.is_live(s, in_live_loop));
+        body.stmts.retain(|s| self.keeps(s, in_live_loop));
         for stmt in &mut body.stmts {
+            // Steps kept for their effect alone keep only the units that
+            // hold it, in order (a tuple of them, its value unused).
+            let prelude = std::mem::take(&mut stmt.prelude);
+            for step in prelude {
+                let (temp, expr) = step_parts(&step);
+                if is(&self.live.temps, temp) {
+                    stmt.prelude.push(step);
+                } else if self.has_effect(expr) {
+                    let mut parts = Vec::new();
+                    self.effect_parts(expr, &mut parts);
+                    if let [Part::Whole(whole)] = parts[..] {
+                        if std::ptr::eq(whole, expr) {
+                            // The whole step is the effect (`plot`).
+                            stmt.prelude.push(step);
+                            continue;
+                        }
+                    }
+                    let parts = parts.into_iter().map(Part::into_expr).collect();
+                    stmt.prelude.push(Step::Temp {
+                        id: temp,
+                        expr: Expr::Tuple(parts),
+                    });
+                }
+            }
+            if !self.is_live(stmt, in_live_loop) {
+                stmt.kind = StmtKind::Expr(Expr::Const(Value::Undef));
+                continue;
+            }
             match &mut stmt.kind {
                 StmtKind::If {
                     then, otherwise, ..
@@ -279,6 +422,33 @@ impl Analysis<'_> {
                 _ => {}
             }
         }
+    }
+}
+
+/// What a step kept for its effect alone keeps.
+enum Part<'e> {
+    Whole(&'e Expr),
+    /// `$.stockHistoryOffset(...)` alone: a read of `bar_index` at the same
+    /// checked offset performs the check without reading anything else.
+    Check(&'e Offset),
+}
+
+impl Part<'_> {
+    fn into_expr(self) -> Expr {
+        match self {
+            Part::Whole(e) => e.clone(),
+            Part::Check(o) => Expr::Series {
+                series: BuiltinSeries::BarIndex,
+                offset: o.clone(),
+            },
+        }
+    }
+}
+
+fn step_parts(step: &Step) -> (u32, &Expr) {
+    match step {
+        Step::Temp { id, expr } => (*id, expr),
+        Step::Record { temp, expr, .. } => (*temp, expr),
     }
 }
 
@@ -317,7 +487,7 @@ fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
             visit(then, f);
             visit(otherwise, f);
         }
-        Expr::Call { args, .. } | Expr::Tuple(args) => {
+        Expr::Call { args, .. } | Expr::Tuple(args) | Expr::CallUser { args, .. } => {
             for a in args {
                 visit(a, f);
             }

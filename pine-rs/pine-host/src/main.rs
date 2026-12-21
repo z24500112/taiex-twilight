@@ -14,8 +14,9 @@
 //! model) ahead of each `model`, `--timing` adds `{kind:'__timing', ...}`
 //! (microseconds spent compiling, running, building the model) ahead of
 //! `done`, `--trace` adds `{kind:'__trace', bars}` (the L2 trace: after each
-//! bar, `[name, value]` of every global variable that exists) ahead of
-//! `model`; all for the comparison harness (`pine-rs/tools/diff-run.mjs`). The
+//! bar, `[name, value]` of every global variable that exists, then of the
+//! variables of the user-function frames as `@k.name`, `k` counting in
+//! creation order the frames that hold one) ahead of `model`; all for the comparison harness (`pine-rs/tools/diff-run.mjs`). The
 //! message `{kind:'__ir', id, source}` is answered with the compiled program
 //! (`{hoisted, dump}`, `pine-rs/tools/schedule-phase1.mjs`).
 //! A script using what this engine does not support yet is answered with
@@ -217,7 +218,8 @@ fn execute(message: &JsonValue, options: &Options, out: &mut impl Write) {
     let anchor = bars.first().map(|b: &Bar| b.time);
     let run_started = Instant::now();
     let mut vm = Vm::new(&program, BarData::new(bars));
-    // The L2 trace: every global variable that exists, after each bar.
+    // The L2 trace: every global variable that exists, after each bar
+    // (then the frames, below).
     let traced: Vec<(usize, &str)> = program
         .slots
         .iter()
@@ -233,7 +235,7 @@ fn execute(message: &JsonValue, options: &Options, out: &mut impl Write) {
         .collect();
     let mut trace: Vec<Json> = Vec::new();
     let outcome = vm.run_with(|vm| {
-        if traced.is_empty() {
+        if !options.trace {
             return;
         }
         let mut bar: Vec<(&str, Json)> = traced
@@ -242,11 +244,33 @@ fn execute(message: &JsonValue, options: &Options, out: &mut impl Write) {
             .map(|(i, name)| (*name, Json::from(vm.stores()[*i].current())))
             .collect();
         bar.sort_by(|a, b| a.0.cmp(b.0));
-        trace.push(Json::Arr(
-            bar.into_iter()
-                .map(|(name, v)| Json::Arr(vec![Json::from(name), v]))
-                .collect(),
-        ));
+        let mut entries: Vec<Json> = bar
+            .into_iter()
+            .map(|(name, v)| Json::Arr(vec![Json::from(name), v]))
+            .collect();
+        // The frames of the call paths (`context.lctx`), in creation order,
+        // numbered among those holding a traced variable: `@k.name`.
+        let mut rank = 0;
+        for frame in vm.frames() {
+            let function = &program.functions[frame.func as usize];
+            let mut found = false;
+            for (store, slot) in frame.stores.iter().zip(&function.slots) {
+                let info = &program.slots[*slot as usize];
+                let Some(name) = traced_frame_name(&info.name) else {
+                    continue;
+                };
+                if info.kind == pine_vm::ir::SlotKind::Record || !store.created() {
+                    continue;
+                }
+                found = true;
+                entries.push(Json::Arr(vec![
+                    Json::from(format!("@{rank}.{name}").as_str()),
+                    Json::from(store.current()),
+                ]));
+            }
+            rank += usize::from(found);
+        }
+        trace.push(Json::Arr(entries));
     });
     let ran = run_started.elapsed();
     send(out, &logs());
@@ -285,4 +309,24 @@ fn execute(message: &JsonValue, options: &Options, out: &mut impl Write) {
         );
     }
     send(out, &Json::obj().with("kind", "done"));
+}
+
+/// The name a frame variable is traced under: `$argument_k` (and the entry
+/// captures) as is, a function-level `fnN_x` as `x`; block slots, tuple
+/// temporaries and `once` flags are not traced (`engine-oracle.cjs`).
+fn traced_frame_name(name: &str) -> Option<&str> {
+    if name.starts_with("$argument_") {
+        return Some(name);
+    }
+    let rest = name.strip_prefix("fn")?;
+    let digits = rest.bytes().take_while(u8::is_ascii_digit).count();
+    let local = rest[digits..].strip_prefix('_')?;
+    if digits == 0
+        || local.starts_with("temp_")
+        || local.contains("___once_")
+        || local.contains("__loopValue")
+    {
+        return None;
+    }
+    Some(local)
 }

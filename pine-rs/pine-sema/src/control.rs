@@ -36,6 +36,13 @@ pub(crate) enum Tail {
     /// `return <value>` of an IIFE whose value is discarded (a switch
     /// statement): a raw built-in series does not matter there.
     Discard,
+    /// `return <value>` of a user function (`func.rs`): an assignment
+    /// returns its variable (`$.set(x, v); return $.get(x, 0)`).
+    Function,
+    /// The body of a loop ending a user function: the value goes to its
+    /// `__loopValue` slot (`$.set(lv, v)`; after an assignment or a
+    /// declaration, `$.set(lv, $.get(x, 0))`).
+    LoopValue(u32),
 }
 
 /// The values of the tails of an if/switch, their types and whether any is
@@ -84,7 +91,7 @@ impl Lowering {
     /// (`generateNestedIfWithAssignments`/`generateNestedIfWithReturns`): an
     /// expression is assigned or returned, an `if` statement gets the same
     /// treatment in each branch, anything else is a statement.
-    fn tail_statements(
+    pub(crate) fn tail_statements(
         &mut self,
         stmts: &[ast::Stmt],
         tail: Tail,
@@ -97,8 +104,104 @@ impl Lowering {
                 self.statement(stmt, body)?;
                 continue;
             }
+            if let Tail::LoopValue(lv) = tail {
+                let value = match &stmt.kind {
+                    AstStmt::Expr(e) => {
+                        let v = self.value(e, Cx::STATEMENT, false)?;
+                        if v.raw {
+                            return Err(unsupported(
+                                "a built-in series object as a loop's value",
+                                e.pos,
+                            ));
+                        }
+                        tails.types.push(v.ty);
+                        v.expr
+                    }
+                    AstStmt::Assign(_) | AstStmt::VarDecl(_) => {
+                        let name = match &stmt.kind {
+                            AstStmt::Assign(a) => match &a.target.kind {
+                                ExprKind::Ident { name, .. } => name.clone(),
+                                _ => String::new(),
+                            },
+                            AstStmt::VarDecl(d) if d.declarators.len() == 1 => {
+                                d.declarators[0].name.text.clone()
+                            }
+                            _ => {
+                                return Err(unsupported(
+                                    "several declarations ending a loop",
+                                    stmt.start,
+                                ))
+                            }
+                        };
+                        self.statement(stmt, body)?;
+                        let Some(Binding::Slot { slot, ty, .. }) = self.lookup(&name).cloned()
+                        else {
+                            return Err(unsupported(
+                                format!("a loop of a function ending with \"{name}\""),
+                                stmt.start,
+                            ));
+                        };
+                        tails.types.push(ty);
+                        Expr::Read {
+                            slot,
+                            offset: Offset::Const(0.0),
+                        }
+                    }
+                    AstStmt::If(inner) => {
+                        let mut records = Vec::new();
+                        let kind = self.if_chain(inner, tail, tails, &mut records, true)?;
+                        self.push_records(records);
+                        self.finish(kind, stmt.line, body);
+                        continue;
+                    }
+                    _ => {
+                        return Err(unsupported(
+                            "this statement ending a loop of a function",
+                            stmt.start,
+                        ))
+                    }
+                };
+                self.finish(StmtKind::Set { slot: lv, value }, stmt.line, body);
+                continue;
+            }
+            if tail == Tail::Function {
+                match &stmt.kind {
+                    AstStmt::Expr(e) => {
+                        let value = self.function_value(e, tails, true)?;
+                        self.finish(StmtKind::Return(value), stmt.line, body);
+                        continue;
+                    }
+                    AstStmt::Assign(a) => {
+                        self.statement(stmt, body)?;
+                        let name = match &a.target.kind {
+                            ExprKind::Ident { name, .. } => name.clone(),
+                            _ => String::new(),
+                        };
+                        self.return_slot(&name, a.target.pos, stmt.line, body, tails)?;
+                        continue;
+                    }
+                    _ => {}
+                }
+            }
             match &stmt.kind {
                 AstStmt::Expr(e) => {
+                    if tail == Tail::Discard && self.bare_records {
+                        self.bare_record_names(e);
+                    }
+                    // In a function, a switch statement's arm returning
+                    // `x[k]` returns a record of `x` (no entry capture;
+                    // §4 T74, probe); the value is discarded.
+                    if tail == Tail::Discard && self.funcs.current.is_some() {
+                        if let ExprKind::Index { object, index } = &e.pinets_node().kind {
+                            let mut ignored = Tails::default();
+                            if let Some(expr) =
+                                self.returned_history(object, index, e.pos, &mut ignored, false)?
+                            {
+                                self.finish(StmtKind::Return(expr), stmt.line, body);
+                                continue;
+                            }
+                        }
+                    }
                     tails.js.push(self.js_type(e));
                     let v = self.value(e, Cx::STATEMENT, tail == Tail::Return)?;
                     let tail = if tail == Tail::Discard {
@@ -128,7 +231,9 @@ impl Lowering {
                             tails.raw |= v.raw;
                             self.finish(StmtKind::Return(v.expr), stmt.line, body);
                         }
-                        Tail::None | Tail::Discard => unreachable!(),
+                        Tail::None | Tail::Discard | Tail::Function | Tail::LoopValue(_) => {
+                            unreachable!()
+                        }
                     }
                 }
                 AstStmt::If(inner) => {
@@ -148,7 +253,7 @@ impl Lowering {
                         let value = self.assignment_value(a, stmt.start)?;
                         self.finish(StmtKind::Return(value), stmt.line, body);
                     }
-                    Tail::None => unreachable!(),
+                    Tail::None | Tail::Function | Tail::LoopValue(_) => unreachable!(),
                 },
                 AstStmt::VarDecl(_) | AstStmt::Tuple(_) | AstStmt::Sequence(_) => {
                     return Err(unsupported(
@@ -192,6 +297,45 @@ impl Lowering {
             },
             _ => unreachable!(),
         })
+    }
+
+    /// §4 T83: the discarded value of a switch statement's arm that is a
+    /// history record `(e)[k]` keeps the names of `e` bare: the sandbox
+    /// refuses the first variable (not a JavaScript local or parameter).
+    fn bare_record_names(&mut self, e: &ast::Expr) {
+        let ExprKind::Index { object, index } = &e.pinets_node().kind else {
+            return;
+        };
+        let object = object.pinets_node();
+        // `x[i]` with a tagged offset stays a computed member there.
+        if let ExprKind::Ident { name, .. } = &object.kind {
+            let limit = if self.lookup(name).is_none()
+                && crate::lower::PRICE_SERIES.contains(&name.as_str())
+            {
+                10000
+            } else {
+                5000
+            };
+            if crate::lower::literal_offset(index, limit).is_none() {
+                self.sandbox_error("dynamic computed member access is not allowed");
+            }
+            return;
+        }
+        if matches!(
+            object.kind,
+            ExprKind::Ident { .. }
+                | ExprKind::Member { .. }
+                | ExprKind::Number { .. }
+                | ExprKind::Bool(_)
+                | ExprKind::String { .. }
+                | ExprKind::Color { .. }
+                | ExprKind::Index { .. }
+        ) {
+            return;
+        }
+        if let Some(name) = self.first_slot_name(object) {
+            self.sandbox_error(format!("Undeclared identifier \"{name}\""));
+        }
     }
 
     pub(crate) fn push_records(&mut self, records: Vec<Step>) {
@@ -251,7 +395,7 @@ impl Lowering {
     /// into the current prelude; each `else if` is an `else` block holding
     /// the next `if` with its own prelude, except for history records,
     /// which go ahead of the whole statement (`records`, §1.5 rule 5).
-    fn if_chain(
+    pub(crate) fn if_chain(
         &mut self,
         s: &ast::IfStmt,
         tail: Tail,
@@ -557,6 +701,10 @@ impl Lowering {
         };
         let mut tails = Tails::default();
         let mut arm_types: Vec<Option<Ty>> = Vec::new();
+        // §4 T83: a switch statement's arms (not at a function's top level)
+        // return a history record's expression with bare names.
+        let function_top = self.funcs.current.is_some() && self.scopes.len() == 2;
+        let saved_bare = std::mem::replace(&mut self.bare_records, statement && !function_top);
         let body = self.iife(Storage::Local, |me| {
             let mut body = Body::default();
             // The discriminant and every arm's test, hoisted at the start.
@@ -637,6 +785,7 @@ impl Lowering {
                     },
                 });
             }
+            me.bare_records = false;
             body.stmts.extend(chain.expect("arms").stmts);
             if sw.cases.iter().all(|c| c.test.is_some()) {
                 let default = switch_default(sw, &arm_types);
@@ -647,7 +796,9 @@ impl Lowering {
                 });
             }
             Ok(body)
-        })?;
+        });
+        self.bare_records = saved_bare;
+        let body = body?;
         Ok(Valued {
             expr: Expr::Block(Box::new(body)),
             ty: tails.ty(),
@@ -798,7 +949,7 @@ impl Lowering {
         }
     }
 
-    fn raw_operand(&self, e: &ast::Expr) -> bool {
+    pub(crate) fn raw_operand(&self, e: &ast::Expr) -> bool {
         let e = e.pinets_node();
         if !self.mentions_builtin(e) {
             return true;
@@ -843,7 +994,7 @@ impl Lowering {
     }
 
     /// The loop itself; `body` lowers the body's statements.
-    fn for_loop(
+    pub(crate) fn for_loop(
         &mut self,
         f: &ast::ForRange,
         storage: Storage,
@@ -858,6 +1009,19 @@ impl Lowering {
             ));
         }
         let header = |me: &mut Self, e: &ast::Expr| -> Result<(Expr, Ty), CompileError> {
+            // `na(x)` there is `$.get(na, 0)(x)`: the na helper is not a
+            // function (`$.get(...) is not a function`, §4 T85).
+            let mut na_call = false;
+            crate::walk::expression(e, &mut |x| {
+                if let ExprKind::Call { callee, .. } = &x.kind {
+                    if crate::lower::callee_name(callee).as_deref() == Some("na") {
+                        na_call = true;
+                    }
+                }
+            });
+            if na_call {
+                return Err(unsupported("na() in a for loop header", e.pos));
+            }
             let saved = std::mem::replace(&mut me.no_records, true);
             let r = me.expr(&reassociate(e), Cx::HEADER);
             me.no_records = saved;
@@ -922,7 +1086,7 @@ impl Lowering {
         })
     }
 
-    fn while_loop(
+    pub(crate) fn while_loop(
         &mut self,
         w: &ast::While,
         storage: Storage,
@@ -1164,13 +1328,33 @@ impl Lowering {
             seen.push(&n.text);
         }
         let init = t.init.pinets_node();
-        if !matches!(init.kind, ExprKind::If(_) | ExprKind::Switch(_)) {
-            return Err(unsupported("a tuple from this expression", t.init.pos));
-        }
-        let saved = self.tuple_types.replace(Vec::new());
-        let v = self.value(init, Cx::STATEMENT, false);
-        let literals = std::mem::replace(&mut self.tuple_types, saved).unwrap_or_default();
-        let v = v?;
+        // `[a, b] = f(x)`: the function returns `[[a, b]]`.
+        let user = match &init.kind {
+            ExprKind::Call { callee, args, .. } => {
+                match crate::lower::callee_name(callee).filter(|n| self.funcs.declared(n)) {
+                    Some(name) => Some(self.user_call(init, &name, args, Cx::STATEMENT)?),
+                    None => None,
+                }
+            }
+            _ => None,
+        };
+        let (v, literals) = if let Some(call) = user {
+            let Some(types) = call.tuple else {
+                return Err(unsupported(
+                    "a tuple from a function that returns no tuple",
+                    t.init.pos,
+                ));
+            };
+            (Valued::plain((call.expr, Ty::Unknown)), vec![types])
+        } else {
+            if !matches!(init.kind, ExprKind::If(_) | ExprKind::Switch(_)) {
+                return Err(unsupported("a tuple from this expression", t.init.pos));
+            }
+            let saved = self.tuple_types.replace(Vec::new());
+            let v = self.value(init, Cx::STATEMENT, false);
+            let literals = std::mem::replace(&mut self.tuple_types, saved).unwrap_or_default();
+            (v?, literals)
+        };
         if v.raw {
             return Err(unsupported(
                 "a tuple from a built-in series returned by a switch or if",

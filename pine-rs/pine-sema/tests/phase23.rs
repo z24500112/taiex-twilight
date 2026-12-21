@@ -268,15 +268,46 @@ fn a_kept_initialiser_keeps_the_assignments_of_its_variable() {
 }
 
 #[test]
-fn a_computed_offset_naming_a_variable_inside_a_record_is_refused() {
-    // DESIGN.md §4 T72: the JavaScript engine usually fails to compile it,
-    // not always.
-    let source = "//@version=6\nindicator(\"T\")\nv1 = close\nx = (2 * time[math.abs(v1) % 6])[1]\nplot(x)\n";
-    assert!(compile(source).unwrap_err().is_unsupported());
-    assert!(
-        compile("//@version=6\nindicator(\"T\")\nx = (2 * time[bar_index % 6])[1]\nplot(x)\n")
-            .is_ok()
+fn time_with_a_computed_offset_inside_a_param_record_names_bare_variables() {
+    // DESIGN.md §4 T72 (fuzzer, script 1173 of seed 22): inside the
+    // expression of a `$.param`/`math.param` record (a call's argument below
+    // its root, a history record), `time[i]` and `time_close[i]` keep the
+    // Pine variables of a computed offset as bare names, which the sandbox
+    // does not know; `close[i]`, loop counters and the argument itself are
+    // fine.
+    let failing = [
+        "v1 = close\nx = (2 * time[math.abs(v1) % 6])[1]\nplot(x)",
+        "k = bar_index\nx = math.max(time[k % 6] + 1, 1)\nplot(x)",
+        "k = bar_index\nx = nz(-time_close[k])\nplot(x)",
+    ];
+    for body in failing {
+        let source = format!("//@version=6\nindicator(\"T\")\n{body}\n");
+        let err = compile(&source).unwrap_err().to_string();
+        assert!(err.starts_with("Undeclared identifier \""), "{body}: {err}");
+    }
+    for body in [
+        "x = (2 * time[bar_index % 6])[1]\nplot(x)",
+        "k = bar_index\nx = (2 * close[k % 6])[1]\nplot(x)",
+        "k = bar_index\nx = math.max(time[k % 6], 1)\nplot(x)",
+        "x = 0.0\nfor i = 0 to 1\n    x += nz(time[i % 6] + 1)\nplot(x)",
+    ] {
+        let source = format!("//@version=6\nindicator(\"T\")\n{body}\n");
+        assert!(compile(&source).is_ok(), "{body}");
+    }
+}
+
+#[test]
+fn an_iife_counter_in_an_offset_inside_a_record_is_itself() {
+    // DESIGN.md §4 T60 (fuzzer, script 1536 of seed 22): `$.get($.let.j, 0)`
+    // (undefined, offset 0) only outside `param` records; inside a record's
+    // expression or a call's argument the counter is itself.
+    let plots = run(
+        "v4 = close * 1.0\ns = 0.0\nfor i = 0 to 2\n    s += (v4[i] * 2)[1]\nlv = for j = 0 to 2\n    (v4[j] * 2)[1]\nlw = for j = 0 to 2\n    v4[j] * 2\nplot(s)\nplot(lv)\nplot(lw)",
+        6,
     );
+    check(&plots[0], &[NAN, NAN, NAN, 588.0, 606.0, 624.0]);
+    check(&plots[1], &[NAN, NAN, NAN, 196.0, 202.0, 208.0]);
+    check(&plots[2], &[196.0, 202.0, 208.0, 204.0, 210.0, 206.0]);
 }
 
 #[test]

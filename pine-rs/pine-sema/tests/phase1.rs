@@ -114,7 +114,7 @@ fn constant_checks() {
 #[test]
 fn later_features_are_refused_with_a_position() {
     for (body, feature) in [
-        ("f(x) => x\nplot(f(1))", "user functions at 3:1"),
+        ("type T\n    float a\nplot(1)", "user types at 3:1"),
         ("if close > open\n    plot(1)", "plot() in a block at 4:5"),
         ("plot(ta.sma(close, 3))", "ta.sma() at 3:6"),
         (

@@ -377,6 +377,43 @@ function f(x) {
 - **Recursion.** Pine forbids it; PineTS would grow the path. Out of scope
   (open question 5.6).
 
+Completed in M2 phase 4 (probes with `tools/dump-transpiled.mjs`, then the
+fuzzer; implemented in `pine-sema/src/func.rs`):
+
+- **Call arguments** are `$.param` records hoisted ahead of the statement in
+  *parameter* order (named arguments are moved to their parameter; missing
+  ones take the JavaScript default parameter, a literal), inner calls
+  first (`f(f(a), k(b))` numbers the inner calls `_fn0`, `_fn1`, the outer
+  `_fn2`); inside a lazy operand they stay in the call
+  (`$.call(f, "_fn2", $.param(open, …))`). At the top level the call gets
+  the record (a series), inside a function `$.get(pN, 0)` (the value); the
+  binding takes the current value either way. Call numbers follow the
+  transformation order (function bodies where they are declared); only
+  their identity matters, since a path is `caller path | _fnN`.
+- **`$$`** is created by `$.peekCtx()` at entry only when the body needs it
+  (parameters, locals, records); a function without parameters or locals
+  (`f() => close`) has no frame at all.
+- **Return value** of the last statement: an expression is returned; a
+  declaration or an assignment (`:=`, `+=`, `var`) runs and returns
+  `$.get(x, 0)`; an `if` statement returns from each branch the same way
+  (an assignment in a branch: `$.set(x, v); return $.get(x, 0)`) and falls
+  off (NaN) without `else`; a `switch` is the value IIFE; a tuple literal is
+  `[[a, b]]`; a loop is the `__loopValue` slot (T76). A bare built-in
+  series is read (`return $.get(close, 0)`). The branch returns of a
+  function's last `if` are transformed differently from the top-level
+  `return` (T74, T78).
+- **Captures** (`stockScopeFunctionHistory`) rewrite only `$.get(X, n)`
+  and `$.param(X, n)` (callee object `$`): `math.abs(g[1])` (`math.param`)
+  and `na(g[1])` read the global's real history. `bar_index` is captured
+  for any `$.param(bar_index, …)`, even without an offset (`nz(bar_index)`,
+  `f(bar_index)` inside a function: same value, but the capture slot
+  `$argument_bar_index` exists); a global only with an offset that is not
+  the literal 0 (`$.param($.let.glb1_g, undefined, …)` is excluded). The
+  captures run before the parameters are bound.
+- **Dead code** is removed inside function bodies (an unused `var` does not
+  exist), every `return` being an effect; the parameter bindings are not
+  pure and always stay.
+
 ### 1.7 Built-in stateful functions (`ta.*` and friends)
 
 **Keying.** The transformer appends a call-site id as the last positional
@@ -1368,6 +1405,33 @@ skipped with a reason, and the skip count is reported per phase.
   on na objects.
 - Verify (L2 keyed by path): functions with `var`s and `x[n]` called from
   several sites, conditionally, in loops and through wrappers.
+- **Done**: `pine-sema/src/func.rs` (declarations, calls, specialisation per
+  argument-type signature, parameters, captures, returns), the frames and
+  call paths of `pine-vm/src/interp.rs` (`Frame`, `call_user`: a frame per
+  `(caller frame, call number)`, created by the first call, carried every
+  bar), `Store::bind` (`$.stockFunctionParameter`), the function tails of
+  `control.rs` (`Tail::Function`, `Tail::LoopValue`) and dead-code removal
+  inside function bodies (`dead.rs`). §1.6 below was completed from the
+  generated code; traps T74–T85 (and T60, T72 corrected). Verification: `tools/gen-phase4.mjs`
+  (functions declared after the seed globals, called from several places,
+  in `?:` branches, in `if` blocks and loops, through wrappers, with named
+  and defaulted arguments, tuple functions) through `fuzz-phase23.mjs
+  --generator gen-phase4.mjs --trace`; the L2 trace now includes the frames
+  (`@k.name`: `k` counts, in creation order, the frames holding a traced
+  variable, so the two engines need not number their paths alike; `name`
+  is `$argument_*` or a function-level `fnN_x` as `x`). Results in
+  `tools/README.md`. Not supported yet (refused with a position): methods
+  and anything needing objects or arrays (phase 5), overloads (a name
+  declared twice), recursion, declared return types, functions declared in
+  a block, `:=` on a global or a parameter inside a function, default
+  values that are not literals, string or colour results (the type checker
+  types those calls, `returnedType`), `na` in a returned tuple literal
+  (T77), built-in series inside operators of a branch's `return` other
+  than `%`, `-`, `/`, unary `-` (T78), the history of an expression as a
+  branch's value (T74), a loop ending a function whose body ends with
+  `break`, `continue` or another loop, `na()` in a `for` header (T85), a
+  computed history offset or `time[k]` as a lazy argument in a function's
+  own `return` (T84).
 
 ### Phase 5: types, objects, strings, colours
 
@@ -1527,7 +1591,7 @@ fuzzer (`tools/fuzz-phase23.mjs`); implemented in `pine-sema/src/lower.rs`,
 |---|---|---|
 | T58 | **History of a literal or of a history** (`(5)[1]`, `(true)[2]`, `(x[1])[2]`) is a JavaScript member, not a record: as a plain declaration's value it is `$.init(x, lit, k)`, i.e. the literal (or `x[1]`) itself; anywhere else (`var x = …` included) `lit[k]` → `undefined`; a tagged offset (`(5)[-1]`, `(5)[bar_index % 3]`) makes a computed member: the sandbox refuses the program (`dynamic computed member access is not allowed`) when it is compiled, after the constant checks (`prepare` succeeds). `(-5)[1]` (a unary expression) is a record. | probes |
 | T59 | **An argument `x[n]` whose `x` is not a series** (a loop counter, an IIFE local, a literal) depends on the callee's `param`: `nz`/`int`/`float`/`bool` (`$.param`) and `math.*` (`math.param`) **record** the value under the call site's `pN` and read it `n` back (carried every bar, NaN — `false` for a boolean in `$.param` — before the record's start); `na()` and `plot()` (`Series.from(x).get(n)`) give the value at `n = 0` and NaN further back. Not as an argument, `x[n]` is `undefined` (T7). | `Context.class.ts:825-850`; `rH`, `Vi.param`, `da.param` in the bundle |
-| T60 | **An IIFE's local named in a history offset** (`v[i]`, `v[t - 1]` inside a loop value or a switch value, not as a call argument and not inside a lazy operand such as a `?:` branch) is written `$.get($.let.i, 0)` → `undefined` → offset 0. As an argument (`nz(v[i])`) the offset is hoisted with `$.param(i)` and is the counter's value; in a statement loop or a switch statement's arm the counter is itself. | probes |
+| T60 | **An IIFE's local named in a history offset** (`v[i]`, `v[t - 1]` inside a loop value or a switch value, not as a call argument, not inside a lazy operand such as a `?:` branch, and not inside the expression of a `param` record) is written `$.get($.let.i, 0)` → `undefined` → offset 0. As an argument (`nz(v[i])`) the offset is hoisted with `$.param(i)` and is the counter's value; inside a record's expression or a call's argument below its root (`(v[j] * 2)[1]`, `math.abs(v[j] * 2)`, `f(v[j] * 2)`) it is `$.get(j, 0)`, the counter itself (fuzzer, M2 phase 4 re-run of seed 22, script 1536); in a statement loop or a switch statement's arm the counter is itself. | probes; fuzzer |
 | T61 | **A bare built-in series in an IIFE's `return`** (a switch arm `0 => close`, `c ? a : close` in an arm or an if-expression IIFE, a loop value's tail, a tuple literal element, `let k = close`) is the series object. `$.init`/`$.initVar` read its value, so a declaration gets the right number; `$.set` (`x := switch …`) **stores the object**, whose later reads (the carry copies the object) give the *current* bar's value and whose `+` is `"[object Object]…"`; a bare `time`/`time_close` is a `TimeHelper` object even for `$.init`. The Rust engine refuses these assignments. | probes |
 | T62 | **An assignment used as a value** keeps its target a bare JavaScript name: a loop value's last statement `s += 1` (`__result = s = …`), a declaration-form if-expression's branch ending in `b := 1` (`x = b = 1`), a one-statement if-expression branch `b := 1`. Unless the target is a JavaScript local, the sandbox refuses the program: `Undeclared identifier "s"` (compile time, after the constant checks). A switch arm ending in `b := 1` is `return $.set(…)` (fine, `undefined`). | probes; sandbox validator (`fa` errors) |
 | T63 | `plot(x)` of `null` (an else-less if-expression's value) or of an array: the argument binder (`sr`, `rx.series`) leaves the series unbound, so the raw point is `undefined` (the model shows null). | bundle `plot.any`; probe |
@@ -1539,8 +1603,30 @@ fuzzer (`tools/fuzz-phase23.mjs`); implemented in `pine-sema/src/lower.rs`,
 | T69 | `string` na rules follow the code generator's single map of names (`isStringVariable`): a declaration written as an `if` statement (an if-expression with statements, a carry-if) does not record its name, tuple declarations neither. | `codegen.ts` (`generateVariableDeclaration`) |
 | T70 | A declaration's slot exists only once its statement ran (`$.get($.let.x, n)` before that is `undefined`, `$.set` does nothing); from then on the carry gives it a value every bar. A dynamic offset beyond the values so far reads `beforeStart`; `$.stockHistoryOffset` refuses an offset above 5000 (10000 for the built-in price/time series), so 5000 values of history suffice for any slot or record. | `Context.class.ts:695-905`; `Series.ts:9-24` |
 | T71 | **The rewrites that change values use the type checker's types, not real ones** (`typeOf` of `pine-booleans.ts` over PineTS's `inferQualified`): a name whose initialiser it cannot type (`v = na * low`) stays untyped, and so is everything built from it; a history reference is typed only as a whole (`x[1]` has `x`'s type) but is untyped as an operand (`x[1] + 1`); `a / b` of two ints is int; comparisons, `and`/`or`/`not` are bool whatever their operands. So the carry-if rewrite needs a *typed* int/float/bool consequent (`x = if c ⏎ (v1 + v0) / 2` with an untyped `v0` is not rewritten), the else-less if-expression's `false` needs a consequent typed bool, the string `na` → `""` needs the whole `?:` typed string, a bool switch needs every arm's value typed bool. Implemented in `pine-sema/src/jstype.rs`. | `pine-booleans.ts:144-251`; `vi` in the bundle; fuzzer |
-| T72 | **Inside a history record's expression** (`(e)[n]`), the argument of a nested `$.stockHistoryOffset` keeps Pine variables as bare names: `(2 * time[math.abs(v1) % 6])[1]` fails to compile with `Undeclared identifier "v1"` (built-ins and loop counters there are declared JavaScript names and work); one fuzzed script with the same shape (inside a loop value in a switch statement's arm) compiled, so the exact rule is not known: the Rust engine refuses the pattern. | probes; fuzzer |
+| T72 | **`time[i]`/`time_close[i]` inside a `param` record's expression** (a call's argument below its root — `math.max(time[k % 6] + 1, 1)`, `nz(-time_close[k])`, `f(time[k] + 1)` — or a history record `(2 * time[math.abs(v1) % 6])[1]`), lazy or not: the computed offset keeps the Pine variables it names as bare JavaScript names, and the sandbox refuses the program with `Undeclared identifier "<the first one>"` when it is compiled (after the constant checks). `close[i]` and the other series, loop counters and IIFE locals (declared JavaScript names), function parameters, and `time[i]` as the argument itself (`math.max(time[k], 1)`) are fine. Probes; fuzzer (M2 phase 4 re-run of seed 22, script 1173). | probes; fuzzer |
 | T73 | **The plot budget's colour qualifiers** (`pinePlotCount` over `pine-booleans.ts` `typeOf`): a declaration takes its annotation's qualifier, else its value's, whatever the mode (`var color c = color.lime` stays const); `c := …` on a colour makes it series only for the plots that come after it in source order. | testdata plot-budget v6 |
+
+### 4.8 User functions (found in M2 phase 4)
+
+Probed with `pine-rs/tools/dump-transpiled.mjs` and the fuzzer
+(`tools/gen-phase4.mjs`); implemented in `pine-sema/src/func.rs`,
+`control.rs`, `dead.rs` and `pine-vm/src/interp.rs`; tests in
+`pine-sema/tests/phase4.rs`.
+
+| # | Trap | Source |
+|---|---|---|
+| T74 | **A returned `x[k]`.** As the function's own last statement, the history of a *variable* (global or local, not a parameter) is a record of its current value on this path: `const p1 = $.param($.get(x, 0)); return $.get(p1, k)` — no entry capture of a global (`f(p) => g[2]` has no `$argument_let.glb1_g`); a parameter, `bar_index` (captured) and `close` read as anywhere else. As the value of a branch of the function's last `if` statement, `x[k]` stays a JavaScript member: `return $.get(x, 0)[k]` for a variable, `return close[k]` / `p[k]` for a series object, i.e. `undefined` (NaN once returned; the variable is still read for dead-code removal); a computed offset makes a computed member the sandbox refuses (`dynamic computed member access is not allowed`); `(a + b)[k]` concatenates the raw series objects and indexes the string (`"o"`), refused. A switch *value*'s arm (IIFE) and an if-expression's branch return as usual (captured); a switch *statement*'s arm whose discarded value is `x[k]` returns the record form, so a global named there is not captured. | probes |
+| T75 | **`and`/`or` at the root of an argument** (of a user function, or `bool()`): a history reference that is a direct operand of these operators stays a member of the series object (`$.param($.let.glb1_b[1] && true)`), `undefined`; below any other operator (`b[1] == true`, `not b[1]`, `c ? b[1] : x`) it is read as usual. A computed offset there is refused by the sandbox. The Rust engine implements it for user calls and refuses it for the built-ins. | probes; fuzzer |
+| T76 | **A loop ending a function**: `$$.let.fnN___loopValue_k = $.init(…, NaN)` before the loop, set to NaN at the start of every iteration and to the body's last value at its end (after an assignment or a declaration, `$.get(x, 0)`; an `if` sets it in its branches); the function returns it. Zero iterations, or a `break` before the end of the last iteration, give NaN. A body ending in `continue` leaves the function empty (refused). | probes |
+| T77 | **`na` in a returned tuple literal** is written `$.get(na, 0)`: the `na` helper object itself, not NaN (`[a, b] = f()` stores an object in `a`). Everywhere else in a function's value it is `$.get(na.__value, 0)`, NaN. Refused. | probe; fuzzer |
+| T78 | **Built-in series in a branch's `return`** (the last `if` of a function) are left as series objects inside operators, as in a switch statement's discriminant (T65): `return close - 1`, `bar_index % 2`, `-close` give the value, `close + 1` concatenates `"[object Object]1"`, comparisons lose the tolerance, `*` is a raw product. A bare one is read (`return $.get(close, 0)`); tuple literals are transformed as usual. The Rust engine accepts the safe operators only. | probes; fuzzer |
+| T79 | **Hoisted steps are dead-code units of their own**: a statement can be removed while the hoisted step that holds an effect stays. Each argument of a built-in is a record of its own, and the computed offset of an argument `x[i]` is hoisted apart (`const temp = $.stockHistoryOffset(…)`, then a pure `$.param(x, temp)`), so a dead `m += math.min(m[5], 10 - bar_index[bar_index % 4])` keeps only the offset check: `m` (and its `var`) disappear. Applies to the script body too. | fuzzer; `dead.rs` |
+| T80 | **Inside a kept IIFE every `$.set` target is read** (`referenceKeys`): a variable assigned in a loop value's body or a switch value's arm stays even when nothing reads it. | fuzzer |
+| T81 | Captures and `stockFunctionParameter` copy the source's `beforeStart === false` (a bool series), and a capture of a global that does not exist yet is `undefined`. | `pine-execution-build.ts:140-145` |
+| T82 | **The constant checks see function bodies**: `p / 0.0` inside a function is `Division by zero` at compile time, whether or not the function is called. | fuzzer |
+| T83 | **A switch statement's arm returning a history record** (`0 => (v0 - p)[1]`, the arm's last statement, its value discarded) keeps the names of the record's expression bare: the sandbox refuses the program with `Undeclared identifier "v0"` (the first variable; built-in series, loop counters and parameters are declared JavaScript names). Not for a switch statement directly in a function's body (probe), nor below an operator (`(v0 + close)[1] * 2`). In the same arms `x[i]` of a name with a tagged offset (`close[bar_index % 2]`, `v[na]`) stays a computed member: `dynamic computed member access is not allowed`. Found by the phase-4 fuzzer, applies to the script body as well. | probes; fuzzer |
+| T84 | **A function's own `return` expression is transformed twice** (the last statement's value, not a branch's, and every returned tuple literal): the `param` calls left inline in lazy operands (`p > 1 ? nz(p[5]) : 0`, the right side of `and`, the arguments of a lazy user call) get their JavaScript names wrapped again, `nz($.param($.get(p, 0), 5, …))`: the history of a *parameter* or of a *built-in series* (`close[2]`, `bar_index[2]`) is then a record of its current value, taken only when that operand is evaluated, read `k` back (`na(p[1])` there is NaN: `na.param` of a value); `$.get(undefined, 0)` replaces the missing offset, so a global passed as is (`nz(v0)`) is captured, while `bar_index` is not. Variables (`$.let`/`$$.let` members) keep their own history. A computed offset there is refused. | probes; fuzzer |
+| T85 | **Calls of `na`, `nz`, `int`, `float`, `bool` in a `for` header** are written `$.get(int, 0)(…)`: dead-code removal cannot see into them, so the loop is never removed (and keeps alive what it reads), and `na(x)` there throws `$.get(...) is not a function` (refused). `while` conditions are not affected. | probes; fuzzer |
 
 ---
 

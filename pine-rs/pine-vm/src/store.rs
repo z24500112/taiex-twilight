@@ -90,6 +90,22 @@ impl Store {
         self.ring[self.head] = value;
     }
 
+    /// `$.stockFunctionParameter(frame, k, source)`
+    /// (`web/pine-execution-build.ts:140-145`): `$.init` of the source's
+    /// current value, and a `beforeStart` of `false` copied from a source
+    /// series that has one.
+    pub fn bind(&mut self, value: Value, source_before_false: bool) {
+        self.init(value);
+        if source_before_false {
+            self.before_start = Value::Bool(false);
+        }
+    }
+
+    /// `beforeStart === false` (a series a v6 boolean initialised).
+    pub fn before_start_is_false(&self) -> bool {
+        matches!(self.before_start, Value::Bool(false))
+    }
+
     /// `$.initVar(slot, value)`: only the first execution stores.
     pub fn init_var(&mut self, value: Value) {
         if !self.created {

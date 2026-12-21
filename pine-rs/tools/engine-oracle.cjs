@@ -25,7 +25,10 @@
 // trace: the L2 trace of DESIGN.md §3 for the global variables: after every
 // bar, each `$.let.glb1_x`/`$.var.glb1_x` that exists and its current value
 // ({kind: '__trace', bars: [[[name, value], ...], ...]}, before `model`);
-// the Rust host prints the same with --trace. Objects are '<object>'.
+// the Rust host prints the same with --trace. Objects are '<object>'. The
+// frames of user-function call paths follow as '@k.name' (M2 phase 4): k
+// counts, in creation order, the frames holding a traced variable, so the
+// two engines need not number their call paths alike.
 'use strict'
 const path = require('node:path')
 const {startJsEngine, startRustEngine, defaultPreview} = require('./node-engine.cjs')
@@ -51,6 +54,21 @@ const snapshot = context => {
     bar.push([name, v === null || (typeof v !== 'object' && typeof v !== 'function') ? v : '<' + typeof v + '>']);
   }
   bar.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+  // The frames of the user-function call paths (context.lctx, in creation
+  // order), numbered among those holding a traced variable: '@k.name' for
+  // $argument_* and the function-level fnN_x (as x).
+  let rank = 0;
+  for (const frame of context.lctx?.values?.() ?? []) {
+    let found = false;
+    for (const kind of ['let', 'var']) for (const [name, series] of Object.entries(frame[kind] ?? {})) {
+      const local = name.startsWith('$argument_') ? name : (/^fn[0-9]+_(.*)$/.exec(name) ?? [])[1];
+      if (local === undefined || /^temp_|___once_|__loopValue/.test(local) || !series || typeof series.get !== 'function') continue;
+      const v = series.get(0);
+      found = true;
+      bar.push(['@' + rank + '.' + local, v === null || (typeof v !== 'object' && typeof v !== 'function') ? v : '<' + typeof v + '>']);
+    }
+    if (found) rank++;
+  }
   traceBars.push(bar);
 };
 const isProgram = code => typeof code === 'string' && code.startsWith('var _r');

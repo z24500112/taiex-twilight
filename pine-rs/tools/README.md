@@ -15,6 +15,7 @@ Rust Pine 引擎的對照工具。JavaScript 引擎（`web/dist/pine-runtime.js`
 | `dump-transpiled.mjs` | 印出引擎實際執行的 JavaScript（DESIGN.md §0.3）、原始 plots 與模型 |
 | `diff-run.mjs` | 差異比對：同一腳本、同一批 K 棒，兩個引擎的原始 plots（數值逐位元）、模型、錯誤文字；也是其他工具共用的模組 |
 | `gen-phase1.mjs`、`fuzz-phase1.mjs` | M2 第 1 階段的語法產生器，與「產生的腳本 × 多組 K 棒」的大量對照 |
+| `gen-phase4.mjs` | M2 第 4 階段（使用者函式）的語法產生器：以 `gen-phase23.mjs` 為基礎，加上函式宣告（參數、型別標註、預設值）、多處呼叫、`?:` 裡的條件呼叫、迴圈裡的呼叫、包裝函式、具名引數、元組函式；用 `fuzz-phase23.mjs --generator gen-phase4.mjs` 執行 |
 | `gen-phase23.mjs`、`fuzz-phase23.mjs` | M2 第 2、3 階段（歷史參照、`var`、流程控制）的語法產生器與大量對照；`--generator gen-phase1.mjs` 可用同一套對照重跑第 1 階段；JavaScript 迴圈超過 500 毫秒的執行算「無法比較」，不算不同 |
 | `corpus-phase1.mjs` | `testdata/*.pine` 中 Rust 前端支援的 v6 腳本，用各自擷取的 K 棒對照 |
 | `schedule-phase1.mjs` | L3：比對轉譯後 JavaScript 與 Rust IR 提前計算的內建函式呼叫順序 |
@@ -186,9 +187,9 @@ out {kind:'done'}
 
 `--transcript <目錄>` 讓每次 `executeChart()` 寫一個 `<名稱>-<序號>.ndjson`（`--transcript-gzip` 則為 `.ndjson.gz`；`probe-headless.cjs` 以報告名稱當名稱，例如 `pine-v6-probe-security-003.ndjson.gz` 是該探測的第三個擷取），格式與 `capture-engine.cjs` 相同：每行 `{"dir":"in"|"out","m":訊息}`，`in` 是主機給引擎、`out` 是引擎給主機，數值與 `undefined` 的寫法同上（`capture-engine.cjs` 把 `-0` 寫成 `0`、陣列裡的 `undefined` 寫成 `null`，這裡分別寫成 `{"$num":"-0"}`、`{"$undef":true}`）。內容包括 `prepare`、`execute`（含全部 K 棒）、每個 `read` 與主機的 `data`、`logs`、`model`、`done`，正是 Rust 引擎重播需要的輸入與 JavaScript 引擎的答案。沙箱自己產生的 `connected`、`fatal`、`dispose` 不記。`node-engine.cjs` 的 `readTranscript(檔案)` 可讀回。
 
-## M2 第 0～3 階段的對照（Rust 引擎）
+## M2 第 0～4 階段的對照（Rust 引擎）
 
-`pine-host` 目前支援 M2 第 1～3 階段（DESIGN.md §3）：宣告（含 `var`／`varip`、區塊內的宣告）、`:=` 與複合指定、運算式、內建價格序列、`barstate.*`、`na`／`nz`／`int`／`float`／`bool`、不帶狀態的 `math.*`、`plot(series, title, color, linewidth)`；歷史參照 `x[n]`（變數、內建序列、運算式紀錄、常數與動態位移、超出範圍的 RE10007／RE10008）；`if`／`switch`（敘述與值）、`for … to … by`、`while`、`break`／`continue`、迴圈的值、`var x = <迴圈>`、`once`、元組宣告。其他功能一律回 `{kind:'error', message:'not supported yet: <功能> at 行:欄'}`，對照工具把它算成「略過」而不是「不同」。
+`pine-host` 目前支援 M2 第 1～4 階段（DESIGN.md §3）：使用者函式（宣告、預設參數、具名引數、每條呼叫路徑各自的 frame、參數歷史、函式進入時擷取的 `bar_index`／全域變數歷史、回傳值與元組）之外，還有宣告（含 `var`／`varip`、區塊內的宣告）、`:=` 與複合指定、運算式、內建價格序列、`barstate.*`、`na`／`nz`／`int`／`float`／`bool`、不帶狀態的 `math.*`、`plot(series, title, color, linewidth)`；歷史參照 `x[n]`（變數、內建序列、運算式紀錄、常數與動態位移、超出範圍的 RE10007／RE10008）；`if`／`switch`（敘述與值）、`for … to … by`、`while`、`break`／`continue`、迴圈的值、`var x = <迴圈>`、`once`、元組宣告。其他功能一律回 `{kind:'error', message:'not supported yet: <功能> at 行:欄'}`，對照工具把它算成「略過」而不是「不同」。
 
 `pine-host` 另外的選項與訊息（只給對照工具用，伺服器不會送）：
 
@@ -242,4 +243,17 @@ node pine-rs/tools/tostring-vectors.mjs 500000
 | testdata 語料（`corpus-phase1.mjs`） | v6 1,237 支中 28 支可編譯，**28 支完全相同** |
 | `cargo test --workspace`、`clippy -D warnings`、`fmt --check`、`build --release` | 全部通過 |
 
-L2 是全域變數（`$.let/var.glb1_*`）每根 K 棒結束時的存在與數值（`engine-oracle.cjs` 的 `trace`、`pine-host --trace`）；區塊內的變數不逐一比對名稱（PineTS 的區塊編號不重現），它們的值經由全域變數比對到。「無法比較」是 JavaScript 迴圈超過 500 毫秒（DESIGN.md §5.1）。Rust 前端拒絕（「不支援」）的語法見 DESIGN.md §3 第 3 階段。
+L2 是全域變數（`$.let/var.glb1_*`）每根 K 棒結束時的存在與數值（`engine-oracle.cjs` 的 `trace`、`pine-host --trace`），第 4 階段起另含每條呼叫路徑 frame 裡的變數：名稱寫成 `@k.名稱`，`k` 是「含有可比對變數的 frame」依建立順序的編號（兩個引擎不必用同樣的方式為路徑編號），名稱是 `$argument_*`（參數與進入時擷取的外部歷史）或函式最外層宣告的變數；區塊內的變數不逐一比對名稱（PineTS 的區塊編號不重現），它們的值經由全域變數比對到。「無法比較」是 JavaScript 迴圈超過 500 毫秒（DESIGN.md §5.1）。Rust 前端拒絕（「不支援」）的語法見 DESIGN.md §3 第 3 階段。
+
+## M2 第 4 階段的驗證結果（2026-12-21）
+
+| 項目 | 結果 |
+| --- | --- |
+| L1＋L2 大量對照（`fuzz-phase23.mjs --generator gen-phase4.mjs --count 1000 --seed 4 --trace`，三組 K 棒） | edge／synthetic／math 擷取（7,859 根）：相同 718／731／723、相同錯誤 98／93／97、不支援 135／136／136、**不同 0**、無法比較 49／40／44；L2（全域變數＋各呼叫路徑 frame 的變數）718／731／723 支，**0 不同** |
+| 第 1 階段回歸（`--generator gen-phase1.mjs --count 300 --seed 11`） | 三組 K 棒各 267 相同＋22 相同錯誤、11 不支援、**0 不同**（與第 3 階段結束時相同） |
+| 第 2、3 階段回歸（`fuzz-phase23.mjs --count 300 --seed 22 --trace`） | 相同 265／266／266、相同錯誤 19／18／18、不支援 13、**不同 0**、無法比較 3；L2 **0 不同** |
+| testdata 語料（`corpus-phase1.mjs`） | v6 1,237 支中 28 支可編譯，**28 支完全相同**。宣告了函式的 v6 腳本有 549 支，全部先被其他尚未支援的功能擋下（`indicator(calc_bars_count=)` 229、`max_polylines_count` 50、`dynamic_requests` 38、`strategy()` 24、`request.security()` 23 等），與函式有關的拒絕只有 3 支（函式回傳顏色 2、元組函式用在元組宣告以外 1），所以可編譯數沒有增加 |
+| 速度（同一次對照，只算執行） | 7,859 根：JavaScript 每支平均 769 毫秒（含編譯與模型），Rust 執行 128 毫秒；400 根：108 毫秒對 5.6 毫秒。Rust 的總時間（`rustMs`）含主機協定與逐根 L2 追蹤的 JSON，比執行時間大得多 |
+
+第 4 階段的對照另外找到並修正了第 2、3 階段的四個問題（DESIGN.md §4 T60、T72、T79、T83）：`seed 22` 的第 1173、1536 號腳本（`fuzz-phase23.mjs --count 2000 --seed 22 --start 1000` 找到）重跑後三組 K 棒都相同；同一段（第 1000～2999 支，分 20 批各 100 支、`--trace`）全部重跑：相同 1731／1746／1735、相同錯誤 132／126／135、不支援 91、**不同 0**、無法比較 46／37／39，L2 **0 不同**。
+

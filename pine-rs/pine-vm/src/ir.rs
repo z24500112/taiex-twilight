@@ -23,6 +23,8 @@ pub type TempId = u32;
 /// discriminant, a loop's `__result`).
 pub type LocalId = u32;
 pub type SiteId = u32;
+/// A user function (one specialisation of a declaration, DESIGN.md §1.11.3).
+pub type FuncId = u32;
 
 /// The largest offset `$.stockHistoryOffset` lets through for a variable or
 /// a record (§1.4): the history a dynamic offset needs.
@@ -46,6 +48,38 @@ pub struct Program {
     /// The plots the budget counts (`pinePlotCount`, `web/src/pine-plot-budget.ts`):
     /// one per written `plot()`, two when its colour is not a constant.
     pub plot_count: u32,
+    /// User functions (DESIGN.md §1.6, §2.5): their bodies run in the frame
+    /// of the call path.
+    pub functions: Vec<Function>,
+    /// Number of written user-function calls (`_fnN`): a call path is the
+    /// caller's path and the call's number.
+    pub calls: u32,
+}
+
+/// A user function: `function f(x) { const $$ = $.peekCtx(); ... }`
+/// (DESIGN.md §1.6). Its slots live in the frame of each call path.
+#[derive(Debug, Default)]
+pub struct Function {
+    /// The Pine name, for dumps.
+    pub name: String,
+    /// The frame's slots in frame order (a slot's `SlotInfo::index`).
+    pub slots: Vec<SlotId>,
+    /// `$argument_k` of each parameter (`$.stockFunctionParameter($$, k, x)`).
+    pub params: Vec<SlotId>,
+    /// The outer values captured at entry for their history
+    /// (`stockScopeFunctionHistory`, `web/pine-execution-build.ts:813-861`),
+    /// bound before the parameters.
+    pub captures: Vec<(SlotId, Capture)>,
+    pub body: Body,
+}
+
+/// What a function captures at entry (§4 T26).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Capture {
+    /// `$.data.bar_index` (`$argument_bar_index`).
+    BarIndex,
+    /// A global variable (`$argument_let.glb1_x`).
+    Global(SlotId),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -66,6 +100,11 @@ pub struct SlotInfo {
     /// The largest offset a read of this store uses (DESIGN.md §2.6): the
     /// store keeps `history + 1` values.
     pub history: u32,
+    /// The user function whose frame holds the slot (`None`: the script's
+    /// own `$.let`/`$.var`/`$.params`).
+    pub func: Option<FuncId>,
+    /// The slot's index in that function's frame.
+    pub index: u32,
 }
 
 /// A written call of a built-in: what the generated JavaScript passes
@@ -94,12 +133,12 @@ pub struct Declaration {
     pub precision: Option<f64>,
 }
 
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct Body {
     pub stmts: Vec<Stmt>,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Stmt {
     pub prelude: Vec<Step>,
     pub kind: StmtKind,
@@ -107,7 +146,7 @@ pub struct Stmt {
 }
 
 /// A hoisted step (DESIGN.md §1.5 rules 1 and 5).
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Step {
     /// `const temp_N = <call>`.
     Temp { id: TempId, expr: Expr },
@@ -121,7 +160,7 @@ pub enum Step {
     },
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum StmtKind {
     /// `$.let.x = $.init($.let.x, value)`
     Init {
@@ -177,7 +216,7 @@ pub enum StmtKind {
 /// `for (let i = from, [__for_read = () => to,] __for_up = i <= to, [__for_step
 /// = $.stockLoopStep(step)]; up ? i <= to : i >= to; up ? i += step : i -= step)`
 /// (`web/pine-execution-build.ts:450-466`), with the 500 ms guard.
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct ForLoop {
     pub counter: LocalId,
     pub from: Expr,
@@ -188,7 +227,7 @@ pub struct ForLoop {
 }
 
 /// A history offset (`x[n]`, §4 T18).
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Offset {
     /// A literal within the limit (already truncated).
     Const(f64),
@@ -201,7 +240,7 @@ pub enum Offset {
     },
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub enum Expr {
     Const(Value),
     /// A hoisted temporary of this statement's prelude.
@@ -307,6 +346,13 @@ pub enum Expr {
         slot: SlotId,
         value: Box<Expr>,
     },
+    /// `$.call(f, "_fnN", ...args)`: the function runs in the frame of the
+    /// path `caller path | call`; `undefined` comes back as NaN.
+    CallUser {
+        func: FuncId,
+        call: u32,
+        args: Vec<Expr>,
+    },
 }
 
 impl Program {
@@ -319,10 +365,31 @@ impl Program {
         for (i, slot) in self.slots.iter().enumerate() {
             let _ = writeln!(
                 out,
-                "slot {i} {} {:?} history {}",
-                slot.name, slot.kind, slot.history
+                "slot {i} {} {:?} history {}{}",
+                slot.name,
+                slot.kind,
+                slot.history,
+                slot.func
+                    .map_or(String::new(), |f| format!(" in function {f}"))
             );
         }
+        for (i, f) in self.functions.iter().enumerate() {
+            let params: Vec<&str> = f
+                .params
+                .iter()
+                .map(|s| self.slots[*s as usize].name.as_str())
+                .collect();
+            let _ = writeln!(out, "function {i} {}({})", f.name, params.join(", "));
+            for (slot, capture) in &f.captures {
+                let _ = writeln!(
+                    out,
+                    "  capture {} = {capture:?}",
+                    self.slots[*slot as usize].name
+                );
+            }
+            self.dump_body(&f.body, 1, &mut out);
+        }
+        let _ = writeln!(out, "main");
         self.dump_body(&self.main, 1, &mut out);
         out
     }
@@ -613,6 +680,16 @@ impl fmt::Display for ExprDump<'_> {
                 p.slots[*slot as usize].name,
                 ExprDump(value, p)
             ),
+            Expr::CallUser { func, call, args } => {
+                write!(f, "{}[_fn{call}](", p.functions[*func as usize].name)?;
+                for (i, arg) in args.iter().enumerate() {
+                    if i > 0 {
+                        f.write_str(", ")?;
+                    }
+                    write!(f, "{}", ExprDump(arg, p))?;
+                }
+                f.write_str(")")
+            }
         }
     }
 }

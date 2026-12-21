@@ -5,7 +5,8 @@
 //! compile-time checks this phase can meet, name resolution and static
 //! types, the evaluation schedule, lowering.
 //!
-//! M2 phases 0 to 3. A script using anything beyond them is refused with
+//! M2 phases 0 to 4 (user functions: `func.rs`). A script using anything
+//! beyond them is refused with
 //! [`CompileError::Unsupported`] ("not supported yet: <feature> at
 //! line:column"), so the host can leave it to the JavaScript engine.
 
@@ -19,6 +20,7 @@ use pine_vm::Program;
 mod control;
 mod dead;
 mod fold;
+mod func;
 mod jstype;
 mod lower;
 mod order;
@@ -318,6 +320,17 @@ fn collect_in<'a>(
                     own.push(t);
                 }
                 collect_in(&o.body, bindings, written, expressions, declared);
+            }
+            // `pine-request-rules.ts` checks function bodies too (M2 phase
+            // 4, fuzzer); a parameter is never folded.
+            StmtKind::Function(f) => {
+                for p in &f.params {
+                    written.push(p.name.text.clone());
+                    if let Some(d) = &p.default {
+                        own.push(d);
+                    }
+                }
+                collect_in(&f.body, bindings, written, expressions, declared);
             }
             // Other statements are refused by the lowering.
             _ => {}

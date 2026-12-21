@@ -25,8 +25,8 @@ use pine_syntax::ast::{
     self, AssignOp, BinaryOp, DeclMode, ExprKind, Pos, StmtKind as AstStmt, UnaryOp,
 };
 use pine_vm::ir::{
-    Body, CallSite, Declaration, Expr, Offset, Program, SlotInfo, SlotKind, Step, Stmt, StmtKind,
-    DYNAMIC_HISTORY,
+    Body, CallSite, Capture, Declaration, Expr, Offset, Program, SlotInfo, SlotKind, Step, Stmt,
+    StmtKind, DYNAMIC_HISTORY,
 };
 use pine_vm::ops::{BinOp, UnOp};
 use pine_vm::{BarState, BuiltinFn, BuiltinSeries, Value};
@@ -37,7 +37,7 @@ use crate::CompileError;
 
 /// Names a script may not redeclare in this phase (the built-ins it can
 /// read, and the namespaces).
-const RESERVED: &[&str] = &[
+pub(crate) const RESERVED: &[&str] = &[
     "open",
     "high",
     "low",
@@ -98,7 +98,7 @@ const RESERVED: &[&str] = &[
 
 /// The built-in series whose history limit is 10000 (`Qde`,
 /// `web/src/pine-request-rules.ts:229-240`); 5000 for anything else.
-const PRICE_SERIES: &[&str] = &[
+pub(crate) const PRICE_SERIES: &[&str] = &[
     "open",
     "high",
     "low",
@@ -178,6 +178,7 @@ pub(crate) enum Storage {
     Refuse,
 }
 
+#[derive(Clone)]
 pub(crate) struct Scope {
     pub storage: Storage,
     pub names: HashMap<String, Binding>,
@@ -303,7 +304,18 @@ pub struct Lowering {
     pub(crate) js_types: HashMap<String, Option<Ty>>,
     /// Lowering the offset of a history read that is not an argument: an
     /// IIFE's local named there is `$.get($.let.x, 0)` (`undefined`).
-    in_offset: bool,
+    pub(crate) in_offset: bool,
+    /// Inside the expression of a `$.param`/`math.param` record (a call's
+    /// argument below its root, a history record `(e)[n]`), where the
+    /// transformer leaves names unwrapped in a nested history offset
+    /// (§4 T60, T72).
+    pub(crate) in_param: u32,
+    /// Lowering the arms of a switch statement whose discarded values keep
+    /// the names of a history record bare (§4 T83).
+    pub(crate) bare_records: bool,
+    /// User functions (`func.rs`): the declarations by name, their
+    /// specialisations, the lowered functions and the one being lowered.
+    pub(crate) funcs: crate::func::Functions,
 }
 
 pub(crate) fn unsupported(feature: impl Into<String>, pos: Pos) -> CompileError {
@@ -342,9 +354,12 @@ impl Lowering {
             tuple_temps: 0,
             sandbox: None,
             in_offset: false,
+            in_param: 0,
+            bare_records: false,
             statement_arms: 0,
             in_test: 0,
             js_types: HashMap::new(),
+            funcs: crate::func::Functions::default(),
         }
     }
 
@@ -386,6 +401,8 @@ impl Lowering {
                 Pos { line: 1, column: 1 },
             ));
         };
+        let calls = self.funcs.calls;
+        let functions = self.funcs.take_functions();
         Ok(Program {
             main: body,
             slots: std::mem::take(&mut self.slots),
@@ -394,6 +411,8 @@ impl Lowering {
             locals: self.locals,
             decl,
             plot_count: self.plot_count,
+            functions,
+            calls,
         })
     }
 
@@ -431,12 +450,20 @@ impl Lowering {
     }
 
     pub(crate) fn new_slot(&mut self, name: String, kind: SlotKind) -> u32 {
+        let id = self.slots.len() as u32;
+        // A slot made while a function body is lowered is in its frame.
+        let (func, index) = match self.funcs.current {
+            Some(f) => (Some(f), self.funcs.own_slot(f, id)),
+            None => (None, 0),
+        };
         self.slots.push(SlotInfo {
             name,
             kind,
             history: 0,
+            func,
+            index,
         });
-        (self.slots.len() - 1) as u32
+        id
     }
 
     pub(crate) fn new_local(&mut self) -> u32 {
@@ -580,6 +607,7 @@ impl Lowering {
                 Ok(())
             }
             AstStmt::Once(o) => self.once(o, stmt, body),
+            AstStmt::Function(f) => self.function_declaration(f, stmt),
             AstStmt::ForIn(_) => Err(unsupported(
                 "for…in loops (arrays come with phase 5)",
                 stmt.start,
@@ -1088,6 +1116,17 @@ impl Lowering {
                 assign.target.pos,
             ));
         };
+        if let Binding::Slot { slot, .. } = &binding {
+            if self.funcs.current.is_some() && self.slots[*slot as usize].func.is_none() {
+                return Err(unsupported(
+                    "assigning a global variable inside a function",
+                    assign.target.pos,
+                ));
+            }
+            if self.is_parameter(*slot) {
+                return Err(unsupported("assigning a parameter", assign.target.pos));
+            }
+        }
         // `written.add(assigned)` (`pine-booleans.ts`): an assigned colour
         // is series for every later plot.
         if let Binding::Slot {
@@ -1257,7 +1296,7 @@ impl Lowering {
     /// An eager history record (`const pN = $.param(expr, undefined, 'pN')`,
     /// §1.5 rule 5): ahead of the statement, or ahead of the whole `if` for
     /// an `else if` condition.
-    fn record(&mut self, expr: Expr) -> (u32, u32) {
+    pub(crate) fn record(&mut self, expr: Expr) -> (u32, u32) {
         let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
         let temp = self.new_temp();
         let step = Step::Record { slot, temp, expr };
@@ -1273,7 +1312,7 @@ impl Lowering {
 
     /// Lowers a call argument and puts the steps it hoisted in the
     /// JavaScript engine's order (`order.rs`).
-    fn ordered_argument(
+    pub(crate) fn ordered_argument(
         &mut self,
         arg: &ast::Expr,
         cx: Cx,
@@ -1687,9 +1726,38 @@ impl Lowering {
             }
         }
         if let ExprKind::Index { object, index } = &node.kind {
-            return self.index(object, index, node.pos, cx, Some(param));
+            // The argument itself: `$.param(x, offset)`.
+            let saved = std::mem::replace(&mut self.in_param, 0);
+            let result = self.index(object, index, node.pos, cx, Some(param));
+            self.in_param = saved;
+            return result;
         }
-        self.expr(e, cx)
+        // `$.param(bar_index, undefined, $$.id + 'pN')` in a function reads
+        // the entry capture (same value; §4 T26), except where a function's
+        // `return` was walked twice (`$.get(bar_index, 0)`, §4 T84), where a
+        // global passed as is is captured instead.
+        let twice = cx.lazy && self.funcs.return_expr;
+        if param == ArgParam::Dollar && !twice && crate::func::is_bar_index(self, node) {
+            self.capture(Capture::BarIndex);
+        }
+        if param == ArgParam::Dollar && twice {
+            if let ExprKind::Ident { name, .. } = &node.kind {
+                if let Some(Binding::Slot { slot, .. }) = self.lookup(name).cloned() {
+                    if self.captured_global(slot) {
+                        self.capture(Capture::Global(slot));
+                    }
+                }
+            }
+        }
+        self.param_expr(e, cx)
+    }
+
+    /// An expression inside a `param` record (see [`Lowering::in_param`]).
+    pub(crate) fn param_expr(&mut self, e: &ast::Expr, cx: Cx) -> Result<Lowered, CompileError> {
+        self.in_param += 1;
+        let result = self.expr(e, cx);
+        self.in_param -= 1;
+        result
     }
 
     /// A constant getter as a hoisted call (`const temp_N = math.e()`).
@@ -1809,10 +1877,64 @@ impl Lowering {
             if name == "na" {
                 return Err(unsupported("na[...]", pos));
             }
+            // §4 T84: in a function's twice-walked `return`, a lazy
+            // argument `x[k]` of a JavaScript name (a parameter, a built-in
+            // series) is `param($.get(x, 0), k)`: a record of its value.
+            if let (Some(param), true) = (argument, cx.lazy && self.funcs.return_expr) {
+                let source = match self.lookup(name).cloned() {
+                    Some(Binding::Slot { slot, ty, .. }) if self.is_parameter(slot) => Some((
+                        Expr::Read {
+                            slot,
+                            offset: Offset::Const(0.0),
+                        },
+                        ty,
+                    )),
+                    None => BuiltinSeries::from_name(name).map(|series| {
+                        (
+                            Expr::Series {
+                                series,
+                                offset: Offset::Const(0.0),
+                            },
+                            if series.is_int() { Ty::Int } else { Ty::Float },
+                        )
+                    }),
+                    _ => None,
+                };
+                if let Some((value, ty)) = source {
+                    let k = literal_offset(index, 5000).ok_or_else(|| {
+                        unsupported("a computed history offset in a function's return", pos)
+                    })?;
+                    if self.no_records {
+                        return Err(unsupported("a history record in a loop header", pos));
+                    }
+                    if matches!(
+                        BuiltinSeries::from_name(name),
+                        Some(BuiltinSeries::Time | BuiltinSeries::TimeClose)
+                    ) && self.lookup(name).is_none()
+                    {
+                        return Err(unsupported(
+                            "the history of time in a function's return",
+                            pos,
+                        ));
+                    }
+                    return Ok((self.param_value(value, k, param), ty));
+                }
+            }
             if let Some(binding) = self.lookup(name).cloned() {
                 return match binding {
                     Binding::Slot { slot, ty, .. } => {
                         let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
+                        // Inside a function, `$.get`/`$.param` of a global
+                        // with a history offset reads the copy captured at
+                        // entry (§4 T26; not `math.param`, `na.param`).
+                        let slot = if self.captured_global(slot)
+                            && !crate::func::literal_zero(index)
+                            && matches!(argument, None | Some(ArgParam::Dollar))
+                        {
+                            self.capture(Capture::Global(slot)).expect("in a function")
+                        } else {
+                            slot
+                        };
                         self.need_history(slot, need);
                         Ok((Expr::Read { slot, offset }, ty))
                     }
@@ -1834,13 +1956,36 @@ impl Lowering {
                 };
             }
             if let Some(series) = BuiltinSeries::from_name(name) {
+                // `time[i]`/`time_close[i]` inside a `param` record's
+                // expression: the computed offset keeps the Pine variables
+                // it names as bare JavaScript names, which the sandbox does
+                // not know (§4 T72; `close[i]` is fine, so are loop
+                // counters and parameters).
+                if self.in_param > 0
+                    && matches!(series, BuiltinSeries::Time | BuiltinSeries::TimeClose)
+                    && literal_offset(index, 10000).is_none()
+                {
+                    if let Some(bare) = self.first_slot_name(index) {
+                        self.sandbox_error(format!("Undeclared identifier \"{bare}\""));
+                    }
+                }
                 let limit = if PRICE_SERIES.contains(&name.as_str()) {
                     10000
                 } else {
                     5000
                 };
-                let (offset, _) = self.offset_of(index, limit, line, cx, argument)?;
+                let (offset, need) = self.offset_of(index, limit, line, cx, argument)?;
                 let ty = if series.is_int() { Ty::Int } else { Ty::Float };
+                // `bar_index[n]` in a function: the entry capture (§4 T26).
+                if series == BuiltinSeries::BarIndex
+                    && !crate::func::literal_zero(index)
+                    && matches!(argument, None | Some(ArgParam::Dollar))
+                {
+                    if let Some(slot) = self.capture(Capture::BarIndex) {
+                        self.need_history(slot, need);
+                        return Ok((Expr::Read { slot, offset }, ty));
+                    }
+                }
                 return Ok((Expr::Series { series, offset }, ty));
             }
             return Err(unsupported(format!("the name \"{name}\""), node.pos));
@@ -1892,18 +2037,8 @@ impl Lowering {
         if self.no_records {
             return Err(unsupported("a history record in a loop header", pos));
         }
-        // Inside a record's expression, the argument of a nested
-        // `$.stockHistoryOffset` may keep its Pine variables as bare names
-        // (§4 T72: `Undeclared identifier` in most probes, not in all):
-        // refused.
-        if self.bare_offset_name(object).is_some() {
-            return Err(unsupported(
-                "a computed history offset naming a variable inside a history record",
-                pos,
-            ));
-        }
         let start = self.prelude.len();
-        let (value, ty) = self.expr(object, cx)?;
+        let (value, ty) = self.param_expr(object, cx)?;
         if matches!(value, Expr::Block(_) | Expr::Tuple(_)) || ty == Ty::Unknown {
             return Err(unsupported("the history of this expression", pos));
         }
@@ -1920,31 +2055,16 @@ impl Lowering {
         Ok((Expr::RecordRead { slot, temp, offset }, ty))
     }
 
-    /// The first variable slot named in a computed history offset inside
-    /// `e` (see the record case of [`Self::index`]).
-    fn bare_offset_name(&self, e: &ast::Expr) -> Option<String> {
-        let mut found = None;
-        crate::walk::expression(e, &mut |x| {
-            if found.is_some() {
-                return;
-            }
-            if let ExprKind::Index { index, .. } = &x.kind {
-                if literal_offset(index, 10000).is_none() {
-                    found = self.first_slot_name(index);
-                }
-            }
-        });
-        found
-    }
-
     /// The first variable slot an expression names.
-    fn first_slot_name(&self, e: &ast::Expr) -> Option<String> {
+    pub(crate) fn first_slot_name(&self, e: &ast::Expr) -> Option<String> {
         let mut found = None;
         crate::walk::expression(e, &mut |x| {
             if found.is_none() {
                 if let ExprKind::Ident { name, .. } = &x.kind {
-                    if let Some(Binding::Slot { .. }) = self.lookup(name) {
-                        found = x.pinets_ident();
+                    if let Some(Binding::Slot { slot, .. }) = self.lookup(name) {
+                        if !self.is_parameter(*slot) {
+                            found = x.pinets_ident();
+                        }
                     }
                 }
             }
@@ -1980,7 +2100,10 @@ impl Lowering {
         argument: Option<ArgParam>,
     ) -> Result<(Offset, u32), CompileError> {
         // Not inside a lazy operand, where the local is itself (probe).
-        let saved = std::mem::replace(&mut self.in_offset, argument.is_none() && !cx.lazy);
+        let saved = std::mem::replace(
+            &mut self.in_offset,
+            argument.is_none() && !cx.lazy && self.in_param == 0,
+        );
         let result = self.offset(index, limit, line, cx);
         self.in_offset = saved;
         result
@@ -1989,7 +2112,7 @@ impl Lowering {
     /// A history offset and the history it needs: a literal within the
     /// limit as is (truncated by `$.get`), anything else through
     /// `$.stockHistoryOffset` (§4 T18).
-    fn offset(
+    pub(crate) fn offset(
         &mut self,
         index: &ast::Expr,
         limit: u32,
@@ -2099,6 +2222,16 @@ impl Lowering {
         if name == "plot" || name == "indicator" {
             return Err(unsupported(format!("{name}() inside an expression"), pos));
         }
+        if self.funcs.declared(&name) {
+            let call = self.user_call(e, &name, args, cx)?;
+            if call.tuple.is_some() {
+                return Err(unsupported(
+                    format!("the tuple of {name}() outside a tuple declaration"),
+                    pos,
+                ));
+            }
+            return Ok((call.expr, call.ty));
+        }
         let def: &'static FunctionDef =
             pine_std::function(&name).ok_or_else(|| unsupported(format!("{name}()"), pos))?;
         if let Some(a) = args.iter().find(|a| a.name.is_some()) {
@@ -2125,6 +2258,14 @@ impl Lowering {
         let mut types = Vec::with_capacity(args.len());
         let mut params = Vec::with_capacity(args.len());
         for (i, arg) in args.iter().enumerate() {
+            if ArgParam::of(def.name) == ArgParam::Dollar
+                && crate::func::logical_history_operand(&arg.value)
+            {
+                return Err(unsupported(
+                    "a history reference as an operand of an argument's `and`/`or`",
+                    arg.start,
+                ));
+            }
             let (v, ty) = self.ordered_argument(&arg.value, cx, ArgParam::of(def.name))?;
             let ok = match def.accepts {
                 Accepts::Numeric => ty.is_numeric(),
@@ -2336,7 +2477,7 @@ pub(crate) fn arithmetic_type(op: BinOp, a: Ty, b: Ty) -> Ty {
 }
 
 /// A declared type the compiler checks: `[const|simple|series] int|float|bool|string|color`.
-fn annotation(text: &str) -> Option<Ty> {
+pub(crate) fn annotation(text: &str) -> Option<Ty> {
     let mut words = text.split_whitespace().collect::<Vec<_>>();
     if words.len() == 2 && matches!(words[0], "const" | "simple" | "series") {
         words.remove(0);
@@ -2356,7 +2497,7 @@ fn annotation(text: &str) -> Option<Ty> {
 
 /// A value of type `value` may be stored in a variable declared `declared`
 /// without a compile error (conservatively: anything doubtful is refused).
-fn assignable(declared: Ty, value: Ty) -> bool {
+pub(crate) fn assignable(declared: Ty, value: Ty) -> bool {
     match declared {
         Ty::Int => matches!(value, Ty::Int | Ty::Na),
         Ty::Float => value.is_numeric(),
