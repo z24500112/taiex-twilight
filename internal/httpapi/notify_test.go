@@ -274,6 +274,22 @@ func TestNotifyRulesScanAndPush(t *testing.T) {
 	if status, _ := otpHTTP(t, f.client, f.srv.URL, "GET", "/notify/deliveries/999999", nil); status != 404 {
 		t.Fatal("a delivery that is not there")
 	}
+	// 通知歷史 marks pushes read (user, 2026-12-21): one, then all; the top
+	// bar's count is the unread ones.
+	unread := func() any { return call("GET", "/notify/deliveries?summary=1", nil, 200)["unread"] }
+	if deliveries["unread"] != 3.0 || unread() != 3.0 || items[0].(map[string]any)["read_at"] != nil {
+		t.Fatal(deliveries)
+	}
+	if out := call("POST", "/notify/deliveries/read", map[string]any{"ids": []float64{items[0].(map[string]any)["id"].(float64)}}, 200); out["unread"] != 2.0 {
+		t.Fatal(out)
+	}
+	if read := call("GET", "/notify/deliveries", nil, 200)["items"].([]any); read[0].(map[string]any)["read_at"] == nil || read[1].(map[string]any)["read_at"] != nil {
+		t.Fatal(read)
+	}
+	call("POST", "/notify/deliveries/read", map[string]any{}, 400)
+	if out := call("POST", "/notify/deliveries/read", map[string]any{"all": true}, 200); out["unread"] != 0.0 || unread() != 0.0 {
+		t.Fatal(out)
+	}
 	var hits int
 	f.app.S.DB.QueryRow(ctx, `SELECT count(*) FROM notify_hits WHERE rule_id=$1 AND date='2026-03-03' AND delivery_id IS NOT NULL`, ruleID).Scan(&hits)
 	if hits != 2 {

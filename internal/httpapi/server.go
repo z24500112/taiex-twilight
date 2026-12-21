@@ -177,6 +177,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/v1/notify/test", s.protect(s.notifyTest))
 	mux.HandleFunc("GET /api/v1/notify/deliveries", s.protect(s.notifyDeliveries))
 	mux.HandleFunc("GET /api/v1/notify/deliveries/{id}", s.protect(s.notifyDelivery))
+	mux.HandleFunc("POST /api/v1/notify/deliveries/read", s.protect(s.notifyDeliveriesRead))
 	mux.HandleFunc("GET /api/v1/pine-data/{symbol}", s.protect(s.pineEventSeries))
 	mux.HandleFunc("GET /api/v1/pine-index/{symbol}", s.protect(s.pineIndexBars))
 	mux.HandleFunc("POST /api/v1/admin/pine-data", s.admin(s.importPineData))

@@ -9,6 +9,7 @@ import {universeError} from '../pine-notify'
 import {ConditionEditor} from './ConditionEditor'
 import {useConfirm} from './ConfirmDialog'
 import {useResource} from './DataHooks'
+import {markNotifyRead} from './NotifyDrawer'
 import {UniversePicker} from './UniversePicker'
 import './PineNotify.css'
 import './Notifications.css'
@@ -622,7 +623,8 @@ function History({opened,onOpen,openStock}:{opened:number;onOpen:(id:number)=>vo
   useEffect(()=>{
     if (!opened) {setDetail(null);return}
     let stale=false
-    api<NotifyDelivery>('/notify/deliveries/'+opened).then(d=>{if(!stale){setDetail(d);setError('')}}).catch(e=>{if(!stale)setError((e as Error).message)})
+    // Opening a push reads it (user, 2026-12-21), from 通知歷史, a notification's link or here.
+    api<NotifyDelivery>('/notify/deliveries/'+opened).then(d=>{if(!stale){setDetail(d);setError('');if(!d.read_at)void markNotifyRead({ids:[d.id]}).catch(()=>{})}}).catch(e=>{if(!stale)setError((e as Error).message)})
     return ()=>{stale=true}
   },[opened])
   if (!list.data) return <p className={list.error?'notice error':'loading-row'} role="status">{list.error||'載入通知紀錄…'}</p>
