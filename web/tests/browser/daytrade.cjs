@@ -181,6 +181,51 @@ const exact = name => ({name, exact: true})
       await page.getByRole('button', exact('回到最新')).click()
       result[mobile ? 'mobile' : 'desktop'] = {date: list.date, eligible: list.eligible, long: list.long.length, short: list.short.length}
 
+      // 盤中價 (user, 2026-12-21): on the day the list is for, once the market
+      // opens, each stock's last trade every five seconds, after 股票. The day
+      // is made today and the quotes made up; one stock has not traded.
+      const todayTW = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Taipei'}).format(new Date())
+      const items = [...list.long, ...list.short]
+      const quoteOf = (r, i) => i === 0 ? {symbol: r.symbol, close: 0, change_rate: null, source_time: todayTW + 'T01:30:05Z'}
+        : {symbol: r.symbol, close: 100 + i, change_rate: i % 2 ? 1.5 * i : -0.75 * i, source_time: todayTW + 'T02:15:0' + (i % 10) + 'Z'}
+      let quoteReads = 0
+      await page.route(/\/api\/v1\/daytrade(\?|$)/, async route => {
+        const response = await route.fetch(), body = await response.json()
+        await route.fulfill({response, json: {...body, next: todayTW}})
+      })
+      await page.route(/\/api\/v1\/realtime\/quotes\?/, route => { quoteReads++; route.fulfill({json: {date: todayTW, items: items.map(quoteOf), change_rate_unit: 'percentage_points'}}) })
+      await page.reload()
+      await page.locator('.topbar').waitFor()
+      const livePanel = page.getByRole('tabpanel', {name: '做多名單'})
+      const liveSide = list.long.length ? livePanel : page.getByRole('tabpanel', {name: '做空名單'})
+      if (!list.long.length) await tabs.getByRole('tab', {name: /^做空/}).click()
+      await liveSide.locator('td[data-label="盤中價"]').first().waitFor()
+      assert.match(await page.locator('.daytrade-live-note').textContent(), /^盤中價每 5 秒更新・報價時間 10:15:0\d$/)
+      const liveItems = list.long.length ? list.long : list.short
+      const liveCell = r => liveSide.locator('tbody tr').filter({has: page.locator('.stock-code', {hasText: r.symbol})}).locator('td[data-label="盤中價"]')
+      for (const [i, r] of liveItems.entries()) {
+        const q = quoteOf(r, items.indexOf(r)), text = (await liveCell(r).innerText()).replace(/\s+/g, ' ')
+        if (!q.close) assert.equal(text, '尚無成交')
+        else assert.equal(text, `${q.close.toFixed(2)} ${q.change_rate > 0 ? '+' : ''}${q.change_rate.toFixed(2)}%`, `${i} ${r.symbol}`)
+      }
+      if (!mobile) {
+        const heads = await liveSide.locator('thead th').allTextContents()
+        assert.equal(heads[2].replace(/[↕▲▼]/g, ''), '盤中價', heads.join(','))
+        // Sorted by the day's change, largest first; no trade goes last.
+        await liveSide.getByRole('button', exact('盤中價')).click()
+        const changes = (await liveSide.locator('tbody tr .stock-code').allTextContents()).map(t => t.split(' ')[0])
+        const expected = liveItems.map(r => ({s: r.symbol, q: quoteOf(r, items.indexOf(r))}))
+          .sort((a, b) => (a.q.close ? 0 : 1) - (b.q.close ? 0 : 1) || (b.q.change_rate ?? 0) - (a.q.change_rate ?? 0)).map(x => x.s)
+        assert.deepEqual(changes, expected)
+      }
+      // The quotes come again five seconds on.
+      const reads = quoteReads
+      await page.waitForTimeout(5500)
+      assert.ok(quoteReads > reads, `${quoteReads} reads after ${reads}`)
+      await shot('daytrade-live')
+      await page.unroute(/\/api\/v1\/realtime\/quotes\?/)
+      await page.unroute(/\/api\/v1\/daytrade(\?|$)/)
+
       // The stock page's 籌碼 tab.
       await page.goto(base + '/?symbol=2330&mode=daily')
       await page.locator('.workbench').waitFor()
