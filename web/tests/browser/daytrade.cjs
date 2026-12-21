@@ -217,6 +217,18 @@ const exact = name => ({name, exact: true})
         const expected = liveItems.map(r => ({s: r.symbol, q: quoteOf(r, items.indexOf(r))}))
           .sort((a, b) => (a.q.close ? 0 : 1) - (b.q.close ? 0 : 1) || (b.q.change_rate ?? 0) - (a.q.change_rate ?? 0)).map(x => x.s)
         assert.deepEqual(changes, expected)
+        // 盤中價 is not in the file: sorted by it, the export keeps the
+        // list's own order and says so.
+        const liveExporter = page.getByRole('group', {name: '匯出當沖名單'})
+        const [liveXlsx] = await Promise.all([page.waitForEvent('download'), liveExporter.getByRole('button', exact('Excel')).click()])
+        assert.equal(liveXlsx.suggestedFilename(), `daytrade-${list.date}.xlsx`)
+        await liveExporter.getByRole('button', exact('CSV')).click()
+        const askLive = page.getByRole('dialog', {name: '匯出 CSV'})
+        await askLive.waitFor()
+        assert.match(await askLive.innerText(), /檔案不含盤中價，順序依近 3 日平均週轉率/)
+        await askLive.getByRole('button', exact('取消')).click()
+        await askLive.waitFor({state: 'detached'})
+        assert.equal(await liveExporter.getByRole('alert').count(), 0)
       }
       // The quotes come again five seconds on.
       const reads = quoteReads

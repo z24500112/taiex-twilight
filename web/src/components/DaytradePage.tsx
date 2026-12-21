@@ -95,17 +95,19 @@ const exportFormats: [string, string, string][] = [['xlsx', 'Excel', '做多、�
 function DaytradeExport({date, side, sort, counts}: {date: string; side: Side; sort: Sort; counts: Record<Side, number>}) {
   const [busy, setBusy] = useState(''), [error, setError] = useState('')
   const [choose, dialog] = useChoice<Side>()
+  // 盤中價 is not in the file: sorted by it, the file keeps the list's own order.
+  const order = sort.key === 'live' ? defaultSort : sort
   const download = async (format: string, label: string) => {
     let which: Side | 'both' = 'both'
     if (format !== 'xlsx') {
-      const picked = await choose({title: `匯出 ${label}`, message: '要匯出哪一份名單？順序與畫面目前的排序相同。', initial: side,
+      const picked = await choose({title: `匯出 ${label}`, message: order === sort ? '要匯出哪一份名單？順序與畫面目前的排序相同。' : '要匯出哪一份名單？檔案不含盤中價，順序依近 3 日平均週轉率。', initial: side,
         choices: sides.map(([id, name]) => ({value: id, label: name + '名單', note: counts[id] ? `${counts[id]} 檔` : '這一天沒有符合的股票', disabled: !counts[id]}))})
       if (!picked) return
       which = picked
     }
     setBusy(format); setError('')
     try {
-      const response = await fetch('/api/v1/daytrade/export?' + new URLSearchParams({date, side: which, sort: sort.key, dir: sort.dir, format}))
+      const response = await fetch('/api/v1/daytrade/export?' + new URLSearchParams({date, side: which, sort: order.key, dir: order.dir, format}))
       if (!response.ok) {
         if (response.status === 401) window.dispatchEvent(new Event('session-expired'))
         const body = await response.json().catch(() => ({}))
