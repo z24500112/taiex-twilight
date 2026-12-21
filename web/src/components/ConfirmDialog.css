@@ -16,3 +16,11 @@
 .confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
 .confirm-actions .confirm-danger { background: var(--red-35); border-color: var(--red-46); color: var(--red-92); font-weight: 650; }
 .confirm-actions .confirm-danger:hover { background: var(--red-40); border-color: var(--red); }
+/* useChoice: one button per answer, stacked; a disabled one says why. */
+.choice-list { display: grid; gap: 8px; margin-top: 16px; }
+.choice-option { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 14px; text-align: left; border-radius: 9px; }
+.choice-option b { font-weight: 600; }
+.choice-option small { color: var(--muted); font-size: 12px; }
+.choice-option:not(:disabled):hover, .choice-option:focus-visible { border-color: var(--accent); }
+.choice-option:disabled { opacity: .55; cursor: not-allowed; }
+.choice-dialog .confirm-actions { margin-top: 16px; }

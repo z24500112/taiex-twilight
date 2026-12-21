@@ -3,7 +3,8 @@
 // turned over more than 4% of their shares a day on average, split by the
 // long and short rules and ordered by that average, largest first. Any
 // column but the next day's notes re-sorts the list; 排名 stays the list's.
-// The list shown exports as Excel, CSV or JSON in that order. The columns
+// The page exports both lists as one Excel workbook, or one list as CSV or
+// JSON, in the order shown (DaytradeExport). The columns
 // after 排名 and 股票 show and move as the member arranges them (欄位設定,
 // saved to the account like 市場篩選's).
 import {useEffect, useState} from 'react'
@@ -13,6 +14,7 @@ import {bandwidthLevel, bandwidthScale, bandwidthText} from '../bandwidth'
 import {daytradeColumnLabels, daytradeFixedColumns, daytradeSortable, defaultDaytradeColumns, normalizeDaytradeColumns, type DaytradeColumnKey, type DaytradeColumnSetting} from '../daytrade-columns'
 import {visibleMarketColumns} from '../market-columns'
 import {ColumnPicker, useColumnLayout, type ColumnStore} from './MarketColumns'
+import {useChoice} from './ConfirmDialog'
 
 type Side = 'long' | 'short'
 const sides: [Side, string][] = [['long', '做多'], ['short', '做空']]
@@ -72,12 +74,24 @@ function SortHead({id, sort, onSort}: {id: SortKey; sort: Sort; onSort: (id: Sor
       {columnName[id]}<span aria-hidden="true">{active ? (sort.dir === 'asc' ? '▲' : '▼') : '↕'}</span></button></th>
 }
 
-function DaytradeExport({date, side, sort}: {date: string; side: Side; sort: Sort}) {
+// One export for the page (user, 2026-12-21): Excel holds both lists, a sheet
+// each; CSV and JSON hold one, asked for in a dialog that starts on the tab
+// shown. Both lists keep the page's order.
+const exportFormats: [string, string, string][] = [['xlsx', 'Excel', '做多、做空各一個工作表'], ['csv', 'CSV', '選擇做多或做空名單'], ['json', 'JSON', '選擇做多或做空名單']]
+function DaytradeExport({date, side, sort, counts}: {date: string; side: Side; sort: Sort; counts: Record<Side, number>}) {
   const [busy, setBusy] = useState(''), [error, setError] = useState('')
-  const download = async (format: string) => {
+  const [choose, dialog] = useChoice<Side>()
+  const download = async (format: string, label: string) => {
+    let which: Side | 'both' = 'both'
+    if (format !== 'xlsx') {
+      const picked = await choose({title: `匯出 ${label}`, message: '要匯出哪一份名單？順序與畫面目前的排序相同。', initial: side,
+        choices: sides.map(([id, name]) => ({value: id, label: name + '名單', note: counts[id] ? `${counts[id]} 檔` : '這一天沒有符合的股票', disabled: !counts[id]}))})
+      if (!picked) return
+      which = picked
+    }
     setBusy(format); setError('')
     try {
-      const response = await fetch('/api/v1/daytrade/export?' + new URLSearchParams({date, side, sort: sort.key, dir: sort.dir, format}))
+      const response = await fetch('/api/v1/daytrade/export?' + new URLSearchParams({date, side: which, sort: sort.key, dir: sort.dir, format}))
       if (!response.ok) {
         if (response.status === 401) window.dispatchEvent(new Event('session-expired'))
         const body = await response.json().catch(() => ({}))
@@ -85,15 +99,16 @@ function DaytradeExport({date, side, sort}: {date: string; side: Side; sort: Sor
       }
       const file = URL.createObjectURL(await response.blob())
       const link = document.createElement('a'); link.href = file
-      link.download = response.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1] || `daytrade-${date}-${side}.${format}`
+      link.download = response.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1] || (which === 'both' ? `daytrade-${date}.xlsx` : `daytrade-${date}-${which}.${format}`)
       link.click(); window.setTimeout(() => URL.revokeObjectURL(file), 1000)
     } catch (e) { setError(publicText((e as Error).message)) }
     finally { setBusy('') }
   }
-  return <div className="market-export daytrade-export" role="group" aria-label={`匯出${side === 'long' ? '做多' : '做空'}名單`}>
+  return <div className="market-export daytrade-export" role="group" aria-label="匯出當沖名單">
+    {dialog}
     <span>匯出</span>
-    {[['xlsx', 'Excel'], ['csv', 'CSV'], ['json', 'JSON']].map(([format, label]) =>
-      <button key={format} type="button" disabled={!!busy} onClick={() => void download(format)}>{busy === format ? '匯出中…' : label}</button>)}
+    {exportFormats.map(([format, label, hint]) =>
+      <button key={format} type="button" title={hint} disabled={!!busy} onClick={() => void download(format, label)}>{busy === format ? '匯出中…' : label}</button>)}
     {error && <span className="notice error" role="alert">{error}</span>}
   </div>
 }
@@ -160,6 +175,8 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
         <span>供 {data.next ? dateText(data.next) : '下一個交易日'} 當沖參考</span>
         {data.prices_at && <span>收盤資料 {timeText(data.prices_at)} 匯入</span>}
         <span>週轉率合格 {data.eligible} 檔</span></div>}
+      {data?.date && lists.long.length + lists.short.length > 0 &&
+        <DaytradeExport date={data.date} side={side} sort={sort} counts={{long: lists.long.length, short: lists.short.length}}/>}
     </section>
     {error && <p className="notice error">{error}</p>}
     <div className="research-tabs disposition-tabs" role="tablist" aria-label="當沖方向">
@@ -171,8 +188,7 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
         <div className="panel-header"><div><h2>隔天當沖參考名單・{side === 'long' ? '做多' : '做空'}</h2>
           <p>{rules[side]}；近 3 日平均週轉率 &gt; 4%，依近 3 日平均週轉率由大到小排列</p>
           {resorted && <p className="daytrade-sorted">目前依「{columnName[sort.key]}」{sort.dir === 'desc' ? '由大到小' : '由小到大'}排列，排名仍是名單原本的名次
-            <button type="button" className="link-button" onClick={() => setSort(defaultSort)}>恢復名單順序</button></p>}</div>
-          {data?.date && lists[side].length > 0 && <DaytradeExport date={data.date} side={side} sort={sort}/>}</div>
+            <button type="button" className="link-button" onClick={() => setSort(defaultSort)}>恢復名單順序</button></p>}</div></div>
         <div className="market-column-bar daytrade-column-bar"><button type="button" className="market-column-button" aria-haspopup="dialog" onClick={() => setColumnsOpen(true)}>欄位設定</button>
           <span className="small-note">顯示 {shown.length + daytradeFixedColumns.length}／{layout.columns.length + daytradeFixedColumns.length} 欄</span>
           {layout.error && <span className="small-note market-column-error" role="alert">{layout.error}</span>}</div>

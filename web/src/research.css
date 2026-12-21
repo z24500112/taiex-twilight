@@ -200,6 +200,8 @@ body.condition-dragging,body.condition-dragging *{cursor:grabbing!important;user
 .daytrade-page .daytrade-sorted{margin-top:4px;color:var(--gold-81)}
 .daytrade-page .panel-header{flex-wrap:wrap}
 .daytrade-export{flex-wrap:wrap}
+/* One export for the page, at the right of the toolbar. */
+.disposition-toolbar .daytrade-export{margin-left:auto}
 .daytrade-sorted .link-button{margin-left:8px}
 /* Phones show the rows as cards without the header: a sort menu instead. */
 .daytrade-sort-select{display:none}

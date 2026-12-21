@@ -274,10 +274,28 @@ func writeScreeningXLSX(out io.Writer, columns []screeningColumn, items screenin
 // writeSheetXLSX writes the rows as one sheet: a bold header row, 小數比例
 // columns as percentages.
 func writeSheetXLSX(out io.Writer, sheet string, columns []screeningColumn, items screeningRows) error {
+	return writeSheetsXLSX(out, columns, namedRows{Name: sheet, Rows: items})
+}
+
+// namedRows is one sheet of a workbook: its name and its rows.
+type namedRows struct {
+	Name string
+	Rows screeningRows
+}
+
+// writeSheetsXLSX writes one workbook with a sheet for each set of rows, in
+// order, all with the same columns (the next-day day-trade list: 做多 and
+// 做空 in one workbook, user 2026-12-21).
+func writeSheetsXLSX(out io.Writer, columns []screeningColumn, sheets ...namedRows) error {
 	book := excelize.NewFile()
 	defer book.Close()
-	if err := book.SetSheetName("Sheet1", sheet); err != nil {
+	if err := book.SetSheetName("Sheet1", sheets[0].Name); err != nil {
 		return err
+	}
+	for _, sheet := range sheets[1:] {
+		if _, err := book.NewSheet(sheet.Name); err != nil {
+			return err
+		}
 	}
 	headerStyle, err := book.NewStyle(&excelize.Style{Font: &excelize.Font{Bold: true}})
 	if err != nil {
@@ -287,7 +305,16 @@ func writeSheetXLSX(out io.Writer, sheet string, columns []screeningColumn, item
 	if err != nil {
 		return err
 	}
-	stream, err := book.NewStreamWriter(sheet)
+	for _, sheet := range sheets {
+		if err = writeSheetRows(book, sheet, columns, headerStyle, pctStyle); err != nil {
+			return err
+		}
+	}
+	return book.Write(out)
+}
+
+func writeSheetRows(book *excelize.File, sheet namedRows, columns []screeningColumn, headerStyle, pctStyle int) error {
+	stream, err := book.NewStreamWriter(sheet.Name)
 	if err != nil {
 		return err
 	}
@@ -303,7 +330,7 @@ func writeSheetXLSX(out io.Writer, sheet string, columns []screeningColumn, item
 		return err
 	}
 	n := 1
-	for item, err := range items {
+	for item, err := range sheet.Rows {
 		if err != nil {
 			return err
 		}
@@ -322,8 +349,5 @@ func writeSheetXLSX(out io.Writer, sheet string, columns []screeningColumn, item
 			return err
 		}
 	}
-	if err = stream.Flush(); err != nil {
-		return err
-	}
-	return book.Write(out)
+	return stream.Flush()
 }

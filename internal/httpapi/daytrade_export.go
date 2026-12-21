@@ -127,7 +127,9 @@ func daytradeExportRows(list daytradeList, side string, key, dir string) []map[s
 	return rows
 }
 
-// daytradeExport writes the 做多 or 做空 list of a day as Excel, CSV or JSON.
+// daytradeExport writes the 做多 or 做空 list of a day as Excel, CSV or JSON;
+// side=both, Excel only, writes both as two sheets of one workbook (user,
+// 2026-12-21: one export for the page, CSV and JSON ask which list).
 func (s *Server) daytradeExport(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	format := q.Get("format")
@@ -137,7 +139,7 @@ func (s *Server) daytradeExport(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	side := q.Get("side")
-	if side != "long" && side != "short" {
+	if side != "long" && side != "short" && (side != "both" || format != "xlsx") {
 		fail(w, 400, "請選擇做多或做空名單")
 		return
 	}
@@ -159,22 +161,28 @@ func (s *Server) daytradeExport(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	columns := daytradeExportColumns()
-	data := daytradeExportRows(list, side, key, dir)
-	rows := func(yield func(map[string]any, error) bool) {
-		for _, row := range data {
-			if !yield(row, nil) {
-				return
+	rowsOf := func(side string) screeningRows {
+		data := daytradeExportRows(list, side, key, dir)
+		return func(yield func(map[string]any, error) bool) {
+			for _, row := range data {
+				if !yield(row, nil) {
+					return
+				}
 			}
 		}
 	}
 	var out bytes.Buffer
-	switch format {
-	case "csv":
-		err = writeScreeningCSV(&out, columns, rows)
-	case "xlsx":
-		err = writeSheetXLSX(&out, "當沖名單", columns, rows)
-	case "json":
-		err = writeScreeningJSON(&out, columns, rows)
+	name := fmt.Sprintf("daytrade-%s-%s.%s", list.Date, side, format)
+	switch {
+	case side == "both":
+		err = writeSheetsXLSX(&out, columns, namedRows{Name: "做多", Rows: rowsOf("long")}, namedRows{Name: "做空", Rows: rowsOf("short")})
+		name = fmt.Sprintf("daytrade-%s.xlsx", list.Date)
+	case format == "csv":
+		err = writeScreeningCSV(&out, columns, rowsOf(side))
+	case format == "xlsx":
+		err = writeSheetXLSX(&out, "當沖名單", columns, rowsOf(side))
+	case format == "json":
+		err = writeScreeningJSON(&out, columns, rowsOf(side))
 	}
 	if errors.Is(err, excelize.ErrMaxRows) {
 		fail(w, 422, "資料超過單張 Excel 工作表容量，請選擇 CSV 或 JSON")
@@ -185,6 +193,6 @@ func (s *Server) daytradeExport(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.Header().Set("Content-Type", mime)
-	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="daytrade-%s-%s.%s"`, list.Date, side, format))
+	w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="%s"`, name))
 	w.Write(out.Bytes())
 }
