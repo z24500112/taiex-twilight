@@ -56,7 +56,8 @@ const notifyRuleJSON = `jsonb_build_object('id',r.id,'name',r.name,'enabled',r.e
 	'created_at',r.created_at,'updated_at',r.updated_at)`
 
 const notifyDeliveryJSON = `jsonb_build_object('id',d.id,'rule_id',d.rule_id,'rule_name',d.rule_name,'date',d.date,'data_at',d.data_at,
-	'title',d.title,'body',d.body,'count',jsonb_array_length(d.symbols),'sent',d.sent,'failed',d.failed,'created_at',d.created_at)`
+	'title',d.title,'body',d.body,'count',jsonb_array_length(d.symbols),'sent',d.sent,'failed',d.failed,'created_at',d.created_at,
+	'read_at',d.read_at)`
 
 func notifyID(r *http.Request) int64 {
 	id, _ := strconv.ParseInt(r.PathValue("id"), 10, 64)
@@ -360,14 +361,17 @@ func taipeiZone() *time.Location {
 
 // notifyDeliveries lists the member's latest pushes; ?summary=1 only counts
 // today's, for the menu's badge.
+// notifyDeliveries is 通知歷史: the latest pushes, how many came today and how
+// many the member has not read (the top bar's count, user 2026-12-21).
 func (s *Server) notifyDeliveries(w http.ResponseWriter, r *http.Request) {
-	var today int
-	if err := s.S.DB.QueryRow(r.Context(), `SELECT count(*) FROM notify_deliveries WHERE user_id=$1 AND rule_id IS NOT NULL AND date=(now() AT TIME ZONE 'Asia/Taipei')::date`, user(r).ID).Scan(&today); err != nil {
+	var today, unread int
+	if err := s.S.DB.QueryRow(r.Context(), `SELECT count(*) FILTER (WHERE rule_id IS NOT NULL AND date=(now() AT TIME ZONE 'Asia/Taipei')::date),
+		count(*) FILTER (WHERE read_at IS NULL) FROM notify_deliveries WHERE user_id=$1`, user(r).ID).Scan(&today, &unread); err != nil {
 		s.dbError(w, err)
 		return
 	}
 	if r.URL.Query().Get("summary") == "1" {
-		write(w, 200, map[string]any{"today": today})
+		write(w, 200, map[string]any{"today": today, "unread": unread})
 		return
 	}
 	items, err := s.S.JSON(r.Context(), `SELECT `+notifyDeliveryJSON+` FROM notify_deliveries d WHERE d.user_id=$1 ORDER BY d.id DESC LIMIT 100`, user(r).ID)
@@ -375,7 +379,34 @@ func (s *Server) notifyDeliveries(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, err)
 		return
 	}
-	write(w, 200, map[string]any{"items": items, "today": today})
+	write(w, 200, map[string]any{"items": items, "today": today, "unread": unread})
+}
+
+// notifyDeliveriesRead marks pushes read: the ones named, or all of them.
+func (s *Server) notifyDeliveriesRead(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		IDs []int64 `json:"ids"`
+		All bool    `json:"all"`
+	}
+	if !decode(w, r, &in) {
+		return
+	}
+	if !in.All && len(in.IDs) == 0 {
+		fail(w, 400, "請選擇要標為已讀的通知")
+		return
+	}
+	if in.IDs == nil {
+		in.IDs = []int64{}
+	}
+	var unread int
+	if err := s.S.DB.QueryRow(r.Context(), `WITH marked AS (UPDATE notify_deliveries SET read_at=now()
+		WHERE user_id=$1 AND read_at IS NULL AND ($2 OR id=ANY($3)) RETURNING id)
+		SELECT count(*) FROM notify_deliveries WHERE user_id=$1 AND read_at IS NULL AND id NOT IN (SELECT id FROM marked)`,
+		user(r).ID, in.All, in.IDs).Scan(&unread); err != nil {
+		s.dbError(w, err)
+		return
+	}
+	write(w, 200, map[string]any{"unread": unread})
 }
 
 func (s *Server) notifyDeliveryJSONOut(ctx context.Context, w http.ResponseWriter, status int, uid, id int64) {

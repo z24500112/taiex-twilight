@@ -223,7 +223,17 @@ func TestScreeningRefinementAndDownloads(t *testing.T) {
 	request("POST", "/screening-runs", map[string]any{"parent_run_id": empty["id"], "definition": d}, 409)
 	f.sql(t, `INSERT INTO users(username,password_hash,status) VALUES('screen-private','test-only','active')`)
 	f.sql(t, `UPDATE screening_runs SET user_id=(SELECT id FROM users WHERE username='screen-private') WHERE id=$1`, int64(parent["id"].(float64)))
+	// The administrator reads and downloads another member's run, and does not
+	// refine it; a member does neither.
+	request("GET", path(parent), nil, 200)
+	if resp, err := f.client.client.Get(f.srv.URL + "/api/v1" + path(parent) + "/export?format=xlsx"); err != nil || resp.StatusCode != 200 {
+		t.Fatal("administrator download", err, resp)
+	} else {
+		resp.Body.Close()
+	}
+	request("POST", "/screening-runs", map[string]any{"parent_run_id": parent["id"], "definition": d}, 404)
+	f.sql(t, `UPDATE users SET role='member' WHERE username='recovery_admin'`)
 	request("GET", path(parent), nil, 404)
 	request("GET", path(parent)+"/export?format=xlsx", nil, 404)
-	request("POST", "/screening-runs", map[string]any{"parent_run_id": parent["id"], "definition": d}, 404)
+	f.sql(t, `UPDATE users SET role='admin' WHERE username='recovery_admin'`)
 }

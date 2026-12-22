@@ -14,7 +14,7 @@ export type NotifyRule = NotifyDraft & {id:number;last_scan_at:string|null;last_
 export type NotifyHit = {symbol:string;name:string;close?:number;change_rate?:number
   operands?:{operand:Operand;value:unknown;unit?:string}[]}
 export type NotifyDelivery = {id:number;rule_id:number|null;rule_name:string;date:string;data_at:string|null;title:string;body:string
-  count:number;sent:number;failed:number;created_at:string;symbols?:NotifyHit[]
+  count:number;sent:number;failed:number;created_at:string;read_at?:string|null;symbols?:NotifyHit[]
   results?:{subscription?:number;channel?:number;kind?:NotifyKind;label:string;status?:number;ok:boolean;error?:string}[]}
 export type NotifyDevice = {id:number;endpoint:string;label:string;created_at:string;updated_at:string;last_success_at:string|null
   failures:number;last_error:string;disabled_at:string|null}

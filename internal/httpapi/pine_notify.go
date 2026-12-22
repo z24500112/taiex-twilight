@@ -361,10 +361,12 @@ func (s *Server) pineNotifyRuns(w http.ResponseWriter, r *http.Request) {
 	write(w, 200, map[string]any{"items": items})
 }
 
-// pineNotifyOwnRun loads a run of the member's, answering 404 for another's.
-func (s *Server) pineNotifyOwnRun(w http.ResponseWriter, r *http.Request) (pinenotify.Run, []pinenotify.Row, bool) {
+// pineNotifyReadRun loads a run to read: the member's own, or any member's
+// for an administrator, who reads every member's task results from the data
+// center (user, 2026-12-21). It answers 404 for another's otherwise.
+func (s *Server) pineNotifyReadRun(w http.ResponseWriter, r *http.Request) (pinenotify.Run, []pinenotify.Row, bool) {
 	run, err := pinenotify.LoadRun(r.Context(), s.S.DB, pineNotifyID(r))
-	if errors.Is(err, pgx.ErrNoRows) || err == nil && run.UserID != user(r).ID {
+	if errors.Is(err, pgx.ErrNoRows) || err == nil && run.UserID != user(r).ID && !user(r).admin() {
 		fail(w, 404, "找不到這次執行")
 		return run, nil, false
 	}
@@ -384,12 +386,13 @@ func (s *Server) pineNotifyOwnRun(w http.ResponseWriter, r *http.Request) (pinen
 // with care, and every phrase the script drew that day with its stocks'
 // count, which is how a member finds the phrases worth ticking.
 func (s *Server) pineNotifyRun(w http.ResponseWriter, r *http.Request) {
-	run, rows, ok := s.pineNotifyOwnRun(w, r)
+	run, rows, ok := s.pineNotifyReadRun(w, r)
 	if !ok {
 		return
 	}
 	header, err := s.S.JSON(r.Context(), `SELECT `+pineNotifyRun+`||jsonb_build_object('name',x.name,'bars',x.bars,'markers',x.markers,'notify_all',x.notify_all,
-		'universe',x.universe,'runtime',x.runtime) FROM pine_notify_runs x WHERE x.id=$1`, run.ID)
+		'universe',x.universe,'runtime',x.runtime,'mine',x.user_id=$2,
+		'owner',(SELECT COALESCE(NULLIF(u.display_name,''),u.username) FROM users u WHERE u.id=x.user_id)) FROM pine_notify_runs x WHERE x.id=$1`, run.ID, user(r).ID)
 	if err != nil || len(header) == 0 {
 		s.dbError(w, errors.Join(err, pgx.ErrNoRows))
 		return
@@ -462,7 +465,7 @@ func (s *Server) pineNotifyRunMail(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) pineNotifyRunExport(w http.ResponseWriter, r *http.Request) {
-	run, rows, ok := s.pineNotifyOwnRun(w, r)
+	run, rows, ok := s.pineNotifyReadRun(w, r)
 	if !ok {
 		return
 	}

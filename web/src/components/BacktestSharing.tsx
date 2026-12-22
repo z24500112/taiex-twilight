@@ -64,13 +64,14 @@ export function BacktestVersion({ id, d, onStrategy }: { id: number; d: Row; onS
         <p className="backtest-version-line"><span className="refine-tag">出場</span>{text(s.exit)}</p>
         {riskConditions.map(([label, key]) => s[key] && <p className="backtest-version-line" key={key}><span className="refine-tag">{label}</span>{text(s[key])}</p>)}
       </section>)}
-      <div className="backtest-version-actions">
+      {/* Another member's private backtest, read by an administrator: only its owner or, once shared, members copy it. */}
+      {(d.mine || d.shared_at) && <div className="backtest-version-actions">
         <button type="button" className="primary" disabled={busy} onClick={() => void copy()}>{busy ? '建立中…' : '複製此版本到策略研究'}</button>
         <span className="small-note">{d.mine
           ? '建立一個新的策略草稿，內容和這個版本相同；原策略和它的草稿都不會被改動。'
           : `建立一個新的策略草稿；分享者的自選群組不會帶過來，連動的選股範本會複製一份到你的範本。`}</span>
         {error && <p role="alert" className="notice error">{error}</p>}
-      </div>
+      </div>}
     </div>
   </details>
 }

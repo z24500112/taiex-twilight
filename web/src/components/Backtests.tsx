@@ -142,7 +142,7 @@ function BacktestResult({ id, openStock, onStrategy, onShared }: { id: number; o
           <span className={`backtest-state ${d.state === 'completed' && perf.complete ? 'ok' : d.state === 'completed_with_errors' || d.result && !perf.complete ? 'warn' : ''}`}>
             {d.state === 'completed' && perf.complete ? '完整績效' : d.result && !perf.complete ? '未完整' : jobStateText(d)}</span>
           {d.engine_version && <span className="quiet-label">{d.engine_version}</span>}</p>
-        {!d.mine && <p className="backtest-owner">分享者：<b>{d.owner}</b>{d.shared_at && <> · 分享於 {sharedTime(d.shared_at)}</>}</p>}
+        {!d.mine && <p className="backtest-owner">{d.shared_at ? '分享者' : '建立者'}：<b>{d.owner}</b>{d.shared_at ? <> · 分享於 {sharedTime(d.shared_at)}</> : <> · 未分享，系統管理員檢視</>}</p>}
         <p className="small-note">{publicText(d.message)}</p>
         {waitingOnFills(d) && <FillProgress fill={d.fill} />}
       </div>

@@ -71,6 +71,8 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const day=days.find(item=>item.date===selectedDate)||days.at(-1)
  const resultDate=day?.date||''
  const rangeRun=!!progress.data?.range_start
+ // Another member's run, opened by an administrator from the data center: read and download only.
+ const foreign=progress.data?.mine===false
  const complete=progress.data?.state==='completed'&&!!progress.data?.completed_at
  const dayComplete=!!day?.completed_at
  const results=useResource(run&&resultDate?`/screening-runs/${run}/results?`+new URLSearchParams({date:resultDate,status,page:String(page),page_size:String(size),sort,direction}):null,dayComplete?0:2500)
@@ -255,6 +257,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  </section></div>
  {run>0&&<section className="screening-result panel" ref={resultSection}><div className="panel-header"><h2>{progress.data?.parent_run_id?'二次篩選結果':'選股結果'} #{run}</h2>
    <span className={'screening-state'+(running?' running':state==='completed'?' done':'')}>{labels[state||'']||state||'讀取中'}{running&&` · ${fmt(progress.data?.done||0)}／${fmt(progress.data?.total||0)}`}</span></div><div className="panel-body">
+ {foreign&&<p className="notice screening-owner" role="status"><span>這是 <b>{progress.data?.owner}</b> 的選股結果。系統管理員可以檢視與匯出，不能二次篩選或加入自選。</span></p>}
  {running&&<div className="screening-progress" role="progressbar" aria-label="選股進度" aria-valuemin={0} aria-valuemax={Number(progress.data?.total)||0} aria-valuenow={Number(progress.data?.done)||0}><i style={{width:`${progress.data?.total?Math.min(100,100*progress.data.done/progress.data.total):0}%`}}/></div>}
  {lineage.length>0&&<nav className="refine-lineage" aria-label="篩選歷程"><span>篩選歷程</span><ol>
    {lineage.map(({run:id,data:r})=><li key={id}><button className="link-button" disabled={busy||exporting} onClick={()=>selectRun(id,resultDate)}>
@@ -265,7 +268,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
    <div className="screening-card screening-card-date"><span>{rangeRun?'選股區間':'分析日期'}</span>
      <b>{rangeRun?`${progress.data.range_start} ～ ${progress.data.range_end}`:progress.data?.date||'—'}</b>
      <small>{rangeRun?`${days.length} 個交易日 · 正在看 ${resultDate}`:progress.data?.intraday?`盤中資料 ${progress.data.data_time?new Date(progress.data.data_time).toLocaleTimeString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'}):'讀取中'}（即時報價）· 日資料取前一交易日`:progress.data?.requested_date&&progress.data.requested_date!==progress.data.date?`原指定 ${progress.data.requested_date}，採前一市場交易日`:'單日選股'}</small>
-     {progress.data?.intraday&&!progress.data?.parent_run_id&&!running&&<button type="button" className="link-button" disabled={busy} onClick={()=>act(async()=>{const r=await post('/screening-runs',{intraday:true,definition:progress.data.definition,name:progress.data.name});selectRun(r.id);setOpened(n=>n+1);notify(`快速選股 #${r.id} 已排入工作 #${r.job_id}`)})}>用最新報價重新選股</button>}</div>
+     {progress.data?.intraday&&!progress.data?.parent_run_id&&!running&&!foreign&&<button type="button" className="link-button" disabled={busy} onClick={()=>act(async()=>{const r=await post('/screening-runs',{intraday:true,definition:progress.data.definition,name:progress.data.name});selectRun(r.id);setOpened(n=>n+1);notify(`快速選股 #${r.id} 已排入工作 #${r.job_id}`)})}>用最新報價重新選股</button>}</div>
    {range&&<div className="screening-card"><span>整個區間</span><b>{range.symbols==null?'—':`${fmt(range.symbols)} 檔`}</b><small>每日符合合計 {fmt(range.matched)} 筆</small></div>}
    {statusCounts.map(([key,label])=><button key={key} type="button" className={'screening-card screening-count'+(status===key?' selected':'')+(key==='matched'?' is-matched':'')}
      aria-pressed={status===key} aria-label={`${label} · ${counts[key||'done']||0}`} onClick={()=>{setStatus(key);setPage(1)}}>
@@ -282,7 +285,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
      <p className="condition-summary"><span className="refine-tag added">本輪新增</span>{describe(split.added,fields as any)}{tail}</p>
    </div>:<p className="condition-summary">{describe(definition.condition,fields as any)}{tail}</p>}</ConditionText>
  })()}{progress.data?.data_updated&&<p className="notice">行情資料已有修訂。此清單保留原執行結果，再篩選時會用修訂後的資料判斷。</p>}{progress.data?.message&&<p className="small-note screening-message">{publicText(progress.data.message)}</p>}{canManage&&!['completed','completed_with_errors'].includes(progress.data?.state)&&<button onClick={()=>act(async()=>{await post(`/jobs/${progress.data.job_id}/control`,{action:progress.data.state==='running'||progress.data.state==='queued'?'pause':'resume'});progress.reload()})}>{['running','queued'].includes(progress.data?.state)?'暫停':'續跑／重試'}</button>}
- <div className="screening-action-groups">
+ {!foreign&&<div className="screening-action-groups">
  <div className="screener-actions refine-actions" role="group" aria-label={rangeRun?`${resultDate} 這一天`:'這次選股'}>
    {rangeRun&&<b>{resultDate} · 符合 {fmt(matched)} 檔</b>}
    {progress.data?.parent_run_id&&!lineage.length&&<button disabled={busy||exporting} onClick={()=>selectRun(progress.data.parent_run_id,progress.data.date)}>返回上一輪 #{progress.data.parent_run_id}</button>}
@@ -300,7 +303,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
      批次加入自選群組{range.symbols==null?'':`（${range.symbols} 檔）`}</button>
    <span className="small-note">{rangeReason||'每個交易日的結果一次處理；同一檔在多天符合，只加入自選一次。'}</span>
  </div>}
- </div>
+ </div>}
  <div className="screening-toolbar">
    <div className="task-toolbar"><label>每頁<select value={size} onChange={e=>{setSize(Number(e.target.value));setPage(1)}}>{[25,50,100].map(n=><option key={n}>{n}</option>)}</select></label><label>結果排序<select aria-label="結果排序" value={sort} onChange={e=>{setSort(e.target.value);setPage(1)}}>{[['sort_value','範本預設'],['paid_capital','股本'],['symbol','股票代號'],['close','收盤價'],['change_rate','漲跌幅'],['volume_lots','成交張數'],['amount','成交金額']].map(([v,n])=><option key={v} value={v}>{n}</option>)}</select></label><label>排序方向<select aria-label="結果排序方向" value={direction} onChange={e=>{setDirection(e.target.value);setPage(1)}}><option value="">範本預設</option><option value="desc">由大到小</option><option value="asc">由小到大</option></select></label></div>
    {(dayComplete||rangeRun)&&<div className="screener-actions screening-export" aria-label="匯出選股結果" role="group">

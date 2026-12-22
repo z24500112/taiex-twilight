@@ -1,7 +1,7 @@
 // Pine 腳本通知 runs in the data center's 使用者任務 (user, 2026-12-19),
 // against TestSitePreview: the administrator's own finished run, which opens
 // on the 腳本通知 page at that run, and a member's running one, listed with
-// its owner and progress but neither opened nor paused from here.
+// its owner and progress, opened read only (2026-12-21) and not paused here.
 // Serve the fixture first: SITE_PREVIEW=1 PREVIEW_WEB_DIR=<vite build>
 // go test -run '^TestSitePreview$' ./internal/httpapi (127.0.0.1:8081), then
 // node tests/browser/pine-notify-tasks.cjs [screenshot dir]
@@ -36,9 +36,10 @@ const exact = name => ({name, exact: true})
     await page.waitForFunction(() => document.querySelectorAll('.job-line').length === 2 &&
       [...document.querySelectorAll('.job-line')].every(l => l.dataset.kind === 'pine_notify'))
 
-    // A member's run: who started it and how far it is; no link, no pause.
+    // A member's run: who started it and how far it is; it opens, nothing pauses it.
     const theirs = lines.filter({hasText: '會員的腳本通知'})
-    assert.equal(await theirs.getByRole('button').count(), 0)
+    assert.deepEqual(await theirs.getByRole('button').allInnerTexts(), ['Pine 腳本通知', '結果'])
+    const theirID = (await theirs.locator('.job-line-title small').innerText()).slice(1)
     assert.equal(await theirs.locator('.job-owner').innerText(), '分享會員')
     assert.match(await theirs.locator('.job-line-detail').innerText(), /^會員的腳本通知 · 交易日 \d{4}\/\d{2}\/\d{2}\s*手動執行 · 計算中 509／1995（25%）$/)
     assert.equal(await theirs.locator('.badge').innerText(), '執行中')
@@ -56,6 +57,19 @@ const exact = name => ({name, exact: true})
     assert.match(await detail.locator('h3').innerText(), /手動執行：75 檔符合$/)
     assert.equal(await page.locator('tr.selected').count(), 1)
     await shot('pine-notify-run')
+
+    // The member's run opens read only: whose it is, its result, nothing to change.
+    await page.locator('aside.sidebar').getByRole('button', exact('資料中心')).first().click()
+    await page.getByRole('group', {name: '工作範圍'}).getByRole('button', exact('使用者任務')).click()
+    await page.getByRole('button', exact('查看腳本通知 #' + theirID + ' 的結果')).click()
+    const intro = page.locator('.notify-intro', {hasText: '系統管理員可以檢視'})
+    await intro.waitFor()
+    assert.match(await intro.innerText(), /這是 分享會員 的腳本通知「會員的腳本通知」的執行結果/)
+    assert.match(await page.locator('.notify-detail h3').innerText(), /手動執行：計算中 509／1995（25%）$/)
+    assert.equal(await page.getByLabel('Pine 腳本通知設定').count(), 0)
+    await shot('pine-notify-theirs')
+    await page.getByRole('button', exact('回到我的腳本通知')).click()
+    await page.getByLabel('Pine 腳本通知設定').waitFor()
 
     // Leaving and coming back by the menu opens the page as usual.
     await page.locator('aside.sidebar').getByRole('button', exact('資料中心')).first().click()

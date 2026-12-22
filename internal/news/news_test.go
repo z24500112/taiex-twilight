@@ -149,6 +149,11 @@ func TestParseSiteRSS(t *testing.T) {
 	if _, err := ParseRSS([]byte(rssBody(siteItem("", "", "", ""))), Source{Name: "示範報", Kind: "rss"}, now); err == nil || err.Error() != "示範報的格式無法解析" {
 		t.Fatal(err)
 	}
+	// 自由時報 once wrote a backspace into a description; the feed still reads.
+	ltn := rssBody(siteItem("示範國際", "https://site.test/ltn", "Mon, 21 Dec 2026 11:48:59 +0800", "示範摘要，含一個退格字元\b（圖：示範）"))
+	if items, err := ParseRSS([]byte(ltn), Source{Name: "自由時報", Kind: "rss"}, now.Add(24*time.Hour)); err != nil || len(items) != 1 || items[0].Summary != "示範摘要，含一個退格字元（圖：示範）" {
+		t.Fatal(items, err)
+	}
 	// 紐約時報 writes an empty <atom:link/> after the link.
 	nyt := `<?xml version="1.0"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><item><title>World news</title><link>https://nyt.test/1</link><atom:link href="https://nyt.test/1" rel="standout"/><pubDate>Sun, 20 Dec 2026 10:00:16 +0000</pubDate></item></channel></rss>`
 	if items, err := ParseRSS([]byte(nyt), Source{Name: "紐約時報", Kind: "rss"}, now); err != nil || len(items) != 1 || items[0].URL != "https://nyt.test/1" {

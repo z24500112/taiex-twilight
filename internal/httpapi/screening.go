@@ -405,10 +405,13 @@ func (s *Server) screeningRecentDates(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) screeningResult(w http.ResponseWriter, r *http.Request) {
 	rid := r.PathValue("id")
+	// The member reads their own runs; an administrator reads every member's
+	// from the data center (user, 2026-12-21), and only reads them.
 	rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(s)||jsonb_build_object('state',j.state,'done',j.done,'total',j.total,'message',j.message,
-		'selected_date',d.date,'day_complete',d.completed_at IS NOT NULL) FROM screening_runs s JOIN jobs j ON j.id=s.job_id
+		'selected_date',d.date,'day_complete',d.completed_at IS NOT NULL,'mine',s.user_id=$2,
+		'owner',(SELECT COALESCE(NULLIF(u.display_name,''),u.username) FROM users u WHERE u.id=s.user_id)) FROM screening_runs s JOIN jobs j ON j.id=s.job_id
 		LEFT JOIN screening_run_days d ON d.run_id=s.id AND d.date::text=coalesce(nullif($3,''),s.date::text)
-		WHERE s.id::text=$1 AND s.user_id=$2`, rid, user(r).ID, r.URL.Query().Get("date"))
+		WHERE s.id::text=$1 AND (s.user_id=$2 OR $4)`, rid, user(r).ID, r.URL.Query().Get("date"), user(r).admin())
 	if e != nil {
 		s.dbError(w, e)
 		return

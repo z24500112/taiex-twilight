@@ -1306,6 +1306,36 @@ plot(time("60", "0900-1000", bars_back=-1), "custom")`,{
     candles.map(b=>b.closeTime),[stamp(days[1],'09:00'),stamp(next,'09:00')],
   ])
 })
+test('a requested time projection is calculated again once its calendar is loaded',async()=>{
+  const stamp=(date,hhmm)=>Date.parse(date+'T'+hhmm+':00+08:00')
+  const dates=['2025-02-24','2025-02-25','2025-02-26','2025-02-27','2025-03-03','2025-03-04']
+  const chart=dates.map(d=>({...bars[0],time:stamp(d,'09:00'),closeTime:stamp(d,'13:30')}))
+  const hours=dates.flatMap(d=>['09:00','10:00','11:00','12:00','13:00'].map(t=>({...bars[0],time:stamp(d,t),closeTime:Math.min(stamp(d,t)+3600_000,stamp(d,'13:30'))})))
+  const read=[]
+  const {model}=await run(`//@version=6
+indicator("Requested calendar")
+plot(request.security(syminfo.tickerid, "60", time("1W")), "week")
+plot(request.security(syminfo.tickerid, "60", time_close("1W")), "close")
+plot(request.security(syminfo.tickerid, "60", close), "price")`,{
+    options:{bars:chart},
+    resources:(kind,args)=>{
+      read.push(kind)
+      if(kind==='bars')return hours
+      assert.equal(kind,'calendar')
+      return Array.from({length:365},(_,i)=>{
+        const date=new Date(Date.UTC(args[0],0,1+i)).toISOString().slice(0,10), weekday=new Date(date).getUTCDay()
+        return {date,open:weekday>0&&weekday<6&&date!=='2025-02-28'}
+      })
+    },
+  })
+  assert.deepEqual(model.series.map(s=>s.points.map(p=>p.value)),[
+    dates.map(d=>stamp(d<'2025-03-01'?'2025-02-24':'2025-03-03','09:00')),
+    dates.map(d=>stamp(d<'2025-03-01'?'2025-03-03':'2025-03-10','09:00')),
+    dates.map(()=>1),
+  ])
+  // The request that read no calendar keeps its context for the second pass.
+  assert.equal(read.filter(kind=>kind==='bars').length,5)
+})
 test('v5 clock arguments retain the native compiler version boundary',async()=>{
   const fixture=JSON.parse(readFileSync(new URL('../../testdata/pine-tv-taiwan-clock-boundaries-20261126-composition.json',import.meta.url)))
   for(const expected of fixture.diagnostics) {

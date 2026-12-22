@@ -1,5 +1,6 @@
 import { PineTS, type Context, type IProvider, type Kline } from 'pinets'
 import {createPineClock} from './pine-clock'
+import {noteUnreadData} from './pine-request-reuse'
 import {projectExplicitSession} from './pine-session-clock'
 import {createRequestHistory,requestHistoryDepth} from './pine-request-history'
 import {tickRange} from './pine-tick-range'
@@ -392,6 +393,7 @@ export function installPineRequests(fetchEvents:EventLookup,clock:ReturnType<typ
     if (!entry) {
       entry={args:query}; datasets.set(key,entry); pending.add(entry)
     }
+    if(pending.has(entry))noteUnreadData()
     return entry
   }
 

@@ -106,16 +106,36 @@ const exact = name => ({name, exact: true})
           await panel.getByRole('button', exact('布林位階')).click()
         }
         await shot('daytrade-sorted')
-        // The export is the list shown, in that order.
-        const exporter = panel.getByRole('group', {name: `匯出${side === 'long' ? '做多' : '做空'}名單`})
-        const [json] = await Promise.all([page.waitForEvent('download'), exporter.getByRole('button', exact('JSON')).click()])
+        // One export for the page (user, 2026-12-21), in the order shown:
+        // Excel holds both lists, a sheet each (checked in daytrade_test.go);
+        // CSV and JSON ask which list, starting on the tab shown.
+        const exporter = page.getByRole('group', {name: '匯出當沖名單'})
+        assert.equal(await panel.getByRole('group', {name: '匯出當沖名單'}).count(), 0, '匯出在頁面上方，不在各分頁裡')
+        const [xlsx] = await Promise.all([page.waitForEvent('download'), exporter.getByRole('button', exact('Excel')).click()])
+        assert.equal(xlsx.suggestedFilename(), `daytrade-${list.date}.xlsx`)
+        assert.equal(await page.getByRole('dialog').count(), 0, 'Excel 不用選')
+        const listName = side === 'long' ? '做多名單' : '做空名單'
+        await exporter.getByRole('button', exact('JSON')).click()
+        const askJSON = page.getByRole('dialog', {name: '匯出 JSON'})
+        await askJSON.waitFor()
+        assert.deepEqual(await askJSON.locator('.choice-option b').allTextContents(), ['做多名單', '做空名單'])
+        assert.equal(await page.evaluate(() => document.activeElement?.querySelector('b')?.textContent), listName)
+        const [json] = await Promise.all([page.waitForEvent('download'), askJSON.locator('.choice-option', {hasText: listName}).click()])
         assert.equal(json.suggestedFilename(), `daytrade-${list.date}-${side}.json`)
+        await askJSON.waitFor({state: 'detached'})
         const exported = JSON.parse(fs.readFileSync(await json.path(), 'utf8'))
         assert.deepEqual(exported.items.map(r => r.symbol), byBand('asc'))
         assert.ok(exported.columns.some(c => c.label === '布林位階'))
-        const [xlsx] = await Promise.all([page.waitForEvent('download'), exporter.getByRole('button', exact('Excel')).click()])
-        assert.equal(xlsx.suggestedFilename(), `daytrade-${list.date}-${side}.xlsx`)
-        const [csv] = await Promise.all([page.waitForEvent('download'), exporter.getByRole('button', exact('CSV')).click()])
+        // Cancelling downloads nothing.
+        await exporter.getByRole('button', exact('CSV')).click()
+        const askCSV = page.getByRole('dialog', {name: '匯出 CSV'})
+        await askCSV.waitFor()
+        await askCSV.getByRole('button', exact('取消')).click()
+        await askCSV.waitFor({state: 'detached'})
+        await exporter.getByRole('button', exact('CSV')).click()
+        await askCSV.waitFor()
+        const [csv] = await Promise.all([page.waitForEvent('download'), askCSV.locator('.choice-option', {hasText: listName}).click()])
+        assert.equal(csv.suggestedFilename(), `daytrade-${list.date}-${side}.csv`)
         assert.match(fs.readFileSync(await csv.path(), 'utf8'), /^\uFEFF方向,排名,代號/)
         await panel.getByRole('button', exact('恢復名單順序')).click()
         assert.deepEqual(await order(), items.map(r => r.symbol))
@@ -160,6 +180,68 @@ const exact = name => ({name, exact: true})
       assert.equal(before.date, previous.toISOString().slice(0, 10))
       await page.getByRole('button', exact('回到最新')).click()
       result[mobile ? 'mobile' : 'desktop'] = {date: list.date, eligible: list.eligible, long: list.long.length, short: list.short.length}
+
+      // 盤中價 (user, 2026-12-21): on the day the list is for, once the market
+      // opens, each stock's last trade every five seconds, after 股票. The day
+      // is made today and the quotes made up; one stock has not traded.
+      const todayTW = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Taipei'}).format(new Date())
+      const items = [...list.long, ...list.short]
+      const quoteOf = (r, i) => i === 0 ? {symbol: r.symbol, close: 0, change_rate: null, source_time: todayTW + 'T01:30:05Z'}
+        : {symbol: r.symbol, close: 100 + i, change_rate: i % 2 ? 1.5 * i : -0.75 * i, source_time: todayTW + 'T02:15:0' + (i % 10) + 'Z'}
+      let quoteReads = 0
+      await page.route(/\/api\/v1\/daytrade(\?|$)/, async route => {
+        const response = await route.fetch(), body = await response.json()
+        await route.fulfill({response, json: {...body, next: todayTW}})
+      })
+      await page.route(/\/api\/v1\/realtime\/quotes\?/, route => { quoteReads++; route.fulfill({json: {date: todayTW, items: items.map(quoteOf), change_rate_unit: 'percentage_points'}}) })
+      // Read the list again (an earlier day, then back) with the routes on.
+      const again = page.waitForResponse(r => /\/api\/v1\/daytrade\?date=/.test(r.url()))
+      await page.getByLabel('當沖名單資料日').fill(previous.toISOString().slice(0, 10))
+      await again
+      const latest = page.waitForResponse(r => /\/api\/v1\/daytrade(\?|$)/.test(r.url()) && !/date=\d/.test(r.url()))
+      await page.getByRole('button', exact('回到最新')).click()
+      await latest
+      const livePanel = page.getByRole('tabpanel', {name: '做多名單'})
+      const liveSide = list.long.length ? livePanel : page.getByRole('tabpanel', {name: '做空名單'})
+      if (!list.long.length) await tabs.getByRole('tab', {name: /^做空/}).click()
+      await liveSide.locator('td[data-label="盤中價"]').first().waitFor()
+      assert.match(await page.locator('.daytrade-live-note').textContent(), /^盤中價每 5 秒更新・報價時間 10:15:0\d$/)
+      const liveItems = list.long.length ? list.long : list.short
+      const liveCell = r => liveSide.locator('tbody tr').filter({has: page.locator('.stock-code', {hasText: r.symbol})}).locator('td[data-label="盤中價"]')
+      for (const [i, r] of liveItems.entries()) {
+        const q = quoteOf(r, items.indexOf(r)), text = (await liveCell(r).innerText()).replace(/\s+/g, ' ')
+        if (!q.close) assert.equal(text, '尚無成交')
+        else assert.equal(text, `${q.close.toFixed(2)} ${q.change_rate > 0 ? '+' : ''}${q.change_rate.toFixed(2)}%`, `${i} ${r.symbol}`)
+      }
+      if (!mobile) {
+        const heads = await liveSide.locator('thead th').allTextContents()
+        assert.equal(heads[2].replace(/[↕▲▼]/g, ''), '盤中價', heads.join(','))
+        // Sorted by the day's change, largest first; no trade goes last.
+        await liveSide.getByRole('button', exact('盤中價')).click()
+        const changes = (await liveSide.locator('tbody tr .stock-code').allTextContents()).map(t => t.split(' ')[0])
+        const expected = liveItems.map(r => ({s: r.symbol, q: quoteOf(r, items.indexOf(r))}))
+          .sort((a, b) => (a.q.close ? 0 : 1) - (b.q.close ? 0 : 1) || (b.q.change_rate ?? 0) - (a.q.change_rate ?? 0)).map(x => x.s)
+        assert.deepEqual(changes, expected)
+        // 盤中價 is not in the file: sorted by it, the export keeps the
+        // list's own order and says so.
+        const liveExporter = page.getByRole('group', {name: '匯出當沖名單'})
+        const [liveXlsx] = await Promise.all([page.waitForEvent('download'), liveExporter.getByRole('button', exact('Excel')).click()])
+        assert.equal(liveXlsx.suggestedFilename(), `daytrade-${list.date}.xlsx`)
+        await liveExporter.getByRole('button', exact('CSV')).click()
+        const askLive = page.getByRole('dialog', {name: '匯出 CSV'})
+        await askLive.waitFor()
+        assert.match(await askLive.innerText(), /檔案不含盤中價，順序依近 3 日平均週轉率/)
+        await askLive.getByRole('button', exact('取消')).click()
+        await askLive.waitFor({state: 'detached'})
+        assert.equal(await liveExporter.getByRole('alert').count(), 0)
+      }
+      // The quotes come again five seconds on.
+      const reads = quoteReads
+      await page.waitForTimeout(5500)
+      assert.ok(quoteReads > reads, `${quoteReads} reads after ${reads}`)
+      await shot('daytrade-live')
+      await page.unroute(/\/api\/v1\/realtime\/quotes\?/)
+      await page.unroute(/\/api\/v1\/daytrade(\?|$)/)
 
       // The stock page's 籌碼 tab.
       await page.goto(base + '/?symbol=2330&mode=daily')

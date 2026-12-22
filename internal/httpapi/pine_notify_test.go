@@ -264,9 +264,24 @@ func TestPineNotifyRulesAndRuns(t *testing.T) {
 	var theirs, theirRun int64
 	f.app.S.DB.QueryRow(ctx, `SELECT r.id,x.id FROM pine_notify_rules r JOIN pine_notify_runs x ON x.rule_id=r.id WHERE r.name='別人的'`).Scan(&theirs, &theirRun)
 	for _, probe := range [][2]string{{"GET", fmt.Sprintf("/pine-notify/rules/%d", theirs)}, {"DELETE", fmt.Sprintf("/pine-notify/rules/%d", theirs)},
-		{"POST", fmt.Sprintf("/pine-notify/rules/%d/analyze", theirs)}, {"GET", fmt.Sprintf("/pine-notify/runs/%d", theirRun)}, {"GET", fmt.Sprintf("/pine-notify/runs/%d/export", theirRun)}} {
+		{"POST", fmt.Sprintf("/pine-notify/rules/%d/analyze", theirs)}} {
 		call(probe[0], probe[1], nil, 404)
 	}
+	// The administrator reads another member's run and its workbook from the
+	// data center (user, 2026-12-21), with whose it is; a member does not.
+	if run := call("GET", fmt.Sprintf("/pine-notify/runs/%d", theirRun), nil, 200)["run"].(map[string]any); run["mine"] != false || run["owner"] != "另一會員" {
+		t.Fatal(run)
+	}
+	if status, _, _ := request(fmt.Sprintf("/pine-notify/runs/%d/export", theirRun)); status != 200 {
+		t.Fatal("administrator download", status)
+	}
+	call("POST", fmt.Sprintf("/pine-notify/runs/%d/mail", theirRun), nil, 409)
+	f.sql(t, `UPDATE users SET role='member' WHERE username='recovery_admin'`)
+	call("GET", fmt.Sprintf("/pine-notify/runs/%d", theirRun), nil, 404)
+	if status, _, _ := request(fmt.Sprintf("/pine-notify/runs/%d/export", theirRun)); status != 404 {
+		t.Fatal("member download", status)
+	}
+	f.sql(t, `UPDATE users SET role='admin' WHERE username='recovery_admin'`)
 	call("PUT", fmt.Sprintf("/pine-notify/rules/%d", theirs), rule(nil), 404)
 	call("POST", fmt.Sprintf("/pine-notify/rules/%d/runs", theirs), map[string]any{"mail": false, "sample": 1}, 404)
 	if items := call("GET", fmt.Sprintf("/pine-notify/rules/%d/runs", theirs), nil, 200)["items"].([]any); len(items) != 0 {
@@ -276,7 +291,7 @@ func TestPineNotifyRulesAndRuns(t *testing.T) {
 
 	// The data center's 使用者任務 lists the runs beside screenings and
 	// backtests (user, 2026-12-19): the administrator sees every member's and
-	// opens only their own; the system's jobs do not hold them.
+	// opens any of them (2026-12-21); the system's jobs do not hold them.
 	tasks := call("GET", "/jobs?scope=user&kind=pine_notify&page_size=100", nil, 200)["items"].([]any)
 	mine, others := 0, 0
 	for _, item := range tasks {

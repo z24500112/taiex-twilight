@@ -3,16 +3,20 @@
 // turned over more than 4% of their shares a day on average, split by the
 // long and short rules and ordered by that average, largest first. Any
 // column but the next day's notes re-sorts the list; 排名 stays the list's.
-// The list shown exports as Excel, CSV or JSON in that order. The columns
+// The page exports both lists as one Excel workbook, or one list as CSV or
+// JSON, in the order shown (DaytradeExport). The columns
 // after 排名 and 股票 show and move as the member arranges them (欄位設定,
-// saved to the account like 市場篩選's).
+// saved to the account like 市場篩選's). On the day a list is for, once the
+// market opens, 盤中價 follows each stock's last trade every five seconds
+// (user, 2026-12-21), after 股票.
 import {useEffect, useState} from 'react'
-import {api, dateText, fmt, labels, timeText, type Row} from '../api'
+import {api, dateText, fmt, labels, timeText, today, type Row} from '../api'
 import {publicText} from '../display'
 import {bandwidthLevel, bandwidthScale, bandwidthText} from '../bandwidth'
 import {daytradeColumnLabels, daytradeFixedColumns, daytradeSortable, defaultDaytradeColumns, normalizeDaytradeColumns, type DaytradeColumnKey, type DaytradeColumnSetting} from '../daytrade-columns'
 import {visibleMarketColumns} from '../market-columns'
 import {ColumnPicker, useColumnLayout, type ColumnStore} from './MarketColumns'
+import {useChoice} from './ConfirmDialog'
 
 type Side = 'long' | 'short'
 const sides: [Side, string][] = [['long', '做多'], ['short', '做空']]
@@ -23,12 +27,24 @@ const tone = (v: unknown) => v == null || Number(v) === 0 ? '' : Number(v) > 0 ?
 // 布林位階: the middle band is 0, the bands ±10; past them the close is
 // outside the channel.
 const bandNote = (v: unknown) => v == null ? '' : Number(v) > 10 ? '在上軌之上' : Number(v) < -10 ? '在下軌之下' : ''
-type SortKey = 'rank' | 'symbol' | Exclude<DaytradeColumnKey, 'next'>
+type SortKey = 'rank' | 'symbol' | 'live' | Exclude<DaytradeColumnKey, 'next'>
 type Sort = {key: SortKey; dir: 'asc' | 'desc'}
-const columnName: Record<SortKey, string> = {rank: '排名', symbol: '股票', ...daytradeColumnLabels}
+const columnName: Record<SortKey, string> = {rank: '排名', symbol: '股票', live: '盤中價', ...daytradeColumnLabels}
 const daytradeStore: ColumnStore<DaytradeColumnKey> = {storageKey: 'twstock:daytrade-column-layout', path: '/preferences/table-columns/daytrade', normalize: normalizeDaytradeColumns}
-// The columns a list sorts by: 排名, 股票 and the shown ones but the notes.
-const sortKeys = (shown: DaytradeColumnKey[]): SortKey[] => ['rank', 'symbol', ...shown.filter(daytradeSortable) as SortKey[]]
+// The columns a list sorts by: 排名, 股票, 盤中價 while it shows (by the
+// day's change) and the shown ones but the notes.
+const sortKeys = (shown: DaytradeColumnKey[], live = false): SortKey[] => ['rank', 'symbol', ...(live ? ['live' as const] : []), ...shown.filter(daytradeSortable) as SortKey[]]
+// The quotes refresh every five seconds; the collector samples every ten.
+const liveEvery = 5000
+type LiveQuote = {close?: number | null; change_rate?: number | null; source_time?: string}
+type LiveQuotes = {date: string; at: string; items: Record<string, LiveQuote>}
+const clock = (v: string) => new Intl.DateTimeFormat('zh-TW', {timeZone: 'Asia/Taipei', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false}).format(new Date(v))
+// A row with its live quote: live_price the last trade, live_change the day's
+// change in percentage points, live the same for sorting (none before a trade).
+const withLive = (rows: Row[], quotes: LiveQuotes | null): Row[] => quotes ? rows.map(r => {
+  const q = quotes.items[r.symbol], traded = q?.close != null && q.close > 0
+  return {...r, live_price: traded ? q!.close : null, live_change: traded ? q!.change_rate ?? null : null, live: traded ? q!.change_rate ?? null : null}
+}) : rows
 // The list's own order: 近 3 日平均週轉率, largest first.
 const defaultSort: Sort = {key: 'turnover3', dir: 'desc'}
 const firstDir = (key: SortKey): Sort['dir'] => key === 'rank' || key === 'symbol' ? 'asc' : 'desc'
@@ -72,12 +88,26 @@ function SortHead({id, sort, onSort}: {id: SortKey; sort: Sort; onSort: (id: Sor
       {columnName[id]}<span aria-hidden="true">{active ? (sort.dir === 'asc' ? '▲' : '▼') : '↕'}</span></button></th>
 }
 
-function DaytradeExport({date, side, sort}: {date: string; side: Side; sort: Sort}) {
+// One export for the page (user, 2026-12-21): Excel holds both lists, a sheet
+// each; CSV and JSON hold one, asked for in a dialog that starts on the tab
+// shown. Both lists keep the page's order.
+const exportFormats: [string, string, string][] = [['xlsx', 'Excel', '做多、做空各一個工作表'], ['csv', 'CSV', '選擇做多或做空名單'], ['json', 'JSON', '選擇做多或做空名單']]
+function DaytradeExport({date, side, sort, counts}: {date: string; side: Side; sort: Sort; counts: Record<Side, number>}) {
   const [busy, setBusy] = useState(''), [error, setError] = useState('')
-  const download = async (format: string) => {
+  const [choose, dialog] = useChoice<Side>()
+  // 盤中價 is not in the file: sorted by it, the file keeps the list's own order.
+  const order = sort.key === 'live' ? defaultSort : sort
+  const download = async (format: string, label: string) => {
+    let which: Side | 'both' = 'both'
+    if (format !== 'xlsx') {
+      const picked = await choose({title: `匯出 ${label}`, message: order === sort ? '要匯出哪一份名單？順序與畫面目前的排序相同。' : '要匯出哪一份名單？檔案不含盤中價，順序依近 3 日平均週轉率。', initial: side,
+        choices: sides.map(([id, name]) => ({value: id, label: name + '名單', note: counts[id] ? `${counts[id]} 檔` : '這一天沒有符合的股票', disabled: !counts[id]}))})
+      if (!picked) return
+      which = picked
+    }
     setBusy(format); setError('')
     try {
-      const response = await fetch('/api/v1/daytrade/export?' + new URLSearchParams({date, side, sort: sort.key, dir: sort.dir, format}))
+      const response = await fetch('/api/v1/daytrade/export?' + new URLSearchParams({date, side: which, sort: order.key, dir: order.dir, format}))
       if (!response.ok) {
         if (response.status === 401) window.dispatchEvent(new Event('session-expired'))
         const body = await response.json().catch(() => ({}))
@@ -85,15 +115,16 @@ function DaytradeExport({date, side, sort}: {date: string; side: Side; sort: Sor
       }
       const file = URL.createObjectURL(await response.blob())
       const link = document.createElement('a'); link.href = file
-      link.download = response.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1] || `daytrade-${date}-${side}.${format}`
+      link.download = response.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1] || (which === 'both' ? `daytrade-${date}.xlsx` : `daytrade-${date}-${which}.${format}`)
       link.click(); window.setTimeout(() => URL.revokeObjectURL(file), 1000)
     } catch (e) { setError(publicText((e as Error).message)) }
     finally { setBusy('') }
   }
-  return <div className="market-export daytrade-export" role="group" aria-label={`匯出${side === 'long' ? '做多' : '做空'}名單`}>
+  return <div className="market-export daytrade-export" role="group" aria-label="匯出當沖名單">
+    {dialog}
     <span>匯出</span>
-    {[['xlsx', 'Excel'], ['csv', 'CSV'], ['json', 'JSON']].map(([format, label]) =>
-      <button key={format} type="button" disabled={!!busy} onClick={() => void download(format)}>{busy === format ? '匯出中…' : label}</button>)}
+    {exportFormats.map(([format, label, hint]) =>
+      <button key={format} type="button" title={hint} disabled={!!busy} onClick={() => void download(format, label)}>{busy === format ? '匯出中…' : label}</button>)}
     {error && <span className="notice error" role="alert">{error}</span>}
   </div>
 }
@@ -115,15 +146,18 @@ function Cell({id, r, next}: {id: DaytradeColumnKey; r: Row; next?: string}) {
   }
 }
 
-function ListTable({side, rows, next, sort, onSort, openStock, shown}: {side: Side; rows: Row[]; next?: string; sort: Sort; onSort: (id: SortKey) => void; openStock: (s: string) => void; shown: DaytradeColumnKey[]}) {
+function ListTable({side, rows, next, sort, onSort, openStock, shown, live}: {side: Side; rows: Row[]; next?: string; sort: Sort; onSort: (id: SortKey) => void; openStock: (s: string) => void; shown: DaytradeColumnKey[]; live: boolean}) {
   if (!rows.length) return <p className="empty-line">這一天沒有符合{side === 'long' ? '做多' : '做空'}條件的股票</p>
   return <div className="table-scroll"><table className="stock-table disposition-table disposition-cards daytrade-table"><thead><tr>
     <SortHead id="rank" sort={sort} onSort={onSort}/><SortHead id="symbol" sort={sort} onSort={onSort}/>
+    {live && <SortHead id="live" sort={sort} onSort={onSort}/>}
     {shown.map(id => daytradeSortable(id) ? <SortHead key={id} id={id as SortKey} sort={sort} onSort={onSort}/> : <th key={id}>{daytradeColumnLabels[id]}</th>)}
   </tr></thead><tbody>{sortDaytrade(rows, sort).map(r => <tr key={r.symbol}>
     <td data-label="排名" className="num daytrade-rank">{r.rank}</td>
     <td className="stock-cell"><button type="button" className="link-button disposition-stock" onClick={() => openStock(r.symbol)} aria-label={`開啟 ${r.symbol} ${r.name}`}>
       <span className="stock-name">{r.name}</span><span className="stock-code">{r.symbol}{r.market && ` · ${labels[r.market] ?? r.market}`}</span></button></td>
+    {live && <td data-label="盤中價" className="num daytrade-live">{r.live_price != null ? <>{fmt(r.live_price, 2)}
+      <small className={'block-note ' + tone(r.live_change)}>{r.live_change == null ? '—' : (r.live_change > 0 ? '+' : '') + fmt(r.live_change, 2) + '%'}</small></> : <span className="muted">尚無成交</span>}</td>}
     {shown.map(id => <Cell key={id} id={id} r={r} next={next}/>)}
   </tr>)}</tbody></table></div>
 }
@@ -137,7 +171,7 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
   // A hidden column no longer orders the list.
   const changeColumns = (next: DaytradeColumnSetting[]) => {
     layout.save(next)
-    if (!sortKeys(visibleMarketColumns(next)).includes(sort.key)) setSort(defaultSort)
+    if (!sortKeys(visibleMarketColumns(next), true).includes(sort.key)) setSort(defaultSort)
   }
   const onSort = (key: SortKey) => setSort(s => s.key === key ? {key, dir: s.dir === 'asc' ? 'desc' : 'asc'} : {key, dir: firstDir(key)})
   const resorted = sort.key !== defaultSort.key || sort.dir !== defaultSort.dir
@@ -150,7 +184,33 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
       .catch(e => { if (live) setError(e.message) }).finally(() => live && setLoading(false))
     return () => { live = false }
   }, [date])
-  const lists: Record<Side, Row[]> = {long: data?.long ?? [], short: data?.short ?? []}
+  // On the day a list is for, its stocks' quotes every five seconds; 盤中價
+  // shows once the first of the day has come, that is once the market opens.
+  const liveDay = data?.next && data.next === today() ? data.next : ''
+  const symbols = [...(data?.long ?? []), ...(data?.short ?? [])].map((r: Row) => r.symbol).join(',')
+  const [quotes, setQuotes] = useState<LiveQuotes | null>(null)
+  useEffect(() => {
+    setQuotes(null)
+    if (!liveDay || !symbols) return
+    let on = true
+    const read = () => {
+      if (document.hidden) return
+      api('/realtime/quotes?symbols=' + symbols).then(r => {
+        if (!on) return
+        const items: Record<string, LiveQuote> = {}
+        let at = ''
+        for (const quote of r.items ?? []) { items[quote.symbol] = quote; if (quote.source_time > at) at = quote.source_time }
+        setQuotes({date: r.date, at, items})
+      }).catch(() => { /* the next read tries again */ })
+    }
+    read()
+    const timer = setInterval(read, liveEvery)
+    return () => { on = false; clearInterval(timer) }
+  }, [liveDay, symbols])
+  const live = quotes && quotes.date === liveDay && quotes.at ? quotes : null
+  // Without 盤中價 the list no longer sorts by it.
+  useEffect(() => { if (!live && sort.key === 'live') setSort(defaultSort) }, [live, sort.key])
+  const lists: Record<Side, Row[]> = {long: withLive(data?.long ?? [], live), short: withLive(data?.short ?? [], live)}
   const unknown: Row[] = data?.unknown ?? []
   return <div className="daytrade-page">
     <section className="panel disposition-toolbar">
@@ -159,7 +219,10 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
       {data?.date && <div className="disposition-facts"><span>{dateText(data.date)} 收盤後產出</span>
         <span>供 {data.next ? dateText(data.next) : '下一個交易日'} 當沖參考</span>
         {data.prices_at && <span>收盤資料 {timeText(data.prices_at)} 匯入</span>}
-        <span>週轉率合格 {data.eligible} 檔</span></div>}
+        <span>週轉率合格 {data.eligible} 檔</span>
+        {live && <span className="daytrade-live-note" role="status">盤中價每 5 秒更新・報價時間 {clock(live.at)}{clock(live.at) >= '13:30' ? '（已收盤）' : ''}</span>}</div>}
+      {data?.date && lists.long.length + lists.short.length > 0 &&
+        <DaytradeExport date={data.date} side={side} sort={sort} counts={{long: lists.long.length, short: lists.short.length}}/>}
     </section>
     {error && <p className="notice error">{error}</p>}
     <div className="research-tabs disposition-tabs" role="tablist" aria-label="當沖方向">
@@ -171,17 +234,16 @@ export default function DaytradePage({openStock}: {openStock: (s: string) => voi
         <div className="panel-header"><div><h2>隔天當沖參考名單・{side === 'long' ? '做多' : '做空'}</h2>
           <p>{rules[side]}；近 3 日平均週轉率 &gt; 4%，依近 3 日平均週轉率由大到小排列</p>
           {resorted && <p className="daytrade-sorted">目前依「{columnName[sort.key]}」{sort.dir === 'desc' ? '由大到小' : '由小到大'}排列，排名仍是名單原本的名次
-            <button type="button" className="link-button" onClick={() => setSort(defaultSort)}>恢復名單順序</button></p>}</div>
-          {data?.date && lists[side].length > 0 && <DaytradeExport date={data.date} side={side} sort={sort}/>}</div>
+            <button type="button" className="link-button" onClick={() => setSort(defaultSort)}>恢復名單順序</button></p>}</div></div>
         <div className="market-column-bar daytrade-column-bar"><button type="button" className="market-column-button" aria-haspopup="dialog" onClick={() => setColumnsOpen(true)}>欄位設定</button>
           <span className="small-note">顯示 {shown.length + daytradeFixedColumns.length}／{layout.columns.length + daytradeFixedColumns.length} 欄</span>
           {layout.error && <span className="small-note market-column-error" role="alert">{layout.error}</span>}</div>
         {lists[side].length > 0 && <div className="daytrade-sort-select">
           <select aria-label="當沖名單排序" value={sort.key} onChange={e => { const key = e.target.value as SortKey; setSort({key, dir: firstDir(key)}) }}>
-            {sortKeys(shown).map(id => <option key={id} value={id}>{columnName[id]}</option>)}</select>
+            {sortKeys(shown, !!live).map(id => <option key={id} value={id}>{columnName[id]}</option>)}</select>
           <button type="button" aria-label="切換排序方向" onClick={() => setSort(s => ({...s, dir: s.dir === 'asc' ? 'desc' : 'asc'}))}>{sort.dir === 'desc' ? '由大到小 ▼' : '由小到大 ▲'}</button>
         </div>}
-        <ListTable side={side} rows={lists[side]} next={data?.next} sort={sort} onSort={onSort} openStock={openStock} shown={shown}/>
+        <ListTable side={side} rows={lists[side]} next={data?.next} sort={sort} onSort={onSort} openStock={openStock} shown={shown} live={!!live}/>
       </section>}
     {columnsOpen && <ColumnPicker columns={layout.columns} onChange={changeColumns} onClose={() => setColumnsOpen(false)} labels={daytradeColumnLabels}
       defaults={defaultDaytradeColumns} fixed={daytradeFixedColumns}

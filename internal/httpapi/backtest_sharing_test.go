@@ -73,7 +73,19 @@ func TestBacktestSharingCommentsAndCopies(t *testing.T) {
 	goneStrategy := insert(`INSERT INTO strategies(user_id,name,draft) VALUES($1,'停權者策略',$2)`, gone, watchRaw)
 	goneRun := run(gone, insert(`INSERT INTO strategy_versions(strategy_id,version,definition) VALUES($1,1,$2)`, goneStrategy, watchRaw), true)
 
-	// Not shared, or shared by a suspended member: nothing to read or do.
+	// Not shared, or shared by a suspended member: a member has nothing to
+	// read or do; the administrator reads it from the data center (user,
+	// 2026-12-21) and still neither comments nor copies.
+	for _, id := range []int64{private, goneRun} {
+		if got := call("GET", fmt.Sprintf("/backtests/%d", id), nil, 200); got["mine"] != false || got["owner"] == nil {
+			t.Fatal(got)
+		}
+		call("GET", fmt.Sprintf("/backtests/%d/equity", id), nil, 200)
+		call("GET", fmt.Sprintf("/backtests/%d/comments", id), nil, 200)
+		call("POST", fmt.Sprintf("/backtests/%d/comments", id), map[string]any{"body": "看不到"}, 404)
+		call("POST", fmt.Sprintf("/backtests/%d/copy-strategy", id), nil, 404)
+	}
+	f.sql(t, `UPDATE users SET role='member' WHERE username='recovery_admin'`)
 	for _, id := range []int64{private, goneRun} {
 		call("GET", fmt.Sprintf("/backtests/%d", id), nil, 404)
 		call("GET", fmt.Sprintf("/backtests/%d/equity", id), nil, 404)
@@ -81,6 +93,7 @@ func TestBacktestSharingCommentsAndCopies(t *testing.T) {
 		call("POST", fmt.Sprintf("/backtests/%d/comments", id), map[string]any{"body": "看不到"}, 404)
 		call("POST", fmt.Sprintf("/backtests/%d/copy-strategy", id), nil, 404)
 	}
+	f.sql(t, `UPDATE users SET role='admin' WHERE username='recovery_admin'`)
 	// Shared: the whole result, with the sharer; only the owner shares it.
 	got := call("GET", fmt.Sprintf("/backtests/%d", shared), nil, 200)
 	if got["owner"] != "another" || got["mine"] != false || got["shared_at"] == nil || got["user_id"] != nil || got["definition"] == nil {

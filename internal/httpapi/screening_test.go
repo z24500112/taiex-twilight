@@ -148,14 +148,33 @@ func testScreeningAPI(t *testing.T, s *store.Store, request testRequest) {
 	var other int64
 	s.DB.QueryRow(ctx, `SELECT id FROM users WHERE username='screen-other'`).Scan(&other)
 	exec(fmt.Sprintf(`UPDATE screeners SET user_id=%d WHERE id=%d;UPDATE screening_runs SET user_id=%d WHERE id=%d;UPDATE jobs SET created_by=%d WHERE id=%d`, other, sid, other, rid, other, jid))
-	for _, path := range []string{fmt.Sprintf("/screeners/%d", sid), fmt.Sprintf("/screening-runs/%d", rid), fmt.Sprintf("/screening-runs/%d/results", rid), fmt.Sprintf("/screening-runs/%d/results/9781", rid)} {
+	// An administrator reads every member's results from the data center
+	// (user, 2026-12-21), with whose they are; a member reads only their own.
+	results := []string{fmt.Sprintf("/screening-runs/%d", rid), fmt.Sprintf("/screening-runs/%d/results", rid), fmt.Sprintf("/screening-runs/%d/results/9781", rid)}
+	for _, path := range results {
+		code, out = request("GET", path, nil, false, "")
+		if code != 200 || path == results[0] && (out["mine"] != false || out["owner"] != "screen-other") {
+			t.Fatal("administrator reads", path, code, out)
+		}
+	}
+	code, _ = request("GET", fmt.Sprintf("/screeners/%d", sid), nil, false, "")
+	if code != 404 {
+		t.Fatal("template ownership", code)
+	}
+	code, _ = request("POST", fmt.Sprintf("/screening-runs/%d/watchlist", rid), map[string]any{"group_ids": []int64{1}}, true, "")
+	if code != 404 {
+		t.Fatal("administrator adds another's run", code)
+	}
+	exec(`UPDATE users SET role='member' WHERE username='tester'`)
+	for _, path := range results {
 		code, _ = request("GET", path, nil, false, "")
 		if code != 404 {
 			t.Fatal("ownership", path, code)
 		}
 	}
+	exec(`UPDATE users SET role='admin' WHERE username='tester'`)
 	// The data center is the administrators' page: it lists and controls every
-	// member's jobs, while the screening itself stays its owner's.
+	// member's jobs.
 	code, _ = request("GET", fmt.Sprintf("/jobs/%d", jid), nil, false, "")
 	if code != 200 {
 		t.Fatal("administrator job view", code)

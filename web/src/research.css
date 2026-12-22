@@ -200,6 +200,12 @@ body.condition-dragging,body.condition-dragging *{cursor:grabbing!important;user
 .daytrade-page .daytrade-sorted{margin-top:4px;color:var(--gold-81)}
 .daytrade-page .panel-header{flex-wrap:wrap}
 .daytrade-export{flex-wrap:wrap}
+/* One export for the page, at the right of the toolbar. */
+.disposition-toolbar .daytrade-export{margin-left:auto}
+/* 盤中價 while the market is open: the last trade and the day's change. */
+.daytrade-live-note{color:var(--accent)}
+.daytrade-table .daytrade-live{font-weight:600}
+.daytrade-table .daytrade-live .block-note.down{color:var(--teal)}
 .daytrade-sorted .link-button{margin-left:8px}
 /* Phones show the rows as cards without the header: a sort menu instead. */
 .daytrade-sort-select{display:none}

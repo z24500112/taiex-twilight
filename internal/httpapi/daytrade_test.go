@@ -138,7 +138,27 @@ SELECT avg(c),stddev_pop(c),(SELECT c FROM w ORDER BY date DESC LIMIT 1) FROM w`
 	if err != nil || len(sheet) != 3 || sheet[0][0] != "方向" || sheet[0][15] != "布林位階" {
 		t.Fatal(err, sheet)
 	}
-	for query, code := range map[string]int{"side=long&format=pdf": 400, "side=both&format=csv": 400, "side=long&sort=name&format=csv": 400,
+	// Both lists in one workbook, a sheet each, in the page's order (user,
+	// 2026-12-21); CSV and JSON stay one list.
+	w = export("side=both&format=xlsx&sort=symbol&dir=desc")
+	if w.Code != 200 || w.Header().Get("Content-Disposition") != `attachment; filename="daytrade-2026-11-06.xlsx"` {
+		t.Fatal(w.Code, w.Header(), w.Body)
+	}
+	if book, err = excelize.OpenReader(bytes.NewReader(w.Body.Bytes())); err != nil {
+		t.Fatal(err)
+	}
+	if names := book.GetSheetList(); len(names) != 2 || names[0] != "做多" || names[1] != "做空" {
+		t.Fatal(names)
+	}
+	longSheet, err := book.GetRows("做多")
+	if err != nil || len(longSheet) != 3 || longSheet[0][0] != "方向" || longSheet[1][0] != "做多" || longSheet[1][2] != "L2" || longSheet[1][1] != "1" || longSheet[2][2] != "L1" {
+		t.Fatal(err, longSheet)
+	}
+	shortSheet, err := book.GetRows("做空")
+	if err != nil || len(shortSheet) != 2 || shortSheet[1][0] != "做空" || shortSheet[1][2] != "S1" || shortSheet[0][15] != "布林位階" {
+		t.Fatal(err, shortSheet)
+	}
+	for query, code := range map[string]int{"side=long&format=pdf": 400, "side=both&format=csv": 400, "side=both&format=json": 400, "side=long&sort=name&format=csv": 400,
 		"side=long&sort=osc&dir=up&format=csv": 400, "side=long&format=csv&date=2026-11-07": 404} {
 		if w = export(query); w.Code != code {
 			t.Fatal(query, w.Code, w.Body)
