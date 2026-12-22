@@ -14,16 +14,41 @@ pub struct PlotStore {
     index: HashMap<String, usize>,
 }
 
+/// Which output made a `context.plots` entry (its `options.style`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PlotKind {
+    /// `plot()` (`style` undefined).
+    Line,
+    /// `plotshape()` (`"shape"`, with `shape` its style).
+    Shape,
+    /// `plotchar()` (`"char"`).
+    Char,
+    /// `plotarrow()` (`"shape"` without `shape`).
+    Arrow,
+    /// `bgcolor()` (`"background"`).
+    Background,
+    /// `hline()` (`"hline"`, recorded by `plot.any`).
+    Hline,
+    /// `fill()` (`"fill"`).
+    Fill,
+}
+
 #[derive(Debug)]
 pub struct PlotEntry {
     /// The key in `context.plots`.
     pub key: String,
-    /// The plot's title argument (`undefined` when not given).
+    /// The plot's title (`undefined` when not given; a fill's is `title ||
+    /// "Fill"`).
     pub title: Option<JsStr>,
     pub callsite: Rc<str>,
-    /// The options of the first call (`extractPlotOptions`), by name.
+    pub kind: PlotKind,
+    /// The options of the first call (`extractPlotOptions`, then `style`,
+    /// `shape`, ...), by name; an option bound to `undefined` is present.
     pub options: Vec<(&'static str, Value)>,
     pub data: Vec<PlotPoint>,
+    /// A fill's `plot1`/`plot2` keys (`_plotKey || title`).
+    pub plot1: Option<Rc<str>>,
+    pub plot2: Option<Rc<str>>,
 }
 
 #[derive(Debug, Clone)]
@@ -31,8 +56,53 @@ pub struct PlotPoint {
     /// The bar's open time.
     pub time: f64,
     pub value: Value,
-    /// The point's `options.color` (`Undef` when it has none).
-    pub color: Value,
+    /// The point's `options`.
+    pub options: PointOptions,
+}
+
+/// A data point's `options` object.
+#[derive(Debug, Clone)]
+pub enum PointOptions {
+    /// `undefined` (a `plotshape` that is not drawn, a `plotarrow` of 0).
+    Undefined,
+    /// `{color}`, `plot()`'s and the others' most common shape.
+    Color(Value),
+    /// `{color, offset}` of a `plot()` with an `offset` argument.
+    ColorOffset(Value, Value),
+    /// Any other set of options, in order.
+    Fields(Box<[(&'static str, Value)]>),
+}
+
+impl PointOptions {
+    /// `options[name]`: `None` when the options or the key are missing.
+    pub fn get(&self, name: &str) -> Option<&Value> {
+        match self {
+            PointOptions::Undefined => None,
+            PointOptions::Color(c) => (name == "color").then_some(c),
+            PointOptions::ColorOffset(c, o) => match name {
+                "color" => Some(c),
+                "offset" => Some(o),
+                _ => None,
+            },
+            PointOptions::Fields(fields) => fields.iter().find(|(n, _)| *n == name).map(|(_, v)| v),
+        }
+    }
+
+    /// `name in options`.
+    pub fn has(&self, name: &str) -> bool {
+        self.get(name).is_some()
+    }
+
+    pub fn is_undefined(&self) -> bool {
+        matches!(self, PointOptions::Undefined)
+    }
+}
+
+impl PlotPoint {
+    /// `options?.color` (`Undef` when missing).
+    pub fn color(&self) -> Value {
+        self.options.get("color").cloned().unwrap_or(Value::Undef)
+    }
 }
 
 impl PlotEntry {
@@ -41,6 +111,18 @@ impl PlotEntry {
             .iter()
             .find(|(n, _)| *n == name)
             .map(|(_, v)| v)
+    }
+
+    /// `options.style` as the model's `classifyStyle` sees it.
+    pub fn style(&self) -> Option<&'static str> {
+        match self.kind {
+            PlotKind::Line => None,
+            PlotKind::Shape | PlotKind::Arrow => Some("shape"),
+            PlotKind::Char => Some("char"),
+            PlotKind::Background => Some("background"),
+            PlotKind::Hline => Some("hline"),
+            PlotKind::Fill => Some("fill"),
+        }
     }
 }
 
@@ -97,8 +179,11 @@ mod tests {
             key: key.to_string(),
             title: None,
             callsite: Rc::from("#0"),
+            kind: PlotKind::Line,
             options: Vec::new(),
             data: Vec::new(),
+            plot1: None,
+            plot2: None,
         }
     }
 

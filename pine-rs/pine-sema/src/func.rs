@@ -623,7 +623,10 @@ impl Lowering {
         self.funcs.ta_states.push(0);
         self.funcs.active.push(name.to_string());
         let saved = self.enter_function(declared, func);
+        self.function_positions
+            .push((declared.decl.name.pos.line, declared.decl.name.pos.column));
         let result = self.function_body(declared, &types, pos);
+        self.function_positions.pop();
         let cx = self.leave_function(saved);
         self.funcs.active.pop();
         let (body, params, ty, tuple) = result?;

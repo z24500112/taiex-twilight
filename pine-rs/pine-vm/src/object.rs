@@ -21,6 +21,11 @@ pub enum Object {
     Map(PineMap),
     /// A matrix (`PineMatrixObject`, `Ut` in the bundle).
     Matrix(PineMatrix),
+    /// A label of `label.new` (`Hu` in the bundle; M2 phase 7).
+    Label(Box<Label>),
+    /// What `plot()` and `hline()` return: the `context.plots` entry, which
+    /// `fill()` names by its key (M2 phase 7).
+    Plot(PlotHandle),
 }
 
 impl fmt::Debug for Object {
@@ -30,8 +35,42 @@ impl fmt::Debug for Object {
             Object::Udt(o) => write!(f, "udt{}{:?}", o.udt, o.values),
             Object::Map(m) => write!(f, "map{:?}", m.entries),
             Object::Matrix(m) => write!(f, "matrix{:?}", m.rows),
+            Object::Label(l) => write!(f, "label{}", l.id),
+            Object::Plot(p) => write!(f, "plot {}", p.key),
         }
     }
+}
+
+/// A label (`Hu`, PineTS `LabelObject` with the site's v6 defaults): every
+/// property is the JavaScript value the constructor or a setter stored,
+/// unconverted (the model converts them, DESIGN.md §1.12.2).
+#[derive(Debug, Clone)]
+pub struct Label {
+    /// `dX++`: the worker's label counter (a new worker per stock).
+    pub id: u32,
+    pub x: Value,
+    pub y: Value,
+    pub text: Value,
+    pub xloc: Value,
+    pub yloc: Value,
+    pub color: Value,
+    pub style: Value,
+    pub textcolor: Value,
+    pub size: Value,
+    pub textalign: Value,
+    pub tooltip: Value,
+    pub text_font_family: Value,
+    pub force_overlay: Value,
+    pub text_formatting: Value,
+    pub deleted: bool,
+}
+
+/// The `context.plots` entry `plot()`/`hline()` return (`_plotKey`).
+#[derive(Debug, Clone)]
+pub struct PlotHandle {
+    pub key: Rc<str>,
+    /// Made by `hline()` (`options.style === "hline"`).
+    pub hline: bool,
 }
 
 /// An object of a user-defined type: its fields in declaration order.

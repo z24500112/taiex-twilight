@@ -22,6 +22,10 @@
 //
 // dump: the transpiled JavaScript of each run (DESIGN.md §0.3), JS only.
 //
+// screen: after `done`, the host's questions of web/src/pine-screen-host.ts
+// (`screener`, then `context` with select ['plots']); their answers are
+// result.screener and result.context (M2 phase 7).
+//
 // trace: the L2 trace of DESIGN.md §3 for the global variables: after every
 // bar, each `$.let.glb1_x`/`$.var.glb1_x` that exists and its current value
 // ({kind: '__trace', bars: [[[name, value], ...], ...]}, before `model`);
@@ -115,8 +119,9 @@ class Oracle {
    * host's own microseconds per stage (result.timing); console: show the
    * worker's console output.
    */
-  constructor({engine = 'js', runtime = defaultRuntime, rustHost, dump = false, raw = false, timing = false, trace = false, console = false} = {}) {
+  constructor({engine = 'js', runtime = defaultRuntime, rustHost, dump = false, raw = false, timing = false, trace = false, console = false, screen = false} = {}) {
     this.engine = engine
+    this.screen = screen
     this.queue = Promise.resolve()
     this.pending = undefined
     this.closed = false
@@ -158,7 +163,21 @@ class Oracle {
             case '__trace': result.trace = m.bars; break
             case '__timing': result.timing = m; break
             case 'model': result.model = m.value; break
-            case 'done': finish(); break
+            // screen: after `done`, what pine-screen-host.ts asks (M2
+            // phase 7): the screener view, then the context's plots.
+            case 'done':
+              if (this.screen) this.channel.post({kind: 'screener', id: 9001})
+              else finish()
+              break
+            case 'reply':
+              if (m.id === 9001) {
+                result.screener = m.value ?? {error: m.error}
+                this.channel.post({kind: 'context', id: 9002, select: ['plots']})
+              } else if (m.id === 9002) {
+                result.context = m.value ?? {error: m.error}
+                finish()
+              }
+              break
             case 'error': result.error = m.message; finish(); break
             case 'fatal': result.error = m.message; result.fatal = true; finish(); break
             case 'read':

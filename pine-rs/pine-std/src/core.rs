@@ -81,3 +81,21 @@ pub fn bool(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
 pub fn getter(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
     Ok(first(args))
 }
+
+/// `runtime.error(message)` (`web/pine-execution-build.ts:372-379`):
+/// `stockBuiltinRuntimeError(context, "RE10142", String(message ?? ""),
+/// "runtime.error", frame)`; the frames of the user calls it leaves follow
+/// (§4 T87).
+pub fn runtime_error(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
+    let message = match first(args) {
+        Value::Undef | Value::Null => String::new(),
+        v => v.to_js_string().as_str().to_string(),
+    };
+    Err(RunError::builtin(
+        state.idx,
+        "RE10142",
+        &message,
+        "runtime.error",
+        site.frame.as_ref(),
+    ))
+}

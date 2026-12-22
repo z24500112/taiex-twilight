@@ -43,7 +43,7 @@ fn run(body: &str, n: usize) -> Vec<Vec<(String, String)>> {
         .map(|e| {
             e.data
                 .iter()
-                .map(|p| (text(&p.value), text(&p.color)))
+                .map(|p| (text(&p.value), text(&p.color())))
                 .collect()
         })
         .collect()

@@ -33,6 +33,10 @@ pub enum Ty {
     Map(Elem, Elem),
     /// `matrix<T>`.
     Matrix(Elem),
+    /// A label (`label.new`, M2 phase 7).
+    Label,
+    /// What `plot()` and `hline()` return (`fill()`'s arguments).
+    Plot,
 }
 
 /// The element type of an array as the compiler tracks it.
@@ -115,6 +119,8 @@ impl Ty {
             Ty::Enum(_) => "enum",
             Ty::Map(..) => "map",
             Ty::Matrix(_) => "matrix",
+            Ty::Label => "label",
+            Ty::Plot => "plot",
         }
     }
 
@@ -311,6 +317,7 @@ impl FunctionDef {
 }
 
 static FUNCTIONS: &[FunctionDef] = &[
+    ns!("runtime.error", ["message": Str], 1, false, Void, core::runtime_error),
     def!("na", ["x"], 1, false, NotBool, Bool, Hoisted, core::na),
     def!(
         "nz",

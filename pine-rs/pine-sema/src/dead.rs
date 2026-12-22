@@ -69,7 +69,9 @@ pub fn remove_dead_code(program: &mut Program) {
     // does not know its namespace, so it is an effect (probe).
     let is_plot = |site: u32| {
         let s = &sites[site as usize];
-        pine_std::catalogue::has_effect(&s.name) || &*s.id == "chained"
+        pine_std::catalogue::has_effect(&s.name)
+            || crate::outputs::has_effect(&s.name)
+            || &*s.id == "chained"
     };
     let is_plain = |site: u32| {
         matches!(
@@ -165,6 +167,7 @@ impl Analysis<'_> {
             // one keeps every assignment of it (`$.set` does not read it).
             StmtKind::Init { slot, value }
             | StmtKind::InitVar { slot, value }
+            | StmtKind::InitVarThunk { slot, value }
             | StmtKind::InitVarLoop { slot, value } => {
                 mark(&mut self.live.slots, *slot, &mut self.live.changed);
                 self.reads(value)
@@ -214,6 +217,10 @@ impl Analysis<'_> {
                 is(&live.locals, *local) || self.has_effect(value)
             }
             StmtKind::Destroy { slot } => is(&live.slots, *slot),
+            // The thunk (`() => label.new(...)`) is a pure function
+            // expression: an unused `var lb = label.new(...)` goes, and the
+            // label is never made (§1.11.4, §4 T50).
+            StmtKind::InitVarThunk { slot, .. } => is(&live.slots, *slot),
             // An assignment to a member is an effect (`hasEffects`).
             StmtKind::SetField { .. } => true,
             StmtKind::Expr(e) => self.has_effect(e),

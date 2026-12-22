@@ -27,6 +27,7 @@ mod func;
 mod jstype;
 mod lower;
 mod order;
+mod outputs;
 mod reassoc;
 mod ta;
 mod udt;

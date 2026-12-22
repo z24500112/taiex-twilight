@@ -25,7 +25,7 @@
 use pine_std::ta::{Kind, Returns, Shape, TaDef};
 use pine_std::Ty;
 use pine_syntax::ast::{self, ExprKind};
-use pine_vm::ir::{Expr, Offset, SlotKind, TaArg, TaSource};
+use pine_vm::ir::{Expr, Offset, SlotKind, Step, TaArg, TaSource};
 use pine_vm::store::FULL_HISTORY;
 use pine_vm::{BuiltinSeries, Value};
 
@@ -98,14 +98,59 @@ impl crate::lower::Lowering {
         pos: ast::Pos,
         origin: usize,
     ) -> Result<Lowered, CompileError> {
-        if def.getter == Some(true) && (self.funcs.current.is_some() || self.scopes.len() > 1) {
-            return Err(unsupported(
-                format!("{} as an argument inside a block or a function", def.name),
-                pos,
-            ));
+        if def.getter == Some(true) && self.funcs.current.is_some() {
+            // Ahead of the function's declaration, on every bar; its
+            // state is the script body's (one per written site).
+            let Some(&at) = self.function_positions.last() else {
+                return Err(unsupported(
+                    format!("{} as an argument inside a function", def.name),
+                    pos,
+                ));
+            };
+            let (call, ty) = self.ta_getter_main(def, pos);
+            let id = self.new_temp();
+            self.function_hoists
+                .entry(at)
+                .or_default()
+                .push(Step::Temp { id, expr: call });
+            return Ok((Expr::Temp(id), ty));
+        }
+        if def.getter == Some(true) && self.scopes.len() > 1 {
+            // Ahead of the script body's statement that encloses the block.
+            let (call, ty) = self.ta_getter_with(def, pos, true)?;
+            let id = self.new_temp();
+            self.main_hoists.push(Step::Temp { id, expr: call });
+            return Ok((Expr::Temp(id), ty));
         }
         let (call, ty) = self.ta_getter_with(def, pos, true)?;
         Ok((Expr::Temp(self.temp(call, origin)), ty))
+    }
+
+    /// A keyed built-in variable whose state is the script body's (hoisted
+    /// out of a function body, §4 T113); `ta.obv` keeps its single state.
+    fn ta_getter_main(&mut self, def: &'static TaDef, pos: ast::Pos) -> Lowered {
+        let site = self.site(def.name, String::new(), Vec::new(), pos.line);
+        let state = if def.name == "ta.obv" {
+            let next = self.ta_states;
+            let state = *self.shared_ta.entry(def.name).or_insert(next);
+            if state == next {
+                self.ta_states += 1;
+            }
+            state
+        } else {
+            self.ta_states += 1;
+            self.ta_states - 1
+        };
+        (
+            Expr::Ta {
+                f: def.f,
+                site,
+                state,
+                main: true,
+                args: Vec::new(),
+            },
+            def.result_type(&[]),
+        )
     }
 
     fn ta_getter_with(

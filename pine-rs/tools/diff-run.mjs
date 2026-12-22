@@ -6,7 +6,13 @@
 //   - the raw plots (context.plots before the model): every value by bit
 //     pattern (Object.is: NaN equals NaN, +0 differs from -0), titles,
 //     colours, times;
-//   - the model (every field, numbers by Object.is, key order ignored);
+//   - the model (every field, numbers by Object.is, key order ignored; the
+//     ids of label.new labels count from the worker's label counter, which
+//     the reused JavaScript worker does not reset between runs, so they are
+//     compared up to one shift per run);
+//   - the ScreenResult the notification host computes from the model, the
+//     screener view and the context's plots (web/src/pine-screen-host.ts:
+//     labels by the host's own lastBarLabels, plots, alerts, format);
 //   - the error text when either fails.
 // A Rust answer "not supported yet: ..." is a skip, not a difference.
 //
@@ -20,11 +26,20 @@ import {createRequire} from 'node:module'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
+import {stripTypeScriptTypes} from 'node:module'
+
 const require = createRequire(import.meta.url)
 const {Oracle, defaultMarket} = require('./engine-oracle.cjs')
 const {encodeLine, decodeLine} = require('./node-engine.cjs')
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
+
+// The notification host's own lastBarLabels (web/src/pine-last-labels.ts),
+// its types stripped.
+process.removeAllListeners('warning')
+const {lastBarLabels} = await import('data:text/javascript;base64,' + Buffer.from(
+  stripTypeScriptTypes(readFileSync(path.join(root, 'web', 'src', 'pine-last-labels.ts'), 'utf8'))).toString('base64'))
+export {lastBarLabels}
 export const defaultRustHost = path.join(root, 'pine-rs', 'target', 'release', process.platform === 'win32' ? 'pine-host.exe' : 'pine-host')
 export {defaultMarket}
 export const UNSUPPORTED = 'not supported yet: '
@@ -166,8 +181,62 @@ function rawDiff(jsRaw, rustRaw, bars) {
 }
 
 /**
- * Compares a JS run with a Rust run ({model, error, raw}). Returns
- * {status: 'same'|'unsupported'|'different'|'js-error-same', detail?}.
+ * The JS model with the ids of its label.new labels (`<instance>:label:<n>#k`,
+ * n from the worker's label counter) moved by one shift onto the Rust
+ * model's, when one shift maps them all; otherwise unchanged (the
+ * comparison then reports them).
+ */
+function alignLabelIds(js, rust) {
+  const id = /^(.*):label:(\d+)#(\d+)$/
+  const a = js?.labels, b = rust?.labels
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return js
+  let shift
+  for (let i = 0; i < a.length; i++) {
+    const x = id.exec(a[i]?.id ?? ''), y = id.exec(b[i]?.id ?? '')
+    if (!x !== !y) return js
+    if (!x) continue
+    const d = Number(x[2]) - Number(y[2])
+    if (shift === undefined) shift = d
+    else if (shift !== d) return js
+  }
+  if (!shift) return js
+  return {...js, labels: a.map(l => {
+    const x = id.exec(l?.id ?? '')
+    return x ? {...l, id: `${x[1]}:label:${Number(x[2]) - shift}#${x[3]}`} : l
+  })}
+}
+
+/** `finite` of pine-screen-host.ts. */
+const finite = value => typeof value === 'number' && Number.isFinite(value) ? value : typeof value === 'boolean' ? Number(value) : null
+
+/**
+ * The ScreenResult of a successful run as web/src/pine-screen-host.ts
+ * (159-197) computes it from the model, the screener view and the
+ * context's plots (the fields that come from the engine).
+ */
+export function screenResult(run, bars) {
+  const model = run.model
+  if (!model) return {error: '腳本沒有輸出'}
+  const view = run.screener ?? {plots: [], alerts: []}
+  const context = run.context
+  const last = bars.at(-1).time, before = bars.at(-2)?.time
+  const titles = new Map()
+  for (const plot of view.plots ?? []) titles.set(plot.title, (titles.get(plot.title) ?? 0) + 1)
+  const series = new Map((model.series ?? []).map(s => [s.id, s]))
+  const plots = (view.plots ?? []).map(({id, title, screener}) => {
+    const shown = series.get(id)
+    const points = (titles.get(title) === 1 ? context?.plots?.[title] : undefined) ?? shown?.points ?? []
+    const at = time => time === undefined ? null : finite(points.find(p => p.time === time)?.value)
+    return {id, title, screener, ...(shown?.precision === undefined ? {} : {precision: shown.precision}),
+      ...(shown?.format === undefined ? {} : {format: shown.format}), value: at(last), previous: at(before)}
+  })
+  const alerts = (view.alerts ?? []).map(({title, value, previous}) => ({title, value, previous: previous ?? null}))
+  return {format: model.format, plots, alerts, labels: lastBarLabels(model, bars)}
+}
+
+/**
+ * Compares a JS run with a Rust run ({model, error, raw, screener?,
+ * context?}). Returns {status: 'same'|'unsupported'|'different', detail?}.
  */
 export function compareRuns(js, rust, bars) {
   if (rust.error?.startsWith(UNSUPPORTED)) return {status: 'unsupported', detail: rust.error, jsError: js.error}
@@ -175,10 +244,16 @@ export function compareRuns(js, rust, bars) {
     if (js.error === rust.error) return {status: 'same', error: js.error}
     return {status: 'different', detail: {field: 'error', js: js.error ?? '(model)', rust: rust.error ?? '(model)'}}
   }
+  // A run without indicator() has no model: '腳本沒有輸出' for the host.
+  if (!js.model !== !rust.model) return {status: 'different', detail: {field: 'model', js: js.model ? 'model' : 'null', rust: rust.model ? 'model' : 'null'}}
   const raw = rawDiff(js.raw, rust.raw, bars)
   if (raw) return {status: 'different', detail: {kind: 'raw', ...raw}}
-  const model = deepDiff(wire(js.model), wire(rust.model), 'model')
+  const model = deepDiff(wire(alignLabelIds(js.model, rust.model)), wire(rust.model), 'model')
   if (model) return {status: 'different', detail: {kind: 'model', ...model}}
+  if (js.screener !== undefined || rust.screener !== undefined) {
+    const screen = deepDiff(wire(screenResult(js, bars)), wire(screenResult(rust, bars)), 'screen')
+    if (screen) return {status: 'different', detail: {kind: 'screen', ...screen}}
+  }
   return {status: 'same'}
 }
 
@@ -213,9 +288,9 @@ export function comparePrepare(js, rust) {
 // ---------------------------------------------------------------------------
 // Engines.
 
-export function engines({rustHost = defaultRustHost, raw = true, timing = true, trace = false} = {}) {
-  const js = new Oracle({engine: 'js', raw, trace})
-  const rust = new Oracle({engine: 'rust', rustHost, raw, timing, trace})
+export function engines({rustHost = defaultRustHost, raw = true, timing = true, trace = false, screen = true} = {}) {
+  const js = new Oracle({engine: 'js', raw, trace, screen})
+  const rust = new Oracle({engine: 'rust', rustHost, raw, timing, trace, screen})
   return {js, rust, close() { js.close(); rust.close() }}
 }
 

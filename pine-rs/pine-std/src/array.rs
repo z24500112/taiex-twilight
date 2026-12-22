@@ -55,7 +55,11 @@ fn with_array<T>(
     match id {
         Value::Obj(o) => match &mut *o.borrow_mut() {
             Object::Array(a) => f(a),
-            Object::Udt(_) | Object::Map(_) | Object::Matrix(_) => Err(RunError::new(format!(
+            Object::Udt(_)
+            | Object::Map(_)
+            | Object::Matrix(_)
+            | Object::Label(_)
+            | Object::Plot(_) => Err(RunError::new(format!(
                 "{}.{} is not a function",
                 v_text(id),
                 method(site)
@@ -552,6 +556,7 @@ pub fn java_text(v: &Value) -> String {
             Object::Udt(u) => u.to_text(),
             Object::Map(m) => format!("PineMapObject({})", m.len()),
             Object::Matrix(m) => m.to_text(),
+            Object::Label(_) | Object::Plot(_) => "[object Object]".to_string(),
         },
         other => other.to_js_string().as_str().to_string(),
     }
@@ -738,9 +743,11 @@ pub fn concat(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     };
     let items = match &*b.borrow() {
         Object::Array(b) => b.items.clone(),
-        Object::Udt(_) | Object::Map(_) | Object::Matrix(_) => {
-            return Err(RunError::new("e.array is not iterable"))
-        }
+        Object::Udt(_)
+        | Object::Map(_)
+        | Object::Matrix(_)
+        | Object::Label(_)
+        | Object::Plot(_) => return Err(RunError::new("e.array is not iterable")),
     };
     if let Object::Array(a) = &mut *a.borrow_mut() {
         size_check((a.items.len() + items.len()) as f64)?;

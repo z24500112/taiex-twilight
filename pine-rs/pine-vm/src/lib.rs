@@ -16,6 +16,7 @@ pub mod interp;
 pub mod ir;
 pub mod object;
 pub mod ops;
+pub mod outputs;
 pub mod plots;
 pub mod store;
 pub mod ta;

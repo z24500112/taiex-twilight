@@ -117,6 +117,10 @@ pub struct State {
     pub bars: BarData,
     pub idx: usize,
     pub plots: PlotStore,
+    /// The labels of `label.new` (M2 phase 7).
+    pub labels: crate::outputs::LabelStore,
+    /// The `alertcondition()` values the screener view reports.
+    pub alerts: crate::outputs::AlertStore,
     /// The symbol's quotation (`syminfo.mintick`, `minmove`, `pricescale`
     /// of the `execute` message's `market.symbolInfo`).
     pub syminfo: SymInfo,
@@ -138,6 +142,8 @@ impl State {
             bars,
             idx: 0,
             plots: PlotStore::default(),
+            labels: Default::default(),
+            alerts: Default::default(),
             syminfo: SymInfo::default(),
         }
     }
@@ -299,9 +305,14 @@ impl<'p> Vm<'p> {
     /// Runs every bar, calling `after_bar` at the end of each (before the
     /// carry): the L2 trace of the comparison harness (DESIGN.md §3).
     pub fn run_with(&mut self, mut after_bar: impl FnMut(&Self)) -> Result<(), RunError> {
+        self.state.labels.max = self.program.decl.max_labels_count.unwrap_or(50.0);
         for idx in 0..self.state.bars.len() {
             self.state.idx = idx;
+            // `_acCounter` restarts on every exec tick.
+            self.state.alerts.counter = 0;
             self.exec(&self.program.main)?;
+            // `syncToPlot` of the drawing helpers.
+            self.state.labels.sync();
             after_bar(self);
             // The carry (`PTS/PineTS.class.ts:1387-1410`, §4 T16), every
             // frame included.
@@ -344,6 +355,14 @@ impl<'p> Vm<'p> {
                 StmtKind::InitVar { slot, value } => {
                     let value = self.eval(value)?;
                     self.store_mut(*slot).init_var(value);
+                }
+                StmtKind::InitVarThunk { slot, value } => {
+                    // `$.initVar(x, () => label.new(...))`: the drawing is
+                    // made on the first execution only.
+                    if !self.store(*slot).created() {
+                        let value = self.eval(value)?;
+                        self.store_mut(*slot).init_var(value);
+                    }
                 }
                 StmtKind::InitVarLoop { slot, value } => {
                     let store = self.store(*slot);
@@ -519,7 +538,7 @@ impl<'p> Vm<'p> {
                         crate::object::PineArray::new(r.clone(), kind).into_value(),
                     )
                 }),
-                Object::Udt(_) => {
+                Object::Udt(_) | Object::Label(_) | Object::Plot(_) => {
                     return Err(RunError::new(
                         "$.iter is not a function or its return value is not iterable",
                     ))
@@ -591,7 +610,11 @@ impl<'p> Vm<'p> {
                     .iter()
                     .position(|n| &**n == name)
                     .map_or(Value::Undef, |i| u.values[i].clone()),
-                Object::Array(_) | Object::Map(_) | Object::Matrix(_) => Value::Undef,
+                Object::Array(_)
+                | Object::Map(_)
+                | Object::Matrix(_)
+                | Object::Label(_)
+                | Object::Plot(_) => Value::Undef,
             }),
             Value::Undef | Value::Null => Err(RunError::new(format!(
                 "Cannot read properties of {object} (reading '{name}')"
@@ -844,7 +867,11 @@ impl<'p> Vm<'p> {
             Expr::CopyObject(object) => match self.eval(object)? {
                 Value::Obj(o) => match &*o.borrow() {
                     Object::Udt(u) => u.copy().into_value(),
-                    Object::Array(_) | Object::Map(_) | Object::Matrix(_) => Value::Undef,
+                    Object::Array(_)
+                    | Object::Map(_)
+                    | Object::Matrix(_)
+                    | Object::Label(_)
+                    | Object::Plot(_) => Value::Undef,
                 },
                 _ => Value::Undef,
             },

@@ -827,6 +827,18 @@ live when their loop is (they do not make it live) and keep their enclosing
 `if`s. `$.init($.let.x, v)`/`$.initVar`/`stockInitializedLoop` read `x` itself, so a kept initialiser (an IIFE value) keeps every `x := …` (probe: `x = switch …` unused, `x := s + s` still fails). Only statement units are pruned (`removeUnusedPineCode`: the
 script body, blocks, loop bodies).
 
+Extended in M2 phase 7 (`dead.rs`, `outputs::has_effect`): every `label.*`
+call is an effect, the getters included (`label.get_x(lb)` unused stays;
+the namespace `label` is not in `queries`), while `label.all` is a property
+read (pure); so are `plotshape`, `plotchar`, `plotarrow`, `bgcolor`,
+`hline`, `fill`, `alertcondition`, `runtime.error` and the method calls of
+a label variable (`$.drawingOrNa(lb)?.set_x?.(v)`, an unknown call). `var
+lb = label.new(...)` is `$.initVar(lb, temp)` with `const temp = () =>
+label.new(p1, ...)` (PineTS `FACTORY_METHODS`): the thunk is a function
+expression, pure, so the statement (`StmtKind::InitVarThunk`) is live only
+when `lb` is read — an unused one is removed and the label never exists,
+while its arguments' hoisted `label.param` records go with it (§4 T131).
+
 #### 1.11.5 for-in write pruning (`pine-loop-writes.ts`)
 
 v6, global `for x in A` over a top-level plain `let` array (`array.new*` /
@@ -866,7 +878,14 @@ last (`vela index.js:22-33`).
 
 #### 1.12.2 Labels (`label.new`)
 
-After each bar `LabelHelper.syncToPlot` writes the live labels into
+As implemented in M2 phase 7 (`pine-draw/src/label.rs`, `args.rs`,
+`model.rs`; traps T129–T132): `label.new` binds its arguments with the
+bundle's `sr` (positional ones checked against the parameter types, a
+failed check ends the signature; named ones as they are), `_resolve`s them
+(NaN is `null`) and applies the constructor's defaults to `undefined` ones;
+the setters store raw values; a label's `id` is the worker's counter `dX`
+(a new worker per stock, so 0 at the start of each run). After each bar
+`LabelHelper.syncToPlot` writes the live labels into
 `ctx.plots['__labels__']` (`PTS/namespaces/label/LabelHelper.ts:46-74`); the
 model's `labels` come from the last data point (vela `toLabels`,
 `index.js:483-515`). A label is **dropped** from the model when it is
@@ -893,12 +912,44 @@ call** (per-bar options carry no `text`, `Plots.ts:229-256`). Position:
 when the offset goes past the last bar. Model order: marker labels in
 `ctx.plots` key order (each by bar), then `__labels__` in creation order.
 
+As implemented in M2 phase 7 (`pine-draw/src/plot.rs`, `model.rs`; T133):
+`location.absolute` is the string `"Absolute"`, so `plotshape`'s per-point
+options exist only on truthy values (the `=== "absolute"` branch is dead),
+yet at that location a false point is drawn with the plot's options and the
+value 0; `plotchar` draws 0 (only shapes skip it); `plotarrow` of a boolean
+has no `height` option anywhere and is drawn as `plotshape` circles; each
+of the three also gives a hidden value series (`marker-value`, the Data
+Window). A positive `offset` makes the value series longer than the chart,
+and the worker then times the extra points with the trading calendar
+(`placeFuturePlots`, a `calendar` read): refused.
+
+#### 1.12.3a The rest of the model (M2 phase 7)
+
+`bgcolor` points are `{value: color && color !== "na" &&
+String(color) !== "NaN", options: {color}}`, runs of `true` of one visible
+colour make a background (`tle`, the last one extended by the first gap);
+`hline(...)` is `plot.any(price, {title, color, linestyle, linewidth,
+editable, display, style: "hline"})` with every option present (the point's
+colour is the colour when a string), shown as a price line (`ele`: its first
+finite value); `fill(p1, p2, ...)` names the plots by key (`_plotKey ||
+title`), its own key is its title or `"fill"`, else its call-site id; an
+hline a fill names gets a hidden `hline-fill` series. `plot`, `hline` and
+`fill` share the call-site counter `#N`; `plotshape`, `plotchar`,
+`plotarrow`, `bgcolor` count their own (`plotshape#N`). The `display`
+symbols reach the options as `g_`'s strings (`"none"`, `"pane"`, ...,
+`"pine_screener"`). Every series made by `cv` (lines, marker values,
+hline-fill endpoints) is registered for the screener view
+(`stockScreenerPlot`). T134, T140.
+
 #### 1.12.4 Alerts
 
 Patched `alertcondition` calls `stockAlertCondition("alertcondition_k",
 title, cond, idx)` on every call (k counts calls in this execution;
 `pine-screener-build.ts:11-15`); the worker keeps the last value and the
 previous bar's (`pine-worker.ts:46-52`). Not used by the notification.
+As implemented (T135): `k` restarts on every exec tick (each bar), a
+falsy title is `""`, the screener view keeps for each id the last bar's
+value and, when it ran on the bar before, that one (`previous`).
 
 #### 1.12.5 How the server drives a run
 
@@ -931,7 +982,21 @@ host to Go.
 `plots`/`alerts` are the Pine Screener's (same host). A null model (the
 script never called `indicator()`) is `'腳本沒有輸出'`.
 
+As implemented in M2 phase 7: a script without `indicator()` runs (its
+errors are reported) and the worker sends `logs` and `done` with no
+`model` message at all (`declarationExecuted`), which the host turns into
+`'腳本沒有輸出'` (T136). After `done` the host asks `screener` (the
+registered series and the alerts) and `context` with `select: ['plots']`
+(each non-`__` key's de-duplicated `{time, value}` points): the Rust host
+answers both. `ScreenResult.plots` reads a plot's values from the context
+by its *title* when that title is unique, else from the model's points;
+`labels` is `lastBarLabels(model, bars)`. The comparison harness
+(`diff-run.mjs`) computes the `ScreenResult` of both engines with the
+host's own `lastBarLabels` (`web/src/pine-last-labels.ts`).
+
 ### 1.13 request.security (high level; milestone M3)
+
+Detailed in `DESIGN-M3.md`, which decides where the two differ.
 
 - Lowering: the requested expression becomes
   `const pN = request.param(expr, undefined, $$.id + 'pN')`, a record in the
@@ -1598,8 +1663,9 @@ skipped with a reason, and the skip count is reported per phase.
   `return` (T114), `time`,
   `time_close`, `last_bar_index`, `last_bar_time` as `ta.*` arguments, the
   history of a built-in variable (`ta.obv[1]`), a stateful built-in
-  variable written as an argument outside a statement of the script body
-  or inside an argument's expression (T113), named arguments that leave a
+  variable written inside an argument's expression (T113; as an argument
+  inside blocks and functions it is hoisted since phase 7), named
+  arguments that leave a
   gap, `ta.vwap()` with parentheses and no source, `ta.change(bool)` as a
   condition (T115), momentum calls and `ta.rsi` lengths whose types the
   type checker would refuse (T122), `ta.mode`/`ta.percentrank` of a
@@ -1617,6 +1683,47 @@ skipped with a reason, and the skip count is reported per phase.
 - Runtime error texts with frames.
 - Verify (L1): the whole model and the `ScreenResult` of the notification job
   on captured stocks; the label order.
+- **Done** (probes with `tools/dump-transpiled.mjs`, the pretty-printed
+  bundle's `sr`, `rn`/`Hu`, `da`, `Sm`, `Tm`, `G8`, `zoe`, `cv`, `rle`,
+  `Doe`, `ele`, `tle`, `Joe`; then the fuzzer). The VM: `Object::Label`,
+  `Object::Plot` (`pine-vm/src/object.rs`), `State.labels` (the label list,
+  the id counter, the collection) and `State.alerts`
+  (`pine-vm/src/outputs.rs`), `StmtKind::InitVarThunk`, the generalised
+  `context.plots` entries (`PlotKind`, `PointOptions`, `plots.rs`). The
+  outputs: `pine-draw/src/args.rs` (the binder `sr`), `label.rs`
+  (`label.new copy delete get_x get_y get_text set_x set_y set_xy set_text
+  set_color set_textcolor set_size set_style set_textalign set_tooltip
+  set_xloc set_yloc set_text_font_family set_text_formatting`, `label.all`
+  in `array.size(label.all)`, the method forms on a label variable),
+  `plot.rs` (`plotshape plotchar plotarrow bgcolor hline fill
+  alertcondition`, `plot` returning its handle), `model.rs` (the whole
+  model of these outputs, the screener view, the context's plots). The
+  compiler: `pine-sema/src/outputs.rs` (arguments, constants `label.style_*
+  xloc.* yloc.* size.* text.* font.* shape.* location.* hline.style_*
+  display.*`, the thunks, `p = plot(...)`/`h = hline(...)`), the `label`
+  type (`Ty::Label`, annotations), `indicator(max_labels_count=)`, scripts
+  without `indicator()` (no model), `runtime.error` (RE10142 with frames,
+  `pine-std/src/core.rs`), the dead-code table (§1.11.4). The host answers
+  `screener` and `context` (`pine-host`). Also the hoisting of §4 T113 out
+  of blocks, IIFEs and function bodies (`ta.rs`). Traps T129–T141 (§4.11).
+  Verification: `tools/gen-phase7.mjs` through `fuzz-phase23.mjs
+  --generator gen-phase7.mjs --trace` (the comparison now covers the whole
+  model with the label ids aligned by one shift per run, and the
+  `ScreenResult`), `tools/stocks-phase7.mjs` on the captured stocks;
+  results in `tools/README.md`; unit tests `pine-sema/tests/phase7.rs`.
+  Not supported yet (refused with a position): `label.new(point)`
+  (`chart.point`), `force_overlay`, a positive marker `offset` (the
+  calendar of `placeFuturePlots`), a `display` other than one constant,
+  titles, chars and messages that are not string literals, the drawing
+  constants through variables (a `?:` of them is accepted), output calls
+  in blocks, functions or expressions, `label.all` other than in
+  `array.size(label.all)`, method calls on anything but a label variable,
+  setters and `delete` as values, a `label.new`/`label.copy` written
+  inside a `var` initialiser other than as the whole value or in a lazy
+  operand (the transformer would make it a thunk where it is), gradient
+  fills, `hline` of anything but a number literal; `line`, `box`, `table`,
+  `polyline`, `linefill`, `barcolor`, `plotbar`, `plotcandle`, and
+  `plot()`'s options other than `series title color linewidth`.
 
 ### Phase 8: front-end parity
 
@@ -1826,7 +1933,7 @@ met.
 | # | Trap | Source |
 |---|---|---|
 | T112 | **`stockValidatePineStrings` walks the whole tree** (stage 6, after the type checks): a `str.repeat` whose `repeat` — the named argument, else the second positional one — is a negative number literal or `-literal` is CE10039 (no position) even in a function or method that is never called, or in a field default. The Rust check runs once lowering succeeded (`check_string_repeats`, `lib.rs`); it no longer happens in `builtin_checks` (phase-5 fuzzer `seed 55` script 18). | `web/pine-strings-build.ts:127-153`; fuzzer |
-| T113 | **A built-in variable of `ta` written as an argument itself** (`ta.sma(ta.accdist, 3)`, `nz(ta.pvt)`, `plot(ta.obv)`) is hoisted with the site's key (`const temp_1 = ta.accdist("_ta0")`), out of lazy operands, blocks, loops, IIFEs **and function bodies** to the script body's statement that encloses it (it runs on every bar that statement runs); anywhere else it is `ta.accdist()` in place, whose state is the script's single key (`"accdist"`, `"nvi"`, `"pvi"`, `"pvt"`, `"wad"`, `"vwap_0"`). `ta.obv` ignores the key: one state for the whole script. The Rust engine refuses a stateful one written as an argument anywhere but in a statement of the script body, and inside an argument's expression (`ta.sma(ta.wad * 2, 3)`); `ta.tr`, `ta.iii`, `ta.wvad` have no state (phase-6 fuzzer `seed 61` scripts 145, 190). | probes; fuzzer |
+| T113 | **A built-in variable of `ta` written as an argument itself** (`ta.sma(ta.accdist, 3)`, `nz(ta.pvt)`, `plot(ta.obv)`) is hoisted with the site's key (`const temp_1 = ta.accdist("_ta0")`), out of lazy operands, blocks, loops, IIFEs **and function bodies** to the script body's statement that encloses it (it runs on every bar that statement runs); anywhere else it is `ta.accdist()` in place, whose state is the script's single key (`"accdist"`, `"nvi"`, `"pvi"`, `"pvt"`, `"wad"`, `"vwap_0"`). `ta.obv` ignores the key: one state for the whole script. The Rust engine refuses a stateful one inside an argument's expression (`ta.sma(ta.wad * 2, 3)`); `ta.tr`, `ta.iii`, `ta.wvad` have no state (phase-6 fuzzer `seed 61` scripts 145, 190). Since M2 phase 7 the hoisting itself is implemented: out of a block, an IIFE or a lazy operand the call joins the enclosing script-body statement's prelude (`Lowering::main_hoists`, after the steps already there: once a bar, before a loop, whether the block runs or not); out of a function body it goes into a statement standing at the function's declaration (`function_hoists`, filled when the body is lowered at its first call; one script-body state per lowered body, as each clone of `resolvePineOverloads` has its own site). | probes; fuzzer |
 | T114 | **`ta.param`** passes a variable's, a parameter's or a price series' `Series` itself (no entry capture in functions, unlike `$.param`); a written offset makes a view whose `beforeStart` is NaN; a computed one is `$.stockHistoryOffset(...)` hoisted apart (a dead-code unit of its own, T79) whose value is passed as is (`ta.param(close, temp)`: na is the series itself, a fraction a view that `get` truncates); the history of a literal `(1.5)[k]` is `ta.param(1.5, k)`, a record of it; anything else (strings and booleans included) is a record with NaN `beforeStart`. In the lazy operands of a function's own `return` (walked twice, T84) a parameter or a price series is `ta.param($.get(x, 0), k)`: a record of its current value, viewed `k` back. `time`/`time_close` are `time.__value` (refused), `last_bar_index`/`last_bar_time` too. | probes |
 | T115 | **`ta.change(bool)` is typed float by the `?:` check** (`Cannot call "operator ?:" with argument "expr0"=…`), while `typeOf` gives the source's type (`momentumCall`): the Rust static type is float, so a condition made of it is refused (phase-6 fuzzer `seed 6` script 14). | fuzzer |
 | T116 | **`c := color.new(c, t)` folds**: `pine-booleans.ts` scans an assignment's value before it marks the target written, so the tint folding of T89 still sees `c` constant there (only later uses see it `series`). The Rust lowering marks it after lowering the value (phase-6 fuzzer `seed 6` script 27). | fuzzer |
@@ -1842,6 +1949,32 @@ met.
 | T126 | **The arms of a switch statement with a discriminant directly in a function's body** (or directly in an arm of one, recursively — the switches T83 exempts, not one in an `if` block, a loop or an IIFE) return their values (`return <value>` of the IIFE, discarded) through the transform of a function's own `return`: walked twice, with T84's consequences (a global passed as is in a lazy operand is captured at entry, `nz($.param($stock_history_0, $.get(undefined, 0), …))`; a parameter's or a price series' history there is a record of its current value). The Rust lowering sets `return_expr` for those arms' last values (`discard_twice`; phase-6 fuzzer `seed 63` script 154, an L2 difference only). | probes; fuzzer |
 | T127 | **`math.asin` / `math.atan` return their argument itself** below 2^-26 / 2^-27 (fdlibm's `if (1e300 + t > 1) return t`, `m6`/`y6` in the bundle): `math.atan(false)` is `false`, of `null` `null` (a variable declared float that holds a boolean; phase-6 fuzzer `seed 63` script 286, an L2 difference). | `m6`, `y6`; fuzzer |
 | T128 | **Earlier phases' gaps the phase-6 fuzzer met.** A tuple declaration's call (`[a, b, c] = ta.kc(x + (y + 7), …)`) has its arguments re-associated like any expression (T1; the Rust tuple path had lowered the raw tree: `seed 6` script 313, last bits). In the arguments of a function's returned `T.new(...)` (T84), `time[k]`/`time_close[k]` are `$.get(time.__value, k)`: their real history, not the current value (`seed 6` script 801). A function whose returned value is a built-in variable of `ta` (`f() => ta.vwap`) returns the getter function itself, like T86's constant getters: refused (`seed 6` script 639). The history of a literal as a `ta.*` argument is `ta.param(1.5, k)` (T114; the Rust lowering had read `(1.5)[0]` as T58's `undefined`, `seed 6` script 43). | probes; fuzzer |
+
+### 4.11 Outputs and the notification contract (found in M2 phase 7)
+
+Read from the pretty-printed bundle and probed with
+`pine-rs/tools/dump-transpiled.mjs`, then the fuzzer (`tools/gen-phase7.mjs`)
+and the captured stocks (`tools/stocks-phase7.mjs`); implemented in
+`pine-draw/src/args.rs`, `label.rs`, `plot.rs`, `model.rs`,
+`pine-vm/src/outputs.rs`, `pine-sema/src/outputs.rs`; tests in
+`pine-sema/tests/phase7.rs`. The fuzzer found no difference the probes had
+not already shown.
+
+| # | Trap | Source |
+|---|---|---|
+| T129 | **The drawing and plot built-ins bind their arguments at run time** (`sr`, PineTS `parseArgsForPineParams`): positional arguments are matched against each signature in turn (`label.new` has two: `x, y, text, …` and `point, text, …`), each checked against its parameter's type (`rx`: a number, a string, a colour — a string, `null`, NaN or a series —, a size, a boolean, an object); a failed check ends that signature and the *later* positional arguments are ignored, while what was bound stays: `label.new(bar_index, close, na, xloc.bar_time, color = color.red)` has no text, the default `xloc` and a red colour. `undefined` is skipped (the next argument takes the next position; the other signature may then bind it). Named arguments (the options object) are taken unchecked. A series argument (`$.param` of a number, a boolean, `undefined`) is unwrapped for the number/string/boolean/size checks and passes the colour check whatever it holds; `$.param` returns strings, `null` and objects as they are. `label.new` then `_resolve`s each value (NaN is `null`) and applies the constructor's defaults to `undefined` ones (v6: colour `#2962ff`, text colour `#ffffff`; `text_formatting` falsy is `"none"`). | `sr`, `rx`, `z$`, `rn._createLabel` in the bundle; probes |
+| T130 | **Label ids and collection.** `id` is the module counter `dX`: a worker counts every label it ever made, so the model's `<instance>:label:<id>#0` depends on the runs before in the same worker (the server starts a worker per stock: 0; the comparison harness reuses one and aligns the ids by one shift per run). A label made and then dropped by the model (na `x`, or na `y` at `yloc.price`) still takes an id. Above `max_labels_count + 5` live labels (v5/v6, `max_labels_count > 0`) the oldest live ones are deleted down to `max_labels_count`, at the creation of the label that crosses it (`label.copy` too); the declaration's `max_labels_count` is also the settings' default. `label.all` lists the live labels; `label.copy(na)` is `undefined` (no label), a copy of a deleted label is a new live one. | `_enforceMaxCount`, `pine-worker-build.ts:709-719`; probes |
+| T131 | **`var lb = label.new(...)`** (or `label.copy`): every hoisted call of the `var` statement that is a `FACTORY_METHODS` call is wrapped in a thunk (`const temp = () => label.new(p1, p2)`), the arguments' `label.param` records still hoisted every bar; `$.initVar` calls the thunk on the first execution only. A factory call nested in another call there becomes a thunk passed as a value (`label.get_x(label.new(...))` reads `undefined`, no label): refused. One in a lazy operand stays in place and runs on every bar (`var x = c ? label.new(...) : na` makes orphan labels). An unused `var` label is removed by dead code (§1.11.4); a non-`var` unused `label.new` stays. | PineTS `StatementTransformer.ts:671-715`; probes |
+| T132 | **Methods of a label variable**: `lb.set_x(v)`/`lb.get_x()` are `$.drawingOrNa($.get(lb, 0))?.m?.(args)` with plain arguments in place; `drawingOrNa` turns na (`null`, `undefined`, NaN) into `NA_DRAWING`, whose getters give NaN (`get_text`: `""`) and whose setters do nothing; `lb.delete()` and `lb.copy()` are `$.get(lb, 0)?.delete?.()`/`?.copy?.()` (na: `undefined`). Namespace getters on na: NaN (`""` for the text); setters on a deleted label do nothing; the setters store the raw value (`set_text(lb, na)` makes the text NaN: no text in the model), only `set_xloc`, `set_text_font_family`, `set_text_formatting` resolve theirs. | `drawingOrNa`, `yZ`, `Hu` in the bundle; probes |
+| T133 | **Markers.** `location.absolute` is `"Absolute"`: `plotshape`'s per-point options are set only on truthy values; at that location a false point is drawn anyway (value 0, the plot's options). Shapes skip 0, `plotchar` draws it; `plotarrow` of a boolean has no `height` option and is drawn as circles at `true`; arrows are sized against the largest absolute value (`minheight`/`maxheight`), coloured `#089981`/`#f23645` by sign unless `colorup`/`colordown`; an undefined colour passes the visibility check, na or alpha 00 drops the point. The label's text is `char + "\n" + text` (`plotchar`: the first call's `text`), its id `<key>#<n>` with `n` counting the plot's labels. Every marker plot also gives a hidden `marker-value` series (pane and price scale off; `display` decides the legend and Data Window). An offset past the last bar places the label by `bar_index`, but the value series then has points past the chart whose times the worker takes from the trading calendar: positive offsets are refused. | `rle`, `Qoe`, `placeFuturePlots`; probes |
+| T134 | **`bgcolor`, `hline`, `fill`.** `bgcolor`'s value is `color && color !== "na" && String(color) !== "NaN"` (na: NaN, no background); runs of `true` points of one visible colour make one background ending one gap after the last. `hline` records through `plot.any` with every option present (`"color" in options`: a non-string colour is `undefined`) under its title or `#N`; its price line takes the first finite value, `lineStyle` defaults to dashed. `fill`'s key is its title or `"fill"`, else its call-site id when another site holds it; its entry's title is `title || "Fill"`; the plots it names are `_plotKey || title`; an hline among them gets a hidden `hline-fill` series (registered for the screener view); per-bar colours become `colors` (with `null`) unless all equal. `plot`, `hline`, `fill` share the `#N` counter. | `da`, `Sm`, `Tm`, `tle`, `ele`, `Joe`, `zoe`; probes |
+| T135 | **`alertcondition`**: `alertcondition_k`, `k` counting the calls of the current exec tick (bar); the title is `title || ""`; the screener view's `previous` is the value of the bar before when the same id ran then. | `alertcondition`, `stockAlertCondition`; probe |
+| T136 | **No `indicator()`**: the script runs (errors are reported) but the worker sends no `model` (`declarationExecuted`), only `logs` and `done`: the host's `'腳本沒有輸出'`. `prepare` gives the default declaration (`"Indicator"`). | `bv` callers, `pine-screen-host.ts`; probe |
+| T137 | **`runtime.error(message)`** is RE10142 `String(message ?? "")` with the call's frame (`runtime` is one of `stockBuiltinFrames`' words, so every user call of the script is framed): `… at g():5 at f():8 at #main():10`. | `pine-execution-build.ts:372-379`; probe |
+| T138 | **Model order.** The drawing stores (`__labels__`, `__lines__`, …) enter `context.plots` at the end of the first bar (`syncToPlot` of each helper), after every plot created on that bar; `Object.entries` puts integer-like keys first. With every output at the top level (the compiler refuses them in blocks, where JavaScript would create a key on a later bar, after `__labels__`), the labels are the marker labels in plot order, then the `label.new` labels in creation order. Series, price lines, backgrounds and fills follow the plots' order; the `hline-fill` series come after all others. | `_executeIterations`, `zoe`; probes |
+| T139 | **The ids of the model** come from one `IdentityMap`: per kind and trimmed lower-cased title an ordinal (`line:#0`, `marker-value:s`, `label:s#0`, `label:12`, `hline-fill:h`, `fill:fill`, `background:bgcolor#0`), the title's blanks turned into `-`; two plots titled alike are keyed `title + callsite` but keep their title, so their ids differ by ordinal only. | `Coe`, `ov`; probes |
+| T140 | **`display`** constants are symbols that `sr` turns into the names of their surfaces (`g_`: `"none"`, `"all"`, `"pane"`, `"data_window"`, `"status_line"`, `"price_scale"`, `"pine_screener"`); the model parses them back (`rR`, the tokens `pine_screener` and `~` naming no surface); the screener view shows a plot unless its display is a string other than `"all"` without `pine_screener`. | `T0`, `g_`, `rR`, `inScreener`; probes |
+| T141 | **`ScreenResult`**: `plots` come from the screener view (every `cv` series, marker values and hline-fill endpoints included), each value read from the context's plots by its *title* when that title is unique among them, else from the model's points; `alerts` from the view; `labels` from `lastBarLabels(model, bars)` (labels with a non-blank text whose `x` is at or after the last bar: by time, or by index from `anchorTime`). | `pine-screen-host.ts:159-197`, `pine-last-labels.ts` |
 
 ---
 
@@ -1890,3 +2023,12 @@ met.
     that the Rust engine copies by default; if the user prefers TradingView's
     behaviour, both engines must change together (and the JavaScript one
     first).
+13. **The protocol's cost for large models** (M2 phase 7). On 7,859 bars a
+    script drawing several labels a bar runs in about 0.17 s in Rust, but
+    its model (every marker label, every value series point) and the
+    `context` plots travel as JSON lines that Node must parse, and the
+    whole `execute` → `done` exchange then takes about as long as the
+    JavaScript worker's (structured clone). The notification host reads
+    only `ScreenResult` from all this; the Rust host could compute it
+    itself (the plots, alerts and `lastBarLabels`), which phase 9 should
+    decide.

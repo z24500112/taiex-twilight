@@ -45,6 +45,9 @@ pub struct Program {
     pub locals: u32,
     /// The script's declaration (`indicator(...)`), folded.
     pub decl: Declaration,
+    /// `indicator()` is called: without it the run has no model (the
+    /// host's `'腳本沒有輸出'`, M2 phase 7).
+    pub declared: bool,
     /// The plots the budget counts (`pinePlotCount`, `web/src/pine-plot-budget.ts`):
     /// one per written `plot()`, two when its colour is not a constant.
     pub plot_count: u32,
@@ -170,6 +173,8 @@ pub struct Declaration {
     /// `format.*`'s value (`"price"`, ...).
     pub format: Option<String>,
     pub precision: Option<f64>,
+    /// `max_labels_count` (M2 phase 7).
+    pub max_labels_count: Option<f64>,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -217,6 +222,14 @@ pub enum StmtKind {
     /// loop expression returns a one-element tuple holding the value, or
     /// `undefined` when no iteration reached the tail.
     InitVarLoop {
+        slot: SlotId,
+        value: Expr,
+    },
+    /// `$.var.x = $.initVar($.var.x, temp)` where `temp` is a factory
+    /// call wrapped in a thunk (`const temp = () => label.new(...)`,
+    /// PineTS `FACTORY_METHODS`): the value is evaluated on the first
+    /// execution only (DESIGN.md §4 T21).
+    InitVarThunk {
         slot: SlotId,
         value: Expr,
     },
@@ -571,6 +584,14 @@ impl Program {
                         ExprDump(value, self)
                     );
                 }
+                StmtKind::InitVarThunk { slot, value } => {
+                    let _ = writeln!(
+                        out,
+                        "{pad}{line}: initvar {} = () => {}",
+                        name(slot),
+                        ExprDump(value, self)
+                    );
+                }
                 StmtKind::InitVarLoop { slot, value } => {
                     let _ = writeln!(
                         out,
@@ -691,6 +712,7 @@ impl Program {
                 StmtKind::Init { value, .. }
                 | StmtKind::InitVar { value, .. }
                 | StmtKind::InitVarLoop { value, .. }
+                | StmtKind::InitVarThunk { value, .. }
                 | StmtKind::Set { value, .. }
                 | StmtKind::SetLocal { value, .. }
                 | StmtKind::Expr(value)

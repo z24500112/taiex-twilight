@@ -2,13 +2,17 @@
 
 //! The chart model the host reads (DESIGN.md §1.12): vela-pinets'
 //! `pineCtxToModel`/`toScene`/`toSeries` as patched by
-//! `web/pine-worker-build.ts` (`bv`, `zoe`, `cv`, `Qoe` of the bundle), for
-//! the outputs this engine produces so far (`plot` lines).
+//! `web/pine-worker-build.ts` (`bv`, `G8`, `zoe`, `cv`, `Qoe`, `rle`,
+//! `Doe`, `ele`, `tle`, `Joe` of the bundle), for the outputs this engine
+//! produces: `plot` lines, `plotshape`/`plotchar`/`plotarrow` markers and
+//! their value series, `bgcolor` backgrounds, `hline` price lines, `fill`s
+//! and `label.new` labels (M2 phase 7).
 
 use std::collections::{HashMap, HashSet};
 
 use pine_vm::ir::Declaration;
-use pine_vm::plots::{PlotEntry, PlotStore};
+use pine_vm::object::{Label, ObjRef, Object};
+use pine_vm::plots::{PlotEntry, PlotKind, PlotPoint, PlotStore};
 use pine_vm::value::{is_js_space, js_trim};
 use pine_vm::Value;
 
@@ -73,7 +77,13 @@ pub fn props(decl: &Declaration) -> Vec<Prop> {
         int("max_bars_back", "最大回溯 K 棒數", 0.0, 0.0, 5000.0),
         boolean("explicit_plot_zorder", "依程式順序繪圖", false),
         int("max_lines_count", "線條上限", 50.0, 1.0, 500.0),
-        int("max_labels_count", "標籤上限", 50.0, 1.0, 500.0),
+        int(
+            "max_labels_count",
+            "標籤上限",
+            decl.max_labels_count.unwrap_or(50.0),
+            1.0,
+            500.0,
+        ),
         int("max_boxes_count", "方框上限", 50.0, 1.0, 500.0),
         int("max_polylines_count", "多段線上限", 50.0, 1.0, 100.0),
         boolean("dynamic_requests", "動態資料請求", true),
@@ -140,15 +150,1086 @@ pub fn prepare_reply(decl: &Declaration) -> Json {
         .with("token", Json::Null)
 }
 
+/// A plot as `normalizeContext` (`G8`) hands it to the scene: its data
+/// de-duplicated by time (`dedupeByTime`, the last point of a time kept),
+/// its options with the last point's `offset` when that one has one.
+struct Plot<'a> {
+    entry: &'a PlotEntry,
+    data: Vec<&'a PlotPoint>,
+    tail_offset: Option<&'a Value>,
+}
+
+impl<'a> Plot<'a> {
+    fn new(entry: &'a PlotEntry) -> Plot<'a> {
+        let tail_offset = entry
+            .data
+            .last()
+            .and_then(|p| p.options.get("offset"))
+            .filter(|v| !matches!(v, Value::Undef));
+        Plot {
+            entry,
+            data: dedupe_by_time(entry),
+            tail_offset,
+        }
+    }
+
+    /// `plot.options[name]`.
+    fn option(&self, name: &str) -> Option<&'a Value> {
+        if name == "offset" {
+            if let Some(v) = self.tail_offset {
+                return Some(v);
+            }
+        }
+        self.entry.option(name)
+    }
+
+    fn style(&self) -> Option<&'static str> {
+        self.entry.style()
+    }
+
+    fn key(&self) -> &'a str {
+        &self.entry.key
+    }
+
+    /// `plot.title ?? plot.key`.
+    fn title(&self) -> String {
+        match &self.entry.title {
+            Some(t) => t.as_str().to_string(),
+            None => self.entry.key.clone(),
+        }
+    }
+
+    /// `"char" in`-like test of `plot.options.char !== undefined`.
+    fn has_char(&self) -> bool {
+        self.option("char")
+            .is_some_and(|v| !matches!(v, Value::Undef))
+    }
+}
+
+/// A point's options, or the plot's when it has none (`p.options ??
+/// t.options` of `rle`).
+enum Opts<'a, 'b> {
+    Point(&'a pine_vm::plots::PointOptions),
+    Plot(&'b Plot<'a>),
+}
+
+impl<'a> Opts<'a, '_> {
+    fn get(&self, name: &str) -> Option<&Value> {
+        match self {
+            Opts::Point(o) => o.get(name),
+            Opts::Plot(p) => p.option(name),
+        }
+    }
+}
+
+/// `tt(v)`: a string, else nothing.
+fn tt(v: Option<&Value>) -> Option<&str> {
+    match v {
+        Some(Value::Str(s)) => Some(s.as_str()),
+        _ => None,
+    }
+}
+
+/// `Er(v)`: a finite number, else nothing.
+fn er(v: Option<&Value>) -> Option<f64> {
+    match v {
+        Some(Value::Num(n)) if n.is_finite() => Some(*n),
+        _ => None,
+    }
+}
+
+/// `or(c)` of any value: a visible colour string, trimmed.
+fn or(v: Option<&Value>) -> Option<String> {
+    match v {
+        Some(Value::Str(s)) if visible_color(s.as_str()) => Some(js_trim(s.as_str()).to_string()),
+        _ => None,
+    }
+}
+
+/// `mv(c)` of any value.
+fn mv(v: Option<&Value>) -> bool {
+    matches!(v, Some(Value::Str(s)) if visible_color(s.as_str()))
+}
+
+/// The surfaces of a plot's `display` (`rR`, with the site's
+/// `pine_screener` and `~` tokens).
+#[derive(Clone, Copy)]
+struct Display {
+    pane: bool,
+    price_scale: bool,
+    legend: bool,
+    data_window: bool,
+}
+
+const DISPLAY_ALL: Display = Display {
+    pane: true,
+    price_scale: true,
+    legend: true,
+    data_window: true,
+};
+
+fn parse_display(v: Option<&Value>) -> Display {
+    let Some(Value::Str(s)) = v else {
+        return DISPLAY_ALL;
+    };
+    let bytes = s.as_str().as_bytes();
+    let mut out = Display {
+        pane: false,
+        price_scale: false,
+        legend: false,
+        data_window: false,
+    };
+    const TOKENS: &[&str] = &[
+        "all",
+        "none",
+        "pane",
+        "data_window",
+        "status_line",
+        "price_scale",
+        "pine_screener",
+        "~",
+    ];
+    let mut r = 0;
+    while r < bytes.len() {
+        let Some(token) = TOKENS.iter().find(|t| bytes[r..].starts_with(t.as_bytes())) else {
+            return DISPLAY_ALL;
+        };
+        match *token {
+            "all" => return DISPLAY_ALL,
+            "pane" => out.pane = true,
+            "data_window" => out.data_window = true,
+            "status_line" => out.legend = true,
+            "price_scale" => out.price_scale = true,
+            _ => {}
+        }
+        r += token.len();
+    }
+    out
+}
+
+impl Display {
+    fn json(self) -> Json {
+        Json::obj()
+            .with("pane", self.pane)
+            .with("priceScale", self.price_scale)
+            .with("legend", self.legend)
+            .with("dataWindow", self.data_window)
+    }
+}
+
+/// `Id(length, show_last)`: the first index `show_last` keeps.
+fn show_last_start(len: usize, show_last: Option<f64>) -> usize {
+    match show_last {
+        Some(n) if n > 0.0 => {
+            let start = len as f64 - n.floor();
+            if start > 0.0 {
+                start as usize
+            } else {
+                0
+            }
+        }
+        _ => 0,
+    }
+}
+
+/// `nR` (`inferIntervalMs`): the upper median of the positive gaps.
+fn infer_interval(times: &[f64]) -> f64 {
+    let mut diffs: Vec<f64> = times
+        .windows(2)
+        .map(|w| w[1] - w[0])
+        .filter(|d| *d > 0.0)
+        .collect();
+    if diffs.is_empty() {
+        return 0.0;
+    }
+    diffs.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    diffs[diffs.len() >> 1]
+}
+
+/// `iR` (`slotTime`).
+fn slot_time(times: &[f64], i: i64, interval: f64) -> f64 {
+    if i < 0 {
+        return times[0] + i as f64 * interval;
+    }
+    let last = times.len() - 1;
+    let i = i as usize;
+    if i <= last {
+        times[i]
+    } else {
+        times[last] + (i - last) as f64 * interval
+    }
+}
+
+/// A point of a series in the model.
+#[derive(Clone)]
+struct Point {
+    time: f64,
+    value: Json,
+    color: Option<String>,
+}
+
+impl Point {
+    fn json(&self) -> Json {
+        let p = Json::obj()
+            .with("time", self.time)
+            .with("value", self.value.clone());
+        match &self.color {
+            Some(c) => p.with("color", c.as_str()),
+            None => p,
+        }
+    }
+}
+
+/// `stockPinePlotNumber`: a number below 1e100 in magnitude, else null.
+fn plot_number(v: &Value) -> Json {
+    match v {
+        Value::Num(n) if n.abs() < 1e100 => Json::Num(*n),
+        _ => Json::Null,
+    }
+}
+
+/// `Qoe` (`toPoints` as patched): booleans of a shape or char plot are
+/// 0/1; a point without a visible colour of a plot that has one is
+/// `#00000000`.
+fn to_points(plot: &Plot) -> Vec<Point> {
+    let markers = matches!(plot.style(), Some("shape" | "char")) || plot.has_char();
+    let any_visible = plot.data.iter().any(|p| mv(p.options.get("color")));
+    plot.data
+        .iter()
+        .map(|p| {
+            let value = match (&p.value, markers) {
+                (Value::Bool(b), true) => Json::Num(if *b { 1.0 } else { 0.0 }),
+                (v, _) => plot_number(v),
+            };
+            let color = or(p.options.get("color"))
+                .or_else(|| any_visible.then(|| INVISIBLE_COLOR.to_string()));
+            Point {
+                time: p.time,
+                value,
+                color,
+            }
+        })
+        .collect()
+}
+
+const INVISIBLE_COLOR: &str = "#00000000";
+
+/// `Goe` (`applyShowLast`).
+fn apply_show_last(points: Vec<Point>, show_last: Option<f64>, connected: bool) -> Vec<Point> {
+    let mut first = show_last_start(points.len(), show_last) as i64;
+    if connected {
+        first -= 1;
+    }
+    if first <= 0 {
+        return points;
+    }
+    points
+        .into_iter()
+        .enumerate()
+        .map(|(i, mut p)| {
+            if (i as i64) < first {
+                p.value = Json::Null;
+            }
+            p
+        })
+        .collect()
+}
+
+/// `Xoe` (`applyOffset`).
+fn apply_offset(points: Vec<Point>, offset: Option<f64>) -> Vec<Point> {
+    let r = offset.map_or(0.0, f64::trunc);
+    if r == 0.0 || r.is_nan() || points.is_empty() {
+        return points;
+    }
+    let r = r as i64;
+    let times: Vec<f64> = points.iter().map(|p| p.time).collect();
+    let interval = infer_interval(&times);
+    let len = points.len() as i64 + r.max(0);
+    (0..len)
+        .map(|slot| {
+            let time = slot_time(&times, slot, interval);
+            let src = slot - r;
+            match (src >= 0).then(|| points.get(src as usize)).flatten() {
+                Some(p) => Point { time, ..p.clone() },
+                None => Point {
+                    time,
+                    value: Json::Null,
+                    color: None,
+                },
+            }
+        })
+        .collect()
+}
+
+/// `sR` (`representativeColor`): the first point's non-empty string
+/// colour, else the plot's `color` option.
+fn representative_color(plot: &Plot) -> Option<String> {
+    for p in &plot.data {
+        if let Some(Value::Str(s)) = p.options.get("color") {
+            if !s.is_empty() {
+                return Some(s.as_str().to_string());
+            }
+        }
+    }
+    tt(plot.option("color")).map(str::to_string)
+}
+
+/// `aR` (`asLineStyle`).
+fn line_style(v: Option<&Value>) -> Option<&'static str> {
+    let s = tt(v)?;
+    let s = ["hline.style_", "plot.linestyle_", "linestyle_", "style_"]
+        .iter()
+        .find_map(|p| s.strip_prefix(p))
+        .unwrap_or(s);
+    match s {
+        "solid" => Some("solid"),
+        "dashed" => Some("dashed"),
+        "dotted" => Some("dotted"),
+        _ => None,
+    }
+}
+
+/// The plots `cv` registers with `stockScreenerPlot(id, title, display)`.
+pub struct ScreenerPlot {
+    pub id: String,
+    pub title: String,
+    pub display: Value,
+}
+
+/// `cv("line", plot, id, title)` (`toSeries`).
+fn series(
+    plot: &Plot,
+    id: String,
+    title: &str,
+    screener: &mut Vec<ScreenerPlot>,
+) -> (Json, Display) {
+    let show_last = er(plot.option("show_last"));
+    let declared = parse_display(plot.option("display"));
+    screener.push(ScreenerPlot {
+        id: id.clone(),
+        title: title.to_string(),
+        display: plot.option("display").cloned().unwrap_or(Value::Undef),
+    });
+    let rep = representative_color(plot).and_then(|c| or(Some(&Value::str(&c))));
+    let display = Display {
+        pane: declared.pane && rep.is_some(),
+        ..declared
+    };
+    let width = er(plot.option("linewidth")).unwrap_or(1.0);
+    let points = apply_offset(
+        apply_show_last(to_points(plot), show_last, true),
+        er(plot.option("offset")),
+    );
+    let mut style = Json::obj()
+        .with(
+            "color",
+            rep.clone().unwrap_or_else(|| DEFAULT_COLOR.to_string()),
+        )
+        .with("width", width)
+        .with(
+            "lineStyle",
+            line_style(plot.option("linestyle")).unwrap_or("solid"),
+        );
+    if plot.style().is_none() {
+        style.push("pinePlotStyle", "line");
+        if matches!(plot.option("join"), Some(Value::Bool(true))) {
+            style.push("pineJoin", true);
+        }
+    }
+    let mut j = Json::obj()
+        .with("id", id)
+        .with("title", title)
+        .with("paneId", "unrouted")
+        .with("kind", "line")
+        .with(
+            "points",
+            Json::Arr(points.iter().map(Point::json).collect()),
+        )
+        .with("style", style)
+        .with("visible", display.pane)
+        .with("display", display.json());
+    if matches!(plot.option("force_overlay"), Some(Value::Bool(true))) {
+        j.push("overlay", true);
+    }
+    if let Some(Value::Num(p)) = plot.option("precision") {
+        if p.is_finite() && p.fract() == 0.0 {
+            j.push("precision", *p);
+        }
+    }
+    if let Some(Value::Str(f)) = plot.option("format") {
+        j.push("format", f.as_str());
+    }
+    (j, display)
+}
+
+/// Replaces a series object's `visible` and `display`.
+fn with_display(series: Json, display: Display, extra: Option<(&str, Json)>) -> Json {
+    let Json::Obj(fields) = series else {
+        return series;
+    };
+    let mut fields: Vec<(String, Json)> = fields
+        .into_iter()
+        .map(|(k, v)| match k.as_str() {
+            "visible" => (k, Json::Bool(false)),
+            "display" => (k, display.json()),
+            _ => (k, v),
+        })
+        .collect();
+    if let Some((k, v)) = extra {
+        fields.push((k.to_string(), v));
+    }
+    Json::Obj(fields)
+}
+
+/// `P1` (`markerYLoc`).
+fn marker_yloc(location: Option<&str>) -> &'static str {
+    let s = location.unwrap_or("").to_lowercase();
+    match s.as_str() {
+        "absolute" => "price",
+        "top" => "top",
+        "bottom" => "bottom",
+        _ if s.contains("below") => "belowbar",
+        _ => "abovebar",
+    }
+}
+
+/// `D8` (`markerShape`).
+fn marker_shape(shape: Option<&str>) -> &'static str {
+    let lower = shape.unwrap_or("").to_lowercase();
+    let s = lower
+        .strip_prefix("shape_")
+        .unwrap_or(&lower)
+        .replace('_', "");
+    match s.as_str() {
+        "diamond" => "diamond",
+        "triangleup" => "triangleup",
+        "triangledown" => "triangledown",
+        "labelup" => "label_up",
+        "labeldown" => "label_down",
+        "arrowup" => "arrowup",
+        "arrowdown" => "arrowdown",
+        "square" => "square",
+        "cross" => "cross",
+        "xcross" => "xcross",
+        "flag" => "flag",
+        _ => "circle",
+    }
+}
+
+/// `sle` (`markerSize`).
+fn marker_size(size: Option<&str>) -> &'static str {
+    match size.unwrap_or("").to_lowercase().as_str() {
+        "tiny" => "tiny",
+        "small" => "small",
+        "large" => "large",
+        "huge" => "huge",
+        "normal" => "normal",
+        _ => "small",
+    }
+}
+
+/// The bundle's arrow colours (`jn`, `Hi`).
+const BULLISH: &str = "#089981";
+const BEARISH: &str = "#f23645";
+
+/// `rle` (`markersToLabels` as patched): a label per drawn point of a
+/// `plotshape`/`plotchar`/`plotarrow`.
+fn markers_to_labels(plot: &Plot, instance_id: &str, ids: &mut Ids) -> Vec<Json> {
+    let offset = er(plot.option("offset")).map_or(0.0, f64::trunc) as i64;
+    let times: Vec<f64> = plot.data.iter().map(|p| p.time).collect();
+    let interval = if offset != 0 {
+        infer_interval(&times)
+    } else {
+        0.0
+    };
+    let is_char = plot.style() == Some("char") || plot.has_char();
+    let is_arrow = !is_char
+        && plot.option("shape").is_none()
+        && plot.data.iter().any(|p| p.options.has("height"));
+    let arrow_scale = is_arrow.then(|| {
+        let max_abs = plot
+            .data
+            .iter()
+            .filter_map(|p| match p.value {
+                Value::Num(n) if n.is_finite() => Some(n.abs()),
+                _ => None,
+            })
+            .fold(0.0f64, |m, v| if v > m { v } else { m });
+        (
+            max_abs,
+            er(plot.option("minheight")).unwrap_or(5.0),
+            er(plot.option("maxheight")).unwrap_or(100.0),
+        )
+    });
+    let shape_style = plot.style() == Some("shape");
+    let absolute = marker_yloc(tt(plot.option("location"))) == "price";
+    let len = plot.data.len();
+    let mut out: Vec<Json> = Vec::new();
+    let first = show_last_start(len, er(plot.option("show_last")));
+    for h in first..len {
+        let p = plot.data[h];
+        let f = match (&p.value, shape_style && absolute) {
+            (Value::Bool(b), true) => Value::Num(if *b { 1.0 } else { 0.0 }),
+            (v, _) => v.clone(),
+        };
+        let g = matches!(f, Value::Num(n) if n.is_finite());
+        let zero = matches!(f, Value::Num(n) if n == 0.0);
+        if !matches!(f, Value::Bool(true)) && !g {
+            continue;
+        }
+        if is_arrow && (!g || zero) {
+            continue;
+        }
+        if shape_style && zero && !absolute {
+            continue;
+        }
+        let o = if p.options.is_undefined() {
+            Opts::Plot(plot)
+        } else {
+            Opts::Point(&p.options)
+        };
+        let raw_color = match o.get("color") {
+            Some(Value::Undef) | None => plot.option("color"),
+            v => v,
+        };
+        if raw_color.is_some_and(|c| !matches!(c, Value::Undef)) && !mv(raw_color) {
+            continue;
+        }
+        let text = tt(o.get("text")).or_else(|| tt(plot.option("text")));
+        let trimmed = text.filter(|t| !js_trim(t).is_empty());
+        let fv = match f {
+            Value::Num(n) => n,
+            _ => 0.0,
+        };
+        let arrow_default = is_arrow.then_some(if g && fv > 0.0 { BULLISH } else { BEARISH });
+        let color = or(o.get("color"))
+            .or_else(|| or(plot.option("color")))
+            .or_else(|| arrow_default.map(str::to_string))
+            .unwrap_or_else(|| DEFAULT_COLOR.to_string());
+        let ch: Option<String> = is_char.then(|| {
+            tt(o.get("char"))
+                .or_else(|| tt(plot.option("char")))
+                .unwrap_or("\u{2605}")
+                .to_string()
+        });
+        let mut label = Json::obj()
+            .with(
+                "id",
+                ids.next(
+                    instance_id,
+                    "label",
+                    &format!("{}#{}", plot.key(), out.len()),
+                ),
+            )
+            .with("paneId", "unrouted");
+        let slot = h as i64 + offset;
+        if slot >= len as i64 {
+            label.push("xloc", "bar_index");
+            label.push("x", slot as f64);
+        } else {
+            label.push("xloc", "bar_time");
+            label.push(
+                "x",
+                if offset != 0 {
+                    slot_time(&times, slot, interval)
+                } else {
+                    p.time
+                },
+            );
+        }
+        label.push("y", if g { fv } else { 0.0 });
+        label.push(
+            "yloc",
+            marker_yloc(tt(o.get("location")).or_else(|| tt(plot.option("location")))),
+        );
+        let text = match (&ch, trimmed) {
+            (Some(c), Some(t)) => Some(format!("{c}\n{t}")),
+            (Some(c), None) => Some(c.clone()),
+            (None, t) => t.map(str::to_string),
+        };
+        if let Some(t) = text {
+            label.push("text", t);
+        }
+        let shape = marker_shape(tt(o.get("shape")).or_else(|| tt(plot.option("shape"))));
+        label.push("style", if ch.is_some() { "none" } else { shape });
+        label.push("color", color.as_str());
+        let text_color = or(o.get("textcolor"))
+            .or_else(|| or(plot.option("textcolor")))
+            .or_else(|| ch.as_ref().map(|_| color.clone()));
+        if let Some(c) = text_color {
+            label.push("textColor", c);
+        }
+        let size = match arrow_scale {
+            Some((max_abs, min_h, max_h)) if g => {
+                let t = if max_abs > 0.0 {
+                    fv.abs() / max_abs
+                } else {
+                    1.0
+                };
+                let px = min_h + t * (max_h - min_h);
+                if px <= 12.0 {
+                    "tiny"
+                } else if px <= 24.0 {
+                    "small"
+                } else if px <= 44.0 {
+                    "normal"
+                } else if px <= 72.0 {
+                    "large"
+                } else {
+                    "huge"
+                }
+            }
+            _ => marker_size(tt(o.get("size")).or_else(|| tt(plot.option("size")))),
+        };
+        label.push("size", size);
+        if shape_style && matches!(shape, "arrowup" | "arrowdown") {
+            label.push(
+                "pineShapeArrowSize",
+                tt(o.get("size"))
+                    .or_else(|| tt(plot.option("size")))
+                    .unwrap_or("auto"),
+            );
+        }
+        label.push("textAlign", "center");
+        label.push("fontFamily", "default");
+        if matches!(plot.option("force_overlay"), Some(Value::Bool(true))) {
+            label.push("overlay", true);
+        }
+        out.push(label);
+    }
+    out
+}
+
+/// `tle` (`toBackgrounds`): runs of `true` points of one visible colour.
+fn backgrounds(plot: &Plot, title: &str, instance_id: &str, ids: &mut Ids) -> Vec<Json> {
+    let data = &plot.data;
+    let interval = if data.len() > 1 {
+        data[1].time - data[0].time
+    } else {
+        0.0
+    };
+    let mut out = Vec::new();
+    let mut l = show_last_start(data.len(), er(plot.option("show_last")));
+    while l < data.len() {
+        let c = data[l];
+        let u = or(c.options.get("color"));
+        match (&c.value, u) {
+            (Value::Bool(true), Some(u)) => {
+                let start = c.time;
+                let mut last = c.time;
+                let mut d = l;
+                while d + 1 < data.len() {
+                    let next = data[d + 1];
+                    if matches!(next.value, Value::Bool(true))
+                        && or(next.options.get("color")).as_deref() == Some(u.as_str())
+                    {
+                        last = next.time;
+                        d += 1;
+                    } else {
+                        break;
+                    }
+                }
+                let mut j = Json::obj()
+                    .with("id", ids.next(instance_id, "background", title))
+                    .with("paneId", "unrouted")
+                    .with("from", start)
+                    .with("to", last + interval)
+                    .with("color", u);
+                if matches!(plot.option("force_overlay"), Some(Value::Bool(true))) {
+                    j.push("overlay", true);
+                }
+                out.push(j);
+                l = d + 1;
+            }
+            _ => l += 1,
+        }
+    }
+    out
+}
+
+/// `ele` (`toPriceLine`): an `hline`'s first finite value.
+fn price_line(plot: &Plot, title: &str, instance_id: &str, ids: &mut Ids) -> Option<Json> {
+    if !parse_display(plot.option("display")).pane {
+        return None;
+    }
+    let price = plot.data.iter().find_map(|p| match p.value {
+        Value::Num(n) if n.is_finite() => Some(n),
+        _ => None,
+    })?;
+    let mut j = Json::obj()
+        .with("id", ids.next(instance_id, "hline", title))
+        .with("paneId", "unrouted")
+        .with("price", price);
+    if let Some(c) = or(plot.option("color")) {
+        j.push("color", c);
+    }
+    j.push(
+        "lineStyle",
+        line_style(plot.option("linestyle")).unwrap_or("dashed"),
+    );
+    j.push("title", title);
+    if let Some(w) = er(plot.option("linewidth")) {
+        j.push("width", w);
+    }
+    Some(j)
+}
+
+/// `Joe` (`extractFillStyle`) of a fill without gradient.
+fn fill_style(plot: &Plot, j: &mut Json) {
+    let per_bar: Vec<Option<String>> = plot
+        .data
+        .iter()
+        .map(|p| or(p.options.get("color")))
+        .collect();
+    let mut distinct: Vec<&String> = Vec::new();
+    for c in per_bar.iter().flatten() {
+        if !distinct.contains(&c) {
+            distinct.push(c);
+        }
+    }
+    let has_null = per_bar.iter().any(Option::is_none);
+    if distinct.is_empty() {
+        if let Some(c) = or(plot.option("color")) {
+            j.push("color", c);
+        }
+    } else if distinct.len() == 1 && !has_null {
+        j.push("color", distinct[0].as_str());
+    } else {
+        j.push(
+            "colors",
+            Json::Arr(
+                per_bar
+                    .iter()
+                    .map(|c| match c {
+                        Some(c) => Json::Str(c.clone()),
+                        None => Json::Null,
+                    })
+                    .collect(),
+            ),
+        );
+    }
+}
+
+/// `Pr` of a label coordinate: a finite number.
+fn coordinate(v: &Value) -> Option<f64> {
+    match v {
+        Value::Num(n) if n.is_finite() => Some(*n),
+        _ => None,
+    }
+}
+
+fn lower_str(v: &Value) -> String {
+    match v {
+        Value::Str(s) => s.as_str().to_lowercase(),
+        _ => String::new(),
+    }
+}
+
+/// The label styles the chart knows (`Loe`), and the site's codes
+/// (`xoe.label`).
+const LABEL_STYLES: &[&str] = &[
+    "label_up",
+    "label_down",
+    "label_left",
+    "label_right",
+    "label_center",
+    "label_lower_left",
+    "label_lower_right",
+    "label_upper_left",
+    "label_upper_right",
+    "circle",
+    "square",
+    "diamond",
+    "flag",
+    "arrowup",
+    "arrowdown",
+    "triangleup",
+    "triangledown",
+    "cross",
+    "xcross",
+    "text_outline",
+    "none",
+];
+
+fn label_style(v: &Value) -> String {
+    let lower = lower_str(v);
+    let s = lower.strip_prefix("style_").unwrap_or(&lower);
+    let named = match s {
+        "adn" => "arrowdown",
+        "aup" => "arrowup",
+        "cir" => "circle",
+        "cr" => "cross",
+        "dia" => "diamond",
+        "flg" => "flag",
+        "lcn" => "label_center",
+        "ldn" => "label_down",
+        "llf" => "label_left",
+        "llwlf" => "label_lower_left",
+        "llwrg" => "label_lower_right",
+        "lrg" => "label_right",
+        "lup" => "label_up",
+        "luplf" => "label_upper_left",
+        "luprg" => "label_upper_right",
+        "n" => "none",
+        "sq" => "square",
+        "tdn" => "triangledown",
+        "tup" => "triangleup",
+        "xcr" => "xcross",
+        "to" => "text_outline",
+        other => other,
+    };
+    if LABEL_STYLES.contains(&named) {
+        named.to_string()
+    } else {
+        "label_down".to_string()
+    }
+}
+
+/// `Z8`: a size in pixels.
+fn named_size(px: f64) -> &'static str {
+    if px <= 0.0 {
+        "auto"
+    } else if px <= 9.0 {
+        "tiny"
+    } else if px <= 12.0 {
+        "small"
+    } else if px <= 17.0 {
+        "normal"
+    } else if px <= 28.0 {
+        "large"
+    } else {
+        "huge"
+    }
+}
+
+/// `Doe` (`toLabels`): the live labels; one whose `x` is not finite, or
+/// whose `yloc` is price and `y` is not finite, is left out.
+fn drawn_labels(labels: &[ObjRef], instance_id: &str, ids: &mut Ids) -> Vec<Json> {
+    let mut out = Vec::new();
+    for o in labels {
+        let Object::Label(l) = &*o.borrow() else {
+            continue;
+        };
+        if l.deleted {
+            continue;
+        }
+        if let Some(j) = drawn_label(l, instance_id, ids) {
+            out.push(j);
+        }
+    }
+    out
+}
+
+fn drawn_label(l: &Label, instance_id: &str, ids: &mut Ids) -> Option<Json> {
+    let x = coordinate(&l.x)?;
+    let yl = lower_str(&l.yloc);
+    let yloc = if yl == "ab" || yl.contains("above") {
+        "abovebar"
+    } else if yl == "bl" || yl.contains("below") {
+        "belowbar"
+    } else {
+        "price"
+    };
+    let y = coordinate(&l.y);
+    if yloc == "price" && y.is_none() {
+        return None;
+    }
+    let xl = lower_str(&l.xloc);
+    let xloc = if xl == "bt" || xl.contains("time") {
+        "bar_time"
+    } else {
+        "bar_index"
+    };
+    let mut j = Json::obj()
+        .with(
+            "id",
+            ids.next(
+                instance_id,
+                "label",
+                &pine_vm::value::number_to_string(f64::from(l.id)),
+            ),
+        )
+        .with("paneId", "unrouted")
+        .with("xloc", xloc)
+        .with("x", x)
+        .with("y", y.unwrap_or(0.0))
+        .with("yloc", yloc);
+    if let Value::Str(t) = &l.text {
+        if !t.is_empty() {
+            j.push("text", t.as_str());
+        }
+    }
+    j.push("style", label_style(&l.style));
+    // `X8`.
+    let (color, invisible) = match &l.color {
+        Value::Undef => (None, false),
+        Value::Str(s) if s.is_empty() => (None, false),
+        Value::Str(_) => match or(Some(&l.color)) {
+            Some(c) => (Some(c), false),
+            None => (None, true),
+        },
+        _ => (None, true),
+    };
+    if let Some(c) = color {
+        j.push("color", c);
+    }
+    j.push("noFill", invisible);
+    if let Some(c) = or(Some(&l.textcolor)) {
+        j.push("textColor", c);
+    }
+    let size = match &l.size {
+        Value::Num(n) if n.is_finite() => named_size(*n).to_string(),
+        v => match lower_str(v).as_str() {
+            s @ ("auto" | "tiny" | "small" | "large" | "huge") => s.to_string(),
+            _ => "normal".to_string(),
+        },
+    };
+    j.push("size", size);
+    j.push(
+        "textAlign",
+        match lower_str(&l.textalign).as_str() {
+            "left" => "left",
+            "right" => "right",
+            _ => "center",
+        },
+    );
+    if let Value::Str(t) = &l.tooltip {
+        if !t.is_empty() {
+            j.push("tooltip", t.as_str());
+        }
+    }
+    j.push(
+        "fontFamily",
+        if lower_str(&l.text_font_family).contains("mono") {
+            "monospace"
+        } else {
+            "default"
+        },
+    );
+    let formatting = lower_str(&l.text_formatting);
+    j.push("bold", formatting.contains("bold"));
+    j.push("italic", formatting.contains("italic"));
+    j.push("overlay", matches!(l.force_overlay, Value::Bool(true)));
+    Some(j)
+}
+
+/// What a static run produces for the host: the model, the plots `cv`
+/// registered for the screener view, and the plots of `context`.
+pub struct ModelOutput {
+    pub model: Json,
+    pub screener_plots: Vec<ScreenerPlot>,
+}
+
 /// The model of a static run (`bv` of the bundle). `anchor_time` is the
-/// first bar's time.
+/// first bar's time; `labels` the live labels after the last bar.
 pub fn build_model(
     instance_id: &str,
     decl: &Declaration,
     plots: &PlotStore,
+    labels: &[ObjRef],
     anchor_time: Option<f64>,
-) -> Json {
+) -> ModelOutput {
     let overlay = decl.overlay.unwrap_or(false);
+    let mut ids = Ids::default();
+    let mut screener: Vec<ScreenerPlot> = Vec::new();
+    let mut series_out: Vec<Json> = Vec::new();
+    let mut backgrounds_out: Vec<Json> = Vec::new();
+    let mut price_lines: Vec<Json> = Vec::new();
+    let mut labels_out: Vec<Json> = Vec::new();
+    let mut key_to_series: HashMap<String, String> = HashMap::new();
+    let ordered: Vec<Plot> = plots.ordered().into_iter().map(Plot::new).collect();
+    let mut hlines: HashMap<&str, (&Plot, String)> = HashMap::new();
+    let mut pending_fills: Vec<&Plot> = Vec::new();
+    for plot in &ordered {
+        let title = plot.title();
+        match plot.entry.kind {
+            PlotKind::Fill => {
+                if parse_display(plot.option("display")).pane {
+                    pending_fills.push(plot);
+                }
+            }
+            PlotKind::Hline => {
+                hlines.insert(plot.key(), (plot, title.clone()));
+                if let Some(line) = price_line(plot, &title, instance_id, &mut ids) {
+                    price_lines.push(line);
+                }
+            }
+            PlotKind::Background => {
+                if parse_display(plot.option("display")).pane {
+                    backgrounds_out.extend(backgrounds(plot, &title, instance_id, &mut ids));
+                }
+            }
+            PlotKind::Shape | PlotKind::Char | PlotKind::Arrow => {
+                if parse_display(plot.option("display")).pane {
+                    labels_out.extend(markers_to_labels(plot, instance_id, &mut ids));
+                }
+                // The value series a marker reports in the Data Window.
+                let id = ids.next(instance_id, "marker-value", &title);
+                let (s, display) = series(plot, id, &title, &mut screener);
+                let display = Display {
+                    pane: false,
+                    price_scale: false,
+                    ..display
+                };
+                series_out.push(with_display(s, display, None));
+            }
+            PlotKind::Line => {
+                let id = ids.next(instance_id, "line", &title);
+                key_to_series.insert(plot.key().to_string(), id.clone());
+                series_out.push(series(plot, id, &title, &mut screener).0);
+            }
+        }
+    }
+    // `__labels__`, written after the first bar's plots.
+    labels_out.extend(drawn_labels(labels, instance_id, &mut ids));
+    // An hline a fill names gets a hidden series of its price.
+    for fill in &pending_fills {
+        for key in [&fill.entry.plot1, &fill.entry.plot2].into_iter().flatten() {
+            if key_to_series.contains_key(&**key) {
+                continue;
+            }
+            let Some((hplot, htitle)) = hlines.get(&**key) else {
+                continue;
+            };
+            let id = ids.next(instance_id, "hline-fill", htitle);
+            let (s, _) = series(hplot, id.clone(), htitle, &mut screener);
+            let hidden = Display {
+                pane: false,
+                price_scale: false,
+                legend: false,
+                data_window: false,
+            };
+            series_out.push(with_display(
+                s,
+                hidden,
+                Some(("pineFillEndpoint", Json::Bool(true))),
+            ));
+            key_to_series.insert(key.to_string(), id);
+        }
+    }
+    let mut fills_out: Vec<Json> = Vec::new();
+    for fill in &pending_fills {
+        let from = fill
+            .entry
+            .plot1
+            .as_ref()
+            .and_then(|k| key_to_series.get(&**k));
+        let to = fill
+            .entry
+            .plot2
+            .as_ref()
+            .and_then(|k| key_to_series.get(&**k));
+        let (Some(from), Some(to)) = (from, to) else {
+            continue;
+        };
+        let mut j = Json::obj()
+            .with("id", ids.next(instance_id, "fill", &fill.title()))
+            .with("paneId", "unrouted")
+            .with("fromSeriesId", from.as_str())
+            .with("toSeriesId", to.as_str());
+        fill_style(fill, &mut j);
+        fills_out.push(j);
+    }
     let mut model = Json::obj()
         .with("id", instance_id)
         .with("title", model_title(decl));
@@ -160,19 +1241,14 @@ pub fn build_model(
     let empty = || Json::Arr(Vec::new());
     model.push("overlay", overlay);
     model.push("paneHint", if overlay { "price" } else { "new" });
-    model.push("series", Json::Arr(series(instance_id, plots)));
-    for key in [
-        "fills",
-        "backgrounds",
-        "priceLines",
-        "lines",
-        "boxes",
-        "labels",
-        "polylines",
-        "linefills",
-        "tables",
-        "inputs",
-    ] {
+    model.push("series", Json::Arr(series_out));
+    model.push("fills", Json::Arr(fills_out));
+    model.push("backgrounds", Json::Arr(backgrounds_out));
+    model.push("priceLines", Json::Arr(price_lines));
+    model.push("lines", empty());
+    model.push("boxes", empty());
+    model.push("labels", Json::Arr(labels_out));
+    for key in ["polylines", "linefills", "tables", "inputs"] {
         model.push(key, empty());
     }
     model.push("inputValues", Json::obj());
@@ -188,7 +1264,80 @@ pub fn build_model(
     if let Some(t) = anchor_time {
         model.push("anchorTime", t);
     }
-    model
+    ModelOutput {
+        model,
+        screener_plots: screener,
+    }
+}
+
+/// The plots of the `context` reply (`snapshotFromCtx`, `select:
+/// ['plots']`): for each `context.plots` key not starting with `__`, its
+/// de-duplicated points `{time, value}` (`structuredClone(value) ??
+/// null`).
+pub fn context_plots(plots: &PlotStore) -> Json {
+    let mut out = Json::obj();
+    for entry in plots.ordered() {
+        if entry.key.starts_with("__") {
+            continue;
+        }
+        let points: Vec<Json> = dedupe_by_time(entry)
+            .iter()
+            .map(|p| {
+                let value = match &p.value {
+                    Value::Undef | Value::Null => Json::Null,
+                    v => Json::from(v),
+                };
+                Json::obj().with("time", p.time).with("value", value)
+            })
+            .collect();
+        out.push(&entry.key, Json::Arr(points));
+    }
+    out
+}
+
+/// The screener view (`screenerView()` of `web/src/pine-worker.ts`):
+/// `{plots: [{id, title, screener}], alerts: [{id, title, bar, value,
+/// previous?}]}`.
+pub fn screener_view(plots: &[ScreenerPlot], alerts: &pine_vm::outputs::AlertStore) -> Json {
+    // `inScreener(display)`: not a string, `all`, or naming `pine_screener`.
+    let shown = |d: &Value| match d {
+        Value::Str(s) => s.as_str() == "all" || s.as_str().contains("pine_screener"),
+        _ => true,
+    };
+    let mut seen: Vec<&str> = Vec::new();
+    let mut list: Vec<Json> = Vec::new();
+    // A `Map` by id: a repeated id keeps its first place and its last value.
+    for p in plots {
+        let item = Json::obj()
+            .with("id", p.id.as_str())
+            .with("title", p.title.as_str())
+            .with("screener", shown(&p.display));
+        match seen.iter().position(|id| *id == p.id) {
+            Some(i) => list[i] = item,
+            None => {
+                seen.push(&p.id);
+                list.push(item);
+            }
+        }
+    }
+    let alerts: Vec<Json> = alerts
+        .alerts
+        .iter()
+        .map(|a| {
+            let mut j = Json::obj()
+                .with("id", a.id.as_str())
+                .with("title", Json::from(&a.title))
+                .with("bar", a.bar as f64)
+                .with("value", a.value);
+            if let Some(p) = a.previous {
+                j.push("previous", p);
+            }
+            j
+        })
+        .collect();
+    Json::obj()
+        .with("plots", Json::Arr(list))
+        .with("alerts", Json::Arr(alerts))
 }
 
 /// `ids.next(instanceId, kind, title)`: `id:kind:slug#ordinal`, the ordinal
@@ -222,20 +1371,6 @@ fn slug(text: &str) -> String {
             out.push(c);
             in_space = false;
         }
-    }
-    out
-}
-
-fn series(instance_id: &str, plots: &PlotStore) -> Vec<Json> {
-    let mut ids = Ids::default();
-    let mut out = Vec::new();
-    for entry in plots.ordered() {
-        let title = match &entry.title {
-            Some(t) => t.as_str().to_string(),
-            None => entry.key.clone(),
-        };
-        let id = ids.next(instance_id, "line", &title);
-        out.push(line_series(entry, id, title));
     }
     out
 }
@@ -283,84 +1418,8 @@ fn transparent_rgba(c: &str) -> bool {
         || (rest.len() > 1 && rest.starts_with('.') && rest[1..].bytes().all(|b| b == b'0'))
 }
 
-/// `or(c)`: the trimmed colour if visible.
-fn norm_color(color: &Value) -> Option<String> {
-    match color {
-        Value::Str(s) if visible_color(s.as_str()) => Some(js_trim(s.as_str()).to_string()),
-        _ => None,
-    }
-}
-
-/// `stockPinePlotNumber`: a number below 1e100 in magnitude, else null.
-fn plot_number(v: &Value) -> Json {
-    match v {
-        Value::Num(n) if n.abs() < 1e100 => Json::Num(*n),
-        _ => Json::Null,
-    }
-}
-
-/// `cv("line", plot, id, title)` for a plot without style, offset,
-/// show_last or display options.
-fn line_series(entry: &PlotEntry, id: String, title: String) -> Json {
-    let data = dedupe_by_time(entry);
-    // Representative colour (`sR`): the first point's non-empty string
-    // colour, else the first call's `color` option.
-    let representative = data
-        .iter()
-        .find_map(|p| match &p.color {
-            Value::Str(s) if !s.is_empty() => Some(Value::Str(s.clone())),
-            _ => None,
-        })
-        .or_else(|| match entry.option("color") {
-            Some(Value::Str(s)) => Some(Value::Str(s.clone())),
-            _ => None,
-        });
-    let color = representative.as_ref().and_then(norm_color);
-    let pane = color.is_some();
-    let width = match entry.option("linewidth") {
-        Some(Value::Num(w)) if w.is_finite() => *w,
-        _ => 1.0,
-    };
-    let any_visible = data.iter().any(|p| norm_color(&p.color).is_some());
-    let points: Vec<Json> = data
-        .iter()
-        .map(|p| {
-            let point = Json::obj()
-                .with("time", p.time)
-                .with("value", plot_number(&p.value));
-            match norm_color(&p.color) {
-                Some(c) => point.with("color", c),
-                None if any_visible => point.with("color", "#00000000"),
-                None => point,
-            }
-        })
-        .collect();
-    let style = Json::obj()
-        .with(
-            "color",
-            color.clone().unwrap_or_else(|| DEFAULT_COLOR.to_string()),
-        )
-        .with("width", width)
-        .with("lineStyle", "solid")
-        .with("pinePlotStyle", "line");
-    let display = Json::obj()
-        .with("pane", pane)
-        .with("priceScale", true)
-        .with("legend", true)
-        .with("dataWindow", true);
-    Json::obj()
-        .with("id", id)
-        .with("title", title)
-        .with("paneId", "unrouted")
-        .with("kind", "line")
-        .with("points", Json::Arr(points))
-        .with("style", style)
-        .with("visible", pane)
-        .with("display", display)
-}
-
 /// `dedupeByTime`: points sharing a time keep the last one.
-fn dedupe_by_time(entry: &PlotEntry) -> Vec<&pine_vm::plots::PlotPoint> {
+fn dedupe_by_time(entry: &PlotEntry) -> Vec<&PlotPoint> {
     let mut last: HashMap<u64, usize> = HashMap::new();
     for (i, p) in entry.data.iter().enumerate() {
         last.insert(p.time.to_bits(), i);
@@ -399,7 +1458,7 @@ pub fn raw_plots(plots: &PlotStore) -> Json {
                                 Json::Arr(vec![
                                     Json::Num(p.time),
                                     Json::from(&p.value),
-                                    Json::from(&p.color),
+                                    Json::from(&p.color()),
                                 ])
                             })
                             .collect(),

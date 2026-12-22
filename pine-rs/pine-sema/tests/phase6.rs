@@ -170,9 +170,11 @@ fn momentum_length_errors() {
 /// §4 T113, T115: refusals.
 #[test]
 fn refused_forms() {
+    // As an argument inside a function it is hoisted since phase 7
+    // (`phase7.rs`); inside an argument's expression it is still refused.
     assert_eq!(
-        refused("f(x) => ta.sma(ta.accdist, 2) + x\nplot(f(1))"),
-        "not supported yet: ta.accdist as an argument inside a block or a function at 3:16"
+        refused("plot(ta.sma(ta.wad * 2, 3))"),
+        "not supported yet: ta.wad inside an argument's expression at 3:13"
     );
     assert_eq!(
         refused("x = ta.change(close > open) ? 1 : 0\nplot(x)"),

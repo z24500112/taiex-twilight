@@ -44,8 +44,10 @@ function heavyScript() {
 
 const source = scriptFile ? readFileSync(scriptFile, 'utf8') : heavyScript()
 const bars = captureBars(path.join(root, 'testdata', 'pine-tv-taiwan-v6-math-20261203-1D.json.gz')).bars
-// Without the raw plots: they would double what the Rust host writes.
-const pair = engines({rustHost, raw: false})
+// Without the raw plots: they would double what the Rust host writes; and
+// without the host's questions after `done` (screener, context): the time
+// is the execution's.
+const pair = engines({rustHost, raw: false, screen: false})
 const js = [], rust = [], split = []
 let check
 for (let i = 0; i < rounds; i++) {

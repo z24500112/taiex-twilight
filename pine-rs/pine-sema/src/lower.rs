@@ -132,6 +132,7 @@ impl ArgParam {
         // too (no record, no capture of `bar_index`).
         if name == "na"
             || name == "plot"
+            || name.starts_with("runtime.")
             || name.starts_with("str.")
             || name.starts_with("color.")
             || name.starts_with("array.")
@@ -270,6 +271,21 @@ pub struct Lowering {
     pub(crate) temps: u32,
     pub(crate) locals: u32,
     plots: usize,
+    /// Built-in variables of `ta` written as arguments inside blocks of the
+    /// script body, hoisted to its enclosing statement (§4 T113).
+    pub(crate) main_hoists: Vec<Step>,
+    /// The same inside function bodies: hoisted ahead of the function's
+    /// declaration (a placeholder statement of the script body, by the
+    /// declaration's position).
+    pub(crate) function_hoists: HashMap<(u32, i32), Vec<Step>>,
+    pub(crate) function_hoist_slots: HashMap<(u32, i32), usize>,
+    /// The declarations of the functions being lowered (innermost last).
+    pub(crate) function_positions: Vec<(u32, i32)>,
+    /// The script calls no `indicator()` at its top level.
+    no_indicator: bool,
+    /// The per-function counters of the bare output calls' ids
+    /// (`plotshape#0`, `bgcolor#0`, ...; `getNextBareCallsiteId`).
+    bare_ids: HashMap<String, u32>,
     pub(crate) prelude: Vec<Step>,
     /// The syntax node each prelude step comes from ([`order::node_id`]).
     pub(crate) origins: Vec<usize>,
@@ -400,6 +416,12 @@ impl Lowering {
             temps: 0,
             locals: 0,
             plots: 0,
+            main_hoists: Vec::new(),
+            function_hoists: HashMap::new(),
+            function_hoist_slots: HashMap::new(),
+            function_positions: Vec::new(),
+            no_indicator: false,
+            bare_ids: HashMap::new(),
             prelude: Vec::new(),
             origins: Vec::new(),
             hoisted_getters: HashSet::new(),
@@ -450,6 +472,10 @@ impl Lowering {
     }
 
     fn program(&mut self, stmts: &[ast::Stmt]) -> Result<Program, CompileError> {
+        self.no_indicator = !stmts.iter().any(|s| {
+            matches!(&s.kind, AstStmt::Expr(e) if matches!(&e.kind,
+                ExprKind::Call { callee, .. } if callee_name(callee).as_deref() == Some("indicator")))
+        });
         self.static_arrays = crate::collections::static_arrays(stmts);
         self.js_objects = crate::udt::js_object_names(stmts);
         self.from_int = crate::collections::from_int_sites(stmts);
@@ -463,12 +489,15 @@ impl Lowering {
             self.statement(stmt, &mut body)?;
         }
         self.scopes.pop();
-        let Some(decl) = self.decl.take() else {
-            return Err(unsupported(
-                "a script without indicator()",
-                Pos { line: 1, column: 1 },
-            ));
-        };
+        for (key, index) in std::mem::take(&mut self.function_hoist_slots) {
+            if let Some(steps) = self.function_hoists.remove(&key) {
+                body.stmts[index].prelude = steps;
+            }
+        }
+        // Without `indicator()` the script runs, but no model comes out
+        // (`declarationExecuted`; the host reports '腳本沒有輸出').
+        let declared = self.decl.is_some();
+        let decl = self.decl.take().unwrap_or_default();
         let calls = self.funcs.calls;
         let functions = self.funcs.take_functions();
         Ok(Program {
@@ -478,6 +507,7 @@ impl Lowering {
             temps: self.temps,
             locals: self.locals,
             decl,
+            declared,
             plot_count: self.plot_count,
             functions,
             calls,
@@ -677,7 +707,22 @@ impl Lowering {
                 Ok(())
             }
             AstStmt::Once(o) => self.once(o, stmt, body),
-            AstStmt::Function(f) => self.function_declaration(f, stmt),
+            AstStmt::Function(f) => {
+                self.function_declaration(f, stmt)?;
+                // Where the built-in variables of `ta` written as arguments
+                // in its body are hoisted to (§4 T113): filled when the body
+                // is lowered, at its first call.
+                if self.scopes.len() == 1 {
+                    let key = (f.name.pos.line, f.name.pos.column);
+                    self.function_hoist_slots.insert(key, body.stmts.len());
+                    body.stmts.push(Stmt {
+                        prelude: Vec::new(),
+                        kind: StmtKind::Expr(Expr::Const(Value::Undef)),
+                        line: stmt.line,
+                    });
+                }
+                Ok(())
+            }
             AstStmt::Type(t) => self.type_declaration(t, stmt),
             AstStmt::Enum(e) => self.enum_declaration(e, stmt, body),
             AstStmt::ForIn(f) => {
@@ -690,11 +735,17 @@ impl Lowering {
     }
 
     pub(crate) fn finish(&mut self, kind: StmtKind, line: u32, body: &mut Body) {
+        let mut prelude = {
+            self.origins.clear();
+            std::mem::take(&mut self.prelude)
+        };
+        // A script-body statement takes the built-in variables of `ta`
+        // hoisted out of its blocks, IIFEs and lazy operands (§4 T113).
+        if self.scopes.len() == 1 && self.funcs.current.is_none() {
+            prelude.append(&mut self.main_hoists);
+        }
         body.stmts.push(Stmt {
-            prelude: {
-                self.origins.clear();
-                std::mem::take(&mut self.prelude)
-            },
+            prelude,
             kind,
             line,
         });
@@ -787,6 +838,13 @@ impl Lowering {
         }
         match d.mode {
             DeclMode::Plain => {
+                // `p = plot(...)`, `h = hline(...)` at the top level: the
+                // plot is the value (M2 phase 7).
+                if let Some((value, ty)) = self.plot_declaration(&init, line)? {
+                    let slot = self.declaration_slot(&d.name, SlotKind::Let)?;
+                    self.finish(StmtKind::Init { slot, value }, line, body);
+                    return self.declare_slot(name, slot, ty, declared, constant, key, d.name.pos);
+                }
                 if let Some(ty) = self.carry_if(d, &init, declared) {
                     // `var x = na` (`false` for a bool) and `if c ⏎ x := v`.
                     let slot = self.declaration_slot(&d.name, SlotKind::Var)?;
@@ -844,6 +902,11 @@ impl Lowering {
             }
             DeclMode::Var | DeclMode::Varip => {
                 let slot = self.declaration_slot(&d.name, SlotKind::Var)?;
+                // `var lb = label.new(...)`: a thunk run once (§4 T21).
+                if let Some((value, ty)) = self.factory_thunk(&init)? {
+                    self.finish(StmtKind::InitVarThunk { slot, value }, line, body);
+                    return self.declare_slot(name, slot, ty, declared, constant, key, d.name.pos);
+                }
                 let node = init.pinets_node();
                 let ty = match &node.kind {
                     ExprKind::If(ifx) if needs_iife(ifx) => {
@@ -1349,6 +1412,10 @@ impl Lowering {
                 }
                 _ => {}
             }
+            // The outputs and labels of M2 phase 7 (`outputs.rs`).
+            if self.output_statement(e, line, body)? {
+                return Ok(());
+            }
         }
         let node = e.pinets_node();
         match &node.kind {
@@ -1447,7 +1514,7 @@ impl Lowering {
         // these get their source frame as a last argument.
         let framed = matches!(
             name,
-            "array.first" | "array.set" | "str.substring" | "str.repeat"
+            "array.first" | "array.set" | "str.substring" | "str.repeat" | "runtime.error"
         ) || name.starts_with("array.")
             || name.starts_with("map.")
             || name.starts_with("matrix.");
@@ -1520,11 +1587,13 @@ impl Lowering {
             return Err(unsupported("plot() before indicator()", pos));
         }
         const ORDER: &[&str] = &["title", "shorttitle", "overlay", "format", "precision"];
+        const NAMED: &[&str] = &["max_labels_count"];
         let mut decl = Declaration::default();
         let mut seen: Vec<&str> = Vec::new();
         let mut positional = 0;
         for arg in args {
             let name = match &arg.name {
+                Some(n) if NAMED.contains(&n.text.as_str()) => n.text.as_str(),
                 Some(n) => n.text.as_str(),
                 None => {
                     let Some(name) = ORDER.get(positional) else {
@@ -1556,6 +1625,11 @@ impl Lowering {
                 {
                     decl.precision = Some(*value)
                 }
+                ("max_labels_count", ExprKind::Number { value, raw })
+                    if !raw.contains(['.', 'e', 'E']) && (1.0..=500.0).contains(value) =>
+                {
+                    decl.max_labels_count = Some(*value)
+                }
                 _ => return Err(bad()),
             }
         }
@@ -1569,7 +1643,7 @@ impl Lowering {
     /// `plot(series, title, color, linewidth)`: a hoisted `plot.any` call
     /// with call-site id `#N`.
     fn plot(&mut self, args: &[ast::Arg], pos: Pos, line: u32) -> Result<Expr, CompileError> {
-        if self.decl.is_none() {
+        if !self.has_declaration() {
             return Err(unsupported("plot() before indicator()", pos));
         }
         let mut params: Vec<&'static str> = Vec::new();
@@ -1651,6 +1725,71 @@ impl Lowering {
             site,
             args: values,
         })
+    }
+
+    /// The value of `p = plot(...)` / `h = hline(...)`: the hoisted call
+    /// (its result is the plot).
+    fn plot_declaration(
+        &mut self,
+        init: &ast::Expr,
+        line: u32,
+    ) -> Result<Option<Lowered>, CompileError> {
+        let node = init.pinets_node();
+        let ExprKind::Call { callee, args, .. } = &node.kind else {
+            return Ok(None);
+        };
+        let Some(name) = callee_name(callee) else {
+            return Ok(None);
+        };
+        if !matches!(name.as_str(), "plot" | "hline")
+            || self.funcs.declared(&name)
+            || self.lookup(&name).is_some()
+        {
+            return Ok(None);
+        }
+        if self.scopes.len() != 1 || self.funcs.current.is_some() {
+            return Err(unsupported(format!("{name}() in a block"), node.pos));
+        }
+        let (call, ty) = if name == "plot" {
+            (self.plot(args, node.pos, line)?, Ty::Plot)
+        } else {
+            match self.output_call(&name, args, node.pos, line)? {
+                Some(lowered) => lowered,
+                None => return Ok(None),
+            }
+        };
+        let id = self.temp(call, node_id(node));
+        Ok(Some((Expr::Temp(id), ty)))
+    }
+
+    /// `indicator()` was seen, or the script has none (its outputs are
+    /// recorded, no model is made).
+    pub(crate) fn has_declaration(&self) -> bool {
+        self.decl.is_some() || self.no_indicator
+    }
+
+    /// [`Self::is_const`] for the plot budget of the outputs.
+    pub(crate) fn is_const_value(&self, e: &ast::Expr) -> bool {
+        self.is_const(e)
+    }
+
+    pub(crate) fn add_plot_count(&mut self, n: u32) {
+        self.plot_count += n;
+    }
+
+    /// The next `#N` id of `plot`, `hline` and `fill` (one counter).
+    pub(crate) fn next_plot_id(&mut self) -> String {
+        let id = format!("#{}", self.plots);
+        self.plots += 1;
+        id
+    }
+
+    /// The next `name#N` id of a bare output call (`plotshape#0`).
+    pub(crate) fn next_bare_id(&mut self, name: &str) -> String {
+        let n = self.bare_ids.entry(name.to_string()).or_insert(0);
+        let id = format!("{name}#{n}");
+        *n += 1;
+        id
     }
 
     // -----------------------------------------------------------------
@@ -2075,6 +2214,17 @@ impl Lowering {
         }
         if let Some(c) = pine_std::color_constant(&name) {
             return Ok((Expr::Const(Value::str(c)), Ty::Color));
+        }
+        // The drawing and output constants (`outputs.rs`); the display
+        // symbols only as a `display` argument.
+        if let Some((family, v)) = self.drawing_constant_of(e) {
+            if family == "display" {
+                return Err(unsupported(
+                    format!("\"{name}\" outside a display argument"),
+                    e.pos,
+                ));
+            }
+            return Ok((Expr::Const(Value::str(v)), Ty::Str));
         }
         // `ta.tr`: a built-in variable, `ta.tr()` in place.
         if let Some(def) = pine_std::ta::function(&name) {
@@ -2534,6 +2684,10 @@ impl Lowering {
         // `id.method(...)` on an array (M2 phase 5, `collections.rs`),
         // `T.new(...)`, `obj.copy()` (`udt.rs`).
         if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
+            // A method of a label variable (M2 phase 7, `outputs.rs`).
+            if let Some(lowered) = self.label_method(object, property, args, cx, pos, false)? {
+                return Ok(lowered);
+            }
             if let Some(lowered) = self.method_call(object, property, args, cx, pos)? {
                 return Ok(lowered);
             }
@@ -2571,6 +2725,29 @@ impl Lowering {
         }
         if name == "plot" || name == "indicator" {
             return Err(unsupported(format!("{name}() inside an expression"), pos));
+        }
+        // `label.*` and the outputs of M2 phase 7 (`outputs.rs`).
+        if !self.funcs.declared(&name)
+            && self.lookup(name.split('.').next().unwrap_or("")).is_none()
+        {
+            if let Some(lowered) = self.label_call(e, &name, args, cx, false)? {
+                return Ok(lowered);
+            }
+            if let Some(lowered) = self.label_all_size(e, &name, args, cx)? {
+                return Ok(lowered);
+            }
+            if matches!(
+                name.as_str(),
+                "plotshape"
+                    | "plotchar"
+                    | "plotarrow"
+                    | "bgcolor"
+                    | "hline"
+                    | "fill"
+                    | "alertcondition"
+            ) {
+                return Err(unsupported(format!("{name}() inside an expression"), pos));
+            }
         }
         // A method named like a built-in one, or overloaded, called as a
         // function.
@@ -3153,6 +3330,7 @@ pub(crate) fn annotation(text: &str) -> Option<Ty> {
         "bool" => Ty::Bool,
         "string" => Ty::Str,
         "color" => Ty::Color,
+        "label" => Ty::Label,
         _ => return None,
     })
 }
@@ -3166,7 +3344,7 @@ pub(crate) fn assignable(declared: Ty, value: Ty) -> bool {
         Ty::Bool => value == Ty::Bool,
         Ty::Str => matches!(value, Ty::Str | Ty::Na),
         Ty::Color => matches!(value, Ty::Color | Ty::Na),
-        Ty::Array(_) | Ty::Udt(_) | Ty::Enum(_) | Ty::Map(..) | Ty::Matrix(_) => {
+        Ty::Array(_) | Ty::Udt(_) | Ty::Enum(_) | Ty::Map(..) | Ty::Matrix(_) | Ty::Label => {
             value == declared || value == Ty::Na
         }
         _ => false,

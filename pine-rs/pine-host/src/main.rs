@@ -25,7 +25,7 @@
 use std::io::{self, BufRead, BufWriter, Write};
 use std::time::Instant;
 
-use pine_draw::model::{build_model, prepare_reply, raw_plots};
+use pine_draw::model::{build_model, context_plots, prepare_reply, raw_plots, screener_view};
 use pine_draw::Json;
 use pine_vm::{Bar, BarData, Vm};
 use serde_json::Value as JsonValue;
@@ -71,6 +71,7 @@ fn main() {
     let stdin = io::stdin();
     let stdout = io::stdout();
     let mut out = BufWriter::new(stdout.lock());
+    let mut session = Session::default();
     for line in stdin.lock().lines() {
         let Ok(line) = line else { break };
         if line.trim().is_empty() {
@@ -86,7 +87,7 @@ fn main() {
                 continue;
             }
         };
-        handle(&message, &options, &mut out);
+        handle(&message, &options, &mut session, &mut out);
         let _ = out.flush();
     }
 }
@@ -109,7 +110,15 @@ fn error(message: &str) -> Json {
     Json::obj().with("kind", "error").with("message", message)
 }
 
-fn handle(message: &JsonValue, options: &Options, out: &mut impl Write) {
+/// What the last static run leaves for the host's questions after `done`
+/// (the screener view and the `context` snapshot of its plots).
+#[derive(Default)]
+struct Session {
+    screener: Option<Json>,
+    plots: Option<Json>,
+}
+
+fn handle(message: &JsonValue, options: &Options, session: &mut Session, out: &mut impl Write) {
     let kind = message
         .get("kind")
         .and_then(JsonValue::as_str)
@@ -128,7 +137,11 @@ fn handle(message: &JsonValue, options: &Options, out: &mut impl Write) {
             };
             send(out, &reply);
         }
-        "execute" => execute(message, options, out),
+        "execute" => {
+            // `screenerPlots.clear(); screenerAlerts.clear()`.
+            *session = Session::default();
+            execute(message, options, session, out)
+        }
         // The compiled program, for the schedule check (DESIGN.md §3, L3).
         "__ir" => {
             let source = message
@@ -156,13 +169,41 @@ fn handle(message: &JsonValue, options: &Options, out: &mut impl Write) {
         }
         // Reads are never made yet.
         "data" => {}
-        "context" | "screener" => send(
-            out,
-            &Json::obj()
-                .with("kind", "reply")
-                .with("id", wire::id(&id))
-                .with("error", format!("{}{kind}", pine_sema::UNSUPPORTED)),
-        ),
+        // `screenerView()`: the plots the model registered and the
+        // `alertcondition()` values.
+        "screener" => {
+            let value = session.screener.clone().unwrap_or_else(|| {
+                Json::obj()
+                    .with("plots", Json::Arr(Vec::new()))
+                    .with("alerts", Json::Arr(Vec::new()))
+            });
+            send(
+                out,
+                &Json::obj()
+                    .with("kind", "reply")
+                    .with("id", wire::id(&id))
+                    .with("value", value),
+            )
+        }
+        // The context snapshot, for `select: ['plots']` (what the server
+        // reads); `null` before a run.
+        "context" => {
+            let select: Vec<&str> = message
+                .get("select")
+                .and_then(JsonValue::as_array)
+                .map(|a| a.iter().filter_map(JsonValue::as_str).collect())
+                .unwrap_or_default();
+            let reply = Json::obj().with("kind", "reply").with("id", wire::id(&id));
+            let reply = match &session.plots {
+                None => reply.with("value", Json::Null),
+                Some(_) if select.iter().any(|s| *s != "plots") => reply.with(
+                    "error",
+                    format!("{}context {}", pine_sema::UNSUPPORTED, select.join(",")),
+                ),
+                Some(plots) => reply.with("value", Json::obj().with("plots", plots.clone())),
+            };
+            send(out, &reply)
+        }
         other => send(
             out,
             &error(&format!("{}the {other} message", pine_sema::UNSUPPORTED)),
@@ -170,7 +211,7 @@ fn handle(message: &JsonValue, options: &Options, out: &mut impl Write) {
     }
 }
 
-fn execute(message: &JsonValue, options: &Options, out: &mut impl Write) {
+fn execute(message: &JsonValue, options: &Options, session: &mut Session, out: &mut impl Write) {
     let source = message
         .get("source")
         .and_then(JsonValue::as_str)
@@ -294,8 +335,19 @@ fn execute(message: &JsonValue, options: &Options, out: &mut impl Write) {
         return send(out, &error(&e.message));
     }
     let state = vm.into_state();
+    if !program.declared {
+        // No `indicator()`: no model (`declarationExecuted`), only `done`;
+        // the host reports '腳本沒有輸出'.
+        session.screener = Some(screener_view(&[], &state.alerts));
+        session.plots = Some(context_plots(&state.plots));
+        return send(out, &Json::obj().with("kind", "done"));
+    }
     let model_started = Instant::now();
-    let model = build_model(instance_id, &program.decl, &state.plots, anchor);
+    let live = state.labels.live();
+    let built = build_model(instance_id, &program.decl, &state.plots, &live, anchor);
+    let model = built.model;
+    session.screener = Some(screener_view(&built.screener_plots, &state.alerts));
+    session.plots = Some(context_plots(&state.plots));
     let modelled = model_started.elapsed();
     if options.raw_plots {
         send(
