@@ -46,7 +46,7 @@ async function verify(browser, mobile) {
     await page.locator('.workbench').waitFor()
     if (mobile) await page.getByRole('button', exact('策略／籌碼')).click()
     const tabs = page.getByRole('tablist', {name: '右側資訊'})
-    assert.deepEqual(await tabs.getByRole('tab').allInnerTexts(), ['策略', '籌碼分布', '融資'])
+    assert.deepEqual(await tabs.getByRole('tab').allInnerTexts(), ['策略', '籌碼', '籌碼分布', '融資', '估值'])
     assert.equal(await tabs.getByRole('tab', exact('策略')).getAttribute('aria-selected'), 'true')
     const judged = page.getByLabel('判定日期')
     await judged.waitFor()

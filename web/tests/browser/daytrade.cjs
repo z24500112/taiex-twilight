@@ -256,7 +256,7 @@ const exact = name => ({name, exact: true})
       result[(mobile ? 'mobile' : 'desktop') + 'Quote'] = text
       if (mobile) await page.getByRole('button', exact('策略／籌碼')).click()
       const side = page.getByRole('tablist', {name: '右側資訊'})
-      assert.deepEqual((await side.getByRole('tab').allInnerTexts()).map(t => t.trim()), ['策略', '籌碼', '籌碼分布', '融資'])
+      assert.deepEqual((await side.getByRole('tab').allInnerTexts()).map(t => t.trim()), ['策略', '籌碼', '籌碼分布', '融資', '估值'])
       const chips = page.waitForResponse(r => /\/broker-chips\?/.test(r.url()))
       await side.getByRole('tab', exact('籌碼')).click()
       const day = await (await chips).json()
