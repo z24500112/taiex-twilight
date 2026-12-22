@@ -138,7 +138,7 @@ export function profileRows(company: Company, stock: {listed_on?: string | null;
   const d = p.details, day = (v?: string | null) => v ? v.replaceAll('-', '/') : ''
   const join = (...parts: (string | undefined)[]) => parts.filter(Boolean).join('、')
   const rows: [string, string][] = [
-    ['公司名稱', p.name], ['英文簡稱', d.english_name], ['市場', marketNames[p.market] ?? p.market], ['產業', company.industry], ['產業細分類', company.chains.join('、')],
+    ['公司名稱', p.name], ['英文簡稱', d.english_name], ['市場', marketNames[p.market] ?? p.market], ['產業', company.industry],
     ['董事長', d.chairman], ['總經理', d.manager], ['發言人', d.spokesman ? d.spokesman + (d.spokesman_title ? `（${d.spokesman_title}）` : '') : ''], ['代理發言人', d.deputy],
     ['成立日期', day(p.founded_on)], [p.market === 'twse' ? '上市日期' : p.market === 'tpex' ? '上櫃日期' : '登錄日期', day(p.listed_on || stock.listed_on)],
     ['實收資本額', stock.paid_capital ? `${(stock.paid_capital / 1e8).toLocaleString('zh-TW', {maximumFractionDigits: 2})} 億元` : ''],
@@ -148,6 +148,15 @@ export function profileRows(company: Company, stock: {listed_on?: string | null;
     ['股票過戶機構', d.transfer_agent], ['電話', d.phone], ['地址', d.address],
   ]
   return rows.filter(([, v]) => v)
+}
+/** The industry chain's names (電腦及週邊設備：主機板) by industry. */
+export function chainGroups(chains: string[]): [string, string[]][] {
+  const groups = new Map<string, string[]>()
+  for (const chain of chains) {
+    const at = chain.indexOf('：'), industry = at < 0 ? chain : chain.slice(0, at), part = at < 0 ? '' : chain.slice(at + 1)
+    groups.set(industry, [...groups.get(industry) ?? [], ...part ? [part] : []])
+  }
+  return [...groups]
 }
 /** The company's site when it is a plain web address. */
 export function websiteOf(profile: Profile | null) {

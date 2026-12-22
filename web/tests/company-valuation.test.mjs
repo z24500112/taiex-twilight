@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {assumptionsOf, epsText, estimateMonths, latestTarget, periodShort, periodText, position, priceText, profileRows, revalue, riverLines, shareText, signedShare, surveyHistory, timesText, websiteOf} from '../src/company-valuation.ts'
+import {assumptionsOf, chainGroups, epsText, estimateMonths, latestTarget, periodShort, periodText, position, priceText, profileRows, revalue, riverLines, shareText, signedShare, surveyHistory, timesText, websiteOf} from '../src/company-valuation.ts'
 
 const method = (low, mid, high, weight, more = {}) => ({prices: {low, mid, high}, multiples: {low: 10, mid: 15, high: 20}, base: 10, current: 16, weeks: 200, weight, ...more})
 const report = () => ({
@@ -79,8 +79,9 @@ test('the profile shows what the company states, and links only a web address', 
     details: {chairman: '甲', spokesman: '乙', spokesman_title: '副總', auditor: '示範事務所', auditor_1: '丙', auditor_2: '丁', website: 'www.example.com'}}
   const rows = Object.fromEntries(profileRows({industry: '電子零組件業', chains: ['示範鏈：示範類'], profile}, {listed_on: '2000-01-01', paid_capital: 1234567890}))
   assert.equal(rows['發言人'], '乙（副總）'); assert.equal(rows['簽證會計師'], '示範事務所（丙、丁）'); assert.equal(rows['上櫃日期'], '2000/01/01'); assert.equal(rows['已發行股數'], '123,457 張')
-  assert.equal(rows['實收資本額'], '12.35 億元'); assert.equal(rows['產業細分類'], '示範鏈：示範類')
+  assert.equal(rows['實收資本額'], '12.35 億元')
   assert.equal('總經理' in rows, false)
+  assert.deepEqual(chainGroups(['甲：一', '甲：二、三', '乙', '丙：四']), [['甲', ['一', '二、三']], ['乙', []], ['丙', ['四']]])
   const site = website => websiteOf({...profile, details: {website}})
   assert.deepEqual([site('www.example.com'), site('https://example.com/tw'), site('javascript:alert(1)'), site('無網站'), site('')], ['https://www.example.com/', 'https://example.com/tw', '', '', ''])
 })

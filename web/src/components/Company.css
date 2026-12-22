@@ -6,6 +6,8 @@
 .company-business { margin: 18px 0; }
 .company-business h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .company-business p { margin: 0; line-height: 1.8; white-space: pre-line; overflow-wrap: anywhere; }
+.company-chains { margin: 0; padding: 0; list-style: none; line-height: 1.8; overflow-wrap: anywhere; }
+.company-chains b { margin-right: 10px; font-weight: 600; }
 .company-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin: 0; }
 .company-facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
 .company-facts dt { color: var(--muted); font-size: 13px; }

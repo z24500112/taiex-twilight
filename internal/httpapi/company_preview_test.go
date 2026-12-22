@@ -15,6 +15,8 @@ func seedCompanies(t *testing.T, f *recoveryFixture) {
 	  '{"english_name":"SAMPLE","chairman":"驗收甲","manager":"驗收乙","spokesman":"驗收丙","spokesman_title":"資深副總經理暨財務長","deputy":"驗收丁","phone":"02-0000-0000","address":"驗收市驗收區驗收路一段 1 號 10 樓之 2","tax_id":"00000000","website":"https://company.invalid/tw","transfer_agent":"驗收證券股務代理部","auditor":"驗收聯合會計師事務所","auditor_1":"驗收戊","auditor_2":"驗收己"}',
 	  CASE WHEN symbol='2330' THEN '依客戶之訂單與其提供之產品設計說明，以從事製造與銷售示範產品。'||E'\n'||'前述產品之封裝與測試服務、電腦輔助設計技術服務。' ELSE '' END,CASE WHEN symbol='2330' THEN now() END
 	 FROM instruments WHERE symbol IN ('2330','2882','2603','1101');
+	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) SELECT 'TaiwanStockIndustryChain','2330',current_date,n::text,jsonb_build_object('industry',i,'sub_industry',p),1
+	 FROM (VALUES(1,'驗收產業鏈','示範設計、組裝及製造'),(2,'驗收產業鏈','示範封裝'),(3,'驗收設備','示範零組件（含模組、管理系統與其他關鍵零組件）')) v(n,i,p);
 	INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
 	WITH q AS (SELECT (date_trunc('month',g)+interval '1 month -1 day')::date AS day,row_number() OVER (ORDER BY g) AS n FROM generate_series('2019-03-01'::date,current_date-50,'3 months') g),
 	 s(symbol,growth,margin) AS (VALUES('2330',0.03,0.35),('2882',0.005,0.25),('2603',0.0,-0.08),('1101',0.0,0.22)),

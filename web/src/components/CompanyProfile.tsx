@@ -1,6 +1,6 @@
 import {useEffect, useId, useRef} from 'react'
 import {dateText, type Row} from '../api'
-import {profileRows, websiteOf, type Company} from '../company-valuation'
+import {chainGroups, profileRows, websiteOf, type Company} from '../company-valuation'
 import {useResource} from './DataHooks'
 import './Company.css'
 
@@ -29,6 +29,9 @@ export function CompanyProfile({symbol, stock, onClose}: {symbol: string; stock?
         <section className="company-business"><h3>主要經營業務</h3>
           {profile.business ? <p>{profile.business}</p> : <p className="side-chips-note">還沒有讀到這家公司的經營業務，會從公開資訊觀測站陸續補上。</p>}
         </section>
+        {company.chains.length > 0 && <section className="company-business"><h3>產業鏈位置</h3>
+          <ul className="company-chains">{chainGroups(company.chains).map(([industry, parts]) => <li key={industry}><b>{industry}</b>{parts.join('；')}</li>)}</ul>
+        </section>}
         <dl className="company-facts">
           {profileRows(company, stock).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           {site && <div><dt>網址</dt><dd><a href={site} target="_blank" rel="noopener noreferrer">{profile.details.website}</a></dd></div>}
