@@ -2,6 +2,8 @@
 
 //! The chart's bars and the built-in series read from them (DESIGN.md §1.2).
 
+use std::cell::OnceCell;
+
 use crate::calendar::{fields, DateField, Fields, Zone};
 
 /// One bar as the host sends it (`execute.request.bars[i]`). A missing
@@ -163,8 +165,11 @@ pub struct BarData {
     ohlc4: Vec<f64>,
     hlcc4: Vec<f64>,
     /// Each bar's open time and close day in the symbol's time zone, when
-    /// the script reads them.
-    calendar: Vec<(Option<Fields>, f64)>,
+    /// a script reads them (a dataset has one symbol, hence one zone).
+    calendar: OnceCell<Vec<(Option<Fields>, f64)>>,
+    /// The last bar is still forming: only a requested week or month (the
+    /// host leaves a forming bar out of the chart's; `DESIGN-M3.md` §M2.3).
+    forming: bool,
 }
 
 impl BarData {
@@ -188,13 +193,28 @@ impl BarData {
             hlc3,
             ohlc4,
             hlcc4,
-            calendar: Vec::new(),
+            calendar: OnceCell::new(),
+            forming: false,
         }
+    }
+
+    /// The bars with their last one still forming.
+    pub fn with_forming(mut self, forming: bool) -> BarData {
+        self.forming = forming;
+        self
+    }
+
+    /// Whether bar `idx` is still forming.
+    pub fn forming(&self, idx: usize) -> bool {
+        self.forming && idx + 1 == self.bars.len()
     }
 
     /// Reads the calendar of every bar in `zone`; `false` where the zone is
     /// not modelled.
-    pub fn set_zone(&mut self, zone: Zone) -> bool {
+    pub fn set_zone(&self, zone: Zone) -> bool {
+        if self.calendar.get().is_some() {
+            return true;
+        }
         // `None`: not modelled; `Some(None)`: no time.
         let read = |time: f64| {
             if time.is_finite() {
@@ -213,17 +233,24 @@ impl BarData {
                 Some((read(b.time)?, day))
             })
             .collect();
-        let known = calendar.is_some();
-        self.calendar = calendar.unwrap_or_default();
-        known
+        match calendar {
+            Some(calendar) => {
+                let _ = self.calendar.set(calendar);
+                true
+            }
+            None => false,
+        }
+    }
+
+    fn day(&self, idx: usize) -> Option<&(Option<Fields>, f64)> {
+        self.calendar.get()?.get(idx)
     }
 
     /// Whether bar `idx` and the one before opened on different days (the
     /// first bar too).
     pub fn opens_day(&self, idx: usize) -> bool {
         let day = |i: usize| {
-            self.calendar
-                .get(i)
+            self.day(i)
                 .and_then(|c| c.0)
                 .map(|f| (f.year, f.month, f.day))
         };
@@ -257,24 +284,26 @@ impl BarData {
             BuiltinSeries::LastBarIndex => self.bars.len() as f64 - 1.0,
             BuiltinSeries::LastBarTime => self.bars.last().map_or(f64::NAN, |b| b.time),
             BuiltinSeries::Date(field) => self
-                .calendar
-                .get(idx)
+                .day(idx)
                 .and_then(|c| c.0)
                 .map_or(f64::NAN, |f| f.field(field)),
-            BuiltinSeries::TimeTradingday => self.calendar.get(idx).map_or(f64::NAN, |c| c.1),
+            BuiltinSeries::TimeTradingday => self.day(idx).map_or(f64::NAN, |c| c.1),
         }
     }
 
-    /// `barstate.*` in a static run with no forming bar
-    /// (`installBarState`, `web/src/pine-requests.ts:338-372`): every bar is
-    /// confirmed history, `isrealtime` is never true, `isnew` always.
+    /// `barstate.*` in a static run (`installBarState`,
+    /// `web/src/pine-requests.ts:338-372`): every bar is confirmed history,
+    /// `isrealtime` is never true, `isnew` always; a forming last bar (of a
+    /// requested week or month) is realtime and not confirmed.
     pub fn bar_state(&self, state: BarState, idx: usize) -> bool {
         let last = self.bars.len().saturating_sub(1);
         match state {
             BarState::IsFirst => idx == 0,
-            BarState::IsLast | BarState::IsLastConfirmedHistory => idx == last,
-            BarState::IsHistory | BarState::IsNew | BarState::IsConfirmed => true,
-            BarState::IsRealtime => false,
+            BarState::IsLast => idx == last,
+            BarState::IsLastConfirmedHistory => idx + usize::from(self.forming) == last,
+            BarState::IsNew => true,
+            BarState::IsHistory | BarState::IsConfirmed => !self.forming(idx),
+            BarState::IsRealtime => self.forming(idx),
         }
     }
 }

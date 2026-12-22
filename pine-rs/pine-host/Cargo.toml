@@ -11,6 +11,7 @@ pine-sema = { path = "../pine-sema" }
 pine-vm = { path = "../pine-vm" }
 pine-draw = { path = "../pine-draw" }
 pine-std = { path = "../pine-std" }
+pine-request = { path = "../pine-request" }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 
 [dev-dependencies]

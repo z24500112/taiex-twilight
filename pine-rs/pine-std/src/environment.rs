@@ -109,7 +109,11 @@ pub fn constant_value(name: &str) -> Option<(Value, Ty)> {
 pub struct Market<'a> {
     /// A field of `market.symbolInfo`; `None` where it has none.
     pub symbol: &'a dyn Fn(&str) -> Option<Value>,
+    /// The timeframe of the bars: the chart's, or the requested one.
     pub timeframe: &'a str,
+    /// The chart's timeframe and ticker, also inside a request.
+    pub main_timeframe: &'a str,
+    pub main_tickerid: Value,
     /// `market.session` (`regular`, `extended`).
     pub session: Option<&'a str>,
     /// `stockChartTheme === 'light'`.
@@ -125,11 +129,12 @@ pub fn resolve(name: &str, market: &Market) -> Result<EnvValue, String> {
     match space {
         "syminfo" => constant(match field {
             "session" => Value::str(market.session.unwrap_or("regular")),
-            "main_tickerid" => (market.symbol)("tickerid").unwrap_or(Value::Undef),
+            "main_tickerid" => market.main_tickerid.clone(),
             _ => (market.symbol)(field).unwrap_or(Value::Undef),
         }),
         "timeframe" => constant(match field {
-            "period" | "main_period" => Value::str(&period(market.timeframe)),
+            "period" => Value::str(&period(market.timeframe)),
+            "main_period" => Value::str(&period(market.main_timeframe)),
             "multiplier" => Value::Num(chart.map_or(1.0, |c| f64::from(c.multiplier))),
             "isdwm" => Value::Bool(matches!(unit, Some("D" | "W" | "M"))),
             "isintraday" => Value::Bool(!matches!(unit, Some("D" | "W" | "M"))),

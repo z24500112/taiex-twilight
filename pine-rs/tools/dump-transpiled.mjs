@@ -3,7 +3,7 @@
 // The JavaScript the engine really runs for a script (DESIGN.md §0.3), and
 // what it produced: the transpiled program, the raw context.plots, the model.
 //
-//   node pine-rs/tools/dump-transpiled.mjs <script.pine> [bars=12] [--runtime <pine-runtime.js>]
+//   node pine-rs/tools/dump-transpiled.mjs <script.pine> [bars=12] [--runtime plain|server|<pine-runtime.js>]
 //        [--no-code] [--raw] [--model] [--bars-file <bars.json>]
 //
 // Bars are DESIGN.md §0.3's synthetic daily bars unless --bars-file names a
@@ -12,11 +12,12 @@ import {readFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 const require = createRequire(import.meta.url)
 const {Oracle, defaultMarket, defaultRuntime} = require('./engine-oracle.cjs')
+const {runtimeOption} = require('./server-runtime.cjs')
 
 const args = process.argv.slice(2)
 const option = name => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1] }
 const flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1) }
-const runtime = option('--runtime') ?? defaultRuntime
+const runtime = await runtimeOption(option('--runtime') ?? defaultRuntime)
 const barsFile = option('--bars-file')
 const noCode = flag('--no-code'), showRaw = flag('--raw'), showModel = flag('--model')
 const [scriptPath, n = '12'] = args

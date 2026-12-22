@@ -11,6 +11,8 @@
 // places (one state per call path); error paths (`ta.change`/`mom`/`roc`
 // lengths: RE10001, RE10003, RE10004; `Invalid array length`).
 //
+// gen-order.mjs adds statements about the order of the calls at the end.
+//
 // The phase-5 part:
 // A grammar-based generator of M2 phase-5 scripts (DESIGN.md §3 phase 5):
 // the scripts of gen-phase4.mjs (user functions) with strings and colours
@@ -81,6 +83,7 @@
 
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {orderTail} from './gen-order.mjs'
 
 export function generateScript(r, index = 0, {maxDepth = 4} = {}) {
   let noTa = false
@@ -1575,6 +1578,8 @@ export function generateScript(r, index = 0, {maxDepth = 4} = {}) {
     if (v.type === 'color' && chance(0.4) && budget >= 2) { lines.push(`plot(close, color = ${v.name})`); budget -= 2 }
     else { lines.push(`plot(${v.name})`); budget-- }
   }
+  // The order of a statement's calls (gen-order.mjs), drawn apart.
+  lines.push(...orderTail(lines.join('\n')))
   return lines.join('\n') + '\n'
 }
 

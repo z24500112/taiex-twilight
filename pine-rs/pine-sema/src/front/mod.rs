@@ -125,14 +125,15 @@ pub fn check(body: &[Stmt]) -> Result<Front, Fail> {
         .collect();
     front.calls = overloads::resolve(&mut t)?;
     // `stockValidateOrderTypes`: the checks of `strategy.*`.
-    if let Some((name, at)) = first_member(&t, &["strategy"]) {
+    if let Some((name, at)) = first_member(&t, &["strategy"], &[]) {
         return Err(Fail::Unsupported(name, at));
     }
     check_string_repeats(&t)?;
     check_study_timeframe(&t)?;
     rules::check(&t)?;
-    // The checks of the request calls come here (milestone M3).
-    if let Some((name, at)) = first_member(&t, &["request", "ticker"]) {
+    // The checks of the request calls a script with dynamic requests can
+    // meet are about loops and drawings (`slices.rs` refuses those).
+    if let Some((name, at)) = first_member(&t, &["request", "ticker"], &["request.security()"]) {
         return Err(Fail::Unsupported(name, at));
     }
     front.analysis = inputs::analyze(&mut t)?;
@@ -182,8 +183,8 @@ fn nodes(t: &Tree) -> Vec<Id> {
 }
 
 /// The first `namespace.member` of one of the namespaces that no user name
-/// hides, as `namespace.member()` for a call.
-fn first_member(t: &Tree, namespaces: &[&str]) -> Option<(String, Pos)> {
+/// hides, as `namespace.member()` for a call; `allowed` ones pass.
+fn first_member(t: &Tree, namespaces: &[&str], allowed: &[&str]) -> Option<(String, Pos)> {
     let all = nodes(t);
     let declared = |name: &str| {
         all.iter().any(|id| {
@@ -201,6 +202,8 @@ fn first_member(t: &Tree, namespaces: &[&str]) -> Option<(String, Pos)> {
             }
         })
     };
+    // The callees of allowed calls.
+    let mut passed = HashSet::new();
     for id in &all {
         let n = &t[*id];
         let (member, call) = match n.k {
@@ -218,6 +221,14 @@ fn first_member(t: &Tree, namespaces: &[&str]) -> Option<(String, Pos)> {
             } else {
                 format!("\"{object}.{property}\"")
             };
+            // Parents come first: a call before its callee.
+            if passed.contains(&member) {
+                continue;
+            }
+            if allowed.contains(&name.as_str()) {
+                passed.insert(member);
+                continue;
+            }
             return Some((name, at));
         }
     }

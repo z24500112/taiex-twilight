@@ -2149,6 +2149,24 @@ impl Booleans<'_> {
                 }
             }
         }
+        // `_stockRequestMerge`: a request's bool and string values merge as
+        // such (na is `false`, `""`).
+        if let Some(requested) = self.security_value(Some(id)) {
+            let fields = match self.tuple_fields(Some(requested), scope) {
+                Some(fields) => fields,
+                None => vec![self.request_field(requested, scope)],
+            };
+            if let Some(field) = fields
+                .iter()
+                .flatten()
+                .find(|f| f.is("bool") || f.is("string"))
+            {
+                return Err(Fail::Unsupported(
+                    format!("request.security() of a {} value", field.ty),
+                    at_callee.unwrap_or_default(),
+                ));
+            }
+        }
         Ok(())
     }
 

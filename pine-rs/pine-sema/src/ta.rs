@@ -102,7 +102,7 @@ impl crate::lower::Lowering {
                 .push(Step::Temp { id, expr: call });
             return Ok((Expr::Temp(id), ty));
         }
-        if def.getter == Some(true) && self.scopes.len() > 1 {
+        if def.getter == Some(true) && (self.scopes.len() > 1 || self.nesting > 0) {
             // Ahead of the script body's statement that encloses the block.
             let (call, ty) = self.ta_getter_with(def, pos, true)?;
             let id = self.new_temp();
@@ -286,13 +286,16 @@ impl crate::lower::Lowering {
         }
         let mut lowered = Vec::with_capacity(count);
         let mut types = Vec::with_capacity(count);
+        let outer = self.loose;
         for (i, b) in bound[..count].iter().enumerate() {
+            let before = self.loose;
             let (arg, ty) = match (b, implicit) {
                 (None, Some(series)) => (
                     TaArg {
                         source: TaSource::Series(series),
                         offset: 0.0,
                         dynamic: None,
+                        need: 0,
                     },
                     Ty::Float,
                 ),
@@ -333,6 +336,16 @@ impl crate::lower::Lowering {
                     b.map_or(pos, |a| a.start),
                 ));
             }
+            // `const pN = ta.param(<expr>)` keeps its place (R36).
+            let mut arg = arg;
+            if let (TaSource::Record { value, .. } | TaSource::Value(value), Some(a)) =
+                (&mut arg.source, b)
+            {
+                let v = std::mem::replace(&mut **value, Expr::Const(Value::Undef));
+                **value = self.placed(v, &a.value, cx, before);
+                self.loose |= !cx.lazy && self.keeps_place(value);
+            }
+            self.loose |= !cx.lazy && matches!(arg.dynamic, Some(Offset::Checked { .. }));
             lowered.push(arg);
             types.push(ty);
         }
@@ -368,6 +381,7 @@ impl crate::lower::Lowering {
         if cx.lazy || def.shape == Shape::Fixnan {
             Ok((call, ty))
         } else {
+            self.loose = outer;
             Ok((Expr::Temp(self.temp(call, node_id(e))), ty))
         }
     }
@@ -385,6 +399,7 @@ impl crate::lower::Lowering {
                 source: TaSource::Value(Box::new(v)),
                 offset: 0.0,
                 dynamic: None,
+                need: 0,
             },
             ty,
         ))
@@ -413,6 +428,7 @@ impl crate::lower::Lowering {
                         source: TaSource::Value(Box::new(value)),
                         offset: 0.0,
                         dynamic: None,
+                        need: 0,
                     },
                     ty,
                 ));
@@ -443,7 +459,7 @@ impl crate::lower::Lowering {
         };
         // §4 T84: in the lazy operands of a function's own `return`, a
         // parameter or a price series is a record of its current value.
-        let twice = cx.lazy && self.funcs.return_expr;
+        let twice = self.walked_twice(cx);
         if let Some((name, k, computed)) = named {
             let dynamic = match computed {
                 None => None,
@@ -483,12 +499,14 @@ impl crate::lower::Lowering {
                         };
                         return Ok((self.ta_record(value, k, full), ty));
                     }
-                    self.need_history(slot, need(k));
+                    let need = need(k);
+                    self.need_history(slot, need);
                     return Ok((
                         TaArg {
                             source: TaSource::Slot(slot),
                             offset: k,
                             dynamic,
+                            need,
                         },
                         ty,
                     ));
@@ -511,6 +529,7 @@ impl crate::lower::Lowering {
                                 source: TaSource::Series(series),
                                 offset: k,
                                 dynamic,
+                                need: 0,
                             },
                             ty,
                         ));
@@ -586,6 +605,7 @@ impl crate::lower::Lowering {
                         source: TaSource::Value(Box::new(Expr::Const(v.clone()))),
                         offset: 0.0,
                         dynamic: None,
+                        need: 0,
                     },
                     ty,
                 ));
@@ -597,7 +617,8 @@ impl crate::lower::Lowering {
     /// A `$.params` record of a value, viewed `k` back.
     fn ta_record(&mut self, value: Expr, k: f64, full: bool) -> TaArg {
         let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
-        self.need_history(slot, if full { FULL_HISTORY } else { k as u32 });
+        let need = if full { FULL_HISTORY } else { k as u32 };
+        self.need_history(slot, need);
         TaArg {
             source: TaSource::Record {
                 slot,
@@ -605,6 +626,7 @@ impl crate::lower::Lowering {
             },
             offset: k,
             dynamic: None,
+            need,
         }
     }
 }

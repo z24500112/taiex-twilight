@@ -6,10 +6,10 @@
 // their program), or, without one, on synthetic bars and on the bars of the
 // math probe's capture; diff-run.mjs compares the results.
 //
-//   node pine-rs/tools/corpus-phase1.mjs [--rust-host <exe>] [--out <dir>] [--only <regex>]
+//   node pine-rs/tools/corpus-phase1.mjs [--rust-host <exe>] [--out <dir>] [--only <regex>] [--runtime plain|server|<file>]
 import {readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
-import {captureBars, comparePrepare, compareRuns, defaultRustHost, engines, root, syntheticBars, UNSUPPORTED} from './diff-run.mjs'
+import {captureBars, comparePrepare, compareRuns, defaultRustHost, engines, root, runtimeOption, syntheticBars, UNSUPPORTED} from './diff-run.mjs'
 import {createRequire} from 'node:module'
 const require = createRequire(import.meta.url)
 const {defaultMarket} = require('./engine-oracle.cjs')
@@ -48,7 +48,7 @@ const barsOf = file => {
   return barCache.get(file)
 }
 
-const pair = engines({rustHost})
+const pair = engines({rustHost, runtime: await runtimeOption(option('--runtime'))})
 const reasons = new Map()
 const results = []
 let supported = 0, identical = 0, different = 0, jsOnlyError = 0

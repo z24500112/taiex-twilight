@@ -9,8 +9,11 @@
 //   js.close()
 //
 // Each run posts one `execute` (mode 'static', instanceId 'screener' as the
-// server sends it) and waits for `done` or `error`. Reads are answered with
-// the error the browser harness gives for data it does not have.
+// server sends it) and waits for `done` or `error`. Reads are answered by the
+// `answer` of the run (market.cjs: `answer(resource, args)` gives `{value}` or
+// `{error, status}`), or with the error the browser harness gives for data it
+// does not have. `result.reads` lists them. The Rust host gets bars as columns
+// (columns.cjs) unless `rows` is set.
 //
 // raw: the plots as the engine holds them before the model turns them into
 // chart points (DESIGN.md §3, L1 "raw context.plots"): for each key of
@@ -36,9 +39,11 @@
 'use strict'
 const path = require('node:path')
 const {startJsEngine, startRustEngine, defaultPreview} = require('./node-engine.cjs')
+const {toColumns} = require('./columns.cjs')
 
 const root = path.resolve(__dirname, '..', '..')
 const defaultRuntime = path.join(root, 'web', 'dist', 'pine-runtime.js')
+const OUT_OF_MEMORY = 'not supported yet: a script that needs this much memory'
 
 // Captures the generated code and the chart Context. `new Function(..., code)`
 // returns a factory whose result is the script's async arrow `$ => {...}`;
@@ -119,34 +124,55 @@ class Oracle {
    * host's own microseconds per stage (result.timing); console: show the
    * worker's console output.
    */
-  constructor({engine = 'js', runtime = defaultRuntime, rustHost, dump = false, raw = false, timing = false, trace = false, console = false, screen = false} = {}) {
+  constructor({engine = 'js', runtime = defaultRuntime, rustHost, rustArgs = [], dump = false, raw = false, timing = false, trace = false, console = false, screen = false, rows = false} = {}) {
     this.engine = engine
     this.screen = screen
+    this.rows = rows
+    this.columns = new WeakMap()
     this.queue = Promise.resolve()
     this.pending = undefined
     this.closed = false
-    const settings = {runtime: path.resolve(runtime), rustHost, rustArgs: [...raw ? ['--raw-plots'] : [], ...timing ? ['--timing'] : [], ...trace ? ['--trace'] : []], console}
-    const deliver = m => this.pending?.message(m)
-    const fail = message => {
-      this.dead = message
-      this.pending?.message({kind: 'fatal', message})
+    const settings = {runtime: path.resolve(runtime), rustHost, rustArgs: [...raw ? ['--raw-plots'] : [], ...timing ? ['--timing'] : [], ...trace ? ['--trace'] : [], ...rustArgs], console}
+    this.start = () => {
+      this.dead = undefined
+      const deliver = m => {
+        if (channel !== this.channel) return
+        // The process ends after this answer (pine-host/src/memory.rs).
+        if (engine === 'rust' && m.kind === 'error' && m.message === OUT_OF_MEMORY) this.dead = m.message
+        this.pending?.message(m)
+      }
+      const fail = message => {
+        if (channel !== this.channel) return
+        this.dead = message
+        this.pending?.message({kind: 'fatal', message})
+      }
+      const channel = this.channel = engine === 'rust'
+        ? startRustEngine(settings, undefined, deliver, fail)
+        : startJsEngine(settings, oraclePrelude({dump, raw, trace}), deliver, fail)
     }
-    this.channel = engine === 'rust'
-      ? startRustEngine(settings, undefined, deliver, fail)
-      : startJsEngine(settings, oraclePrelude({dump, raw, trace}), deliver, fail)
+    this.start()
+  }
+
+  /**
+   * A Rust host that ended (its memory limit, code 3 after an answer) is
+   * started again for the next run, as its host must do.
+   */
+  #revive() {
+    if (this.dead && this.engine === 'rust' && !this.closed) this.start()
+    return this.dead
   }
 
   /** Runs one static execution; resolves to {model, error, raw, logs, code, ms}. */
-  run(source, bars, market, {timeout = 120_000, instanceId = 'screener', props = {}, inputs = {}} = {}) {
-    const job = this.queue.then(() => this.#run(source, bars, market, timeout, instanceId, props, inputs))
+  run(source, bars, market, {timeout = 120_000, instanceId = 'screener', props = {}, inputs = {}, answer, requestLimit = 40} = {}) {
+    const job = this.queue.then(() => this.#run(source, bars, market, {timeout, instanceId, props, inputs, answer, requestLimit}))
     this.queue = job.catch(() => {})
     return job
   }
 
-  #run(source, bars, market, timeout, instanceId, props, inputs) {
-    if (this.dead) return Promise.resolve({error: this.dead, fatal: true})
+  #run(source, bars, market, {timeout, instanceId, props, inputs, answer, requestLimit}) {
+    if (this.#revive()) return Promise.resolve({error: this.dead, fatal: true})
     return new Promise(resolve => {
-      const result = {model: undefined, error: undefined, raw: undefined, logs: [], code: [], ms: 0}
+      const result = {model: undefined, error: undefined, raw: undefined, logs: [], code: [], reads: [], ms: 0}
       const started = process.hrtime.bigint()
       const finish = () => {
         clearTimeout(timer)
@@ -183,15 +209,29 @@ class Oracle {
             case 'error': result.error = m.message; finish(); break
             case 'fatal': result.error = m.message; result.fatal = true; finish(); break
             case 'read':
-              this.#refuseRead(m)
+              result.reads.push([m.resource, ...m.args ?? []])
+              if (answer) this.#answer(m, answer(m.resource, m.args ?? []))
+              else this.#refuseRead(m)
               break
             default: break
           }
         },
       }
       this.channel.post({kind: 'execute', source, instanceId,
-        request: {mode: 'static', bars, market, props, inputs, requestLimit: 40}})
+        request: {mode: 'static', bars: this.#bars(bars), market, props, inputs, requestLimit}})
     })
+  }
+
+  /** The bars as the engine takes them. */
+  #bars(bars) {
+    if (this.engine !== 'rust' || this.rows || !Array.isArray(bars)) return bars
+    if (!this.columns.has(bars)) this.columns.set(bars, toColumns(bars))
+    return this.columns.get(bars)
+  }
+
+  #answer(m, {value, error, status}) {
+    if (error !== undefined) return this.channel.post({kind: 'data', id: m.id, error, status})
+    this.channel.post({kind: 'data', id: m.id, value: m.resource === 'bars' ? this.#bars(value) : value})
   }
 
   /** Outside resources (calendars, events, libraries) are not provided. */
@@ -202,7 +242,7 @@ class Oracle {
 
   /** Sends `prepare`; resolves to the reply ({value} or {error}). */
   prepare(source, {timeout = 60_000} = {}) {
-    const job = this.queue.then(() => this.dead ? {error: this.dead, fatal: true} : new Promise(resolve => {
+    const job = this.queue.then(() => this.#revive() ? {error: this.dead, fatal: true} : new Promise(resolve => {
       const timer = setTimeout(() => { this.pending = undefined; resolve({error: 'timeout'}) }, timeout)
       this.pending = {message: m => {
         if (m.kind === 'read') this.#refuseRead(m)

@@ -9,7 +9,8 @@
 //! carry), control flow (`if`, `switch`, loops, the JavaScript IIFEs), user
 //! functions (frames per call path, `interp.rs`), objects (arrays and
 //! user-defined types, `object.rs`), the states of the stateful built-ins
-//! per call path and site (phase 6, `ta.rs`).
+//! per call path and site (phase 6, `ta.rs`). Milestone M3: what a run
+//! asks of its requests, and a slice's capture (`request.rs`).
 
 pub mod bars;
 pub mod calendar;
@@ -19,6 +20,7 @@ pub mod object;
 pub mod ops;
 pub mod outputs;
 pub mod plots;
+pub mod request;
 pub mod store;
 pub mod ta;
 pub mod value;
@@ -26,4 +28,5 @@ pub mod value;
 pub use bars::{Bar, BarData, BarState, BuiltinSeries};
 pub use interp::{BuiltinFn, EnvValue, RunError, State, SymInfo, Vm};
 pub use ir::Program;
+pub use request::{Captured, Requests, SecurityCall};
 pub use value::{JsStr, Value};

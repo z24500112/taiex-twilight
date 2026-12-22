@@ -10,7 +10,7 @@
 //   node pine-rs/tools/fuzz-phase23.mjs [--count 3000] [--seed 1] [--rust-host <exe>]
 //        [--generator gen-phase23.mjs] [--start 0]
 //        [--bars edge:400,synthetic:400:3,capture:testdata/pine-tv-taiwan-v6-math-20261203-1D.json.gz]
-//        [--out <dir>] [--js-twice <n>] [--recycle 400] [--trace]
+//        [--out <dir>] [--js-twice <n>] [--recycle 400] [--trace] [--runtime plain|server|<file>]
 //
 // --trace also compares the L2 traces (every global variable after every
 // bar, engine-oracle.cjs) of the runs whose outputs are the same.
@@ -20,7 +20,7 @@
 // two JavaScript results are identical (DESIGN.md §3 phase 0).
 import {mkdirSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
-import {barsFromSpec, comparePrepare, compareRuns, compareTraces, defaultRustHost, engines, random, root} from './diff-run.mjs'
+import {barsFromSpec, comparePrepare, compareRuns, compareTraces, defaultRustHost, engines, random, root, runtimeOption} from './diff-run.mjs'
 import {createRequire} from 'node:module'
 const require = createRequire(import.meta.url)
 const {Oracle, defaultMarket} = require('./engine-oracle.cjs')
@@ -30,6 +30,7 @@ const option = (name, fallback) => { const i = args.indexOf(name); return i < 0 
 const count = +option('--count', 3000)
 const seed = +option('--seed', 1)
 const rustHost = path.resolve(option('--rust-host', defaultRustHost))
+const runtime = await runtimeOption(option('--runtime'))
 const specs = option('--bars', 'edge:400,synthetic:400:3,capture:' + path.join(root, 'testdata', 'pine-tv-taiwan-v6-math-20261203-1D.json.gz')).split(',')
 const out = option('--out')
 const jsTwice = +option('--js-twice', 0)
@@ -45,7 +46,7 @@ const tally = Object.fromEntries(sets.map(s => [s.spec, {scripts: 0, same: 0, sa
 const unsupportedReasons = new Map()
 const sameErrors = new Map()
 const differences = []
-let pair = engines({rustHost, trace})
+let pair = engines({rustHost, runtime, trace})
 let runs = 0
 const started = Date.now()
 let jsTwiceChecked = 0, jsTwiceDifferent = 0
@@ -57,7 +58,7 @@ for (let i = start; i < start + count; i++) {
   prepares[prepared.status]++
   if (prepared.status === 'different') differences.push({index: i, bars: 'prepare', detail: prepared.detail})
   for (const set of sets) {
-    if (runs > 0 && runs % recycle === 0) { pair.close(); pair = engines({rustHost, trace}) }
+    if (runs > 0 && runs % recycle === 0) { pair.close(); pair = engines({rustHost, runtime, trace}) }
     runs++
     const js = await pair.js.run(source, set.bars, defaultMarket)
     const rust = await pair.rust.run(source, set.bars, defaultMarket)
@@ -68,7 +69,7 @@ for (let i = start; i < start + count; i++) {
     if (rust.fatal && /超過 Node 能處理的長度/.test(rust.error ?? '')) {
       result = {status: 'not-comparable', detail: rust.error}
       pair.close()
-      pair = engines({rustHost, trace})
+      pair = engines({rustHost, runtime, trace})
     }
     const t = tally[set.spec]
     t.scripts++
@@ -102,7 +103,7 @@ for (let i = start; i < start + count; i++) {
       }
     }
     if (jsTwice && i < jsTwice && set === sets[0]) {
-      const fresh = new Oracle({engine: 'js', raw: true})
+      const fresh = new Oracle({engine: 'js', runtime, raw: true})
       const again = await fresh.run(source, set.bars, defaultMarket)
       fresh.close()
       jsTwiceChecked++
@@ -117,7 +118,7 @@ for (let i = start; i < start + count; i++) {
 }
 pair.close()
 
-const summary = {count, start, seed, rustHost, seconds: (Date.now() - started) / 1000, sets: tally, prepare: prepares,
+const summary = {count, start, seed, rustHost, runtime, seconds: (Date.now() - started) / 1000, sets: tally, prepare: prepares,
   jsTwice: jsTwice ? {checked: jsTwiceChecked, different: jsTwiceDifferent} : undefined,
   unsupported: Object.fromEntries([...unsupportedReasons].sort((a, b) => b[1] - a[1])),
   sameErrors: Object.fromEntries([...sameErrors].sort((a, b) => b[1] - a[1])), differences: differences.slice(0, 200)}

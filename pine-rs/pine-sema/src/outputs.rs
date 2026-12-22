@@ -595,8 +595,10 @@ impl Lowering {
                 ));
             }
             bound.push(param);
+            let before = self.loose;
             let v =
                 self.output_argument(function, param, kind, &arg.value, cx, passing, arg.start)?;
+            let v = self.placed(v, &arg.value, cx, before);
             names.push(label);
             values.push(v);
         }

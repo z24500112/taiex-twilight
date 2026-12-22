@@ -23,6 +23,12 @@
 //!   is removed).
 //!
 //! Phase 7 extends the purity table with the other built-ins and drawings.
+//!
+//! M3 (`pine-rs/DESIGN-M3.md` §M1.6) uses the same analysis on the slices of
+//! `request.security()` ([`Mode::Slice`]): the capture is a root, the
+//! chart's plots are pure everywhere and `runtime.error` at the script's top
+//! level; and once more, on what a slice keeps, to leave out what can
+//! neither fail nor be seen ([`drop_infallible`]).
 
 use pine_vm::ir::{Body, Capture, Expr, Offset, Program, Step, Stmt, StmtKind, TaSource};
 use pine_vm::{BuiltinSeries, Value};
@@ -48,21 +54,70 @@ fn mark(set: &mut Vec<bool>, i: u32, changed: &mut bool) {
     }
 }
 
+/// An operand that is `x[<computed>]` itself: the offset's check is a
+/// statement of its own (`const temp_N = $.stockHistoryOffset(...)`), an
+/// effect, and `request.param(x, temp_N)` is none, so nothing keeps `x` for a
+/// request that does not run (R38). Deeper in the operand the check is a part
+/// of the value.
+fn offset_apart(v: &Expr) -> Option<&Offset> {
+    match v {
+        Expr::Read { offset, .. }
+        | Expr::Series { offset, .. }
+        | Expr::RecordRead { offset, .. }
+            if matches!(offset, Offset::Checked { .. }) =>
+        {
+            Some(offset)
+        }
+        _ => None,
+    }
+}
+
 fn is(set: &[bool], i: u32) -> bool {
     set.get(i as usize).copied().unwrap_or(false)
 }
 
+/// What the code runs for (`Evaluation`, `web/src/pine-unused.ts`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Mode {
+    /// The chart's program.
+    Chart,
+    /// A request's slice.
+    Slice,
+}
+
+/// A test of an expression.
+type Test<'a> = &'a dyn Fn(&Expr) -> bool;
+
 struct Analysis<'a> {
     live: Live,
+    mode: Mode,
+    /// The code analysed is the script body's, not a function's.
+    main: bool,
+    /// Only what may fail counts as an effect ([`drop_infallible`]).
+    fails: Option<Test<'a>>,
     is_plot: &'a dyn Fn(u32) -> bool,
+    /// `plot`, `bgcolor`, ... and `runtime.error`.
+    chart_output: &'a dyn Fn(u32) -> bool,
+    is_error: &'a dyn Fn(u32) -> bool,
     /// `na`, `nz`, `int`, `float`, `bool`: in a `for` header they are
     /// written `$.get(int, 0)(...)`, a call the analysis cannot see into
     /// (§4 T85).
     is_plain: &'a dyn Fn(u32) -> bool,
 }
 
-/// Deletes the statements no output depends on.
-pub fn remove_dead_code(program: &mut Program) {
+/// Deletes the statements no output (or the capture) depends on.
+pub fn remove_dead_code(program: &mut Program, mode: Mode) {
+    clean(program, mode, None);
+}
+
+/// Deletes from a slice, where only the errors of the effects left can be
+/// seen, the statements that cannot raise one and that nothing needs
+/// (§M8.5.3): `fails` says whether evaluating an expression may.
+pub fn drop_infallible(program: &mut Program, fails: Test<'_>) {
+    clean(program, Mode::Slice, Some(fails));
+}
+
+fn clean(program: &mut Program, mode: Mode, fails: Option<Test<'_>>) {
     let sites = &program.sites;
     // `plot` and the array methods that are not queries (M2 phase 5).
     // A method of a call's collection (`m.keys().size()`): `hasEffects`
@@ -73,6 +128,21 @@ pub fn remove_dead_code(program: &mut Program) {
             || crate::outputs::has_effect(&s.name)
             || &*s.id == "chained"
     };
+    // `chartOutputs`.
+    let chart_output = |site: u32| {
+        matches!(
+            &*sites[site as usize].name,
+            "plot"
+                | "plotshape"
+                | "plotchar"
+                | "plotarrow"
+                | "fill"
+                | "hline"
+                | "bgcolor"
+                | "barcolor"
+        )
+    };
+    let is_error = |site: u32| &*sites[site as usize].name == "runtime.error";
     let is_plain = |site: u32| {
         matches!(
             &*sites[site as usize].name,
@@ -81,12 +151,19 @@ pub fn remove_dead_code(program: &mut Program) {
     };
     let mut analysis = Analysis {
         live: Live::default(),
+        mode,
+        main: true,
+        fails,
         is_plot: &is_plot,
+        chart_output: &chart_output,
+        is_error: &is_error,
         is_plain: &is_plain,
     };
     loop {
         analysis.live.changed = false;
+        analysis.main = true;
         analysis.body(&program.main, false);
+        analysis.main = false;
         for (i, f) in program.functions.iter().enumerate() {
             if is(&analysis.live.functions, i as u32) {
                 // The entry captures read their globals on every call.
@@ -103,7 +180,9 @@ pub fn remove_dead_code(program: &mut Program) {
         }
     }
     let mut main = std::mem::take(&mut program.main);
+    analysis.main = true;
     analysis.prune(&mut main, false);
+    analysis.main = false;
     program.main = main;
     for f in &mut program.functions {
         let mut body = std::mem::take(&mut f.body);
@@ -130,18 +209,7 @@ impl Analysis<'_> {
         // when read or when they have an effect (`const temp_1 =
         // $.stockHistoryOffset(...)` stays when its statement goes).
         for step in &stmt.prelude {
-            let (temp, expr) = step_parts(step);
-            if is(&self.live.temps, temp) {
-                self.reads(expr);
-            } else if self.has_effect(expr) {
-                // Kept for its effect alone: only the hoisted units that
-                // hold the effect stay (`effect_parts`).
-                let mut parts = Vec::new();
-                self.effect_parts(expr, &mut parts);
-                for part in &parts {
-                    self.part_reads(part);
-                }
-            }
+            self.step(step);
         }
         match &stmt.kind {
             StmtKind::If {
@@ -156,6 +224,41 @@ impl Analysis<'_> {
             StmtKind::ForIn(f) => self.body(&f.body, alive),
             StmtKind::While { body, .. } => self.body(body, alive),
             _ => {}
+        }
+    }
+
+    /// What a hoisted step reads when it is live.
+    fn step(&mut self, step: &Step) {
+        match step {
+            Step::Temp { id: temp, expr } | Step::Record { temp, expr, .. } => {
+                if is(&self.live.temps, *temp) {
+                    self.reads(expr);
+                } else if self.has_effect(expr) {
+                    // Kept for its effect alone: only the hoisted units that
+                    // hold the effect stay (`effect_parts`).
+                    let mut parts = Vec::new();
+                    self.effect_parts(expr, &mut parts);
+                    for part in &parts {
+                        self.part_reads(part);
+                    }
+                }
+            }
+            // A request's operand: the statements hoisted out of it, and
+            // `const pN = <guard> ? request.param(value) : [NaN, 'pN']`,
+            // whose effects keep it although the guard is false.
+            Step::Operand(o) => {
+                for step in &o.steps {
+                    self.step(step);
+                }
+                if is(&self.live.temps, o.temp) {
+                    self.reads(&o.value);
+                } else if let Some(Offset::Checked { value, .. }) = offset_apart(&o.value) {
+                    self.reads(value);
+                } else if self.has_effect(&o.value) {
+                    self.reads(&o.value);
+                }
+            }
+            Step::Capture { expr } => self.reads(expr),
         }
     }
 
@@ -195,8 +298,17 @@ impl Analysis<'_> {
 
     /// Whether a hoisted step is live.
     fn step_live(&self, step: &Step) -> bool {
-        let (temp, expr) = step_parts(step);
-        is(&self.live.temps, temp) || self.has_effect(expr)
+        match step {
+            Step::Temp { id: temp, expr } | Step::Record { temp, expr, .. } => {
+                is(&self.live.temps, *temp) || self.has_effect(expr)
+            }
+            Step::Operand(o) => {
+                is(&self.live.temps, o.temp)
+                    || self.has_effect(&o.value)
+                    || o.steps.iter().any(|s| self.step_live(s))
+            }
+            Step::Capture { .. } => true,
+        }
     }
 
     /// Whether a statement or one of its hoisted steps stays.
@@ -238,6 +350,12 @@ impl Analysis<'_> {
                         .as_ref()
                         .is_some_and(|o| self.any_live(o, in_live_loop))
             }
+            // A loop may run out of time.
+            StmtKind::For(_) | StmtKind::While { .. } | StmtKind::ForIn(_)
+                if self.fails.is_some() =>
+            {
+                true
+            }
             // A loop's own `break`s do not make it live.
             StmtKind::For(f) => {
                 self.header_effect(&f.from)
@@ -264,7 +382,8 @@ impl Analysis<'_> {
     /// only the offset check stays.
     fn effect_parts<'e>(&self, e: &'e Expr, out: &mut Vec<Part<'e>>) {
         match e {
-            Expr::Call { site, args, .. } if !(self.is_plot)(*site) => {
+            _ if self.fails.is_some() => out.push(Part::Whole(e)),
+            Expr::Call { site, args, .. } if !self.site_effect(*site) => {
                 for a in args {
                     if self.has_effect(a) {
                         self.effect_parts(a, out);
@@ -285,7 +404,7 @@ impl Analysis<'_> {
             } if !self.has_effect(value) => out.push(Part::Check(o)),
             // Each `ta.param` is a record of its own, a computed offset
             // hoisted apart (§4 T79, T114).
-            Expr::Ta { site, args, .. } if !(self.is_plot)(*site) => {
+            Expr::Ta { site, args, .. } if !self.site_effect(*site) => {
                 for a in args {
                     if let Some(o @ Offset::Checked { value, .. }) = &a.dynamic {
                         if self.has_effect(value) {
@@ -330,14 +449,24 @@ impl Analysis<'_> {
         found
     }
 
+    /// Whether a built-in's call is an effect here.
+    fn site_effect(&self, site: u32) -> bool {
+        let pure = self.mode == Mode::Slice
+            && ((self.chart_output)(site) || self.main && (self.is_error)(site));
+        !pure && (self.is_plot)(site)
+    }
+
     /// `hasEffects` for the expressions of phases 1 to 3.
     fn has_effect(&self, e: &Expr) -> bool {
+        if let Some(fails) = self.fails {
+            return fails(e);
+        }
         let mut found = false;
         visit(e, &mut |x| match x {
-            Expr::Call { site, .. } if (self.is_plot)(*site) => found = true,
+            Expr::Call { site, .. } if self.site_effect(*site) => found = true,
             // `?.get?.()` is no known pure call; a receiver call is pure for
             // the queries.
-            Expr::Method { site, optional, .. } if *optional || (self.is_plot)(*site) => {
+            Expr::Method { site, optional, .. } if *optional || self.site_effect(*site) => {
                 found = true
             }
             // `$.get(T, 0)?.new?.(...)`, `obj?.copy?.()`: calls on an
@@ -347,7 +476,7 @@ impl Analysis<'_> {
             Expr::Block(_) | Expr::CallUser { .. } => found = true,
             // `const temp = $.stockHistoryOffset(...)` of a `ta.param`.
             Expr::Ta { site, args, .. } => {
-                if (self.is_plot)(*site)
+                if self.site_effect(*site)
                     || args
                         .iter()
                         .any(|a| matches!(a.dynamic, Some(Offset::Checked { .. })))
@@ -390,6 +519,8 @@ impl Analysis<'_> {
                 }
                 Expr::Local(l) | Expr::AssignLocal { local: l, .. } => mark(locals, *l, changed),
                 Expr::Temp(t) => mark(temps, *t, changed),
+                // The request reads its operand's record.
+                Expr::Request { operand, .. } => mark(temps, *operand, changed),
                 Expr::CallUser { func, .. } => mark(functions, *func, changed),
                 // `ta.param($.let.x)`: the series itself.
                 Expr::Ta { args, .. } => {
@@ -413,7 +544,11 @@ impl Analysis<'_> {
         for stmt in &body.stmts {
             for step in &stmt.prelude {
                 match step {
-                    Step::Temp { expr, .. } | Step::Record { expr, .. } => self.reads(expr),
+                    Step::Temp { expr, .. }
+                    | Step::Record { expr, .. }
+                    | Step::Capture { expr } => self.reads(expr),
+                    // No request in an IIFE yet (phase B).
+                    Step::Operand(_) => {}
                 }
             }
             self.own_reads(stmt);
@@ -445,6 +580,59 @@ impl Analysis<'_> {
         }
     }
 
+    /// The steps that stay.
+    fn prune_steps(&self, steps: Vec<Step>) -> Vec<Step> {
+        let mut out = Vec::with_capacity(steps.len());
+        for step in steps {
+            let (temp, expr) = match step {
+                Step::Capture { .. } => {
+                    out.push(step);
+                    continue;
+                }
+                Step::Operand(mut o) => {
+                    o.steps = self.prune_steps(std::mem::take(&mut o.steps));
+                    let stays = is(&self.live.temps, o.temp) || self.has_effect(&o.value);
+                    if !stays {
+                        o.value = Expr::Const(Value::Undef);
+                    } else if !is(&self.live.temps, o.temp) {
+                        // Its series may go; a price stands for it.
+                        if let Some(offset) = offset_apart(&o.value) {
+                            o.value = Expr::Series {
+                                series: BuiltinSeries::Close,
+                                offset: offset.clone(),
+                            };
+                        }
+                    }
+                    if stays || !o.steps.is_empty() {
+                        out.push(Step::Operand(o));
+                    }
+                    continue;
+                }
+                Step::Temp { id, ref expr } => (id, expr),
+                Step::Record { temp, ref expr, .. } => (temp, expr),
+            };
+            if is(&self.live.temps, temp) {
+                out.push(step);
+            } else if self.has_effect(expr) {
+                let mut parts = Vec::new();
+                self.effect_parts(expr, &mut parts);
+                if let [Part::Whole(whole)] = parts[..] {
+                    if std::ptr::eq(whole, expr) {
+                        // The whole step is the effect (`plot`).
+                        out.push(step);
+                        continue;
+                    }
+                }
+                let parts = parts.into_iter().map(Part::into_expr).collect();
+                out.push(Step::Temp {
+                    id: temp,
+                    expr: Expr::Tuple(parts),
+                });
+            }
+        }
+        out
+    }
+
     /// Deletes the dead statements (not inside IIFEs). A loop that stays is
     /// live, so its `break`s stay.
     fn prune(&self, body: &mut Body, in_live_loop: bool) {
@@ -452,28 +640,7 @@ impl Analysis<'_> {
         for stmt in &mut body.stmts {
             // Steps kept for their effect alone keep only the units that
             // hold it, in order (a tuple of them, its value unused).
-            let prelude = std::mem::take(&mut stmt.prelude);
-            for step in prelude {
-                let (temp, expr) = step_parts(&step);
-                if is(&self.live.temps, temp) {
-                    stmt.prelude.push(step);
-                } else if self.has_effect(expr) {
-                    let mut parts = Vec::new();
-                    self.effect_parts(expr, &mut parts);
-                    if let [Part::Whole(whole)] = parts[..] {
-                        if std::ptr::eq(whole, expr) {
-                            // The whole step is the effect (`plot`).
-                            stmt.prelude.push(step);
-                            continue;
-                        }
-                    }
-                    let parts = parts.into_iter().map(Part::into_expr).collect();
-                    stmt.prelude.push(Step::Temp {
-                        id: temp,
-                        expr: Expr::Tuple(parts),
-                    });
-                }
-            }
+            stmt.prelude = self.prune_steps(std::mem::take(&mut stmt.prelude));
             if !self.is_live(stmt, in_live_loop) {
                 stmt.kind = StmtKind::Expr(Expr::Const(Value::Undef));
                 continue;
@@ -513,13 +680,6 @@ impl Part<'_> {
                 offset: o.clone(),
             },
         }
-    }
-}
-
-fn step_parts(step: &Step) -> (u32, &Expr) {
-    match step {
-        Step::Temp { id, expr } => (*id, expr),
-        Step::Record { temp, expr, .. } => (*temp, expr),
     }
 }
 
@@ -579,6 +739,12 @@ fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
             }
         }
         Expr::Field { object, .. } | Expr::CopyObject(object) => visit(object, f),
+        Expr::Request {
+            symbol, timeframe, ..
+        } => {
+            visit(symbol, f);
+            visit(timeframe, f);
+        }
         Expr::Ta { args, .. } => {
             for a in args {
                 if let Some(o) = &a.dynamic {

@@ -70,6 +70,7 @@ version = "0.1.0"
 dependencies = [
  "pine-draw",
  "pine-num",
+ "pine-request",
  "pine-sema",
  "pine-std",
  "pine-vm",
@@ -87,6 +88,10 @@ dependencies = [
 [[package]]
 name = "pine-request"
 version = "0.1.0"
+dependencies = [
+ "pine-std",
+ "pine-vm",
+]
 
 [[package]]
 name = "pine-sema"

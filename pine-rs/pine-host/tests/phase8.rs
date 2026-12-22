@@ -145,8 +145,8 @@ fn refused_with_a_position() {
     };
     for (body, message) in [
         (
-            "plot(request.security(\"X\", \"D\", close))",
-            "request.security() at 3:6",
+            "plot(request.currency_rate(\"USD\", \"TWD\"))",
+            "request.currency_rate() at 3:6",
         ),
         (
             "plot(dividends.future_amount)",

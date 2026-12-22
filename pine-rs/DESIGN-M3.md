@@ -1,7 +1,8 @@
 # pine-rs: design of the cross-timeframe requests (milestone M3)
 
 Companion of `pine-rs/DESIGN.md`: it details §1.13 and extends §1.14, §2.2, §3,
-§4 and §5. The traps found here are numbered R1–R27. Scope: `request.security()` and
+§4 and §5. The traps found here are numbered R1–R40. **Phase A is implemented**
+(§M12: what it does, where it is, how it was checked). Scope: `request.security()` and
 `request.security_lower_tf()`. The other `request.*` calls, currency
 conversion, tick and second timeframes and imported libraries are listed in
 §M10 as refused at first.
@@ -14,7 +15,8 @@ Status words used on every behaviour:
 - **read**: only read in the source;
 - **unverified**: neither, or read but doubtful.
 
-The probes ran `web/dist/pine-runtime.js` (the build of 2026-12-20) through a
+The probes ran `web/dist/pine-runtime.js` (the build of 2026-12-20; what
+depends on R1 again on `7dd613ec` of 2026-12-22, which corrects it) through a
 copy of `tools/engine-oracle.cjs`, with a synthetic Taiwan market answering the
 `read` messages (`market.cjs`: one-minute base bars, the site's aggregation
 rules, holidays 2026-01-19/20, suspensions on 01-14, 01-23 and 01-26). No real
@@ -54,9 +56,9 @@ source map; the bundle's patched text decides).
    second without changing a value (§M8). It has to: on user functions today's
    Rust interpreter is only about **2.5 times** as fast as the JavaScript engine
    (§M8.6), so a plain port of the request machinery would not be enough.
-5. One current behaviour is a defect rather than a rule:
-   `request.security(sym, "60", time("1W"))` is NaN on every bar (R1). It
-   should be fixed in the JavaScript engine before the Rust one copies it.
+5. One behaviour of the engine of 2026-12-20 was a defect rather than a rule:
+   `request.security(sym, "60", time("1W"))` was NaN on every bar (R1). The
+   JavaScript engine is corrected since `7dd613ec`; Rust has nothing to copy.
 
 ---
 
@@ -735,11 +737,14 @@ pass has no memory apart from the loaded data. It has one:
 
 **`keepRequest` (PK)** keeps a secondary when (a) it is a direct child of the chart,
 (b) its start is fixed (`from` given: intraday or adjusted), (c) no lookahead and no
-`N`, (d) the operand reads nothing about the last bar (`lastBar[site] === false`).
-`discover()` does not clear these (only `execute`, `update`, backfill do: PW:359-370). A
-secondary that ran while its calendar year was missing holds NaN and is reused:
+`N`, (d) the operand reads nothing about the last bar (`lastBar[site] === false`), and,
+since `7dd613ec`, (e) nothing it read was missing when it ran (`noteUnreadData`:
+a calendar year or an event dataset that a later pass loads). Without (e) a secondary
+that ran while its calendar year was missing held NaN and was reused; `discover()`
+does not clear the kept ones (only `execute`, `update`, backfill do: PW:359-370). What
+the engine of 2026-12-20 gave:
 
-| Script on a daily chart | Value | Reads |
+| Script on a daily chart | Value (2026-12-20) | Reads |
 |---|---|---|
 | `request.security(t, "60", time("1W"))` | **NaN on every bar** | bars, calendar 2025, calendar 2026 |
 | the same, `lookahead_on` | right | bars again after the calendar |
@@ -748,13 +753,13 @@ secondary that ran while its calendar year was missing holds NaN and is reused:
 | `request.security(t, "60", time_close("1W"))`, `time("1M")` | **NaN** | as the first |
 | `request.security_lower_tf(t, "60", time("1W"))` | right | bars again |
 
-probed (`probes/15`; the first also on the server variant, `probes/22`). Whether an
-events dataset inside a request behaves the same way: unverified, by the code yes.
+probed (`probes/15`; the first also on the server variant, `probes/22`).
 
-This is a defect: fix it in the JavaScript engine (keep a context only if nothing is
-pending when it was finished), then Rust needs no memory of passes. The alternative is
-to reproduce passes and keeping exactly, which costs a second run of the chart part
-for nothing. Decision D1 (§M10).
+**Corrected in `7dd613ec`** (decision D1, §M10): on that engine every row is right, and
+the first two read `bars` again after the calendar, like the third (probed again on
+2026-12-22, `probes/15` and `22`, plain and server variant). A pass therefore has no
+memory but the data it loaded, and Rust needs none of passes: with blocking reads the
+clock asks for the year on first use.
 
 The window rerun (§M2.2) stays, but Rust can restart at the moment the wider window is
 seen, because nothing of the pass is published. Condition: an error raised *earlier* in
@@ -1003,8 +1008,8 @@ can then use the JavaScript engine for it.
 
 **Decisions (2026-12-22, coordinator).** They answer D1-D6 below.
 
-- D1: the JavaScript engine is corrected first (branch `fix-request-reuse-calendar`,
-  not deployed yet). Contexts that read unloaded data are recalculated; Rust need not
+- D1: the JavaScript engine is corrected (`7dd613ec`, the engine of the site since
+  2026-12-22). Contexts that read unloaded data are recalculated; Rust need not
   reproduce R1. None of the stored notification rules uses the pattern.
 - D2: the Node host keeps the feed (the approved plan's first stage).
 - D3: one read per dataset; compare `rows` as zero against non-zero.
@@ -1046,7 +1051,8 @@ Open, not blocking:
 1. The month length used by "requested < chart" for unusual pairs (`"30D"` against
    `"1M"`), and 3M/5D bars: the synthetic market has none. unverified.
 2. `ECONOMICS:`, `FUND:` and the price-span charts: read only.
-3. Events inside a requested expression and the kept-context defect: unverified.
+3. Events inside a requested expression: the correction of R1 covers them
+   (`noteUnreadData`), not probed.
 4. Array columns with unsorted times: assumed impossible; the debug check will tell.
 5. A site evaluated by the time-tuple plan against the ordinary slice: equal in one
    probe; the conditions under which they differ (tick charts) are read only.
@@ -1060,11 +1066,12 @@ Open, not blocking:
 
 ## M11. Traps
 
-Numbered after T141 of DESIGN.md §4.11; renumber if M2 phase 8 adds more.
+Numbered apart from the T traps of DESIGN.md §4. R29, R31, R34, R36 and R39 are of the language
+core (M2), found by phase A's generator.
 
 | # | Trap | Evidence |
 |---|---|---|
-| R1 | **A kept secondary survives a discovery pass.** `request.security(t,"60",time("1W"))` is NaN on every bar; the same with `lookahead_on`, or with any read of `barstate.islast` in the operand, is right. | PK:24-49, PW:300-308 (no `clearKeptRequests`); `probes/15`, server variant `probes/22`: `NaN NaN NaN NaN` against `1768179600000 1768784400000 …` |
+| R1 | **Corrected in `7dd613ec`; nothing to copy.** A kept secondary survived a discovery pass: `request.security(t,"60",time("1W"))` was NaN on every bar; the same with `lookahead_on`, or with any read of `barstate.islast` in the operand, was right. | PK:24-49, PW:300-308; `probes/15`, server variant `probes/22`: `NaN NaN NaN NaN` on the old engine, `1768179600000 1768784400000 …` on the new one |
 | R2 | **The script is cut at the request.** Statements below it do not run on the secondary; `n += 1; a = security("60", n); n += 1` counts 1 per bar. | SLI, WB:556-612; `pine/iife.pine` "?:": 5, 20, 35 on chart bars 0, 3, 6; `cut.pine`: 1 above, 11 below `acc += 10` |
 | R3 | **Inside a `switch` arm or a loop used as a value there is no cut**: the whole script runs, with everything below. | `pine/iife.pine`, chart bars 0, 3, 6: 7, 37, 67 (`switch`) and 9, 39, 69 (`for`) against 5, 20, 35 |
 | R4 | **`while` with the counter after the request never ends** in the slice: `Loop is too long (> 500 ms)`. | `pine/loop.pine`, `loop1.pine` |
@@ -1090,4 +1097,111 @@ Numbered after T141 of DESIGN.md §4.11; renumber if M2 phase 8 adds more.
 | R24 | **na merges by type**: bool → false, string → `""`, colour and numbers stay na; per slot in tuples. Before the first capture, too. | EB:240-262; `probes/08` |
 | R25 | **Every site reads its bars separately** today; `rows` counts them all, passes included. | SH:111-116; `probes/14`, `19` |
 | R26 | **The history-free pass is applied to slices only**; compare against the server variant. | DESIGN.md §1.14; `probes/07` |
-| R27 | **A Rust port is not fast by itself**: about 2.5× on helper functions; keeping the unrelated calls of every slice would keep most of the time. | `probes/21`, `23` |
+| R27 | **A Rust port is not fast by itself**: about 2.5× on helper functions; keeping the unrelated calls of every slice would keep most of the time. | `probes/21`, `23`; measured in §M12.4 |
+| R28 | **A constant or a built-in variable as the operand itself** (`request.security(t, "60", math.pi)`, `… ta.tr)`) is hoisted without `request.param`, and the call does not find the name of its operand: `Cannot read properties of undefined (reading 'match')` on the first bar. `ta.tr * 1` works. Refused. | dump of `const temp_16 = math.pi(); … request.security(p29, p30, temp_16)` |
+| R29 | **A function's twice-walked `return`** (DESIGN.md T84), two more cases: below the root of a lazy call's argument `x[k]` is the current value too (`return c ? ta.barssince(high > high[3]) : 5` compares `high` with itself: `$.get($.get(high, 0), 3)`), and nothing inside a *hoisted* record is walked twice (`return math.max(c ? ta.wma(high, 5) : x, 1)` keeps `high`'s real history). | dumps; `gen-m3a.mjs` seeds 1 (script 13) and 6 (script 286) |
+| R30 | **`request.param(x, n)` reads `n` back only from a series**: `(1.5)[1]` or `syminfo.mintick[1]` as the operand is the value itself, where `plot((1.5)[1])` is na. | `mW` in the bundle; `gen-m3a.mjs` seed 2 script 238 |
+| R31 | **Functions nothing calls** may still stop the script: the transformer leaves a name bare in `(x[1])[2]`, `(c ? x : y)[1]`, and `T.new()` of no type stays; the sandbox refuses them (`Undeclared identifier "x"`). Rust refuses such a script. | `gen-m3a.mjs` seed 2 scripts 5, 236, 500 |
+| R32 | **Candles and literals on the chart's own dataset run no script** (§M1.3 step 6): `request.security(syminfo.tickerid, timeframe.period, 100)` does not raise the errors of the helper calls above it, although the same operand on another dataset does. A site whose timeframe changes from bar to bar may do both. | SEC:204-209 + WB:1024; `gen-m3a.mjs` seed 2 script 284 |
+| R33 | **An argument left of a request runs in its slice**: `math.max(f(close), request.security(…))` has `const p4 = math.param($.call(f, …))` ahead of the request, so `f` runs on the requested bars; `f(close) + request.security(…)` does not (the sum is evaluated in the statement, after it). | `m3a-cases.txt` "the cut goes through the statement of the request" |
+| R34 | **A `var` in a block and a plain variable of the same name around it** (`if c ⏎ var v = 1`, later `v = 2`) do not compile: the generated `var v` belongs to the whole function and meets `let v` (`Identifier 'v' has already been declared (7:4)`, a position in the generated text). Refused. | `gen-m3a.mjs` seed 5 script 474 |
+| R35 | **A missing price or volume is NaN by the time the engine has it** (`pine-feed.ts:14`), for the chart and for every `bars` answer. A `null` would act as 0 (`null * 2`), so a harness that answers with `null` finds differences that do not exist. | `pine-feed.ts`; first run of `gen-m3a.mjs` |
+| R36 | **Every argument keeps its place ahead of the calls a later argument hoists** (`const p1 = math.param($.call(f, …)); const temp_1 = ta.sma(p2, …)`), whatever its `param`: `math.max(f(close), ta.sma(array.size(a), 3))` reads the array after `f` wrote it; the same for `nz`, `ta.*` and the outputs. M2 had this for the plain `param`s only; the values of such a script were wrong. | `slices-m3.mjs` seed 3 scripts 0 and 278; `m3a-cases.txt` "R36" |
+| R37 | **What is written into a collection or an object counts as a write of the variable** for CE10057 (`q.push(f(x))` with a label in `f`, then a request of `q.size()`), with the conditions around it. These rules run before the sandbox's validation: a script with an undeclared name as well gets CE10057. Refused, both. | `slices-m3.mjs` seed 3 script 648; `gen-m3a.mjs` seed 102 script 140 |
+| R38 | **An operand `x[<computed>]` itself keeps its offset in the other slices, not `x`**: the offset is a hoisted `$.stockHistoryOffset(…)`, an effect, while `request.param(x, temp)` behind a false guard is none. What `x` alone needs does not run there, and cannot fail there. In `x[<computed>] + 1` the check is inside the value and `x` stays. | `slices-m3.mjs` seed 3 scripts 503, 758, 790; `m3a-cases.txt` "R38" |
+| R39 | **A built-in variable of `ta` with a state, written as an argument, is hoisted ahead of the whole statement of the script's body** (`const temp_4 = ta.pvt("_ta3"); if (…) … else if (…) …`, DESIGN.md T113), also from an `else if`, its test, and an IIFE's statements: it runs on every bar. M2 stopped at the inner `if`; the values were wrong wherever another branch had run. | hand probe `j1`; `m3a-cases.txt` "R39"; `gen-order.mjs` |
+| R40 | **Whether an operand runs in every context is decided by names** (`reachesCall(writesCollection)` over `definitions`, `pine-request-expressions.ts:112-155, 276-284`). `for (const x of a)` gives `x` no definition, so the way does not lead from `x` to `a`; an IIFE that assigns a variable mentions it, so it leads to everything the variable is assigned. And unrelated things share names: `$stock_history_0` is the first value *each* function captures for its history, `__result` the value of every loop, a local called `sum` answers to `math.sum`. The Rust compiler asks twice, once following variables only and once everything a name may stand for; when the answers differ the script is refused (`of an expression whose locals share their names`). | `slices-m3.mjs` seed 23 scripts 562, 642; `m3a-cases.txt` "R40"; `slices-m3.mjs` compares the answer of every site |
+
+---
+
+## M12. Phase A as implemented (2026-12-22)
+
+### M12.1 Where it is
+
+| File | Content |
+|---|---|
+| `pine-sema/src/request.rs` | the call: arguments, the operand with what it hoists (`Step::Operand`), the columns plan, the shape for the limit; what is refused |
+| `pine-sema/src/slices.rs` | what each site runs: the cut, the pruning (`dead::Mode::Slice`), the other requests' values, the numbering and the history of the slice; the chart without the operands; which operands run everywhere (`Reach`) |
+| `pine-sema/src/dead.rs` | the pruning of §M1.6 as a mode of the chart's, and once more for the calls that cannot fail |
+| `pine-sema/src/fallible.rs` | which expressions cannot fail (§M8.5.3) |
+| `pine-sema/src/irwalk.rs` | walks over the IR, its renumbering |
+| `pine-vm/src/ir.rs`, `request.rs`, `interp.rs` | `RequestSite`, `Plan`, `Expr::Request`, `Step::Capture`; the trait `Requests`; the captured column (`Captured`); `Vm::capture` |
+| `pine-vm/src/bars.rs` | bars shared by runs (`Rc<BarData>`), the forming last bar in `barstate.*` |
+| `pine-request/src/lib.rs` | `RequestEnv`: datasets read once, symbols, the limit, the entries of a site, the run of a slice, the choice of the bar |
+| `pine-request/src/align.rs`, `periods.rs`, `market.rs` | the cursors of §M8.4; week and month ends, exchange days; `RequestProvider` |
+| `pine-host/src/main.rs`, `wire.rs`, `memory.rs` | blocking `read`s, bars as columns or rows, the memory limit |
+
+### M12.2 What it takes
+
+`request.security()` in a statement of the script body, not in a lazy operand:
+
+- symbol and timeframe: any string, also one that changes from bar to bar; `""`; the chart's
+  own dataset (a run of its own, or the chart's candles for a stateless operand, R32);
+  minutes, days, weeks and months, with any multiplier the site takes; a chart of any of
+  them;
+- `lookahead` on and off as written constants, `gaps_off`, `ignore_invalid_symbol` as a
+  literal; positional or named arguments;
+- an operand that is a number or a tuple of numbers: written out, returned by a function or
+  by a `ta.*`; everything the language core takes inside it and above it;
+- the value anywhere in the statement: an argument, an operator's operand, with a history.
+
+Refused, each with its place (`not supported yet: …`): a site in a function, a block or a
+lazy operand (phase B); bool, string, colour, object and collection operands,
+`security_lower_tf` (C); `gaps_on`, adjusted and synthetic tickers, `ECONOMICS:`, `FUND:`,
+seeds (D); `calc_bars_count` of the call or the declaration, more than 40 requests (E);
+an operand that needs another request, `dynamic_requests = false` (F); `time(tf)` (G);
+`currency`, the other `request.*`; an operand that calls a drawing function (the
+JavaScript engine's CE10057); a constant or a `ta` variable as the operand itself (R28);
+seconds and ticks; an argument that may fail and is not in a record of its own yet, left
+of a request in a `ta.*` call (`ta.sma(close[i], int(request…))`); a chart on the extended
+session. The rest is what the language core refuses.
+
+### M12.3 Decisions made on the way
+
+- **The slice is cut from the IR**, not from the syntax tree: the hoisted steps of a
+  statement are in the order of the generated JavaScript already, so "up to and including the
+  statement that evaluates the operand" is a prefix of statements and of the last one's
+  steps. An argument left of the request that may fail is hoisted ahead of it (R33).
+- **Another site's operand stays in the analysis** of a slice (`Step::Operand`), because the
+  guarded text keeps what it reads alive, errors included; it is dropped afterwards. A
+  request that stays in a slice (a kept call reads its value) is na there, or the
+  operand's value when that runs everywhere: decided at compile time, so no slice of
+  phase A makes a request.
+- **An operand that reaches a write to a collection runs in every context**
+  (`everywhere`), the chart included. The JavaScript engine follows names, so a script whose
+  answer depends on two things sharing one name is refused (R40).
+- **`Captured` keeps numbers in columns**, one per tuple slot, and turns a column into
+  values when something else comes by (`undefined` in a tuple).
+- **Dropping calls** (§M8.5.3): an abstract run of the slice finds which kinds of values, and
+  which few constants, every variable, parameter and result may be; a call goes when its
+  whole body cannot raise an error or be seen. The lengths of `ta.*` must be known whole
+  numbers (literals, inputs, arithmetic of them); a function is judged by all its calls.
+  `pine-host --keep-calls` turns it off; every generated script ran both ways.
+  Two sharings of §M8.5 are left for later: one run for several sites, identical requests.
+- **Bars as columns** (`tools/columns.cjs`): `{count, columns: {time, closeTime, open, high,
+  low, close, volume}, forming?}`, 64-bit little-endian floats in base64. The array of
+  objects is still read. Dates and prices are the bits Node has.
+- **Memory**: the process counts what it allocates (`memory.rs`) and stops at 2 GB
+  (`--memory-limit`): it answers the run with `not supported yet: a script that needs this
+  much memory` and ends with code 3; its host starts another. A read of more than 4 million
+  bars is refused before it is converted. The engine runs on a thread with 256 MB of stack.
+
+### M12.4 Checked
+
+All with one executable (sha256 `93c16dac9a5e56e1`…, the build of these sources), against the server's
+runtime 7dd613ec; the tables are in `tools/README.md` ("M3 的 A 期").
+
+- `fuzz-m3.mjs`: 2,100 scripts on two charts, 0 different, none different with every call kept; two new
+  seeds of 100 scripts on four charts, 0 different. About a tenth are refused.
+- `slices-m3.mjs`: 3,616 slices equal statement by statement, 0 different; the answer of
+  `everywhere` (R40) equal at every site.
+- `corpus-m3.mjs`: of 265 scripts of `testdata/` with a request 16 are taken, all equal.
+  `corpus-phase1.mjs`: 515 of 1,237 version 6 scripts taken, all equal.
+- M2 phases 1–8, 300 scripts each with traces: 0 different.
+- Speed, a daily chart on 60,000 one-minute bars: 1,195 → 109 ms with four requests and nothing
+  to drop, 12,325 → 150 ms with 26 calls the requests do not need. With every call kept Rust is
+  1.7–8.5 times as fast: the rest is the dropping (§M8.5.3). No script of a user was measured.
+
+**What the first round missed.** 2,100 generated scripts were equal while R36–R40 were still
+wrong; the comparison of the slices' text (L3) and hand-written cases found them. The generators
+hardly ever wrote such statements (counts in DESIGN.md §3, phases 4 and 6); they do now.

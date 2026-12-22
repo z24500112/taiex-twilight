@@ -16,7 +16,7 @@
 //   - the error text when either fails.
 // A Rust answer "not supported yet: ..." is a skip, not a difference.
 //
-//   node pine-rs/tools/diff-run.mjs [--rust-host <pine-host>] [--bars <spec>] [--show] <script.pine>...
+//   node pine-rs/tools/diff-run.mjs [--rust-host <pine-host>] [--runtime plain|server|<file>] [--bars <spec>] [--show] <script.pine>...
 //
 // <spec>: synthetic:<count>[:<seed>] (default synthetic:300:1), edge:<count>[:<seed>], capture:<file.json.gz>.
 // Used as a module by fuzz-phase1.mjs and corpus-phase1.mjs.
@@ -31,6 +31,7 @@ import {stripTypeScriptTypes} from 'node:module'
 const require = createRequire(import.meta.url)
 const {Oracle, defaultMarket} = require('./engine-oracle.cjs')
 const {encodeLine, decodeLine} = require('./node-engine.cjs')
+export const {runtimeOption} = require('./server-runtime.cjs')
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 
@@ -297,9 +298,9 @@ export function comparePrepare(js, rust) {
 // ---------------------------------------------------------------------------
 // Engines.
 
-export function engines({rustHost = defaultRustHost, raw = true, timing = true, trace = false, screen = true} = {}) {
-  const js = new Oracle({engine: 'js', raw, trace, screen})
-  const rust = new Oracle({engine: 'rust', rustHost, raw, timing, trace, screen})
+export function engines({rustHost = defaultRustHost, runtime, rustArgs, raw = true, timing = true, trace = false, screen = true} = {}) {
+  const js = new Oracle({engine: 'js', runtime, raw, trace, screen})
+  const rust = new Oracle({engine: 'rust', rustHost, rustArgs, raw, timing, trace, screen})
   return {js, rust, close() { js.close(); rust.close() }}
 }
 
@@ -318,6 +319,7 @@ async function main() {
   const option = name => { const i = args.indexOf(name); return i < 0 ? undefined : args.splice(i, 2)[1] }
   const flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1) }
   const rustHost = path.resolve(option('--rust-host') ?? defaultRustHost)
+  const runtime = await runtimeOption(option('--runtime'))
   const spec = option('--bars') ?? 'synthetic:300:1'
   const verbose = flag('--show')
   if (!args.length) {
@@ -325,7 +327,7 @@ async function main() {
     process.exit(2)
   }
   const bars = barsFromSpec(spec)
-  const pair = engines({rustHost})
+  const pair = engines({rustHost, runtime})
   let different = 0
   try {
     for (const file of args) {

@@ -1012,8 +1012,8 @@ impl Lowering {
                 ));
             }
         }
-        let index = (names.len() == 2).then(|| self.new_local());
-        let value = self.new_local();
+        let index = (names.len() == 2).then(|| self.new_local(&names[0].text));
+        let value = self.new_local(&names[names.len() - 1].text);
         let loop_body = self.nested(|me| {
             me.push_scope(storage, "for");
             let bound: Vec<(&ast::Name, u32, Ty)> = match index {

@@ -18,24 +18,29 @@ use std::fmt;
 use std::rc::Rc;
 
 use pine_syntax::ast;
-use pine_vm::ir::Declaration;
+use pine_vm::ir::{Declaration, Setting};
 use pine_vm::Program;
 
 mod collections;
 mod control;
 mod dead;
+mod fallible;
 pub mod front;
 mod func;
+mod irwalk;
 mod lower;
 mod order;
 mod outputs;
 mod reassoc;
+mod request;
 mod settings;
+mod slices;
 mod ta;
 mod udt;
 mod walk;
 
 pub use reassoc::reassociate;
+pub use slices::Options;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum CompileError {
@@ -109,6 +114,11 @@ pub fn detect_version(source: &str) -> Option<u64> {
 
 /// Compiles a script. `source` is the text the host sent.
 pub fn compile(source: &str) -> Result<Program, CompileError> {
+    compile_with(source, Options::default())
+}
+
+/// [`compile`] with the requests compiled as `options` say.
+pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileError> {
     let (source, tree) = parsed(source)?;
     let front = match front::check(&tree.body) {
         Ok(front) => Rc::new(front),
@@ -116,10 +126,20 @@ pub fn compile(source: &str) -> Result<Program, CompileError> {
     };
     // The sandbox's validation of the generated JavaScript.
     if let Some(message) = &front.undeclared {
-        return Err(CompileError::Error(message.clone()));
+        return Err(rules_first(
+            &tree.body,
+            CompileError::Error(message.clone()),
+        ));
     }
-    let mut lowered = lower_settled(&tree.body, frames_on(&source), &front)?;
-    dead::remove_dead_code(&mut lowered);
+    let mut lowered = lower_settled(&tree.body, frames_on(&source), &front)
+        .map_err(|e| rules_first(&tree.body, e))?;
+    #[cfg(debug_assertions)]
+    {
+        let differs = slices::history_differs(&lowered);
+        assert!(differs.is_empty(), "history of {differs:?}");
+    }
+    slices::check(&lowered)?;
+    dead::remove_dead_code(&mut lowered, dead::Mode::Chart);
     // `requirePinePlotLimit` (`web/src/pine-plot-budget.ts`).
     if front.plot_count > PLOT_LIMIT {
         return Err(CompileError::Error(format!(
@@ -136,6 +156,22 @@ pub fn compile(source: &str) -> Result<Program, CompileError> {
         max_labels_count: lowered.decl.max_labels_count,
         ..host
     };
+    if !lowered.requests.is_empty() {
+        let refused = |feature: &str| {
+            Err(CompileError::Unsupported {
+                feature: feature.into(),
+                line: lowered.requests[0].line,
+                column: lowered.requests[0].column,
+            })
+        };
+        if lowered.decl.setting("dynamic_requests") == Some(&Setting::Bool(false)) {
+            return refused("request.security() with dynamic_requests = false");
+        }
+        if matches!(lowered.decl.setting("calc_bars_count"), Some(Setting::Num(n)) if *n > 0.0) {
+            return refused("request.security() with calc_bars_count");
+        }
+        slices::build(&mut lowered, options, &slices::words(&tree.body))?;
+    }
     Ok(lowered)
 }
 
@@ -156,9 +192,11 @@ pub fn prepare(source: &str) -> Result<Declaration, CompileError> {
         Ok(front) => {
             let front = Rc::new(front);
             let lowered = match &front.undeclared {
-                Some(_) => Ok(()),
-                None => lower_settled(&tree.body, frames_on(&source), &front).map(|_| ()),
-            };
+                Some(message) => Err(CompileError::Error(message.clone())),
+                None => lower_settled(&tree.body, frames_on(&source), &front)
+                    .and_then(|lowered| slices::check(&lowered)),
+            }
+            .map_err(|e| rules_first(&tree.body, e));
             match lowered {
                 Ok(()) | Err(CompileError::Error(_)) => {
                     Ok(settings::declaration(&source, Some(&front.analysis)))
@@ -168,6 +206,34 @@ pub fn prepare(source: &str) -> Result<Declaration, CompileError> {
         }
         Err(front::Fail::Other(_)) => Ok(settings::declaration(&source, None)),
         Err(fail) => Err(refused(fail)),
+    }
+}
+
+/// An error of the generated program, in a script where the rules of requests
+/// (`pine-request-rules.ts`), which the JavaScript engine checks first, may
+/// find a drawing in a request's arguments (CE10057, [`slices::check`]).
+/// Which of the two it reports is not worked out: refused (R37).
+fn rules_first(body: &[ast::Stmt], error: CompileError) -> CompileError {
+    if !matches!(error, CompileError::Error(_)) {
+        return error;
+    }
+    let (mut request, mut draws) = (None, false);
+    walk::expressions(body, &mut |e| match &e.kind {
+        ast::ExprKind::Call { callee, .. } => {
+            if lower::callee_name(callee).as_deref() == Some("request.security") {
+                request = request.or(Some(e.pos));
+            }
+        }
+        ast::ExprKind::Ident { name, .. } => draws |= name == "label",
+        _ => {}
+    });
+    match request {
+        Some(pos) if draws => CompileError::Unsupported {
+            feature: "request.security() in a script with drawings and another error".into(),
+            line: pos.line,
+            column: pos.column,
+        },
+        _ => error,
     }
 }
 

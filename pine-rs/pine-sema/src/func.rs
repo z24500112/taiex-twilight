@@ -416,6 +416,7 @@ impl Lowering {
             let (param, arg) = (&params[k], &bound[k]);
             let (value, ty) = match arg {
                 Some(arg) => {
+                    let before = self.loose;
                     let value = reassociate(&arg.value);
                     let (v, ty) = if logical_root(&value) {
                         self.logical_argument(&value, cx)?
@@ -434,6 +435,7 @@ impl Lowering {
                         v if cx.lazy => v,
                         v => Expr::Temp(self.temp(v, node_id(&arg.value))),
                     };
+                    self.loose = before;
                     (v, ty)
                 }
                 None => {
@@ -602,8 +604,13 @@ impl Lowering {
 
     /// The sandbox validates the functions nothing calls too: their bodies
     /// are lowered once the program is made, for the errors it would find
-    /// (§4 T143). Whatever is not supported in them is never run.
-    pub(crate) fn probe_uncalled(&mut self) {
+    /// (§4 T143). Whatever is not supported in them is never run, except the
+    /// histories where the transformer may leave a name bare, which the
+    /// sandbox refuses too: `(x[1])[2]`, `(c ? x : y)[1]` (R31), and names
+    /// nothing declares (`T.new()` of no type). The script is refused for
+    /// those.
+    pub(crate) fn probe_uncalled(&mut self) -> Result<(), CompileError> {
+        let mut refused = Ok(());
         let mut uncalled: Vec<(String, Rc<Declared>)> = self
             .funcs
             .declared
@@ -635,7 +642,35 @@ impl Lowering {
                 })
                 .collect();
             let pos = declared.decl.name.pos;
-            let _ = self.specialize((&name, 0), &declared, types, None, pos);
+            match self.specialize((&name, 0), &declared, types, None, pos) {
+                Err(CompileError::Unsupported {
+                    feature,
+                    line,
+                    column,
+                }) if feature == "the history of a history"
+                    || feature == "the history of a conditional expression"
+                    || feature.starts_with("the name ")
+                    || feature.strip_suffix(".new()").is_some_and(|t| {
+                        !matches!(
+                            t,
+                            "line"
+                                | "box"
+                                | "table"
+                                | "polyline"
+                                | "linefill"
+                                | "chart.point"
+                                | "ticker"
+                        )
+                    }) =>
+                {
+                    refused = Err(CompileError::Unsupported {
+                        feature,
+                        line,
+                        column,
+                    });
+                }
+                _ => {}
+            }
             if self.sandbox.is_some() {
                 break;
             }
@@ -644,10 +679,17 @@ impl Lowering {
         self.sites.truncate(kept.1);
         self.temps = kept.2;
         self.locals = kept.3;
+        self.local_names.truncate(kept.3 as usize);
+        self.parameter_names
+            .retain(|(slot, _)| (*slot as usize) < self.slots.len());
         self.funcs.calls = kept.4;
         self.funcs.lowered.truncate(kept.5);
         self.ta_states = kept.6;
         debug_assert_eq!(self.udts.infos.len(), kept.7);
+        if self.sandbox.is_some() {
+            return Ok(());
+        }
+        refused
     }
 
     fn enter_function(&mut self, declared: &Declared, func: u32) -> Saved {
@@ -705,6 +747,8 @@ impl Lowering {
             let mut params = Vec::with_capacity(decl.params.len());
             for (k, (p, ty)) in decl.params.iter().zip(types).enumerate() {
                 let slot = me.new_slot(format!("$argument_{k}"), SlotKind::Let);
+                me.parameter_names
+                    .push((slot, Rc::from(p.name.text.as_str())));
                 let annotated = p.ty.as_deref().and_then(|t| me.annotation_ty(t));
                 let key = me.binding_key(&p.name.text);
                 me.learnt.insert(key.clone(), *ty);

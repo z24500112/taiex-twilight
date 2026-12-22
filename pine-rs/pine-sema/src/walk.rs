@@ -73,7 +73,7 @@ fn own_expressions(s: &Stmt) -> Vec<&Expr> {
 }
 
 /// The statement blocks a statement holds.
-fn child_blocks(s: &Stmt) -> Vec<&[Stmt]> {
+pub(crate) fn child_blocks(s: &Stmt) -> Vec<&[Stmt]> {
     match &s.kind {
         StmtKind::If(i) => {
             let mut out: Vec<&[Stmt]> = vec![&i.then];

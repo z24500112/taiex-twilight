@@ -265,7 +265,10 @@ Rules (`PTS/transpiler/transformers/ExpressionTransformer.ts`,
    `plot`, …) and their argument records are hoisted ahead of the statement
    that contains them, left to right, inner calls first. Inside a call's
    arguments the order is `transformFunctionArgument`'s
-   (`ExpressionTransformer.ts:1002-1225`): the nested expressions of an
+   (`ExpressionTransformer.ts:1002-1225`): every argument's record is
+   taken before the calls of the next argument (`math.max(f(close),
+   ta.sma(array.size(a), 3))` runs `f`, then `ta.sma`: *corrected in M3*,
+   `DESIGN-M3.md` R36, `Lowering::placed`), and the nested expressions of an
    argument are transformed before the calls at its own level, so
    `math.max(math.abs(c) - (math.floor(o) - 1), 1)` hoists `math.floor`
    before `math.abs`; a constant getter written as an argument itself
@@ -996,7 +999,8 @@ host's own `lastBarLabels` (`web/src/pine-last-labels.ts`).
 
 ### 1.13 request.security (high level; milestone M3)
 
-Detailed in `DESIGN-M3.md`, which decides where the two differ.
+Detailed in `DESIGN-M3.md`, which decides where the two differ; its §M12 describes what
+is implemented (phase A: requests in the script body).
 
 - Lowering: the requested expression becomes
   `const pN = request.param(expr, undefined, $$.id + 'pN')`, a record in the
@@ -1093,7 +1097,7 @@ pine-syntax                                (none)
 pine-vm      → pine-num                    values, IR, interpreter
 pine-std     → pine-vm, pine-num           built-ins + their catalogue
 pine-draw    → pine-vm, pine-std           outputs, drawings, model
-pine-request → pine-vm                     M3
+pine-request → pine-vm, pine-std           M3 (syminfo.*, timeframes)
 pine-sema    → pine-syntax, pine-vm, pine-std, pine-draw   (IR types, catalogues)
 pine-host    → all of the above
 ```
@@ -1106,7 +1110,7 @@ pine-host    → all of the above
 | `pine-vm` | The IR types, `Value`, series storage, frames and call paths, the interpreter loop, the bar loop, runtime errors (message format), loop guards, the trace hook used by the comparison harness. |
 | `pine-std` | Built-ins: `ta.*`, `math.*`, `str.*`, `array/map/matrix.*`, `color.*`, `na/nz/fixnan/int/float/bool/string`, time and calendar functions, `input.*` (defaults and supplied values), `syminfo/timeframe/barstate/chart` variables, `runtime.error`, `log.*`. Also the **catalogue**: each built-in's signature(s), qualifiers, purity class (for dead-code removal), hoisting class, and the shape of its per-site state. |
 | `pine-draw` | Output side: `plot*`, `bgcolor`, `fill`, `hline`, `alertcondition`, label/line/box/table/polyline/linefill objects with their limits and collection (`max_labels_count + 5`), and the model serialisation the host reads (§1.12). |
-| `pine-request` | M3: `request.security` and friends, secondary runs, slices. M2 defines only the trait the VM calls. |
+| `pine-request` | M3: `request.security` and friends: datasets, secondary runs, alignment (`DESIGN-M3.md` §M12). The VM defines the trait it calls (`pine_vm::Requests`); the slices are compiled by `pine-sema`. |
 | `pine-host` | The process: the same JSON messages as the worker (`execute` with bars and symbol info → `read`s → `model`, `screener`, `context` answers), so `pine-rs/tools/capture-engine.cjs` captures replay against it; plus a batch mode for the comparison harness. |
 
 The IR lives in `pine-vm` (`pine_vm::ir`); sema depends on `pine-vm` and on the
@@ -1555,6 +1559,15 @@ skipped with a reason, and the skip count is reported per phase.
   `break`, `continue` or another loop, `na()` in a `for` header (T85), a
   computed history offset or `time[k]` as a lazy argument in a function's
   own `return` (T84).
+- **Corrected in M3 phase A** (`DESIGN-M3.md` R36): an argument that calls a
+  user function ran *after* the calls hoisted out of the arguments to its
+  right, unless the callee's `param` was the plain one (`str.*`, `color.*`,
+  `array.*`). With a function that writes an array or logs, `math.max(f(x),
+  ta.sma(array.size(a), 3))` gave wrong values on the chart itself.
+  `gen-phase4.mjs` cannot write such a script (no arrays, no `ta.*`, no logs:
+  its functions have no effect another argument sees); `gen-phase6.mjs` can,
+  but did so in 2 of 3,000 scripts. `tools/gen-order.mjs`, at the end of its
+  scripts and of those of phases 7 and 8, now does in almost half of them.
 
 ### Phase 5: types, objects, strings, colours
 
@@ -1671,6 +1684,14 @@ skipped with a reason, and the skip count is reported per phase.
   type checker would refuse (T122), `ta.mode`/`ta.percentrank` of a
   fractional length (T120), `ta.vwap` sessions in a time zone other than
   UTC, `UTC±h[:mm]` and `Asia/Taipei` from 1980 (T125).
+- **Corrected in M3 phase A** (`DESIGN-M3.md` R39): a built-in variable with a
+  state as an argument (`ta.sma(ta.pvt, 2)`, T113) inside an `else if` of the
+  script's body, in its test, or in the statements of an if or switch value
+  was hoisted only as far as the inner `if`, so it missed the bars of the
+  other branches: wrong values on the chart itself, since phase 7 made the
+  hoisting. `gen-phase6.mjs` put one into such a chain in 9 of 3,000 scripts,
+  and no recorded run found the difference;
+  `tools/gen-order.mjs` now does in a sixth of them.
 
 ### Phase 7: outputs and the notification contract
 
@@ -1940,7 +1961,7 @@ Probed with `pine-rs/tools/dump-transpiled.mjs` and the fuzzer
 | T81 | Captures and `stockFunctionParameter` copy the source's `beforeStart === false` (a bool series), and a capture of a global that does not exist yet is `undefined`. | `pine-execution-build.ts:140-145` |
 | T82 | **The constant checks see function bodies**: `p / 0.0` inside a function is `Division by zero` at compile time, whether or not the function is called. | fuzzer |
 | T83 | **A switch statement's arm returning a history record** (`0 => (v0 - p)[1]`, the arm's last statement, its value discarded) keeps the names of the record's expression bare: the sandbox refuses the program with `Undeclared identifier "v0"` (the first variable; built-in series, loop counters and parameters are declared JavaScript names). Not for a switch statement directly in a function's body (probe) or directly in an arm of such a switch, recursively (`seed 127` of the phase-5 fuzzer; one in an `if` or a loop inside a function is refused like at the top level), nor for one inside an IIFE — a loop value, a tuple-valued `if` — while a declaration-form `if` value still is (large comparison `seed 5` script 373), nor below an operator (`(v0 + close)[1] * 2`). In the same arms `x[i]` of a name with a tagged offset (`close[bar_index % 2]`, `v[na]`) stays a computed member: `dynamic computed member access is not allowed`. Found by the phase-4 fuzzer, applies to the script body as well. | probes; fuzzer |
-| T84 | **A function's own `return` expression is transformed twice** (the last statement's value, not a branch's, and every returned tuple literal; a last-statement `switch` is `return (() => {…})()`, so all of it — selector, arms' blocks and values — is walked twice, while a `switch` inside an `if` branch is not; found by the phase-5 fuzzer, `seed 76` script 13; the arguments of a `T.new(...)` there, inline in `?.new?.(…)`, read `x[k]` of a parameter or a price series as `$.get($.get(x, 0), k)`, the current value, while a global's and a local's history stay, `seed 171`; a global passed as is is captured only outside a hoisted record's expression — `color.param(c ? g(1, a) : x)` keeps `a`, `seed 201`): the `param` calls left inline in lazy operands (`p > 1 ? nz(p[5]) : 0`, the right side of `and`, the arguments of a lazy user call) get their JavaScript names wrapped again, `nz($.param($.get(p, 0), 5, …))`: the history of a *parameter* or of a *built-in series* (`close[2]`, `bar_index[2]`) is then a record of its current value, taken only when that operand is evaluated, read `k` back (`na(p[1])` there is NaN: `na.param` of a value); `$.get(undefined, 0)` replaces the missing offset, so a global passed as is (`nz(v0)`) is captured, while `bar_index` is not. Variables (`$.let`/`$$.let` members) keep their own history. A computed offset there is refused. | probes; fuzzer |
+| T84 | **A function's own `return` expression is transformed twice** (the last statement's value, not a branch's, and every returned tuple literal; a last-statement `switch` is `return (() => {…})()`, so all of it — selector, arms' blocks and values — is walked twice, while a `switch` inside an `if` branch is not; found by the phase-5 fuzzer, `seed 76` script 13; the arguments of a `T.new(...)` there, inline in `?.new?.(…)`, read `x[k]` of a parameter or a price series as `$.get($.get(x, 0), k)`, the current value, while a global's and a local's history stay, `seed 171`; a global passed as is is captured only outside a hoisted record's expression — `color.param(c ? g(1, a) : x)` keeps `a`, `seed 201`): the `param` calls left inline in lazy operands (`p > 1 ? nz(p[5]) : 0`, the right side of `and`, the arguments of a lazy user call) get their JavaScript names wrapped again, `nz($.param($.get(p, 0), 5, …))`: the history of a *parameter* or of a *built-in series* (`close[2]`, `bar_index[2]`) is then a record of its current value, taken only when that operand is evaluated, read `k` back (`na(p[1])` there is NaN: `na.param` of a value); `$.get(undefined, 0)` replaces the missing offset, so a global passed as is (`nz(v0)`) is captured, while `bar_index` is not. Variables (`$.let`/`$$.let` members) keep their own history. A computed offset there is refused. *M3*: below the root of a lazy argument a history `x[k]` is the current value too, and nothing inside a hoisted record is walked twice (`DESIGN-M3.md` R29; `Lowering::walked_twice`). | probes; fuzzer |
 | T85 | **Calls of `na`, `nz`, `int`, `float`, `bool` in a `for` header** are written `$.get(int, 0)(…)`: dead-code removal cannot see into them, so the loop is never removed (and keeps alive what it reads), and `na(x)` there throws `$.get(...) is not a function` (refused). `while` conditions are not affected. | probes; fuzzer |
 
 ### 4.9 Types, objects, strings, colours (found in M2 phase 5)
@@ -1992,7 +2013,7 @@ met.
 | # | Trap | Source |
 |---|---|---|
 | T112 | **`stockValidatePineStrings` walks the whole tree** (stage 6, after the type checks): a `str.repeat` whose `repeat` — the named argument, else the second positional one — is a negative number literal or `-literal` is CE10039 (no position) even in a function or method that is never called, or in a field default. The Rust check runs once lowering succeeded (`check_string_repeats`, `lib.rs`); it no longer happens in `builtin_checks` (phase-5 fuzzer `seed 55` script 18). | `web/pine-strings-build.ts:127-153`; fuzzer |
-| T113 | **A built-in variable of `ta` written as an argument itself** (`ta.sma(ta.accdist, 3)`, `nz(ta.pvt)`, `plot(ta.obv)`) is hoisted with the site's key (`const temp_1 = ta.accdist("_ta0")`), out of lazy operands, blocks, loops, IIFEs **and function bodies** to the script body's statement that encloses it (it runs on every bar that statement runs); anywhere else it is `ta.accdist()` in place, whose state is the script's single key (`"accdist"`, `"nvi"`, `"pvi"`, `"pvt"`, `"wad"`, `"vwap_0"`). `ta.obv` ignores the key: one state for the whole script. The Rust engine refuses a stateful one inside an argument's expression (`ta.sma(ta.wad * 2, 3)`); `ta.tr`, `ta.iii`, `ta.wvad` have no state (phase-6 fuzzer `seed 61` scripts 145, 190). Since M2 phase 7 the hoisting itself is implemented: out of a block, an IIFE or a lazy operand the call joins the enclosing script-body statement's prelude (`Lowering::main_hoists`, after the steps already there: once a bar, before a loop, whether the block runs or not); out of a function body it goes into a statement standing at the function's declaration (`function_hoists`, filled when the body is lowered at its first call; one script-body state per lowered body, as each clone of `resolvePineOverloads` has its own site). | probes; fuzzer |
+| T113 | **A built-in variable of `ta` written as an argument itself** (`ta.sma(ta.accdist, 3)`, `nz(ta.pvt)`, `plot(ta.obv)`) is hoisted with the site's key (`const temp_1 = ta.accdist("_ta0")`), out of lazy operands, blocks, loops, IIFEs **and function bodies** to the script body's statement that encloses it (it runs on every bar that statement runs); anywhere else it is `ta.accdist()` in place, whose state is the script's single key (`"accdist"`, `"nvi"`, `"pvi"`, `"pvt"`, `"wad"`, `"vwap_0"`). `ta.obv` ignores the key: one state for the whole script. The Rust engine refuses a stateful one inside an argument's expression (`ta.sma(ta.wad * 2, 3)`); `ta.tr`, `ta.iii`, `ta.wvad` have no state (phase-6 fuzzer `seed 61` scripts 145, 190). Since M2 phase 7 the hoisting itself is implemented: out of a block, an IIFE or a lazy operand the call joins the enclosing script-body statement's prelude (`Lowering::main_hoists`, after the steps already there: once a bar, before a loop, whether the block runs or not); out of a function body it goes into a statement standing at the function's declaration (`function_hoists`, filled when the body is lowered at its first call; one script-body state per lowered body, as each clone of `resolvePineOverloads` has its own site). *M3*: the `if` of an `else if` and the statements of an IIFE are inside that statement too (`DESIGN-M3.md` R39; `Lowering::nesting`). | probes; fuzzer |
 | T114 | **`ta.param`** passes a variable's, a parameter's or a price series' `Series` itself (no entry capture in functions, unlike `$.param`); a written offset makes a view whose `beforeStart` is NaN; a computed one is `$.stockHistoryOffset(...)` hoisted apart (a dead-code unit of its own, T79) whose value is passed as is (`ta.param(close, temp)`: na is the series itself, a fraction a view that `get` truncates); the history of a literal `(1.5)[k]` is `ta.param(1.5, k)`, a record of it; anything else (strings and booleans included) is a record with NaN `beforeStart`. In the lazy operands of a function's own `return` (walked twice, T84) a parameter or a price series is `ta.param($.get(x, 0), k)`: a record of its current value, viewed `k` back. `time`/`time_close` are `time.__value` (refused), `last_bar_index`/`last_bar_time` too. | probes |
 | T115 | **`ta.change(bool)` is typed float by the `?:` check** (`Cannot call "operator ?:" with argument "expr0"=…`), while `typeOf` gives the source's type (`momentumCall`): the Rust static type is float, so a condition made of it is refused (phase-6 fuzzer `seed 6` script 14). | fuzzer |
 | T116 | **`c := color.new(c, t)` folds**: `pine-booleans.ts` scans an assignment's value before it marks the target written, so the tint folding of T89 still sees `c` constant there (only later uses see it `series`). The ported walk of phase 8 does the same (phase-6 fuzzer `seed 6` script 27). | fuzzer |
@@ -2043,7 +2064,7 @@ snippets of each are in `pine-host/tests/phase8-cases.txt`.
 | # | Trap | Source |
 |---|---|---|
 | T142 | **Names nothing declares** are left bare by the transformer; the sandbox that validates the generated program refuses it with `Undeclared identifier "x"` — no position, no `Failed to transpile` — whether or not the code runs, before the plot budget. What the generated program declares itself (functions, parameters, loop counters, the locals of IIFEs) passes there and fails at run time where it is out of scope (`x is not defined`): refused as not modelled, as is a name in a history offset, a default, an assignment's target or an argument of `T.new` (`?.new?.($.let.foo)`: undefined, accepted). `true := x` fails in the JavaScript parser first (`Assigning to rvalue (4:0)`, a position of the generated code): refused before any name is looked up. | `f2` in the bundle; probes |
-| T143 | **A field of a history or of a call's result as a function's own value** (`f() => o[1].a`, also in a branch of the last `if`) is returned as bare JavaScript: `$.stockObjectReceiver(o[1], 'T.a').a`. A variable or type in it is undeclared for the sandbox, a computed offset is `dynamic computed member access is not allowed`, a parameter `p[1]` is `undefined` (the na object's error). The same for `o[1].a := v` and `q[1] := v` anywhere (`q[0] := v` assigns `q`). Functions nothing calls count too. Not in an IIFE's or a `switch`'s value, a loop's tail, an operator or a declaration. | phase-6 fuzzer `seed 611` script 24; probes |
+| T143 | **A field of a history or of a call's result as a function's own value** (`f() => o[1].a`, also in a branch of the last `if`) is returned as bare JavaScript: `$.stockObjectReceiver(o[1], 'T.a').a`. A variable or type in it is undeclared for the sandbox, a computed offset is `dynamic computed member access is not allowed`, a parameter `p[1]` is `undefined` (the na object's error). The same for `o[1].a := v` and `q[1] := v` anywhere (`q[0] := v` assigns `q`). Functions nothing calls count too. Not in an IIFE's or a `switch`'s value, a loop's tail, an operator or a declaration. *M3*: `(x[1])[2]`, `(c ? x : y)[1]` and `T.new()` of no type in a function nothing calls: refused (`DESIGN-M3.md` R31). A `var` in a block beside a plain variable of its name around it does not compile (R34). | phase-6 fuzzer `seed 611` script 24; probes |
 | T144 | **The result of a loop used as a value.** `x := for …` registers the IIFE's `__result` as a variable of the scope (`$.let.glb1___result`, set to NaN before the loop); every later loop value of that scope (and of scopes in it) writes and returns that variable instead of its own, *without* setting it to NaN first: `z = while false …` after it gives the earlier loop's value, from the bar before too. A `var` declaration's loop stops at the first value: `_$0 = {value: v}; break`, in every branch of a last `if`, with a nested loop's value as its value; a plain loop ending in an `if` or a loop is NaN. A loop value whose body ends in `break` is a syntax error of the generated program (refused). | probes |
 | T145 | **Points past the last bar.** A plot whose offset is positive has points after the last bar; `placeFuturePlots` gives them the times of the exchange's next sessions, which the worker reads from the host (`calendar`), running the script again. Refused at run time (`a plot offset past the last bar`) until the reads exist (M3); the comparison harness answers no reads, so its JavaScript run shows evenly spaced times instead. | `pine-worker.ts:79-108`; probe |
 | T146 | **Inputs.** A constant default is written into the call by the analysis (`inlineDefval`), the call's id is `in_N` (sites in source order, an input inside a specialised function once per copy); typed inputs evaluate their arguments once and keep them (`_inputOptionsCache`), `input()` and `input.source()` every bar; `input.color` sends the opacity through whole percents (`#AA` → `#AB`); `active` is evaluated last and recorded per id (`stockInputActivity` → `inputs[].pineActive` of the model). An input in the branch a constant `?:` never takes has no site. `input.*` calls are effects for dead code and keep what their arguments read. | `ax`, `$i`, `Fs`, `d0`, `pine-worker-build.ts:397-430`; probes |

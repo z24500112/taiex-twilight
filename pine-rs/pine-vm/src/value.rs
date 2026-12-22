@@ -218,6 +218,11 @@ impl JsStr {
         self.text.is_empty()
     }
 
+    /// The same text in the same place (quicker than comparing it).
+    pub fn same(&self, other: &JsStr) -> bool {
+        Rc::ptr_eq(&self.text, &other.text)
+    }
+
     /// `length`: UTF-16 code units.
     pub fn utf16_len(&self) -> usize {
         self.utf16

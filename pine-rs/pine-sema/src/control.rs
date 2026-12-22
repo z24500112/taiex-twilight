@@ -861,7 +861,7 @@ impl Lowering {
                         ));
                     }
                     let (e, _) = me.expr(&reassociate(d), Cx::STATEMENT)?;
-                    Some((me.new_local(), e))
+                    Some((me.new_local(""), e))
                 }
                 None => None,
             };
@@ -1180,7 +1180,7 @@ impl Lowering {
             }
             None => (None, Ty::Int),
         };
-        let counter = self.new_local();
+        let counter = self.new_local(&f.var.text);
         let ty = if from_ty == Ty::Int && step_ty == Ty::Int {
             Ty::Int
         } else {
@@ -1284,7 +1284,7 @@ impl Lowering {
         };
         let mut tails = Tails::default();
         let body = self.iife(Storage::Local, |me| {
-            let result = me.new_local();
+            let result = me.new_local("__result");
             let mut body = Body::default();
             let initial = if var_init { Value::Undef } else { Value::NA };
             let value = Expr::Const(initial);
@@ -1522,8 +1522,69 @@ impl Lowering {
                 );
             }
         }
+        // `[a, b] = request.security(...)` (M3, `request.rs`).
+        if let ExprKind::Call { callee, args, .. } = &reassociated.pinets_node().kind {
+            if self.is_security(callee) {
+                let (expr, types) =
+                    self.security_tuple(reassociated.pinets_node(), args, Cx::STATEMENT)?;
+                if types.len() != arity {
+                    return Err(unsupported(
+                        "a tuple of another size than request.security() gives",
+                        t.init.pos,
+                    ));
+                }
+                return self.finish_tuple(
+                    t,
+                    stmt,
+                    body,
+                    Valued::plain((expr, Ty::Unknown)),
+                    vec![types],
+                );
+            }
+        }
         // `[a, b] = f(x)`: the function returns `[[a, b]]`.
-        let user = match &init.kind {
+        let user = self.tuple_call(init)?;
+        let (v, literals) = if let Some(call) = user {
+            let Some(types) = call.tuple else {
+                return Err(unsupported(
+                    "a tuple from a function that returns no tuple",
+                    t.init.pos,
+                ));
+            };
+            (Valued::plain((call.expr, Ty::Unknown)), vec![types])
+        } else {
+            if !matches!(
+                init.kind,
+                ExprKind::If(_)
+                    | ExprKind::Switch(_)
+                    | ExprKind::ForRange(_)
+                    | ExprKind::While(_)
+                    | ExprKind::ForIn(_)
+            ) {
+                return Err(unsupported("a tuple from this expression", t.init.pos));
+            }
+            let saved = self.tuple_types.replace(Vec::new());
+            let v = self.value(init, Cx::STATEMENT, false);
+            let literals = std::mem::replace(&mut self.tuple_types, saved).unwrap_or_default();
+            (v?, literals)
+        };
+        if v.raw {
+            return Err(unsupported(
+                "a tuple from a built-in series returned by a switch or if",
+                t.init.pos,
+            ));
+        }
+        self.finish_tuple(t, stmt, body, v, literals)
+    }
+
+    /// The call of a function or method of the script, as the value of a
+    /// tuple declaration or the operand of a request; `None` for any other
+    /// expression.
+    pub(crate) fn tuple_call(
+        &mut self,
+        init: &ast::Expr,
+    ) -> Result<Option<crate::func::Call>, CompileError> {
+        Ok(match &init.kind {
             ExprKind::Call { callee, args, .. } => {
                 let member = match &callee.pinets_node().kind {
                     ExprKind::Member { object, property } => Some((object, property)),
@@ -1556,38 +1617,7 @@ impl Lowering {
                 }
             }
             _ => None,
-        };
-        let (v, literals) = if let Some(call) = user {
-            let Some(types) = call.tuple else {
-                return Err(unsupported(
-                    "a tuple from a function that returns no tuple",
-                    t.init.pos,
-                ));
-            };
-            (Valued::plain((call.expr, Ty::Unknown)), vec![types])
-        } else {
-            if !matches!(
-                init.kind,
-                ExprKind::If(_)
-                    | ExprKind::Switch(_)
-                    | ExprKind::ForRange(_)
-                    | ExprKind::While(_)
-                    | ExprKind::ForIn(_)
-            ) {
-                return Err(unsupported("a tuple from this expression", t.init.pos));
-            }
-            let saved = self.tuple_types.replace(Vec::new());
-            let v = self.value(init, Cx::STATEMENT, false);
-            let literals = std::mem::replace(&mut self.tuple_types, saved).unwrap_or_default();
-            (v?, literals)
-        };
-        if v.raw {
-            return Err(unsupported(
-                "a tuple from a built-in series returned by a switch or if",
-                t.init.pos,
-            ));
-        }
-        self.finish_tuple(t, stmt, body, v, literals)
+        })
     }
 
     /// The tuple slot and the declared names of a tuple declaration.

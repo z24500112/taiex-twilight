@@ -31,7 +31,7 @@ pub type FuncId = u32;
 pub const DYNAMIC_HISTORY: u32 = 5000;
 
 /// A compiled script.
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct Program {
     pub main: Body,
     /// Series stores: variables (`$.let.glb1_x`, `$.var.if2_c`), records
@@ -43,6 +43,11 @@ pub struct Program {
     pub temps: u32,
     /// Number of JavaScript locals.
     pub locals: u32,
+    /// What the generated JavaScript calls each local, and each parameter
+    /// (`$argument_k` here): parts of the engine tell names apart, not
+    /// variables. Empty: a local only the Rust program has.
+    pub local_names: Vec<Rc<str>>,
+    pub parameter_names: Vec<(SlotId, Rc<str>)>,
     /// The script's declaration (`indicator(...)`), folded.
     pub decl: Declaration,
     /// The names of the market's values the script reads ([`Expr::Env`]).
@@ -64,6 +69,50 @@ pub struct Program {
     /// (`context.taState["_taN"]`, DESIGN.md §2.7), and of the built-in
     /// variables every path shares (`ta.obv`, §4 T27).
     pub ta_states: u32,
+    /// The sites of `request.security()` (M3, `DESIGN-M3.md` §M8.1), by
+    /// [`Expr::Request`]'s index. A slice has none.
+    pub requests: Vec<RequestSite>,
+}
+
+/// One written `request.security()` call.
+#[derive(Debug, Default, Clone)]
+pub struct RequestSite {
+    /// `barmerge.gaps_on` (refused so far), `barmerge.lookahead_on`.
+    pub gaps: bool,
+    pub lookahead: bool,
+    /// `ignore_invalid_symbol = true`: an unknown symbol (status 404) is na.
+    pub ignore_invalid: bool,
+    /// The number of values of a tuple; `None`: one value.
+    pub width: Option<usize>,
+    /// What the limit of 40 requests counts the site as: the shape of an
+    /// operand of candles and literals, else the site itself (§M5.4).
+    pub quota: Rc<str>,
+    /// The operand writes a collection: it runs on the chart's bars and in
+    /// every slice too, as an ordinary part of the program.
+    pub everywhere: bool,
+    /// Where the call is written.
+    pub line: u32,
+    pub column: i32,
+    pub plan: Plan,
+    /// An operand of candles and literals alone, without the script around
+    /// it: what a request of the chart's own bars gives
+    /// (`stockStatelessRequest`, §M1.3 step 6). Columns need none.
+    pub direct: Option<Box<Program>>,
+}
+
+/// What runs on the requested bars (`DESIGN-M3.md` §M1.4). The two other
+/// plans of the JavaScript engine (a function's time tuple, the whole
+/// script) belong to phase B: a time tuple is a `Run` of its own, the whole
+/// script one shared by several sites.
+#[derive(Debug, Default, Clone)]
+pub enum Plan {
+    /// Not made yet (`pine-sema/src/slices.rs`).
+    #[default]
+    Pending,
+    /// Candle columns, each a literal number of bars back: no script.
+    Columns(Vec<(BuiltinSeries, u32)>),
+    /// The script cut at the request, with a [`Step::Capture`].
+    Run(Box<Program>),
 }
 
 /// A user-defined type (`Type(fields)` of the bundle).
@@ -94,7 +143,7 @@ pub enum FieldKind {
 
 /// A user function: `function f(x) { const $$ = $.peekCtx(); ... }`
 /// (DESIGN.md §1.6). Its slots live in the frame of each call path.
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct Function {
     /// The Pine name, for dumps.
     pub name: String,
@@ -256,6 +305,29 @@ pub enum Step {
         temp: TempId,
         expr: Expr,
     },
+    /// The operand of a request where the JavaScript engine evaluates it
+    /// (`const pN = $.stockRequestEvaluation('pN', …) ? request.param(…) :
+    /// [NaN, 'pN']`). Only between the lowering and `pine-sema/src/slices.rs`,
+    /// which takes it out of the chart's program and turns it into the
+    /// slice's capture.
+    Operand(Box<Operand>),
+    /// `request.param(value)` of the request a slice is made for: the
+    /// requested value of this bar.
+    Capture { expr: Expr },
+}
+
+/// A request's operand: the statements hoisted out of it, and its value.
+#[derive(Debug, Clone)]
+pub struct Operand {
+    /// The index in [`Program::requests`].
+    pub site: u32,
+    /// The temporary that would hold the value.
+    pub temp: TempId,
+    pub steps: Vec<Step>,
+    pub value: Expr,
+    /// Candles and literals only (`statelessOnChart`): evaluated wherever
+    /// the statement runs.
+    pub stateless: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -372,6 +444,9 @@ pub struct TaArg {
     /// hoisted apart, its value passed as is (a na offset is the series
     /// itself, a fraction a view truncated by `get`).
     pub dynamic: Option<Offset>,
+    /// The history the built-in may read of the source's store
+    /// ([`SlotInfo::history`]).
+    pub need: u32,
 }
 
 #[derive(Debug, Clone)]
@@ -563,6 +638,16 @@ pub enum Expr {
         /// (`stockBuiltinFrames`, `web/pine-execution-build.ts:267`).
         frame: Option<Rc<str>>,
     },
+    /// `await request.security(pS, pT, pN, …)`: the value of the site's
+    /// operand on the requested bars, chosen for this bar. `operand` is the
+    /// temporary of its [`Step::Operand`] (its value is not read here: the
+    /// dead-code analysis needs the reference).
+    Request {
+        site: u32,
+        symbol: Box<Expr>,
+        timeframe: Box<Expr>,
+        operand: TempId,
+    },
 }
 
 impl Program {
@@ -601,26 +686,59 @@ impl Program {
         }
         let _ = writeln!(out, "main");
         self.dump_body(&self.main, 1, &mut out);
+        for (i, r) in self.requests.iter().enumerate() {
+            let _ = writeln!(
+                out,
+                "request {i} line {} gaps {} lookahead {} width {:?} quota {} direct {} everywhere {}",
+                r.line, r.gaps, r.lookahead, r.width, r.quota, r.direct.is_some(), r.everywhere
+            );
+            match &r.plan {
+                Plan::Pending => {}
+                Plan::Columns(columns) => {
+                    let _ = writeln!(out, "  columns {columns:?}");
+                }
+                Plan::Run(slice) => {
+                    for line in slice.dump().lines() {
+                        let _ = writeln!(out, "  | {line}");
+                    }
+                }
+            }
+        }
         out
+    }
+
+    fn dump_step(&self, step: &Step, pad: &str, out: &mut String) {
+        match step {
+            Step::Temp { id, expr } => {
+                let _ = writeln!(out, "{pad}temp_{id} = {}", ExprDump(expr, self));
+            }
+            Step::Record { slot, temp, expr } => {
+                let _ = writeln!(
+                    out,
+                    "{pad}{} (temp_{temp}) = param {}",
+                    self.slots[*slot as usize].name,
+                    ExprDump(expr, self)
+                );
+            }
+            Step::Operand(o) => {
+                let _ = writeln!(out, "{pad}operand of request {}", o.site);
+                let inner = format!("{pad}  ");
+                for step in &o.steps {
+                    self.dump_step(step, &inner, out);
+                }
+                let _ = writeln!(out, "{inner}temp_{} = {}", o.temp, ExprDump(&o.value, self));
+            }
+            Step::Capture { expr } => {
+                let _ = writeln!(out, "{pad}capture {}", ExprDump(expr, self));
+            }
+        }
     }
 
     fn dump_body(&self, body: &Body, depth: usize, out: &mut String) {
         let pad = "  ".repeat(depth);
         for stmt in &body.stmts {
             for step in &stmt.prelude {
-                match step {
-                    Step::Temp { id, expr } => {
-                        let _ = writeln!(out, "{pad}temp_{id} = {}", ExprDump(expr, self));
-                    }
-                    Step::Record { slot, temp, expr } => {
-                        let _ = writeln!(
-                            out,
-                            "{pad}{} (temp_{temp}) = param {}",
-                            self.slots[*slot as usize].name,
-                            ExprDump(expr, self)
-                        );
-                    }
-                }
+                self.dump_step(step, &pad, out);
             }
             let name = |s: &SlotId| self.slots[*s as usize].name.clone();
             let line = stmt.line;
@@ -1030,6 +1148,17 @@ impl fmt::Display for ExprDump<'_> {
                 }
                 f.write_str(")")
             }
+            Expr::Request {
+                site,
+                symbol,
+                timeframe,
+                ..
+            } => write!(
+                f,
+                "request.security[{site}]({}, {})",
+                ExprDump(symbol, p),
+                ExprDump(timeframe, p)
+            ),
         }
     }
 }

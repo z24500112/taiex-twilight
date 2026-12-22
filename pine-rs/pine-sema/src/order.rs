@@ -33,8 +33,8 @@ pub fn node_id(e: &Expr) -> usize {
     e.pinets_node() as *const Expr as usize
 }
 
-/// The calls and constant getters of an argument the JavaScript engine
-/// hoists, in its order; and which of them are getters.
+/// The calls, constant getters and arguments' records of an argument the
+/// JavaScript engine hoists, in its order; and which of them are getters.
 pub fn argument_order(arg: &Expr, lazy: bool) -> (Vec<usize>, HashSet<usize>) {
     // The argument of a lazy call: hoisting is suppressed.
     let mut order = Order {
@@ -121,6 +121,11 @@ impl Order {
         if let ExprKind::Call { args, .. } = &e.kind {
             for a in args {
                 self.argument(&a.value, lazy);
+                // The argument's own record, `const pN = $.param(...)`.
+                let id = node_id(&a.value);
+                if !self.suppressed && !self.out.contains(&id) {
+                    self.out.push(id);
+                }
             }
         }
         self.suppressed = outer;

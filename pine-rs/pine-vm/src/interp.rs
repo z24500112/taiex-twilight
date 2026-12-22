@@ -15,6 +15,7 @@ use crate::ir::{FieldKind, UdtInfo};
 use crate::object::{ElemKind, Object, UdtObject};
 use crate::ops::{self, BinOp};
 use crate::plots::PlotStore;
+use crate::request::{Captured, Requests, SecurityCall};
 use crate::store::Store;
 use crate::ta::{TaCall, TaSeries, TaState};
 use crate::value::Value;
@@ -114,7 +115,9 @@ pub const LOOP_TOO_LONG: &str = "Loop is too long (> 500 ms)";
 /// What built-ins see and change: the bars, the current bar, the outputs.
 #[derive(Debug)]
 pub struct State {
-    pub bars: BarData,
+    /// The bars of this run, shared with the other runs on the same
+    /// dataset.
+    pub bars: Rc<BarData>,
     pub idx: usize,
     pub plots: PlotStore,
     /// The labels of `label.new` (M2 phase 7).
@@ -161,9 +164,9 @@ pub struct SymInfo {
 }
 
 impl State {
-    pub fn new(bars: BarData) -> State {
+    pub fn new(bars: impl Into<Rc<BarData>>) -> State {
         State {
-            bars,
+            bars: bars.into(),
             idx: 0,
             plots: PlotStore::default(),
             labels: Default::default(),
@@ -224,10 +227,14 @@ pub struct Vm<'p> {
     frame: u32,
     /// The states of the script body's stateful built-in sites.
     ta: Vec<TaState>,
+    /// What answers the script's requests (`None`: nothing does).
+    requests: Option<&'p dyn Requests>,
+    /// What a slice captures ([`Step::Capture`]).
+    captured: Captured,
 }
 
 impl<'p> Vm<'p> {
-    pub fn new(program: &'p Program, bars: BarData) -> Vm<'p> {
+    pub fn new(program: &'p Program, bars: impl Into<Rc<BarData>>) -> Vm<'p> {
         Vm {
             program,
             state: State::new(bars),
@@ -243,7 +250,23 @@ impl<'p> Vm<'p> {
             paths: HashMap::new(),
             frame: MAIN,
             ta: (0..program.ta_states).map(|_| None).collect(),
+            requests: None,
+            captured: Captured::default(),
         }
+    }
+
+    /// Answers the script's `request.*` calls.
+    pub fn with_requests(mut self, requests: &'p dyn Requests) -> Vm<'p> {
+        self.requests = Some(requests);
+        self
+    }
+
+    /// Runs a request's slice over the bars and returns what it captured,
+    /// one value a bar.
+    pub fn capture(mut self, width: Option<usize>) -> Result<Captured, RunError> {
+        self.captured = Captured::new(width, self.state.bars.len());
+        self.run()?;
+        Ok(self.captured)
     }
 
     /// The store of a slot: the script's, or the running frame's.
@@ -374,6 +397,12 @@ impl<'p> Vm<'p> {
         for stmt in &body.stmts {
             for step in &stmt.prelude {
                 match step {
+                    Step::Capture { expr } => {
+                        let value = self.eval(expr)?;
+                        self.captured.write(self.state.idx, &value);
+                    }
+                    // Taken out of every program that runs (`slices.rs`).
+                    Step::Operand(_) => {}
                     Step::Temp { id, expr } => {
                         let value = self.eval(expr)?;
                         self.temps[*id as usize] = value;
@@ -1007,6 +1036,26 @@ impl<'p> Vm<'p> {
                 }
                 self.call_user(*func, *call, values)
                     .map_err(|e| e.through_call(frame.as_ref()))?
+            }
+            Expr::Request {
+                site,
+                symbol,
+                timeframe,
+                ..
+            } => {
+                let symbol = self.eval(symbol)?;
+                let timeframe = self.eval(timeframe)?;
+                let program = self.program;
+                let Some(requests) = self.requests else {
+                    return Err(RunError::new("not supported yet: request.security() here"));
+                };
+                requests.security(&SecurityCall {
+                    index: *site,
+                    site: &program.requests[*site as usize],
+                    symbol: &symbol,
+                    timeframe: &timeframe,
+                    state: &self.state,
+                })?
             }
         })
     }
