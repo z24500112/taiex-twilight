@@ -1,5 +1,5 @@
 {
-  "runtime_sha256": "7dd613ec5dc315112e2dba21466a28e208bbaef0b6fe1f294ee0015a481687ce",
+  "runtime_sha256": "65b485431a96bc617d370881c4b622c452ae1f74f0dd74a7c0ce2768f792aea4",
   "source": "https://github.com/be-thomas/OpenPineScript/tree/a796015632c9b1120fe55f285616adbb924f754e/conformance",
   "absoluteTolerance": 1e-9,
   "relativeTolerance": 1e-8,
