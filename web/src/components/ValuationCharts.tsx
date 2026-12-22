@@ -82,7 +82,7 @@ function River({report}: {report: Report}) {
   const method = kind === 'pe' ? report.pe : report.pb
   return <Figure title={kind === 'pe' ? '本益比河流圖' : '股價淨值比河流圖'}
     controls={<TabList label="河流圖種類" className="value-switch" tabs={riverKinds} value={kind} onChange={setKind} idPrefix="river-" panelId={() => 'river-panel'}/>}
-    note={<><i className="value-key" style={{background: C.orange}}/>收盤價　<i className="value-key band" style={{background: C.blue}}/>近五年倍數的第 10、25、50、75、90 百分位{kind === 'pe' ? '，乘上當時推算的未來四季每股盈餘；預估虧損的期間不畫' : '，乘上當時的每股淨值'}。</>}>
+    note={<><i className="value-key" style={{background: C.orange}}/>收盤價　<i className="value-key band" style={{background: C.blue}}/>近五年倍數的第 10、25、50、75、90 百分位{kind === 'pe' ? `，乘上本站當時推算的未來四季每股盈餘；預估虧損的期間不畫${report.forward?.source === 'consensus' ? '。右側估值用的是法人預估，倍數另外計算，所以數字不同' : ''}` : '，乘上當時的每股淨值'}。</>}>
     <div id="river-panel" role="tabpanel" aria-labelledby={'river-' + kind}>
       {river.levels.length ? <EChart option={option} height={340} label={(kind === 'pe' ? '本益比' : '股價淨值比') + '河流圖'}/> : <p className="side-chips-note">{method.reason || '資料不足，畫不出河流圖。'}</p>}
     </div>
