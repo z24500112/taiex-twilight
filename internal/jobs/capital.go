@@ -23,9 +23,12 @@ func (w *Worker) syncCapital(ctx context.Context, now time.Time) error {
 		if err != nil {
 			return err
 		}
-		rows, err := official.PaidCapital(ctx, market)
+		register, err := official.CompanyRegister(ctx, market)
 		if err == nil {
-			err = w.saveCapital(ctx, market, now, rows)
+			err = w.saveCapital(ctx, market, now, register.Capital)
+		}
+		if err == nil {
+			err = saveProfiles(ctx, w.S, register.Profiles)
 		}
 		if err != nil {
 			_, saveErr := w.S.DB.Exec(ctx, `UPDATE capital_imports SET error=$2 WHERE market=$1`, market, err.Error())

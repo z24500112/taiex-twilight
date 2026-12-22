@@ -244,15 +244,20 @@ func (o *Official) InsiderHistoryPage(ctx context.Context, symbol string, year i
 	form := url.Values{"encodeURIComponent": {"1"}, "step": {"1"}, "firstin": {"1"}, "off": {"1"}, "queryName": {"co_id"},
 		"inpuType": {"co_id"}, "TYPEK": {"all"}, "isnew": {"false"}, "co_id": {symbol},
 		"year": {strconv.Itoa(year - 1911)}, "month": {fmt.Sprintf("%02d", int(month))}}
+	return o.mopsPost(ctx, InsiderHistoryURL, form)
+}
+
+// mopsPost asks MOPS for a page within the exchange's request budget.
+func (o *Official) mopsPost(ctx context.Context, address string, form url.Values) ([]byte, error) {
 	cooldown := time.Duration(0)
 	if o.Store != nil {
-		release, e := o.Store.SourceRequest(ctx, InsiderHistoryURL)
+		release, e := o.Store.SourceRequest(ctx, address)
 		if e != nil {
 			return nil, e
 		}
 		defer func() { release(cooldown) }()
 	}
-	req, _ := http.NewRequestWithContext(ctx, "POST", InsiderHistoryURL, strings.NewReader(form.Encode()))
+	req, _ := http.NewRequestWithContext(ctx, "POST", address, strings.NewReader(form.Encode()))
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	req.Header.Set("User-Agent", "TWStock-Local/1.0")
 	res, e := o.HTTP.Do(req)

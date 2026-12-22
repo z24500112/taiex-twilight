@@ -156,6 +156,9 @@ func (w *Worker) runSchedules(ctx context.Context) {
 			if err := w.syncCapital(ctx, now); err != nil {
 				log.Printf("paid capital: %v", err)
 			}
+			if err := w.syncCompanyBusiness(ctx); err != nil {
+				log.Printf("company business: %v", err)
+			}
 			if err := w.syncInsiderHoldings(ctx, now); err != nil {
 				log.Printf("insider holdings: %v", err)
 			}

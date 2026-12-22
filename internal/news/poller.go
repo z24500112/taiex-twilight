@@ -28,6 +28,8 @@ type Poller struct {
 	S      *store.Store
 	Client *http.Client
 	Now    func() time.Time
+	// Pause is the wait between pages of the consensus list; zero is a second.
+	Pause time.Duration
 }
 
 func (p *Poller) now() time.Time {
@@ -61,6 +63,9 @@ func (p *Poller) Run(ctx context.Context) error {
 	defer conn.Exec(context.Background(), `SELECT pg_advisory_unlock($1, hashtext(current_schema()))`, lockID)
 	for {
 		p.Poll(ctx)
+		if err := p.PollConsensus(ctx); err != nil && ctx.Err() == nil {
+			log.Printf("consensus: %v", err)
+		}
 		select {
 		case <-ctx.Done():
 			return nil
@@ -182,4 +187,11 @@ func (p *Poller) save(ctx context.Context, feed string, items []Item, now time.T
 		}
 	}
 	return tx.Commit(ctx)
+}
+
+func (p *Poller) consensusPause() time.Duration {
+	if p.Pause > 0 {
+		return p.Pause
+	}
+	return time.Second
 }

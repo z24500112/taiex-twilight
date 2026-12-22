@@ -1,7 +1,6 @@
 package provider
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
 	"strconv"
@@ -19,14 +18,6 @@ var capitalFeeds = map[string]string{
 	"twse":     "https://openapi.twse.com.tw/v1/opendata/t187ap03_L",
 	"tpex":     "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O",
 	"emerging": "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_R",
-}
-
-func (o *Official) PaidCapital(ctx context.Context, market string) ([]CapitalRow, error) {
-	body, err := o.listingBody(ctx, capitalFeeds[market])
-	if err != nil {
-		return nil, err
-	}
-	return parseCapital(body, market)
 }
 
 func parseCapital(body []byte, market string) ([]CapitalRow, error) {

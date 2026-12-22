@@ -142,7 +142,9 @@ export function historyFreePass(program:any,version?:unknown):number {
     return f===true||Array.isArray(f)&&f.includes(index)
   }
   const paramCall=(n:any)=>!!n&&n.type==='CallExpression'&&!!n.callee&&n.callee.type==='MemberExpression'&&!n.callee.computed&&
-    isId(n.callee.object)&&isId(n.callee.property,'param')&&n.arguments.length===3
+    isId(n.callee.object)&&isId(n.callee.property,'param')&&(n.arguments.length===3||
+      // The record of a history read, f(x)[1]: it differs only in what it keeps.
+      n.arguments.length===4&&n.arguments[3].type==='Literal'&&n.arguments[3].value===true)
   // The string constant that names a parameter array: 'p12', or $$.id + 'p12'.
   const text=(n:any):{node:any;value:string}|null=>
     n&&n.type==='Literal'&&typeof n.value==='string'?{node:n,value:n.value}:

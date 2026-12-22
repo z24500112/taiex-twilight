@@ -84,6 +84,33 @@ Tax policy source: https://www.twse.com.tw/zh/about/company/guide.html (checked 
 `GET/POST /screeners`, `GET/PUT/DELETE /screeners/{id}` save and delete owned named ScreenDefinition templates. Deleting one leaves the screening runs made with it, which keep their own copy of the definition.
 With `watch_only: true`, omitting `watch_group_ids` selects the full watchlist. Supply 1–50 owned group IDs to select their combined membership. The server counts each stock once and applies the remaining scope filters. An empty group has zero candidates. An empty ID list or an unavailable group returns 400. Templates retain group IDs, and queued runs keep their frozen candidate lists.
 `POST /screening-universe` accepts the same body as run creation and returns `{date,symbols}` for copying the current scope into a strategy draft.
+
+### Before a run: is the data in yet
+
+`POST /screening-check` takes the body of a run, and `POST /backtests/check`
+takes `{version_id,start,end}`. Neither starts anything. They say which data the
+conditions read is not in yet for the run's last three trading days
+(`internal/research/readiness.go`; user, 2026-12-22):
+
+```json
+{"start":"2026-12-22","end":"2026-12-22","wanted":"","complete":"2026-12-21",
+ "items":[{"id":"broker","name":"主力買賣超（每日前 15 大分點）","fields":["主力近5日淨買賣超（張）"],
+  "days":[{"date":"2026-12-22","have":965,"expected":2742,"state":"importing"}]}]}
+```
+
+* A day is behind when a source has fewer than 90% of the most stocks it had on
+  the six trading days around it (借券成交 30%, as it varies a lot). 集保's weekly
+  table is due on the Saturday after its week.
+* `state` is the evening import's: `waiting` (starts at `due_at`), `importing`,
+  `finished` (and still short) or `unknown`.
+* `complete` is the last trading day everything read is in for. `wanted` is today
+  when the newest day was asked for, the market has closed (13:30) and today's
+  prices are not in, so the run would end on an earlier day.
+* 盤中價 conditions and 當沖 strategies read the day before's daily values, so
+  those are checked a day earlier. Fields that count from their announcement
+  (月營收, 財報) are not checked, nor are ranges that ended over ten days ago.
+* The page asks before the run, offers `complete` instead, and goes on when a
+  check itself fails.
 `POST /screening-runs` accepts a definition and either a single `date` or inclusive `start` and `end` dates. Omit dates for the latest official price day. Single-date requests retain the previous-session fallback. Ranges use sessions within the bounds through the latest price day and reject an empty interval (400). The 202 response includes `id`, `job_id`, the final effective `date`, and `total` stock/date evaluations. The universe preview uses the last effective date.
 For refinement, supply `parent_run_id` and the displayed `date` (defaults to the parent's last day). The server intersects that day's saved matches with the new scope. A date outside the parent returns 400, an unfinished or matchless day returns 409, and an inaccessible parent returns 404.
 GET the run for overall progress, requested range, frozen definition, and `days` in ascending order. Each day contains its date, total, done, matched/unmatched/unknown counts and completed_at. The legacy `counts` field describes the selected day.

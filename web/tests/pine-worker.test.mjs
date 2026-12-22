@@ -1336,6 +1336,133 @@ plot(request.security(syminfo.tickerid, "60", close), "price")`,{
   // The request that read no calendar keeps its context for the second pass.
   assert.equal(read.filter(kind=>kind==='bars').length,5)
 })
+test('the history of a call or an expression keeps objects, strings and colors as it keeps numbers',async()=>{
+  // Every form was read on TradingView on 2026-12-22 (1303, daily, 1,694 bars):
+  // f(x)[1] is the value of the last bar on which that call ran.
+  const {model}=await run(`//@version=6
+indicator("Call history", max_labels_count = 50, max_lines_count = 50)
+enum Side
+    up = "1"
+    down = "2"
+type T
+    int v = na
+method twice(T this) =>
+    T.new(this.v * 2)
+num(int x) =>
+    x + 0
+obj(int x) =>
+    T.new(x)
+txt(int x) =>
+    str.tostring(x)
+col(int x) =>
+    color.rgb(x % 200, 0, 0)
+mark(int x) =>
+    label.new(x, 0, str.tostring(x))
+side(int x) =>
+    x % 2 == 0 ? Side.up : Side.down
+get(T o) =>
+    na(o) ? -1 : o.v
+read(string s) =>
+    na(s) ? -1 : int(str.tonumber(s))
+inner(int x) =>
+    get(T.new(x)[1])
+innerNum(int x) =>
+    nz(num(x)[1], -1)
+b = bar_index
+label.delete(mark(b)[1])
+line.delete(line.new(b, 0, b + 1, 0)[2])
+plot(label.all.size(), "labels")
+plot(line.all.size(), "lines")
+plot(nz(num(b)[1], -1), "number")
+plot(get(T.new(b)[1]), "object")
+plot(get(obj(b)[1]), "object of a function")
+plot(get(T.new(b).twice()[1]), "object of a method")
+plot(read(str.tostring(b)[1]), "string")
+plot(read(txt(b)[1]), "string of a function")
+c = color.rgb(b % 200, 0, 0)[1]
+plot(na(c) ? -1 : color.r(c), "color")
+d = col(b)[1]
+plot(na(d) ? -1 : color.r(d), "color of a function")
+a = array.from(b)[1]
+int av = -1
+m = matrix.new<int>(1, 1, b)[1]
+int mv = -1
+if b > 0
+    av := a.get(0)
+    mv := m.get(0, 0)
+plot(av, "array")
+plot(mv, "matrix")
+p = chart.point.from_index(b, 0)[1]
+plot(na(p) ? -1 : p.index, "point")
+plot(read((b % 2 == 0 ? "1" : "2")[1]), "choice")
+e = side(b)[1]
+plot(na(e) ? -1 : e == Side.up ? 1 : 2, "enum")
+plot(nz(num(b)[b % 3], -1), "number at a series offset")
+plot(get(T.new(b)[b % 3]), "object at a series offset")
+int io = -2
+int ii = -2
+int si = -2
+if b % 3 == 0
+    ii := nz(num(b)[1], -1)
+    io := get(T.new(b)[1])
+    si := read(str.tostring(b)[1])
+plot(ii, "number in a branch")
+plot(io, "object in a branch")
+plot(si, "string in a branch")
+int fn = 0
+int fo = 0
+int ft = 0
+for i = 0 to 2
+    fn := fn * 10 + nz(num(i + 1 + b % 5)[1], -1) + 1
+    fo := fo * 10 + get(T.new(i + 1 + b % 5)[1]) + 1
+    ft := ft * 10 + read(str.tostring(i + 1 + b % 5)[1]) + 1
+plot(fn, "number in a loop")
+plot(fo, "object in a loop")
+plot(ft, "string in a loop")
+int cn = -2
+int co = -2
+if b % 4 == 1
+    cn := innerNum(b)
+    co := inner(b)
+plot(cn, "number in a function")
+plot(co, "object in a function")
+plot(request.security(syminfo.tickerid, timeframe.period, innerNum(bar_index)), "number requested")
+plot(request.security(syminfo.tickerid, timeframe.period, inner(bar_index)), "object requested")`,
+    {options:{bars:Array.from({length:40},(_,i)=>({...bars[0],time:open+i*day,closeTime:open+i*day+4.5*3600_000}))}})
+  const plot=title=>model.series.find(s=>s.title===title).points.map(p=>p.value)
+  const each=value=>Array.from({length:40},(_,b)=>value(b))
+  assert.deepEqual(plot('labels'),each(()=>1))
+  assert.deepEqual(plot('lines'),each(b=>Math.min(b+1,2)))
+  assert.equal(model.labels.length,1)
+  assert.equal(model.lines.length,2)
+  for(const title of ['number','object','object of a function','string','string of a function','color','color of a function','array','matrix','point'])
+    assert.deepEqual(plot(title),each(b=>b-1),title)
+  assert.deepEqual(plot('object of a method'),each(b=>b?2*(b-1):-1))
+  for(const title of ['choice','enum'])assert.deepEqual(plot(title),each(b=>b?(b-1)%2+1:-1),title)
+  for(const kind of ['number','object'])assert.deepEqual(plot(kind+' at a series offset'),each(b=>b-b%3),kind)
+  for(const kind of ['number','object','string']){
+    assert.deepEqual(plot(kind+' in a branch'),each(b=>b%3?-2:b?b-3:-1),kind)
+    assert.deepEqual(plot(kind+' in a loop'),each(b=>b?((b-1)%5+4)*111:0),kind)
+  }
+  for(const kind of ['number','object']){
+    assert.deepEqual(plot(kind+' in a function'),each(b=>b%4===1?b>1?b-4:-1:-2),kind)
+    assert.deepEqual(plot(kind+' requested'),each(b=>b-1),kind)
+  }
+})
+test('a changing last bar keeps the history of a call that gives an object',async()=>{
+  const tick=i=>[...bars.slice(0,7),{...bars[7],high:12,close:8+i}]
+  const {frames}=await run(`//@version=6
+indicator("Live call history", max_labels_count = 50)
+label.delete(label.new(bar_index, close, str.tostring(close))[1])
+plot(label.all.size(), "labels")
+plot(str.tonumber(str.tostring(close)[1]), "text")`,{updates:[tick(1),tick(2)]})
+  assert.equal(frames.length,3)
+  for(const frame of frames){
+    assert.equal(frame.labels.length,1)
+    assert.equal(frame.series[0].points.at(-1).value,1)
+    assert.equal(frame.series[1].points.at(-1).value,7)
+  }
+})
 test('v5 clock arguments retain the native compiler version boundary',async()=>{
   const fixture=JSON.parse(readFileSync(new URL('../../testdata/pine-tv-taiwan-clock-boundaries-20261126-composition.json',import.meta.url)))
   for(const expected of fixture.diagnostics) {

@@ -1,6 +1,6 @@
 {
-  "runtime_sha256": "7dd613ec5dc315112e2dba21466a28e208bbaef0b6fe1f294ee0015a481687ce",
-  "renderer_sha256": "54f7726f46c24185557a18e3b0b97e69f773856804addd0b9256f81d05417581",
+  "runtime_sha256": "65b485431a96bc617d370881c4b622c452ae1f74f0dd74a7c0ce2768f792aea4",
+  "renderer_sha256": "a7c8ecfa719e6034c7abd26ecc17b5363985ef25fde6f28d8e93ea393f5ad508",
   "fixture": "pine-tv-taiwan-profile-capital-20261129.json",
   "fixture_sha256": "a45b1eebd8a8fa35f9a6f7d136056e1608537a8d7bce3c0642d0abefd6e21e92",
   "source_sha256": "c54bae70f83639345756764ebb9dc6dbdc9bd515a3a9329da90a730533325d54",

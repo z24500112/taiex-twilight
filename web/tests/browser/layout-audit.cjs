@@ -53,7 +53,7 @@ async function sideTab(page, name) {
   // A narrow screen keeps the side column behind its header button.
   if (await page.evaluate(() => innerWidth <= 800)) await page.getByRole('button', exact('策略／籌碼')).click()
   await page.getByRole('tablist', {name: '右側資訊'}).getByRole('tab', exact(name)).click()
-  await page.locator('.side-chips table').waitFor()
+  await page.locator('.side-chips table').first().waitFor()
   await settle(page)
 }
 async function tab(page, name) {
@@ -104,7 +104,7 @@ const scenes = [
     await openPage(page, '隔日當沖名單'); await tab(page, '做空'); await tab(page, '欄位設定')
     await page.getByRole('dialog', {name: '表格欄位'}).waitFor()
   }},
-  ...['籌碼', '籌碼分布', '融資'].map(name => ({name: '個股頁-側欄' + name, open: async page => { await openStock(page); await sideTab(page, name) }})),
+  ...['籌碼', '籌碼分布', '融資', '估值'].map(name => ({name: '個股頁-側欄' + name, open: async page => { await openStock(page); await sideTab(page, name) }})),
   {name: '個股頁-側欄籌碼券商近5日', open: async page => {
     await openStock(page); await sideTab(page, '籌碼')
     await page.getByRole('tablist', {name: '分點或券商'}).getByRole('tab', exact('券商')).click()
@@ -118,6 +118,8 @@ const scenes = [
     await openStock(page); await sideTab(page, '籌碼分布')
     await page.getByRole('tablist', {name: '籌碼分布算法'}).getByRole('tab', exact('籌碼K線')).click(); await settle(page)
   }},
+  {name: '個股頁-估值圖表', open: async page => { await openStock(page); await tab(page, '估值圖表'); await page.locator('.value-board').waitFor(); await settle(page) }},
+  {name: '對話框-公司基本資料', open: async page => { await openStock(page); await page.getByRole('button', exact('公司基本資料')).click(); await page.locator('.company-facts').waitFor(); await settle(page) }},
   {name: '個股頁-側欄%短線方向', open: async page => {
     await openStock(page)
     if (await page.evaluate(() => innerWidth <= 800)) await page.getByRole('button', exact('策略／籌碼')).click()
