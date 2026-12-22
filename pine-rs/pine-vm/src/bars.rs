@@ -2,6 +2,8 @@
 
 //! The chart's bars and the built-in series read from them (DESIGN.md §1.2).
 
+use crate::calendar::{fields, DateField, Fields, Zone};
+
 /// One bar as the host sends it (`execute.request.bars[i]`). A missing
 /// price or volume is NaN.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -33,6 +35,11 @@ pub enum BuiltinSeries {
     BarIndex,
     LastBarIndex,
     LastBarTime,
+    /// `year`, `month`, ..., `second` of the bar's open time in the
+    /// symbol's time zone.
+    Date(DateField),
+    /// The calendar day of the bar's close, as midnight UTC.
+    TimeTradingday,
 }
 
 impl BuiltinSeries {
@@ -52,7 +59,8 @@ impl BuiltinSeries {
             "bar_index" => BuiltinSeries::BarIndex,
             "last_bar_index" => BuiltinSeries::LastBarIndex,
             "last_bar_time" => BuiltinSeries::LastBarTime,
-            _ => return None,
+            "time_tradingday" => BuiltinSeries::TimeTradingday,
+            _ => return DateField::from_name(name).map(BuiltinSeries::Date),
         })
     }
 
@@ -72,7 +80,23 @@ impl BuiltinSeries {
             BuiltinSeries::BarIndex => "bar_index",
             BuiltinSeries::LastBarIndex => "last_bar_index",
             BuiltinSeries::LastBarTime => "last_bar_time",
+            BuiltinSeries::TimeTradingday => "time_tradingday",
+            BuiltinSeries::Date(field) => field.name(),
         }
+    }
+
+    /// `time`, `time_close`, `year`, ...: helper objects whose series is
+    /// `x.__value` (PineTS `NAMESPACES_LIKE`), not series themselves.
+    pub fn is_helper(self) -> bool {
+        matches!(
+            self,
+            BuiltinSeries::Time | BuiltinSeries::TimeClose | BuiltinSeries::Date(_)
+        )
+    }
+
+    /// Needs the symbol's calendar ([`BarData::set_zone`]).
+    pub fn needs_calendar(self) -> bool {
+        matches!(self, BuiltinSeries::Date(_) | BuiltinSeries::TimeTradingday)
     }
 
     /// Integer-valued (Pine `int`) series.
@@ -84,6 +108,8 @@ impl BuiltinSeries {
                 | BuiltinSeries::BarIndex
                 | BuiltinSeries::LastBarIndex
                 | BuiltinSeries::LastBarTime
+                | BuiltinSeries::Date(_)
+                | BuiltinSeries::TimeTradingday
         )
     }
 }
@@ -136,6 +162,9 @@ pub struct BarData {
     hlc3: Vec<f64>,
     ohlc4: Vec<f64>,
     hlcc4: Vec<f64>,
+    /// Each bar's open time and close day in the symbol's time zone, when
+    /// the script reads them.
+    calendar: Vec<(Option<Fields>, f64)>,
 }
 
 impl BarData {
@@ -159,7 +188,46 @@ impl BarData {
             hlc3,
             ohlc4,
             hlcc4,
+            calendar: Vec::new(),
         }
+    }
+
+    /// Reads the calendar of every bar in `zone`; `false` where the zone is
+    /// not modelled.
+    pub fn set_zone(&mut self, zone: Zone) -> bool {
+        // `None`: not modelled; `Some(None)`: no time.
+        let read = |time: f64| {
+            if time.is_finite() {
+                fields(time, zone).map(Some)
+            } else {
+                Some(None)
+            }
+        };
+        let calendar: Option<Vec<_>> = self
+            .bars
+            .iter()
+            .map(|b| {
+                let day = read(b.close_time)?.map_or(f64::NAN, |f| {
+                    crate::calendar::days(f.year, f.month, f.day) * 86_400_000.0
+                });
+                Some((read(b.time)?, day))
+            })
+            .collect();
+        let known = calendar.is_some();
+        self.calendar = calendar.unwrap_or_default();
+        known
+    }
+
+    /// Whether bar `idx` and the one before opened on different days (the
+    /// first bar too).
+    pub fn opens_day(&self, idx: usize) -> bool {
+        let day = |i: usize| {
+            self.calendar
+                .get(i)
+                .and_then(|c| c.0)
+                .map(|f| (f.year, f.month, f.day))
+        };
+        idx == 0 || day(idx) != day(idx - 1)
     }
 
     pub fn len(&self) -> usize {
@@ -188,6 +256,12 @@ impl BarData {
             BuiltinSeries::BarIndex => idx as f64,
             BuiltinSeries::LastBarIndex => self.bars.len() as f64 - 1.0,
             BuiltinSeries::LastBarTime => self.bars.last().map_or(f64::NAN, |b| b.time),
+            BuiltinSeries::Date(field) => self
+                .calendar
+                .get(idx)
+                .and_then(|c| c.0)
+                .map_or(f64::NAN, |f| f.field(field)),
+            BuiltinSeries::TimeTradingday => self.calendar.get(idx).map_or(f64::NAN, |c| c.1),
         }
     }
 

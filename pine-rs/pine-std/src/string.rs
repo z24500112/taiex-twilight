@@ -169,6 +169,10 @@ pub fn to_string_with(value: &Value, format: &Value) -> String {
     if !format.truthy() {
         return format_float(x);
     }
+    // `ju` walks the pattern's characters: a number has none.
+    if let Value::Num(_) | Value::Bool(_) = format {
+        return decimal_format(x, "", Rounding::HalfUp);
+    }
     let pattern = format.to_js_string();
     match pattern.as_str() {
         "percent" => format!("{}%", decimal_format(x, "0.00", Rounding::HalfUp)),
@@ -260,7 +264,9 @@ pub fn repeat(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     }
     let n = match count {
         Value::Num(n) if n >= 0.0 && n.fract() == 0.0 && n < 4294967296.0 => n as usize,
-        _ => return Err(RunError::new("Invalid array length")),
+        Value::Num(_) => return Err(RunError::new("Invalid array length")),
+        // `Array(true)` is `[true]`.
+        _ => 1,
     };
     let mut out = String::new();
     for i in 0..n {

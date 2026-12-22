@@ -112,7 +112,7 @@ pub const LOOP_LIMIT: Duration = Duration::from_millis(500);
 pub const LOOP_TOO_LONG: &str = "Loop is too long (> 500 ms)";
 
 /// What built-ins see and change: the bars, the current bar, the outputs.
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct State {
     pub bars: BarData,
     pub idx: usize,
@@ -124,6 +124,23 @@ pub struct State {
     /// The symbol's quotation (`syminfo.mintick`, `minmove`, `pricescale`
     /// of the `execute` message's `market.symbolInfo`).
     pub syminfo: SymInfo,
+    /// The market's values the script reads, in `Program::env`'s order.
+    pub env: Vec<EnvValue>,
+    /// The Pine Logs: the level and the text.
+    pub logs: Vec<(&'static str, String)>,
+    /// What the typed inputs' first calls evaluated, by id (`in_N`).
+    pub inputs: HashMap<Rc<str>, Value>,
+    /// `stockInputActivity`: the `active` of the inputs that give one.
+    pub input_activity: Vec<(String, bool)>,
+}
+
+/// A value of the market or the chart.
+#[derive(Debug, Clone)]
+pub enum EnvValue {
+    Const(Value),
+    /// `session.isfirstbar`, `session.islastbar`.
+    FirstOfDay,
+    LastOfDay,
 }
 
 /// What `format.mintick` reads of the symbol (`yre` in the bundle).
@@ -134,6 +151,13 @@ pub struct SymInfo {
     pub pricescale: Option<f64>,
     /// `syminfo.timezone` (`str.format_time`'s default zone).
     pub timezone: Option<Rc<str>>,
+    /// The chart's timeframe (`ctx.timeframe`).
+    pub timeframe: Rc<str>,
+    /// The exchange's session opens on the day before (`ES(exchangeHours)`):
+    /// its opening minute.
+    pub overnight: Option<f64>,
+    /// The chart shows the delayed Taiwan feed (`TWSE_DLY:`).
+    pub delayed_feed: bool,
 }
 
 impl State {
@@ -145,6 +169,10 @@ impl State {
             labels: Default::default(),
             alerts: Default::default(),
             syminfo: SymInfo::default(),
+            env: Vec::new(),
+            logs: Vec::new(),
+            inputs: HashMap::new(),
+            input_activity: Vec::new(),
         }
     }
 
@@ -274,6 +302,7 @@ impl<'p> Vm<'p> {
                     };
                     (value, store.created() && store.before_start_is_false())
                 }
+                Capture::Flag(i) => (self.environment(*i), false),
             };
             captured.push((*slot, value, before_false));
         }
@@ -290,6 +319,19 @@ impl<'p> Vm<'p> {
             Flow::Return(Value::Undef) | Flow::Normal | Flow::Break | Flow::Continue => Value::NA,
             Flow::Return(v) => v,
         })
+    }
+
+    /// The market's value `i` of [`Program::env`] at this bar.
+    fn environment(&self, i: u32) -> Value {
+        match self.state.env.get(i as usize) {
+            Some(EnvValue::Const(v)) => v.clone(),
+            Some(EnvValue::FirstOfDay) => Value::Bool(self.state.bars.opens_day(self.state.idx)),
+            Some(EnvValue::LastOfDay) => {
+                let next = self.state.idx + 1;
+                Value::Bool(next >= self.state.bars.len() || self.state.bars.opens_day(next))
+            }
+            None => Value::Undef,
+        }
     }
 
     /// The frames of the call paths, in creation order, for the L2 trace.
@@ -338,7 +380,7 @@ impl<'p> Vm<'p> {
                     }
                     Step::Record { slot, temp, expr } => {
                         let value = self.eval(expr)?;
-                        let passed = matches!(value, Value::Str(_) | Value::Null);
+                        let passed = passes(&value);
                         if !passed {
                             self.store_mut(*slot).record(value.clone());
                         }
@@ -779,7 +821,7 @@ impl<'p> Vm<'p> {
             } => {
                 let v = self.eval(value)?;
                 let k = self.offset(offset)?;
-                if matches!(v, Value::Str(_) | Value::Null) {
+                if passes(&v) {
                     v
                 } else {
                     let before = if *typed && matches!(v, Value::Bool(_)) {
@@ -792,6 +834,7 @@ impl<'p> Vm<'p> {
                     store.get_with(k, &before)
                 }
             }
+            Expr::Env(i) => self.environment(*i),
             Expr::BarState(state) => Value::Bool(self.state.bars.bar_state(*state, self.state.idx)),
             Expr::Unary { op, arg } => {
                 let a = self.eval(arg)?;
@@ -890,6 +933,12 @@ impl<'p> Vm<'p> {
                     if !matches!(object, Value::Obj(_)) {
                         return Ok(Value::Undef);
                     }
+                } else if object.is_missing() && &*site.id == "chained" {
+                    // A TypeError on what the script's function returned.
+                    return Err(RunError::new(format!(
+                        "not supported yet: a method of a na collection at {}:0",
+                        site.line
+                    )));
                 } else if object.is_missing() {
                     // `stockNaMap`: the size of a na map is 0.
                     if &*site.name == "map.size" {
@@ -1034,7 +1083,7 @@ impl<'p> Vm<'p> {
             site: &self.program.sites[site as usize],
             state: &mut taken,
             args: &series,
-            timezone: self.state.syminfo.timezone.as_deref(),
+            syminfo: &self.state.syminfo,
         });
         drop(series);
         match frame {
@@ -1067,6 +1116,13 @@ impl<'p> Vm<'p> {
     pub fn into_state(self) -> State {
         self.state
     }
+}
+
+/// What `Context.param` hands back instead of recording it: a string, null
+/// and an object, whose history is then the value itself: `f()[1]` of a
+/// label is the label just made (§4 T167).
+fn passes(value: &Value) -> bool {
+    matches!(value, Value::Str(_) | Value::Null | Value::Obj(_))
 }
 
 /// `stockCollectionReceiver` of a na collection: RE10052 (array), RE10053

@@ -1,0 +1,317 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+//! The compile-time front end of the JavaScript engine (DESIGN.md §1.11):
+//! its checks run over the tree PineTS's parser builds ([`tree`]), in the
+//! engine's order, before anything is lowered. A script it refuses gets the
+//! engine's own message; what the checks find out about a script it accepts
+//! (constant tints, chosen overloads, inputs, the declaration's settings)
+//! goes to the lowering as [`Front`].
+
+pub mod booleans;
+mod context;
+pub mod declaration;
+pub mod inputs;
+mod loops;
+pub mod methods;
+pub mod names;
+pub mod overloads;
+mod rules;
+mod scopes;
+pub mod tree;
+pub mod types;
+
+use std::collections::{HashMap, HashSet};
+
+use pine_syntax::ast::{Pos, Stmt};
+
+pub use booleans::{Plan, Tint};
+pub use methods::is_builtin_method_name;
+
+use tree::{Id, Lit, Tree, K};
+
+/// How a check refuses a script.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Fail {
+    /// A `PineTypeError`: `prepare` fails with it, `execute` answers it
+    /// alone.
+    Type(String),
+    /// Any other error of the transpilation: `Failed to transpile …`;
+    /// `prepare` answers without the script's settings.
+    Other(String),
+    /// The script uses what this engine does not support, before a check
+    /// this port does not have.
+    Unsupported(String, Pos),
+}
+
+/// `第 L 行，第 C 欄：message`.
+pub fn located(message: &str, at: Option<Pos>) -> String {
+    match at {
+        Some(p) => format!("第 {} 行，第 {} 欄：{message}", p.line, p.column),
+        None => message.to_string(),
+    }
+}
+
+/// What the checks leave for the lowering. Calls are found by where they
+/// start; `Pos` keys are the Rust tree's.
+#[derive(Debug, Default)]
+pub struct Front {
+    pub plot_count: u32,
+    /// `color.new` calls written `color._stockTint`.
+    pub tints: HashMap<Pos, Tint>,
+    /// The plans of the user calls written outside functions.
+    pub plans: HashMap<Pos, Plan>,
+    /// The color site of a user call inside a function.
+    pub sites: HashMap<Pos, u32>,
+    /// The carry-if rewrite's declarations, by the name's position.
+    pub carry_if: HashMap<Pos, String>,
+    /// Switches that give `false` without a match, else-less if-expressions
+    /// that do, by where they start.
+    pub boolean_switches: HashSet<Pos>,
+    pub false_ifs: HashSet<Pos>,
+    /// The `na` branches written `""`.
+    pub empty_strings: HashSet<Pos>,
+    /// The field accesses that check their object: where the chain starts
+    /// and [`tree::links`].
+    pub guards: HashSet<(Pos, u32)>,
+    /// The overload each call of a user function runs (`None`: no name is
+    /// overloaded).
+    pub calls: Option<overloads::Resolution>,
+    pub analysis: inputs::Analysis,
+    /// What the sandbox says of names nothing declares.
+    pub undeclared: Option<String>,
+    /// The writes to an iterated array nothing reads (`loops.rs`).
+    pub pruned: HashSet<Pos>,
+    /// The names the generated JavaScript declares itself (functions,
+    /// parameters, counters, locals): the sandbox lets them pass anywhere.
+    pub javascript: HashSet<std::rc::Rc<str>>,
+}
+
+/// Runs every check of the front end.
+pub fn check(body: &[Stmt]) -> Result<Front, Fail> {
+    let mut t = Tree::build(body);
+    // The linker (`DN`) fetches the libraries before any check.
+    if let Some(library) = body
+        .iter()
+        .find(|s| matches!(s.kind, pine_syntax::ast::StmtKind::Import(_)))
+    {
+        return Err(Fail::Unsupported("libraries".into(), library.start));
+    }
+    let notes = booleans::resolve(&mut t)?;
+    let at = |t: &Tree, id: Id| t[id].at;
+    let mut front = Front {
+        plot_count: notes.plot_count,
+        ..Front::default()
+    };
+    for (id, tint) in &notes.tints {
+        front.tints.insert(at(&t, *id), *tint);
+    }
+    for (id, (_, plan)) in &notes.plans {
+        front.plans.insert(at(&t, *id), plan.clone());
+    }
+    for (id, site) in &notes.sites {
+        front.sites.insert(at(&t, *id), *site);
+    }
+    for (id, ty) in &notes.carry_if {
+        front.carry_if.insert(at(&t, *id), ty.to_string());
+    }
+    let positions = |ids: &HashSet<Id>| ids.iter().map(|id| at(&t, *id)).collect();
+    front.boolean_switches = positions(&notes.boolean_switches);
+    front.false_ifs = positions(&notes.false_ifs);
+    front.empty_strings = positions(&notes.empty_strings);
+    front.guards = notes
+        .guards
+        .iter()
+        .map(|id| (at(&t, *id), t.links(*id)))
+        .collect();
+    front.calls = overloads::resolve(&mut t)?;
+    // `stockValidateOrderTypes`: the checks of `strategy.*`.
+    if let Some((name, at)) = first_member(&t, &["strategy"]) {
+        return Err(Fail::Unsupported(name, at));
+    }
+    check_string_repeats(&t)?;
+    check_study_timeframe(&t)?;
+    rules::check(&t)?;
+    // The checks of the request calls come here (milestone M3).
+    if let Some((name, at)) = first_member(&t, &["request", "ticker"]) {
+        return Err(Fail::Unsupported(name, at));
+    }
+    front.analysis = inputs::analyze(&mut t)?;
+    front.pruned = loops::pruned(&t);
+    // `true := x`: an error of the JavaScript parser at a position of the
+    // generated code (`Assigning to rvalue (4:0)`), before any name is
+    // looked up.
+    for id in nodes(&t) {
+        let target = match (t[id].k, t[id].a) {
+            (K::AssignmentExpression, Some(target)) => target,
+            _ => continue,
+        };
+        if !matches!(
+            t[target].k,
+            K::Identifier | K::MemberExpression | K::ArrayPattern
+        ) {
+            let at = t.start_pos(target).or(t.start_pos(id));
+            return Err(Fail::Unsupported(
+                "assigning to this expression".into(),
+                at.unwrap_or_default(),
+            ));
+        }
+    }
+    let (undeclared, javascript) = names::check(&t);
+    front.javascript = javascript;
+    match undeclared {
+        names::Undeclared::None => {}
+        names::Undeclared::Refused(message) => front.undeclared = Some(message),
+        names::Undeclared::Unknown(name, at) => return Err(Fail::Unsupported(name, at)),
+    }
+    Ok(front)
+}
+
+/// Every node, parents first, shared ones once.
+fn nodes(t: &Tree) -> Vec<Id> {
+    let mut seen = HashSet::new();
+    let mut out = Vec::new();
+    let mut stack = vec![t.root];
+    while let Some(id) = stack.pop() {
+        if !seen.insert(id) {
+            continue;
+        }
+        out.push(id);
+        stack.extend(t.all_children(id).into_iter().rev().map(|(_, c)| c));
+    }
+    out
+}
+
+/// The first `namespace.member` of one of the namespaces that no user name
+/// hides, as `namespace.member()` for a call.
+fn first_member(t: &Tree, namespaces: &[&str]) -> Option<(String, Pos)> {
+    let all = nodes(t);
+    let declared = |name: &str| {
+        all.iter().any(|id| {
+            let n = &t[*id];
+            match n.k {
+                K::VariableDeclarator | K::FunctionDeclaration => {
+                    t.ident_name(n.a) == Some(name)
+                        || n.k == K::FunctionDeclaration
+                            && n.list.iter().any(|p| {
+                                t.ident_name(Some(*p)) == Some(name)
+                                    || t.ident_name(t[*p].a) == Some(name)
+                            })
+                }
+                _ => false,
+            }
+        })
+    };
+    for id in &all {
+        let n = &t[*id];
+        let (member, call) = match n.k {
+            K::CallExpression => (n.a.expect("a callee"), true),
+            K::MemberExpression => (*id, false),
+            _ => continue,
+        };
+        let Some((object, property)) = t.member_names(member) else {
+            continue;
+        };
+        if namespaces.contains(&object) && !declared(object) {
+            let at = t.start_pos(member).unwrap_or_default();
+            let name = if call {
+                format!("{object}.{property}()")
+            } else {
+                format!("\"{object}.{property}\"")
+            };
+            return Some((name, at));
+        }
+    }
+    None
+}
+
+/// `stockValidatePineStrings` (`web/pine-strings-build.ts:127-153`, §4
+/// T112): a `str.repeat` whose `repeat` — the named argument, else the
+/// second positional — is a negative number literal or `-literal` is
+/// CE10039, without a position, in functions never called and field
+/// defaults too.
+fn check_string_repeats(t: &Tree) -> Result<(), Fail> {
+    for id in nodes(t) {
+        let n = &t[id];
+        if n.k != K::CallExpression
+            || t.member_names(n.a.expect("a callee")) != Some(("str", "repeat"))
+        {
+            continue;
+        }
+        let named = t.named(&n.list).and_then(|o| {
+            t[o].list
+                .iter()
+                .find(|p| t.key(**p) == "repeat")
+                .and_then(|p| t[*p].b)
+        });
+        let positional = n
+            .list
+            .get(1)
+            .copied()
+            .filter(|a| t[*a].k != K::ObjectExpression);
+        let value = named.or(positional).and_then(|v| {
+            let v = &t[v];
+            match (&v.k, &v.lit) {
+                (K::Literal, Lit::Num(x)) => Some(*x),
+                (K::UnaryExpression, _) if &*v.name == "-" => match v.a.map(|a| &t[a]) {
+                    Some(x) if x.k == K::Literal => match &x.lit {
+                        Lit::Num(x) => Some(-x),
+                        _ => None,
+                    },
+                    _ => None,
+                },
+                _ => None,
+            }
+        });
+        if value.is_some_and(|v| v < 0.0) {
+            return Err(Fail::Type(
+                "The \"str.repeat()\" function cannot have a negative \"repeat\" value. Use a positive value in the function call. (CE10039)".into(),
+            ));
+        }
+    }
+    Ok(())
+}
+
+/// `validateStudyTimeframe` (`web/src/pine-study-timeframe.ts:85-117`).
+fn check_study_timeframe(t: &Tree) -> Result<(), Fail> {
+    let mut declares = false;
+    let mut effect: Option<String> = None;
+    for id in nodes(t) {
+        let n = &t[id];
+        if n.k != K::CallExpression {
+            continue;
+        }
+        let callee = n.a.expect("a callee");
+        if t.ident_name(Some(callee)) == Some("indicator") {
+            let named = t.named(&n.list);
+            let find = |name: &str| {
+                named.and_then(|o| t[o].list.iter().copied().find(|p| t.key(*p) == name))
+            };
+            let positional = n.list.len() - usize::from(named.is_some());
+            let timeframe = find("timeframe").is_some() || positional > 7;
+            declares |= timeframe;
+            if let (Some(gaps), false) = (find("timeframe_gaps"), timeframe) {
+                let value = t[gaps].b.expect("a value");
+                return Err(Fail::Type(located(
+                    "\"timeframe_gaps\" has no effect because the \"indicator()\" call has no \"timeframe\" argument (CE10063)",
+                    t[value].argument_start,
+                )));
+            }
+        }
+        if t.ident_name(Some(callee)) == Some("alert") {
+            effect = Some("alert()".into());
+        }
+        if let Some((
+            object @ ("line" | "linefill" | "box" | "label" | "polyline" | "table"),
+            "new",
+        )) = t.member_names(callee)
+        {
+            effect = Some(format!("{object}.new()"));
+        }
+    }
+    match effect {
+        Some(effect) if declares => Err(Fail::Other(format!(
+            "indicator() 指定 timeframe 時不可呼叫 {effect}"
+        ))),
+        _ => Ok(()),
+    }
+}

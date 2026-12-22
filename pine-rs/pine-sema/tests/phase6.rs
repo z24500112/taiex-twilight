@@ -176,14 +176,6 @@ fn refused_forms() {
         refused("plot(ta.sma(ta.wad * 2, 3))"),
         "not supported yet: ta.wad inside an argument's expression at 3:13"
     );
-    assert_eq!(
-        refused("x = ta.change(close > open) ? 1 : 0\nplot(x)"),
-        "not supported yet: a float condition at 3:5"
-    );
-    assert_eq!(
-        refused("plot(ta.sma(time, 2))"),
-        "not supported yet: time as a ta argument at 3:13"
-    );
 }
 
 /// §4 T116: `c := color.new(c, t)` still sees `c` constant and folds its
@@ -328,7 +320,7 @@ fn rank_correlation_index() {
         ]
     );
     assert_eq!(
-        refused("plot(ta.rci(close, bar_index % 3 + 2))"),
-        "not supported yet: ta.rci() with a length that is not a constant int at 3:20"
+        compile(&source("plot(ta.rci(close, bar_index % 3 + 2))")).unwrap_err().to_string(),
+        "第 3 行，第 20 欄：Cannot call \"ta.rci\" with argument \"length\"=\"call \"operator +\" (series int)\". An argument of \"series int\" type was used but a \"simple int\" is expected. (CE10123)"
     );
 }

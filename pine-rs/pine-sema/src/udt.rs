@@ -15,7 +15,7 @@
 //! ```
 //!
 //! A field access is guarded (`stockObjectReceiver`: na is an error) where
-//! the type checker (`jstype.rs`) knows the object's type, and a plain
+//! the type checker (`front/booleans.rs`) knows the object's type, and a plain
 //! JavaScript member otherwise (`undefined` of na). `T.new` keeps the
 //! written arguments as values, completes the others with the defaults,
 //! then makes a string field's na `""`, a number field's `undefined` NaN,
@@ -70,6 +70,8 @@ impl Lowering {
         let t = t
             .strip_prefix("series ")
             .or_else(|| t.strip_prefix("simple "))
+            .or_else(|| t.strip_prefix("input "))
+            .or_else(|| t.strip_prefix("const "))
             .unwrap_or(t)
             .trim();
         if let Some(&id) = self.udts.by_name.get(t) {
@@ -77,6 +79,35 @@ impl Lowering {
         }
         if let Some((id, _, _)) = self.udts.enums.get(t) {
             return Some(Ty::Enum(*id));
+        }
+        // Collections of objects of the script's types.
+        let object = |name: &str| {
+            self.udts
+                .by_name
+                .get(name.trim())
+                .copied()
+                .map(pine_std::Elem::Udt)
+        };
+        let generic = |kind: &str| {
+            t.strip_prefix(kind)?
+                .trim_start()
+                .strip_prefix('<')?
+                .strip_suffix('>')
+        };
+        if let Some(e) = t
+            .strip_suffix("[]")
+            .or_else(|| generic("array"))
+            .and_then(object)
+        {
+            return Some(Ty::Array(e));
+        }
+        if let Some(e) = generic("matrix").and_then(object) {
+            return Some(Ty::Matrix(e));
+        }
+        if let Some((k, v)) = generic("map").and_then(|g| g.split_once(',')) {
+            if let (Some(k), Some(v)) = (pine_std::Elem::from_name(k.trim()), object(v)) {
+                return Some(Ty::Map(k, v));
+            }
         }
         crate::lower::annotation(text)
     }
@@ -309,8 +340,10 @@ impl Lowering {
     }
 
     /// Whether the type checker types the receiver (`_stockObjectField`).
-    fn guarded(&self, object: &ast::Expr, udt: u32) -> bool {
-        self.js_type(object) == Some(Ty::Udt(udt))
+    pub(crate) fn guarded(&self, object: &ast::Expr) -> bool {
+        self.front
+            .guards
+            .contains(&(object.pos, crate::front::tree::links(object) + 1))
     }
 
     /// `obj.f`.
@@ -326,16 +359,23 @@ impl Lowering {
             .udts
             .field(udt, property)
             .ok_or_else(|| unsupported(format!("the field \"{property}\""), pos))?;
+        let guard = self.guarded(object);
         // Inside a `param` record's expression the history `q[1]` of
-        // `q[1].f` stays a bare JavaScript name: the sandbox refuses the
-        // program (`Undeclared identifier "q"`, probe).
-        if self.in_param > 0 && matches!(object.pinets_node().kind, ExprKind::Index { .. }) {
-            return Err(unsupported(
-                "the field of a history inside a call's argument",
-                pos,
+        // `q[1].f` stays bare JavaScript (§4 T97).
+        if self.bare_fields
+            && chain_root(object).is_some_and(|r| matches!(r.kind, ExprKind::Index { .. }))
+        {
+            let object = self.bare_object(object)?;
+            return Ok((
+                Expr::Field {
+                    object: Box::new(object),
+                    udt,
+                    field,
+                    guard,
+                },
+                ty,
             ));
         }
-        let guard = self.guarded(object, udt);
         let (o, _) = self.expr(object, cx)?;
         Ok((
             Expr::Field {
@@ -346,6 +386,74 @@ impl Lowering {
             },
             ty,
         ))
+    }
+
+    /// An object the transformer leaves as bare JavaScript (§4 T97, T143):
+    /// `q[1]`, `a.get(0)`, `T.new(1)` (or a field of one) whose field is a
+    /// function's whole returned value; `q[1]` whose field is read inside a
+    /// `param` record or is assigned. The variables it names are undeclared
+    /// for the sandbox and a computed offset is a computed member; a
+    /// parameter is its series object, whose `[k]` is `undefined`.
+    pub(crate) fn bare_object(&mut self, e: &ast::Expr) -> Result<Expr, CompileError> {
+        if let Some(message) = self.bare_error(e)? {
+            self.sandbox_error(message);
+            return Ok(Expr::Const(Value::Undef));
+        }
+        if let ExprKind::Index { object, .. } = &e.pinets_node().kind {
+            if matches!(object.pinets_node().kind, ExprKind::Ident { .. }) {
+                return Ok(Expr::Const(Value::Undef));
+            }
+        }
+        Err(unsupported("an object left as bare JavaScript", e.pos))
+    }
+
+    /// What the sandbox says of a bare expression, in the order it walks.
+    pub(crate) fn bare_error(&self, e: &ast::Expr) -> Result<Option<String>, CompileError> {
+        let node = e.pinets_node();
+        match &node.kind {
+            ExprKind::Index { object, index } => {
+                if !matches!(index.pinets_node().kind, ExprKind::Number { .. }) {
+                    return Ok(Some("dynamic computed member access is not allowed".into()));
+                }
+                self.bare_error(object)
+            }
+            ExprKind::Member { object, .. } => self.bare_error(object),
+            ExprKind::Call { callee, args, .. } => {
+                if let Some(error) = self.bare_error(callee)? {
+                    return Ok(Some(error));
+                }
+                for a in args {
+                    if let Some(error) = self.bare_error(&a.value)? {
+                        return Ok(Some(error));
+                    }
+                }
+                Ok(None)
+            }
+            ExprKind::Ident { name, .. } => {
+                let stored = match self.lookup(name) {
+                    Some(Binding::Slot { slot, .. }) => !self.is_parameter(*slot),
+                    Some(Binding::Local { .. }) => false,
+                    None => {
+                        self.udts.by_name.contains_key(name) || self.udts.enums.contains_key(name)
+                    }
+                };
+                if !stored {
+                    return Ok(None);
+                }
+                if self.front.javascript.contains(name.as_str()) {
+                    return Err(unsupported(
+                        format!("\"{name}\", also a JavaScript name, in a bare object"),
+                        node.pos,
+                    ));
+                }
+                Ok(Some(format!("Undeclared identifier \"{name}\"")))
+            }
+            ExprKind::Number { .. }
+            | ExprKind::String { .. }
+            | ExprKind::Bool(_)
+            | ExprKind::Color { .. } => Ok(None),
+            _ => Err(unsupported("this expression in a bare object", node.pos)),
+        }
     }
 
     /// `obj.f[k]` (§4 T22): a `var` object's field is recorded every bar
@@ -396,7 +504,7 @@ impl Lowering {
             .udts
             .field(udt, property)
             .ok_or_else(|| unsupported(format!("the field \"{property}\""), pos))?;
-        let guard = self.guarded(object, udt);
+        let guard = self.guarded(object);
         // `$.get(q, k)` of a global inside a function reads the copy
         // captured at entry (§4 T26, fuzzer).
         let slot = if k != 0.0 && self.captured_global(slot) {
@@ -497,9 +605,7 @@ impl Lowering {
             let lowered_arg = self.expr(&crate::reassoc::reassociate(&a.value), cx);
             self.new_args_twice = twice;
             let (v, ty) = lowered_arg?;
-            if !(crate::lower::assignable(fields[k].1, ty)
-                || (fields[k].1 == Ty::Float && ty == Ty::Int))
-            {
+            if !fits(fields[k].1, ty) {
                 return Err(unsupported(
                     format!("a {} value for a {} field", ty.name(), fields[k].1.name()),
                     a.start,
@@ -538,8 +644,12 @@ impl Lowering {
                 }
             }
         }
-        let guard = self.guarded(object, udt);
-        let (o, _) = self.expr(object, Cx::STATEMENT)?;
+        let guard = self.guarded(object);
+        let o = if chain_root(object).is_some() {
+            self.bare_object(object)?
+        } else {
+            self.expr(object, Cx::STATEMENT)?.0
+        };
         let rhs = self.value(
             &crate::reassoc::reassociate(&assign.value),
             Cx::STATEMENT,
@@ -564,7 +674,7 @@ impl Lowering {
             None => rhs.ty,
             Some(bin) => crate::lower::arithmetic_type(bin, fty, rhs.ty),
         };
-        if !(crate::lower::assignable(fty, ty) || (fty == Ty::Float && ty == Ty::Int)) {
+        if !fits(fty, ty) {
             return Err(unsupported(
                 format!("assigning a {} value to a {} field", ty.name(), fty.name()),
                 pos,
@@ -579,6 +689,22 @@ impl Lowering {
             op,
         })
     }
+}
+
+/// Whether a value may go to a field: a field has one type, so a bool in a
+/// numeric one (which JavaScript keeps, §4 T165) does not.
+fn fits(field: Ty, value: Ty) -> bool {
+    crate::lower::assignable(field, value) && crate::lower::kept(field, value) == field
+}
+
+/// The history or the call a chain of fields starts from (`q[1].t.a`,
+/// `a.get(0).x`); `None` for a chain that starts from a name.
+pub(crate) fn chain_root(e: &ast::Expr) -> Option<&ast::Expr> {
+    let mut e = e.pinets_node();
+    while let ExprKind::Member { object, .. } = &e.kind {
+        e = object.pinets_node();
+    }
+    matches!(e.kind, ExprKind::Index { .. } | ExprKind::Call { .. }).then_some(e)
 }
 
 /// A constant field default: a literal (a negative number too), a colour

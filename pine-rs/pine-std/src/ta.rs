@@ -19,6 +19,7 @@
 
 use pine_num::js::{math_max, math_min, number_to_string};
 use pine_num::numbers::pine_sum_residual;
+use pine_vm::object::{ElemKind, PineArray};
 use pine_vm::ops::{self, BinOp};
 use pine_vm::ta::{TaCall, TaFn, TaSeries};
 use pine_vm::{BuiltinSeries, RunError, Value};
@@ -39,6 +40,10 @@ pub enum Kind {
     Bool,
     /// A number: a length, an offset, a multiplier.
     Number,
+    /// A string (`timeframe.change`).
+    Text,
+    /// A number, a bool, a string or a colour (`ta.valuewhen`'s source).
+    Any,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -49,6 +54,8 @@ pub enum Returns {
     /// The type of argument `n` (`ta.change(bool)`, `ta.valuewhen`), as the
     /// type checker gives it.
     Arg(usize),
+    /// An array of floats (`ta.pivot_point_levels`).
+    Levels,
     /// A tuple of floats (`[[a, b, c]]`): only in a tuple declaration.
     Tuple(usize),
 }
@@ -104,6 +111,14 @@ macro_rules! ta {
 }
 
 static DEFS: &[TaDef] = &[
+    TaDef {
+        framed: true,
+        ..ta!("ta.pivot_point_levels", ["type": Text, "anchor": Bool, "developing": Bool], 2, Returns::Levels, pivot_point_levels, &[], Shape::Plain)
+    },
+    // `math.random(min, max, seed, "_taN")`: a generator per site.
+    ta!("math.random", ["min": Number, "max": Number, "seed": Number], 0, Returns::Float, random, &[], Shape::Plain),
+    // `const temp_N = timeframe.change(p1, "_taN")`: the same sites.
+    ta!("timeframe.change", ["timeframe": Text], 1, Returns::Bool, crate::clock::change, &[], Shape::Plain),
     ta!("ta.sma", ["source": Series, "length": Number], 2, Returns::Float, sma, &[], Shape::Plain),
     ta!("ta.ema", ["source": Series, "length": Number], 2, Returns::Float, ema, &[], Shape::Plain),
     ta!("ta.rma", ["source": Series, "length": Number], 2, Returns::Float, rma, &[], Shape::Plain),
@@ -132,7 +147,7 @@ static DEFS: &[TaDef] = &[
     ta!("ta.stdev", ["source": Series, "length": Number, "biased": Bool], 2, Returns::Float, stdev, &[], Shape::Plain),
     ta!("ta.variance", ["source": Series, "length": Number, "biased": Bool], 2, Returns::Float, variance, &[], Shape::Plain),
     ta!("ta.dev", ["source": Series, "length": Number], 2, Returns::Float, dev, &[0], Shape::Plain),
-    ta!("ta.valuewhen", ["condition": Bool, "source": Series, "occurrence": Number], 3, Returns::Arg(1), valuewhen, &[], Shape::Plain),
+    ta!("ta.valuewhen", ["condition": Bool, "source": Any, "occurrence": Number], 3, Returns::Arg(1), valuewhen, &[], Shape::Plain),
     ta!("ta.barssince", ["condition": Bool], 1, Returns::Int, barssince, &[], Shape::Plain),
     ta!("ta.cum", ["source": Series], 1, Returns::Float, cum, &[], Shape::Plain),
     ta!("ta.rsi", ["source": Series, "length": Number], 2, Returns::Float, rsi, &[], Shape::Plain),
@@ -251,6 +266,7 @@ impl TaDef {
                 Some(Ty::Na) | None => Ty::Float,
                 Some(t) => *t,
             },
+            Returns::Levels => Ty::Array(crate::Elem::Float),
             Returns::Tuple(_) => Ty::Unknown,
         }
     }
@@ -781,6 +797,12 @@ fn len(call: &TaCall<'_>, i: usize) -> f64 {
     call.value(i).to_number()
 }
 
+/// Whether argument `i` is a number: `count === true` never holds, so an
+/// average of a bool length has no first value of its own (§4 T165).
+fn exact(call: &TaCall<'_>, i: usize) -> bool {
+    matches!(call.value(i), Value::Num(_))
+}
+
 /// `ta.sma` (`YG`).
 fn sma(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     let i = len(call, 1);
@@ -835,14 +857,16 @@ impl Average {
 /// then `prev + α (x - prev)`; a non-finite value is NaN, the state kept.
 fn ema(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     let i = len(call, 1);
+    let exact = exact(call, 1);
     let o = call.value(0);
     let idx = call.idx;
     let a = call.state(Average::new);
     a.begin(idx, true);
-    ema_step(a, &o, i)
+    ema_step(a, &o, i, exact)
 }
 
-fn ema_step(a: &mut Average, o: &Value, i: f64) -> Result<Value, RunError> {
+/// `exact`: whether the length is a number (`l === true` is never so).
+fn ema_step(a: &mut Average, o: &Value, i: f64, exact: bool) -> Result<Value, RunError> {
     let Some(o) = finite(o) else {
         a.cur = a.prev;
         a.cur_sum = a.prev_sum;
@@ -858,7 +882,7 @@ fn ema_step(a: &mut Average, o: &Value, i: f64) -> Result<Value, RunError> {
         l += 1.0;
         a.cur_sum = c;
         a.cur_count = l;
-        return Ok(Value::Num(if l == i {
+        return Ok(Value::Num(if exact && l == i {
             let v = (c + a.cur_residual.unwrap_or(f64::NAN)) / i;
             a.cur = Some(v);
             v
@@ -878,6 +902,7 @@ fn ema_step(a: &mut Average, o: &Value, i: f64) -> Result<Value, RunError> {
 /// `(prev (n - 1) + x) / n`.
 fn rma(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     let i = len(call, 1);
+    let exact = exact(call, 1);
     let o = call.value(0);
     let idx = call.idx;
     let a = call.state(Average::new);
@@ -895,7 +920,7 @@ fn rma(call: &mut TaCall<'_>) -> Result<Value, RunError> {
         l += 1.0;
         a.cur_sum = c;
         a.cur_count = l;
-        if l == i {
+        if exact && l == i {
             let p = c / i;
             a.cur = Some(p);
             return Ok(Value::Num(p));
@@ -1021,6 +1046,223 @@ fn roc(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     };
     *call.state = Some(Box::new(o));
     Ok(Value::Num(result))
+}
+
+/// `pine-random`: Java's generator, one per site; the seed of the first
+/// call. Without a seed the JavaScript engine draws from `Math.random()`.
+fn random(call: &mut TaCall<'_>) -> Result<Value, RunError> {
+    let or = |v: Value, d: f64| match v {
+        Value::Undef => d,
+        v => v.to_number(),
+    };
+    let (min, max) = (or(call.value(0), 0.0), or(call.value(1), 1.0));
+    let seed = or(call.value(2), f64::NAN);
+    if seed.is_nan() || seed == 0.0 || !seed.is_finite() || seed.abs() >= 1e30 {
+        return Err(RunError::new(format!(
+            "not supported yet: math.random() without a seed at {}:0",
+            call.site.line
+        )));
+    }
+    const MULTIPLIER: u64 = 0x5_DEEC_E66D;
+    const MASK: u64 = (1 << 48) - 1;
+    let idx = call.idx;
+    let scrambled = ((seed.trunc() as i128 as u64) ^ MULTIPLIER) & MASK;
+    // The bar, the state before it and after its draws.
+    let state = call.state(|| (idx, scrambled, scrambled));
+    if state.0 != idx {
+        state.1 = state.2;
+        state.0 = idx;
+    }
+    let next = |s: u64| s.wrapping_mul(MULTIPLIER).wrapping_add(0xB) & MASK;
+    let first = next(state.2);
+    let second = next(first);
+    state.2 = second;
+    let drawn = ((first >> 22) * (1 << 27) + (second >> 21)) as f64 / (1u64 << 53) as f64;
+    Ok(Value::Num(min + (max - min) * drawn))
+}
+
+#[derive(Clone, Copy)]
+struct Period {
+    open: f64,
+    high: f64,
+    low: f64,
+    close: f64,
+}
+
+struct Pivots {
+    last: Option<usize>,
+    before: (Option<Period>, Option<[f64; 11]>),
+    current: (Option<Period>, Option<[f64; 11]>),
+}
+
+/// `H6`: the levels P, R1, S1, ..., R5, S5 of a finished period.
+fn levels(kind: &str, p: Period, open: f64) -> [f64; 11] {
+    let Period {
+        high, low, close, ..
+    } = p;
+    let (e, r, n) = (high, low, close);
+    let s = e - r;
+    let a = (e + r + n) / 3.0;
+    let x = f64::NAN;
+    match kind {
+        "Traditional" => [
+            a,
+            a * 2.0 - r,
+            a * 2.0 - e,
+            a + s,
+            a - s,
+            a * 2.0 + (e - 2.0 * r),
+            a * 2.0 - (2.0 * e - r),
+            a * 3.0 + (e - 3.0 * r),
+            a * 3.0 - (3.0 * e - r),
+            a * 4.0 + (e - 4.0 * r),
+            a * 4.0 - (4.0 * e - r),
+        ],
+        "Fibonacci" => [
+            a,
+            a + 0.382 * s,
+            a - 0.382 * s,
+            a + 0.618 * s,
+            a - 0.618 * s,
+            a + s,
+            a - s,
+            x,
+            x,
+            x,
+            x,
+        ],
+        "Woodie" => {
+            let o = (e + r + 2.0 * open) / 4.0;
+            let l = e + 2.0 * (o - r);
+            let c = r - 2.0 * (e - o);
+            [
+                o,
+                2.0 * o - r,
+                2.0 * o - e,
+                o + s,
+                o - s,
+                l,
+                c,
+                l + s,
+                c - s,
+                x,
+                x,
+            ]
+        }
+        "Classic" => [
+            a,
+            2.0 * a - r,
+            2.0 * a - e,
+            a + s,
+            a - s,
+            a + 2.0 * s,
+            a - 2.0 * s,
+            a + 3.0 * s,
+            a - 3.0 * s,
+            x,
+            x,
+        ],
+        "DM" => {
+            let o = if n < open {
+                e + 2.0 * r + n
+            } else if n > open {
+                2.0 * e + r + n
+            } else {
+                e + r + 2.0 * n
+            };
+            [o / 4.0, o / 2.0 - r, o / 2.0 - e, x, x, x, x, x, x, x, x]
+        }
+        _ => {
+            let o = e / r * n;
+            [
+                a,
+                n + s * 1.1 / 12.0,
+                n - s * 1.1 / 12.0,
+                n + s * 1.1 / 6.0,
+                n - s * 1.1 / 6.0,
+                n + s * 1.1 / 4.0,
+                n - s * 1.1 / 4.0,
+                n + s * 1.1 / 2.0,
+                n - s * 1.1 / 2.0,
+                o,
+                n - (o - n),
+            ]
+        }
+    }
+}
+
+/// `ta.pivot_point_levels(type, anchor, developing)` (`OG`): the levels of
+/// the period the last anchor ended, or of the one under way.
+fn pivot_point_levels(call: &mut TaCall<'_>) -> Result<Value, RunError> {
+    const KINDS: &[&str] = &[
+        "Traditional",
+        "Fibonacci",
+        "Woodie",
+        "Classic",
+        "DM",
+        "Camarilla",
+    ];
+    let kind = call.value(0).to_js_string();
+    let kind = kind.as_str();
+    let anchor = matches!(call.value(1), Value::Bool(true));
+    let developing = matches!(call.value(2), Value::Bool(true));
+    let fail = |code: &str, message: &str| {
+        Err(RunError::builtin(
+            call.idx,
+            code,
+            message,
+            "ta.pivot_point_levels",
+            call.site.frame.as_ref(),
+        ))
+    };
+    if !KINDS.contains(&kind) {
+        return fail("RE10005", &format!("Invalid argument '{kind}' for 'type' in the 'ta.pivot_point_levels' function. Possible values: ['Camarilla', 'Traditional', 'DM', 'Classic', 'Fibonacci', 'Woodie']"));
+    }
+    if developing && kind == "Woodie" {
+        return fail("RE10128", "The `developing` parameter of the `ta.pivot_point_levels()` cannot be `true` when `type` is \"Woodie\".");
+    }
+    let bar = Period {
+        open: call.price(BuiltinSeries::Open, 0),
+        high: call.price(BuiltinSeries::High, 0),
+        low: call.price(BuiltinSeries::Low, 0),
+        close: call.price(BuiltinSeries::Close, 0),
+    };
+    let idx = call.idx;
+    let state = call.state(|| Pivots {
+        last: None,
+        before: (None, None),
+        current: (None, None),
+    });
+    if state.last.is_none_or(|l| idx > l) {
+        if state.last.is_some() {
+            state.before = state.current;
+        }
+        state.last = Some(idx);
+    }
+    let (period, mut shown) = state.before;
+    let period = match period {
+        Some(p) if !anchor => Period {
+            open: p.open,
+            high: math_max([p.high, bar.high]),
+            low: math_min([p.low, bar.low]),
+            close: bar.close,
+        },
+        before => {
+            if let Some(p) = before {
+                let open = if kind == "Woodie" { bar.open } else { p.open };
+                shown = Some(levels(kind, p, open));
+            }
+            bar
+        }
+    };
+    state.current = (Some(period), shown);
+    let out = if developing {
+        levels(kind, period, period.open)
+    } else {
+        shown.unwrap_or([f64::NAN; 11])
+    };
+    let items = out.iter().map(|x| Value::Num(*x)).collect();
+    Ok(PineArray::new(items, ElemKind::Float).into_value())
 }
 
 /// Takes a site's state out (to use it beside the arguments).
@@ -1926,6 +2168,9 @@ fn alma(call: &mut TaCall<'_>) -> Result<Value, RunError> {
         u
     );
     if p.key != key {
+        if o > LONGEST {
+            return Err(RunError::new(TOO_LONG));
+        }
         let a = if u {
             (l * (o - 1.0)).floor()
         } else {
@@ -1980,15 +2225,31 @@ struct BarRing {
     by_call: Vec<bool>,
 }
 
+/// The longest window kept whole. The JavaScript engine takes minutes and
+/// gigabytes for a longer one; here it would end the whole host.
+const LONGEST: f64 = 4_194_304.0;
+const TOO_LONG: &str = "not supported yet: a window of this length";
+
+fn too_long(length: f64) -> RunError {
+    // `new Array(n)` past 2^32 - 1.
+    if length + 1.0 > 4_294_967_295.0 {
+        return RunError::new("Invalid array length");
+    }
+    RunError::new(TOO_LONG)
+}
+
 impl BarRing {
-    fn new(length: f64) -> BarRing {
+    fn new(length: f64) -> Result<BarRing, RunError> {
+        if length > LONGEST {
+            return Err(too_long(length));
+        }
         let size = length as usize + 1;
-        BarRing {
+        Ok(BarRing {
             length,
             vals: vec![0.0; size],
             bars: vec![-1.0; size],
             by_call: vec![false; size],
-        }
+        })
     }
 
     fn slot(&self, e: f64) -> usize {
@@ -2054,12 +2315,12 @@ impl Slots {
         }
     }
 
-    fn step(&mut self, e: f64, r: f64, n: f64, i: Option<&TaSeries<'_>>) -> bool {
+    fn step(&mut self, e: f64, r: f64, n: f64, i: Option<&TaSeries<'_>>) -> Result<bool, RunError> {
         if !whole(n) {
-            return false;
+            return Ok(false);
         }
         if self.ring.as_ref().is_none_or(|ring| ring.length != n) {
-            let mut ring = BarRing::new(n);
+            let mut ring = BarRing::new(n)?;
             ring.prefill(e, i);
             self.ring = Some(ring);
             self.last_call = -1.0;
@@ -2081,7 +2342,7 @@ impl Slots {
             self.n = self.n - self.s + n * r;
             self.s = self.s - o + r;
             self.steps += 1.0;
-            return true;
+            return Ok(true);
         }
         let (mut l, mut c) = (0.0, 0.0);
         let mut u = 0.0;
@@ -2095,7 +2356,7 @@ impl Slots {
         self.n = c;
         self.steps = 0.0;
         self.ok = !(l + c).is_nan();
-        self.ok
+        Ok(self.ok)
     }
 }
 
@@ -2139,7 +2400,7 @@ fn linreg(call: &mut TaCall<'_>) -> Result<Value, RunError> {
         l.series_form = true;
     }
     let window: Option<Vec<f64>> = if !l.series_form {
-        if l.slots.step(e, r, s, source) {
+        if l.slots.step(e, r, s, source)? {
             let ring = l.slots.ring.as_ref().expect("stepped");
             let mut v = Vec::new();
             let mut o = s - 1.0;
@@ -2207,6 +2468,7 @@ fn macd(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     let a = len(call, 1);
     let o = len(call, 2);
     let l = len(call, 3);
+    let (exact_a, exact_o, exact_l) = (exact(call, 1), exact(call, 2), exact(call, 3));
     let e = call.value(0);
     let idx = call.idx;
     let m = call.state(|| Macd {
@@ -2215,9 +2477,9 @@ fn macd(call: &mut TaCall<'_>) -> Result<Value, RunError> {
         signal: Average::new(),
     });
     m.fast.begin(idx, true);
-    let d = ema_step(&mut m.fast, &e, a)?.to_number();
+    let d = ema_step(&mut m.fast, &e, a, exact_a)?.to_number();
     m.slow.begin(idx, true);
-    let f = ema_step(&mut m.slow, &e, o)?.to_number();
+    let f = ema_step(&mut m.slow, &e, o, exact_o)?.to_number();
     let g = if !d.is_nan() && !f.is_nan() {
         d - f
     } else {
@@ -2227,7 +2489,7 @@ fn macd(call: &mut TaCall<'_>) -> Result<Value, RunError> {
         f64::NAN
     } else {
         m.signal.begin(idx, true);
-        ema_step(&mut m.signal, &Value::Num(g), l)?.to_number()
+        ema_step(&mut m.signal, &Value::Num(g), l, exact_l)?.to_number()
     };
     let y = if !g.is_nan() && !s.is_nan() {
         g - s
@@ -4105,7 +4367,7 @@ fn vwap(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     };
     let c = call.price(BuiltinSeries::Volume, 0);
     let time = call.bars.bars[idx].time;
-    let zone = call.timezone;
+    let zone = call.syminfo.timezone.as_deref();
     let o = call.state(|| Vwap {
         last_idx: -1,
         prev: VwapPart::default(),
@@ -4210,8 +4472,8 @@ struct Rci {
 }
 
 impl Rci {
-    fn new(length: f64, idx: usize, source: Option<&TaSeries<'_>>) -> Rci {
-        let mut ring = BarRing::new(length);
+    fn new(length: f64, idx: usize, source: Option<&TaSeries<'_>>) -> Result<Rci, RunError> {
+        let mut ring = BarRing::new(length)?;
         ring.prefill(idx as f64, source);
         let mut r = Rci {
             length,
@@ -4228,7 +4490,7 @@ impl Rci {
             let v = r.ring.vals[i];
             r.insert(v, i);
         }
-        r
+        Ok(r)
     }
 
     fn insert(&mut self, e: f64, r: usize) {
@@ -4333,7 +4595,7 @@ fn rci(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     let source = call.args.first();
     let mut o = match call.state.take().and_then(|b| b.downcast::<Rci>().ok()) {
         Some(o) if o.length == i => *o,
-        _ => Rci::new(i, l, source),
+        _ => Rci::new(i, l, source)?,
     };
     let value = match c {
         Value::Undef | Value::Null => f64::NAN,

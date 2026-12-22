@@ -70,6 +70,15 @@ fn run_error(body: &str, n: usize) -> String {
     vm.run().expect_err("an error").message
 }
 
+/// The JavaScript engine's own error.
+fn compile_error(body: &str) -> String {
+    match compile(&source(body)) {
+        Err(e) if !e.is_unsupported() => e.to_string(),
+        Err(e) => panic!("{e}"),
+        Ok(_) => panic!("compiled"),
+    }
+}
+
 fn refused(body: &str) -> String {
     match compile(&source(body)) {
         Err(e @ CompileError::Unsupported { .. }) => e.to_string(),
@@ -282,9 +291,9 @@ fn user_types() {
         "Error on bar 0: Cannot access the 'P.x' field of an undefined object. The object is 'na'."
     );
     // `nz(q[1].x)`: the history inside a `param` record stays a bare name.
-    assert!(
-        refused("type P\n    float x = 1.5\nq = P.new(open)\nplot(nz(q[1].x))")
-            .contains("field of a history")
+    assert_eq!(
+        compile_error("type P\n    float x = 1.5\nq = P.new(open)\nplot(nz(q[1].x))"),
+        "Undeclared identifier \"q\""
     );
 }
 
@@ -355,7 +364,6 @@ fn methods() {
         6
     )
     .ends_with("（第 8 行） at bump():8 at #main():11"));
-    assert!(refused("method get(float v) => v\nplot(close.get())").contains("built-in method"));
 }
 
 /// T102: maps — `map.new<K, V>` is `map.new('V', 'K')`, a missing key is
@@ -482,6 +490,7 @@ fn mintick_format() {
         minmove: Some(1.0),
         pricescale: Some(100.0),
         timezone: None,
+        ..Default::default()
     };
     vm.run().unwrap();
     let state = vm.into_state();
@@ -625,7 +634,6 @@ fn matrix_errors() {
     .starts_with("not supported yet: matrix.swap_rows() outside the matrix"));
     for src in [
         "m = matrix.new<float>(2, 2)\nx = m.pinv()\nplot(1)",
-        "m = matrix.new<float>(2, 2)\nfor r in m\n    m.set(0, 0, 1)\nplot(1)",
         "m = matrix.new<float>(2, 2)\nm.add_row(0, array.from(\"a\", \"b\"))\nplot(1)",
         "m = matrix.new<string>(2, 2)\nplot(m.avg())",
         "m = matrix.new<int>(2, 2, 1.5)\nplot(1)",
@@ -724,13 +732,17 @@ fn functions_returning_objects() {
         "type T\n    float a = 1\nmake(x) =>\n    t = T.new(x)\n    t\nvar o = make(close)\nh = o.a[1]\nplot(nz(h), \"s\")"
     )
     .contains("does not type"));
-    assert!(refused("m() => map.new<string, float>()\nx = m()\nplot(x.size())").contains("map"));
+    // Maps and matrices since phase 8 (§4 T166).
+    let p = run(
+        "m() => map.new<string, float>()\nx = m()\nx.put(\"a\", close)\nplot(x.size() + x.get(\"a\"), \"s\")",
+        2,
+    );
+    assert_eq!(values(&p[0]), ["99", "102"]);
 }
 
 /// T103: a method named like a built-in method (`clear`, `push`, …) on an
 /// object is called statically (`$M_clear$overload1`); a collection's call
-/// that the transformer could dispatch at run time, a call written as a
-/// function and such a method on a built-in type are refused.
+/// that the transformer could dispatch at run time is refused.
 #[test]
 fn methods_named_like_built_in_methods() {
     let p = run(
@@ -740,8 +752,6 @@ fn methods_named_like_built_in_methods() {
     assert_eq!(values(&p[0]), ["99", "204", "210", "103"]);
     for src in [
         "type S\n    float v = 0\nmethod size(S this) =>\n    this.v\na = str.split(\"a,b\", \",\")\nplot(a.size())",
-        "type S\n    float v = 0\nmethod clear(S this) =>\n    this.v := 0\n    0\ns = S.new()\nplot(clear(s))",
-        "method push(float x) => x\nplot(close.push())",
         // On an array of objects the transformer calls the user method.
         "type T5\n    float x = 1\ntype T9\n    float y = 2\nmethod last(T5 this, float d = 1.0) =>\n    this.x + d\nvar a = array.new<T9>()\na.push(T9.new())\nplot(a.last().y, \"s\")",
     ] {
@@ -750,8 +760,7 @@ fn methods_named_like_built_in_methods() {
 }
 
 /// T103: overloaded methods (`$M_m$overloadN`) are resolved statically by
-/// the receiver's type; called as a function, on another type or twice on
-/// one type: refused.
+/// the receiver's type (more forms in `pine-host/tests/phase8-cases.txt`).
 #[test]
 fn overloaded_methods() {
     let p = run(
@@ -759,12 +768,6 @@ fn overloaded_methods() {
         4,
     );
     assert_eq!(values(&p[0]), ["44", "86", "85", "6"]);
-    for src in [
-        "type A\n    float v = 1\ntype B\n    float w = 10\nmethod g(A this) => this.v\nmethod g(B this) => this.w\nplot(g(A.new()))",
-        "type A\n    float v = 1\nmethod g(A this) => this.v\nmethod g(A this, float x) => this.v + x\nplot(1)",
-    ] {
-        refused(src);
-    }
 }
 
 /// T108: the matrix predicates compare with `!==` (NaN is not 0), `trace`,
@@ -897,7 +900,6 @@ fn for_in_over_fields() {
         3,
     );
     assert_eq!(values(&p[0]), ["98", "300", "612"]);
-    assert!(refused("type S\n    array<float> items\n    float v = 0\nvar s = S.new(array.from(1.0, 2.0))\nfor x in s.items\n    s.v += x\nplot(s.v, \"s\")").contains("names"));
 }
 
 /// T83: a switch statement written directly in an arm of a function's

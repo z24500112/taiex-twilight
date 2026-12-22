@@ -23,6 +23,16 @@ pub fn number(v: Option<&Value>) -> Option<f64> {
     }
 }
 
+/// A plain value of the message as the script sees it.
+pub fn value(v: &Value) -> Option<pine_vm::Value> {
+    Some(match v {
+        Value::Null => pine_vm::Value::Null,
+        Value::Bool(b) => pine_vm::Value::Bool(*b),
+        Value::String(s) => pine_vm::Value::str(s),
+        v => pine_vm::Value::Num(number(Some(v))?),
+    })
+}
+
 /// The message id echoed in a reply.
 pub fn id(v: &Option<Value>) -> Json {
     match v {

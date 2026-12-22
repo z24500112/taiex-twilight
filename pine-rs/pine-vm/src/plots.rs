@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use crate::value::{JsStr, Value};
+use crate::value::Value;
 
 #[derive(Debug, Default)]
 pub struct PlotStore {
@@ -17,7 +17,7 @@ pub struct PlotStore {
 /// Which output made a `context.plots` entry (its `options.style`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PlotKind {
-    /// `plot()` (`style` undefined).
+    /// `plot()` (`style` as written).
     Line,
     /// `plotshape()` (`"shape"`, with `shape` its style).
     Shape,
@@ -27,6 +27,8 @@ pub enum PlotKind {
     Arrow,
     /// `bgcolor()` (`"background"`).
     Background,
+    /// `barcolor()` (`"barcolor"`).
+    Bar,
     /// `hline()` (`"hline"`, recorded by `plot.any`).
     Hline,
     /// `fill()` (`"fill"`).
@@ -38,8 +40,8 @@ pub struct PlotEntry {
     /// The key in `context.plots`.
     pub key: String,
     /// The plot's title (`undefined` when not given; a fill's is `title ||
-    /// "Fill"`).
-    pub title: Option<JsStr>,
+    /// "Fill"`), as the call gave it.
+    pub title: Value,
     pub callsite: Rc<str>,
     pub kind: PlotKind,
     /// The options of the first call (`extractPlotOptions`, then `style`,
@@ -114,12 +116,16 @@ impl PlotEntry {
     }
 
     /// `options.style` as the model's `classifyStyle` sees it.
-    pub fn style(&self) -> Option<&'static str> {
+    pub fn style(&self) -> Option<&str> {
         match self.kind {
-            PlotKind::Line => None,
+            PlotKind::Line => match self.option("style") {
+                Some(Value::Str(s)) => Some(s.as_str()),
+                _ => None,
+            },
             PlotKind::Shape | PlotKind::Arrow => Some("shape"),
             PlotKind::Char => Some("char"),
             PlotKind::Background => Some("background"),
+            PlotKind::Bar => Some("barcolor"),
             PlotKind::Hline => Some("hline"),
             PlotKind::Fill => Some("fill"),
         }
@@ -177,7 +183,7 @@ mod tests {
     fn entry(key: &str) -> PlotEntry {
         PlotEntry {
             key: key.to_string(),
-            title: None,
+            title: Value::Undef,
             callsite: Rc::from("#0"),
             kind: PlotKind::Line,
             options: Vec::new(),

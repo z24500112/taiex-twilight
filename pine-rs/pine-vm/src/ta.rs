@@ -17,7 +17,7 @@
 use std::any::Any;
 
 use crate::bars::{BarData, BuiltinSeries};
-use crate::interp::RunError;
+use crate::interp::{RunError, SymInfo};
 use crate::ir::CallSite;
 use crate::store::Store;
 use crate::value::Value;
@@ -103,8 +103,9 @@ pub struct TaCall<'a> {
     pub state: &'a mut TaState,
     /// The arguments in parameter order (missing ones are absent).
     pub args: &'a [TaSeries<'a>],
-    /// `syminfo.timezone` (`ta.vwap`'s sessions).
-    pub timezone: Option<&'a str>,
+    /// The chart's symbol (`syminfo.timezone`: `ta.vwap`'s sessions,
+    /// `timeframe.change`).
+    pub syminfo: &'a SymInfo,
 }
 
 impl TaCall<'_> {

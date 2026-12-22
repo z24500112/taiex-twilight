@@ -10,7 +10,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use pine_vm::ir::Declaration;
+use pine_vm::ir::{Declaration, InputMeta, Setting};
 use pine_vm::object::{Label, ObjRef, Object};
 use pine_vm::plots::{PlotEntry, PlotKind, PlotPoint, PlotStore};
 use pine_vm::value::{is_js_space, js_trim};
@@ -19,12 +19,62 @@ use pine_vm::Value;
 use crate::json::Json;
 use crate::plot::DEFAULT_COLOR;
 
-/// `UNTITLED_TITLE`/the indicator title rule of `normalizeContext`.
-fn model_title(decl: &Declaration) -> String {
-    match &decl.title {
+/// A title as the host shows it: `Indicator` without one, `Study` for a
+/// blank one.
+fn shown_title(title: Option<&str>) -> String {
+    match title {
         None => "Indicator".to_string(),
         Some(t) if js_trim(t).is_empty() => "Study".to_string(),
-        Some(t) => t.clone(),
+        Some(t) => t.to_string(),
+    }
+}
+
+/// `uv(value ?? defval, type)`.
+fn setting(decl: &Declaration, key: &str, kind: &str, defval: Json) -> Json {
+    let given = match decl.setting(key) {
+        None | Some(Setting::Undef | Setting::Null) => return defval,
+        Some(given) => given,
+    };
+    match kind {
+        "bool" => Json::Bool(match given {
+            Setting::Bool(b) => *b,
+            Setting::Num(n) => *n != 0.0 && !n.is_nan(),
+            Setting::Str(s) => !s.is_empty(),
+            _ => true,
+        }),
+        "int" => Json::Num(match given {
+            Setting::Num(n) => *n,
+            Setting::Bool(b) => f64::from(u8::from(*b)),
+            Setting::Str(s) => {
+                let n = pine_vm::value::string_to_number(s);
+                if n.is_nan() {
+                    0.0
+                } else {
+                    n
+                }
+            }
+            _ => 0.0,
+        }),
+        _ => Json::Str(setting_text(given)),
+    }
+}
+
+/// `String(value)`.
+fn setting_text(value: &Setting) -> String {
+    match value {
+        Setting::Undef => "undefined".into(),
+        Setting::Null => "null".into(),
+        Setting::Bool(b) => b.to_string(),
+        Setting::Num(n) => pine_vm::value::number_to_string(*n),
+        Setting::Str(s) => s.clone(),
+        Setting::List(items) => items
+            .iter()
+            .map(|i| match i {
+                Setting::Undef | Setting::Null => String::new(),
+                other => setting_text(other),
+            })
+            .collect::<Vec<_>>()
+            .join(","),
     }
 }
 
@@ -35,7 +85,7 @@ pub fn props(decl: &Declaration) -> Vec<Prop> {
         key,
         title,
         kind: "int",
-        defval: Json::Num(defval),
+        defval: setting(decl, key, "int", Json::Num(defval)),
         min: Some(min),
         max: Some(max),
         options: None,
@@ -44,7 +94,7 @@ pub fn props(decl: &Declaration) -> Vec<Prop> {
         key,
         title,
         kind: "bool",
-        defval: Json::Bool(defval),
+        defval: setting(decl, key, "bool", Json::Bool(defval)),
         min: None,
         max: None,
         options: None,
@@ -53,37 +103,25 @@ pub fn props(decl: &Declaration) -> Vec<Prop> {
         key,
         title,
         kind: "string",
-        defval: Json::Str(defval.to_string()),
+        defval: setting(decl, key, "string", Json::Str(defval.to_string())),
         min: None,
         max: None,
         options: Some(options),
     };
     vec![
-        boolean("overlay", "疊加於主圖", decl.overlay.unwrap_or(false)),
+        boolean("overlay", "疊加於主圖", false),
         string(
             "format",
             "格式",
-            decl.format.as_deref().unwrap_or("inherit"),
+            "inherit",
             &["inherit", "price", "volume", "percent", "mintick"],
         ),
-        int(
-            "precision",
-            "精確度",
-            decl.precision.unwrap_or(10.0),
-            0.0,
-            16.0,
-        ),
+        int("precision", "精確度", 10.0, 0.0, 16.0),
         string("scale", "價格座標", "right", &["right", "left", "none"]),
         int("max_bars_back", "最大回溯 K 棒數", 0.0, 0.0, 5000.0),
         boolean("explicit_plot_zorder", "依程式順序繪圖", false),
         int("max_lines_count", "線條上限", 50.0, 1.0, 500.0),
-        int(
-            "max_labels_count",
-            "標籤上限",
-            decl.max_labels_count.unwrap_or(50.0),
-            1.0,
-            500.0,
-        ),
+        int("max_labels_count", "標籤上限", 50.0, 1.0, 500.0),
         int("max_boxes_count", "方框上限", 50.0, 1.0, 500.0),
         int("max_polylines_count", "多段線上限", 50.0, 1.0, 100.0),
         boolean("dynamic_requests", "動態資料請求", true),
@@ -134,19 +172,94 @@ fn props_json(decl: &Declaration) -> (Json, Json) {
     (list, values)
 }
 
+fn setting_json(value: &Setting) -> Json {
+    match value {
+        Setting::Undef => Json::Undef,
+        Setting::Null => Json::Null,
+        Setting::Bool(b) => Json::Bool(*b),
+        Setting::Num(n) => Json::Num(*n),
+        Setting::Str(s) => Json::Str(s.clone()),
+        Setting::List(items) => Json::Arr(items.iter().map(setting_json).collect()),
+    }
+}
+
+/// The dialog's inputs, and their values by key (`z8`).
+/// The inputs' metadata and values; `activity`: the `active` the run gave
+/// some of them.
+fn inputs_json(inputs: &[InputMeta], activity: &[(String, bool)]) -> (Json, Json) {
+    let mut values = Json::obj();
+    let list = inputs
+        .iter()
+        .map(|i| {
+            values.push(&i.key, setting_json(&i.defval));
+            let mut j = Json::obj()
+                .with("key", i.key.as_str())
+                .with("title", i.title.as_str())
+                .with("type", i.kind)
+                .with("defval", setting_json(&i.defval));
+            if let Some((id, active)) = &i.active {
+                j.push("pineActiveId", id.as_str());
+                let ran = activity.iter().find(|(n, _)| n == id).map(|(_, a)| *a);
+                j.push("pineActive", ran.unwrap_or(*active));
+            }
+            if let Some(display) = i.display {
+                j.push("pineDisplay", display);
+            }
+            for (key, v) in [("min", i.min), ("max", i.max), ("step", i.step)] {
+                if let Some(v) = v {
+                    j.push(key, v);
+                }
+            }
+            if let Some(options) = &i.options {
+                j.push(
+                    "options",
+                    options
+                        .iter()
+                        .map(|o| Json::from(o.as_str()))
+                        .collect::<Vec<_>>(),
+                );
+            }
+            for (key, v) in [
+                ("group", &i.group),
+                ("inline", &i.inline),
+                ("tooltip", &i.tooltip),
+            ] {
+                if let Some(v) = v {
+                    j.push(key, v.as_str());
+                }
+            }
+            j
+        })
+        .collect();
+    (Json::Arr(list), values)
+}
+
+/// `declaredOverlay`: a boolean setting (the default is one).
+fn declared_overlay(decl: &Declaration) -> Option<bool> {
+    match decl.setting("overlay") {
+        None => Some(false),
+        Some(Setting::Bool(b)) => Some(*b),
+        Some(_) => None,
+    }
+}
+
 /// The worker's answer to `prepare`: `{language, inputs, props, meta,
 /// reactsToViewport, token: null}`.
 pub fn prepare_reply(decl: &Declaration) -> Json {
     let (props, _) = props_json(decl);
+    let (inputs, _) = inputs_json(&decl.inputs, &[]);
     let meta = Json::obj()
-        .with("title", model_title(decl))
-        .with("overlay", decl.overlay.unwrap_or(false));
+        .with("title", shown_title(decl.written_title.as_deref()))
+        .with(
+            "overlay",
+            declared_overlay(decl).unwrap_or(decl.written_overlay),
+        );
     Json::obj()
         .with("language", "pine")
-        .with("inputs", Json::Arr(Vec::new()))
+        .with("inputs", inputs)
         .with("props", props)
         .with("meta", meta)
-        .with("reactsToViewport", false)
+        .with("reactsToViewport", decl.visible_range)
         .with("token", Json::Null)
 }
 
@@ -183,7 +296,7 @@ impl<'a> Plot<'a> {
         self.entry.option(name)
     }
 
-    fn style(&self) -> Option<&'static str> {
+    fn style(&self) -> Option<&'a str> {
         self.entry.style()
     }
 
@@ -194,8 +307,8 @@ impl<'a> Plot<'a> {
     /// `plot.title ?? plot.key`.
     fn title(&self) -> String {
         match &self.entry.title {
-            Some(t) => t.as_str().to_string(),
-            None => self.entry.key.clone(),
+            Value::Str(t) => t.as_str().to_string(),
+            _ => self.entry.key.clone(),
         }
     }
 
@@ -496,9 +609,49 @@ pub struct ScreenerPlot {
     pub display: Value,
 }
 
-/// `cv("line", plot, id, title)` (`toSeries`).
+/// `Soe(style)`: the kind of a `plot()`'s series.
+fn series_kind(style: Option<&str>) -> &'static str {
+    match style.unwrap_or("") {
+        "style_area" | "style_areabr" => "area",
+        "style_stepline" | "style_steplinebr" | "style_stepline_diamond" => "step",
+        "style_histogram" => "histogram",
+        "style_columns" => "columns",
+        "style_circles" => "circles",
+        "style_cross" => "cross",
+        _ => "line",
+    }
+}
+
+/// `Yoe` (`trackprice`): a dotted line at the last finite value.
+fn tracked_price(plot: &Plot, title: &str, instance_id: &str, ids: &mut Ids) -> Option<Json> {
+    if !matches!(plot.option("trackprice"), Some(Value::Bool(true))) {
+        return None;
+    }
+    let (price, point) = plot.data.iter().rev().find_map(|p| match p.value {
+        Value::Num(n) if n.is_finite() => Some((n, p)),
+        _ => None,
+    })?;
+    let mut j = Json::obj()
+        .with("id", ids.next(instance_id, "hline", title))
+        .with("paneId", "unrouted")
+        .with("price", price);
+    let color = or(point.options.get("color"))
+        .or_else(|| representative_color(plot).and_then(|c| or(Some(&Value::str(&c)))));
+    if let Some(c) = color {
+        j.push("color", c);
+    }
+    j.push("lineStyle", "dotted");
+    if let Some(w) = er(plot.option("linewidth")) {
+        j.push("width", w);
+    }
+    j.push("title", title);
+    Some(j)
+}
+
+/// `cv(kind, plot, id, title)` (`toSeries`).
 fn series(
     plot: &Plot,
+    kind: &str,
     id: String,
     title: &str,
     screener: &mut Vec<ScreenerPlot>,
@@ -517,7 +670,11 @@ fn series(
     };
     let width = er(plot.option("linewidth")).unwrap_or(1.0);
     let points = apply_offset(
-        apply_show_last(to_points(plot), show_last, true),
+        apply_show_last(
+            to_points(plot),
+            show_last,
+            matches!(kind, "line" | "step" | "area"),
+        ),
         er(plot.option("offset")),
     );
     let mut style = Json::obj()
@@ -530,17 +687,24 @@ fn series(
             "lineStyle",
             line_style(plot.option("linestyle")).unwrap_or("solid"),
         );
-    if plot.style().is_none() {
-        style.push("pinePlotStyle", "line");
+    let written = plot.style().filter(|s| !s.is_empty()).unwrap_or("line");
+    if written == "line" || written.starts_with("style_") {
+        style.push(
+            "pinePlotStyle",
+            written.strip_prefix("style_").unwrap_or(written),
+        );
         if matches!(plot.option("join"), Some(Value::Bool(true))) {
             style.push("pineJoin", true);
         }
+    }
+    if let (Some(base), "histogram" | "columns" | "area") = (er(plot.option("histbase")), kind) {
+        style.push("base", base);
     }
     let mut j = Json::obj()
         .with("id", id)
         .with("title", title)
         .with("paneId", "unrouted")
-        .with("kind", "line")
+        .with("kind", kind)
         .with(
             "points",
             Json::Arr(points.iter().map(Point::json).collect()),
@@ -874,8 +1038,30 @@ fn price_line(plot: &Plot, title: &str, instance_id: &str, ids: &mut Ids) -> Opt
     Some(j)
 }
 
-/// `Joe` (`extractFillStyle`) of a fill without gradient.
+/// `Joe` (`extractFillStyle`).
 fn fill_style(plot: &Plot, j: &mut Json) {
+    let gradient = matches!(plot.option("gradient"), Some(Value::Bool(true)))
+        || plot.data.iter().any(|p| {
+            tt(p.options.get("top_color")).is_some() || tt(p.options.get("bottom_color")).is_some()
+        });
+    if gradient {
+        let point = |p: &&PlotPoint| {
+            let top = er(p.options.get("top_value"));
+            let bottom = er(p.options.get("bottom_value"));
+            let from = tt(p.options.get("top_color"));
+            let to = tt(p.options.get("bottom_color"));
+            match (top, bottom) {
+                (Some(top), Some(bottom)) if from.is_some() || to.is_some() => Json::obj()
+                    .with("topValue", top)
+                    .with("bottomValue", bottom)
+                    .with("topColor", from.unwrap_or("rgba(0,0,0,0)"))
+                    .with("bottomColor", to.unwrap_or("rgba(0,0,0,0)")),
+                _ => Json::Null,
+            }
+        };
+        j.push("gradient", Json::Arr(plot.data.iter().map(point).collect()));
+        return;
+    }
     let per_bar: Vec<Option<String>> = plot
         .data
         .iter()
@@ -1116,6 +1302,9 @@ fn drawn_label(l: &Label, instance_id: &str, ids: &mut Ids) -> Option<Json> {
 /// What a static run produces for the host: the model, the plots `cv`
 /// registered for the screener view, and the plots of `context`.
 pub struct ModelOutput {
+    /// A series goes past the last bar: the JavaScript engine reads the
+    /// exchange's calendar for those times (`placeFuturePlots`).
+    pub past_end: bool,
     pub model: Json,
     pub screener_plots: Vec<ScreenerPlot>,
 }
@@ -1128,18 +1317,22 @@ pub fn build_model(
     plots: &PlotStore,
     labels: &[ObjRef],
     anchor_time: Option<f64>,
+    activity: &[(String, bool)],
 ) -> ModelOutput {
-    let overlay = decl.overlay.unwrap_or(false);
+    let overlay = declared_overlay(decl).or(decl.overlay).unwrap_or(false);
     let mut ids = Ids::default();
     let mut screener: Vec<ScreenerPlot> = Vec::new();
     let mut series_out: Vec<Json> = Vec::new();
     let mut backgrounds_out: Vec<Json> = Vec::new();
     let mut price_lines: Vec<Json> = Vec::new();
+    let mut bar_colors: Vec<Json> = Vec::new();
     let mut labels_out: Vec<Json> = Vec::new();
     let mut key_to_series: HashMap<String, String> = HashMap::new();
     let ordered: Vec<Plot> = plots.ordered().into_iter().map(Plot::new).collect();
     let mut hlines: HashMap<&str, (&Plot, String)> = HashMap::new();
     let mut pending_fills: Vec<&Plot> = Vec::new();
+    // The plots with `force_overlay` (`_`).
+    let mut overlaid: std::collections::HashSet<&str> = Default::default();
     for plot in &ordered {
         let title = plot.title();
         match plot.entry.kind {
@@ -1159,13 +1352,23 @@ pub fn build_model(
                     backgrounds_out.extend(backgrounds(plot, &title, instance_id, &mut ids));
                 }
             }
+            PlotKind::Bar => {
+                if parse_display(plot.option("display")).pane {
+                    let first = show_last_start(plot.data.len(), er(plot.option("show_last")));
+                    for p in &plot.data[first..] {
+                        if let Some(color) = or(p.options.get("color")) {
+                            bar_colors.push(Json::obj().with("time", p.time).with("color", color));
+                        }
+                    }
+                }
+            }
             PlotKind::Shape | PlotKind::Char | PlotKind::Arrow => {
                 if parse_display(plot.option("display")).pane {
                     labels_out.extend(markers_to_labels(plot, instance_id, &mut ids));
                 }
                 // The value series a marker reports in the Data Window.
                 let id = ids.next(instance_id, "marker-value", &title);
-                let (s, display) = series(plot, id, &title, &mut screener);
+                let (s, display) = series(plot, "line", id, &title, &mut screener);
                 let display = Display {
                     pane: false,
                     price_scale: false,
@@ -1174,14 +1377,26 @@ pub fn build_model(
                 series_out.push(with_display(s, display, None));
             }
             PlotKind::Line => {
-                let id = ids.next(instance_id, "line", &title);
+                let kind = series_kind(plot.style());
+                let id = ids.next(instance_id, kind, &title);
                 key_to_series.insert(plot.key().to_string(), id.clone());
-                series_out.push(series(plot, id, &title, &mut screener).0);
+                if matches!(plot.option("force_overlay"), Some(Value::Bool(true))) {
+                    overlaid.insert(plot.key());
+                }
+                series_out.push(series(plot, kind, id, &title, &mut screener).0);
+                price_lines.extend(tracked_price(plot, &title, instance_id, &mut ids));
             }
         }
     }
     // `__labels__`, written after the first bar's plots.
-    labels_out.extend(drawn_labels(labels, instance_id, &mut ids));
+    // `__labels_overlay__` follows: the labels with `force_overlay`.
+    let forced = |l: &ObjRef| match &*l.borrow() {
+        Object::Label(l) => matches!(l.force_overlay, Value::Bool(true)),
+        _ => false,
+    };
+    let (over, own): (Vec<ObjRef>, Vec<ObjRef>) = labels.iter().cloned().partition(forced);
+    labels_out.extend(drawn_labels(&own, instance_id, &mut ids));
+    labels_out.extend(drawn_labels(&over, instance_id, &mut ids));
     // An hline a fill names gets a hidden series of its price.
     for fill in &pending_fills {
         for key in [&fill.entry.plot1, &fill.entry.plot2].into_iter().flatten() {
@@ -1192,7 +1407,7 @@ pub fn build_model(
                 continue;
             };
             let id = ids.next(instance_id, "hline-fill", htitle);
-            let (s, _) = series(hplot, id.clone(), htitle, &mut screener);
+            let (s, _) = series(hplot, "line", id.clone(), htitle, &mut screener);
             let hidden = Display {
                 pane: false,
                 price_scale: false,
@@ -1228,11 +1443,23 @@ pub fn build_model(
             .with("fromSeriesId", from.as_str())
             .with("toSeriesId", to.as_str());
         fill_style(fill, &mut j);
+        let forced =
+            |k: &Option<std::rc::Rc<str>>| k.as_ref().is_some_and(|k| overlaid.contains(&**k));
+        if forced(&fill.entry.plot1) && forced(&fill.entry.plot2) {
+            j.push("overlay", true);
+        }
         fills_out.push(j);
     }
-    let mut model = Json::obj()
-        .with("id", instance_id)
-        .with("title", model_title(decl));
+    let past_end = ordered.iter().any(|p| {
+        matches!(
+            p.entry.kind,
+            PlotKind::Line | PlotKind::Shape | PlotKind::Char | PlotKind::Arrow
+        ) && er(p.option("offset")).is_some_and(|o| o.trunc() > 0.0)
+    });
+    let mut model = Json::obj().with("id", instance_id).with(
+        "title",
+        shown_title(Some(decl.title.as_deref().unwrap_or(""))),
+    );
     if let Some(short) = &decl.shorttitle {
         if !js_trim(short).is_empty() {
             model.push("shorttitle", short.as_str());
@@ -1248,16 +1475,27 @@ pub fn build_model(
     model.push("lines", empty());
     model.push("boxes", empty());
     model.push("labels", Json::Arr(labels_out));
-    for key in ["polylines", "linefills", "tables", "inputs"] {
+    for key in ["polylines", "linefills", "tables"] {
         model.push(key, empty());
     }
-    model.push("inputValues", Json::obj());
-    if let Some(p) = decl.precision {
+    if !bar_colors.is_empty() {
+        model.push("barColors", Json::Arr(bar_colors));
+    }
+    let (inputs, input_values) = inputs_json(&decl.inputs, activity);
+    model.push("inputs", inputs);
+    model.push("inputValues", input_values);
+    if let Some(Setting::Num(p)) = decl.setting("precision") {
         if p.fract() == 0.0 && p.is_finite() {
-            model.push("precision", p);
+            model.push("precision", *p);
         }
     }
     model.push("format", decl.format.as_deref().unwrap_or("inherit"));
+    if let (true, Some(Setting::Str(scale))) = (overlay, decl.setting("scale")) {
+        if matches!(scale.as_str(), "left" | "right" | "none") {
+            model.push("ownScale", true);
+            model.push("pineScale", scale.as_str());
+        }
+    }
     let (props, values) = props_json(decl);
     model.push("props", props);
     model.push("propValues", values);
@@ -1265,6 +1503,7 @@ pub fn build_model(
         model.push("anchorTime", t);
     }
     ModelOutput {
+        past_end,
         model,
         screener_plots: screener,
     }
@@ -1446,8 +1685,8 @@ pub fn raw_plots(plots: &PlotStore) -> Json {
             .into_iter()
             .map(|e| {
                 let mut j = Json::obj().with("key", e.key.as_str());
-                if let Some(t) = &e.title {
-                    j.push("title", t.as_str());
+                if !matches!(e.title, Value::Undef) {
+                    j.push("title", Json::from(&e.title));
                 }
                 j.with(
                     "data",

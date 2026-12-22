@@ -124,6 +124,80 @@ pub fn min(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
     Ok(Value::Num(math_min(args.iter().map(Value::to_number))))
 }
 
+/// `math.round_to_mintick(number)` (`gH`): the nearest tick, a half away
+/// from zero judged on the binary value of the number and the decimal text
+/// of the tick.
+pub fn round_to_mintick(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
+    let x = args.first().map_or(f64::NAN, |v| match v {
+        Value::Undef | Value::Null => f64::NAN,
+        v => v.to_number(),
+    });
+    let tick = state.syminfo.mintick.unwrap_or(f64::NAN);
+    if !x.is_finite() || tick.is_nan() || tick <= 0.0 || x == 0.0 {
+        return Ok(Value::Num(pine_num::js::math_round(x / tick) * tick));
+    }
+    let (digits, places) = decimal(tick);
+    let ticks = nearest_ticks(x.abs(), tick, digits, places).ok_or_else(|| {
+        pine_vm::RunError::new(format!(
+            "not supported yet: math.round_to_mintick() of this number at {}:0",
+            site.line
+        ))
+    })?;
+    // `mH`: the ticks as an integer over a power of ten when they fit.
+    let units = ticks * digits as f64;
+    let value = if units.fract() == 0.0 && units.abs() <= 9_007_199_254_740_991.0 && places <= 22 {
+        units / 10f64.powi(places as i32)
+    } else {
+        ticks * tick
+    };
+    Ok(Value::Num(pine_num::js::math_sign(x) * value))
+}
+
+/// `PS`: the digits of a number's shortest text and its decimal places.
+fn decimal(x: f64) -> (u128, u32) {
+    let text = pine_num::js::number_to_string(x);
+    let (mantissa, exponent) = text.split_once('e').unwrap_or((&text, "0"));
+    let (int, frac) = mantissa.split_once('.').unwrap_or((mantissa, ""));
+    let digits: u128 = format!("{int}{frac}").parse().unwrap_or(0);
+    let places = frac.len() as i32 - exponent.parse::<i32>().unwrap_or(0);
+    if places >= 0 {
+        (digits, places as u32)
+    } else {
+        (digits * 10u128.pow((-places) as u32), 0)
+    }
+}
+
+/// `fH`: `Math.round(t / e)`, but a quotient close to a half compares the
+/// exact remainder with `0.5 - 1e-10` of a tick. `None`: the integers do
+/// not fit.
+fn nearest_ticks(t: f64, tick: f64, digits: u128, places: u32) -> Option<f64> {
+    let r = t / tick;
+    let n = r.floor();
+    let close = (r - n - 0.5).abs() <= 1e-6 + r * 1e-12;
+    if !close || n > 9_007_199_254_740_991.0 {
+        return Some(pine_num::js::math_round(r));
+    }
+    let bits = t.to_bits();
+    let exponent = ((bits >> 52) & 0x7ff) as i32;
+    let fraction = bits & ((1 << 52) - 1);
+    let (i, s) = if exponent == 0 {
+        (u128::from(fraction), -1074)
+    } else {
+        (u128::from(fraction | 1 << 52), exponent - 1075)
+    };
+    let l = i.checked_mul(10u128.checked_pow(places)?)?;
+    let shift = |v: u128, by: u32| (by < v.leading_zeros()).then(|| v << by);
+    let (l, c) = if s >= 0 {
+        (shift(l, s as u32)?, digits)
+    } else {
+        (l, shift(digits, s.unsigned_abs())?)
+    };
+    // `2e10 * (l - n * c) >= (1e10 - 2) * c`.
+    let rest = l.checked_sub((n as u128).checked_mul(c)?)?;
+    let up = 20_000_000_000u128.checked_mul(rest)? >= 9_999_999_998u128.checked_mul(c)?;
+    Some(if up { n + 1.0 } else { n })
+}
+
 /// `math.avg`: `values.reduce((n, i) => n + i, 0) / values.length`, with
 /// JavaScript's `+`.
 pub fn avg(_: &mut State, _: &CallSite, args: &[Value]) -> Result {

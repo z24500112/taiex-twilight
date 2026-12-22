@@ -247,7 +247,7 @@ fn parse(pattern: &str) -> Option<Vec<Part>> {
 }
 
 /// `dT(y, m, d)`: days since 1970-01-01 (proleptic Gregorian).
-fn days_from_civil(y: f64, m: f64, d: f64) -> f64 {
+pub(crate) fn days_from_civil(y: f64, m: f64, d: f64) -> f64 {
     let t = y - if m <= 2.0 { 1.0 } else { 0.0 };
     let n = (t / 400.0).floor();
     let i = t - n * 400.0;

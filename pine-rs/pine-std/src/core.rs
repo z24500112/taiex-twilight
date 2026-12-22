@@ -13,8 +13,8 @@ fn first(args: &[Value]) -> Value {
     args.first().cloned().unwrap_or(Value::Undef)
 }
 
-/// `na(x)` (`na.any`): `null`/`undefined`, a non-finite number and `""`
-/// are na.
+/// `na(x)` (`na.any`): `null`/`undefined`, a non-finite number, `""` and a
+/// deleted label are na.
 pub fn na(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
     Ok(Value::Bool(is_na(&first(args))))
 }
@@ -24,7 +24,11 @@ pub fn is_na(v: &Value) -> bool {
         Value::Undef | Value::Null => true,
         Value::Num(n) => !n.is_finite(),
         Value::Str(s) => s.is_empty(),
-        Value::Bool(_) | Value::Tuple(_) | Value::Obj(_) => false,
+        // A deleted drawing.
+        Value::Obj(o) => {
+            matches!(&*o.borrow(), pine_vm::object::Object::Label(l) if l.deleted)
+        }
+        Value::Bool(_) | Value::Tuple(_) => false,
     }
 }
 

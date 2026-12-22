@@ -55,7 +55,7 @@ const snapshot = context => {
   for (const kind of ['let', 'var']) for (const [name, series] of Object.entries(context[kind] ?? {})) {
     if (!traced(name) || !series || typeof series.get !== 'function') continue;
     const v = series.get(0);
-    bar.push([name, v === null || (typeof v !== 'object' && typeof v !== 'function') ? v : '<' + typeof v + '>']);
+    bar.push([name, v === null || !['object', 'function', 'symbol'].includes(typeof v) ? v : '<' + typeof v + '>']);
   }
   bar.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
   // The frames of the user-function call paths (context.lctx, in creation
@@ -69,7 +69,7 @@ const snapshot = context => {
       if (local === undefined || /^temp_|___once_|__loopValue/.test(local) || !series || typeof series.get !== 'function') continue;
       const v = series.get(0);
       found = true;
-      bar.push(['@' + rank + '.' + local, v === null || (typeof v !== 'object' && typeof v !== 'function') ? v : '<' + typeof v + '>']);
+      bar.push(['@' + rank + '.' + local, v === null || !['object', 'function', 'symbol'].includes(typeof v) ? v : '<' + typeof v + '>']);
     }
     if (found) rank++;
   }
@@ -95,7 +95,7 @@ const OracleFunction = function (...args) {
 };
 OracleFunction.prototype = NativeFunction.prototype;
 globalThis.Function = OracleFunction;
-const primitive = v => v === null || (typeof v !== 'object' && typeof v !== 'function') ? v : '<' + typeof v + '>';
+const primitive = v => typeof v === 'symbol' ? '<symbol>' : v === null || (typeof v !== 'object' && typeof v !== 'function') ? v : '<' + typeof v + '>';
 const rawPlots = context => Object.entries(context.plots ?? {}).map(([key, p]) => ({key, title: primitive(p?.title),
   data: Array.isArray(p?.data) ? p.data.map(d => [d.time, primitive(d.value), primitive(d.options?.color)]) : []}));
 const post = self.postMessage;
@@ -105,7 +105,7 @@ self.postMessage = message => {
     catch (error) { post({kind: '__raw', plots: null, error: String(error)}) }
   }
   if (${trace ? 'true' : 'false'} && message && message.kind === 'model') post({kind: '__trace', bars: traceBars});
-  if (message && (message.kind === 'model' || message.kind === 'error')) { lastContext = undefined; traceBars = [] }
+  if (message && ['model', 'error', 'done'].includes(message.kind)) { lastContext = undefined; traceBars = [] }
   return post(message);
 };
 }
@@ -136,7 +136,7 @@ class Oracle {
       : startJsEngine(settings, oraclePrelude({dump, raw, trace}), deliver, fail)
   }
 
-  /** Runs one static execution; resolves to {model, error, raw, code, ms}. */
+  /** Runs one static execution; resolves to {model, error, raw, logs, code, ms}. */
   run(source, bars, market, {timeout = 120_000, instanceId = 'screener', props = {}, inputs = {}} = {}) {
     const job = this.queue.then(() => this.#run(source, bars, market, timeout, instanceId, props, inputs))
     this.queue = job.catch(() => {})
@@ -146,7 +146,7 @@ class Oracle {
   #run(source, bars, market, timeout, instanceId, props, inputs) {
     if (this.dead) return Promise.resolve({error: this.dead, fatal: true})
     return new Promise(resolve => {
-      const result = {model: undefined, error: undefined, raw: undefined, code: [], ms: 0}
+      const result = {model: undefined, error: undefined, raw: undefined, logs: [], code: [], ms: 0}
       const started = process.hrtime.bigint()
       const finish = () => {
         clearTimeout(timer)
@@ -163,6 +163,8 @@ class Oracle {
             case '__trace': result.trace = m.bars; break
             case '__timing': result.timing = m; break
             case 'model': result.model = m.value; break
+            // The Pine Logs, in the order they were published (M2 phase 8).
+            case 'logs': result.logs = [...(m.replace ? [] : result.logs), ...(m.value ?? [])]; break
             // screen: after `done`, what pine-screen-host.ts asks (M2
             // phase 7): the screener view, then the context's plots.
             case 'done':
@@ -181,8 +183,7 @@ class Oracle {
             case 'error': result.error = m.message; finish(); break
             case 'fatal': result.error = m.message; result.fatal = true; finish(); break
             case 'read':
-              this.channel.post({kind: 'data', id: m.id,
-                error: '測試行情未提供此外部資源 (' + [m.resource, ...(m.args ?? []).slice(0, 2).map(String)].join(' ') + ')'})
+              this.#refuseRead(m)
               break
             default: break
           }
@@ -193,12 +194,19 @@ class Oracle {
     })
   }
 
+  /** Outside resources (calendars, events, libraries) are not provided. */
+  #refuseRead(m) {
+    this.channel.post({kind: 'data', id: m.id,
+      error: '測試行情未提供此外部資源 (' + [m.resource, ...(m.args ?? []).slice(0, 2).map(String)].join(' ') + ')'})
+  }
+
   /** Sends `prepare`; resolves to the reply ({value} or {error}). */
   prepare(source, {timeout = 60_000} = {}) {
     const job = this.queue.then(() => this.dead ? {error: this.dead, fatal: true} : new Promise(resolve => {
       const timer = setTimeout(() => { this.pending = undefined; resolve({error: 'timeout'}) }, timeout)
       this.pending = {message: m => {
-        if (m.kind === 'reply' || m.kind === 'fatal' || m.kind === 'error') {
+        if (m.kind === 'read') this.#refuseRead(m)
+        else if (m.kind === 'reply' || m.kind === 'fatal' || m.kind === 'error') {
           clearTimeout(timer)
           this.pending = undefined
           resolve(m.kind === 'reply' ? {value: m.value, error: m.error} : {error: m.message})

@@ -7,7 +7,7 @@
 
 use pine_vm::BuiltinFn;
 
-use crate::{array, color, core, datetime, map, math, matrix, string};
+use crate::{array, clock, color, core, datetime, map, math, matrix, string};
 
 /// A static type as far as the compiler tracks one (DESIGN.md §1.11.1). The
 /// runtime is dynamically typed; these decide which scripts the compiler
@@ -37,6 +37,8 @@ pub enum Ty {
     Label,
     /// What `plot()` and `hline()` return (`fill()`'s arguments).
     Plot,
+    /// `display.*`: where a plot shows.
+    Display,
 }
 
 /// The element type of an array as the compiler tracks it.
@@ -49,6 +51,8 @@ pub enum Elem {
     Color,
     /// Objects of a user-defined type.
     Udt(u32),
+    /// Labels.
+    Label,
     /// Mixed or unknown elements.
     Any,
 }
@@ -63,6 +67,7 @@ impl Elem {
             Ty::Str => Elem::Str,
             Ty::Color => Elem::Color,
             Ty::Udt(id) => Elem::Udt(id),
+            Ty::Label => Elem::Label,
             _ => Elem::Any,
         }
     }
@@ -76,6 +81,7 @@ impl Elem {
             Elem::Str => Ty::Str,
             Elem::Color => Ty::Color,
             Elem::Udt(id) => Ty::Udt(id),
+            Elem::Label => Ty::Label,
             Elem::Any => Ty::Unknown,
         }
     }
@@ -113,7 +119,7 @@ impl Ty {
                 Elem::Bool => "array<bool>",
                 Elem::Str => "array<string>",
                 Elem::Color => "array<color>",
-                Elem::Udt(_) | Elem::Any => "array",
+                Elem::Udt(_) | Elem::Label | Elem::Any => "array",
             },
             Ty::Udt(_) => "object",
             Ty::Enum(_) => "enum",
@@ -121,6 +127,7 @@ impl Ty {
             Ty::Matrix(_) => "matrix",
             Ty::Label => "label",
             Ty::Plot => "plot",
+            Ty::Display => "plot_display",
         }
     }
 
@@ -172,6 +179,10 @@ pub enum Accepts {
     Pattern,
     /// An array (or na: RE10052 at run time).
     Array,
+    /// A label (or na).
+    Label,
+    /// Any value: it is not read.
+    Anything,
     /// A map (or na: RE10037 at run time).
     Map,
     /// A matrix (or na: RE10053 at run time).
@@ -261,6 +272,9 @@ macro_rules! ret {
     };
     (ArrayOfStr) => {
         Returns::ArrayOf(Elem::Str)
+    };
+    (ArrayOfLabel) => {
+        Returns::ArrayOf(Elem::Label)
     };
     (ArrayOfColor) => {
         Returns::ArrayOf(Elem::Color)
@@ -533,7 +547,7 @@ static FUNCTIONS: &[FunctionDef] = &[
     def!(
         "math.max",
         ["number0", "number1"],
-        2,
+        1,
         true,
         Numeric,
         Numeric,
@@ -543,7 +557,7 @@ static FUNCTIONS: &[FunctionDef] = &[
     def!(
         "math.min",
         ["number0", "number1"],
-        2,
+        1,
         true,
         Numeric,
         Numeric,
@@ -553,7 +567,7 @@ static FUNCTIONS: &[FunctionDef] = &[
     def!(
         "math.avg",
         ["number0", "number1"],
-        2,
+        1,
         true,
         Numeric,
         Float,
@@ -635,6 +649,8 @@ static FUNCTIONS: &[FunctionDef] = &[
         Color,
         color::from_gradient
     ),
+    ns!("color", ["x": Color], 1, false, Color, color::any),
+    ns!("label", ["x": Label], 1, false, First, core::getter),
     ns!("color.r", ["color": Color], 1, false, Float, color::r),
     ns!("color.g", ["color": Color], 1, false, Float, color::g),
     ns!("color.b", ["color": Color], 1, false, Float, color::b),
@@ -647,6 +663,39 @@ static FUNCTIONS: &[FunctionDef] = &[
         Str,
         datetime::format_time
     ),
+    // The calendar (`clock.rs`): `hour.any(p1, p2)`.
+    ns!("year", ["time": Numeric, "timezone": Str], 0, false, Int, clock::year),
+    ns!("month", ["time": Numeric, "timezone": Str], 0, false, Int, clock::month),
+    ns!("weekofyear", ["time": Numeric, "timezone": Str], 0, false, Int, clock::weekofyear),
+    ns!("dayofmonth", ["time": Numeric, "timezone": Str], 0, false, Int, clock::dayofmonth),
+    ns!("dayofweek", ["time": Numeric, "timezone": Str], 0, false, Int, clock::dayofweek),
+    ns!("hour", ["time": Numeric, "timezone": Str], 0, false, Int, clock::hour),
+    ns!("minute", ["time": Numeric, "timezone": Str], 0, false, Int, clock::minute),
+    ns!("second", ["time": Numeric, "timezone": Str], 0, false, Int, clock::second),
+    // `timestamp(dateString)`, `timestamp([timezone, ]year, ...)`: the
+    // compiler checks which.
+    FunctionDef {
+        schedule: Schedule::InPlace,
+        ..ns!("timestamp", ["dateString": Printable], 1, true, Int, clock::timestamp)
+    },
+    FunctionDef {
+        schedule: Schedule::InPlace,
+        ..ns!("string", ["x": Element], 1, false, Str, clock::string)
+    },
+    FunctionDef {
+        schedule: Schedule::InPlace,
+        ..ns!("max_bars_back", ["var": Anything, "num": Numeric], 1, false, Void, clock::nothing)
+    },
+    ns!("timeframe.in_seconds", ["timeframe": Str], 0, false, Int, clock::in_seconds),
+    ns!("timeframe.from_seconds", ["seconds": Numeric], 1, false, Str, clock::from_seconds),
+    ns!("log.info", ["message": Printable, "arg": Printable], 1, true, Void, clock::log_info),
+    ns!("log.warning", ["message": Printable, "arg": Printable], 1, true, Void, clock::log_warning),
+    ns!("log.error", ["message": Printable, "arg": Printable], 1, true, Void, clock::log_error),
+    // `alert.any(...)`: only on a realtime bar.
+    ns!("alert", ["message": Printable, "freq": Str], 1, false, Void, clock::nothing),
+    ns!("math.round_to_mintick", ["number": Numeric], 1, false, Float, math::round_to_mintick),
+    // `matrix.new<T>` of a user-defined type: no element type.
+    ns!("matrix.new", ["rows": Numeric, "columns": Numeric, "initial_value": Element], 0, false, Void, matrix::new),
     // `str.split` makes a string array.
     ns!("str.split", ["string": Str, "separator": Str], 2, false, ArrayOfStr, array::split),
     // `array.*` (DESIGN.md §1.8.6; `array.rs`). Constructors.
@@ -655,6 +704,7 @@ static FUNCTIONS: &[FunctionDef] = &[
     ns!("array.new_bool", ["size": Numeric, "initial_value": NumericOrBool], 0, false, ArrayOfBool, array::new_bool),
     ns!("array.new_string", ["size": Numeric, "initial_value": Str], 0, false, ArrayOfStr, array::new_string),
     ns!("array.new_color", ["size": Numeric, "initial_value": Color], 0, false, ArrayOfColor, array::new_color),
+    ns!("array.new_label", ["size": Numeric, "initial_value": Label], 0, false, ArrayOfLabel, array::new_label),
     ns!("array.from", ["arg0": Element], 0, true, Void, array::from),
     // `array.new<T>` of a user-defined type (`pj`: no element type).
     ns!("array.new", ["size": Numeric, "initial_value": Element], 0, false, Void, array::new_any),
@@ -826,11 +876,51 @@ static FUNCTIONS: &[FunctionDef] = &[
     ns!("matrix.is_stochastic", ["id": Matrix], 1, false, Bool, matrix::is_stochastic),
 ];
 
+/// Whether the code generator knows the built-in's parameters (`Vm`) and
+/// writes named arguments as positional ones; the others get an object.
+pub fn takes_names(name: &str) -> bool {
+    match name.split_once('.') {
+        None => matches!(
+            name,
+            "alert"
+                | "bool"
+                | "color"
+                | "float"
+                | "int"
+                | "label"
+                | "max_bars_back"
+                | "na"
+                | "nz"
+                | "string"
+                | "year"
+                | "month"
+                | "weekofyear"
+                | "dayofmonth"
+                | "dayofweek"
+                | "hour"
+                | "minute"
+                | "second"
+        ),
+        Some(("array" | "matrix", method)) => method.starts_with("new"),
+        Some(("math", method)) => !matches!(method, "max" | "min" | "avg"),
+        Some(("str", method)) => method != "format",
+        Some((space, _)) => matches!(space, "color" | "timeframe" | "runtime"),
+    }
+}
+
 /// Whether a built-in has an effect for dead-code removal
 /// (`hasEffects`, `web/src/pine-unused.ts`): `plot`, and the array methods
 /// that are not queries (`push`, `set`, `pop`, `sort`, `abs`, ...).
 pub fn has_effect(name: &str) -> bool {
-    if name == "plot" {
+    if name == "plot"
+        || name == "max_bars_back"
+        || name.starts_with("timeframe.")
+        || name.starts_with("log.")
+        || name.starts_with("input.")
+        || name == "input"
+        || name == "math.random"
+        || name == "alert"
+    {
         return true;
     }
     if let Some(m) = name.strip_prefix("matrix.") {
@@ -841,6 +931,9 @@ pub fn has_effect(name: &str) -> bool {
             m,
             "get" | "size" | "contains" | "keys" | "values" | "copy" | "new"
         );
+    }
+    if name == "label" {
+        return true;
     }
     match name.strip_prefix("array.") {
         Some(m) => !(ARRAY_QUERIES.contains(&m) || m == "new" || m.starts_with("new_")),

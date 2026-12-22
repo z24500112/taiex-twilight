@@ -27,6 +27,7 @@ use std::time::Instant;
 
 use pine_draw::model::{build_model, context_plots, prepare_reply, raw_plots, screener_view};
 use pine_draw::Json;
+use pine_vm::ir::Setting;
 use pine_vm::{Bar, BarData, Vm};
 use serde_json::Value as JsonValue;
 
@@ -98,11 +99,16 @@ fn send(out: &mut impl Write, message: &Json) {
     let _ = out.write_all(text.as_bytes());
 }
 
-/// The Pine Logs of a whole recalculation (none yet).
-fn logs() -> Json {
+/// The Pine Logs of a whole recalculation.
+fn logs(entries: &[(&'static str, String)]) -> Json {
+    let entry = |(level, text): &(&'static str, String)| {
+        Json::obj()
+            .with("level", *level)
+            .with("text", text.as_str())
+    };
     Json::obj()
         .with("kind", "logs")
-        .with("value", Json::Arr(Vec::new()))
+        .with("value", Json::Arr(entries.iter().map(entry).collect()))
         .with("replace", true)
 }
 
@@ -243,7 +249,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, out: &
         // Errors of the transpilation come after the run's first `logs`,
         // as the worker sends them; type errors and refusals alone.
         Err(e @ pine_sema::CompileError::Error(_)) => {
-            send(out, &logs());
+            send(out, &logs(&[]));
             return send(out, &error(&e.to_string()));
         }
         Err(e) => return send(out, &error(&e.to_string())),
@@ -256,25 +262,53 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, out: &
     if bars.is_empty() {
         return send(out, &unsupported("a run without bars"));
     }
+    let market = request.get("market").cloned().unwrap_or(JsonValue::Null);
+    let chart = market
+        .get("timeframe")
+        .and_then(JsonValue::as_str)
+        .unwrap_or("");
+    if let Some(Setting::Str(frame)) = program.decl.setting("timeframe") {
+        // `studyTimeframeSettings`: the script runs on another timeframe's
+        // bars (a `bars` read, M3), unless it names the chart's.
+        let name = |text: &str| pine_std::timeframe::parse(text).map(|t| t.name());
+        if !frame.is_empty() && name(frame) != name(chart) {
+            return send(
+                out,
+                &unsupported("indicator(timeframe=) of another timeframe"),
+            );
+        }
+    }
+    let bars = window(bars, &program.decl);
     let anchor = bars.first().map(|b: &Bar| b.time);
     let run_started = Instant::now();
-    let mut vm = Vm::new(&program, BarData::new(bars));
-    // `syminfo.mintick` and friends (`format.mintick`).
-    let info = request
-        .get("market")
-        .and_then(|m| m.get("symbolInfo"))
-        .cloned()
-        .unwrap_or(JsonValue::Null);
-    let number = |key: &str| info.get(key).and_then(JsonValue::as_f64);
-    vm.state.syminfo = pine_vm::SymInfo {
-        mintick: number("mintick"),
-        minmove: number("minmove"),
-        pricescale: number("pricescale"),
-        timezone: info
-            .get("timezone")
-            .and_then(JsonValue::as_str)
-            .map(std::rc::Rc::from),
+    let mut bars = BarData::new(bars);
+    let info = market.get("symbolInfo").cloned().unwrap_or(JsonValue::Null);
+    let hours = market.get("session").and_then(JsonValue::as_str);
+    let syminfo = symbol(&info, chart, hours);
+    if program.calendar {
+        let zone = pine_vm::calendar::zone(syminfo.timezone.as_deref().unwrap_or("UTC"));
+        if !bars.set_zone(zone) {
+            return send(out, &unsupported("the calendar of this time zone"));
+        }
+    }
+    let market = pine_std::environment::Market {
+        symbol: &|field| wire::value(info.get(field)?),
+        timeframe: chart,
+        session: hours,
+        light: request.get("chartTheme").and_then(JsonValue::as_str) == Some("light"),
     };
+    let env: Result<Vec<_>, String> = program
+        .env
+        .iter()
+        .map(|name| pine_std::environment::resolve(name, &market))
+        .collect();
+    let env = match env {
+        Ok(env) => env,
+        Err(what) => return send(out, &unsupported(&what)),
+    };
+    let mut vm = Vm::new(&program, bars);
+    vm.state.syminfo = syminfo;
+    vm.state.env = env;
     // The L2 trace: every global variable that exists, after each bar
     // (then the frames, below).
     let traced: Vec<(usize, &str)> = program
@@ -330,7 +364,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, out: &
         trace.push(Json::Arr(entries));
     });
     let ran = run_started.elapsed();
-    send(out, &logs());
+    send(out, &logs(&vm.state.logs));
     if let Err(e) = outcome {
         return send(out, &error(&e.message));
     }
@@ -344,7 +378,17 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, out: &
     }
     let model_started = Instant::now();
     let live = state.labels.live();
-    let built = build_model(instance_id, &program.decl, &state.plots, &live, anchor);
+    let built = build_model(
+        instance_id,
+        &program.decl,
+        &state.plots,
+        &live,
+        anchor,
+        &state.input_activity,
+    );
+    if built.past_end {
+        return send(out, &unsupported("a plot offset past the last bar"));
+    }
     let model = built.model;
     session.screener = Some(screener_view(&built.screener_plots, &state.alerts));
     session.plots = Some(context_plots(&state.plots));
@@ -377,6 +421,39 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, out: &
         );
     }
     send(out, &Json::obj().with("kind", "done"));
+}
+
+/// `syminfo.mintick` and friends (`format.mintick`), the time zone and the
+/// session of the chart's symbol.
+fn symbol(info: &JsonValue, chart: &str, session: Option<&str>) -> pine_vm::SymInfo {
+    let number = |key: &str| info.get(key).and_then(JsonValue::as_f64);
+    let text = |key: &str| info.get(key).and_then(JsonValue::as_str);
+    // `info.exchangeHours`.
+    let hours = match session {
+        Some("extended") => text("session_extended").or(text("session")),
+        _ => text("session"),
+    };
+    pine_vm::SymInfo {
+        mintick: number("mintick"),
+        minmove: number("minmove"),
+        pricescale: number("pricescale"),
+        timezone: text("timezone").map(std::rc::Rc::from),
+        timeframe: std::rc::Rc::from(chart),
+        overnight: hours.and_then(pine_std::environment::overnight),
+        delayed_feed: text("tickerid").is_some_and(|t| t.starts_with("TWSE_DLY:")),
+    }
+}
+
+/// `calculationWindow().bars` (`web/src/pine-declaration.ts:52-82`): the
+/// last `calc_bars_count` bars, all of them without a count.
+fn window(mut bars: Vec<Bar>, decl: &pine_vm::ir::Declaration) -> Vec<Bar> {
+    let count = match decl.setting("calc_bars_count") {
+        Some(Setting::Num(n)) if *n > 0.0 => *n as usize,
+        _ => return bars,
+    };
+    let first = bars[bars.len().saturating_sub(count)].time;
+    let from = bars.partition_point(|b| b.time < first);
+    bars.split_off(from)
 }
 
 /// The name a frame variable is traced under: `$argument_k` (and the entry

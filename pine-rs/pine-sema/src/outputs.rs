@@ -15,7 +15,7 @@
 //! would run through paths this engine does not model, is refused.
 
 use pine_std::Ty;
-use pine_syntax::ast::{self, ExprKind, Pos, UnaryOp};
+use pine_syntax::ast::{self, ExprKind, Pos};
 use pine_vm::ir::{Expr, StmtKind};
 use pine_vm::{BuiltinFn, Value};
 
@@ -123,6 +123,17 @@ pub(crate) fn drawing_constant(name: &str) -> Option<(&'static str, &'static str
             "top" => "Top",
             _ => return None,
         },
+        "plot" => {
+            let family = if member.starts_with("style_") {
+                "plot.style"
+            } else {
+                "plot.linestyle"
+            };
+            return match pine_std::constants::constant("plot", member)? {
+                pine_std::constants::Constant::Str(s) => Some((family, s)),
+                pine_std::constants::Constant::Num(_) => None,
+            };
+        }
         "hline" => {
             let value = match member {
                 "style_solid" => "solid",
@@ -164,32 +175,26 @@ enum Kind {
     Number,
     /// int, float, bool or na (a plotted value).
     Value,
+    /// Anything (`plot()`'s series: the binder takes what it can use).
+    Any,
     /// bool (a condition).
     Condition,
     /// A string or na.
     Text,
     /// A colour or na.
     Color,
-    /// A string literal (titles, `char`).
-    Title,
-    /// One of these constants, or a `?:` of them.
-    Constant(&'static str),
-    /// A `size.*` constant or an int literal.
+    /// A string: a constant of a family, or a value that holds one.
+    Constant,
+    /// A `size.*` constant or a number.
     Size,
-    /// An int literal, `-literal` too; `max`: the largest accepted.
-    IntLiteral(Option<f64>),
-    /// A number literal.
-    NumberLiteral,
     /// `true` or `false`.
-    BoolLiteral,
-    /// A `format.*` constant.
-    Format,
+    Bool,
+    /// `display.*`.
+    Display,
     /// A label (or na).
     Label,
     /// A plot or hline variable.
     Plot,
-    /// Not supported.
-    Refused,
 }
 
 /// One built-in output or drawing function: its parameters in order.
@@ -206,106 +211,139 @@ const NEW: &[(&str, Kind)] = &[
     ("x", Kind::Number),
     ("y", Kind::Number),
     ("text", Kind::Text),
-    ("xloc", Kind::Constant("xloc")),
-    ("yloc", Kind::Constant("yloc")),
+    ("xloc", Kind::Constant),
+    ("yloc", Kind::Constant),
     ("color", Kind::Color),
-    ("style", Kind::Constant("label.style")),
+    ("style", Kind::Constant),
     ("textcolor", Kind::Color),
     ("size", Kind::Size),
-    ("textalign", Kind::Constant("text.align")),
+    ("textalign", Kind::Constant),
     ("tooltip", Kind::Text),
-    ("text_font_family", Kind::Constant("font")),
-    ("force_overlay", Kind::Refused),
-    ("text_formatting", Kind::Constant("text.format")),
+    ("text_font_family", Kind::Constant),
+    ("force_overlay", Kind::Bool),
+    ("text_formatting", Kind::Constant),
+];
+
+const PLOT: &[(&str, Kind)] = &[
+    ("series", Kind::Any),
+    ("title", Kind::Text),
+    ("color", Kind::Color),
+    ("linewidth", Kind::Number),
+    ("style", Kind::Constant),
+    ("trackprice", Kind::Bool),
+    ("histbase", Kind::Number),
+    ("offset", Kind::Number),
+    ("join", Kind::Bool),
+    ("editable", Kind::Bool),
+    ("show_last", Kind::Number),
+    ("display", Kind::Display),
+    ("format", Kind::Text),
+    ("precision", Kind::Number),
+    ("force_overlay", Kind::Bool),
+    ("linestyle", Kind::Constant),
 ];
 
 const SHAPE: &[(&str, Kind)] = &[
     ("series", Kind::Value),
-    ("title", Kind::Title),
-    ("style", Kind::Constant("shape")),
-    ("location", Kind::Constant("location")),
+    ("title", Kind::Text),
+    ("style", Kind::Constant),
+    ("location", Kind::Constant),
     ("color", Kind::Color),
-    ("offset", Kind::IntLiteral(Some(0.0))),
+    ("offset", Kind::Number),
     ("text", Kind::Text),
     ("textcolor", Kind::Color),
-    ("editable", Kind::BoolLiteral),
-    ("size", Kind::Constant("size")),
-    ("show_last", Kind::IntLiteral(None)),
-    ("display", Kind::Constant("display")),
-    ("format", Kind::Format),
-    ("precision", Kind::IntLiteral(None)),
-    ("force_overlay", Kind::Refused),
+    ("editable", Kind::Bool),
+    ("size", Kind::Constant),
+    ("show_last", Kind::Number),
+    ("display", Kind::Display),
+    ("format", Kind::Text),
+    ("precision", Kind::Number),
+    ("force_overlay", Kind::Bool),
 ];
 
 const CHAR: &[(&str, Kind)] = &[
     ("series", Kind::Value),
-    ("title", Kind::Title),
-    ("char", Kind::Title),
-    ("location", Kind::Constant("location")),
+    ("title", Kind::Text),
+    ("char", Kind::Text),
+    ("location", Kind::Constant),
     ("color", Kind::Color),
-    ("offset", Kind::IntLiteral(Some(0.0))),
+    ("offset", Kind::Number),
     ("text", Kind::Text),
     ("textcolor", Kind::Color),
-    ("editable", Kind::BoolLiteral),
-    ("size", Kind::Constant("size")),
-    ("show_last", Kind::IntLiteral(None)),
-    ("display", Kind::Constant("display")),
-    ("format", Kind::Format),
-    ("precision", Kind::IntLiteral(None)),
-    ("force_overlay", Kind::Refused),
+    ("editable", Kind::Bool),
+    ("size", Kind::Constant),
+    ("show_last", Kind::Number),
+    ("display", Kind::Display),
+    ("format", Kind::Text),
+    ("precision", Kind::Number),
+    ("force_overlay", Kind::Bool),
 ];
 
 const ARROW: &[(&str, Kind)] = &[
     ("series", Kind::Value),
-    ("title", Kind::Title),
+    ("title", Kind::Text),
     ("colorup", Kind::Color),
     ("colordown", Kind::Color),
-    ("offset", Kind::IntLiteral(Some(0.0))),
-    ("minheight", Kind::IntLiteral(None)),
-    ("maxheight", Kind::IntLiteral(None)),
-    ("editable", Kind::BoolLiteral),
-    ("show_last", Kind::IntLiteral(None)),
-    ("display", Kind::Constant("display")),
-    ("format", Kind::Format),
-    ("precision", Kind::IntLiteral(None)),
-    ("force_overlay", Kind::Refused),
+    ("offset", Kind::Number),
+    ("minheight", Kind::Number),
+    ("maxheight", Kind::Number),
+    ("editable", Kind::Bool),
+    ("show_last", Kind::Number),
+    ("display", Kind::Display),
+    ("format", Kind::Text),
+    ("precision", Kind::Number),
+    ("force_overlay", Kind::Bool),
 ];
 
 const BGCOLOR: &[(&str, Kind)] = &[
     ("color", Kind::Color),
-    ("offset", Kind::IntLiteral(None)),
-    ("editable", Kind::BoolLiteral),
-    ("show_last", Kind::IntLiteral(None)),
-    ("title", Kind::Title),
-    ("display", Kind::Constant("display")),
-    ("force_overlay", Kind::Refused),
+    ("offset", Kind::Number),
+    ("editable", Kind::Bool),
+    ("show_last", Kind::Number),
+    ("title", Kind::Text),
+    ("display", Kind::Display),
+    ("force_overlay", Kind::Bool),
 ];
 
 const HLINE: &[(&str, Kind)] = &[
-    ("price", Kind::NumberLiteral),
-    ("title", Kind::Title),
+    ("price", Kind::Number),
+    ("title", Kind::Text),
     ("color", Kind::Color),
-    ("linestyle", Kind::Constant("hline.style")),
-    ("linewidth", Kind::IntLiteral(None)),
-    ("editable", Kind::BoolLiteral),
-    ("display", Kind::Constant("display")),
+    ("linestyle", Kind::Constant),
+    ("linewidth", Kind::Number),
+    ("editable", Kind::Bool),
+    ("display", Kind::Display),
 ];
 
 const FILL: &[(&str, Kind)] = &[
     ("plot1", Kind::Plot),
     ("plot2", Kind::Plot),
     ("color", Kind::Color),
-    ("title", Kind::Title),
-    ("editable", Kind::BoolLiteral),
-    ("show_last", Kind::IntLiteral(None)),
-    ("fillgaps", Kind::BoolLiteral),
-    ("display", Kind::Constant("display")),
+    ("title", Kind::Text),
+    ("editable", Kind::Bool),
+    ("show_last", Kind::Number),
+    ("fillgaps", Kind::Bool),
+    ("display", Kind::Display),
+];
+
+/// `ZQ`: `fill()` between two colours.
+const GRADIENT: &[(&str, Kind)] = &[
+    ("plot1", Kind::Plot),
+    ("plot2", Kind::Plot),
+    ("top_value", Kind::Number),
+    ("bottom_value", Kind::Number),
+    ("top_color", Kind::Color),
+    ("bottom_color", Kind::Color),
+    ("title", Kind::Text),
+    ("display", Kind::Display),
+    ("fillgaps", Kind::Bool),
+    ("editable", Kind::Bool),
 ];
 
 const ALERT: &[(&str, Kind)] = &[
     ("condition", Kind::Condition),
-    ("title", Kind::Title),
-    ("message", Kind::Title),
+    ("title", Kind::Text),
+    ("message", Kind::Text),
 ];
 
 fn output(name: &str) -> Option<Output> {
@@ -337,6 +375,13 @@ fn output(name: &str) -> Option<Output> {
             params: BGCOLOR,
             passing: ArgParam::Dollar,
             f: p::bgcolor,
+            required: &["color"],
+        },
+        "barcolor" => Output {
+            name: "barcolor",
+            params: BGCOLOR,
+            passing: ArgParam::Dollar,
+            f: p::barcolor,
             required: &["color"],
         },
         "hline" => Output {
@@ -372,7 +417,7 @@ type LabelFunction = (&'static [(&'static str, Kind)], BuiltinFn, Option<Ty>);
 
 /// The arguments of a call: each one's name (`""` for a positional one),
 /// its value, and the parameters bound.
-type Arguments = (Vec<&'static str>, Vec<Expr>, Vec<&'static str>);
+pub(crate) type Arguments = (Vec<&'static str>, Vec<Expr>, Vec<&'static str>);
 
 fn label_function(name: &str) -> Option<LabelFunction> {
     use pine_draw::label as l;
@@ -395,30 +440,22 @@ fn label_function(name: &str) -> Option<LabelFunction> {
         "label.set_color" => (&[ID, ("color", Kind::Color)], l::set_color, None),
         "label.set_textcolor" => (&[ID, ("textcolor", Kind::Color)], l::set_textcolor, None),
         "label.set_size" => (&[ID, ("size", Kind::Size)], l::set_size, None),
-        "label.set_style" => (
-            &[ID, ("style", Kind::Constant("label.style"))],
-            l::set_style,
-            None,
-        ),
-        "label.set_textalign" => (
-            &[ID, ("textalign", Kind::Constant("text.align"))],
-            l::set_textalign,
-            None,
-        ),
+        "label.set_style" => (&[ID, ("style", Kind::Constant)], l::set_style, None),
+        "label.set_textalign" => (&[ID, ("textalign", Kind::Constant)], l::set_textalign, None),
         "label.set_tooltip" => (&[ID, ("tooltip", Kind::Text)], l::set_tooltip, None),
         "label.set_xloc" => (
-            &[ID, ("x", Kind::Number), ("xloc", Kind::Constant("xloc"))],
+            &[ID, ("x", Kind::Number), ("xloc", Kind::Constant)],
             l::set_xloc,
             None,
         ),
-        "label.set_yloc" => (&[ID, ("yloc", Kind::Constant("yloc"))], l::set_yloc, None),
+        "label.set_yloc" => (&[ID, ("yloc", Kind::Constant)], l::set_yloc, None),
         "label.set_text_font_family" => (
-            &[ID, ("text_font_family", Kind::Constant("font"))],
+            &[ID, ("text_font_family", Kind::Constant)],
             l::set_text_font_family,
             None,
         ),
         "label.set_text_formatting" => (
-            &[ID, ("text_formatting", Kind::Constant("text.format"))],
+            &[ID, ("text_formatting", Kind::Constant)],
             l::set_text_formatting,
             None,
         ),
@@ -440,6 +477,7 @@ pub fn has_effect(name: &str) -> bool {
                 | "plotchar"
                 | "plotarrow"
                 | "bgcolor"
+                | "barcolor"
                 | "hline"
                 | "fill"
                 | "alertcondition"
@@ -447,29 +485,13 @@ pub fn has_effect(name: &str) -> bool {
         )
 }
 
-/// An int literal (`-literal` too).
-fn int_literal(e: &ast::Expr) -> Option<f64> {
-    let e = e.pinets_node();
-    match &e.kind {
-        ExprKind::Number { value, raw } if !raw.contains(['.', 'e', 'E']) => Some(*value),
-        ExprKind::Unary {
-            op: UnaryOp::Neg,
-            operand,
-        } => int_literal(operand).map(|v| -v),
-        _ => None,
-    }
-}
-
-fn number_literal(e: &ast::Expr) -> Option<f64> {
-    let e = e.pinets_node();
-    match &e.kind {
-        ExprKind::Number { value, .. } => Some(*value),
-        ExprKind::Unary {
-            op: UnaryOp::Neg,
-            operand,
-        } => number_literal(operand).map(|v| -v),
-        _ => None,
-    }
+/// Whether `fill()` is called with the values and colours of a gradient: a
+/// named one of them, or numbers in the third and fourth places.
+fn gradient(args: &[ast::Arg]) -> bool {
+    const NAMES: &[&str] = &["top_value", "bottom_value", "top_color", "bottom_color"];
+    args.iter()
+        .any(|a| a.name.as_ref().is_some_and(|n| NAMES.contains(&&*n.text)))
+        || args.iter().take_while(|a| a.name.is_none()).count() >= 6
 }
 
 impl Lowering {
@@ -484,19 +506,6 @@ impl Lowering {
             return None;
         }
         drawing_constant(&name)
-    }
-
-    /// Whether `e` is a constant of `family`, or a `?:` of such constants.
-    fn is_constant_of(&self, e: &ast::Expr, family: &str) -> bool {
-        let e = e.pinets_node();
-        match &e.kind {
-            ExprKind::Ternary {
-                then, otherwise, ..
-            } => self.is_constant_of(then, family) && self.is_constant_of(otherwise, family),
-            _ => self
-                .drawing_constant_of(e)
-                .is_some_and(|(f, _)| f == family),
-        }
     }
 
     /// Lowers one argument of an output or drawing call, after checking
@@ -514,69 +523,21 @@ impl Lowering {
     ) -> Result<Expr, CompileError> {
         let bad = |what: &str| unsupported(format!("{function}({param}=) {what}"), pos);
         let node = value.pinets_node();
-        match kind {
-            Kind::Refused => return Err(bad("argument")),
-            Kind::Title => {
-                return match &node.kind {
-                    ExprKind::String { value, .. } => Ok(Expr::Const(Value::str(value))),
-                    _ => Err(bad("that is not a string literal")),
-                }
-            }
-            Kind::IntLiteral(max) => {
-                let v = int_literal(value).ok_or_else(|| bad("that is not an int literal"))?;
-                if max.is_some_and(|m| v > m) {
-                    return Err(bad("of a positive offset"));
-                }
-                return Ok(Expr::Const(Value::Num(v)));
-            }
-            Kind::NumberLiteral => {
-                let v = number_literal(value).ok_or_else(|| bad("that is not a number literal"))?;
-                return Ok(Expr::Const(Value::Num(v)));
-            }
-            Kind::BoolLiteral => {
-                return match &node.kind {
-                    ExprKind::Bool(b) => Ok(Expr::Const(Value::Bool(*b))),
-                    _ => Err(bad("that is not a bool literal")),
-                }
-            }
-            Kind::Format => {
-                let name = callee_name(node).ok_or_else(|| bad("of this form"))?;
-                let f = pine_std::format_constant(&name).ok_or_else(|| bad("of this form"))?;
-                return Ok(Expr::Const(Value::str(f)));
-            }
-            Kind::Constant("display") => {
-                // The display symbols exist only as arguments here.
-                return match self.drawing_constant_of(node) {
-                    Some(("display", v)) => Ok(Expr::Const(Value::str(v))),
-                    _ => Err(bad("of this form")),
-                };
-            }
-            Kind::Constant(family) => {
-                if !self.is_constant_of(node, family) {
-                    return Err(bad("that is not a constant"));
-                }
-            }
-            Kind::Size => {
-                if let Some(v) = int_literal(value) {
-                    return Ok(Expr::Const(Value::Num(v)));
-                }
-                if !self.is_constant_of(node, "size") {
-                    return Err(bad("that is not a constant"));
-                }
-            }
-            _ => {}
-        }
         let (e, ty) = self.ordered_argument(&reassociate(value), cx, passing)?;
         let ok = match kind {
             Kind::Number => matches!(ty, Ty::Int | Ty::Float | Ty::Na),
             Kind::Value => matches!(ty, Ty::Int | Ty::Float | Ty::Bool | Ty::Na),
+            // `plot(lb)` takes the label's own style.
+            Kind::Any => !matches!(ty, Ty::Display | Ty::Label),
             Kind::Condition => ty == Ty::Bool,
             Kind::Text => matches!(ty, Ty::Str | Ty::Na),
-            Kind::Color => matches!(ty, Ty::Color | Ty::Na),
+            Kind::Color => matches!(ty, Ty::Color | Ty::Str | Ty::Na),
             Kind::Label => matches!(ty, Ty::Label | Ty::Na),
             Kind::Plot => matches!(&node.kind, ExprKind::Ident { .. }) && ty == Ty::Plot,
-            Kind::Constant(_) | Kind::Size => ty == Ty::Str,
-            _ => true,
+            Kind::Constant => matches!(ty, Ty::Str | Ty::Na),
+            Kind::Size => ty == Ty::Str || ty.is_numeric(),
+            Kind::Bool => ty == Ty::Bool,
+            Kind::Display => ty == Ty::Display,
         };
         if !ok {
             return Err(bad(&format!("of a {} value", ty.name())));
@@ -642,6 +603,11 @@ impl Lowering {
         Ok((names, values, bound))
     }
 
+    /// `plot(...)`'s arguments: their names, values and the parameters bound.
+    pub(crate) fn plot_arguments(&mut self, args: &[ast::Arg]) -> Result<Arguments, CompileError> {
+        self.output_arguments("plot", PLOT, args, Cx::STATEMENT, ArgParam::Plain)
+    }
+
     /// `plotshape(...)`, `plotchar`, `plotarrow`, `bgcolor`, `hline`,
     /// `fill`, `alertcondition`: a top-level call, returned as the hoisted
     /// call's expression (`hline` and the plots return their handle).
@@ -652,9 +618,13 @@ impl Lowering {
         pos: Pos,
         line: u32,
     ) -> Result<Option<Lowered>, CompileError> {
-        let Some(out) = output(name) else {
+        let Some(mut out) = output(name) else {
             return Ok(None);
         };
+        if name == "fill" && gradient(args) {
+            out.params = GRADIENT;
+            out.f = pine_draw::plot::fill_gradient;
+        }
         if self.scopes.len() != 1 || self.funcs.current.is_some() {
             return Err(unsupported(format!("{name}() in a block"), pos));
         }
@@ -668,26 +638,6 @@ impl Lowering {
                 return Err(unsupported(format!("{name}() without {r}"), pos));
             }
         }
-        // `pinePlotCount` (`web/src/pine-plot-budget.ts`): a colour that is
-        // not `const` costs one more.
-        let arg_at = |position: usize, param: &str| {
-            args.iter().enumerate().find_map(|(i, a)| match &a.name {
-                Some(n) if n.text == param => Some(&a.value),
-                None if i == position => Some(&a.value),
-                _ => None,
-            })
-        };
-        let cost = |this: &Lowering, position: usize, param: &str| {
-            u32::from(arg_at(position, param).is_some_and(|v| !this.is_const_value(v)))
-        };
-        let count = match name {
-            "plotshape" | "plotchar" => 1 + cost(self, 4, "color") + cost(self, 7, "textcolor"),
-            "plotarrow" => 1 + cost(self, 2, "colorup") + cost(self, 3, "colordown"),
-            "bgcolor" | "alertcondition" => 1,
-            "fill" => cost(self, 2, "color"),
-            _ => 0,
-        };
-        self.add_plot_count(count);
         let id = match name {
             "hline" | "fill" => self.next_plot_id(),
             "alertcondition" => String::new(),
@@ -827,6 +777,74 @@ impl Lowering {
         )))
     }
 
+    /// Whether `x` in `x.m(…)` is a label, and then whether the call is a
+    /// plain one (`x.m(…)`, a TypeError on na) instead of `x?.m?.(…)`.
+    fn label_receiver(&self, object: &ast::Expr, method: &str) -> Option<bool> {
+        match &object.pinets_node().kind {
+            ExprKind::Ident { name, .. } => {
+                let binding = self.lookup(name)?;
+                // `for l in ls`: `l.delete()`, but `$.drawingOrNa(l).set_x(v)`.
+                let local = matches!(binding, crate::lower::Binding::Local { .. });
+                (binding.ty() == Ty::Label).then_some(local && matches!(method, "delete" | "copy"))
+            }
+            // `t.l.set_y(…)`: a field that holds a label.
+            ExprKind::Member {
+                object: owner,
+                property: field,
+            } => {
+                let (_, ty) = self.udts.field(self.udt_of(owner)?, field)?;
+                (ty == Ty::Label).then_some(false)
+            }
+            ExprKind::Call { callee, .. } if self.gives_label(object) => {
+                // `ls.shift().delete()`; `array.shift(ls).delete()` is safe.
+                Some(
+                    callee_name(callee)
+                        .is_none_or(|n| self.lookup(n.split('.').next().unwrap_or("")).is_some()),
+                )
+            }
+            _ => None,
+        }
+    }
+
+    /// A label call without a value where the last expression of a body is
+    /// its value: the call as a statement, then what it returns
+    /// (`undefined`, which a function's call turns into na). `None`: `e` is
+    /// no such call.
+    pub(crate) fn void_tail(
+        &mut self,
+        e: &ast::Expr,
+        line: u32,
+        tails: &mut crate::control::Tails,
+        body: &mut pine_vm::ir::Body,
+    ) -> Result<Option<Expr>, CompileError> {
+        if !self.void_label_call(e) {
+            return Ok(None);
+        }
+        let node = e.pinets_node();
+        if !self.output_statement(node, line, body)? {
+            return Err(unsupported("this label call as a value", node.pos));
+        }
+        tails.types.push(Ty::Na);
+        Ok(Some(Expr::Const(Value::Undef)))
+    }
+
+    /// Whether `e` is a label function or method without a value
+    /// (`lb.set_x(v)`, `label.delete(lb)`).
+    pub(crate) fn void_label_call(&self, e: &ast::Expr) -> bool {
+        let ExprKind::Call { callee, .. } = &e.pinets_node().kind else {
+            return false;
+        };
+        let ExprKind::Member { object, property } = &callee.pinets_node().kind else {
+            return false;
+        };
+        if property != "delete" && !property.starts_with("set_") {
+            return false;
+        }
+        let namespace = matches!(&object.pinets_node().kind,
+            ExprKind::Ident { name, .. } if name == "label" && self.lookup(name).is_none());
+        namespace || self.label_receiver(object, property).is_some()
+    }
+
     /// `lb.set_x(v)`, `lb.get_x()`, `lb.delete()`, `lb.copy()` on a label
     /// variable: in place, the receiver first (`$.drawingOrNa(lb)?.m?.(v)`,
     /// `$.get(lb, 0)?.delete?.()`).
@@ -839,15 +857,12 @@ impl Lowering {
         pos: Pos,
         statement: bool,
     ) -> Result<Option<Lowered>, CompileError> {
-        let ExprKind::Ident { name, .. } = &object.pinets_node().kind else {
-            return Ok(None);
-        };
-        let Some(binding) = self.lookup(name) else {
-            return Ok(None);
-        };
-        if binding.ty() != Ty::Label {
+        if self.own_method(object, property) {
             return Ok(None);
         }
+        let Some(plain) = self.label_receiver(object, property) else {
+            return Ok(None);
+        };
         let method = pine_draw::label::Method::of(property)
             .ok_or_else(|| unsupported(format!("{property}() on a label"), pos))?;
         let value_ty = match method {
@@ -868,7 +883,15 @@ impl Lowering {
                 pos,
             ));
         }
-        let (receiver, _) = self.expr(object, cx)?;
+        let (mut receiver, _) = self.expr(object, cx)?;
+        if plain {
+            let site = self.site("label.receiver", String::new(), vec!["id"], pos.line);
+            receiver = Expr::Call {
+                f: pine_draw::label::receiver,
+                site,
+                args: vec![receiver],
+            };
+        }
         let qualified = format!("label.{property}");
         let params: &[(&str, Kind)] = match label_function(&qualified) {
             Some((params, _, _)) => params,
@@ -897,6 +920,32 @@ impl Lowering {
         Ok(Some((call, value_ty.unwrap_or(Ty::Unknown))))
     }
 
+    /// Whether a call returns a label: `label.new(…)`, an element of a label
+    /// array.
+    fn gives_label(&self, e: &ast::Expr) -> bool {
+        let ExprKind::Call { callee, args, .. } = &e.pinets_node().kind else {
+            return false;
+        };
+        let labels = |x: &ast::Expr| {
+            matches!(&x.pinets_node().kind, ExprKind::Ident { name, .. }
+                if self.lookup(name).map(|b| b.ty()) == Some(Ty::Array(pine_std::Elem::Label)))
+        };
+        let element = |m: &str| matches!(m, "get" | "first" | "last" | "pop" | "shift" | "remove");
+        if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
+            if labels(object) {
+                return element(property);
+            }
+        }
+        match callee_name(callee).as_deref() {
+            Some("label.new" | "label.copy") => true,
+            Some(name) => {
+                name.strip_prefix("array.").is_some_and(element)
+                    && args.first().is_some_and(|a| labels(&a.value))
+            }
+            None => false,
+        }
+    }
+
     /// An argument of a label method: a plain value in place.
     fn label_method_argument(
         &mut self,
@@ -908,29 +957,13 @@ impl Lowering {
         pos: Pos,
     ) -> Result<Expr, CompileError> {
         let bad = |what: &str| unsupported(format!("{function}({param}=) {what}"), pos);
-        let node = value.pinets_node();
-        match kind {
-            Kind::Constant(family) => {
-                if !self.is_constant_of(node, family) {
-                    return Err(bad("that is not a constant"));
-                }
-            }
-            Kind::Size => {
-                if let Some(v) = int_literal(value) {
-                    return Ok(Expr::Const(Value::Num(v)));
-                }
-                if !self.is_constant_of(node, "size") {
-                    return Err(bad("that is not a constant"));
-                }
-            }
-            _ => {}
-        }
         let (e, ty) = self.expr(&reassociate(value), cx)?;
         let ok = match kind {
             Kind::Number => matches!(ty, Ty::Int | Ty::Float | Ty::Na),
             Kind::Text => matches!(ty, Ty::Str | Ty::Na),
-            Kind::Color => matches!(ty, Ty::Color | Ty::Na),
-            Kind::Constant(_) | Kind::Size => ty == Ty::Str,
+            Kind::Color => matches!(ty, Ty::Color | Ty::Str | Ty::Na),
+            Kind::Constant => matches!(ty, Ty::Str | Ty::Na),
+            Kind::Size => ty == Ty::Str || ty.is_numeric(),
             _ => false,
         };
         if !ok {

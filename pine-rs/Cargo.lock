@@ -69,7 +69,9 @@ name = "pine-host"
 version = "0.1.0"
 dependencies = [
  "pine-draw",
+ "pine-num",
  "pine-sema",
+ "pine-std",
  "pine-vm",
  "serde_json",
 ]

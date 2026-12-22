@@ -63,7 +63,7 @@ fn prepare_and_unsupported_scripts() {
     let messages = converse(
         &(prepare.to_string()
             + "\n"
-            + &execute("//@version=6\nindicator(\"T\")\nplot(ta.trix(close, 2))\n")),
+            + &execute("//@version=6\nindicator(\"T\")\nline.new(1, 2, 3, 4)\n")),
         &[],
     );
     assert_eq!(messages[0]["kind"], "reply");
@@ -72,7 +72,7 @@ fn prepare_and_unsupported_scripts() {
     assert_eq!(messages[1]["kind"], "error");
     assert_eq!(
         messages[1]["message"],
-        "not supported yet: ta.trix() at 3:6"
+        "not supported yet: line.new() at 3:1"
     );
 }
 

@@ -285,7 +285,7 @@ impl Analysis<'_> {
             } if !self.has_effect(value) => out.push(Part::Check(o)),
             // Each `ta.param` is a record of its own, a computed offset
             // hoisted apart (§4 T79, T114).
-            Expr::Ta { args, .. } => {
+            Expr::Ta { site, args, .. } if !(self.is_plot)(*site) => {
                 for a in args {
                     if let Some(o @ Offset::Checked { value, .. }) = &a.dynamic {
                         if self.has_effect(value) {
@@ -346,10 +346,11 @@ impl Analysis<'_> {
             Expr::New { .. } | Expr::CopyObject(_) => found = true,
             Expr::Block(_) | Expr::CallUser { .. } => found = true,
             // `const temp = $.stockHistoryOffset(...)` of a `ta.param`.
-            Expr::Ta { args, .. } => {
-                if args
-                    .iter()
-                    .any(|a| matches!(a.dynamic, Some(Offset::Checked { .. })))
+            Expr::Ta { site, args, .. } => {
+                if (self.is_plot)(*site)
+                    || args
+                        .iter()
+                        .any(|a| matches!(a.dynamic, Some(Offset::Checked { .. })))
                 {
                     found = true
                 }
@@ -588,6 +589,11 @@ fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
                 }
             }
         }
-        Expr::Const(_) | Expr::Temp(_) | Expr::Local(_) | Expr::BarState(_) | Expr::Block(_) => {}
+        Expr::Const(_)
+        | Expr::Temp(_)
+        | Expr::Local(_)
+        | Expr::BarState(_)
+        | Expr::Env(_)
+        | Expr::Block(_) => {}
     }
 }

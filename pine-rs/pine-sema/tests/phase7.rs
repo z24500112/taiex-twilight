@@ -47,7 +47,7 @@ fn run_source(source: &str, n: usize) -> Run {
     vm.run().unwrap_or_else(|e| panic!("{e}"));
     let state = vm.into_state();
     let live = state.labels.live();
-    let built = build_model("screener", &program.decl, &state.plots, &live, anchor);
+    let built = build_model("screener", &program.decl, &state.plots, &live, anchor, &[]);
     Run {
         screener: screener_view(&built.screener_plots, &state.alerts),
         model: built.model,

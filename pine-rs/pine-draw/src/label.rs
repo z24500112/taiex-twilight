@@ -488,6 +488,18 @@ method_fn!(m_delete, Method::Delete);
 method_fn!(m_copy, Method::Copy);
 
 /// The implementation of a method call.
+/// The receiver of `a.get(0).set_text(…)`: a plain call, a TypeError of the
+/// JavaScript engine on na.
+pub fn receiver(_: &mut State, site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
+    match args {
+        [Value::Obj(o)] if matches!(&*o.borrow(), Object::Label(_)) => Ok(args[0].clone()),
+        _ => Err(RunError::new(format!(
+            "not supported yet: a method of a na label at {}:0",
+            site.line
+        ))),
+    }
+}
+
 pub fn method_fn(m: Method) -> pine_vm::BuiltinFn {
     match m {
         Method::Set(p) => match p {

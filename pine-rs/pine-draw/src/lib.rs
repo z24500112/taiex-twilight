@@ -6,6 +6,7 @@
 //! engine's model.
 
 pub mod args;
+pub mod display;
 pub mod json;
 pub mod label;
 pub mod model;

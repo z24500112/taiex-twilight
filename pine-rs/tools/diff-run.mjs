@@ -167,7 +167,7 @@ function rawDiff(jsRaw, rustRaw, bars) {
   if (keysJs !== keysRust) return {plot: '(keys)', js: keysJs, rust: keysRust}
   for (let i = 0; i < js.length; i++) {
     const a = js[i], b = rust[i]
-    if (a.title !== b.title) return {plot: a.key, field: 'title', js: show(a.title), rust: show(b.title)}
+    if (!Object.is(a.title, b.title)) return {plot: a.key, field: 'title', js: show(a.title), rust: show(b.title)}
     if (a.data.length !== b.data.length) return {plot: a.key, field: 'points', js: a.data.length, rust: b.data.length}
     for (let k = 0; k < a.data.length; k++) {
       const [ta, va, ca] = a.data[k], [tb, vb, cb] = b.data[k]
@@ -234,6 +234,12 @@ export function screenResult(run, bars) {
   return {format: model.format, plots, alerts, labels: lastBarLabels(model, bars)}
 }
 
+/** The first difference of the two runs' Pine Logs (level and text). */
+function logDiff(js, rust) {
+  const d = deepDiff(js.logs ?? [], rust.logs ?? [], 'logs')
+  return d && {status: 'different', detail: {kind: 'logs', ...d}}
+}
+
 /**
  * Compares a JS run with a Rust run ({model, error, raw, screener?,
  * context?}). Returns {status: 'same'|'unsupported'|'different', detail?}.
@@ -241,13 +247,15 @@ export function screenResult(run, bars) {
 export function compareRuns(js, rust, bars) {
   if (rust.error?.startsWith(UNSUPPORTED)) return {status: 'unsupported', detail: rust.error, jsError: js.error}
   if (js.error || rust.error) {
-    if (js.error === rust.error) return {status: 'same', error: js.error}
+    if (js.error === rust.error) return logDiff(js, rust) ?? {status: 'same', error: js.error}
     return {status: 'different', detail: {field: 'error', js: js.error ?? '(model)', rust: rust.error ?? '(model)'}}
   }
   // A run without indicator() has no model: '腳本沒有輸出' for the host.
   if (!js.model !== !rust.model) return {status: 'different', detail: {field: 'model', js: js.model ? 'model' : 'null', rust: rust.model ? 'model' : 'null'}}
   const raw = rawDiff(js.raw, rust.raw, bars)
   if (raw) return {status: 'different', detail: {kind: 'raw', ...raw}}
+  const logs = logDiff(js, rust)
+  if (logs) return logs
   const model = deepDiff(wire(alignLabelIds(js.model, rust.model)), wire(rust.model), 'model')
   if (model) return {status: 'different', detail: {kind: 'model', ...model}}
   if (js.screener !== undefined || rust.screener !== undefined) {
@@ -271,7 +279,8 @@ export function compareTraces(jsTrace, rustTrace) {
     for (const name of names) {
       const x = of(a, name), y = of(b, name)
       if (!x || !y) return {bar, name, js: x ? show(x[1]) : '(absent)', rust: y ? show(y[1]) : '(absent)'}
-      if (!Object.is(x[1], y[1])) return {bar, name, js: show(x[1]), rust: show(y[1])}
+      // A `display.*` value: a JavaScript symbol, compared where it is used.
+      if (x[1] !== '<symbol>' && !Object.is(x[1], y[1])) return {bar, name, js: show(x[1]), rust: show(y[1])}
     }
   }
   return undefined

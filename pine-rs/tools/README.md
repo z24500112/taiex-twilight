@@ -19,6 +19,10 @@ Rust Pine 引擎的對照工具。JavaScript 引擎（`web/dist/pine-runtime.js`
 | `gen-phase5.mjs` | M2 第 5 階段（字串、顏色、陣列、對照表、矩陣、自訂型別、方法、列舉）的語法產生器：以 `gen-phase4.mjs` 為基礎，加上 `str.*`（含 `str.tostring` 的格式與 `format.mintick`、`str.format`、`str.format_time`）、`color.*`（常數與計算的色彩、會被折疊的 `color.new`）、陣列（建構、方法呼叫與命名空間呼叫、統計函式、`for … in`、陣列參數）、`map.*`（含物件的對照表）、`matrix.*`（含 `for row in m`、行列式、反矩陣、乘法與次方）、`type` 與 `T.new`、物件陣列、回傳物件或陣列的函式、欄位讀寫與歷史、`copy()`、使用者方法（含與內建方法同名、依型別多載）、`enum`、`str.format` 的日期格式，以及會走錯誤路徑的寫法（索引越界、`str.substring`／`str.repeat` 的錯誤、na 物件的欄位）；字串、顏色直接畫成 plot 的值（原始 plots 會帶文字），陣列經 `str.tostring`；用 `fuzz-phase23.mjs --generator gen-phase5.mjs` 執行 |
 | `gen-phase6.mjs` | M2 第 6 階段（帶狀態的內建函式：`ta.*`、`fixnan`、`math.sum`）的語法產生器：以 `gen-phase5.mjs` 為基礎，在數字與條件的位置隨機放入 `ta.*` 呼叫；長度多為小整數，也有 0、1、負數、小數、na、大於 5000 與計算出來的長度；來源含 na 與 ±Infinity 連續段的種子全域變數（`srcNa`、`srcInf`、`srcFlat`）、歷史參照（`close[1]`）、具名引數；呼叫出現在 `?:` 分支、`and`／`or` 右側、迴圈裡（同一根重複求值）、從多處呼叫的函式裡；元組函式（`ta.macd`、`bb`、`kc`、`supertrend`、`dmi`、`vwap` 帶寬）放在元組宣告；並有走錯誤路徑的長度（RE10001／RE10003／RE10004、`Invalid array length`）；用 `fuzz-phase23.mjs --generator gen-phase6.mjs` 執行 |
 | `gen-phase7.mjs` | M2 第 7 階段（輸出與通知合約）的語法產生器：約三成腳本先放一段 `gen-phase6.mjs` 腳本的本體，再加上 `label.new`（位置與具名引數混用；na 與計算出來的 x、y，每種 xloc／yloc／style／size／textalign／字型／格式常數，na 與全透明的顏色，空字串與空白文字，提示）、每根新建與 `var` 的標籤、沒被使用的 `var` 標籤（死碼：不會建立）、if 區塊裡、迴圈裡（每根多個，跑 400 根以上時超過 `max_labels_count + 5` 而被收集）、函式裡（多處呼叫）建立的標籤、setter 與 getter 的兩種寫法、`label.delete`（含 `lb[1]`）、`label.copy`、`array.size(label.all)`、最後一根與其右側的標籤（通知讀的就是這些）；`plotshape`／`plotchar`／`plotarrow`（值 true／false／0／na／負數，顏色 na／透明／每根變色，display、≤ 0 的 offset、show_last、文字與字元、互相衝突的標題）；`alertcondition`、`bgcolor`、`hline`、plot 代號與 `fill`；以及在函式鏈深處丟出的執行期錯誤（`runtime.error`、`str.substring`、`array.set`，錯誤文字帶呼叫框）；用 `fuzz-phase23.mjs --generator gen-phase7.mjs` 執行 |
+| `gen-phase8.mjs` | M2 第 8 階段（前端一致）的語法產生器：約兩成腳本先放一段 `gen-phase7.mjs` 腳本的本體，再加上 `indicator()` 的每個引數（位置與具名、常數運算式、少數錯誤型別或名稱）；每種 `input.*` 與 `input()`（常數與計算的預設值、選項、`active`、放在函式與 `?:` 裡）；日曆（`dayofmonth`、`hour(time, 時區)`、各種寫法的 `timestamp()`、`time_tradingday`）、`timeframe.*`、`syminfo.*`、`session.*`、`chart.*`、`log.*`、`max_bars_back()`；`plot()` 的全部選項、不是字面值的標題、`display` 的加減；重複宣告的函式（覆載）、帶限定詞的參數、多型別方法；先前階段不支援的寫法（任意運算式的 `for … in`、迴圈當值、對走訪中的陣列寫入、轉交元組的函式、具名引數、`barcolor`、漸層填色、`ta.pivot_point_levels`、有種子的 `math.random`、帶條件的 `once`、與內建同名的變數與參數、`barstate.*` 的歷史、標籤陣列、集合與標籤上的自訂方法、從分支回傳字串／顏色／集合的函式、`f(x)[1]` 這種物件結果的歷史參照、覆載與特化函式裡的執行期錯誤）；約三分之一的腳本放一行 TradingView 型別檢查會拒絕（或可能拒絕）的敘述，兩個引擎的錯誤文字與位置必須相同；用 `fuzz-phase23.mjs --generator gen-phase8.mjs` 執行 |
+| `type-fuzz.mjs` | 型別破壞對照：取 `testdata/` 中 Rust 引擎能編譯（或以相同錯誤拒絕）的 v6 腳本，隨機換掉字面值的型別、刪除／重複／對調引數、改型別標註、運算子或名稱、增減歷史參照、插入一行 `gen-phase8.mjs` 的錯誤敘述，兩個引擎在幾根 K 棒上必須給出相同的模型，或文字與位置都相同的錯誤 |
+| `timestamp-vectors.mjs` | 隨機組出的日期字串，Node 的 `Date.parse` 與 Rust 的移植（`pine-std/src/timestamp.rs`）逐一比對（需先建置 `pine-std` 的 `timestamp` 範例） |
+| `pin-cases.mjs` | 把片段檔（`pine-host/tests/phase8-cases.txt`）在 JavaScript 引擎的結果固定成 `phase8-cases.json`，供 `pine-host/tests/phase8.rs` 重播 |
 | `stocks-phase7.mjs` | 第 7 階段在真實 K 棒上的對照：五支固定的輸出腳本（均線交叉訊號、轉折點標籤、標記與背景與填色、大量標籤的收集、最後一根的標籤）在 testdata 每個代號與週期各一份擷取檔上，兩個引擎比對原始 plots、整個模型（標籤順序與每個欄位）與通知主機算出的 `ScreenResult` |
 | `stocks-phase6.mjs` | 第 6 階段在真實 K 棒上的對照：五支固定的 `ta.*` 腳本（均線、震盪、波動、極值、事件）在 testdata 每個代號與週期各一份 TradingView 擷取檔（2330、2317、2412、2454、6488、0050 的日 K，週、月與分鐘 K）上，兩個引擎逐位元比對；也可另外指定腳本 |
 | `gen-phase23.mjs`、`fuzz-phase23.mjs` | M2 第 2、3 階段（歷史參照、`var`、流程控制）的語法產生器與大量對照；`--generator gen-phase1.mjs` 可用同一套對照重跑第 1 階段；JavaScript 迴圈超過 500 毫秒的執行算「無法比較」，不算不同 |
@@ -235,6 +239,13 @@ node pine-rs/tools/fuzz-phase23.mjs --generator gen-phase1.mjs --count 300 --see
 node pine-rs/tools/fuzz-phase23.mjs --generator gen-phase7.mjs --count 100 --start 0 --seed 7 --trace --out <暫存目錄>
 node pine-rs/tools/stocks-phase7.mjs --out <暫存目錄>
 
+# 第 8 階段：前端一致（含 Pine Logs）、語料的型別破壞、日期字串、固定案例
+node pine-rs/tools/fuzz-phase23.mjs --generator gen-phase8.mjs --count 100 --start 0 --seed 8 --trace --out <暫存目錄>
+node pine-rs/tools/type-fuzz.mjs --count 5000 --seed 1 --out <暫存目錄>
+cargo build --release --manifest-path pine-rs/Cargo.toml -p pine-std --example timestamp
+node pine-rs/tools/timestamp-vectors.mjs 1000000 1
+node pine-rs/tools/pin-cases.mjs pine-rs/pine-host/tests/phase8-cases.txt
+
 # testdata 語料（各階段共用：由 Rust 前端判斷是否支援）
 node pine-rs/tools/corpus-phase1.mjs --out <暫存目錄>
 
@@ -327,3 +338,29 @@ L2 是全域變數（`$.let/var.glb1_*`）每根 K 棒結束時的存在與數�
 | 速度 | 大量對照（7,859 根，含逐根 L2 追蹤）：JavaScript 每支平均 781.5 毫秒（從 `execute` 到 `done` 再加上主機的 `screener`、`context` 兩問），Rust 執行 181.9 毫秒；400 根：87.5／77.7 毫秒對 8.6／8.8 毫秒。畫很多標籤的腳本（每根 5～7 個 `label.new`、setter、`label.delete(lb[1])`、`plotshape`／`plotchar`／`plotarrow`，`max_labels_count = 500`，7,859 根）：電腦空閒時 Rust 執行 173 毫秒（其中約 90 毫秒是 `str.tostring(x, "#.##")` 的格式化）；在其他工作佔用一半處理器時量到 JavaScript 中位數 730 毫秒、Rust 執行 190 毫秒＋模型 41 毫秒＋編譯 0.5 毫秒，含協定的整段 535 毫秒——大模型經 JSON 一行傳遞與解碼佔了其餘（DESIGN.md §5 第 13 點） |
 
 開發期間另用 `seed 71～75`（各 40～100 支）找問題，沒有找到與探測結果不同的地方；`label` 的收集改成記住存活數（原本每建一個標籤數一次，畫很多標籤時 Rust 執行 220 毫秒），之後全部對照用新的執行檔重跑。
+
+## M2 第 8 階段的驗證結果（2026-12-22）
+
+全部數字都用同一個最終執行檔 `pine-host.exe`（sha256 前 16 碼 `479bed72c4f7dda1`，與目前原始碼 `cargo build --release` 的結果相同）跑出。比對範圍除了第 7 階段的原始 plots、模型、`ScreenResult`、`prepare` 與錯誤文字，本階段再加上 Pine Logs（`log.*` 與執行期警告的層級、文字、順序）。「相同錯誤」表示兩個引擎給出文字與位置都相同的錯誤。
+
+| 項目 | 結果 |
+| --- | --- |
+| L1＋L2 大量對照（`fuzz-phase23.mjs --generator gen-phase8.mjs --seed 8 --trace`，第 0～999 支，分 10 批各 100 支，三組 K 棒） | edge／synthetic（各 400 根）／math 擷取（7,859 根）：相同 603／616／616、相同錯誤 260／260／260、不支援 122／123／123、**不同 0**、無法比較 15／1／1；L2 603／616／616 支，**0 不同**；`prepare` 884 相同、116 不支援、0 不同 |
+| 兩個沒用過的新種子（`--seed 20261222`、`--seed 9177`，各 100 支） | 相同 59／61／61 與 57／58／58、相同錯誤 28 與 24、不支援 11／11／11 與 17／18／18、**不同 0**、無法比較 2／0／0 與 2／0／0；L2 **0 不同** |
+| 第 1 階段回歸（`--generator gen-phase1.mjs --count 300 --seed 11 --trace`） | 三組 K 棒各 277 相同＋23 相同錯誤、**0 不支援**（先前 11）、**0 不同** |
+| 第 2、3 階段回歸（`--count 300 --seed 22 --trace`） | 相同 265／266／266、相同錯誤 19／18／18、不支援 13、**不同 0**、無法比較 3；L2 **0 不同**（與先前相同） |
+| 第 4 階段回歸（`--generator gen-phase4.mjs --count 300 --seed 4 --trace`） | 相同 235／239／236、相同錯誤 33／30／32、不支援 19（先前 22）、**不同 0**、無法比較 13／12／13；L2 **0 不同** |
+| 第 5 階段回歸（`--generator gen-phase5.mjs --count 300 --seed 5 --trace`） | 相同 196／202／200、相同錯誤 65／62／64、不支援 31／29／29（先前 54／52／52）、**不同 0**、無法比較 8／7／7；L2 **0 不同** |
+| 第 6 階段回歸（`--generator gen-phase6.mjs --count 300 --seed 6 --trace`） | 相同 174／180／176、相同錯誤 68／66／69、不支援 52／50／50（先前 78／77／77）、**不同 0**、無法比較 6／4／5；L2 **0 不同** |
+| 第 7 階段回歸（`--generator gen-phase7.mjs --count 300 --seed 7 --trace`） | 相同 244、相同錯誤 43、不支援 12、**不同 0**、無法比較 1；L2 **0 不同** |
+| 先前已知有差異的兩個種子（`gen-phase5.mjs --seed 511`、`gen-phase6.mjs --seed 611`，各 100 支） | 相同 64／65／65 與 54／57／57、相同錯誤 19 與 29／27／27、不支援 13／12／12 與 15／14／14、**不同 0**、無法比較 4 與 2；L2 **0 不同** |
+| 型別破壞（`type-fuzz.mjs --count 6000 --seed 21`，從語料中 500 支腳本產生） | 相同 1,145、相同錯誤 2,780（214 種錯誤）、不支援 2,075、**不同 0**、無法比較 0 |
+| 日期字串（`timestamp-vectors.mjs 1000000 8`） | 100 萬個字串 **0 不同**（989,498 個相同；10,502 個依執行機器的當地時區解讀，移植拒絕、不比對） |
+| 真實股票（`stocks-phase6.mjs`、`stocks-phase7.mjs`） | 各 80 次執行 **80 相同**；模型共 158,699 個標籤、`ScreenResult` 143 個最後一根的標籤（與第 7 階段相同） |
+| testdata 語料（`corpus-phase1.mjs`） | v6 1,237 支中 **500 支可編譯**（第 7 階段 79 支），共 1,009 次執行，**500 支完全相同**（292 支給出模型、200 支是相同的錯誤、8 支兩者都有）。其餘 737 支的原因幾乎都是後面階段的功能：`request.*` 379（`request.security()` 198、`request.financial()` 79、`request.security_lower_tf()` 67、`request.earnings()` 18 等）、線條／方框／表格／折線等繪圖 121、`strategy.*` 106、`ticker.*` 56、函式庫 33；其他 42（`time()` 7、`timenow` 5、正的 plot 位移 5、`matrix.eigenvalues` 4 等） |
+| `cargo test --workspace`（186 個測試，另有 555 個固定案例由其中一個測試重播）、`clippy -D warnings`、`fmt --check`、`build --release` | 全部通過（1 個既有測試需要另外產生的向量檔，平常略過） |
+| 速度 | 大量對照（7,859 根，含逐根 L2 追蹤，三個程序同時跑，含以錯誤結束的腳本）：JavaScript 每支平均 764 毫秒，Rust 執行 105 毫秒；400 根：83／67 毫秒對 4.6／4.7 毫秒。電腦空閒時用一支 38 行的一般指標（`input.*`、覆載、陣列方法、切換回傳字串、日曆、標籤；`bench-phase1.mjs --rounds 7`，7,859 根，不追蹤）：JavaScript 中位數 441 毫秒；Rust 編譯 1.2＋執行 53＋模型 24 毫秒，含協定整段 267 毫秒 |
+
+大量對照的「不支援」主要來自產生器刻意放進的錯誤敘述（約三分之一的腳本放一行 TradingView 會拒絕的寫法）：現行引擎有一部分照樣執行（例如把字串當長度），移植刻意拒絕而不模仿。
+
+開發期間另用 `seed 511`、`611`、`801～804`、`811`、`812`、`820`、`830`、`840`、`841`、`850`、`851`、`860`、`870～872`、`880～882`、`91`、`92`（第 4～8 階段的產生器）與 `type-fuzz.mjs` 種子 5～10、21～26、91、92（約五萬七千支）找問題，找到的差異都已修正、寫成固定案例並記在 DESIGN.md §4（T142～T170）。其中屬於先前階段的問題：T166（方法在集合與標籤上的呼叫）、T167（`label.delete(label.new(…)[1])` 刪掉的是剛建立的標籤）、T169（迴圈值與切換值裡 `else if` 條件的呼叫提前執行）、T147（函式內 `session.is*[1]` 的擷取）、T103（覆載函式的錯誤框架名稱、方法的 `this`）、T168（極大的長度讓 `ta.linreg`／`ta.alma` 配置數十 GB 記憶體，現在拒絕）。

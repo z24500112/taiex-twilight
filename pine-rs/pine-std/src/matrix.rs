@@ -345,7 +345,9 @@ fn insert_check(
     size: f64,
 ) -> std::result::Result<usize, RunError> {
     let i = at.to_number();
-    if !(i.is_finite() && i.fract() == 0.0) || i < 0.0 || i > count as f64 {
+    // `Number.isInteger(true)` is false.
+    let integer = matches!(at, Value::Num(_)) && i.is_finite() && i.fract() == 0.0;
+    if !integer || i < 0.0 || i > count as f64 {
         return Err(plain(format!(
             "Index {} is out of bounds. Insertion requires 0 <= index <= {count}.",
             key(at)

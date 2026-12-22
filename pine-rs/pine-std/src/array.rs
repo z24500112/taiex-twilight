@@ -141,6 +141,13 @@ fn out_of_bounds(i: &Value, len: usize) -> RunError {
     ))
 }
 
+/// Whether an index names a property of the JavaScript array, not an
+/// element: `e.array[true]`, `e.array[null]` (§4 T165). Only a negative
+/// index goes through arithmetic.
+fn property(i: &Value) -> bool {
+    matches!(i, Value::Bool(_) | Value::Null)
+}
+
 /// `e.array[n]`: `undefined` for a fractional or NaN position.
 fn element(a: &PineArray, n: f64) -> Value {
     if n.fract() == 0.0 && n >= 0.0 && (n as usize) < a.items.len() {
@@ -201,6 +208,12 @@ pub fn new_string(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
 /// A colour array's default element is `null`.
 pub fn new_color(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
     filled(args, Value::Null, ElemKind::Color)
+}
+
+/// `array.new_label`: only labels and na get in (the compiler checks). The
+/// default element is `null` (`_j`).
+pub fn new_label(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+    filled(args, Value::Null, ElemKind::Any)
 }
 
 /// `array.new(size, initial)` (`pj`, `array.new<T>` of a user-defined
@@ -289,6 +302,9 @@ pub fn get(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
         let n = index(&i, a.items.len());
         if n < 0.0 || n >= a.items.len() as f64 {
             return Err(out_of_bounds(&i, a.items.len()));
+        }
+        if property(&i) {
+            return Ok(Value::Undef);
         }
         Ok(element(a, n))
     })
@@ -667,7 +683,7 @@ pub fn set(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
             ));
         }
         // A fractional index sets a JavaScript property, not an element.
-        if n.fract() == 0.0 {
+        if n.fract() == 0.0 && !property(&i) {
             a.items[n as usize] = v;
         }
         Ok(Value::Undef)
@@ -783,8 +799,11 @@ pub fn fill(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
         }
         type_check("array.fill", &v, a.kind)?;
         let mut c = sn;
+        // `array[true] = v`, then `true++` is 2.
+        let mut named = property(&s);
         while c < en {
-            if c.fract() == 0.0 && (c as usize) < len {
+            let element = !std::mem::take(&mut named);
+            if element && c.fract() == 0.0 && (c as usize) < len {
                 a.items[c as usize] = v.clone();
             }
             c += 1.0;
@@ -1345,4 +1364,68 @@ pub fn every(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
             !a.items.is_empty() && a.items.iter().all(truthy_number),
         ))
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// `array.new_label(1)` holds `null`, `array.new_label(1, na)` the NaN of
+    /// `na` (phase-8 fuzzer `seed 8` script 2).
+    #[test]
+    fn label_arrays_start_with_null() {
+        let site = CallSite {
+            name: "array.new_label".into(),
+            id: "".into(),
+            params: Vec::new(),
+            line: 1,
+            frame: None,
+        };
+        let mut state = State::new(pine_vm::BarData::new(Vec::new()));
+        let mut first = |args: &[Value]| {
+            let Ok(Value::Obj(o)) = new_label(&mut state, &site, args) else {
+                panic!("no array");
+            };
+            let object = o.borrow();
+            let Object::Array(a) = &*object else {
+                panic!("no array");
+            };
+            a.items[0].clone()
+        };
+        assert!(matches!(first(&[Value::Num(1.0)]), Value::Null));
+        let given = first(&[Value::Num(1.0), Value::NA]);
+        assert!(matches!(given, Value::Num(n) if n.is_nan()));
+    }
+
+    /// §4 T165: `array[true]` is a property, not an element.
+    #[test]
+    fn a_bool_index_names_no_element() {
+        let site = CallSite {
+            name: "array.get".into(),
+            id: "".into(),
+            params: Vec::new(),
+            line: 1,
+            frame: None,
+        };
+        let mut state = State::new(pine_vm::BarData::new(Vec::new()));
+        let items = [11.0, 12.0, 13.0].map(Value::Num).to_vec();
+        let array = PineArray::new(items, ElemKind::Float).into_value();
+        let yes = Value::Bool(true);
+        let mut at = |i: Value| get(&mut state, &site, &[array.clone(), i]);
+        assert!(matches!(at(yes.clone()), Ok(Value::Undef)));
+        assert!(matches!(at(Value::Num(1.0)), Ok(Value::Num(n)) if n == 12.0));
+        for write in [
+            set(
+                &mut state,
+                &site,
+                &[array.clone(), yes.clone(), Value::Num(5.0)],
+            ),
+            // From `true` up to 3: the property, then element 2.
+            fill(&mut state, &site, &[array.clone(), Value::Num(7.0), yes]),
+        ] {
+            assert!(write.is_ok());
+        }
+        let total = sum(&mut state, &site, &[array]);
+        assert!(matches!(total, Ok(Value::Num(n)) if n == 11.0 + 12.0 + 7.0));
+    }
 }

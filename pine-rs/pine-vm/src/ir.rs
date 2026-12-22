@@ -45,12 +45,13 @@ pub struct Program {
     pub locals: u32,
     /// The script's declaration (`indicator(...)`), folded.
     pub decl: Declaration,
+    /// The names of the market's values the script reads ([`Expr::Env`]).
+    pub env: Vec<Rc<str>>,
+    /// The script reads the calendar of the bars.
+    pub calendar: bool,
     /// `indicator()` is called: without it the run has no model (the
     /// host's `'腳本沒有輸出'`, M2 phase 7).
     pub declared: bool,
-    /// The plots the budget counts (`pinePlotCount`, `web/src/pine-plot-budget.ts`):
-    /// one per written `plot()`, two when its colour is not a constant.
-    pub plot_count: u32,
     /// User functions (DESIGN.md §1.6, §2.5): their bodies run in the frame
     /// of the call path.
     pub functions: Vec<Function>,
@@ -118,6 +119,9 @@ pub enum Capture {
     BarIndex,
     /// A global variable (`$argument_let.glb1_x`).
     Global(SlotId),
+    /// A flag of the session, of [`Program::env`]
+    /// (`$argument_session.ismarket`).
+    Flag(u32),
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -164,17 +168,67 @@ pub struct CallSite {
     pub frame: Option<Rc<str>>,
 }
 
-/// `indicator(...)`'s arguments after binding and folding.
+/// The value of a setting or an input, as the host sees it.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Setting {
+    Undef,
+    Null,
+    Bool(bool),
+    Num(f64),
+    Str(String),
+    List(Vec<Setting>),
+}
+
+/// An entry of the settings dialog (`ple` of the bundle).
+#[derive(Debug, Clone, PartialEq)]
+pub struct InputMeta {
+    pub key: String,
+    pub title: String,
+    pub kind: &'static str,
+    pub defval: Setting,
+    /// `pineActiveId`, `pineActive`.
+    pub active: Option<(String, bool)>,
+    pub display: Option<&'static str>,
+    pub min: Option<f64>,
+    pub max: Option<f64>,
+    pub step: Option<f64>,
+    pub options: Option<Vec<String>>,
+    pub group: Option<String>,
+    pub inline: Option<String>,
+    pub tooltip: Option<String>,
+}
+
+/// `indicator(...)`: what the run records of it, and what the host reads
+/// from the script's text before it runs.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Declaration {
+    /// The arguments at run time (`context.indicator`).
     pub title: Option<String>,
     pub shorttitle: Option<String>,
     pub overlay: Option<bool>,
     /// `format.*`'s value (`"price"`, ...).
     pub format: Option<String>,
-    pub precision: Option<f64>,
     /// `max_labels_count` (M2 phase 7).
     pub max_labels_count: Option<f64>,
+    /// The settings as their scan reads them (`_sourcePropArgs`).
+    pub settings: Vec<(String, Setting)>,
+    /// The title written in the call (`meta.title`).
+    pub written_title: Option<String>,
+    /// The text has `overlay = true` somewhere.
+    pub written_overlay: bool,
+    /// The inputs, those of `calc_bars_count` and `timeframe` included.
+    pub inputs: Vec<InputMeta>,
+    /// `chart.left_visible_bar_time` and the like in the text.
+    pub visible_range: bool,
+}
+
+impl Declaration {
+    pub fn setting(&self, name: &str) -> Option<&Setting> {
+        self.settings
+            .iter()
+            .find(|(n, _)| n == name)
+            .map(|(_, v)| v)
+    }
 }
 
 #[derive(Debug, Clone, Default)]
@@ -384,6 +438,9 @@ pub enum Expr {
     },
     /// `barstate.*`
     BarState(BarState),
+    /// A value the market or the chart decides (`syminfo.ticker`,
+    /// `timeframe.period`, `session.isfirstbar`): `Program::env`.
+    Env(u32),
     Unary {
         op: UnOp,
         arg: Box<Expr>,
@@ -799,6 +856,7 @@ impl fmt::Display for ExprDump<'_> {
                 p.slots[*slot as usize].name
             ),
             Expr::BarState(s) => write!(f, "barstate.{}", s.name()),
+            Expr::Env(i) => write!(f, "env{i}"),
             Expr::Unary { op, arg } => write!(f, "{}({})", op.name(), ExprDump(arg, p)),
             Expr::Binary { op, left, right } => write!(
                 f,

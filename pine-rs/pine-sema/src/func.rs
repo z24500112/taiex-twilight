@@ -37,7 +37,8 @@ use pine_vm::ir::{Body, Capture, Expr, Function, Offset, SlotKind, StmtKind};
 use pine_vm::{BuiltinSeries, Value};
 
 use crate::control::{Tail, Tails};
-use crate::lower::{assignable, is_na, unsupported, Binding, Cx, Lowering, Scope, Storage};
+use crate::front::Plan;
+use crate::lower::{assignable, is_na, kept, unsupported, Binding, Cx, Lowering, Scope, Storage};
 use crate::order::node_id;
 use crate::reassoc::reassociate;
 use crate::CompileError;
@@ -56,98 +57,10 @@ pub(crate) struct Declared {
     pub method: bool,
 }
 
-/// Whether a method's name is a built-in method's (`Ju`, the drawing
-/// setters and getters).
-pub(crate) fn is_builtin_method(n: &str) -> bool {
-    BUILTIN_METHODS.contains(&n)
-        || n.starts_with("set_")
-        || n.starts_with("get_")
-        || n.starts_with("cell_")
-        || n.starts_with("is_")
+/// The key of one declaration of an overloaded name.
+fn overload_key(name: &str, at: Pos) -> String {
+    format!("{name}#{}:{}", at.line, at.column)
 }
-
-/// `Ju` of the bundle: the built-in method names. A user method with one of
-/// these names is dispatched at run time (`$.callMethod`): refused.
-const BUILTIN_METHODS: &[&str] = &[
-    "abs",
-    "add_col",
-    "add_row",
-    "avg",
-    "binary_search",
-    "binary_search_leftmost",
-    "binary_search_rightmost",
-    "buy_volume",
-    "cell",
-    "clear",
-    "col",
-    "columns",
-    "concat",
-    "contains",
-    "copy",
-    "covariance",
-    "delete",
-    "delta",
-    "det",
-    "diff",
-    "down_price",
-    "eigenvalues",
-    "eigenvectors",
-    "elements_count",
-    "every",
-    "fill",
-    "first",
-    "get",
-    "get_price",
-    "includes",
-    "indexof",
-    "insert",
-    "inv",
-    "join",
-    "keys",
-    "kron",
-    "last",
-    "lastindexof",
-    "max",
-    "median",
-    "min",
-    "mode",
-    "mult",
-    "percentile_linear_interpolation",
-    "percentile_nearest_rank",
-    "percentrank",
-    "pinv",
-    "poc",
-    "pop",
-    "pow",
-    "push",
-    "put",
-    "put_all",
-    "range",
-    "rank",
-    "remove",
-    "remove_col",
-    "remove_row",
-    "reshape",
-    "reverse",
-    "row",
-    "rows",
-    "sell_volume",
-    "set",
-    "shift",
-    "size",
-    "slice",
-    "some",
-    "sort",
-    "sort_indices",
-    "standardize",
-    "stdev",
-    "sum",
-    "trace",
-    "transpose",
-    "unshift",
-    "values",
-    "variance",
-];
 
 /// One specialisation of a function.
 #[derive(Clone)]
@@ -172,9 +85,12 @@ pub(crate) struct FuncCx {
 #[derive(Default)]
 pub(crate) struct Functions {
     pub declared: HashMap<String, Rc<Declared>>,
-    /// Overloaded methods: per name, the receiver type and the key of each
-    /// declaration in `declared` (`m#T`).
-    pub overloads: HashMap<String, Vec<(String, String)>>,
+    /// The overloaded names (`front::overloads`): their declarations are in
+    /// `declared` under `name#line:column`.
+    pub overloads: HashMap<String, Vec<String>>,
+    /// The compiled body the statements being lowered belong to: 0, or a
+    /// specialisation's (`name$typeN`), whose calls resolve on their own.
+    pub instance: u32,
     specs: HashMap<(String, String), Spec>,
     /// The lowered functions (`None` while a body is being lowered).
     lowered: Vec<Option<Function>>,
@@ -193,6 +109,9 @@ pub(crate) struct Functions {
     declarations: u32,
     /// `__loopValue_N` slots so far.
     pub loop_values: u32,
+    /// The plan of constant tints the running body was called with
+    /// (`stockColorPlan`).
+    pub plan: Option<Plan>,
     /// Lowering a function's own `return` expression or a returned tuple,
     /// which the transformer walks twice (§4 T84).
     pub return_expr: bool,
@@ -205,7 +124,10 @@ impl Functions {
 
     /// A user method of this name (overloaded or not).
     pub fn is_method(&self, name: &str) -> bool {
-        self.overloads.contains_key(name) || self.declared.get(name).is_some_and(|d| d.method)
+        self.overloads
+            .get(name)
+            .is_some_and(|keys| keys.iter().any(|k| self.declared[k].method))
+            || self.declared.get(name).is_some_and(|d| d.method)
     }
 
     /// Adds a slot to function `f`'s frame; returns its index there.
@@ -240,6 +162,7 @@ struct Saved {
     in_test: u32,
     in_offset: bool,
     in_param: u32,
+    bare_fields: bool,
     in_hoisted_param: u32,
     bare_records: bool,
     return_expr: bool,
@@ -263,28 +186,8 @@ impl Lowering {
                 stmt.start,
             ));
         }
-        if f.method {
-            if f.params.first().and_then(|p| p.ty.as_ref()).is_none() {
-                return Err(unsupported("a method without a typed receiver", pos));
-            }
-            // A built-in method's name (or a `set_*`/`get_*`/`cell_*` drawing
-            // one) on an object: called statically on a variable of the type
-            // (`$M_m$overload1`, probe), else `$.callMethod` decides at run
-            // time (refused where it is called); `copy` is the object's own.
-            let n = f.name.text.as_str();
-            if is_builtin_method(n) {
-                let receiver = f.params[0].ty.as_deref().unwrap_or("");
-                let on_object = receiver
-                    .split_whitespace()
-                    .last()
-                    .is_some_and(|t| self.udts.by_name.contains_key(t));
-                if !on_object || n == "copy" {
-                    return Err(unsupported(
-                        format!("a method named like a built-in method (\"{n}\")"),
-                        pos,
-                    ));
-                }
-            }
+        if f.method && f.params.first().and_then(|p| p.ty.as_ref()).is_none() {
+            return Err(unsupported("a method without a typed receiver", pos));
         }
         if f.exported {
             return Err(unsupported("exported functions", pos));
@@ -294,40 +197,23 @@ impl Lowering {
         }
         let name = &f.name.text;
         self.check_new_name(name, pos)?;
-        // Overloaded methods (`$M_m$overloadN`): resolved by the receiver's
-        // type where they are called (§4 T103); each its own declaration.
-        let receiver_type = |d: &ast::FunctionDecl| {
-            d.params
-                .first()
-                .and_then(|p| p.ty.as_deref())
-                .and_then(|t| t.split_whitespace().last())
-                .filter(|t| self.udts.by_name.contains_key(*t))
-                .map(str::to_string)
-        };
+        // Each declaration of an overloaded name is a function of its own
+        // (`name$overloadN`); the calls know which they run.
         let mut key = name.clone();
-        if f.method && self.funcs.is_method(name) {
-            let Some(own) = receiver_type(f) else {
-                return Err(unsupported(format!("overloads of \"{name}\""), pos));
-            };
-            if let Some(first) = self.funcs.declared.remove(name) {
-                let Some(t) = receiver_type(&first.decl) else {
-                    return Err(unsupported(format!("overloads of \"{name}\""), pos));
-                };
-                let k = format!("{name}#{t}");
-                self.funcs.declared.insert(k.clone(), first);
-                self.funcs.overloads.insert(name.clone(), vec![(t, k)]);
-            }
-            let list = self.funcs.overloads.get_mut(name).expect("overloads");
-            if list.iter().any(|(t, _)| *t == own) {
-                return Err(unsupported(
-                    format!("overloads of \"{name}\" on one type"),
-                    pos,
-                ));
-            }
-            key = format!("{name}#{own}");
-            list.push((own, key.clone()));
-        } else if self.funcs.declared(name) || self.funcs.overloads.contains_key(name) {
-            return Err(unsupported(format!("overloads of \"{name}\""), pos));
+        let group = self
+            .front
+            .calls
+            .as_ref()
+            .is_some_and(|c| c.groups.contains(name));
+        if group {
+            key = overload_key(name, pos);
+            self.funcs
+                .overloads
+                .entry(name.clone())
+                .or_default()
+                .push(key.clone());
+        } else if self.funcs.declared(name) {
+            return Err(unsupported(format!("redeclaring \"{name}\""), pos));
         }
         if pine_std::function(name).is_some() {
             return Err(unsupported(
@@ -338,7 +224,7 @@ impl Lowering {
         let mut seen: Vec<&str> = Vec::new();
         for p in &f.params {
             // A parameter may shadow a global (a JavaScript parameter).
-            if crate::lower::RESERVED.contains(&p.name.text.as_str()) {
+            if crate::lower::is_reserved(&p.name.text) {
                 return Err(unsupported(
                     format!("declaring the built-in name \"{}\"", p.name.text),
                     p.name.pos,
@@ -375,6 +261,44 @@ impl Lowering {
         Ok(())
     }
 
+    /// The function a written call runs: the key of its declaration and the
+    /// instance of its body. `None`: not a user function's call (or one the
+    /// overload resolution left alone).
+    pub(crate) fn user_target(&self, e: &ast::Expr, name: &str) -> Option<(String, u32)> {
+        let plain = || self.funcs.declared(name).then(|| (name.to_string(), 0));
+        let Some(resolution) = &self.front.calls else {
+            return plain();
+        };
+        let at = (self.funcs.instance, e.pos, name.to_string());
+        match resolution.calls.get(&at) {
+            Some(target) if resolution.groups.contains(name) => {
+                Some((overload_key(name, target.decl), target.instance))
+            }
+            Some(target) => plain().map(|(key, _)| (key, target.instance)),
+            None => plain(),
+        }
+    }
+
+    /// `x.m(args)` of an overloaded or specialised method: the resolution
+    /// has written `m$overloadN(x, args)`, a plain call.
+    pub(crate) fn resolved_method_call(
+        &mut self,
+        e: &ast::Expr,
+        target: (String, u32),
+        receiver: &ast::Expr,
+        args: &[ast::Arg],
+        cx: Cx,
+    ) -> Result<Call, CompileError> {
+        let mut all = Vec::with_capacity(args.len() + 1);
+        all.push(ast::Arg {
+            name: None,
+            value: receiver.clone(),
+            start: receiver.pos,
+        });
+        all.extend(args.iter().cloned());
+        self.user_call_with(e, target, &all, cx, false)
+    }
+
     /// `f(args)`: the arguments in parameter order (named ones moved to
     /// their parameter, `pine-overloads`' binding), each a `$.param` record
     /// hoisted ahead of the statement unless lazy, missing ones taking
@@ -382,11 +306,11 @@ impl Lowering {
     pub(crate) fn user_call(
         &mut self,
         e: &ast::Expr,
-        name: &str,
+        target: (String, u32),
         args: &[ast::Arg],
         cx: Cx,
     ) -> Result<Call, CompileError> {
-        self.user_call_with(e, name, args, cx, false)
+        self.user_call_with(e, target, args, cx, false)
     }
 
     /// `x.m(args)` of a user method: `$.call($M_m, id, x, args...)`, the
@@ -409,18 +333,25 @@ impl Lowering {
             start: receiver.pos,
         });
         all.extend(args.iter().cloned());
-        self.user_call_with(e, name, &all, cx, true)
+        self.user_call_with(e, (name.to_string(), 0), &all, cx, true)
     }
 
     fn user_call_with(
         &mut self,
         e: &ast::Expr,
-        name: &str,
+        (key, instance): (String, u32),
         args: &[ast::Arg],
         cx: Cx,
         receiver_last: bool,
     ) -> Result<Call, CompileError> {
-        let declared = Rc::clone(&self.funcs.declared[name]);
+        let name = key.as_str();
+        let Some(declared) = self.funcs.declared.get(name).map(Rc::clone) else {
+            // The declaration follows the call.
+            return Err(unsupported(
+                format!("calling {name}() before its declaration"),
+                e.pos,
+            ));
+        };
         let params = &declared.decl.params;
         if self.funcs.active.iter().any(|a| a == name) {
             return Err(unsupported("recursion", e.pos));
@@ -527,7 +458,7 @@ impl Lowering {
                             e.pos,
                         ));
                     }
-                    declared
+                    kept(declared, ty)
                 }
                 None => ty,
             };
@@ -537,7 +468,8 @@ impl Lowering {
             .into_iter()
             .map(|s| s.expect("every parameter"))
             .unzip();
-        let spec = self.specialize(name, &declared, types, e.pos)?;
+        let plan = self.call_plan(e.pos);
+        let spec = self.specialize((name, instance), &declared, types, plan, e.pos)?;
         let call = self.funcs.calls;
         self.funcs.calls += 1;
         let frame = self.frames_on.then(|| self.source_frame(e.pos.line));
@@ -604,16 +536,37 @@ impl Lowering {
         }
     }
 
-    /// The function lowered for these argument types (once per signature).
+    /// `withPineColorPlan`: how a call's constant arguments fold the tints
+    /// of the function it runs.
+    fn call_plan(&self, pos: Pos) -> Option<Plan> {
+        let site = self.front.sites.get(&pos)?;
+        if let Some(plan) = &self.funcs.plan {
+            if let Some((_, inner)) = plan.calls.iter().find(|(s, _)| s == site) {
+                return Some(inner.clone());
+            }
+        }
+        self.front.plans.get(&pos).cloned()
+    }
+
+    /// The function lowered for these argument types (once per signature
+    /// and plan of tints).
     fn specialize(
         &mut self,
-        name: &str,
+        (name, instance): (&str, u32),
         declared: &Declared,
         types: Vec<Ty>,
+        plan: Option<Plan>,
         pos: Pos,
     ) -> Result<Spec, CompileError> {
         let signature: Vec<&str> = types.iter().map(|t| t.name()).collect();
-        let key = (name.to_string(), signature.join(","));
+        let mut signature = signature.join(",");
+        if let Some(plan) = &plan {
+            signature.push_str(&format!(" {plan:?}"));
+        }
+        if instance != 0 {
+            signature.push_str(&format!(" ${instance}"));
+        }
+        let key = (name.to_string(), signature);
         if let Some(spec) = self.funcs.specs.get(&key) {
             return Ok(spec.clone());
         }
@@ -625,13 +578,17 @@ impl Lowering {
         let saved = self.enter_function(declared, func);
         self.function_positions
             .push((declared.decl.name.pos.line, declared.decl.name.pos.column));
+        let outer = std::mem::replace(&mut self.funcs.plan, plan);
+        let caller = std::mem::replace(&mut self.funcs.instance, instance);
         let result = self.function_body(declared, &types, pos);
+        self.funcs.plan = outer;
+        self.funcs.instance = caller;
         self.function_positions.pop();
         let cx = self.leave_function(saved);
         self.funcs.active.pop();
         let (body, params, ty, tuple) = result?;
         self.funcs.lowered[func as usize] = Some(Function {
-            name: name.to_string(),
+            name: name.split('#').next().unwrap_or(name).to_string(),
             slots: self.funcs.slots[func as usize].clone(),
             params,
             captures: cx.captures,
@@ -641,6 +598,56 @@ impl Lowering {
         let spec = Spec { func, ty, tuple };
         self.funcs.specs.insert(key, spec.clone());
         Ok(spec)
+    }
+
+    /// The sandbox validates the functions nothing calls too: their bodies
+    /// are lowered once the program is made, for the errors it would find
+    /// (§4 T143). Whatever is not supported in them is never run.
+    pub(crate) fn probe_uncalled(&mut self) {
+        let mut uncalled: Vec<(String, Rc<Declared>)> = self
+            .funcs
+            .declared
+            .iter()
+            .filter(|(name, _)| !self.funcs.specs.keys().any(|(n, _)| n == *name))
+            .map(|(name, d)| (name.clone(), Rc::clone(d)))
+            .collect();
+        uncalled.sort_by_key(|(_, d)| d.rank);
+        // What the program keeps is put back afterwards.
+        let kept = (
+            self.slots.clone(),
+            self.sites.len(),
+            self.temps,
+            self.locals,
+            self.funcs.calls,
+            self.funcs.lowered.len(),
+            self.ta_states,
+            self.udts.infos.len(),
+        );
+        for (name, declared) in uncalled {
+            let types = declared
+                .decl
+                .params
+                .iter()
+                .map(|p| {
+                    p.ty.as_deref()
+                        .and_then(|t| self.annotation_ty(t))
+                        .unwrap_or(Ty::Float)
+                })
+                .collect();
+            let pos = declared.decl.name.pos;
+            let _ = self.specialize((&name, 0), &declared, types, None, pos);
+            if self.sandbox.is_some() {
+                break;
+            }
+        }
+        self.slots = kept.0;
+        self.sites.truncate(kept.1);
+        self.temps = kept.2;
+        self.locals = kept.3;
+        self.funcs.calls = kept.4;
+        self.funcs.lowered.truncate(kept.5);
+        self.ta_states = kept.6;
+        debug_assert_eq!(self.udts.infos.len(), kept.7);
     }
 
     fn enter_function(&mut self, declared: &Declared, func: u32) -> Saved {
@@ -653,6 +660,7 @@ impl Lowering {
             in_test: std::mem::replace(&mut self.in_test, 0),
             in_offset: std::mem::replace(&mut self.in_offset, false),
             in_param: std::mem::replace(&mut self.in_param, 0),
+            bare_fields: std::mem::replace(&mut self.bare_fields, false),
             in_hoisted_param: std::mem::replace(&mut self.in_hoisted_param, 0),
             bare_records: std::mem::replace(&mut self.bare_records, false),
             return_expr: std::mem::replace(&mut self.funcs.return_expr, false),
@@ -672,6 +680,7 @@ impl Lowering {
         self.in_test = saved.in_test;
         self.in_offset = saved.in_offset;
         self.in_param = saved.in_param;
+        self.bare_fields = saved.bare_fields;
         self.in_hoisted_param = saved.in_hoisted_param;
         self.bare_records = saved.bare_records;
         self.funcs.return_expr = saved.return_expr;
@@ -698,7 +707,6 @@ impl Lowering {
                 let slot = me.new_slot(format!("$argument_{k}"), SlotKind::Let);
                 let annotated = p.ty.as_deref().and_then(|t| me.annotation_ty(t));
                 let key = me.binding_key(&p.name.text);
-                me.js_types.insert(key.clone(), annotated);
                 me.learnt.insert(key.clone(), *ty);
                 me.bind(
                     &p.name.text,
@@ -706,7 +714,6 @@ impl Lowering {
                         slot,
                         ty: *ty,
                         declared: annotated,
-                        constant: false,
                         key,
                     },
                 );
@@ -732,7 +739,10 @@ impl Lowering {
                         None
                     }
                 });
-                if let Some(kind) = kind {
+                // A method's `this` is written `self`, which nothing types:
+                // `$.get(self, 0)?.first?.()`.
+                let own = decl.method && p.name.text == "this";
+                if let Some(kind) = kind.filter(|_| !own) {
                     let old = me.static_arrays.insert(p.name.text.clone(), kind);
                     saved_kinds.push((p.name.text.clone(), old));
                 }
@@ -809,18 +819,6 @@ impl Lowering {
         if falls_off {
             ty = ty.join(Ty::Na);
         }
-        if matches!(ty, Ty::Map(..) | Ty::Matrix(_)) {
-            return Err(unsupported("a function returning a map or a matrix", pos));
-        }
-        if matches!(ty, Ty::Str | Ty::Color) && !typed_tail(stmt) {
-            // The type checker types such calls (`returnedType`,
-            // `stringReturns`, `jstype.rs`): reproduced for a body ending
-            // in an expression only.
-            return Err(unsupported(
-                format!("a function returning a {} from this statement", ty.name()),
-                pos,
-            ));
-        }
         Ok((ty, None))
     }
 
@@ -832,7 +830,10 @@ impl Lowering {
     ) -> Result<(), CompileError> {
         match &stmt.kind {
             AstStmt::Expr(e) => {
-                let expr = self.function_value(e, tails, false)?;
+                let expr = match self.void_tail(e, stmt.line, tails, body)? {
+                    Some(nothing) => nothing,
+                    None => self.function_value(e, tails, false)?,
+                };
                 self.finish(StmtKind::Return(expr), stmt.line, body);
                 Ok(())
             }
@@ -850,8 +851,9 @@ impl Lowering {
                 self.return_slot(&name, a.target.pos, stmt.line, body, tails)
             }
             AstStmt::If(s) => self.if_statement_tail(s, stmt.line, body, tails),
-            AstStmt::ForRange(_) | AstStmt::While(_) => self.loop_tail(stmt, body, tails),
-            AstStmt::ForIn(_) => Err(unsupported("a for…in loop ending a function", stmt.start)),
+            AstStmt::ForRange(_) | AstStmt::While(_) | AstStmt::ForIn(_) => {
+                self.loop_tail(stmt, body, tails)
+            }
             _ => Err(unsupported(
                 "this statement as the last of a function",
                 stmt.start,
@@ -872,11 +874,18 @@ impl Lowering {
         let stmts = match &stmt.kind {
             AstStmt::ForRange(f) => &f.body,
             AstStmt::While(w) => &w.body,
+            AstStmt::ForIn(f) => &f.body,
             _ => unreachable!(),
         };
         if matches!(
             stmts.last().map(|s| &s.kind),
-            Some(AstStmt::Break | AstStmt::Continue | AstStmt::ForRange(_) | AstStmt::While(_))
+            Some(
+                AstStmt::Break
+                    | AstStmt::Continue
+                    | AstStmt::ForRange(_)
+                    | AstStmt::While(_)
+                    | AstStmt::ForIn(_)
+            )
         ) {
             return Err(unsupported(
                 "this statement ending a loop of a function",
@@ -915,6 +924,7 @@ impl Lowering {
         let kind = match &stmt.kind {
             AstStmt::ForRange(f) => self.for_loop(f, storage, &mut lower)?,
             AstStmt::While(w) => self.while_loop(w, storage, &mut lower)?,
+            AstStmt::ForIn(f) => self.for_in(f, storage, &mut lower)?,
             _ => unreachable!(),
         };
         self.finish(kind, stmt.line, body);
@@ -980,6 +990,30 @@ impl Lowering {
                 ));
             }
         }
+        // A field of a history or of a call's result is returned as bare
+        // JavaScript (§4 T143).
+        if let ExprKind::Member { object, property } = &node.kind {
+            if let Some(root) = crate::udt::chain_root(object) {
+                if let Some(message) = self.bare_error(object)? {
+                    self.sandbox_error(message);
+                    return Err(unsupported("a bare object", root.pos));
+                }
+                if let Some(udt) = self.udt_of(object) {
+                    let (field, ty) = self.udts.field(udt, property).ok_or_else(|| {
+                        unsupported(format!("the field \"{property}\""), node.pos)
+                    })?;
+                    let guard = self.guarded(object);
+                    let object = self.bare_object(object)?;
+                    tails.types.push(ty);
+                    return Ok(Expr::Field {
+                        object: Box::new(object),
+                        udt,
+                        field,
+                        guard,
+                    });
+                }
+            }
+        }
         if let ExprKind::Index { object, index } = &node.kind {
             if let Some(expr) = self.returned_history(object, index, node.pos, tails, nested)? {
                 return Ok(expr);
@@ -988,11 +1022,15 @@ impl Lowering {
         // A branch's `return` leaves the built-in series inside operators
         // as series objects (§4 T74, as a switch statement's discriminant,
         // T65): only the operators that convert them to their value are
-        // accepted; a bare one is read (`return $.get(close, 0)`).
+        // accepted; a bare one is read (`return $.get(close, 0)`), and the
+        // arguments of a call are written as anywhere else.
         if nested
             && !matches!(
                 node.kind,
-                ExprKind::Switch(_) | ExprKind::Ident { .. } | ExprKind::Tuple(_)
+                ExprKind::Switch(_)
+                    | ExprKind::Ident { .. }
+                    | ExprKind::Tuple(_)
+                    | ExprKind::Call { .. }
             )
             && !self.raw_operand(node)
         {
@@ -1003,13 +1041,23 @@ impl Lowering {
         }
         if nested {
             if let ExprKind::Ident { name, .. } = &node.kind {
-                if self.lookup(name).is_none() && matches!(name.as_str(), "time" | "time_close") {
+                if self.lookup(name).is_none() && crate::lower::is_helper(name) {
                     return Err(unsupported(
                         format!("the built-in \"{name}\" as a function's branch value"),
                         node.pos,
                     ));
                 }
             }
+        }
+        let saved = std::mem::replace(&mut self.funcs.return_expr, !nested);
+        let tuple = self.returned_tuple_call(node, Cx::STATEMENT);
+        self.funcs.return_expr = saved;
+        if let Some((expr, types)) = tuple? {
+            if let Some(list) = self.tuple_types.as_mut() {
+                list.push(types);
+            }
+            tails.types.push(Ty::Unknown);
+            return Ok(expr);
         }
         match &node.kind {
             ExprKind::Tuple(items) => {
@@ -1056,6 +1104,77 @@ impl Lowering {
                 Ok(v.expr)
             }
         }
+    }
+
+    /// `f(x) => ta.kc(x, 3, 2)`, `g(x) => f(x)`: a call of a built-in that
+    /// returns a tuple, or of a function known to.
+    pub(crate) fn returned_tuple_call(
+        &mut self,
+        node: &ast::Expr,
+        cx: Cx,
+    ) -> Result<Option<(Expr, Vec<Ty>)>, CompileError> {
+        let ExprKind::Call { callee, args, .. } = &node.kind else {
+            return Ok(None);
+        };
+        let Some(name) = crate::lower::callee_name(callee) else {
+            return Ok(None);
+        };
+        if let Some(target) = self.user_target(node, &name) {
+            // Lowered once to learn what it returns: only for a function
+            // whose last statement is a tuple or such a call.
+            let declared = self.funcs.declared.get(&target.0).cloned();
+            if !declared.is_some_and(|d| self.ends_in_tuple(&d.decl, 0)) {
+                return Ok(None);
+            }
+            let call = self.user_call(node, target, args, cx)?;
+            return match call.tuple {
+                Some(types) => Ok(Some((call.expr, types))),
+                None => Err(unsupported(
+                    format!("{name}() with branches that are not tuples"),
+                    node.pos,
+                )),
+            };
+        }
+        let Some(def) = pine_std::ta::function(&name) else {
+            return Ok(None);
+        };
+        let bands = def.name == "ta.vwap" && args.len() == 3;
+        if !bands && !matches!(def.returns, pine_std::ta::Returns::Tuple(_)) {
+            return Ok(None);
+        }
+        let (expr, n) = self.ta_tuple_call(node, def, args, cx)?;
+        Ok(Some((expr, vec![Ty::Float; n])))
+    }
+
+    /// Whether a function returns a tuple, from what it ends in.
+    fn ends_in_tuple(&self, f: &ast::FunctionDecl, depth: u32) -> bool {
+        fn tail<'a>(stmts: &'a [ast::Stmt], out: &mut Vec<&'a ast::Expr>) {
+            match stmts.last().map(|s| &s.kind) {
+                Some(AstStmt::Expr(e)) => out.push(e.pinets_node()),
+                Some(AstStmt::If(i)) => {
+                    tail(&i.then, out);
+                }
+                Some(AstStmt::Sequence(s)) => tail(s, out),
+                _ => {}
+            }
+        }
+        let mut ends = Vec::new();
+        tail(&f.body, &mut ends);
+        ends.iter().any(|e| match &e.kind {
+            ExprKind::Tuple(_) => true,
+            ExprKind::Call { callee, args, .. } => {
+                let Some(name) = crate::lower::callee_name(callee) else {
+                    return false;
+                };
+                if let Some(d) = self.funcs.declared.get(&name) {
+                    return depth < 8 && self.ends_in_tuple(&d.decl, depth + 1);
+                }
+                name == "ta.vwap" && args.len() == 3
+                    || pine_std::ta::function(&name)
+                        .is_some_and(|d| matches!(d.returns, pine_std::ta::Returns::Tuple(_)))
+            }
+            _ => false,
+        })
     }
 
     /// A function's value written `x[k]` (§4 T74, probes):
@@ -1176,6 +1295,7 @@ impl Lowering {
         self.funcs.cx.as_ref()?;
         let key = match capture {
             Capture::BarIndex => "bar_index".to_string(),
+            Capture::Flag(i) => self.environment_name(i).to_string(),
             Capture::Global(g) => {
                 let info = &self.slots[g as usize];
                 let container = if info.kind == SlotKind::Var {
@@ -1267,23 +1387,6 @@ pub(crate) fn flatten(stmts: &[ast::Stmt]) -> Vec<&ast::Stmt> {
         }
     }
     out
-}
-
-/// A last statement whose value the type checker's `returnedType` and
-/// `stringReturns` see as the Rust compiler does (`jstype.rs`): an
-/// expression that is not an if, switch or loop.
-fn typed_tail(stmt: &ast::Stmt) -> bool {
-    match &stmt.kind {
-        AstStmt::Expr(e) => !matches!(
-            e.pinets_node().kind,
-            ExprKind::If(_)
-                | ExprKind::Switch(_)
-                | ExprKind::ForRange(_)
-                | ExprKind::ForIn(_)
-                | ExprKind::While(_)
-        ),
-        _ => false,
-    }
 }
 
 /// Whether the last statement may end without a value (an `if` without

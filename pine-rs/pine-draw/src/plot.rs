@@ -19,9 +19,25 @@ use crate::args::{bind, ArgType, Bound, Passing};
 /// The default plot colour of v6.
 pub const DEFAULT_COLOR: &str = "#2962ff";
 
-/// The parameters of `plot()` this engine supports, in TradingView's order
-/// (`jQ` of the bundle).
-pub const PLOT_PARAMS: &[&str] = &["series", "title", "color", "linewidth"];
+/// `jQ`: the parameters of `plot()`.
+pub const PLOT_PARAMS: &[&str] = &[
+    "series",
+    "title",
+    "color",
+    "linewidth",
+    "style",
+    "trackprice",
+    "histbase",
+    "offset",
+    "join",
+    "editable",
+    "show_last",
+    "display",
+    "format",
+    "precision",
+    "force_overlay",
+    "linestyle",
+];
 
 /// `HQ`.
 pub const SHAPE_PARAMS: &[&str] = &[
@@ -118,7 +134,7 @@ const HLINE_FILL_PARAMS: &[&str] = &[
 /// `bz`.
 pub const ALERT_PARAMS: &[&str] = &["condition", "title", "message"];
 
-/// The types of `rX`, `zQ`, `nX`, `hE`, `aX` and `oX` (one table: the
+/// The types of `tX`, `rX`, `zQ`, `nX`, `hE`, `aX` and `oX` (one table: the
 /// parameters they share have the same type).
 fn output_type(name: &str) -> Option<ArgType> {
     Some(match name {
@@ -126,10 +142,9 @@ fn output_type(name: &str) -> Option<ArgType> {
         "title" | "style" | "location" | "text" | "size" | "display" | "format" | "char"
         | "linestyle" => ArgType::Str,
         "color" | "textcolor" | "colorup" | "colordown" => ArgType::Color,
-        "offset" | "show_last" | "precision" | "minheight" | "maxheight" | "linewidth" => {
-            ArgType::Number
-        }
-        "editable" | "force_overlay" | "fillgaps" => ArgType::Boolean,
+        "offset" | "show_last" | "precision" | "minheight" | "maxheight" | "linewidth"
+        | "histbase" => ArgType::Number,
+        "editable" | "force_overlay" | "fillgaps" | "trackprice" | "join" => ArgType::Boolean,
         "plot1" | "plot2" => ArgType::Object,
         _ => return None,
     })
@@ -166,18 +181,11 @@ fn resolve_key(state: &State, title: &Value, id: &str) -> String {
     }
 }
 
-fn title_of(v: &Value) -> Option<JsStr> {
-    match v {
-        Value::Str(s) => Some(s.clone()),
-        _ => None,
-    }
-}
-
 /// Pushes a point, creating the entry on the first call.
 fn record(
     state: &mut State,
     key: String,
-    title: Option<JsStr>,
+    title: Value,
     site: &CallSite,
     make: impl FnOnce() -> (PlotKind, Vec<(&'static str, Value)>),
     point: PlotPoint,
@@ -202,50 +210,41 @@ fn record(
 }
 
 /// `plot.any(series, title, ...options, {__callsiteId})`: on the first call
-/// creates the `context.plots` entry under `_resolvePlotKey(title, id)`,
-/// then pushes `{time, value, options: {color}}` for the bar; returns the
-/// entry.
+/// creates the `context.plots` entry under `_resolvePlotKey(title, id)`
+/// with that call's options, then pushes `{time, value, options: {color[,
+/// offset]}}` for the bar; returns the entry.
 pub fn plot(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
-    let mut series = Value::Undef;
-    let mut title = Value::Undef;
-    let mut options: Vec<(&'static str, Value)> = Vec::new();
-    for (name, value) in site.params.iter().zip(args) {
-        match *name {
-            // The argument binder (`sr`, `rx.series`) takes a number, a
-            // string or a bool; `null` (an else-less if-expression) or an
-            // array leaves the series unbound: `undefined`.
-            "series" => {
-                series = match value {
-                    Value::Null | Value::Tuple(_) | Value::Obj(_) => Value::Undef,
-                    v => v.clone(),
-                }
-            }
-            "title" => title = value.clone(),
-            other => options.push((other, value.clone())),
-        }
-    }
-    let has_color = options.iter().any(|(n, _)| *n == "color");
+    let b = bind(
+        &[PLOT_PARAMS],
+        output_type,
+        &site.params,
+        args,
+        Passing::Plain,
+    );
+    let title = bound_title(&b);
+    let series = b.value("series");
     let key = resolve_key(state, &title, &site.id);
     let time = state.time();
     // `{color: "color" in a ? (typeof h == "string" ? h : undefined) : h || "#2962ff"}`
-    let color = if has_color {
-        match options.iter().find(|(n, _)| *n == "color").map(|(_, v)| v) {
-            Some(Value::Str(s)) => Value::Str(s.clone()),
-            _ => Value::Undef,
-        }
-    } else {
-        Value::str(DEFAULT_COLOR)
+    let color = match b.get("color") {
+        Some(Value::Str(s)) => Value::Str(s.clone()),
+        Some(_) => Value::Undef,
+        None => Value::str(DEFAULT_COLOR),
+    };
+    let options = match b.get("offset") {
+        Some(offset) => PointOptions::ColorOffset(color, offset.clone()),
+        None => PointOptions::Color(color),
     };
     record(
         state,
         key.clone(),
-        title_of(&title),
+        title.clone(),
         site,
-        || (PlotKind::Line, options),
+        || (PlotKind::Line, b.without(&["series", "title"])),
         PlotPoint {
             time,
             value: series,
-            options: PointOptions::Color(color),
+            options,
         },
     );
     Ok(handle(&key, false))
@@ -297,7 +296,7 @@ pub fn plotshape(state: &mut State, site: &CallSite, args: &[Value]) -> Result<V
     record(
         state,
         key,
-        title_of(&title),
+        title.clone(),
         site,
         || {
             let mut options: Vec<(&'static str, Value)> =
@@ -345,7 +344,7 @@ pub fn plotchar(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Va
     record(
         state,
         key,
-        title_of(&title),
+        title.clone(),
         site,
         || (PlotKind::Char, others),
         PlotPoint {
@@ -406,7 +405,7 @@ pub fn plotarrow(state: &mut State, site: &CallSite, args: &[Value]) -> Result<V
     record(
         state,
         key,
-        title_of(&title),
+        title.clone(),
         site,
         || (PlotKind::Arrow, others),
         PlotPoint {
@@ -421,6 +420,20 @@ pub fn plotarrow(state: &mut State, site: &CallSite, args: &[Value]) -> Result<V
 /// `bgcolor(...)`: the point's value is `color && color !== "na" &&
 /// color.toString() !== "NaN"`, its options `{color}`.
 pub fn bgcolor(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
+    colored(state, site, args, PlotKind::Background)
+}
+
+/// `barcolor(...)`: the same record, of another style.
+pub fn barcolor(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
+    colored(state, site, args, PlotKind::Bar)
+}
+
+fn colored(
+    state: &mut State,
+    site: &CallSite,
+    args: &[Value],
+    kind: PlotKind,
+) -> Result<Value, RunError> {
     let b = bind(
         &[BGCOLOR_PARAMS],
         output_type,
@@ -446,9 +459,9 @@ pub fn bgcolor(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Val
     record(
         state,
         key,
-        title_of(&title),
+        title.clone(),
         site,
-        || (PlotKind::Background, others),
+        || (kind, others),
         PlotPoint {
             time,
             value,
@@ -490,7 +503,7 @@ pub fn hline(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value
     record(
         state,
         key.clone(),
-        title_of(&title),
+        title.clone(),
         site,
         || (PlotKind::Hline, options),
         PlotPoint {
@@ -566,7 +579,7 @@ pub fn fill(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value,
         };
         state.plots.insert(PlotEntry {
             key: key.clone(),
-            title: Some(shown),
+            title: Value::Str(shown),
             callsite: Rc::clone(&site.id),
             kind: PlotKind::Fill,
             options,
@@ -580,6 +593,87 @@ pub fn fill(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value,
             time,
             value: Value::Null,
             options: PointOptions::Color(color),
+        });
+    }
+    Ok(Value::Undef)
+}
+
+/// `ZQ`.
+pub const GRADIENT_PARAMS: &[&str] = &[
+    "plot1",
+    "plot2",
+    "top_value",
+    "bottom_value",
+    "top_color",
+    "bottom_color",
+    "title",
+    "display",
+    "fillgaps",
+    "editable",
+];
+
+/// `JQ`.
+fn gradient_type(name: &str) -> Option<ArgType> {
+    Some(match name {
+        "top_value" | "bottom_value" => ArgType::Number,
+        "top_color" | "bottom_color" => ArgType::Color,
+        _ => return output_type(name),
+    })
+}
+
+/// `fill(plot1, plot2, top_value, bottom_value, top_color, bottom_color,
+/// ...)`: each point keeps the two values and colours.
+pub fn fill_gradient(
+    state: &mut State,
+    site: &CallSite,
+    args: &[Value],
+) -> Result<Value, RunError> {
+    let b = bind(
+        &[GRADIENT_PARAMS],
+        gradient_type,
+        &site.params,
+        args,
+        Passing::Plain,
+    );
+    let title = match b.value("title") {
+        Value::Str(s) if !s.is_empty() => Some(s),
+        _ => None,
+    };
+    let mut key = title.as_ref().map_or("fill", |t| t.as_str()).to_string();
+    if let Some(existing) = state.plots.get(&key) {
+        if !site.id.is_empty() && existing.callsite != site.id {
+            key = site.id.to_string();
+        }
+    }
+    let time = state.time();
+    if state.plots.get(&key).is_none() {
+        state.plots.insert(PlotEntry {
+            key: key.clone(),
+            title: Value::Str(title.unwrap_or_else(|| JsStr::from("Fill"))),
+            callsite: Rc::clone(&site.id),
+            kind: PlotKind::Fill,
+            options: vec![
+                ("editable", b.value("editable")),
+                ("fillgaps", b.value("fillgaps")),
+                ("display", b.value("display")),
+                ("gradient", Value::Bool(true)),
+            ],
+            data: Vec::new(),
+            plot1: handle_of(&b.value("plot1")).map(|h| h.key),
+            plot2: handle_of(&b.value("plot2")).map(|h| h.key),
+        });
+    }
+    if let Some(entry) = state.plots.get_mut(&key) {
+        let part = |name: &'static str| (name, b.value(name));
+        entry.data.push(PlotPoint {
+            time,
+            value: Value::Null,
+            options: PointOptions::Fields(Box::new([
+                part("top_value"),
+                part("bottom_value"),
+                part("top_color"),
+                part("bottom_color"),
+            ])),
         });
     }
     Ok(Value::Undef)

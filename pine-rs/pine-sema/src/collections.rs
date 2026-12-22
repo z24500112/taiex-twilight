@@ -433,15 +433,47 @@ pub(crate) fn array_annotation(text: &str) -> Option<Elem> {
     let t = text.trim();
     let t = t
         .strip_prefix("const ")
+        .or_else(|| t.strip_prefix("input "))
         .or_else(|| t.strip_prefix("simple "))
         .or_else(|| t.strip_prefix("series "))
         .unwrap_or(t)
         .trim();
-    if let Some(inner) = t.strip_suffix("[]") {
-        return Elem::from_name(inner.trim());
+    let inner = match t.strip_suffix("[]") {
+        Some(inner) => inner,
+        None => t.strip_prefix("array<")?.strip_suffix('>')?,
+    };
+    match inner.trim() {
+        "label" => Some(Elem::Label),
+        inner => Elem::from_name(inner),
     }
-    let inner = t.strip_prefix("array<")?.strip_suffix('>')?;
-    Elem::from_name(inner.trim())
+}
+
+/// The array functions a label array takes: those that only move elements.
+fn moves_elements(name: &str) -> bool {
+    matches!(
+        name.strip_prefix("array."),
+        Some(
+            "size"
+                | "get"
+                | "set"
+                | "push"
+                | "pop"
+                | "shift"
+                | "unshift"
+                | "insert"
+                | "remove"
+                | "clear"
+                | "first"
+                | "last"
+                | "copy"
+                | "includes"
+                | "indexof"
+                | "lastindexof"
+                | "reverse"
+                | "concat"
+                | "fill"
+        )
+    )
 }
 
 /// `matrix<T>` annotations.
@@ -449,6 +481,7 @@ pub(crate) fn matrix_annotation(text: &str) -> Option<Elem> {
     let t = text.trim();
     let t = t
         .strip_prefix("const ")
+        .or_else(|| t.strip_prefix("input "))
         .or_else(|| t.strip_prefix("simple "))
         .or_else(|| t.strip_prefix("series "))
         .unwrap_or(t)
@@ -462,6 +495,7 @@ pub(crate) fn map_annotation(text: &str) -> Option<(Elem, Elem)> {
     let t = text.trim();
     let t = t
         .strip_prefix("const ")
+        .or_else(|| t.strip_prefix("input "))
         .or_else(|| t.strip_prefix("simple "))
         .or_else(|| t.strip_prefix("series "))
         .unwrap_or(t)
@@ -546,11 +580,13 @@ impl Lowering {
         cx: Cx,
         pos: Pos,
     ) -> Result<Option<(Expr, Ty)>, CompileError> {
+        if self.own_method(object, property) {
+            return Ok(None);
+        }
         // A method of a call's collection (`m.values().size()`): a plain
-        // call (no check, no frame; the result is never na).
-        if let ExprKind::Call { callee, .. } = &object.pinets_node().kind {
-            let user = crate::lower::callee_name(callee).is_some_and(|n| self.funcs.declared(&n));
-            if !user && !self.funcs.is_method(property) {
+        // call (no check, no frame), a function's of the script too.
+        if let ExprKind::Call { .. } = &object.pinets_node().kind {
+            if !self.funcs.is_method(property) {
                 return self.chained_method_call(object, property, args, cx, pos);
             }
             return Ok(None);
@@ -701,7 +737,7 @@ impl Lowering {
         lowered
     }
 
-    /// `call(...).m(args)` of a collection a built-in returns.
+    /// `call(...).m(args)` of a collection a call returns.
     fn chained_method_call(
         &mut self,
         object: &ast::Expr,
@@ -900,51 +936,44 @@ impl Lowering {
     /// `for x in id`, `for [i, x] in id` over a name holding an array
     /// (`for (const x of $.iter(id))`, `$.entries(id)`).
     pub(crate) fn for_in_statement(&mut self, f: &ast::ForIn) -> Result<StmtKind, CompileError> {
+        let storage = self.nested_storage();
+        self.for_in(f, storage, &mut |me, stmts, out| {
+            let mut tails = Tails::default();
+            me.tail_statements(stmts, crate::control::Tail::None, &mut tails, out)
+        })
+    }
+
+    /// `for … in`, its body lowered by `body`.
+    pub(crate) fn for_in(
+        &mut self,
+        f: &ast::ForIn,
+        storage: Storage,
+        body: &mut crate::control::LowerBody<'_>,
+    ) -> Result<StmtKind, CompileError> {
         // A collection field of a variable (`for x in o.items`: the field
         // read, guarded as any, then `$.iter`).
         if let ExprKind::Member { object, property } = &f.iterable.pinets_node().kind {
-            if let ExprKind::Ident { name: owner, .. } = &object.pinets_node().kind {
+            if let ExprKind::Ident { .. } = &object.pinets_node().kind {
                 let ty = self
                     .udt_of(object)
                     .and_then(|id| self.udts.field(id, property))
                     .map(|(_, t)| t);
                 if let Some(ty @ (Ty::Array(_) | Ty::Map(..) | Ty::Matrix(_))) = ty {
-                    if mentions_name(&f.body, owner) {
-                        return Err(unsupported(
-                            "for…in over a field whose object the body names",
-                            f.iterable.pos,
-                        ));
-                    }
                     let (index_ty, value_ty) = for_in_types(ty, f, f.iterable.pos)?;
                     let (iterable, _) = self.expr(&f.iterable, Cx::STATEMENT)?;
-                    return self.for_in_loop(f, iterable, index_ty, value_ty);
+                    return self.for_in_loop(f, iterable, (index_ty, value_ty), storage, body);
                 }
             }
         }
         let ExprKind::Ident { name, .. } = &f.iterable.pinets_node().kind else {
-            return Err(unsupported(
-                "for…in over an expression that is not a variable",
-                f.iterable.pos,
-            ));
+            let (iterable, ty) = self.expr(&f.iterable, Cx::STATEMENT)?;
+            let (index_ty, value_ty) = for_in_types(ty, f, f.iterable.pos)?;
+            return self.for_in_loop(f, iterable, (index_ty, value_ty), storage, body);
         };
         let Some(binding) = self.lookup(name).cloned() else {
             return Err(unsupported(format!("the name \"{name}\""), f.iterable.pos));
         };
         let (index_ty, value_ty) = for_in_types(binding.ty(), f, f.iterable.pos)?;
-        // `prunePineLoopWrites` (§4 T51): a write to the iterated array
-        // inside the loop may be dropped; refused.
-        let kind = if matches!(binding.ty(), Ty::Matrix(_)) {
-            "matrix"
-        } else {
-            "array"
-        };
-        if matches!(binding.ty(), Ty::Array(_) | Ty::Matrix(_)) && writes_array(&f.body, name, kind)
-        {
-            return Err(unsupported(
-                "for…in whose body changes the array it iterates",
-                f.iterable.pos,
-            ));
-        }
         let iterable = match &binding {
             Binding::Slot { slot, .. } => Expr::Read {
                 slot: *slot,
@@ -952,7 +981,7 @@ impl Lowering {
             },
             Binding::Local { local, .. } => Expr::Local(*local),
         };
-        self.for_in_loop(f, iterable, index_ty, value_ty)
+        self.for_in_loop(f, iterable, (index_ty, value_ty), storage, body)
     }
 
     /// The loop of `for … in` over a lowered collection.
@@ -960,8 +989,9 @@ impl Lowering {
         &mut self,
         f: &ast::ForIn,
         iterable: Expr,
-        index_ty: Ty,
-        value_ty: Ty,
+        (index_ty, value_ty): (Ty, Ty),
+        storage: Storage,
+        body: &mut crate::control::LowerBody<'_>,
     ) -> Result<StmtKind, CompileError> {
         let names: Vec<&ast::Name> = match &f.target {
             ForTarget::Name(n) => vec![n],
@@ -982,7 +1012,6 @@ impl Lowering {
                 ));
             }
         }
-        let storage = self.nested_storage();
         let index = (names.len() == 2).then(|| self.new_local());
         let value = self.new_local();
         let loop_body = self.nested(|me| {
@@ -993,7 +1022,6 @@ impl Lowering {
             };
             for (n, local, ty) in bound {
                 let key = me.binding_key(&n.text);
-                me.js_types.insert(key.clone(), None);
                 me.bind(
                     &n.text,
                     Binding::Local {
@@ -1008,9 +1036,7 @@ impl Lowering {
             }
             let in_loop = std::mem::replace(&mut me.in_loop, true);
             let mut out = Body::default();
-            let mut tails = Tails::default();
-            let result =
-                me.tail_statements(&f.body, crate::control::Tail::None, &mut tails, &mut out);
+            let result = body(me, &f.body, &mut out);
             me.in_loop = in_loop;
             me.scopes.pop();
             result.map(|()| out)
@@ -1036,50 +1062,6 @@ fn for_in_types(ty: Ty, f: &ast::ForIn, pos: Pos) -> Result<(Ty, Ty), CompileErr
     })
 }
 
-/// Whether statements name `name` at all (conservative: any write to the
-/// object or its fields could be pruned, T51).
-fn mentions_name(stmts: &[ast::Stmt], name: &str) -> bool {
-    let mut found = false;
-    crate::walk::expressions(stmts, &mut |e| {
-        if matches!(&e.kind, ExprKind::Ident { name: n, .. } if n == name) {
-            found = true;
-        }
-    });
-    found
-}
-
-/// Whether statements call a mutating array method or function on `name`.
-fn writes_array(stmts: &[ast::Stmt], name: &str, kind: &str) -> bool {
-    let mut found = false;
-    crate::walk::expressions(stmts, &mut |e| {
-        if let ExprKind::Call {
-            callee,
-            generic,
-            args,
-        } = &e.kind
-        {
-            let names_it = |x: &ast::Expr| matches!(&x.pinets_node().kind, ExprKind::Ident { name: n, .. } if n == name);
-            match &callee.pinets_node().kind {
-                ExprKind::Member { object, property } if names_it(object) => {
-                    if pine_std::catalogue::has_effect(&format!("{kind}.{property}")) {
-                        found = true;
-                    }
-                }
-                _ => {
-                    let callee =
-                        ast::pinets_callee_name(callee, generic.as_ref()).unwrap_or_default();
-                    if pine_std::catalogue::has_effect(&callee)
-                        && args.first().is_some_and(|a| names_it(&a.value))
-                    {
-                        found = true;
-                    }
-                }
-            }
-        }
-    });
-    found
-}
-
 /// Whether a value of type `ty` may be passed where `kind` is expected.
 pub(crate) fn accepts(kind: Accepts, ty: Ty) -> bool {
     match kind {
@@ -1093,11 +1075,26 @@ pub(crate) fn accepts(kind: Accepts, ty: Ty) -> bool {
             ty.is_numeric()
                 || matches!(
                     ty,
-                    Ty::Bool | Ty::Str | Ty::Array(_) | Ty::Enum(_) | Ty::Matrix(_) | Ty::Udt(_)
+                    Ty::Bool
+                        | Ty::Str
+                        | Ty::Array(
+                            Elem::Int
+                                | Elem::Float
+                                | Elem::Bool
+                                | Elem::Str
+                                | Elem::Color
+                                | Elem::Udt(_)
+                                | Elem::Any
+                        )
+                        | Ty::Enum(_)
+                        | Ty::Matrix(_)
+                        | Ty::Udt(_)
                 )
         }
         Accepts::Pattern => true,
         Accepts::Array => matches!(ty, Ty::Array(_) | Ty::Na),
+        Accepts::Anything => true,
+        Accepts::Label => matches!(ty, Ty::Label | Ty::Na),
         Accepts::Map => matches!(ty, Ty::Map(..) | Ty::Na),
         Accepts::Matrix => matches!(ty, Ty::Matrix(_) | Ty::Na),
         Accepts::MatrixOrNumeric => {
@@ -1118,7 +1115,8 @@ pub(crate) fn element_fits(receiver: Option<Ty>, ty: Ty) -> bool {
     match receiver {
         Some(Ty::Matrix(e)) => matrix_value_fits(e, ty),
         Some(Ty::Array(Elem::Udt(id))) => matches!(ty, Ty::Na) || ty == Ty::Udt(id),
-        Some(Ty::Array(_)) => !matches!(ty, Ty::Udt(_)),
+        Some(Ty::Array(Elem::Label)) => matches!(ty, Ty::Label | Ty::Na),
+        Some(Ty::Array(_)) => !matches!(ty, Ty::Udt(_) | Ty::Label),
         _ => true,
     }
 }
@@ -1132,7 +1130,8 @@ pub(crate) fn matrix_value_fits(elem: Elem, ty: Ty) -> bool {
         Elem::Bool => ty == Ty::Bool,
         Elem::Str => matches!(ty, Ty::Str | Ty::Na),
         Elem::Color => matches!(ty, Ty::Color | Ty::Na),
-        Elem::Udt(_) | Elem::Any => false,
+        Elem::Udt(id) => ty == Ty::Udt(id) || ty == Ty::Na,
+        Elem::Label | Elem::Any => false,
     }
 }
 
@@ -1150,6 +1149,9 @@ pub(crate) fn matrix_ok(name: &str, types: &[Ty]) -> bool {
         }
         return true;
     }
+    if types.first() == Some(&Ty::Array(Elem::Label)) && name.starts_with("array.") {
+        return moves_elements(name);
+    }
     let Some(m) = name.strip_prefix("matrix.") else {
         return true;
     };
@@ -1158,6 +1160,9 @@ pub(crate) fn matrix_ok(name: &str, types: &[Ty]) -> bool {
             return false;
         };
         return types.get(2).is_none_or(|ty| matrix_value_fits(elem, *ty));
+    }
+    if m == "new" {
+        return true;
     }
     let Some(Ty::Matrix(elem)) = types.first().copied() else {
         // A na receiver: RE10053 at run time.
@@ -1286,6 +1291,8 @@ pub(crate) fn from_elem(types: &[Ty], int: bool) -> Elem {
         Elem::Bool
     } else if types.iter().all(|t| *t == Ty::Color) {
         Elem::Color
+    } else if types.iter().all(|t| *t == Ty::Label) {
+        Elem::Label
     } else if let Some(Ty::Udt(id)) = types.first() {
         if types.iter().all(|t| *t == Ty::Udt(*id)) {
             Elem::Udt(*id)

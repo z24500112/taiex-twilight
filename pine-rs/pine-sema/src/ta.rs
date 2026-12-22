@@ -33,19 +33,6 @@ use crate::lower::{literal_offset, unsupported, ArgParam, Binding, Cx, Lowered};
 use crate::order::node_id;
 use crate::CompileError;
 
-/// The price series a `ta.*` call may take as a series (`ta.param(close)`).
-/// `time` is a `TimeHelper` and the right edge's series are computed:
-/// refused.
-fn price_series(series: BuiltinSeries) -> bool {
-    !matches!(
-        series,
-        BuiltinSeries::Time
-            | BuiltinSeries::TimeClose
-            | BuiltinSeries::LastBarIndex
-            | BuiltinSeries::LastBarTime
-    )
-}
-
 impl crate::lower::Lowering {
     /// The state of a new stateful site: in the function being lowered (one
     /// per call path at run time), else in the script body.
@@ -210,6 +197,7 @@ impl crate::lower::Lowering {
         e: &ast::Expr,
         def: &'static TaDef,
         args: &[ast::Arg],
+        cx: Cx,
     ) -> Result<(Expr, usize), CompileError> {
         let n = match def.returns {
             Returns::Tuple(n) => n,
@@ -217,7 +205,7 @@ impl crate::lower::Lowering {
             _ if def.name == "ta.vwap" && args.len() == 3 => 3,
             _ => return Err(unsupported(format!("a tuple from {}()", def.name), e.pos)),
         };
-        let (expr, _) = self.ta_call_any(e, def, args, Cx::STATEMENT)?;
+        let (expr, _) = self.ta_call_any(e, def, args, cx)?;
         Ok((expr, n))
     }
 
@@ -296,25 +284,6 @@ impl crate::lower::Lowering {
                 pos,
             ));
         }
-        if def.shape == Shape::Momentum {
-            self.momentum_checks(def, &bound[..count], pos)?;
-        }
-        // `ta.rsi`/`ta.rci`: a simple int length (CE10123, §4 T122).
-        if name == "ta.rsi" || name == "ta.rci" {
-            if let Some(Some(length)) = bound.get(1) {
-                let ok = match self.js_type(&length.value) {
-                    Some(Ty::Na) => true,
-                    Some(Ty::Int) => self.is_const_js(&length.value),
-                    _ => false,
-                };
-                if !ok {
-                    return Err(unsupported(
-                        format!("{name}() with a length that is not a constant int"),
-                        length.start,
-                    ));
-                }
-            }
-        }
         let mut lowered = Vec::with_capacity(count);
         let mut types = Vec::with_capacity(count);
         for (i, b) in bound[..count].iter().enumerate() {
@@ -346,7 +315,10 @@ impl crate::lower::Lowering {
             let accepted = match def.kinds[i] {
                 Kind::Series | Kind::Number => ty.is_numeric(),
                 Kind::SeriesOrBool => ty.is_numeric() || ty == Ty::Bool,
-                Kind::Bool => ty == Ty::Bool,
+                // A number for a condition: `ta.change(cond)`'s.
+                Kind::Bool => matches!(ty, Ty::Bool | Ty::Int | Ty::Float),
+                Kind::Any => ty.is_numeric() || matches!(ty, Ty::Bool | Ty::Str | Ty::Color),
+                Kind::Text => matches!(ty, Ty::Str | Ty::Na),
             };
             if !accepted {
                 return Err(unsupported(
@@ -398,42 +370,6 @@ impl crate::lower::Lowering {
         } else {
             Ok((Expr::Temp(self.temp(call, node_id(e))), ty))
         }
-    }
-
-    /// `validateMomentum` (`web/src/pine-booleans.ts:376-402`): the source
-    /// typed float, int or na (bool too for `ta.change`), the length int or
-    /// na, else CE10123; refused unless the type checker's types are known
-    /// to pass.
-    fn momentum_checks(
-        &self,
-        def: &TaDef,
-        bound: &[Option<&ast::Arg>],
-        pos: ast::Pos,
-    ) -> Result<(), CompileError> {
-        if let Some(Some(source)) = bound.first() {
-            // An untyped source is not checked.
-            let ok = match self.js_type(&source.value) {
-                None | Some(Ty::Int | Ty::Float | Ty::Na) => true,
-                Some(Ty::Bool) => def.name == "ta.change",
-                _ => false,
-            };
-            if !ok {
-                return Err(unsupported(
-                    format!("the source of {}() as the type checker types it", def.name),
-                    source.start,
-                ));
-            }
-        }
-        if let Some(Some(length)) = bound.get(1) {
-            if !matches!(self.js_type(&length.value), None | Some(Ty::Int | Ty::Na)) {
-                return Err(unsupported(
-                    format!("the length of {}() as the type checker types it", def.name),
-                    length.start,
-                ));
-            }
-        }
-        let _ = pos;
-        Ok(())
     }
 
     /// `fixnan(x)`'s argument: `$.param(x, undefined, 'pN')`, a value.
@@ -562,9 +498,6 @@ impl crate::lower::Lowering {
                 }
                 None => {
                     if let Some(series) = BuiltinSeries::from_name(&name) {
-                        if !price_series(series) {
-                            return Err(unsupported(format!("{name} as a ta argument"), a.pos));
-                        }
                         let ty = if series.is_int() { Ty::Int } else { Ty::Float };
                         if twice {
                             let value = Expr::Series {
@@ -589,6 +522,14 @@ impl crate::lower::Lowering {
         // `(1.5)[k]`, `(true)[k]`: `ta.param(1.5, k)`, a record of the literal
         // (§4 T58, T114; phase-6 fuzzer `seed 6` script 43).
         if let ExprKind::Index { object, index } = &node.kind {
+            // `ta.param(syminfo.mintick, 1)`: the same record of a value.
+            if self.plain_value(object) {
+                let Some(k) = literal_offset(index, 5000) else {
+                    return Err(unsupported("a computed history offset on a literal", a.pos));
+                };
+                let (value, ty) = self.expr(object, cx)?;
+                return Ok((self.ta_record(value, k, full), ty));
+            }
             let literal = match &object.pinets_node().kind {
                 ExprKind::Number { value, .. } => Some((Value::Num(*value), Ty::Float)),
                 ExprKind::Bool(b) => Some((Value::Bool(*b), Ty::Bool)),

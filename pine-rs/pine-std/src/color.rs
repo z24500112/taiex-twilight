@@ -232,6 +232,14 @@ fn gradient(fraction: f64, from: &[f64; 4], to: &[f64; 4]) -> String {
     color_bytes(channel(0), channel(1), channel(2), alpha.trunc())
 }
 
+/// `color(x)` (`Q_.any`): NaN is `null`.
+pub fn any(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+    Ok(match arg(args, 0) {
+        Value::Num(n) if n.is_nan() => Value::Null,
+        v => v,
+    })
+}
+
 /// `color.r`, `g`, `b`: the component, NaN for an unreadable colour (`0`
 /// for na).
 fn component(args: &[Value], i: usize) -> Value {

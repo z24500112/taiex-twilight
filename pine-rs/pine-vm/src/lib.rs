@@ -12,6 +12,7 @@
 //! per call path and site (phase 6, `ta.rs`).
 
 pub mod bars;
+pub mod calendar;
 pub mod interp;
 pub mod ir;
 pub mod object;
@@ -23,6 +24,6 @@ pub mod ta;
 pub mod value;
 
 pub use bars::{Bar, BarData, BarState, BuiltinSeries};
-pub use interp::{BuiltinFn, RunError, State, SymInfo, Vm};
+pub use interp::{BuiltinFn, EnvValue, RunError, State, SymInfo, Vm};
 pub use ir::Program;
 pub use value::{JsStr, Value};
