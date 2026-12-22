@@ -14,6 +14,8 @@ import { comparison, groups, groupRoot, clean, describe, type Condition } from '
 import { StrategySets, setError, setName, riskText, riskConditionKeys } from './StrategySets'
 import { StrategyPool, poolText } from './StrategyPool'
 import { StrategyBar, StrategySection, strategyTypes } from './StrategySummary'
+import { BehindList, useReadiness } from './DataReadiness'
+import { isReady, type Readiness } from '../readiness'
 import './Strategies.css'
 
 /** The editor keeps every strategy as condition sets: one without sets has
@@ -89,7 +91,8 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   const [id, setId] = useState<number | null>(null), [name, setName_] = useState('我的均線策略'), [d, setD] = useState<Row | null>(null)
   const [message, setMessage] = useState(''), [busy, setBusy] = useState(false), [preview, setPreview] = useState<Row | null>(null)
   const [symbol, setSymbol] = useState('2330'), [date, setDate] = useState(yesterday()), [start, setStart] = useState(yearsAgo()), [end, setEnd] = useState(yesterday())
-  const [version, setVersion] = useState(0), [preflight, setPreflight] = useState<Row | null>(null)
+  const [version, setVersion] = useState(0), [preflight, setPreflight] = useState<Row | null>(null), [behind, setBehind] = useState<Readiness | null>(null)
+  const [ready, readyDialog] = useReadiness()
   const [closed, setClosed] = useState<Record<string, boolean>>({}), [saved, setSaved] = useState('')
   const versions = useResource(id ? `/strategies/${id}/versions` : null)
   // A new strategy gets its id while it is being published: the list of versions is read again through its latest reader.
@@ -119,8 +122,9 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
       else setMessage('草稿已保存')
     } catch (e) { setMessage((e as Error).message) } finally { setBusy(false) }
   }
-  async function check() { setBusy(true); try { setPreflight(await post('/backtests/preflight', { version_id: version, start, end })) } catch (e) { setMessage((e as Error).message) } finally { setBusy(false) } }
-  async function run() { setBusy(true); try { const r = await post('/backtests', { version_id: version, start, end, fill_missing: canManage }); notify(`回測 #${r.id} 已排入工作 #${r.job_id}`); onRun(r.id) } catch (e) { setMessage((e as Error).message) } finally { setBusy(false) } }
+  // What the evening's import has not brought yet is shown with the check, and asked about again when the backtest starts.
+  async function check() { setBusy(true); try { const span = { version_id: version, start, end }; const [found, late] = await Promise.all([post('/backtests/preflight', span), post('/backtests/check', span).catch(() => null)]); setPreflight(found); setBehind(late) } catch (e) { setMessage((e as Error).message) } finally { setBusy(false) } }
+  async function run() { setBusy(true); try { const answer = await ready('/backtests/check', { version_id: version, start, end }, { ranged: true, effect: canManage ? '回測前會先試著補抓；還補不到的資料會讓回測停在那一天，並標示不完整。' : '回測遇到缺少的資料會停在那一天，並標示不完整。' }); if (!answer) return; const until = answer === 'run' ? end : answer.day; if (until !== end) setEnd(until); const r = await post('/backtests', { version_id: version, start, end: until, fill_missing: canManage }); notify(`回測 #${r.id} 已排入工作 #${r.job_id}`); onRun(r.id) } catch (e) { setMessage((e as Error).message) } finally { setBusy(false) } }
   const watchError = d?.watch_only && d.watch_group_ids ? (!d.watch_group_ids.length ? '請至少選擇一個自選群組' : watchGroups.error || (!watchGroups.data ? '正在載入自選群組' : d.watch_group_ids.some((g: number) => !watchGroups.data.items.some((item: Row) => item.id === g)) ? '原選擇的群組已無法使用，請重新選擇群組' : '')) : ''
   const setProblem = d ? d.sets.map((s: Row, i: number) => { const e = setError(s, fields, riskFields); return e && `${setName(s, i)}：${e}` }).find(Boolean) || '' : ''
   const nameProblem = !name.trim() ? '請輸入策略名稱' : ''
@@ -226,7 +230,9 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
         <div className="strategy-fields"><label>版本<select value={version} onChange={e => { setVersion(Number(e.target.value)); setPreflight(null) }}><option value="0">請先發布或選擇版本</option>{versions.data?.items?.map((v: Row) => <option key={v.id} value={v.id}>版本 {v.version}</option>)}{version > 0 && !versions.data?.items?.some((v: Row) => v.id === version) && <option value={version}>剛發布版本 #{version}</option>}</select></label><label>開始<input type="date" value={start} max={end} onChange={e => { setStart(e.target.value); setPreflight(null) }} /></label><label>結束<input type="date" value={end} max={today()} onChange={e => { setEnd(e.target.value); setPreflight(null) }} /></label></div>
         <div className="strategy-actions"><button disabled={!version || busy} onClick={check}>檢查資料與下載量</button><button className="primary" disabled={!version || busy || !preflight} onClick={run}>{preflight?.ready ? '開始回測' : (canManage ? '補資料並回測' : '使用現有資料回測')}</button></div>
         {pinned?.watched_on && <p className="small-note strategy-version-pool">此版本的股票池：{fmt(pinned.symbols?.length)} 檔，是 {pinned.watched_on} 發布時的自選股。</p>}
+        {preflight && behind && !isReady(behind) && <div className="strategy-behind notice" role="status"><p>有些資料還沒更新</p><BehindList value={behind} /></div>}
         {preflight && <PreflightView value={preflight} />}
+        {readyDialog}
       </StrategySection>
 
       <details className="strategy-glossary"><summary>全部條件欄位與資料定義</summary><div className="table-scroll"><table><thead><tr><th>欄位</th><th>單位／暖機</th><th>可用條件</th></tr></thead><tbody>{fields.map(f => <tr key={f.id}><td><GlossaryText text={f.name} /></td><td>{f.unit}／{f.warmup}根</td><td>{fieldAvailabilityText(f, administrator)}</td></tr>)}</tbody></table></div></details>

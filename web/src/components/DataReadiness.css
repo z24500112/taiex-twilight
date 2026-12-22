@@ -1,0 +1,10 @@
+/* What a run's conditions read that is not in yet, in its dialog and beside a backtest's check. */
+.behind-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; white-space: normal; }
+.behind-list li { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; line-height: 1.6; }
+.behind-list b { color: var(--n-92b); font-weight: 600; }
+.behind-list span { font-variant-numeric: tabular-nums; }
+.behind-list small { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.behind-effect { margin: 12px 0 0; white-space: normal; }
+.confirm-message > .behind-list { max-height: min(46vh, 420px); overflow-y: auto; }
+.strategy-behind.notice { display: block; margin: 14px 0 0; }
+.strategy-behind > p { margin: 0 0 8px; font-weight: 600; }

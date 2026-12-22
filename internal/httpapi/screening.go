@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"twstock/internal/research"
@@ -309,6 +310,23 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	last := dates[len(dates)-1]
+	if r.URL.Path == "/api/v1/screening-check" {
+		// Asked before the run: is what its conditions read in yet?
+		if b.Definition.Pine != nil {
+			write(w, 200, research.Readiness{Start: dates[0], End: last, Items: []research.BehindSource{}})
+			return
+		}
+		now := store.TaipeiNow()
+		today := now.Format(time.DateOnly)
+		newest := b.ParentRunID == nil && (b.Recent != nil || b.End != nil && *b.End >= today || b.End == nil && (b.Date == "" || b.Date >= today))
+		ready, err := research.CheckReadiness(r.Context(), s.S, research.ScreenNeed(b.Definition, dates[0], last, newest, intraday), now)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		write(w, 200, ready)
+		return
+	}
 	if b.Recent != nil || b.Scope == "range" {
 		// A fixed span, and a refinement of a whole range, is a range
 		// screening over those trading days.

@@ -9,6 +9,7 @@ const PineScreener=React.lazy(()=>import('./PineScreener'))
 import {api,post,fmt,pct,today,labels,type Row} from '../api'
 import {useResource} from './DataHooks'
 import {useManageData} from './Membership'
+import {useReadiness} from './DataReadiness'
 import {ConditionEditor,OperandEditor} from './ConditionEditor'
 import { ScreeningDetailDialog, type ScreeningSelection } from './ScreeningDetailDialog'
 import { ScreeningRefineDialog, splitRefinement, type RefineSource } from './ScreeningRefineDialog'
@@ -45,6 +46,7 @@ function wire(d:Row){const {_prefilled,...definition}=d;return {...definition,co
 const display=formatConditionValue
 export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:string,date:string,hornLookback?:60|120)=>void;notify:(s:string)=>void;onStrategy:(id:number)=>void}){
  const canManage=useManageData(),administrator=useIsAdministrator()
+ const [ready,readyDialog]=useReadiness()
  const catalog=useResource('/rule-fields'),templates=useResource('/screeners'),strategies=useResource('/strategies')
  const [d,setD]=useState<Row|null>(null),[id,setId]=useState(0),[name,setName]=useState('我的選股條件'),[date,setDate]=useState(''),[run,setRun]=useState(Number(new URLSearchParams(location.search).get('screen_run'))||0),[page,setPage]=useState(1),[size,setSize]=useState(50),[status,setStatus]=useState('matched'),[sort,setSort]=useState('sort_value'),[direction,setDirection]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[detail,setDetail]=useState<ScreeningSelection|null>(null),[symbolText,setSymbolText]=useState(''),[source,setSource]=useState(0),[version,setVersion]=useState(0)
  const [dateMode,setDateMode]=useState<'latest'|'single'|'range'|'recent'|'intraday'>('latest'),[start,setStart]=useState(''),[end,setEnd]=useState('')
@@ -144,9 +146,17 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
    ...(dateMode==='intraday'?{intraday:true}:dateMode==='range'?{start,end}:dateMode==='single'?{date}:dateMode==='recent'?{recent:recentDays}:{}),
    definition:wire(d),name
  })
+ // The evening's import may still be bringing what the conditions read: the
+ // member is told first, and may take the last day all of it is in for.
  const startRun=()=>act(async()=>{
-
-   const r=await post('/screening-runs',screenRequest())
+   const request:Row=screenRequest(),ranged=dateMode==='range'||dateMode==='recent'
+   const answer=await ready('/screening-check',request,{ranged,fixed:dateMode==='intraday',effect:'缺少的資料會當成未知，用到它的條件不會成立，符合的股票可能比實際少。'})
+   if(!answer)return
+   if(answer!=='run'){
+     delete request.recent
+     Object.assign(request,ranged?{start:answer.start,end:answer.day}:{date:answer.day})
+   }
+   const r=await post('/screening-runs',request)
    selectRun(r.id);setOpened(n=>n+1);notify(`快速選股 #${r.id} 已排入工作 #${r.job_id}`)
  })
  const download=async(format:string)=>{
@@ -252,7 +262,8 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  <div className="screener-runbar" role="group" aria-label="執行選股">
    <div className="screener-runbar-text"><b>{dateText}</b><span>{scopeText} · {conditionCount} 個條件</span>
      {runReason&&<p role="status" className="small-note">{runReason}</p>}</div>
-   <button className="primary" disabled={busy||!!runReason} onClick={startRun}>開始選股</button>
+   <button className="primary" disabled={busy||!!runReason} onClick={startRun}>{busy?'準備中…':'開始選股'}</button>
+   {readyDialog}
  </div>
  </section></div>
  {run>0&&<section className="screening-result panel" ref={resultSection}><div className="panel-header"><h2>{progress.data?.parent_run_id?'二次篩選結果':'選股結果'} #{run}</h2>

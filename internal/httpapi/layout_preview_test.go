@@ -82,6 +82,7 @@ func TestSitePreview(t *testing.T) {
 	// Index and futures bars for the 指數／期貨 page.
 	seedMarket(t, f)
 	seedCompanies(t, f)
+	seedLate(t, f, 2)
 	// 盤後總覽's news: made-up headlines for each feed, a dozen in 台股要聞
 	// to scroll, two of them about listed stocks (one about three, more than a
 	// row has room for). The links go nowhere.

@@ -277,6 +277,31 @@ func (s *Server) backtestPreflight(w http.ResponseWriter, r *http.Request) {
 	}
 	write(w, 200, result)
 }
+
+// backtestCheck says, before a backtest starts, which data its conditions
+// read is not in yet for its last days, as screening-check does.
+func (s *Server) backtestCheck(w http.ResponseWriter, r *http.Request) {
+	var b runRequest
+	if !decode(w, r, &b) {
+		return
+	}
+	d, err := s.ownedVersion(r, b.VersionID)
+	if err != nil {
+		fail(w, 404, "找不到策略版本")
+		return
+	}
+	if err = research.CheckRange(b.Start, b.End); err != nil {
+		fail(w, 400, err.Error())
+		return
+	}
+	now := store.TaipeiNow()
+	ready, err := research.CheckReadiness(r.Context(), s.S, research.StrategyNeed(d, b.Start, b.End, b.End >= now.Format("2006-01-02")), now)
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	write(w, 200, ready)
+}
 func (s *Server) backtests(w http.ResponseWriter, r *http.Request) {
 	if r.Method == "GET" {
 		page := boundedInt(r.URL.Query().Get("page"), 1, 1, 100000)

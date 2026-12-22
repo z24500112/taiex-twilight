@@ -5,6 +5,7 @@ import { QuickApplyDialog, appliedShortcutNames } from './QuickApplyDialog'
 import { publicText } from '../display'
 import { capitalTierNames } from './Capital'
 import { ConditionEditor } from './ConditionEditor'
+import { useReadiness } from './DataReadiness'
 
 export type RefineSource = {
   run: number; date: string; matched: number; definition: Row; trigger: HTMLButtonElement
@@ -53,6 +54,7 @@ export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
   const empty = !added.children?.length
   const [quickApply, setQuickApply] = useState<HTMLElement | null>(null), quickNames = appliedShortcutNames(added)
   const [busy, setBusy] = useState(false), [error, setError] = useState('')
+  const [ready, readyDialog] = useReadiness()
   const { run, date, definition, trigger, range } = source
   // The whole range refines every trading day from that day's own matches.
   const [scope, setScope] = useState<'day' | 'range'>(range && (source.scope === 'range' || !source.matched) ? 'range' : 'day')
@@ -73,7 +75,10 @@ export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
   const submit = async () => {
     setBusy(true); setError('')
     try {
-      const r = await post('/screening-runs', { ...(whole ? { scope: 'range' } : { date }), parent_run_id: run, definition: refinedDefinition(definition, added) })
+      const request = { ...(whole ? { scope: 'range' } : { date }), parent_run_id: run, definition: refinedDefinition(definition, added) }
+      // The day is the earlier round's: it can be run or left, not moved.
+      if (!await ready('/screening-check', request, { ranged: whole, fixed: true, effect: '缺少的資料會當成未知，用到它的條件不會成立，符合的股票可能比實際少。' })) return
+      const r = await post('/screening-runs', request)
       onStarted(r.id, r.job_id)
     } catch (e) { setError(publicText((e as Error).message)) }
     finally { setBusy(false) }
@@ -127,5 +132,6 @@ export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
       <button type="button" className="primary" disabled={busy || !!problem} onClick={() => void submit()}>
         {busy ? '建立中…' : `執行二次篩選（${candidates}）`}</button>
     </footer>
+    {readyDialog}
   </dialog>
 }
