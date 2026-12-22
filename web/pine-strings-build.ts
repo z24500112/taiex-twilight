@@ -71,8 +71,19 @@ export function adaptPineStrings(source:string) {
     // argument still passes through to callees such as strategy.entry().
     ['}],_transformed:!0,_isParamCall:!0};i.addOuterHoistedStatement(S.createVariableDeclaration(s,a))',
       '},{type:"Literal",value:true}],_transformed:!0,_isParamCall:!0};i.addOuterHoistedStatement(S.createVariableDeclaration(s,a))'],
+    // The same for the history of any other expression, f(x)[1]: Pine records
+    // a string, a color, a drawing, an object or a collection as it records a
+    // number (TradingView, 2026-12-22: 1,694 daily bars of 30 forms, also in
+    // functions, branches and loops). The record reaches the expression as a
+    // statement of its own, or as an argument of the call that reads it.
+    ['arguments:[t.object,ji(),Zi(i,l)],_transformed:!0,_isParamCall:!0};let u=c;',
+      'arguments:[t.object,ji(),Zi(i,l),{type:"Literal",value:true}],_transformed:!0,_isParamCall:!0};let u=c;'],
+    ['arguments:[t.object,ji(),Zi(i,_)],_transformed:!0,_isParamCall:!0};let E=v;',
+      'arguments:[t.object,ji(),Zi(i,_),{type:"Literal",value:true}],_transformed:!0,_isParamCall:!0};let E=v;'],
     ['param(e,i,r){if(typeof e=="string")return e;if(e instanceof y)',
       'param(e,i,r,recordHistory=false){if(typeof e=="string"&&!recordHistory)return e;if(e instanceof y)'],
+    ['Hn(e)&&(e=e.__value),!Array.isArray(e)&&typeof e=="object"?e:(this.params[r]',
+      'Hn(e)&&(e=e.__value),!Array.isArray(e)&&typeof e=="object"&&!recordHistory?e:(this.params[r]'],
     ['tostring(e,i){if(typeof e!="number")',`tostring(e,i){
       if(i && e instanceof G)return "["+e.array.map(value=>this.tostring(value,i)).join(", ")+"]";
       if(i && e instanceof pe)return e.matrix.map(row=>"["+row.map(value=>this.tostring(value,i)).join(", ")+"]").join("\\n");
