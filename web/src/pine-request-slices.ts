@@ -135,11 +135,16 @@ function lead(steps:Step[],at:number):Node[] {
     case 'ForStatement':case 'ForOfStatement':case 'ForInStatement':case 'WhileStatement':case 'DoWhileStatement': {
       if(next.key!=='body')return expression()
       const setup=node.init??node.left,names:Node[]=[]
+      // The body runs with the loop's first value: the start of a counted
+      // loop, the first element of a collection.
+      const first=():Node=>({type:'MemberExpression',computed:true,optional:false,property:{type:'Literal',value:0,raw:'0'},
+        object:{type:'ArrayExpression',elements:[{type:'SpreadElement',argument:node.right}]}})
       if(setup?.type==='VariableDeclaration')for(const declaration of setup.declarations){
         // The generated bounds, direction and step of a counted loop go with it.
         if(/^__for_/.test(declaration.id.name??''))continue
         names.push({type:'VariableDeclaration',kind:'let',declarations:[{...declaration,
-          init:declaration.init??(declaration.id.type==='Identifier'?null:{type:'ArrayExpression',elements:[]})}]})
+          init:declaration.init??(node.type==='ForStatement'?null:declaration.id.type==='Identifier'?first():
+            {type:'LogicalExpression',operator:'??',left:first(),right:{type:'ArrayExpression',elements:[]}})}]})
       }
       const guard=node.body.body?.[0]?.stockLoopGuard
       const inner=lead(steps,at+1)

@@ -1452,6 +1452,40 @@ plot(bar_index, "unread stored")`,hourly)
   for(const {title} of model.series.filter(s=>!s.title.endsWith('stored')))
     assert.deepEqual(plotted(model,title),plotted(model,title+' stored'),title)
 })
+test('what a loop over a collection asks for before a request keeps its element there',async()=>{
+  // The probe of 2026-12-03 (quarterly precision): the slice of the second
+  // call's request.security() ran the first call without a field.
+  const asked=new Set()
+  const {model}=await run(`//@version=6
+indicator("Requests in a loop over names")
+last(int n) =>
+    float s = 0
+    for i = 0 to n
+        s += nz(close[i])
+    s
+read(string issuer, string name) =>
+    raw = request.security(syminfo.tickerid, "60", last(1))
+    data = request.financial(issuer, name, "FQ", ignore_invalid_symbol=true)
+    if not na(data)
+        log.info(name + str.tostring(raw))
+    raw
+float a = 0
+for name in array.from("TOTAL_REVENUE", "NET_INCOME")
+    a := read("TWSE:2330", name)
+    a := read("TWSE:2317", name)
+for [i, name] in array.from("GROSS_PROFIT")
+    a := read("TWSE:2330", name)
+    a := read("TWSE:2317", name) + i
+plot(a, "a")
+plot(request.security(syminfo.tickerid, "60", last(1)), "a stored")`,{...hourly,resources:(kind,args)=>{
+    if(kind!=='events')return hourly.resources(kind,args)
+    asked.add(args.slice(1,3).join(' '))
+    return {items:[{time:open,value:7}],unit:'TWD'}
+  }})
+  assert.deepEqual(plotted(model,'a'),plotted(model,'a stored'))
+  assert.deepEqual([...asked].sort(),['TWSE:2317 GROSS_PROFIT','TWSE:2317 NET_INCOME','TWSE:2317 TOTAL_REVENUE',
+    'TWSE:2330 GROSS_PROFIT','TWSE:2330 NET_INCOME','TWSE:2330 TOTAL_REVENUE'])
+})
 test('the conditions around a request do not count in the requested context',async t=>{
   // Each form was read on TradingView on 2026-12-23 (1303, daily, 1,693 bars):
   // the request's expression is calculated on every requested bar, with what
