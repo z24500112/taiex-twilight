@@ -73,6 +73,10 @@ export const ruleTemplates:RuleTemplate[] = [
 
   {id:'growth20',perDay:7,group:'fundamental',name:'預估獲利成長且站上月線',hint:'未來四季的預估每股盈餘比近四季高 20% 以上，今天站上 20 日均線。',
     condition:all(is('valuation_growth','gte',0.2),is('close','cross_up',sma(20)),traded)},
+  {id:'revenue30',perDay:17,group:'fundamental',name:'營收大增且站上月線',hint:'最新月營收比去年同月多 30% 以上，今天站上 20 日均線。',
+    condition:all(is('revenue_yoy','gte',0.3),is('close','cross_up',sma(20)),traded)},
+  {id:'margin30',perDay:5,group:'fundamental',name:'高毛利、高報酬率站上月線',hint:'最新一季毛利率 30% 以上、單季股東權益報酬率 4% 以上，今天站上 20 日均線。',
+    condition:all(is('gross_margin','gte',0.3),is('roe','gte',0.04),is('close','cross_up',sma(20)),traded)},
   {id:'yield5',perDay:8,group:'fundamental',name:'高殖利率站上月線',hint:'殖利率 5% 以上，今天站上 20 日均線。',
     condition:all(is('dividend_yield','gte',0.05),is('close','cross_up',sma(20)),is('volume_sma20_lots','gte',500))},
   {id:'low_per',perDay:15,group:'fundamental',name:'低本益比、高報酬率又上漲',hint:'本益比 15 倍以下、近四季股東權益報酬率 12% 以上，今天漲 2% 以上。',
