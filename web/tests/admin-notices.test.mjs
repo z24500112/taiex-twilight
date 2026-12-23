@@ -44,4 +44,8 @@ test('holding evidence keeps statistical dates and supported uses without admin 
  assert.match(fieldAvailabilityText(field),/不能用於交易策略/)
  assert.equal(fieldAvailabilityText(field,true),field.availability)
  assert.equal(fieldAvailabilityText({availability:'含當根5根均量'}),'含當根5根均量')
+ // A field for screenings alone says itself what it is.
+ assert.equal(fieldAvailabilityText({availability:'個股頁估值，僅供快速選股',screen_only:true}),'個股頁估值，僅供快速選股')
+ assert.equal(fieldEvidenceText({algorithm:'valuation-days-v1',date:'2026-12-22'}),'估值日 2026-12-22 · 個股頁「估值」同一套算法')
+ assert.equal(fieldEvidenceText({algorithm:'valuation-days-v1',date:'2026-12-22',reason:'近四季財報不完整'}),'估值日 2026-12-22 · 近四季財報不完整')
 })

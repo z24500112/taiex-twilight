@@ -205,12 +205,13 @@ export function formatConditionValue(value:unknown,unit?:string):string {
 }
 
 export function fieldAvailabilityText(field:{availability?:string;screen_only?:boolean}|undefined,administrator=false):string|undefined {
- if(!administrator&&field?.screen_only)return '僅適用快速選股，不能用於交易策略；統計週與週增減依選取日期對齊。'
+ if(!administrator&&field?.screen_only&&/未驗證/.test(field.availability??''))return '僅適用快速選股，不能用於交易策略；統計週與週增減依選取日期對齊。'
  return field?.availability
 }
 
 export function fieldEvidenceText(info:Record<string,any>,administrator=false):string {
  if(info.algorithm==='chart-volume-inclusive-v1')return `成交量計算 ${info.from?`${info.from}～`:''}${info.date} · 含當根近${info.period}根${info.reason?` · ${info.reason}`:''}`
+ if(/^valuation-days-/.test(info.algorithm??''))return `估值日 ${info.date}${info.reason?` · ${info.reason}`:' · 個股頁「估值」同一套算法'}`
  if(info.stat_date)return `採用統計週 ${info.stat_date}${info.previous_stat_date?` · 比較週 ${info.previous_stat_date}`:''}${administrator?` · ${info.note||'歷史發布時間未驗證'}`:''}`
  const whole=info.rounding==='daily_lots'
  return `籌碼截止 ${info.date} · 近 ${info.period} 個交易日${whole?` · 整張累計${info.from?` · ${info.from}～${info.date}`:''}${info.ranking?' · 區間前15名重新排名':''}`:''}${info.shares_date?` · 股數生效 ${info.shares_date}`:''}${whole&&info.issued_shares!=null?` · 分母 ${Number(info.issued_shares).toLocaleString('zh-TW',{maximumFractionDigits:3})} 股`:''}`

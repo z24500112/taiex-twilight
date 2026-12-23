@@ -1,6 +1,12 @@
 package httpapi
 
-import "testing"
+import (
+	"context"
+	"testing"
+	"time"
+
+	"twstock/internal/valuation"
+)
 
 // seedCompanies gives TestSitePreview's stocks made-up profiles, reports,
 // monthly revenue, dividends and surveys for 公司基本資料, 估值 and 估值圖表:
@@ -44,4 +50,11 @@ func seedCompanies(t *testing.T, f *recoveryFixture) {
 	 SELECT 900000+n,'2330',now()-(12-n)*interval '35 day'-interval '6 day','eps',20+n,120+n*6,jsonb_build_object('eps',(SELECT jsonb_agg(jsonb_build_object('year',y,'median',m,'prior',m-0.3,'high',m*1.2,'low',m*0.8,'mean',m) ORDER BY y)
 	  FROM (SELECT y,round((14+n*0.3+(y-extract(year FROM current_date)::int)*3)::numeric,2) m FROM generate_series(extract(year FROM current_date)::int,extract(year FROM current_date)::int+2) y) x)) FROM generate_series(1,12) n
 	 UNION ALL SELECT 910000+n,'2330',now()-(6-n)*interval '60 day'-interval '3 day','target',25,130+n*12,jsonb_build_object('target_prior',118+n*12,'target_high',170+n*12,'target_low',90+n*8,'ratings',jsonb_build_array(20,4,1)) FROM generate_series(1,6) n`)
+	// The other stocks have a day without ratios; then every day's summary for
+	// 快速選股 and the market list.
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision)
+	 SELECT 'TaiwanStockPER',symbol,date,'r','{}',1 FROM prices WHERE date>current_date-40 ON CONFLICT DO NOTHING`)
+	if err := valuation.Sync(context.Background(), f.app.S, time.Now().Format(time.DateOnly), time.Minute); err != nil {
+		t.Fatal(err)
+	}
 }

@@ -47,12 +47,12 @@ const defaults = ['市場', '收盤價', '漲跌', '投信 5 日／股本', '主
     // One table: the chip columns and 外投本比 together, the stock column first.
     assert.deepEqual(await headers(), ['股票', ...defaults, ''])
     assert.equal(await page.getByRole('tablist', {name: '表格欄位'}).count(), 0)
-    assert.equal(await page.locator('.market-column-bar').innerText(), '欄位設定\n顯示 16／16 欄')
+    assert.equal(await page.locator('.market-column-bar').innerText(), '欄位設定\n顯示 16／21 欄')
 
     const button = page.getByRole('button', exact('欄位設定'))
     await button.click()
     await dialog.waitFor()
-    assert.equal(await dialog.locator('li').count(), 16)
+    assert.equal(await dialog.locator('li').count(), 21)
     const fixed = dialog.locator('li.is-fixed')
     assert.match(await fixed.innerText(), /股票[\s\S]*固定在第一欄/)
     assert.ok(await fixed.getByRole('checkbox').isDisabled())
@@ -63,7 +63,7 @@ const defaults = ['市場', '收盤價', '漲跌', '投信 5 日／股本', '主
     await row('投信 5 日／股本').getByRole('checkbox').uncheck()
     assert.equal((await put).status(), 200)
     assert.ok(!(await headers()).includes('投信 5 日／股本'))
-    assert.match(await dialog.locator('footer').innerText(), /顯示 15／16 欄/)
+    assert.match(await dialog.locator('footer').innerText(), /顯示 15／21 欄/)
 
     // The arrow keys on a grip move the column, and the grip keeps the focus.
     await grip('外投 1 日／股本').focus()
@@ -139,12 +139,12 @@ const defaults = ['市場', '收盤價', '漲跌', '投信 5 日／股本', '主
     assert.ok(box.x >= 0 && box.x + box.width <= 390)
     await shot('market-columns-phone')
 
-    // 恢復預設 brings back every column in the site's order.
+    // 恢復預設 brings back the site's order and columns: all but the valuation's.
     put = saved()
     await dialog.getByRole('button', exact('恢復預設')).click()
     await put
     assert.ok(await dialog.getByRole('button', exact('恢復預設')).isDisabled())
-    assert.ok(await dialog.getByRole('button', exact('全部顯示')).isDisabled())
+    assert.ok(await dialog.getByRole('button', exact('全部顯示')).isEnabled())
     await dialog.getByRole('button', exact('完成')).click()
     assert.deepEqual(await headers(), ['股票', ...defaults, ''])
     assert.deepEqual(errors, [])

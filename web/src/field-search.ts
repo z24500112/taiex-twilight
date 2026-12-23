@@ -16,6 +16,7 @@ export const normalize = (s: string) => s.normalize('NFKC').toLowerCase()
 // Words traders type that the field names spell another way.
 const aliases: Record<string, string[]> = {
   kd: ['隨機指標'], macd: ['dif', 'osc'], 即時: ['盤中'], 現價: ['盤中價'], vwap: ['盤中均價'], 漲幅: ['漲跌幅'], 跌幅: ['漲跌幅'], 均線: ['sma', 'ema'],
+  roe: ['股東權益報酬率'], 便宜: ['合理價'], 估值: ['公司估值'],
   量: ['張數'], 固定: [constantName], 常數: [constantName], 數值: [constantName],
 }
 
