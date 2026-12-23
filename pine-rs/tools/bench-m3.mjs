@@ -8,7 +8,13 @@
 // (--keep-calls). The values of all three are compared.
 //
 //   node pine-rs/tools/bench-m3.mjs [--rust-host <exe>] [--runs 3] [--frames 1,5,15,60] [--sites 1,2,4]
-//        [--helpers 0,8,26] [--bars 60000] [--profile] [--json <file>]
+//        [--helpers 0,8,26] [--bars 60000] [--days 0] [--print] [--json <file>]
+//   node pine-rs/tools/bench-m3.mjs --rule 1,mixed,60 [--helpers 0,10,26] [--days 60,240] ...
+//
+// --rule: a script with eight requests as a rule has them (§M13): two at the
+// script's level, three in functions, three in `if` blocks, each giving 2 to 6
+// numbers and bools of a function; all of one timeframe, or of 1, 5, 15, 60
+// minutes and the day (`mixed`). --days: how many days the chart has at the end.
 //
 // On a processor with efficiency cores pin it to the others (PowerShell:
 // `$p = Start-Process node … -PassThru; $p.ProcessorAffinity = 0xFFF`): at night,
@@ -33,6 +39,7 @@ const list = (name, fallback) => option(name, fallback).split(',')
 const runs = +option('--runs', 3), wanted = +option('--bars', 60000)
 const rustHost = path.resolve(option('--rust-host', defaultRustHost))
 const runtime = await runtimeOption(option('--runtime', 'server'))
+const MIXED = ['1', '5', '15', '60', 'D']
 const engines = option('--engines', 'js,rust,kept').split(',')
 
 /**
@@ -51,12 +58,43 @@ export function script(frame, sites, helpers) {
   return lines.join('\n') + '\n'
 }
 
+/** Eight requests, on `frames` in turn. */
+export function rule(frames, helpers) {
+  const lines = script(frames[0], 0, helpers).trimEnd().split('\n'), plots = lines.filter(l => l.startsWith('plot('))
+  let n = 0
+  const ask = operand => `request.security(syminfo.tickerid, "${frames[n++ % frames.length]}", ${operand}, barmerge.gaps_off, barmerge.lookahead_off)`
+  lines.splice(lines.length - plots.length, plots.length,
+    'var bars = 0', 'bars += 1',
+    // What the requests give: averages, a channel, a count, a state.
+    'averages(len) =>', '    fast = ta.ema(close, len)', '    slow = ta.sma(close, len * 3)', '    up = fast > slow', '    [fast, slow, up]',
+    'channel(len) =>', '    top = ta.highest(high, len)', '    low_ = ta.lowest(low, len)', '    mid = (top + low_) / 2', '    [top, low_, mid, close > top[1], close < low_[1], close > mid]',
+    'state(len) =>', '    var side = 0', '    var since = 0', '    since += 1', '    a = ta.atr(len)', '    d = close - close[1]', '    if d > a', '        if side < 1', '            since := 0', '        side := 1', '    else if d < -a', '        if side > -1', '            since := 0', '        side := -1', '    kind = switch side', '        1 => 2.0', '        -1 => -2.0', '        => 0.0', '    [kind, since, side > 0]',
+    'pressure(len) =>', '    s = 0.0', '    for i = 0 to 4', '        s += close[i] > open[i] ? volume[i] : -volume[i]', '    [s, s > 0]',
+    `[f1, s1, w1] = ${ask('averages(8)')}`, `[t1, l1, m1, bu, bd, ab] = ${ask('channel(20)')}`,
+    'higher(len) =>', `    [f, s, u] = ${ask('averages(len)')}`, '    u ? f : s',
+    'sided(len) =>', '    var turns = 0', `    [k, since, long] = ${ask('state(len)')}`, '    if long and not long[1]', '        turns += 1', '    k * 100 + turns',
+    'flow(len) =>', `    [p, more] = ${ask('pressure(len)')}`, '    [p, more]',
+    'h1 = higher(5)', 'h2 = higher(13)', 'g1 = sided(14)', '[p1, more1] = flow(3)',
+    'float c1 = 0', 'bool c1b = false', 'if bars > 5', `    [t, l, m, x, y, z] = ${ask('channel(55)')}`, '    c1 := t - l', '    c1b := x or y',
+    'float c2 = 0', 'if close > open', `    [k, since, long] = ${ask('state(10)')}`, '    c2 := long ? since : -since',
+    'float c3 = 0', 'if bars > 10', `    [f, s, u] = ${ask('averages(21)')}`, '    c3 := u ? f - s : s - f',
+    ...['f1', 's1', 'w1 ? 1 : 0', 't1 - l1', 'm1', 'bu ? 1 : bd ? -1 : ab ? 0.5 : 0', 'h1', 'h2', 'g1', 'more1 ? p1 : 0', 'c1', 'c1b ? 1 : 0', 'c2', 'c3'].map(x => `plot(${x})`), ...plots)
+  return lines.join('\n') + '\n'
+}
+
+// The scripts alone, to look at or to profile.
+if (args.includes('--print')) {
+  const frames = option('--rule', option('--frames', '1')), helpers = +option('--helpers', 10)
+  console.log(args.includes('--rule') ? rule(frames === 'mixed' ? MIXED : [frames], helpers) : script(frames, +option('--sites', 1), helpers))
+  process.exit()
+}
+
 const days = Math.ceil(wanted / 265)
 const from = new Date(Date.parse('2026-02-11') - Math.ceil(days * 7 / 5 + 3) * 86400000).toISOString().slice(0, 10)
 const m = market({from, to: '2026-02-11', noise: 5})
 // The chart's days: the request reads from 30 days before them.
 const minutes = m.bars('1').slice(-wanted), first = minutes[0].time + 30 * 86400000
-const chart = m.chart('1D').filter(b => b.time >= first)
+const whole = m.chart('1D').filter(b => b.time >= first)
 const answer = answers(m)
 const median = v => [...v].sort((a, b) => a - b)[v.length >> 1]
 const show = x => x === undefined ? '-' : x < 10 ? x.toFixed(1) : Math.round(x).toString()
@@ -66,10 +104,11 @@ const start = {js: () => new Oracle({engine: 'js', runtime, raw: true}),
   kept: () => new Oracle({engine: 'rust', rustHost, rustArgs: ['--keep-calls'], raw: true, timing: true})}
 const live = Object.fromEntries(engines.map(e => [e, start[e]()]))
 const results = []
-console.log(`圖表 ${chart.length} 根日 K；一分鐘 ${m.bars('1').filter(b => b.time >= chart[0].time - 30 * 86400000).length} 根；每項 ${runs} 次取中位數（毫秒）`)
-console.log('週期 根數  點 輔助 |     JS |   Rust 倍數 | 等待 讀取 切片 圖表 編譯 模型 |  Rust 保留呼叫 倍數 切片')
-for (const frame of list('--frames', '1,5,15,60')) for (const sites of list('--sites', '1,2,4').map(Number)) for (const helpers of list('--helpers', '0,8,26').map(Number)) {
-  const source = script(frame, sites, helpers), row = {frame, sites, helpers}
+console.log('日K    週期 根數  點 輔助 |     JS |   Rust 倍數 | 等待 讀取 切片 圖表 編譯 模型 |  Rust 保留呼叫 倍數 切片')
+const ruled = args.includes('--rule')
+for (const length of list('--days', '0').map(Number)) for (const frame of ruled ? list('--rule') : list('--frames', '1,5,15,60')) for (const sites of ruled ? [8] : list('--sites', '1,2,4').map(Number)) for (const helpers of list('--helpers', ruled ? '0,10,26' : '0,8,26').map(Number)) {
+  const chart = length ? whole.slice(-length) : whole
+  const source = ruled ? rule(frame === 'mixed' ? MIXED : [frame], helpers) : script(frame, sites, helpers), row = {days: chart.length, frame, sites, helpers}
   const taken = {}
   let reference
   for (const [name, engine] of Object.entries(live)) {
@@ -86,12 +125,12 @@ for (const frame of list('--frames', '1,5,15,60')) for (const sites of list('--s
     taken[name] = {ms: median(all.map(r => r.ms))}
     if (all[0].timing) for (const k of ['compile', 'run', 'wait', 'read', 'secondary', 'chart', 'model']) taken[name][k] = median(all.map(r => r.timing[k])) / 1000
   }
-  row.bars = answer('bars', ['TWSE:2330', frame, {from: chart[0].time - 30 * 86400000, to: chart.at(-1).closeTime}]).value.length
+  row.bars = answer('bars', ['TWSE:2330', frame === 'mixed' ? '1' : frame, {from: chart[0].time - 30 * 86400000, to: chart.at(-1).closeTime}]).value.length
   Object.assign(row, taken)
   results.push(row)
   const {js, rust, kept} = taken
-  console.log(`${frame.padStart(4)} ${String(row.bars).padStart(5)} ${String(sites).padStart(3)} ${String(helpers).padStart(4)} | ${show(js?.ms).padStart(6)} | ${show(rust?.ms).padStart(6)} ${js && rust ? (js.ms / rust.ms).toFixed(1).padStart(4) : '-'} | ` +
+  console.log(`${String(chart.length).padStart(4)} ${frame.padStart(5)} ${String(row.bars).padStart(5)} ${String(sites).padStart(3)} ${String(helpers).padStart(4)} | ${show(js?.ms).padStart(6)} | ${show(rust?.ms).padStart(6)} ${js && rust ? (js.ms / rust.ms).toFixed(1).padStart(4) : '-'} | ` +
     `${[rust?.wait, rust?.read, rust?.secondary, rust?.chart, rust?.compile, rust?.model].map(x => show(x).padStart(4)).join(' ')} | ${show(kept?.ms).padStart(6)} ${js && kept ? (js.ms / kept.ms).toFixed(1).padStart(4) : '-'} ${show(kept?.secondary).padStart(5)}`)
 }
 for (const e of Object.values(live)) e.close()
-if (option('--json')) writeFileSync(option('--json'), JSON.stringify({rustHost, runtime, chart: chart.length, runs, results}, null, 1))
+if (option('--json')) writeFileSync(option('--json'), JSON.stringify({rustHost, runtime, runs, results}, null, 1))

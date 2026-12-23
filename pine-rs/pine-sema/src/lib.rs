@@ -21,6 +21,7 @@ use pine_syntax::ast;
 use pine_vm::ir::{Declaration, Setting};
 use pine_vm::Program;
 
+mod awaits;
 mod collections;
 mod control;
 mod dead;
@@ -139,7 +140,11 @@ pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileEr
         assert!(differs.is_empty(), "history of {differs:?}");
     }
     slices::check(&lowered)?;
-    dead::remove_dead_code(&mut lowered, dead::Mode::Chart);
+    awaits::mark(&mut lowered)?;
+    dead::remove_dead_code(&mut lowered, dead::Mode::Chart, &[]);
+    if let Some(f) = dead::lost_frame(&lowered) {
+        return Err(slices::lost(f));
+    }
     // `requirePinePlotLimit` (`web/src/pine-plot-budget.ts`).
     if front.plot_count > PLOT_LIMIT {
         return Err(CompileError::Error(format!(

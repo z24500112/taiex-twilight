@@ -3,7 +3,8 @@
 //! Calls of `request.security()` (M3, `pine-rs/DESIGN-M3.md` §M1.1).
 //!
 //! The generated JavaScript hoists the call with its arguments ahead of the
-//! statement that holds it, never lazily:
+//! statement that holds it, in a function, a block, an IIFE or a lazy
+//! operand too, never lazily:
 //!
 //! ```text
 //! const p1 = request.param(sym, undefined, 'p1');
@@ -15,19 +16,25 @@
 //!
 //! and guards the statements hoisted out of the operand by the same
 //! condition. Here the operand is one [`Step::Operand`]: `slices.rs` takes
-//! it out of the chart's program and cuts the script at it. A call anywhere
-//! else than in a statement of the script body, and operands other than
-//! numbers and tuples of numbers, are refused so far (phases B and C).
+//! it out of the chart's program and cuts the script at it.
+//!
+//! The value is a number, a bool, a text, a colour, or a tuple of them;
+//! objects and collections are refused so far (phase C). A bool or a text
+//! that is na becomes `false` or `""`, where the type checker knows the type
+//! (`_stockRequestMerge`, §M1.9): `bool(temp_1)`,
+//! `math.__requestString(temp_1)`, `math.__requestTuple(temp_1, "01")`.
 
 use std::fmt::Write as _;
 use std::rc::Rc;
 
 use pine_std::Ty;
 use pine_syntax::ast::{self, BinaryOp, ExprKind, UnaryOp};
-use pine_vm::ir::{Expr, Operand, Plan, RequestSite, Step};
-use pine_vm::{BuiltinSeries, Value};
+use pine_vm::ir::{Expr, Operand, Plan, PriceColumn, RequestSite, Step};
+use pine_vm::{BarState, BuiltinSeries, Value};
 
-use crate::lower::{callee_name, unsupported, ArgParam, Cx, Lowered, Lowering, PRICE_SERIES};
+use crate::lower::{
+    callee_name, literal_offset, unsupported, ArgParam, Cx, Lowered, Lowering, PRICE_SERIES,
+};
 use crate::order::node_id;
 use crate::CompileError;
 
@@ -52,12 +59,53 @@ struct Lifted {
     tuple: bool,
 }
 
+/// A request already made in the block, for the same one written again
+/// (`inspectSecurityCalls`, §M1.7): the temporary of its value.
+#[derive(Clone)]
+pub(crate) struct Made {
+    temp: u32,
+    types: Vec<Ty>,
+    tuple: bool,
+}
+
+/// The `ta.*` whose value two equal calls share (`scalarTA`; `change`, `mom`
+/// and `roc` have their source frame as a last argument, and none).
+const SCALAR_TA: &[&str] = &[
+    "alma",
+    "atr",
+    "cmo",
+    "correlation",
+    "dev",
+    "ema",
+    "highest",
+    "highestbars",
+    "hma",
+    "linreg",
+    "lowest",
+    "lowestbars",
+    "median",
+    "rma",
+    "rsi",
+    "sma",
+    "stdev",
+    "swma",
+    "tr",
+    "variance",
+    "vwma",
+    "wma",
+];
+
+/// The candles of `$.data`.
+const CANDLES: &[&str] = &[
+    "open", "high", "low", "close", "volume", "hl2", "hlc3", "ohlc4", "hlcc4",
+];
+
 impl Lowering {
     /// Whether a call is the built-in `request.security()`.
     pub(crate) fn is_security(&self, callee: &ast::Expr) -> bool {
         callee_name(callee).as_deref() == Some("request.security")
             && !self.funcs.declared("request.security")
-            && self.lookup("request").is_none()
+            && !self.hides("request")
     }
 
     /// `request.security(...)` as a value.
@@ -67,7 +115,7 @@ impl Lowering {
         args: &[ast::Arg],
         cx: Cx,
     ) -> Result<Lowered, CompileError> {
-        let (value, types, tuple) = self.security_call(e, args, cx)?;
+        let (value, types, tuple) = self.security_call(e, args, cx, false)?;
         match types[..] {
             [ty] if !tuple => Ok((value, ty)),
             _ => Err(unsupported(
@@ -84,32 +132,38 @@ impl Lowering {
         args: &[ast::Arg],
         cx: Cx,
     ) -> Result<(Expr, Vec<Ty>), CompileError> {
-        let (value, types, tuple) = self.security_call(e, args, cx)?;
+        let (value, types, tuple) = self.security_call(e, args, cx, true)?;
         if !tuple {
             return Err(unsupported("a tuple from one requested value", e.pos));
         }
         Ok((value, types))
     }
 
+    /// `declared`: in a tuple declaration, a JavaScript block of its own.
     fn security_call(
         &mut self,
         e: &ast::Expr,
         args: &[ast::Arg],
         cx: Cx,
+        declared: bool,
     ) -> Result<(Expr, Vec<Ty>, bool), CompileError> {
         let pos = e.pos;
         let refused = |what: &str| Err(unsupported(format!("request.security() {what}"), pos));
         if self.in_request {
             return refused("inside another request");
         }
-        if self.funcs.current.is_some() {
-            return refused("inside a function");
+        // Not hoisted there: a Promise in a bound, read as a number (R43).
+        if cx.native {
+            return refused("in the bounds or the condition of a loop");
         }
-        if self.scopes.len() != 1 || self.statement_arms > 0 {
-            return refused("inside a block");
+        // Nor in the arguments of a call that is evaluated lazily itself:
+        // the operand is then captured where the call runs (R44).
+        if self.lazy_calls > 0 {
+            return refused("in an argument evaluated lazily");
         }
-        if cx.lazy || cx.native {
-            return refused("in an operand evaluated lazily");
+        // `c ? bool(request…) : false`: the transformer does not end (R43).
+        if cx.lazy && self.front.merges.contains_key(&pos) {
+            return refused("of a bool or a text in an operand evaluated lazily");
         }
         if self.loose {
             return refused("after an argument that may fail");
@@ -145,13 +199,24 @@ impl Lowering {
                 }
             },
         };
-        self.in_request = true;
+        let same = if declared {
+            None
+        } else {
+            self.fingerprint(args, pos)
+        };
+        let known = same
+            .as_ref()
+            .and_then(|f| self.made.last().and_then(|m| m.get(f)).cloned());
+        if let Some(made) = known {
+            return Ok(self.merged(pos, Expr::Temp(made.temp), made.types, made.tuple));
+        }
+        let outside = self.outside_request();
         let parts = (|| {
             let symbol = self.request_text(symbol, "symbol")?;
             let timeframe = self.request_text(timeframe, "timeframe")?;
             Ok((symbol, timeframe, self.operand(&expression.value)?))
         })();
-        self.in_request = false;
+        self.back_outside(outside);
         // What stood in the operand went with it.
         self.loose = false;
         let (symbol, timeframe, lifted) = parts?;
@@ -166,14 +231,13 @@ impl Lowering {
             lookahead,
             ignore_invalid,
             width: lifted.tuple.then_some(lifted.types.len()),
-            quota: match &shape {
-                Some(shape) => Rc::from(shape.as_str()),
-                None => Rc::from(format!("p{site}")),
-            },
+            quota: shape.as_deref().map(Rc::from),
             everywhere: false,
             line: pos.line,
             column: pos.column,
+            instance: self.funcs.instance,
             plan,
+            slices: Vec::new(),
             direct: None,
         });
         let temp = self.new_temp();
@@ -184,6 +248,13 @@ impl Lowering {
             steps: lifted.steps,
             value: lifted.value,
             stateless: shape.is_some(),
+            closed: match &expression.value.pinets_node().kind {
+                // The offset's check is hoisted (R38).
+                ExprKind::Index { index, .. } if literal_offset(index, 5000).is_none() => {
+                    Some(false)
+                }
+                _ => self.closed(&expression.value, false),
+            },
         })));
         self.origins.push(origin);
         let call = Expr::Request {
@@ -192,8 +263,49 @@ impl Lowering {
             timeframe: Box::new(timeframe),
             operand: temp,
         };
-        let value = Expr::Temp(self.temp(call, origin));
-        Ok((value, lifted.types, lifted.tuple))
+        let temp = self.temp(call, origin);
+        if let (Some(f), Some(made)) = (same, self.made.last_mut()) {
+            let entry = Made {
+                temp,
+                types: lifted.types.clone(),
+                tuple: lifted.tuple,
+            };
+            made.insert(f, entry);
+        }
+        Ok(self.merged(pos, Expr::Temp(temp), lifted.types, lifted.tuple))
+    }
+
+    /// `_stockRequestMerge`: the na of a bool is `false`, of a text `""`,
+    /// where the type checker knows the type.
+    fn merged(
+        &mut self,
+        pos: ast::Pos,
+        value: Expr,
+        mut types: Vec<Ty>,
+        tuple: bool,
+    ) -> (Expr, Vec<Ty>, bool) {
+        let Some(mask) = self.front.merges.get(&pos).cloned() else {
+            return (value, types, tuple);
+        };
+        let kinds: Vec<char> = match mask.as_str() {
+            "bool" => vec!['1'],
+            "string" => vec!['s'],
+            slots => slots.chars().collect(),
+        };
+        for (ty, kind) in types.iter_mut().zip(&kinds) {
+            match kind {
+                '1' => *ty = Ty::Bool,
+                's' => *ty = Ty::Str,
+                _ => {}
+            }
+        }
+        let site = self.site(pine_std::core::MERGE, mask, vec!["value"], pos.line);
+        let value = Expr::Call {
+            f: pine_std::core::merge_request,
+            site,
+            args: vec![value],
+        };
+        (value, types, tuple)
     }
 
     /// The symbol or the timeframe: `const pN = request.param(value)`. One
@@ -217,15 +329,14 @@ impl Lowering {
     fn operand(&mut self, e: &ast::Expr) -> Result<Lifted, CompileError> {
         let param = ArgParam::Request;
         let start = self.prelude.len();
+        let ahead = self.redirected_records.as_ref().map_or(0, Vec::len);
         let node = e.pinets_node();
         // A constant or a built-in variable written as the operand itself is
         // hoisted without `request.param`: the call does not find its
         // operand and the script stops (R28).
         if let ExprKind::Member { .. } = &node.kind {
             let name = callee_name(node).unwrap_or_default();
-            if pine_std::math_constant(&name).is_some()
-                || pine_std::ta::function(&name).is_some_and(|d| d.getter.is_some())
-            {
+            if crate::slices::is_getter(&name) {
                 return Err(unsupported(
                     format!("request.security() of {name} itself"),
                     node.pos,
@@ -272,9 +383,19 @@ impl Lowering {
                 (v, vec![ty], false)
             }
         };
-        if let Some(ty) = types.iter().find(|t| !t.is_numeric()) {
+        let plain =
+            |t: &&Ty| t.is_numeric() || matches!(t, Ty::Bool | Ty::Str | Ty::Color | Ty::Enum(_));
+        if let Some(ty) = types.iter().find(|t| !plain(t)) {
             return Err(unsupported(
                 format!("request.security() of a {} value", ty.name()),
+                e.pos,
+            ));
+        }
+        // `else if request.security(…, (x + 1)[1]) > 0`: the record is taken
+        // ahead of the whole chain, behind the operand's guard.
+        if self.redirected_records.as_ref().map_or(0, Vec::len) != ahead {
+            return Err(unsupported(
+                "request.security() of a history record in an else if's condition",
                 e.pos,
             ));
         }
@@ -287,15 +408,24 @@ impl Lowering {
         })
     }
 
-    /// `price` of `requestExpressionPlans` (`web/src/pine-unused.ts`): a
-    /// candle column, or a tuple of them, each a literal number of bars
-    /// back.
-    fn columns(&self, e: &ast::Expr) -> Option<Vec<(BuiltinSeries, u32)>> {
+    /// `price` and `security` of `requestExpressionPlans`
+    /// (`web/src/pine-unused.ts`): a candle column, each a literal number of
+    /// bars back, a field of the symbol, or a tuple of them.
+    fn columns(&self, e: &ast::Expr) -> Option<Vec<PriceColumn>> {
+        let field = |e: &ast::Expr| {
+            let name = callee_name(e.pinets_node())?;
+            let field = name.strip_prefix("syminfo.")?;
+            (matches!(field, "tickerid" | "expiration_date" | "current_contract")
+                && !self.hides("syminfo"))
+            .then(|| PriceColumn::Symbol(Rc::from(field)))
+        };
+        let column = |e: &ast::Expr| {
+            let price = |(series, back)| PriceColumn::Price(series, back);
+            self.column(e).map(price).or_else(|| field(e))
+        };
         match &e.pinets_node().kind {
-            ExprKind::Tuple(items) if !items.is_empty() => {
-                items.iter().map(|i| self.column(i)).collect()
-            }
-            _ => self.column(e).map(|c| vec![c]),
+            ExprKind::Tuple(items) if !items.is_empty() => items.iter().map(column).collect(),
+            _ => column(e).map(|c| vec![c]),
         }
     }
 
@@ -326,8 +456,10 @@ impl Lowering {
     /// shapes are one request for the limit.
     fn shape(&self, e: &ast::Expr) -> Option<String> {
         if let Some(columns) = self.columns(e) {
-            let tuple = matches!(e.pinets_node().kind, ExprKind::Tuple(_));
-            return Some(format!("prices {tuple} {columns:?}"));
+            if columns.iter().all(|c| matches!(c, PriceColumn::Price(..))) {
+                let tuple = matches!(e.pinets_node().kind, ExprKind::Tuple(_));
+                return Some(format!("prices {tuple} {columns:?}"));
+            }
         }
         let mut out = String::new();
         self.write_shape(e, &mut out).then_some(out)
@@ -346,6 +478,10 @@ impl Lowering {
             }
             ExprKind::Bool(b) => {
                 let _ = write!(out, "{b}");
+                true
+            }
+            ExprKind::String { value, .. } | ExprKind::Color { value, .. } => {
+                let _ = write!(out, "{value:?}");
                 true
             }
             ExprKind::Unary { op, operand } => {
@@ -407,6 +543,245 @@ impl Lowering {
             _ => false,
         }
     }
+
+    // -----------------------------------------------------------------
+    // What the JavaScript engine sees in the text of the arguments.
+
+    /// `fingerprint` of `inspectSecurityCalls`: equal texts are one request
+    /// in a block, when they name only candles, literals, constants and the
+    /// `ta.*` that give one number. `None`: never the same. The code generator
+    /// has put named arguments in their places by then, `undefined` for those
+    /// left out before the last.
+    fn fingerprint(&self, args: &[ast::Arg], pos: ast::Pos) -> Option<String> {
+        let bound = bind(args, pos).ok()?;
+        let last = bound.iter().rposition(Option::is_some)?;
+        let mut out = String::new();
+        for a in &bound[..=last] {
+            match a {
+                Some(a) => self.write_fingerprint(&crate::reassociate(&a.value), &mut out)?,
+                None => out.push_str("undefined"),
+            }
+            out.push('\u{1}');
+        }
+        Some(out)
+    }
+
+    fn write_fingerprint(&self, e: &ast::Expr, out: &mut String) -> Option<()> {
+        let node = e.pinets_node();
+        let free = |name: &str| !self.hides(name);
+        let candle = |e: &ast::Expr| match &e.pinets_node().kind {
+            ExprKind::Ident { name, .. } if CANDLES.contains(&name.as_str()) && free(name) => {
+                Some(name.clone())
+            }
+            _ => None,
+        };
+        if let Some(name) = candle(node) {
+            let _ = write!(out, "{name} ");
+            return Some(());
+        }
+        let all = |label: &str, parts: &[&ast::Expr], out: &mut String| {
+            let _ = write!(out, "({label} ");
+            for p in parts {
+                self.write_fingerprint(p, out)?;
+            }
+            out.push(')');
+            Some(())
+        };
+        match &node.kind {
+            ExprKind::Number { value, .. } => write!(out, "{} ", Value::Num(*value)).ok(),
+            ExprKind::Bool(b) => write!(out, "{b} ").ok(),
+            ExprKind::String { value, .. } | ExprKind::Color { value, .. } => {
+                write!(out, "{value:?} ").ok()
+            }
+            ExprKind::Index { object, index } => {
+                let name = candle(object)?;
+                let k = literal_offset(index, 10000)?;
+                write!(out, "{name}[{k}] ").ok()
+            }
+            ExprKind::Member { .. } => {
+                let name = callee_name(node)?;
+                let space = name.split('.').next()?;
+                let constant = matches!(space, "syminfo" | "timeframe" | "barmerge" | "currency");
+                (constant && free(space))
+                    .then(|| write!(out, "{name} "))?
+                    .ok()
+            }
+            ExprKind::Unary { op, operand } => all(&format!("{op:?}"), &[operand], out),
+            // `*` is a call (`$.stockPineMultiply`).
+            ExprKind::Binary {
+                op: BinaryOp::Mul, ..
+            } => None,
+            ExprKind::Binary { op, left, right } => all(op.pinets_operator(), &[left, right], out),
+            ExprKind::Ternary {
+                test,
+                then,
+                otherwise,
+            } => all("?", &[test, then, otherwise], out),
+            ExprKind::Tuple(items) => all("[]", &items.iter().collect::<Vec<_>>(), out),
+            ExprKind::Call { callee, args, .. } => {
+                let name = callee_name(callee)?;
+                let ta = name.strip_prefix("ta.").filter(|n| SCALAR_TA.contains(n))?;
+                // In a function the state's id is made there, `$$.id + "_ta0"`.
+                if self.funcs.current.is_some() || !free("ta") || self.funcs.declared(&name) {
+                    return None;
+                }
+                let params = pine_std::ta::function(&name)?.params;
+                let mut placed: Vec<Option<&ast::Expr>> = Vec::new();
+                for (i, a) in args.iter().enumerate() {
+                    let at = match &a.name {
+                        Some(n) => params.iter().position(|p| *p == n.text)?,
+                        None => i,
+                    };
+                    placed.resize(placed.len().max(at + 1), None);
+                    placed[at] = Some(&a.value);
+                }
+                let _ = write!(out, "({ta} ");
+                for p in placed {
+                    match p {
+                        Some(p) => self.write_fingerprint(p, out)?,
+                        None => out.push_str("undefined "),
+                    }
+                }
+                out.push(')');
+                Some(())
+            }
+            _ => None,
+        }
+    }
+
+    /// `independent` of `projectPineRequestCapture`, on the operand's own
+    /// text: nothing of it is hoisted ahead, no variable, no built-in
+    /// variable that is called (R42). What the functions it calls use is
+    /// judged later. `None`: not worked out.
+    fn closed(&self, e: &ast::Expr, lazy: bool) -> Option<bool> {
+        let node = e.pinets_node();
+        let both = |parts: &[(&ast::Expr, bool)]| {
+            let mut out = Some(true);
+            for (e, lazy) in parts {
+                match self.closed(e, *lazy) {
+                    Some(true) => {}
+                    Some(false) => return Some(false),
+                    None => out = None,
+                }
+            }
+            out
+        };
+        match &node.kind {
+            ExprKind::Number { .. }
+            | ExprKind::Bool(_)
+            | ExprKind::String { .. }
+            | ExprKind::Color { .. } => Some(true),
+            ExprKind::Ident { name, .. } => Some(self.lookup(name).is_none()),
+            ExprKind::Member { object, .. } => {
+                if self.udt_of(object).is_some() || self.enum_member(node).is_some() {
+                    return Some(false);
+                }
+                let name = callee_name(node)?;
+                let space = name.split('.').next().unwrap_or("");
+                if self.hides(space) || crate::slices::is_getter(&name) {
+                    return Some(false);
+                }
+                let known = name
+                    .strip_prefix("barstate.")
+                    .is_some_and(|n| BarState::from_name(n).is_some())
+                    || pine_std::environment::ty(&name).is_some()
+                    || pine_std::environment::constant_value(&name).is_some();
+                known.then_some(true)
+            }
+            ExprKind::Index { object, index } => {
+                let ExprKind::Ident { name, .. } = &object.pinets_node().kind else {
+                    // A record, hoisted.
+                    return Some(false);
+                };
+                if self.lookup(name).is_some() || BuiltinSeries::from_name(name).is_none() {
+                    return Some(false);
+                }
+                // `bar_index` is captured at a function's entry.
+                if name == "bar_index"
+                    && self.funcs.current.is_some()
+                    && !crate::func::literal_zero(index)
+                {
+                    return Some(false);
+                }
+                if literal_offset(index, 5000).is_some() {
+                    return Some(true);
+                }
+                self.closed(index, lazy)
+            }
+            ExprKind::Unary { operand, .. } => self.closed(operand, lazy),
+            ExprKind::Binary { op, left, right } => {
+                let rest = lazy || matches!(op, BinaryOp::And | BinaryOp::Or);
+                both(&[(left, lazy), (right, rest)])
+            }
+            ExprKind::Ternary {
+                test,
+                then,
+                otherwise,
+            } => both(&[(test, lazy), (then, true), (otherwise, true)]),
+            ExprKind::Tuple(items) => both(&items.iter().map(|i| (i, lazy)).collect::<Vec<_>>()),
+            ExprKind::Call { callee, args, .. } => {
+                let name = callee_name(callee);
+                let user = name
+                    .as_ref()
+                    .is_some_and(|n| self.user_target(node, n).is_some());
+                // The arguments of a call are hoisted, or named after the
+                // frame of the function the request is in.
+                if !(user && args.is_empty()) && (!lazy || self.funcs.current.is_some()) {
+                    return Some(false);
+                }
+                let name = name?;
+                if !user
+                    && pine_std::function(&name).is_none()
+                    && pine_std::ta::function(&name).is_none()
+                {
+                    // A method, or one of the drawing calls.
+                    return match &callee.pinets_node().kind {
+                        ExprKind::Member { object, .. } => match self.closed(object, lazy) {
+                            Some(false) => Some(false),
+                            _ => None,
+                        },
+                        _ => None,
+                    };
+                }
+                both(&args.iter().map(|a| (&a.value, true)).collect::<Vec<_>>())
+            }
+            _ => None,
+        }
+    }
+
+    /// The arguments of a request are lowered as if nothing were around
+    /// them: they are hoisted ahead of the statement.
+    fn outside_request(&mut self) -> Outside {
+        self.in_request = true;
+        Outside {
+            return_expr: std::mem::replace(&mut self.funcs.return_expr, false),
+            new_args_twice: std::mem::replace(&mut self.new_args_twice, false),
+            in_offset: std::mem::replace(&mut self.in_offset, false),
+            bare_records: std::mem::replace(&mut self.bare_records, false),
+            lazy_calls: std::mem::replace(&mut self.lazy_calls, 0),
+            tuple_types: self.tuple_types.take(),
+        }
+    }
+
+    fn back_outside(&mut self, saved: Outside) {
+        self.in_request = false;
+        self.funcs.return_expr = saved.return_expr;
+        self.new_args_twice = saved.new_args_twice;
+        self.in_offset = saved.in_offset;
+        self.bare_records = saved.bare_records;
+        self.lazy_calls = saved.lazy_calls;
+        self.tuple_types = saved.tuple_types;
+    }
+}
+
+/// The lowering's state around a request.
+struct Outside {
+    return_expr: bool,
+    new_args_twice: bool,
+    in_offset: bool,
+    bare_records: bool,
+    lazy_calls: u32,
+    tuple_types: Option<Vec<Vec<Ty>>>,
 }
 
 /// The arguments by parameter; named ones follow the positional ones.

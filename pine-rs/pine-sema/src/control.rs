@@ -8,6 +8,8 @@
 //! `generateSwitchAsIfElse`, `generateLoopAsExpression`) and the site's
 //! patches (`web/pine-execution-build.ts:425-470`, `pine-booleans.ts`).
 
+use std::collections::HashSet;
+
 use pine_std::Ty;
 use pine_syntax::ast::{self, Else, ElseExpr, ExprKind, Pos, StmtKind as AstStmt};
 use pine_vm::ir::{Body, Expr, ForLoop, Offset, SlotKind, Step, Stmt, StmtKind};
@@ -804,7 +806,7 @@ impl Lowering {
         }
         let storage = match (statement, self.scope().storage) {
             (false, _) => Storage::Local,
-            (true, Storage::Slot) => Storage::ArmSlot,
+            (true, Storage::Slot | Storage::Shared) => Storage::ArmSlot,
             // Inside an IIFE, a switch statement's arms declare JavaScript
             // `let`s, like a switch value's (probe).
             (true, Storage::Local) => Storage::Local,
@@ -1084,7 +1086,7 @@ impl Lowering {
             return true;
         }
         match &e.kind {
-            ExprKind::Ident { name, .. } => !crate::lower::is_helper(name),
+            ExprKind::Ident { .. } => true,
             _ => self.raw_operand(e),
         }
     }
@@ -1095,7 +1097,7 @@ impl Lowering {
             return true;
         }
         match &e.kind {
-            ExprKind::Ident { name, .. } => !crate::lower::is_helper(name),
+            ExprKind::Ident { .. } => true,
             ExprKind::Binary {
                 op: ast::BinaryOp::Mod | ast::BinaryOp::Sub | ast::BinaryOp::Div,
                 left,
@@ -1109,13 +1111,27 @@ impl Lowering {
         }
     }
 
+    /// Whether a built-in series is left as an object there: not `time` and
+    /// its like (`$.get(time.__value, 0)`).
     fn mentions_builtin(&self, e: &ast::Expr) -> bool {
+        // The arguments of a request are hoisted, written as anywhere else.
+        let mut hoisted = HashSet::new();
+        crate::walk::expression(e, &mut |x| match &x.kind {
+            ExprKind::Call { callee, args, .. } if self.is_security(callee) => {
+                for a in args {
+                    crate::walk::expression(&a.value, &mut |x| {
+                        hoisted.insert(crate::order::node_id(x));
+                    });
+                }
+            }
+            _ => {}
+        });
         let mut found = false;
         crate::walk::expression(e, &mut |x| {
             if let ExprKind::Ident { name, .. } = &x.kind {
-                if self.lookup(name).is_none() && BuiltinSeries::from_name(name).is_some() {
-                    found = true;
-                }
+                found |= !hoisted.contains(&crate::order::node_id(x))
+                    && self.lookup(name).is_none()
+                    && BuiltinSeries::from_name(name).is_some_and(|s| !s.is_helper());
             }
         });
         found
@@ -1163,8 +1179,11 @@ impl Lowering {
                 return Err(unsupported("na() in a for loop header", e.pos));
             }
             let saved = std::mem::replace(&mut me.no_records, true);
+            // In an IIFE it is written `$.call(f, "_fn0", p1)` as elsewhere.
+            let bounds = std::mem::replace(&mut me.in_bounds, storage != Storage::Local);
             let r = me.expr(&reassociate(e), Cx::HEADER);
             me.no_records = saved;
+            me.in_bounds = bounds;
             let (e2, ty) = r?;
             if !ty.is_numeric() {
                 return Err(unsupported(format!("a {} loop bound", ty.name()), e.pos));
@@ -1374,7 +1393,7 @@ impl Lowering {
         stmt: &ast::Stmt,
         body: &mut Body,
     ) -> Result<(), CompileError> {
-        if self.scope().storage != Storage::Slot {
+        if !matches!(self.scope().storage, Storage::Slot | Storage::Shared) {
             return Err(unsupported(
                 "once inside a switch, if or loop value",
                 stmt.start,
@@ -1461,7 +1480,7 @@ impl Lowering {
         stmt: &ast::Stmt,
         body: &mut Body,
     ) -> Result<(), CompileError> {
-        if self.scope().storage != Storage::Slot {
+        if !matches!(self.scope().storage, Storage::Slot | Storage::Shared) {
             return Err(unsupported(
                 "a tuple declaration inside a switch, if or loop value",
                 t.open,
@@ -1636,12 +1655,14 @@ impl Lowering {
                 t.init.pos,
             ));
         }
-        let temp_name = format!(
-            "{}{}_temp_{}",
-            self.scope().prefix,
-            self.scope().serial,
-            self.tuple_temps
-        );
+        // Like the names, a `for … in` body's is the enclosing block's.
+        let owner = self
+            .scopes
+            .iter()
+            .rev()
+            .find(|s| s.storage == Storage::Slot);
+        let (prefix, serial) = owner.map_or(("glb", 1), |s| (s.prefix, s.serial));
+        let temp_name = format!("{prefix}{serial}_temp_{}", self.tuple_temps);
         self.tuple_temps += 1;
         let temp = self.new_slot(temp_name, SlotKind::Let);
         self.finish(

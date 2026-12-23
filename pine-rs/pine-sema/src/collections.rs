@@ -602,6 +602,9 @@ impl Lowering {
         let ExprKind::Ident { name, .. } = &object.pinets_node().kind else {
             return Ok(None);
         };
+        if !self.hides(name) {
+            return Ok(None);
+        }
         let Some(binding) = self.lookup(name).cloned() else {
             return Ok(None);
         };
@@ -1012,6 +1015,10 @@ impl Lowering {
                 ));
             }
         }
+        let storage = match storage {
+            Storage::Slot => Storage::Shared,
+            other => other,
+        };
         let index = (names.len() == 2).then(|| self.new_local(&names[0].text));
         let value = self.new_local(&names[names.len() - 1].text);
         let loop_body = self.nested(|me| {

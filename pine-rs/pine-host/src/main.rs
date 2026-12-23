@@ -313,7 +313,12 @@ fn handle(message: &JsonValue, options: &Options, session: &mut Session, host: &
                 .and_then(JsonValue::as_str)
                 .unwrap_or("");
             let reply = Json::obj().with("kind", "reply").with("id", wire::id(&id));
-            let reply = match pine_sema::compile_with(source, options.compile) {
+            // What the JavaScript engine compiles for the requests too.
+            let compile = pine_sema::Options {
+                keep_slices: true,
+                ..options.compile
+            };
+            let reply = match pine_sema::compile_with(source, compile) {
                 Ok(program) => reply.with(
                     "value",
                     Json::obj()
@@ -512,12 +517,28 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
             .map(|(name, v)| Json::Arr(vec![Json::from(name), v]))
             .collect();
         // The frames of the call paths (`context.lctx`), in creation order,
-        // numbered among those holding a traced variable: `@k.name`.
+        // numbered among those holding a traced variable: `@k.name`. What a
+        // function keeps that the header of a `for` calls is its caller's.
+        let shared = |call: u32| program.bounds.contains(&call);
+        let owner = |mut f: u32| {
+            while let Some(frame) = vm.frames().get(f as usize).filter(|f| shared(f.call)) {
+                f = frame.caller;
+            }
+            f
+        };
+        let owners: Vec<u32> = match program.bounds.is_empty() {
+            true => (0..vm.frames().len() as u32).collect(),
+            false => (0..vm.frames().len() as u32).map(owner).collect(),
+        };
         let mut rank = 0;
-        for frame in vm.frames() {
-            let function = &program.functions[frame.func as usize];
+        for own in 0..owners.len() {
             let mut found = false;
-            for (store, slot) in frame.stores.iter().zip(&function.slots) {
+            let stores = vm.frames().iter().zip(&owners);
+            let stores = stores.filter(|(_, o)| **o as usize == own);
+            for (store, slot) in stores.flat_map(|(frame, _)| {
+                let function = &program.functions[frame.func as usize];
+                frame.stores.iter().zip(&function.slots)
+            }) {
                 let info = &program.slots[*slot as usize];
                 let Some(name) = traced_frame_name(&info.name) else {
                     continue;

@@ -4708,3 +4708,1182 @@ max_bars_back(a, 5)
 log.info("{0} {1}", a, close > open)
 b = array.from(true, false)
 log.warning("{0}", b)
+=====
+// the history of a call that gives a string or a colour (T167) 1
+a = str.tostring(bar_index)[1]
+b = str.format("{0}", bar_index * 10)[2]
+plot(na(a) ? -1 : str.tonumber(a))
+plot(na(b) ? -1 : str.tonumber(b))
+label.new(bar_index, 1, str.tostring(close)[1])
+=====
+// the history of a call that gives a string or a colour (T167) 2
+c = color.new(color.red, bar_index * 10)[1]
+plot(close, color = c)
+plot(color.t(c))
+=====
+// the history of a call that gives a string or a colour (T167) 3
+f(x) => str.tostring(x)
+g(x) => color.new(color.blue, x)
+a = f(bar_index)[1]
+c = g(bar_index * 5)[2]
+plot(na(a) ? -1 : str.tonumber(a))
+plot(na(c) ? -1 : color.t(c))
+=====
+// the history of a call that gives a string or a colour (T167) 4
+h(x) =>
+    s = str.tostring(x)[1]
+    nz(str.tonumber(s), -1)
+plot(h(bar_index))
+plot(h(bar_index * 2))
+if bar_index % 2 == 0
+    t = str.tostring(bar_index)[1]
+    label.new(bar_index, 1, t)
+=====
+// the history of a call that gives a string or a colour (T167) 5
+var string log_ = ""
+for i = 0 to 2
+    s = str.tostring(i + bar_index * 10)[1]
+    log_ := log_ + s + ";"
+label.new(bar_index, 1, log_)
+=====
+// the history of a call that gives a string or a colour (T167) 6
+c = close > open ? str.tostring(bar_index)[1] : "z"
+d = nz(str.tostring(bar_index)[1], "first")
+label.new(bar_index, 1, c + d)
+w = switch bar_index % 2
+    0 => str.tostring(close)[1]
+    => str.tostring(open)[1]
+label.new(bar_index, 2, w)
+=====
+// the history of a call that gives a string or a colour (T167) 7
+a = array.from(close, open)[1]
+plot(na(a) ? -1 : array.get(a, 0))
+plot(bar_index > 0 ? array.size(array.from(close)[1]) : 0)
+v = for i = 0 to 1
+    str.tostring(i + bar_index)[1]
+label.new(bar_index, 1, v)
+=====
+// the history of a call that gives a string or a colour (T167) 8
+type T
+    string s = "a"
+var T o = T.new("b")
+o.s := str.tostring(bar_index)
+label.new(bar_index, 1, o.s[1])
+g(x) =>
+    s = str.tostring(x)
+    s[1]
+label.new(bar_index, 1, g(bar_index))
+string k = str.tostring(bar_index)
+f(x) => k[1]
+label.new(bar_index, 1, f(1))
+=====
+// the history of a call that gives a string or a colour (T167) 9
+f(bool c) =>
+    if c
+        str.tostring(bar_index)
+q = f(bar_index % 2 == 0)[1]
+label.new(bar_index, 1, q)
+plot(na(q) ? 1 : 0)
+=====
+// the history of a call that gives a string or a colour (T167) 10
+f() => label.new(bar_index, 2, str.tostring(bar_index))
+if bar_index % 3 != 1
+    label.delete(f()[1])
+g(array<float> a) =>
+    b = array.copy(a)[1]
+    na(b) ? -1 : b.size()
+arr = array.new<float>(0)
+if bar_index > 2
+    arr.push(1)
+plot(g(arr))
+=====
+// the history of a call that gives a string or a colour (T167) 11
+var arr = array.new<float>(0)
+arr.push(bar_index)
+plot(array.size(array.copy(arr)[1]))
+=====
+// for in: for in over a call
+s = 0.0
+for x in array.from(1, 2)
+    w = close * x + bar_index
+    s += nz(w[1])
+for y in array.from(3, 4)
+    w = open * y
+    s += nz(w[1])
+plot(s)
+=====
+// for in: for in over a variable
+s = 0.0
+a = array.from(1, 2)
+for x in a
+    w = close * x + bar_index
+    s += nz(w[1])
+for y in a
+    w = open * y
+    s += nz(w[1])
+plot(s)
+=====
+// for in: for in then a declaration of the name after it
+s = 0.0
+for x in array.from(1, 2)
+    w = close * x + bar_index
+    s += nz(w[1])
+w = open * 3
+plot(s)
+plot(w)
+plot(w[1])
+=====
+// for in: var in for in bodies
+s = 0.0
+for x in array.from(1, 2)
+    var w = 0
+    w += 1
+    s += w
+for y in array.from(3, 4)
+    var w = 100
+    w += 1
+    s += w
+plot(s)
+=====
+// for in: tuple and once in for in bodies
+f() => [close, open]
+s = 0.0
+for x in array.from(1, 2)
+    [p, q] = f()
+    s += p + nz(q[1])
+    once
+        s += 1000
+for x in array.from(1, 2)
+    [p, r] = f()
+    s += nz(p[1]) + r
+plot(s)
+=====
+// for in: in a function and a block, with a switch
+f(a) =>
+    s = 0.0
+    for x in array.from(1, 2)
+        w = close * x + a
+        if x > 1
+            z = w[1]
+            s += nz(z)
+        switch x
+            1 =>
+                k = w
+                s += nz(k[1])
+    for y in array.from(1, 2)
+        w = open * y
+        s += nz(w[1])
+    s
+plot(f(1))
+if close > open
+    t = 0.0
+    for [i, x] in array.from(5, 6)
+        w = i + x + bar_index
+        t += nz(w[1])
+    for x in array.from(7)
+        w = x
+        t += nz(w[1])
+    label.new(bar_index, t, str.tostring(t))
+plot(f(2))
+=====
+// for in: a switch arm's name declared after it
+s = 0.0
+switch bar_index % 2
+    0 =>
+        t = close * 2
+        s += nz(t[1])
+t = open
+s += nz(t[1])
+plot(s)
+plot(t)
+=====
+// for in: loop ending a function
+f(a) =>
+    for x in array.from(1, 2)
+        w = close * x + a
+        nz(w[1])
+g(a) =>
+    for x in array.from(1, 2)
+        w = close * x + a
+    for x in array.from(3)
+        w = open
+        w + nz(w[1])
+plot(f(1))
+plot(g(2))
+=====
+// branch operators: c
+f(x) =>
+    if x > 100
+        time + 1
+    else
+        time > 5 ? x : -time
+plot(f(close))
+=====
+// branch operators: f
+f(x) =>
+    if x > 100
+        [close + 1, time + 1, close > open]
+    else
+        [x > 98 ? close : open, x > 98 ? time : time_close, true]
+[a, b, c] = f(close)
+plot(a)
+plot(b)
+plot(c ? 1 : 0)
+=====
+// helpers as values: a
+x = 0
+switch dayofweek
+    2 => x := 1
+    3 => x := 2
+    => x := 3
+plot(x)
+=====
+// helpers as values: b
+x = 0
+switch
+    dayofweek > 3 => x := 1
+    time + 1 > 5 and close > open => x := 2
+    => x := 3
+plot(x)
+=====
+// helpers as values: c
+x = 0
+switch hour + 1
+    10 => x := 1
+    => x := 3
+plot(x)
+=====
+// helpers as values: d
+x = 0
+switch time > 5 ? 1 : 2
+    1 => x := 1
+    => x := 3
+plot(x)
+=====
+// helpers as values: e
+x = switch dayofweek
+    2 => 1
+    dayofmonth => 4
+    => 3
+plot(x)
+=====
+// helpers as values: f
+x = 0
+for i = 0 to dayofweek
+    x += 1
+plot(x)
+for i = dayofweek - 1 to dayofweek
+    x += 1
+plot(x)
+i = 0
+while i < dayofweek
+    i += 1
+plot(i)
+=====
+// helpers as values: g
+x = 0
+if close > open
+    x := 5
+else if dayofweek > 3
+    x := 6
+else if hour + 1 > 3 ? true : false
+    x := 7
+plot(x)
+=====
+// names: adjustment: function local, within
+f(x) =>
+    adjustment = x * 2
+    y = str.length(adjustment.none)
+    adjustment + y
+plot(f(close))
+a = str.length(adjustment.none)
+plot(a)
+=====
+// names: adjustment: top, after
+adjustment = close * 2
+plot(adjustment + adjustment[1])
+a = str.length(adjustment.none)
+plot(a)
+=====
+// names: alert: function local, within
+f(x) =>
+    alert = x * 2
+    y = close
+    alert + y
+plot(f(close))
+a = close
+plot(a)
+alert("x")
+=====
+// names: alert: top, after
+alert = close * 2
+plot(alert + alert[1])
+a = close
+plot(a)
+alert("x")
+=====
+// names: array: function local, within
+f(x) =>
+    array = x * 2
+    y = array.from(1.5, 2).get(0)
+    array + y
+plot(f(close))
+a = array.from(1.5, 2).get(0)
+plot(a)
+=====
+// names: array: top, after
+array = close * 2
+plot(array + array[1])
+a = array.from(1.5, 2).get(0)
+plot(a)
+=====
+// names: barmerge: function local, within
+f(x) =>
+    barmerge = x * 2
+    y = close
+    barmerge + y
+plot(f(close))
+a = close
+plot(a)
+=====
+// names: barmerge: top, after
+barmerge = close * 2
+plot(barmerge + barmerge[1])
+a = close
+plot(a)
+=====
+// names: barstate: function local, within
+f(x) =>
+    barstate = x * 2
+    y = barstate.isfirst ? 1 : 2
+    barstate + y
+plot(f(close))
+a = barstate.isfirst ? 1 : 2
+plot(a)
+=====
+// names: barstate: top, after
+barstate = close * 2
+plot(barstate + barstate[1])
+a = barstate.isfirst ? 1 : 2
+plot(a)
+=====
+// names: chart: function local, within
+f(x) =>
+    chart = x * 2
+    y = color.r(chart.fg_color)
+    chart + y
+plot(f(close))
+a = color.r(chart.fg_color)
+plot(a)
+=====
+// names: chart: top, after
+chart = close * 2
+plot(chart + chart[1])
+a = color.r(chart.fg_color)
+plot(a)
+=====
+// names: color: function local, within
+f(x) =>
+    color = x * 2
+    y = color.r(color.red)
+    color + y
+plot(f(close))
+a = color.r(color.red)
+plot(a)
+plot(close, color = color.new(color.red, 30))
+=====
+// names: color: top, after
+color = close * 2
+plot(color + color[1])
+a = color.r(color.red)
+plot(a)
+plot(close, color = color.new(color.red, 30))
+=====
+// names: currency: function local, within
+f(x) =>
+    currency = x * 2
+    y = str.length(currency.USD)
+    currency + y
+plot(f(close))
+a = str.length(currency.USD)
+plot(a)
+=====
+// names: currency: top, after
+currency = close * 2
+plot(currency + currency[1])
+a = str.length(currency.USD)
+plot(a)
+=====
+// names: dayofweek: function local, within
+f(x) =>
+    dayofweek = x * 2
+    y = dayofweek.monday
+    dayofweek + y
+plot(f(close))
+a = dayofweek.monday
+plot(a)
+=====
+// names: dayofweek: top, after
+dayofweek = close * 2
+plot(dayofweek + dayofweek[1])
+a = dayofweek.monday
+plot(a)
+=====
+// names: display: function local, within
+f(x) =>
+    display = x * 2
+    y = close
+    display + y
+plot(f(close))
+a = close
+plot(a)
+plot(close, display = display.none)
+=====
+// names: display: top, after
+display = close * 2
+plot(display + display[1])
+a = close
+plot(a)
+plot(close, display = display.none)
+=====
+// names: dividends: function local, within
+f(x) =>
+    dividends = x * 2
+    y = close
+    dividends + y
+plot(f(close))
+a = close
+plot(a)
+=====
+// names: dividends: top, after
+dividends = close * 2
+plot(dividends + dividends[1])
+a = close
+plot(a)
+=====
+// names: earnings: function local, within
+f(x) =>
+    earnings = x * 2
+    y = close
+    earnings + y
+plot(f(close))
+a = close
+plot(a)
+=====
+// names: earnings: top, after
+earnings = close * 2
+plot(earnings + earnings[1])
+a = close
+plot(a)
+=====
+// names: extend: function local, within
+f(x) =>
+    extend = x * 2
+    y = str.length(extend.none)
+    extend + y
+plot(f(close))
+a = str.length(extend.none)
+plot(a)
+=====
+// names: extend: top, after
+extend = close * 2
+plot(extend + extend[1])
+a = str.length(extend.none)
+plot(a)
+=====
+// names: font: function local, within
+f(x) =>
+    font = x * 2
+    y = str.length(font.family_default)
+    font + y
+plot(f(close))
+a = str.length(font.family_default)
+plot(a)
+=====
+// names: font: top, after
+font = close * 2
+plot(font + font[1])
+a = str.length(font.family_default)
+plot(a)
+=====
+// names: footprint: function local, within
+f(x) =>
+    footprint = x * 2
+    y = close
+    footprint + y
+plot(f(close))
+a = close
+plot(a)
+=====
+// names: footprint: top, after
+footprint = close * 2
+plot(footprint + footprint[1])
+a = close
+plot(a)
+=====
+// names: format: function local, within
+f(x) =>
+    format = x * 2
+    y = str.length(str.tostring(close, format.mintick))
+    format + y
+plot(f(close))
+a = str.length(str.tostring(close, format.mintick))
+plot(a)
+=====
+// names: format: top, after
+format = close * 2
+plot(format + format[1])
+a = str.length(str.tostring(close, format.mintick))
+plot(a)
+=====
+// names: hline: function local, within
+f(x) =>
+    hline = x * 2
+    y = close
+    hline + y
+plot(f(close))
+a = close
+plot(a)
+hline(3)
+=====
+// names: hline: top, after
+hline = close * 2
+plot(hline + hline[1])
+a = close
+plot(a)
+hline(3)
+=====
+// names: input: function local, within
+f(x) =>
+    input = x * 2
+    y = input.int(3)
+    input + y
+plot(f(close))
+a = input.int(3)
+plot(a)
+=====
+// names: input: top, after
+input = close * 2
+plot(input + input[1])
+a = input.int(3)
+plot(a)
+=====
+// names: label: function local, within
+f(x) =>
+    label = x * 2
+    y = str.length(label.style_label_down)
+    label + y
+plot(f(close))
+a = str.length(label.style_label_down)
+plot(a)
+label.new(bar_index, 1, "x")
+=====
+// names: label: top, after
+label = close * 2
+plot(label + label[1])
+a = str.length(label.style_label_down)
+plot(a)
+label.new(bar_index, 1, "x")
+=====
+// names: linefill: function local, within
+f(x) =>
+    linefill = x * 2
+    y = close
+    linefill + y
+plot(f(close))
+a = close
+plot(a)
+=====
+// names: linefill: top, after
+linefill = close * 2
+plot(linefill + linefill[1])
+a = close
+plot(a)
+=====
+// names: location: function local, within
+f(x) =>
+    location = x * 2
+    y = str.length(location.abovebar)
+    location + y
+plot(f(close))
+a = str.length(location.abovebar)
+plot(a)
+=====
+// names: location: top, after
+location = close * 2
+plot(location + location[1])
+a = str.length(location.abovebar)
+plot(a)
+=====
+// names: log: function local, within
+f(x) =>
+    log = x * 2
+    y = close
+    log + y
+plot(f(close))
+a = close
+plot(a)
+log.info("x")
+=====
+// names: log: top, after
+log = close * 2
+plot(log + log[1])
+a = close
+plot(a)
+log.info("x")
+=====
+// names: map: function local, within
+f(x) =>
+    map = x * 2
+    y = map.new<string, float>().size()
+    map + y
+plot(f(close))
+a = map.new<string, float>().size()
+plot(a)
+=====
+// names: map: top, after
+map = close * 2
+plot(map + map[1])
+a = map.new<string, float>().size()
+plot(a)
+=====
+// names: math: function local, within
+f(x) =>
+    math = x * 2
+    y = math.max(close, 3)
+    math + y
+plot(f(close))
+a = math.max(close, 3)
+plot(a)
+=====
+// names: math: top, after
+math = close * 2
+plot(math + math[1])
+a = math.max(close, 3)
+plot(a)
+=====
+// names: matrix: function local, within
+f(x) =>
+    matrix = x * 2
+    y = matrix.new<float>(2, 2, 1.0).rows()
+    matrix + y
+plot(f(close))
+a = matrix.new<float>(2, 2, 1.0).rows()
+plot(a)
+=====
+// names: matrix: top, after
+matrix = close * 2
+plot(matrix + matrix[1])
+a = matrix.new<float>(2, 2, 1.0).rows()
+plot(a)
+=====
+// names: order: function local, within
+f(x) =>
+    order = x * 2
+    y = order.ascending == order.descending ? 1 : 2
+    order + y
+plot(f(close))
+a = order.ascending == order.descending ? 1 : 2
+plot(a)
+=====
+// names: order: top, after
+order = close * 2
+plot(order + order[1])
+a = order.ascending == order.descending ? 1 : 2
+plot(a)
+=====
+// names: plot: function local, within
+f(x) =>
+    plot = x * 2
+    y = close
+    plot + y
+plot(f(close))
+a = close
+plot(a)
+plot(close)
+=====
+// names: plot: top, after
+plot = close * 2
+plot(plot + plot[1])
+a = close
+plot(a)
+plot(close)
+=====
+// names: polyline: function local, within
+f(x) =>
+    polyline = x * 2
+    y = close
+    polyline + y
+plot(f(close))
+a = close
+plot(a)
+=====
+// names: polyline: top, after
+polyline = close * 2
+plot(polyline + polyline[1])
+a = close
+plot(a)
+=====
+// names: position: function local, within
+f(x) =>
+    position = x * 2
+    y = str.length(position.top_right)
+    position + y
+plot(f(close))
+a = str.length(position.top_right)
+plot(a)
+=====
+// names: position: top, after
+position = close * 2
+plot(position + position[1])
+a = str.length(position.top_right)
+plot(a)
+=====
+// names: scale: function local, within
+f(x) =>
+    scale = x * 2
+    y = close
+    scale + y
+plot(f(close))
+a = close
+plot(a)
+=====
+// names: scale: top, after
+scale = close * 2
+plot(scale + scale[1])
+a = close
+plot(a)
+=====
+// names: session: function local, within
+f(x) =>
+    session = x * 2
+    y = session.ismarket ? 1 : 2
+    session + y
+plot(f(close))
+a = session.ismarket ? 1 : 2
+plot(a)
+plot(session.isfirstbar ? 1 : 0)
+=====
+// names: session: top, after
+session = close * 2
+plot(session + session[1])
+a = session.ismarket ? 1 : 2
+plot(a)
+plot(session.isfirstbar ? 1 : 0)
+=====
+// names: settlement_as_close: function local, within
+f(x) =>
+    settlement_as_close = x * 2
+    y = close
+    settlement_as_close + y
+plot(f(close))
+a = close
+plot(a)
+=====
+// names: settlement_as_close: top, after
+settlement_as_close = close * 2
+plot(settlement_as_close + settlement_as_close[1])
+a = close
+plot(a)
+=====
+// names: shape: function local, within
+f(x) =>
+    shape = x * 2
+    y = str.length(shape.circle)
+    shape + y
+plot(f(close))
+a = str.length(shape.circle)
+plot(a)
+plotshape(close > open, style = shape.circle, location = location.abovebar, size = size.tiny)
+=====
+// names: shape: top, after
+shape = close * 2
+plot(shape + shape[1])
+a = str.length(shape.circle)
+plot(a)
+plotshape(close > open, style = shape.circle, location = location.abovebar, size = size.tiny)
+=====
+// names: size: function local, within
+f(x) =>
+    size = x * 2
+    y = str.length(size.tiny)
+    size + y
+plot(f(close))
+a = str.length(size.tiny)
+plot(a)
+=====
+// names: size: top, after
+size = close * 2
+plot(size + size[1])
+a = str.length(size.tiny)
+plot(a)
+=====
+// names: splits: function local, within
+f(x) =>
+    splits = x * 2
+    y = close
+    splits + y
+plot(f(close))
+a = close
+plot(a)
+=====
+// names: splits: top, after
+splits = close * 2
+plot(splits + splits[1])
+a = close
+plot(a)
+=====
+// names: str: function local, within
+f(x) =>
+    str = x * 2
+    y = str.length(str.tostring(close))
+    str + y
+plot(f(close))
+a = str.length(str.tostring(close))
+plot(a)
+=====
+// names: str: top, after
+str = close * 2
+plot(str + str[1])
+a = str.length(str.tostring(close))
+plot(a)
+=====
+// names: strategy: function local, within
+f(x) =>
+    strategy = x * 2
+    y = close
+    strategy + y
+plot(f(close))
+a = close
+plot(a)
+=====
+// names: strategy: top, after
+strategy = close * 2
+plot(strategy + strategy[1])
+a = close
+plot(a)
+=====
+// names: syminfo: function local, within
+f(x) =>
+    syminfo = x * 2
+    y = str.length(syminfo.ticker)
+    syminfo + y
+plot(f(close))
+a = str.length(syminfo.ticker)
+plot(a)
+=====
+// names: syminfo: top, after
+syminfo = close * 2
+plot(syminfo + syminfo[1])
+a = str.length(syminfo.ticker)
+plot(a)
+=====
+// names: ta: function local, within
+f(x) =>
+    ta = x * 2
+    y = ta.sma(close, 3)
+    ta + y
+plot(f(close))
+a = ta.sma(close, 3)
+plot(a)
+=====
+// names: ta: top, after
+ta = close * 2
+plot(ta + ta[1])
+a = ta.sma(close, 3)
+plot(a)
+=====
+// names: text: function local, within
+f(x) =>
+    text = x * 2
+    y = str.length(text.align_left)
+    text + y
+plot(f(close))
+a = str.length(text.align_left)
+plot(a)
+=====
+// names: text: top, after
+text = close * 2
+plot(text + text[1])
+a = str.length(text.align_left)
+plot(a)
+=====
+// names: timeframe: function local, within
+f(x) =>
+    timeframe = x * 2
+    y = str.length(timeframe.period)
+    timeframe + y
+plot(f(close))
+a = str.length(timeframe.period)
+plot(a)
+=====
+// names: timeframe: top, after
+timeframe = close * 2
+plot(timeframe + timeframe[1])
+a = str.length(timeframe.period)
+plot(a)
+=====
+// names: volume_row: function local, within
+f(x) =>
+    volume_row = x * 2
+    y = close
+    volume_row + y
+plot(f(close))
+a = close
+plot(a)
+=====
+// names: volume_row: top, after
+volume_row = close * 2
+plot(volume_row + volume_row[1])
+a = close
+plot(a)
+=====
+// names: xloc: function local, within
+f(x) =>
+    xloc = x * 2
+    y = str.length(xloc.bar_index)
+    xloc + y
+plot(f(close))
+a = str.length(xloc.bar_index)
+plot(a)
+=====
+// names: xloc: top, after
+xloc = close * 2
+plot(xloc + xloc[1])
+a = str.length(xloc.bar_index)
+plot(a)
+=====
+// names: yloc: function local, within
+f(x) =>
+    yloc = x * 2
+    y = str.length(yloc.price)
+    yloc + y
+plot(f(close))
+a = str.length(yloc.price)
+plot(a)
+=====
+// names: yloc: top, after
+yloc = close * 2
+plot(yloc + yloc[1])
+a = str.length(yloc.price)
+plot(a)
+=====
+// for in: a var and a plain variable of one name
+s = 0.0
+for x in array.from(1, 2)
+    var w = 0.0
+    w += x
+    s += nz(w[1])
+for y in array.from(3, 4)
+    w = open * y
+    s += nz(w[1])
+for [i, y] in array.from(3, 4)
+    var w = 9.0
+    w += 1
+    s += w
+plot(s)
+=====
+// the frame: chart, a parameter keeps the frame
+g() => close * 2
+f(x) =>
+    h = 0.0
+    if high > high[1]
+        h := g()
+    bar_index
+plot(f(1))
+=====
+// the frame: chart, an argument keeps the frame
+g(x) => close * x
+f() =>
+    h = 0.0
+    if high > high[1]
+        h := g(2)
+    bar_index
+plot(f())
+=====
+// the frame: chart, a compound assignment keeps the frame
+g() => close * 2
+f() =>
+    h = 0.0
+    if high > high[1]
+        h += g()
+    bar_index
+plot(f())
+=====
+// bounds: one bound
+count(x) =>
+    var n = 0
+    n += 1
+    n + x
+s = 0
+for i = 0 to count(1) % 3
+    s += 1
+plot(s)
+=====
+// bounds: two bounds
+count(x) =>
+    var n = 0
+    n += 1
+    n + x
+s = 0
+for i = 0 to count(1) % 3
+    s += 1
+for i = 0 to count(1) % 3
+    s += 10
+plot(s)
+=====
+// bounds: a bound and a call elsewhere
+count(x) =>
+    var n = 0
+    n += 1
+    n + x
+s = 0
+for i = 0 to count(1) % 3
+    s += 1
+plot(s)
+plot(count(1))
+=====
+// bounds: a from
+count(x) =>
+    var n = 0
+    n += 1
+    n + x
+s = 0
+for i = count(1) % 3 to 4
+    s += 1
+for i = count(1) % 3 to 4 by count(1) % 2 + 1
+    s += 100
+plot(s)
+=====
+// bounds: a history in it
+prev(x) => nz(x[1], 2) + 1
+s = 0
+for i = 0 to prev(bar_index) % 3
+    s += 1
+for i = 0 to prev(bar_index * 2) % 3
+    s += 10
+plot(s)
+=====
+// bounds: a ta in it
+avg(x) => ta.cum(x)
+s = 0
+for i = 0 to avg(1) % 3
+    s += 1
+for i = 0 to avg(1) % 3
+    s += 10
+plot(s)
+=====
+// bounds: a local of the function named like a global
+v = 5
+count(x) =>
+    v = x + 1
+    v
+s = 0
+for i = 0 to count(1) % 3
+    s += 1
+plot(s)
+plot(v)
+plot(v[1])
+=====
+// bounds: a function with a parameter named as a variable
+x = close
+count(x) =>
+    y = x + 1
+    y[1]
+s = 0
+for i = 0 to int(nz(count(1))) % 3
+    s += 1
+plot(s)
+plot(x)
+=====
+// bounds: a plain function
+half(x) => x / 2
+s = 0
+for i = 0 to int(half(bar_index)) % 4
+    s += 1
+plot(s)
+=====
+// bounds: written, value
+count(x) =>
+    var n = 0
+    n += x
+    n
+s = for i = 0 to count(1) % 3
+    i
+plot(s)
+=====
+// bounds: written, statement in an arm
+count(x) =>
+    var n = 0
+    n += x
+    n
+s = switch
+    close > open =>
+        k = 0
+        for i = 0 to count(1) % 3
+            k += 1
+        k
+    => 1
+plot(s)
+=====
+// bounds: written, in an if, a for, a while, a for in
+count(x) =>
+    var n = 0
+    n += x
+    n
+s = 0
+if close > open
+    for i = 0 to count(1) % 3
+        s += 1
+        for j = 0 to count(1) % 2
+            s += 10
+for x in array.from(1, 2)
+    for i = 0 to count(1) % 3
+        s += 1
+plot(s)
+=====
+// bounds: written, no arguments, two functions
+one() =>
+    var n = 0
+    n += 1
+    n
+two() =>
+    var n = 0
+    n += 2
+    n
+s = 0
+for i = one() % 2 to two() % 3
+    s += 1
+for i = one() % 2 to two() % 3
+    s += 1
+plot(s)
+=====
+// bounds: written, in a function, no arguments
+one() =>
+    var n = 0
+    n += 1
+    n
+f(x) =>
+    s = 0
+    for i = one() % 2 to 3
+        s += 1
+    for i = one() % 2 to 3
+        s += 10
+    s + x
+plot(f(1))
+plot(f(2))
+=====
+// bounds: written, in a function without parameters, one with
+count(x) =>
+    var n = 0
+    n += x
+    n
+f() =>
+    s = 0
+    for i = count(1) % 2 to 3
+        s += 1
+    for i = count(1) % 2 to 3
+        s += 10
+    s
+plot(f())
+plot(f())

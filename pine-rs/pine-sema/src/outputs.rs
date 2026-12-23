@@ -502,7 +502,7 @@ impl Lowering {
     ) -> Option<(&'static str, &'static str)> {
         let name = callee_name(e)?;
         let ns = name.split('.').next()?;
-        if self.lookup(ns).is_some() {
+        if self.hides(ns) {
             return None;
         }
         drawing_constant(&name)
@@ -732,9 +732,7 @@ impl Lowering {
             return Ok(None);
         };
         let name = callee_name(callee);
-        if !matches!(name.as_deref(), Some("label.new" | "label.copy"))
-            || self.lookup("label").is_some()
-        {
+        if !matches!(name.as_deref(), Some("label.new" | "label.copy")) || self.hides("label") {
             if factory_inside(init, false) {
                 return Err(unsupported(
                     "label.new()/label.copy() inside a var initialiser",
@@ -784,6 +782,9 @@ impl Lowering {
     fn label_receiver(&self, object: &ast::Expr, method: &str) -> Option<bool> {
         match &object.pinets_node().kind {
             ExprKind::Ident { name, .. } => {
+                if !self.hides(name) {
+                    return None;
+                }
                 let binding = self.lookup(name)?;
                 // `for l in ls`: `l.delete()`, but `$.drawingOrNa(l).set_x(v)`.
                 let local = matches!(binding, crate::lower::Binding::Local { .. });
@@ -801,7 +802,7 @@ impl Lowering {
                 // `ls.shift().delete()`; `array.shift(ls).delete()` is safe.
                 Some(
                     callee_name(callee)
-                        .is_none_or(|n| self.lookup(n.split('.').next().unwrap_or("")).is_some()),
+                        .is_none_or(|n| self.hides(n.split('.').next().unwrap_or(""))),
                 )
             }
             _ => None,
@@ -843,7 +844,7 @@ impl Lowering {
             return false;
         }
         let namespace = matches!(&object.pinets_node().kind,
-            ExprKind::Ident { name, .. } if name == "label" && self.lookup(name).is_none());
+            ExprKind::Ident { name, .. } if name == "label" && !self.hides(name));
         namespace || self.label_receiver(object, property).is_some()
     }
 
@@ -986,7 +987,7 @@ impl Lowering {
         let is_all = |a: &ast::Arg| {
             a.name.is_none()
                 && callee_name(a.value.pinets_node()).as_deref() == Some("label.all")
-                && self.lookup("label").is_none()
+                && !self.hides("label")
         };
         if name == "array.size" && args.len() == 1 && is_all(&args[0]) {
             let site = self.site("label.all", String::new(), vec!["id"], e.pos.line);
@@ -1034,8 +1035,7 @@ impl Lowering {
                 return Ok(true);
             }
         }
-        if self.lookup(name.split('.').next().unwrap_or("")).is_some() || self.funcs.declared(&name)
-        {
+        if self.hides(name.split('.').next().unwrap_or("")) || self.funcs.declared(&name) {
             return Ok(false);
         }
         if let Some((call, _)) = self.output_call(&name, args, e.pos, line)? {

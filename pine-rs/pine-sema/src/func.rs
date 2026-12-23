@@ -92,6 +92,8 @@ pub(crate) struct Functions {
     /// specialisation's (`name$typeN`), whose calls resolve on their own.
     pub instance: u32,
     specs: HashMap<(String, String), Spec>,
+    /// The functions called in the header of a `for`.
+    in_bounds: HashMap<(String, u32), InBounds>,
     /// The lowered functions (`None` while a body is being lowered).
     lowered: Vec<Option<Function>>,
     /// Each function's frame slots.
@@ -130,6 +132,29 @@ impl Functions {
             || self.declared.get(name).is_some_and(|d| d.method)
     }
 
+    /// The numbers of the calls in the headers of `for`s.
+    pub fn bounds(&self) -> Vec<u32> {
+        let mut calls: Vec<u32> = self.in_bounds.values().map(|c| c.call).collect();
+        calls.sort_unstable();
+        calls
+    }
+
+    /// Whether a lowered function makes a request, itself or through others.
+    fn waits(&self, f: u32) -> bool {
+        let mut found = false;
+        if let Some(f) = &self.lowered[f as usize] {
+            crate::irwalk::body(&f.body, &mut |e| {
+                found = found
+                    || match e {
+                        Expr::Request { .. } => true,
+                        Expr::CallUser { func, .. } => self.waits(*func),
+                        _ => false,
+                    }
+            });
+        }
+        found
+    }
+
     /// Adds a slot to function `f`'s frame; returns its index there.
     pub fn own_slot(&mut self, f: u32, slot: u32) -> u32 {
         let list = &mut self.slots[f as usize];
@@ -145,6 +170,15 @@ impl Functions {
     }
 }
 
+/// A function called in the header of a `for`: the compiled one, the number all
+/// those calls share, whether it has parameters and reads what one was before.
+struct InBounds {
+    func: u32,
+    call: u32,
+    params: bool,
+    past: bool,
+}
+
 /// A lowered call.
 pub(crate) struct Call {
     pub expr: Expr,
@@ -156,6 +190,7 @@ pub(crate) struct Call {
 struct Saved {
     scopes: Vec<Scope>,
     no_records: bool,
+    in_bounds: bool,
     in_loop: bool,
     tuple_types: Option<Vec<Vec<Ty>>>,
     statement_arms: u32,
@@ -167,6 +202,7 @@ struct Saved {
     bare_records: bool,
     return_expr: bool,
     new_args_twice: bool,
+    lazy_calls: u32,
     string_vars: HashMap<String, bool>,
     current: Option<u32>,
     cx: Option<FuncCx>,
@@ -472,8 +508,12 @@ impl Lowering {
             .unzip();
         let plan = self.call_plan(e.pos);
         let spec = self.specialize((name, instance), &declared, types, plan, e.pos)?;
-        let call = self.funcs.calls;
-        self.funcs.calls += 1;
+        let call = if self.in_bounds {
+            self.call_in_bounds((name, instance), spec.func, e.pos)?
+        } else {
+            self.funcs.calls += 1;
+            self.funcs.calls - 1
+        };
         let frame = self.frames_on.then(|| self.source_frame(e.pos.line));
         Ok(Call {
             expr: Expr::CallUser {
@@ -485,6 +525,61 @@ impl Lowering {
             ty: spec.ty,
             tuple: spec.tuple,
         })
+    }
+
+    /// The number of a call in the header of a `for`. The generated JavaScript
+    /// has `$.get(f, 0)(x)` there, not `$.call`: the function runs in its
+    /// caller's frame, so every such call of it on a path has the same
+    /// variables, and what it promises is not waited for (§4 T173). Arguments
+    /// are kept by their place, `$argument_0`: those of two functions in one
+    /// frame are the same.
+    fn call_in_bounds(
+        &mut self,
+        function: (&str, u32),
+        func: u32,
+        pos: Pos,
+    ) -> Result<u32, CompileError> {
+        if self.funcs.waits(func) {
+            return Err(unsupported(
+                "request.security() in a function called in the bounds of a loop",
+                pos,
+            ));
+        }
+        let f = self.funcs.lowered[func as usize].as_ref().expect("lowered");
+        let params = !f.params.is_empty();
+        let past = f.params.iter().any(|s| self.slots[*s as usize].history > 0);
+        let caller = self
+            .funcs
+            .cx
+            .as_ref()
+            .is_some_and(|cx| !cx.params.is_empty());
+        let mut others = self.funcs.in_bounds.values().filter(|o| o.func != func);
+        if params && (caller || others.any(|o| o.params && (o.past || past))) {
+            return Err(unsupported(
+                "a function that writes over another's arguments from the bounds of a loop",
+                pos,
+            ));
+        }
+        let key = (function.0.to_string(), function.1);
+        match self.funcs.in_bounds.get(&key) {
+            Some(known) if known.func == func => Ok(known.call),
+            Some(_) => Err(unsupported(
+                "a function called in the bounds of loops with values of different types",
+                pos,
+            )),
+            None => {
+                let call = self.funcs.calls;
+                self.funcs.calls += 1;
+                let entry = InBounds {
+                    func,
+                    call,
+                    params,
+                    past,
+                };
+                self.funcs.in_bounds.insert(key, entry);
+                Ok(call)
+            }
+        }
     }
 
     /// An argument whose root is `and`/`or` (§4 T75, probe): the history
@@ -568,7 +663,7 @@ impl Lowering {
         if instance != 0 {
             signature.push_str(&format!(" ${instance}"));
         }
-        let key = (name.to_string(), signature);
+        let key = (name.to_string(), signature.clone());
         if let Some(spec) = self.funcs.specs.get(&key) {
             return Ok(spec.clone());
         }
@@ -589,7 +684,11 @@ impl Lowering {
         let cx = self.leave_function(saved);
         self.funcs.active.pop();
         let (body, params, ty, tuple) = result?;
+        let decl = &declared.decl.name.pos;
         self.funcs.lowered[func as usize] = Some(Function {
+            waits: false,
+            written: (decl.line, decl.column, instance),
+            signature,
             name: name.split('#').next().unwrap_or(name).to_string(),
             slots: self.funcs.slots[func as usize].clone(),
             params,
@@ -629,8 +728,27 @@ impl Lowering {
             self.funcs.lowered.len(),
             self.ta_states,
             self.udts.infos.len(),
+            self.requests.len(),
         );
         for (name, declared) in uncalled {
+            // The rules of requests cover it too: a drawing in the arguments
+            // of one is CE10057 (`slices::check` sees the called ones).
+            if self.drawings {
+                let mut request = None;
+                crate::walk::expressions(&declared.decl.body, &mut |e| {
+                    if let ExprKind::Call { callee, .. } = &e.kind {
+                        if self.is_security(callee) {
+                            request = request.or(Some(e.pos));
+                        }
+                    }
+                });
+                if let Some(pos) = request {
+                    refused = Err(unsupported(
+                        "request.security() in a function nothing calls, beside drawings",
+                        pos,
+                    ));
+                }
+            }
             let types = declared
                 .decl
                 .params
@@ -685,6 +803,7 @@ impl Lowering {
         self.funcs.calls = kept.4;
         self.funcs.lowered.truncate(kept.5);
         self.ta_states = kept.6;
+        self.requests.truncate(kept.8);
         debug_assert_eq!(self.udts.infos.len(), kept.7);
         if self.sandbox.is_some() {
             return Ok(());
@@ -696,6 +815,7 @@ impl Lowering {
         Saved {
             scopes: std::mem::replace(&mut self.scopes, vec![declared.globals.clone()]),
             no_records: std::mem::replace(&mut self.no_records, false),
+            in_bounds: std::mem::replace(&mut self.in_bounds, false),
             in_loop: std::mem::replace(&mut self.in_loop, false),
             tuple_types: self.tuple_types.take(),
             statement_arms: std::mem::replace(&mut self.statement_arms, 0),
@@ -707,6 +827,7 @@ impl Lowering {
             bare_records: std::mem::replace(&mut self.bare_records, false),
             return_expr: std::mem::replace(&mut self.funcs.return_expr, false),
             new_args_twice: std::mem::replace(&mut self.new_args_twice, false),
+            lazy_calls: std::mem::replace(&mut self.lazy_calls, 0),
             string_vars: std::mem::replace(&mut self.string_vars, declared.string_vars.clone()),
             current: self.funcs.current.replace(func),
             cx: self.funcs.cx.replace(FuncCx::default()),
@@ -716,6 +837,7 @@ impl Lowering {
     fn leave_function(&mut self, saved: Saved) -> FuncCx {
         self.scopes = saved.scopes;
         self.no_records = saved.no_records;
+        self.in_bounds = saved.in_bounds;
         self.in_loop = saved.in_loop;
         self.tuple_types = saved.tuple_types;
         self.statement_arms = saved.statement_arms;
@@ -727,6 +849,7 @@ impl Lowering {
         self.bare_records = saved.bare_records;
         self.funcs.return_expr = saved.return_expr;
         self.new_args_twice = saved.new_args_twice;
+        self.lazy_calls = saved.lazy_calls;
         self.string_vars = saved.string_vars;
         self.funcs.current = saved.current;
         std::mem::replace(&mut self.funcs.cx, saved.cx).unwrap_or_default()
@@ -1083,16 +1206,6 @@ impl Lowering {
                 node.pos,
             ));
         }
-        if nested {
-            if let ExprKind::Ident { name, .. } = &node.kind {
-                if self.lookup(name).is_none() && crate::lower::is_helper(name) {
-                    return Err(unsupported(
-                        format!("the built-in \"{name}\" as a function's branch value"),
-                        node.pos,
-                    ));
-                }
-            }
-        }
         let saved = std::mem::replace(&mut self.funcs.return_expr, !nested);
         let tuple = self.returned_tuple_call(node, Cx::STATEMENT);
         self.funcs.return_expr = saved;
@@ -1167,7 +1280,7 @@ impl Lowering {
             // Lowered once to learn what it returns: only for a function
             // whose last statement is a tuple or such a call.
             let declared = self.funcs.declared.get(&target.0).cloned();
-            if !declared.is_some_and(|d| self.ends_in_tuple(&d.decl, 0)) {
+            if !declared.is_some_and(|d| self.ends_lazy_calls(&d.decl, 0)) {
                 return Ok(None);
             }
             let call = self.user_call(node, target, args, cx)?;
@@ -1191,7 +1304,7 @@ impl Lowering {
     }
 
     /// Whether a function returns a tuple, from what it ends in.
-    fn ends_in_tuple(&self, f: &ast::FunctionDecl, depth: u32) -> bool {
+    fn ends_lazy_calls(&self, f: &ast::FunctionDecl, depth: u32) -> bool {
         fn tail<'a>(stmts: &'a [ast::Stmt], out: &mut Vec<&'a ast::Expr>) {
             match stmts.last().map(|s| &s.kind) {
                 Some(AstStmt::Expr(e)) => out.push(e.pinets_node()),
@@ -1211,7 +1324,7 @@ impl Lowering {
                     return false;
                 };
                 if let Some(d) = self.funcs.declared.get(&name) {
-                    return depth < 8 && self.ends_in_tuple(&d.decl, depth + 1);
+                    return depth < 8 && self.ends_lazy_calls(&d.decl, depth + 1);
                 }
                 name == "ta.vwap" && args.len() == 3
                     || pine_std::ta::function(&name)
@@ -1274,10 +1387,11 @@ impl Lowering {
             return Ok(None);
         }
         let (offset, need) = self.offset(index, 5000, pos.line, Cx::STATEMENT)?;
-        let (record, temp) = self.record(Expr::Read {
+        let current = Expr::Read {
             slot,
             offset: Offset::Const(0.0),
-        });
+        };
+        let (record, temp) = self.record(current, true);
         self.need_history(record, need);
         tails.types.push(ty);
         Ok(Some(Expr::RecordRead {

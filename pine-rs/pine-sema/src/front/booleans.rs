@@ -76,6 +76,9 @@ pub struct Notes {
     pub empty_strings: HashSet<Id>,
     /// `_stockObjectField`: the field accesses that check their object.
     pub guards: HashSet<Id>,
+    /// `_stockRequestMerge`: how the value of a `request.security` call is
+    /// merged into the chart's types.
+    pub merges: HashMap<Id, String>,
 }
 
 struct Diagnostic {
@@ -2152,19 +2155,24 @@ impl Booleans<'_> {
         // `_stockRequestMerge`: a request's bool and string values merge as
         // such (na is `false`, `""`).
         if let Some(requested) = self.security_value(Some(id)) {
-            let fields = match self.tuple_fields(Some(requested), scope) {
-                Some(fields) => fields,
-                None => vec![self.request_field(requested, scope)],
+            let slot = |field: &Typed| match field {
+                Some(f) if f.is("bool") => '1',
+                Some(f) if f.is("string") => 's',
+                _ => '0',
             };
-            if let Some(field) = fields
-                .iter()
-                .flatten()
-                .find(|f| f.is("bool") || f.is("string"))
-            {
-                return Err(Fail::Unsupported(
-                    format!("request.security() of a {} value", field.ty),
-                    at_callee.unwrap_or_default(),
-                ));
+            let merge = match self.tuple_fields(Some(requested), scope) {
+                Some(fields) => {
+                    let slots: String = fields.iter().map(slot).collect();
+                    slots.contains(['1', 's']).then_some(slots)
+                }
+                None => match slot(&self.request_field(requested, scope)) {
+                    '1' => Some("bool".into()),
+                    's' => Some("string".into()),
+                    _ => None,
+                },
+            };
+            if let Some(merge) = merge {
+                self.notes.merges.insert(id, merge);
             }
         }
         Ok(())

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! `request.security()` end to end (M3, phase A): the snippets of
-//! `m3a-cases.txt` give what the JavaScript engine gave for them
-//! (`m3a-cases.json`, written by `tools/pin-m3.mjs`), with the same reads,
-//! each made once, over the host's protocol; and again with every call kept
-//! in the slices (`--keep-calls`).
+//! `request.security()` end to end (M3): the snippets of `m3a-cases.txt`
+//! (phase A) and `m3b-cases.txt` (every position; bools, texts, colours) give
+//! what the JavaScript engine gave for them (`*.json`, written by
+//! `tools/pin-m3.mjs`), with the same reads, each made once, over the host's
+//! protocol; and again with every call kept in the slices (`--keep-calls`).
 
 use std::io::{BufRead, BufReader, Write};
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
@@ -131,8 +131,11 @@ fn text(v: &Value) -> String {
     }
 }
 
-fn replay(args: &[&str]) {
-    let pinned: Value = serde_json::from_str(include_str!("m3a-cases.json")).expect("cases");
+const PHASE_A: &str = include_str!("m3a-cases.json");
+const PHASE_B: &str = include_str!("m3b-cases.json");
+
+fn replay(cases: &str, args: &[&str]) {
+    let pinned: Value = serde_json::from_str(cases).expect("cases");
     let cases = pinned["cases"].as_array().expect("cases");
     let mut host = Host::start(args);
     let mut failures = Vec::new();
@@ -180,19 +183,25 @@ fn replay(args: &[&str]) {
 
 #[test]
 fn the_requests_give_what_the_javascript_engine_gives() {
-    replay(&[]);
+    replay(PHASE_A, &[]);
+}
+
+#[test]
+fn and_in_every_position() {
+    replay(PHASE_B, &[]);
 }
 
 #[test]
 fn and_with_every_call_kept_in_the_slices() {
-    replay(&["--keep-calls"]);
+    replay(PHASE_A, &["--keep-calls"]);
+    replay(PHASE_B, &["--keep-calls"]);
 }
 
 /// A script that takes more memory than the process may have ends it with an
 /// answer.
 #[test]
 fn too_much_memory_ends_the_process() {
-    let pinned: Value = serde_json::from_str(include_str!("m3a-cases.json")).expect("cases");
+    let pinned: Value = serde_json::from_str(PHASE_A).expect("cases");
     let mut host = Host::start(&["--memory-limit", "64"]);
     let source = "//@version=6\nindicator(\"t\")\nvar a = array.new<string>()\nfor i = 0 to 400\n    a.push(str.repeat(\"abcdefgh\", 5000) + str.tostring(i + bar_index * 1000))\nplot(a.size())\n";
     let run = host.run(&pinned, source);
@@ -204,29 +213,74 @@ fn too_much_memory_ends_the_process() {
     assert_eq!(host.child.wait().expect("an end").code(), Some(3));
 }
 
-/// What phase A leaves to the JavaScript engine.
+/// What is left to the JavaScript engine.
 #[test]
 fn refused_so_far() {
     for (body, message) in [
+        // The bounds and the conditions of loops: a promise there (R43).
         (
-            "if close > 1\n    x = request.security(\"X\", \"D\", close)",
-            "request.security() inside a block at 4:9",
+            "for i = 0 to int(request.security(\"X\", \"D\", close))\n    x = i",
+            "request.security() in the bounds or the condition of a loop at 3:18",
+        ),
+        // A bool or a text in an operand evaluated lazily overflows the
+        // JavaScript engine's stack (R43).
+        (
+            "x = close > 1 ? request.security(\"X\", \"D\", syminfo.ticker) : \"\"\nplot(str.length(x))",
+            "request.security() of a bool or a text in an operand evaluated lazily at 3:17",
         ),
         (
-            "f() => request.security(\"X\", \"D\", close)\nplot(f())",
-            "request.security() inside a function at 3:8",
+            "x = close > 1 and request.security(\"X\", \"D\", close > open)\nplot(x ? 1 : 0)",
+            "request.security() of a bool or a text in an operand evaluated lazily at 3:19",
+        ),
+        // Evaluated in place, only where the condition holds (R44).
+        (
+            "x = close > 1 ? nz(request.security(\"X\", \"D\", close * 2)) : 1\nplot(x)",
+            "request.security() in an argument evaluated lazily at 3:20",
+        ),
+        // The condition around it leads to another request, which the engine
+        // then makes from the requested bars (R45).
+        (
+            "a = request.security(\"Y\", \"D\", close * 2)\nn = close + 1\nx = 0.0\nif a > 1\n    x := request.security(\"X\", \"D\", n * 2)\nplot(x)",
+            "request.security() of an expression that needs another request at 7:10",
+        ),
+        // Through a global whose history the function captures.
+        (
+            "a = request.security(\"Y\", \"D\", close * 3)\nf(v) =>\n    b = a[1]\n    request.security(\"X\", \"D\", b + v)\nplot(f(2))",
+            "request.security() of an expression that needs another request at 6:5",
+        ),
+        // A function in the bounds of a loop runs in its caller's frame (T173).
+        (
+            "f(v) => request.security(\"X\", \"D\", close * v)\ns = 0\nfor i = 0 to int(f(1))\n    s += 1\nplot(s)",
+            "request.security() in a function called in the bounds of a loop at 5:18",
         ),
         (
-            "x = close > 1 ? request.security(\"X\", \"D\", close) : 0\nplot(x)",
-            "request.security() in an operand evaluated lazily at 3:17",
+            "half(v) => v / 2\nf(v) =>\n    s = 0\n    for i = 0 to int(half(6))\n        s += 1\n    s + v\nplot(f(10))",
+            "a function that writes over another's arguments from the bounds of a loop at 6:22",
+        ),
+        // The JavaScript text loses the frame of `f` (T172): on the chart, in a
+        // slice.
+        (
+            "g() => close * 2\nf() =>\n    v = 0.0\n    v := g()\n    bar_index\nplot(f())",
+            "a function that assigns a variable nothing reads and names no other at 4:1",
         ),
         (
-            "x = request.security(\"X\", \"D\", close > open)\nplot(x ? 1 : 0)",
-            "request.security() of a bool value at 3:5",
+            "g() => close * 2\nf() =>\n    v = 0.0\n    v := g()\n    bar_index\nn = 1\nn += 1\nplot(request.security(\"X\", \"D\", f() + n))",
+            "a function that assigns a variable nothing reads and names no other at 4:1",
+        ),
+        // A variable named like a namespace has no fields, and out of its
+        // scope the name alone is nobody's (T148).
+        (
+            "type P\n    float x = 1\nposition = P.new(3)\nplot(position.x)",
+            "\"position.x\" at 6:6",
         ),
         (
-            "x = request.security(\"X\", \"D\", syminfo.ticker)\nplot(close)",
-            "request.security() of a string value at 3:5",
+            "f(v) =>\n    dayofweek = v * 2\n    dayofweek\nplot(f(1))\nplot(dayofweek)",
+            "\"dayofweek\" with another meaning beside it at 7:6",
+        ),
+        // One path behind an `await`, two compiled functions (R47).
+        (
+            "g(x) =>\n    var n = 0\n    n += 1\nh(x) =>\n    a = request.security(\"X\", \"D\", close * 2)\n    g(x) + a\nplot(h(1))\nplot(h(\"a\"))",
+            "request.security() ahead of calls in a function called with values of different types at 6:1",
         ),
         (
             "x = request.security(\"X\", \"D\", array.from(close))\nplot(close)",

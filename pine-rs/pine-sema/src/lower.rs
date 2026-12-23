@@ -206,6 +206,9 @@ pub(crate) enum Storage {
     /// The arms of a `switch` statement with a discriminant: slots of the
     /// enclosing block, by name (`$.let.glb1_t` from any arm).
     ArmSlot,
+    /// The body of a `for … in` statement: slots of the enclosing block, by
+    /// name (the transformer opens no scope for it, §4 T171).
+    Shared,
     /// JavaScript `let`s (inside an IIFE).
     Local,
     /// Not supported (blocks nested in a switch statement's arms).
@@ -336,6 +339,9 @@ pub struct Lowering {
     pub(crate) redirected_records: Option<Vec<Step>>,
     /// Records are refused (loop headers, `while` conditions).
     pub(crate) no_records: bool,
+    /// Lowering the header of a `for`: a user function is called there without
+    /// a path of its own (§4 T173).
+    pub(crate) in_bounds: bool,
     /// Inside a loop body (not crossing an IIFE): `break`/`continue` allowed.
     pub(crate) in_loop: bool,
     /// Element types of the tuple literals of the tuple declaration being
@@ -412,6 +418,13 @@ pub struct Lowering {
     pub(crate) requests: Vec<pine_vm::ir::RequestSite>,
     /// Lowering the arguments of a request.
     pub(crate) in_request: bool,
+    /// The requests made so far in the block being lowered and in those
+    /// around it, by what they ask for (`request.rs`).
+    pub(crate) made: Vec<HashMap<String, crate::request::Made>>,
+    /// Inside the arguments of calls evaluated lazily.
+    pub(crate) lazy_calls: u32,
+    /// The script names a drawing somewhere (`label`, `line`, ...).
+    pub(crate) drawings: bool,
     /// An argument that may fail (or be seen) is lowered but still stands in
     /// its call, which the JavaScript engine has already evaluated in a
     /// record of its own (`const pN = math.param($.call(f, …))`): the slice
@@ -443,6 +456,9 @@ impl Lowering {
             shared_ta: HashMap::new(),
             requests: Vec::new(),
             in_request: false,
+            made: vec![HashMap::new()],
+            lazy_calls: 0,
+            drawings: false,
             loose: false,
             scopes: Vec::new(),
             scope_serial: 0,
@@ -471,6 +487,7 @@ impl Lowering {
             string_vars: HashMap::new(),
             redirected_records: None,
             no_records: false,
+            in_bounds: false,
             in_loop: false,
             tuple_types: None,
             once_count: 0,
@@ -519,6 +536,14 @@ impl Lowering {
         self.static_arrays = crate::collections::static_arrays(stmts);
         self.js_objects = crate::udt::js_object_names(stmts);
         self.from_int = crate::collections::from_int_sites(stmts);
+        crate::walk::expressions(stmts, &mut |e| {
+            if let ExprKind::Ident { name, .. } = &e.kind {
+                self.drawings |= matches!(
+                    name.as_str(),
+                    "line" | "label" | "box" | "polyline" | "linefill" | "table"
+                );
+            }
+        });
         crate::walk::statements(stmts, &mut |s| collect_assigned(s, &mut self.assigned));
         if let Some(name) = var_conflict(stmts, &mut Vec::new()) {
             return Err(unsupported(
@@ -564,9 +589,11 @@ impl Lowering {
             declared,
             functions,
             calls,
+            bounds: self.funcs.bounds(),
             types: std::mem::take(&mut self.udts.infos),
             ta_states: self.ta_states,
             requests: std::mem::take(&mut self.requests),
+            forming: None,
         })
     }
 
@@ -601,7 +628,7 @@ impl Lowering {
         // Blocks nested in a switch statement's arm get slots of their own
         // (`$.let.if2_t`), like any statement block.
         match self.scope().storage {
-            Storage::Slot | Storage::ArmSlot => Storage::Slot,
+            Storage::Slot | Storage::ArmSlot | Storage::Shared => Storage::Slot,
             Storage::Local => Storage::Local,
             Storage::Refuse => Storage::Refuse,
         }
@@ -613,6 +640,13 @@ impl Lowering {
 
     pub(crate) fn lookup(&self, name: &str) -> Option<&Binding> {
         self.scopes.iter().rev().find_map(|s| s.names.get(name))
+    }
+
+    /// Whether a name ahead of a dot or of its arguments is a variable. One
+    /// named like a namespace never is: `position.top_right` and `plot(x)`
+    /// stay the built-ins (`front/names.rs`, T148).
+    pub(crate) fn hides(&self, name: &str) -> bool {
+        self.lookup(name).is_some() && crate::front::names::RENAMED.binary_search(&name).is_err()
     }
 
     pub(crate) fn new_slot(&mut self, name: String, kind: SlotKind) -> u32 {
@@ -696,11 +730,24 @@ impl Lowering {
     ) -> Result<u32, CompileError> {
         match self.scope().storage {
             Storage::Slot => {
+                // A `for … in` body or a switch's arm ahead of it has made
+                // the slot of this name.
+                let key = format!("{}:{}", kind == SlotKind::Var, name.text);
+                if let Some(&slot) = self.scope().arm_slots.get(&key) {
+                    return Ok(slot);
+                }
                 let s = self.scope();
                 let slot_name = format!("{}{}_{}", s.prefix, s.serial, name.pinets_name());
                 Ok(self.new_slot(slot_name, kind))
             }
-            Storage::ArmSlot => {
+            Storage::ArmSlot | Storage::Shared => {
+                // A name of a `for … in` body stays declared after it.
+                if self.scope().storage == Storage::Shared && self.lookup(&name.text).is_some() {
+                    return Err(unsupported(
+                        format!("a for…in body redeclaring \"{}\"", name.text),
+                        name.pos,
+                    ));
+                }
                 // The storage scope: the nearest enclosing slot scope.
                 let index = self
                     .scopes
@@ -826,6 +873,21 @@ impl Lowering {
         if self.scopes.len() == 1 && self.nesting == 0 && self.funcs.current.is_none() {
             prelude.append(&mut self.main_hoists);
         }
+        // `blockTransfers`: what follows may not run (`inspectSecurityCalls`).
+        if matches!(
+            kind,
+            StmtKind::If { .. }
+                | StmtKind::For(_)
+                | StmtKind::ForIn(_)
+                | StmtKind::While { .. }
+                | StmtKind::Break
+                | StmtKind::Continue
+                | StmtKind::Return(_)
+        ) {
+            if let Some(made) = self.made.last_mut() {
+                made.clear();
+            }
+        }
         body.stmts.push(Stmt {
             prelude,
             kind,
@@ -843,7 +905,9 @@ impl Lowering {
         let origins = std::mem::take(&mut self.origins);
         let redirected = self.redirected_records.take();
         self.nesting += 1;
+        self.made.push(HashMap::new());
         let result = f(self);
+        self.made.pop();
         self.nesting -= 1;
         self.prelude = prelude;
         self.origins = origins;
@@ -1128,7 +1192,7 @@ impl Lowering {
         body: &mut Body,
     ) -> Result<(), CompileError> {
         let node = init.pinets_node();
-        if self.raw_branches(node, init.pos)? {
+        if self.raw_branches(node) {
             return Err(unsupported(
                 "a local initialised with a built-in series",
                 init.pos,
@@ -1375,6 +1439,12 @@ impl Lowering {
             value.pinets_node().kind,
             ExprKind::ForRange(_) | ExprKind::While(_) | ExprKind::ForIn(_)
         );
+        if looped && self.scope().storage == Storage::Shared {
+            return Err(unsupported(
+                "assigning the value of a loop in a for…in body",
+                assign.value.pos,
+            ));
+        }
         let rhs = if assign.op == AssignOp::Reassign && string && is_na(&value) {
             Valued::plain((Expr::Const(Value::str("")), Ty::Na))
         } else if looped && self.scope().storage == Storage::Slot {
@@ -1409,7 +1479,7 @@ impl Lowering {
                 if *counter {
                     return Err(unsupported("assigning a loop counter", assign.target.pos));
                 }
-                if self.raw_branches(&value, assign.value.pos)? {
+                if self.raw_branches(&value) {
                     return Err(unsupported(
                         "assigning a built-in series to a local",
                         assign.value.pos,
@@ -1532,10 +1602,16 @@ impl Lowering {
     /// An eager history record (`const pN = $.param(expr, undefined, 'pN')`,
     /// §1.5 rule 5): ahead of the statement, or ahead of the whole `if` for
     /// an `else if` condition.
-    pub(crate) fn record(&mut self, expr: Expr) -> (u32, u32) {
+    /// `any`: strings and objects too (`recordHistory`, §4 T167).
+    pub(crate) fn record(&mut self, expr: Expr, any: bool) -> (u32, u32) {
         let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
         let temp = self.new_temp();
-        let step = Step::Record { slot, temp, expr };
+        let step = Step::Record {
+            slot,
+            temp,
+            expr,
+            any,
+        };
         match &mut self.redirected_records {
             Some(steps) => steps.push(step),
             None => {
@@ -1759,7 +1835,7 @@ impl Lowering {
         };
         if !matches!(name.as_str(), "plot" | "hline")
             || self.funcs.declared(&name)
-            || self.lookup(&name).is_some()
+            || self.hides(&name)
         {
             return Ok(None);
         }
@@ -1826,10 +1902,10 @@ impl Lowering {
             }
             ExprKind::Ident { name, .. } if tail && self.lookup(name).is_none() => {
                 match BuiltinSeries::from_name(name) {
-                    Some(series) if series.is_helper() => Err(unsupported(
-                        format!("returning the built-in \"{name}\" from a switch, if or loop"),
-                        node.pos,
-                    )),
+                    // `$.get(time.__value, 0)`: a number, as elsewhere.
+                    Some(series) if series.is_helper() => {
+                        Ok(Valued::plain(self.identifier(name, node.pos)?))
+                    }
                     Some(series) => Ok(Valued {
                         expr: Expr::Series {
                             series,
@@ -1842,7 +1918,7 @@ impl Lowering {
                 }
             }
             _ => {
-                let raw = tail && self.raw_branches(node, node.pos)?;
+                let raw = tail && self.raw_branches(node);
                 let (expr, ty) = self.expr(&reassociate(e), cx)?;
                 Ok(Valued { expr, ty, raw })
             }
@@ -1851,28 +1927,18 @@ impl Lowering {
 
     /// Whether a value written where the generated JavaScript leaves names
     /// unwrapped (an IIFE's `return`, a `let` initialiser) may be a bare
-    /// built-in series: itself, or a branch of a `?:`. A bare `time` there is
-    /// an object the engine stores as is: refused.
-    pub(crate) fn raw_branches(&self, e: &ast::Expr, pos: Pos) -> Result<bool, CompileError> {
-        let e = e.pinets_node();
-        Ok(match &e.kind {
+    /// built-in series: itself, or a branch of a `?:`. `time` and its like are
+    /// read there (`$.get(time.__value, 0)`).
+    pub(crate) fn raw_branches(&self, e: &ast::Expr) -> bool {
+        match &e.pinets_node().kind {
             ExprKind::Ident { name, .. } if self.lookup(name).is_none() => {
-                match BuiltinSeries::from_name(name) {
-                    Some(series) if series.is_helper() => {
-                        return Err(unsupported(
-                            format!("the built-in \"{name}\" as a value of a switch, if or loop"),
-                            pos,
-                        ))
-                    }
-                    Some(_) => true,
-                    None => false,
-                }
+                BuiltinSeries::from_name(name).is_some_and(|s| !s.is_helper())
             }
             ExprKind::Ternary {
                 then, otherwise, ..
-            } => self.raw_branches(then, pos)? | self.raw_branches(otherwise, pos)?,
+            } => self.raw_branches(then) | self.raw_branches(otherwise),
             _ => false,
-        })
+        }
     }
 
     /// An expression, with its static type.
@@ -1972,7 +2038,13 @@ impl Lowering {
                     ty,
                 )
             }
-            ExprKind::Call { callee, args, .. } => self.call(e, callee, args, cx)?,
+            ExprKind::Call { callee, args, .. } => {
+                let lazily = u32::from(cx.lazy && !self.is_security(callee));
+                self.lazy_calls += lazily;
+                let lowered = self.call(e, callee, args, cx);
+                self.lazy_calls -= lazily;
+                lowered?
+            }
             ExprKind::Index { object, index } => self.index(object, index, e.pos, cx, None)?,
             ExprKind::If(ifx) if !needs_iife(ifx) => {
                 let v = self.if_value(ifx, e.pos, cx, false)?;
@@ -2164,11 +2236,12 @@ impl Lowering {
         if let Some(state) = name.strip_prefix("barstate.").and_then(BarState::from_name) {
             return Ok((Expr::BarState(state), Ty::Bool));
         }
+        let named = |value: Value, called: bool| Expr::Named { value, called };
         if let Some(v) = pine_std::math_constant(&name) {
-            return Ok((Expr::Const(Value::Num(v)), Ty::Float));
+            return Ok((named(Value::Num(v), true), Ty::Float));
         }
         if let Some(c) = pine_std::color_constant(&name) {
-            return Ok((Expr::Const(Value::str(c)), Ty::Color));
+            return Ok((named(Value::str(c), true), Ty::Color));
         }
         // The drawing and output constants (`outputs.rs`); the display
         // symbols only as a `display` argument.
@@ -2188,8 +2261,8 @@ impl Lowering {
         }
         // `order.*`: plain members of the namespace (`order.descending`).
         match name.as_str() {
-            "order.ascending" => return Ok((Expr::Const(Value::Num(1.0)), Ty::Int)),
-            "order.descending" => return Ok((Expr::Const(Value::Num(0.0)), Ty::Int)),
+            "order.ascending" => return Ok((named(Value::Num(1.0), false), Ty::Int)),
+            "order.descending" => return Ok((named(Value::Num(0.0), false), Ty::Int)),
             // Scripts run on the chart here, never in an alert.
             "runtime.calculation.mode" => return Ok((Expr::Const(Value::str("chart")), Ty::Str)),
             "runtime.calculation.mode.chart" => {
@@ -2201,12 +2274,12 @@ impl Lowering {
             _ => {}
         }
         let space = name.split('.').next().unwrap_or("");
-        if self.lookup(space).is_none() {
+        if !self.hides(space) {
             if let Some(ty) = pine_std::environment::ty(&name) {
                 return Ok((Expr::Env(self.environment(&name)), ty));
             }
             if let Some((value, ty)) = pine_std::environment::constant_value(&name) {
-                return Ok((Expr::Const(value), ty));
+                return Ok((named(value, false), ty));
             }
         }
         Err(unsupported(format!("\"{name}\""), e.pos))
@@ -2217,8 +2290,9 @@ impl Lowering {
     pub(crate) fn user_method(&self, object: &ast::Expr, method: &str) -> bool {
         self.funcs.is_method(method)
             && !matches!(&object.pinets_node().kind, ExprKind::Ident { name, .. }
-                if self.lookup(name).is_none()
+                if !self.hides(name)
                     && (self.udts.by_name.contains_key(name)
+                        || crate::front::names::RENAMED.binary_search(&name.as_str()).is_ok()
                         || RESERVED.contains(&name.as_str())
                             && BuiltinSeries::from_name(name).is_none()))
     }
@@ -2235,6 +2309,13 @@ impl Lowering {
     /// The target of `x.m(...)` where the overload resolution wrote the call
     /// anew (`m$overloadN(x, ...)`, `m$typeN(x, ...)`).
     pub(crate) fn resolved_method(&self, e: &ast::Expr, method: &str) -> Option<(String, u32)> {
+        if let ExprKind::Call { callee, .. } = &e.pinets_node().kind {
+            if let ExprKind::Member { object, .. } = &callee.pinets_node().kind {
+                if !self.user_method(object, method) {
+                    return None;
+                }
+            }
+        }
         let resolution = self.front.calls.as_ref()?;
         let at = (self.funcs.instance, e.pos, method.to_string());
         let target = resolution.calls.get(&at)?;
@@ -2281,7 +2362,7 @@ impl Lowering {
             return false;
         };
         let space = name.split('.').next().unwrap_or("");
-        self.lookup(space).is_none()
+        !self.hides(space)
             && (name
                 .strip_prefix("barstate.")
                 .is_some_and(|n| BarState::from_name(n).is_some())
@@ -2579,7 +2660,7 @@ impl Lowering {
             records.extend(self.prelude.drain(start..));
             self.origins.truncate(start);
         }
-        let (slot, temp) = self.record(value);
+        let (slot, temp) = self.record(value, true);
         let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
         self.need_history(slot, need);
         Ok((Expr::RecordRead { slot, temp, offset }, ty))
@@ -2839,9 +2920,7 @@ impl Lowering {
             return Err(unsupported(format!("{name}() inside an expression"), pos));
         }
         // `label.*` and the outputs of M2 phase 7 (`outputs.rs`).
-        if !self.funcs.declared(&name)
-            && self.lookup(name.split('.').next().unwrap_or("")).is_none()
-        {
+        if !self.funcs.declared(&name) && !self.hides(name.split('.').next().unwrap_or("")) {
             if let Some(lowered) = self.label_call(e, &name, args, cx, false)? {
                 return Ok(lowered);
             }
@@ -2862,7 +2941,7 @@ impl Lowering {
                 return Err(unsupported(format!("{name}() inside an expression"), pos));
             }
         }
-        if !name.contains('.') && self.lookup(&name).is_some() {
+        if !name.contains('.') && self.hides(&name) {
             // The variable hides the built-in: "e is not a function".
             return Err(unsupported(format!("calling the variable \"{name}\""), pos));
         }
@@ -2953,7 +3032,7 @@ impl Lowering {
         }
         if (name == "input" || name.starts_with("input."))
             && !self.funcs.declared(&name)
-            && self.lookup("input").is_none()
+            && !self.hides("input")
         {
             return self.input_call(e, &name, args, cx);
         }
@@ -3473,17 +3552,22 @@ fn collect_assigned(stmt: &ast::Stmt, out: &mut HashSet<String>) {
     }
 }
 
-/// Whether an expression reads the name `name`.
+/// Whether an expression reads a variable `name` (`label.new(...)` reads no
+/// variable `label`, [`Lowering::hides`]).
 fn mentions(e: &ast::Expr, name: &str) -> bool {
-    let mut found = false;
-    crate::walk::expression(e, &mut |x| {
-        if let ExprKind::Ident { name: n, .. } = &x.kind {
-            if n == name {
-                found = true;
+    let namespace = crate::front::names::RENAMED.binary_search(&name).is_ok();
+    let (mut alone, mut spaces) = (Vec::new(), Vec::new());
+    crate::walk::expression(e, &mut |x| match &x.kind {
+        ExprKind::Ident { name: n, .. } if n == name => alone.push(node_id(x)),
+        ExprKind::Member { object: o, .. } | ExprKind::Call { callee: o, .. } if namespace => {
+            let o = o.pinets_node();
+            if matches!(&o.kind, ExprKind::Ident { .. }) {
+                spaces.push(node_id(o));
             }
         }
+        _ => {}
     });
-    found
+    alone.iter().any(|id| !spaces.contains(id))
 }
 
 /// A relational operator anywhere in an expression.

@@ -11,7 +11,8 @@
 // places (one state per call path); error paths (`ta.change`/`mom`/`roc`
 // lengths: RE10001, RE10003, RE10004; `Invalid array length`).
 //
-// gen-order.mjs adds statements about the order of the calls at the end.
+// gen-order.mjs adds statements about the order of the calls at the end,
+// gen-history.mjs histories of calls that give strings and objects.
 //
 // The phase-5 part:
 // A grammar-based generator of M2 phase-5 scripts (DESIGN.md §3 phase 5):
@@ -83,6 +84,8 @@
 
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {historyTail} from './gen-history.mjs'
+import {scopeTail} from './gen-scopes.mjs'
 import {orderTail} from './gen-order.mjs'
 
 export function generateScript(r, index = 0, {maxDepth = 4} = {}) {
@@ -1580,6 +1583,10 @@ export function generateScript(r, index = 0, {maxDepth = 4} = {}) {
   }
   // The order of a statement's calls (gen-order.mjs), drawn apart.
   lines.push(...orderTail(lines.join('\n')))
+  // The history of calls that give strings and objects (gen-history.mjs).
+  lines.push(...historyTail(lines.join('\n')))
+  // Names and scopes (gen-scopes.mjs).
+  lines.push(...scopeTail(lines.join('\n')))
   return lines.join('\n') + '\n'
 }
 

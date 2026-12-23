@@ -21,7 +21,8 @@ use std::time::{Duration, Instant};
 
 use pine_std::timeframe::{self, Timeframe};
 use pine_vm::calendar::{self, Zone};
-use pine_vm::ir::{Plan, Program, RequestSite};
+use pine_vm::interp::MAIN;
+use pine_vm::ir::{Plan, PriceColumn, Program, RequestSite};
 use pine_vm::{BarData, Captured, Requests, RunError, SecurityCall, State, Value, Vm};
 
 use align::{Cursor, Span};
@@ -51,8 +52,9 @@ pub struct RequestEnv<'a> {
     /// `countUniqueRequests`.
     quota: RefCell<HashSet<String>>,
     sites: RefCell<Vec<Site>>,
-    /// The time the slices took to run.
+    /// The time the slices took to run, and with it the time of the reads.
     secondary: Cell<Duration>,
+    elapsed: Cell<Duration>,
 }
 
 /// A read: the ticker and the timeframe as written, the range.
@@ -78,16 +80,39 @@ struct Dataset {
     keys: OnceCell<Option<Vec<i64>>>,
 }
 
-/// What a site keeps: the call it answered last, and every dataset it was
-/// asked for (`context.cache`).
+/// What a site keeps: every call path and dataset it was asked for
+/// (`context.cache`), the last one asked for first looked at.
 #[derive(Default)]
 struct Site {
-    last: Option<(Value, Value, Rc<Entry>)>,
-    entries: HashMap<(String, String), Rc<Entry>>,
+    last: usize,
+    opened: Vec<Opened>,
+}
+
+/// The calls of a site in one frame with the same arguments.
+struct Opened {
+    frame: u32,
+    symbol: Value,
+    timeframe: Value,
+    entry: Rc<Entry>,
+}
+
+impl Opened {
+    fn is(&self, frame: u32, symbol: &Value, timeframe: &Value) -> bool {
+        let same = |a: &Value, b: &Value| match (a, b) {
+            (Value::Str(a), Value::Str(b)) => a.same(b) || a.as_str() == b.as_str(),
+            _ => false,
+        };
+        self.frame == frame && same(&self.symbol, symbol) && same(&self.timeframe, timeframe)
+    }
 }
 
 /// A site on one dataset.
 struct Entry {
+    /// The dataset as asked for, and the frame of the call (`MAIN`: every
+    /// call path gets these values).
+    ticker: String,
+    timeframe: String,
+    frame: u32,
     values: Values,
     place: Place,
 }
@@ -99,11 +124,18 @@ enum Values {
     /// Candle columns (§M1.4).
     Columns {
         bars: Rc<BarData>,
-        columns: Vec<(pine_vm::BuiltinSeries, u32)>,
+        columns: Vec<Column>,
         tuple: bool,
     },
     /// No such symbol, which the call ignores: na.
     Missing,
+}
+
+/// A value read without a script.
+enum Column {
+    Price(pine_vm::BuiltinSeries, u32),
+    /// A field of the symbol, on every bar.
+    Fixed(Value),
 }
 
 /// How a chart bar finds its requested bar (§M3.1).
@@ -147,6 +179,7 @@ impl<'a> RequestEnv<'a> {
             quota: RefCell::default(),
             sites: RefCell::default(),
             secondary: Cell::default(),
+            elapsed: Cell::default(),
         }
     }
 
@@ -192,7 +225,7 @@ impl<'a> RequestEnv<'a> {
         if !timeframe.is_empty() && timeframe::parse(timeframe).is_none() {
             return Err(RunError::new(format!("Pine 週期語法無效：{timeframe}")));
         }
-        self.count(call.site, symbol, timeframe)?;
+        self.count(call, symbol, timeframe)?;
         let ticker = if symbol.is_empty() {
             self.chart.ticker.as_str()
         } else {
@@ -203,12 +236,16 @@ impl<'a> RequestEnv<'a> {
         } else {
             timeframe
         };
-        let key = (ticker.to_string(), timeframe.to_string());
-        let known = self
-            .sites
-            .borrow()
-            .get(call.index as usize)
-            .and_then(|s| s.entries.get(&key).cloned());
+        // Only a program made for a call path gives another value there.
+        let by_path = matches!(call.site.plan, Plan::Paths(_) | Plan::Asked(_));
+        let frame_of = if by_path { call.frame } else { MAIN };
+        let known = self.sites.borrow().get(call.index as usize).and_then(|s| {
+            let same = |o: &&Opened| {
+                let e = &o.entry;
+                e.frame == frame_of && e.ticker == ticker && e.timeframe == timeframe
+            };
+            s.opened.iter().find(same).map(|o| Rc::clone(&o.entry))
+        });
         if let Some(entry) = known {
             return Ok(entry);
         }
@@ -234,7 +271,7 @@ impl<'a> RequestEnv<'a> {
             ));
         };
         let site = call.site;
-        let entry = if frame == chart && ticker == self.chart.ticker {
+        let (values, place) = if frame == chart && ticker == self.chart.ticker {
             // The same dataset (§M1.3 step 6): the chart's bars again, from
             // the first (`chartRequestSource`), its index the chart's.
             let run = Run {
@@ -243,19 +280,15 @@ impl<'a> RequestEnv<'a> {
                 timeframe: &self.chart.timeframe,
             };
             let values = match &site.direct {
-                Some(program) => Values::Captured(self.run(program, site.width, &run)?),
-                None => self.values(site, &run)?,
+                Some(program) => Values::Captured(self.run(program, site.width, &run, None)?),
+                None => self.values(call, &run)?,
             };
-            Entry {
-                values,
-                place: Place::Same,
-            }
+            (values, Place::Same)
         } else {
             match self.dataset(call.state, ticker, timeframe, frame, requested)? {
-                Err(e) if site.ignore_invalid && e.status == Some(404) => Entry {
-                    values: Values::Missing,
-                    place: Place::Same,
-                },
+                Err(e) if site.ignore_invalid && e.status == Some(404) => {
+                    (Values::Missing, Place::Same)
+                }
                 Err(e) => return Err(RunError::new(e.message)),
                 Ok(dataset) => {
                     let run = Run {
@@ -263,34 +296,43 @@ impl<'a> RequestEnv<'a> {
                         info: &dataset.info,
                         timeframe: &dataset.timeframe,
                     };
-                    let values = self.values(site, &run)?;
+                    let values = self.values(call, &run)?;
                     let place = self.place(site, &dataset, chart, ticker, own > requested)?;
-                    Entry { values, place }
+                    (values, place)
                 }
             }
         };
-        let entry = Rc::new(entry);
-        let mut sites = self.sites.borrow_mut();
-        let index = call.index as usize;
-        if sites.len() <= index {
-            sites.resize_with(index + 1, Site::default);
-        }
-        sites[index].entries.insert(key, Rc::clone(&entry));
-        Ok(entry)
+        Ok(Rc::new(Entry {
+            ticker: ticker.to_string(),
+            timeframe: timeframe.to_string(),
+            frame: frame_of,
+            values,
+            place,
+        }))
     }
 
     /// `stockCountPriceRequest`: the distinct requests of a run, counted by
-    /// what the script writes.
-    fn count(&self, site: &RequestSite, symbol: &str, timeframe: &str) -> Result<(), RunError> {
+    /// what the script writes, a site in a function once per call path.
+    fn count(
+        &self,
+        call: &SecurityCall<'_>,
+        symbol: &str,
+        timeframe: &str,
+    ) -> Result<(), RunError> {
+        let site = call.site;
+        let id = match &site.quota {
+            Some(shape) => shape.to_string(),
+            None => format!("p{} {}", call.index, call.frame),
+        };
         let key = format!(
-            "{}\u{0}{symbol}\u{0}{timeframe}\u{0}{} {} {}",
-            site.quota, site.gaps, site.lookahead, site.ignore_invalid
+            "{id}\u{0}{symbol}\u{0}{timeframe}\u{0}{} {} {}",
+            site.gaps, site.lookahead, site.ignore_invalid
         );
         let mut seen = self.quota.borrow_mut();
         if !seen.contains(&key) {
             if seen.len() == self.chart.limit {
-                // Identical calls are one before they are counted (§M1.7),
-                // which is not modelled yet: the count may be less.
+                // The JavaScript engine's own error; which calls it takes for
+                // the same is not checked (phase E).
                 return Err(unsupported(format!(
                     "more than {} request.security() calls",
                     self.chart.limit
@@ -376,21 +418,42 @@ impl<'a> RequestEnv<'a> {
     }
 
     /// Runs what the site needs on the bars.
-    fn values(&self, site: &RequestSite, run: &Run<'_>) -> Result<Values, RunError> {
-        match &site.plan {
-            Plan::Columns(columns) => Ok(Values::Columns {
-                bars: Rc::clone(run.bars),
-                columns: columns.clone(),
-                tuple: site.width.is_some(),
-            }),
-            Plan::Run(program) => {
-                let started = Instant::now();
-                let values = self.run(program, site.width, run);
-                self.secondary.set(self.secondary.get() + started.elapsed());
-                values.map(Values::Captured)
+    fn values(&self, call: &SecurityCall<'_>, run: &Run<'_>) -> Result<Values, RunError> {
+        let site = call.site;
+        let mut asked = None;
+        let program = match &site.plan {
+            Plan::Columns(columns) => {
+                let column = |c: &PriceColumn| match c {
+                    PriceColumn::Price(series, back) => Column::Price(*series, *back),
+                    PriceColumn::Symbol(field) => {
+                        Column::Fixed(run.info.get(field).unwrap_or(Value::NA))
+                    }
+                };
+                return Ok(Values::Columns {
+                    bars: Rc::clone(run.bars),
+                    columns: columns.iter().map(column).collect(),
+                    tuple: site.width.is_some(),
+                });
             }
-            Plan::Pending => Err(unsupported("this request.security()")),
-        }
+            Plan::Run(program) => &**program,
+            Plan::Asked(program) => {
+                asked = Some(call.path());
+                &**program
+            }
+            Plan::Paths(paths) => {
+                let path = call.path();
+                paths
+                    .iter()
+                    .find(|(p, _)| **p == path[..])
+                    .map(|(_, program)| program)
+                    .ok_or_else(|| unsupported("request.security() on this call path"))?
+            }
+            Plan::Pending => return Err(unsupported("this request.security()")),
+        };
+        let started = Instant::now();
+        let values = self.run(program, site.width, run, asked);
+        self.secondary.set(self.secondary.get() + started.elapsed());
+        values.map(Values::Captured)
     }
 
     fn run(
@@ -398,7 +461,12 @@ impl<'a> RequestEnv<'a> {
         program: &Program,
         width: Option<usize>,
         run: &Run<'_>,
+        asked: Option<Vec<u32>>,
     ) -> Result<Captured, RunError> {
+        let program = match &program.forming {
+            Some(whole) if run.bars.is_forming() => whole,
+            _ => program,
+        };
         let syminfo = run
             .info
             .quotation(run.timeframe, self.chart.session.as_deref());
@@ -415,6 +483,9 @@ impl<'a> RequestEnv<'a> {
         let mut vm = Vm::new(program, Rc::clone(run.bars));
         vm.state.syminfo = syminfo;
         vm.state.env = env;
+        if let Some(path) = asked {
+            vm = vm.asked(path);
+        }
         vm.capture(width)
     }
 
@@ -576,11 +647,14 @@ impl Values {
                 columns,
                 tuple,
             } => {
-                let at = |(series, back): &(pine_vm::BuiltinSeries, u32)| {
-                    Value::Num(match index.checked_sub(*back as usize) {
-                        Some(i) => bars.series(*series, i),
-                        None => f64::NAN,
-                    })
+                let at = |column: &Column| match column {
+                    Column::Fixed(value) => value.clone(),
+                    Column::Price(series, back) => {
+                        Value::Num(match index.checked_sub(*back as usize) {
+                            Some(i) => bars.series(*series, i),
+                            None => f64::NAN,
+                        })
+                    }
                 };
                 if *tuple {
                     Value::Tuple(columns.iter().map(at).collect())
@@ -592,43 +666,57 @@ impl Values {
     }
 }
 
+impl RequestEnv<'_> {
+    /// The values a call gets: opened before, or read and run now.
+    fn entry(&self, call: &SecurityCall<'_>) -> Result<Rc<Entry>, RunError> {
+        let index = call.index as usize;
+        {
+            let mut sites = self.sites.borrow_mut();
+            if sites.len() <= index {
+                sites.resize_with(index + 1, Site::default);
+            }
+            let site = &mut sites[index];
+            let is = |o: &Opened| o.is(call.frame, call.symbol, call.timeframe);
+            if let Some(last) = site.opened.get(site.last).filter(|o| is(o)) {
+                return Ok(Rc::clone(&last.entry));
+            }
+            if let Some(i) = site.opened.iter().position(is) {
+                site.last = i;
+                return Ok(Rc::clone(&site.opened[i].entry));
+            }
+        }
+        let (Value::Str(symbol), Value::Str(timeframe)) = (call.symbol, call.timeframe) else {
+            return Err(unsupported(
+                "request.security() of a symbol or a timeframe that is na",
+            ));
+        };
+        let started = Instant::now();
+        let entry = self.open(call, symbol.as_str(), timeframe.as_str());
+        self.elapsed.set(self.elapsed.get() + started.elapsed());
+        let entry = entry?;
+        let site = &mut self.sites.borrow_mut()[index];
+        site.last = site.opened.len();
+        site.opened.push(Opened {
+            frame: call.frame,
+            symbol: call.symbol.clone(),
+            timeframe: call.timeframe.clone(),
+            entry: Rc::clone(&entry),
+        });
+        Ok(entry)
+    }
+}
+
 impl Requests for RequestEnv<'_> {
     fn security(&self, call: &SecurityCall<'_>) -> Result<Value, RunError> {
-        let same = |a: &Value, b: &Value| match (a, b) {
-            (Value::Str(a), Value::Str(b)) => a.same(b) || a.as_str() == b.as_str(),
-            _ => false,
-        };
-        let known = self
-            .sites
-            .borrow()
-            .get(call.index as usize)
-            .and_then(|s| s.last.as_ref())
-            .filter(|(symbol, timeframe, _)| {
-                same(symbol, call.symbol) && same(timeframe, call.timeframe)
-            })
-            .map(|(_, _, entry)| Rc::clone(entry));
-        let entry = match known {
-            Some(entry) => entry,
-            None => {
-                let (Value::Str(symbol), Value::Str(timeframe)) = (call.symbol, call.timeframe)
-                else {
-                    return Err(unsupported(
-                        "request.security() of a symbol or a timeframe that is na",
-                    ));
-                };
-                let entry = self.open(call, symbol.as_str(), timeframe.as_str())?;
-                self.sites.borrow_mut()[call.index as usize].last = Some((
-                    call.symbol.clone(),
-                    call.timeframe.clone(),
-                    Rc::clone(&entry),
-                ));
-                entry
-            }
-        };
+        let entry = self.entry(call)?;
         Ok(match entry.place.index(call.state)? {
             Some(index) => entry.values.get(index),
             None => Value::NA,
         })
+    }
+
+    fn elapsed(&self) -> Duration {
+        self.elapsed.get()
     }
 }
 

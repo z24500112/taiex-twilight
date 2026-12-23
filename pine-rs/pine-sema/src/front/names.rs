@@ -24,9 +24,10 @@ pub enum Undeclared {
     Unknown(String, Pos),
 }
 
-/// `Y0`: the namespaces a variable of the same name hides. The code
-/// generator renames such a variable (`line_$0`) wherever the name is
-/// written, whatever it means there.
+/// `Y0`: the names of namespaces and outputs a variable may have. The code
+/// generator renames such a variable (`line_$0`) wherever the name stands
+/// alone, whatever it means there; `line.new` and `plot(...)` stay what they
+/// are, in the variable's scope too (T148).
 pub const RENAMED: &[&str] = &[
     "adjustment",
     "alert",
@@ -321,6 +322,16 @@ impl Names<'_> {
                     statement: self.statement,
                 });
             }
+            // `position.top_right` beside a variable `position`: the renaming
+            // passes by what stands ahead of a dot, wherever it is (T148).
+            K::MemberExpression
+                if !n.computed
+                    && n.a.is_some_and(|a| {
+                        let object = &self.t[a];
+                        object.k == K::Identifier
+                            && RENAMED.binary_search(&&*object.name).is_ok()
+                            && self.renamed.contains(&object.name)
+                    }) => {}
             K::MemberExpression => {
                 let history = n.computed;
                 self.read(n.a, ordinary && !history);
@@ -346,6 +357,19 @@ impl Names<'_> {
             {
                 for argument in &n.list {
                     self.read(Some(*argument), false);
+                }
+            }
+            // `plot(...)`, `fill(...)`: neither what is called.
+            K::CallExpression
+                if n.a.is_some_and(|a| {
+                    let callee = &self.t[a];
+                    callee.k == K::Identifier
+                        && RENAMED.binary_search(&&*callee.name).is_ok()
+                        && self.renamed.contains(&callee.name)
+                }) =>
+            {
+                for argument in &n.list {
+                    self.read(Some(*argument), ordinary);
                 }
             }
             K::ConditionalExpression if n.needs_iife => {

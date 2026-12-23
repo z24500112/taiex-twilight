@@ -7,7 +7,9 @@
 
 use std::rc::Rc;
 
-use crate::interp::{RunError, State};
+use std::time::Duration;
+
+use crate::interp::{Frame, RunError, State, MAIN};
 use crate::ir::RequestSite;
 use crate::value::Value;
 
@@ -15,6 +17,10 @@ use crate::value::Value;
 pub trait Requests {
     /// The value of a `request.security()` call on the running bar.
     fn security(&self, call: &SecurityCall<'_>) -> Result<Value, RunError>;
+
+    /// How long the reads and the runs on requested bars took so far: no
+    /// part of the time a loop around a request may take.
+    fn elapsed(&self) -> Duration;
 }
 
 /// One execution of a call.
@@ -26,11 +32,34 @@ pub struct SecurityCall<'a> {
     pub timeframe: &'a Value,
     /// The calling run: its bars and the bar it is on.
     pub state: &'a State,
+    /// The frame the call runs in ([`MAIN`] for the script's body): one per
+    /// call path.
+    pub frame: u32,
+    pub frames: &'a [Frame],
+}
+
+impl SecurityCall<'_> {
+    /// The written calls that lead to the site, from the script's body.
+    pub fn path(&self) -> Vec<u32> {
+        path(self.frames, self.frame)
+    }
+}
+
+/// The written calls that lead to a frame (`$$.id`).
+pub(crate) fn path(frames: &[Frame], mut frame: u32) -> Vec<u32> {
+    let mut out = Vec::new();
+    while frame != MAIN {
+        let f = &frames[frame as usize];
+        out.push(f.call);
+        frame = f.caller;
+    }
+    out.reverse();
+    out
 }
 
 /// The values of a request's expression, one per requested bar
 /// (`params[pN]` of the secondary context, `stockCapturesRequest`; §M1.8):
-/// numbers in plain columns, one per tuple slot.
+/// numbers and booleans in plain columns, one per tuple slot.
 #[derive(Debug, Default)]
 pub struct Captured {
     /// The number of tuple slots; `None`: one value.
@@ -44,50 +73,80 @@ pub struct Captured {
 #[derive(Debug)]
 enum Column {
     Num(Vec<f64>),
-    /// Something else than a number came by (`undefined` in a tuple).
+    /// Booleans; [`NA`] where there is none.
+    Bool(Vec<u8>),
+    /// Anything else (texts, colours, `undefined` in a tuple).
     Any(Vec<Value>),
 }
+
+const NA: u8 = 2;
 
 impl Column {
     fn len(&self) -> usize {
         match self {
             Column::Num(v) => v.len(),
+            Column::Bool(v) => v.len(),
             Column::Any(v) => v.len(),
         }
     }
 
-    fn put(&mut self, idx: usize, value: &Value) {
-        if let (Column::Num(numbers), false) = (&*self, matches!(value, Value::Num(_))) {
-            *self = Column::Any(numbers.iter().map(|n| Value::Num(*n)).collect());
+    /// The column holds values of this kind from now on.
+    fn admit(&mut self, value: &Value) {
+        let fits = match (&*self, value) {
+            (Column::Any(_), _) | (Column::Num(_), Value::Num(_)) => true,
+            (Column::Bool(_), Value::Bool(_)) => true,
+            (Column::Bool(_), Value::Num(n)) => n.is_nan(),
+            _ => false,
+        };
+        if fits {
+            return;
         }
+        *self = match (&*self, value) {
+            (Column::Num(v), Value::Bool(_)) if v.iter().all(|n| n.is_nan()) => {
+                let mut column = Vec::with_capacity(v.capacity());
+                column.resize(v.len(), NA);
+                Column::Bool(column)
+            }
+            (column, _) => {
+                let mut values = Vec::with_capacity(match column {
+                    Column::Num(v) => v.capacity(),
+                    Column::Bool(v) => v.capacity(),
+                    Column::Any(v) => v.capacity(),
+                });
+                values.extend((0..column.len()).map(|i| column.get(i)));
+                Column::Any(values)
+            }
+        };
+    }
+
+    fn put(&mut self, idx: usize, value: &Value) {
         // The bars the statement did not run on repeat the last value (the
         // carry); before the first capture there is none.
-        match self {
-            Column::Num(v) => {
-                let n = value.as_num().unwrap_or(f64::NAN);
-                let last = v.last().copied().unwrap_or(f64::NAN);
-                if v.len() > idx {
-                    v[idx] = n;
-                } else {
-                    v.resize(idx, last);
-                    v.push(n);
-                }
+        fn write<T: Clone>(v: &mut Vec<T>, idx: usize, value: T, none: T) {
+            if v.len() > idx {
+                v[idx] = value;
+            } else {
+                let last = v.last().cloned().unwrap_or(none);
+                v.resize(idx, last);
+                v.push(value);
             }
-            Column::Any(v) => {
-                let last = v.last().cloned().unwrap_or(Value::NA);
-                if v.len() > idx {
-                    v[idx] = value.clone();
-                } else {
-                    v.resize(idx, last);
-                    v.push(value.clone());
-                }
-            }
+        }
+        self.admit(value);
+        match (self, value) {
+            (Column::Num(v), value) => write(v, idx, value.as_num().unwrap_or(f64::NAN), f64::NAN),
+            (Column::Bool(v), Value::Bool(b)) => write(v, idx, u8::from(*b), NA),
+            (Column::Bool(v), _) => write(v, idx, NA, NA),
+            (Column::Any(v), value) => write(v, idx, value.clone(), Value::NA),
         }
     }
 
     fn get(&self, idx: usize) -> Value {
         match self {
             Column::Num(v) => Value::Num(v[idx]),
+            Column::Bool(v) => match v[idx] {
+                NA => Value::NA,
+                b => Value::Bool(b == 1),
+            },
             Column::Any(v) => v[idx].clone(),
         }
     }
@@ -207,6 +266,25 @@ mod tests {
         assert!(num(middle[0].clone()).is_nan() && num(middle[1].clone()).is_nan());
         let mut s = Captured::new(None, 1);
         s.write(0, &Value::Null);
+        assert!(num(s.get(0)).is_nan());
+    }
+
+    #[test]
+    fn booleans_and_texts() {
+        let mut c = Captured::new(None, 8);
+        c.write(0, &Value::NA);
+        c.write(2, &Value::Bool(true));
+        c.write(4, &Value::Bool(false));
+        c.write(5, &Value::NA);
+        assert!(matches!(c.columns[0], Column::Bool(_)));
+        assert!(num(c.get(1)).is_nan() && num(c.get(5)).is_nan());
+        assert!(matches!(c.get(3), Value::Bool(true)));
+        assert!(matches!(c.get(4), Value::Bool(false)));
+        c.write(6, &Value::str("up"));
+        assert!(matches!(c.get(3), Value::Bool(true)));
+        assert!(matches!(c.get(7), Value::Str(s) if s.as_str() == "up"));
+        let mut s = Captured::new(None, 2);
+        s.write(1, &Value::str("late"));
         assert!(num(s.get(0)).is_nan());
     }
 }

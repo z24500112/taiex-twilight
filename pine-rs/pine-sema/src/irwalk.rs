@@ -49,24 +49,24 @@ pub fn steps<'a>(steps: &'a [Step], f: &mut dyn FnMut(&'a Expr)) {
     }
 }
 
-/// The whole expressions of a body's steps and statements, nested blocks
-/// included, not their parts.
-pub fn roots<'a>(b: &'a Body, f: &mut dyn FnMut(&'a Expr)) {
-    fn step<'a>(s: &'a Step, f: &mut dyn FnMut(&'a Expr)) {
+/// The whole expressions of steps, those of a request's operand included.
+pub fn step_roots<'a>(steps: &'a [Step], f: &mut dyn FnMut(&'a Expr)) {
+    for s in steps {
         match s {
             Step::Temp { expr, .. } | Step::Record { expr, .. } | Step::Capture { expr } => f(expr),
             Step::Operand(o) => {
-                for s in &o.steps {
-                    step(s, f);
-                }
+                step_roots(&o.steps, f);
                 f(&o.value);
             }
         }
     }
+}
+
+/// The whole expressions of a body's steps and statements, nested blocks
+/// included, not their parts.
+pub fn roots<'a>(b: &'a Body, f: &mut dyn FnMut(&'a Expr)) {
     for s in &b.stmts {
-        for p in &s.prelude {
-            step(p, f);
-        }
+        step_roots(&s.prelude, f);
         own(s).into_iter().for_each(&mut *f);
         for b in blocks(s) {
             roots(b, f);
@@ -131,7 +131,12 @@ pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn Fn
         }
     }
     match e {
-        Expr::Const(_) | Expr::Temp(_) | Expr::Local(_) | Expr::BarState(_) | Expr::Env(_) => {}
+        Expr::Const(_)
+        | Expr::Named { .. }
+        | Expr::Temp(_)
+        | Expr::Local(_)
+        | Expr::BarState(_)
+        | Expr::Env(_) => {}
         Expr::Read { offset: o, .. }
         | Expr::Series { offset: o, .. }
         | Expr::RecordRead { offset: o, .. } => offset(o, f),
@@ -171,7 +176,8 @@ pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn Fn
         Expr::ToTuple { value, .. }
         | Expr::TupleGet { tuple: value, .. }
         | Expr::AssignLocal { value, .. }
-        | Expr::SetSlot { value, .. } => f(value),
+        | Expr::SetSlot { value, .. }
+        | Expr::Await(value) => f(value),
         Expr::Ta { args, .. } => {
             for a in args {
                 if let Some(o) = &a.dynamic {
@@ -188,6 +194,16 @@ pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn Fn
             f(symbol);
             f(timeframe);
         }
+        Expr::Skipped {
+            symbol,
+            timeframe,
+            value,
+            ..
+        } => {
+            f(symbol);
+            f(timeframe);
+            f(value);
+        }
     }
 }
 
@@ -200,6 +216,9 @@ pub trait Renumber {
     /// A built-in's state, of the running frame or of the script (`main`).
     fn state(&mut self, _: &mut u32, _main: bool) {}
     fn environment(&mut self, _: &mut u32) {}
+    /// The statements of a body, a nested block or an IIFE, before they are
+    /// visited.
+    fn block(&mut self, _: &mut Body) {}
     /// An expression, after its parts.
     fn expression(&mut self, _: &mut Expr) {}
 }
@@ -214,7 +233,7 @@ pub fn renumber(p: &mut Program, r: &mut impl Renumber) {
     }
 }
 
-fn renumber_function(f: &mut Function, r: &mut impl Renumber) {
+pub fn renumber_function(f: &mut Function, r: &mut impl Renumber) {
     f.slots.iter_mut().for_each(|s| r.slot(s));
     f.params.iter_mut().for_each(|s| r.slot(s));
     for (slot, capture) in &mut f.captures {
@@ -229,6 +248,7 @@ fn renumber_function(f: &mut Function, r: &mut impl Renumber) {
 }
 
 pub fn renumber_body(b: &mut Body, r: &mut impl Renumber) {
+    r.block(b);
     for s in &mut b.stmts {
         for step in &mut s.prelude {
             renumber_step(step, r);
@@ -305,7 +325,11 @@ fn renumber_offset(o: &mut Offset, r: &mut impl Renumber) {
 
 pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
     match e {
-        Expr::Const(_) | Expr::Temp(_) | Expr::Local(_) | Expr::BarState(_) => {}
+        Expr::Const(_)
+        | Expr::Named { .. }
+        | Expr::Temp(_)
+        | Expr::Local(_)
+        | Expr::BarState(_) => {}
         Expr::Env(i) => r.environment(i),
         Expr::Read { slot, offset } => {
             r.slot(slot);
@@ -359,7 +383,8 @@ pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
         Expr::Field { object, .. } | Expr::CopyObject(object) => renumber_expr(object, r),
         Expr::ToTuple { value, .. }
         | Expr::TupleGet { tuple: value, .. }
-        | Expr::AssignLocal { value, .. } => renumber_expr(value, r),
+        | Expr::AssignLocal { value, .. }
+        | Expr::Await(value) => renumber_expr(value, r),
         Expr::SetSlot { slot, value } => {
             r.slot(slot);
             renumber_expr(value, r);
@@ -388,6 +413,16 @@ pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
         } => {
             renumber_expr(symbol, r);
             renumber_expr(timeframe, r);
+        }
+        Expr::Skipped {
+            symbol,
+            timeframe,
+            value,
+            ..
+        } => {
+            renumber_expr(symbol, r);
+            renumber_expr(timeframe, r);
+            renumber_expr(value, r);
         }
     }
     r.expression(e);

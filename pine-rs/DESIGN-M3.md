@@ -1,8 +1,9 @@
 # pine-rs: design of the cross-timeframe requests (milestone M3)
 
 Companion of `pine-rs/DESIGN.md`: it details §1.13 and extends §1.14, §2.2, §3,
-§4 and §5. The traps found here are numbered R1–R40. **Phase A is implemented**
-(§M12: what it does, where it is, how it was checked). Scope: `request.security()` and
+§4 and §5. The traps found here are numbered R1–R47. **Phases A and B are implemented**
+(§M12, §M13: what they do, where it is, how it was checked), with the bools, texts and
+colours of phase C. Scope: `request.security()` and
 `request.security_lower_tf()`. The other `request.*` calls, currency
 conversion, tick and second timeframes and imported libraries are listed in
 §M10 as refused at first.
@@ -160,7 +161,7 @@ Decided in this order (SEC:327-336 + PR:83-95, WB:860-893):
 |---|---|---|---|
 | **Columns** | every operand is a candle column, `time`, `time_close`, with a literal offset; or, v6 `security` only, a `syminfo.*` field; one value or a literal tuple | no script: `ctx.get(data[key], offset)` per bar | `price`/`security` plan, `runDirectSecurity` PR:83-95 |
 | **Time tuple** | v6, the site is in a function, the operand is a tuple bound by a closed function that is not modified | the closed function only | slice `"time:"+pN`, PU:400-538 |
-| **Projected slice** | the parameter is inside a function, `if`, loop or `?:`, appears once, and its arguments use only their own locals, closed functions, built-ins and candles (no `$.let/$.var`, no `request.*`, no method call) | those functions and the one capture statement, **unconditionally** | `projectPineRequestCapture` PU:318-395 |
+| **Projected slice** | the parameter is inside a function, `if`, loop or `?:`, appears once, and its arguments use only their own locals, closed functions, built-ins and candles (no `$.let/$.var`, no `request.*`, no method call); what counts as "only" is R42 | those functions and the one capture statement, **unconditionally** | `projectPineRequestCapture` PU:318-395 |
 | **Slice** | everything else that has a path of plain statements to the request | the script cut at the request (§M1.5) | `_ltfSlices[pN]` |
 | **Whole script** | the request stands inside an arrow function (IIFE): a `switch` arm, a `for`/`while` used as a value, … | the complete replay program, including everything below the request | `_stockRequestReplay` |
 
@@ -191,7 +192,8 @@ The three observable consequences:
   slices 3 and 2, or 5 and 3).
 - `?:`, `and`, `or` and an `if` **expression** are not IIFEs at this point: the
   request is hoisted to the top level, sliced and evaluated on every bar. probed
-  (`pine/iife.pine`).
+  (`pine/iife.pine`). But not a bool or a text (R43), nor a request inside the
+  arguments of a call there (R44).
 
 ### M1.5 The slice
 
@@ -270,7 +272,7 @@ the merge. For `security_lower_tf` the calls stay and only share the site.
 `close * 2` is **not** merged, because `*` was already rewritten to
 `$.stockPineMultiply(…)`, which has no fingerprint. probed (`probes/02`: one read
 for two `ta.sma(close,3)`, two reads for two `close*2`). The rule decides quota,
-reads and the number of runs, never a value.
+reads and the number of runs, never a value. (Not quite: R41.)
 
 ### M1.8 Capture and carry
 
@@ -597,6 +599,9 @@ probed (`probes/11`, `pine/nested.pine`, `nested2.pine`):
   quota entry, and its errors count (`probes/19`). A Rust engine that nests only
   what is needed would be faster, but would accept scripts the current one stops
   at the 41st request;
+- **the conditions around a site count as its operand does** (R45): `if a > 1` with `a`
+  from another request, around `request.security(…, n)`, makes `needs` null, and every other
+  request left in that slice is made again there;
 - function parameters are not followed to the arguments of the call:
   `g(f(close))` has `needs[g's site] = []`, so the inner request is NaN there.
   probed (`pine/fnchain.pine`).
@@ -970,14 +975,25 @@ often.
 | Phase | Content | Size |
 |---|---|---|
 | **A. First speed** | `RequestEnv`, blocking reads, columnar bars, forming flag; `request.security` at the **top level**, same or other symbol, any timeframe of the site, gaps off, both lookaheads; plans *columns* and *slice* (top-level cut, pruning, effects); numbers and tuples of numbers; alignment §M3.2, §M3.3, calendar lookahead; **dropping helper calls that cannot fail** (§M8.5.3), since it decides the result of the first measurement. | large |
-| **B. Positions** | sites in functions (cut, last caller), `if`, loops, `?:`; projected slice; time tuple; whole-script replay for IIFEs; the while-loop time-out; the chart-side removal of operands, with the collection-write exception. | large |
-| **C. Values** | bool/string merge masks, colours, objects and collections (copy at capture, shared on return), `lower_tf` element types; `request.security_lower_tf` complete. | medium |
+| **B. Positions** (done, §M13) | sites in functions (cut, last caller), `if`, loops, `?:`; projected slice; time tuple; whole-script replay for IIFEs; the while-loop time-out; the chart-side removal of operands, with the collection-write exception. | large |
+| **C. Values** | bool/string merge masks, colours (done with B); objects and collections (copy at capture, shared on return), `lower_tf` element types; `request.security_lower_tf` complete. | medium |
 | **D. Alignment complete** | gaps on, hole after a suspension, W/M charts, daily child of W/M, first-intrabar read, bounded first bar; adjusted, Heikin Ashi tickers. | medium |
 | **E. Windows, quota, errors** | `calc_bars_count`, shared windows and restart, quota keys and limits 40/64, identical-request merge, 404 against other errors, compile-time rules of `pine-request-rules.ts` with their texts. | medium |
 | **F. Nesting** | `needs` (with its null and parameter rules), nested scopes, `dynamic_requests = false` binding, wasted nested runs. | medium |
 | **G. Clock** | `time(tf)`, `time_close(tf)`, sessions and `timeframe.change` in secondaries; calendar on demand. Depends on decision D1. | small, if M4 has the clock already |
-| **H. Sharing and speed** | merged runs (§M8.5.2); the interpreter's hot path, guided by a profile of the slices that remain; comparison with each option on and off. | medium to large |
+| **H. Sharing and speed** | merged runs (§M8.5.2); the interpreter's hot path, guided by a profile of the slices that remain (below); comparison with each option on and off. | medium to large |
 | **I. Market** | all ~1,994 stocks, the user's rules, both engines, results identical; memory and time per stock. | medium |
+
+*Profile for H*, taken by the coordinator on 2026-12-23 with phase B's executable: the user's
+rule 8 with its nested requests written out as direct ones and without what is not supported
+yet, 2330, 500 daily bars, 61,698 one-minute bars, on the performance cores: 21.7 s against
+102.5 s (4.7 times as fast), plots, labels and screener view equal. No single hot spot:
+`Vm::eval` about 44 %, allocation and release about 18 % (a `Vec::with_capacity` for every
+`Expr::Call`/`CallUser`, the clones and drops of `Value`), `Store::get_with`/`carry`/`init`
+about 10 %; 343 µs for one one-minute bar. What rule 8 as written still needs, in the order
+of the coordinator's list: nested requests (F), objects as values (C), `calc_bars_count` (E),
+`time(…)` and `timenow` (G), tables as parameters and `var` (the server's variant shows none
+and prunes them).
 
 Completion criteria:
 
@@ -1067,7 +1083,7 @@ Open, not blocking:
 ## M11. Traps
 
 Numbered apart from the T traps of DESIGN.md §4. R29, R31, R34, R36 and R39 are of the language
-core (M2), found by phase A's generator.
+core (M2), found by phase A's generator; phase B's found DESIGN.md T171–T173.
 
 | # | Trap | Evidence |
 |---|---|---|
@@ -1111,6 +1127,13 @@ core (M2), found by phase A's generator.
 | R38 | **An operand `x[<computed>]` itself keeps its offset in the other slices, not `x`**: the offset is a hoisted `$.stockHistoryOffset(…)`, an effect, while `request.param(x, temp)` behind a false guard is none. What `x` alone needs does not run there, and cannot fail there. In `x[<computed>] + 1` the check is inside the value and `x` stays. | `slices-m3.mjs` seed 3 scripts 503, 758, 790; `m3a-cases.txt` "R38" |
 | R39 | **A built-in variable of `ta` with a state, written as an argument, is hoisted ahead of the whole statement of the script's body** (`const temp_4 = ta.pvt("_ta3"); if (…) … else if (…) …`, DESIGN.md T113), also from an `else if`, its test, and an IIFE's statements: it runs on every bar. M2 stopped at the inner `if`; the values were wrong wherever another branch had run. | hand probe `j1`; `m3a-cases.txt` "R39"; `gen-order.mjs` |
 | R40 | **Whether an operand runs in every context is decided by names** (`reachesCall(writesCollection)` over `definitions`, `pine-request-expressions.ts:112-155, 276-284`). `for (const x of a)` gives `x` no definition, so the way does not lead from `x` to `a`; an IIFE that assigns a variable mentions it, so it leads to everything the variable is assigned. And unrelated things share names: `$stock_history_0` is the first value *each* function captures for its history, `__result` the value of every loop, a local called `sum` answers to `math.sum`. The Rust compiler asks twice, once following variables only and once everything a name may stand for; when the answers differ the script is refused (`of an expression whose locals share their names`). | `slices-m3.mjs` seed 23 scripts 562, 642; `m3a-cases.txt` "R40"; `slices-m3.mjs` compares the answer of every site |
+| R41 | **Identical requests are merged before anything is sliced** (§M1.7), so the second one's slice never runs, nor do the errors of the calls between the two. Same block and scope; an `if`, a loop, `break`, `continue` or `return` between them ends it. Named arguments, of the request and of the `ta.*` in it, are put in their places first (`expression = …` is the third), and a place left empty is not the default written out: `…, barmerge.gaps_off` and nothing are two requests. Never merged: a tuple declaration (a JavaScript block of its own), an operand with `*` (rewritten before), with `time`, `bar_index`, `barstate.*`, `%`, a call other than those `ta.*`; `ta.change`, `ta.mom`, `ta.roc`, whose last argument is a source frame; and in a function any `ta.*`, whose state has the call path in its name. | `m3b-cases.txt` "review: h02", "merge"; L3 seed 9003 scripts 50, 114; `grid-m3.mjs merge named inner` |
+| R42 | **What makes an operand closed is read off a tree with leftovers.** `projectPineRequestCapture` walks the tree the transformer changed in place; nodes it rewrote still hold their old parts, names no scope knows. So a *called* built-in variable (`math.pi`, `color.red`, `ta.tr`, `ta.obv`), and any function that declares or assigns a variable of its own, make the operand not closed, and it is cut out of the script instead of lifted. `x[<computed>]` as the whole operand is not closed (its offset is hoisted, R38), inside an expression it is. A call with arguments is closed only where it is evaluated lazily and outside functions (elsewhere its arguments are records). Members of enums, `T.new` and variables are not. The time tuple's program is written out and parsed again: no leftovers there, but it takes only numbers, `math.*` (not `random`), `ta.*`, `syminfo.*`, `timeframe.*`, `na`, `nz`; `time`, `time_close`, `dayofweek`, … where they are a whole element of the tuple a function returns (`$.get(time, 0)`), not in an expression or an IIFE (`time.__value`, a member of something else); no constant of another namespace (`dayofweek.monday`). | `pine-sema/tests/m3b.rs`; `m3b-cases.txt` "position: proj …"; `grid-m3.mjs plan` |
+| R43 | **Where the engine itself fails.** In a `for` bound the request is not awaited: `Cannot call "int" with argument "x"="[object Promise]"`. A bool's or a text's request (one that gets a merge mask) in any operand evaluated lazily, `c and request.security(…, close > open)`, `c ? request.security(…, syminfo.ticker) : ""`, an `if` value, overflows the transformer's stack (`Maximum call stack size exceeded`). **An ordinary way to write Pine that the site refuses today.** In a `while` condition the request is made and its operand captured in place, at every step. All refused in Rust, with another message. | `m3b-cases.txt` "lazy: …" (those that run), the refused ones in `pine-host/tests/m3a.rs` |
+| R44 | **A request in the arguments of a call that is evaluated lazily** (`c ? nz(request.security(…)) : 1`) is not hoisted: it is made, and its operand captured, where the condition holds on the *requested* bars. Refused. | same |
+| R45 | **`needs` is null as soon as the operand, or a condition or a loop around the site, leads to any request** (every hoisted call has plain names as arguments, §M5.1): then the secondary makes every other request it still has, with reads of its own. Refused where another request is left in the slice (phase F). A function's captured globals count (`e_9[1]` in a function). | `m3b-cases.txt` "r45"; `gen-m3b.mjs` seed 9013 script 142 |
+| R46 | **On a last requested bar that is still forming, a request met there for the first time stops the script**: `Pine 即時資料請求只能使用歷史 K 棒已存取的資料集與運算式`, by the site, the call path, symbol and timeframe, also for a request the slice does not need. So a slice with such a request keeps every call when its last bar is forming (`Program::forming`). | `pine-requests.ts` `recordRequest`; `gen-m3b.mjs` on W and M |
+| R47 | **Behind an `await` a function's call path starts at the script again.** `$.call` takes the path off the engine's stack when the function returns, and an `async` function returns at its first `await`: what it calls behind a request, `_fn3\|_fn7`, has the path `_fn7`. Two callers then share the variables, `ta` states and requests of everything called behind a request: with `h(x) => a = request.security(…)`, `count() + a`, two calls of `h` advance one counter twice a bar. The first call decides for the shared request (its captures, its secondary). A function is `async` when its text has a request, a call of such a function, or an IIFE with one, whether or not that runs; it gives `undefined` where another function gives na (`str.tostring` prints it). The operand itself stands ahead of its own `await`. | `m3b-cases.txt` "await: …"; `gen-m3b.mjs` seed 9004 script 224 |
 
 ---
 
@@ -1205,3 +1228,107 @@ runtime 7dd613ec; the tables are in `tools/README.md` ("M3 的 A 期").
 **What the first round missed.** 2,100 generated scripts were equal while R36–R40 were still
 wrong; the comparison of the slices' text (L3) and hand-written cases found them. The generators
 hardly ever wrote such statements (counts in DESIGN.md §3, phases 4 and 6); they do now.
+
+---
+
+## M13. Phase B as implemented (2026-12-23)
+
+### M13.1 Where it is
+
+| File | Content |
+|---|---|
+| `pine-sema/src/request.rs` | the positions and what is refused in them; identical requests (`fingerprint`, R41); whether an operand is closed (R42); the merge masks (`request.merge`); bool, text, colour and enum operands |
+| `pine-sema/src/slices.rs` | `operands` (where each site stands, what is around it), `Compiler::compile` (which plan), `cut` (at every level, functions and the last caller), `projected`, `time_tuple`, `paths` and `along` (a program for each call path), `starts_anew`, `Settle`/`Own` (the other operands, the own one), `endless` (R4 at once) |
+| `pine-sema/src/awaits.rs` | R47: which functions wait, where that can be seen, which calls may share a frame, one number for the calls of a function compiled twice |
+| `pine-sema/src/front/rules.rs`, `booleans.rs` | the rule against a loop's variable in an operand with its text; the types behind the masks (`Notes.merges`) |
+| `pine-sema/src/front/names.rs` | T148: a namespace beside a variable of its name |
+| `pine-vm/src/ir.rs`, `interp.rs` | `Plan::{Run, Paths, Asked}`, `SliceKind`, `Expr::{Skipped, Await, Named}`; `Vm::path` beside `Vm::frame` |
+| `pine-vm/src/request.rs`, `pine-std/src/core.rs` | captured columns of bools and of any value; `merge_request` |
+| `pine-request/src/lib.rs` | one entry for each site, or for each call path of it |
+
+### M13.2 What it takes
+
+`request.security()` anywhere a call can stand: functions (called from several places, from
+each other, in loops, as methods), `if`/`else if`/`else` blocks and tests, `for`, `for … in`
+and `while` bodies, switches (subject, arms, statement and value), `?:`,
+`and`/`or`, values that are an `if`, a switch or a loop, arguments of any call, `array.from`,
+`T.new`, field assignments, `var` and `once`, plots and their colours, logs. It gives numbers,
+bools, texts, colours, members of enums, or a tuple of them, with a history of any of these.
+
+Refused, each with its place:
+
+- where the JavaScript engine fails itself: a loop's bounds, bools and texts evaluated lazily
+  (R43); and a `while` condition, where the operand is captured in place;
+- where the operand would be captured in place: arguments evaluated lazily (R44), an `else if`
+  test whose operand has a history record (hoisted ahead of the whole chain behind the guard);
+- nesting (phase F): an operand with a request in it, one that needs another request, or a
+  condition around the site that does while another request is left in the slice (R45);
+- objects and collections as values (C); what phase A leaves to D–G;
+- a function called ahead of a request in one of two versions compiled for different types, when
+  no version takes both (an int and a float are fine: the float's); more than 400 call paths of
+  one site; the tuple of a time plan called with constants;
+- `ta.sma(close[i], int(request…))`: an argument of a `ta.*` that may fail left of a request (as
+  in phase A; none of 7,000 generated scripts had one);
+- a site in a function nothing calls, beside drawings; a function that makes a request in the
+  bounds of a loop, and what else DESIGN.md T172 and T173 refuse.
+
+The refusal a script meets most is the condition: `if x > 1` with `x` from one request and
+another request in the block, a usual way to write a dashboard, waits for phase F.
+
+### M13.3 Decisions made on the way
+
+- **One program for each call path** (`Plan::Paths`). The operand runs on the path asked for
+  only. The functions along the path are copied with variables of their own, the other calls of
+  the same functions keep the originals; so the analysis of what may fail knows the arguments
+  of that path, and calls on other paths can go (§M8.5.3). At most 400 paths of a site; the
+  limit of 40 requests comes first.
+- **One program that looks at the path** (`Plan::Asked`) where a call on the way may stand
+  behind an `await` (R47): the path then depends on what ran.
+- **`Expr::Await` stays only where it can be seen**: in a function with a call behind it that
+  keeps something between its bars (a `var`, a history, a `ta` state, a request). There the
+  calls that may share their frame, and what decides where a path starts, are never dropped.
+- **A whole-script replay is the program itself** with the operand captured where it runs; the
+  other requests give their operand's value or na as in a slice.
+- **An endless `while` in a slice** (the statement that ends it stands below the request) raises
+  `Loop is too long (> 500 ms)` at once when nothing in it can fail first; otherwise it runs its
+  half second as in JavaScript.
+- **`keep_slices`** (`__ir`): the slices as the JavaScript engine compiles them are kept beside
+  what runs, for L3.
+- **Not done**: merging runs of several sites, or identical requests across blocks (§M8.5.2):
+  phase H, with the measurement above.
+- `time`, `dayofweek` and the like returned from functions, branches, tuples and switches
+  (DESIGN.md T149), and variables named like namespaces (T148): both stopped the user's rules
+  before any request did.
+
+### M13.4 Checked
+
+All with one executable (sha256 `b535ea05c04d829b…`: these sources; the linker writes its time and
+an id into 24 bytes, so another build of them has another hash), against the
+server's runtime 65b48543; the tables are in `tools/README.md` ("M3 的 B 期").
+
+- `fuzz-m3.mjs --generator gen-m3b.mjs`: 2,000 scripts on two charts, 0 different, none different
+  with every call kept; two new seeds of 100 scripts on four charts, 0 different. 11 % are refused.
+- `slices-m3.mjs`: 4,587 slices of generated scripts and 3,484 of the grids equal statement by
+  statement, 0 different, which plan each request gets included.
+- `grid-m3.mjs`: 3,275 scripts on two charts, 0 different, none of them an error.
+- `corpus-m3.mjs`: of 265 scripts of `testdata/` with a request 23 are taken (16 before), all
+  equal, their slices too.
+- Phase A's generator, 500 scripts on two charts; M2 phases 1–8, 300 scripts each with traces; the
+  whole corpus: 0 different.
+
+- Speed, a script shaped like a rule (eight requests: two at the top, three in functions, three in
+  `if` blocks; one-minute bars, 204 days): 27.9 s → 0.62 s, with ten helper calls the requests do
+  not need 87.6 → 0.59 s; with every call kept 20 and 17 times. **A real rule gains less**: the
+  user's rule 8, 4.7 times (§M9, H): its operands are heavy themselves. Memory: 93 MB at most.
+
+**What random scripts missed.** Rules that decide by *what stands where* were wrong while
+thousands of generated scripts were equal: R47 needed two calls of one function behind a
+request; a time tuple with `time` in it, a merge by named arguments and a function in two loops'
+bounds had never been written. L3 found some once the generator wrote them; the rest came from
+taking one rule and crossing it with everything it can meet, one difference a script
+(`grid-m3.mjs`): a few minutes to write, seconds to run. Do that first for the next phase.
+
+One order is known to be another: the engine hoists the built-ins of an argument that also holds
+the history of an expression, `f(ta.cum(1) * (ta.change(x) > (c + 1)[1] ? a : b))`, nested ones
+first; `pine-sema/src/order.rs` keeps them as written there. The values are the same, and which of
+two errors comes first could differ. `slices-m3.mjs` counts such slices apart (`reordered`).

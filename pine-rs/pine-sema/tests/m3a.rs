@@ -5,11 +5,15 @@
 //! with the JavaScript engine in `pine-host/tests/m3a.rs`.
 
 use pine_sema::{compile_with, Options};
-use pine_vm::ir::{Plan, Program, SlotInfo};
+use pine_vm::ir::{Plan, PriceColumn, Program, SlotInfo};
 
 fn compiled(body: &str, drop_calls: bool) -> Program {
     let source = format!("//@version=6\nindicator(\"t\")\n{body}\n");
-    compile_with(&source, Options { drop_calls }).unwrap_or_else(|e| panic!("{e}\n{source}"))
+    let options = Options {
+        drop_calls,
+        ..Options::default()
+    };
+    compile_with(&source, options).unwrap_or_else(|e| panic!("{e}\n{source}"))
 }
 
 /// The slice of the script's request `i`.
@@ -92,7 +96,10 @@ fn candles_need_no_script() {
     let columns = |i: usize| match &p.requests[i].plan {
         Plan::Columns(c) => c
             .iter()
-            .map(|(s, k)| format!("{}[{k}]", s.name()))
+            .map(|c| match c {
+                PriceColumn::Price(s, k) => format!("{}[{k}]", s.name()),
+                PriceColumn::Symbol(name) => name.to_string(),
+            })
             .collect(),
         _ => Vec::new(),
     };

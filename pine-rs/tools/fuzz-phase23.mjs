@@ -60,12 +60,21 @@ for (let i = start; i < start + count; i++) {
   for (const set of sets) {
     if (runs > 0 && runs % recycle === 0) { pair.close(); pair = engines({rustHost, runtime, trace}) }
     runs++
-    const js = await pair.js.run(source, set.bars, defaultMarket)
-    const rust = await pair.rust.run(source, set.bars, defaultMarket)
+    let js = await pair.js.run(source, set.bars, defaultMarket)
+    let rust = await pair.rust.run(source, set.bars, defaultMarket)
+    // A worker that ran out of memory after many runs: once more, both anew.
+    const died = run => /Pine 引擎意外結束/.test(run.error ?? '')
+    if (died(js)) {
+      pair.close()
+      pair = engines({rustHost, runtime, trace})
+      js = await pair.js.run(source, set.bars, defaultMarket)
+      rust = await pair.rust.run(source, set.bars, defaultMarket)
+    }
     let result = compareRuns(js, rust, set.bars)
     // A JavaScript loop time-out (or a run time-out) cannot be compared,
     // nor a Rust output line too long for Node to read (node-engine.cjs).
-    if (js.error === LOOP_TOO_LONG || js.timeout) result = {status: 'not-comparable', detail: js.error}
+    if (js.error === LOOP_TOO_LONG || js.timeout || died(js)) result = {status: 'not-comparable', detail: js.error}
+    if (died(js)) { pair.close(); pair = engines({rustHost, runtime, trace}) }
     if (rust.fatal && /超過 Node 能處理的長度/.test(rust.error ?? '')) {
       result = {status: 'not-comparable', detail: rust.error}
       pair.close()

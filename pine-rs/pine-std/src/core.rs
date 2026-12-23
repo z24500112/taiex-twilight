@@ -71,13 +71,57 @@ pub fn float(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
 /// `bool(x)` in v6: na is `false`; a number is `x !== 0`; a string is
 /// `!isNaN(x)` (it never equals 0 strictly).
 pub fn bool(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
-    let x = first(args);
-    Ok(Value::Bool(match &x {
+    Ok(Value::Bool(to_bool(&first(args))))
+}
+
+fn to_bool(x: &Value) -> bool {
+    match x {
         Value::Undef | Value::Null => false,
         Value::Num(n) => !n.is_nan() && *n != 0.0,
         Value::Bool(b) => *b,
         Value::Str(_) | Value::Tuple(_) | Value::Obj(_) => !x.to_number().is_nan(),
-    }))
+    }
+}
+
+/// The name of [`merge_request`]'s call sites.
+pub const MERGE: &str = "request.merge";
+
+/// The value of a request in the chart's types (`_stockRequestMerge`,
+/// `web/pine-execution-build.ts:240-262`), as the site's id says: `bool(x)`,
+/// `math.__requestString(x)` (na is `""`), or `math.__requestTuple(x, mask)`
+/// with a letter per slot (`1` a bool, `s` a text, `0` as it is).
+pub fn merge_request(_: &mut State, site: &CallSite, args: &[Value]) -> Result {
+    let text = |v: Value| match v {
+        Value::Undef | Value::Null => Value::str(""),
+        Value::Num(n) if n.is_nan() => Value::str(""),
+        v => v,
+    };
+    let value = first(args);
+    Ok(match &*site.id {
+        "bool" => Value::Bool(to_bool(&value)),
+        "string" => text(value),
+        mask => {
+            let given = match &value {
+                Value::Tuple(items) => &items[..],
+                _ => &[],
+            };
+            let slot = |(k, kind): (usize, char)| {
+                // A request without a value is na in every slot.
+                let missing = if given.is_empty() {
+                    Value::NA
+                } else {
+                    Value::Undef
+                };
+                let v = given.get(k).cloned().unwrap_or(missing);
+                match kind {
+                    '1' => Value::Bool(v.truthy()),
+                    's' => text(v),
+                    _ => v,
+                }
+            };
+            Value::Tuple(mask.chars().enumerate().map(slot).collect())
+        }
+    })
 }
 
 /// A constant getter called as a function (`math.pi()`, `color.red()`):

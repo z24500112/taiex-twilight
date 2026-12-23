@@ -274,7 +274,8 @@ export function compareTraces(jsTrace, rustTrace) {
   if (!jsTrace || !rustTrace) return {bar: -1, name: '(trace)', js: jsTrace ? 'trace' : 'none', rust: rustTrace ? 'trace' : 'none'}
   if (jsTrace.length !== rustTrace.length) return {bar: -1, name: '(bars)', js: jsTrace.length, rust: rustTrace.length}
   for (let bar = 0; bar < jsTrace.length; bar++) {
-    const a = jsTrace[bar], b = rustTrace[bar]
+    // A variable named like a namespace is `size_$0` in the JavaScript text (T148).
+    const a = jsTrace[bar].map(([name, ...rest]) => [name.replace(/_\$\d+$/, ''), ...rest]), b = rustTrace[bar]
     const names = [...new Set([...a.map(x => x[0]), ...b.map(x => x[0])])].sort()
     const of = (list, name) => list.find(x => x[0] === name)
     for (const name of names) {

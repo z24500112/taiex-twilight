@@ -18,7 +18,7 @@
 //! collection or an object, a loop (its time limit), `runtime.error`,
 //! drawings, logs, alerts, random numbers. When in doubt it may.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
 use pine_std::catalogue::Returns;
@@ -30,6 +30,7 @@ use pine_vm::ir::{
 use pine_vm::ops::{self, BinOp, UnOp};
 use pine_vm::{BarData, State, Value};
 
+use crate::awaits;
 use crate::irwalk;
 
 const NUM: u8 = 1;
@@ -209,6 +210,9 @@ pub struct Facts<'p> {
     returns: Vec<Abs>,
     /// Per function: evaluating a call of it may fail or be seen.
     functions: Vec<bool>,
+    /// The calls that may share their frame with another path's
+    /// (`awaits::pinned`).
+    pinned: HashSet<u32>,
     rounds: u32,
 }
 
@@ -221,6 +225,7 @@ impl<'p> Facts<'p> {
             temps: HashMap::new(),
             returns: vec![Abs::none(); program.functions.len()],
             functions: vec![true; program.functions.len()],
+            pinned: awaits::pinned(program),
             rounds: 0,
         };
         // Every round adds something to some value; what is still moving
@@ -265,8 +270,12 @@ impl<'p> Facts<'p> {
                 changed |= self.assign(*slot, &v);
             }
             changed |= self.body(&f.body, Some(i));
-            // Falling off the end is na.
-            changed |= self.returns[i].join(&Abs::na());
+            // Falling off the end is na, `undefined` where it waited.
+            let end = match f.waits {
+                true => Abs::of(UNDEF),
+                false => Abs::na(),
+            };
+            changed |= self.returns[i].join(&end);
         }
         changed
     }
@@ -301,8 +310,8 @@ impl<'p> Facts<'p> {
                 StmtKind::Return(value) => {
                     if let Some(f) = function {
                         let mut v = self.value(value);
-                        // `$.call` turns `undefined` into na.
-                        if v.may(UNDEF) {
+                        // `$.call` turns `undefined` into na, a promise's not.
+                        if v.may(UNDEF) && !self.program.functions[f].waits {
                             v.kinds &= !UNDEF;
                             v.join(&Abs::na());
                         }
@@ -345,14 +354,25 @@ impl<'p> Facts<'p> {
                 let v = self.value(expr);
                 self.temps.entry(*id).or_insert_with(Abs::none).join(&v) | changed
             }
-            Step::Record { temp, slot, expr } => {
+            Step::Record {
+                temp, slot, expr, ..
+            } => {
                 let changed = self.calls(expr);
                 let v = self.value(expr);
                 let changed = self.assign(*slot, &v) | changed;
                 self.temps.entry(*temp).or_insert_with(Abs::none).join(&v) | changed
             }
             Step::Capture { expr } => self.calls(expr),
-            Step::Operand(_) => false,
+            // Of a program for whichever call path is asked for.
+            Step::Operand(o) => {
+                let mut changed = false;
+                for step in &o.steps {
+                    changed |= self.step(step);
+                }
+                changed |= self.calls(&o.value);
+                let v = self.value(&o.value);
+                self.temps.entry(o.temp).or_insert_with(Abs::none).join(&v) | changed
+            }
         }
     }
 
@@ -419,7 +439,7 @@ impl<'p> Facts<'p> {
     /// What an expression's value may be.
     fn value(&self, e: &Expr) -> Abs {
         match e {
-            Expr::Const(v) => Abs::constant(v),
+            Expr::Const(v) | Expr::Named { value: v, .. } => Abs::constant(v),
             Expr::Temp(id) => self.temp(*id),
             Expr::Local(id) => self.locals[*id as usize].clone(),
             Expr::Read { slot, offset } => self.history(&self.slots[*slot as usize], offset),
@@ -491,7 +511,9 @@ impl<'p> Facts<'p> {
                     _ => Abs::of(ANY),
                 }
             }
-            Expr::AssignLocal { value, .. } => self.value(value),
+            Expr::AssignLocal { value, .. } | Expr::Skipped { value, .. } | Expr::Await(value) => {
+                self.value(value)
+            }
             Expr::SetSlot { .. } => Abs::of(UNDEF),
             Expr::Field { .. } | Expr::Method { .. } | Expr::Request { .. } => Abs::of(ANY),
         }
@@ -509,6 +531,7 @@ impl<'p> Facts<'p> {
         }
         match name {
             "na" | "bool" => return Abs::of(BOOL),
+            pine_std::core::MERGE => return merged(&site.id, &values[0]),
             // Its argument, or the replacement.
             "nz" => {
                 let default = Abs::constant(&Value::Num(0.0));
@@ -672,7 +695,9 @@ impl<'p> Facts<'p> {
                     _ if is_input(site) => false,
                     // Anything but a number is an error.
                     "int" | "float" => args.len() != 1 || self.value(&args[0]).may(ANY & !NUM),
-                    "na" | "nz" | "bool" => false,
+                    "na" | "nz" | "bool" | pine_std::core::MERGE => false,
+                    // Outputs of the script's body: a slice has none.
+                    name if is_output(name) => false,
                     name => !pure_number(name),
                 }
             }
@@ -687,7 +712,11 @@ impl<'p> Facts<'p> {
                         .any(|a| a.dynamic.as_ref().is_some_and(|o| self.offset_fails(o)))
                     || !self.safe_ta(&self.program.sites[*site as usize].name, args)
             }
-            Expr::CallUser { func, .. } => self.functions[*func as usize],
+            Expr::CallUser { func, call, .. } => {
+                self.pinned.contains(call) || self.functions[*func as usize]
+            }
+            // Which frame a call behind it has.
+            Expr::Await(_) => true,
             // `undefined[k]` is a TypeError.
             Expr::TupleGet { tuple, .. } => self.value(tuple).kinds != TUPLE,
             Expr::Method { .. } | Expr::Request { .. } | Expr::Field { .. } => true,
@@ -765,6 +794,51 @@ const SAFE_TA: &[(&str, &[usize], &[usize])] = &[
 /// `input.*()`: the default, as the notification service runs a script.
 fn is_input(site: &CallSite) -> bool {
     (&*site.name == "input" || site.name.starts_with("input.")) && site.id.starts_with("in_")
+}
+
+/// What a request gives in the chart's types (`core::merge_request`).
+fn merged(mask: &str, value: &Abs) -> Abs {
+    let slot = |kind: char, v: &Abs| match kind {
+        '1' => Abs::of(BOOL),
+        's' if v.kinds == 0 => Abs::none(),
+        's' => v.clone().joined(&Abs::of(STR)),
+        _ => v.clone(),
+    };
+    match mask {
+        "bool" => Abs::of(BOOL),
+        "string" => slot('s', value),
+        mask => {
+            let at = |k: usize| match &value.items {
+                Some(items) if value.kinds == TUPLE => {
+                    items.get(k).cloned().unwrap_or(Abs::of(UNDEF))
+                }
+                _ if value.kinds == 0 => Abs::none(),
+                _ => Abs::of(ANY),
+            };
+            Abs::tuple(
+                mask.chars()
+                    .enumerate()
+                    .map(|(k, kind)| slot(kind, &at(k)))
+                    .collect(),
+            )
+        }
+    }
+}
+
+/// `plot()` and its like: recorded, never failing.
+pub(crate) fn is_output(name: &str) -> bool {
+    matches!(
+        name,
+        "plot"
+            | "plotshape"
+            | "plotchar"
+            | "plotarrow"
+            | "bgcolor"
+            | "barcolor"
+            | "hline"
+            | "fill"
+            | "alertcondition"
+    )
 }
 
 /// A built-in without state that gives a number and never fails (`int` and

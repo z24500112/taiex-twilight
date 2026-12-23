@@ -4061,9 +4061,10 @@
      "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
     ]
    ],
-   "labels": 1,
+   "labels": 2,
    "texts": [
-    "a"
+    "a",
+    "t"
    ]
   },
   {
@@ -5385,8 +5386,10 @@
      "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
     ]
    ],
-   "labels": 0,
-   "texts": []
+   "labels": 1,
+   "texts": [
+    "t"
+   ]
   },
   {
    "name": "the history of a call that gives an object (T167) 4",
@@ -5425,8 +5428,10 @@
      "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
     ]
    ],
-   "labels": 0,
-   "texts": []
+   "labels": 1,
+   "texts": [
+    "t"
+   ]
   },
   {
    "name": "the history of a call that gives an object (T167) 7",
@@ -5443,14 +5448,7 @@
   {
    "name": "the history of a call that gives an object (T167) 8",
    "source": "//@version=6\nindicator(\"t\")\nf(x) => array.from(x)\ng(array<float> l) => l.size()\nplot(g(f(close)[1]))\n",
-   "plots": [
-    [
-     "#0",
-     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
-    ]
-   ],
-   "labels": 0,
-   "texts": []
+   "error": "RE10052 · Error on bar 0: Cannot call array methods when id of array is na.（第 4 行） at g():4 at #main():5"
   },
   {
    "name": "the history of a call that gives an object (T167) 1",
@@ -5461,8 +5459,10 @@
      "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
     ]
    ],
-   "labels": 0,
-   "texts": []
+   "labels": 1,
+   "texts": [
+    "t"
+   ]
   },
   {
    "name": "the history of a call that gives an object (T167) 2",
@@ -5470,7 +5470,7 @@
    "plots": [
     [
      "#0",
-     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+     "undefined \"#2962ff\"|98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -5482,7 +5482,7 @@
    "plots": [
     [
      "#0",
-     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+     "undefined \"#2962ff\"|98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -5491,14 +5491,7 @@
   {
    "name": "the history of a call that gives an object (T167) 4",
    "source": "//@version=6\nindicator(\"t\")\nplot(array.size(array.from(close)[1]))\n",
-   "plots": [
-    [
-     "#0",
-     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
-    ]
-   ],
-   "labels": 0,
-   "texts": []
+   "error": "RE10052 · Error on bar 0: Cannot call array methods when id of array is na.（第 3 行）"
   },
   {
    "name": "the history of a call that gives an object (T167) 5",
@@ -5518,7 +5511,7 @@
    "plots": [
     [
      "#0",
-     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
+     "1 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
     ]
    ],
    "labels": 6,
@@ -5532,7 +5525,7 @@
    "plots": [
     [
      "#0",
-     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+     "undefined \"#2962ff\"|undefined \"#2962ff\"|98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -5558,7 +5551,7 @@
    "plots": [
     [
      "#0",
-     "1 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\""
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\""
     ],
     [
      "#1",
@@ -5576,7 +5569,7 @@
    "plots": [
     [
      "#0",
-     "1 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\""
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\""
     ]
    ],
    "labels": 0,
@@ -5591,8 +5584,10 @@
      "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
     ]
    ],
-   "labels": 0,
-   "texts": []
+   "labels": 3,
+   "texts": [
+    "t"
+   ]
   },
   {
    "name": "the history of a call that gives an object (T167) 12",
@@ -5617,7 +5612,7 @@
      "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
     ]
    ],
-   "labels": 1,
+   "labels": 2,
    "texts": [
     "t"
    ]
@@ -6698,6 +6693,2135 @@
     "warn [2026-01-09T09:00:00.000+08:00] [true, false]",
     "log [2026-01-10T09:00:00.000+08:00] [NaN, NaN, NaN] false",
     "warn [2026-01-10T09:00:00.000+08:00] [true, false]"
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "the history of a call that gives a string or a colour (T167) 1",
+   "source": "//@version=6\nindicator(\"t\")\na = str.tostring(bar_index)[1]\nb = str.format(\"{0}\", bar_index * 10)[2]\nplot(na(a) ? -1 : str.tonumber(a))\nplot(na(b) ? -1 : str.tonumber(b))\nlabel.new(bar_index, 1, str.tostring(close)[1])\n",
+   "plots": [
+    [
+     "#0",
+     "-1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|2 \"#2962ff\"|3 \"#2962ff\"|4 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "-1 \"#2962ff\"|-1 \"#2962ff\"|0 \"#2962ff\"|10 \"#2962ff\"|20 \"#2962ff\"|30 \"#2962ff\""
+    ]
+   ],
+   "labels": 6,
+   "texts": [
+    "",
+    "98",
+    "101",
+    "104",
+    "102",
+    "105"
+   ]
+  },
+  {
+   "name": "the history of a call that gives a string or a colour (T167) 2",
+   "source": "//@version=6\nindicator(\"t\")\nc = color.new(color.red, bar_index * 10)[1]\nplot(close, color = c)\nplot(color.t(c))\n",
+   "plots": [
+    [
+     "#0",
+     "98|101 \"#F23645FF\"|104 \"#F23645E6\"|102 \"#F23645CC\"|105 \"#F23645B3\"|103 \"#F2364599\""
+    ],
+    [
+     "#1",
+     "100 \"#2962ff\"|0 \"#2962ff\"|10 \"#2962ff\"|20 \"#2962ff\"|30 \"#2962ff\"|40 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "the history of a call that gives a string or a colour (T167) 3",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) => str.tostring(x)\ng(x) => color.new(color.blue, x)\na = f(bar_index)[1]\nc = g(bar_index * 5)[2]\nplot(na(a) ? -1 : str.tonumber(a))\nplot(na(c) ? -1 : color.t(c))\n",
+   "plots": [
+    [
+     "#0",
+     "-1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|2 \"#2962ff\"|3 \"#2962ff\"|4 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "-1 \"#2962ff\"|-1 \"#2962ff\"|0 \"#2962ff\"|5 \"#2962ff\"|10 \"#2962ff\"|15 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "the history of a call that gives a string or a colour (T167) 4",
+   "source": "//@version=6\nindicator(\"t\")\nh(x) =>\n    s = str.tostring(x)[1]\n    nz(str.tonumber(s), -1)\nplot(h(bar_index))\nplot(h(bar_index * 2))\nif bar_index % 2 == 0\n    t = str.tostring(bar_index)[1]\n    label.new(bar_index, 1, t)\n",
+   "plots": [
+    [
+     "#0",
+     "-1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|2 \"#2962ff\"|3 \"#2962ff\"|4 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "-1 \"#2962ff\"|0 \"#2962ff\"|2 \"#2962ff\"|4 \"#2962ff\"|6 \"#2962ff\"|8 \"#2962ff\""
+    ]
+   ],
+   "labels": 3,
+   "texts": [
+    "",
+    "0",
+    "2"
+   ]
+  },
+  {
+   "name": "the history of a call that gives a string or a colour (T167) 5",
+   "source": "//@version=6\nindicator(\"t\")\nvar string log_ = \"\"\nfor i = 0 to 2\n    s = str.tostring(i + bar_index * 10)[1]\n    log_ := log_ + s + \";\"\nlabel.new(bar_index, 1, log_)\n",
+   "plots": [],
+   "labels": 6,
+   "texts": [
+    "NaN;NaN;NaN;",
+    "NaN;NaN;NaN;2;2;2;",
+    "NaN;NaN;NaN;2;2;2;12;12;12;",
+    "NaN;NaN;NaN;2;2;2;12;12;12;22;22;22;",
+    "NaN;NaN;NaN;2;2;2;12;12;12;22;22;22;32;32;32;",
+    "NaN;NaN;NaN;2;2;2;12;12;12;22;22;22;32;32;32;42;42;42;"
+   ]
+  },
+  {
+   "name": "the history of a call that gives a string or a colour (T167) 6",
+   "source": "//@version=6\nindicator(\"t\")\nc = close > open ? str.tostring(bar_index)[1] : \"z\"\nd = nz(str.tostring(bar_index)[1], \"first\")\nlabel.new(bar_index, 1, c + d)\nw = switch bar_index % 2\n    0 => str.tostring(close)[1]\n    => str.tostring(open)[1]\nlabel.new(bar_index, 2, w)\n",
+   "plots": [],
+   "labels": 12,
+   "texts": [
+    "zfirst",
+    "",
+    "z0",
+    "11",
+    "98",
+    "z2"
+   ]
+  },
+  {
+   "name": "the history of a call that gives a string or a colour (T167) 7",
+   "source": "//@version=6\nindicator(\"t\")\na = array.from(close, open)[1]\nplot(na(a) ? -1 : array.get(a, 0))\nplot(bar_index > 0 ? array.size(array.from(close)[1]) : 0)\nv = for i = 0 to 1\n    str.tostring(i + bar_index)[1]\nlabel.new(bar_index, 1, v)\n",
+   "plots": [
+    [
+     "#0",
+     "-1 \"#2962ff\"|98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "0 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 6,
+   "texts": [
+    "",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ]
+  },
+  {
+   "name": "the history of a call that gives a string or a colour (T167) 8",
+   "source": "//@version=6\nindicator(\"t\")\ntype T\n    string s = \"a\"\nvar T o = T.new(\"b\")\no.s := str.tostring(bar_index)\nlabel.new(bar_index, 1, o.s[1])\ng(x) =>\n    s = str.tostring(x)\n    s[1]\nlabel.new(bar_index, 1, g(bar_index))\nstring k = str.tostring(bar_index)\nf(x) => k[1]\nlabel.new(bar_index, 1, f(1))\n",
+   "plots": [],
+   "labels": 18,
+   "texts": [
+    "0",
+    "",
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "name": "the history of a call that gives a string or a colour (T167) 9",
+   "source": "//@version=6\nindicator(\"t\")\nf(bool c) =>\n    if c\n        str.tostring(bar_index)\nq = f(bar_index % 2 == 0)[1]\nlabel.new(bar_index, 1, q)\nplot(na(q) ? 1 : 0)\n",
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\""
+    ]
+   ],
+   "labels": 6,
+   "texts": [
+    "",
+    "0",
+    "2",
+    "4"
+   ]
+  },
+  {
+   "name": "the history of a call that gives a string or a colour (T167) 10",
+   "source": "//@version=6\nindicator(\"t\")\nf() => label.new(bar_index, 2, str.tostring(bar_index))\nif bar_index % 3 != 1\n    label.delete(f()[1])\ng(array<float> a) =>\n    b = array.copy(a)[1]\n    na(b) ? -1 : b.size()\narr = array.new<float>(0)\nif bar_index > 2\n    arr.push(1)\nplot(g(arr))\n",
+   "plots": [
+    [
+     "#0",
+     "-1 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 1,
+   "texts": [
+    "5"
+   ]
+  },
+  {
+   "name": "the history of a call that gives a string or a colour (T167) 11",
+   "source": "//@version=6\nindicator(\"t\")\nvar arr = array.new<float>(0)\narr.push(bar_index)\nplot(array.size(array.copy(arr)[1]))\n",
+   "error": "RE10052 · Error on bar 0: Cannot call array methods when id of array is na.（第 5 行）"
+  },
+  {
+   "name": "for in: for in over a call",
+   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nfor x in array.from(1, 2)\n    w = close * x + bar_index\n    s += nz(w[1])\nfor y in array.from(3, 4)\n    w = open * y\n    s += nz(w[1])\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|1600 \"#2962ff\"|1616 \"#2962ff\"|1632 \"#2962ff\"|1648 \"#2962ff\"|1664 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "for in: for in over a variable",
+   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\na = array.from(1, 2)\nfor x in a\n    w = close * x + bar_index\n    s += nz(w[1])\nfor y in a\n    w = open * y\n    s += nz(w[1])\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|800 \"#2962ff\"|808 \"#2962ff\"|816 \"#2962ff\"|824 \"#2962ff\"|832 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "for in: for in then a declaration of the name after it",
+   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nfor x in array.from(1, 2)\n    w = close * x + bar_index\n    s += nz(w[1])\nw = open * 3\nplot(s)\nplot(w)\nplot(w[1])\n",
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|600 \"#2962ff\"|606 \"#2962ff\"|612 \"#2962ff\"|618 \"#2962ff\"|624 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "300 \"#2962ff\"|303 \"#2962ff\"|306 \"#2962ff\"|309 \"#2962ff\"|312 \"#2962ff\"|315 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "NaN \"#2962ff\"|300 \"#2962ff\"|303 \"#2962ff\"|306 \"#2962ff\"|309 \"#2962ff\"|312 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "for in: var in for in bodies",
+   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nfor x in array.from(1, 2)\n    var w = 0\n    w += 1\n    s += w\nfor y in array.from(3, 4)\n    var w = 100\n    w += 1\n    s += w\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "10 \"#2962ff\"|26 \"#2962ff\"|42 \"#2962ff\"|58 \"#2962ff\"|74 \"#2962ff\"|90 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "for in: tuple and once in for in bodies",
+   "source": "//@version=6\nindicator(\"t\")\nf() => [close, open]\ns = 0.0\nfor x in array.from(1, 2)\n    [p, q] = f()\n    s += p + nz(q[1])\n    once\n        s += 1000\nfor x in array.from(1, 2)\n    [p, r] = f()\n    s += nz(p[1]) + r\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "1396 \"#2962ff\"|800 \"#2962ff\"|816 \"#2962ff\"|822 \"#2962ff\"|828 \"#2962ff\"|834 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "for in: in a function and a block, with a switch",
+   "source": "//@version=6\nindicator(\"t\")\nf(a) =>\n    s = 0.0\n    for x in array.from(1, 2)\n        w = close * x + a\n        if x > 1\n            z = w[1]\n            s += nz(z)\n        switch x\n            1 =>\n                k = w\n                s += nz(k[1])\n    for y in array.from(1, 2)\n        w = open * y\n        s += nz(w[1])\n    s\nplot(f(1))\nif close > open\n    t = 0.0\n    for [i, x] in array.from(5, 6)\n        w = i + x + bar_index\n        t += nz(w[1])\n    for x in array.from(7)\n        w = x\n        t += nz(w[1])\n    label.new(bar_index, t, str.tostring(t))\nplot(f(2))\n",
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|699 \"#2962ff\"|708 \"#2962ff\"|717 \"#2962ff\"|721 \"#2962ff\"|730 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "0 \"#2962ff\"|700 \"#2962ff\"|709 \"#2962ff\"|718 \"#2962ff\"|722 \"#2962ff\"|731 \"#2962ff\""
+    ]
+   ],
+   "labels": 2,
+   "texts": [
+    "0",
+    "21"
+   ]
+  },
+  {
+   "name": "for in: a switch arm's name declared after it",
+   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nswitch bar_index % 2\n    0 =>\n        t = close * 2\n        s += nz(t[1])\nt = open\ns += nz(t[1])\nplot(s)\nplot(t)\n",
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|100 \"#2962ff\"|202 \"#2962ff\"|102 \"#2962ff\"|206 \"#2962ff\"|104 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "100 \"#2962ff\"|101 \"#2962ff\"|102 \"#2962ff\"|103 \"#2962ff\"|104 \"#2962ff\"|105 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "for in: loop ending a function",
+   "source": "//@version=6\nindicator(\"t\")\nf(a) =>\n    for x in array.from(1, 2)\n        w = close * x + a\n        nz(w[1])\ng(a) =>\n    for x in array.from(1, 2)\n        w = close * x + a\n    for x in array.from(3)\n        w = open\n        w + nz(w[1])\nplot(f(1))\nplot(g(2))\n",
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|197 \"#2962ff\"|203 \"#2962ff\"|209 \"#2962ff\"|205 \"#2962ff\"|211 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "100 \"#2962ff\"|201 \"#2962ff\"|203 \"#2962ff\"|205 \"#2962ff\"|207 \"#2962ff\"|209 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "branch operators: c",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    if x > 100\n        time + 1\n    else\n        time > 5 ? x : -time\nplot(f(close))\n",
+   "plots": [
+    [
+     "#0",
+     "98 \"#2962ff\"|1767661200001 \"#2962ff\"|1767747600001 \"#2962ff\"|1767834000001 \"#2962ff\"|1767920400001 \"#2962ff\"|1768006800001 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "branch operators: f",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    if x > 100\n        [close + 1, time + 1, close > open]\n    else\n        [x > 98 ? close : open, x > 98 ? time : time_close, true]\n[a, b, c] = f(close)\nplot(a)\nplot(b)\nplot(c ? 1 : 0)\n",
+   "plots": [
+    [
+     "#0",
+     "100 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\"|106 \"#2962ff\"|104 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "1767591000000 \"#2962ff\"|1767661200001 \"#2962ff\"|1767747600001 \"#2962ff\"|1767834000001 \"#2962ff\"|1767920400001 \"#2962ff\"|1768006800001 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\"|1 \"#2962ff\"|0 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "helpers as values: a",
+   "source": "//@version=6\nindicator(\"t\")\nx = 0\nswitch dayofweek\n    2 => x := 1\n    3 => x := 2\n    => x := 3\nplot(x)\n",
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|2 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "helpers as values: b",
+   "source": "//@version=6\nindicator(\"t\")\nx = 0\nswitch\n    dayofweek > 3 => x := 1\n    time + 1 > 5 and close > open => x := 2\n    => x := 3\nplot(x)\n",
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|3 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "helpers as values: c",
+   "source": "//@version=6\nindicator(\"t\")\nx = 0\nswitch hour + 1\n    10 => x := 1\n    => x := 3\nplot(x)\n",
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "helpers as values: d",
+   "source": "//@version=6\nindicator(\"t\")\nx = 0\nswitch time > 5 ? 1 : 2\n    1 => x := 1\n    => x := 3\nplot(x)\n",
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "helpers as values: e",
+   "source": "//@version=6\nindicator(\"t\")\nx = switch dayofweek\n    2 => 1\n    dayofmonth => 4\n    => 3\nplot(x)\n",
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "helpers as values: f",
+   "source": "//@version=6\nindicator(\"t\")\nx = 0\nfor i = 0 to dayofweek\n    x += 1\nplot(x)\nfor i = dayofweek - 1 to dayofweek\n    x += 1\nplot(x)\ni = 0\nwhile i < dayofweek\n    i += 1\nplot(i)\n",
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|4 \"#2962ff\"|5 \"#2962ff\"|6 \"#2962ff\"|7 \"#2962ff\"|8 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "5 \"#2962ff\"|6 \"#2962ff\"|7 \"#2962ff\"|8 \"#2962ff\"|9 \"#2962ff\"|10 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "2 \"#2962ff\"|3 \"#2962ff\"|4 \"#2962ff\"|5 \"#2962ff\"|6 \"#2962ff\"|7 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "helpers as values: g",
+   "source": "//@version=6\nindicator(\"t\")\nx = 0\nif close > open\n    x := 5\nelse if dayofweek > 3\n    x := 6\nelse if hour + 1 > 3 ? true : false\n    x := 7\nplot(x)\n",
+   "plots": [
+    [
+     "#0",
+     "7 \"#2962ff\"|7 \"#2962ff\"|5 \"#2962ff\"|6 \"#2962ff\"|5 \"#2962ff\"|6 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: adjustment: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    adjustment = x * 2\n    y = str.length(adjustment.none)\n    adjustment + y\nplot(f(close))\na = str.length(adjustment.none)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "200 \"#2962ff\"|206 \"#2962ff\"|212 \"#2962ff\"|208 \"#2962ff\"|214 \"#2962ff\"|210 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: adjustment: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nadjustment = close * 2\nplot(adjustment + adjustment[1])\na = str.length(adjustment.none)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: alert: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    alert = x * 2\n    y = close\n    alert + y\nplot(f(close))\na = close\nplot(a)\nalert(\"x\")\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: alert: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nalert = close * 2\nplot(alert + alert[1])\na = close\nplot(a)\nalert(\"x\")\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: array: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    array = x * 2\n    y = array.from(1.5, 2).get(0)\n    array + y\nplot(f(close))\na = array.from(1.5, 2).get(0)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "197.5 \"#2962ff\"|203.5 \"#2962ff\"|209.5 \"#2962ff\"|205.5 \"#2962ff\"|211.5 \"#2962ff\"|207.5 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "1.5 \"#2962ff\"|1.5 \"#2962ff\"|1.5 \"#2962ff\"|1.5 \"#2962ff\"|1.5 \"#2962ff\"|1.5 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: array: top, after",
+   "source": "//@version=6\nindicator(\"t\")\narray = close * 2\nplot(array + array[1])\na = array.from(1.5, 2).get(0)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "1.5 \"#2962ff\"|1.5 \"#2962ff\"|1.5 \"#2962ff\"|1.5 \"#2962ff\"|1.5 \"#2962ff\"|1.5 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: barmerge: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    barmerge = x * 2\n    y = close\n    barmerge + y\nplot(f(close))\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: barmerge: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nbarmerge = close * 2\nplot(barmerge + barmerge[1])\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: barstate: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    barstate = x * 2\n    y = barstate.isfirst ? 1 : 2\n    barstate + y\nplot(f(close))\na = barstate.isfirst ? 1 : 2\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "197 \"#2962ff\"|204 \"#2962ff\"|210 \"#2962ff\"|206 \"#2962ff\"|212 \"#2962ff\"|208 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "1 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: barstate: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nbarstate = close * 2\nplot(barstate + barstate[1])\na = barstate.isfirst ? 1 : 2\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "1 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: chart: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    chart = x * 2\n    y = color.r(chart.fg_color)\n    chart + y\nplot(f(close))\na = color.r(chart.fg_color)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "374 \"#2962ff\"|380 \"#2962ff\"|386 \"#2962ff\"|382 \"#2962ff\"|388 \"#2962ff\"|384 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "178 \"#2962ff\"|178 \"#2962ff\"|178 \"#2962ff\"|178 \"#2962ff\"|178 \"#2962ff\"|178 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: chart: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nchart = close * 2\nplot(chart + chart[1])\na = color.r(chart.fg_color)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "178 \"#2962ff\"|178 \"#2962ff\"|178 \"#2962ff\"|178 \"#2962ff\"|178 \"#2962ff\"|178 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: color: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    color = x * 2\n    y = color.r(color.red)\n    color + y\nplot(f(close))\na = color.r(color.red)\nplot(a)\nplot(close, color = color.new(color.red, 30))\n",
+   "plots": [
+    [
+     "#0",
+     "438 \"#2962ff\"|444 \"#2962ff\"|450 \"#2962ff\"|446 \"#2962ff\"|452 \"#2962ff\"|448 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "242 \"#2962ff\"|242 \"#2962ff\"|242 \"#2962ff\"|242 \"#2962ff\"|242 \"#2962ff\"|242 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "98 \"#F23645B3\"|101 \"#F23645B3\"|104 \"#F23645B3\"|102 \"#F23645B3\"|105 \"#F23645B3\"|103 \"#F23645B3\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: color: top, after",
+   "source": "//@version=6\nindicator(\"t\")\ncolor = close * 2\nplot(color + color[1])\na = color.r(color.red)\nplot(a)\nplot(close, color = color.new(color.red, 30))\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "242 \"#2962ff\"|242 \"#2962ff\"|242 \"#2962ff\"|242 \"#2962ff\"|242 \"#2962ff\"|242 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "98 \"#F23645B3\"|101 \"#F23645B3\"|104 \"#F23645B3\"|102 \"#F23645B3\"|105 \"#F23645B3\"|103 \"#F23645B3\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: currency: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    currency = x * 2\n    y = str.length(currency.USD)\n    currency + y\nplot(f(close))\na = str.length(currency.USD)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "199 \"#2962ff\"|205 \"#2962ff\"|211 \"#2962ff\"|207 \"#2962ff\"|213 \"#2962ff\"|209 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: currency: top, after",
+   "source": "//@version=6\nindicator(\"t\")\ncurrency = close * 2\nplot(currency + currency[1])\na = str.length(currency.USD)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: dayofweek: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    dayofweek = x * 2\n    y = dayofweek.monday\n    dayofweek + y\nplot(f(close))\na = dayofweek.monday\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "198 \"#2962ff\"|204 \"#2962ff\"|210 \"#2962ff\"|206 \"#2962ff\"|212 \"#2962ff\"|208 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: dayofweek: top, after",
+   "source": "//@version=6\nindicator(\"t\")\ndayofweek = close * 2\nplot(dayofweek + dayofweek[1])\na = dayofweek.monday\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: display: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    display = x * 2\n    y = close\n    display + y\nplot(f(close))\na = close\nplot(a)\nplot(close, display = display.none)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: display: top, after",
+   "source": "//@version=6\nindicator(\"t\")\ndisplay = close * 2\nplot(display + display[1])\na = close\nplot(a)\nplot(close, display = display.none)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: dividends: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    dividends = x * 2\n    y = close\n    dividends + y\nplot(f(close))\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: dividends: top, after",
+   "source": "//@version=6\nindicator(\"t\")\ndividends = close * 2\nplot(dividends + dividends[1])\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: earnings: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    earnings = x * 2\n    y = close\n    earnings + y\nplot(f(close))\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: earnings: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nearnings = close * 2\nplot(earnings + earnings[1])\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: extend: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    extend = x * 2\n    y = str.length(extend.none)\n    extend + y\nplot(f(close))\na = str.length(extend.none)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "197 \"#2962ff\"|203 \"#2962ff\"|209 \"#2962ff\"|205 \"#2962ff\"|211 \"#2962ff\"|207 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: extend: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nextend = close * 2\nplot(extend + extend[1])\na = str.length(extend.none)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: font: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    font = x * 2\n    y = str.length(font.family_default)\n    font + y\nplot(f(close))\na = str.length(font.family_default)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "203 \"#2962ff\"|209 \"#2962ff\"|215 \"#2962ff\"|211 \"#2962ff\"|217 \"#2962ff\"|213 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "7 \"#2962ff\"|7 \"#2962ff\"|7 \"#2962ff\"|7 \"#2962ff\"|7 \"#2962ff\"|7 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: font: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nfont = close * 2\nplot(font + font[1])\na = str.length(font.family_default)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "7 \"#2962ff\"|7 \"#2962ff\"|7 \"#2962ff\"|7 \"#2962ff\"|7 \"#2962ff\"|7 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: footprint: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    footprint = x * 2\n    y = close\n    footprint + y\nplot(f(close))\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: footprint: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nfootprint = close * 2\nplot(footprint + footprint[1])\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: format: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    format = x * 2\n    y = str.length(str.tostring(close, format.mintick))\n    format + y\nplot(f(close))\na = str.length(str.tostring(close, format.mintick))\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "201 \"#2962ff\"|208 \"#2962ff\"|214 \"#2962ff\"|210 \"#2962ff\"|216 \"#2962ff\"|212 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "5 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: format: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nformat = close * 2\nplot(format + format[1])\na = str.length(str.tostring(close, format.mintick))\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "5 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\"|6 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: hline: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    hline = x * 2\n    y = close\n    hline + y\nplot(f(close))\na = close\nplot(a)\nhline(3)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "3|3|3|3|3|3"
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: hline: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nhline = close * 2\nplot(hline + hline[1])\na = close\nplot(a)\nhline(3)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "3|3|3|3|3|3"
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: input: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    input = x * 2\n    y = input.int(3)\n    input + y\nplot(f(close))\na = input.int(3)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "199 \"#2962ff\"|205 \"#2962ff\"|211 \"#2962ff\"|207 \"#2962ff\"|213 \"#2962ff\"|209 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: input: top, after",
+   "source": "//@version=6\nindicator(\"t\")\ninput = close * 2\nplot(input + input[1])\na = input.int(3)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: label: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    label = x * 2\n    y = str.length(label.style_label_down)\n    label + y\nplot(f(close))\na = str.length(label.style_label_down)\nplot(a)\nlabel.new(bar_index, 1, \"x\")\n",
+   "plots": [
+    [
+     "#0",
+     "199 \"#2962ff\"|205 \"#2962ff\"|211 \"#2962ff\"|207 \"#2962ff\"|213 \"#2962ff\"|209 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 6,
+   "texts": [
+    "x"
+   ]
+  },
+  {
+   "name": "names: label: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nlabel = close * 2\nplot(label + label[1])\na = str.length(label.style_label_down)\nplot(a)\nlabel.new(bar_index, 1, \"x\")\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 6,
+   "texts": [
+    "x"
+   ]
+  },
+  {
+   "name": "names: linefill: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    linefill = x * 2\n    y = close\n    linefill + y\nplot(f(close))\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: linefill: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nlinefill = close * 2\nplot(linefill + linefill[1])\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: location: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    location = x * 2\n    y = str.length(location.abovebar)\n    location + y\nplot(f(close))\na = str.length(location.abovebar)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "204 \"#2962ff\"|210 \"#2962ff\"|216 \"#2962ff\"|212 \"#2962ff\"|218 \"#2962ff\"|214 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: location: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nlocation = close * 2\nplot(location + location[1])\na = str.length(location.abovebar)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\"|8 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: log: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    log = x * 2\n    y = close\n    log + y\nplot(f(close))\na = close\nplot(a)\nlog.info(\"x\")\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "logs": [
+    "log [2026-01-05T09:00:00.000+08:00] x",
+    "log [2026-01-06T09:00:00.000+08:00] x",
+    "log [2026-01-07T09:00:00.000+08:00] x",
+    "log [2026-01-08T09:00:00.000+08:00] x",
+    "log [2026-01-09T09:00:00.000+08:00] x",
+    "log [2026-01-10T09:00:00.000+08:00] x"
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: log: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nlog = close * 2\nplot(log + log[1])\na = close\nplot(a)\nlog.info(\"x\")\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "logs": [
+    "log [2026-01-05T09:00:00.000+08:00] x",
+    "log [2026-01-06T09:00:00.000+08:00] x",
+    "log [2026-01-07T09:00:00.000+08:00] x",
+    "log [2026-01-08T09:00:00.000+08:00] x",
+    "log [2026-01-09T09:00:00.000+08:00] x",
+    "log [2026-01-10T09:00:00.000+08:00] x"
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: map: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    map = x * 2\n    y = map.new<string, float>().size()\n    map + y\nplot(f(close))\na = map.new<string, float>().size()\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "196 \"#2962ff\"|202 \"#2962ff\"|208 \"#2962ff\"|204 \"#2962ff\"|210 \"#2962ff\"|206 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: map: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nmap = close * 2\nplot(map + map[1])\na = map.new<string, float>().size()\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: math: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    math = x * 2\n    y = math.max(close, 3)\n    math + y\nplot(f(close))\na = math.max(close, 3)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: math: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nmath = close * 2\nplot(math + math[1])\na = math.max(close, 3)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: matrix: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    matrix = x * 2\n    y = matrix.new<float>(2, 2, 1.0).rows()\n    matrix + y\nplot(f(close))\na = matrix.new<float>(2, 2, 1.0).rows()\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "198 \"#2962ff\"|204 \"#2962ff\"|210 \"#2962ff\"|206 \"#2962ff\"|212 \"#2962ff\"|208 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: matrix: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nmatrix = close * 2\nplot(matrix + matrix[1])\na = matrix.new<float>(2, 2, 1.0).rows()\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: order: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    order = x * 2\n    y = order.ascending == order.descending ? 1 : 2\n    order + y\nplot(f(close))\na = order.ascending == order.descending ? 1 : 2\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "198 \"#2962ff\"|204 \"#2962ff\"|210 \"#2962ff\"|206 \"#2962ff\"|212 \"#2962ff\"|208 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: order: top, after",
+   "source": "//@version=6\nindicator(\"t\")\norder = close * 2\nplot(order + order[1])\na = order.ascending == order.descending ? 1 : 2\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: plot: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    plot = x * 2\n    y = close\n    plot + y\nplot(f(close))\na = close\nplot(a)\nplot(close)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: plot: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nplot = close * 2\nplot(plot + plot[1])\na = close\nplot(a)\nplot(close)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: polyline: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    polyline = x * 2\n    y = close\n    polyline + y\nplot(f(close))\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: polyline: top, after",
+   "source": "//@version=6\nindicator(\"t\")\npolyline = close * 2\nplot(polyline + polyline[1])\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: position: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    position = x * 2\n    y = str.length(position.top_right)\n    position + y\nplot(f(close))\na = str.length(position.top_right)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "205 \"#2962ff\"|211 \"#2962ff\"|217 \"#2962ff\"|213 \"#2962ff\"|219 \"#2962ff\"|215 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "9 \"#2962ff\"|9 \"#2962ff\"|9 \"#2962ff\"|9 \"#2962ff\"|9 \"#2962ff\"|9 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: position: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nposition = close * 2\nplot(position + position[1])\na = str.length(position.top_right)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "9 \"#2962ff\"|9 \"#2962ff\"|9 \"#2962ff\"|9 \"#2962ff\"|9 \"#2962ff\"|9 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: scale: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    scale = x * 2\n    y = close\n    scale + y\nplot(f(close))\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: scale: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nscale = close * 2\nplot(scale + scale[1])\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: session: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    session = x * 2\n    y = session.ismarket ? 1 : 2\n    session + y\nplot(f(close))\na = session.ismarket ? 1 : 2\nplot(a)\nplot(session.isfirstbar ? 1 : 0)\n",
+   "plots": [
+    [
+     "#0",
+     "197 \"#2962ff\"|203 \"#2962ff\"|209 \"#2962ff\"|205 \"#2962ff\"|211 \"#2962ff\"|207 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: session: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nsession = close * 2\nplot(session + session[1])\na = session.ismarket ? 1 : 2\nplot(a)\nplot(session.isfirstbar ? 1 : 0)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: settlement_as_close: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    settlement_as_close = x * 2\n    y = close\n    settlement_as_close + y\nplot(f(close))\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: settlement_as_close: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nsettlement_as_close = close * 2\nplot(settlement_as_close + settlement_as_close[1])\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: shape: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    shape = x * 2\n    y = str.length(shape.circle)\n    shape + y\nplot(f(close))\na = str.length(shape.circle)\nplot(a)\nplotshape(close > open, style = shape.circle, location = location.abovebar, size = size.tiny)\n",
+   "plots": [
+    [
+     "#0",
+     "208 \"#2962ff\"|214 \"#2962ff\"|220 \"#2962ff\"|216 \"#2962ff\"|222 \"#2962ff\"|218 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "12 \"#2962ff\"|12 \"#2962ff\"|12 \"#2962ff\"|12 \"#2962ff\"|12 \"#2962ff\"|12 \"#2962ff\""
+    ],
+    [
+     "plotshape#0",
+     "false|false|true|false|true|false"
+    ]
+   ],
+   "labels": 2,
+   "texts": [
+    ""
+   ]
+  },
+  {
+   "name": "names: shape: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nshape = close * 2\nplot(shape + shape[1])\na = str.length(shape.circle)\nplot(a)\nplotshape(close > open, style = shape.circle, location = location.abovebar, size = size.tiny)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "12 \"#2962ff\"|12 \"#2962ff\"|12 \"#2962ff\"|12 \"#2962ff\"|12 \"#2962ff\"|12 \"#2962ff\""
+    ],
+    [
+     "plotshape#0",
+     "false|false|true|false|true|false"
+    ]
+   ],
+   "labels": 2,
+   "texts": [
+    ""
+   ]
+  },
+  {
+   "name": "names: size: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    size = x * 2\n    y = str.length(size.tiny)\n    size + y\nplot(f(close))\na = str.length(size.tiny)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "200 \"#2962ff\"|206 \"#2962ff\"|212 \"#2962ff\"|208 \"#2962ff\"|214 \"#2962ff\"|210 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: size: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nsize = close * 2\nplot(size + size[1])\na = str.length(size.tiny)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: splits: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    splits = x * 2\n    y = close\n    splits + y\nplot(f(close))\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: splits: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nsplits = close * 2\nplot(splits + splits[1])\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: str: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    str = x * 2\n    y = str.length(str.tostring(close))\n    str + y\nplot(f(close))\na = str.length(str.tostring(close))\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "198 \"#2962ff\"|205 \"#2962ff\"|211 \"#2962ff\"|207 \"#2962ff\"|213 \"#2962ff\"|209 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: str: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nstr = close * 2\nplot(str + str[1])\na = str.length(str.tostring(close))\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: strategy: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    strategy = x * 2\n    y = close\n    strategy + y\nplot(f(close))\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: strategy: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nstrategy = close * 2\nplot(strategy + strategy[1])\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: syminfo: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    syminfo = x * 2\n    y = str.length(syminfo.ticker)\n    syminfo + y\nplot(f(close))\na = str.length(syminfo.ticker)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "200 \"#2962ff\"|206 \"#2962ff\"|212 \"#2962ff\"|208 \"#2962ff\"|214 \"#2962ff\"|210 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: syminfo: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nsyminfo = close * 2\nplot(syminfo + syminfo[1])\na = str.length(syminfo.ticker)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\"|4 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: ta: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    ta = x * 2\n    y = ta.sma(close, 3)\n    ta + y\nplot(f(close))\na = ta.sma(close, 3)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|NaN \"#2962ff\"|309 \"#2962ff\"|306.3333333333333 \"#2962ff\"|313.6666666666667 \"#2962ff\"|309.3333333333333 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "NaN \"#2962ff\"|NaN \"#2962ff\"|101 \"#2962ff\"|102.33333333333333 \"#2962ff\"|103.66666666666667 \"#2962ff\"|103.33333333333333 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: ta: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nta = close * 2\nplot(ta + ta[1])\na = ta.sma(close, 3)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "NaN \"#2962ff\"|NaN \"#2962ff\"|101 \"#2962ff\"|102.33333333333333 \"#2962ff\"|103.66666666666667 \"#2962ff\"|103.33333333333333 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: text: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    text = x * 2\n    y = str.length(text.align_left)\n    text + y\nplot(f(close))\na = str.length(text.align_left)\nplot(a)\n",
+   "error": "第 4 行，第 5 欄：\"text\" cannot be used as a variable or function name. (CE10150)"
+  },
+  {
+   "name": "names: text: top, after",
+   "source": "//@version=6\nindicator(\"t\")\ntext = close * 2\nplot(text + text[1])\na = str.length(text.align_left)\nplot(a)\n",
+   "error": "第 3 行，第 1 欄：\"text\" cannot be used as a variable or function name. (CE10150)"
+  },
+  {
+   "name": "names: timeframe: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    timeframe = x * 2\n    y = str.length(timeframe.period)\n    timeframe + y\nplot(f(close))\na = str.length(timeframe.period)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "198 \"#2962ff\"|204 \"#2962ff\"|210 \"#2962ff\"|206 \"#2962ff\"|212 \"#2962ff\"|208 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: timeframe: top, after",
+   "source": "//@version=6\nindicator(\"t\")\ntimeframe = close * 2\nplot(timeframe + timeframe[1])\na = str.length(timeframe.period)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: volume_row: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    volume_row = x * 2\n    y = close\n    volume_row + y\nplot(f(close))\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "294 \"#2962ff\"|303 \"#2962ff\"|312 \"#2962ff\"|306 \"#2962ff\"|315 \"#2962ff\"|309 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: volume_row: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nvolume_row = close * 2\nplot(volume_row + volume_row[1])\na = close\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: xloc: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    xloc = x * 2\n    y = str.length(xloc.bar_index)\n    xloc + y\nplot(f(close))\na = str.length(xloc.bar_index)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "198 \"#2962ff\"|204 \"#2962ff\"|210 \"#2962ff\"|206 \"#2962ff\"|212 \"#2962ff\"|208 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: xloc: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nxloc = close * 2\nplot(xloc + xloc[1])\na = str.length(xloc.bar_index)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: yloc: function local, within",
+   "source": "//@version=6\nindicator(\"t\")\nf(x) =>\n    yloc = x * 2\n    y = str.length(yloc.price)\n    yloc + y\nplot(f(close))\na = str.length(yloc.price)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "198 \"#2962ff\"|204 \"#2962ff\"|210 \"#2962ff\"|206 \"#2962ff\"|212 \"#2962ff\"|208 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "names: yloc: top, after",
+   "source": "//@version=6\nindicator(\"t\")\nyloc = close * 2\nplot(yloc + yloc[1])\na = str.length(yloc.price)\nplot(a)\n",
+   "plots": [
+    [
+     "#0",
+     "NaN \"#2962ff\"|398 \"#2962ff\"|410 \"#2962ff\"|412 \"#2962ff\"|414 \"#2962ff\"|416 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "for in: a var and a plain variable of one name",
+   "source": "//@version=6\nindicator(\"t\")\ns = 0.0\nfor x in array.from(1, 2)\n    var w = 0.0\n    w += x\n    s += nz(w[1])\nfor y in array.from(3, 4)\n    w = open * y\n    s += nz(w[1])\nfor [i, y] in array.from(3, 4)\n    var w = 9.0\n    w += 1\n    s += w\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "9 \"#2962ff\"|829 \"#2962ff\"|857 \"#2962ff\"|885 \"#2962ff\"|913 \"#2962ff\"|941 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "the frame: chart, a parameter keeps the frame",
+   "source": "//@version=6\nindicator(\"t\")\ng() => close * 2\nf(x) =>\n    h = 0.0\n    if high > high[1]\n        h := g()\n    bar_index\nplot(f(1))\n",
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|1 \"#2962ff\"|2 \"#2962ff\"|3 \"#2962ff\"|4 \"#2962ff\"|5 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "the frame: chart, an argument keeps the frame",
+   "source": "//@version=6\nindicator(\"t\")\ng(x) => close * x\nf() =>\n    h = 0.0\n    if high > high[1]\n        h := g(2)\n    bar_index\nplot(f())\n",
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|1 \"#2962ff\"|2 \"#2962ff\"|3 \"#2962ff\"|4 \"#2962ff\"|5 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "the frame: chart, a compound assignment keeps the frame",
+   "source": "//@version=6\nindicator(\"t\")\ng() => close * 2\nf() =>\n    h = 0.0\n    if high > high[1]\n        h += g()\n    bar_index\nplot(f())\n",
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|1 \"#2962ff\"|2 \"#2962ff\"|3 \"#2962ff\"|4 \"#2962ff\"|5 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: one bound",
+   "source": "//@version=6\nindicator(\"t\")\ncount(x) =>\n    var n = 0\n    n += 1\n    n + x\ns = 0\nfor i = 0 to count(1) % 3\n    s += 1\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: two bounds",
+   "source": "//@version=6\nindicator(\"t\")\ncount(x) =>\n    var n = 0\n    n += 1\n    n + x\ns = 0\nfor i = 0 to count(1) % 3\n    s += 1\nfor i = 0 to count(1) % 3\n    s += 10\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "13 \"#2962ff\"|11 \"#2962ff\"|11 \"#2962ff\"|11 \"#2962ff\"|11 \"#2962ff\"|11 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: a bound and a call elsewhere",
+   "source": "//@version=6\nindicator(\"t\")\ncount(x) =>\n    var n = 0\n    n += 1\n    n + x\ns = 0\nfor i = 0 to count(1) % 3\n    s += 1\nplot(s)\nplot(count(1))\n",
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "2 \"#2962ff\"|3 \"#2962ff\"|4 \"#2962ff\"|5 \"#2962ff\"|6 \"#2962ff\"|7 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: a from",
+   "source": "//@version=6\nindicator(\"t\")\ncount(x) =>\n    var n = 0\n    n += 1\n    n + x\ns = 0\nfor i = count(1) % 3 to 4\n    s += 1\nfor i = count(1) % 3 to 4 by count(1) % 2 + 1\n    s += 100\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "503 \"#2962ff\"|303 \"#2962ff\"|503 \"#2962ff\"|303 \"#2962ff\"|503 \"#2962ff\"|303 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: a history in it",
+   "source": "//@version=6\nindicator(\"t\")\nprev(x) => nz(x[1], 2) + 1\ns = 0\nfor i = 0 to prev(bar_index) % 3\n    s += 1\nfor i = 0 to prev(bar_index * 2) % 3\n    s += 10\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "11 \"#2962ff\"|22 \"#2962ff\"|11 \"#2962ff\"|33 \"#2962ff\"|22 \"#2962ff\"|11 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: a ta in it",
+   "source": "//@version=6\nindicator(\"t\")\navg(x) => ta.cum(x)\ns = 0\nfor i = 0 to avg(1) % 3\n    s += 1\nfor i = 0 to avg(1) % 3\n    s += 10\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "22 \"#2962ff\"|33 \"#2962ff\"|11 \"#2962ff\"|22 \"#2962ff\"|33 \"#2962ff\"|11 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: a local of the function named like a global",
+   "source": "//@version=6\nindicator(\"t\")\nv = 5\ncount(x) =>\n    v = x + 1\n    v\ns = 0\nfor i = 0 to count(1) % 3\n    s += 1\nplot(s)\nplot(v)\nplot(v[1])\n",
+   "plots": [
+    [
+     "#0",
+     "3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\""
+    ],
+    [
+     "#2",
+     "NaN \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\"|5 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: a function with a parameter named as a variable",
+   "source": "//@version=6\nindicator(\"t\")\nx = close\ncount(x) =>\n    y = x + 1\n    y[1]\ns = 0\nfor i = 0 to int(nz(count(1))) % 3\n    s += 1\nplot(s)\nplot(x)\n",
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "98 \"#2962ff\"|101 \"#2962ff\"|104 \"#2962ff\"|102 \"#2962ff\"|105 \"#2962ff\"|103 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: a plain function",
+   "source": "//@version=6\nindicator(\"t\")\nhalf(x) => x / 2\ns = 0\nfor i = 0 to int(half(bar_index)) % 4\n    s += 1\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|3 \"#2962ff\"|3 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: written, value",
+   "source": "//@version=6\nindicator(\"t\")\ncount(x) =>\n    var n = 0\n    n += x\n    n\ns = for i = 0 to count(1) % 3\n    i\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\"|0 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: written, statement in an arm",
+   "source": "//@version=6\nindicator(\"t\")\ncount(x) =>\n    var n = 0\n    n += x\n    n\ns = switch\n    close > open =>\n        k = 0\n        for i = 0 to count(1) % 3\n            k += 1\n        k\n    => 1\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\"|1 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: written, in an if, a for, a while, a for in",
+   "source": "//@version=6\nindicator(\"t\")\ncount(x) =>\n    var n = 0\n    n += x\n    n\ns = 0\nif close > open\n    for i = 0 to count(1) % 3\n        s += 1\n        for j = 0 to count(1) % 2\n            s += 10\nfor x in array.from(1, 2)\n    for i = 0 to count(1) % 3\n        s += 1\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|45 \"#2962ff\"|2 \"#2962ff\"|13 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: written, no arguments, two functions",
+   "source": "//@version=6\nindicator(\"t\")\none() =>\n    var n = 0\n    n += 1\n    n\ntwo() =>\n    var n = 0\n    n += 2\n    n\ns = 0\nfor i = one() % 2 to two() % 3\n    s += 1\nfor i = one() % 2 to two() % 3\n    s += 1\nplot(s)\n",
+   "plots": [
+    [
+     "#0",
+     "2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\"|2 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: written, in a function, no arguments",
+   "source": "//@version=6\nindicator(\"t\")\none() =>\n    var n = 0\n    n += 1\n    n\nf(x) =>\n    s = 0\n    for i = one() % 2 to 3\n        s += 1\n    for i = one() % 2 to 3\n        s += 10\n    s + x\nplot(f(1))\nplot(f(2))\n",
+   "plots": [
+    [
+     "#0",
+     "44 \"#2962ff\"|44 \"#2962ff\"|44 \"#2962ff\"|44 \"#2962ff\"|44 \"#2962ff\"|44 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "45 \"#2962ff\"|45 \"#2962ff\"|45 \"#2962ff\"|45 \"#2962ff\"|45 \"#2962ff\"|45 \"#2962ff\""
+    ]
+   ],
+   "labels": 0,
+   "texts": []
+  },
+  {
+   "name": "bounds: written, in a function without parameters, one with",
+   "source": "//@version=6\nindicator(\"t\")\ncount(x) =>\n    var n = 0\n    n += x\n    n\nf() =>\n    s = 0\n    for i = count(1) % 2 to 3\n        s += 1\n    for i = count(1) % 2 to 3\n        s += 10\n    s\nplot(f())\nplot(f())\n",
+   "plots": [
+    [
+     "#0",
+     "43 \"#2962ff\"|43 \"#2962ff\"|43 \"#2962ff\"|43 \"#2962ff\"|43 \"#2962ff\"|43 \"#2962ff\""
+    ],
+    [
+     "#1",
+     "43 \"#2962ff\"|43 \"#2962ff\"|43 \"#2962ff\"|43 \"#2962ff\"|43 \"#2962ff\"|43 \"#2962ff\""
+    ]
    ],
    "labels": 0,
    "texts": []

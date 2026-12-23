@@ -204,6 +204,11 @@ impl BarData {
         self
     }
 
+    /// Whether the last bar is still forming.
+    pub fn is_forming(&self) -> bool {
+        self.forming && !self.bars.is_empty()
+    }
+
     /// Whether bar `idx` is still forming.
     pub fn forming(&self, idx: usize) -> bool {
         self.forming && idx + 1 == self.bars.len()

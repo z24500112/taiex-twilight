@@ -2,7 +2,7 @@
 
 //! The interpreter and the bar loop (DESIGN.md §1.2, §2.4).
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
@@ -199,14 +199,17 @@ enum Flow {
 #[derive(Debug)]
 pub struct Frame {
     pub func: FuncId,
+    /// The frame of the caller, and the written call.
+    pub caller: u32,
+    pub call: u32,
     /// The function's slots, in frame order.
     pub stores: Vec<Store>,
     /// The states of the function's stateful built-in sites on this path.
     pub ta: Vec<TaState>,
 }
 
-/// The frame a call path's code runs in.
-const MAIN: u32 = u32::MAX;
+/// The frame the script's body runs in.
+pub const MAIN: u32 = u32::MAX;
 
 /// One run of a program over the bars.
 pub struct Vm<'p> {
@@ -225,12 +228,21 @@ pub struct Vm<'p> {
     paths: HashMap<(u32, u32), u32>,
     /// The frame of the code running now (`MAIN` for the script body).
     frame: u32,
+    /// The top of the engine's path stack: what the next call's path
+    /// starts from. It is the running frame, or `MAIN` behind an `await`
+    /// ([`Expr::Await`]).
+    path: u32,
+    /// The call path a slice captures on ([`Step::Operand`]).
+    asked: Option<Vec<u32>>,
     /// The states of the script body's stateful built-in sites.
     ta: Vec<TaState>,
     /// What answers the script's requests (`None`: nothing does).
     requests: Option<&'p dyn Requests>,
     /// What a slice captures ([`Step::Capture`]).
     captured: Captured,
+    /// The requests met so far, where the last bar is still forming
+    /// ([`Expr::Skipped`]).
+    met: HashSet<(u32, u32, String, String)>,
 }
 
 impl<'p> Vm<'p> {
@@ -249,9 +261,12 @@ impl<'p> Vm<'p> {
             frames: Vec::new(),
             paths: HashMap::new(),
             frame: MAIN,
+            path: MAIN,
+            asked: None,
             ta: (0..program.ta_states).map(|_| None).collect(),
             requests: None,
             captured: Captured::default(),
+            met: HashSet::new(),
         }
     }
 
@@ -267,6 +282,19 @@ impl<'p> Vm<'p> {
         self.captured = Captured::new(width, self.state.bars.len());
         self.run()?;
         Ok(self.captured)
+    }
+
+    /// Runs its [`Step::Operand`] on this call path.
+    pub fn asked(mut self, path: Vec<u32>) -> Vm<'p> {
+        self.asked = Some(path);
+        self
+    }
+
+    /// Whether the running code is on the call path asked for.
+    fn on_asked_path(&self) -> bool {
+        self.asked
+            .as_deref()
+            .is_some_and(|asked| crate::request::path(&self.frames, self.frame) == asked)
     }
 
     /// The store of a slot: the script's, or the running frame's.
@@ -293,13 +321,15 @@ impl<'p> Vm<'p> {
     fn call_user(&mut self, func: FuncId, call: u32, args: Vec<Value>) -> Result<Value, RunError> {
         let program = self.program;
         let function = &program.functions[func as usize];
-        let caller = self.frame;
-        let frame = match self.paths.get(&(caller, call)) {
+        let (caller, from) = (self.frame, self.path);
+        let frame = match self.paths.get(&(from, call)) {
             Some(&f) => f,
             None => {
                 let f = self.frames.len() as u32;
                 self.frames.push(Frame {
                     func,
+                    caller: from,
+                    call,
                     stores: function
                         .slots
                         .iter()
@@ -307,7 +337,7 @@ impl<'p> Vm<'p> {
                         .collect(),
                     ta: (0..function.ta_states).map(|_| None).collect(),
                 });
-                self.paths.insert((caller, call), f);
+                self.paths.insert((from, call), f);
                 f
             }
         };
@@ -329,7 +359,11 @@ impl<'p> Vm<'p> {
             };
             captured.push((*slot, value, before_false));
         }
-        self.frame = frame;
+        debug_assert_eq!(
+            self.frames[frame as usize].func, func,
+            "one path, one function"
+        );
+        (self.frame, self.path) = (frame, frame);
         for (slot, value, before_false) in captured {
             self.store_mut(slot).bind(value, before_false);
         }
@@ -337,8 +371,15 @@ impl<'p> Vm<'p> {
             self.store_mut(*slot).bind(value, false);
         }
         let result = self.exec(&function.body);
-        self.frame = caller;
+        (self.frame, self.path) = (caller, from);
         Ok(match result? {
+            // The promise of an `async` function is not `undefined`, what
+            // it gives is.
+            Flow::Return(Value::Undef) | Flow::Normal | Flow::Break | Flow::Continue
+                if function.waits =>
+            {
+                Value::Undef
+            }
             Flow::Return(Value::Undef) | Flow::Normal | Flow::Break | Flow::Continue => Value::NA,
             Flow::Return(v) => v,
         })
@@ -393,30 +434,51 @@ impl<'p> Vm<'p> {
         Ok(())
     }
 
+    #[inline]
+    fn step(&mut self, step: &'p Step) -> Result<(), RunError> {
+        match step {
+            Step::Capture { expr } => {
+                let value = self.eval(expr)?;
+                self.captured.write(self.state.idx, &value);
+            }
+            // Of a program for every call path (`Plan::Asked`); any other
+            // has none left.
+            Step::Operand(o) => {
+                if self.on_asked_path() {
+                    for step in &o.steps {
+                        self.step(step)?;
+                    }
+                    let value = self.eval(&o.value)?;
+                    self.captured.write(self.state.idx, &value);
+                    self.temps[o.temp as usize] = value;
+                }
+            }
+            Step::Temp { id, expr } => {
+                let value = self.eval(expr)?;
+                self.temps[*id as usize] = value;
+            }
+            Step::Record {
+                slot,
+                temp,
+                expr,
+                any,
+            } => {
+                let value = self.eval(expr)?;
+                let passed = !any && passes(&value);
+                if !passed {
+                    self.store_mut(*slot).record(value.clone());
+                }
+                self.passed[*temp as usize] = passed;
+                self.temps[*temp as usize] = value;
+            }
+        }
+        Ok(())
+    }
+
     fn exec(&mut self, body: &'p Body) -> Result<Flow, RunError> {
         for stmt in &body.stmts {
             for step in &stmt.prelude {
-                match step {
-                    Step::Capture { expr } => {
-                        let value = self.eval(expr)?;
-                        self.captured.write(self.state.idx, &value);
-                    }
-                    // Taken out of every program that runs (`slices.rs`).
-                    Step::Operand(_) => {}
-                    Step::Temp { id, expr } => {
-                        let value = self.eval(expr)?;
-                        self.temps[*id as usize] = value;
-                    }
-                    Step::Record { slot, temp, expr } => {
-                        let value = self.eval(expr)?;
-                        let passed = passes(&value);
-                        if !passed {
-                            self.store_mut(*slot).record(value.clone());
-                        }
-                        self.passed[*temp as usize] = passed;
-                        self.temps[*temp as usize] = value;
-                    }
-                }
+                self.step(step)?;
             }
             match &stmt.kind {
                 StmtKind::Init { slot, value } => {
@@ -497,7 +559,7 @@ impl<'p> Vm<'p> {
                         }
                         None => None,
                     };
-                    let deadline = Instant::now() + LOOP_LIMIT;
+                    let deadline = self.deadline();
                     loop {
                         let to = self.eval(&f.to)?;
                         let go = if up {
@@ -508,7 +570,7 @@ impl<'p> Vm<'p> {
                         if !go {
                             break;
                         }
-                        check_loop(deadline)?;
+                        self.check_loop(&deadline)?;
                         self.locals[f.counter as usize] = i.clone();
                         match self.exec(&f.body)? {
                             Flow::Break => break,
@@ -526,7 +588,7 @@ impl<'p> Vm<'p> {
                             (None, false) => Value::Num(i.to_number() - 1.0),
                         };
                     }
-                    check_loop(deadline)?;
+                    self.check_loop(&deadline)?;
                 }
                 StmtKind::ForIn(f) => {
                     if let Some(v) = self.for_in(f)? {
@@ -534,16 +596,16 @@ impl<'p> Vm<'p> {
                     }
                 }
                 StmtKind::While { test, body } => {
-                    let deadline = Instant::now() + LOOP_LIMIT;
+                    let deadline = self.deadline();
                     while self.eval(test)?.truthy() {
-                        check_loop(deadline)?;
+                        self.check_loop(&deadline)?;
                         match self.exec(body)? {
                             Flow::Break => break,
                             Flow::Return(v) => return Ok(Flow::Return(v)),
                             Flow::Normal | Flow::Continue => {}
                         }
                     }
-                    check_loop(deadline)?;
+                    self.check_loop(&deadline)?;
                 }
                 StmtKind::Break => return Ok(Flow::Break),
                 StmtKind::Continue => return Ok(Flow::Continue),
@@ -560,15 +622,15 @@ impl<'p> Vm<'p> {
     /// array at every step. `Some(flow)` when the body returned.
     fn for_in(&mut self, f: &'p ForInLoop) -> Result<Option<Flow>, RunError> {
         let collection = self.eval(&f.iterable)?;
-        let deadline = Instant::now() + LOOP_LIMIT;
+        let deadline = self.deadline();
         let object = match collection {
             Value::Obj(o) => o,
             Value::Undef | Value::Null => {
-                check_loop(deadline)?;
+                self.check_loop(&deadline)?;
                 return Ok(None);
             }
             _ if f.entries => {
-                check_loop(deadline)?;
+                self.check_loop(&deadline)?;
                 return Ok(None);
             }
             _ => {
@@ -618,7 +680,7 @@ impl<'p> Vm<'p> {
             let Some((key, item)) = item else {
                 break;
             };
-            check_loop(deadline)?;
+            self.check_loop(&deadline)?;
             if let Some(ix) = f.index {
                 self.locals[ix as usize] = key;
             }
@@ -630,7 +692,7 @@ impl<'p> Vm<'p> {
                 Flow::Normal | Flow::Continue => {}
             }
         }
-        check_loop(deadline)?;
+        self.check_loop(&deadline)?;
         Ok(None)
     }
 
@@ -811,7 +873,7 @@ impl<'p> Vm<'p> {
 
     fn eval(&mut self, expr: &'p Expr) -> Result<Value, RunError> {
         Ok(match expr {
-            Expr::Const(v) => v.clone(),
+            Expr::Const(v) | Expr::Named { value: v, .. } => v.clone(),
             Expr::Temp(id) => self.temps[*id as usize].clone(),
             Expr::Local(id) => self.locals[*id as usize].clone(),
             Expr::Read { slot, offset } => {
@@ -1037,6 +1099,24 @@ impl<'p> Vm<'p> {
                 self.call_user(*func, *call, values)
                     .map_err(|e| e.through_call(frame.as_ref()))?
             }
+            Expr::Await(value) => {
+                let value = self.eval(value)?;
+                self.path = MAIN;
+                value
+            }
+            Expr::Skipped {
+                site,
+                symbol,
+                timeframe,
+                value,
+            } => {
+                let symbol = self.eval(symbol)?;
+                let timeframe = self.eval(timeframe)?;
+                if self.state.bars.is_forming() {
+                    self.meet(*site, &symbol, &timeframe)?;
+                }
+                self.eval(value)?
+            }
             Expr::Request {
                 site,
                 symbol,
@@ -1055,9 +1135,31 @@ impl<'p> Vm<'p> {
                     symbol: &symbol,
                     timeframe: &timeframe,
                     state: &self.state,
+                    frame: self.frame,
+                    frames: &self.frames,
                 })?
             }
         })
+    }
+
+    /// `recordRequest` of `web/src/pine-requests.ts`.
+    fn meet(&mut self, site: u32, symbol: &Value, timeframe: &Value) -> Result<(), RunError> {
+        let (Value::Str(symbol), Value::Str(timeframe)) = (symbol, timeframe) else {
+            return Ok(());
+        };
+        let key = (
+            site,
+            self.frame,
+            symbol.as_str().to_string(),
+            timeframe.as_str().to_string(),
+        );
+        let last = self.state.idx + 1 == self.state.bars.len();
+        if self.met.insert(key) && last {
+            return Err(RunError::new(
+                "Pine 即時資料請求只能使用歷史 K 棒已存取的資料集與運算式",
+            ));
+        }
+        Ok(())
     }
 
     /// A stateful built-in (`crate::ta`): `ta.param` of every argument in
@@ -1142,6 +1244,26 @@ impl<'p> Vm<'p> {
         result
     }
 
+    fn deadline(&self) -> Deadline {
+        Deadline {
+            at: Instant::now() + LOOP_LIMIT,
+            requests: self.requests.map_or(Duration::ZERO, |r| r.elapsed()),
+        }
+    }
+
+    /// `$.stockCheckLoop(deadline)`.
+    fn check_loop(&self, deadline: &Deadline) -> Result<(), RunError> {
+        let now = Instant::now();
+        if now <= deadline.at {
+            return Ok(());
+        }
+        let requests = self.requests.map_or(Duration::ZERO, |r| r.elapsed());
+        if now > deadline.at + (requests - deadline.requests) {
+            return Err(too_long());
+        }
+        Ok(())
+    }
+
     /// `$.stockCheckStringLength` (`web/pine-execution-build.ts:563-568`,
     /// §4 T15).
     fn check_string_length(&self, value: &Value) -> Result<(), RunError> {
@@ -1168,8 +1290,8 @@ impl<'p> Vm<'p> {
 }
 
 /// What `Context.param` hands back instead of recording it: a string, null
-/// and an object, whose history is then the value itself: `f()[1]` of a
-/// label is the label just made (§4 T167).
+/// and an object, whose history is then the value itself. Not for the
+/// history of an expression, which records them all (§4 T167).
 fn passes(value: &Value) -> bool {
     matches!(value, Value::Str(_) | Value::Null | Value::Obj(_))
 }
@@ -1192,12 +1314,15 @@ pub fn collection_na(bar: usize, site: &CallSite) -> RunError {
     )
 }
 
-/// `$.stockCheckLoop(deadline)`.
-fn check_loop(deadline: Instant) -> Result<(), RunError> {
-    if Instant::now() > deadline {
-        return Err(RunError::new(LOOP_TOO_LONG));
-    }
-    Ok(())
+fn too_long() -> RunError {
+    RunError::new(LOOP_TOO_LONG)
+}
+
+/// `$.stockLoopDeadline()`: when a loop has run too long. The time of the
+/// requests made in it does not count.
+struct Deadline {
+    at: Instant,
+    requests: Duration,
 }
 
 #[cfg(test)]

@@ -69,6 +69,8 @@
 
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {historyTail} from './gen-history.mjs'
+import {scopeTail} from './gen-scopes.mjs'
 
 export function generateScript(r, index = 0, {maxDepth = 4} = {}) {
   const pick = list => list[Math.floor(r() * list.length)]
@@ -1423,6 +1425,10 @@ export function generateScript(r, index = 0, {maxDepth = 4} = {}) {
     if (v.type === 'color' && chance(0.4) && budget >= 2) { lines.push(`plot(close, color = ${v.name})`); budget -= 2 }
     else { lines.push(`plot(${v.name})`); budget-- }
   }
+  // The history of calls that give strings and objects (gen-history.mjs).
+  lines.push(...historyTail(lines.join('\n')))
+  // Names and scopes (gen-scopes.mjs).
+  lines.push(...scopeTail(lines.join('\n')))
   return lines.join('\n') + '\n'
 }
 

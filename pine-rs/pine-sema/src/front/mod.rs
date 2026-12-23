@@ -73,6 +73,10 @@ pub struct Front {
     /// The field accesses that check their object: where the chain starts
     /// and [`tree::links`].
     pub guards: HashSet<(Pos, u32)>,
+    /// How the value of a `request.security` call merges into the chart's
+    /// types: `bool`, `string`, or a letter per slot of a tuple (`1`, `s`,
+    /// `0`).
+    pub merges: HashMap<Pos, String>,
     /// The overload each call of a user function runs (`None`: no name is
     /// overloaded).
     pub calls: Option<overloads::Resolution>,
@@ -123,6 +127,9 @@ pub fn check(body: &[Stmt]) -> Result<Front, Fail> {
         .iter()
         .map(|id| (at(&t, *id), t.links(*id)))
         .collect();
+    for (id, merge) in &notes.merges {
+        front.merges.insert(at(&t, *id), merge.clone());
+    }
     front.calls = overloads::resolve(&mut t)?;
     // `stockValidateOrderTypes`: the checks of `strategy.*`.
     if let Some((name, at)) = first_member(&t, &["strategy"], &[]) {
@@ -131,8 +138,6 @@ pub fn check(body: &[Stmt]) -> Result<Front, Fail> {
     check_string_repeats(&t)?;
     check_study_timeframe(&t)?;
     rules::check(&t)?;
-    // The checks of the request calls a script with dynamic requests can
-    // meet are about loops and drawings (`slices.rs` refuses those).
     if let Some((name, at)) = first_member(&t, &["request", "ticker"], &["request.security()"]) {
         return Err(Fail::Unsupported(name, at));
     }

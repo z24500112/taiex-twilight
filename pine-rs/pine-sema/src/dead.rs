@@ -30,8 +30,10 @@
 //! level; and once more, on what a slice keeps, to leave out what can
 //! neither fail nor be seen ([`drop_infallible`]).
 
-use pine_vm::ir::{Body, Capture, Expr, Offset, Program, Step, Stmt, StmtKind, TaSource};
+use pine_vm::ir::{Body, Capture, Expr, Function, Offset, Program, Step, Stmt, StmtKind, TaSource};
 use pine_vm::{BuiltinSeries, Value};
+
+use crate::irwalk;
 
 #[derive(Default)]
 struct Live {
@@ -81,7 +83,7 @@ fn is(set: &[bool], i: u32) -> bool {
 pub enum Mode {
     /// The chart's program.
     Chart,
-    /// A request's slice.
+    /// The slice of a request.
     Slice,
 }
 
@@ -91,6 +93,8 @@ type Test<'a> = &'a dyn Fn(&Expr) -> bool;
 struct Analysis<'a> {
     live: Live,
     mode: Mode,
+    /// The sites whose operand a slice captures.
+    own: &'a [u32],
     /// The code analysed is the script body's, not a function's.
     main: bool,
     /// Only what may fail counts as an effect ([`drop_infallible`]).
@@ -105,19 +109,21 @@ struct Analysis<'a> {
     is_plain: &'a dyn Fn(u32) -> bool,
 }
 
-/// Deletes the statements no output (or the capture) depends on.
-pub fn remove_dead_code(program: &mut Program, mode: Mode) {
-    clean(program, mode, None);
+/// Deletes the statements no output (or the operands of the sites `own`)
+/// depends on.
+pub fn remove_dead_code(program: &mut Program, mode: Mode, own: &[u32]) {
+    clean(program, mode, own, None);
 }
 
 /// Deletes from a slice, where only the errors of the effects left can be
 /// seen, the statements that cannot raise one and that nothing needs
-/// (§M8.5.3): `fails` says whether evaluating an expression may.
-pub fn drop_infallible(program: &mut Program, fails: Test<'_>) {
-    clean(program, Mode::Slice, Some(fails));
+/// (§M8.5.3): `fails` says whether evaluating an expression may; `own`: the
+/// sites whose operand is still a step of its own.
+pub fn drop_infallible(program: &mut Program, own: &[u32], fails: Test<'_>) {
+    clean(program, Mode::Slice, own, Some(fails));
 }
 
-fn clean(program: &mut Program, mode: Mode, fails: Option<Test<'_>>) {
+fn clean(program: &mut Program, mode: Mode, own: &[u32], fails: Option<Test<'_>>) {
     let sites = &program.sites;
     // `plot` and the array methods that are not queries (M2 phase 5).
     // A method of a call's collection (`m.keys().size()`): `hasEffects`
@@ -152,6 +158,7 @@ fn clean(program: &mut Program, mode: Mode, fails: Option<Test<'_>>) {
     let mut analysis = Analysis {
         live: Live::default(),
         mode,
+        own,
         main: true,
         fails,
         is_plot: &is_plot,
@@ -189,6 +196,96 @@ fn clean(program: &mut Program, mode: Mode, fails: Option<Test<'_>>) {
         analysis.prune(&mut body, false);
         f.body = body;
     }
+}
+
+/// A function the program calls whose frame the JavaScript text has lost
+/// (§4 T172): `const $$ = $.peekCtx()` goes with the other unused
+/// declarations although an assignment kept for its call, `$.set($$.let.fn1_h,
+/// $.call(g, …))`, still names it. The whole script then ends with
+/// `Undeclared identifier "$$"`, or `$$ is not defined` where it runs.
+pub fn lost_frame(p: &Program) -> Option<&Function> {
+    let mut called = vec![false; p.functions.len()];
+    let mut work = vec![&p.main];
+    let mut found = None;
+    while let Some(b) = work.pop() {
+        irwalk::body(b, &mut |e| {
+            if let Expr::CallUser { func, .. } = e {
+                if !std::mem::replace(&mut called[*func as usize], true) {
+                    let f = &p.functions[*func as usize];
+                    found = found.or(names_lost_frame(f).then_some(f));
+                    work.push(&f.body);
+                }
+            }
+        });
+    }
+    found
+}
+
+/// Whether the text of a function assigns a variable of its own and names its
+/// frame nowhere else: no parameter, no captured value, no variable read or
+/// declared, no argument or state with an id (`$$.id + 'p1'`; a built-in's
+/// arguments have one where they are hoisted, not in a lazy operand).
+fn names_lost_frame(f: &Function) -> bool {
+    fn names(e: &Expr, lazy: bool) -> bool {
+        let own = match e {
+            Expr::Read { .. }
+            | Expr::RecordRead { .. }
+            | Expr::Record { .. }
+            | Expr::Ta { .. }
+            | Expr::Request { .. }
+            | Expr::Skipped { .. } => true,
+            Expr::Call { args, .. } => !lazy && !args.is_empty(),
+            Expr::CallUser { args, .. } => !args.is_empty(),
+            _ => false,
+        };
+        if own {
+            return true;
+        }
+        let mut found = false;
+        match e {
+            Expr::Cond {
+                test,
+                then,
+                otherwise,
+            } => names(test, lazy) || names(then, true) || names(otherwise, true),
+            Expr::Logical { left, right, .. } => names(left, lazy) || names(right, true),
+            _ => {
+                irwalk::children(e, &mut |c| found = found || names(c, lazy), &mut |_| {});
+                found
+            }
+        }
+    }
+    fn body(b: &Body, assigns: &mut bool, named: &mut bool) {
+        for s in &b.stmts {
+            match &s.kind {
+                StmtKind::Set { .. } => *assigns = true,
+                StmtKind::Init { .. }
+                | StmtKind::InitVar { .. }
+                | StmtKind::InitVarLoop { .. }
+                | StmtKind::InitVarThunk { .. } => *named = true,
+                _ => {}
+            }
+            *named |= s.prelude.iter().any(|s| {
+                matches!(
+                    s,
+                    Step::Record { .. } | Step::Operand(_) | Step::Capture { .. }
+                )
+            });
+            let mut roots: Vec<&Expr> = irwalk::own(s);
+            irwalk::step_roots(&s.prelude, &mut |e| roots.push(e));
+            for e in roots {
+                *named |= names(e, false);
+                irwalk::expr_parts(e, &mut |_| {}, &mut |b| body(b, assigns, named));
+            }
+            for b in irwalk::blocks(s) {
+                body(b, assigns, named);
+            }
+        }
+    }
+    let mut assigns = false;
+    let mut named = !f.params.is_empty() || !f.captures.is_empty();
+    body(&f.body, &mut assigns, &mut named);
+    assigns && !named
 }
 
 impl Analysis<'_> {
@@ -250,7 +347,7 @@ impl Analysis<'_> {
                 for step in &o.steps {
                     self.step(step);
                 }
-                if is(&self.live.temps, o.temp) {
+                if is(&self.live.temps, o.temp) || self.own.contains(&o.site) {
                     self.reads(&o.value);
                 } else if let Some(Offset::Checked { value, .. }) = offset_apart(&o.value) {
                     self.reads(value);
@@ -304,6 +401,7 @@ impl Analysis<'_> {
             }
             Step::Operand(o) => {
                 is(&self.live.temps, o.temp)
+                    || self.own.contains(&o.site)
                     || self.has_effect(&o.value)
                     || o.steps.iter().any(|s| self.step_live(s))
             }
@@ -542,14 +640,11 @@ impl Analysis<'_> {
     /// Every read of every statement of an IIFE's body.
     fn all_reads(&mut self, body: &Body) {
         for stmt in &body.stmts {
-            for step in &stmt.prelude {
-                match step {
-                    Step::Temp { expr, .. }
-                    | Step::Record { expr, .. }
-                    | Step::Capture { expr } => self.reads(expr),
-                    // No request in an IIFE yet (phase B).
-                    Step::Operand(_) => {}
-                }
+            // The operand of a request too: its guard does not hide it.
+            let mut hoisted = Vec::new();
+            crate::irwalk::step_roots(&stmt.prelude, &mut |e| hoisted.push(e));
+            for e in hoisted {
+                self.reads(e);
             }
             self.own_reads(stmt);
             // `referenceKeys` sees the targets of `$.set` too: a variable
@@ -591,6 +686,10 @@ impl Analysis<'_> {
                 }
                 Step::Operand(mut o) => {
                     o.steps = self.prune_steps(std::mem::take(&mut o.steps));
+                    if self.own.contains(&o.site) {
+                        out.push(Step::Operand(o));
+                        continue;
+                    }
                     let stays = is(&self.live.temps, o.temp) || self.has_effect(&o.value);
                     if !stays {
                         o.value = Expr::Const(Value::Undef);
@@ -732,7 +831,8 @@ fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
         Expr::ToTuple { value, .. }
         | Expr::TupleGet { tuple: value, .. }
         | Expr::AssignLocal { value, .. }
-        | Expr::SetSlot { value, .. } => visit(value, f),
+        | Expr::SetSlot { value, .. }
+        | Expr::Await(value) => visit(value, f),
         Expr::New { args, .. } => {
             for (_, a) in args {
                 visit(a, f);
@@ -745,6 +845,16 @@ fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
             visit(symbol, f);
             visit(timeframe, f);
         }
+        Expr::Skipped {
+            symbol,
+            timeframe,
+            value,
+            ..
+        } => {
+            visit(symbol, f);
+            visit(timeframe, f);
+            visit(value, f);
+        }
         Expr::Ta { args, .. } => {
             for a in args {
                 if let Some(o) = &a.dynamic {
@@ -756,6 +866,7 @@ fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
             }
         }
         Expr::Const(_)
+        | Expr::Named { .. }
         | Expr::Temp(_)
         | Expr::Local(_)
         | Expr::BarState(_)

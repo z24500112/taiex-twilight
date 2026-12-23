@@ -265,7 +265,7 @@ impl Lowering {
     /// object, its history, a field holding an object.
     pub(crate) fn udt_of(&self, e: &ast::Expr) -> Option<u32> {
         match &e.pinets_node().kind {
-            ExprKind::Ident { name, .. } => match self.lookup(name)?.ty() {
+            ExprKind::Ident { name, .. } if self.hides(name) => match self.lookup(name)?.ty() {
                 Ty::Udt(id) => Some(id),
                 _ => None,
             },
@@ -489,7 +489,7 @@ impl Lowering {
         }
         if self.slots[slot as usize].kind == SlotKind::Var {
             let (value, ty) = self.field_read(object, property, udt, cx, pos)?;
-            let (record, temp) = self.record(value);
+            let (record, temp) = self.record(value, false);
             self.need_history(record, k as u32);
             return Ok(Some((
                 Expr::RecordRead {

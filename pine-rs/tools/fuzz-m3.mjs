@@ -11,12 +11,12 @@
 //
 //   node pine-rs/tools/fuzz-m3.mjs [--count 2000] [--seed 1] [--start 0] [--generator gen-m3a.mjs]
 //        [--charts 1D:30,60:60] [--rust-host <exe>] [--runtime server|plain|<file>] [--out <dir>] [--recycle 300]
-//        [--only <index>] [--rows] [<script.pine>...]
+//        [--only <index>] [--rows] [--dir <directory> | <script.pine>...]
 //
 // --charts: the timeframes and bar counts each script runs on. Scripts named
 // on the command line run instead of generated ones. --rows sends the bars as
 // objects instead of columns.
-import {mkdirSync, readFileSync, writeFileSync} from 'node:fs'
+import {mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
 import {createRequire} from 'node:module'
 import {compareRuns, defaultRustHost, random, runtimeOption} from './diff-run.mjs'
@@ -34,7 +34,8 @@ const out = option('--out'), recycle = +option('--recycle', 300), only = option(
 const rows = flag('--rows'), verbose = flag('--show')
 const charts = option('--charts', '1D:30,60:50').split(',').map(c => { const [tf, n] = c.split(':'); return {tf, count: +n} })
 const generator = option('--generator', 'gen-m3a.mjs')
-const files = args
+const dir = option('--dir')
+const files = dir ? readdirSync(dir).filter(f => f.endsWith('.pine')).map(f => path.join(dir, f)) : args
 const {generateScript} = files.length ? {} : await import('./' + generator)
 if (out) mkdirSync(out, {recursive: true})
 
@@ -82,7 +83,13 @@ for (const i of indexes) {
   for (const set of sets) {
     if (runs++ && runs % recycle === 0) { close(engines); engines = start_engines() }
     const options = {answer, timeout: 180_000}
-    const js = await engines.js.run(source, set.bars, set.market, options)
+    let js = await engines.js.run(source, set.bars, set.market, options)
+    // A worker that ran out of memory after many runs: once more, all anew.
+    if (/Pine 引擎意外結束/.test(js.error ?? '')) {
+      close(engines)
+      engines = start_engines()
+      js = await engines.js.run(source, set.bars, set.market, options)
+    }
     const [rust, kept] = await Promise.all([engines.rust, engines.kept].map(e => e.run(source, set.bars, set.market, options)))
     const t = tally[set.name]
     t.scripts++; t.jsMs += js.ms; t.rustMs += rust.ms; t.rustRunUs += rust.timing?.run ?? 0
@@ -90,7 +97,9 @@ for (const i of indexes) {
       differences.push({index: files.length ? files[i] : i, chart: set.name, kind, detail})
       if (out) writeFileSync(path.join(out, `${kind}-${files.length ? path.basename(files[i]) : i}-${set.name.replace(':', '_')}.pine`), source + '\n// ' + JSON.stringify(detail) + '\n')
     }
-    if (js.error === LOOP_TOO_LONG || js.timeout) { t.notComparable++; continue }
+    // Half a second is another number of steps in each engine; a loop that
+    // never ends is the same error.
+    if (js.error === LOOP_TOO_LONG && rust.error !== LOOP_TOO_LONG || js.timeout) { t.notComparable++; continue }
     const result = compare(js, rust, set.bars)
     // The option changes no value, no error text and no read.
     const twice = compare(rust, kept, set.bars)
