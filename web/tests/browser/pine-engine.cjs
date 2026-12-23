@@ -21,10 +21,16 @@ const out = process.argv[2] || ''
   const kept = () => page.evaluate(async () => (await (await fetch('/api/v1/admin/pine-engine')).json()).mode)
   const choose = name => panel.getByRole('radio', {name}).check()
   const save = panel.getByRole('button', {name: '儲存設定'})
+  // The menu keeps its groups folded.
+  const go = async (group, name) => {
+    const item = page.getByRole('button', {name, exact: true}).first()
+    if (!await item.isVisible()) await page.getByRole('button', {name: group}).first().click()
+    await item.click()
+  }
   try {
     await page.goto(base + '/__qa/enter')
     await page.locator('.topbar').waitFor()
-    await page.getByRole('button', {name: '設定', exact: true}).first().click()
+    await go('管理與設定', '設定')
     await panel.waitFor()
     await page.waitForFunction(() => document.querySelector('.pine-engine input:checked')?.value === 'auto')
     assert.equal(await save.isDisabled(), true) // nothing to save
@@ -53,8 +59,8 @@ const out = process.argv[2] || ''
     // With the service up and a finished run.
     await page.route('**/api/v1/admin/pine-engine', route => route.fulfill({json: {mode: 'auto', updated_at: '2026-12-24T01:00:00Z', alive: true, rust: '70bd5dd3133c',
       scripts: {total: 5, enabled: 1, compared: 3, enabled_compared: 1}, last: {date: '2026-12-24', started_at: '2026-12-24T09:41:00Z', completed_at: '2026-12-24T10:52:00Z', done: 1995, rust: 1994}}}))
-    await page.getByRole('button', {name: '自選股', exact: true}).first().click()
-    await page.getByRole('button', {name: '設定', exact: true}).first().click()
+    await go('管理與設定', '會員管理')
+    await go('管理與設定', '設定')
     await panel.getByText('2026-12-24：1,995 檔，1,994 檔用 Rust、1 檔用原本的引擎，共 1 小時 11 分鐘').waitFor()
     await panel.getByText('1 支，其中 1 支已比對相同').waitFor()
     await shot('running')

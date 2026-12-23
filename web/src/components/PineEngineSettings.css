@@ -12,3 +12,4 @@
 .pine-engine dt{color:var(--muted)}
 .pine-engine dd{margin:0}
 @media(max-width:560px){.pine-engine dl div{grid-template-columns:1fr;gap:2px}}
+.pine-engine .form-actions{margin-top:16px}
