@@ -104,6 +104,8 @@ type Delivery struct {
 	Kinds []string `json:"-"`
 	// Only, when set, is the one Telegram or Discord channel it goes to.
 	Only int64 `json:"-"`
+	// Task is the finished task it tells about (任務完成通知).
+	Task *TaskRef `json:"task,omitempty"`
 }
 
 // DeviceResult is how one browser, Telegram chat or Discord webhook took a
@@ -140,8 +142,12 @@ func Deliver(ctx context.Context, s *store.Store, sender *webpush.Sender, messen
 	if !d.DataAt.IsZero() {
 		dataAt = d.DataAt
 	}
-	if err := s.DB.QueryRow(ctx, `INSERT INTO notify_deliveries(user_id,rule_id,rule_name,date,data_at,symbols,title,body) VALUES($1,$2,$3,$4::date,$5,$6,$7,$8) RETURNING id`,
-		d.UserID, d.RuleID, d.RuleName, d.Date, dataAt, hits, d.Title, d.Body).Scan(&d.ID); err != nil {
+	var task any
+	if d.Task != nil {
+		task, _ = json.Marshal(d.Task)
+	}
+	if err := s.DB.QueryRow(ctx, `INSERT INTO notify_deliveries(user_id,rule_id,rule_name,date,data_at,symbols,title,body,task) VALUES($1,$2,$3,$4::date,$5,$6,$7,$8,$9) RETURNING id`,
+		d.UserID, d.RuleID, d.RuleName, d.Date, dataAt, hits, d.Title, d.Body, task).Scan(&d.ID); err != nil {
 		return d, err
 	}
 	kinds := d.Kinds
@@ -189,9 +195,13 @@ func Deliver(ctx context.Context, s *store.Store, sender *webpush.Sender, messen
 	if err := rows.Err(); err != nil {
 		return d, err
 	}
-	tag, topic := "notify-test", "test"
-	if d.RuleID != nil {
+	tag, topic, ttl := "notify-test", "test", TTL
+	switch {
+	case d.RuleID != nil:
 		tag, topic = "notify-rule-"+strconv.FormatInt(*d.RuleID, 10), "rule"+strconv.FormatInt(*d.RuleID, 10)
+	case d.Task != nil:
+		// Each task keeps its own toast.
+		tag, topic, ttl = "notify-task-"+strconv.FormatInt(d.ID, 10), "task"+strconv.FormatInt(d.ID, 10), taskTTL
 	}
 	body, _ := json.Marshal(payload{Title: d.Title, Body: d.Body, URL: "/?notify_delivery=" + strconv.FormatInt(d.ID, 10), Tag: tag, Delivery: d.ID})
 	results := make([]DeviceResult, len(devices)+len(channels))
@@ -210,7 +220,7 @@ func Deliver(ctx context.Context, s *store.Store, sender *webpush.Sender, messen
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			m := webpush.Message{Payload: body, TTL: TTL, Urgency: "high", Topic: topic}
+			m := webpush.Message{Payload: body, TTL: ttl, Urgency: "high", Topic: topic}
 			r := sender.Send(ctx, v.sub, m)
 			if r.RetryAfter > 0 && r.RetryAfter <= time.Minute {
 				select {

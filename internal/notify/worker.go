@@ -94,6 +94,13 @@ func (w *Worker) Run(ctx context.Context) error {
 	}
 	last := time.Time{}
 	beat, pruned, linked := time.Time{}, time.Time{}, time.Time{}
+	// Beside the scans: a slow push service does not hold up a minute's scan.
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		w.watchTasks(ctx)
+	}()
+	defer func() { <-done }()
 	for ctx.Err() == nil {
 		now := w.now().In(realtime.Taipei)
 		minute := now.Truncate(time.Minute)
@@ -134,6 +141,21 @@ func (w *Worker) Run(ctx context.Context) error {
 	return nil
 }
 
+// watchTasks tells members about their finished tasks until ctx ends.
+func (w *Worker) watchTasks(ctx context.Context) {
+	for ctx.Err() == nil {
+		if err := Tasks(ctx, w.S, func(ctx context.Context, d Delivery) (Delivery, error) {
+			return Deliver(ctx, w.S, w.Sender, w.Messenger, d)
+		}); err != nil && ctx.Err() == nil {
+			log.Printf("notify: tasks: %v", err)
+		}
+		select {
+		case <-ctx.Done():
+		case <-time.After(5 * time.Second):
+		}
+	}
+}
+
 func (w *Worker) parallel() int {
 	if w.Parallel > 0 {
 		return w.Parallel
@@ -146,7 +168,11 @@ func Prune(ctx context.Context, s *store.Store) error {
 	if _, err := s.DB.Exec(ctx, `DELETE FROM notify_hits WHERE date < current_date - 30`); err != nil {
 		return err
 	}
-	_, err := s.DB.Exec(ctx, `DELETE FROM notify_deliveries WHERE date < current_date - 30`)
+	if _, err := s.DB.Exec(ctx, `DELETE FROM notify_deliveries WHERE date < current_date - 30`); err != nil {
+		return err
+	}
+	// Longer than a task can still be found (taskWindow).
+	_, err := s.DB.Exec(ctx, `DELETE FROM notify_tasks WHERE created_at < now() - interval '30 days'`)
 	return err
 }
 

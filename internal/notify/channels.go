@@ -424,6 +424,8 @@ type Text struct {
 	More  int
 	Link  string
 	At    time.Time
+	// Task: the link leads to a finished task's result, not a list of stocks.
+	Task bool
 }
 
 // grouped writes v with thousands separators and no trailing zeros.
@@ -470,7 +472,7 @@ func publicLink(origin string, id int64) string {
 
 // TextOf is what a delivery says on Telegram and Discord.
 func TextOf(d Delivery, origin string) Text {
-	t := Text{Title: d.Title, Body: d.Body, Link: publicLink(origin, d.ID), At: d.DataAt}
+	t := Text{Title: d.Title, Body: d.Body, Link: publicLink(origin, d.ID), At: d.DataAt, Task: d.Task != nil}
 	for i, h := range d.Hits {
 		if i == ListMax {
 			t.More = len(d.Hits) - ListMax
@@ -508,7 +510,11 @@ func TelegramText(t Text) string {
 			b.WriteString("\n另有 " + strconv.Itoa(more) + " 檔，完整名單在網站的通知紀錄。")
 		}
 		if t.Link != "" {
-			b.WriteString("\n\n<a href=\"" + html.EscapeString(t.Link) + "\">在網站查看完整名單</a>")
+			label := "在網站查看完整名單"
+			if t.Task {
+				label = "在網站查看結果"
+			}
+			b.WriteString("\n\n<a href=\"" + html.EscapeString(t.Link) + "\">" + label + "</a>")
 		}
 		return b.String()
 	}
@@ -547,8 +553,12 @@ func DiscordMessage(t Text) map[string]any {
 		lines, more = lines[:len(lines)-1], more+1
 		description = build(lines, more)
 	}
+	footer := "暮盤・盤中通知"
+	if t.Task {
+		footer = "暮盤・任務完成"
+	}
 	embed := map[string]any{"title": cut(t.Title, 250), "description": description, "color": 0xC9A227,
-		"footer": map[string]any{"text": "暮盤・盤中通知"}}
+		"footer": map[string]any{"text": footer}}
 	if t.Link != "" {
 		embed["url"] = t.Link
 	}

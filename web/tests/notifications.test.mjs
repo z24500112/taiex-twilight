@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { botTokenError, missingKinds, resultLabel, webhookError, browserLabel, testSteps, deliveryFromURL, deviceState, draftError, draftOf, fromTemplate, keyBytes, newDraft, presets, pushSupport, render,
+import { botTokenError, deliverySource, missingKinds, taskKinds, taskWaits, resultLabel, webhookError, browserLabel, testSteps, deliveryFromURL, deviceState, draftError, draftOf, fromTemplate, keyBytes, newDraft, presets, pushSupport, render,
   sameDraft, sampleMessage, scanTimes, templateError, universeOf, wire, withUniverse } from '../src/notifications.ts'
 import { clean, groupRoot } from '../src/conditions.ts'
 
@@ -130,4 +130,16 @@ test('Telegram and Discord: what a member pastes, and the kinds a rule picks', (
   assert.deepEqual(draftOf(rule).channels, ['browser'])
   assert.deepEqual(draftOf({...newDraft(), channels: ['discord', 'browser']}).channels, ['browser', 'discord'])
   assert.match(draftError({...newDraft(), channels: []}), /至少選一個通知管道/)
+})
+
+test('a delivery says what it is about', () => {
+  const from = d => deliverySource({ rule_id: null, rule_name: '', ...d })
+  assert.equal(from({ rule_id: 3, rule_name: '急漲' }), '規則「急漲」')
+  assert.equal(from({}), '測試通知')
+  assert.equal(from({ task: { kind: 'backtest', run: 5 } }), '策略回測完成')
+  assert.equal(from({ task: { kind: 'screening', run: 5, failed: true } }), '快速選股沒有完成')
+  assert.equal(from({ task: { kind: 'later', run: 5 } }), '任務完成')
+  // The choices the server takes (internal/notify/tasks.go).
+  assert.deepEqual(taskKinds.map(t => t.kind), ['screening', 'backtest', 'pine_notify'])
+  assert.deepEqual(taskWaits.map(w => w[0]), [0, 30, 60, 300])
 })

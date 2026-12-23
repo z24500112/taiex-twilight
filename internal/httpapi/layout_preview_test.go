@@ -173,7 +173,7 @@ func TestSitePreview(t *testing.T) {
 	// A finished Pine Screener scan: two stocks pass, one failed to run.
 	f.sql(t, `WITH job AS (INSERT INTO jobs(kind,state,done,total) VALUES('screening','completed',3,3) RETURNING id),
 	run AS (INSERT INTO screening_runs(user_id,job_id,requested_date,date,definition,engine_version,revision,completed_at)
-		SELECT $1,id,current_date,current_date,'{"markets":["twse"],"pine":{"script_id":0,"name":"驗收指標","timeframe":"1D","bars":500}}','test',1,now() FROM job RETURNING id),
+		SELECT $1,id,current_date,current_date,'{"markets":["twse"],"condition":{"op":"","left":{},"right":{}},"sort":{},"descending":true,"pine":{"script_id":0,"name":"驗收指標","timeframe":"1D","bars":500}}','test',1,now() FROM job RETURNING id),
 	day AS (INSERT INTO screening_run_days(run_id,date,universe,completed_at) SELECT id,current_date,'["2330","2317","1101"]',now() FROM run)
 	INSERT INTO screening_results(run_id,date,symbol,status,payload)
 	SELECT run.id,current_date,r.symbol,r.status,jsonb_build_object('symbol',r.symbol,'name',r.name,'market','twse','status',r.status,'error',r.error,
@@ -404,6 +404,26 @@ func TestSitePreview(t *testing.T) {
 	var once sync.Once
 	// The Discord stand-in's address, for a webhook the browser test pastes.
 	mux.HandleFunc("GET /__qa/discord", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte(standSrv.URL)) })
+	// The fixture's finished tasks as if they had just ended, each told about
+	// (notify-tasks.cjs); the preview runs no notify service.
+	mux.HandleFunc("POST /__qa/tasks", func(w http.ResponseWriter, r *http.Request) {
+		db, ctx := f.app.S.DB, r.Context()
+		for _, q := range []string{`DELETE FROM notify_tasks`,
+			`UPDATE jobs SET created_at=now()-interval '95 seconds',updated_at=now() WHERE kind IN ('screening','backtest') AND state IN ('completed','completed_with_errors','needs_input')`,
+			`UPDATE pine_notify_runs SET created_at=now()-interval '95 seconds',completed_at=now() WHERE state='completed'`} {
+			if _, err := db.Exec(ctx, q); err != nil {
+				http.Error(w, err.Error(), 500)
+				return
+			}
+		}
+		if err := notify.Tasks(ctx, f.app.S, func(ctx context.Context, d notify.Delivery) (notify.Delivery, error) {
+			return notify.Deliver(ctx, f.app.S, nil, f.app.NotifyMessenger, d)
+		}); err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		w.WriteHeader(204)
+	})
 	mux.HandleFunc("POST /__qa/finish", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(204); once.Do(func() { close(done) }) })
 	server := &http.Server{Addr: "127.0.0.1:8081", Handler: mux, ReadHeaderTimeout: 5 * time.Second}
 	go func() {

@@ -152,3 +152,20 @@ func TestGrouped(t *testing.T) {
 		}
 	}
 }
+
+func TestTaskMessages(t *testing.T) {
+	d := Delivery{ID: 7, Title: "策略回測完成：波段", Body: "總報酬 +35.20%", Task: &TaskRef{Kind: "backtest", Run: 3}}
+	text := TextOf(d, "https://example.com")
+	if got := TelegramText(text); !strings.Contains(got, `<a href="https://example.com/?notify_delivery=7">在網站查看結果</a>`) || strings.Contains(got, "名單") {
+		t.Fatal(got)
+	}
+	embed := DiscordMessage(text)["embeds"].([]any)[0].(map[string]any)
+	if embed["footer"].(map[string]any)["text"] != "暮盤・任務完成" {
+		t.Fatal(embed)
+	}
+	for seconds, want := range map[float64]string{0.2: "1 秒", 59.4: "59 秒", 60: "1 分", 200: "3 分 20 秒", 3600: "1 小時", 23256: "6 小時 28 分"} {
+		if got := Took(seconds); got != want {
+			t.Fatal(seconds, got)
+		}
+	}
+}

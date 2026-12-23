@@ -49,6 +49,8 @@
 .notify-row-actions{white-space:nowrap}
 .notify-row-actions button+button{margin-left:6px}
 .notify-kinds{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 8px}
+.notify-kinds label{white-space:nowrap}
+.notify-kinds input{flex:none;width:auto;margin:0}
 .notify-method-main .notify-tested{color:var(--n-80b)}
 .notify-method-main .notify-tested.ok{color:var(--green-82)}
 .notify-method-main .notify-tested.fail{color:var(--red-80)}
@@ -94,3 +96,15 @@
 @media(max-width:900px){.notify-method-cards,.notify-options,.notify-add-grid{grid-template-columns:1fr}
   .notify-hero{grid-template-columns:44px minmax(0,1fr)}.notify-hero .screener-actions{grid-column:1/-1}}
 @media(max-width:600px){.notify-method-list li{grid-template-columns:minmax(0,1fr)}.notify-method-list .badge{justify-self:start}}
+
+/* 任務完成: which tasks, how long, where to. */
+.notify-tasks{padding:18px 20px}
+.notify-tasks h2{margin:0 0 6px;font-size:16px}
+.notify-tasks h3{margin:20px 0 10px;font-size:13px}
+.notify-task-kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.notify-task-kinds label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.notify-task-kinds label:hover{border-color:var(--accent)}
+.notify-task-kinds b{display:block;font-size:14px;font-weight:600}
+.notify-task-kinds small{display:block;margin-top:2px;font-size:11px;color:var(--muted)}
+.notify-tasks .notify-field{max-width:240px}
+.notify-tasks .notify-preview{margin-top:18px;max-width:560px}

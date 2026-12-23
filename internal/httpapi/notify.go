@@ -57,7 +57,7 @@ const notifyRuleJSON = `jsonb_build_object('id',r.id,'name',r.name,'enabled',r.e
 
 const notifyDeliveryJSON = `jsonb_build_object('id',d.id,'rule_id',d.rule_id,'rule_name',d.rule_name,'date',d.date,'data_at',d.data_at,
 	'title',d.title,'body',d.body,'count',jsonb_array_length(d.symbols),'sent',d.sent,'failed',d.failed,'created_at',d.created_at,
-	'read_at',d.read_at)`
+	'read_at',d.read_at,'task',d.task)`
 
 func notifyID(r *http.Request) int64 {
 	id, _ := strconv.ParseInt(r.PathValue("id"), 10, 64)
@@ -351,6 +351,33 @@ func (s *Server) notifyTest(w http.ResponseWriter, r *http.Request) {
 	s.notifyDeliveryJSONOut(ctx, w, 200, u.ID, d.ID)
 }
 
+// notifyTasks are the member's choices for 任務完成通知.
+func (s *Server) notifyTasks(w http.ResponseWriter, r *http.Request) {
+	t, err := notify.LoadTaskSettings(r.Context(), s.S, user(r).ID)
+	if err != nil {
+		s.dbError(w, err)
+		return
+	}
+	write(w, 200, t)
+}
+
+func (s *Server) notifyTasksSave(w http.ResponseWriter, r *http.Request) {
+	var in notify.TaskSettings
+	if !decode(w, r, &in) {
+		return
+	}
+	t, err := in.Normalize()
+	if err != nil {
+		fail(w, 400, err.Error())
+		return
+	}
+	if err = notify.SaveTaskSettings(r.Context(), s.S, user(r).ID, t); err != nil {
+		s.dbError(w, err)
+		return
+	}
+	write(w, 200, t)
+}
+
 func taipeiZone() *time.Location {
 	loc, err := time.LoadLocation("Asia/Taipei")
 	if err != nil {
@@ -365,7 +392,7 @@ func taipeiZone() *time.Location {
 // many the member has not read (the top bar's count, user 2026-12-21).
 func (s *Server) notifyDeliveries(w http.ResponseWriter, r *http.Request) {
 	var today, unread int
-	if err := s.S.DB.QueryRow(r.Context(), `SELECT count(*) FILTER (WHERE rule_id IS NOT NULL AND date=(now() AT TIME ZONE 'Asia/Taipei')::date),
+	if err := s.S.DB.QueryRow(r.Context(), `SELECT count(*) FILTER (WHERE (rule_id IS NOT NULL OR task IS NOT NULL) AND date=(now() AT TIME ZONE 'Asia/Taipei')::date),
 		count(*) FILTER (WHERE read_at IS NULL) FROM notify_deliveries WHERE user_id=$1`, user(r).ID).Scan(&today, &unread); err != nil {
 		s.dbError(w, err)
 		return

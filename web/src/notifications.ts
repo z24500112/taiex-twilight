@@ -14,7 +14,7 @@ export type NotifyRule = NotifyDraft & {id:number;last_scan_at:string|null;last_
 export type NotifyHit = {symbol:string;name:string;close?:number;change_rate?:number
   operands?:{operand:Operand;value:unknown;unit?:string}[]}
 export type NotifyDelivery = {id:number;rule_id:number|null;rule_name:string;date:string;data_at:string|null;title:string;body:string
-  count:number;sent:number;failed:number;created_at:string;read_at?:string|null;symbols?:NotifyHit[]
+  count:number;sent:number;failed:number;created_at:string;read_at?:string|null;symbols?:NotifyHit[];task?:NotifyTask|null
   results?:{subscription?:number;channel?:number;kind?:NotifyKind;label:string;status?:number;ok:boolean;error?:string}[]}
 export type NotifyDevice = {id:number;endpoint:string;label:string;created_at:string;updated_at:string;last_success_at:string|null
   failures:number;last_error:string;disabled_at:string|null}
@@ -22,6 +22,22 @@ export type NotifyDevice = {id:number;endpoint:string;label:string;created_at:st
 export type NotifyChannel = {id:number;kind:'telegram'|'discord';via:''|'site'|'own';label:string;hint:string;created_at:string
   last_success_at:string|null;failures:number;last_error:string;disabled_at:string|null}
 export type ChannelList = {items:NotifyChannel[];limit:number;site_bot:{available:boolean;username?:string};link_minutes:number;list_max:number}
+
+// 任務完成通知 (user, 2026-12-23): the member's own tasks, told about when they end.
+export type TaskKind = 'screening'|'backtest'|'pine_notify'
+/** Where a finished task's result is: a run, a Pine 腳本通知's with its rule. */
+export type NotifyTask = {kind:TaskKind;run:number;rule?:number;failed?:boolean}
+export type TaskSettings = {kinds:TaskKind[];channels:NotifyKind[];min_seconds:number}
+export const taskKinds:{kind:TaskKind;label:string;hint:string}[] = [
+  {kind:'screening',label:'快速選股',hint:'符合幾檔與前三檔'},
+  {kind:'backtest',label:'策略回測',hint:'總報酬、勝率、最大回落與交易筆數'},
+  {kind:'pine_notify',label:'Pine 腳本通知',hint:'符合幾檔、有幾檔計算失敗'}]
+export const taskLabel = (kind:TaskKind) => taskKinds.find(t=>t.kind===kind)?.label??'任務'
+export const taskWaits:[number,string][] = [[0,'每次都通知'],[30,'30 秒以上才通知'],[60,'1 分鐘以上才通知'],[300,'5 分鐘以上才通知']]
+/** What a delivery is about, for the lists: a rule, a finished task or a test. */
+export function deliverySource(d:Pick<NotifyDelivery,'rule_id'|'rule_name'|'task'>):string {
+  return d.task?`${taskLabel(d.task.kind)}${d.task.failed?'沒有完成':'完成'}`:d.rule_id?`規則「${d.rule_name}」`:'測試通知'
+}
 
 export const kinds:NotifyKind[] = ['browser','telegram','discord']
 export const kindLabels:Record<NotifyKind,string> = {browser:'瀏覽器推播',telegram:'Telegram',discord:'Discord'}
