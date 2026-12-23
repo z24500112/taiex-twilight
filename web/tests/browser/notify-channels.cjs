@@ -134,7 +134,7 @@ const siteToken = '7000001:' + 'Q'.repeat(35), ownToken = '7000002:' + 'Q'.repea
     assert.deepEqual(saved.channels, ['telegram', 'discord'])
     await kinds.getByLabel('Telegram').uncheck()
     await kinds.getByLabel('Discord').uncheck()
-    assert.match(await page.locator('.notify-actions').innerText(), /請至少選一個通知管道/)
+    assert.match(await page.locator('.save-problem').innerText(), /還不能儲存\s*請至少選一個通知管道/)
 
     // Each chat tests from its own row in 通知方式; there is no 通知測試 tab.
     assert.equal(await page.getByRole('tab', exact('通知測試')).count(), 0)

@@ -46,6 +46,8 @@ type Server struct {
 	r4Exports r4ExportCache
 	// daytradeLists keeps the last 當沖 lists built (daytrade.go).
 	daytradeLists daytradeCache
+	// heatIndustries keeps each stock's industry for 熱力圖 (heatmap.go).
+	heatIndustries industryCache
 	// brokerNameList is the exchange's broker list for the 籌碼 tab (broker_chips.go).
 	brokerNameList brokerNameCache
 	// notifySender pushes the 通知設定 test notifications (notify.go).

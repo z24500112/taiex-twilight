@@ -1,9 +1,12 @@
 import {useCallback,useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
 import {api,fmt,post,timeText,type Row} from '../api'
 import {clean,conditionError,groupRoot,operandText,formatConditionValue,type Condition} from '../conditions'
-import {botTokenError,browserLabel,deliverySource,deviceState,draftError,draftOf,fromTemplate,intervals,keyBytes,kindLabels,kinds,missingKinds,newDraft,placeholders,presets,pushSupport,
-  receiveSeconds,render,resultLabel,sameDraft,sampleMessage,scanTimes,sortChoices,taskKinds,taskWaits,testSteps,universeOf,webhookError,wire,withUniverse,
-  type ChannelList,type NotifyChannel,type NotifyDelivery,type NotifyDevice,type NotifyDraft,type NotifyRule,type NotifyTask,type TaskSettings,type TestFacts} from '../notifications'
+import {botTokenError,browserLabel,deliverySource,deviceState,draftError,draftOf,draftProblem,fromTemplate,hasUnknownBraces,intervals,keyBytes,kindLabels,kinds,missingKinds,newDraft,placeholders,pushSupport,
+  receiveSeconds,render,resultLabel,sameDraft,sampleMessage,scanTimes,sortChoices,taskKinds,taskWaits,templateError,testSteps,universeOf,webhookError,wire,withUniverse,withoutUnknownBraces,
+  type ChannelList,type DraftProblem,type NotifyChannel,type NotifyDelivery,type NotifyDevice,type NotifyDraft,type NotifyRule,type NotifyTask,type TaskSettings,type TestFacts} from '../notifications'
+import {ruleTemplates,templateDraft} from '../notify-templates'
+import {NotifyTemplates} from './NotifyTemplates'
+import {FieldProblem,SaveProblem,showField} from './SaveProblem'
 import {useAuth} from './AuthContext'
 import {universeError} from '../pine-notify'
 import {ConditionEditor} from './ConditionEditor'
@@ -37,14 +40,14 @@ export default function Notifications({notify,openStock,openTask,delivery}:{noti
     <div className="research-tabs notify-tabs" role="tablist" aria-label="通知設定">
       {tabs.map(([id,label])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{label}</button>)}
     </div>
-    {tab==='rules'&&<Rules notify={notify}/>}
+    {tab==='rules'&&<Rules notify={notify} onMethods={()=>setTab('methods')}/>}
     {tab==='tasks'&&<Tasks onMethods={()=>setTab('methods')}/>}
     {tab==='methods'&&<Methods method={method} onMethod={setMethod} notify={notify}/>}
     {tab==='history'&&<History opened={opened} linked={delivery} onOpen={setOpened} openStock={openStock} openTask={openTask}/>}
   </>
 }
 
-function Rules({notify}:{notify:(text:string)=>void}) {
+function Rules({notify,onMethods}:{notify:(text:string)=>void;onMethods:()=>void}) {
   const list=useResource<Row>('/notify/rules',30000)
   // Where the member can be reached, to say which picked channel has nowhere to go.
   const reach=useResource<{items:NotifyDevice[]}>('/notify/subscriptions',60000), channelList=useResource<ChannelList>('/notify/channels',60000)
@@ -55,19 +58,21 @@ function Rules({notify}:{notify:(text:string)=>void}) {
   const [busy,setBusy]=useState(false),[error,setError]=useState('')
   const [counted,setCounted]=useState<Counted|null>(null)
   const [template,setTemplate]=useState(0)
+  // 範本規則 in place of the editor; a member without a rule starts there.
+  const [gallery,setGallery]=useState(false)
   const [ask,confirmDialog]=useConfirm()
   const current=useRef<number|null>(null)
   current.current=selected
   const fields:Row[]=useMemo(()=>(catalog.data?.items||[]).map((f:Row)=>f.position?{...f,disabled:true}:f),[catalog.data])
   const limits=list.data?.limits??{rules:20,enabled:5}
-  const open=useCallback((item:NotifyRule|null)=>{
-    setError('');setCounted(null)
-    if (!item) {setSelected(0);setRule(null);setDraft({...newDraft(),definition:{...newDraft().definition,condition:groupRoot(newDraft().definition.condition)}});return}
+  const open=useCallback((item:NotifyRule|null,from?:NotifyDraft)=>{
+    setError('');setCounted(null);setGallery(false)
+    if (!item) {const next=from??newDraft();setSelected(0);setRule(null);setDraft({...next,definition:{...next.definition,condition:groupRoot(next.definition.condition)}});return}
     setSelected(item.id);setRule(item)
     const next=draftOf(item)
     setDraft({...next,definition:{...next.definition,condition:groupRoot(next.definition.condition)}})
   },[])
-  useEffect(()=>{if(selected===null&&list.data)open(list.data.items[0]??null)},[selected,list.data,open])
+  useEffect(()=>{if(selected===null&&list.data){open(list.data.items[0]??null);if(!list.data.items.length)setGallery(true)}},[selected,list.data,open])
   // The saved rule's scan state is followed as the list refreshes.
   useEffect(()=>{if(selected&&list.data){const fresh=list.data.items.find((item:NotifyRule)=>item.id===selected);if(fresh)setRule(fresh)}},[list.data,selected])
   const scopeKey=JSON.stringify(universeOf(draft.definition))
@@ -81,7 +86,9 @@ function Rules({notify}:{notify:(text:string)=>void}) {
 
   const saved=rule?draftOf(rule):null
   const dirty=!saved||!sameDraft(saved,draft,clean)
-  const invalid=draftError(draft)||(fields.length?conditionError(draft.definition.condition,fields as never):'')
+  const broken=fields.length?conditionError(draft.definition.condition,fields as never):''
+  const problem:DraftProblem|null=draftProblem(draft)??(broken?{field:'condition',message:broken}:null)
+  const wrong=(...parts:DraftProblem['field'][])=>!!problem&&parts.includes(problem.field)
   async function act(work:()=>Promise<void>) {
     setBusy(true);setError('')
     try {await work()} catch (e) {setError((e as Error).message)} finally {setBusy(false)}
@@ -96,16 +103,18 @@ function Rules({notify}:{notify:(text:string)=>void}) {
     open(next)
     notify(next.enabled?'已儲存並啟用，盤中會依頻率掃描':'已儲存')
   })
+  // Turned off as it was saved: a change that cannot be saved yet does not keep a rule running.
+  const turnOff=() => act(async () => {
+    const next:NotifyRule=await post('/notify/rules/'+selected,wire({...draftOf(rule!),enabled:false},clean),'PUT')
+    await list.reload()
+    setRule(next);setDraft(old=>({...old,enabled:false}))
+    notify('已停用，不再掃描')
+  })
   const remove=async () => {
     if (!selected||!await ask({title:`刪除「${rule?.name}」？`,message:'這條規則的通知紀錄會保留，但不再掃描。刪除後無法復原。',confirm:'刪除',danger:true})) return
     void act(async () => {await api('/notify/rules/'+selected,{method:'DELETE'});await list.reload();setSelected(null)})
   }
   const setDefinition=(change:Partial<NotifyDraft['definition']>) => setDraft(old=>({...old,definition:{...old.definition,...change}}))
-  const usePreset=(id:string) => {
-    const preset=presets.find(p=>p.id===id)
-    if (!preset) return
-    setDraft(old=>({...old,name:old.name==='新的通知規則'?preset.label:old.name,definition:{...old.definition,condition:groupRoot({op:'and',children:[structuredClone(preset.condition)]})}}))
-  }
   const importTemplate=() => {
     const found=(templates.data?.items||[]).find((t:Row)=>t.id===template)
     if (!found) return
@@ -116,6 +125,8 @@ function Rules({notify}:{notify:(text:string)=>void}) {
   const insert=(key:'title_template'|'body_template',name:string) => setDraft(old=>({...old,[key]:old[key]+'{'+name+'}'}))
 
   if (!list.data||!catalog.data) return <p className={list.error||catalog.error?'notice error':'loading-row'} role="status">{list.error||catalog.error||'載入通知規則…'}</p>
+  const ready=reach.data&&channelList.data?kinds.filter(k=>!missingKinds([k],reach.data!.items.filter(d=>!d.disabled_at).length,channelList.data!.items).length):null
+  const titleProblem=templateError('通知標題',draft.title_template,80), bodyProblem=templateError('通知內容',draft.body_template,300)
   const enabledCount=list.data.items.filter((item:Row)=>item.enabled).length
   const sample=sampleMessage(draft.name)
   const times=scanTimes(draft)
@@ -124,42 +135,42 @@ function Rules({notify}:{notify:(text:string)=>void}) {
     {!list.data.service?.alive&&<p className="notice error" role="status">通知掃描服務目前沒有回應：規則不會在盤中掃描。請確認伺服器的通知服務已啟動。</p>}
     <div className="strategy-layout">
       <aside className="strategy-list panel">
+        <button className={gallery?'selected':''} aria-pressed={gallery} onClick={()=>setGallery(true)}>範本規則<small className="notify-list-state">{ruleTemplates.length} 組，按一下就能套用</small></button>
         <button disabled={list.data.items.length>=limits.rules} onClick={()=>open(null)}>＋新增規則</button>
-        {list.data.items.map((item:NotifyRule)=><button key={item.id} className={selected===item.id?'selected':''} onClick={()=>open(item)}>
+        {list.data.items.map((item:NotifyRule)=><button key={item.id} className={!gallery&&selected===item.id?'selected':''} onClick={()=>open(item)}>
           {item.name}<small className="notify-list-state">{item.enabled?'已啟用':'未啟用'} · 每 {item.interval_minutes} 分{item.today_hits?` · 今天 ${item.today_hits} 檔`:''}</small>
         </button>)}
         <p className="small-note">已啟用 {enabledCount}／{limits.enabled} 條</p>
       </aside>
-      <section className="screener-editor panel notify-editor" aria-label="通知規則設定">
+      {gallery?<NotifyTemplates rules={list.data.items} limits={limits} fields={fields} channels={ready} notify={notify} onMethods={onMethods}
+        onSaved={list.reload} onOpen={open} onEdit={t=>open(null,{...templateDraft(t,ready??[]),enabled:false})}/>:<section className="screener-editor panel notify-editor" aria-label="通知規則設定">
         {error&&<p className="notice error" role="alert">{error}</p>}
         <div className="strategy-fields">
-          <label>規則名稱<input value={draft.name} maxLength={64} onChange={e=>setDraft({...draft,name:e.target.value})}/></label>
-          <label>掃描頻率<select value={draft.interval_minutes} onChange={e=>setDraft({...draft,interval_minutes:Number(e.target.value)})}>
+          <label data-field="name" className={wrong('name')?'field-wrong':undefined}>規則名稱<input aria-invalid={wrong('name')} value={draft.name} maxLength={64} onChange={e=>setDraft({...draft,name:e.target.value})}/></label>
+          <label data-field="interval" className={wrong('interval')?'field-wrong':undefined}>掃描頻率<select value={draft.interval_minutes} onChange={e=>setDraft({...draft,interval_minutes:Number(e.target.value)})}>
             {intervals.map(n=><option key={n} value={n}>每 {n} 分鐘</option>)}
           </select></label>
-          <label>開始<input type="time" min="09:00" max="13:30" step={60} value={draft.start_time} onChange={e=>setDraft({...draft,start_time:e.target.value})}/></label>
-          <label>結束<input type="time" min="09:00" max="13:30" step={60} value={draft.end_time} onChange={e=>setDraft({...draft,end_time:e.target.value})}/></label>
+          <label data-field="window" className={wrong('window')?'field-wrong':undefined}>開始<input type="time" min="09:00" max="13:30" step={60} value={draft.start_time} onChange={e=>setDraft({...draft,start_time:e.target.value})}/></label>
+          <label className={wrong('window')?'field-wrong':undefined}>結束<input type="time" min="09:00" max="13:30" step={60} value={draft.end_time} onChange={e=>setDraft({...draft,end_time:e.target.value})}/></label>
         </div>
+        {wrong('name','interval','window')&&<FieldProblem message={problem!.message}/>}
         <p className="small-note">{times.length?`每個交易日掃描 ${times.length} 次：${times.slice(0,4).join('、')}${times.length>4?'…'+times.at(-1):''}`:'請確認時段'}。即時報價暫停時不掃描。</p>
 
         <h3>條件</h3>
         <div className="form-actions notify-sources">
-          <select aria-label="範例條件" value="" onChange={e=>usePreset(e.target.value)}>
-            <option value="">從範例帶入…</option>
-            {presets.map(p=><option key={p.id} value={p.id}>{p.label}</option>)}
-          </select>
           <select aria-label="快速選股範本" value={template} onChange={e=>setTemplate(Number(e.target.value))}>
             <option value={0}>{templates.data?.items?.length?'從快速選股範本匯入…':'還沒有快速選股範本'}</option>
             {(templates.data?.items||[]).map((t:Row)=><option key={t.id} value={t.id}>{t.name}</option>)}
           </select>
           <button disabled={!template} onClick={importTemplate}>匯入範本</button>
         </div>
-        <ConditionEditor value={draft.definition.condition} onChange={(condition:Condition)=>setDefinition({condition})} fields={fields}/>
+        <div data-field="condition"><ConditionEditor value={draft.definition.condition} onChange={(condition:Condition)=>setDefinition({condition})} fields={fields}/></div>
+        {wrong('condition')&&<FieldProblem message={problem!.message}/>}
         <p className="small-note">「收盤價」「布林上軌」等日資料欄位的今天，是到掃描當下為止的暫定日 K；向上穿越是指昨天在下、今天在上。盤中價欄位照快速選股的規則使用。</p>
 
         <h3>市場範圍與排序</h3>
-        <UniversePicker key={selected??-1} value={universeOf(draft.definition)} onChange={u=>setDraft(old=>({...old,definition:withUniverse(old.definition,u)}))}/>
-        <p className="small-note" role="status">{universeError(universeOf(draft.definition))||(counted?`這個範圍目前共 ${counted.total} 檔`:'計算檔數中…')}</p>
+        <div data-field="scope"><UniversePicker key={selected??-1} value={universeOf(draft.definition)} onChange={u=>setDraft(old=>({...old,definition:withUniverse(old.definition,u)}))}/></div>
+        {wrong('scope')?<FieldProblem message={problem!.message}/>:<p className="small-note" role="status">{universeError(universeOf(draft.definition))||(counted?`這個範圍目前共 ${counted.total} 檔`:'計算檔數中…')}</p>}
         <div className="notify-sort">
           <label className="notify-inline">名單排序<select value={draft.definition.sort.field} onChange={e=>setDefinition({sort:{field:e.target.value}})}>
             {sortChoices.map(c=><option key={c.field} value={c.field}>{c.label}</option>)}
@@ -169,14 +180,17 @@ function Rules({notify}:{notify:(text:string)=>void}) {
         </div>
 
         <h3>推播訊息</h3>
-        <label className="notify-field">通知標題<input value={draft.title_template} maxLength={80} onChange={e=>setDraft({...draft,title_template:e.target.value})}/></label>
+        <p className="small-note">文字直接打就好；要帶入檔數、名單等資料時，按下面的按鈕插入。</p>
+        <label data-field="title" className={'notify-field'+(titleProblem?' field-wrong':'')}>通知標題<input aria-invalid={!!titleProblem} value={draft.title_template} maxLength={80} onChange={e=>setDraft({...draft,title_template:e.target.value})}/></label>
+        {titleProblem&&<TemplateProblem message={titleProblem} template={draft.title_template} onFix={title_template=>setDraft(old=>({...old,title_template}))}/>}
         <div className="notify-chips" aria-label="插入到標題">{placeholders.map(p=><button key={p} type="button" onClick={()=>insert('title_template',p)}>{'{'+p+'}'}</button>)}</div>
-        <label className="notify-field">通知內容<textarea rows={2} value={draft.body_template} maxLength={300} onChange={e=>setDraft({...draft,body_template:e.target.value})}/></label>
+        <label data-field="body" className={'notify-field'+(bodyProblem?' field-wrong':'')}>通知內容<textarea rows={2} aria-invalid={!!bodyProblem} value={draft.body_template} maxLength={300} onChange={e=>setDraft({...draft,body_template:e.target.value})}/></label>
+        {bodyProblem&&<TemplateProblem message={bodyProblem} template={draft.body_template} onFix={body_template=>setDraft(old=>({...old,body_template}))}/>}
         <div className="notify-chips" aria-label="插入到內容">{placeholders.map(p=><button key={p} type="button" onClick={()=>insert('body_template',p)}>{'{'+p+'}'}</button>)}</div>
         <div className="notify-preview" aria-label="通知預覽"><b>{render(draft.title_template,sample)}</b><span>{render(draft.body_template,sample)}</span><small>預覽（示範資料）</small></div>
 
         <h3>送到哪裡</h3>
-        <div className="notify-kinds" role="group" aria-label="通知管道">
+        <div data-field="channels" className="notify-kinds" role="group" aria-label="通知管道">
           {kinds.map(k=><label key={k} className="notify-inline"><input type="checkbox" checked={draft.channels.includes(k)}
             onChange={e=>setDraft({...draft,channels:kinds.filter(x=>x===k?e.target.checked:draft.channels.includes(x))})}/>{kindLabels[k]}</label>)}
         </div>
@@ -188,19 +202,22 @@ function Rules({notify}:{notify:(text:string)=>void}) {
         })()}
         <p className="small-note">Telegram 與 Discord 的訊息除了標題與內容，另外附上當次新符合的完整名單（依排序，最多 {channelList.data?.list_max??30} 檔，含價格與漲跌幅）。</p>
 
+        {wrong('channels')&&<FieldProblem message={problem!.message}/>}
+        {problem&&(dirty||!selected)&&<SaveProblem message={problem.message} field={problem.field}/>}
         <div className="screener-actions notify-actions">
-          <button className="primary" disabled={busy||!!invalid||(!dirty&&!!selected)} title={invalid} onClick={()=>void save()}>{selected?'儲存':'建立規則'}</button>
-          {!!selected&&<button disabled={busy||!!invalid} onClick={()=>void save({enabled:!draft.enabled})}>{draft.enabled?'停用規則':(dirty?'儲存並啟用':'啟用規則')}</button>}
-          {!selected&&<button disabled={busy||!!invalid} onClick={()=>void save({enabled:true})}>建立並啟用</button>}
+          <button className="primary" disabled={busy||(!problem&&!dirty&&!!selected)} onClick={()=>problem?showField(problem.field):void save()}>{selected?'儲存':'建立規則'}</button>
+          {!!selected&&(draft.enabled?<button disabled={busy} onClick={()=>void turnOff()}>停用規則</button>
+            :<button disabled={busy} onClick={()=>problem?showField(problem.field):void save({enabled:true})}>{dirty?'儲存並啟用':'啟用規則'}</button>)}
+          {!selected&&<button disabled={busy} onClick={()=>problem?showField(problem.field):void save({enabled:true})}>建立並啟用</button>}
           {!!selected&&<button className="notify-danger" disabled={busy} onClick={remove}>刪除</button>}
-          <span className="small-note" role="status">{invalid||(draft.enabled?'已啟用：盤中依頻率掃描。':'尚未啟用。')}</span>
+          <span className="small-note" role="status">{draft.enabled?'已啟用：盤中依頻率掃描。':'尚未啟用。'}</span>
         </div>
         {rule?.last_scan_at&&<p className="small-note notify-last" role="status">最近一次掃描 {timeText(rule.last_scan_at)}
           {rule.last_scan_total!=null&&`：範圍 ${rule.last_scan_total} 檔，符合 ${rule.last_scan_matched??0} 檔`}
           {rule.last_scan_ms!=null&&`，耗時 ${fmt(rule.last_scan_ms/1000,1)} 秒`}
           {rule.last_data_at&&`，報價時間 ${timeText(rule.last_data_at)}`}。今天已通知 {rule.today_hits} 檔。
           {rule.last_scan_note&&<b className="notify-warn"> {rule.last_scan_note}</b>}</p>}
-      </section>
+      </section>}
     </div>
   </>
 }
@@ -357,6 +374,14 @@ function Tasks({onMethods}:{onMethods:()=>void}) {
     <div className="notify-preview" aria-label="通知預覽"><b>策略回測完成：波段策略 第 3 版</b><span>2024/01/02～2026/12/22，總報酬 +12.30%，勝率 55.00%，最大回落 -9.80%，交易 120 筆，用時 3 分 20 秒。回測研究，不是投資建議。</span><small>預覽（示範資料）</small></div>
     <p className="small-note" role="status">{error?<b className="notify-warn">沒有儲存：{error}</b>:state==='saving'?'儲存中…':state==='saved'?'已儲存。':settings.kinds.length?'變更會立即儲存。':'目前不會通知任何任務。'}</p>
   </section>
+}
+
+/** A message's problem under its field; words in braces that are no
+ *  placeholder lose them with one click. */
+function TemplateProblem({message,template,onFix}:{message:string;template:string;onFix:(text:string)=>void}) {
+  return <FieldProblem message={message+(hasUnknownBraces(template)?'。大括號只給下面按鈕的欄位用，一般文字不用加。':'')}>
+    {hasUnknownBraces(template)&&<button type="button" onClick={()=>onFix(withoutUnknownBraces(template))}>拿掉大括號</button>}
+  </FieldProblem>
 }
 
 function reachText({count,off}:Reach,unit:string):[string,string] {

@@ -50,17 +50,19 @@ export function universeError(u:NotifyUniverse):string {
 }
 
 /** Why a notification cannot be saved yet, in the member's words. */
-export function draftError(draft:NotifyDraft):string {
+export const draftError = (draft:NotifyDraft):string => draftProblem(draft)?.message??''
+/** The same with the part of the page it is about, to mark and lead to. */
+export function draftProblem(draft:NotifyDraft):{field:'name'|'source'|'scope'|'markers';message:string}|null {
   const name=draft.name.trim()
-  if (!name) return '請填寫通知名稱'
-  if ([...name].length>60) return '通知名稱最多 60 個字'
-  if (!draft.source.trim()) return '請貼上 Pine Script 原始碼'
-  if (!/^\s*\/\/\s*@version\s*=\s*6\s*$/m.test(draft.source)) return 'Pine 腳本通知只接受 //@version=6 的指標'
-  if (/^\s*(?:strategy|library)\s*\(/m.test(draft.source)) return 'Pine 腳本通知只接受指標，不接受策略與函式庫'
+  if (!name) return {field:'name',message:'請填寫通知名稱'}
+  if ([...name].length>60) return {field:'name',message:'通知名稱最多 60 個字'}
+  if (!draft.source.trim()) return {field:'source',message:'請貼上 Pine Script 原始碼'}
+  if (!/^\s*\/\/\s*@version\s*=\s*6\s*$/m.test(draft.source)) return {field:'source',message:'Pine 腳本通知只接受 //@version=6 的指標'}
+  if (/^\s*(?:strategy|library)\s*\(/m.test(draft.source)) return {field:'source',message:'Pine 腳本通知只接受指標，不接受策略與函式庫'}
   const universe=universeError(draft.universe)
-  if (universe) return universe
-  if (draft.enabled && !draft.notify_all && !draft.markers.length) return '啟用前請至少勾選一個要通知的標記文字，或選擇不篩選'
-  return ''
+  if (universe) return {field:'scope',message:universe}
+  if (draft.enabled && !draft.notify_all && !draft.markers.length) return {field:'markers',message:'啟用前請至少勾選一個要通知的標記文字，或選擇不篩選'}
+  return null
 }
 
 export const cleanMarker = (text:string) => text.replace(/[\r\n]+/g,' ').trim().slice(0,100)

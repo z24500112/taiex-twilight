@@ -4,7 +4,7 @@
 .notify-sources select{min-width:200px;max-width:100%}
 .notify-field{display:flex;flex-direction:column;gap:6px;margin:14px 0 6px;font-size:12px;color:var(--n-80b)}
 .notify-field input,.notify-field textarea{width:100%;font:inherit;font-size:14px}
-.notify-field textarea{resize:vertical;min-height:56px}
+.notify-field textarea{resize:vertical;min-height:56px;padding:10px 12px;border:1px solid var(--n-37b);border-radius:6px;background:var(--n-20b);color:var(--n-92)}
 .notify-inline{display:flex;align-items:center;gap:8px;margin:0;font-size:12px;color:var(--n-80b)}
 .notify-chips{display:flex;flex-wrap:wrap;gap:6px}
 .notify-chips button{padding:2px 9px;min-height:24px;font-size:12px;border-radius:12px}
@@ -108,3 +108,23 @@
 .notify-task-kinds small{display:block;margin-top:2px;font-size:11px;color:var(--muted)}
 .notify-tasks .notify-field{max-width:240px}
 .notify-tasks .notify-preview{margin-top:18px;max-width:560px}
+
+/* 範本規則: ready rules as cards, by kind. */
+.notify-templates{padding:20px 22px}
+.notify-templates h2{margin:0 0 6px;font-size:16px}
+.notify-templates-reach{margin:12px 0}
+.notify-template-groups{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+.notify-template-groups button{height:34px;padding:0 13px;border-radius:17px;font-size:12px}
+.notify-template-groups button.active{border-color:var(--accent);color:var(--accent)}
+.notify-template-groups small{margin-left:6px;font-size:11px;color:var(--muted)}
+.notify-template-list{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.notify-template-list>li{display:flex;flex-direction:column;padding:15px 16px;border:1px solid var(--line);border-radius:9px;min-width:0}
+.notify-template-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.notify-template-head b{font-size:14px;font-weight:600}
+.notify-template-list p{margin:7px 0 0;font-size:12px;line-height:1.75}
+.notify-template-facts{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--muted)}
+.notify-template-list details{margin:7px 0 0;font-size:12px}
+.notify-template-list summary{cursor:pointer;color:var(--accent)}
+.notify-template-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:13px}
+.notify-template-actions button{height:34px;padding:0 13px;font-size:12px}
+@media(max-width:800px){.notify-templates{padding:16px 14px}}

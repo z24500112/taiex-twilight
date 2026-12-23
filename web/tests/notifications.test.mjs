@@ -2,7 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { botTokenError, deliverySource, missingKinds, taskKinds, taskWaits, resultLabel, webhookError, browserLabel, testSteps, deliveryFromURL, deviceState, draftError, draftOf, fromTemplate, keyBytes, newDraft, presets, pushSupport, render,
   sameDraft, sampleMessage, scanTimes, templateError, universeOf, wire, withUniverse } from '../src/notifications.ts'
-import { clean, groupRoot } from '../src/conditions.ts'
+import { clean, describe, groupRoot } from '../src/conditions.ts'
+import { ruleTemplates, templateDraft, templateGroups } from '../src/notify-templates.ts'
 
 test('a new rule starts from the Bollinger breakout and validates', () => {
   const d = newDraft()
@@ -142,4 +143,22 @@ test('a delivery says what it is about', () => {
   // The choices the server takes (internal/notify/tasks.go).
   assert.deepEqual(taskKinds.map(t => t.kind), ['screening', 'backtest', 'pine_notify'])
   assert.deepEqual(taskWaits.map(w => w[0]), [0, 30, 60, 300])
+})
+
+test('every ready rule is one the page can save as it is', () => {
+  assert.equal(new Set(ruleTemplates.map(t => t.id)).size, ruleTemplates.length)
+  assert.equal(new Set(ruleTemplates.map(t => t.name)).size, ruleTemplates.length)
+  for (const t of ruleTemplates) {
+    const draft = templateDraft(t, ['browser', 'telegram'])
+    assert.equal(draftError(draft), '', t.name)
+    assert.deepEqual([draft.enabled, draft.channels, draft.definition.watch_only], [true, ['browser', 'telegram'], t.group === 'watch'], t.name)
+    // The editor keeps its condition as it is, so the page knows the rule again.
+    assert.deepEqual(clean(groupRoot(draft.definition.condition)), clean(draft.definition.condition), t.name)
+    assert.ok(!/undefined|NaN/.test(describe(t.condition, [])), t.name)
+  }
+  assert.deepEqual([...new Set(ruleTemplates.map(t => t.group))], templateGroups.map(g => g.id))
+  assert.deepEqual(templateDraft(ruleTemplates[0], []).channels, ['browser'])
+  // Taking a template over leaves the template itself alone.
+  templateDraft(ruleTemplates[0]).definition.condition.children.pop()
+  assert.equal(ruleTemplates[0].condition.children.length, 3)
 })

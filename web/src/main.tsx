@@ -57,7 +57,7 @@ import { Sidebar } from './components/Sidebar'
 import { Accordion } from './components/Accordion'
 const RealtimePage = React.lazy(() => import('./components/Realtime').then(m => ({ default: m.RealtimePage })))
 const MarketData = React.lazy(() => import('./components/MarketData').then(m => ({ default: m.MarketData })))
-const HeatmapPage = React.lazy(() => import('./components/Realtime').then(m => ({ default: m.HeatmapPage })))
+const HeatmapPage = React.lazy(() => import('./components/Heatmap').then(m => ({ default: m.HeatmapPage })))
 const PineWorkspace = pinePreviewEnabled ? React.lazy(() => import('./components/PineWorkspace')) : () => null
 const PineNotify = React.lazy(() => import('./components/PineNotify'))
 const MarketNews = React.lazy(() => import('./components/MarketNews'))

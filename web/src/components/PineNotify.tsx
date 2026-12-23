@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
 import {api,dateText,fmt,post,timeText,type Row} from '../api'
-import {barChoices,draftError,draftOf,kindNames,mailState,newDraft,phraseRows,runActive,runKind,runState,sameDraft,toggleMarker,universeError,
+import {barChoices,draftError,draftOf,draftProblem,kindNames,mailState,newDraft,phraseRows,runActive,runKind,runState,sameDraft,toggleMarker,universeError,
   type NotifyDraft,type NotifyRule,type NotifyRun,type SeenPhrase} from '../pine-notify'
 import {useResource} from './DataHooks'
 import PineCodeEditor from './PineCodeEditor'
@@ -8,6 +8,7 @@ import {useConfirm} from './ConfirmDialog'
 import {UniversePicker} from './UniversePicker'
 // The Pine editor's styles live with the workspace that first used it.
 import './PineWorkspace.css'
+import {FieldProblem,SaveProblem,showField} from './SaveProblem'
 import './PineNotify.css'
 
 type Detail = {run:NotifyRun&Row;listed:Row[];careful:Row[];phrases:SeenPhrase[];summary:Record<string,number>}
@@ -42,7 +43,8 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
   const service=list.data?.service, email=list.data?.email
   const saved=rule?draftOf(rule):null
   const dirty=!saved||!sameDraft(saved,draft)
-  const invalid=draftError(draft)
+  const problem=draftProblem(draft), toggled=draftProblem({...draft,enabled:!draft.enabled})
+  const wrong=(field:string)=>problem?.field===field&&(dirty||!!selected)&&<FieldProblem message={problem.message}/>
   // The texts read from the script belong to the script as it was saved.
   const analysisCurrent=!!rule&&rule.source===draft.source
   const reading=analysisCurrent&&rule!.analysis_state==='pending'
@@ -191,7 +193,7 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
       <section className="screener-editor panel notify-editor" aria-label="Pine 腳本通知設定">
         {error&&<p className="notice error" role="alert">{error}</p>}
         <div className="strategy-fields">
-          <label>通知名稱<input value={draft.name} maxLength={60} onChange={e=>setDraft({...draft,name:e.target.value})}/></label>
+          <label data-field="name" className={problem?.field==='name'?'field-wrong':undefined}>通知名稱<input aria-invalid={problem?.field==='name'} value={draft.name} maxLength={60} onChange={e=>setDraft({...draft,name:e.target.value})}/></label>
           <label>寄送時機<select value={draft.trigger_mode} onChange={e=>setDraft({...draft,trigger_mode:e.target.value as NotifyDraft['trigger_mode']})}>
             <option value="prices">股價匯入完成就執行（約 17:45）</option>
             <option value="postclose">全部盤後資料完成才執行（約 23:45）</option>
@@ -215,8 +217,9 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
           <button disabled={!scriptID||busy} onClick={()=>void loadScript()}>載入這份腳本</button>
           <span className="small-note">也可以直接貼上原始碼。通知保存的是當下這份內容，之後修改腳本庫不會影響它。</span>
         </div>
-        <PineCodeEditor label="通知的 Pine Script 原始碼" value={draft.source} placeholder="貼上 TradingView Pine Script v6 指標原始碼"
-          onChange={source=>setDraft(old=>({...old,source,script_id:source===rule?.source?rule.script_id:null}))}/>
+        <div data-field="source"><PineCodeEditor label="通知的 Pine Script 原始碼" value={draft.source} placeholder="貼上 TradingView Pine Script v6 指標原始碼"
+          onChange={source=>setDraft(old=>({...old,source,script_id:source===rule?.source?rule.script_id:null}))}/></div>
+        {wrong('source')}
 
         <h3>要通知的標記文字</h3>
         {!draft.source.trim() ? <p className="small-note">貼上腳本並儲存後，會列出它可能畫在 K 線上的文字。</p>
@@ -226,7 +229,8 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
             <button disabled={busy} onClick={()=>void act(async()=>{setRule(await post('/pine-notify/rules/'+selected+'/analyze'))})}>重新剖析</button></p>
         : <p className="small-note" role="status">從腳本找到 {rule!.analysis?.sinks??0} 個會在 K 線上顯示文字的位置、{rule!.analysis?.candidates.length??0} 個片語。
             {rule!.analysis?.dynamic&&'部分文字由數值或商品資訊組成，無法事先列出；可以用下方「自訂關鍵字」補上，或參考上次執行實際出現的文字。'}</p>}
-        <label className="checkbox"><input type="checkbox" checked={draft.notify_all} onChange={e=>setDraft({...draft,notify_all:e.target.checked})}/>不篩選：最新一根 K 棒上有任何文字就通知</label>
+        {wrong('markers')}
+        <label data-field="markers" className="checkbox"><input type="checkbox" checked={draft.notify_all} onChange={e=>setDraft({...draft,notify_all:e.target.checked})}/>不篩選：最新一根 K 棒上有任何文字就通知</label>
         {!draft.notify_all&&<>
           <p className="small-note">比對方式：K 線上的文字有一行「包含」勾選的片語，該股票就列入通知。已勾選 {draft.markers.length}／{limits.markers} 個。</p>
           {rows.length>12&&<div className="form-actions"><input aria-label="篩選片語" placeholder="篩選片語" value={filter} onChange={e=>setFilter(e.target.value)}/>
@@ -248,14 +252,17 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
         </>}
 
         <h3>股票範圍</h3>
-        <UniversePicker key={selected??-1} value={draft.universe} onChange={universe=>setDraft(old=>({...old,universe}))}/>
+        <div data-field="scope"><UniversePicker key={selected??-1} value={draft.universe} onChange={universe=>setDraft(old=>({...old,universe}))}/></div>
+        {wrong('scope')}
         <p className="small-note" role="status">{universeError(draft.universe)||(counted?`${dateText(counted.date)} 這個範圍共 ${counted.total} 檔`+(counted.unknown.length?`；查無代號：${counted.unknown.join('、')}`:''):'計算檔數中…')}</p>
 
+        {problem&&(dirty||!!selected)?<SaveProblem message={problem.message} field={problem.field}/>
+          :!!selected&&!draft.enabled&&toggled&&<p className="small-note" role="status">{toggled.message}。</p>}
         <div className="screener-actions notify-actions">
-          <button className="primary" disabled={busy||!!invalid||(!dirty&&!!selected)} title={invalid} onClick={()=>void save()}>{selected?'儲存':'建立通知'}</button>
-          {!!selected&&<button disabled={busy||!!draftError({...draft,enabled:!draft.enabled})} onClick={()=>void save({enabled:!draft.enabled})}>{draft.enabled?'停用通知':(dirty?'儲存並啟用':'啟用通知')}</button>}
+          <button className="primary" disabled={busy||(!problem&&!dirty&&!!selected)} onClick={()=>problem?showField(problem.field):void save()}>{selected?'儲存':'建立通知'}</button>
+          {!!selected&&<button disabled={busy} onClick={()=>toggled?showField(toggled.field):void save({enabled:!draft.enabled})}>{draft.enabled?'停用通知':(dirty?'儲存並啟用':'啟用通知')}</button>}
           {!!selected&&<button className="notify-danger" disabled={busy} onClick={remove}>刪除</button>}
-          <span className="small-note" role="status">{invalid||(draft.enabled
+          <span className="small-note" role="status">{(draft.enabled
             ? (rule?.armed_at?`已啟用（${timeText(rule.armed_at)}），從下一次盤後匯入完成開始寄送。`:'已啟用。')
             : '尚未啟用。啟用後從下一次盤後匯入完成開始寄送；想馬上看結果請用下方的立即執行。')}</span>
         </div>

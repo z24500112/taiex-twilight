@@ -135,19 +135,29 @@ export function templateError(label:string,template:string,limit:number):string 
 
 /** Why a rule cannot be saved yet, in the member's words; the condition is
  *  checked by the condition editor's own rules beside this. */
-export function draftError(d:NotifyDraft):string {
+export const draftError = (d:NotifyDraft):string => draftProblem(d)?.message??''
+/** A part of the page a problem is about, for the page to mark and lead to. */
+export type DraftProblem = {field:'name'|'condition'|'scope'|'channels'|'interval'|'window'|'title'|'body';message:string}
+export function draftProblem(d:NotifyDraft):DraftProblem|null {
   const name=d.name.trim()
-  if (!name) return '請填寫規則名稱'
-  if ([...name].length>64) return '規則名稱最多 64 個字'
+  if (!name) return {field:'name',message:'請填寫規則名稱'}
+  if ([...name].length>64) return {field:'name',message:'規則名稱最多 64 個字'}
   const u=universeOf(d.definition)
-  if (!u.markets.length) return '請至少選擇一個市場'
-  if (u.watch_only&&u.watch_group_ids&&!u.watch_group_ids.length) return '請至少選擇一個自選群組'
-  if (!d.channels.length) return '請至少選一個通知管道'
-  if (!intervals.includes(d.interval_minutes)) return '請選擇掃描頻率'
+  if (!u.markets.length) return {field:'scope',message:'請至少選擇一個市場'}
+  if (u.watch_only&&u.watch_group_ids&&!u.watch_group_ids.length) return {field:'scope',message:'請至少選擇一個自選群組'}
+  if (!d.channels.length) return {field:'channels',message:'請至少選一個通知管道'}
+  if (!intervals.includes(d.interval_minutes)) return {field:'interval',message:'請選擇掃描頻率'}
   const start=minutes(d.start_time),end=minutes(d.end_time)
-  if (!(start>=minutes(sessionOpen)&&end<=minutes(sessionClose)&&start<=end)) return '時段須在 09:00～13:30 之間，開始不晚於結束'
-  return templateError('通知標題',d.title_template,80)||templateError('通知內容',d.body_template,300)
+  if (!(start>=minutes(sessionOpen)&&end<=minutes(sessionClose)&&start<=end)) return {field:'window',message:'時段須在 09:00～13:30 之間，開始不晚於結束'}
+  const title=templateError('通知標題',d.title_template,80)
+  if (title) return {field:'title',message:title}
+  const body=templateError('通知內容',d.body_template,300)
+  return body?{field:'body',message:body}:null
 }
+const unknownBraces = /\{([^{}]*)\}/g
+/** Braces around words that are no placeholder, as members new to them write a title. */
+export const hasUnknownBraces = (template:string) => [...template.matchAll(unknownBraces)].some(m=>!placeholders.includes(m[1]))
+export const withoutUnknownBraces = (template:string) => template.replace(unknownBraces,(all,name)=>placeholders.includes(name)?all:name)
 
 /** When a rule scans: every interval minutes from its start, within its window. */
 export function scanTimes(d:Pick<NotifyDraft,'interval_minutes'|'start_time'|'end_time'>):string[] {

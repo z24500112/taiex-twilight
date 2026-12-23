@@ -1,0 +1,78 @@
+/* 熱力圖: the controls in one row, the market's breadth, the map with its
+   ranking beside it; the whole window with 全螢幕. */
+.heat-panel{padding:20px 22px}
+.heat-full{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;overflow:auto;padding:14px 18px}
+.heat-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.heat-top h2{margin:0;font-size:17px}
+.heat-top p{margin:5px 0 0;font-size:12px;color:var(--muted)}
+.heat-expand{flex:none;height:34px;padding:0 14px}
+.heat-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 15px;margin:16px 0 14px}
+.heat-choice{display:inline-flex;align-items:center}
+.heat-choice>span{margin-right:8px;font-size:12px;color:var(--muted)}
+.heat-choice button,.heat-legend button,.heat-rank-head button{height:32px;padding:0 10px;border-radius:0;font-size:12px;margin-left:-1px;white-space:nowrap}
+.heat-choice button:first-of-type,.heat-rank-head button:first-child{border-radius:7px 0 0 7px}
+.heat-choice button:last-of-type,.heat-legend button:last-of-type,.heat-rank-head button:last-child{border-radius:0 7px 7px 0}
+.heat-choice button.active,.heat-legend button.active,.heat-rank-head button.active{position:relative;z-index:1;border-color:var(--accent);color:var(--accent)}
+.heat-find{display:inline-flex;align-items:center;gap:8px}
+.heat-find input{width:158px;height:32px;min-height:32px;margin:0;font-size:12px}
+.heat-find small{font-size:12px;color:var(--accent)}
+.heat-watch{display:inline-flex;flex-direction:row;align-items:center;gap:7px;margin:0;font-size:12px;white-space:nowrap}
+.heat-watch input{width:16px;height:16px;margin:0}
+.heat-breadth{margin-bottom:14px}
+.heat-breadth-bar{display:flex;gap:2px;height:7px;border-radius:4px;overflow:hidden}
+.heat-breadth-bar i{flex:0 1 0;min-width:0}
+.heat-breadth-bar .up{background:#dc262f}.heat-breadth-bar .down{background:#1a824e}.heat-breadth-bar .flat{background:#4b5668}
+.heat-breadth p{display:flex;flex-wrap:wrap;gap:2px 14px;margin:8px 0 0;font-size:12px}
+.heat-breadth p b{font-weight:600}
+.heat-breadth p span.up,.heat-breadth p span.down{margin-left:-10px}
+.heat-layout{display:grid;grid-template-columns:minmax(0,1fr) 262px;gap:16px}
+.heat-map{min-width:0}
+.heat-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;min-height:34px;margin-bottom:8px;font-size:12px}
+.heat-bar>small{color:var(--muted);font-size:12px}
+.heat-bar nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.heat-bar nav button{height:32px;padding:0 12px}
+.heat-bar nav b{font-size:15px}
+.heat-bar nav small{color:var(--muted)}
+.heat-legend{display:inline-flex;align-items:center;margin-left:auto}
+.heat-gradient{display:inline-flex;margin-right:10px;border-radius:4px;overflow:hidden}
+.heat-gradient i{width:17px;height:12px}
+.heat-legend button{height:28px;padding:0 9px}
+.heat-gradient+button{border-radius:7px 0 0 7px}
+.heat-rank{min-width:0;border-left:1px solid var(--line);padding-left:16px}
+.heat-rank-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px;margin-bottom:8px}
+.heat-rank-head h3{margin:0;font-size:14px}
+.heat-rank-head button{height:28px;padding:0 9px}
+.heat-rank ol{list-style:none;margin:0;padding:0 4px 0 0;overflow-y:auto}
+.heat-rank li+li{border-top:1px solid var(--line)}
+.heat-rank li>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;width:100%;height:auto;padding:8px 4px;border:0;border-radius:5px;background:none;text-align:left;justify-content:stretch;color:inherit}
+.heat-rank li>button:hover{background:var(--n-26b)}
+.heat-rank-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.heat-rank-name small{margin-left:6px;color:var(--muted)}
+.heat-rank li b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.heat-rank-bar{grid-column:1/-1;position:relative;height:4px;border-radius:2px;background:var(--n-26b)}
+.heat-rank-bar i{position:absolute;top:0;bottom:0;left:50%;border-radius:0 2px 2px 0;background:#dc262f}
+.heat-rank-bar i.down{left:auto;right:50%;border-radius:2px 0 0 2px;background:#1a824e}
+.heat-rank-more{grid-column:1/-1;font-size:11px;color:var(--muted)}
+.heat-tiles{position:relative;overflow:hidden;border-radius:7px;background:var(--n-19)}
+.heat-block{position:absolute;overflow:hidden;border-radius:3px;background:var(--n-29)}
+.heat-block-name{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:flex-start;gap:7px;width:100%;padding:0 7px;border:0;border-radius:0;background:none;color:inherit;font-size:12px;line-height:1;overflow:hidden;white-space:nowrap}
+.heat-block-name b{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.heat-block-name span{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.heat-block-name:hover{background:var(--n-34b)}
+/* The tiles keep their colours and white text in both themes (heatColor). */
+.heat-tile{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;min-height:0;height:auto;padding:0;border:0;border-radius:0;box-shadow:inset 0 0 0 .5px rgba(8,14,22,.85);color:#fff;line-height:1.2;overflow:hidden;white-space:nowrap;cursor:pointer}
+.heat-tile span{font-weight:600}
+.heat-tile small{color:rgba(255,255,255,.94);line-height:1.2;font-variant-numeric:tabular-nums}
+.heat-tile:hover{z-index:1;box-shadow:inset 0 0 0 2px #fff}
+.heat-tile.rest{opacity:.75}
+.heat-tile.dim{opacity:.2}
+.heat-tile.hit{z-index:1;box-shadow:inset 0 0 0 3px #f3c969}
+.heat-card{position:absolute;z-index:5;padding:11px 13px;border:1px solid var(--n-41,var(--line));border-radius:8px;background:var(--panel);box-shadow:0 8px 26px rgba(0,0,0,.35);font-size:12px;pointer-events:none}
+.heat-card b{display:block;font-size:14px;font-weight:600}
+.heat-card b small{margin-left:7px;font-size:11px;font-weight:400;color:var(--muted)}
+.heat-card p{margin:5px 0 7px;font-size:14px;font-weight:600}
+.heat-card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0}
+.heat-card dt{color:var(--muted)}
+.heat-card dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:1180px){.heat-layout{grid-template-columns:minmax(0,1fr)}.heat-rank{border-left:0;padding-left:0}.heat-rank ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 20px;max-height:420px}.heat-rank li+li{border-top:0}.heat-rank li{border-bottom:1px solid var(--line)}}
+@media(max-width:680px){.heat-panel{padding:16px 12px}.heat-controls{gap:10px}.heat-choice{max-width:100%;overflow-x:auto}.heat-find,.heat-find input{width:100%}.heat-find{flex-wrap:wrap}.heat-legend{margin-left:0}}

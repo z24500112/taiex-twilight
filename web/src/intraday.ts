@@ -54,11 +54,11 @@ export function timeIndex(rows: MinuteBar[], timestamp: string, right = false): 
 // The tiles keep these colours in both themes: their labels are white, so a
 // flat or unquoted stock stays a dark grey tile like the red and green ones,
 // and the deepest green stays dark enough for white (4.5:1, as the red).
-export function heatColor(change: unknown): string {
+export function heatColor(change: unknown, range = 10): string {
   if (change == null || change === '' || !Number.isFinite(Number(change))) return '#39475b'
   const n = Number(change)
   if (n === 0) return '#4b5668'
-  const intensity = Math.min(Math.abs(n) / 10, 1)
+  const intensity = Math.min(Math.abs(n) / range, 1)
   return n > 0 ? `rgb(${Math.round(105 + 115 * intensity)},${Math.round(55 - 17 * intensity)},${Math.round(62 - 15 * intensity)})` : `rgb(${Math.round(38 - 12 * intensity)},${Math.round(90 + 40 * intensity)},${Math.round(73 + 5 * intensity)})`
 }
 

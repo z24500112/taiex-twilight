@@ -3,7 +3,6 @@ package httpapi
 import (
 	"encoding/json"
 	"net/http"
-	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -367,87 +366,6 @@ func (s *Server) realtimeInterest(w http.ResponseWriter, r *http.Request) {
 	}
 	write(w, 200, map[string]any{"ok": true})
 }
-func (s *Server) realtimeHeatmap(w http.ResponseWriter, r *http.Request) {
-	now := store.TaipeiNow()
-	date := now.Format("2006-01-02")
-	q := r.URL.Query()
-	market, kind := q.Get("market"), q.Get("kind")
-	if market == "" {
-		market = "listed"
-	}
-	if kind == "" {
-		kind = "stock"
-	}
-	basis := q.Get("basis")
-	if basis == "" {
-		basis = "amount"
-	}
-	if basis != "amount" && basis != "market_value" {
-		fail(w, 400, "未知面積依據")
-		return
-	}
-	rows, e := s.S.JSON(r.Context(), `SELECT q.payload || jsonb_build_object('industry',i.industry,'trading_date',q.trading_date,'source_time',q.source_time,'fetched_at',q.fetched_at,'market_value',mv.payload->'market_value','market_value_date',mv.date,'watched',EXISTS(SELECT 1 FROM watchlists w WHERE w.symbol=q.symbol AND w.user_id=$1)) FROM realtime_quotes q JOIN instruments i USING(symbol) LEFT JOIN LATERAL(SELECT payload,date FROM dataset_records WHERE dataset='TaiwanStockMarketValue' AND symbol=q.symbol AND date<=q.trading_date ORDER BY date DESC LIMIT 1) mv ON true WHERE ($2='all' OR i.kind=$2) AND ($3='all' OR ($3='listed' AND i.market IN ('twse','tpex')) OR i.market=$3) ORDER BY q.symbol`, user(r).ID, kind, market)
-	if e != nil {
-		s.dbError(w, e)
-		return
-	}
-	rows, excluded := currentQuoteRows(rows, date)
-	items := []map[string]any{}
-	industries := map[string]int{}
-	missing := 0
-	for _, r := range rows {
-		industry := provider.S(r, "industry")
-		if industry == "" {
-			industry = "未分類"
-			r["industry"] = industry
-		}
-		industries[industry]++
-		if q.Get("watch") == "1" && r["watched"] != true {
-			continue
-		}
-		if ind := q.Get("industry"); ind != "" && provider.S(r, "industry") != ind {
-			continue
-		}
-		if search := strings.ToLower(q.Get("q")); search != "" && !strings.Contains(strings.ToLower(provider.S(r, "symbol")+provider.S(r, "name")), search) {
-			continue
-		}
-		key := "total_amount"
-		if basis == "market_value" {
-			key = "market_value"
-		}
-		value := provider.N(r, key)
-		if value == nil || *value <= 0 {
-			missing++
-			continue
-		}
-		r["value"] = *value
-		items = append(items, r)
-	}
-	sort.Slice(items, func(i, j int) bool { return *provider.N(items[i], "value") > *provider.N(items[j], "value") })
-	if q.Get("top") == "5" {
-		counts := map[string]int{}
-		subset := []map[string]any{}
-		for _, r := range items {
-			ind := provider.S(r, "industry")
-			if counts[ind] < 5 {
-				subset = append(subset, r)
-				counts[ind]++
-			}
-		}
-		items = subset
-	}
-	industryList := []map[string]any{}
-	names := []string{}
-	for name := range industries {
-		names = append(names, name)
-	}
-	sort.Strings(names)
-	for _, name := range names {
-		industryList = append(industryList, map[string]any{"name": name, "count": industries[name]})
-	}
-	write(w, 200, map[string]any{"items": items, "missing": missing, "excluded_count": excluded, "industries": industryList, "date": date, "basis": basis, "server_time": now})
-}
-
 func (s *Server) queueDatasetJob(w http.ResponseWriter, r *http.Request, p jobs.Params) {
 	if len(p.Datasets) == 0 || len(p.Datasets) > len(provider.Catalog) {
 		fail(w, 400, "請選擇資料集")
