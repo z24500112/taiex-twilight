@@ -851,6 +851,8 @@ export function removeUnusedPineCode(ast:Node,capture?:string):boolean {
           : expression.type==='CallExpression'&&contextProperty(expression.callee)==='set'?slot(expression.arguments[0]):undefined
         if(destination){
           define(destination,unit)
+          // A write kept for what its value does still names the function's frame.
+          read((expression.type==='AssignmentExpression'?expression.left:expression.arguments[0]).object?.object)
           if(expression.type==='AssignmentExpression')observe(expression.right)
           else for(const value of expression.arguments.slice(1))observe(value)
         }else observe(expression)

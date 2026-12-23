@@ -1336,6 +1336,122 @@ plot(request.security(syminfo.tickerid, "60", close), "price")`,{
   // The request that read no calendar keeps its context for the second pass.
   assert.equal(read.filter(kind=>kind==='bars').length,5)
 })
+// Five hours a day: 1, 2, 3, … as their closing prices.
+const hourly={options:{bars:Array.from({length:12},(_,i)=>({...bars[0],time:open+i*day,closeTime:open+i*day+4.5*3600_000,open:2,close:i%3?3:1}))},
+  resources:(kind,[symbol,timeframe])=>{
+    assert.equal(kind,'bars')
+    const step=timeframe==='60'?1:.5
+    return Array.from({length:12},(_,i)=>Array.from({length:4.5/step+(step===1?.5:0)},(_,h)=>({...bars[0],
+      time:open+i*day+h*step*3600_000,closeTime:open+i*day+Math.min((h+1)*step,4.5)*3600_000,open:2,close:(i*7+h*3)%5}))).flat()
+  }}
+const plotted=(model,title)=>model.series.find(s=>s.title===title).points.map(p=>p.value)
+test('a request inside a call that is evaluated lazily is made on every bar',async()=>{
+  const {model}=await run(`//@version=6
+indicator("Lazy requests")
+f(string tf) =>
+    close > open ? nz(request.security(syminfo.tickerid, tf, ta.cum(1))) : -1
+g(string tf) =>
+    r = request.security(syminfo.tickerid, tf, ta.cum(1))
+    close > open ? r : -1
+up = close > open
+n = request.security(syminfo.tickerid, "60", ta.cum(1))
+b = request.security(syminfo.tickerid, "60", close > open)
+s = request.security(syminfo.tickerid, "60", str.tostring(bar_index))
+m = request.security(syminfo.tickerid, "30", ta.cum(1))
+plot(up ? nz(request.security(syminfo.tickerid, "60", ta.cum(1))) : -1, "nz")
+plot(up ? n : -1, "nz stored")
+plot(up ? math.max(request.security(syminfo.tickerid, "60", ta.cum(1)), request.security(syminfo.tickerid, "30", ta.cum(1))) : -1, "two")
+plot(up ? math.max(n, m) : -1, "two stored")
+plot(up and request.security(syminfo.tickerid, "60", close > open) ? 1 : 0, "bool")
+plot(up and b ? 1 : 0, "bool stored")
+plot(up ? 0 : request.security(syminfo.tickerid, "60", close > open) ? 1 : 2, "bool behind")
+plot(up ? 0 : b ? 1 : 2, "bool behind stored")
+plot(str.length(up ? request.security(syminfo.tickerid, "60", str.tostring(bar_index)) : ""), "string")
+plot(str.length(up ? s : ""), "string stored")
+plot(f("60"), "function")
+plot(g("60"), "function stored")
+plot(f("30"), "second call")
+plot(g("30"), "second call stored")`,hourly)
+  for(const {title} of model.series.filter(s=>!s.title.endsWith('stored')))
+    assert.deepEqual(plotted(model,title),plotted(model,title+' stored'),title)
+  assert.ok(new Set(plotted(model,'nz')).size>3)
+  assert.ok(new Set(plotted(model,'bool')).size===2)
+})
+test('what a function calls behind a request belongs to that call of the function',async()=>{
+  const {model}=await run(`//@version=6
+indicator("Behind a request")
+count() =>
+    var n = 0
+    n += 1
+    n
+smooth(float x, int n) =>
+    ta.ema(x, n)
+h(string tf, int n) =>
+    a = request.security(syminfo.tickerid, tf, close)
+    [count(), smooth(a, n)]
+[c, x] = h("60", 2)
+[d, y] = h("30", 3)
+plot(c, "count")
+plot(bar_index + 1, "count stored")
+plot(d, "second count")
+plot(bar_index + 1, "second count stored")
+plot(x, "smooth")
+plot(ta.ema(request.security(syminfo.tickerid, "60", close), 2), "smooth stored")
+plot(y, "second smooth")
+plot(ta.ema(request.security(syminfo.tickerid, "30", close), 3), "second smooth stored")`,hourly)
+  for(const {title} of model.series.filter(s=>!s.title.endsWith('stored')))
+    assert.deepEqual(plotted(model,title),plotted(model,title+' stored'),title)
+})
+test('the bounds of a loop take user functions, methods, sums and requests as any expression does',async()=>{
+  const {model}=await run(`//@version=6
+indicator("Loop bounds")
+half(int x) => x / 2
+method rest(int x) => x % 5
+asked(int n) => int(request.security(syminfo.tickerid, "60", bar_index % n))
+f(int x) =>
+    s = 0
+    for i = 1 to int(half(6))
+        s += 1
+    s + x
+times(int n) =>
+    s = 0
+    for i = 1 to n
+        s += 1
+    s
+a = 0
+for i = 1 to bar_index.rest()
+    a += 1
+b = 0
+for i = 1 to int(math.sum(bar_index, 2)) % 5
+    b += 1
+c = 0
+for i = 1 to int(request.security(syminfo.tickerid, "60", bar_index % 3))
+    c += 1
+d = 0
+for i = 1 to asked(3)
+    d += 1
+unread() =>
+    h = 0.0
+    h := half(4)
+    bar_index
+int sum = int(math.sum(bar_index, 2)) % 5
+int hour = int(request.security(syminfo.tickerid, "60", bar_index % 3))
+loops(int n) => n < 1 ? 2 - n : n
+plot(f(100), "argument")
+plot(103, "argument stored")
+plot(a, "method")
+plot(loops(bar_index % 5), "method stored")
+plot(b, "sum")
+plot(na(sum) ? 0 : loops(sum), "sum stored")
+plot(c, "request")
+plot(loops(hour), "request stored")
+plot(d, "request of a function")
+plot(loops(hour), "request of a function stored")
+plot(unread(), "unread")
+plot(bar_index, "unread stored")`,hourly)
+  for(const {title} of model.series.filter(s=>!s.title.endsWith('stored')))
+    assert.deepEqual(plotted(model,title),plotted(model,title+' stored'),title)
+})
 test('the history of a call or an expression keeps objects, strings and colors as it keeps numbers',async()=>{
   // Every form was read on TradingView on 2026-12-22 (1303, daily, 1,694 bars):
   // f(x)[1] is the value of the last bar on which that call ran.
