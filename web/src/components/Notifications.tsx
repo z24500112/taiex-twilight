@@ -6,6 +6,7 @@ import {botTokenError,browserLabel,deliverySource,deviceState,draftError,draftOf
   type ChannelList,type DraftProblem,type NotifyChannel,type NotifyDelivery,type NotifyDevice,type NotifyDraft,type NotifyRule,type NotifyTask,type TaskSettings,type TestFacts} from '../notifications'
 import {ruleTemplates,templateDraft} from '../notify-templates'
 import {NotifyTemplates} from './NotifyTemplates'
+import {RuleReplay} from './RuleReplay'
 import {FieldProblem,SaveProblem,showField} from './SaveProblem'
 import {useAuth} from './AuthContext'
 import {universeError} from '../pine-notify'
@@ -217,6 +218,7 @@ function Rules({notify,onMethods}:{notify:(text:string)=>void;onMethods:()=>void
           {rule.last_scan_ms!=null&&`，耗時 ${fmt(rule.last_scan_ms/1000,1)} 秒`}
           {rule.last_data_at&&`，報價時間 ${timeText(rule.last_data_at)}`}。今天已通知 {rule.today_hits} 檔。
           {rule.last_scan_note&&<b className="notify-warn"> {rule.last_scan_note}</b>}</p>}
+        <RuleReplay key={selected??0} draft={draft} problem={problem?.message??''} fields={fields}/>
       </section>}
     </div>
   </>

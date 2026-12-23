@@ -1,0 +1,43 @@
+/* 回放測試 of a notification rule: a stock, its days, one day scan by scan. */
+.replay-form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:12px 0}
+.replay-stock{position:relative;flex:0 1 250px}
+.replay-stock input{width:100%;margin:0;height:38px}
+.replay-stock ul{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;border:1px solid var(--n-41);border-radius:7px;background:var(--panel);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.replay-stock li button{width:100%;height:34px;justify-content:flex-start;padding:0 9px;border:0;background:none;font-size:13px}
+.replay-stock li button:hover{background:var(--n-26b)}
+.replay-form select{height:38px;margin:0}
+.replay-form>button{height:38px}
+.replay-summary{margin:14px 0 6px;font-size:14px}
+.replay-stale>:not(.notice){opacity:.55}
+.replay-days{display:flex;gap:7px;margin:10px 0 16px;padding-bottom:6px;overflow-x:auto}
+.replay-days button{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;height:auto;min-width:78px;padding:8px 10px;font-size:12px}
+.replay-days button b{font-weight:600}
+.replay-days button small{font-size:11px;color:var(--muted)}
+.replay-days button.fired{border-color:var(--gold-81b)}
+.replay-days button.fired small{color:var(--gold-81b)}
+.replay-days button.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.replay-day{padding:16px;border:1px solid var(--line);border-radius:9px}
+.replay-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:12px;font-size:13px}
+.replay-head h4{margin:0;font-size:15px}
+.replay-head button{height:32px;padding:0 12px;font-size:12px}
+.replay-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+.replay-price,.replay-checks{min-width:0}
+.replay-now{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:44px;font-variant-numeric:tabular-nums}
+.replay-now b{font-size:15px;color:var(--muted)}
+.replay-now strong{font-size:22px;font-weight:600}
+.replay-now small{color:var(--muted);font-size:12px}
+.replay-controls{display:flex;align-items:center;gap:7px;margin-top:8px}
+.replay-controls button{flex:none;height:34px;min-width:38px;padding:0 10px}
+.replay-controls input[type=range]{flex:1 1 90px;min-width:60px;margin:0;padding:0;accent-color:var(--accent)}
+.replay-controls select{flex:none;height:34px;padding:0 8px;margin:0}
+.replay-verdict{margin:0 0 12px;padding:10px 13px;border-radius:7px;font-size:13px;font-weight:600;background:var(--n-26b)}
+.replay-verdict.yes{background:#1f7a50;color:#fff}
+.replay-checks ul{list-style:none;margin:0 0 14px;padding:0}
+.replay-checks li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:8px 0;font-size:13px;line-height:1.6}
+.replay-checks li+li{border-top:1px solid var(--line)}
+.replay-checks li>span:first-child{width:20px;height:20px;margin-top:1px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--n-34b)}
+.replay-checks li[data-result=true]>span:first-child{background:#1f7a50;color:#fff}
+.replay-checks li small{display:block;font-size:12px;color:var(--muted)}
+.replay-checks .sr-only,.rule-replay .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:900px){.replay-body{grid-template-columns:minmax(0,1fr)}.replay-day{padding:12px}}
+@media(max-width:560px){.replay-controls{flex-wrap:wrap}.replay-controls input[type=range]{order:1;flex:1 0 100%}}

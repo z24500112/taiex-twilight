@@ -179,6 +179,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/v1/notify/subscriptions", s.protect(s.notifySubscribe))
 	mux.HandleFunc("DELETE /api/v1/notify/subscriptions/{id}", s.protect(s.notifyUnsubscribe))
 	mux.HandleFunc("POST /api/v1/notify/test", s.protect(s.notifyTest))
+	mux.HandleFunc("POST /api/v1/notify/rules/replay", s.protect(s.notifyReplay))
+	mux.HandleFunc("POST /api/v1/notify/rules/replay/day", s.protect(s.notifyReplayDay))
 	mux.HandleFunc("GET /api/v1/notify/tasks", s.protect(s.notifyTasks))
 	mux.HandleFunc("PUT /api/v1/notify/tasks", s.protect(s.notifyTasksSave))
 	mux.HandleFunc("GET /api/v1/notify/deliveries", s.protect(s.notifyDeliveries))
