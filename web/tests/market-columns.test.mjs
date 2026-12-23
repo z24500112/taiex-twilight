@@ -2,9 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {compactMarketColumns, defaultMarketColumns, dropIndex, marketColumnKeys, marketColumnLabels, moveMarketColumn, normalizeMarketColumns, sameMarketColumns, showMarketColumn, visibleMarketColumns} from '../src/market-columns.ts'
 
-test('the chip columns and 外投本比 are one list, all shown by default', () => {
-  assert.equal(defaultMarketColumns.length, 15)
-  assert.ok(defaultMarketColumns.every(c => c.visible))
+test('the chip columns and 外投本比 are one list, all shown by default, and the valuation waits to be picked', () => {
+  assert.equal(defaultMarketColumns.length, 20)
+  assert.deepEqual(defaultMarketColumns.filter(c => !c.visible).map(c => marketColumnLabels[c.key]), ['低於合理價', '本益比位置', '預估盈餘年增', '目標價 90 天', '權益報酬率'])
   assert.deepEqual(visibleMarketColumns(defaultMarketColumns).map(k => marketColumnLabels[k]), [
     '市場', '收盤價', '漲跌', '投信 5 日／股本', '主力 5 日／股本', '外資 5 日買超／股本', '400 張大戶週增減', '1000 張大戶週增減',
     '外投 1 日／股本', '外投 5 日／股本', '外投 10 日／股本', '外投 20 日／股本', '籌碼訊號', '短線方向', '%短線方向'])
@@ -17,9 +17,10 @@ test('a saved arrangement keeps its order, drops what the page no longer has and
   const saved = [{key: 'ft5', visible: true}, {key: 'gone', visible: true}, {key: 'close', visible: false}, {key: 'ft5', visible: false}, {key: 'market', visible: 'yes'}]
   const list = normalizeMarketColumns(saved)
   assert.deepEqual(list.slice(0, 2), [{key: 'ft5', visible: true}, {key: 'close', visible: false}])
-  assert.equal(list.length, 15)
+  assert.equal(list.length, 20)
   assert.deepEqual(list.slice(2).map(c => c.key), marketColumnKeys.filter(k => k !== 'ft5' && k !== 'close'))
-  assert.ok(list.slice(2).every(c => c.visible))
+  // A column added since shows as the default does.
+  assert.ok(list.slice(2).every(c => c.visible === !c.key.startsWith('val_')))
   for (const bad of [null, 'x', {}, [], [{key: 'nope', visible: true}]]) assert.ok(sameMarketColumns(normalizeMarketColumns(bad), defaultMarketColumns))
 })
 

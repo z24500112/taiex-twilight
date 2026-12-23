@@ -97,6 +97,8 @@ type Company struct {
 	Points   []Point
 	Declared []Declaration
 	Surveys  []Survey
+	// Splits are the days a share began to stand for another part of the company.
+	Splits []string
 	// Issued is the latest issued share count, for a stock whose points have none.
 	Issued float64
 }

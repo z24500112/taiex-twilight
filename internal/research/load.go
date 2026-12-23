@@ -231,6 +231,11 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 			return input, err
 		}
 	}
+	if screen && needsValuation(d) {
+		if err := applyValuationFields(ctx, src, input.Daily, d, inst); err != nil {
+			return input, err
+		}
+	}
 	if (usesChartVolume(version) || version == IntervalEngineVersion) && needsInterval(d) {
 		whole := usesWholeChips(version) && needsWholeChips(d, true)
 		branches, err := loadIntervalFieldsRounded(ctx, src, input.Daily, chipDays(rows), inst, whole)

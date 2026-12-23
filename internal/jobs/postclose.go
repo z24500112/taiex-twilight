@@ -5,6 +5,7 @@ import (
 	"log"
 	"time"
 	"twstock/internal/store"
+	"twstock/internal/valuation"
 
 	"github.com/jackc/pgx/v5"
 	"twstock/internal/disposition"
@@ -185,6 +186,9 @@ func (w *Worker) runSchedules(ctx context.Context) {
 			}
 			if err := foreigntrust.Sync(ctx, w.S, now.Format(time.DateOnly), 20*time.Second); err != nil {
 				log.Printf("foreign and trust ranks: %v", err)
+			}
+			if err := valuation.Sync(ctx, w.S, now.Format(time.DateOnly), 20*time.Second); err != nil {
+				log.Printf("valuation days: %v", err)
 			}
 			if err := w.syncExchangeNotices(ctx, now); err != nil {
 				log.Printf("exchange notices: %v", err)

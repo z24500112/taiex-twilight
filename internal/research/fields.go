@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"twstock/internal/analysis"
 	"twstock/internal/foreigntrust"
+	"twstock/internal/valuation"
 )
 
 type Field struct {
@@ -92,6 +93,9 @@ func init() {
 	add("估值與基本面", "元", "TaiwanStockMarketValue", "daily", 1, "market_value", "已公布市值")
 	add("估值與基本面", "元", "具公告證據的 FinMind 財務資料", "published", 1, "revenue", "月營收", "eps", "每股盈餘 EPS", "operating_cashflow", "營業活動現金流")
 	add("估值與基本面", "小數比例", "具公告證據的 FinMind 財務資料", "published", 1, "revenue_mom", "月營收月增率", "revenue_yoy", "月營收年增率", "gross_margin", "毛利率", "operating_margin", "營業利益率", "net_margin", "淨利率", "roe", "股東權益報酬率 ROE", "roa", "資產報酬率 ROA", "debt_ratio", "負債比率")
+	for _, f := range valuationFields {
+		add("公司估值", "小數比例", "個股頁估值（財報、月營收、FactSet 共識與歷史倍數）", "daily", 1, f.id, f.name)
+	}
 	add("事件及市場", "日", "官方掛牌事件", "daily", 1, "listing_days", "掛牌經過日數")
 	add("事件及市場", "分類", "當時市場紀錄", "daily", 1, "market", "市場別", "industry", "具歷史證據的產業分類")
 	add("事件及市場", "布林值", "官方公告／交易資格", "daily", 1, "suspended", "停止交易", "terminated", "已終止交易", "disposition", "處置期間", "ex_dividend", "除權息日", "daytrade_eligible", "當沖資格")
@@ -203,6 +207,11 @@ func init() {
 				f.Availability += "排名是當日全部上市、上櫃股票由大到小的名次（第 1 名占股本最高），不受選股範圍影響；選「小於等於」並輸入 15 即前 15 名。"
 			}
 			f.Availability += foreigntrust.First + " 起提供，ETF 不適用；當沖使用前一交易日的數值"
+		}
+		if v, ok := valuationFieldByID(f.ID); ok {
+			f.StockOnly, f.ScreenOnly = true, true
+			f.Algorithm = ValuationAlgorithm
+			f.Availability = v.note + "。只用當天已公開的資料，每天盤後計算，" + valuation.First + " 起提供。這是模型估算，過去的檢驗顯示不能預測漲跌；僅供快速選股，不能用於交易策略；ETF 不適用"
 		}
 		if chip, ok := wholeChipFieldByID(f.ID); ok {
 			f.StockOnly = chip.Capital

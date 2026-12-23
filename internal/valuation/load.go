@@ -121,6 +121,11 @@ func statementRows(ctx context.Context, db Querier, symbol, dataset string, type
 
 // Load reads a stock's inputs up to day.
 func Load(ctx context.Context, db Querier, symbol, day string) (*Company, error) {
+	return load(ctx, db, symbol, day, day)
+}
+
+// load reads the inputs of every day from first to day.
+func load(ctx context.Context, db Querier, symbol, first, day string) (*Company, error) {
 	c := &Company{Symbol: symbol}
 	if err := db.QueryRow(ctx, `SELECT i.industry,COALESCE(p.issued_shares,0)::double precision FROM instruments i LEFT JOIN company_profiles p USING(symbol) WHERE i.symbol=$1`,
 		symbol).Scan(&c.Industry, &c.Issued); err != nil {
@@ -160,12 +165,12 @@ func Load(ctx context.Context, db Querier, symbol, day string) (*Company, error)
 
 	// The last trading day of each week of the history, and day's own.
 	rows, err = db.Query(ctx, `WITH weeks AS (SELECT DISTINCT ON (date_trunc('week',date)) date,close::double precision AS close FROM prices
-  WHERE symbol=$1 AND date<=$2::date AND date>=($2::date-interval '5 years') AND close>0 ORDER BY date_trunc('week',date),date DESC)
+  WHERE symbol=$1 AND date<=$2::date AND date>=($3::date-interval '5 years') AND close>0 ORDER BY date_trunc('week',date),date DESC)
  SELECT w.date::text,w.close,COALESCE((r.payload->>'PBR')::double precision,0),COALESCE((r.payload->>'dividend_yield')::double precision,0),
   COALESCE((s.payload->>'NumberOfSharesIssued')::double precision,0) FROM weeks w
  LEFT JOIN LATERAL (SELECT payload FROM dataset_records WHERE dataset='TaiwanStockPER' AND symbol=$1 AND date=w.date LIMIT 1) r ON true
  LEFT JOIN LATERAL (SELECT payload FROM dataset_records WHERE dataset='TaiwanStockShareholding' AND symbol=$1 AND date<=w.date AND date>w.date-14 ORDER BY date DESC LIMIT 1) s ON true
- ORDER BY w.date`, symbol, day)
+ ORDER BY w.date`, symbol, day, first)
 	if err != nil {
 		return nil, err
 	}
@@ -187,6 +192,14 @@ func Load(ctx context.Context, db Querier, symbol, day string) (*Company, error)
 		var d Declaration
 		return d, row.Scan(&d.Term, &d.Cash, &d.Stock, &d.Date)
 	}); err != nil {
+		return nil, err
+	}
+
+	rows, err = db.Query(ctx, `SELECT DISTINCT date::text FROM dataset_records WHERE symbol=$1 AND dataset IN ('TaiwanStockSplitPrice','TaiwanStockParValueChange','TaiwanStockCapitalReductionReferencePrice') ORDER BY 1`, symbol)
+	if err != nil {
+		return nil, err
+	}
+	if c.Splits, err = pgx.CollectRows(rows, pgx.RowTo[string]); err != nil {
 		return nil, err
 	}
 

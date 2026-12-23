@@ -86,6 +86,9 @@ func readinessSourceOf(field Field) string {
 	if _, _, ok := foreignTrustField(id); ok {
 		return "rank"
 	}
+	if _, ok := valuationFieldByID(id); ok {
+		return "valuation"
+	}
 	if _, _, ok := intervalField(id); ok {
 		return "branch"
 	}

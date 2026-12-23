@@ -43,6 +43,12 @@ func (r rowSource) coreRows(_ context.Context, _ Instrument, start, end string) 
 func (rowSource) foreignTrustRows(context.Context, string, string, string) ([]map[string]any, error) {
 	return nil, nil
 }
+func (rowSource) valuationRows(context.Context, string, string, string) ([]map[string]any, error) {
+	return nil, nil
+}
+func (rowSource) valuationOn(context.Context, string, string) (map[string]any, error) {
+	return nil, nil
+}
 func (rowSource) branchDays(context.Context, string, string, string) (map[string]analysis.BranchDay, error) {
 	return map[string]analysis.BranchDay{}, nil
 }

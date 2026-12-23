@@ -14,6 +14,7 @@ import (
 
 	"github.com/xuri/excelize/v2"
 	"twstock/internal/research"
+	"twstock/internal/valuation"
 )
 
 // Market list columns a user can sort by. The price, change, the trust and
@@ -30,6 +31,12 @@ var marketListSQLSorts = map[string]string{
 	"ft5":    "ft_ratio5",
 	"ft10":   "ft_ratio10",
 	"ft20":   "ft_ratio20",
+
+	"val_discount": "val_discount",
+	"val_river":    "val_river",
+	"val_growth":   "val_growth",
+	"val_target":   "val_target",
+	"val_roe":      "val_roe",
 }
 
 var marketListColumnSorts = map[string]string{
@@ -110,6 +117,7 @@ func (s *Server) marketList(r *http.Request, paged bool) (marketListRequest, str
  ft.ratio1 ft_ratio1,ft.ratio5 ft_ratio5,ft.ratio10 ft_ratio10,ft.ratio20 ft_ratio20,
  ft.rank1 ft_rank1,ft.rank5 ft_rank5,ft.rank10 ft_rank10,ft.rank20 ft_rank20,
  ft.lots1 ft_lots1,ft.lots5 ft_lots5,ft.lots10 ft_lots10,ft.lots20 ft_lots20,
+ vd.discount val_discount,vd.river val_river,vd.growth val_growth,vd.target_change val_target,vd.roe val_roe,
  (watch.symbol IS NOT NULL) watched
  FROM instruments i
  LEFT JOIN LATERAL capital_at(i.symbol,i.kind,NULLIF($1,'')::date) c ON true
@@ -117,6 +125,7 @@ func (s *Server) marketList(r *http.Request, paged bool) (marketListRequest, str
  LEFT JOIN LATERAL(SELECT * FROM signals WHERE symbol=i.symbol AND date=NULLIF($1,'')::date AND profile=$2 AND rule_id=$3 ORDER BY revision DESC LIMIT 1) g ON true
  LEFT JOIN watchlists watch ON watch.symbol=i.symbol AND watch.user_id=$4
  LEFT JOIN foreign_trust_ranks ft ON ft.symbol=i.symbol AND ft.date=NULLIF($1,'')::date
+ LEFT JOIN valuation_days vd ON vd.symbol=i.symbol AND vd.date=NULLIF($1,'')::date AND vd.version='` + valuation.Version + `'
  WHERE (i.kind IN ('stock','etf') OR $8 OR $5<>'') AND ($5='' OR i.symbol ILIKE '%'||$5||'%' OR i.name ILIKE '%'||$5||'%')
  AND ($6='' OR i.market=$6 OR ($6='etf' AND i.kind='etf'))
  AND ($7='' OR g.list_signal=$7 OR ($7='insufficient' AND (g.list_signal IS NULL OR g.list_signal='insufficient')))
@@ -289,6 +298,9 @@ func marketExportColumns(date string) []marketExportColumn {
 		{"ft5", "外投 5 日／股本（%）", percent("ft_ratio5")}, {"ft_rank5", "外投 5 日排名", field("ft_rank5")},
 		{"ft10", "外投 10 日／股本（%）", percent("ft_ratio10")}, {"ft_rank10", "外投 10 日排名", field("ft_rank10")},
 		{"ft20", "外投 20 日／股本（%）", percent("ft_ratio20")}, {"ft_rank20", "外投 20 日排名", field("ft_rank20")},
+		{"val_discount", "現價低於中性合理價（%，負數為高於）", percent("val_discount")}, {"val_river", "本益比近五年位置（%）", percent("val_river")},
+		{"val_growth", "預估每股盈餘年增率（%）", percent("val_growth")}, {"val_target", "法人目標價 90 天調整（%）", percent("val_target")},
+		{"val_roe", "股東權益報酬率近四季（%）", percent("val_roe")},
 		{"signal", "籌碼訊號", label("list_signal", signals)}, {"direction", "短線方向", label("direction", directions)},
 		{"percent_direction", "%短線方向", func(item map[string]any) any {
 			if name, ok := directions[marketPercentDirection(item).Direction]; ok {

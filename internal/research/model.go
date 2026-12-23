@@ -414,6 +414,9 @@ func (d Definition) Validate() error {
 	for key := range NeededFields(d) {
 		f, _ := FieldByID(key)
 		if f.ScreenOnly {
+			if _, ok := valuationFieldByID(key); ok {
+				return fmt.Errorf("%s僅供快速選股：這是模型估算，不能用於交易策略", f.Name)
+			}
 			return fmt.Errorf("%s僅供快速選股：歷史發布時間未驗證，不能用於交易策略", f.Name)
 		}
 	}

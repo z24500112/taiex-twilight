@@ -274,14 +274,21 @@ function Overview({ data, error, loading, selection, openStock, navigate, notify
 // date. 外投本比 is the foreign investors' and trusts' buying over the capital
 // for four periods, each with its place among the listed stocks of both
 // exchanges.
-type MarketSort = '' | 'close' | 'change' | 'trust5' | 'main5' | 'foreign5' | 'holder400' | 'holder1000' | 'ft1' | 'ft5' | 'ft10' | 'ft20'
+type ValuationColumn = 'val_discount' | 'val_river' | 'val_growth' | 'val_target' | 'val_roe'
+type MarketSort = '' | 'close' | 'change' | 'trust5' | 'main5' | 'foreign5' | 'holder400' | 'holder1000' | 'ft1' | 'ft5' | 'ft10' | 'ft20' | ValuationColumn
 const marketColumnSorts: MarketSort[] = ['foreign5', 'holder400', 'holder1000']
-const marketSortable = new Set<string>(['close', 'change', 'trust5', 'main5', 'foreign5', 'holder400', 'holder1000', 'ft1', 'ft5', 'ft10', 'ft20'])
+const marketSortable = new Set<string>(['close', 'change', 'trust5', 'main5', 'foreign5', 'holder400', 'holder1000', 'ft1', 'ft5', 'ft10', 'ft20',
+  'val_discount', 'val_river', 'val_growth', 'val_target', 'val_roe'])
 const foreignTrustPeriod = (key: MarketColumnKey) => ({ft1: 1, ft5: 5, ft10: 10, ft20: 20} as Record<string, number>)[key]
 const marketColumnTitles: Partial<Record<MarketColumnKey, string>> = {
   foreign5: '外資（含外資自營）近 5 日淨買超，以整張累計占股本',
   holder400: '400 張以上大戶持股比例本週與上週的差，單位為百分點',
   holder1000: '1,000 張以上大戶持股比例本週與上週的差，單位為百分點',
+  val_discount: '收盤價比個股頁「估值」的中性合理價低多少；負數是高於。模型估算，不是投資建議',
+  val_river: '目前預估本益比在近五年的位置：0% 是五年最低，100% 是最高',
+  val_growth: '未來四季預估每股盈餘和近四季相比',
+  val_target: '最近一次法人目標價中位數和 90 天前相比；約兩百檔有資料',
+  val_roe: '近四季歸屬母公司淨利 ÷ 平均股東權益',
   ...Object.fromEntries([1, 5, 10, 20].map(n => ['ft' + n, `外資（含外資自營）＋投信近 ${n} 日買超張數 ÷ 發行張數，每日買賣各取整張；小字是在全部上市、上櫃股票中的名次`])),
 }
 function ForeignTrustCell({ item, n }: { item: Row; n: number }) {
@@ -289,6 +296,12 @@ function ForeignTrustCell({ item, n }: { item: Row; n: number }) {
   return <td className={'num foreign-trust-cell ' + (typeof ratio !== 'number' ? 'muted' : ratio > 0 ? 'up-soft' : ratio < 0 ? 'down-soft' : 'muted')}
     title={lots == null ? undefined : `外資＋投信近 ${n} 日買賣超 ${fmt(lots)} 張`}>
     {pct(ratio)}{rank != null && <small className={rank <= 15 ? 'top' : undefined}>第 {fmt(rank)} 名</small>}</td>
+}
+function ValuationCell({ item, column }: { item: Row; column: ValuationColumn }) {
+  const v = item[column]
+  // A change has a direction; a place or a level does not.
+  const tone = typeof v !== 'number' ? 'muted' : column !== 'val_growth' && column !== 'val_target' || v === 0 ? '' : v > 0 ? 'up-soft' : 'down-soft'
+  return <td className={'num ' + tone}>{pct(v)}</td>
 }
 function MarketColumnCell({ item, column }: { item: Row; column: 'foreign5' | 'holder400' | 'holder1000' }) {
   const tone = (v: unknown) => typeof v !== 'number' ? 'muted' : v > 0 ? 'up-soft' : v < 0 ? 'down-soft' : 'muted'
@@ -381,6 +394,7 @@ function Market({ selection, watchOnly = false, compact = false, openStock, noti
       case 'trust5': return <td className={'num ' + ((item.metrics?.e ?? 0) > 0 ? 'up-soft' : 'muted')}>{pct(item.metrics?.e)}</td>
       case 'main5': return <td className={'num ' + ((item.metrics?.g ?? 0) > 0 ? 'up-soft' : 'muted')}>{pct(item.metrics?.g)}</td>
       case 'foreign5': case 'holder400': case 'holder1000': return <MarketColumnCell item={item} column={key}/>
+      case 'val_discount': case 'val_river': case 'val_growth': case 'val_target': case 'val_roe': return <ValuationCell item={item} column={key}/>
       case 'signal': return <td><Badge value={item.list_signal}/></td>
       case 'direction': return directionCell(item, '短線方向')
       case 'percent_direction': return directionCell(item, '%短線方向')

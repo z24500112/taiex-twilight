@@ -40,10 +40,12 @@ type Method struct {
 	Multiples *Case    `json:"multiples"`
 	Base      *float64 `json:"base"`
 	Current   *float64 `json:"current"`
-	Weeks     int      `json:"weeks"`
-	Weight    float64  `json:"weight"`
-	Source    string   `json:"source,omitempty"`
-	Reason    string   `json:"reason,omitempty"`
+	// Rank is the share of the weeks whose multiple was lower than Current.
+	Rank   *float64 `json:"rank,omitempty"`
+	Weeks  int      `json:"weeks"`
+	Weight float64  `json:"weight"`
+	Source string   `json:"source,omitempty"`
+	Reason string   `json:"reason,omitempty"`
 }
 
 // Forward is the coming twelve months' earnings per share the methods use,
@@ -225,8 +227,22 @@ func peMethod(forward *Forward, site, consensus []float64, closeNow float64) Met
 		return m
 	}
 	m.Multiples = cases(multiples)
+	m.Rank = ptr(rank(multiples, *m.Current))
 	m.Prices = m.Multiples.times(forward.EPS)
 	return m
+}
+
+// rank is the share of values below v, those equal to it counted half.
+func rank(values []float64, v float64) float64 {
+	below := 0.0
+	for _, x := range values {
+		if x < v {
+			below++
+		} else if x == v {
+			below += 0.5
+		}
+	}
+	return below / float64(len(values))
 }
 
 func pbMethod(points []Point, closeNow float64) Method {

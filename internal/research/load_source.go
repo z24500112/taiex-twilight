@@ -19,6 +19,9 @@ type loadSource interface {
 	screenStart(ctx context.Context, symbol, end string, lookback int, horn bool, fallback string) (string, error)
 	coreRows(ctx context.Context, inst Instrument, start, end string) ([]map[string]any, error)
 	foreignTrustRows(ctx context.Context, symbol, start, end string) ([]map[string]any, error)
+	// valuationRows are the stored valuation days, valuationOn one derived now.
+	valuationRows(ctx context.Context, symbol, start, end string) ([]map[string]any, error)
+	valuationOn(ctx context.Context, symbol, date string) (map[string]any, error)
 	branchDays(ctx context.Context, symbol, start, end string) (map[string]analysis.BranchDay, error)
 	datasetRecords(ctx context.Context, symbol, end string, datasets []string) ([]map[string]any, error)
 	instrumentEvents(ctx context.Context, symbol string) ([]map[string]any, error)
@@ -172,13 +175,16 @@ type screenCache struct {
 	coreKey  Instrument
 	core     *cachedRows
 	foreign  *cachedRows
-	branches map[string]analysis.BranchDay
-	branchLo string
-	names    []string
-	records  *cachedRows
-	events   *cachedRows
-	pubs     *cachedRows
-	indices  map[string][]indexClose
+	valued   *cachedRows
+	// valuedNow are the valuation days derived while screening.
+	valuedNow map[string]map[string]any
+	branches  map[string]analysis.BranchDay
+	branchLo  string
+	names     []string
+	records   *cachedRows
+	events    *cachedRows
+	pubs      *cachedRows
+	indices   map[string][]indexClose
 }
 
 // ScreenLoader reads one stock on the dates of a screening run up to end,
