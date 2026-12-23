@@ -1,3 +1,6 @@
+# Never convert line endings, whatever the computer's Git is set to: the
+# release checks hash these bytes, in checkouts and in `git archive` alike.
+* -text
 # Keep the Pine Editor source and manifest bytes used by the replay digests.
 testdata/pine-tv-taiwan-signed-volume-repeat-20261129.json text eol=lf
 testdata/pine-tv-taiwan-tuple-controls-20261129.json text eol=lf

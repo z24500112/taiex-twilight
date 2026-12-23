@@ -17,7 +17,8 @@ import (
 
 // Comparison calculates a finished run's stocks again in the Rust engine and
 // holds them against what the run kept, which the JavaScript engine
-// calculated. Where the two differ, or with Both, the JavaScript engine
+// calculated, as of the time the run started: a script can look at the
+// clock. Where the two differ, or with Both, the JavaScript engine
 // calculates the stock again too, on the same data, and every number the
 // host reports is compared: the plots' last two values, the alerts, the
 // texts and the bars of each request. It writes nothing to the database.
@@ -29,7 +30,9 @@ type Comparison struct {
 	// Only these stocks of the run; none means all.
 	Symbols []string
 	Both    bool
-	Out     io.Writer
+	// Now, in milliseconds, in place of the time the run was calculated.
+	Now int64
+	Out io.Writer
 }
 
 type compared struct {
@@ -74,6 +77,11 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 	}); err != nil {
 		return false, err
 	}
+	// Within the evening: a run may start in the minute its prices arrive.
+	now := c.Now
+	if now == 0 && run.StartedAt != nil {
+		now = run.StartedAt.Add(time.Hour).UnixMilli()
+	}
 	targets := []Target{}
 	for _, t := range run.Symbols {
 		if _, done := stored[t.Symbol]; done && (len(c.Symbols) == 0 || slices.Contains(c.Symbols, t.Symbol)) {
@@ -96,7 +104,7 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 			defer rust.Close()
 			for t := range work {
 				out := compared{symbol: t.Symbol}
-				mine := &recorder{Host: rust}
+				mine := &recorder{Host: rust, now: now}
 				got := calculate(ctx, mine, run, t, c.Read)
 				out.rust = mine.result.MS
 				was := stored[t.Symbol]
@@ -105,7 +113,7 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 					out.verdict = sameKept
 				}
 				if c.Both || !same {
-					theirs := &recorder{Host: js}
+					theirs := &recorder{Host: js, now: now}
 					calculate(ctx, theirs, run, t, c.Read)
 					out.js = theirs.result.MS
 					if what := unlike(mine.result, theirs.result); what == "" {
@@ -167,10 +175,12 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 // recorder keeps the whole result calculate() reads its texts from.
 type recorder struct {
 	*pinescreen.Host
+	now    int64
 	result pinescreen.Result
 }
 
 func (r *recorder) Run(ctx context.Context, job pinescreen.Job, read pinescreen.Reader) (pinescreen.Result, error) {
+	job.Now = r.now
 	result, err := r.Host.Run(ctx, job, read)
 	r.result = result
 	if err != nil {

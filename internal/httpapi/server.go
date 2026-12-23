@@ -215,6 +215,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/admin/mail-settings", s.admin(s.mailSettings))
 	mux.HandleFunc("GET /api/v1/admin/margin-ratio-levels", s.admin(s.marginLevelsGet))
 	mux.HandleFunc("PUT /api/v1/admin/margin-ratio-levels", s.admin(s.marginLevelsSave))
+	mux.HandleFunc("GET /api/v1/admin/pine-engine", s.admin(s.pineEngineGet))
+	mux.HandleFunc("PUT /api/v1/admin/pine-engine", s.admin(s.pineEngineSave))
 	mux.HandleFunc("PUT /api/v1/admin/mail-settings", s.admin(s.mailSettingsSave))
 	mux.HandleFunc("POST /api/v1/admin/mail-settings/test", s.admin(s.mailSettingsTest))
 	mux.HandleFunc("POST /api/v1/auth/reset-password", s.resetPassword)

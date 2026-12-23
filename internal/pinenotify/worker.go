@@ -47,6 +47,8 @@ type Worker struct {
 	S     *store.Store
 	Batch []Runner
 	Quick Runner
+	// The sha256 of the Rust engine its runners have, if any.
+	Rust string
 	// The Batch runners free for a stock.
 	pool     chan Runner
 	poolOnce sync.Once
@@ -136,8 +138,8 @@ func (w *Worker) Run(ctx context.Context) error {
 // Beat records that the worker is up and whether it has the Pine engine, so
 // the page can tell a member why a script is not read or a run does not start.
 func (w *Worker) Beat(ctx context.Context) error {
-	_, err := w.S.DB.Exec(ctx, `INSERT INTO settings(key,value) VALUES('pine-notify-worker',jsonb_build_object('engine',$1::boolean,'parallel',$2::int))
-		ON CONFLICT (key) DO UPDATE SET value=excluded.value,updated_at=now()`, w.Quick != nil && len(w.Batch) > 0, len(w.Batch))
+	_, err := w.S.DB.Exec(ctx, `INSERT INTO settings(key,value) VALUES('pine-notify-worker',jsonb_build_object('engine',$1::boolean,'parallel',$2::int,'rust',$3::text))
+		ON CONFLICT (key) DO UPDATE SET value=excluded.value,updated_at=now()`, w.Quick != nil && len(w.Batch) > 0, len(w.Batch), w.Rust)
 	return err
 }
 

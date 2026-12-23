@@ -27,7 +27,12 @@ func TestHostProcess(t *testing.T) {
 		out.Write(append(line, '\n'))
 		out.Flush()
 	}
-	say(map[string]any{"kind": "ready", "runtime": "helper-runtime"})
+	// As the process of the Rust engine it cannot run every script.
+	rust, runtime := os.Getenv("PINE_TEST_KEPT") == "rust", "helper-runtime"
+	if rust {
+		runtime = "engine-build"
+	}
+	say(map[string]any{"kind": "ready", "runtime": runtime})
 	in := bufio.NewScanner(os.Stdin)
 	in.Buffer(make([]byte, 1<<20), 1<<20)
 	next := func() map[string]any {
@@ -67,6 +72,15 @@ func TestHostProcess(t *testing.T) {
 			time.Sleep(time.Minute)
 		case "gone":
 			os.Exit(3)
+		case "refused":
+			if rust {
+				say(map[string]any{"kind": "result", "id": run["id"], "ms": 1, "error": "not supported yet: a feature"})
+				continue
+			}
+		case "crash":
+			if rust {
+				os.Exit(101)
+			}
 		}
 		say(map[string]any{"kind": "read", "id": 7, "path": "/prices/" + symbol})
 		data := next()

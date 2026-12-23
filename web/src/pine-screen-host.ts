@@ -4,11 +4,13 @@
 // stock page's worker (pine-runtime.js, next to this file) and the stock
 // page's data reads; the screening worker answers each read from the site's
 // own API. Messages are JSON lines on stdin and stdout:
-//   in:  {kind:'run',id,source,symbol,timeframe,date,bars,inputs?,requestLimit?,labels?,limit?}
+//   in:  {kind:'run',id,source,symbol,timeframe,date,bars,inputs?,requestLimit?,labels?,limit?,now?}
 //        {kind:'data',id,status,body}            (the answer to a read)
 //   out: {kind:'ready',runtime}                 (sha256 of pine-runtime.js)
 //        {kind:'read',id,path}
 //        {kind:'result',id,...}                  (see ScreenResult)
+// now (milliseconds) is what time it is for the script, to calculate a past
+// run again; without it, the clock's.
 // A run with labels:true is the Pine script notification's: it also reports
 // the texts the chart shows on the last closed bar, and how many bars each
 // request for other candles returned. The notification also asks, before any
@@ -40,7 +42,7 @@ type Analyze = {kind:'analyze';id:number;source:string}
 type Prepare = {kind:'prepare';id:number;source:string}
 export type AnalysisResult = {kind:'analysis';id:number;ms:number;error?:string;title?:string} & Partial<MarkerAnalysis>
 type Run ={kind:'run';id:number;source:string;symbol:string;timeframe:string;date:string;bars:number
-  inputs?:Record<string,unknown>;requestLimit?:40|64;labels?:boolean;limit?:number}
+  inputs?:Record<string,unknown>;requestLimit?:40|64;labels?:boolean;limit?:number;now?:number}
 type Value = number|null
 type Candle = {time:number;open:Value;high:Value;low:Value;close:Value;volume:Value}
 export type ScreenPlot = {id:string;title:string;screener:boolean;precision?:number;format?:string;value:Value;previous:Value}
@@ -67,6 +69,9 @@ const markersPath = join(__dirname,'pine-markers-addon.js')
 const markersAddon = existsSync(markersPath) ? readFileSync(markersPath,'utf8') : undefined
 const shim = `const {parentPort}=require('node:worker_threads');global.self=global;
 self.postMessage=m=>parentPort.postMessage(m);parentPort.on('message',data=>self.onmessage({data}));`
+/** The clock of a worker that calculates as of a past moment. */
+const clock = (now?:number) => now===undefined ? '' : `{const Native=Date,now=${Number(now)};globalThis.Date=class extends Native{
+constructor(...args){if(args.length)super(...args);else super(now)}static now(){return now}}}`
 const send = (message:object) => process.stdout.write(JSON.stringify(message)+'\n')
 
 let readSequence = 0
@@ -122,7 +127,7 @@ async function screen(job:Run): Promise<ScreenResult> {
     const symbolInfo = (feed.symbolInfo?.({symbol:job.symbol} as never) ?? info) as SymbolInfo
     const ticker = typeof symbolInfo.tickerid==='string' ? symbolInfo.tickerid : job.symbol
     const footprints = footprintSource(job.date, feed, once, scope.signal)
-    const live: EngineWorker = rust ? rustEngine(rust) : new Worker(shim+runtime,{eval:true})
+    const live: EngineWorker = rust ? rustEngine(rust) : new Worker(shim+clock(job.now)+runtime,{eval:true})
     worker = live
     let call = 0
     const replies = new Map<number,(value:any,error?:string)=>void>()
@@ -148,7 +153,7 @@ async function screen(job:Run): Promise<ScreenResult> {
                 case 'calendar': return (await once<{items:SessionDate[]}>('/pine-calendar?from='+a+'-01-01&to='+a+'-12-31',{signal:scope.signal})).items
                 case 'library': return (await read<{source:string}>('/pine-libraries/'+[a,b,String(c)].map(encodeURIComponent).join('/'),{signal:scope.signal})).source
                 case 'bars': return requested(a,b,await feed.loadRange!({symbol:a,timeframe:b},c))
-                case 'events': return loadPineEventDataset(a,b,c,d,job.date,once,scope.signal,a==='forecast'?Date.now():undefined)
+                case 'events': return loadPineEventDataset(a,b,c,d,job.date,once,scope.signal,a==='forecast'?job.now??Date.now():undefined)
                 case 'symbol': return indexSymbolInfo(a) ?? feed.lookupSymbolInfo(a)
                 case 'footprints': return footprints(a,b,c)
                 case 'seed': return loadPineSeedBars(a,b,job.date,once,scope.signal)
@@ -164,7 +169,7 @@ async function screen(job:Run): Promise<ScreenResult> {
     })
     live.postMessage({kind:'execute',source:job.source,instanceId:'screener',request:{
       mode:'static',bars,market:{symbol:ticker,timeframe:job.timeframe,symbolInfo},props:{},
-      inputs:job.inputs??{},requestLimit:job.requestLimit??40}})
+      inputs:job.inputs??{},requestLimit:job.requestLimit??40,...(rust&&job.now!==undefined?{now:job.now}:{})}})
     let timer: ReturnType<typeof setTimeout> | undefined
     const {model} = await Promise.race([calculated,new Promise<never>((_,reject)=>{
       timer = setTimeout(()=>reject(Error('Pine 執行逾時，已停止該腳本')),limitOf(job))

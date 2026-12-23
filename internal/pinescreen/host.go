@@ -36,6 +36,9 @@ type Job struct {
 	// Limit is the seconds the script may take on this stock, in place of the
 	// stock page's 120. Host.Limit must allow for it.
 	Limit int `json:"limit,omitempty"`
+	// Now is what time it is for the script (timenow), in milliseconds, to
+	// calculate a past run again. Zero is the clock's.
+	Now int64 `json:"now,omitempty"`
 }
 
 // Label is a text the chart shows on the last bar or to its right: a

@@ -1,0 +1,14 @@
+.pine-engine{margin-bottom:20px}
+.pine-engine fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.pine-engine legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pine-engine fieldset label{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.pine-engine fieldset label.selected{border-color:var(--accent)}
+.pine-engine fieldset input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.pine-engine fieldset b{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-weight:600}
+.pine-engine fieldset em{font-style:normal;font-weight:400;font-size:12px;color:var(--accent)}
+.pine-engine fieldset small{display:block;margin-top:4px;color:var(--muted);line-height:1.6}
+.pine-engine dl{display:grid;gap:6px;margin:16px 0 0}
+.pine-engine dl div{display:grid;grid-template-columns:120px 1fr;gap:12px}
+.pine-engine dt{color:var(--muted)}
+.pine-engine dd{margin:0}
+@media(max-width:560px){.pine-engine dl div{grid-template-columns:1fr;gap:2px}}
