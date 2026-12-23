@@ -403,9 +403,13 @@ func (s *Server) watchDelete(w http.ResponseWriter, r *http.Request) {
 func (s *Server) coverage(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	page := boundedInt(q.Get("page"), 1, 1, 100000)
-	rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(t) FROM(SELECT c.*,i.name,i.market,count(*) OVER() total_count
- FROM coverage c LEFT JOIN instruments i USING(symbol) WHERE ($1='' OR c.status=$1) AND ($2='' OR c.symbol=$2)
- ORDER BY checked_at DESC,symbol,dataset LIMIT 50 OFFSET $3)t`, q.Get("status"), q.Get("symbol"), (page-1)*50)
+	// The table has millions of rows: count(*) OVER() would write every one of
+	// them out before the page is cut, so the count is a query of its own.
+	rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(t) FROM(SELECT c.*,i.name,i.market,
+ (SELECT count(*) FROM coverage WHERE ($1='' OR status=$1) AND ($2='' OR symbol=$2)) total_count
+ FROM (SELECT * FROM coverage WHERE ($1='' OR status=$1) AND ($2='' OR symbol=$2)
+ ORDER BY checked_at DESC,symbol,dataset LIMIT 50 OFFSET $3) c LEFT JOIN instruments i USING(symbol)
+ ORDER BY c.checked_at DESC,c.symbol,c.dataset)t`, q.Get("status"), q.Get("symbol"), (page-1)*50)
 	if e != nil {
 		s.dbError(w, e)
 		return

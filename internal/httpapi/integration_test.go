@@ -516,6 +516,42 @@ func TestPostgresAuthAndWorkflow(t *testing.T) {
 		}
 		check(false)
 	})
+	t.Run("the coverage list counts every match and pages through it once", func(t *testing.T) {
+		if _, err := s.DB.Exec(ctx, `INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status,rows,message,checked_at)
+ SELECT '1293','fixture',day::date,day::date,'finmind',CASE WHEN n%3=0 THEN 'unavailable' ELSE 'fetched' END,n,'',now()+n*interval '1 second'
+ FROM generate_series(1,120) n, LATERAL (SELECT '2026-01-01'::date+n AS day) d`); err != nil {
+			t.Fatal(err)
+		}
+		list := func(query string) []map[string]any {
+			t.Helper()
+			code, out := request("GET", "/coverage?symbol=1293"+query, nil, false, "")
+			if code != 200 || len(out["summary"].([]any)) == 0 {
+				t.Fatal(code, out)
+			}
+			rows := []map[string]any{}
+			for _, x := range out["items"].([]any) {
+				rows = append(rows, x.(map[string]any))
+			}
+			return rows
+		}
+		seen, last := map[float64]bool{}, 121.0
+		for page, want := range []int{50, 50, 20, 0} {
+			rows := list(fmt.Sprintf("&page=%d", page+1))
+			if len(rows) != want {
+				t.Fatal("page", page+1, len(rows))
+			}
+			for _, row := range rows {
+				n := row["rows"].(float64)
+				if seen[n] || n >= last || row["total_count"] != 120.0 || row["name"] != "coverage fixture" || row["market"] != "emerging" {
+					t.Fatal("page", page+1, row)
+				}
+				seen[n], last = true, n
+			}
+		}
+		if rows := list("&status=unavailable"); len(rows) != 40 || rows[0]["total_count"] != 40.0 || rows[0]["rows"] != 120.0 {
+			t.Fatal("one status", len(rows), rows[0])
+		}
+	})
 	// Exercise the real screening/backtest workers and live quote routes during an
 	// active post-close gate. No background download is necessary for these users.
 	if _, err := s.DB.Exec(ctx, `INSERT INTO postclose_days(day,starts_at) VALUES(current_date,now()-interval '1 hour');
