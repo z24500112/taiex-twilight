@@ -369,7 +369,7 @@ func calculate(ctx context.Context, runner Runner, run Run, target Target, read 
 		// The process stopped under this stock: it starts again for one more try.
 		result, err = runner.Run(ctx, job, read)
 	}
-	out.notes.MS = result.MS
+	out.notes.MS, out.notes.Engine = result.MS, result.Engine
 	switch {
 	case err != nil:
 		out.failure = "Pine 執行環境異常：" + err.Error()

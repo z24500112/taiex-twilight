@@ -570,12 +570,20 @@ COPY testdata/pine-tv-taiwan-v6-* testdata/pine-site-taiwan-v6-* /testdata/
 COPY testdata/pine-taiwan-v6-looks-20261206-verdicts.json /testdata/
 COPY reports/pine-taiwan-v6-looks-legend.json /reports/
 COPY scripts/pine-v6-probe.cjs scripts/pine-v6-logs.cjs scripts/pine-v6-reports.mjs scripts/pine-tv-capture.js scripts/pine-tv-ingest.mjs scripts/pine-taiwan-v6-realtime.cjs /scripts/
+# The Rust Pine engine's source is part of the engine's source offer.
+COPY pine-rs/ /pine-rs/
 # The Pine script notification service runs the Pine engine on the server
 # whatever the pages offer: the engine's server files are built apart from the
 # web build, and a web build without the Pine workspace still carries the
 # engine's source and licences.
 RUN PINE_SERVER_OFFER=1 npm run build -- --mode "${WEB_BUILD_MODE}"
 RUN node --experimental-strip-types scripts/pine-server-build.mjs /src/pine-server
+
+# The Rust Pine engine of the Pine script notifications.
+FROM rust:1.90-slim-bookworm AS pine-rust
+WORKDIR /src
+COPY pine-rs/ ./
+RUN cargo build --release --locked -p pine-host && strip target/release/pine-host
 
 FROM golang:1.27.3-bookworm AS backend
 WORKDIR /src
@@ -602,6 +610,8 @@ COPY --from=frontend /src/dist /app/web/dist
 COPY --from=frontend /usr/local/bin/node /usr/local/bin/node
 # The Pine script notifications run it from here in every build.
 COPY --from=frontend /src/pine-server /app/pine
+# It calculates the scripts it is approved for (settings, 'pine-rust-engine').
+COPY --from=pine-rust /src/target/release/pine-host /app/pine/pine-host
 USER 10001:10001
 ENV DATA_DIR=/var/lib/twstock WEB_DIR=/app/web/dist PINE_DIR=/app/pine
 EXPOSE 8080

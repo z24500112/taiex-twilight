@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"github.com/redis/go-redis/v9"
 	"log"
@@ -441,8 +442,9 @@ func main() {
 		w := &pinenotify.Worker{S: s, Read: app.PineScreenReader(), Mail: app.PineNotifyMailer()}
 		if script := filepath.Join(dir, "pine-screen-host.cjs"); fileExists(script) {
 			node := env("PINE_NODE", "node")
-			host := func() *pinescreen.Host {
-				return &pinescreen.Host{Node: node, Script: script, Args: pinenotify.NodeArgs(ctx, node, dir), Limit: pinenotify.HostLimit}
+			host := func() *pinescreen.Pair { return pinenotify.NewHost(ctx, s, node, dir) }
+			if _, hash := pinenotify.FindRust(dir); hash != "" {
+				log.Printf("pine notify: Rust engine %.12s for the scripts approved for it", hash)
 			}
 			parallel, _ := strconv.Atoi(env("PINE_NOTIFY_PARALLEL", "4"))
 			for range min(max(parallel, 1), 16) {
@@ -459,6 +461,45 @@ func main() {
 		}
 		if e = w.Run(ctx); e != nil && ctx.Err() == nil {
 			log.Fatal(e)
+		}
+		return
+	}
+	if mode == "pine-notify-compare" {
+		// Calculates a finished run's stocks again in the Rust Pine engine and
+		// compares them with what the JavaScript engine gave. Writes nothing
+		// to the database; exits 1 unless every stock is the same.
+		//   twstock pine-notify-compare <run id> [-both] [-parallel <n>] [<symbol,...>]
+		flags := flag.NewFlagSet(mode, flag.ExitOnError)
+		both := flags.Bool("both", false, "run the JavaScript engine on every stock too")
+		parallel := flags.Int("parallel", 4, "stocks at once")
+		if len(os.Args) < 3 {
+			log.Fatal("用法：pine-notify-compare <執行編號> [-both] [-parallel <檔數>] [代號,...]")
+		}
+		id, e := strconv.ParseInt(os.Args[2], 10, 64)
+		if e != nil {
+			log.Fatal(e)
+		}
+		_ = flags.Parse(os.Args[3:])
+		var owner int64
+		if e = s.DB.QueryRow(ctx, `SELECT user_id FROM pine_notify_runs WHERE id=$1`, id).Scan(&owner); e != nil {
+			log.Fatal(e)
+		}
+		webDir := env("WEB_DIR", "web/dist")
+		app := &httpapi.Server{S: s, Redis: cache, Vault: vault, WebDir: webDir, PublicOrigin: env("PUBLIC_ORIGIN", "")}
+		reader, e := app.PineScreenReader()(ctx, owner)
+		if e != nil {
+			log.Fatal(e)
+		}
+		c := pinenotify.Comparison{S: s, Read: reader, Node: env("PINE_NODE", "node"), Dir: env("PINE_DIR", webDir), Parallel: min(max(*parallel, 1), 16), Both: *both, Out: os.Stdout}
+		if flags.NArg() > 0 {
+			c.Symbols = strings.Split(flags.Arg(0), ",")
+		}
+		same, e := c.Run(ctx, id)
+		if e != nil {
+			log.Fatal(e)
+		}
+		if !same {
+			os.Exit(1)
 		}
 		return
 	}

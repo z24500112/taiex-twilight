@@ -16,6 +16,9 @@
 //   in:  {kind:'analyze',id,source}
 //   in:  {kind:'prepare',id,source}            (the script's inputs, for the screener's settings)
 //   out: {kind:'analysis',id,...}                (see AnalysisResult)
+// Started with the path of the Rust engine (pine-rs/pine-host) as its
+// argument, the host runs every script in that process instead of the
+// worker, and answers only runs: no script is evaluated here.
 import {Worker} from 'node:worker_threads'
 import {existsSync,readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
@@ -30,6 +33,7 @@ import {footprintSource} from './pine-footprints.ts'
 import type {SessionDate} from './pine-periods.ts'
 import {lastBarLabels,type LastLabel} from './pine-last-labels.ts'
 import {serverRuntime} from './pine-server-runtime.ts'
+import {rustEngine,type EngineWorker} from './pine-rust-engine.ts'
 import type {MarkerAnalysis} from './pine-markers.ts'
 
 type Analyze = {kind:'analyze';id:number;source:string}
@@ -51,10 +55,11 @@ export type ScreenResult = {kind:'result';id:number;ms:number;error?:string;tick
 // then needs more than the page allows one chart.
 const runLimit = 120_000
 const limitOf = (job:Run) => job.limit ? Math.min(Math.max(job.limit,10),900)*1000 : runLimit
-const engine = readFileSync(join(__dirname,'pine-runtime.js'),'utf8')
+const rust = process.argv[2] || undefined
+const engine = rust ? '' : readFileSync(join(__dirname,'pine-runtime.js'),'utf8')
 // The server's engine keeps no history for variables a script never reads
 // back (src/pine-server-runtime.ts); as it is when that cannot be applied.
-const server = serverRuntime(engine)
+const server = rust ? {code:'',optimized:true} as ReturnType<typeof serverRuntime> : serverRuntime(engine)
 if (!server.optimized) process.stderr.write('Pine 引擎未套用伺服器優化：'+server.problem+'\n')
 const runtime = server.code
 // The reading of a script's texts (src/pine-markers-addon.ts), where installed.
@@ -99,7 +104,7 @@ async function screen(job:Run): Promise<ScreenResult> {
     return page.then(value => structuredClone(value) as T)
   }
   const feed = createPineFeed(job.date, once, scope.signal)
-  let worker: Worker | undefined
+  let worker: EngineWorker | undefined
   try {
     const info = indexSymbolInfo(job.symbol) ?? await feed.lookupSymbolInfo(job.symbol)
     let bars = await feed.load!({symbol:job.symbol,timeframe:job.timeframe,bars:job.bars} as never)
@@ -117,7 +122,7 @@ async function screen(job:Run): Promise<ScreenResult> {
     const symbolInfo = (feed.symbolInfo?.({symbol:job.symbol} as never) ?? info) as SymbolInfo
     const ticker = typeof symbolInfo.tickerid==='string' ? symbolInfo.tickerid : job.symbol
     const footprints = footprintSource(job.date, feed, once, scope.signal)
-    const live = new Worker(shim+runtime,{eval:true})
+    const live: EngineWorker = rust ? rustEngine(rust) : new Worker(shim+runtime,{eval:true})
     worker = live
     let call = 0
     const replies = new Map<number,(value:any,error?:string)=>void>()
@@ -128,7 +133,8 @@ async function screen(job:Run): Promise<ScreenResult> {
     })
     const calculated = new Promise<{model:any}>((resolve,reject) => {
       let model: any
-      live.on('error',reject)
+      // An engine that ends after its model leaves the questions below unanswered.
+      live.on('error',error => { reject(error); for (const reply of replies.values()) reply(undefined,error.message) })
       live.on('message',message => {
         switch (message.kind) {
           case 'model': model = message.value; break
@@ -294,7 +300,8 @@ createInterface({input:process.stdin}).on('line',line => {
   const message = JSON.parse(line)
   if (message.kind === 'data') answer(message)
   else if (message.kind === 'run') queue = queue.then(async () => {send(await screen(message))})
+  else if (rust) send({kind:message.kind==='analyze'?'analysis':'prepared',id:message.id,ms:0,error:'這個執行環境只計算腳本'})
   else if (message.kind === 'analyze') queue = queue.then(async () => {send(await analyze(message))})
   else if (message.kind === 'prepare') queue = queue.then(async () => {send(await prepareInputs(message))})
 }).on('close',()=>process.exit(0))
-send({kind:'ready',runtime:createHash('sha256').update(engine).digest('hex'),history_free:server.optimized})
+send({kind:'ready',runtime:createHash('sha256').update(rust ? readFileSync(rust) : engine).digest('hex'),history_free:server.optimized})

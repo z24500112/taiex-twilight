@@ -25,6 +25,8 @@ type Notes struct {
 	// The minute timeframes the script asked for and got no candles of.
 	MissingMinutes []string `json:"missing_minutes,omitempty"`
 	MS             int      `json:"ms,omitempty"`
+	// Engine is "rust" for a stock the Rust engine calculated.
+	Engine string `json:"engine,omitempty"`
 }
 
 // Run is one calculation of a notification for a trading day.

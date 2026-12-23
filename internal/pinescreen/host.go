@@ -82,6 +82,8 @@ type Candle struct {
 
 // Result is one stock's calculation: its last bar, or the script's error.
 type Result struct {
+	// "rust" for a run of the Rust engine (Pair).
+	Engine string          `json:"-"`
 	MS     int             `json:"ms"`
 	Error  string          `json:"error,omitempty"`
 	Ticker string          `json:"ticker,omitempty"`
@@ -110,6 +112,10 @@ type message struct {
 // use and again after it stops. It calculates one stock at a time.
 type Host struct {
 	Node, Script string
+	// Engine is the Rust Pine engine's program (pine-rs/pine-host), for a
+	// process that runs scripts in it instead of its JavaScript engine. Such
+	// a process only runs scripts: it reads neither inputs nor texts.
+	Engine string
 	// Args go to Node before the script, such as its permission flags.
 	Args []string
 	// Env is the process's environment. Nil passes only what Node needs to
@@ -144,7 +150,11 @@ func hostEnv() []string {
 }
 
 func (h *Host) start() error {
-	cmd := exec.Command(h.Node, append(append([]string{}, h.Args...), h.Script)...)
+	args := append(append([]string{}, h.Args...), h.Script)
+	if h.Engine != "" {
+		args = append(args, h.Engine)
+	}
+	cmd := exec.Command(h.Node, args...)
 	cmd.Env = h.Env
 	if cmd.Env == nil {
 		cmd.Env = hostEnv()
@@ -207,7 +217,8 @@ func (h *Host) Close() {
 	h.stop()
 }
 
-// Runtime is the sha256 of the pine-runtime.js the process loaded.
+// Runtime is the sha256 of the engine the process runs: the pine-runtime.js
+// it loaded, or the program Engine names.
 func (h *Host) Runtime() string {
 	h.mu.Lock()
 	defer h.mu.Unlock()

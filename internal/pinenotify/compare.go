@@ -1,0 +1,200 @@
+package pinenotify
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"io"
+	"slices"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/jackc/pgx/v5"
+	"twstock/internal/pinescreen"
+	"twstock/internal/store"
+)
+
+// Comparison calculates a finished run's stocks again in the Rust engine and
+// holds them against what the run kept, which the JavaScript engine
+// calculated. Where the two differ, or with Both, the JavaScript engine
+// calculates the stock again too, on the same data, and every number the
+// host reports is compared: the plots' last two values, the alerts, the
+// texts and the bars of each request. It writes nothing to the database.
+type Comparison struct {
+	S         *store.Store
+	Read      pinescreen.Reader
+	Node, Dir string
+	Parallel  int
+	// Only these stocks of the run; none means all.
+	Symbols []string
+	Both    bool
+	Out     io.Writer
+}
+
+type compared struct {
+	symbol, verdict, detail string
+	rust, js                int
+}
+
+// Verdicts of a stock, the first two of them good.
+const (
+	sameKept    = "same as kept"
+	sameNow     = "same as JavaScript now"
+	different   = "DIFFERENT"
+	unsupported = "not run by Rust"
+)
+
+// Run reports each stock that is not the same and then the counts; ok tells
+// whether every stock was.
+func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
+	run, err := LoadRun(ctx, c.S.DB, runID)
+	if err != nil {
+		return false, err
+	}
+	engine, hash := FindRust(c.Dir)
+	if hash == "" {
+		return false, fmt.Errorf("no Rust engine in %s", c.Dir)
+	}
+	type kept struct {
+		status, failure string
+		texts           []Text
+	}
+	stored := map[string]kept{}
+	rows, err := c.S.DB.Query(ctx, `SELECT symbol,status,error,labels FROM pine_notify_results WHERE run_id=$1`, runID)
+	if err != nil {
+		return false, err
+	}
+	var symbol string
+	var k kept
+	if _, err = pgx.ForEachRow(rows, []any{&symbol, &k.status, &k.failure, &k.texts}, func() error {
+		stored[symbol] = k
+		k.texts = nil
+		return nil
+	}); err != nil {
+		return false, err
+	}
+	targets := []Target{}
+	for _, t := range run.Symbols {
+		if _, done := stored[t.Symbol]; done && (len(c.Symbols) == 0 || slices.Contains(c.Symbols, t.Symbol)) {
+			targets = append(targets, t)
+		}
+	}
+	fmt.Fprintf(c.Out, "run %d of %s, %d stocks, Rust engine %.12s, script %.12s, %d at once\n", runID, run.Date, len(targets), hash, pinescreen.SourceHash(run.Source), c.Parallel)
+
+	work := make(chan Target)
+	done := make(chan compared)
+	var wg sync.WaitGroup
+	for range max(c.Parallel, 1) {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			script := NewHost(ctx, c.S, c.Node, c.Dir)
+			js := script.Host
+			rust := &pinescreen.Host{Node: c.Node, Script: js.Script, Engine: engine, Args: RustArgs(ctx, c.Node, c.Dir), Limit: HostLimit}
+			defer js.Close()
+			defer rust.Close()
+			for t := range work {
+				out := compared{symbol: t.Symbol}
+				mine := &recorder{Host: rust}
+				got := calculate(ctx, mine, run, t, c.Read)
+				out.rust = mine.result.MS
+				was := stored[t.Symbol]
+				same := got.status == was.status && got.failure == was.failure && slices.Equal(got.texts, was.texts)
+				if same {
+					out.verdict = sameKept
+				}
+				if c.Both || !same {
+					theirs := &recorder{Host: js}
+					calculate(ctx, theirs, run, t, c.Read)
+					out.js = theirs.result.MS
+					if what := unlike(mine.result, theirs.result); what == "" {
+						if !same {
+							out.verdict = sameNow
+						}
+					} else {
+						out.verdict, out.detail = different, what
+						if strings.HasPrefix(mine.result.Error, "not supported yet") {
+							out.verdict, out.detail = unsupported, mine.result.Error
+						}
+					}
+				}
+				done <- out
+			}
+		}()
+	}
+	go func() {
+		defer close(work)
+		for _, t := range targets {
+			select {
+			case work <- t:
+			case <-ctx.Done():
+				return
+			}
+		}
+	}()
+	go func() { wg.Wait(); close(done) }()
+	counts, total, slowest, both, rustBoth, jsBoth := map[string]int{}, 0, compared{}, 0, 0, 0
+	started := time.Now()
+	n := 0
+	for r := range done {
+		n++
+		counts[r.verdict]++
+		total += r.rust
+		if r.rust > slowest.rust {
+			slowest = r
+		}
+		if r.js > 0 {
+			both, rustBoth, jsBoth = both+1, rustBoth+r.rust, jsBoth+r.js
+		}
+		if r.verdict != sameKept {
+			fmt.Fprintf(c.Out, "%s %s %s\n", r.symbol, r.verdict, r.detail)
+		}
+		if n%100 == 0 {
+			fmt.Fprintf(c.Out, "%d/%d in %s: %v\n", n, len(targets), time.Since(started).Round(time.Second), counts)
+		}
+	}
+	if n == 0 {
+		return false, ctx.Err()
+	}
+	fmt.Fprintf(c.Out, "%d of %d stocks in %s: %v\nRust %d ms a stock, slowest %s %d ms\n", n, len(targets), time.Since(started).Round(time.Second), counts, total/n, slowest.symbol, slowest.rust)
+	if both > 0 {
+		fmt.Fprintf(c.Out, "on the %d stocks of both engines: Rust %d ms, JavaScript %d ms a stock\n", both, rustBoth/both, jsBoth/both)
+	}
+	return n == len(targets) && counts[sameKept]+counts[sameNow] == n, ctx.Err()
+}
+
+// recorder keeps the whole result calculate() reads its texts from.
+type recorder struct {
+	*pinescreen.Host
+	result pinescreen.Result
+}
+
+func (r *recorder) Run(ctx context.Context, job pinescreen.Job, read pinescreen.Reader) (pinescreen.Result, error) {
+	result, err := r.Host.Run(ctx, job, read)
+	r.result = result
+	if err != nil {
+		r.result.Error = err.Error()
+	}
+	return result, err
+}
+
+// unlike names the parts in which two results are not the same.
+func unlike(a, b pinescreen.Result) string {
+	parts := []struct {
+		name string
+		a, b any
+	}{
+		{"error", a.Error, b.Error}, {"bars", []any{a.Ticker, a.Time, a.Bars, a.Bar, a.PreviousBar}, []any{b.Ticker, b.Time, b.Bars, b.Bar, b.PreviousBar}},
+		{"format", a.Format, b.Format}, {"plots", a.Plots, b.Plots}, {"alerts", a.Alerts, b.Alerts}, {"labels", a.Labels, b.Labels}, {"requests", a.Requests, b.Requests},
+	}
+	names := []string{}
+	for _, p := range parts {
+		x, _ := json.Marshal(p.a)
+		y, _ := json.Marshal(p.b)
+		if string(x) != string(y) {
+			names = append(names, p.name)
+		}
+	}
+	return strings.Join(names, ", ")
+}
