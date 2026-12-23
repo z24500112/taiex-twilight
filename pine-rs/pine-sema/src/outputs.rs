@@ -170,7 +170,7 @@ pub(crate) fn drawing_constant(name: &str) -> Option<(&'static str, &'static str
 
 /// What a parameter accepts.
 #[derive(Clone, Copy, PartialEq, Debug)]
-enum Kind {
+pub(crate) enum Kind {
     /// int, float or na.
     Number,
     /// int, float, bool or na (a plotted value).
@@ -193,6 +193,8 @@ enum Kind {
     Display,
     /// A label (or na).
     Label,
+    /// A table (or na).
+    Table,
     /// A plot or hline variable.
     Plot,
 }
@@ -471,6 +473,7 @@ pub fn has_effect(name: &str) -> bool {
         return false;
     }
     name.starts_with("label.")
+        || name.starts_with("table.")
         || matches!(
             name,
             "plotshape"
@@ -521,18 +524,39 @@ impl Lowering {
         passing: ArgParam,
         pos: Pos,
     ) -> Result<Expr, CompileError> {
+        let _ = pos;
+        self.drawing_argument(function, param, kind, value, cx, Some(passing))
+    }
+
+    /// `passing`: how the argument is recorded; `None`: a plain value in
+    /// place, of a method's call.
+    pub(crate) fn drawing_argument(
+        &mut self,
+        function: &str,
+        param: &str,
+        kind: Kind,
+        value: &ast::Expr,
+        cx: Cx,
+        passing: Option<ArgParam>,
+    ) -> Result<Expr, CompileError> {
+        let pos = value.pos;
         let bad = |what: &str| unsupported(format!("{function}({param}=) {what}"), pos);
         let node = value.pinets_node();
-        let (e, ty) = self.ordered_argument(&reassociate(value), cx, passing)?;
+        let written = reassociate(value);
+        let (e, ty) = match passing {
+            Some(passing) => self.ordered_argument(&written, cx, passing)?,
+            None => self.expr(&written, cx)?,
+        };
         let ok = match kind {
             Kind::Number => matches!(ty, Ty::Int | Ty::Float | Ty::Na),
             Kind::Value => matches!(ty, Ty::Int | Ty::Float | Ty::Bool | Ty::Na),
             // `plot(lb)` takes the label's own style.
-            Kind::Any => !matches!(ty, Ty::Display | Ty::Label),
+            Kind::Any => !matches!(ty, Ty::Display | Ty::Label | Ty::Table),
             Kind::Condition => ty == Ty::Bool,
             Kind::Text => matches!(ty, Ty::Str | Ty::Na),
             Kind::Color => matches!(ty, Ty::Color | Ty::Str | Ty::Na),
             Kind::Label => matches!(ty, Ty::Label | Ty::Na),
+            Kind::Table => matches!(ty, Ty::Table | Ty::Na),
             Kind::Plot => matches!(&node.kind, ExprKind::Ident { .. }) && ty == Ty::Plot,
             Kind::Constant => matches!(ty, Ty::Str | Ty::Na),
             Kind::Size => ty == Ty::Str || ty.is_numeric(),
@@ -669,6 +693,9 @@ impl Lowering {
         cx: Cx,
         statement: bool,
     ) -> Result<Option<Lowered>, CompileError> {
+        if let Some(method) = name.strip_prefix("table.") {
+            return self.table_call(e, method, args, cx, statement).map(Some);
+        }
         if !name.starts_with("label.") {
             return Ok(None);
         }
@@ -731,22 +758,25 @@ impl Lowering {
             }
             return Ok(None);
         };
-        let name = callee_name(callee);
-        if !matches!(name.as_deref(), Some("label.new" | "label.copy")) || self.hides("label") {
+        let name = callee_name(callee).unwrap_or_default();
+        let space = name.split('.').next().unwrap_or("");
+        if !is_factory(&name) || self.hides(space) {
             if factory_inside(init, false) {
                 return Err(unsupported(
-                    "label.new()/label.copy() inside a var initialiser",
+                    "a drawing made inside a var initialiser",
                     init.pos,
                 ));
             }
             return Ok(None);
         }
-        let name = name.unwrap_or_default();
         if args.iter().any(|a| factory_inside(&a.value, false)) {
             return Err(unsupported(
-                "label.new()/label.copy() inside a var initialiser",
+                "a drawing made inside a var initialiser",
                 init.pos,
             ));
+        }
+        if name == "table.new" {
+            return self.table_thunk(init, args).map(Some);
         }
         let (params, f, ty) = label_function(&name).expect("a label factory");
         if name == "label.copy" && (args.len() != 1 || args[0].name.is_some()) {
@@ -840,11 +870,17 @@ impl Lowering {
         let ExprKind::Member { object, property } = &callee.pinets_node().kind else {
             return false;
         };
+        let space = |space: &str| {
+            matches!(&object.pinets_node().kind,
+                ExprKind::Ident { name, .. } if name == space && !self.hides(name))
+        };
+        if crate::tables::is_void(property) && (space("table") || self.table_receiver(object)) {
+            return true;
+        }
         if property != "delete" && !property.starts_with("set_") {
             return false;
         }
-        let namespace = matches!(&object.pinets_node().kind,
-            ExprKind::Ident { name, .. } if name == "label" && !self.hides(name));
+        let namespace = space("label");
         namespace || self.label_receiver(object, property).is_some()
     }
 
@@ -1015,6 +1051,12 @@ impl Lowering {
         let ExprKind::Call { callee, args, .. } = &e.kind else {
             return Ok(false);
         };
+        if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
+            if let Some(call) = self.table_method(object, property, args, e.pos, true)? {
+                self.finish(StmtKind::Expr(call), line, body);
+                return Ok(true);
+            }
+        }
         let Some(name) = callee_name(callee) else {
             // `lb.set_x(...)` on a label variable.
             if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
@@ -1051,6 +1093,11 @@ impl Lowering {
     }
 }
 
+/// `FACTORY_METHODS`: a `var` initialiser wraps these calls in a thunk.
+fn is_factory(name: &str) -> bool {
+    matches!(name, "label.new" | "label.copy" | "table.new")
+}
+
 /// `label.all.size()`'s value: the live labels.
 fn label_all_size(
     state: &mut pine_vm::State,
@@ -1067,11 +1114,7 @@ fn factory_inside(e: &ast::Expr, lazy: bool) -> bool {
     let e = e.pinets_node();
     match &e.kind {
         ExprKind::Call { callee, args, .. } => {
-            let own = !lazy
-                && matches!(
-                    callee_name(callee).as_deref(),
-                    Some("label.new" | "label.copy")
-                );
+            let own = !lazy && callee_name(callee).is_some_and(|n| is_factory(&n));
             own || args.iter().any(|a| factory_inside(&a.value, lazy))
         }
         ExprKind::Ternary {
@@ -1107,12 +1150,7 @@ fn contains_factory(e: &ast::Expr) -> bool {
     let mut found = false;
     crate::walk::expression(e, &mut |x| {
         if let ExprKind::Call { callee, .. } = &x.kind {
-            if matches!(
-                callee_name(callee).as_deref(),
-                Some("label.new" | "label.copy")
-            ) {
-                found = true;
-            }
+            found |= callee_name(callee).is_some_and(|n| is_factory(&n));
         }
     });
     found

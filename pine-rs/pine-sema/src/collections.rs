@@ -121,7 +121,7 @@ pub(crate) fn from_int_sites(stmts: &[ast::Stmt]) -> HashSet<(u32, i32)> {
         sites: HashSet::new(),
         zero: HashMap::new(),
     };
-    pj.stmts(stmts);
+    pj.stmts(stmts, false);
     pj.sites
 }
 
@@ -147,19 +147,52 @@ impl Pj {
         self.set(name, hx(v, v));
     }
 
-    fn stmts(&mut self, stmts: &[ast::Stmt]) {
-        for s in stmts {
-            self.stmt(s);
+    /// `tail`: the value of the last one is used (a function's, the branch
+    /// of a declaration's `if`).
+    fn stmts(&mut self, stmts: &[ast::Stmt], tail: bool) {
+        for (i, s) in stmts.iter().enumerate() {
+            self.stmt(s, tail && i + 1 == stmts.len());
         }
     }
 
-    fn stmt(&mut self, s: &ast::Stmt) {
+    /// PineTS visits the arguments of a call and the object of its callee,
+    /// not a function called where it is written: what is inside
+    /// `(() => {…})()` is not seen at all ([`Pj::expr`]). An `if`, a `while`,
+    /// a `for` and a `switch` without a discriminant are JavaScript
+    /// statements where nothing reads their value.
+    fn stmt(&mut self, s: &ast::Stmt, tail: bool) {
         match &s.kind {
-            AstStmt::Expr(e) => {
-                self.expr(e);
-            }
+            AstStmt::Expr(e) => match &e.pinets_node().kind {
+                ExprKind::Switch(sw) if sw.discriminant.is_none() && !tail => {
+                    for c in &sw.cases {
+                        if let Some(t) = &c.test {
+                            self.expr(t);
+                        }
+                        self.stmts(&c.body, false);
+                    }
+                }
+                _ => {
+                    self.expr(e);
+                }
+            },
             AstStmt::VarDecl(d) => {
                 for x in &d.declarators {
+                    // `x = NaN; if (c) {…; x = v} else {…}`.
+                    if let ExprKind::If(ifx) = &x.init.pinets_node().kind {
+                        if crate::lower::needs_iife(ifx) {
+                            self.set(&x.name.text, IntNess::Not);
+                            self.expr(&ifx.test);
+                            self.stmts(&ifx.then, true);
+                            match &ifx.otherwise {
+                                Some(ElseExpr::If(e)) => {
+                                    self.expr(e);
+                                }
+                                Some(ElseExpr::Block(b)) => self.stmts(b, true),
+                                None => {}
+                            }
+                            continue;
+                        }
+                    }
                     let mut p = self.expr(&x.init);
                     if p == IntNess::Const
                         && (x.mode != DeclMode::Plain || self.assigned.contains(&x.name.text))
@@ -189,13 +222,14 @@ impl Pj {
                 let body = crate::func::flatten(&f.body);
                 let mut last = IntNess::Not;
                 for (i, st) in body.iter().enumerate() {
-                    if i + 1 == body.len() {
+                    let tail = i + 1 == body.len();
+                    if tail {
                         if let AstStmt::Expr(e) = &st.kind {
                             last = self.expr(e);
                             continue;
                         }
                     }
-                    self.stmt(st);
+                    self.stmt(st, tail);
                 }
                 self.stack.pop();
                 if f.params.is_empty() {
@@ -207,37 +241,37 @@ impl Pj {
                     self.zero.insert(name.clone(), int);
                 }
             }
-            AstStmt::If(i) => self.if_stmt(i),
-            AstStmt::ForRange(f) => self.for_range(f),
-            AstStmt::ForIn(f) => self.for_in(f),
+            AstStmt::If(i) => self.if_stmt(i, tail),
+            AstStmt::ForRange(f) => self.for_range(f, tail),
+            AstStmt::ForIn(f) => self.for_in(f, tail),
             AstStmt::While(w) => {
                 self.expr(&w.test);
-                self.stmts(&w.body);
+                self.stmts(&w.body, tail);
             }
             AstStmt::Once(o) => {
                 if let Some(t) = &o.test {
                     self.expr(t);
                 }
-                self.stmts(&o.body);
+                self.stmts(&o.body, false);
             }
-            AstStmt::Sequence(items) => self.stmts(items),
+            AstStmt::Sequence(items) => self.stmts(items, tail),
             _ => {}
         }
     }
 
-    fn if_stmt(&mut self, i: &ast::IfStmt) {
+    fn if_stmt(&mut self, i: &ast::IfStmt, tail: bool) {
         self.expr(&i.test);
-        self.stmts(&i.then);
+        self.stmts(&i.then, tail);
         match i.otherwise.as_deref() {
-            Some(Else::If(inner)) => self.if_stmt(inner),
-            Some(Else::Block(b)) => self.stmts(b),
+            Some(Else::If(inner)) => self.if_stmt(inner, tail),
+            Some(Else::Block(b)) => self.stmts(b, tail),
             None => {}
         }
     }
 
     /// `for (let i = from; i <= to; i++)`: the counter is assigned, so a
     /// constant start makes it an int.
-    fn for_range(&mut self, f: &ast::ForRange) {
+    fn for_range(&mut self, f: &ast::ForRange, tail: bool) {
         let mut p = self.expr(&f.from);
         if p == IntNess::Const {
             p = IntNess::Int;
@@ -247,15 +281,15 @@ impl Pj {
         if let Some(s) = &f.step {
             self.expr(s);
         }
-        self.stmts(&f.body);
+        self.stmts(&f.body, tail);
     }
 
-    fn for_in(&mut self, f: &ast::ForIn) {
+    fn for_in(&mut self, f: &ast::ForIn, tail: bool) {
         if let ForTarget::Name(n) = &f.target {
             self.set(&n.text, IntNess::Not);
         }
         self.expr(&f.iterable);
-        self.stmts(&f.body);
+        self.stmts(&f.body, tail);
     }
 
     fn expr(&mut self, e: &ast::Expr) -> IntNess {
@@ -359,48 +393,31 @@ impl Pj {
                 }
                 IntNess::Not
             }
-            ExprKind::If(ifx) => {
-                self.if_expr(ifx);
-                IntNess::Not
+            // `test ? a : b`; without an `else`, `null` or `false`.
+            ExprKind::If(ifx) if !crate::lower::needs_iife(ifx) => {
+                self.expr(&ifx.test);
+                let a = self.branch(&ifx.then);
+                let b = match &ifx.otherwise {
+                    Some(ElseExpr::If(e)) => self.expr(e),
+                    Some(ElseExpr::Block(b)) => self.branch(b),
+                    None => IntNess::Not,
+                };
+                hx(a, b)
             }
-            ExprKind::Switch(sw) => {
-                if let Some(d) = &sw.discriminant {
-                    self.expr(d);
-                }
-                for c in &sw.cases {
-                    if let Some(t) = &c.test {
-                        self.expr(t);
-                    }
-                    self.stmts(&c.body);
-                }
-                IntNess::Not
-            }
-            ExprKind::ForRange(f) => {
-                self.for_range(f);
-                IntNess::Not
-            }
-            ExprKind::ForIn(f) => {
-                self.for_in(f);
-                IntNess::Not
-            }
-            ExprKind::While(w) => {
-                self.expr(&w.test);
-                self.stmts(&w.body);
-                IntNess::Not
-            }
+            // Any other `if`, a `switch` and a loop used as a value are
+            // `(() => {…})()`.
             _ => IntNess::Not,
         }
     }
 
-    fn if_expr(&mut self, ifx: &ast::IfExpr) {
-        self.expr(&ifx.test);
-        self.stmts(&ifx.then);
-        match &ifx.otherwise {
-            Some(ElseExpr::If(x)) => {
-                self.expr(x);
+    /// The one expression of a branch.
+    fn branch(&mut self, stmts: &[ast::Stmt]) -> IntNess {
+        match crate::lower::single_value(stmts) {
+            Some(e) => self.expr(e),
+            None => {
+                self.stmts(stmts, true);
+                IntNess::Not
             }
-            Some(ElseExpr::Block(b)) => self.stmts(b),
-            None => {}
         }
     }
 }
@@ -505,28 +522,34 @@ pub(crate) fn map_annotation(text: &str) -> Option<(Elem, Elem)> {
     Some((Elem::from_name(k.trim())?, Elem::from_name(v.trim())?))
 }
 
-/// The names the transformer types `array` or `map` (by name, over the
-/// whole script; a later declaration of another collection kind wins).
+/// The names the transformer types `array`, `map` or `matrix`: by name, over
+/// the whole script. The last declaration that gives a type wins, wherever it
+/// stands: a constructor, or an annotation of any type but the script's own
+/// (`var float m = 0.0` in one function takes the check from `m.put(…)` in
+/// another above it).
 pub(crate) fn static_arrays(stmts: &[ast::Stmt]) -> HashMap<String, &'static str> {
     let mut out = HashMap::new();
     crate::walk::statements(stmts, &mut |s| {
         if let AstStmt::VarDecl(d) = &s.kind {
             for x in &d.declarators {
-                let typed = x.ty.as_deref().and_then(|t| {
-                    let t = t.trim();
-                    if t.ends_with("[]") {
-                        return Some("array");
-                    }
-                    match t.split('<').next().unwrap_or("").split_whitespace().last() {
-                        Some("array") => Some("array"),
-                        Some("map") => Some("map"),
-                        Some("matrix") => Some("matrix"),
-                        _ => None,
-                    }
-                });
-                if let Some(kind) = typed.or_else(|| constructs(&x.init)) {
-                    out.insert(x.name.text.clone(), kind);
+                let name = &x.name.text;
+                if let Some(kind) = constructs(&x.init) {
+                    out.insert(name.clone(), kind);
                 }
+                let Some(t) = x.ty.as_deref().map(str::trim) else {
+                    continue;
+                };
+                if t.is_empty() || t.starts_with(|c: char| c.is_ascii_uppercase()) {
+                    continue;
+                }
+                let last = t.split('<').next().unwrap_or("");
+                match last.split_whitespace().last() {
+                    _ if t.ends_with("[]") => out.insert(name.clone(), "array"),
+                    Some("array") => out.insert(name.clone(), "array"),
+                    Some("map") => out.insert(name.clone(), "map"),
+                    Some("matrix") => out.insert(name.clone(), "matrix"),
+                    _ => out.remove(name),
+                };
             }
         }
     });
@@ -568,7 +591,46 @@ fn is_method(m: &str) -> bool {
     !(m == "new" || m.starts_with("new_") || m == "from" || m == "__from_int")
 }
 
+/// The key an object's name is learnt under ([`Lowering::learn_object`]).
+fn object_key(name: &str) -> String {
+    format!("object {name}")
+}
+
 impl Lowering {
+    /// `markVariableAsUdtInstance`: a name declared as an object of the script's
+    /// types is one everywhere, before what else a declaration of it may say. By
+    /// its annotation or its value: `T.new(…)`, `T.copy(…)`, a call of a function
+    /// that gives one, a `?:` of these; not an element, a field or a request's.
+    pub(crate) fn learn_object(&mut self, d: &ast::Declarator) {
+        let Some(ty @ Ty::Udt(_)) = self.lookup(&d.name.text).map(|b| b.ty()) else {
+            return;
+        };
+        let annotated =
+            d.ty.as_deref()
+                .is_some_and(|t| matches!(self.annotation_ty(t), Some(Ty::Udt(_))));
+        if annotated || self.gives_object(&d.init) {
+            self.learnt.insert(object_key(&d.name.text), ty);
+        }
+    }
+
+    fn gives_object(&self, e: &ast::Expr) -> bool {
+        match &e.pinets_node().kind {
+            ExprKind::Call { callee, .. } => match &callee.pinets_node().kind {
+                ExprKind::Ident { .. } => true,
+                ExprKind::Member { object, property } => {
+                    matches!(property.as_str(), "new" | "copy")
+                        && matches!(&object.pinets_node().kind, ExprKind::Ident { name, .. }
+                            if self.udts.by_name.contains_key(name))
+                }
+                _ => false,
+            },
+            ExprKind::Ternary {
+                then, otherwise, ..
+            } => self.gives_object(then) && self.gives_object(otherwise),
+            _ => false,
+        }
+    }
+
     /// `id.method(args)` on a name holding an array: in place, the
     /// receiver checked first (or `?.method?.()` for a receiver the
     /// transformer does not type), the arguments as values.
@@ -688,7 +750,8 @@ impl Lowering {
         } else {
             def.f
         };
-        let optional = self.static_arrays.get(name) != Some(&kind);
+        let optional = self.static_arrays.get(name) != Some(&kind)
+            || self.known.contains_key(&object_key(name));
         // A user method of this name: the transformer may dispatch an
         // untyped receiver's call at run time (`$.callMethod`), and calls
         // it on an array of objects (`$M_last$overload1`, probe).
@@ -1123,7 +1186,7 @@ pub(crate) fn element_fits(receiver: Option<Ty>, ty: Ty) -> bool {
         Some(Ty::Matrix(e)) => matrix_value_fits(e, ty),
         Some(Ty::Array(Elem::Udt(id))) => matches!(ty, Ty::Na) || ty == Ty::Udt(id),
         Some(Ty::Array(Elem::Label)) => matches!(ty, Ty::Label | Ty::Na),
-        Some(Ty::Array(_)) => !matches!(ty, Ty::Udt(_) | Ty::Label),
+        Some(Ty::Array(_)) => !matches!(ty, Ty::Udt(_) | Ty::Label | Ty::Table),
         _ => true,
     }
 }

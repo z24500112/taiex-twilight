@@ -153,7 +153,6 @@ fn refused_with_a_position() {
             "\"dividends.future_amount\" at 3:6",
         ),
         ("import a/b/1\nplot(close)", "libraries at 3:1"),
-        ("plot(timenow)", "the name \"timenow\" at 3:6"),
         (
             "x = close[1]\nclose = 5\nplot(x)",
             "\"close\" with another meaning beside it at 3:5",

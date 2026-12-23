@@ -21,9 +21,9 @@ use pine_syntax::ast;
 use pine_vm::ir::{Declaration, Setting};
 use pine_vm::Program;
 
-mod awaits;
 mod collections;
 mod control;
+mod cut;
 mod dead;
 mod fallible;
 pub mod front;
@@ -37,6 +37,7 @@ mod request;
 mod settings;
 mod slices;
 mod ta;
+mod tables;
 mod udt;
 mod walk;
 
@@ -140,11 +141,9 @@ pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileEr
         assert!(differs.is_empty(), "history of {differs:?}");
     }
     slices::check(&lowered)?;
-    awaits::mark(&mut lowered)?;
-    dead::remove_dead_code(&mut lowered, dead::Mode::Chart, &[]);
-    if let Some(f) = dead::lost_frame(&lowered) {
-        return Err(slices::lost(f));
-    }
+    slices::unseen(&lowered)?;
+    let marked = dead::marked(&lowered, u32::MAX);
+    dead::remove_dead_code(&mut lowered, dead::Mode::Chart, &[], &[], &marked);
     // `requirePinePlotLimit` (`web/src/pine-plot-budget.ts`).
     if front.plot_count > PLOT_LIMIT {
         return Err(CompileError::Error(format!(
@@ -171,9 +170,6 @@ pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileEr
         };
         if lowered.decl.setting("dynamic_requests") == Some(&Setting::Bool(false)) {
             return refused("request.security() with dynamic_requests = false");
-        }
-        if matches!(lowered.decl.setting("calc_bars_count"), Some(Setting::Num(n)) if *n > 0.0) {
-            return refused("request.security() with calc_bars_count");
         }
         slices::build(&mut lowered, options, &slices::words(&tree.body))?;
     }
@@ -229,7 +225,7 @@ fn rules_first(body: &[ast::Stmt], error: CompileError) -> CompileError {
                 request = request.or(Some(e.pos));
             }
         }
-        ast::ExprKind::Ident { name, .. } => draws |= name == "label",
+        ast::ExprKind::Ident { name, .. } => draws |= matches!(name.as_str(), "label" | "table"),
         _ => {}
     });
     match request {

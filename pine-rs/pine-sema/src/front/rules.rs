@@ -93,6 +93,18 @@ struct Rules<'t> {
     guessed: bool,
 }
 
+/// The parameters of `request.security()`.
+const REQUEST: &[&str] = &[
+    "symbol",
+    "timeframe",
+    "expression",
+    "gaps",
+    "lookahead",
+    "ignore_invalid_symbol",
+    "currency",
+    "calc_bars_count",
+];
+
 pub fn check(t: &Tree) -> Result<(), Fail> {
     let mut r = Rules {
         t,
@@ -658,8 +670,10 @@ impl Rules<'_> {
         };
         let global = sites(&self.global_sites);
         let own: Vec<_> = self.functions.iter().map(|f| sites(&f.sites)).collect();
-        let looped = |s: &(Id, ScopeId)| !self.scopes[s.1].loops.is_empty();
-        if !global.iter().chain(own.iter().flatten()).any(looped) {
+        let checked = |s: &(Id, ScopeId)| {
+            !self.scopes[s.1].loops.is_empty() || self.negative_count(s.0, s.1).is_some()
+        };
+        if !global.iter().chain(own.iter().flatten()).any(checked) {
             return Ok(());
         }
         let mut seen = HashSet::new();
@@ -717,8 +731,18 @@ impl Rules<'_> {
                 }
                 continue;
             }
-            let names = ["symbol", "timeframe", "expression"];
-            let Some(value) = argument(self.t, *id, &names, "expression") else {
+            if let Some(count) = self.negative_count(*id, *scope) {
+                if self.mentions_drawing() {
+                    let at = self.t.start_pos(*id).unwrap_or_default();
+                    let what = "a negative calc_bars_count in a script with drawings";
+                    return Err(Fail::Unsupported(what.into(), at));
+                }
+                return type_error(
+                    "The \"request.security()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)".into(),
+                    self.t[count].argument_start,
+                );
+            }
+            let Some(value) = argument(self.t, *id, REQUEST, "expression") else {
                 continue;
             };
             self.guessed = false;
@@ -737,6 +761,16 @@ impl Rules<'_> {
             )));
         }
         Ok(())
+    }
+
+    /// The `calc_bars_count` of a request where it is a negative constant.
+    fn negative_count(&self, id: Id, scope: ScopeId) -> Option<Id> {
+        if !self.is_request(id) {
+            return None;
+        }
+        let count = argument(self.t, id, REQUEST, "calc_bars_count")?;
+        let value = self.folded(count, scope)?.int()?;
+        (value < 0.0).then_some(count)
     }
 
     fn mentions_drawing(&self) -> bool {

@@ -20,7 +20,7 @@ use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
 use pine_std::catalogue::{Accepts, FunctionDef, Returns, Schedule};
-use pine_std::Ty;
+use pine_std::{projection, Ty};
 use pine_syntax::ast::{
     self, AssignOp, BinaryOp, DeclMode, ExprKind, Pos, StmtKind as AstStmt, UnaryOp,
 };
@@ -127,6 +127,16 @@ pub(crate) const PRICE_SERIES: &[&str] = &[
 /// `time`, `dayofmonth`, ...: helper objects, read as `x.__value`.
 pub(crate) fn is_helper(name: &str) -> bool {
     BuiltinSeries::from_name(name).is_some_and(BuiltinSeries::is_helper)
+}
+
+/// `time(…)`, `time_close(…)`: they take their arguments by type
+/// (`pine-std/src/projection.rs`).
+fn is_clock(name: &str) -> bool {
+    matches!(name, "time" | "time_close")
+}
+
+fn clock_parameter(name: &str) -> Option<&'static &'static str> {
+    projection::PARAMETERS.iter().find(|p| **p == name)
 }
 
 /// How a call passes an argument written `x[n]` (DESIGN.md §1.4): the
@@ -291,7 +301,7 @@ pub struct Lowering {
     pub(crate) scopes: Vec<Scope>,
     pub(crate) scope_serial: u32,
     /// Variable types from the previous pass (assignments widen them).
-    known: HashMap<String, Ty>,
+    pub(crate) known: HashMap<String, Ty>,
     /// Types learnt in this pass.
     pub(crate) learnt: HashMap<String, Ty>,
     pub(crate) slots: Vec<SlotInfo>,
@@ -339,9 +349,8 @@ pub struct Lowering {
     pub(crate) redirected_records: Option<Vec<Step>>,
     /// Records are refused (loop headers, `while` conditions).
     pub(crate) no_records: bool,
-    /// Lowering the header of a `for`: a user function is called there without
-    /// a path of its own (§4 T173).
-    pub(crate) in_bounds: bool,
+    /// Lowering the condition of a `while`.
+    pub(crate) loop_test: bool,
     /// Inside a loop body (not crossing an IIFE): `break`/`continue` allowed.
     pub(crate) in_loop: bool,
     /// Element types of the tuple literals of the tuple declaration being
@@ -416,13 +425,11 @@ pub struct Lowering {
     pub(crate) shared_ta: HashMap<&'static str, u32>,
     /// The sites of `request.security()` (`request.rs`).
     pub(crate) requests: Vec<pine_vm::ir::RequestSite>,
-    /// Lowering the arguments of a request.
-    pub(crate) in_request: bool,
+    /// How many operands of requests what is being lowered stands in.
+    pub(crate) in_operands: u32,
     /// The requests made so far in the block being lowered and in those
     /// around it, by what they ask for (`request.rs`).
     pub(crate) made: Vec<HashMap<String, crate::request::Made>>,
-    /// Inside the arguments of calls evaluated lazily.
-    pub(crate) lazy_calls: u32,
     /// The script names a drawing somewhere (`label`, `line`, ...).
     pub(crate) drawings: bool,
     /// An argument that may fail (or be seen) is lowered but still stands in
@@ -455,9 +462,8 @@ impl Lowering {
             ta_states: 0,
             shared_ta: HashMap::new(),
             requests: Vec::new(),
-            in_request: false,
+            in_operands: 0,
             made: vec![HashMap::new()],
-            lazy_calls: 0,
             drawings: false,
             loose: false,
             scopes: Vec::new(),
@@ -487,7 +493,7 @@ impl Lowering {
             string_vars: HashMap::new(),
             redirected_records: None,
             no_records: false,
-            in_bounds: false,
+            loop_test: false,
             in_loop: false,
             tuple_types: None,
             once_count: 0,
@@ -589,7 +595,7 @@ impl Lowering {
             declared,
             functions,
             calls,
-            bounds: self.funcs.bounds(),
+            unseen: std::mem::take(&mut self.funcs.unseen),
             types: std::mem::take(&mut self.udts.infos),
             ta_states: self.ta_states,
             requests: std::mem::take(&mut self.requests),
@@ -793,6 +799,7 @@ impl Lowering {
             AstStmt::VarDecl(decl) => {
                 for d in &decl.declarators {
                     self.declaration(d, stmt.line, body)?;
+                    self.learn_object(d);
                 }
                 Ok(())
             }
@@ -1727,7 +1734,9 @@ impl Lowering {
                 | "timeframe.in_seconds"
         ) || name.starts_with("array.")
             || name.starts_with("map.")
-            || name.starts_with("matrix.");
+            || name.starts_with("matrix.")
+            || name.starts_with("table.cell")
+            || name == "table.clear";
         let frame = (framed && self.frames_on).then(|| self.source_frame(line));
         self.sites.push(CallSite {
             name: Rc::from(name),
@@ -2038,13 +2047,7 @@ impl Lowering {
                     ty,
                 )
             }
-            ExprKind::Call { callee, args, .. } => {
-                let lazily = u32::from(cx.lazy && !self.is_security(callee));
-                self.lazy_calls += lazily;
-                let lowered = self.call(e, callee, args, cx);
-                self.lazy_calls -= lazily;
-                lowered?
-            }
+            ExprKind::Call { callee, args, .. } => self.call(e, callee, args, cx)?,
             ExprKind::Index { object, index } => self.index(object, index, e.pos, cx, None)?,
             ExprKind::If(ifx) if !needs_iife(ifx) => {
                 let v = self.if_value(ifx, e.pos, cx, false)?;
@@ -2213,6 +2216,10 @@ impl Lowering {
                 },
                 ty,
             ));
+        }
+        // `timenow` of `$.pine`: a number.
+        if name == pine_std::environment::NOW {
+            return Ok((Expr::Env(self.environment(name)), Ty::Int));
         }
         Err(unsupported(format!("the name \"{name}\""), pos))
     }
@@ -2946,7 +2953,7 @@ impl Lowering {
             return Err(unsupported(format!("calling the variable \"{name}\""), pos));
         }
         if self.is_security(callee) {
-            return self.security_value(e, args, cx);
+            return self.security_value(e, args);
         }
         if let Some(target) = self.user_target(e, &name) {
             let call = self.user_call(e, target, args, cx)?;
@@ -3110,7 +3117,13 @@ impl Lowering {
             }
             values.push(v);
             types.push(ty);
-            params.push(*def.params.get(i).unwrap_or(def.params.last().unwrap()));
+            params.push(match &arg.name {
+                _ if !is_clock(def.name) => {
+                    *def.params.get(i).unwrap_or(def.params.last().unwrap())
+                }
+                None => projection::POSITIONAL,
+                Some(n) => *clock_parameter(&n.text).expect("a parameter"),
+            });
         }
         if !crate::collections::matrix_ok(def.name, &types) {
             return Err(unsupported(format!("{name}() of these types"), pos));
@@ -3178,6 +3191,14 @@ impl Lowering {
             return Ok(None);
         };
         let refused = || unsupported(format!("named arguments of {}()", def.name), first.start);
+        // `time(p1, {session: …})`: in the order written, bound at run time.
+        if is_clock(def.name) {
+            let named = args.iter().filter_map(|a| a.name.as_ref());
+            return match named.clone().all(|n| clock_parameter(&n.text).is_some()) {
+                true => Ok(None),
+                false => Err(refused()),
+            };
+        }
         // `timestamp({year: …})`: the binder takes the object.
         const STAMP: &[&str] = &[
             "timezone", "year", "month", "day", "hour", "minute", "second",
@@ -3655,6 +3676,7 @@ fn object_operand(a: Ty, b: Ty, at: Pos) -> Result<(), CompileError> {
                 | Ty::Matrix(_)
                 | Ty::Udt(_)
                 | Ty::Label
+                | Ty::Table
                 | Ty::Plot
                 | Ty::Display
         )
@@ -3714,6 +3736,7 @@ pub(crate) fn annotation(text: &str) -> Option<Ty> {
         "string" => Ty::Str,
         "color" => Ty::Color,
         "label" => Ty::Label,
+        "table" => Ty::Table,
         _ => return None,
     })
 }
@@ -3732,9 +3755,13 @@ pub(crate) fn assignable(declared: Ty, value: Ty) -> bool {
         Ty::Bool => matches!(value, Ty::Bool | Ty::Int | Ty::Float),
         Ty::Str => matches!(value, Ty::Str | Ty::Na),
         Ty::Color => matches!(value, Ty::Color | Ty::Na),
-        Ty::Array(_) | Ty::Udt(_) | Ty::Enum(_) | Ty::Map(..) | Ty::Matrix(_) | Ty::Label => {
-            value == declared || value == Ty::Na
-        }
+        Ty::Array(_)
+        | Ty::Udt(_)
+        | Ty::Enum(_)
+        | Ty::Map(..)
+        | Ty::Matrix(_)
+        | Ty::Label
+        | Ty::Table => value == declared || value == Ty::Na,
         _ => false,
     }
 }

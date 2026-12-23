@@ -2,6 +2,7 @@
 
 //! The interpreter and the bar loop (DESIGN.md §1.2, §2.4).
 
+use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -34,6 +35,9 @@ pub struct RunError {
     /// (`stockAppendBuiltinFrame`, `web/pine-execution-build.ts:728-743`).
     /// Empty for any other error.
     pub frames: Vec<Rc<str>>,
+    /// No error of the script: a built-in needs this year of the exchange's
+    /// calendar, which is read before it is called again ([`Clock`]).
+    pub year: Option<i64>,
 }
 
 impl RunError {
@@ -41,6 +45,7 @@ impl RunError {
         RunError {
             message: message.into(),
             frames: Vec::new(),
+            year: None,
         }
     }
 
@@ -70,6 +75,7 @@ impl RunError {
         RunError {
             message: format!("{code} · Error on bar {bar}: {message}{location}{main}"),
             frames: frame.map(|f| vec![Rc::clone(f)]).unwrap_or_default(),
+            year: None,
         }
     }
 
@@ -112,6 +118,50 @@ pub const LOOP_LIMIT: Duration = Duration::from_millis(500);
 /// The message of a loop over its time limit (`loopError`).
 pub const LOOP_TOO_LONG: &str = "Loop is too long (> 500 ms)";
 
+/// A day of the exchange's calendar; `None`: not known yet.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct SessionDay {
+    pub open: Option<bool>,
+    pub multi_day_open: Option<bool>,
+}
+
+/// The days of a year, from 1970-01-01.
+pub type SessionYear = HashMap<i64, SessionDay>;
+
+/// What time it is, and the exchange's calendar as far as it was needed: of
+/// the chart's run and of every run on requested bars.
+#[derive(Debug, Default)]
+pub struct Clock {
+    /// `Date.now()`, the same for the whole run.
+    pub now: f64,
+    pub years: RefCell<HashMap<i64, Rc<SessionYear>>>,
+    /// The sessions of a year ahead of each of its days, by how they are
+    /// counted (`pine-std/src/projection.rs`).
+    pub counts: RefCell<HashMap<String, Vec<i64>>>,
+}
+
+impl Clock {
+    pub fn at(now: f64) -> Clock {
+        Clock {
+            now,
+            ..Clock::default()
+        }
+    }
+
+    /// The calendar's entry of a day; an error that asks for its year when
+    /// that has not been read.
+    pub fn session(&self, day: i64) -> Result<Option<SessionDay>, RunError> {
+        let year = crate::calendar::civil(day as f64).0 as i64;
+        match self.years.borrow().get(&year) {
+            Some(days) => Ok(days.get(&day).copied()),
+            None => Err(RunError {
+                year: Some(year),
+                ..RunError::new("not supported yet: the exchange's calendar here")
+            }),
+        }
+    }
+}
+
 /// What built-ins see and change: the bars, the current bar, the outputs.
 #[derive(Debug)]
 pub struct State {
@@ -122,6 +172,8 @@ pub struct State {
     pub plots: PlotStore,
     /// The labels of `label.new` (M2 phase 7).
     pub labels: crate::outputs::LabelStore,
+    /// The tables of `table.new` (M3).
+    pub tables: crate::outputs::TableStore,
     /// The `alertcondition()` values the screener view reports.
     pub alerts: crate::outputs::AlertStore,
     /// The symbol's quotation (`syminfo.mintick`, `minmove`, `pricescale`
@@ -135,6 +187,7 @@ pub struct State {
     pub inputs: HashMap<Rc<str>, Value>,
     /// `stockInputActivity`: the `active` of the inputs that give one.
     pub input_activity: Vec<(String, bool)>,
+    pub clock: Rc<Clock>,
 }
 
 /// A value of the market or the chart.
@@ -161,6 +214,9 @@ pub struct SymInfo {
     pub overnight: Option<f64>,
     /// The chart shows the delayed Taiwan feed (`TWSE_DLY:`).
     pub delayed_feed: bool,
+    /// `info.exchangeHours`, `info.type === 'crypto'`.
+    pub hours: Option<Rc<str>>,
+    pub crypto: bool,
 }
 
 impl State {
@@ -170,12 +226,14 @@ impl State {
             idx: 0,
             plots: PlotStore::default(),
             labels: Default::default(),
+            tables: Default::default(),
             alerts: Default::default(),
             syminfo: SymInfo::default(),
             env: Vec::new(),
             logs: Vec::new(),
             inputs: HashMap::new(),
             input_activity: Vec::new(),
+            clock: Rc::default(),
         }
     }
 
@@ -228,12 +286,6 @@ pub struct Vm<'p> {
     paths: HashMap<(u32, u32), u32>,
     /// The frame of the code running now (`MAIN` for the script body).
     frame: u32,
-    /// The top of the engine's path stack: what the next call's path
-    /// starts from. It is the running frame, or `MAIN` behind an `await`
-    /// ([`Expr::Await`]).
-    path: u32,
-    /// The call path a slice captures on ([`Step::Operand`]).
-    asked: Option<Vec<u32>>,
     /// The states of the script body's stateful built-in sites.
     ta: Vec<TaState>,
     /// What answers the script's requests (`None`: nothing does).
@@ -243,6 +295,48 @@ pub struct Vm<'p> {
     /// The requests met so far, where the last bar is still forming
     /// ([`Expr::Skipped`]).
     met: HashSet<(u32, u32, String, String)>,
+}
+
+const NOT_ITERABLE: &str = "$.iter is not a function or its return value is not iterable";
+
+/// The next element of a collection with its index, or the next live entry of
+/// a map with its key, from the place `i` on.
+fn next_item(
+    object: &crate::object::ObjRef,
+    i: &mut usize,
+) -> Result<Option<(Value, Value)>, RunError> {
+    Ok(match &*object.borrow() {
+        Object::Array(a) => a.items.get(*i).map(|v| (Value::Num(*i as f64), v.clone())),
+        Object::Map(m) => {
+            let mut next = None;
+            while *i < m.entries.len() {
+                if let Some((k, v)) = &m.entries[*i] {
+                    next = Some((k.clone(), v.clone()));
+                    break;
+                }
+                *i += 1;
+            }
+            next
+        }
+        // A matrix's rows: `row(n)`, a copy typed by its first
+        // element (`Ic`).
+        Object::Matrix(m) => m.rows.get(*i).map(|r| {
+            let kind = match r.first() {
+                Some(Value::Num(n)) if n.is_finite() && n.fract() == 0.0 => ElemKind::Int,
+                Some(Value::Num(_)) => ElemKind::Float,
+                Some(Value::Str(_)) => ElemKind::Str,
+                Some(Value::Bool(_)) => ElemKind::Bool,
+                _ => ElemKind::Any,
+            };
+            (
+                Value::Num(*i as f64),
+                crate::object::PineArray::new(r.clone(), kind).into_value(),
+            )
+        }),
+        Object::Udt(_) | Object::Label(_) | Object::Plot(_) | Object::Table(_) => {
+            return Err(RunError::new(NOT_ITERABLE))
+        }
+    })
 }
 
 impl<'p> Vm<'p> {
@@ -261,8 +355,6 @@ impl<'p> Vm<'p> {
             frames: Vec::new(),
             paths: HashMap::new(),
             frame: MAIN,
-            path: MAIN,
-            asked: None,
             ta: (0..program.ta_states).map(|_| None).collect(),
             requests: None,
             captured: Captured::default(),
@@ -282,19 +374,6 @@ impl<'p> Vm<'p> {
         self.captured = Captured::new(width, self.state.bars.len());
         self.run()?;
         Ok(self.captured)
-    }
-
-    /// Runs its [`Step::Operand`] on this call path.
-    pub fn asked(mut self, path: Vec<u32>) -> Vm<'p> {
-        self.asked = Some(path);
-        self
-    }
-
-    /// Whether the running code is on the call path asked for.
-    fn on_asked_path(&self) -> bool {
-        self.asked
-            .as_deref()
-            .is_some_and(|asked| crate::request::path(&self.frames, self.frame) == asked)
     }
 
     /// The store of a slot: the script's, or the running frame's.
@@ -321,14 +400,14 @@ impl<'p> Vm<'p> {
     fn call_user(&mut self, func: FuncId, call: u32, args: Vec<Value>) -> Result<Value, RunError> {
         let program = self.program;
         let function = &program.functions[func as usize];
-        let (caller, from) = (self.frame, self.path);
-        let frame = match self.paths.get(&(from, call)) {
+        let caller = self.frame;
+        let frame = match self.paths.get(&(caller, call)) {
             Some(&f) => f,
             None => {
                 let f = self.frames.len() as u32;
                 self.frames.push(Frame {
                     func,
-                    caller: from,
+                    caller,
                     call,
                     stores: function
                         .slots
@@ -337,7 +416,7 @@ impl<'p> Vm<'p> {
                         .collect(),
                     ta: (0..function.ta_states).map(|_| None).collect(),
                 });
-                self.paths.insert((from, call), f);
+                self.paths.insert((caller, call), f);
                 f
             }
         };
@@ -363,7 +442,7 @@ impl<'p> Vm<'p> {
             self.frames[frame as usize].func, func,
             "one path, one function"
         );
-        (self.frame, self.path) = (frame, frame);
+        self.frame = frame;
         for (slot, value, before_false) in captured {
             self.store_mut(slot).bind(value, before_false);
         }
@@ -371,15 +450,8 @@ impl<'p> Vm<'p> {
             self.store_mut(*slot).bind(value, false);
         }
         let result = self.exec(&function.body);
-        (self.frame, self.path) = (caller, from);
+        self.frame = caller;
         Ok(match result? {
-            // The promise of an `async` function is not `undefined`, what
-            // it gives is.
-            Flow::Return(Value::Undef) | Flow::Normal | Flow::Break | Flow::Continue
-                if function.waits =>
-            {
-                Value::Undef
-            }
             Flow::Return(Value::Undef) | Flow::Normal | Flow::Break | Flow::Continue => Value::NA,
             Flow::Return(v) => v,
         })
@@ -419,6 +491,7 @@ impl<'p> Vm<'p> {
             self.exec(&self.program.main)?;
             // `syncToPlot` of the drawing helpers.
             self.state.labels.sync();
+            self.state.tables.sync();
             after_bar(self);
             // The carry (`PTS/PineTS.class.ts:1387-1410`, §4 T16), every
             // frame included.
@@ -441,18 +514,8 @@ impl<'p> Vm<'p> {
                 let value = self.eval(expr)?;
                 self.captured.write(self.state.idx, &value);
             }
-            // Of a program for every call path (`Plan::Asked`); any other
-            // has none left.
-            Step::Operand(o) => {
-                if self.on_asked_path() {
-                    for step in &o.steps {
-                        self.step(step)?;
-                    }
-                    let value = self.eval(&o.value)?;
-                    self.captured.write(self.state.idx, &value);
-                    self.temps[o.temp as usize] = value;
-                }
-            }
+            // Only the compiler has these.
+            Step::Operand(_) => unreachable!("an operand in a program"),
             Step::Temp { id, expr } => {
                 let value = self.eval(expr)?;
                 self.temps[*id as usize] = value;
@@ -633,50 +696,11 @@ impl<'p> Vm<'p> {
                 self.check_loop(&deadline)?;
                 return Ok(None);
             }
-            _ => {
-                return Err(RunError::new(
-                    "$.iter is not a function or its return value is not iterable",
-                ))
-            }
+            _ => return Err(RunError::new(NOT_ITERABLE)),
         };
         let mut i = 0usize;
         loop {
-            // The next element (with its index), or the next live entry of
-            // a map (with its key).
-            let item = match &*object.borrow() {
-                Object::Array(a) => a.items.get(i).map(|v| (Value::Num(i as f64), v.clone())),
-                Object::Map(m) => {
-                    let mut next = None;
-                    while i < m.entries.len() {
-                        if let Some((k, v)) = &m.entries[i] {
-                            next = Some((k.clone(), v.clone()));
-                            break;
-                        }
-                        i += 1;
-                    }
-                    next
-                }
-                // A matrix's rows: `row(n)`, a copy typed by its first
-                // element (`Ic`).
-                Object::Matrix(m) => m.rows.get(i).map(|r| {
-                    let kind = match r.first() {
-                        Some(Value::Num(n)) if n.is_finite() && n.fract() == 0.0 => ElemKind::Int,
-                        Some(Value::Num(_)) => ElemKind::Float,
-                        Some(Value::Str(_)) => ElemKind::Str,
-                        Some(Value::Bool(_)) => ElemKind::Bool,
-                        _ => ElemKind::Any,
-                    };
-                    (
-                        Value::Num(i as f64),
-                        crate::object::PineArray::new(r.clone(), kind).into_value(),
-                    )
-                }),
-                Object::Udt(_) | Object::Label(_) | Object::Plot(_) => {
-                    return Err(RunError::new(
-                        "$.iter is not a function or its return value is not iterable",
-                    ))
-                }
-            };
+            let item = next_item(&object, &mut i)?;
             let Some((key, item)) = item else {
                 break;
             };
@@ -747,6 +771,7 @@ impl<'p> Vm<'p> {
                 | Object::Map(_)
                 | Object::Matrix(_)
                 | Object::Label(_)
+                | Object::Table(_)
                 | Object::Plot(_) => Value::Undef,
             }),
             Value::Undef | Value::Null => Err(RunError::new(format!(
@@ -974,11 +999,15 @@ impl<'p> Vm<'p> {
                 for arg in args {
                     values.push(self.eval(arg)?);
                 }
-                f(
-                    &mut self.state,
-                    &self.program.sites[*site as usize],
-                    &values,
-                )?
+                let site = &self.program.sites[*site as usize];
+                loop {
+                    match f(&mut self.state, site, &values) {
+                        Err(RunError {
+                            year: Some(year), ..
+                        }) => self.read_year(year)?,
+                        result => break result?,
+                    }
+                }
             }
             Expr::Block(body) => match self.exec(body)? {
                 Flow::Return(v) => v,
@@ -998,6 +1027,20 @@ impl<'p> Vm<'p> {
                 let name = self.program.types[*udt as usize].names[*field as usize].clone();
                 self.member(&o, &name)?
             }
+            Expr::First { iterable, entries } => {
+                let first = match self.eval(iterable)? {
+                    Value::Obj(o) => next_item(&o, &mut 0)?,
+                    Value::Undef | Value::Null => None,
+                    _ if *entries => None,
+                    _ => return Err(RunError::new(NOT_ITERABLE)),
+                };
+                match (first, entries) {
+                    (Some((key, item)), true) => Value::Tuple(vec![key, item].into()),
+                    (Some((_, item)), false) => item,
+                    (None, true) => Value::Tuple(Vec::new().into()),
+                    (None, false) => Value::Undef,
+                }
+            }
             Expr::CopyObject(object) => match self.eval(object)? {
                 Value::Obj(o) => match &*o.borrow() {
                     Object::Udt(u) => u.copy().into_value(),
@@ -1005,6 +1048,7 @@ impl<'p> Vm<'p> {
                     | Object::Map(_)
                     | Object::Matrix(_)
                     | Object::Label(_)
+                    | Object::Table(_)
                     | Object::Plot(_) => Value::Undef,
                 },
                 _ => Value::Undef,
@@ -1051,7 +1095,7 @@ impl<'p> Vm<'p> {
                 }
                 Value::Tuple(Rc::from(values))
             }
-            Expr::ToTuple { value, arity } => match self.eval(value)? {
+            Expr::ToTuple { value, arity, .. } => match self.eval(value)? {
                 Value::Tuple(items) => match items.first() {
                     Some(Value::Tuple(inner)) => Value::Tuple(Rc::clone(inner)),
                     _ => Value::Tuple(items),
@@ -1099,11 +1143,6 @@ impl<'p> Vm<'p> {
                 self.call_user(*func, *call, values)
                     .map_err(|e| e.through_call(frame.as_ref()))?
             }
-            Expr::Await(value) => {
-                let value = self.eval(value)?;
-                self.path = MAIN;
-                value
-            }
             Expr::Skipped {
                 site,
                 symbol,
@@ -1121,25 +1160,52 @@ impl<'p> Vm<'p> {
                 site,
                 symbol,
                 timeframe,
-                ..
+                depth,
+                operand,
             } => {
                 let symbol = self.eval(symbol)?;
                 let timeframe = self.eval(timeframe)?;
-                let program = self.program;
+                let request = &self.program.requests[*site as usize];
+                let bare = request.object.is_some()
+                    && request.everywhere
+                    && matches!(self.temps[*operand as usize], Value::Obj(_));
+                let depth = match depth {
+                    Some(d) => Some(self.eval(d)?),
+                    None => None,
+                };
+                // On requested bars only: no chart's bar is still forming.
+                if self.state.bars.is_forming() {
+                    self.meet(*site, &symbol, &timeframe)?;
+                }
                 let Some(requests) = self.requests else {
                     return Err(RunError::new("not supported yet: request.security() here"));
                 };
                 requests.security(&SecurityCall {
                     index: *site,
-                    site: &program.requests[*site as usize],
+                    site: request,
                     symbol: &symbol,
                     timeframe: &timeframe,
+                    depth: depth.as_ref().filter(|_| !bare),
+                    bare,
                     state: &self.state,
                     frame: self.frame,
                     frames: &self.frames,
                 })?
             }
         })
+    }
+
+    /// Reads a year of the exchange's calendar.
+    #[cold]
+    fn read_year(&self, year: i64) -> Result<(), RunError> {
+        let Some(requests) = self.requests else {
+            return Err(RunError::new(
+                "not supported yet: the exchange's calendar here",
+            ));
+        };
+        let days = requests.calendar(year)?;
+        self.state.clock.years.borrow_mut().insert(year, days);
+        Ok(())
     }
 
     /// `recordRequest` of `web/src/pine-requests.ts`.

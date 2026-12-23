@@ -14,7 +14,7 @@
 import {mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
 import {createRequire} from 'node:module'
-import {compareRuns, defaultRustHost, engines, random, root, syntheticBars, UNSUPPORTED} from './diff-run.mjs'
+import {compareRuns, defaultRustHost, engines, random, root, syntheticBars, UNSUPPORTED, weekdayCalendar} from './diff-run.mjs'
 import {wrongStatement} from './gen-phase8.mjs'
 const require = createRequire(import.meta.url)
 const {defaultMarket} = require('./engine-oracle.cjs')
@@ -29,8 +29,9 @@ const testdata = path.join(root, 'testdata')
 if (out) mkdirSync(out, {recursive: true})
 
 const versionOf = s => { const m = s.match(/^\s*\/\/\s*@version\s*=\s*(\d+)\s*$/im); return m ? +m[1] : null }
-let pair = engines({rustHost, screen: false, timing: false})
-const run = (engine, source) => engine.run(source, bars, defaultMarket, {timeout: 20_000})
+const settings = {rustHost, screen: false, timing: false, now: Date.parse('2026-12-10T18:00:00+08:00')}, answer = weekdayCalendar()
+let pair = engines(settings)
+const run = (engine, source) => engine.run(source, bars, defaultMarket, {timeout: 20_000, answer})
 
 // The scripts both engines understand.
 const base = []
@@ -126,13 +127,13 @@ for (let i = 0; i < count; i++) {
   const [file, source] = base[Math.floor(r() * base.length)]
   let text = source
   for (let tries = 0; tries < 5 && text === source; tries++) text = mutate(source, r)
-  if (i > 0 && i % 400 === 0) { pair.close(); pair = engines({rustHost, screen: false, timing: false}) }
+  if (i > 0 && i % 400 === 0) { pair.close(); pair = engines(settings) }
   const js = await run(pair.js, text), rust = await run(pair.rust, text)
   if (js.timeout || rust.timeout || js.fatal || rust.fatal || js.error === 'Loop is too long (> 500 ms)') {
     tally.notComparable++
     if (rust.timeout || rust.fatal) { differences.push({index: i, file, detail: {rust: rust.error}}); if (out) writeFileSync(path.join(out, `diff-${i}.pine`), text) }
     pair.close()
-    pair = engines({rustHost, screen: false, timing: false})
+    pair = engines(settings)
     continue
   }
   // The JavaScript engine asked for an outside resource the harness has not

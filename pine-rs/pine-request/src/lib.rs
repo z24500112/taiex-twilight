@@ -1,18 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 //! `request.security()` at run time (M3, `pine-rs/DESIGN-M3.md` §M1.3, §M2,
-//! §M3, §M8): the datasets a run reads, the slices it runs on them, and the
-//! value each bar of the chart gets.
+//! §M3, §M5, §M8): the datasets a run reads, the slices it runs on them, and
+//! the value each bar of the caller gets.
 //!
 //! The first call of a site with a symbol and a timeframe reads the bars
 //! (once per dataset, however many sites ask for it) and runs the site's
 //! slice over all of them at once; every call picks one of the captured
 //! values. The errors of a slice are therefore raised on the bar where the
 //! site is first reached, normally the chart's first.
+//!
+//! A slice may make requests itself (§M5.1). Every run has a [`Caller`]: its
+//! bars' symbol and timeframe, which an empty argument means and which the
+//! requested bars are lined up with, and the requests opened from it
+//! (`context.cache`). The datasets, the limit of 40 requests and the windows of
+//! `calc_bars_count` are the whole run's ([`RequestEnv`]).
 
 mod align;
 mod market;
 mod periods;
+mod place;
+mod windows;
 
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::{HashMap, HashSet};
@@ -20,13 +28,16 @@ use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use pine_std::timeframe::{self, Timeframe};
-use pine_vm::calendar::{self, Zone};
+use pine_vm::calendar;
 use pine_vm::interp::MAIN;
 use pine_vm::ir::{Plan, PriceColumn, Program, RequestSite};
-use pine_vm::{BarData, Captured, Requests, RunError, SecurityCall, State, Value, Vm};
+use pine_vm::{
+    BarData, Captured, Clock, Requests, RunError, SecurityCall, SessionYear, State, Value, Vm,
+};
 
-use align::{Cursor, Span};
 pub use market::{ProviderError, Range, RequestProvider, SymbolInfo};
+use place::{Column, Place, Values};
+use windows::{Whose, Windows};
 
 /// The chart a script runs on.
 #[derive(Debug, Clone)]
@@ -41,20 +52,97 @@ pub struct Chart {
     pub light: bool,
     /// How many requests a run may make (`requestLimit`, 40).
     pub limit: usize,
+    /// `indicator(calc_bars_count=)`; 0 without one.
+    pub declared: f64,
+    /// `Date.now()`.
+    pub now: f64,
 }
 
 /// The requests of one run.
 pub struct RequestEnv<'a> {
     provider: &'a dyn RequestProvider,
     chart: Chart,
+    /// The bars of the chart's run.
+    bars: RefCell<Option<Rc<BarData>>>,
     datasets: RefCell<HashMap<DatasetKey, Rc<Dataset>>>,
     symbols: RefCell<HashMap<String, Rc<SymbolInfo>>>,
     /// `countUniqueRequests`.
     quota: RefCell<HashSet<String>>,
+    windows: Windows,
+    /// A request that gives objects ran in a pass (`again`).
+    objects: Cell<bool>,
+    /// The time and the exchange's calendar, shared by every run.
+    clock: Rc<Clock>,
+    /// The time the runs on requested bars took, without that of the reads:
+    /// those of the chart's requests, of these the ones made by their requests,
+    /// and of these the deeper ones.
+    levels: [Cell<Duration>; 3],
+}
+
+/// A run that makes requests: the chart's, or a request's on its bars.
+pub struct Caller<'e> {
+    env: &'e RequestEnv<'e>,
+    ticker: String,
+    timeframe: String,
+    info: Rc<SymbolInfo>,
+    /// `sDate`: where a request's bars were asked for from.
+    start: Option<f64>,
+    /// How many requests it is within.
+    depth: usize,
+    /// Where its requests find bars before they are read.
+    source: Option<Rc<Source>>,
+    /// What the requests of its own bars get instead.
+    own: OnceCell<Rc<Source>>,
     sites: RefCell<Vec<Site>>,
-    /// The time the slices took to run, and with it the time of the reads.
-    secondary: Cell<Duration>,
+    /// The last bars of this run, by how many (`calc_bars_count` on its own
+    /// dataset).
+    tails: RefCell<HashMap<usize, Rc<BarData>>>,
     elapsed: Cell<Duration>,
+}
+
+/// `chartRequestSource`: a request of the caller's own ticker and timeframe
+/// runs on the caller's bars, and whatever asks for that ticker and that
+/// timeframe on the way down from there gets those too, as far as its range and
+/// its window go.
+struct Source {
+    ticker: String,
+    timeframe: String,
+    bars: Rc<BarData>,
+    /// Where the caller's requests find theirs.
+    beyond: Option<Rc<Source>>,
+    parts: RefCell<HashMap<DatasetKey, Rc<Dataset>>>,
+}
+
+impl Source {
+    fn find(from: &Option<Rc<Source>>, ticker: &str, timeframe: &str) -> Option<Rc<Source>> {
+        let mut at = from.as_ref();
+        while let Some(s) = at {
+            if s.ticker == ticker && s.timeframe == timeframe {
+                return Some(Rc::clone(s));
+            }
+            at = s.beyond.as_ref();
+        }
+        None
+    }
+
+    /// The bars that open in a range, the last ones of a window.
+    fn part(&self, range: &Range) -> Rc<BarData> {
+        let bars = &self.bars.bars;
+        let end = bars.iter().rposition(|b| b.time <= range.to);
+        let end = end.map_or(0, |i| i + 1);
+        let start = range.from.map_or(0, |from| {
+            let before = bars[..end].iter().rposition(|b| b.time < from);
+            before.map_or(0, |i| i + 1)
+        });
+        let start = range
+            .limit
+            .map_or(start, |n| start.max(end.saturating_sub(n as usize)));
+        if start == 0 && end == bars.len() {
+            return Rc::clone(&self.bars);
+        }
+        let forming = self.bars.is_forming() && end == bars.len();
+        Rc::new(BarData::new(bars[start..end].to_vec()).with_forming(forming))
+    }
 }
 
 /// A read: the ticker and the timeframe as written, the range.
@@ -64,6 +152,7 @@ struct DatasetKey {
     timeframe: String,
     from: Option<u64>,
     to: u64,
+    limit: Option<u32>,
 }
 
 /// The bars of a ticker on a timeframe, shared by the sites that ask for
@@ -72,12 +161,19 @@ struct Dataset {
     bars: Rc<BarData>,
     /// The times never go back.
     sorted: bool,
+    ticker: String,
     info: Rc<SymbolInfo>,
     timeframe: String,
     frame: Timeframe,
+    from: Option<f64>,
     /// The exchange day or the end of the period of each bar
     /// (`createDailyLookahead`); `None` where a bar has no close time.
     keys: OnceCell<Option<Vec<i64>>>,
+    /// Of a limited window: when the bar ahead of its first one closed
+    /// (`stockFirstIntrabarOutsideWindow`).
+    earlier: OnceCell<Option<f64>>,
+    /// Not read.
+    source: Option<Rc<Source>>,
 }
 
 /// What a site keeps: every call path and dataset it was asked for
@@ -93,17 +189,32 @@ struct Opened {
     frame: u32,
     symbol: Value,
     timeframe: Value,
-    entry: Rc<Entry>,
+    /// The bits of `calc_bars_count`.
+    depth: Option<u64>,
+    /// [`SecurityCall::bare`].
+    bare: bool,
+    /// `None`: the window has no bars (§M2.2), na without a read.
+    entry: Option<Rc<Entry>>,
 }
 
 impl Opened {
-    fn is(&self, frame: u32, symbol: &Value, timeframe: &Value) -> bool {
+    fn is(&self, call: &SecurityCall<'_>) -> bool {
         let same = |a: &Value, b: &Value| match (a, b) {
             (Value::Str(a), Value::Str(b)) => a.same(b) || a.as_str() == b.as_str(),
             _ => false,
         };
-        self.frame == frame && same(&self.symbol, symbol) && same(&self.timeframe, timeframe)
+        self.frame == call.frame
+            && self.bare == call.bare
+            && self.depth == depth_of(call.depth).map(f64::to_bits)
+            && same(&self.symbol, call.symbol)
+            && same(&self.timeframe, call.timeframe)
     }
+}
+
+/// `calc_bars_count` where it is a number (`typeof value === 'number'`, not
+/// NaN).
+fn depth_of(value: Option<&Value>) -> Option<f64> {
+    value.and_then(Value::as_num).filter(|n| !n.is_nan())
 }
 
 /// A site on one dataset.
@@ -113,56 +224,11 @@ struct Entry {
     ticker: String,
     timeframe: String,
     frame: u32,
+    bare: bool,
+    /// The window the values were read with.
+    window: Option<f64>,
     values: Values,
     place: Place,
-}
-
-/// Where a site's values come from.
-enum Values {
-    /// The slice's capture, one value a bar.
-    Captured(Captured),
-    /// Candle columns (§M1.4).
-    Columns {
-        bars: Rc<BarData>,
-        columns: Vec<Column>,
-        tuple: bool,
-    },
-    /// No such symbol, which the call ignores: na.
-    Missing,
-}
-
-/// A value read without a script.
-enum Column {
-    Price(pine_vm::BuiltinSeries, u32),
-    /// A field of the symbol, on every bar.
-    Fixed(Value),
-}
-
-/// How a chart bar finds its requested bar (§M3.1).
-enum Place {
-    /// The chart's own bars.
-    Same,
-    Lower {
-        dataset: Rc<Dataset>,
-        cursor: Cursor,
-        lookahead: bool,
-        calendar_child: bool,
-    },
-    Higher {
-        dataset: Rc<Dataset>,
-        cursor: Cursor,
-        lookahead: bool,
-    },
-    /// Lookahead by calendar: the chart bar's day (or its week's opening
-    /// day) in the periods of the dataset (§M3.4 d); `fallback` where it has
-    /// none.
-    Calendar {
-        dataset: Rc<Dataset>,
-        cursor: Cursor,
-        fallback: Cursor,
-        zone: Zone,
-        by_week_open: bool,
-    },
 }
 
 fn unsupported(what: impl std::fmt::Display) -> RunError {
@@ -173,19 +239,79 @@ impl<'a> RequestEnv<'a> {
     pub fn new(provider: &'a dyn RequestProvider, chart: Chart) -> RequestEnv<'a> {
         RequestEnv {
             provider,
+            windows: Windows::new(&chart),
+            clock: Rc::new(Clock::at(chart.now)),
             chart,
+            bars: RefCell::default(),
             datasets: RefCell::default(),
             symbols: RefCell::default(),
             quota: RefCell::default(),
+            objects: Cell::default(),
+            levels: Default::default(),
+        }
+    }
+
+    /// The requests of the chart's run on these bars.
+    pub fn chart(&self, bars: Rc<BarData>) -> Caller<'_> {
+        let own = |k: &DatasetKey| self.is_chart(&k.ticker, &k.timeframe);
+        self.datasets.borrow_mut().retain(|k, _| !own(k));
+        *self.bars.borrow_mut() = Some(bars);
+        Caller {
+            env: self,
+            ticker: self.chart.ticker.clone(),
+            timeframe: self.chart.timeframe.clone(),
+            info: Rc::clone(&self.chart.info),
+            start: None,
+            depth: 0,
+            source: None,
+            own: OnceCell::new(),
             sites: RefCell::default(),
-            secondary: Cell::default(),
+            tails: RefCell::default(),
             elapsed: Cell::default(),
         }
     }
 
-    /// How long the slices ran so far.
-    pub fn secondary_time(&self) -> Duration {
-        self.secondary.get()
+    /// `isChartSeries`: what a request made on other bars gets for the chart's
+    /// ticker and timeframe, written as the host does, is the chart's bars,
+    /// whatever range and window it asks for.
+    fn is_chart(&self, ticker: &str, timeframe: &str) -> bool {
+        ticker == self.chart.ticker && timeframe == self.chart.timeframe
+    }
+
+    /// What a run's [`State::clock`] is.
+    pub fn clock(&self) -> Rc<Clock> {
+        Rc::clone(&self.clock)
+    }
+
+    /// How long the runs on requested bars took so far, those within each
+    /// other counted in both (`levels`).
+    pub fn secondary_times(&self) -> [Duration; 3] {
+        self.levels.each_ref().map(Cell::get)
+    }
+
+    /// How many bars the chart's run has under `indicator(calc_bars_count=)`
+    /// (0: all of them): a request of the chart's own bars may have asked for
+    /// more (`chartBars`).
+    pub fn chart_bars(&self) -> f64 {
+        self.windows.chart_bars()
+    }
+
+    /// Whether a pass that has ended, with an error or without, has to run
+    /// again: a request asked for more bars of a dataset than an earlier one of
+    /// it got, and all of them share the widest window (§M2.2). What the pass
+    /// gave counts for nothing then, its error included.
+    ///
+    /// The JavaScript engine keeps what most requests gave for the next pass,
+    /// objects with what the chart has written into them.
+    pub fn again(&self) -> Result<bool, RunError> {
+        self.quota.borrow_mut().clear();
+        let objects = self.objects.take();
+        match self.windows.again()? {
+            true if objects => Err(unsupported(
+                "objects of a request in a script whose requests share a longer calc_bars_count",
+            )),
+            again => Ok(again),
+        }
     }
 
     /// The values of the market a program reads, on a ticker and timeframe.
@@ -206,6 +332,7 @@ impl<'a> RequestEnv<'a> {
                 .unwrap_or_else(|| Value::str(&self.chart.ticker)),
             session: self.chart.session.as_deref(),
             light: self.chart.light,
+            now: self.chart.now,
         };
         program
             .env
@@ -214,170 +341,39 @@ impl<'a> RequestEnv<'a> {
             .collect()
     }
 
-    /// The first call of a site with these arguments: what it needs is
-    /// checked, read and run.
-    fn open(
-        &self,
-        call: &SecurityCall<'_>,
-        symbol: &str,
-        timeframe: &str,
-    ) -> Result<Rc<Entry>, RunError> {
-        if !timeframe.is_empty() && timeframe::parse(timeframe).is_none() {
-            return Err(RunError::new(format!("Pine 週期語法無效：{timeframe}")));
-        }
-        self.count(call, symbol, timeframe)?;
-        let ticker = if symbol.is_empty() {
-            self.chart.ticker.as_str()
-        } else {
-            symbol
-        };
-        let timeframe = if timeframe.is_empty() {
-            self.chart.timeframe.as_str()
-        } else {
-            timeframe
-        };
-        // Only a program made for a call path gives another value there.
-        let by_path = matches!(call.site.plan, Plan::Paths(_) | Plan::Asked(_));
-        let frame_of = if by_path { call.frame } else { MAIN };
-        let known = self.sites.borrow().get(call.index as usize).and_then(|s| {
-            let same = |o: &&Opened| {
-                let e = &o.entry;
-                e.frame == frame_of && e.ticker == ticker && e.timeframe == timeframe
-            };
-            s.opened.iter().find(same).map(|o| Rc::clone(&o.entry))
-        });
-        if let Some(entry) = known {
-            return Ok(entry);
-        }
-        for t in [ticker, self.chart.ticker.as_str()] {
-            if let Some(what) = special(t) {
-                return Err(unsupported(format!("request.security() of {what}")));
-            }
-        }
-        let (Some(frame), Some(chart)) = (
-            timeframe::runtime(timeframe),
-            timeframe::runtime(&self.chart.timeframe),
-        ) else {
-            return Err(unsupported("request.security() on this chart"));
-        };
-        let (Some(requested), Some(own), false, false) = (
-            periods::seconds(frame),
-            periods::seconds(chart),
-            frame.unit == "S",
-            chart.unit == "S",
-        ) else {
-            return Err(unsupported(
-                "request.security() of ticks or seconds, or on a chart of them",
-            ));
-        };
-        let site = call.site;
-        let (values, place) = if frame == chart && ticker == self.chart.ticker {
-            // The same dataset (§M1.3 step 6): the chart's bars again, from
-            // the first (`chartRequestSource`), its index the chart's.
-            let run = Run {
-                bars: &call.state.bars,
-                info: &self.chart.info,
-                timeframe: &self.chart.timeframe,
-            };
-            let values = match &site.direct {
-                Some(program) => Values::Captured(self.run(program, site.width, &run, None)?),
-                None => self.values(call, &run)?,
-            };
-            (values, Place::Same)
-        } else {
-            match self.dataset(call.state, ticker, timeframe, frame, requested)? {
-                Err(e) if site.ignore_invalid && e.status == Some(404) => {
-                    (Values::Missing, Place::Same)
-                }
-                Err(e) => return Err(RunError::new(e.message)),
-                Ok(dataset) => {
-                    let run = Run {
-                        bars: &dataset.bars,
-                        info: &dataset.info,
-                        timeframe: &dataset.timeframe,
-                    };
-                    let values = self.values(call, &run)?;
-                    let place = self.place(site, &dataset, chart, ticker, own > requested)?;
-                    (values, place)
-                }
-            }
-        };
-        Ok(Rc::new(Entry {
-            ticker: ticker.to_string(),
-            timeframe: timeframe.to_string(),
-            frame: frame_of,
-            values,
-            place,
-        }))
-    }
-
-    /// `stockCountPriceRequest`: the distinct requests of a run, counted by
-    /// what the script writes, a site in a function once per call path.
-    fn count(
-        &self,
-        call: &SecurityCall<'_>,
-        symbol: &str,
-        timeframe: &str,
-    ) -> Result<(), RunError> {
-        let site = call.site;
-        let id = match &site.quota {
-            Some(shape) => shape.to_string(),
-            None => format!("p{} {}", call.index, call.frame),
-        };
-        let key = format!(
-            "{id}\u{0}{symbol}\u{0}{timeframe}\u{0}{} {} {}",
-            site.gaps, site.lookahead, site.ignore_invalid
-        );
-        let mut seen = self.quota.borrow_mut();
-        if !seen.contains(&key) {
-            if seen.len() == self.chart.limit {
-                // The JavaScript engine's own error; which calls it takes for
-                // the same is not checked (phase E).
-                return Err(unsupported(format!(
-                    "more than {} request.security() calls",
-                    self.chart.limit
-                )));
-            }
-            seen.insert(key);
-        }
-        Ok(())
-    }
-
-    /// The bars of a ticker (§M2.1), read once. The outer error is the
-    /// run's, the inner one the read's.
+    /// The bars of a ticker, read once, or those of a run on the way to the
+    /// one that asks. The outer error is the run's, the inner one the read's.
     #[allow(clippy::type_complexity)]
     fn dataset(
         &self,
-        chart: &State,
-        ticker: &str,
-        timeframe: &str,
+        asked: &Asked<'_>,
         frame: Timeframe,
-        seconds: f64,
+        range: Range,
+        source: &Option<Rc<Source>>,
     ) -> Result<Result<Rc<Dataset>, ProviderError>, RunError> {
-        let bars = &chart.bars.bars;
-        let (Some(first), Some(last)) = (bars.first(), bars.last()) else {
-            return Err(unsupported("a request without bars on the chart"));
-        };
-        // Days, weeks and months as traded: their whole history. The rest
-        // from 30 days (or two of its bars) before the chart.
-        let full = matches!(frame.unit, "D" | "W" | "M");
-        let from = (!full && first.time != 0.0)
-            .then(|| first.time - f64::max(2_592_000_000.0, 2.0 * seconds * 1000.0));
-        let range = Range {
-            from,
-            to: last.close_time,
-            limit: None,
-        };
+        let (ticker, timeframe) = (asked.ticker, asked.timeframe);
         let key = DatasetKey {
             ticker: ticker.to_string(),
             timeframe: timeframe.to_string(),
-            from: from.map(f64::to_bits),
+            from: range.from.map(f64::to_bits),
             to: range.to.to_bits(),
+            limit: range.limit,
         };
-        if let Some(known) = self.datasets.borrow().get(&key) {
+        let source = Source::find(source, ticker, timeframe);
+        let datasets = source.as_ref().map_or(&self.datasets, |s| &s.parts);
+        if let Some(known) = datasets.borrow().get(&key) {
             return Ok(Ok(Rc::clone(known)));
         }
-        let bars = match self.provider.bars(ticker, timeframe, &range) {
+        let own = match &source {
+            Some(source) => Some(source.part(&range)),
+            None if self.is_chart(ticker, timeframe) => self.bars.borrow().clone(),
+            None => None,
+        };
+        let read = match own {
+            Some(bars) => Ok(bars),
+            None => self.provider.bars(ticker, timeframe, &range),
+        };
+        let bars = match read {
             Ok(bars) => bars,
             Err(mut e) => {
                 if e.status == Some(404) {
@@ -408,19 +404,295 @@ impl<'a> RequestEnv<'a> {
         let dataset = Rc::new(Dataset {
             sorted: align::sorted(&bars),
             bars,
+            ticker: ticker.to_string(),
             info,
             timeframe: timeframe.to_string(),
             frame,
+            from: range.from,
             keys: OnceCell::new(),
+            earlier: OnceCell::new(),
+            source: source.clone(),
         });
-        self.datasets.borrow_mut().insert(key, Rc::clone(&dataset));
+        datasets.borrow_mut().insert(key, Rc::clone(&dataset));
         Ok(Ok(dataset))
+    }
+}
+
+/// The bars a slice runs on, and whose they are.
+struct Run<'r> {
+    bars: Rc<BarData>,
+    ticker: &'r str,
+    info: &'r Rc<SymbolInfo>,
+    timeframe: &'r str,
+    start: Option<f64>,
+    source: Option<Rc<Source>>,
+}
+
+/// The arguments of a call, an empty one replaced by the caller's.
+struct Asked<'r> {
+    ticker: &'r str,
+    timeframe: &'r str,
+    /// `calc_bars_count`, or what the declaration's comes to, the widest of
+    /// the requests of the dataset so far.
+    window: Option<f64>,
+}
+
+impl Caller<'_> {
+    /// On the bars of a request.
+    fn nested(&self) -> bool {
+        self.depth > 0
+    }
+
+    /// The first call of a site with these arguments: what it needs is
+    /// checked, read and run.
+    fn open(
+        &self,
+        call: &SecurityCall<'_>,
+        symbol: &str,
+        timeframe: &str,
+    ) -> Result<Option<Rc<Entry>>, RunError> {
+        if !timeframe.is_empty() && timeframe::parse(timeframe).is_none() {
+            return Err(RunError::new(format!("Pine 週期語法無效：{timeframe}")));
+        }
+        let depth = depth_of(call.depth);
+        let mut asked = Asked {
+            ticker: if symbol.is_empty() {
+                &self.ticker
+            } else {
+                symbol
+            },
+            timeframe: if timeframe.is_empty() {
+                &self.timeframe
+            } else {
+                timeframe
+            },
+            window: None,
+        };
+        asked.window = self.window(&asked, depth)?;
+        self.count(call, symbol, timeframe, depth)?;
+        if asked.window == Some(0.0) {
+            return Ok(None);
+        }
+        // Only a program made for a call path gives another value there.
+        let by_path = matches!(call.site.plan, Plan::Paths(_));
+        let frame = if by_path { call.frame } else { MAIN };
+        let known = self.sites.borrow().get(call.index as usize).and_then(|s| {
+            let same = |e: &&Rc<Entry>| {
+                e.frame == frame
+                    && e.bare == call.bare
+                    && e.ticker == asked.ticker
+                    && e.timeframe == asked.timeframe
+            };
+            let entries = s.opened.iter().filter_map(|o| o.entry.as_ref());
+            entries.into_iter().find(same).cloned()
+        });
+        if let Some(entry) = known {
+            // On the caller's own bars the window decides what is run.
+            if entry.window.is_none() != asked.window.is_none() {
+                return Err(unsupported(
+                    "request.security() with and without calc_bars_count at one place",
+                ));
+            }
+            return Ok(Some(entry));
+        }
+        let (values, place) = self.run_on(call, &asked)?;
+        Ok(Some(Rc::new(Entry {
+            ticker: asked.ticker.to_string(),
+            timeframe: asked.timeframe.to_string(),
+            frame,
+            bare: call.bare,
+            window: asked.window,
+            values,
+            place,
+        })))
+    }
+
+    fn run_on(
+        &self,
+        call: &SecurityCall<'_>,
+        asked: &Asked<'_>,
+    ) -> Result<(Values, Place), RunError> {
+        for t in [asked.ticker, self.ticker.as_str()] {
+            if let Some(what) = special(t) {
+                return Err(unsupported(format!("request.security() of {what}")));
+            }
+        }
+        let (Some(frame), Some(own)) = (
+            timeframe::runtime(asked.timeframe),
+            timeframe::runtime(&self.timeframe),
+        ) else {
+            return Err(unsupported("request.security() on this chart"));
+        };
+        let (Some(requested), Some(length), false, false) = (
+            periods::seconds(frame),
+            periods::seconds(own),
+            frame.unit == "S",
+            own.unit == "S",
+        ) else {
+            return Err(unsupported(
+                "request.security() of ticks or seconds, or on a chart of them",
+            ));
+        };
+        let site = call.site;
+        if site.objects && self.keeps(call, frame, asked.window) {
+            self.env.objects.set(true);
+        }
+        if frame == own && asked.ticker == self.ticker {
+            // The same dataset (§M1.3 step 6): the caller's bars again, all of
+            // them or the last few (`chartRequestSource`).
+            let bars = self.tail(&call.state.bars, asked.window);
+            let ahead = call.state.bars.len() - bars.len();
+            let run = Run {
+                bars,
+                ticker: &self.ticker,
+                info: &self.info,
+                timeframe: &self.timeframe,
+                start: None,
+                source: Some(Rc::clone(self.own.get_or_init(|| {
+                    Rc::new(Source {
+                        ticker: self.ticker.clone(),
+                        timeframe: self.timeframe.clone(),
+                        bars: Rc::clone(&call.state.bars),
+                        beyond: self.source.clone(),
+                        parts: RefCell::default(),
+                    })
+                }))),
+            };
+            let values = match (&site.direct, asked.window) {
+                (Some(program), None) => self.captured(program, site, &run)?,
+                _ => self.values(call, &run)?,
+            };
+            return Ok((values, Place::Same { ahead }));
+        }
+        let range = self.range(call.state, frame, requested, asked.window)?;
+        match self.env.dataset(asked, frame, range, &self.source)? {
+            Err(e) if call.ignores_invalid() && e.status == Some(404) => {
+                Ok((Values::Missing, Place::Same { ahead: 0 }))
+            }
+            Err(e) => Err(RunError::new(e.message)),
+            Ok(dataset) => {
+                let run = Run {
+                    bars: Rc::clone(&dataset.bars),
+                    ticker: &dataset.ticker,
+                    info: &dataset.info,
+                    timeframe: &dataset.timeframe,
+                    start: dataset.from,
+                    source: self.source.clone(),
+                };
+                let values = self.values(call, &run)?;
+                let place = self.place(call, &dataset, own, asked, length > requested)?;
+                Ok((values, place))
+            }
+        }
+    }
+
+    /// `reusable` of `pine-request-reuse.ts`, but for whether the operand can
+    /// tell which bar is the last.
+    fn keeps(&self, call: &SecurityCall<'_>, frame: Timeframe, window: Option<f64>) -> bool {
+        !self.nested() && !call.lookahead() && window.is_none() && !whole_history(frame)
+    }
+
+    /// `stockRequestDepth`: how many bars the request may have.
+    fn window(&self, asked: &Asked<'_>, depth: Option<f64>) -> Result<Option<f64>, RunError> {
+        let own = asked.ticker == self.ticker
+            && timeframe::runtime(asked.timeframe) == timeframe::runtime(&self.timeframe);
+        let whose = match (own, self.nested()) {
+            (false, _) => Whose::Shared,
+            (true, false) => Whose::Chart,
+            (true, true) => Whose::Own,
+        };
+        let windows = &self.env.windows;
+        windows.depth(asked.ticker, asked.timeframe, depth, whose)
+    }
+
+    /// The last bars of this run.
+    fn tail(&self, bars: &Rc<BarData>, window: Option<f64>) -> Rc<BarData> {
+        let count = window.map_or(usize::MAX, |n| n as usize);
+        if count >= bars.len() {
+            return Rc::clone(bars);
+        }
+        let mut tails = self.tails.borrow_mut();
+        let tail = tails.entry(count).or_insert_with(|| {
+            let last = bars.bars[bars.len() - count..].to_vec();
+            Rc::new(BarData::new(last).with_forming(bars.is_forming()))
+        });
+        Rc::clone(tail)
+    }
+
+    /// The bars a request asks for (§M2.1): those of days, weeks and months as
+    /// traded from their first; the rest from 30 days (or two of its bars)
+    /// before the caller's; with a window its last ones.
+    fn range(
+        &self,
+        state: &State,
+        frame: Timeframe,
+        seconds: f64,
+        window: Option<f64>,
+    ) -> Result<Range, RunError> {
+        let bars = &state.bars.bars;
+        let (Some(first), Some(last)) = (bars.first(), bars.last()) else {
+            return Err(unsupported("a request without bars on the chart"));
+        };
+        let start = self.start.unwrap_or(first.time);
+        let full = window.is_some() || whole_history(frame);
+        Ok(Range {
+            from: (!full && start != 0.0)
+                .then(|| start - f64::max(2_592_000_000.0, 2.0 * seconds * 1000.0)),
+            to: last.close_time,
+            limit: window.map(|n| n as u32),
+        })
+    }
+
+    /// `stockCountPriceRequest`: the distinct requests of a run, counted by
+    /// what the script writes, a site in a function once per call path; made
+    /// on requested bars they are counted apart from the chart's, with the
+    /// symbol and the timeframe an empty argument stands for there (§M5.4).
+    fn count(
+        &self,
+        call: &SecurityCall<'_>,
+        symbol: &str,
+        timeframe: &str,
+        depth: Option<f64>,
+    ) -> Result<(), RunError> {
+        let site = call.site;
+        let mut id = match &site.quota {
+            Some(shape) => shape.to_string(),
+            None => format!("p{} {:?}", site.id, call.path()),
+        };
+        if self.nested() {
+            let stands_for = |given: &str, own: &str| match given.is_empty() {
+                true => own.to_string(),
+                false => String::new(),
+            };
+            id = format!(
+                "[{id}\u{0}{}\u{0}{}]",
+                stands_for(symbol, &self.ticker),
+                stands_for(timeframe, &self.timeframe)
+            );
+        }
+        let key = format!(
+            "{id}\u{0}{symbol}\u{0}{timeframe}\u{0}{} {} {} {:?}",
+            site.gaps && !call.bare,
+            call.lookahead(),
+            call.ignores_invalid(),
+            depth
+        );
+        let limit = self.env.chart.limit;
+        let mut seen = self.env.quota.borrow_mut();
+        if !seen.contains(&key) {
+            if seen.len() == limit {
+                return Err(RunError::new(format!(
+                    "The script executes too many unique request.*() function calls. Limit: {limit}."
+                )));
+            }
+            seen.insert(key);
+        }
+        Ok(())
     }
 
     /// Runs what the site needs on the bars.
     fn values(&self, call: &SecurityCall<'_>, run: &Run<'_>) -> Result<Values, RunError> {
         let site = call.site;
-        let mut asked = None;
         let program = match &site.plan {
             Plan::Columns(columns) => {
                 let column = |c: &PriceColumn| match c {
@@ -430,30 +702,46 @@ impl<'a> RequestEnv<'a> {
                     }
                 };
                 return Ok(Values::Columns {
-                    bars: Rc::clone(run.bars),
+                    bars: Rc::clone(&run.bars),
                     columns: columns.iter().map(column).collect(),
                     tuple: site.width.is_some(),
                 });
             }
             Plan::Run(program) => &**program,
-            Plan::Asked(program) => {
-                asked = Some(call.path());
-                &**program
-            }
             Plan::Paths(paths) => {
                 let path = call.path();
                 paths
                     .iter()
                     .find(|(p, _)| **p == path[..])
-                    .map(|(_, program)| program)
+                    .map(|(_, program)| &**program)
                     .ok_or_else(|| unsupported("request.security() on this call path"))?
             }
             Plan::Pending => return Err(unsupported("this request.security()")),
         };
-        let started = Instant::now();
-        let values = self.run(program, site.width, run, asked);
-        self.secondary.set(self.secondary.get() + started.elapsed());
-        values.map(Values::Captured)
+        let (started, read) = (Instant::now(), self.env.provider.spent());
+        let values = self.captured(program, site, run);
+        if let Some(spent) = self.env.levels.get(self.depth) {
+            let read = self.env.provider.spent() - read;
+            spent.set(spent.get() + started.elapsed().saturating_sub(read));
+        }
+        values
+    }
+
+    /// What a program captures; where nothing reads it, only what is left to
+    /// fail or to be read is run.
+    fn captured(
+        &self,
+        program: &Program,
+        site: &RequestSite,
+        run: &Run<'_>,
+    ) -> Result<Values, RunError> {
+        if !site.unread {
+            return self.run(program, site.width, run).map(Values::Captured);
+        }
+        if !program.main.stmts.is_empty() {
+            self.run(program, None, run)?;
+        }
+        Ok(Values::Missing)
     }
 
     fn run(
@@ -461,15 +749,15 @@ impl<'a> RequestEnv<'a> {
         program: &Program,
         width: Option<usize>,
         run: &Run<'_>,
-        asked: Option<Vec<u32>>,
     ) -> Result<Captured, RunError> {
+        let env = self.env;
         let program = match &program.forming {
             Some(whole) if run.bars.is_forming() => whole,
             _ => program,
         };
         let syminfo = run
             .info
-            .quotation(run.timeframe, self.chart.session.as_deref());
+            .quotation(run.timeframe, env.chart.session.as_deref());
         if program.calendar
             && !run
                 .bars
@@ -477,198 +765,32 @@ impl<'a> RequestEnv<'a> {
         {
             return Err(unsupported("the calendar of this time zone"));
         }
-        let env = self
+        let values = env
             .environment(program, run.info, run.timeframe)
             .map_err(unsupported)?;
-        let mut vm = Vm::new(program, Rc::clone(run.bars));
+        let inner = Caller {
+            env,
+            ticker: run.ticker.to_string(),
+            timeframe: run.timeframe.to_string(),
+            info: Rc::clone(run.info),
+            start: run.start,
+            depth: self.depth + 1,
+            source: run.source.clone(),
+            own: OnceCell::new(),
+            sites: RefCell::default(),
+            tails: RefCell::default(),
+            elapsed: Cell::default(),
+        };
+        let mut vm = Vm::new(program, Rc::clone(&run.bars)).with_requests(&inner);
         vm.state.syminfo = syminfo;
-        vm.state.env = env;
-        if let Some(path) = asked {
-            vm = vm.asked(path);
-        }
+        vm.state.env = values;
+        vm.state.clock = env.clock();
         vm.capture(width)
     }
 
-    /// Which rule finds the bars of a dataset (§M3.1).
-    fn place(
-        &self,
-        site: &RequestSite,
-        dataset: &Rc<Dataset>,
-        chart: Timeframe,
-        ticker: &str,
-        lower: bool,
-    ) -> Result<Place, RunError> {
-        let dataset = Rc::clone(dataset);
-        let cursor = Cursor::default();
-        let lookahead = site.lookahead;
-        let source = dataset.frame;
-        if lower {
-            // `usesTaiwanCalendarChild`.
-            let calendar_child = matches!(chart.unit, "W" | "M")
-                && source.unit == "D"
-                && source.multiplier == 1
-                && taiwan_stock(&self.chart.ticker)
-                && taiwan_stock(ticker);
-            return Ok(Place::Lower {
-                dataset,
-                cursor,
-                lookahead,
-                calendar_child,
-            });
-        }
-        let zones = [&self.chart.info, &dataset.info].map(|i| i.text("timezone").unwrap_or(""));
-        let once = |tf: Timeframe, unit: &str| tf.unit == unit && tf.multiplier == 1;
-        let by_week_open = zones == ["Asia/Taipei"; 2] && once(chart, "W") && once(source, "M");
-        // `calendarLookaheadIndex`, `createDailyLookahead`.
-        let calendar = lookahead
-            && (by_week_open || once(chart, "D"))
-            && (matches!(source.unit, "W" | "M") || once(source, "D"));
-        if !calendar {
-            return Ok(Place::Higher {
-                dataset,
-                cursor,
-                lookahead,
-            });
-        }
-        let [zone, source_zone] = zones.map(calendar::zone);
-        if matches!(zone, Zone::Unknown) || dataset.keys(source_zone).is_err() {
-            return Err(unsupported("the calendar of this time zone"));
-        }
-        Ok(Place::Calendar {
-            dataset,
-            cursor,
-            fallback: Cursor::default(),
-            zone,
-            by_week_open,
-        })
-    }
-}
-
-/// The bars a slice runs on, and whose they are.
-struct Run<'a> {
-    bars: &'a Rc<BarData>,
-    info: &'a SymbolInfo,
-    timeframe: &'a str,
-}
-
-impl Dataset {
-    /// The key of each bar: the exchange day its close falls on, for weeks
-    /// and months the last day of its period.
-    fn keys(&self, zone: Zone) -> Result<Option<&[i64]>, ()> {
-        if self.keys.get().is_none() {
-            let mut keys = Some(Vec::with_capacity(self.bars.len()));
-            for bar in &self.bars.bars {
-                match (
-                    periods::exchange_day(bar.close_time - 1.0, zone)?,
-                    &mut keys,
-                ) {
-                    (Some(day), Some(keys)) => keys.push(self.key(day)),
-                    _ => keys = None,
-                }
-            }
-            let _ = self.keys.set(keys);
-        }
-        Ok(self.keys.get().and_then(Option::as_deref))
-    }
-
-    fn key(&self, day: i64) -> i64 {
-        if self.frame.unit == "D" {
-            day
-        } else {
-            periods::period_end(day, self.frame)
-        }
-    }
-}
-
-impl Place {
-    /// The requested bar of the chart's bar.
-    fn index(&self, chart: &State) -> Result<Option<usize>, RunError> {
-        let bar = &chart.bars.bars[chart.idx];
-        let at = Span {
-            open: bar.time,
-            close: bar.close_time,
-        };
-        Ok(match self {
-            Place::Same => Some(chart.idx),
-            Place::Lower {
-                dataset: d,
-                cursor,
-                lookahead,
-                calendar_child,
-            } => cursor.lower(&d.bars, d.sorted, at, *lookahead, *calendar_child),
-            Place::Higher {
-                dataset: d,
-                cursor,
-                lookahead,
-            } => cursor.higher(&d.bars, d.sorted, at, *lookahead),
-            Place::Calendar {
-                dataset: d,
-                cursor,
-                fallback,
-                zone,
-                by_week_open,
-            } => {
-                if d.bars.is_empty() {
-                    return Ok(None);
-                }
-                // The week's opening counts for a month, else the bar's
-                // close; an instant on the boundary is the day before's.
-                let stamp = if *by_week_open {
-                    at.open
-                } else {
-                    at.close - 1.0
-                };
-                let day = periods::exchange_day(stamp, *zone)
-                    .map_err(|()| unsupported("the calendar of this time zone"))?;
-                match (day, d.keys.get().and_then(Option::as_deref)) {
-                    (Some(day), Some(keys)) => cursor.calendar(keys, d.sorted, d.key(day)),
-                    // `mergePriceSpan(bars, open, open + 1, …)`.
-                    _ if *by_week_open => {
-                        let week = Span {
-                            open: at.open,
-                            close: at.open + 1.0,
-                        };
-                        fallback.higher(&d.bars, d.sorted, week, true)
-                    }
-                    _ => fallback.higher(&d.bars, d.sorted, at, true),
-                }
-            }
-        })
-    }
-}
-
-impl Values {
-    fn get(&self, index: usize) -> Value {
-        match self {
-            Values::Captured(c) => c.get(index),
-            Values::Missing => Value::NA,
-            Values::Columns {
-                bars,
-                columns,
-                tuple,
-            } => {
-                let at = |column: &Column| match column {
-                    Column::Fixed(value) => value.clone(),
-                    Column::Price(series, back) => {
-                        Value::Num(match index.checked_sub(*back as usize) {
-                            Some(i) => bars.series(*series, i),
-                            None => f64::NAN,
-                        })
-                    }
-                };
-                if *tuple {
-                    Value::Tuple(columns.iter().map(at).collect())
-                } else {
-                    at(&columns[0])
-                }
-            }
-        }
-    }
-}
-
-impl RequestEnv<'_> {
-    /// The values a call gets: opened before, or read and run now.
-    fn entry(&self, call: &SecurityCall<'_>) -> Result<Rc<Entry>, RunError> {
+    /// The values a call gets: opened before, or read and run now. `None`:
+    /// a window without bars.
+    fn entry(&self, call: &SecurityCall<'_>) -> Result<Option<Rc<Entry>>, RunError> {
         let index = call.index as usize;
         {
             let mut sites = self.sites.borrow_mut();
@@ -676,13 +798,12 @@ impl RequestEnv<'_> {
                 sites.resize_with(index + 1, Site::default);
             }
             let site = &mut sites[index];
-            let is = |o: &Opened| o.is(call.frame, call.symbol, call.timeframe);
-            if let Some(last) = site.opened.get(site.last).filter(|o| is(o)) {
-                return Ok(Rc::clone(&last.entry));
+            if let Some(last) = site.opened.get(site.last).filter(|o| o.is(call)) {
+                return Ok(last.entry.clone());
             }
-            if let Some(i) = site.opened.iter().position(is) {
+            if let Some(i) = site.opened.iter().position(|o| o.is(call)) {
                 site.last = i;
-                return Ok(Rc::clone(&site.opened[i].entry));
+                return Ok(site.opened[i].entry.clone());
             }
         }
         let (Value::Str(symbol), Value::Str(timeframe)) = (call.symbol, call.timeframe) else {
@@ -700,24 +821,53 @@ impl RequestEnv<'_> {
             frame: call.frame,
             symbol: call.symbol.clone(),
             timeframe: call.timeframe.clone(),
-            entry: Rc::clone(&entry),
+            depth: depth_of(call.depth).map(f64::to_bits),
+            bare: call.bare,
+            entry: entry.clone(),
         });
         Ok(entry)
     }
 }
 
-impl Requests for RequestEnv<'_> {
+impl Requests for Caller<'_> {
     fn security(&self, call: &SecurityCall<'_>) -> Result<Value, RunError> {
-        let entry = self.entry(call)?;
-        Ok(match entry.place.index(call.state)? {
-            Some(index) => entry.values.get(index),
-            None => Value::NA,
-        })
+        let Some(entry) = self.entry(call)? else {
+            return Ok(Value::NA);
+        };
+        let Some(index) = entry.place.index(call.state)? else {
+            return Ok(Value::NA);
+        };
+        if index == 0 && entry.window.is_some() {
+            // Another request may have asked for all of them since.
+            let asked = Asked {
+                ticker: &entry.ticker,
+                timeframe: &entry.timeframe,
+                window: None,
+            };
+            let limited = self.window(&asked, depth_of(call.depth))?.is_some();
+            if limited && entry.place.outside_window(self.env, call.state)? {
+                return Ok(Value::NA);
+            }
+        }
+        Ok(entry.values.get(index))
+    }
+
+    fn calendar(&self, year: i64) -> Result<Rc<SessionYear>, RunError> {
+        let started = Instant::now();
+        let days = self.env.provider.calendar(year);
+        self.elapsed.set(self.elapsed.get() + started.elapsed());
+        days.map_err(|e| RunError::new(e.message))
     }
 
     fn elapsed(&self) -> Duration {
         self.elapsed.get()
     }
+}
+
+/// `stockFullSecurityHistory`: a request of days, weeks or months as traded
+/// gets them from the first.
+fn whole_history(frame: Timeframe) -> bool {
+    matches!(frame.unit, "D" | "W" | "M")
 }
 
 /// `taiwanTickerSymbol(ticker)`: a stock of the two Taiwan markets.

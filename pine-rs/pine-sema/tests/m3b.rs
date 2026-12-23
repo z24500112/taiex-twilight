@@ -5,7 +5,7 @@
 //! JavaScript engine in `pine-host/tests/m3a.rs` (`m3b-cases.txt`).
 
 use pine_sema::{compile, compile_with, Options};
-use pine_vm::ir::{Plan, Program, SliceKind};
+use pine_vm::ir::{Expr, Plan, Program, SliceKind, Step};
 
 fn source(body: &str) -> String {
     format!("//@version=6\nindicator(\"t\")\n{body}\n")
@@ -37,17 +37,63 @@ fn count(program: &Program, text: &str) -> usize {
     program.dump().matches(text).count()
 }
 
+/// The conditions around a request count for the chart only: its slice enters
+/// the block that holds it on every bar, and no other branch.
 #[test]
-fn a_block_cuts_the_script_at_every_level() {
+fn a_slice_goes_straight_to_its_request() {
     let p = compiled(
-        "var n = 0\nn += 1\nx = 0.0\nif close > open\n    n += 2\n    x := request.security(\"X\", \"60\", n + 0)\n    n += 4\nelse\n    n += 8\nn += 16\nplot(x)\nplot(n)",
+        "var n = 0\nn += 1\nx = 0.0\nif close > open\n    n += 2\n    if n % 3 == 0\n        n += 4\n    x := request.security(\"X\", \"60\", n + 0)\n    n += 8\nelse\n    n += 16\nn += 32\nplot(x)\nplot(n)",
     );
     let s = slice(&p, 0);
-    // What stands ahead of it, in the block and around it, and nothing else.
-    assert_eq!(count(s, "set glb1_n"), 2, "{}", s.dump());
+    // What stands ahead of it, in the block and around it, and nothing else;
+    // the `if` ahead of it keeps its condition.
+    assert_eq!(count(s, "set glb1_n"), 3, "{}", s.dump());
     assert_eq!(count(s, "if ("), 1);
-    assert_eq!(count(s, "else"), 0);
+    assert_eq!(count(s, "open"), 0);
     assert_eq!(count(s, "capture "), 1);
+}
+
+/// The branch behind an `else if`, a `switch` and a loop are entered too: no
+/// test runs, a loop's body once and without what leaves it.
+#[test]
+fn every_kind_of_block_is_entered() {
+    for (around, sets) in [
+        (
+            "if close > 1\n    n += 2\nelse if close > 2\n    n += 4\n    x := @",
+            2,
+        ),
+        (
+            "switch\n    close > 1 => n += 2\n    close > 2 =>\n        n += 4\n        x := @",
+            2,
+        ),
+        (
+            "switch bar_index\n    1 => n += 2\n    2 =>\n        n += 4\n        x := @",
+            2,
+        ),
+        (
+            "for i = 0 to 9\n    if i > 4\n        continue\n    x := @\n    break",
+            1,
+        ),
+        (
+            "while x < 9\n    log.info(\"a\")\n    x := @\n    log.info(\"b\")",
+            1,
+        ),
+        ("for v in array.from(1, 2)\n    x := @", 1),
+    ] {
+        let around = around.replace('@', "request.security(\"X\", \"60\", n + 0)");
+        let p = compiled(&format!(
+            "var n = 0\nn += 1\nx = 0.0\n{around}\nplot(x)\nplot(n)"
+        ));
+        let dump = slice(&p, 0).dump();
+        assert_eq!(dump.matches("set glb1_n").count(), sets, "{around}\n{dump}");
+        assert_eq!(
+            dump.matches("log.info").count(),
+            usize::from(dump.contains("log."))
+        );
+        for gone in ["for ", "while ", "break", "continue", "bar_index"] {
+            assert!(!dump.contains(gone), "{gone}: {around}\n{dump}");
+        }
+    }
 }
 
 #[test]
@@ -114,12 +160,16 @@ fn a_time_tuple_runs_its_function_alone() {
     assert_eq!(kinds(&twice, 0), [SliceKind::Slice]);
 }
 
+/// The statements of a value that is a `switch`, an `if` or a loop are entered
+/// like those of a block.
 #[test]
-fn an_iife_runs_the_whole_script() {
+fn an_iife_is_entered() {
     let body = "n = close + 1\nx = switch bar_index % 2\n    0 => request.security(\"X\", \"60\", n * 2)\n    => 1.0\ny = n * 3\nf(v) => v[bar_index % 3]\nz = f(y)\nplot(x)\nplot(z)";
-    assert_eq!(kinds(body, 0), [SliceKind::Whole]);
-    // What stands below the request may fail, so it runs there too.
-    assert_eq!(count(slice(&compiled(body), 0), "f[_fn"), 1);
+    assert_eq!(kinds(body, 0), [SliceKind::Slice]);
+    let p = compiled(body);
+    // What stands behind the request does not run there.
+    assert_eq!(count(slice(&p, 0), "f[_fn"), 0);
+    assert_eq!(count(slice(&p, 0), "bar_index"), 0);
 }
 
 /// A program for each chain of calls that leads to the request; only that
@@ -133,65 +183,43 @@ fn each_call_path_has_its_program() {
         panic!("{:?}", p.requests[0].plan)
     };
     let lengths: Vec<usize> = paths.iter().map(|(path, _)| path.len()).collect();
-    assert_eq!(lengths, [1, 2, 2]);
-    for (path, program) in paths {
+    // As the script writes the calls: those in `h`, declared ahead, come first.
+    assert_eq!(lengths, [2, 2, 1]);
+    for (path, program) in paths.iter() {
         assert_eq!(count(program, "capture "), 1, "{path:?}");
         assert_eq!(count(program, "g[_fn"), 1, "{path:?}\n{}", program.dump());
     }
 }
 
-/// Behind an `await` a call path starts at the script (R47): the program
-/// then looks at the path as it runs.
+/// The functions on the way to a request are copies of their own, which lead
+/// there; another call of the same function runs all of it.
 #[test]
-fn a_path_starts_anew_behind_a_request() {
+fn a_call_that_leads_elsewhere_runs_its_whole_function() {
     let p = compiled(
-        "var n = 1\nf(tf) => request.security(\"X\", tf, close + bar_index * n)\nplot(f(\"60\"))",
+        "var n = array.from(0.0)\nf(v) =>\n    n.push(v)\n    a = request.security(\"X\", \"60\", n.size() + v)\n    n.push(a)\n    a\nu = f(1)\nplot(u)\nplot(f(2))",
     );
-    assert!(matches!(p.requests[0].plan, Plan::Paths(_)));
+    let Plan::Paths(paths) = &p.requests[0].plan else {
+        panic!("{:?}", p.requests[0].plan)
+    };
+    let pushes = |i: usize| count(&paths[i].1, "array.push");
+    // The first call is cut at the request; ahead of the second one the first
+    // runs to its end.
+    assert_eq!(pushes(0), 1, "{}", paths[0].1.dump());
+    assert_eq!(pushes(1), 3, "{}", paths[1].1.dump());
+}
+
+/// A function that waits for a request stays on the call path until it is
+/// done: what it calls behind it has a path of its own for each caller.
+#[test]
+fn a_path_goes_on_behind_a_request() {
     let p = compiled(
         "var n = 1\nf(tf) => request.security(\"X\", tf, close + bar_index * n)\nh(v) =>\n    a = f(\"60\")\n    b = f(\"30\")\n    a + b + v\nplot(h(1))\nplot(h(2))",
     );
-    let Plan::Asked(program) = &p.requests[0].plan else {
+    let Plan::Paths(paths) = &p.requests[0].plan else {
         panic!("{:?}", p.requests[0].plan)
     };
-    assert_eq!(count(program, "operand of request"), 1);
-    assert!(p.functions.iter().all(|f| f.waits));
-    let dump = p.dump();
-    let chart = dump.split("\nrequest 0 ").next().expect("the chart");
-    assert_eq!(chart.matches("await f[_fn").count(), 2);
-}
-
-/// The marks stand only where a call behind them keeps something.
-#[test]
-fn an_await_nothing_depends_on_is_not_marked() {
-    for (callee, marked) in [
-        ("g(v) => v * 2", false),
-        ("g(v) => nz(v[1])", true),
-        ("g(v) => ta.ema(v, 3)", true),
-        ("g(v) =>\n    var n = 0\n    n += 1\n    n", true),
-        ("g(v) => math.max(v, close[1])", false),
-    ] {
-        let p = compiled(&format!(
-            "{callee}\nf(v) =>\n    a = request.security(\"X\", \"60\", close * 2)\n    g(v) + a\nplot(f(1))\nplot(f(2))"
-        ));
-        assert_eq!(count(&p, "await ") > 0, marked, "{callee}");
-    }
-}
-
-/// Two versions of a function are one text: behind an `await` the same call
-/// is one path and runs one function, the one compiled for floats.
-#[test]
-fn an_int_and_a_float_share_a_path() {
-    let p = compiled(
-        "g(v) =>\n    var n = 0\n    n += 1\n    v + n\nf(v) =>\n    a = request.security(\"X\", \"60\", close * 2)\n    g(v) + a\nplot(f(1))\nplot(f(close))",
-    );
-    let dump = p.dump();
-    let calls: Vec<&str> = dump
-        .match_indices("g[_fn")
-        .map(|(i, _)| &dump[i..dump[i..].find(']').expect("a call") + i])
-        .collect();
-    assert_eq!(calls.len(), 2, "{dump}");
-    assert_eq!(calls[0], calls[1]);
+    let lengths: Vec<usize> = paths.iter().map(|(path, _)| path.len()).collect();
+    assert_eq!(lengths, [2, 2, 2, 2]);
 }
 
 /// The same request written twice in a block is one (R41).
@@ -288,13 +316,22 @@ fn no_loop_variable_in_the_operand() {
     }
 }
 
-/// A slice of a `while` that has lost what ends it: the JavaScript engine
-/// runs into its half second, here the error comes at once (R4).
+/// The bounds of a loop and the arguments of a call that is evaluated lazily
+/// are hoisted ahead of the statement: the request is made on every bar.
 #[test]
-fn a_loop_that_cannot_end_is_not_run() {
-    let p = compiled(
-        "i = 0\ns = 0.0\nm = close + 1\nwhile i < 3\n    s += request.security(\"X\", \"60\", close * m)\n    i += 1\nplot(s)",
-    );
-    let s = slice(&p, 0);
-    assert_eq!(count(s, "while "), 0, "{}", s.dump());
+fn a_request_is_made_on_every_bar() {
+    for body in [
+        "x = 0\nfor i = 0 to int(request.security(\"X\", \"60\", close * 2))\n    x += i\nplot(x)",
+        "plot(close > open ? nz(request.security(\"X\", \"60\", close * 2)) : 1)",
+        "plot(close > open and request.security(\"X\", \"60\", close > 2) ? 1 : 0)",
+    ] {
+        let p = compiled(body);
+        let hoisted = p.main.stmts.iter().any(|s| {
+            s.prelude.iter().any(|p| match p {
+                Step::Temp { expr, .. } => matches!(expr, Expr::Request { .. }),
+                _ => false,
+            })
+        });
+        assert!(hoisted, "{}", p.dump());
+    }
 }

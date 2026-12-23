@@ -49,25 +49,33 @@ const others = {
 const answer = answers(chart, others)
 const sets = charts.map(c => ({name: `${c.tf}:${c.count}`, bars: chart.chart(c.tf, c.count), market: chart.at(c.tf)}))
 
+// Both engines think it is the evening of the last day.
+const now = Date.parse('2026-02-11T18:00:00+08:00')
+
 const LOOP_TOO_LONG = 'Loop is too long (> 500 ms)'
 const start_engines = () => ({
-  js: new Oracle({engine: 'js', runtime, raw: true, screen: true}),
-  rust: new Oracle({engine: 'rust', rustHost, raw: true, timing: true, screen: true, rows}),
-  kept: new Oracle({engine: 'rust', rustHost, rustArgs: ['--keep-calls'], raw: true, screen: true, rows}),
+  js: new Oracle({engine: 'js', runtime, raw: true, screen: true, now}),
+  rust: new Oracle({engine: 'rust', rustHost, raw: true, timing: true, screen: true, rows, now}),
+  kept: new Oracle({engine: 'rust', rustHost, rustArgs: ['--keep-calls'], raw: true, screen: true, rows, now}),
 })
 const close = e => { e.js.close(); e.rust.close(); e.kept.close() }
 
 /**
  * The reads as a set: Rust reads a dataset once (decision D3). The details of
- * a symbol are left out: the JavaScript worker keeps them from run to run.
+ * a symbol and the years of the calendar are left out: the JavaScript worker
+ * keeps them from run to run. With --recycle 1 every script gets a new worker
+ * and they count too.
  */
-const readSet = run => [...new Set(run.reads.filter(([resource]) => resource !== 'symbol').map(([resource, ...a]) => JSON.stringify([resource, ...a.map(x => x && typeof x === 'object'
+const readSet = run => [...new Set(run.reads.filter(([resource]) => recycle === 1 || !['symbol', 'calendar'].includes(resource)).map(([resource, ...a]) => JSON.stringify([resource, ...a.map(x => x && typeof x === 'object'
   ? Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined).sort()) : x)])))].sort()
 
 function compare(js, rust, bars) {
   const result = compareRuns(js, rust, bars)
   if (result.status !== 'same') return result
   const a = readSet(js), b = readSet(rust)
+  // A year the calendar does not have: the JavaScript engine finds out on its
+  // second pass, when the first has read everything else (§M7.4).
+  if (js.error?.includes('缺少已確認的交易日曆') && b.every(x => a.includes(x))) return result
   if (a.join('\n') !== b.join('\n')) return {status: 'different', detail: {kind: 'reads', js: a.filter(x => !b.includes(x)), rust: b.filter(x => !a.includes(x))}}
   return result
 }

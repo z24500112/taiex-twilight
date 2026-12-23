@@ -6,10 +6,13 @@
 // of a case file is that of pin-cases.mjs. The market is market.cjs's, its bars
 // as columns (columns.cjs); the chart is the last 12 days of 2330.
 //
-//   node pine-rs/tools/pin-m3.mjs pine-rs/pine-host/tests/m3a-cases.txt
+//   node pine-rs/tools/pin-m3.mjs pine-rs/pine-host/tests/m3a-cases.txt [<case file>...]
 //     → pine-rs/pine-host/tests/m3a-cases.json
+//
+// Both engines think it is the evening of the last day (`now`).
 import {readFileSync, writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
+import path from 'node:path'
 const require = createRequire(import.meta.url)
 const {Oracle} = require('./engine-oracle.cjs')
 const {market, answers} = require('./market.cjs')
@@ -19,25 +22,35 @@ const {serverRuntimePath} = require('./server-runtime.cjs')
 const span = {from: '2026-01-05', to: '2026-02-11', holidays: ['2026-01-19', '2026-01-20'], step: 5}
 const chart = market({...span, noise: 11, missing: 0.01, suspended: ['2026-01-14', '2026-02-02']})
 const other = market({...span, symbol: 'TWSE:2317', price: 200, noise: 23, suspended: ['2026-01-29', '2026-02-03']})
-const given = answers(chart, {'TWSE:2317': other}), pinned = {}
+const given = answers(chart, {'TWSE:2317': other})
 const bars = chart.chart('1D', 12)
-const file = process.argv[2]
+const now = Date.parse('2026-02-11T18:00:00+08:00')
 const text = v => v === undefined ? 'undefined' : Object.is(v, -0) ? '-0' : typeof v === 'string' ? JSON.stringify(v) : String(v)
-const js = new Oracle({engine: 'js', runtime: await serverRuntimePath(), raw: true})
+const runtime = await serverRuntimePath()
+let pinned = {}
 const answer = (resource, args) => {
-  const r = given(resource, args), key = [resource, ...args.slice(0, 2).filter(a => typeof a === 'string')].join(' ')
+  // A window has bars of its own.
+  const window = args[2]?.limit === undefined ? [] : [args[2].limit, args[2].to]
+  const r = given(resource, args), key = [resource, ...args.slice(0, 2).filter(a => typeof a === 'string' || typeof a === 'number'), ...window].join(' ')
   pinned[key] = r.error ? r : {value: resource === 'bars' ? toColumns(r.value) : r.value}
   return r
 }
-const cases = []
-for (const block of readFileSync(file, 'utf8').replaceAll('\r\n', '\n').split(/^=====\n/m)) {
-  const name = /^\/\/ (.*)\n/.exec(block)?.[1] ?? ''
-  const source = '//@version=6\nindicator("t", overlay = true)\n' + block.replace(/^\/\/ .*\n/, '')
-  const r = await js.run(source, bars, chart.at('1D'), {answer})
-  const plots = (r.raw ?? []).filter(p => !p.key.startsWith('__')).map(p => [p.key, p.data.map(d => text(d[1])).join('|')])
-  cases.push({name, source, ...r.error ? {error: r.error} : {plots}, ...r.logs.length ? {logs: r.logs.map(l => l.level + ' ' + l.text)} : {},
-    reads: [...new Set(r.reads.filter(([kind]) => kind === 'bars').map(a => JSON.stringify(a)))].sort()})
+for (const file of process.argv.slice(2)) {
+  pinned = {}
+  // A worker of its own: it keeps the symbols and the calendar it has read.
+  const js = new Oracle({engine: 'js', runtime, raw: true, now})
+  const cases = []
+  for (const block of readFileSync(file, 'utf8').replaceAll('\r\n', '\n').split(/^=====\n/m)) {
+    const name = /^\/\/ (.*)\n/.exec(block)?.[1] ?? ''
+    const body = block.replace(/^\/\/ .*\n/, '')
+    const source = '//@version=6\n' + (/^indicator\(/m.test(body) ? '' : 'indicator("t", overlay = true)\n') + body
+    const r = await js.run(source, bars, chart.at('1D'), {answer})
+    const plots = (r.raw ?? []).filter(p => !p.key.startsWith('__')).map(p => [p.key, p.data.map(d => text(d[1])).join('|')])
+    cases.push({name, source, ...r.error ? {error: r.error} : {plots}, ...r.logs.length ? {logs: r.logs.map(l => l.level + ' ' + l.text)} : {},
+      ...r.model?.tables?.length ? {tables: r.model.tables.map(({id, ...t}) => t)} : {},
+      reads: [...new Set(r.reads.filter(([kind]) => kind === 'bars').map(a => JSON.stringify(a)))].sort()})
+  }
+  writeFileSync(file.replace(/\.txt$/, '.json'), JSON.stringify({now, bars: toColumns(bars), market: chart.at('1D'), answers: pinned, cases}, null, 1) + '\n')
+  console.log(`${path.basename(file)}：${cases.length} 個案例`)
+  js.close()
 }
-js.close()
-writeFileSync(file.replace(/\.txt$/, '.json'), JSON.stringify({bars: toColumns(bars), market: chart.at('1D'), answers: pinned, cases}, null, 1) + '\n')
-console.log(cases.length + ' 個案例')

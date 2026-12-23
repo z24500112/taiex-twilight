@@ -183,13 +183,13 @@ function rawDiff(jsRaw, rustRaw, bars) {
 
 /**
  * The JS model with the ids of its label.new labels (`<instance>:label:<n>#k`,
- * n from the worker's label counter) moved by one shift onto the Rust
- * model's, when one shift maps them all; otherwise unchanged (the
- * comparison then reports them).
+ * n from the worker's label counter), or of its tables, moved by one shift
+ * onto the Rust model's, when one shift maps them all; otherwise unchanged
+ * (the comparison then reports them).
  */
-function alignLabelIds(js, rust) {
-  const id = /^(.*):label:(\d+)#(\d+)$/
-  const a = js?.labels, b = rust?.labels
+function alignIds(js, rust, list = 'labels', kind = 'label') {
+  const id = new RegExp(`^(.*):${kind}:(\\d+)#(\\d+)$`)
+  const a = js?.[list], b = rust?.[list]
   if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return js
   let shift
   for (let i = 0; i < a.length; i++) {
@@ -201,9 +201,9 @@ function alignLabelIds(js, rust) {
     else if (shift !== d) return js
   }
   if (!shift) return js
-  return {...js, labels: a.map(l => {
+  return {...js, [list]: a.map(l => {
     const x = id.exec(l?.id ?? '')
-    return x ? {...l, id: `${x[1]}:label:${Number(x[2]) - shift}#${x[3]}`} : l
+    return x ? {...l, id: `${x[1]}:${kind}:${Number(x[2]) - shift}#${x[3]}`} : l
   })}
 }
 
@@ -257,7 +257,7 @@ export function compareRuns(js, rust, bars) {
   if (raw) return {status: 'different', detail: {kind: 'raw', ...raw}}
   const logs = logDiff(js, rust)
   if (logs) return logs
-  const model = deepDiff(wire(alignLabelIds(js.model, rust.model)), wire(rust.model), 'model')
+  const model = deepDiff(wire(alignIds(alignIds(js.model, rust.model), rust.model, 'tables', 'table')), wire(rust.model), 'model')
   if (model) return {status: 'different', detail: {kind: 'model', ...model}}
   if (js.screener !== undefined || rust.screener !== undefined) {
     const screen = deepDiff(wire(screenResult(js, bars)), wire(screenResult(rust, bars)), 'screen')
@@ -299,10 +299,30 @@ export function comparePrepare(js, rust) {
 // ---------------------------------------------------------------------------
 // Engines.
 
-export function engines({rustHost = defaultRustHost, runtime, rustArgs, raw = true, timing = true, trace = false, screen = true} = {}) {
-  const js = new Oracle({engine: 'js', runtime, raw, trace, screen})
-  const rust = new Oracle({engine: 'rust', rustHost, rustArgs, raw, timing, trace, screen})
+export function engines({rustHost = defaultRustHost, runtime, rustArgs, raw = true, timing = true, trace = false, screen = true, now} = {}) {
+  const js = new Oracle({engine: 'js', runtime, raw, trace, screen, now})
+  const rust = new Oracle({engine: 'rust', rustHost, rustArgs, raw, timing, trace, screen, now})
   return {js, rust, close() { js.close(); rust.close() }}
+}
+
+/**
+ * The `answer` of a run with the exchange's calendar (every weekday), which
+ * time() reads, and no other outside resource: a script that asks for one ends
+ * with the same error in both. A failed read of the calendar would stay with
+ * the JavaScript worker.
+ */
+export function weekdayCalendar() {
+  const years = new Map()
+  return (resource, args) => {
+    if (resource !== 'calendar') return {error: '測試行情未提供此外部資源 (' + [resource, ...(args ?? []).slice(0, 2).map(String)].join(' ') + ')'}
+    const year = +args[0]
+    if (!years.has(year)) {
+      const days = []
+      for (let t = Date.UTC(year, 0, 1); new Date(t).getUTCFullYear() === year; t += 86400000) days.push({date: new Date(t).toISOString().slice(0, 10), open: new Date(t).getUTCDay() % 6 !== 0})
+      years.set(year, days)
+    }
+    return {value: years.get(year)}
+  }
 }
 
 /** Runs one script on both engines and compares. */

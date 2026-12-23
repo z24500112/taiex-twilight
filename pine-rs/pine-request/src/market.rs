@@ -6,8 +6,9 @@
 
 use std::collections::HashMap;
 use std::rc::Rc;
+use std::time::Duration;
 
-use pine_vm::{BarData, SymInfo, Value};
+use pine_vm::{BarData, SessionYear, SymInfo, Value};
 
 /// What a request asks of a dataset: the bars whose open time lies in
 /// `[from, to]`, the last `limit` of them.
@@ -27,6 +28,14 @@ pub trait RequestProvider {
         timeframe: &str,
         range: &Range,
     ) -> Result<Rc<BarData>, ProviderError>;
+
+    /// The days of a year of the exchange's calendar.
+    fn calendar(&self, year: i64) -> Result<Rc<SessionYear>, ProviderError>;
+
+    /// How long the reads took so far.
+    fn spent(&self) -> Duration {
+        Duration::ZERO
+    }
 
     /// `symbolInfo` of another ticker than the chart's.
     fn symbol(&self, ticker: &str) -> Result<Rc<SymbolInfo>, ProviderError>;
@@ -90,6 +99,8 @@ impl SymbolInfo {
             delayed_feed: self
                 .text("tickerid")
                 .is_some_and(|t| t.starts_with("TWSE_DLY:")),
+            hours: hours.map(Rc::from),
+            crypto: self.text("type") == Some("crypto"),
         }
     }
 }

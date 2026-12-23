@@ -83,6 +83,18 @@ fn to_bool(x: &Value) -> bool {
     }
 }
 
+/// The name of [`unmade_request`]'s call sites.
+pub const UNMADE: &str = "request.unmade";
+
+/// What a request gives on bars where it is not made: its operand's value,
+/// but an object was taken for the named arguments, and then there is none.
+pub fn unmade_request(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+    Ok(match first(args) {
+        Value::Obj(_) => Value::Undef,
+        value => value,
+    })
+}
+
 /// The name of [`merge_request`]'s call sites.
 pub const MERGE: &str = "request.merge";
 

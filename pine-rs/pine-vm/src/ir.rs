@@ -63,10 +63,9 @@ pub struct Program {
     /// Number of written user-function calls (`_fnN`): a call path is the
     /// caller's path and the call's number.
     pub calls: u32,
-    /// Those in the header of a `for`, one a function: the function runs in the
-    /// caller's frame there, which here is one for all of them (DESIGN.md §4
-    /// T173). The traces show whose it is.
-    pub bounds: Vec<u32>,
+    /// The global variables that marked functions which could not be compiled,
+    /// and that nothing calls, may read ([`Function::marked`]).
+    pub unseen: Vec<SlotId>,
     /// User-defined types (`type T`), in declaration order.
     pub types: Vec<UdtInfo>,
     /// The states of the stateful built-in sites of the script body
@@ -74,7 +73,8 @@ pub struct Program {
     /// variables every path shares (`ta.obv`, §4 T27).
     pub ta_states: u32,
     /// The sites of `request.security()` (M3, `DESIGN-M3.md` §M8.1), by
-    /// [`Expr::Request`]'s index. A slice has none.
+    /// [`Expr::Request`]'s index. A slice has those it makes itself, with what
+    /// they run there (§M5.1).
     pub requests: Vec<RequestSite>,
     /// Of a slice with an [`Expr::Skipped`]: the same with every call in it,
     /// for bars whose last is still forming.
@@ -98,6 +98,15 @@ pub struct RequestSite {
     /// The operand writes a collection: it runs on the chart's bars and in
     /// every slice too, as an ordinary part of the program.
     pub everywhere: bool,
+    /// The operand is an object or a collection: the call site of what it
+    /// gives where the request is not made (`request.unmade`, §M14).
+    pub object: Option<u32>,
+    /// The operand, or an element of it, is an object or a collection.
+    pub objects: bool,
+    /// The written call (the JavaScript engine's `pN`), a function lowered for
+    /// two signatures of argument types counting once: the limit of 40 counts
+    /// by it.
+    pub id: u32,
     /// Where the call is written, and in which compiled body of a function
     /// (`name$typeN`). A function lowered for two signatures of argument
     /// types has two sites of one written call.
@@ -109,25 +118,44 @@ pub struct RequestSite {
     /// made for each call path of it and before the calls that cannot fail
     /// go: only for the comparison with it (L3), by the kind of plan.
     pub slices: Vec<(SliceKind, Program)>,
+    /// Kept with those.
+    pub place: RequestPlace,
+    /// Nothing reads what it gives: the plan and `direct` are what can fail or
+    /// ask for data of what a request runs, often nothing.
+    pub unread: bool,
     /// An operand of candles and literals alone, without the script around
     /// it: what a request of the chart's own bars gives
     /// (`stockStatelessRequest`, §M1.3 step 6). Columns need none.
-    pub direct: Option<Box<Program>>,
+    pub direct: Option<Rc<Program>>,
+}
+
+/// The written calls of a call path, and what runs for a request on it.
+pub type PathProgram = (Box<[u32]>, Rc<Program>);
+
+/// Where a request stands among the others: only for the comparison of the
+/// slices (L3).
+#[derive(Debug, Clone, Default)]
+pub struct RequestPlace {
+    /// The sites in whose operand it is written, the outermost first.
+    pub within: Vec<u32>,
+    /// The sites whose operand the first of its call paths goes through.
+    pub through: Vec<u32>,
+    /// The calls of that path by where they are written, from the request
+    /// outwards.
+    pub way: Vec<usize>,
 }
 
 /// What the JavaScript engine runs on the requested bars, but for candle
 /// columns (`DESIGN-M3.md` §M1.4).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SliceKind {
-    /// The script cut at the request.
+    /// The statements that lead to the request.
     Slice,
     /// The operand alone, with the functions it calls: evaluated on every
     /// requested bar, whatever stands around the request.
     Projected,
     /// The function whose tuple the operand takes apart, alone.
     Time,
-    /// The whole script: the request stands in an IIFE.
-    Whole,
 }
 
 /// What runs on the requested bars.
@@ -140,15 +168,11 @@ pub enum Plan {
     Columns(Vec<PriceColumn>),
     /// A program with a [`Step::Capture`], whatever call path reaches the
     /// site.
-    Run(Box<Program>),
+    Run(Rc<Program>),
     /// A site in a function: a program for each chain of calls that leads
     /// to it. Only that chain captures; the operand does not run on the
     /// others.
-    Paths(Vec<(Box<[u32]>, Program)>),
-    /// The same where a chain may start anew behind an `await` (R47): one
-    /// program, which runs its [`Step::Operand`] where the path is the one
-    /// asked for.
-    Asked(Box<Program>),
+    Paths(Rc<Vec<PathProgram>>),
 }
 
 /// A value read without a script.
@@ -204,15 +228,16 @@ pub struct Function {
     /// The states of the stateful built-in sites of the body, one set per
     /// call path (`$$.id + "_taN"`).
     pub ta_states: u32,
-    /// The JavaScript function is `async`: its text waits for a request
-    /// (`pine-sema/src/awaits.rs`). `undefined` stays `undefined`.
-    pub waits: bool,
     /// Where it is declared (line, column), and which of its compiled bodies
     /// it is (`name$typeN`).
     pub written: (u32, i32, u32),
     /// The types of the arguments it is compiled for (`"int,float"`, and
     /// what else its code depends on).
     pub signature: String,
+    /// The text sets a property of it (`f.__pineParamTypes__ = {…}` where a
+    /// parameter has a type, `$M_f.__pineMethod__ = true`): what it reads is
+    /// needed though nothing calls it (DESIGN.md §4 T174).
+    pub marked: bool,
 }
 
 /// What a function captures at entry (§4 T26).
@@ -479,6 +504,13 @@ pub struct ForLoop {
     /// Evaluated for the direction and again before every test.
     pub to: Expr,
     pub step: Option<Expr>,
+    /// Of `from`, `to` and `step`: the text writes the bound like any other
+    /// expression, since it calls a function of the script or makes a request
+    /// (DESIGN.md §4 T173); else `int(x)` in it is `$.get(int, 0)(x)` (T85).
+    pub ordinary: [bool; 3],
+    /// The counter as the header reads it (`i <= …; i++`): what stands in the
+    /// loop depends on it by name (DESIGN-M3.md R51). Never evaluated.
+    pub read: Expr,
     pub body: Body,
 }
 
@@ -648,6 +680,14 @@ pub enum Expr {
     },
     /// `obj?.copy?.()`: a shallow copy of an object, `undefined` otherwise.
     CopyObject(Box<Expr>),
+    /// `[...$.iter(id)][0]`, or `[...$.entries(id)][0] ?? []`: the first value
+    /// a loop over a collection gives (its first `[i, x]`), `undefined` without
+    /// one. In the slice of a request, where the body of a loop around it runs
+    /// once (`pine-sema/src/cut.rs`).
+    First {
+        iterable: Box<Expr>,
+        entries: bool,
+    },
     /// A collection's method call, in place
     /// (`$.stockCollectionReceiver(id, "array", "get", frame).get(args)`):
     /// the receiver is evaluated and checked (RE10052 for na) before the
@@ -668,6 +708,8 @@ pub enum Expr {
     ToTuple {
         value: Box<Expr>,
         arity: usize,
+        /// The variables declared, read or not (`_` has none).
+        names: Rc<[Rc<str>]>,
     },
     /// `value[index]` of a tuple (`undefined` past its end).
     TupleGet {
@@ -712,10 +754,13 @@ pub enum Expr {
     /// operand on the requested bars, chosen for this bar. `operand` is the
     /// temporary of its [`Step::Operand`] (its value is not read here: the
     /// dead-code analysis needs the reference).
+    ///
+    /// `depth`: the `calc_bars_count` argument.
     Request {
         site: u32,
         symbol: Box<Expr>,
         timeframe: Box<Expr>,
+        depth: Option<Box<Expr>>,
         operand: TempId,
     },
     /// The same on the bars of another request, which does not need it: no
@@ -728,9 +773,6 @@ pub enum Expr {
         timeframe: Box<Expr>,
         value: Box<Expr>,
     },
-    /// `await …` in a function: the calls behind it start a call path of
-    /// their own (R47).
-    Await(Box<Expr>),
 }
 
 impl Program {
@@ -776,6 +818,14 @@ impl Program {
                 r.line, r.column, r.instance, r.gaps, r.lookahead, r.width,
                 r.quota.as_deref().unwrap_or("-"), r.direct.is_some(), r.everywhere
             );
+            let RequestPlace {
+                within,
+                through,
+                way,
+            } = &r.place;
+            if !(within.is_empty() && way.is_empty()) {
+                let _ = writeln!(out, "  within {within:?} through {through:?} way {way:?}");
+            }
             let mut program = |name: &str, program: &Program| {
                 let _ = writeln!(out, "  {name}");
                 for line in program.dump().lines() {
@@ -791,9 +841,8 @@ impl Program {
                     let _ = writeln!(out, "  columns {columns:?}");
                 }
                 Plan::Run(slice) => program("runs", slice),
-                Plan::Asked(slice) => program("runs where asked", slice),
                 Plan::Paths(paths) => {
-                    for (path, slice) in paths {
+                    for (path, slice) in paths.iter() {
                         program(&format!("runs for {path:?}"), slice);
                     }
                 }
@@ -1009,7 +1058,7 @@ impl Program {
     fn hoisted_in_expr(&self, e: &Expr, out: &mut Vec<String>) {
         match e {
             Expr::Block(body) => self.hoisted_in(body, out),
-            Expr::ToTuple { value, .. } | Expr::Await(value) => self.hoisted_in_expr(value, out),
+            Expr::ToTuple { value, .. } => self.hoisted_in_expr(value, out),
             _ => {}
         }
     }
@@ -1155,6 +1204,10 @@ impl fmt::Display for ExprDump<'_> {
                 p.types[*udt as usize].names[*field as usize]
             ),
             Expr::CopyObject(object) => write!(f, "{}?.copy()", ExprDump(object, p)),
+            Expr::First { iterable, entries } => {
+                let kind = if *entries { "entry" } else { "element" };
+                write!(f, "(first {kind} of {})", ExprDump(iterable, p))
+            }
             Expr::Method {
                 site,
                 receiver,
@@ -1183,7 +1236,7 @@ impl fmt::Display for ExprDump<'_> {
                 }
                 f.write_str("]")
             }
-            Expr::ToTuple { value, arity } => {
+            Expr::ToTuple { value, arity, .. } => {
                 write!(f, "toTuple({}, {arity})", ExprDump(value, p))
             }
             Expr::TupleGet { tuple, index } => write!(f, "{}[{index}]", ExprDump(tuple, p)),
@@ -1245,7 +1298,6 @@ impl fmt::Display for ExprDump<'_> {
                 }
                 f.write_str(")")
             }
-            Expr::Await(value) => write!(f, "await {}", ExprDump(value, p)),
             Expr::Skipped {
                 site,
                 symbol,
@@ -1262,13 +1314,20 @@ impl fmt::Display for ExprDump<'_> {
                 site,
                 symbol,
                 timeframe,
+                depth,
                 ..
-            } => write!(
-                f,
-                "request.security[{site}]({}, {})",
-                ExprDump(symbol, p),
-                ExprDump(timeframe, p)
-            ),
+            } => {
+                write!(
+                    f,
+                    "request.security[{site}]({}, {}",
+                    ExprDump(symbol, p),
+                    ExprDump(timeframe, p)
+                )?;
+                if let Some(depth) = depth {
+                    write!(f, ", calc_bars_count={}", ExprDump(depth, p))?;
+                }
+                f.write_str(")")
+            }
         }
     }
 }

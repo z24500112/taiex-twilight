@@ -37,7 +37,8 @@ const others = new Proxy({}, {get(_, ticker) {
 }})
 const answer = answers(chart, others)
 
-const reads = run => [...new Set(run.reads.filter(([r]) => r !== 'symbol').map(r => JSON.stringify(r)))].sort().join('\n')
+// The worker keeps the symbols and the years of the calendar it has read.
+const reads = run => [...new Set(run.reads.filter(([r]) => !['symbol', 'calendar'].includes(r)).map(r => JSON.stringify(r)))].sort().join('\n')
 const js = new Oracle({engine: 'js', runtime: await runtimeOption(option('--runtime', 'server')), raw: true, screen: true})
 const rust = new Oracle({engine: 'rust', rustHost, raw: true, screen: true})
 const files = readdirSync(testdata).filter(f => f.endsWith('.pine') && (!only || only.test(f))).sort()

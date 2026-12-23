@@ -9,7 +9,7 @@
 //   node pine-rs/tools/corpus-phase1.mjs [--rust-host <exe>] [--out <dir>] [--only <regex>] [--runtime plain|server|<file>]
 import {readdirSync, readFileSync, existsSync, mkdirSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
-import {captureBars, comparePrepare, compareRuns, defaultRustHost, engines, root, runtimeOption, syntheticBars, UNSUPPORTED} from './diff-run.mjs'
+import {captureBars, comparePrepare, weekdayCalendar, compareRuns, defaultRustHost, engines, root, runtimeOption, syntheticBars, UNSUPPORTED} from './diff-run.mjs'
 import {createRequire} from 'node:module'
 const require = createRequire(import.meta.url)
 const {defaultMarket} = require('./engine-oracle.cjs')
@@ -20,6 +20,7 @@ const rustHost = path.resolve(option('--rust-host', defaultRustHost))
 const out = option('--out')
 const only = option('--only') ? new RegExp(option('--only')) : undefined
 const testdata = path.join(root, 'testdata')
+const LOOP_TOO_LONG = 'Loop is too long (> 500 ms)'
 
 // openpinescript's detectVersion.
 const versionOf = source => { const m = source.match(/^\s*\/\/\s*@version\s*=\s*(\d+)\s*$/im); return m ? +m[1] : null }
@@ -48,10 +49,11 @@ const barsOf = file => {
   return barCache.get(file)
 }
 
-const pair = engines({rustHost, runtime: await runtimeOption(option('--runtime'))})
+const answer = weekdayCalendar()
+const pair = engines({now: Date.parse('2026-12-10T18:00:00+08:00'), rustHost, runtime: await runtimeOption(option('--runtime'))})
 const reasons = new Map()
 const results = []
-let supported = 0, identical = 0, different = 0, jsOnlyError = 0
+let supported = 0, identical = 0, different = 0, notComparable = 0, jsOnlyError = 0
 const started = Date.now()
 for (const file of v6) {
   const source = readFileSync(path.join(testdata, file), 'utf8')
@@ -67,22 +69,25 @@ for (const file of v6) {
   const sets = own.length ? own : [{name: 'synthetic:500:11', bars: synthetic}, {name: 'math capture', bars: mathCapture}]
   const entry = {file, runs: []}
   for (const set of sets) {
-    const js = await pair.js.run(source, set.bars, defaultMarket, {timeout: 300_000})
-    const rust = await pair.rust.run(source, set.bars, defaultMarket, {timeout: 300_000})
+    const js = await pair.js.run(source, set.bars, defaultMarket, {timeout: 300_000, answer})
+    // The JavaScript engine's clock ends a long loop (DESIGN.md §5.1): not comparable.
+    if (js.error?.includes(LOOP_TOO_LONG)) { entry.runs.push({bars: set.name, count: set.bars.length, status: 'not-comparable', error: js.error, jsMs: +js.ms.toFixed(1), rustMs: 0}); continue }
+    const rust = await pair.rust.run(source, set.bars, defaultMarket, {timeout: 300_000, answer})
     const result = compareRuns(js, rust, set.bars)
     entry.runs.push({bars: set.name, count: set.bars.length, status: result.status, error: result.error, detail: result.detail, jsMs: +js.ms.toFixed(1), rustMs: +rust.ms.toFixed(1)})
   }
   const prepared = comparePrepare(await pair.js.prepare(source), await pair.rust.prepare(source))
   entry.runs.push({bars: 'prepare', count: 0, status: prepared.status, detail: prepared.detail, jsMs: 0, rustMs: 0})
   const statuses = entry.runs.map(r => r.status)
-  entry.status = statuses.every(s => s === 'same') ? 'same' : 'different'
-  if (entry.status === 'same') identical++
+  entry.status = statuses.every(s => s === 'same') ? 'same' : statuses.some(s => s === 'different') ? 'different' : 'not-comparable'
+  if (entry.status === 'not-comparable') notComparable++
+  else if (entry.status === 'same') identical++
   else different++
   results.push(entry)
   console.log(`${entry.status.padEnd(9)} ${file}  ${entry.runs.map(r => `${r.bars}(${r.count}): ${r.status}${r.error ? ' [error: ' + r.error.slice(0, 80) + ']' : ''}${r.detail ? ' ' + JSON.stringify(r.detail).slice(0, 300) : ''}`).join('; ')}`)
 }
 pair.close()
-const summary = {scripts: scripts.length, v6: v6.length, supported, identical, different, jsOnlyError,
+const summary = {scripts: scripts.length, v6: v6.length, supported, identical, different, notComparable, jsOnlyError,
   seconds: (Date.now() - started) / 1000,
   unsupported: Object.fromEntries([...reasons].sort((a, b) => b[1] - a[1])), results}
 console.log(JSON.stringify({...summary, results: undefined}, null, 2))

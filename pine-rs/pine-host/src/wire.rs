@@ -5,7 +5,7 @@
 //! `null` (the server turns it into NaN, `pine-screen-host.ts`).
 
 use pine_draw::Json;
-use pine_vm::Bar;
+use pine_vm::{Bar, SessionDay, SessionYear};
 use serde_json::Value;
 
 /// A number in the wire format (`null` and anything else: `None`).
@@ -31,6 +31,26 @@ pub fn value(v: &Value) -> Option<pine_vm::Value> {
         Value::String(s) => pine_vm::Value::str(s),
         v => pine_vm::Value::Num(number(Some(v))?),
     })
+}
+
+/// A year of the exchange's calendar: `[{date, open, multi_day_open?}, …]`.
+pub fn calendar(v: Option<&Value>) -> Option<SessionYear> {
+    let day = |text: &str| {
+        let mut parts = text.splitn(3, '-').map(str::parse::<f64>);
+        let mut next = || parts.next()?.ok();
+        Some(pine_vm::calendar::days(next()?, next()?, next()?) as i64)
+    };
+    let flag = |v: Option<&Value>| v.and_then(Value::as_bool);
+    v?.as_array()?
+        .iter()
+        .map(|d| {
+            let entry = SessionDay {
+                open: flag(d.get("open")),
+                multi_day_open: flag(d.get("multi_day_open")),
+            };
+            Some((day(d.get("date")?.as_str()?)?, entry))
+        })
+        .collect()
 }
 
 /// The message id echoed in a reply.

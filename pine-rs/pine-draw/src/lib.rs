@@ -11,5 +11,6 @@ pub mod json;
 pub mod label;
 pub mod model;
 pub mod plot;
+pub mod table;
 
 pub use json::Json;

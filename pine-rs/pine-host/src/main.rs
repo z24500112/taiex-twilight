@@ -34,13 +34,13 @@ use std::cell::{Cell, RefCell};
 use std::collections::VecDeque;
 use std::io::{self, BufRead, BufReader, BufWriter, Write};
 use std::rc::Rc;
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use pine_draw::model::{build_model, context_plots, prepare_reply, raw_plots, screener_view};
 use pine_draw::Json;
 use pine_request::{Chart, ProviderError, Range, RequestEnv, RequestProvider, SymbolInfo};
 use pine_vm::ir::Setting;
-use pine_vm::{Bar, BarData, Vm};
+use pine_vm::{Bar, BarData, SessionYear, Vm};
 use serde_json::Value as JsonValue;
 
 mod memory;
@@ -225,6 +225,10 @@ impl Host<'_> {
 }
 
 impl RequestProvider for Host<'_> {
+    fn spent(&self) -> Duration {
+        self.waited.get() + self.parsed.get()
+    }
+
     fn bars(
         &self,
         ticker: &str,
@@ -246,6 +250,13 @@ impl RequestProvider for Host<'_> {
             .map_err(|what| ProviderError::new(format!("{}{what}", pine_sema::UNSUPPORTED)));
         self.parsed.set(self.parsed.get() + started.elapsed());
         bars
+    }
+
+    fn calendar(&self, year: i64) -> Result<Rc<SessionYear>, ProviderError> {
+        let answer = self.read("calendar", vec![Json::Num(year as f64)])?;
+        wire::calendar(answer.get("value"))
+            .map(Rc::new)
+            .ok_or_else(|| ProviderError::new(format!("{}this calendar", pine_sema::UNSUPPORTED)))
     }
 
     fn symbol(&self, ticker: &str) -> Result<Rc<SymbolInfo>, ProviderError> {
@@ -442,21 +453,15 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
             return host.send(&unsupported("indicator(timeframe=) of another timeframe"));
         }
     }
-    let bars = window(bars, &program.decl);
-    let anchor = bars.first().map(|b: &Bar| b.time);
     let run_started = Instant::now();
-    let bars = BarData::new(bars);
     let info = Rc::new(wire::symbol(
         market.get("symbolInfo").unwrap_or(&JsonValue::Null),
     ));
     let hours = market.get("session").and_then(JsonValue::as_str);
-    let syminfo = info.quotation(chart, hours);
-    if program.calendar {
-        let zone = pine_vm::calendar::zone(syminfo.timezone.as_deref().unwrap_or("UTC"));
-        if !bars.set_zone(zone) {
-            return host.send(&unsupported("the calendar of this time zone"));
-        }
-    }
+    let declared = match program.decl.setting("calc_bars_count") {
+        Some(Setting::Num(n)) if *n > 0.0 => *n,
+        _ => 0.0,
+    };
     let requests = RequestEnv::new(
         host,
         Chart {
@@ -474,6 +479,12 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
                 Some(64) => 64,
                 _ => 40,
             },
+            declared,
+            // One instant for the whole run: the host's, else this one.
+            now: wire::number(request.get("now")).unwrap_or_else(|| {
+                let now = SystemTime::now().duration_since(UNIX_EPOCH);
+                now.map_or(0.0, |d| d.as_millis() as f64)
+            }),
         },
     );
     if !program.requests.is_empty() && hours == Some("extended") {
@@ -483,9 +494,6 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         Ok(env) => env,
         Err(what) => return host.send(&unsupported(&what)),
     };
-    let mut vm = Vm::new(&program, bars).with_requests(&requests);
-    vm.state.syminfo = syminfo;
-    vm.state.env = env;
     // The L2 trace: every global variable that exists, after each bar
     // (then the frames, below).
     let traced: Vec<(usize, &str)> = program
@@ -501,8 +509,8 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         })
         .map(|(i, s)| (i, s.name.as_str()))
         .collect();
-    let mut trace: Vec<Json> = Vec::new();
-    let outcome = vm.run_with(|vm| {
+    let trace: RefCell<Vec<Json>> = RefCell::default();
+    let mut after_bar = |vm: &Vm<'_>| {
         if !options.trace {
             return;
         }
@@ -517,28 +525,12 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
             .map(|(name, v)| Json::Arr(vec![Json::from(name), v]))
             .collect();
         // The frames of the call paths (`context.lctx`), in creation order,
-        // numbered among those holding a traced variable: `@k.name`. What a
-        // function keeps that the header of a `for` calls is its caller's.
-        let shared = |call: u32| program.bounds.contains(&call);
-        let owner = |mut f: u32| {
-            while let Some(frame) = vm.frames().get(f as usize).filter(|f| shared(f.call)) {
-                f = frame.caller;
-            }
-            f
-        };
-        let owners: Vec<u32> = match program.bounds.is_empty() {
-            true => (0..vm.frames().len() as u32).collect(),
-            false => (0..vm.frames().len() as u32).map(owner).collect(),
-        };
+        // numbered among those holding a traced variable: `@k.name`.
         let mut rank = 0;
-        for own in 0..owners.len() {
+        for frame in vm.frames() {
             let mut found = false;
-            let stores = vm.frames().iter().zip(&owners);
-            let stores = stores.filter(|(_, o)| **o as usize == own);
-            for (store, slot) in stores.flat_map(|(frame, _)| {
-                let function = &program.functions[frame.func as usize];
-                frame.stores.iter().zip(&function.slots)
-            }) {
+            let function = &program.functions[frame.func as usize];
+            for (store, slot) in frame.stores.iter().zip(&function.slots) {
                 let info = &program.slots[*slot as usize];
                 let Some(name) = traced_frame_name(&info.name) else {
                     continue;
@@ -554,16 +546,49 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
             }
             rank += usize::from(found);
         }
-        trace.push(Json::Arr(entries));
-    });
+        trace.borrow_mut().push(Json::Arr(entries));
+    };
+    // The script runs again when a request turns out to need more bars than an
+    // earlier one got (`discover` of `web/src/pine-worker.ts`).
+    let (state, outcome, anchor) = loop {
+        let bars = window(bars.clone(), requests.chart_bars());
+        let anchor = bars.first().map(|b: &Bar| b.time);
+        let bars = BarData::new(bars);
+        let syminfo = info.quotation(chart, hours);
+        if program.calendar {
+            let zone = pine_vm::calendar::zone(syminfo.timezone.as_deref().unwrap_or("UTC"));
+            if !bars.set_zone(zone) {
+                return host.send(&unsupported("the calendar of this time zone"));
+            }
+        }
+        let bars = Rc::new(bars);
+        let caller = requests.chart(Rc::clone(&bars));
+        let mut vm = Vm::new(&program, bars).with_requests(&caller);
+        vm.state.syminfo = syminfo;
+        vm.state.env = env.clone();
+        vm.state.clock = requests.clock();
+        let outcome = vm.run_with(&mut after_bar);
+        let refused = |e: &pine_vm::RunError| e.message.starts_with(pine_sema::UNSUPPORTED);
+        let outcome = match (outcome, requests.again()) {
+            // What a pass gave counts for nothing, unless this engine stopped
+            // it itself.
+            (Err(e), _) if refused(&e) => Err(e),
+            (_, Err(e)) => Err(e),
+            (_, Ok(true)) => {
+                trace.borrow_mut().clear();
+                continue;
+            }
+            (outcome, Ok(false)) => outcome,
+        };
+        break (vm.into_state(), outcome, anchor);
+    };
     let ran = run_started.elapsed();
     let (waited, parsed) = (host.waited.get(), host.parsed.get());
-    let secondary = requests.secondary_time();
-    host.send(&logs(&vm.state.logs));
+    let [secondary, inner, deepest] = requests.secondary_times();
+    host.send(&logs(&state.logs));
     if let Err(e) = outcome {
         return host.send(&error(&e.message));
     }
-    let state = vm.into_state();
     if !program.declared {
         // No `indicator()`: no model (`declarationExecuted`), only `done`;
         // the host reports '腳本沒有輸出'.
@@ -578,6 +603,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         &program.decl,
         &state.plots,
         &live,
+        &state.tables.list,
         anchor,
         &state.input_activity,
     );
@@ -599,7 +625,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         host.send(
             &Json::obj()
                 .with("kind", "__trace")
-                .with("bars", Json::Arr(trace)),
+                .with("bars", Json::Arr(trace.take())),
         );
     }
     host.send(&Json::obj().with("kind", "model").with("value", model));
@@ -614,6 +640,8 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
                 .with("wait", waited.as_micros() as f64)
                 .with("read", (chart_read + parsed).as_micros() as f64)
                 .with("secondary", secondary.as_micros() as f64)
+                .with("inner", inner.as_micros() as f64)
+                .with("deepest", deepest.as_micros() as f64)
                 .with(
                     "chart",
                     ran.saturating_sub(waited + parsed + secondary).as_micros() as f64,
@@ -626,11 +654,11 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
 
 /// `calculationWindow().bars` (`web/src/pine-declaration.ts:52-82`): the
 /// last `calc_bars_count` bars, all of them without a count.
-fn window(mut bars: Vec<Bar>, decl: &pine_vm::ir::Declaration) -> Vec<Bar> {
-    let count = match decl.setting("calc_bars_count") {
-        Some(Setting::Num(n)) if *n > 0.0 => *n as usize,
-        _ => return bars,
-    };
+fn window(mut bars: Vec<Bar>, count: f64) -> Vec<Bar> {
+    if count == 0.0 {
+        return bars;
+    }
+    let count = count as usize;
     let first = bars[bars.len().saturating_sub(count)].time;
     let from = bars.partition_point(|b| b.time < first);
     bars.split_off(from)

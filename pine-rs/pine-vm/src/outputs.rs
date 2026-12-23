@@ -96,6 +96,22 @@ fn is_deleted(l: &ObjRef) -> bool {
     }
 }
 
+/// `TableHelper._tables`: the tables in creation order; deleted ones are
+/// dropped at the end of each bar.
+#[derive(Debug, Default)]
+pub struct TableStore {
+    pub list: Vec<ObjRef>,
+    /// `XX`: the next table id.
+    pub next_id: u32,
+}
+
+impl TableStore {
+    pub fn sync(&mut self) {
+        let gone = |t: &ObjRef| matches!(&*t.borrow(), Object::Table(t) if t.deleted);
+        self.list.retain(|t| !gone(t));
+    }
+}
+
 /// One `alertcondition()` as the screener view keeps it
 /// (`{title, bar, value, previous?}`).
 #[derive(Debug, Clone)]

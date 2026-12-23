@@ -122,7 +122,9 @@ impl Value {
                 Object::Map(m) => format!("PineMapObject({})", m.len()),
                 Object::Matrix(m) => m.to_text(),
                 // Plain JavaScript objects.
-                Object::Label(_) | Object::Plot(_) => "[object Object]".to_string(),
+                Object::Label(_) | Object::Plot(_) | Object::Table(_) => {
+                    "[object Object]".to_string()
+                }
             },
         }
     }

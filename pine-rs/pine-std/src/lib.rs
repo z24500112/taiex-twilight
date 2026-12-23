@@ -20,6 +20,7 @@ pub mod input;
 pub mod map;
 pub mod math;
 pub mod matrix;
+pub mod projection;
 pub mod string;
 pub mod ta;
 pub mod timeframe;

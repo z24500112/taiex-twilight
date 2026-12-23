@@ -113,9 +113,8 @@ impl Lowering {
         &mut self,
         e: &ast::Expr,
         args: &[ast::Arg],
-        cx: Cx,
     ) -> Result<Lowered, CompileError> {
-        let (value, types, tuple) = self.security_call(e, args, cx, false)?;
+        let (value, types, tuple) = self.security_call(e, args, false)?;
         match types[..] {
             [ty] if !tuple => Ok((value, ty)),
             _ => Err(unsupported(
@@ -130,9 +129,8 @@ impl Lowering {
         &mut self,
         e: &ast::Expr,
         args: &[ast::Arg],
-        cx: Cx,
     ) -> Result<(Expr, Vec<Ty>), CompileError> {
-        let (value, types, tuple) = self.security_call(e, args, cx, true)?;
+        let (value, types, tuple) = self.security_call(e, args, true)?;
         if !tuple {
             return Err(unsupported("a tuple from one requested value", e.pos));
         }
@@ -144,26 +142,13 @@ impl Lowering {
         &mut self,
         e: &ast::Expr,
         args: &[ast::Arg],
-        cx: Cx,
         declared: bool,
     ) -> Result<(Expr, Vec<Ty>, bool), CompileError> {
         let pos = e.pos;
         let refused = |what: &str| Err(unsupported(format!("request.security() {what}"), pos));
-        if self.in_request {
-            return refused("inside another request");
-        }
-        // Not hoisted there: a Promise in a bound, read as a number (R43).
-        if cx.native {
-            return refused("in the bounds or the condition of a loop");
-        }
-        // Nor in the arguments of a call that is evaluated lazily itself:
-        // the operand is then captured where the call runs (R44).
-        if self.lazy_calls > 0 {
-            return refused("in an argument evaluated lazily");
-        }
-        // `c ? bool(request…) : false`: the transformer does not end (R43).
-        if cx.lazy && self.front.merges.contains_key(&pos) {
-            return refused("of a bool or a text in an operand evaluated lazily");
+        // Made anew at every test, where it stands.
+        if self.loop_test {
+            return refused("in the condition of a loop");
         }
         if self.loose {
             return refused("after an argument that may fail");
@@ -175,9 +160,6 @@ impl Lowering {
         };
         if let Some(at) = bound[6] {
             return Err(unsupported("request.security(currency=)", at.start));
-        }
-        if let Some(at) = bound[7] {
-            return Err(unsupported("request.security(calc_bars_count=)", at.start));
         }
         let gaps = merge_flag(bound[3], "gaps")?;
         if gaps {
@@ -214,12 +196,24 @@ impl Lowering {
         let parts = (|| {
             let symbol = self.request_text(symbol, "symbol")?;
             let timeframe = self.request_text(timeframe, "timeframe")?;
-            Ok((symbol, timeframe, self.operand(&expression.value)?))
+            self.in_operands += 1;
+            let lifted = self.operand(&expression.value);
+            self.in_operands -= 1;
+            // What stood in the operand went with it.
+            self.loose = false;
+            let depth = match bound[7] {
+                Some(a) => Some(Box::new(self.request_count(a)?)),
+                None => None,
+            };
+            Ok((symbol, timeframe, lifted?, depth))
         })();
         self.back_outside(outside);
-        // What stood in the operand went with it.
         self.loose = false;
-        let (symbol, timeframe, lifted) = parts?;
+        let (symbol, timeframe, lifted, depth) = parts?;
+        let object = match lifted.types[..] {
+            [ty] if !lifted.tuple => self.object_operand(ty, expression)?,
+            _ => None,
+        };
         let site = self.requests.len() as u32;
         let shape = self.shape(&expression.value);
         let plan = match self.columns(&expression.value) {
@@ -233,11 +227,16 @@ impl Lowering {
             width: lifted.tuple.then_some(lifted.types.len()),
             quota: shape.as_deref().map(Rc::from),
             everywhere: false,
+            object,
+            objects: lifted.types.iter().any(is_object),
+            id: site,
             line: pos.line,
             column: pos.column,
             instance: self.funcs.instance,
             plan,
             slices: Vec::new(),
+            place: Default::default(),
+            unread: false,
             direct: None,
         });
         let temp = self.new_temp();
@@ -261,9 +260,13 @@ impl Lowering {
             site,
             symbol: Box::new(symbol),
             timeframe: Box::new(timeframe),
+            depth,
             operand: temp,
         };
         let temp = self.temp(call, origin);
+        // One in the operand of another has no value on the chart that a later
+        // one like it could take.
+        let same = same.filter(|_| self.in_operands == 0);
         if let (Some(f), Some(made)) = (same, self.made.last_mut()) {
             let entry = Made {
                 temp,
@@ -273,6 +276,29 @@ impl Lowering {
             made.insert(f, entry);
         }
         Ok(self.merged(pos, Expr::Temp(temp), lifted.types, lifted.tuple))
+    }
+
+    /// [`RequestSite::object`] of an operand of this type.
+    fn object_operand(&mut self, ty: Ty, arg: &ast::Arg) -> Result<Option<u32>, CompileError> {
+        if let Ty::Udt(id) = ty {
+            let names = &self.udts.infos[id as usize].names;
+            if let Some(name) = names.iter().find(|n| PARAMETERS.contains(&&***n)) {
+                return Err(unsupported(
+                    format!("request.security() of an object with a field \"{name}\""),
+                    arg.start,
+                ));
+            }
+        }
+        if !is_object(&ty) {
+            return Ok(None);
+        }
+        let name = pine_std::core::UNMADE;
+        Ok(Some(self.site(
+            name,
+            String::new(),
+            vec!["value"],
+            arg.start.line,
+        )))
     }
 
     /// `_stockRequestMerge`: the na of a bool is `false`, of a text `""`,
@@ -325,6 +351,23 @@ impl Lowering {
         })
     }
 
+    /// `calc_bars_count`: `const pN = request.param(value)`, behind the
+    /// operand.
+    fn request_count(&mut self, arg: &ast::Arg) -> Result<Expr, CompileError> {
+        let (value, ty) = self.ordered_argument(&arg.value, Cx::STATEMENT, ArgParam::Plain)?;
+        if ty != Ty::Int && ty != Ty::Na {
+            return Err(unsupported(
+                format!("request.security() with a {} calc_bars_count", ty.name()),
+                arg.start,
+            ));
+        }
+        self.loose = false;
+        Ok(match value {
+            Expr::Const(_) | Expr::Temp(_) => value,
+            value => Expr::Temp(self.temp(value, node_id(&arg.value))),
+        })
+    }
+
     /// The operand, taken out of the statement with what it hoisted.
     fn operand(&mut self, e: &ast::Expr) -> Result<Lifted, CompileError> {
         let param = ArgParam::Request;
@@ -353,6 +396,9 @@ impl Lowering {
                     types.push(ty);
                 }
                 (Expr::Tuple(values), types, true)
+            }
+            ExprKind::Call { callee, args, .. } if self.is_security(callee) => {
+                self.security_call(node, args, false)?
             }
             ExprKind::Call { callee, args, .. } => {
                 let user = self.tuple_call(node)?;
@@ -383,9 +429,21 @@ impl Lowering {
                 (v, vec![ty], false)
             }
         };
-        let plain =
-            |t: &&Ty| t.is_numeric() || matches!(t, Ty::Bool | Ty::Str | Ty::Color | Ty::Enum(_));
-        if let Some(ty) = types.iter().find(|t| !plain(t)) {
+        let captured = |t: &&Ty| {
+            t.is_numeric()
+                || matches!(
+                    t,
+                    Ty::Bool
+                        | Ty::Str
+                        | Ty::Color
+                        | Ty::Enum(_)
+                        | Ty::Udt(_)
+                        | Ty::Array(_)
+                        | Ty::Map(..)
+                        | Ty::Matrix(_)
+                )
+        };
+        if let Some(ty) = types.iter().find(|t| !captured(t)) {
             return Err(unsupported(
                 format!("request.security() of a {} value", ty.name()),
                 e.pos,
@@ -721,6 +779,10 @@ impl Lowering {
             ExprKind::Tuple(items) => both(&items.iter().map(|i| (i, lazy)).collect::<Vec<_>>()),
             ExprKind::Call { callee, args, .. } => {
                 let name = callee_name(callee);
+                // Hoisted ahead of the operand's value.
+                if self.is_security(callee) {
+                    return Some(false);
+                }
                 let user = name
                     .as_ref()
                     .is_some_and(|n| self.user_target(node, n).is_some());
@@ -752,26 +814,28 @@ impl Lowering {
     /// The arguments of a request are lowered as if nothing were around
     /// them: they are hoisted ahead of the statement.
     fn outside_request(&mut self) -> Outside {
-        self.in_request = true;
         Outside {
             return_expr: std::mem::replace(&mut self.funcs.return_expr, false),
             new_args_twice: std::mem::replace(&mut self.new_args_twice, false),
             in_offset: std::mem::replace(&mut self.in_offset, false),
+            no_records: std::mem::replace(&mut self.no_records, false),
             bare_records: std::mem::replace(&mut self.bare_records, false),
-            lazy_calls: std::mem::replace(&mut self.lazy_calls, 0),
             tuple_types: self.tuple_types.take(),
         }
     }
 
     fn back_outside(&mut self, saved: Outside) {
-        self.in_request = false;
         self.funcs.return_expr = saved.return_expr;
         self.new_args_twice = saved.new_args_twice;
         self.in_offset = saved.in_offset;
+        self.no_records = saved.no_records;
         self.bare_records = saved.bare_records;
-        self.lazy_calls = saved.lazy_calls;
         self.tuple_types = saved.tuple_types;
     }
+}
+
+fn is_object(ty: &Ty) -> bool {
+    matches!(ty, Ty::Udt(_) | Ty::Array(_) | Ty::Map(..) | Ty::Matrix(_))
 }
 
 /// The lowering's state around a request.
@@ -779,8 +843,8 @@ struct Outside {
     return_expr: bool,
     new_args_twice: bool,
     in_offset: bool,
+    no_records: bool,
     bare_records: bool,
-    lazy_calls: u32,
     tuple_types: Option<Vec<Vec<Ty>>>,
 }
 

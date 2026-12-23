@@ -28,7 +28,7 @@
 //! chain of call numbers as in PineTS. Methods, overloads, recursion,
 //! declared return types and a loop as the last statement are refused.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
 use pine_std::Ty;
@@ -55,6 +55,13 @@ pub(crate) struct Declared {
     pub string_vars: HashMap<String, bool>,
     /// A method (`method m(T this, ...)`, the JavaScript function `$M_m`).
     pub method: bool,
+}
+
+impl Declared {
+    /// [`Function::marked`].
+    fn marked(&self) -> bool {
+        self.method || self.decl.params.iter().any(|p| p.ty.is_some())
+    }
 }
 
 /// The key of one declaration of an overloaded name.
@@ -92,8 +99,6 @@ pub(crate) struct Functions {
     /// specialisation's (`name$typeN`), whose calls resolve on their own.
     pub instance: u32,
     specs: HashMap<(String, String), Spec>,
-    /// The functions called in the header of a `for`.
-    in_bounds: HashMap<(String, u32), InBounds>,
     /// The lowered functions (`None` while a body is being lowered).
     lowered: Vec<Option<Function>>,
     /// Each function's frame slots.
@@ -117,6 +122,8 @@ pub(crate) struct Functions {
     /// Lowering a function's own `return` expression or a returned tuple,
     /// which the transformer walks twice (§4 T84).
     pub return_expr: bool,
+    /// [`Program::unseen`](pine_vm::Program).
+    pub unseen: Vec<u32>,
 }
 
 impl Functions {
@@ -130,29 +137,6 @@ impl Functions {
             .get(name)
             .is_some_and(|keys| keys.iter().any(|k| self.declared[k].method))
             || self.declared.get(name).is_some_and(|d| d.method)
-    }
-
-    /// The numbers of the calls in the headers of `for`s.
-    pub fn bounds(&self) -> Vec<u32> {
-        let mut calls: Vec<u32> = self.in_bounds.values().map(|c| c.call).collect();
-        calls.sort_unstable();
-        calls
-    }
-
-    /// Whether a lowered function makes a request, itself or through others.
-    fn waits(&self, f: u32) -> bool {
-        let mut found = false;
-        if let Some(f) = &self.lowered[f as usize] {
-            crate::irwalk::body(&f.body, &mut |e| {
-                found = found
-                    || match e {
-                        Expr::Request { .. } => true,
-                        Expr::CallUser { func, .. } => self.waits(*func),
-                        _ => false,
-                    }
-            });
-        }
-        found
     }
 
     /// Adds a slot to function `f`'s frame; returns its index there.
@@ -170,15 +154,6 @@ impl Functions {
     }
 }
 
-/// A function called in the header of a `for`: the compiled one, the number all
-/// those calls share, whether it has parameters and reads what one was before.
-struct InBounds {
-    func: u32,
-    call: u32,
-    params: bool,
-    past: bool,
-}
-
 /// A lowered call.
 pub(crate) struct Call {
     pub expr: Expr,
@@ -190,7 +165,7 @@ pub(crate) struct Call {
 struct Saved {
     scopes: Vec<Scope>,
     no_records: bool,
-    in_bounds: bool,
+    loop_test: bool,
     in_loop: bool,
     tuple_types: Option<Vec<Vec<Ty>>>,
     statement_arms: u32,
@@ -202,7 +177,6 @@ struct Saved {
     bare_records: bool,
     return_expr: bool,
     new_args_twice: bool,
-    lazy_calls: u32,
     string_vars: HashMap<String, bool>,
     current: Option<u32>,
     cx: Option<FuncCx>,
@@ -508,12 +482,8 @@ impl Lowering {
             .unzip();
         let plan = self.call_plan(e.pos);
         let spec = self.specialize((name, instance), &declared, types, plan, e.pos)?;
-        let call = if self.in_bounds {
-            self.call_in_bounds((name, instance), spec.func, e.pos)?
-        } else {
-            self.funcs.calls += 1;
-            self.funcs.calls - 1
-        };
+        let call = self.funcs.calls;
+        self.funcs.calls += 1;
         let frame = self.frames_on.then(|| self.source_frame(e.pos.line));
         Ok(Call {
             expr: Expr::CallUser {
@@ -525,61 +495,6 @@ impl Lowering {
             ty: spec.ty,
             tuple: spec.tuple,
         })
-    }
-
-    /// The number of a call in the header of a `for`. The generated JavaScript
-    /// has `$.get(f, 0)(x)` there, not `$.call`: the function runs in its
-    /// caller's frame, so every such call of it on a path has the same
-    /// variables, and what it promises is not waited for (§4 T173). Arguments
-    /// are kept by their place, `$argument_0`: those of two functions in one
-    /// frame are the same.
-    fn call_in_bounds(
-        &mut self,
-        function: (&str, u32),
-        func: u32,
-        pos: Pos,
-    ) -> Result<u32, CompileError> {
-        if self.funcs.waits(func) {
-            return Err(unsupported(
-                "request.security() in a function called in the bounds of a loop",
-                pos,
-            ));
-        }
-        let f = self.funcs.lowered[func as usize].as_ref().expect("lowered");
-        let params = !f.params.is_empty();
-        let past = f.params.iter().any(|s| self.slots[*s as usize].history > 0);
-        let caller = self
-            .funcs
-            .cx
-            .as_ref()
-            .is_some_and(|cx| !cx.params.is_empty());
-        let mut others = self.funcs.in_bounds.values().filter(|o| o.func != func);
-        if params && (caller || others.any(|o| o.params && (o.past || past))) {
-            return Err(unsupported(
-                "a function that writes over another's arguments from the bounds of a loop",
-                pos,
-            ));
-        }
-        let key = (function.0.to_string(), function.1);
-        match self.funcs.in_bounds.get(&key) {
-            Some(known) if known.func == func => Ok(known.call),
-            Some(_) => Err(unsupported(
-                "a function called in the bounds of loops with values of different types",
-                pos,
-            )),
-            None => {
-                let call = self.funcs.calls;
-                self.funcs.calls += 1;
-                let entry = InBounds {
-                    func,
-                    call,
-                    params,
-                    past,
-                };
-                self.funcs.in_bounds.insert(key, entry);
-                Ok(call)
-            }
-        }
     }
 
     /// An argument whose root is `and`/`or` (§4 T75, probe): the history
@@ -686,7 +601,6 @@ impl Lowering {
         let (body, params, ty, tuple) = result?;
         let decl = &declared.decl.name.pos;
         self.funcs.lowered[func as usize] = Some(Function {
-            waits: false,
             written: (decl.line, decl.column, instance),
             signature,
             name: name.split('#').next().unwrap_or(name).to_string(),
@@ -695,6 +609,7 @@ impl Lowering {
             captures: cx.captures,
             body,
             ta_states: self.funcs.ta_states[func as usize],
+            marked: declared.marked(),
         });
         let spec = Spec { func, ty, tuple };
         self.funcs.specs.insert(key, spec.clone());
@@ -708,6 +623,8 @@ impl Lowering {
     /// sandbox refuses too: `(x[1])[2]`, `(c ? x : y)[1]` (R31), and names
     /// nothing declares (`T.new()` of no type). The script is refused for
     /// those.
+    ///
+    /// A marked function stays: what it reads runs.
     pub(crate) fn probe_uncalled(&mut self) -> Result<(), CompileError> {
         let mut refused = Ok(());
         let mut uncalled: Vec<(String, Rc<Declared>)> = self
@@ -718,19 +635,19 @@ impl Lowering {
             .map(|(name, d)| (name.clone(), Rc::clone(d)))
             .collect();
         uncalled.sort_by_key(|(_, d)| d.rank);
-        // What the program keeps is put back afterwards.
-        let kept = (
-            self.slots.clone(),
-            self.sites.len(),
-            self.temps,
-            self.locals,
-            self.funcs.calls,
-            self.funcs.lowered.len(),
-            self.ta_states,
-            self.udts.infos.len(),
-            self.requests.len(),
-        );
         for (name, declared) in uncalled {
+            // What the program keeps is put back afterwards.
+            let kept = (
+                self.slots.clone(),
+                self.sites.len(),
+                self.temps,
+                self.locals,
+                self.funcs.calls,
+                self.funcs.lowered.len(),
+                self.ta_states,
+                self.udts.infos.len(),
+                self.requests.len(),
+            );
             // The rules of requests cover it too: a drawing in the arguments
             // of one is CE10057 (`slices::check` sees the called ones).
             if self.drawings {
@@ -760,7 +677,8 @@ impl Lowering {
                 })
                 .collect();
             let pos = declared.decl.name.pos;
-            match self.specialize((&name, 0), &declared, types, None, pos) {
+            let result = self.specialize((&name, 0), &declared, types, None, pos);
+            match result.clone() {
                 Err(CompileError::Unsupported {
                     feature,
                     line,
@@ -789,33 +707,69 @@ impl Lowering {
                 }
                 _ => {}
             }
+            let stays = declared.marked() && result.is_ok();
+            if declared.marked() && !stays {
+                self.unseen(&declared);
+            }
+            if !stays {
+                self.slots = kept.0;
+                self.sites.truncate(kept.1);
+                self.temps = kept.2;
+                self.locals = kept.3;
+                self.local_names.truncate(kept.3 as usize);
+                self.parameter_names
+                    .retain(|(slot, _)| (*slot as usize) < self.slots.len());
+                self.funcs.calls = kept.4;
+                self.funcs.lowered.truncate(kept.5);
+                self.funcs.specs.retain(|_, s| (s.func as usize) < kept.5);
+                self.funcs.slots.truncate(kept.5);
+                self.funcs.ta_states.truncate(kept.5);
+                self.ta_states = kept.6;
+                self.requests.truncate(kept.8);
+                debug_assert_eq!(self.udts.infos.len(), kept.7);
+            }
             if self.sandbox.is_some() {
                 break;
             }
         }
-        self.slots = kept.0;
-        self.sites.truncate(kept.1);
-        self.temps = kept.2;
-        self.locals = kept.3;
-        self.local_names.truncate(kept.3 as usize);
-        self.parameter_names
-            .retain(|(slot, _)| (*slot as usize) < self.slots.len());
-        self.funcs.calls = kept.4;
-        self.funcs.lowered.truncate(kept.5);
-        self.ta_states = kept.6;
-        self.requests.truncate(kept.8);
-        debug_assert_eq!(self.udts.infos.len(), kept.7);
         if self.sandbox.is_some() {
             return Ok(());
         }
         refused
     }
 
+    /// The global variables whose names stand in a function, and in those it
+    /// may call.
+    fn unseen(&mut self, declared: &Declared) {
+        let (mut seen, mut work) = (HashSet::new(), vec![Rc::new(declared.decl.clone())]);
+        while let Some(f) = work.pop() {
+            crate::walk::expressions(&f.body, &mut |e| {
+                let name = match &e.kind {
+                    ExprKind::Ident { name, .. } => name,
+                    ExprKind::Member { property, .. } => property,
+                    _ => return,
+                };
+                if f.params.iter().any(|p| p.name.text == *name) || !seen.insert(name.clone()) {
+                    return;
+                }
+                if let Some(Binding::Slot { slot, .. }) = declared.globals.names.get(name) {
+                    self.funcs.unseen.push(*slot);
+                }
+                let keys = self.funcs.overloads.get(name).cloned().unwrap_or_default();
+                for key in keys.iter().chain([name]) {
+                    if let Some(d) = self.funcs.declared.get(key) {
+                        work.push(Rc::new(d.decl.clone()));
+                    }
+                }
+            });
+        }
+    }
+
     fn enter_function(&mut self, declared: &Declared, func: u32) -> Saved {
         Saved {
             scopes: std::mem::replace(&mut self.scopes, vec![declared.globals.clone()]),
             no_records: std::mem::replace(&mut self.no_records, false),
-            in_bounds: std::mem::replace(&mut self.in_bounds, false),
+            loop_test: std::mem::replace(&mut self.loop_test, false),
             in_loop: std::mem::replace(&mut self.in_loop, false),
             tuple_types: self.tuple_types.take(),
             statement_arms: std::mem::replace(&mut self.statement_arms, 0),
@@ -827,7 +781,6 @@ impl Lowering {
             bare_records: std::mem::replace(&mut self.bare_records, false),
             return_expr: std::mem::replace(&mut self.funcs.return_expr, false),
             new_args_twice: std::mem::replace(&mut self.new_args_twice, false),
-            lazy_calls: std::mem::replace(&mut self.lazy_calls, 0),
             string_vars: std::mem::replace(&mut self.string_vars, declared.string_vars.clone()),
             current: self.funcs.current.replace(func),
             cx: self.funcs.cx.replace(FuncCx::default()),
@@ -837,7 +790,7 @@ impl Lowering {
     fn leave_function(&mut self, saved: Saved) -> FuncCx {
         self.scopes = saved.scopes;
         self.no_records = saved.no_records;
-        self.in_bounds = saved.in_bounds;
+        self.loop_test = saved.loop_test;
         self.in_loop = saved.in_loop;
         self.tuple_types = saved.tuple_types;
         self.statement_arms = saved.statement_arms;
@@ -849,7 +802,6 @@ impl Lowering {
         self.bare_records = saved.bare_records;
         self.funcs.return_expr = saved.return_expr;
         self.new_args_twice = saved.new_args_twice;
-        self.lazy_calls = saved.lazy_calls;
         self.string_vars = saved.string_vars;
         self.funcs.current = saved.current;
         std::mem::replace(&mut self.funcs.cx, saved.cx).unwrap_or_default()

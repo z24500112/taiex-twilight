@@ -59,6 +59,7 @@ fn with_array<T>(
             | Object::Map(_)
             | Object::Matrix(_)
             | Object::Label(_)
+            | Object::Table(_)
             | Object::Plot(_) => Err(RunError::new(format!(
                 "{}.{} is not a function",
                 v_text(id),
@@ -572,7 +573,7 @@ pub fn java_text(v: &Value) -> String {
             Object::Udt(u) => u.to_text(),
             Object::Map(m) => format!("PineMapObject({})", m.len()),
             Object::Matrix(m) => m.to_text(),
-            Object::Label(_) | Object::Plot(_) => "[object Object]".to_string(),
+            Object::Label(_) | Object::Plot(_) | Object::Table(_) => "[object Object]".to_string(),
         },
         other => other.to_js_string().as_str().to_string(),
     }
@@ -763,6 +764,7 @@ pub fn concat(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
         | Object::Map(_)
         | Object::Matrix(_)
         | Object::Label(_)
+        | Object::Table(_)
         | Object::Plot(_) => return Err(RunError::new("e.array is not iterable")),
     };
     if let Object::Array(a) = &mut *a.borrow_mut() {

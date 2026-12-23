@@ -89,7 +89,7 @@ parts!(
 
 /// The zones `timeZone()` knows (`web/src/pine-session-clock.ts`): also
 /// `UTC+0530`.
-fn stamp_zone(name: &str) -> Zone {
+pub(crate) fn stamp_zone(name: &str) -> Zone {
     if matches!(name, "Etc/UTC" | "Etc/GMT") {
         return Zone::Fixed(0.0);
     }

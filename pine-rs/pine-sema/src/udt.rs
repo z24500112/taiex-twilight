@@ -144,9 +144,9 @@ impl Lowering {
             let default =
                 match &f.default {
                     None => None,
-                    Some(d) => Some(constant(d).ok_or_else(|| {
-                        unsupported("a field default that is not a constant", d.pos)
-                    })?),
+                    Some(d) => Some(constant(d).or_else(|| self.enum_default(d)).ok_or_else(
+                        || unsupported("a field default that is not a constant", d.pos),
+                    )?),
                 };
             let ty = match &f.ty {
                 Some(text) => self.annotation_ty(text).ok_or_else(|| {
@@ -228,6 +228,18 @@ impl Lowering {
         let id = self.udts.enums.len() as u32;
         self.udts.enums.insert(name.clone(), (id, slot, members));
         Ok(())
+    }
+
+    /// `E.m` as the default of a field: the title of a member of an enum
+    /// declared before the type.
+    fn enum_default(&self, d: &ast::Expr) -> Option<(Value, Ty)> {
+        match self.enum_member(d)?.ok()? {
+            (Expr::Cond { then, .. }, ty) => match *then {
+                Expr::Const(title) => Some((title, ty)),
+                _ => None,
+            },
+            _ => None,
+        }
     }
 
     /// `E.m`: the member's title, read from the enum's object

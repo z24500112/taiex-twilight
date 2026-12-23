@@ -30,10 +30,8 @@
 //! level; and once more, on what a slice keeps, to leave out what can
 //! neither fail nor be seen ([`drop_infallible`]).
 
-use pine_vm::ir::{Body, Capture, Expr, Function, Offset, Program, Step, Stmt, StmtKind, TaSource};
+use pine_vm::ir::{Body, Capture, Expr, Offset, Program, Step, Stmt, StmtKind, TaSource};
 use pine_vm::{BuiltinSeries, Value};
-
-use crate::irwalk;
 
 #[derive(Default)]
 struct Live {
@@ -111,19 +109,49 @@ struct Analysis<'a> {
 
 /// Deletes the statements no output (or the operands of the sites `own`)
 /// depends on.
-pub fn remove_dead_code(program: &mut Program, mode: Mode, own: &[u32]) {
-    clean(program, mode, own, None);
+///
+/// `copied`: functions a slice has a copy of, with the same variables. The
+/// JavaScript engine follows their names: where one is read, or declared by a
+/// statement that stays (`$.init($.let.x, …)` reads it), the function that is
+/// copied is needed for its assignments, and with it all it does
+/// (`if(unit.parent)work.push(unit.parent)`). A function compiled for several
+/// types is one there, its variables too.
+///
+/// `marked`: the functions whose text is looked at though nothing calls them
+/// ([`Function::marked`](pine_vm::ir::Function)).
+pub fn remove_dead_code(
+    program: &mut Program,
+    mode: Mode,
+    own: &[u32],
+    copied: &[u32],
+    marked: &[u32],
+) {
+    clean(program, mode, own, copied, marked, None);
+}
+
+/// The functions of a program with a property set in the statements ahead of
+/// `line`.
+pub fn marked(program: &Program, line: u32) -> Vec<u32> {
+    let functions = program.functions.iter().zip(0..);
+    let marked = functions.filter(|(f, _)| f.marked && f.written.0 < line);
+    marked.map(|(_, i)| i).collect()
 }
 
 /// Deletes from a slice, where only the errors of the effects left can be
 /// seen, the statements that cannot raise one and that nothing needs
-/// (§M8.5.3): `fails` says whether evaluating an expression may; `own`: the
-/// sites whose operand is still a step of its own.
-pub fn drop_infallible(program: &mut Program, own: &[u32], fails: Test<'_>) {
-    clean(program, Mode::Slice, own, Some(fails));
+/// (§M8.5.3): `fails` says whether evaluating an expression may.
+pub fn drop_infallible(program: &mut Program, fails: Test<'_>) {
+    clean(program, Mode::Slice, &[], &[], &[], Some(fails));
 }
 
-fn clean(program: &mut Program, mode: Mode, own: &[u32], fails: Option<Test<'_>>) {
+fn clean(
+    program: &mut Program,
+    mode: Mode,
+    own: &[u32],
+    copied: &[u32],
+    marked: &[u32],
+    fails: Option<Test<'_>>,
+) {
     let sites = &program.sites;
     // `plot` and the array methods that are not queries (M2 phase 5).
     // A method of a call's collection (`m.keys().size()`): `hasEffects`
@@ -166,6 +194,10 @@ fn clean(program: &mut Program, mode: Mode, own: &[u32], fails: Option<Test<'_>>
         is_error: &is_error,
         is_plain: &is_plain,
     };
+    let shared = shared(program, copied);
+    for f in marked {
+        mark(&mut analysis.live.functions, *f, &mut analysis.live.changed);
+    }
     loop {
         analysis.live.changed = false;
         analysis.main = true;
@@ -180,6 +212,18 @@ fn clean(program: &mut Program, mode: Mode, own: &[u32], fails: Option<Test<'_>>
                     }
                 }
                 analysis.body(&f.body, false);
+            }
+        }
+        for names in &shared {
+            if names.iter().any(|s| is(&analysis.live.slots, *s)) {
+                for s in names {
+                    mark(&mut analysis.live.slots, *s, &mut analysis.live.changed);
+                }
+            }
+        }
+        for f in copied {
+            if assigns(&program.functions[*f as usize].body, &analysis.live.slots) {
+                mark(&mut analysis.live.functions, *f, &mut analysis.live.changed);
             }
         }
         if !analysis.live.changed {
@@ -198,94 +242,40 @@ fn clean(program: &mut Program, mode: Mode, own: &[u32], fails: Option<Test<'_>>
     }
 }
 
-/// A function the program calls whose frame the JavaScript text has lost
-/// (§4 T172): `const $$ = $.peekCtx()` goes with the other unused
-/// declarations although an assignment kept for its call, `$.set($$.let.fn1_h,
-/// $.call(g, …))`, still names it. The whole script then ends with
-/// `Undeclared identifier "$$"`, or `$$ is not defined` where it runs.
-pub fn lost_frame(p: &Program) -> Option<&Function> {
-    let mut called = vec![false; p.functions.len()];
-    let mut work = vec![&p.main];
-    let mut found = None;
-    while let Some(b) = work.pop() {
-        irwalk::body(b, &mut |e| {
-            if let Expr::CallUser { func, .. } = e {
-                if !std::mem::replace(&mut called[*func as usize], true) {
-                    let f = &p.functions[*func as usize];
-                    found = found.or(names_lost_frame(f).then_some(f));
-                    work.push(&f.body);
-                }
-            }
+/// The variables of one name in the versions of a function that a slice has a
+/// copy of.
+fn shared(program: &Program, copied: &[u32]) -> Vec<Vec<u32>> {
+    let mut out = Vec::new();
+    for f in copied {
+        let of = &program.functions[*f as usize];
+        let versions = program.functions.iter().filter(|g| {
+            g.written == of.written && g.slots.len() == of.slots.len() && g.slots != of.slots
         });
+        let versions: Vec<_> = versions.collect();
+        if !versions.is_empty() {
+            let one = |k: usize| {
+                let own = std::iter::once(of).chain(versions.iter().copied());
+                own.map(|g| g.slots[k]).collect()
+            };
+            out.extend((0..of.slots.len()).map(one));
+        }
     }
-    found
+    out
 }
 
-/// Whether the text of a function assigns a variable of its own and names its
-/// frame nowhere else: no parameter, no captured value, no variable read or
-/// declared, no argument or state with an id (`$$.id + 'p1'`; a built-in's
-/// arguments have one where they are hoisted, not in a lazy operand).
-fn names_lost_frame(f: &Function) -> bool {
-    fn names(e: &Expr, lazy: bool) -> bool {
-        let own = match e {
-            Expr::Read { .. }
-            | Expr::RecordRead { .. }
-            | Expr::Record { .. }
-            | Expr::Ta { .. }
-            | Expr::Request { .. }
-            | Expr::Skipped { .. } => true,
-            Expr::Call { args, .. } => !lazy && !args.is_empty(),
-            Expr::CallUser { args, .. } => !args.is_empty(),
-            _ => false,
-        };
-        if own {
-            return true;
-        }
-        let mut found = false;
-        match e {
-            Expr::Cond {
-                test,
-                then,
-                otherwise,
-            } => names(test, lazy) || names(then, true) || names(otherwise, true),
-            Expr::Logical { left, right, .. } => names(left, lazy) || names(right, true),
-            _ => {
-                irwalk::children(e, &mut |c| found = found || names(c, lazy), &mut |_| {});
-                found
-            }
-        }
-    }
-    fn body(b: &Body, assigns: &mut bool, named: &mut bool) {
-        for s in &b.stmts {
-            match &s.kind {
-                StmtKind::Set { .. } => *assigns = true,
-                StmtKind::Init { .. }
-                | StmtKind::InitVar { .. }
-                | StmtKind::InitVarLoop { .. }
-                | StmtKind::InitVarThunk { .. } => *named = true,
-                _ => {}
-            }
-            *named |= s.prelude.iter().any(|s| {
-                matches!(
-                    s,
-                    Step::Record { .. } | Step::Operand(_) | Step::Capture { .. }
-                )
-            });
-            let mut roots: Vec<&Expr> = irwalk::own(s);
-            irwalk::step_roots(&s.prelude, &mut |e| roots.push(e));
-            for e in roots {
-                *named |= names(e, false);
-                irwalk::expr_parts(e, &mut |_| {}, &mut |b| body(b, assigns, named));
-            }
-            for b in irwalk::blocks(s) {
-                body(b, assigns, named);
-            }
-        }
-    }
-    let mut assigns = false;
-    let mut named = !f.params.is_empty() || !f.captures.is_empty();
-    body(&f.body, &mut assigns, &mut named);
-    assigns && !named
+/// Whether a statement of a body assigns one of the variables.
+fn assigns(b: &Body, slots: &[bool]) -> bool {
+    b.stmts.iter().any(|s| match &s.kind {
+        StmtKind::Init { slot, .. }
+        | StmtKind::InitVar { slot, .. }
+        | StmtKind::InitVarLoop { slot, .. }
+        | StmtKind::InitVarThunk { slot, .. }
+        | StmtKind::Set { slot, .. }
+        | StmtKind::Destroy { slot } => is(slots, *slot),
+        _ => crate::irwalk::blocks(s)
+            .into_iter()
+            .any(|b| assigns(b, slots)),
+    })
 }
 
 impl Analysis<'_> {
@@ -456,10 +446,14 @@ impl Analysis<'_> {
             }
             // A loop's own `break`s do not make it live.
             StmtKind::For(f) => {
-                self.header_effect(&f.from)
-                    || self.header_effect(&f.to)
-                    || f.step.as_ref().is_some_and(|s| self.header_effect(s))
-                    || self.any_live(&f.body, false)
+                let bounds = [Some(&f.from), Some(&f.to), f.step.as_ref()];
+                let bounds = bounds.into_iter().zip(f.ordinary);
+                let effect = |(e, ordinary): (Option<&Expr>, bool)| match e {
+                    Some(e) if ordinary => self.has_effect(e),
+                    Some(e) => self.header_effect(e),
+                    None => false,
+                };
+                bounds.into_iter().any(effect) || self.any_live(&f.body, false)
             }
             StmtKind::While { test, body } => self.has_effect(test) || self.any_live(body, false),
             // `$.iter(...)` is not a known pure call (an effect); `$.entries`
@@ -571,6 +565,9 @@ impl Analysis<'_> {
             // optional chain, unknown to `hasEffects` (probe: an unused
             // `x = T.new(...)` stays).
             Expr::New { .. } | Expr::CopyObject(_) => found = true,
+            // `[...$.iter(a)][0]`, `[...$.entries(a)][0] ?? []`: a spread is no
+            // expression `hasEffects` knows.
+            Expr::First { .. } => found = true,
             Expr::Block(_) | Expr::CallUser { .. } => found = true,
             // `const temp = $.stockHistoryOffset(...)` of a `ta.param`.
             Expr::Ta { site, args, .. } => {
@@ -831,19 +828,28 @@ fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
         Expr::ToTuple { value, .. }
         | Expr::TupleGet { tuple: value, .. }
         | Expr::AssignLocal { value, .. }
-        | Expr::SetSlot { value, .. }
-        | Expr::Await(value) => visit(value, f),
+        | Expr::SetSlot { value, .. } => visit(value, f),
         Expr::New { args, .. } => {
             for (_, a) in args {
                 visit(a, f);
             }
         }
-        Expr::Field { object, .. } | Expr::CopyObject(object) => visit(object, f),
+        Expr::Field { object, .. }
+        | Expr::CopyObject(object)
+        | Expr::First {
+            iterable: object, ..
+        } => visit(object, f),
         Expr::Request {
-            symbol, timeframe, ..
+            symbol,
+            timeframe,
+            depth,
+            ..
         } => {
             visit(symbol, f);
             visit(timeframe, f);
+            for d in depth.iter() {
+                visit(d, f);
+            }
         }
         Expr::Skipped {
             symbol,

@@ -46,6 +46,9 @@ fn syminfo(field: &str) -> Option<Ty> {
 
 /// The type of a value the host fills in ([`resolve`]).
 pub fn ty(name: &str) -> Option<Ty> {
+    if name == NOW {
+        return Some(Ty::Int);
+    }
     let (space, field) = name.split_once('.')?;
     match space {
         "syminfo" => syminfo(field),
@@ -70,6 +73,10 @@ pub fn ty(name: &str) -> Option<Ty> {
         _ => None,
     }
 }
+
+/// `timenow`: one instant for the whole run (`Date.now()` as the host's
+/// message came).
+pub const NOW: &str = "timenow";
 
 /// Whether the value reads the bars' calendar.
 pub fn needs_calendar(name: &str) -> bool {
@@ -118,6 +125,8 @@ pub struct Market<'a> {
     pub session: Option<&'a str>,
     /// `stockChartTheme === 'light'`.
     pub light: bool,
+    /// `Date.now()`.
+    pub now: f64,
 }
 
 /// The value of an environment name for this run.
@@ -127,6 +136,7 @@ pub fn resolve(name: &str, market: &Market) -> Result<EnvValue, String> {
     let unit = chart.as_ref().map(|c| c.unit);
     let constant = |v: Value| Ok(EnvValue::Const(v));
     match space {
+        NOW => constant(Value::Num(market.now)),
         "syminfo" => constant(match field {
             "session" => Value::str(market.session.unwrap_or("regular")),
             "main_tickerid" => market.main_tickerid.clone(),

@@ -11,7 +11,7 @@
 use std::collections::{HashMap, HashSet};
 
 use pine_vm::ir::{Declaration, InputMeta, Setting};
-use pine_vm::object::{Label, ObjRef, Object};
+use pine_vm::object::{Cell, Label, ObjRef, Object, Table};
 use pine_vm::plots::{PlotEntry, PlotKind, PlotPoint, PlotStore};
 use pine_vm::value::{is_js_space, js_trim};
 use pine_vm::Value;
@@ -1263,14 +1263,7 @@ fn drawn_label(l: &Label, instance_id: &str, ids: &mut Ids) -> Option<Json> {
     if let Some(c) = or(Some(&l.textcolor)) {
         j.push("textColor", c);
     }
-    let size = match &l.size {
-        Value::Num(n) if n.is_finite() => named_size(*n).to_string(),
-        v => match lower_str(v).as_str() {
-            s @ ("auto" | "tiny" | "small" | "large" | "huge") => s.to_string(),
-            _ => "normal".to_string(),
-        },
-    };
-    j.push("size", size);
+    j.push("size", label_size(&l.size));
     j.push(
         "textAlign",
         match lower_str(&l.textalign).as_str() {
@@ -1284,19 +1277,149 @@ fn drawn_label(l: &Label, instance_id: &str, ids: &mut Ids) -> Option<Json> {
             j.push("tooltip", t.as_str());
         }
     }
-    j.push(
-        "fontFamily",
-        if lower_str(&l.text_font_family).contains("mono") {
-            "monospace"
-        } else {
-            "default"
-        },
-    );
+    j.push("fontFamily", font_family(&l.text_font_family));
     let formatting = lower_str(&l.text_formatting);
     j.push("bold", formatting.contains("bold"));
     j.push("italic", formatting.contains("italic"));
     j.push("overlay", matches!(l.force_overlay, Value::Bool(true)));
     Some(j)
+}
+
+/// `Woe` (`toTables`): a table with its cells by row and column.
+fn drawn_table(t: &Table, instance_id: &str, ids: &mut Ids) -> Json {
+    const PLACES: &[&str] = &[
+        "top_left",
+        "top_center",
+        "top_right",
+        "middle_left",
+        "middle_center",
+        "middle_right",
+        "bottom_left",
+        "bottom_center",
+        "bottom_right",
+    ];
+    let place = lower_str(&t.position);
+    let place = match PLACES.contains(&place.as_str()) {
+        true => place,
+        false => "top_right".to_string(),
+    };
+    // `Hoe`: the merged areas, each once.
+    let mut merges: Vec<[f64; 4]> = Vec::new();
+    for [c, r, c2, r2] in t.merges.iter().copied() {
+        let area = [c.min(c2), r.min(r2), c.max(c2), r.max(r2)];
+        if !merges.contains(&area) {
+            merges.push(area);
+        }
+    }
+    let heads = |row: usize, column: usize| {
+        merges
+            .iter()
+            .any(|m| m[0] == column as f64 && m[1] == row as f64)
+    };
+    let cells = t.cells.iter().enumerate().map(|(row, cells)| {
+        let cells = cells.iter().enumerate().map(|(column, cell)| match cell {
+            Some(cell) => drawn_cell(cell, cell.merged && !heads(row, column)),
+            None => Json::Null,
+        });
+        Json::Arr(cells.collect())
+    });
+    let cells = Json::Arr(cells.collect());
+    let width = |v: &Value| coordinate(v).unwrap_or(0.0).max(0.0);
+    let id = pine_vm::value::number_to_string(f64::from(t.id));
+    let mut j = Json::obj()
+        .with("id", ids.next(instance_id, "table", &id))
+        .with("paneId", "unrouted")
+        .with("position", place)
+        .with("columns", f64::max(0.0, finite(t.columns)))
+        .with("rows", f64::max(0.0, finite(t.rows)))
+        .with("frameWidth", width(&t.frame_width))
+        .with("borderWidth", width(&t.border_width))
+        .with("cells", cells);
+    for (key, color) in [
+        ("bgColor", &t.bgcolor),
+        ("frameColor", &t.frame_color),
+        ("borderColor", &t.border_color),
+    ] {
+        if let Some(c) = or(Some(color)) {
+            j.push(key, c);
+        }
+    }
+    let area = |m: [f64; 4]| {
+        Json::obj()
+            .with("startCol", m[0])
+            .with("startRow", m[1])
+            .with("endCol", m[2])
+            .with("endRow", m[3])
+    };
+    j.push("merges", Json::Arr(merges.into_iter().map(area).collect()));
+    j.push("overlay", matches!(t.force_overlay, Value::Bool(true)));
+    j
+}
+
+fn finite(n: f64) -> f64 {
+    if n.is_finite() {
+        n
+    } else {
+        0.0
+    }
+}
+
+/// `zoe`.
+fn drawn_cell(c: &Cell, merged: bool) -> Json {
+    let mut j = Json::obj();
+    for (key, text) in [("text", &c.text), ("tooltip", &c.tooltip)] {
+        if let Value::Str(t) = text {
+            if !t.is_empty() {
+                j.push(key, t.as_str());
+            }
+        }
+    }
+    for (key, color) in [("textColor", &c.text_color), ("bgColor", &c.bgcolor)] {
+        if let Some(c) = or(Some(color)) {
+            j.push(key, c);
+        }
+    }
+    let one_of = |v: &Value, sides: [&'static str; 2]| {
+        let v = lower_str(v);
+        sides.into_iter().find(|s| *s == v).unwrap_or("center")
+    };
+    j.push("hAlign", one_of(&c.text_halign, ["left", "right"]));
+    j.push("vAlign", one_of(&c.text_valign, ["top", "bottom"]));
+    match &c.text_size {
+        Value::Num(n) if n.is_finite() && *n > 0.0 => j.push("textSize", *n),
+        v => j.push("textSize", label_size(v)),
+    }
+    j.push("fontFamily", font_family(&c.text_font_family));
+    let formatting = lower_str(&c.text_formatting);
+    j.push("bold", formatting.contains("bold"));
+    j.push("italic", formatting.contains("italic"));
+    for (key, size) in [("width", &c.width), ("height", &c.height)] {
+        if let Some(n) = coordinate(size).filter(|n| *n > 0.0) {
+            j.push(key, n);
+        }
+    }
+    j.push("merged", merged);
+    j
+}
+
+/// `nR`: a size by its name.
+fn label_size(v: &Value) -> String {
+    match v {
+        Value::Num(n) if n.is_finite() => named_size(*n).to_string(),
+        v => match lower_str(v).as_str() {
+            s @ ("auto" | "tiny" | "small" | "large" | "huge") => s.to_string(),
+            _ => "normal".to_string(),
+        },
+    }
+}
+
+/// `xv`.
+fn font_family(v: &Value) -> &'static str {
+    if lower_str(v).contains("mono") {
+        "monospace"
+    } else {
+        "default"
+    }
 }
 
 /// What a static run produces for the host: the model, the plots `cv`
@@ -1316,6 +1439,7 @@ pub fn build_model(
     decl: &Declaration,
     plots: &PlotStore,
     labels: &[ObjRef],
+    tables: &[ObjRef],
     anchor_time: Option<f64>,
     activity: &[(String, bool)],
 ) -> ModelOutput {
@@ -1475,9 +1599,14 @@ pub fn build_model(
     model.push("lines", empty());
     model.push("boxes", empty());
     model.push("labels", Json::Arr(labels_out));
-    for key in ["polylines", "linefills", "tables"] {
+    for key in ["polylines", "linefills"] {
         model.push(key, empty());
     }
+    let tables = tables.iter().filter_map(|t| match &*t.borrow() {
+        Object::Table(t) if !t.deleted => Some(drawn_table(t, instance_id, &mut ids)),
+        _ => None,
+    });
+    model.push("tables", Json::Arr(tables.collect()));
     if !bar_colors.is_empty() {
         model.push("barColors", Json::Arr(bar_colors));
     }

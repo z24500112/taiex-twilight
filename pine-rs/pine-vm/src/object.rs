@@ -26,6 +26,8 @@ pub enum Object {
     /// What `plot()` and `hline()` return: the `context.plots` entry, which
     /// `fill()` names by its key (M2 phase 7).
     Plot(PlotHandle),
+    /// A table of `table.new` (`Zu` in the bundle; M3).
+    Table(Box<Table>),
 }
 
 impl fmt::Debug for Object {
@@ -37,6 +39,7 @@ impl fmt::Debug for Object {
             Object::Matrix(m) => write!(f, "matrix{:?}", m.rows),
             Object::Label(l) => write!(f, "label{}", l.id),
             Object::Plot(p) => write!(f, "plot {}", p.key),
+            Object::Table(t) => write!(f, "table{}", t.id),
         }
     }
 }
@@ -63,6 +66,68 @@ pub struct Label {
     pub force_overlay: Value,
     pub text_formatting: Value,
     pub deleted: bool,
+}
+
+/// A table (`Zu`, PineTS `TableObject`): its properties as given, the
+/// columns and rows truncated.
+#[derive(Debug, Clone)]
+pub struct Table {
+    /// `XX++`: the worker's table counter.
+    pub id: u32,
+    pub position: Value,
+    pub columns: f64,
+    pub rows: f64,
+    pub bgcolor: Value,
+    pub frame_color: Value,
+    pub frame_width: Value,
+    pub border_color: Value,
+    pub border_width: Value,
+    pub force_overlay: Value,
+    pub deleted: bool,
+    /// By row and column.
+    pub cells: Vec<Vec<Option<Box<Cell>>>>,
+    /// `[startCol, startRow, endCol, endRow]`.
+    pub merges: Vec<[f64; 4]>,
+}
+
+/// A cell; under another one (`merged`) it stands for that (`parent`: its
+/// column and row).
+#[derive(Debug, Clone)]
+pub struct Cell {
+    pub text: Value,
+    pub width: Value,
+    pub height: Value,
+    pub text_color: Value,
+    pub text_halign: Value,
+    pub text_valign: Value,
+    pub text_size: Value,
+    pub bgcolor: Value,
+    pub tooltip: Value,
+    pub text_font_family: Value,
+    pub text_formatting: Value,
+    pub merged: bool,
+    pub parent: Option<(f64, f64)>,
+}
+
+impl Default for Cell {
+    /// `_defaultCell()`.
+    fn default() -> Cell {
+        Cell {
+            text: Value::str(""),
+            width: Value::Num(0.0),
+            height: Value::Num(0.0),
+            text_color: Value::str("#000000"),
+            text_halign: Value::str("center"),
+            text_valign: Value::str("center"),
+            text_size: Value::str("normal"),
+            bgcolor: Value::str(""),
+            tooltip: Value::str(""),
+            text_font_family: Value::str("default"),
+            text_formatting: Value::str("none"),
+            merged: false,
+            parent: None,
+        }
+    }
 }
 
 /// The `context.plots` entry `plot()`/`hline()` return (`_plotKey`).
@@ -145,6 +210,80 @@ impl UdtObject {
         }
         out.push('}');
         out
+    }
+}
+
+/// `stockSnapshotRequestValue` (`web/pine-collections-build.ts:210-251`): what
+/// a request keeps of a bar's value, objects and collections copied with
+/// everything in them, one that is met twice once. Drawings stay themselves.
+pub fn snapshot(value: &Value) -> Value {
+    fn copy(value: &Value, seen: &mut Vec<(ObjRef, Value)>) -> Value {
+        let object = match value {
+            Value::Obj(object) => object,
+            Value::Tuple(items) => {
+                let items: Vec<Value> = items.iter().map(|v| copy(v, seen)).collect();
+                return Value::Tuple(Rc::from(items));
+            }
+            _ => return value.clone(),
+        };
+        if let Some((_, known)) = seen.iter().find(|(o, _)| Rc::ptr_eq(o, object)) {
+            return known.clone();
+        }
+        // Entered before its parts are copied: one of them may be itself.
+        let empty = match &*object.borrow() {
+            Object::Array(a) => PineArray::new(Vec::new(), a.kind).into_value(),
+            Object::Udt(o) => o.copy().into_value(),
+            Object::Map(m) => PineMap {
+                entries: Vec::new(),
+                key_type: Rc::clone(&m.key_type),
+                value_type: Rc::clone(&m.value_type),
+            }
+            .into_value(),
+            Object::Matrix(_) => PineMatrix::default().into_value(),
+            Object::Label(_) | Object::Plot(_) | Object::Table(_) => return value.clone(),
+        };
+        seen.push((Rc::clone(object), empty.clone()));
+        let Value::Obj(new) = &empty else {
+            unreachable!("an object")
+        };
+        // Every borrow ends before a part is copied into: an object may hold
+        // itself.
+        match &*object.borrow() {
+            Object::Array(a) => {
+                let items = a.items.iter().map(|v| copy(v, seen)).collect();
+                if let Object::Array(new) = &mut *new.borrow_mut() {
+                    new.items = items;
+                }
+            }
+            Object::Udt(o) => {
+                let values = o.values.iter().map(|v| copy(v, seen)).collect();
+                if let Object::Udt(new) = &mut *new.borrow_mut() {
+                    new.values = values;
+                }
+            }
+            Object::Map(m) => {
+                let live = m.entries.iter().flatten();
+                let entries = live
+                    .map(|(k, v)| Some((k.clone(), copy(v, seen))))
+                    .collect();
+                if let Object::Map(new) = &mut *new.borrow_mut() {
+                    new.entries = entries;
+                }
+            }
+            Object::Matrix(m) => {
+                let row = |r: &Vec<Value>| r.iter().map(|v| copy(v, seen)).collect();
+                let rows = m.rows.iter().map(row).collect();
+                if let Object::Matrix(new) = &mut *new.borrow_mut() {
+                    new.rows = rows;
+                }
+            }
+            Object::Label(_) | Object::Plot(_) | Object::Table(_) => {}
+        }
+        empty
+    }
+    match value {
+        Value::Obj(_) | Value::Tuple(_) => copy(value, &mut Vec::new()),
+        _ => value.clone(),
     }
 }
 

@@ -18,7 +18,7 @@
 //! collection or an object, a loop (its time limit), `runtime.error`,
 //! drawings, logs, alerts, random numbers. When in doubt it may.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::rc::Rc;
 
 use pine_std::catalogue::Returns;
@@ -30,7 +30,6 @@ use pine_vm::ir::{
 use pine_vm::ops::{self, BinOp, UnOp};
 use pine_vm::{BarData, State, Value};
 
-use crate::awaits;
 use crate::irwalk;
 
 const NUM: u8 = 1;
@@ -210,9 +209,6 @@ pub struct Facts<'p> {
     returns: Vec<Abs>,
     /// Per function: evaluating a call of it may fail or be seen.
     functions: Vec<bool>,
-    /// The calls that may share their frame with another path's
-    /// (`awaits::pinned`).
-    pinned: HashSet<u32>,
     rounds: u32,
 }
 
@@ -225,7 +221,6 @@ impl<'p> Facts<'p> {
             temps: HashMap::new(),
             returns: vec![Abs::none(); program.functions.len()],
             functions: vec![true; program.functions.len()],
-            pinned: awaits::pinned(program),
             rounds: 0,
         };
         // Every round adds something to some value; what is still moving
@@ -270,12 +265,8 @@ impl<'p> Facts<'p> {
                 changed |= self.assign(*slot, &v);
             }
             changed |= self.body(&f.body, Some(i));
-            // Falling off the end is na, `undefined` where it waited.
-            let end = match f.waits {
-                true => Abs::of(UNDEF),
-                false => Abs::na(),
-            };
-            changed |= self.returns[i].join(&end);
+            // Falling off the end is na.
+            changed |= self.returns[i].join(&Abs::na());
         }
         changed
     }
@@ -310,8 +301,8 @@ impl<'p> Facts<'p> {
                 StmtKind::Return(value) => {
                     if let Some(f) = function {
                         let mut v = self.value(value);
-                        // `$.call` turns `undefined` into na, a promise's not.
-                        if v.may(UNDEF) && !self.program.functions[f].waits {
+                        // `$.call` turns `undefined` into na.
+                        if v.may(UNDEF) {
                             v.kinds &= !UNDEF;
                             v.join(&Abs::na());
                         }
@@ -501,8 +492,9 @@ impl<'p> Facts<'p> {
             }
             Expr::New { .. } => Abs::of(OBJ),
             Expr::CopyObject(_) => Abs::of(OBJ | UNDEF),
+            Expr::First { .. } => Abs::of(ANY),
             Expr::Tuple(items) => Abs::tuple(items.iter().map(|i| self.value(i)).collect()),
-            Expr::ToTuple { value, arity } => self.to_tuple(&self.value(value), *arity),
+            Expr::ToTuple { value, arity, .. } => self.to_tuple(&self.value(value), *arity),
             Expr::TupleGet { tuple, index } => {
                 let v = self.value(tuple);
                 match (&v.items, v.kinds) {
@@ -511,9 +503,7 @@ impl<'p> Facts<'p> {
                     _ => Abs::of(ANY),
                 }
             }
-            Expr::AssignLocal { value, .. } | Expr::Skipped { value, .. } | Expr::Await(value) => {
-                self.value(value)
-            }
+            Expr::AssignLocal { value, .. } | Expr::Skipped { value, .. } => self.value(value),
             Expr::SetSlot { .. } => Abs::of(UNDEF),
             Expr::Field { .. } | Expr::Method { .. } | Expr::Request { .. } => Abs::of(ANY),
         }
@@ -530,6 +520,7 @@ impl<'p> Facts<'p> {
             };
         }
         match name {
+            _ if is_drawing(name) => return Abs::of(ANY),
             "na" | "bool" => return Abs::of(BOOL),
             pine_std::core::MERGE => return merged(&site.id, &values[0]),
             // Its argument, or the replacement.
@@ -695,9 +686,10 @@ impl<'p> Facts<'p> {
                     _ if is_input(site) => false,
                     // Anything but a number is an error.
                     "int" | "float" => args.len() != 1 || self.value(&args[0]).may(ANY & !NUM),
-                    "na" | "nz" | "bool" | pine_std::core::MERGE => false,
-                    // Outputs of the script's body: a slice has none.
-                    name if is_output(name) => false,
+                    "na" | "nz" | "bool" | pine_std::core::MERGE | pine_std::core::UNMADE => false,
+                    // Outputs of the script's body: a slice has none, nor
+                    // drawings; their getters give na.
+                    name if is_output(name) || is_drawing(name) => false,
                     name => !pure_number(name),
                 }
             }
@@ -712,14 +704,12 @@ impl<'p> Facts<'p> {
                         .any(|a| a.dynamic.as_ref().is_some_and(|o| self.offset_fails(o)))
                     || !self.safe_ta(&self.program.sites[*site as usize].name, args)
             }
-            Expr::CallUser { func, call, .. } => {
-                self.pinned.contains(call) || self.functions[*func as usize]
-            }
-            // Which frame a call behind it has.
-            Expr::Await(_) => true,
+            Expr::CallUser { func, .. } => self.functions[*func as usize],
             // `undefined[k]` is a TypeError.
             Expr::TupleGet { tuple, .. } => self.value(tuple).kinds != TUPLE,
             Expr::Method { .. } | Expr::Request { .. } | Expr::Field { .. } => true,
+            // Not of a value that is no collection.
+            Expr::First { entries, .. } => !entries,
             _ => false,
         }
     }
@@ -839,6 +829,12 @@ pub(crate) fn is_output(name: &str) -> bool {
             | "fill"
             | "alertcondition"
     )
+}
+
+/// A label's or a table's function: `label.receiver` is a plain call on an
+/// element of an array, an error on na.
+fn is_drawing(name: &str) -> bool {
+    name.starts_with("table.") || name.starts_with("label.") && name != "label.receiver"
 }
 
 /// A built-in without state that gives a number and never fails (`int` and

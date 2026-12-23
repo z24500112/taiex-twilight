@@ -9,6 +9,7 @@
 //! patches (`web/pine-execution-build.ts:425-470`, `pine-booleans.ts`).
 
 use std::collections::HashSet;
+use std::rc::Rc;
 
 use pine_std::Ty;
 use pine_syntax::ast::{self, Else, ElseExpr, ExprKind, Pos, StmtKind as AstStmt};
@@ -422,6 +423,11 @@ impl Lowering {
                 | ExprKind::Color { .. }
                 | ExprKind::Index { .. }
         ) {
+            return;
+        }
+        // The member is looked at before the names inside it.
+        if crate::lower::literal_offset(index, 5000).is_none() {
+            self.sandbox_error("dynamic computed member access is not allowed");
             return;
         }
         if let Some(name) = self.first_slot_name(object) {
@@ -1179,17 +1185,29 @@ impl Lowering {
                 return Err(unsupported("na() in a for loop header", e.pos));
             }
             let saved = std::mem::replace(&mut me.no_records, true);
-            // In an IIFE it is written `$.call(f, "_fn0", p1)` as elsewhere.
-            let bounds = std::mem::replace(&mut me.in_bounds, storage != Storage::Local);
             let r = me.expr(&reassociate(e), Cx::HEADER);
             me.no_records = saved;
-            me.in_bounds = bounds;
             let (e2, ty) = r?;
             if !ty.is_numeric() {
                 return Err(unsupported(format!("a {} loop bound", ty.name()), e.pos));
             }
             Ok((e2, ty))
         };
+        let ordinary = [Some(&f.from), Some(&f.to), f.step.as_ref()].map(|e| {
+            let mut found = false;
+            crate::walk::expression(e.unwrap_or(&f.from), &mut |x| {
+                if let ExprKind::Call { callee, .. } = &x.kind {
+                    let name = crate::lower::callee_name(callee);
+                    found |= self.is_security(callee)
+                        || name.is_some_and(|n| self.user_target(x, &n).is_some())
+                        || match &callee.pinets_node().kind {
+                            ExprKind::Member { property, .. } => self.funcs.is_method(property),
+                            _ => false,
+                        };
+                }
+            });
+            found
+        });
         let (from, from_ty) = header(self, &f.from)?;
         let (to, _) = header(self, &f.to)?;
         let (step, step_ty) = match &f.step {
@@ -1231,6 +1249,8 @@ impl Lowering {
             from,
             to,
             step,
+            ordinary,
+            read: Expr::Local(counter),
             body: loop_body,
         })))
     }
@@ -1250,7 +1270,9 @@ impl Lowering {
         body: &mut LowerBody<'_>,
     ) -> Result<StmtKind, CompileError> {
         let saved = std::mem::replace(&mut self.no_records, true);
+        let outer = std::mem::replace(&mut self.loop_test, true);
         let test = self.condition(&w.test, Cx::HEADER);
+        self.loop_test = outer;
         self.no_records = saved;
         let test = test?;
         let loop_body = self.nested(|me| {
@@ -1544,8 +1566,7 @@ impl Lowering {
         // `[a, b] = request.security(...)` (M3, `request.rs`).
         if let ExprKind::Call { callee, args, .. } = &reassociated.pinets_node().kind {
             if self.is_security(callee) {
-                let (expr, types) =
-                    self.security_tuple(reassociated.pinets_node(), args, Cx::STATEMENT)?;
+                let (expr, types) = self.security_tuple(reassociated.pinets_node(), args)?;
                 if types.len() != arity {
                     return Err(unsupported(
                         "a tuple of another size than request.security() gives",
@@ -1671,6 +1692,7 @@ impl Lowering {
                 value: Expr::ToTuple {
                     value: Box::new(v.expr),
                     arity,
+                    names: t.names.iter().map(|n| Rc::from(n.pinets_name())).collect(),
                 },
             },
             stmt.line,

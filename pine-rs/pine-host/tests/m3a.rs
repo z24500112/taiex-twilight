@@ -1,10 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 //! `request.security()` end to end (M3): the snippets of `m3a-cases.txt`
-//! (phase A) and `m3b-cases.txt` (every position; bools, texts, colours) give
-//! what the JavaScript engine gave for them (`*.json`, written by
-//! `tools/pin-m3.mjs`), with the same reads, each made once, over the host's
-//! protocol; and again with every call kept in the slices (`--keep-calls`).
+//! (phase A), `m3b-cases.txt` (every position; bools, texts, colours),
+//! `m3c-cases.txt` (requests in requests, objects, `calc_bars_count`, the
+//! clock, tables; §M14), `m3-review-cases.txt` (of the review of phase B) and
+//! `m3-tv-cases.txt` (checked on TradingView) give what the JavaScript engine
+//! gave for them (`*.json`, written by `tools/pin-m3.mjs`), with the same
+//! reads, each made once, over the host's protocol; and again with every call
+//! kept in the slices (`--keep-calls`).
 
 use std::io::{BufRead, BufReader, Write};
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
@@ -25,6 +28,8 @@ struct Run {
     plots: Vec<Value>,
     logs: Vec<String>,
     reads: Vec<String>,
+    /// The model's tables, without their numbers.
+    tables: Vec<Value>,
 }
 
 impl Host {
@@ -63,7 +68,8 @@ impl Host {
     fn run(&mut self, pinned: &Value, source: &str) -> Run {
         self.send(
             &json!({"kind": "execute", "source": source, "instanceId": "screener",
-            "request": {"mode": "static", "bars": pinned["bars"], "market": pinned["market"], "props": {}, "inputs": {}}}),
+            "request": {"mode": "static", "bars": pinned["bars"], "market": pinned["market"], "now": pinned["now"],
+                "props": {}, "inputs": {}}}),
         );
         let mut run = Run::default();
         loop {
@@ -71,9 +77,16 @@ impl Host {
             match m["kind"].as_str().expect("a kind") {
                 "read" => {
                     let args = m["args"].as_array().expect("arguments");
-                    let words = args.iter().filter_map(Value::as_str);
+                    let words = args.iter().filter(|a| !a.is_object()).map(word);
                     let resource = m["resource"].as_str().expect("a resource");
-                    let key: Vec<&str> = [resource].into_iter().chain(words).collect();
+                    // A window has bars of its own.
+                    let window = args.get(2).filter(|r| r["limit"].is_number());
+                    let window = window.map(|r| [word(&r["limit"]), word(&r["to"])]);
+                    let key: Vec<String> = [resource.to_string()]
+                        .into_iter()
+                        .chain(words)
+                        .chain(window.into_iter().flatten())
+                        .collect();
                     if resource == "bars" {
                         run.reads
                             .push(json!([resource, args[0], args[1], args[2]]).to_string());
@@ -105,6 +118,13 @@ impl Host {
                         run.plots.push(json!([p["key"], values.join("|")]));
                     }
                 }
+                "model" => {
+                    let tables = m["value"]["tables"].as_array().into_iter().flatten();
+                    run.tables = tables.cloned().collect();
+                    for t in &mut run.tables {
+                        t.as_object_mut().expect("a table").remove("id");
+                    }
+                }
                 "error" => {
                     run.error = m["message"].as_str().map(str::to_string);
                     break;
@@ -121,6 +141,13 @@ impl Host {
     }
 }
 
+fn word(v: &Value) -> String {
+    match v {
+        Value::String(s) => s.clone(),
+        v => text(v),
+    }
+}
+
 fn text(v: &Value) -> String {
     match v {
         Value::Null => "null".into(),
@@ -133,6 +160,9 @@ fn text(v: &Value) -> String {
 
 const PHASE_A: &str = include_str!("m3a-cases.json");
 const PHASE_B: &str = include_str!("m3b-cases.json");
+const PHASE_C: &str = include_str!("m3c-cases.json");
+const REVIEW: &str = include_str!("m3-review-cases.json");
+const TRADINGVIEW: &str = include_str!("m3-tv-cases.json");
 
 fn replay(cases: &str, args: &[&str]) {
     let pinned: Value = serde_json::from_str(cases).expect("cases");
@@ -144,7 +174,7 @@ fn replay(cases: &str, args: &[&str]) {
         let mut reads = run.reads.clone();
         reads.sort();
         let once = reads.windows(2).all(|w| w[0] != w[1]);
-        let expected: Vec<String> = case["reads"]
+        let mut expected: Vec<String> = case["reads"]
             .as_array()
             .expect("reads")
             .iter()
@@ -153,6 +183,7 @@ fn replay(cases: &str, args: &[&str]) {
                 r.to_string()
             })
             .collect();
+        expected.sort();
         let logs: Vec<&str> = case["logs"]
             .as_array()
             .into_iter()
@@ -161,7 +192,12 @@ fn replay(cases: &str, args: &[&str]) {
             .collect();
         let same = match case["error"].as_str() {
             Some(e) => run.error.as_deref() == Some(e),
-            None => run.error.is_none() && Value::Array(run.plots.clone()) == case["plots"],
+            None => {
+                let tables = case["tables"].as_array().cloned().unwrap_or_default();
+                run.error.is_none()
+                    && Value::Array(run.plots.clone()) == case["plots"]
+                    && run.tables == tables
+            }
         };
         if !same || !once || reads != expected || run.logs != logs {
             failures.push(format!(
@@ -192,9 +228,46 @@ fn and_in_every_position() {
 }
 
 #[test]
+fn and_on_the_bars_of_other_requests() {
+    replay(PHASE_C, &[]);
+}
+
+#[test]
+fn and_what_the_review_of_phase_b_asked() {
+    replay(REVIEW, &[]);
+}
+
+/// Each of these plots a value next to one that TradingView gives the same,
+/// titled `… stored`.
+#[test]
+fn and_what_tradingview_was_asked() {
+    replay(TRADINGVIEW, &[]);
+    let pinned: Value = serde_json::from_str(TRADINGVIEW).expect("cases");
+    let mut pairs = 0;
+    for case in pinned["cases"].as_array().expect("cases") {
+        let plots = case["plots"].as_array().expect("plots");
+        let source = case["source"].as_str().expect("a source");
+        let titles: Vec<&str> = source
+            .lines()
+            .filter(|l| l.starts_with("plot("))
+            .map(|l| l.rsplit('"').nth(1).unwrap_or(""))
+            .collect();
+        for (k, title) in titles.iter().enumerate() {
+            let stored = format!("{title} stored");
+            if let Some(other) = titles.iter().position(|t| *t == stored) {
+                assert_eq!(plots[k][1], plots[other][1], "{title}: {source}");
+                pairs += 1;
+            }
+        }
+    }
+    assert!(pairs > 40, "{pairs}");
+}
+
+#[test]
 fn and_with_every_call_kept_in_the_slices() {
-    replay(PHASE_A, &["--keep-calls"]);
-    replay(PHASE_B, &["--keep-calls"]);
+    for cases in [PHASE_A, PHASE_B, PHASE_C, REVIEW, TRADINGVIEW] {
+        replay(cases, &["--keep-calls"]);
+    }
 }
 
 /// A script that takes more memory than the process may have ends it with an
@@ -202,8 +275,8 @@ fn and_with_every_call_kept_in_the_slices() {
 #[test]
 fn too_much_memory_ends_the_process() {
     let pinned: Value = serde_json::from_str(PHASE_A).expect("cases");
-    let mut host = Host::start(&["--memory-limit", "64"]);
-    let source = "//@version=6\nindicator(\"t\")\nvar a = array.new<string>()\nfor i = 0 to 400\n    a.push(str.repeat(\"abcdefgh\", 5000) + str.tostring(i + bar_index * 1000))\nplot(a.size())\n";
+    let mut host = Host::start(&["--memory-limit", "32"]);
+    let source = "//@version=6\nindicator(\"t\")\nvar a = array.new<string>()\nfor i = 0 to 100\n    a.push(str.repeat(\"abcdefgh\", 5000) + str.tostring(i + bar_index * 1000))\nplot(a.size())\n";
     let run = host.run(&pinned, source);
     assert_eq!(
         run.error.as_deref(),
@@ -217,55 +290,26 @@ fn too_much_memory_ends_the_process() {
 #[test]
 fn refused_so_far() {
     for (body, message) in [
-        // The bounds and the conditions of loops: a promise there (R43).
+        // Made anew at every test, where it stands.
         (
-            "for i = 0 to int(request.security(\"X\", \"D\", close))\n    x = i",
-            "request.security() in the bounds or the condition of a loop at 3:18",
+            "i = 0\nwhile i < request.security(\"X\", \"D\", close)\n    i += 1",
+            "request.security() in the condition of a loop at 4:11",
         ),
-        // A bool or a text in an operand evaluated lazily overflows the
-        // JavaScript engine's stack (R43).
+        // A function whose requests a loop over a collection asks for: the
+        // slice of the first starts with the loop's first element.
         (
-            "x = close > 1 ? request.security(\"X\", \"D\", syminfo.ticker) : \"\"\nplot(str.length(x))",
-            "request.security() of a bool or a text in an operand evaluated lazily at 3:17",
+            "c() => ta.cum(1)\nf(string id) =>\n    a = request.security(syminfo.tickerid, \"60\", c())\n    b = request.financial(syminfo.tickerid, id, \"FQ\")\n    nz(a) + nz(b)\nv = 0.0\nfor id in array.from(\"TOTAL_REVENUE\", \"NET_INCOME\")\n    v += f(id) + f(id)\nplot(v)",
+            "request.financial() at 6:9",
         ),
+        // In a loop's header next to a request the calls are hoisted.
         (
-            "x = close > 1 and request.security(\"X\", \"D\", close > open)\nplot(x ? 1 : 0)",
-            "request.security() of a bool or a text in an operand evaluated lazily at 3:19",
+            "for i = 0 to int(ta.cum(1))\n    x = i",
+            "ta.cum() in a loop header at 3:18",
         ),
-        // Evaluated in place, only where the condition holds (R44).
+        // Where the operand is evaluated its fields are taken for arguments.
         (
-            "x = close > 1 ? nz(request.security(\"X\", \"D\", close * 2)) : 1\nplot(x)",
-            "request.security() in an argument evaluated lazily at 3:20",
-        ),
-        // The condition around it leads to another request, which the engine
-        // then makes from the requested bars (R45).
-        (
-            "a = request.security(\"Y\", \"D\", close * 2)\nn = close + 1\nx = 0.0\nif a > 1\n    x := request.security(\"X\", \"D\", n * 2)\nplot(x)",
-            "request.security() of an expression that needs another request at 7:10",
-        ),
-        // Through a global whose history the function captures.
-        (
-            "a = request.security(\"Y\", \"D\", close * 3)\nf(v) =>\n    b = a[1]\n    request.security(\"X\", \"D\", b + v)\nplot(f(2))",
-            "request.security() of an expression that needs another request at 6:5",
-        ),
-        // A function in the bounds of a loop runs in its caller's frame (T173).
-        (
-            "f(v) => request.security(\"X\", \"D\", close * v)\ns = 0\nfor i = 0 to int(f(1))\n    s += 1\nplot(s)",
-            "request.security() in a function called in the bounds of a loop at 5:18",
-        ),
-        (
-            "half(v) => v / 2\nf(v) =>\n    s = 0\n    for i = 0 to int(half(6))\n        s += 1\n    s + v\nplot(f(10))",
-            "a function that writes over another's arguments from the bounds of a loop at 6:22",
-        ),
-        // The JavaScript text loses the frame of `f` (T172): on the chart, in a
-        // slice.
-        (
-            "g() => close * 2\nf() =>\n    v = 0.0\n    v := g()\n    bar_index\nplot(f())",
-            "a function that assigns a variable nothing reads and names no other at 4:1",
-        ),
-        (
-            "g() => close * 2\nf() =>\n    v = 0.0\n    v := g()\n    bar_index\nn = 1\nn += 1\nplot(request.security(\"X\", \"D\", f() + n))",
-            "a function that assigns a variable nothing reads and names no other at 4:1",
+            "type T\n    float gaps\nx = request.security(\"X\", \"D\", T.new(close))\nplot(x.gaps)",
+            "request.security() of an object with a field \"gaps\" at 5:32",
         ),
         // A variable named like a namespace has no fields, and out of its
         // scope the name alone is nobody's (T148).
@@ -277,15 +321,6 @@ fn refused_so_far() {
             "f(v) =>\n    dayofweek = v * 2\n    dayofweek\nplot(f(1))\nplot(dayofweek)",
             "\"dayofweek\" with another meaning beside it at 7:6",
         ),
-        // One path behind an `await`, two compiled functions (R47).
-        (
-            "g(x) =>\n    var n = 0\n    n += 1\nh(x) =>\n    a = request.security(\"X\", \"D\", close * 2)\n    g(x) + a\nplot(h(1))\nplot(h(\"a\"))",
-            "request.security() ahead of calls in a function called with values of different types at 6:1",
-        ),
-        (
-            "x = request.security(\"X\", \"D\", array.from(close))\nplot(close)",
-            "request.security() of a array<float> value at 3:32",
-        ),
         (
             "x = request.security(\"X\", \"D\", close, barmerge.gaps_on)\nplot(x)",
             "request.security() with barmerge.gaps_on at 3:39",
@@ -293,18 +328,6 @@ fn refused_so_far() {
         (
             "x = request.security(\"X\", \"D\", close, currency = \"USD\")\nplot(x)",
             "request.security(currency=) at 3:52",
-        ),
-        (
-            "x = request.security(\"X\", \"D\", close, calc_bars_count = 5)\nplot(x)",
-            "request.security(calc_bars_count=) at 3:57",
-        ),
-        (
-            "x = request.security(\"X\", \"D\", request.security(\"Y\", \"D\", close))\nplot(x)",
-            "request.security() inside another request at 3:32",
-        ),
-        (
-            "y = request.security(\"Y\", \"D\", close)\nx = request.security(\"X\", \"D\", ta.sma(y, 2))\nplot(x)",
-            "request.security() of an expression that needs another request at 4:5",
         ),
         (
             "x = request.security(\"X\", \"D\", ta.tr)\nplot(x)",
@@ -328,16 +351,11 @@ fn refused_so_far() {
             "f() => nothing\nlabel.new(bar_index, 1)\nplot(request.security(\"\", \"60\", close))",
             "request.security() in a script with drawings and another error at 5:6",
         ),
-        // Names of the generated text that several functions share, or a
-        // local shares with a built-in function, decide where the operand
-        // runs (R40).
+        // Its text names what it reads, though nothing calls it: those
+        // statements run (T174). One that is not compiled may read anything.
         (
-            "sz(x) =>\n    q = array.new_float(0)\n    q.push(x)\n    q.size()\nw = sz(close) + 0.0\nc = close\nk(x) => w[1] + x\nm(x) => c[1] + x\nplot(k(1))\nplot(request.security(\"\", \"60\", m(close)))",
-            "request.security() of an expression whose locals share their names at 12:6",
-        ),
-        (
-            "sz(x) =>\n    q = array.new_float(0)\n    q.push(x)\n    q.size()\ny = for i = 0 to 1\n    sum = sz(i)\n    sum + 1\nplot(y)\nplot(request.security(\"\", \"60\", math.sum(close, 2)))",
-            "request.security() of an expression whose locals share their names at 11:6",
+            "a = array.from(1.0)\nx = a.get(bar_index)\nf(float v) => box.new(bar_index, v, bar_index, x)\nplot(close)",
+            "a function nothing calls that reads what may fail at 1:1",
         ),
         // Found on the way, of the language core (R34, R31).
         (

@@ -7,11 +7,9 @@
 //! The JavaScript engine builds it from the program its first dead-code
 //! pass left (`buildLtfSlices`, `removeUnusedPineCode(slice, site)`):
 //!
-//! - every statement up to the one that evaluates the operand, and that
-//!   one; nothing below it runs, at every level: the other branches of an
-//!   `if`, the rest of a loop's body ([`cut`]). A request in a function cuts
-//!   the function so, and the script's body behind the last statement that
-//!   calls it;
+//! - every statement that leads to the request, whatever the conditions around
+//!   it, and nothing behind it (`cut.rs`): a program for each chain of calls that
+//!   leads there;
 //! - of those, what the operand needs, and every *effect* with what it
 //!   needs: any call of a user function, a computed history offset, a write
 //!   to a collection, a drawing ([`dead::Mode::Slice`]);
@@ -21,33 +19,33 @@
 //!   or when it writes a collection (it then runs everywhere, the chart
 //!   included, §M1.1).
 //!
-//! Three requests do not run their slice (§M1.4):
+//! Two requests do not run their slice (§M1.4):
 //!
 //! - an operand in a block or a function that needs nothing of what stands
-//!   around it runs alone, on every requested bar ([`Compiler::projected`]);
+//!   around it runs alone ([`Compiler::projected`]);
 //! - so does the function whose tuple an operand takes apart
-//!   ([`Compiler::time_tuple`]);
-//! - a request in an IIFE (a `switch`'s arm, a loop used as a value) has no
-//!   slice: the whole script runs, with what stands below the request.
+//!   ([`Compiler::time_tuple`]).
 //!
-//! The operand of a request in a function runs on the call path it is asked
-//! for, on no other: a program is made for each path ([`paths`]), in which
-//! the functions along it are copies of their own ([`along`]). Calls that
-//! lead elsewhere can then go when they cannot fail ([`crate::fallible`]).
+//! In the program of a call path the functions along it are copies of their
+//! own. Calls that lead elsewhere can then go when they cannot fail
+//! ([`crate::fallible`]). A request left in one of them that nothing reads
+//! still reads its data, but runs only what can fail (`RequestSite::unread`).
 //!
 //! The chart's program loses the operands. A slice is a program of its own:
 //! its slots are numbered again and their history is analysed again.
 
+use std::cell::{Cell, RefCell};
 use std::collections::{HashMap, HashSet};
+use std::rc::Rc;
 
 use pine_syntax::ast::{self, ExprKind, Pos};
 use pine_vm::ir::{
-    Body, Capture, Expr, Function, Offset, Operand, Plan, Program, SliceKind, SlotId, Step, Stmt,
-    StmtKind, TaSource, DYNAMIC_HISTORY,
+    Body, Capture, Expr, Function, Offset, Operand, Plan, Program, RequestPlace, RequestSite,
+    SliceKind, SlotId, Step, Stmt, StmtKind, TaSource, DYNAMIC_HISTORY,
 };
-use pine_vm::{BuiltinSeries, RunError, Value};
+use pine_vm::{BuiltinSeries, Value};
 
-use crate::awaits;
+use crate::cut;
 use crate::dead::{self, Mode};
 use crate::fallible::{is_output, Facts};
 use crate::irwalk::{self, Renumber};
@@ -85,10 +83,12 @@ pub fn check(program: &Program) -> Result<(), CompileError> {
     if program.requests.is_empty() {
         return Ok(());
     }
-    let reach = Reach::of(program);
+    // The names of variables are told apart here (R37).
+    let reach = Reach::of(program, None);
     let draws = |e: &Expr| match e {
         Expr::Call { site, .. } | Expr::Method { site, .. } => {
-            program.sites[*site as usize].name.starts_with("label")
+            let name = &program.sites[*site as usize].name;
+            name.starts_with("label") || name.starts_with("table")
         }
         _ => false,
     };
@@ -119,6 +119,39 @@ pub fn check(program: &Program) -> Result<(), CompileError> {
     Ok(())
 }
 
+/// A marked function that nothing calls and that is not compiled reads
+/// variables whose statements stay for it (DESIGN.md §4 T174): refused where
+/// one may fail.
+pub fn unseen(program: &Program) -> Result<(), CompileError> {
+    if program.unseen.is_empty() {
+        return Ok(());
+    }
+    let read = |slot: &SlotId| Expr::Read {
+        slot: *slot,
+        offset: Offset::Const(0.0),
+    };
+    let reads: Vec<Expr> = program.unseen.iter().map(read).collect();
+    let facts = Facts::of(program);
+    let reach = Reach::of(program, None);
+    match reach.any(&reads.iter().collect::<Vec<_>>(), Scope::Controls, &|e| {
+        facts.fails(e)
+    }) {
+        true => Err(unsupported(
+            "a function nothing calls that reads what may fail",
+            Pos { line: 1, column: 1 },
+        )),
+        false => Ok(()),
+    }
+}
+
+/// A function that makes, changes or deletes a drawing.
+fn draws(name: &str) -> bool {
+    name.starts_with("table.")
+        || name
+            .strip_prefix("label.")
+            .is_some_and(|m| matches!(m, "new" | "copy" | "delete") || m.starts_with("set_"))
+}
+
 /// Every expression of a program.
 fn expressions<'a>(program: &'a Program, f: &mut dyn FnMut(&'a Expr)) {
     irwalk::body(&program.main, f);
@@ -137,35 +170,16 @@ fn refused(program: &Program, site: u32, what: &str) -> CompileError {
     )
 }
 
-/// The script the JavaScript engine fails on ([`dead::lost_frame`]).
-pub(crate) fn lost(f: &Function) -> CompileError {
-    let (line, column, _) = f.written;
-    unsupported(
-        "a function that assigns a variable nothing reads and names no other",
-        Pos { line, column },
-    )
-}
-
-/// A step on the way from a body to an operand.
-#[derive(Debug, Clone, Copy)]
-enum Stop {
-    /// Into a block of a statement (`irwalk::blocks`).
-    Into { statement: usize, block: usize },
-    /// The step of a statement's prelude that is the operand.
-    At { statement: usize, step: usize },
-}
-
 /// An operand and where it stands.
 struct Found<'a> {
     /// The function; `None`: the script's body.
     function: Option<usize>,
-    /// The way to it (within an IIFE it means nothing).
-    stops: Vec<Stop>,
     /// The statement of that body it is in.
     top: usize,
-    iife: bool,
     /// The conditions and the loops around it, in its function.
     around: Vec<&'a Expr>,
+    /// The requests in whose operand it is written.
+    within: Vec<u32>,
     operand: &'a Operand,
 }
 
@@ -175,11 +189,6 @@ impl<'a> Found<'a> {
         let mut roots = vec![&self.operand.value];
         irwalk::steps(&self.operand.steps, &mut |e| roots.push(e));
         roots
-    }
-
-    /// The request stands in a function or a block.
-    fn guarded(&self) -> bool {
-        self.function.is_some() || self.stops.len() > 1
     }
 }
 
@@ -192,53 +201,71 @@ fn iifes(s: &Stmt) -> Vec<&Body> {
     out
 }
 
+/// What decides whether the blocks of a statement run (`control`): of a loop
+/// its header, which reads the counter.
+fn conditions(s: &Stmt) -> Vec<&Expr> {
+    let mut out = irwalk::own(s);
+    if let StmtKind::For(l) = &s.kind {
+        out.push(&l.read);
+    }
+    out
+}
+
+/// An arm of a `switch` over a value: the local that holds that value, and
+/// the statement for what is another one.
+fn compared(s: &Stmt) -> Option<(u32, Option<&Stmt>)> {
+    let StmtKind::If {
+        test: Expr::StrictEq { left, .. },
+        otherwise,
+        ..
+    } = &s.kind
+    else {
+        return None;
+    };
+    let Expr::Local(d) = **left else { return None };
+    Some((d, otherwise.as_ref().and_then(|o| o.stmts.first())))
+}
+
 fn operands(program: &Program) -> Vec<Found<'_>> {
     struct Search<'a> {
         function: Option<usize>,
-        way: Vec<Stop>,
         around: Vec<&'a Expr>,
         out: Vec<Found<'a>>,
     }
     impl<'a> Search<'a> {
+        fn steps(&mut self, steps: &'a [Step], top: usize, within: &[u32]) {
+            for p in steps {
+                let Step::Operand(operand) = p else { continue };
+                let inside = [within, &[operand.site]].concat();
+                self.steps(&operand.steps, top, &inside);
+                self.out.push(Found {
+                    function: self.function,
+                    top,
+                    around: self.around.clone(),
+                    within: within.to_vec(),
+                    operand,
+                });
+            }
+        }
+
         fn body(&mut self, b: &'a Body, top: Option<usize>, iife: bool) {
             for (statement, s) in b.stmts.iter().enumerate() {
                 let top = top.unwrap_or(statement);
-                for (step, p) in s.prelude.iter().enumerate() {
-                    if let Step::Operand(operand) = p {
-                        let mut stops = self.way.clone();
-                        stops.push(Stop::At { statement, step });
-                        self.out.push(Found {
-                            function: self.function,
-                            stops,
-                            top,
-                            iife,
-                            around: self.around.clone(),
-                            operand,
-                        });
-                    }
-                }
+                self.steps(&s.prelude, top, &[]);
                 for b in iifes(s) {
                     self.body(b, Some(top), true);
                 }
                 let around = self.around.len();
-                self.around.extend(irwalk::own(s));
-                // Every arm of a `switch` counts for each (`control`).
-                let mut rest = s;
-                while let (
-                    true,
-                    StmtKind::If {
-                        otherwise: Some(o), ..
-                    },
-                ) = (iife, &rest.kind)
-                {
-                    let Some(next) = o.stmts.first() else { break };
-                    self.around.extend(irwalk::own(next));
-                    rest = next;
+                self.around.extend(conditions(s));
+                // Every arm of a `switch` over a value counts for each
+                // (`control`); an `if` for its own branches only.
+                let mut rest = Some(s);
+                while let Some((d, o)) = rest.filter(|_| iife).and_then(compared) {
+                    rest = o.filter(|s| compared(s).is_some_and(|(e, _)| e == d));
+                    self.around.extend(rest.into_iter().flat_map(irwalk::own));
                 }
-                for (block, b) in irwalk::blocks(s).into_iter().enumerate() {
-                    self.way.push(Stop::Into { statement, block });
+                for b in irwalk::blocks(s) {
                     self.body(b, Some(top), iife);
-                    self.way.pop();
                 }
                 self.around.truncate(around);
             }
@@ -246,7 +273,6 @@ fn operands(program: &Program) -> Vec<Found<'_>> {
     }
     let mut search = Search {
         function: None,
-        way: Vec::new(),
         around: Vec::new(),
         out: Vec::new(),
     };
@@ -271,47 +297,105 @@ pub fn build(
     if program.requests.is_empty() {
         return Ok(());
     }
-    let mut called = HashSet::new();
-    expressions(program, &mut |e| {
-        if let Expr::Request { site, .. } = e {
-            called.insert(*site);
-        }
-    });
+    number(program);
     let everywhere = everywhere(program, words)?;
-    let mut compiled = Vec::new();
-    let found = operands(program);
-    let compiler = Compiler {
-        program,
-        found: &found,
-        everywhere: &everywhere,
-        options,
-    };
-    for f in &found {
-        let site = f.operand.site;
-        let pending = matches!(program.requests[site as usize].plan, Plan::Pending);
-        if called.contains(&site) && pending {
-            let direct = f.operand.stateless.then(|| compiler.alone(f));
-            let (plan, slices) = compiler.compile(f)?;
-            compiled.push((site, plan, slices, direct));
-        }
-    }
-    for (site, plan, slices, direct) in compiled {
-        let request = &mut program.requests[site as usize];
-        request.plan = plan;
-        request.slices = slices;
-        request.direct = direct.map(Box::new);
-        request.everywhere = everywhere.contains(&site);
-    }
     // The chart: the operands go, except those that write a collection.
+    let mut chart = program.clone();
     let runs = |site: u32| everywhere.contains(&site);
     let mut settle = Settle {
-        own: &[],
+        scope: &|_| false,
         runs: &runs,
-        widths: None,
+        slice: None,
     };
-    bodies(program, &mut |b| irwalk::renumber_body(b, &mut settle));
-    dead::remove_dead_code(program, Mode::Chart, &[]);
-    dead::lost_frame(program).map_or(Ok(()), |f| Err(lost(f)))
+    bodies(&mut chart, &mut |b| irwalk::renumber_body(b, &mut settle));
+    let marked = dead::marked(&chart, u32::MAX);
+    dead::remove_dead_code(&mut chart, Mode::Chart, &[], &[], &marked);
+    let (compiled, places) = {
+        let found = operands(program);
+        let compiler = Compiler {
+            program,
+            found: &found,
+            everywhere: &everywhere,
+            options,
+            reach: Reach::of(program, Some(words)),
+            cuts: RefCell::default(),
+            ways: RefCell::default(),
+            plans: RefCell::default(),
+            directs: RefCell::default(),
+            programs: Cell::new(0),
+        };
+        // The requests the chart makes; others are made on requested bars only.
+        let (made, written) = (made(&chart), made(program));
+        let mut compiled = Vec::new();
+        let mut places = Vec::new();
+        for f in &found {
+            let site = f.operand.site;
+            if !written.contains(&site) {
+                continue;
+            }
+            if options.keep_slices {
+                places.push((site, compiler.place(f)?));
+            }
+            if compiler.columns(site) {
+                continue;
+            }
+            let plan = match made.contains(&site) {
+                true => compiler.plan(site, &[], false)?,
+                false => Plan::Pending,
+            };
+            let slices = match options.keep_slices {
+                true => compiler.kept(f)?,
+                false => Vec::new(),
+            };
+            compiled.push((site, plan, slices, compiler.direct(site)));
+        }
+        (compiled, places)
+    };
+    chart.requests = std::mem::take(&mut program.requests);
+    for (site, place) in places {
+        chart.requests[site as usize].place = place;
+    }
+    for (site, plan, slices, direct) in compiled {
+        let request = &mut chart.requests[site as usize];
+        request.plan = plan;
+        request.slices = slices;
+        request.direct = direct;
+        request.everywhere = everywhere.contains(&site);
+    }
+    *program = chart;
+    Ok(())
+}
+
+/// The sites of one written call have one number (`RequestSite::id`): a
+/// function is lowered once per signature of argument types, the JavaScript
+/// engine compiles it once.
+fn number(program: &mut Program) {
+    let key = |r: &RequestSite| (r.line, r.column, r.instance);
+    let keys: Vec<_> = program.requests.iter().map(key).collect();
+    for (r, k) in program.requests.iter_mut().zip(&keys) {
+        r.id = keys.iter().position(|o| o == k).expect("its own") as u32;
+    }
+}
+
+/// The requests that the script's body makes, itself or through functions.
+fn made(program: &Program) -> HashSet<u32> {
+    let mut sites = HashSet::new();
+    let mut called = vec![false; program.functions.len()];
+    let mut work = vec![&program.main];
+    while let Some(b) = work.pop() {
+        irwalk::body(b, &mut |e| match e {
+            Expr::Request { site, .. } => {
+                sites.insert(*site);
+            }
+            Expr::CallUser { func, .. } => {
+                if !std::mem::replace(&mut called[*func as usize], true) {
+                    work.push(&program.functions[*func as usize].body);
+                }
+            }
+            _ => {}
+        });
+    }
+    sites
 }
 
 /// The bodies of a program: the script's, the functions'.
@@ -362,6 +446,7 @@ pub fn words(body: &[ast::Stmt]) -> HashSet<String> {
         "remove_row",
         "request",
         "rows",
+        "security",
         "self",
         "set",
         "shift",
@@ -378,41 +463,111 @@ pub fn words(body: &[ast::Stmt]) -> HashSet<String> {
         "Type",
     ];
     let mut out: HashSet<String> = GENERATED.iter().map(|w| w.to_string()).collect();
+    for s in body {
+        if let ast::StmtKind::Enum(e) = &s.kind {
+            out.extend(e.members.iter().map(|m| m.name.text.clone()));
+        }
+    }
+    let mut called = HashSet::new();
     walk::expressions(body, &mut |e| match &e.kind {
-        ExprKind::Member { property, .. } => {
-            out.insert(property.clone());
+        // A constant or a value of a namespace; the fields of objects and the
+        // functions that are called are found where they stand.
+        ExprKind::Member { object, property } if !called.contains(&(e as *const ast::Expr)) => {
+            if let ExprKind::Ident { name, .. } = &object.pinets_node().kind {
+                if NAMESPACES.contains(&name.as_str()) {
+                    out.insert(property.clone());
+                }
+            }
         }
         ExprKind::Call { callee, args, .. } => {
-            if let ExprKind::Ident { name, .. } = &callee.pinets_node().kind {
-                out.insert(name.clone());
+            let node = callee.pinets_node();
+            called.insert(node as *const ast::Expr);
+            let own = |name: &str| match body.iter().any(|s| declares(s, name)) {
+                true => None,
+                false => Some(name.to_string()),
+            };
+            let of_namespace = match &node.kind {
+                ExprKind::Ident { name, .. } => {
+                    out.extend(own(name));
+                    own(name).is_some()
+                }
+                ExprKind::Member { object, .. } => match &object.pinets_node().kind {
+                    ExprKind::Ident { name, .. } => NAMESPACES.contains(&name.as_str()),
+                    _ => false,
+                },
+                _ => false,
+            };
+            if of_namespace {
+                let names = args.iter().filter_map(|a| a.name.as_ref());
+                out.extend(names.map(|n| n.text.clone()));
             }
-            out.extend(
-                args.iter()
-                    .filter_map(|a| Some(a.name.as_ref()?.text.clone())),
-            );
         }
         _ => {}
     });
     out
 }
 
+/// A function or a method of the script.
+fn declares(s: &ast::Stmt, name: &str) -> bool {
+    matches!(&s.kind, ast::StmtKind::Function(f) if f.name.text == name)
+}
+
+const NAMESPACES: &[&str] = &[
+    "adjustment",
+    "alert",
+    "array",
+    "backadjustment",
+    "barmerge",
+    "barstate",
+    "box",
+    "chart",
+    "color",
+    "currency",
+    "dayofweek",
+    "display",
+    "dividends",
+    "earnings",
+    "extend",
+    "font",
+    "format",
+    "hline",
+    "input",
+    "label",
+    "line",
+    "linefill",
+    "location",
+    "log",
+    "map",
+    "math",
+    "matrix",
+    "order",
+    "plot",
+    "polyline",
+    "position",
+    "request",
+    "scale",
+    "session",
+    "settlement_as_close",
+    "shape",
+    "size",
+    "splits",
+    "str",
+    "strategy",
+    "syminfo",
+    "ta",
+    "table",
+    "text",
+    "ticker",
+    "timeframe",
+    "xloc",
+    "yloc",
+];
+
 /// The operands that reach a write to a collection
 /// (`reaches(writesCollection)`): the JavaScript engine evaluates them in
 /// every context (R40).
 fn everywhere(program: &Program, words: &HashSet<String>) -> Result<HashSet<u32>, CompileError> {
-    let mut reach = Reach::of(program);
-    let fields = program.types.iter().flat_map(|t| t.names.iter());
-    let taken: HashSet<&str> = words
-        .iter()
-        .map(String::as_str)
-        .chain(fields.map(|f| &**f))
-        .collect();
-    reach.mentioned = (0..program.locals)
-        .filter(|l| {
-            let name = &*program.local_names[*l as usize];
-            taken.contains(name)
-        })
-        .collect();
+    let reach = Reach::of(program, Some(words));
     let writes = |e: &Expr| match e {
         Expr::Call { site, .. }
         | Expr::Method {
@@ -478,16 +633,60 @@ fn is_collection_write(name: &str) -> bool {
         )
 }
 
+/// The written calls that lead from the script's body to a request.
+type Path = Vec<u32>;
+
+/// The most programs a script's requests are compiled to: a request nested in
+/// others is one more for each way of getting there that it can tell apart.
+const PROGRAMS: usize = 4000;
+
 /// Compiles what runs for the requests of a program.
 struct Compiler<'a> {
     program: &'a Program,
     found: &'a [Found<'a>],
     everywhere: &'a HashSet<u32>,
     options: Options,
+    reach: Reach<'a>,
+    /// By site: the chains of calls that lead to it.
+    ways: RefCell<HashMap<u32, Rc<Vec<Path>>>>,
+    /// By site and call path: what is left of the script for it.
+    cuts: RefCell<HashMap<(u32, Path), Rc<Cut>>>,
+    /// By site, call path and the requests around it that its program can see.
+    /// The last: nothing reads what the request gives.
+    plans: RefCell<HashMap<(Target, Around, bool), Rc<Program>>>,
+    directs: RefCell<HashMap<u32, Rc<Program>>>,
+    programs: Cell<usize>,
 }
 
-/// The plan of a request, and what the JavaScript engine compiles for it.
-type Compiled = (Plan, Vec<(SliceKind, Program)>);
+/// What a request runs, wherever it is asked for from.
+enum Cut {
+    /// A program of its own, which makes no request: an operand that needs
+    /// nothing of what stands around it.
+    Alone(Rc<Program>),
+    Script {
+        /// The script cut at the request, the operands still in it.
+        program: Box<Program>,
+        /// It makes the other requests left in it (`_stockRequestNeeds` is
+        /// null: the operand, or a condition around the request, leads to any
+        /// request, its own included; R45).
+        nests: bool,
+    },
+}
+
+/// A request on the way from the chart to the one a program is for, that one
+/// included: the written call and the call path it stands on (`_fn3|p5`,
+/// `RequestScope.ancestors`).
+#[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
+struct Target {
+    id: u32,
+    path: Path,
+}
+
+/// Requests around one, sorted.
+type Around = Vec<Target>;
+
+/// What the JavaScript engine compiles for a request, by the kind of plan.
+type Compiled = Vec<(SliceKind, Program)>;
 
 impl Compiler<'_> {
     /// The program, without its table of requests.
@@ -498,155 +697,408 @@ impl Compiler<'_> {
         }
     }
 
-    /// The sites of the same written call: a function is lowered once per
-    /// signature of argument types, the JavaScript engine compiles it once.
+    fn id(&self, site: u32) -> u32 {
+        self.program.requests[site as usize].id
+    }
+
+    /// The sites of the same written call.
     fn twins(&self, site: u32) -> Vec<u32> {
-        let key = |i: usize| {
-            let r = &self.program.requests[i];
-            (r.line, r.column, r.instance)
-        };
-        let own = key(site as usize);
-        (0..self.program.requests.len())
-            .filter(|i| key(*i) == own)
-            .map(|i| i as u32)
+        (0..self.program.requests.len() as u32)
+            .filter(|s| self.id(*s) == self.id(site))
             .collect()
     }
 
-    fn compile(&self, found: &Found<'_>) -> Result<Compiled, CompileError> {
-        let site = found.operand.site;
-        let twins = self.twins(site);
-        let mut slices = Vec::new();
-        let mut plan = None;
-        if let Some(mut time) = self.time_tuple(found)? {
-            if self.options.keep_slices {
-                slices.push((SliceKind::Time, time.clone()));
-            }
-            self.finish(&mut time, &[]);
-            plan = Some(Plan::Run(Box::new(time)));
+    fn found(&self, site: u32) -> Option<&Found<'_>> {
+        self.found.iter().find(|f| f.operand.site == site)
+    }
+
+    /// Candles: no script runs for the request, and none can see its operand.
+    fn columns(&self, site: u32) -> bool {
+        matches!(self.program.requests[site as usize].plan, Plan::Columns(_))
+    }
+
+    /// The operand is evaluated in every context: it writes a collection, or
+    /// is of candles and literals only.
+    fn runs(&self, site: u32) -> bool {
+        self.everywhere.contains(&site) || self.found(site).is_some_and(|f| f.operand.stateless)
+    }
+
+    /// The chains of calls that lead to a request.
+    fn ways(&self, site: u32) -> Result<Rc<Vec<Path>>, CompileError> {
+        if let Some(known) = self.ways.borrow().get(&site) {
+            return Ok(Rc::clone(known));
         }
-        // The JavaScript engine compiles its slice all the same, and never
-        // runs it.
-        match plan {
-            Some(plan) if !self.options.keep_slices => return Ok((plan, slices)),
-            _ => {}
-        }
-        let mut out = self.copy();
-        if !found.iife {
-            let own: Vec<&Found<'_>> = self
-                .found
-                .iter()
-                .filter(|f| twins.contains(&f.operand.site))
-                .collect();
-            cut(&mut out, &own);
-            dead::remove_dead_code(&mut out, Mode::Slice, &twins);
-            if let Some(f) = dead::lost_frame(&out) {
-                return Err(lost(f));
+        let ways = match self.found(site).and_then(|f| f.function) {
+            None => vec![Vec::new()],
+            Some(function) => {
+                let mut ways = paths(self.program, function).ok_or_else(|| {
+                    refused(self.program, site, "in a function called along many paths")
+                })?;
+                // `climb`: from the request outwards, the calls as written.
+                let order = call_order(self.program);
+                ways.sort_by_cached_key(|w| climb(w, &order));
+                ways
             }
-            if let Some(mut projected) = self.projected(&out, found)? {
-                if self.options.keep_slices {
-                    slices.push((SliceKind::Projected, projected.clone()));
+        };
+        let ways = Rc::new(ways);
+        self.ways.borrow_mut().insert(site, Rc::clone(&ways));
+        Ok(ways)
+    }
+
+    fn cut(&self, site: u32, path: &[u32]) -> Result<Rc<Cut>, CompileError> {
+        let key = (site, path.to_vec());
+        if let Some(known) = self.cuts.borrow().get(&key) {
+            return Ok(Rc::clone(known));
+        }
+        let found = self.found(site).expect("an operand");
+        let cut = match self.time_tuple(found)? {
+            Some(time) => Cut::Alone(self.alone(time)),
+            None => {
+                let (out, moved) = self.sliced(site, path)?;
+                match self.projected(&out, found, moved)? {
+                    Some(projected) => Cut::Alone(self.alone(projected)),
+                    None => Cut::Script {
+                        nests: self.nests(&out, found)?,
+                        program: Box::new(out),
+                    },
                 }
-                let plan = plan.unwrap_or_else(|| {
-                    self.finish(&mut projected, &[]);
-                    Plan::Run(Box::new(projected))
-                });
-                return Ok((plan, slices));
             }
-        }
-        // Another request that stays is made there, all of them are, when the
-        // operand or a condition around it leads to any request, its own
-        // included (`_stockRequestNeeds` is null, R45).
+        };
+        let cut = Rc::new(cut);
+        self.cuts.borrow_mut().insert(key, Rc::clone(&cut));
+        Ok(cut)
+    }
+
+    fn alone(&self, mut program: Program) -> Rc<Program> {
+        self.finish(&mut program);
+        Rc::new(program)
+    }
+
+    /// The statements of the script that lead to a request along a path,
+    /// without what the operand does not need; and whether they are more than
+    /// the beginning of the script's body.
+    fn sliced(&self, site: u32, path: &[u32]) -> Result<(Program, bool), CompileError> {
+        let mut out = self.copy();
+        let straight = cut::straighten(&mut out, site, path)?;
+        let written: Vec<u32> = straight.copies.iter().map(|(f, _)| *f).collect();
+        let marked = dead::marked(&out, straight.line);
+        dead::remove_dead_code(&mut out, Mode::Slice, &self.twins(site), &written, &marked);
+        cut::separate(&mut out, &straight.copies);
+        Ok((out, straight.moved))
+    }
+
+    /// Whether the slice of a request makes the other requests in it.
+    fn nests(&self, slice: &Program, found: &Found<'_>) -> Result<bool, CompileError> {
+        let site = found.operand.site;
         let mut others = false;
-        expressions(&out, &mut |e| {
-            others |= matches!(e, Expr::Request { site, .. } if !twins.contains(site))
-        });
+        expressions(
+            slice,
+            &mut |e| {
+                others |= matches!(e, Expr::Request { site: s, .. } if self.id(*s) != self.id(site))
+            },
+        );
+        if !others {
+            return Ok(false);
+        }
         let mut roots = found.roots();
         roots.extend(&found.around);
         let request = |e: &Expr| matches!(e, Expr::Request { .. });
-        if others && plan.is_none() && Reach::of(self.program).any(&roots, Scope::Wide, &request) {
+        // The JavaScript engine follows names (R40).
+        let nests = self.reach.any(&roots, Scope::Controls, &request);
+        if nests != self.reach.any(&roots, Scope::Wide, &request) {
             return Err(refused(
                 self.program,
                 site,
-                "of an expression that needs another request",
+                "of an expression whose locals share their names, beside another request",
             ));
         }
-        let widths: Vec<Option<usize>> = self.program.requests.iter().map(|r| r.width).collect();
-        let runs = |s: u32| {
-            let stateless = |f: &Found<'_>| f.operand.site == s && f.operand.stateless;
-            self.everywhere.contains(&s) || self.found.iter().any(stateless)
+        Ok(nests)
+    }
+
+    /// What runs for a request asked for on the bars of `around`, the requests
+    /// from the chart's to the innermost. `unread`: nothing reads its value.
+    fn plan(&self, site: u32, around: &[Target], unread: bool) -> Result<Plan, CompileError> {
+        if self.columns(site) {
+            return Ok(self.program.requests[site as usize].plan.clone());
+        }
+        let ways = self.ways(site)?;
+        let mut programs = Vec::with_capacity(ways.len());
+        for path in ways.iter() {
+            let cut = self.cut(site, path)?;
+            match &*cut {
+                // The same whatever leads there.
+                Cut::Alone(program) if unread => return Ok(Plan::Run(self.unread(program))),
+                Cut::Alone(program) => return Ok(Plan::Run(Rc::clone(program))),
+                Cut::Script { program, nests } => {
+                    let own = Target {
+                        id: self.id(site),
+                        path: path.clone(),
+                    };
+                    let program = self.program(site, own, program, *nests, around, unread)?;
+                    programs.push((path.clone().into_boxed_slice(), program));
+                }
+            }
+        }
+        let in_function = self.found(site).is_some_and(|f| f.function.is_some());
+        Ok(match programs.pop() {
+            Some((_, only)) if !in_function => Plan::Run(only),
+            last => {
+                programs.extend(last);
+                Plan::Paths(Rc::new(programs))
+            }
+        })
+    }
+
+    /// The written requests left in what a request runs along a path, and in
+    /// what those run that it makes.
+    fn meets(
+        &self,
+        site: u32,
+        path: &[u32],
+        seen: &mut HashSet<u32>,
+        visited: &mut HashSet<(u32, Path)>,
+    ) -> Result<(), CompileError> {
+        if self.columns(site) || !visited.insert((site, path.to_vec())) {
+            return Ok(());
+        }
+        let cut = self.cut(site, path)?;
+        let Cut::Script { program, nests } = &*cut else {
+            return Ok(());
         };
+        for f in operands(program) {
+            seen.insert(self.id(f.operand.site));
+        }
+        let mut sites = Vec::new();
+        expressions(program, &mut |e| match e {
+            Expr::Request { site, .. } if !sites.contains(site) => sites.push(*site),
+            _ => {}
+        });
+        for s in sites {
+            seen.insert(self.id(s));
+            if *nests {
+                for path in self.ways(s)?.iter() {
+                    self.meets(s, path, seen, visited)?;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// The program of a slice for a request on the bars of those `around` it.
+    fn program(
+        &self,
+        site: u32,
+        own: Target,
+        slice: &Program,
+        nests: bool,
+        around: &[Target],
+        unread: bool,
+    ) -> Result<Rc<Program>, CompileError> {
+        // The requests around it that it never meets make no difference.
+        let mut seen = HashSet::new();
+        self.meets(site, &own.path, &mut seen, &mut HashSet::new())?;
+        let mut around: Vec<Target> = around.to_vec();
+        around.retain(|a| seen.contains(&a.id));
+        around.sort_unstable();
+        let key = (own.clone(), around.clone(), unread);
+        if let Some(known) = self.plans.borrow().get(&key) {
+            return Ok(Rc::clone(known));
+        }
+        self.programs.set(self.programs.get() + 1);
+        if self.programs.get() > PROGRAMS {
+            return Err(refused(self.program, site, "nested in too many ways"));
+        }
+        let scope = |s: u32| self.id(s) == own.id || around.iter().any(|a| a.id == self.id(s));
+        let runs = |s: u32| self.runs(s);
+        let mut out = slice.clone();
         let mut settle = Settle {
-            own: &twins,
+            scope: &scope,
             runs: &runs,
-            widths: Some(&widths),
+            slice: Some((self.program, nests)),
         };
         bodies(&mut out, &mut |b| irwalk::renumber_body(b, &mut settle));
-        let own = |target: Option<u32>| Own {
-            target,
-            runs: self.everywhere.contains(&site),
-            whole: found.iife,
-            asked: false,
-            width: widths[site as usize],
+        let mut one = self.specialised(&out, &own, &around);
+        if unread {
+            uncapture(&mut one);
+        }
+        self.finish(&mut one);
+        around.push(own);
+        self.requests_of(&mut one, &around)?;
+        let one = Rc::new(one);
+        self.plans.borrow_mut().insert(key, Rc::clone(&one));
+        Ok(one)
+    }
+
+    /// The requests a program makes on its bars, with what they run there.
+    fn requests_of(&self, p: &mut Program, around: &[Target]) -> Result<(), CompileError> {
+        let mut sites: Vec<u32> = Vec::new();
+        let mut find = |p: &Program| {
+            expressions(p, &mut |e| match e {
+                Expr::Request { site, .. } if !sites.contains(site) => sites.push(*site),
+                _ => {}
+            })
         };
-        if self.options.keep_slices {
-            let mut all = out.clone();
-            let mut own = own(Some(site));
-            bodies(&mut all, &mut |b| irwalk::renumber_body(b, &mut own));
-            compact(&mut all);
-            let kind = if found.iife {
-                SliceKind::Whole
-            } else {
-                SliceKind::Slice
-            };
-            slices.push((kind, all));
+        find(p);
+        if let Some(whole) = &p.forming {
+            find(whole);
         }
-        if let Some(plan) = plan {
-            return Ok((plan, slices));
+        if sites.is_empty() {
+            return Ok(());
         }
-        let Some(function) = found.function else {
-            let mut own = own(Some(site));
-            bodies(&mut out, &mut |b| irwalk::renumber_body(b, &mut own));
-            self.finish(&mut out, &[]);
-            return Ok((Plan::Run(Box::new(out)), slices));
+        let row = |site: &u32, unread: bool| -> Result<RequestSite, CompileError> {
+            let r = &self.program.requests[*site as usize];
+            let direct = self.direct(*site);
+            Ok(RequestSite {
+                plan: self.plan(*site, around, unread)?,
+                slices: Vec::new(),
+                place: Default::default(),
+                direct: match unread {
+                    true => direct.map(|p| self.unread(&p)),
+                    false => direct,
+                },
+                everywhere: self.everywhere.contains(site),
+                quota: r.quota.clone(),
+                unread,
+                ..*r
+            })
         };
-        if starts_anew(&out, function) {
-            let mut own = Own {
-                asked: true,
-                ..own(Some(site))
-            };
-            bodies(&mut out, &mut |b| irwalk::renumber_body(b, &mut own));
-            self.finish(&mut out, &twins);
-            return Ok((Plan::Asked(Box::new(out)), slices));
+        let unread = match self.options.drop_calls {
+            true => unread(p),
+            false => HashSet::new(),
+        };
+        let table: Result<Vec<_>, _> = sites.iter().map(|s| row(s, unread.contains(s))).collect();
+        let table = table?;
+        struct Sites<'a>(&'a [u32]);
+        impl Renumber for Sites<'_> {
+            fn expression(&mut self, e: &mut Expr) {
+                if let Expr::Request { site, .. } = e {
+                    let at = self.0.iter().position(|s| s == site);
+                    *site = at.expect("a site of the table") as u32;
+                }
+            }
         }
-        // The operand on no path; then on one at a time.
-        let paths = paths(&out, function)
-            .ok_or_else(|| refused(self.program, site, "in a function called along many paths"))?;
-        let mut others = out.clone();
-        let mut elsewhere = own(None);
-        bodies(&mut others, &mut |b| {
-            irwalk::renumber_body(b, &mut elsewhere)
-        });
-        let mut programs = Vec::with_capacity(paths.len());
-        for path in paths {
-            let mut one = others.clone();
-            along(&mut one, &out, &path, &mut own(Some(site)));
-            self.finish(&mut one, &[]);
-            programs.push((path.into_boxed_slice(), one));
+        let mut sites = Sites(&sites);
+        if let Some(whole) = &mut p.forming {
+            whole.requests = sites
+                .0
+                .iter()
+                .map(|s| row(s, false))
+                .collect::<Result<_, _>>()?;
+            bodies(whole, &mut |b| irwalk::renumber_body(b, &mut sites));
         }
-        Ok((Plan::Paths(programs), slices))
+        bodies(p, &mut |b| irwalk::renumber_body(b, &mut sites));
+        p.requests = table;
+        Ok(())
+    }
+
+    /// What the JavaScript engine compiles first for a request: along the first
+    /// of the paths, before the calls that cannot fail are left out. An operand
+    /// it is written in counts as evaluated.
+    fn kept(&self, found: &Found<'_>) -> Result<Compiled, CompileError> {
+        let site = found.operand.site;
+        let mut slices = Vec::new();
+        if let Some(time) = self.time_tuple(found)? {
+            slices.push((SliceKind::Time, time));
+        }
+        let ways = self.ways(site)?;
+        let Some(path) = ways.first() else {
+            return Ok(slices);
+        };
+        let (mut out, moved) = self.sliced(site, path)?;
+        if let Some(projected) = self.projected(&out, found, moved)? {
+            slices.push((SliceKind::Projected, projected));
+            return Ok(slices);
+        }
+        let own = Target {
+            id: self.id(site),
+            path: path.clone(),
+        };
+        let mut ids: Vec<u32> = found.within.iter().map(|s| self.id(*s)).collect();
+        ids.extend(self.through(path));
+        let scope = |s: u32| self.id(s) == own.id || ids.contains(&self.id(s));
+        let runs = |s: u32| self.runs(s);
+        let mut settle = Settle {
+            scope: &scope,
+            runs: &runs,
+            slice: Some((self.program, false)),
+        };
+        bodies(&mut out, &mut |b| irwalk::renumber_body(b, &mut settle));
+        let mut active = ids.clone();
+        active.push(own.id);
+        let mut pass = Own {
+            compiler: self,
+            scope: &scope,
+            active: &active,
+            captured: Some(own.id),
+        };
+        bodies(&mut out, &mut |b| irwalk::renumber_body(b, &mut pass));
+        compact(&mut out);
+        slices.push((SliceKind::Slice, out));
+        Ok(slices)
+    }
+
+    fn place(&self, found: &Found<'_>) -> Result<RequestPlace, CompileError> {
+        let ways = self.ways(found.operand.site)?;
+        let first = ways.first().map_or(&[][..], |w| w);
+        Ok(RequestPlace {
+            within: found.within.clone(),
+            through: self.through(first),
+            way: climb(first, &call_order(self.program)),
+        })
+    }
+
+    /// The requests whose operand makes a call of a path.
+    fn through(&self, path: &[u32]) -> Vec<u32> {
+        let makes = |f: &&Found<'_>| {
+            let calls = |e: &Expr| matches!(e, Expr::CallUser { call, .. } if path.contains(call));
+            f.roots().iter().any(|r| {
+                let mut found = false;
+                irwalk::expr(r, &mut |e| found |= calls(e));
+                found
+            })
+        };
+        let written = made(self.program);
+        let sites = self.found.iter().filter(makes).map(|f| f.operand.site);
+        let sites = sites.filter(|s| written.contains(s));
+        sites.map(|s| self.id(s)).collect()
+    }
+
+    /// What is left of a program that makes no request where nothing reads what
+    /// it captures.
+    fn unread(&self, program: &Program) -> Rc<Program> {
+        let mut p = program.clone();
+        uncapture(&mut p);
+        self.finish(&mut p);
+        Rc::new(p)
+    }
+
+    /// The operand without the script (a stateless one).
+    fn direct(&self, site: u32) -> Option<Rc<Program>> {
+        let o = self.found(site)?.operand;
+        if !o.stateless || self.columns(site) {
+            return None;
+        }
+        let mut directs = self.directs.borrow_mut();
+        let direct = directs
+            .entry(site)
+            .or_insert_with(|| Rc::new(self.only(self.copy(), &o.steps, &o.value)));
+        Some(Rc::clone(direct))
     }
 
     /// Leaves out what cannot fail and nothing needs, and numbers the rest.
-    ///
-    /// `own`: the sites whose operand is left as a step.
-    fn finish(&self, out: &mut Program, own: &[u32]) {
-        /// What a run on requested bars plots goes nowhere (§M2.6).
+    fn finish(&self, out: &mut Program) {
+        /// What a run on requested bars plots goes nowhere, and the functions
+        /// that make or change a drawing give `null` there (§M2.6; the `Me`
+        /// decorator of the bundle).
         struct Mute<'a>(&'a [pine_vm::ir::CallSite]);
         impl Renumber for Mute<'_> {
             fn expression(&mut self, e: &mut Expr) {
                 if let Expr::Call { f, site, .. } = e {
-                    if is_output(&self.0[*site as usize].name) {
+                    let name = &self.0[*site as usize].name;
+                    if is_output(name) {
                         *f = |_, _, _| Ok(Value::Undef);
+                    } else if draws(name) {
+                        *f = |_, _, _| Ok(Value::Null);
                     }
                 }
             }
@@ -655,7 +1107,6 @@ impl Compiler<'_> {
         let mut mute = Mute(&sites);
         bodies(out, &mut |b| irwalk::renumber_body(b, &mut mute));
         out.sites = sites;
-        awaits::relax(out);
         let mut skips = false;
         expressions(out, &mut |e| skips |= matches!(e, Expr::Skipped { .. }));
         if skips && self.options.drop_calls {
@@ -665,18 +1116,17 @@ impl Compiler<'_> {
         }
         if self.options.drop_calls {
             // Dropping a call can leave a value without a reader that only it
-            // had, and with it another call.
-            let before = out.clone();
-            let facts = Facts::of(&before);
-            dead::drop_infallible(out, own, &|e| facts.fails(e) || writes(e));
-            bodies(out, &mut |b| endless(b, &facts));
+            // had, and with it another call; so can a result nobody reads.
+            loop {
+                let before = out.clone();
+                let facts = Facts::of(&before);
+                dead::drop_infallible(out, &|e| facts.fails(e) || writes(e));
+                if !discard_results(out) {
+                    break;
+                }
+            }
         }
         compact(out);
-    }
-
-    /// The operand without the script (a stateless one).
-    fn alone(&self, found: &Found<'_>) -> Program {
-        self.only(self.copy(), &found.operand.steps, &found.operand.value)
     }
 
     /// A program that captures a value, with the functions it calls.
@@ -699,12 +1149,15 @@ impl Compiler<'_> {
     /// `projectPineRequestCapture`: an operand in a block or a function
     /// whose value and whose functions use only their own variables, the
     /// built-ins and the candles.
+    ///
+    /// `moved`: the slice is more than the beginning of the script's body.
     fn projected(
         &self,
         slice: &Program,
         found: &Found<'_>,
+        moved: bool,
     ) -> Result<Option<Program>, CompileError> {
-        if !found.guarded() {
+        if !moved {
             return Ok(None);
         }
         let o = found.operand;
@@ -788,7 +1241,7 @@ impl Compiler<'_> {
         {
             return Ok(None);
         }
-        let Some(tuple @ Expr::ToTuple { value, arity }) = definition(source) else {
+        let Some(tuple @ Expr::ToTuple { value, arity, .. }) = definition(source) else {
             return Ok(None);
         };
         let Expr::CallUser { args, .. } = &**value else {
@@ -988,7 +1441,9 @@ fn calls_numeric(p: &Program, e: &Expr) -> bool {
                 }
                 Expr::Env(i) => {
                     let name = &*p.env[*i as usize];
-                    name.starts_with("syminfo.") || name.starts_with("timeframe.")
+                    name.starts_with("syminfo.")
+                        || name.starts_with("timeframe.")
+                        || name == pine_std::environment::NOW
                 }
                 Expr::Call { site, .. } => match &*p.sites[*site as usize].name {
                     "na" | "nz" => true,
@@ -1041,97 +1496,6 @@ fn returned_helpers(b: &Body, out: &mut HashSet<*const Expr>) {
     }
 }
 
-/// Cuts a program at an operand (and at the same written one in the other
-/// copies of its function): `sliceAlongPath`, `buildPhase3SliceStmts`.
-fn cut(program: &mut Program, own: &[&Found<'_>]) {
-    fn body(b: &mut Body, stops: &[Stop]) {
-        let (Stop::Into { statement, .. } | Stop::At { statement, .. }) = stops[0];
-        b.stmts.truncate(statement + 1);
-        let s = &mut b.stmts[statement];
-        match stops[0] {
-            Stop::At { step, .. } => behind(s, step),
-            Stop::Into { block, .. } => match &mut s.kind {
-                StmtKind::If {
-                    then, otherwise, ..
-                } => match otherwise {
-                    Some(other) if block == 1 => body(other, &stops[1..]),
-                    _ => {
-                        *otherwise = None;
-                        body(then, &stops[1..]);
-                    }
-                },
-                StmtKind::For(l) => body(&mut l.body, &stops[1..]),
-                StmtKind::ForIn(l) => body(&mut l.body, &stops[1..]),
-                StmtKind::While { body: b, .. } => body(b, &stops[1..]),
-                _ => unreachable!("a statement with blocks"),
-            },
-        }
-    }
-    let mut targets: HashSet<u32> = HashSet::new();
-    for f in own {
-        match f.function {
-            None => body(&mut program.main, &f.stops),
-            Some(g) => {
-                body(&mut program.functions[g].body, &f.stops);
-                targets.insert(g as u32);
-            }
-        }
-    }
-    if targets.is_empty() {
-        return;
-    }
-    // The functions that call it, themselves or through others.
-    let calls = |b: &Body, of: &HashSet<u32>| {
-        let mut found = false;
-        irwalk::body(b, &mut |e| found |= calls_one(e, of));
-        found
-    };
-    loop {
-        let more: Vec<u32> = (0..program.functions.len() as u32)
-            .filter(|i| {
-                !targets.contains(i) && calls(&program.functions[*i as usize].body, &targets)
-            })
-            .collect();
-        if more.is_empty() {
-            break;
-        }
-        targets.extend(more);
-    }
-    // The script's body up to the last statement that does.
-    let any = |e: &Expr| {
-        let mut found = false;
-        irwalk::expr(e, &mut |e| found |= calls_one(e, &targets));
-        found
-    };
-    let stmts = &mut program.main.stmts;
-    while let Some(s) = stmts.last_mut() {
-        if irwalk::own(s).into_iter().any(any)
-            || irwalk::blocks(s).into_iter().any(|b| calls(b, &targets))
-        {
-            return;
-        }
-        let in_step = |s: &Step| {
-            let mut found = false;
-            irwalk::step(s, &mut |e| found |= calls_one(e, &targets));
-            found
-        };
-        if let Some(step) = s.prelude.iter().rposition(in_step) {
-            return behind(s, step);
-        }
-        stmts.pop();
-    }
-}
-
-/// Leaves out of a statement what follows a step of its prelude.
-fn behind(s: &mut Stmt, step: usize) {
-    s.prelude.truncate(step + 1);
-    s.kind = StmtKind::Expr(Expr::Const(Value::Undef));
-}
-
-fn calls_one(e: &Expr, of: &HashSet<u32>) -> bool {
-    matches!(e, Expr::CallUser { func, .. } if of.contains(func))
-}
-
 /// The user calls a body writes, with the functions they run.
 fn written_calls(b: &Body) -> Vec<(u32, u32)> {
     let mut out: Vec<(u32, u32)> = Vec::new();
@@ -1146,6 +1510,33 @@ fn written_calls(b: &Body) -> Vec<(u32, u32)> {
 
 /// The chains of written calls from the script's body to a function; `None`
 /// when there are too many.
+/// The calls of a path by where they are written, from the last to the first.
+fn climb(path: &[u32], order: &HashMap<u32, usize>) -> Vec<usize> {
+    path.iter().rev().map(|c| order[c]).collect()
+}
+
+/// The place of each user call in the order the script writes them: a
+/// function's stand where it is declared.
+fn call_order(p: &Program) -> HashMap<u32, usize> {
+    let mut places: Vec<(u32, Vec<u32>)> = Vec::new();
+    for s in &p.main.stmts {
+        let mut calls = Vec::new();
+        irwalk::stmt(s, &mut |e| {
+            if let Expr::CallUser { call, .. } = e {
+                calls.push(*call);
+            }
+        });
+        places.push((s.line, calls));
+    }
+    for f in &p.functions {
+        let calls = written_calls(&f.body).into_iter().map(|(c, _)| c);
+        places.push((f.written.0, calls.collect()));
+    }
+    places.sort_by_key(|(line, _)| *line);
+    let calls = places.into_iter().flat_map(|(_, calls)| calls);
+    calls.zip(0..).collect()
+}
+
 fn paths(p: &Program, function: usize) -> Option<Vec<Vec<u32>>> {
     let of: Vec<Vec<(u32, u32)>> = p.functions.iter().map(|f| written_calls(&f.body)).collect();
     // The functions that lead there.
@@ -1180,30 +1571,52 @@ fn paths(p: &Program, function: usize) -> Option<Vec<Vec<u32>>> {
     Some(out)
 }
 
-/// Whether a call on the way to a function may stand behind an `await`: the
-/// path the function runs on then begins there (R47).
-fn starts_anew(p: &Program, function: usize) -> bool {
-    let calls: Vec<Vec<(u32, u32)>> = p.functions.iter().map(|f| written_calls(&f.body)).collect();
-    let mut leads = HashSet::from([function as u32]);
-    let more = |leads: &HashSet<u32>| {
-        (0..calls.len() as u32).find(|i| {
-            !leads.contains(i) && calls[*i as usize].iter().any(|(_, f)| leads.contains(f))
-        })
-    };
-    while let Some(i) = more(&leads) {
-        leads.insert(i);
+impl Compiler<'_> {
+    /// The program of a slice for one way to its request: the operand is
+    /// captured on the call path of `own`, those of the requests around it are
+    /// evaluated on theirs. The functions along a path are copies of their own,
+    /// with slots of their own: what is known of the arguments, and what of the
+    /// body is needed, is that path's.
+    fn specialised(&self, full: &Program, own: &Target, around: &[Target]) -> Program {
+        let mut targets: Vec<&Target> = around.iter().collect();
+        targets.push(own);
+        let scope = |s: u32| targets.iter().any(|t| t.id == self.id(s));
+        // The operands in the code that runs on a path; `None`: on no path.
+        let settled = |body: &mut Body, path: Option<&[u32]>| {
+            let here = |t: &&&Target| path.is_some_and(|p| t.path == p);
+            let active: Vec<u32> = targets.iter().filter(here).map(|t| t.id).collect();
+            let mut pass = Own {
+                compiler: self,
+                scope: &scope,
+                active: &active,
+                captured: active.contains(&own.id).then_some(own.id),
+            };
+            irwalk::renumber_body(body, &mut pass);
+        };
+        let mut p = full.clone();
+        settled(&mut p.main, Some(&[]));
+        for f in &mut p.functions {
+            settled(&mut f.body, None);
+        }
+        let paths: Vec<&[u32]> = targets.iter().map(|t| &t.path[..]).collect();
+        along(&mut p, full, &paths, 0, None, &|body, path| {
+            settled(body, Some(path))
+        });
+        p
     }
-    p.functions.iter().any(|f| {
-        awaits::unwound(&f.body)
-            .iter()
-            .any(|(_, f)| leads.contains(f))
-    })
 }
 
-/// Makes the calls of a path run copies of their functions, the last of
-/// which captures the operand (`own`). `full`: the program with the operand
-/// still in it.
-fn along(p: &mut Program, full: &Program, path: &[u32], own: &mut Own) {
+/// Makes the calls of some paths run copies of their functions: `settled` gets
+/// the body of each with the path to it. `caller`: the function the paths have
+/// come to after `depth` calls and its copy; `None`: the script's body.
+fn along(
+    p: &mut Program,
+    full: &Program,
+    paths: &[&[u32]],
+    depth: usize,
+    caller: Option<(usize, usize)>,
+    settled: &dyn Fn(&mut Body, &[u32]),
+) {
     /// The call that runs another function from now on.
     struct Turn(u32, u32);
     impl Renumber for Turn {
@@ -1220,46 +1633,63 @@ fn along(p: &mut Program, full: &Program, path: &[u32], own: &mut Own) {
             *s = self.0.get(s).copied().unwrap_or(*s);
         }
     }
-    let mut caller: Option<usize> = None;
-    for call in path {
-        let body = caller.map_or(&full.main, |f| &full.functions[f].body);
-        let calls = written_calls(body);
-        let (_, original) = calls.iter().find(|(c, _)| c == call).expect("a call");
-        let original = *original as usize;
-        let copy = p.functions.len() as u32;
-        let mut turn = Turn(*call, copy);
-        match caller {
-            None => irwalk::renumber_body(&mut p.main, &mut turn),
-            Some(_) => {
-                let last = p.functions.last_mut().expect("the caller's copy");
-                irwalk::renumber_body(&mut last.body, &mut turn)
-            }
+    let calls = written_calls(caller.map_or(&full.main, |(f, _)| &full.functions[f].body));
+    let mut next: Vec<u32> = Vec::new();
+    for path in paths {
+        match path.get(depth) {
+            Some(call) if !next.contains(call) => next.push(*call),
+            _ => {}
         }
-        // Slots of its own: what is known of the arguments, and what of the
-        // body is needed, is this path's.
+    }
+    for call in next {
+        let on = |p: &&&[u32]| p.get(depth) == Some(&call);
+        let rest: Vec<&[u32]> = paths.iter().filter(on).copied().collect();
+        // The slice may have lost the way to a request around it.
+        let Some((_, original)) = calls.iter().find(|(c, _)| *c == call) else {
+            continue;
+        };
+        let (original, copy) = (*original as usize, p.functions.len());
+        let body = match caller {
+            None => &mut p.main,
+            Some((_, copy)) => &mut p.functions[copy].body,
+        };
+        irwalk::renumber_body(body, &mut Turn(call, copy as u32));
         let mut f: Function = full.functions[original].clone();
-        irwalk::renumber_body(&mut f.body, own);
+        settled(&mut f.body, &rest[0][..=depth]);
         let mut slots = HashMap::new();
         for s in &f.slots {
             let mut info = full.slots[*s as usize].clone();
-            info.func = Some(copy);
+            info.func = Some(copy as u32);
             slots.insert(*s, p.slots.len() as SlotId);
             p.slots.push(info);
         }
         irwalk::renumber_function(&mut f, &mut Slots(slots));
         p.functions.push(f);
-        caller = Some(original);
+        along(p, full, &rest, depth + 1, Some((original, copy)), settled);
     }
 }
 
-/// Replaces the operands left in a program: those that run become ordinary
-/// steps, the others go, but for the sites `own`. In a slice (`widths`: the
-/// tuple sizes of the sites) a request becomes the value of its operand, or
-/// na.
+/// Replaces the operands and the requests that are not of the `scope` (the
+/// request a slice is for and those around it): an operand that runs
+/// everywhere becomes ordinary steps, any other goes. On the chart that is
+/// all; in a slice (its program, and whether it nests) a request is made, or
+/// becomes the value of its operand, or na.
 struct Settle<'a> {
-    own: &'a [u32],
+    scope: &'a dyn Fn(u32) -> bool,
     runs: &'a dyn Fn(u32) -> bool,
-    widths: Option<&'a [Option<usize>]>,
+    slice: Option<(&'a Program, bool)>,
+}
+
+/// The value of its operand as what a request gives.
+fn operand_of(request: &RequestSite, temp: u32) -> Expr {
+    match request.object {
+        None => Expr::Temp(temp),
+        Some(site) => Expr::Call {
+            f: pine_std::core::unmade_request,
+            site,
+            args: vec![Expr::Temp(temp)],
+        },
+    }
 }
 
 /// What a request gives that is not made.
@@ -1270,28 +1700,41 @@ fn nothing(width: Option<usize>) -> Expr {
     }
 }
 
+impl Settle<'_> {
+    fn steps(&self, steps: Vec<Step>, out: &mut Vec<Step>) {
+        for step in steps {
+            match step {
+                Step::Operand(mut o) if (self.scope)(o.site) => {
+                    let mut inside = Vec::with_capacity(o.steps.len());
+                    self.steps(std::mem::take(&mut o.steps), &mut inside);
+                    o.steps = inside;
+                    out.push(Step::Operand(o));
+                }
+                Step::Operand(o) => {
+                    if (self.runs)(o.site) {
+                        self.steps(o.steps, out);
+                        out.push(Step::Temp {
+                            id: o.temp,
+                            expr: o.value,
+                        });
+                    }
+                }
+                step => out.push(step),
+            }
+        }
+    }
+}
+
 impl Renumber for Settle<'_> {
     fn block(&mut self, b: &mut Body) {
         for s in &mut b.stmts {
-            for step in std::mem::take(&mut s.prelude) {
-                match step {
-                    Step::Operand(o) if !self.own.contains(&o.site) => {
-                        if (self.runs)(o.site) {
-                            s.prelude.extend(o.steps);
-                            s.prelude.push(Step::Temp {
-                                id: o.temp,
-                                expr: o.value,
-                            });
-                        }
-                    }
-                    step => s.prelude.push(step),
-                }
-            }
+            let steps = std::mem::take(&mut s.prelude);
+            self.steps(steps, &mut s.prelude);
         }
     }
 
     fn expression(&mut self, e: &mut Expr) {
-        let Some(widths) = self.widths else {
+        let Some((program, false)) = self.slice else {
             return;
         };
         match std::mem::replace(e, Expr::Const(Value::Undef)) {
@@ -1300,11 +1743,12 @@ impl Renumber for Settle<'_> {
                 symbol,
                 timeframe,
                 operand,
-            } if !self.own.contains(&site) => {
-                let value = if (self.runs)(site) {
-                    Expr::Temp(operand)
-                } else {
-                    nothing(widths[site as usize])
+                ..
+            } if !(self.scope)(site) => {
+                let request = &program.requests[site as usize];
+                let value = match (self.runs)(site) {
+                    true => operand_of(request, operand),
+                    false => nothing(request.width),
                 };
                 *e = Expr::Skipped {
                     site,
@@ -1318,162 +1762,69 @@ impl Renumber for Settle<'_> {
     }
 }
 
-/// Replaces the operand a slice is made for: captured at the site `target`;
-/// on another call path evaluated only when it runs everywhere. The request
-/// itself, which only a whole script still has, gives the operand's value.
-///
-/// `asked`: the program is for every call path, and the operand stays a step
-/// that only the one asked for runs.
-struct Own {
-    target: Option<u32>,
-    runs: bool,
-    whole: bool,
-    asked: bool,
-    width: Option<usize>,
+/// Replaces the operands of the `scope`: `captured` is captured, the others of
+/// `active` are evaluated; the rest only when they run everywhere. The requests
+/// themselves give their operand's value.
+struct Own<'a> {
+    compiler: &'a Compiler<'a>,
+    scope: &'a dyn Fn(u32) -> bool,
+    active: &'a [u32],
+    captured: Option<u32>,
 }
 
-impl Renumber for Own {
+impl Own<'_> {
+    fn evaluated(&self, site: u32) -> bool {
+        let id = self.compiler.id(site);
+        self.captured == Some(id) || self.compiler.runs(site) || self.active.contains(&id)
+    }
+
+    fn steps(&self, steps: Vec<Step>, out: &mut Vec<Step>) {
+        for step in steps {
+            let mut o = match step {
+                Step::Operand(o) if (self.scope)(o.site) => o,
+                step => {
+                    out.push(step);
+                    continue;
+                }
+            };
+            if !self.evaluated(o.site) {
+                continue;
+            }
+            self.steps(std::mem::take(&mut o.steps), out);
+            let captured = self.captured == Some(self.compiler.id(o.site));
+            out.push(Step::Temp {
+                id: o.temp,
+                expr: o.value,
+            });
+            if captured {
+                out.push(Step::Capture {
+                    expr: Expr::Temp(o.temp),
+                });
+            }
+        }
+    }
+}
+
+impl Renumber for Own<'_> {
     fn block(&mut self, b: &mut Body) {
         for s in &mut b.stmts {
-            for step in std::mem::take(&mut s.prelude) {
-                let Step::Operand(o) = step else {
-                    s.prelude.push(step);
-                    continue;
-                };
-                let captured = self.target == Some(o.site);
-                if !captured && !self.runs {
-                    continue;
-                }
-                if captured && self.asked {
-                    let mut o = o;
-                    if self.runs {
-                        s.prelude.append(&mut o.steps);
-                        s.prelude.push(Step::Temp {
-                            id: o.temp,
-                            expr: std::mem::replace(&mut o.value, Expr::Temp(o.temp)),
-                        });
-                    } else if self.whole {
-                        s.prelude.push(Step::Temp {
-                            id: o.temp,
-                            expr: nothing(self.width),
-                        });
-                    }
-                    s.prelude.push(Step::Operand(o));
-                    continue;
-                }
-                s.prelude.extend(o.steps);
-                if captured && !self.whole {
-                    s.prelude.push(Step::Capture { expr: o.value });
-                    continue;
-                }
-                s.prelude.push(Step::Temp {
-                    id: o.temp,
-                    expr: o.value,
-                });
-                if captured {
-                    s.prelude.push(Step::Capture {
-                        expr: Expr::Temp(o.temp),
-                    });
-                }
-            }
+            let steps = std::mem::take(&mut s.prelude);
+            self.steps(steps, &mut s.prelude);
         }
     }
 
     fn expression(&mut self, e: &mut Expr) {
-        if let Expr::Request { site, operand, .. } = &*e {
-            *e = if self.target == Some(*site) || self.runs {
-                Expr::Temp(*operand)
-            } else {
-                nothing(self.width)
+        let Expr::Request { site, operand, .. } = &*e else {
+            return;
+        };
+        if (self.scope)(*site) {
+            let request = &self.compiler.program.requests[*site as usize];
+            *e = match self.evaluated(*site) {
+                true => operand_of(request, *operand),
+                false => nothing(request.width),
             };
         }
     }
-}
-
-/// A `while` whose condition reads nothing its body writes never ends: the
-/// JavaScript engine stops it after half a second (R4). Where nothing in it
-/// can fail first, the error is raised as soon as the condition holds.
-fn endless(b: &mut Body, facts: &Facts<'_>) {
-    for s in &mut b.stmts {
-        match &mut s.kind {
-            StmtKind::While { test, body } if never_ends(test, body, facts) => {
-                let error = Expr::Call {
-                    f: |_, _, _| Err(RunError::new(pine_vm::interp::LOOP_TOO_LONG)),
-                    site: 0,
-                    args: Vec::new(),
-                };
-                let raise = Stmt {
-                    prelude: Vec::new(),
-                    kind: StmtKind::Expr(error),
-                    line: s.line,
-                };
-                s.kind = StmtKind::If {
-                    test: test.clone(),
-                    then: Body { stmts: vec![raise] },
-                    otherwise: None,
-                };
-            }
-            StmtKind::While { body, .. } => endless(body, facts),
-            StmtKind::If {
-                then, otherwise, ..
-            } => {
-                endless(then, facts);
-                if let Some(o) = otherwise {
-                    endless(o, facts);
-                }
-            }
-            StmtKind::For(l) => endless(&mut l.body, facts),
-            StmtKind::ForIn(l) => endless(&mut l.body, facts),
-            _ => {}
-        }
-    }
-}
-
-fn never_ends(test: &Expr, body: &Body, facts: &Facts<'_>) -> bool {
-    if facts.fails(test) {
-        return false;
-    }
-    let (mut slots, mut locals, mut plain) = (Vec::new(), Vec::new(), true);
-    irwalk::expr(test, &mut |e| match e {
-        Expr::Local(l) => locals.push(*l),
-        Expr::Read { slot, .. } => slots.push(*slot),
-        Expr::Const(_)
-        | Expr::Named { .. }
-        | Expr::Env(_)
-        | Expr::BarState(_)
-        | Expr::Series { .. }
-        | Expr::Unary { .. }
-        | Expr::Binary { .. }
-        | Expr::Native { .. }
-        | Expr::StrictEq { .. }
-        | Expr::Logical { .. }
-        | Expr::Cond { .. } => {}
-        _ => plain = false,
-    });
-    let (mut written_slots, mut written_locals) = (Vec::new(), Vec::new());
-    targets(body, &mut written_slots, &mut written_locals);
-    irwalk::body(body, &mut |e| match e {
-        Expr::SetSlot { slot, .. } => written_slots.push(*slot),
-        Expr::AssignLocal { local, .. } => written_locals.push(*local),
-        Expr::Block(_) => plain = false,
-        _ => {}
-    });
-    // Nothing leaves the loop, and nothing in it fails.
-    statements(body, &mut |s| {
-        plain &= !matches!(
-            s.kind,
-            StmtKind::Break
-                | StmtKind::Return(_)
-                | StmtKind::SetField { .. }
-                | StmtKind::InitVarLoop { .. }
-                | StmtKind::InitVarThunk { .. }
-        );
-        irwalk::step_roots(&s.prelude, &mut |e| plain &= !facts.fails(e));
-        plain &= !irwalk::own(s).into_iter().any(|e| facts.fails(e));
-    });
-    plain
-        && !slots.iter().any(|s| written_slots.contains(s))
-        && !locals.iter().any(|l| written_locals.contains(l))
 }
 
 /// Whether a part of an expression writes a variable: an IIFE's statements,
@@ -1513,58 +1864,94 @@ fn writes(e: &Expr) -> bool {
 // What an expression reaches.
 
 /// How far [`Reach`] goes.
+///
+/// The JavaScript engine follows names (R40, R51). A name stands for every
+/// declaration of a variable called so, whatever block or function it is in:
+/// the transformer leaves the declarations as they were written in the tree.
+/// And any identifier is such a name: a parameter, a variable a function
+/// declares, a field of a type, the `sma` of `ta.sma`.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Scope {
     /// Through the values of the variables and the bodies of the functions
     /// (`reachesCall` over `definitions`).
     Values,
-    /// The same, a JavaScript local or a parameter standing for every local
-    /// of its name (the JavaScript engine tells them apart by name only), and
-    /// a value captured for its history for every one: they are called
-    /// `$stock_history_0`, `_1`, … in each function. At least everything
-    /// `reachesCall` follows.
+    /// The same, with all names the generated text may have, a value captured
+    /// for its history for every one (they are called `$stock_history_0`, `_1`,
+    /// … in each function), and the bounds of a loop for those of every loop.
+    /// At least everything `reachesCall` follows.
     Names,
-    /// And through the conditions under which a variable is assigned
-    /// (`controlled`): at least everything the JavaScript engine follows.
+    /// Through the values, and the conditions under which a variable is
+    /// assigned (`controlled`).
+    Controls,
+    /// Both: at least everything the JavaScript engine follows.
     Wide,
+}
+
+impl Scope {
+    fn wide(self) -> bool {
+        matches!(self, Scope::Names | Scope::Wide)
+    }
+
+    fn controls(self) -> bool {
+        matches!(self, Scope::Controls | Scope::Wide)
+    }
+}
+
+/// What is assigned where a variable is declared, by its Pine name.
+#[derive(Default)]
+struct Named<'a> {
+    values: Vec<&'a Expr>,
+    controls: Vec<&'a Expr>,
 }
 
 /// What a program assigns, by variable.
 struct Reach<'a> {
     program: &'a Program,
     slots: Vec<Vec<&'a Expr>>,
-    /// The conditions around those assignments, and what is written into the
-    /// object or the collection the variable holds.
+    /// The conditions around those assignments; for the rules of requests
+    /// also what is written into the object or the collection it holds.
     controls: Vec<Vec<&'a Expr>>,
     locals: Vec<Vec<&'a Expr>>,
-    /// What a `for … in` takes its variables from: their declaration has no
-    /// value (`for (const x of a)`), so only `controlled` leads there.
-    iterated: Vec<Vec<&'a Expr>>,
     temps: HashMap<u32, Vec<&'a Expr>>,
-    /// The locals named like something else of the generated text
-    /// ([`words`]).
-    mentioned: Vec<u32>,
-    /// The globals the functions capture, and the slot each has there.
+    named: HashMap<&'a str, Named<'a>>,
+    /// The names the generated text has besides those of variables ([`words`]).
+    words: HashSet<&'a str>,
+    /// The declarations of variables go by their names.
+    declared: bool,
+    /// The globals the functions capture for their history, and the slot each
+    /// has there. The values are called `$stock_history_0`, `_1`, … in every
+    /// function, but for `bar_index` (`$stock_bar_index`; R40).
     captured: Vec<SlotId>,
     entry: HashMap<SlotId, SlotId>,
-    /// The locals of each name, and the parameters' names.
-    named: HashMap<&'a str, Vec<u32>>,
-    parameters: HashMap<SlotId, &'a str>,
+    /// Those that are the only one of a function: `$stock_history_0` of each.
+    alone: HashSet<SlotId>,
     /// The bounds of the `for` loops: `__for_read` and `__for_step` in every
     /// one of them.
     bounds: Vec<&'a Expr>,
 }
 
 impl<'a> Reach<'a> {
-    fn of(program: &'a Program) -> Reach<'a> {
+    /// `words`: what the generated text is called by ([`words`]); `None`: only
+    /// JavaScript locals and parameters go by their names.
+    fn of(program: &'a Program, words: Option<&'a HashSet<String>>) -> Reach<'a> {
         let mut r = Reach {
             program,
             slots: vec![Vec::new(); program.slots.len()],
             controls: vec![Vec::new(); program.slots.len()],
             locals: vec![Vec::new(); program.locals as usize],
-            iterated: vec![Vec::new(); program.locals as usize],
             temps: HashMap::new(),
-            mentioned: Vec::new(),
+            alone: program
+                .functions
+                .iter()
+                .filter(|f| f.captures.len() == 1)
+                .filter_map(|f| match f.captures[0] {
+                    (_, Capture::Global(g)) => Some(g),
+                    _ => None,
+                })
+                .collect(),
+            named: HashMap::new(),
+            words: words.into_iter().flatten().map(String::as_str).collect(),
+            declared: words.is_some(),
             entry: program
                 .functions
                 .iter()
@@ -1583,19 +1970,8 @@ impl<'a> Reach<'a> {
                     _ => None,
                 })
                 .collect(),
-            named: HashMap::new(),
-            parameters: program
-                .parameter_names
-                .iter()
-                .map(|(slot, name)| (*slot, &**name))
-                .collect(),
             bounds: Vec::new(),
         };
-        for (local, name) in program.local_names.iter().enumerate() {
-            if !name.is_empty() {
-                r.named.entry(name).or_default().push(local as u32);
-            }
-        }
         r.body(&program.main, &mut Vec::new());
         for f in &program.functions {
             r.body(&f.body, &mut Vec::new());
@@ -1608,7 +1984,23 @@ impl<'a> Reach<'a> {
         self.controls[slot as usize].extend(around);
     }
 
+    /// A declaration, or an assignment to a JavaScript local.
+    fn name(&mut self, name: &'a str, values: &[&'a Expr], controls: &[&'a Expr]) {
+        if !name.is_empty() {
+            let named = self.named.entry(name).or_default();
+            named.values.extend(values);
+            named.controls.extend(controls);
+        }
+    }
+
+    fn local(&mut self, local: u32, values: &[&'a Expr], controls: &[&'a Expr]) {
+        self.locals[local as usize].extend(values);
+        let program = self.program;
+        self.name(&program.local_names[local as usize], values, controls);
+    }
+
     fn body(&mut self, b: &'a Body, around: &mut Vec<&'a Expr>) {
+        let program = self.program;
         for s in &b.stmts {
             for step in &s.prelude {
                 self.step(step, around);
@@ -1620,27 +2012,34 @@ impl<'a> Reach<'a> {
                 StmtKind::Init { slot, value }
                 | StmtKind::InitVar { slot, value }
                 | StmtKind::InitVarLoop { slot, value }
-                | StmtKind::InitVarThunk { slot, value }
-                | StmtKind::Set { slot, value } => self.slot(*slot, Some(value), around),
+                | StmtKind::InitVarThunk { slot, value } => {
+                    self.slot(*slot, Some(value), around);
+                    if self.declared {
+                        self.name(plain(&program.slots[*slot as usize].name), &[value], around);
+                    }
+                }
+                StmtKind::Set { slot, value } => self.slot(*slot, Some(value), around),
                 StmtKind::Destroy { slot } => self.slot(*slot, None, around),
-                StmtKind::SetLocal { local, value } => {
-                    self.locals[*local as usize].push(value);
-                }
+                StmtKind::SetLocal { local, value } => self.local(*local, &[value], around),
                 StmtKind::For(l) => {
-                    self.locals[l.counter as usize].push(&l.from);
-                    self.bounds.push(&l.to);
-                    self.bounds.extend(&l.step);
+                    let bounds: Vec<&Expr> = [&l.to].into_iter().chain(&l.step).collect();
+                    let controls = [&bounds[..], around].concat();
+                    self.local(l.counter, &[&l.from], &controls);
+                    self.bounds.extend(bounds);
                 }
+                // Their declaration has no value (`for (const x of a)`), so
+                // only `controlled` leads to what they are taken from.
                 StmtKind::ForIn(l) => {
+                    let controls = [&[&l.iterable][..], around].concat();
                     for local in l.index.iter().chain([&l.value]) {
-                        self.iterated[*local as usize].push(&l.iterable);
+                        self.local(*local, &[], &controls);
                     }
                 }
                 StmtKind::SetField { object, value, .. } => self.inside(object, value, around),
                 _ => {}
             }
             let depth = around.len();
-            around.extend(irwalk::own(s));
+            around.extend(conditions(s));
             for b in irwalk::blocks(s) {
                 self.body(b, around);
             }
@@ -1678,8 +2077,12 @@ impl<'a> Reach<'a> {
 
     /// A write into the object or the collection a variable holds: a write of
     /// the variable for the rules of requests (`write` of
-    /// `pine-request-rules.ts`), where it counts with its conditions (R37).
+    /// `pine-request-rules.ts`), where it counts with its conditions (R37); for
+    /// what an operand needs it is none.
     fn inside(&mut self, target: &'a Expr, value: &'a Expr, around: &[&'a Expr]) {
+        if self.declared {
+            return;
+        }
         let (mut slots, mut work, mut temps) = (Vec::new(), vec![target], HashSet::new());
         while let Some(root) = work.pop() {
             irwalk::expr(root, &mut |e| match e {
@@ -1708,7 +2111,7 @@ impl<'a> Reach<'a> {
                 Expr::Record { slot, value, .. } | Expr::SetSlot { slot, value } => {
                     self.slot(*slot, Some(value), around)
                 }
-                Expr::AssignLocal { local, value } => self.locals[*local as usize].push(value),
+                Expr::AssignLocal { local, value } => self.local(*local, &[value], around),
                 Expr::Call { site, args, .. } if self.writes(*site) => {
                     if let Some(receiver) = args.first() {
                         self.inside(receiver, e, around);
@@ -1734,26 +2137,24 @@ impl<'a> Reach<'a> {
 
     /// Whether something the expressions reach satisfies `test`.
     fn any(&self, roots: &[&'a Expr], scope: Scope, test: &dyn Fn(&Expr) -> bool) -> bool {
+        let program = self.program;
         let mut work: Vec<&'a Expr> = roots.to_vec();
         let mut slots = vec![false; self.slots.len()];
         let mut locals = vec![false; self.locals.len()];
         let mut temps = HashSet::new();
-        let mut functions = vec![false; self.program.functions.len()];
-        let mut bounded = scope == Scope::Values;
-        let mut captures = scope == Scope::Values;
-        if scope != Scope::Values {
-            for l in &self.mentioned {
-                locals[*l as usize] = true;
-                work.extend(&self.locals[*l as usize]);
-            }
+        let mut functions = vec![false; program.functions.len()];
+        let mut bounded = !scope.wide();
+        let mut seen: HashSet<&str> = HashSet::new();
+        let mut names: Vec<&'a str> = Vec::new();
+        if scope.wide() {
+            names.extend(self.words.iter().copied());
         }
         while let Some(root) = work.pop() {
             // A function or an IIFE may hold a loop.
             let mut loops = false;
             let mut found = false;
             let mut read: Vec<SlotId> = Vec::new();
-            let mut names: Vec<u32> = Vec::new();
-            let mut history = false;
+            let mut used: Vec<u32> = Vec::new();
             irwalk::expr(root, &mut |e| {
                 found = found || test(e);
                 match e {
@@ -1771,8 +2172,9 @@ impl<'a> Reach<'a> {
                             work.extend(self.temps.get(temp).into_iter().flatten());
                         }
                     }
-                    Expr::Local(l) | Expr::AssignLocal { local: l, .. } => names.push(*l),
-                    Expr::Ta { args, .. } => {
+                    Expr::Local(l) | Expr::AssignLocal { local: l, .. } => used.push(*l),
+                    Expr::Ta { site, args, .. } => {
+                        names.push(member(&program.sites[*site as usize].name));
                         for a in args {
                             if let TaSource::Slot(slot) | TaSource::Record { slot, .. } = &a.source
                             {
@@ -1780,21 +2182,34 @@ impl<'a> Reach<'a> {
                             }
                         }
                     }
+                    Expr::Call { site, .. } | Expr::Method { site, .. } => {
+                        names.push(member(&program.sites[*site as usize].name));
+                    }
+                    Expr::New { udt, .. } | Expr::Field { udt, .. } => {
+                        names.extend(program.types[*udt as usize].names.iter().map(|n| &**n));
+                    }
                     Expr::Block(b) => {
                         loops = true;
-                        targets(b, &mut read, &mut names);
+                        targets(b, &mut read, &mut used, &mut names);
                     }
                     Expr::CallUser { func, .. } => {
                         loops = true;
                         if !std::mem::replace(&mut functions[*func as usize], true) {
-                            let f = &self.program.functions[*func as usize];
-                            for (_, capture) in &f.captures {
-                                history = true;
-                                if let Capture::Global(g) = capture {
-                                    read.push(*g);
-                                }
-                            }
-                            targets(&f.body, &mut read, &mut names);
+                            let f = &program.functions[*func as usize];
+                            read.extend(f.captures.iter().map(|(slot, _)| *slot));
+                            // Its parameters and the variables it assigns.
+                            let mut assigned = Vec::new();
+                            targets(&f.body, &mut assigned, &mut used, &mut names);
+                            names.extend(
+                                assigned
+                                    .iter()
+                                    .map(|s| plain(&program.slots[*s as usize].name)),
+                            );
+                            read.extend(assigned);
+                            let given = f.params.iter().filter_map(|p| {
+                                program.parameter_names.iter().find(|(slot, _)| slot == p)
+                            });
+                            names.extend(given.map(|(_, name)| &**name));
                             irwalk::roots(&f.body, &mut |e| work.push(e));
                         }
                     }
@@ -1807,38 +2222,48 @@ impl<'a> Reach<'a> {
             if loops && !std::mem::replace(&mut bounded, true) {
                 work.extend(&self.bounds);
             }
-            if history && !std::mem::replace(&mut captures, true) {
-                read.extend(&self.captured);
+            for i in 0..read.len() {
+                let of = self.program.slots[read[i] as usize].func;
+                let captures = of.map_or(&[][..], |f| &self.program.functions[f as usize].captures);
+                let own = captures.iter().find(|(slot, _)| *slot == read[i]);
+                // `$stock_bar_index` leads nowhere.
+                if own.is_none_or(|(_, c)| matches!(c, Capture::BarIndex)) {
+                    continue;
+                }
+                read.extend(self.entry.get(&read[i]));
+                // The names of the text: surely those of the other functions
+                // with one such value, maybe any.
+                if scope.wide() {
+                    read.extend(&self.captured);
+                } else if self.declared && captures.len() == 1 {
+                    read.extend(&self.alone);
+                }
             }
-            let same_name = |name: &str| self.named.get(name).into_iter().flatten().copied();
-            let entered: Vec<SlotId> = read
-                .iter()
-                .filter_map(|s| self.entry.get(s))
-                .copied()
-                .collect();
-            read.extend(entered);
             for slot in read {
                 if std::mem::replace(&mut slots[slot as usize], true) {
                     continue;
                 }
                 work.extend(&self.slots[slot as usize]);
-                if scope == Scope::Wide {
+                if scope.controls() {
                     work.extend(&self.controls[slot as usize]);
                 }
-                if let (true, Some(name)) = (scope != Scope::Values, self.parameters.get(&slot)) {
-                    names.extend(same_name(name));
-                }
             }
-            if scope != Scope::Values {
-                for i in 0..names.len() {
-                    names.extend(same_name(&self.program.local_names[names[i] as usize]));
-                }
-            }
-            for l in names {
+            for l in used {
                 if !std::mem::replace(&mut locals[l as usize], true) {
                     work.extend(&self.locals[l as usize]);
-                    if scope == Scope::Wide {
-                        work.extend(&self.iterated[l as usize]);
+                    names.push(&program.local_names[l as usize]);
+                }
+            }
+            for name in names.drain(..) {
+                // One name for the engine's own namespaces and a variable: the
+                // variable is called otherwise in the text.
+                if !scope.wide() && self.words.contains(name) || !seen.insert(name) {
+                    continue;
+                }
+                if let Some(named) = self.named.get(name) {
+                    work.extend(&named.values);
+                    if scope.controls() {
+                        work.extend(&named.controls);
                     }
                 }
             }
@@ -1847,13 +2272,40 @@ impl<'a> Reach<'a> {
     }
 }
 
+/// The Pine name of a variable (`glb1_x`, `if2_x`).
+fn plain(slot: &str) -> &str {
+    let prefix = slot.find('_').unwrap_or(0);
+    let (scope, name) = slot.split_at(prefix);
+    let digits = scope.trim_end_matches(|c: char| c.is_ascii_digit());
+    match digits.len() < scope.len() && digits.bytes().all(|b| b.is_ascii_lowercase()) {
+        true => &name[1..],
+        false => "",
+    }
+}
+
+/// `sma` of `ta.sma`.
+fn member(name: &str) -> &str {
+    name.rsplit_once('.').map_or("", |(_, m)| m)
+}
+
 /// The variables the statements of a block write, nested ones included: the
-/// text names them (`$.set($.let.glb1_x, …)` in an IIFE).
-fn targets(b: &Body, slots: &mut Vec<SlotId>, locals: &mut Vec<u32>) {
+/// text names them (`$.set($.let.glb1_x, …)` in an IIFE). `tuples`: the names
+/// tuple declarations write.
+fn targets<'a>(
+    b: &'a Body,
+    slots: &mut Vec<SlotId>,
+    locals: &mut Vec<u32>,
+    tuples: &mut Vec<&'a str>,
+) {
     for s in &b.stmts {
         match &s.kind {
-            StmtKind::Init { slot, .. }
-            | StmtKind::InitVar { slot, .. }
+            StmtKind::Init { slot, value } => {
+                slots.push(*slot);
+                if let Expr::ToTuple { names, .. } = value {
+                    tuples.extend(names.iter().map(|n| &**n));
+                }
+            }
+            StmtKind::InitVar { slot, .. }
             | StmtKind::InitVarLoop { slot, .. }
             | StmtKind::InitVarThunk { slot, .. }
             | StmtKind::Set { slot, .. }
@@ -1864,13 +2316,177 @@ fn targets(b: &Body, slots: &mut Vec<SlotId>, locals: &mut Vec<u32>) {
             _ => {}
         }
         for b in irwalk::blocks(s) {
-            targets(b, slots, locals);
+            targets(b, slots, locals, tuples);
         }
     }
 }
 
 // ---------------------------------------------------------------------
 // The slice's own numbering.
+
+/// The temporaries that something reads.
+fn temps_read(p: &Program) -> HashSet<u32> {
+    let mut read = HashSet::new();
+    expressions(p, &mut |e| {
+        if let Expr::Temp(t) = e {
+            read.insert(*t);
+        }
+    });
+    read
+}
+
+/// How often an expression of a kind (`of`: which one) stands where nothing
+/// reads its value: a temporary, a statement, a variable nobody reads.
+/// Subtracted from how often it stands anywhere: nothing left, never read.
+fn unread_ones(p: &Program, of: &dyn Fn(&Expr) -> Option<u32>) -> HashSet<u32> {
+    let mut left: HashMap<u32, i64> = HashMap::new();
+    expressions(p, &mut |e| {
+        if let Some(k) = of(e) {
+            *left.entry(k).or_default() += 1;
+        }
+    });
+    if left.is_empty() {
+        return HashSet::new();
+    }
+    let (temps, slots) = (temps_read(p), history(p));
+    let mut seen = |s: &Stmt| {
+        let steps = s.prelude.iter().filter_map(|step| match step {
+            Step::Temp { id, expr } if !temps.contains(id) => Some(expr),
+            _ => None,
+        });
+        let own = match &s.kind {
+            StmtKind::Expr(e) => Some(e),
+            StmtKind::Init { slot, value }
+            | StmtKind::InitVar { slot, value }
+            | StmtKind::Set { slot, value }
+                if !slots.contains_key(slot) =>
+            {
+                Some(value)
+            }
+            _ => None,
+        };
+        for k in steps.chain(own).filter_map(of) {
+            *left.entry(k).or_default() -= 1;
+        }
+    };
+    statements(&p.main, &mut seen);
+    for f in &p.functions {
+        statements(&f.body, &mut seen);
+    }
+    let none = left.into_iter().filter(|(_, n)| *n == 0);
+    none.map(|(k, _)| k).collect()
+}
+
+/// The requests whose value nothing reads.
+fn unread(p: &Program) -> HashSet<u32> {
+    unread_ones(p, &|e| match e {
+        Expr::Request { site, .. } => Some(*site),
+        _ => None,
+    })
+}
+
+/// Lets the functions whose results nothing reads return none: what they
+/// would have is evaluated for its errors alone. Whether there were any.
+fn discard_results(p: &mut Program) -> bool {
+    fn body(b: &mut Body) -> bool {
+        let mut changed = false;
+        for mut s in std::mem::take(&mut b.stmts) {
+            match &mut s.kind {
+                StmtKind::Return(Expr::Const(Value::Undef)) => {}
+                StmtKind::Return(value) => {
+                    let value = std::mem::replace(value, Expr::Const(Value::Undef));
+                    b.stmts.push(Stmt {
+                        prelude: std::mem::take(&mut s.prelude),
+                        kind: StmtKind::Expr(value),
+                        line: s.line,
+                    });
+                    changed = true;
+                }
+                StmtKind::If {
+                    then, otherwise, ..
+                } => {
+                    changed |= body(then);
+                    changed |= otherwise.as_mut().is_some_and(body);
+                }
+                StmtKind::For(l) => changed |= body(&mut l.body),
+                StmtKind::ForIn(l) => changed |= body(&mut l.body),
+                StmtKind::While { body: b, .. } => changed |= body(b),
+                _ => {}
+            }
+            b.stmts.push(s);
+        }
+        changed
+    }
+    /// `[a, b] = f()` that nothing reads: the call alone.
+    fn untuple(b: &mut Body, read: &HashMap<SlotId, u32>) {
+        for s in &mut b.stmts {
+            match &mut s.kind {
+                StmtKind::Init { slot, value } if !read.contains_key(slot) => {
+                    if let Expr::ToTuple { value: tuple, .. } = value {
+                        if matches!(**tuple, Expr::CallUser { .. }) {
+                            *value = std::mem::replace(&mut **tuple, Expr::Const(Value::Undef));
+                        }
+                    }
+                }
+                StmtKind::If {
+                    then, otherwise, ..
+                } => {
+                    untuple(then, read);
+                    if let Some(o) = otherwise {
+                        untuple(o, read);
+                    }
+                }
+                StmtKind::For(l) => untuple(&mut l.body, read),
+                StmtKind::ForIn(l) => untuple(&mut l.body, read),
+                StmtKind::While { body, .. } => untuple(body, read),
+                _ => {}
+            }
+        }
+    }
+    let read = history(p);
+    bodies(p, &mut |b| untuple(b, &read));
+    let unread = unread_ones(p, &|e| match e {
+        Expr::CallUser { func, .. } => Some(*func),
+        _ => None,
+    });
+    let mut changed = false;
+    for f in unread {
+        changed |= body(&mut p.functions[f as usize].body);
+    }
+    changed
+}
+
+/// The value a program captures is evaluated for its errors alone.
+fn uncapture(p: &mut Program) {
+    fn body(b: &mut Body, temps: &mut u32) {
+        for s in &mut b.stmts {
+            for step in &mut s.prelude {
+                if let Step::Capture { expr } = step {
+                    let expr = std::mem::replace(expr, Expr::Const(Value::Undef));
+                    *step = Step::Temp { id: *temps, expr };
+                    *temps += 1;
+                }
+            }
+            match &mut s.kind {
+                StmtKind::If {
+                    then, otherwise, ..
+                } => {
+                    body(then, temps);
+                    if let Some(o) = otherwise {
+                        body(o, temps);
+                    }
+                }
+                StmtKind::For(l) => body(&mut l.body, temps),
+                StmtKind::ForIn(l) => body(&mut l.body, temps),
+                StmtKind::While { body: b, .. } => body(b, temps),
+                _ => {}
+            }
+        }
+    }
+    let mut temps = p.temps;
+    bodies(p, &mut |b| body(b, &mut temps));
+    p.temps = temps;
+}
 
 /// Numbers the slots, functions, built-in states and market values that are
 /// left from 0, and sizes the history of the slots by the reads that are

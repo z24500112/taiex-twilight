@@ -7,7 +7,7 @@
 
 use pine_vm::BuiltinFn;
 
-use crate::{array, clock, color, core, datetime, map, math, matrix, string};
+use crate::{array, clock, color, core, datetime, map, math, matrix, projection, string};
 
 /// A static type as far as the compiler tracks one (DESIGN.md §1.11.1). The
 /// runtime is dynamically typed; these decide which scripts the compiler
@@ -35,6 +35,8 @@ pub enum Ty {
     Matrix(Elem),
     /// A label (`label.new`, M2 phase 7).
     Label,
+    /// A table (`table.new`, M3).
+    Table,
     /// What `plot()` and `hline()` return (`fill()`'s arguments).
     Plot,
     /// `display.*`: where a plot shows.
@@ -126,6 +128,7 @@ impl Ty {
             Ty::Map(..) => "map",
             Ty::Matrix(_) => "matrix",
             Ty::Label => "label",
+            Ty::Table => "table",
             Ty::Plot => "plot",
             Ty::Display => "plot_display",
         }
@@ -139,6 +142,10 @@ impl Ty {
             (Ty::Na, Ty::Bool) | (Ty::Bool, Ty::Na) => Ty::Unknown,
             (Ty::Na, b) | (b, Ty::Na) => b,
             (Ty::Int, Ty::Float) | (Ty::Float, Ty::Int) => Ty::Float,
+            // An array of numbers: the array itself knows which (`array.from`
+            // of whole numbers gives either, §4 T92).
+            (Ty::Array(Elem::Int), Ty::Array(Elem::Float))
+            | (Ty::Array(Elem::Float), Ty::Array(Elem::Int)) => Ty::Array(Elem::Float),
             _ => Ty::Unknown,
         }
     }
@@ -672,6 +679,10 @@ static FUNCTIONS: &[FunctionDef] = &[
     ns!("hour", ["time": Numeric, "timezone": Str], 0, false, Int, clock::hour),
     ns!("minute", ["time": Numeric, "timezone": Str], 0, false, Int, clock::minute),
     ns!("second", ["time": Numeric, "timezone": Str], 0, false, Int, clock::second),
+    // `time.any(p1, …)`, `time_close.any(…)`: bound to their parameters at run
+    // time, by type (`projection.rs`).
+    ns!("time", ["timeframe": Printable], 1, true, Int, projection::time),
+    ns!("time_close", ["timeframe": Printable], 1, true, Int, projection::time_close),
     // `timestamp(dateString)`, `timestamp([timezone, ]year, ...)`: the
     // compiler checks which.
     FunctionDef {
@@ -920,6 +931,7 @@ pub fn has_effect(name: &str) -> bool {
         || name == "input"
         || name == "math.random"
         || name == "alert"
+        || matches!(name, "time" | "time_close")
     {
         return true;
     }

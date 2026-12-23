@@ -29,6 +29,9 @@
 // (`screener`, then `context` with select ['plots']); their answers are
 // result.screener and result.context (M2 phase 7).
 //
+// now: what time it is for both engines (`timenow`, the calendar's forecast), in
+// milliseconds; without it each reads its own clock.
+//
 // trace: the L2 trace of DESIGN.md §3 for the global variables: after every
 // bar, each `$.let.glb1_x`/`$.var.glb1_x` that exists and its current value
 // ({kind: '__trace', bars: [[[name, value], ...], ...]}, before `model`);
@@ -49,8 +52,13 @@ const OUT_OF_MEMORY = 'not supported yet: a script that needs this much memory'
 // returns a factory whose result is the script's async arrow `$ => {...}`;
 // the arrow is wrapped to remember its argument. Kept minimal: the bundle
 // sees the same Function (prototype, instanceof) it always does.
-function oraclePrelude({dump, raw, trace}) {
+function oraclePrelude({dump, raw, trace, now}) {
   return `{
+${now === undefined ? '' : `const NativeDate = Date;
+globalThis.Date = class Date extends NativeDate {
+  constructor(...args) { if (args.length) super(...args); else super(${now}) }
+  static now() { return ${now} }
+};`}
 const NativeFunction = Function;
 let lastContext;
 let traceBars = [];
@@ -124,10 +132,11 @@ class Oracle {
    * host's own microseconds per stage (result.timing); console: show the
    * worker's console output.
    */
-  constructor({engine = 'js', runtime = defaultRuntime, rustHost, rustArgs = [], dump = false, raw = false, timing = false, trace = false, console = false, screen = false, rows = false} = {}) {
+  constructor({engine = 'js', runtime = defaultRuntime, rustHost, rustArgs = [], dump = false, raw = false, timing = false, trace = false, console = false, screen = false, rows = false, now} = {}) {
     this.engine = engine
     this.screen = screen
     this.rows = rows
+    this.now = now
     this.columns = new WeakMap()
     this.queue = Promise.resolve()
     this.pending = undefined
@@ -148,7 +157,7 @@ class Oracle {
       }
       const channel = this.channel = engine === 'rust'
         ? startRustEngine(settings, undefined, deliver, fail)
-        : startJsEngine(settings, oraclePrelude({dump, raw, trace}), deliver, fail)
+        : startJsEngine(settings, oraclePrelude({dump, raw, trace, now}), deliver, fail)
     }
     this.start()
   }
@@ -218,7 +227,7 @@ class Oracle {
         },
       }
       this.channel.post({kind: 'execute', source, instanceId,
-        request: {mode: 'static', bars: this.#bars(bars), market, props, inputs, requestLimit}})
+        request: {mode: 'static', bars: this.#bars(bars), market, props, inputs, requestLimit, ...this.now === undefined ? {} : {now: this.now}}})
     })
   }
 

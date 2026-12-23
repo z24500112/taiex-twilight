@@ -172,12 +172,15 @@ pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn Fn
         }
         Expr::Block(b) => block(b),
         Expr::New { args, .. } => args.iter().for_each(|(_, a)| f(a)),
-        Expr::Field { object, .. } | Expr::CopyObject(object) => f(object),
+        Expr::Field { object, .. }
+        | Expr::CopyObject(object)
+        | Expr::First {
+            iterable: object, ..
+        } => f(object),
         Expr::ToTuple { value, .. }
         | Expr::TupleGet { tuple: value, .. }
         | Expr::AssignLocal { value, .. }
-        | Expr::SetSlot { value, .. }
-        | Expr::Await(value) => f(value),
+        | Expr::SetSlot { value, .. } => f(value),
         Expr::Ta { args, .. } => {
             for a in args {
                 if let Some(o) = &a.dynamic {
@@ -189,10 +192,14 @@ pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn Fn
             }
         }
         Expr::Request {
-            symbol, timeframe, ..
+            symbol,
+            timeframe,
+            depth,
+            ..
         } => {
             f(symbol);
             f(timeframe);
+            depth.iter().for_each(|d| f(d));
         }
         Expr::Skipped {
             symbol,
@@ -380,11 +387,14 @@ pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
         }
         Expr::Block(b) => renumber_body(b, r),
         Expr::New { args, .. } => args.iter_mut().for_each(|(_, a)| renumber_expr(a, r)),
-        Expr::Field { object, .. } | Expr::CopyObject(object) => renumber_expr(object, r),
+        Expr::Field { object, .. }
+        | Expr::CopyObject(object)
+        | Expr::First {
+            iterable: object, ..
+        } => renumber_expr(object, r),
         Expr::ToTuple { value, .. }
         | Expr::TupleGet { tuple: value, .. }
-        | Expr::AssignLocal { value, .. }
-        | Expr::Await(value) => renumber_expr(value, r),
+        | Expr::AssignLocal { value, .. } => renumber_expr(value, r),
         Expr::SetSlot { slot, value } => {
             r.slot(slot);
             renumber_expr(value, r);
@@ -409,10 +419,14 @@ pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
             }
         }
         Expr::Request {
-            symbol, timeframe, ..
+            symbol,
+            timeframe,
+            depth,
+            ..
         } => {
             renumber_expr(symbol, r);
             renumber_expr(timeframe, r);
+            depth.iter_mut().for_each(|d| renumber_expr(d, r));
         }
         Expr::Skipped {
             symbol,

@@ -9,14 +9,18 @@ use std::rc::Rc;
 
 use std::time::Duration;
 
-use crate::interp::{Frame, RunError, State, MAIN};
+use crate::interp::{Frame, RunError, SessionYear, State, MAIN};
 use crate::ir::RequestSite;
+use crate::object::snapshot;
 use crate::value::Value;
 
 /// The requests of a run, shared by all its contexts.
 pub trait Requests {
     /// The value of a `request.security()` call on the running bar.
     fn security(&self, call: &SecurityCall<'_>) -> Result<Value, RunError>;
+
+    /// The days of a year of the exchange's calendar.
+    fn calendar(&self, year: i64) -> Result<Rc<SessionYear>, RunError>;
 
     /// How long the reads and the runs on requested bars took so far: no
     /// part of the time a loop around a request may take.
@@ -30,6 +34,12 @@ pub struct SecurityCall<'a> {
     pub site: &'a RequestSite,
     pub symbol: &'a Value,
     pub timeframe: &'a Value,
+    /// The `calc_bars_count` argument.
+    pub depth: Option<&'a Value>,
+    /// The operand's value here is an object: the JavaScript engine takes it
+    /// for the named arguments (`remaining_options`), and none behind it
+    /// counts.
+    pub bare: bool,
     /// The calling run: its bars and the bar it is on.
     pub state: &'a State,
     /// The frame the call runs in ([`MAIN`] for the script's body): one per
@@ -39,6 +49,14 @@ pub struct SecurityCall<'a> {
 }
 
 impl SecurityCall<'_> {
+    pub fn lookahead(&self) -> bool {
+        self.site.lookahead && !self.bare
+    }
+
+    pub fn ignores_invalid(&self) -> bool {
+        self.site.ignore_invalid && !self.bare
+    }
+
     /// The written calls that lead to the site, from the script's body.
     pub fn path(&self) -> Vec<u32> {
         path(self.frames, self.frame)
@@ -75,7 +93,8 @@ enum Column {
     Num(Vec<f64>),
     /// Booleans; [`NA`] where there is none.
     Bool(Vec<u8>),
-    /// Anything else (texts, colours, `undefined` in a tuple).
+    /// Anything else (texts, colours, `undefined` in a tuple; objects and
+    /// collections, copied when they are captured and shared from then on).
     Any(Vec<Value>),
 }
 
@@ -170,6 +189,22 @@ impl Captured {
     pub fn write(&mut self, idx: usize, value: &Value) {
         self.first = self.first.min(idx);
         self.len = idx + 1;
+        // One object in two slots of a tuple stays one.
+        fn holds(v: &Value) -> bool {
+            match v {
+                Value::Obj(_) => true,
+                Value::Tuple(items) => items.iter().any(holds),
+                _ => false,
+            }
+        }
+        let copied;
+        let value = match holds(value) {
+            true => {
+                copied = snapshot(value);
+                &copied
+            }
+            false => value,
+        };
         match (self.width, value) {
             (None, value) => {
                 // `params[pN]?.[i] ?? NaN`.
