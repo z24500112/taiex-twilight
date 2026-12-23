@@ -2,7 +2,7 @@
   "fixture": "pine-tv-taiwan-loop-data-20261126.json",
   "symbol": "TWSE_DLY:2330",
   "timeframe": "1D",
-  "runtime_sha256": "65b485431a96bc617d370881c4b622c452ae1f74f0dd74a7c0ce2768f792aea4",
+  "runtime_sha256": "96085b01030bc143513a92f552230ed68fc996105d7015472d4fa426bced0741",
   "passed": false,
   "inputs": {
     "fixture": "8bb3640edd9ec5dd37dccafc24c33a32a2e25b7bc8a8efd678ea98343316bdb7",

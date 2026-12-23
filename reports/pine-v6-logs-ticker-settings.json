@@ -1,7 +1,7 @@
 {
  "evidence": "pine-tv-taiwan-v6-ticker-settings-20261204.json",
  "evidence_sha256": "0043d5e90b3d73dcb08ae5d3a899f50066dddb2cb9be0377c2ba113045279108",
- "runtime_sha256": "65b485431a96bc617d370881c4b622c452ae1f74f0dd74a7c0ce2768f792aea4",
+ "runtime_sha256": "96085b01030bc143513a92f552230ed68fc996105d7015472d4fa426bced0741",
  "status": "model",
  "logs": {
   "compared": 7,

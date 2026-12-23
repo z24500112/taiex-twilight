@@ -1,7 +1,7 @@
 {
  "evidence": "pine-tv-taiwan-v6-runtime-error-20261204.json",
  "evidence_sha256": "c8a7eb9d48de8999057129cf03d256ce0afe345ac966c3f4162b9809099ac041",
- "runtime_sha256": "65b485431a96bc617d370881c4b622c452ae1f74f0dd74a7c0ce2768f792aea4",
+ "runtime_sha256": "96085b01030bc143513a92f552230ed68fc996105d7015472d4fa426bced0741",
  "status": "diagnostic",
  "logs": {
   "compared": 0,
