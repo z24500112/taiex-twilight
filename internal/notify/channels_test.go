@@ -160,7 +160,7 @@ func TestTaskMessages(t *testing.T) {
 		t.Fatal(got)
 	}
 	embed := DiscordMessage(text)["embeds"].([]any)[0].(map[string]any)
-	if embed["footer"].(map[string]any)["text"] != "暮盤・任務完成" {
+	if embed["footer"].(map[string]any)["text"] != "暮盤・任務通知" {
 		t.Fatal(embed)
 	}
 	for seconds, want := range map[float64]string{0.2: "1 秒", 59.4: "59 秒", 60: "1 分", 200: "3 分 20 秒", 3600: "1 小時", 23256: "6 小時 28 分"} {
