@@ -10,6 +10,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"twstock/internal/disposition"
 	"twstock/internal/foreigntrust"
+	"twstock/internal/industryflow"
 	"twstock/internal/marketdata"
 	"twstock/internal/provider"
 )
@@ -186,6 +187,9 @@ func (w *Worker) runSchedules(ctx context.Context) {
 			}
 			if err := foreigntrust.Sync(ctx, w.S, now.Format(time.DateOnly), 20*time.Second); err != nil {
 				log.Printf("foreign and trust ranks: %v", err)
+			}
+			if err := industryflow.Sync(ctx, w.S, now.Format(time.DateOnly), 20*time.Second); err != nil {
+				log.Printf("industry flow: %v", err)
 			}
 			if err := valuation.Sync(ctx, w.S, now.Format(time.DateOnly), 20*time.Second); err != nil {
 				log.Printf("valuation days: %v", err)

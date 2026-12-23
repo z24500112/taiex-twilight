@@ -1,0 +1,102 @@
+/* 資金流向: the controls, one line of what happened, the stage with the
+   ranking beside it, the player under them and every frame at a glance. */
+.flow-panel{padding:20px 22px}
+.flow-panel h2{margin:0;font-size:17px}
+.flow-panel h3{margin:0;font-size:14px}
+.flow-top p,.flow-main>p,.flow-rank>p,.flow-grid>p,.flow-stocks header p{margin:4px 0 0;font-size:12px;line-height:1.6;color:var(--muted)}
+.flow-controls{display:flex;flex-wrap:wrap;gap:10px 18px;margin:16px 0 12px}
+.flow-choice{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.flow-choice>span{flex:none;font-size:12px;color:var(--muted)}
+.flow-choice>div{display:flex;min-width:0;padding-left:1px;overflow-x:auto}
+.flow-choice button{flex:none;height:32px;min-height:32px;margin-left:-1px;padding:0 10px;border-radius:0;font-size:12px;white-space:nowrap}
+.flow-choice button:first-child{border-radius:7px 0 0 7px}
+.flow-choice button:last-child{border-radius:0 7px 7px 0}
+.flow-choice button.active{position:relative;z-index:1;border-color:var(--accent);color:var(--accent)}
+.flow-say{margin:0 0 14px;padding:10px 14px;min-height:44px;border-left:3px solid var(--gold-50);border-radius:6px;background:var(--n-22b);font-size:13px;line-height:1.7}
+.flow-say small{color:var(--muted)}
+.flow-stage{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}
+.flow-main{min-width:0}
+.flow-map,.flow-tiles{margin-top:8px}
+.flow-map{min-height:400px}
+.flow-map svg{display:block;overflow:visible}
+.flow-in{fill:var(--n-26b)}
+.flow-out{fill:var(--n-22b)}
+.flow-line line{stroke:var(--n-29)}
+.flow-line.zero line{stroke:var(--n-50)}
+.flow-line text{font-size:11px;fill:var(--muted)}
+.flow-corner{font-size:12px;fill:var(--muted)}
+.flow-date{font-weight:700;fill:var(--n-34b);font-variant-numeric:tabular-nums}
+.flow-trail{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.55}
+.flow-dot{stroke:var(--panel);stroke-width:2;cursor:pointer}
+.flow-dot:hover{stroke:var(--accent)}
+.flow-dot.picked{stroke:var(--accent);stroke-width:3}
+.flow-name{font-size:12px;fill:var(--n-92b);stroke:var(--panel);stroke-width:3px;paint-order:stroke;pointer-events:none}
+.flow-tiles{position:relative;overflow:hidden;border-radius:6px}
+.flow-tiles button{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:0;margin:0;padding:0 3px;border:0;border-radius:2px;color:#fff;line-height:1.25;overflow:hidden;cursor:pointer}
+.flow-tiles button:hover,.flow-tiles button.picked{outline:2px solid var(--accent);outline-offset:-2px}
+.flow-tiles b{font-weight:600;white-space:nowrap}
+.flow-tiles span{font-size:.82em;font-variant-numeric:tabular-nums}
+.flow-tiles small{font-size:.68em;white-space:nowrap;opacity:.92;font-variant-numeric:tabular-nums}
+.flow-rank{min-width:0;border-left:1px solid var(--line);padding-left:18px}
+.flow-rank-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.flow-rank-head button{height:28px;min-height:28px;padding:0 9px;font-size:12px}
+.flow-rank ol{position:relative;margin:10px 0 0;padding:0;list-style:none}
+.flow-rank li{position:absolute;left:0;right:0;top:0;height:30px}
+.flow-rank li>button{display:grid;grid-template-columns:112px minmax(0,1fr) 58px;align-items:center;justify-content:stretch;gap:8px;width:100%;height:28px;min-height:28px;margin:0;padding:0 6px;border:1px solid transparent;border-radius:5px;background:none;color:inherit;text-align:left;font-size:12px}
+.flow-rank li>button:hover{background:var(--n-26b)}
+.flow-rank li>button.picked{border-color:var(--accent)}
+.flow-rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flow-rank em{position:relative;height:12px;background:linear-gradient(var(--n-50),var(--n-50)) 50% 0/1px 100% no-repeat}
+.flow-rank i{position:absolute;top:0;bottom:0;border-radius:2px}
+.flow-rank b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.flow-player{position:sticky;bottom:10px;z-index:5;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 18px;margin:16px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--n-22b);box-shadow:0 6px 20px rgb(0 0 0/.18)}
+.flow-keys{display:flex;gap:6px}
+.flow-keys button{height:36px;min-height:36px;padding:0 13px}
+.flow-keys .primary{width:96px;padding:0}
+.flow-time>div{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.flow-time b{font-size:15px;color:var(--n-92b)}
+.flow-time input{display:block;width:100%;height:20px;min-height:20px;margin:0;padding:0;border:0;background:none;accent-color:var(--accent)}
+.flow-more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.flow-more label{display:inline-flex;flex-direction:row;align-items:center;gap:6px;margin:0;font-size:12px;white-space:nowrap}
+.flow-more input{width:auto;margin:0}
+.flow-grid{margin-top:22px}
+.flow-grid>p{min-height:20px}
+.flow-grid-body{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;margin-top:8px}
+.flow-grid-names button{display:block;width:100%;min-height:0;margin:0;padding:0;border:0;border-radius:3px;background:none;color:var(--n-80b);font-size:11px;line-height:17px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow-grid-names button:hover,.flow-grid-names button.picked{color:var(--accent)}
+.flow-grid-cells{position:relative;min-width:0;overflow:hidden;background:var(--n-22b)}
+.flow-grid-cells canvas{display:block;cursor:pointer}
+.flow-grid-now{position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--accent);pointer-events:none}
+.flow-grid-row{position:absolute;left:0;right:0;border:1px solid var(--accent);pointer-events:none}
+.flow-stocks{margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;scroll-margin:90px 0}
+.flow-stocks header{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px 18px;margin-bottom:10px}
+.flow-stocks-tools{display:flex;gap:8px}
+.flow-stocks-tools button{height:32px;min-height:32px;padding:0 12px;font-size:12px}
+.flow-stocks table{width:100%;border-collapse:collapse;font-size:12px}
+.flow-stocks th,.flow-stocks td{padding:7px 9px;border-bottom:1px solid var(--n-29);text-align:left;white-space:nowrap}
+.flow-stocks .num{text-align:right;font-variant-numeric:tabular-nums}
+.flow-stocks td small{color:var(--muted)}
+.flow-stocks .link{min-height:0;height:auto;padding:0;border:0;background:none;color:var(--accent)}
+.flow-mine{margin-left:6px;padding:0 5px;border:1px solid var(--n-50);border-radius:8px}
+.flow-stocks-more{margin-top:10px}
+.flow-time b{white-space:nowrap}
+/* One column: the player right under the picture it moves. */
+@media(max-width:1100px){
+  .flow-panel{display:flex;flex-direction:column}
+  .flow-stage{display:contents}
+  .flow-main,.flow-player{order:1}
+  .flow-stocks{order:2}
+  .flow-rank{order:3;border-left:0;border-top:1px solid var(--line);padding:16px 0 0}
+  .flow-grid{order:4}
+  .flow-panel .source-note{order:5}
+}
+@media(max-width:680px){
+  .flow-panel{padding:16px 12px}
+  .flow-player{position:static;grid-template-columns:minmax(0,1fr)}
+  .flow-keys{justify-content:center}
+  .flow-time>div{flex-wrap:wrap}
+  .flow-time b{order:-1;flex:1 1 100%;text-align:center}
+  .flow-grid-body{grid-template-columns:76px minmax(0,1fr);gap:6px}
+  .flow-grid-names button{font-size:10px}
+  .flow-stocks{padding:12px}
+}

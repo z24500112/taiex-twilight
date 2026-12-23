@@ -14,6 +14,7 @@ import (
 	"time"
 	"twstock/internal/disposition"
 	"twstock/internal/foreigntrust"
+	"twstock/internal/industryflow"
 	"twstock/internal/jobs"
 	"twstock/internal/notify"
 	"twstock/internal/research"
@@ -195,6 +196,12 @@ func TestSitePreview(t *testing.T) {
 	f.sql(t, `UPDATE institutional n SET foreign_buy=n.foreign_buy+k.lots*1000*extract(isodow FROM n.date)::int
 	FROM (VALUES('2317',40),('1101',25),('6488',90),('5483',12),('3008',3)) k(symbol,lots) WHERE n.symbol=k.symbol AND n.date>current_date-45`)
 	if err := foreigntrust.Sync(context.Background(), f.app.S, to, time.Minute); err != nil {
+		t.Fatal(err)
+	}
+	// 資金流向 of the stocks here, in four industries.
+	f.sql(t, `INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) SELECT 'TaiwanStockInfo',s,current_date-30,'flow',jsonb_build_object('industry_category',n),1
+		FROM (VALUES('2330','半導體業'),('6488','半導體業'),('5483','半導體業'),('2317','其他電子業'),('1101','水泥工業'),('1102','水泥工業'),('2603','航運業')) x(s,n) ON CONFLICT DO NOTHING`)
+	if err := industryflow.SyncNow(context.Background(), f.app.S, to, time.Minute); err != nil {
 		t.Fatal(err)
 	}
 	// 處置股: 驗收鴻海 one 第一款 day from disposition (on the exchange's

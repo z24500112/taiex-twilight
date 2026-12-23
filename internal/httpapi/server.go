@@ -15,6 +15,7 @@ import (
 	"sync"
 	"time"
 	"twstock/internal/analysis"
+	"twstock/internal/industry"
 	"twstock/internal/mailer"
 	"twstock/internal/notify"
 	"twstock/internal/pinescreen"
@@ -47,7 +48,7 @@ type Server struct {
 	// daytradeLists keeps the last 當沖 lists built (daytrade.go).
 	daytradeLists daytradeCache
 	// heatIndustries keeps each stock's industry for 熱力圖 (heatmap.go).
-	heatIndustries industryCache
+	heatIndustries industry.Cache
 	// brokerNameList is the exchange's broker list for the 籌碼 tab (broker_chips.go).
 	brokerNameList brokerNameCache
 	// notifySender pushes the 通知設定 test notifications (notify.go).
@@ -252,6 +253,9 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/v1/market-session", s.protect(s.marketSession))
 	mux.HandleFunc("GET /api/v1/realtime/quotes", s.protect(s.realtimeQuotes))
 	mux.HandleFunc("GET /api/v1/realtime/heatmap", s.protect(s.realtimeHeatmap))
+	mux.HandleFunc("GET /api/v1/industry-flow", s.protect(s.industryFlow))
+	mux.HandleFunc("GET /api/v1/industry-flow/today", s.protect(s.industryFlowToday))
+	mux.HandleFunc("GET /api/v1/industry-flow/stocks", s.protect(s.industryFlowStocks))
 	mux.HandleFunc("GET /api/v1/pine-calendar", s.protect(s.pineCalendar))
 	mux.HandleFunc("GET /api/v1/pine-tape/{symbol}", s.protect(s.pineTape))
 	mux.HandleFunc("GET /api/v1/pine-adjustments/{symbol}", s.protect(s.pineAdjustments))

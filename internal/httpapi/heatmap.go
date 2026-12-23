@@ -7,85 +7,12 @@ import (
 	"slices"
 	"sort"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/jackc/pgx/v5"
 	"twstock/internal/provider"
 	"twstock/internal/store"
 )
-
-// The exchanges' lists give many stocks two or three categories, one of them
-// a wide one: 台積電 is both 半導體業 and 電子工業 (250 stocks on 2026-12-23).
-// 熱力圖 groups by the narrow one (user, 2026-12-23).
-var (
-	wideIndustries = map[string]string{"電子工業": "其他電子業", "化學生技醫療": "生技醫療業", "其他": "其他", "創新板股票": "創新板", "創新版股票": "創新板"}
-	// The two markets write the same industry in two ways.
-	industryNames = map[string]string{"其他電子類": "其他電子業", "電子通路類": "電子通路業", "金融業": "金融保險", "觀光事業": "觀光餐旅",
-		"數位雲端類": "數位雲端", "電子商務業": "數位雲端", "綠能環保類": "綠能環保", "居家生活類": "居家生活", "運動休閒類": "運動休閒", "農業科技": "農業科技業"}
-)
-
-// narrowIndustry picks a stock's industry from its categories, newest first.
-func narrowIndustry(categories []string) string {
-	wide := ""
-	for _, c := range categories {
-		c = strings.TrimSpace(c)
-		if c == "" {
-			continue
-		}
-		if name, ok := wideIndustries[c]; ok {
-			if wide == "" || wide == "其他" {
-				wide = name
-			}
-			continue
-		}
-		if name, ok := industryNames[c]; ok {
-			return name
-		}
-		return c
-	}
-	return wide
-}
-
-// industryCache keeps each stock's narrow industry; the lists change a few
-// times a month.
-type industryCache struct {
-	mu   sync.Mutex
-	at   time.Time
-	list map[string]string
-}
-
-const industryCacheFor = time.Hour
-
-func (s *Server) industries(ctx context.Context) (map[string]string, error) {
-	c := &s.heatIndustries
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.list != nil && time.Since(c.at) < industryCacheFor {
-		return c.list, nil
-	}
-	rows, err := s.S.DB.Query(ctx, `SELECT symbol,array_agg(COALESCE(payload->>'industry_category','') ORDER BY date DESC,revision DESC,record_key) FROM dataset_records WHERE dataset='TaiwanStockInfo' GROUP BY symbol`)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	list := map[string]string{}
-	for rows.Next() {
-		var symbol string
-		var categories []string
-		if err := rows.Scan(&symbol, &categories); err != nil {
-			return nil, err
-		}
-		if name := narrowIndustry(categories); name != "" {
-			list[symbol] = name
-		}
-	}
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	c.list, c.at = list, time.Now()
-	return list, nil
-}
 
 // heatmapFields are what 熱力圖 shows of a quote: the page asks for the whole
 // market every ten seconds.
@@ -156,7 +83,7 @@ func (s *Server) realtimeHeatmap(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, "未知面積依據")
 		return
 	}
-	names, e := s.industries(r.Context())
+	names, e := s.heatIndustries.Names(r.Context(), s.S)
 	if e != nil {
 		s.dbError(w, e)
 		return
