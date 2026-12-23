@@ -2,7 +2,12 @@
    ranking beside it; the whole window with 全螢幕. */
 .heat-panel{padding:20px 22px}
 .heat-full{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;overflow:auto;padding:14px 18px}
-.heat-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.heat-top{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px 16px}
+.heat-top>div:first-child{flex:1 1 320px;min-width:0}
+.heat-top .heat-note{color:var(--accent)}
+.heat-day{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.heat-day button{height:34px;min-height:34px;padding:0 10px;font-size:12px;white-space:nowrap}
+.heat-day select{flex:1 1 auto;width:auto;min-width:0;height:34px;min-height:34px;margin:0;padding-block:0;font-size:12px}
 .heat-top h2{margin:0;font-size:17px}
 .heat-top p{margin:5px 0 0;font-size:12px;color:var(--muted)}
 .heat-expand{flex:none;height:34px;padding:0 14px}
@@ -75,4 +80,4 @@
 .heat-card dt{color:var(--muted)}
 .heat-card dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:1180px){.heat-layout{grid-template-columns:minmax(0,1fr)}.heat-rank{border-left:0;padding-left:0}.heat-rank ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 20px;max-height:420px}.heat-rank li+li{border-top:0}.heat-rank li{border-bottom:1px solid var(--line)}}
-@media(max-width:680px){.heat-panel{padding:16px 12px}.heat-controls{gap:10px}.heat-choice{max-width:100%;overflow-x:auto}.heat-find,.heat-find input{width:100%}.heat-find{flex-wrap:wrap}.heat-legend{margin-left:0}}
+@media(max-width:680px){.heat-panel{padding:16px 12px}.heat-day{flex:1 1 100%;flex-wrap:nowrap}.heat-day button{padding:0 8px}.heat-day select{padding-inline:8px 24px}.heat-controls{gap:10px}.heat-choice{max-width:100%;overflow-x:auto}.heat-find,.heat-find input{width:100%}.heat-find{flex-wrap:wrap}.heat-legend{margin-left:0}}

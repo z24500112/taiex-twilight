@@ -14,6 +14,8 @@ const base = 'http://127.0.0.1:8081'
 const out = process.argv[2] || ''
 const exact = name => ({name, exact: true})
 const today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Taipei'}).format(new Date())
+// The days the map keeps: today and the nineteen before.
+const days = Array.from({length: 20}, (_, i) => new Intl.DateTimeFormat('sv-SE', {timeZone: 'Asia/Taipei'}).format(new Date(Date.now() - i * 864e5)))
 const industries = ['半導體業', '電子零組件業', '金融保險', '航運業', '生技醫療業', '鋼鐵工業']
 const quotes = Array.from({length: 420}, (_, i) => {
   const change_rate = i % 7 === 0 ? 0 : (i * 37 % 200 - 100) / 10, previous = 100
@@ -25,13 +27,15 @@ const quotes = Array.from({length: 420}, (_, i) => {
   const browser = await chromium.launch({headless: true, executablePath: process.env.CHART_QA_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'})
   const page = await (await browser.newContext({viewport: {width: 1440, height: 1000}})).newPage()
   const errors = [], asked = []
+  let traded = true // something has today
   page.on('pageerror', e => errors.push(e.message))
   const shot = async name => { if (out) { fs.mkdirSync(out, {recursive: true}); await page.screenshot({path: path.join(out, name + '.png'), fullPage: true}) } }
   await page.route('**/api/v1/realtime/heatmap?*', route => {
     const q = new URL(route.request().url()).searchParams, key = q.get('basis') === 'market_value' ? 'market_value' : 'total_amount'
     asked.push(Object.fromEntries(q))
-    const items = quotes.filter(r => q.get('market') === 'listed' || r.market === q.get('market')).map(r => ({...r, value: r[key]})).sort((a, b) => b.value - a.value)
-    return route.fulfill({json: {items, missing: 2, excluded_count: 3, industries: [], date: today}})
+    const kept = traded ? days : days.slice(1), date = q.get('date') || kept[0]
+    const items = quotes.filter(r => q.get('market') === 'listed' || r.market === q.get('market')).map(r => ({...r, value: r[key], ...(date === today ? {} : {trading_date: date, source_time: null, close: 88, change: 8, change_rate: 10})})).sort((a, b) => b.value - a.value)
+    return route.fulfill({json: {items, missing: 2, excluded_count: 3, industries: [], date, days: kept, today}})
   })
   const enter = async () => {
     await page.goto(base + '/__qa/enter')
@@ -97,11 +101,40 @@ const quotes = Array.from({length: 420}, (_, i) => {
     const red = () => map.locator('[data-symbol="1103"]').evaluate(e => getComputedStyle(e).backgroundColor)
     const wide = await red()
     await panel.getByRole('group', {name: '顏色範圍'}).getByRole('button', exact('±10%')).click()
-    assert.notEqual(await red(), wide)
+    // Four hundred tiles are drawn again: soon after the click.
+    await page.waitForFunction(was => getComputedStyle(document.querySelector('[data-symbol="1103"]')).backgroundColor !== was, wide, {timeout: 3000})
     assert.ok(asked.length - before <= 1, 'these are picked without asking the server')
     await panel.getByRole('group', {name: '面積'}).getByRole('button', exact('市值')).click()
     await page.waitForFunction(() => document.querySelector('.heat-top p').textContent.includes('面積是市值'))
     assert.equal(asked.at(-1).basis, 'market_value')
+
+    // The days before, kept as they closed (user, 2026-12-24).
+    const day = panel.getByRole('group', {name: '顯示哪一天'}), chosen = day.getByRole('combobox')
+    assert.equal(await chosen.locator('option').count(), 20)
+    assert.equal(await chosen.inputValue(), today)
+    assert.equal(await day.getByRole('button', {name: /後一天/}).isDisabled(), true)
+    await day.getByRole('button', {name: /前一天/}).click()
+    await page.waitForFunction(() => document.querySelector('.heat-top p').textContent.includes('正式收盤'))
+    assert.equal(asked.at(-1).date, days[1])
+    assert.equal(await chosen.inputValue(), days[1])
+    assert.equal(await panel.locator('.heat-note').count(), 0)
+    await shot('day-before')
+    await chosen.selectOption(days[19])
+    await page.waitForFunction(day => document.querySelector('.heat-top p').textContent.includes(day.slice(5).replace('-', '/')) || document.querySelector('.heat-top p').textContent.includes(day), days[19])
+    assert.equal(await day.getByRole('button', {name: /前一天/}).isDisabled(), true)
+    await chosen.selectOption(today)
+    await page.waitForFunction(() => document.querySelector('.heat-top p').textContent.includes('行情時間'))
+    assert.equal(asked.at(-1).date, undefined)
+    // Before anything has traded, the trading day before, and says so.
+    traded = false
+    await enter()
+    await panel.locator('.heat-note').getByText(/今天還沒有成交/).waitFor()
+    assert.equal(await chosen.inputValue(), days[1])
+    assert.ok(await map.locator('.heat-tile').count() > 100)
+    await shot('before-open')
+    traded = true
+    await enter()
+    await page.waitForFunction(() => document.querySelector('.heat-top p').textContent.includes('行情時間'))
 
     // The whole window, and a stock from it.
     await panel.getByRole('button', exact('全螢幕')).click()

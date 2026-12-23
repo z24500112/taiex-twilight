@@ -79,7 +79,7 @@ func testSponsorAPI(t *testing.T, s *store.Store, request testRequest) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	for _, path := range []string{"/realtime/quotes", "/realtime/quotes?symbols=2330", "/realtime/heatmap"} {
+	for _, path := range []string{"/realtime/quotes", "/realtime/quotes?symbols=2330"} {
 		code, out = request("GET", path, nil, false, "")
 		if code != 200 || len(out["items"].([]any)) != 0 || out["excluded_count"] != float64(1) || out["date"] != date {
 			t.Fatal("previous day leaked", path, code, out)

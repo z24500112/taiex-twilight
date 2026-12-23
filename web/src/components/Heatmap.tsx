@@ -21,6 +21,7 @@ function Choice<T extends string>({label,tabs,value,onChange}:{label:string;tabs
     {tabs.map(([id,text])=><button key={id} type="button" aria-pressed={value===id} className={value===id?'active':''} onClick={()=>onChange(id)}>{text}</button>)}</div>
 }
 const signed = (v:number|null|undefined) => v==null?'—':formatSigned(v)+'%'
+const weekday = (day:string) => '日一二三四五六'[new Date(day+'T00:00:00Z').getUTCDay()]
 const direction = (v:number|null|undefined) => (v??0)>0?'up':(v??0)<0?'down':''
 
 /** 熱力圖 (user, 2026-12-23: 「優化熱力圖的UIUX」): the market by industry,
@@ -33,9 +34,21 @@ export function HeatmapPage({openStock}:{openStock:(symbol:string)=>void}) {
   const [basis,setBasis]=useStoredChoice('twstock:heat-basis',bases,'amount'),[range,setRange]=useStoredChoice('twstock:heat-range',ranges,'5')
   const [limit,setLimit]=useStoredChoice('twstock:heat-limit',limits,'300'),[rank,setRank]=useStoredChoice('twstock:heat-rank',ranks,'up')
   const [watch,setWatch]=useState(false),[search,setSearch]=useState(''),[industry,setIndustry]=useState(''),[full,setFull]=useState(false)
-  const data=useResource<Row>('/realtime/heatmap?'+new URLSearchParams({market,kind,basis}),10000)
-  const date=useTaipeiDate(), scale=Number(range)
-  const current=useMemo(()=>currentQuotes<HeatRow>((data.data?.items||[]) as HeatRow[],date),[data.data,date])
+  // '' is the newest day: today once something has traded, until then the
+  // trading day before (user, 2026-12-24). The nineteen before it stay as they are.
+  const [asked,setAsked]=useState(''),[pace,setPace]=useState(10000)
+  const data=useResource<Row>('/realtime/heatmap?'+new URLSearchParams({market,kind,basis,...(asked?{date:asked}:{})}),asked?0:pace)
+  const today=useTaipeiDate(), scale=Number(range)
+  const shown=String(data.data?.date||''), live=!!shown&&shown===today
+  useEffect(()=>{if(data.data)setPace(data.data.date===data.data.today?10000:30000)},[data.data])
+  const current=useMemo(()=>{
+    const items=(data.data?.items||[]) as HeatRow[]
+    return data.data?.date===data.data?.today?currentQuotes<HeatRow>(items,shown):items
+  },[data.data,shown])
+  // The list while the next day is read.
+  const [days,setDays]=useState<string[]>([])
+  useEffect(()=>{if(data.data?.days)setDays(data.data.days)},[data.data])
+  const at=Math.max(0,days.indexOf(asked||shown)), pick=(to:number)=>setAsked(to>0?days[to]:'')
   const scope=useMemo(()=>watch?current.filter(r=>r.watched):current,[current,watch])
   const query=search.trim().toLowerCase()
   const found=useMemo(()=>(r:HeatRow)=>!!query&&(r.symbol.toLowerCase().startsWith(query)||r.name.toLowerCase().includes(query)),[query])
@@ -73,7 +86,14 @@ export function HeatmapPage({openStock}:{openStock:(symbol:string)=>void}) {
   const counted=summary.up+summary.flat+summary.down
   return <><LiveStatus/><section className={'panel heat-panel'+(full?' heat-full':'')} aria-label="台股產業熱力圖">
     <div className="heat-top">
-      <div><h2>台股產業熱力圖</h2><p>{summary.at?`行情時間 ${timeText(summary.at)}`:date} · 面積是{basis==='amount'?'今天的成交金額':'市值'}，顏色是今天的漲跌幅</p></div>
+      <div><h2>台股產業熱力圖</h2><p>{live&&summary.at?`行情時間 ${timeText(summary.at)}`:shown?`${dateText(shown)}（週${weekday(shown)}）正式收盤`:'—'} · 面積是{basis==='amount'?'當天的成交金額':'市值'}，顏色是當天的漲跌幅</p>
+        {!live&&!asked&&!!shown&&<p className="heat-note" role="status">今天還沒有成交，先顯示最近一個交易日；開盤有成交後會自動換成今天。</p>}</div>
+      <div className="heat-day" role="group" aria-label="顯示哪一天">
+        <button type="button" disabled={at>=days.length-1} onClick={()=>pick(at+1)}>‹ 前一天</button>
+        <select aria-label="熱力圖日期" value={days[at]||''} onChange={e=>pick(days.indexOf(e.target.value))}>
+          {days.map(d=><option key={d} value={d}>{dateText(d)}（週{weekday(d)}）{d===today?'今天':''}</option>)}</select>
+        <button type="button" disabled={at<=0} onClick={()=>pick(at-1)}>後一天 ›</button>
+      </div>
       <button type="button" className="heat-expand" aria-pressed={full} onClick={()=>setFull(!full)}>{full?'離開全螢幕':'全螢幕'}</button>
     </div>
     <div className="heat-controls">
@@ -101,7 +121,7 @@ export function HeatmapPage({openStock}:{openStock:(symbol:string)=>void}) {
               {ranges.map(([id,text])=><button key={id} type="button" aria-pressed={range===id} className={range===id?'active':''} title={`漲跌 ${id}% 以上用最深的顏色`} onClick={()=>setRange(id)}>{text}</button>)}</div>
           </div>
           <div ref={box}><HeatTiles blocks={blocks} height={size.height} scale={scale} basis={basis} total={open?open.value:total} found={query?found:null}
-            label={open?`${open.name}的即時熱力圖`:'依產業分組的台股即時熱力圖'} onStock={openStock} onIndustry={setIndustry}/></div>
+            label={(open?`${open.name}的`:'依產業分組的台股')+(live?'即時':dateText(shown))+'熱力圖'} onStock={openStock} onIndustry={setIndustry}/></div>
         </div>
         <aside className="heat-rank" aria-label={open?`${open.name}個股排行`:'產業排行'}>
           <div className="heat-rank-head"><h3>{open?'個股排行':'產業排行'}</h3><div role="group" aria-label="排行方式">{ranks.map(([id,text])=><button key={id} type="button" aria-pressed={rank===id} className={rank===id?'active':''} onClick={()=>setRank(id)}>{text}</button>)}</div></div>
@@ -114,9 +134,9 @@ export function HeatmapPage({openStock}:{openStock:(symbol:string)=>void}) {
             </button></li>})}</ol>
         </aside>
       </div>
-    </>:<div className="empty heatmap-empty"><h3>{data.loading?'讀取今天的行情…':watch&&current.length?'自選股今天還沒有行情':'今天還沒有行情'}</h3>
-      <p>{watch&&current.length?'把股票加入自選股後，會在這裡看到它們。':`只顯示 ${dateText(date)} 當天的行情，開盤後會自動出現，不用前一天的代替。`}</p></div>}
-    <p className="source-note">產業漲跌是各股依面積大小加權的平均。{basis==='market_value'?'市值採最新已公布的數字。':''}缺少{basis==='amount'?'成交金額':'市值'}而未畫出 {fmt(data.data?.missing||0)} 檔，已排除不是今天的行情 {fmt(data.data?.excluded_count||0)} 檔。產業依交易所分類，同時列在兩類的取較細的一類。</p>
+    </>:<div className="empty heatmap-empty"><h3>{data.loading?'讀取行情…':watch&&current.length?'自選股這一天沒有行情':'這一天沒有行情'}</h3>
+      <p>{watch&&current.length?'把股票加入自選股後，會在這裡看到它們。':'請選擇其他日期或市場。'}</p></div>}
+    <p className="source-note">產業漲跌是各股依面積大小加權的平均。{basis==='market_value'?'市值採最新已公布的數字。':''}缺少{basis==='amount'?'成交金額':'市值'}而未畫出 {fmt(data.data?.missing||0)} 檔{live?`，已排除不是今天的行情 ${fmt(data.data?.excluded_count||0)} 檔`:'；過去的日期用正式收盤資料，含盤後交易'}。產業依交易所分類，同時列在兩類的取較細的一類。</p>
   </section></>
 }
 

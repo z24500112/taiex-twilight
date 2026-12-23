@@ -437,7 +437,7 @@ func TestSitePreview(t *testing.T) {
 			if _, err := db.Exec(ctx, `UPDATE screening_auto SET last_date=NULL,last_state=''`); err != nil {
 				return err
 			}
-			_, deadline, err := notify.AutoDay(ctx, f.app.S, store.TaipeiNow())
+			day, deadline, err := notify.AutoDay(ctx, f.app.S, store.TaipeiNow())
 			if err != nil {
 				return err
 			}
@@ -446,7 +446,7 @@ func TestSitePreview(t *testing.T) {
 			}
 			if r.URL.Query().Get("missing") != "" {
 				// As if the day's prices had not come, for this look only.
-				if _, err = db.Exec(ctx, `ALTER TABLE prices RENAME TO prices_kept; CREATE VIEW prices AS SELECT * FROM prices_kept WHERE date<(SELECT max(date) FROM prices_kept)`); err != nil {
+				if _, err = db.Exec(ctx, `ALTER TABLE prices RENAME TO prices_kept; CREATE VIEW prices AS SELECT * FROM prices_kept WHERE date<'`+day+`'`); err != nil {
 					return err
 				}
 				defer db.Exec(context.WithoutCancel(ctx), `DROP VIEW prices; ALTER TABLE prices_kept RENAME TO prices`)
