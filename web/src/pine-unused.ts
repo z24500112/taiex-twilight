@@ -1,4 +1,4 @@
-import {pineRequestParameter,pineRequestSite} from './pine-request-expressions'
+import {pineRequestParameter,pineRequestSite,servesPineRequest} from './pine-request-expressions'
 
 // PineTS has already resolved the Pine identifiers and verified the generated
 // JavaScript. Follow the values needed by outputs across both JavaScript
@@ -322,9 +322,14 @@ export function projectPineRequestCapture(ast:Node,site:string,explicitCapture=f
   const sourceScope=scopes.get(root.body)??global
   let target:{parameter:Node; scope:Scope}|undefined
   let ambiguous=false
+  // Next to the copy of a function that leads to the request, the function
+  // itself still serves its other calls.
+  let marked=false
+  const look=(node:Node)=>{marked ||= !!node._stockRequestCapture;if(!marked)children(node,look)}
+  look(root.body)
   function scan(node:Node,scope:Scope,guarded:boolean){
     scope=scopes.get(node)??scope
-    if(guarded&&node.type==='CallExpression'&&requestParameterSite(node,scope)===site){
+    if(guarded&&node.type==='CallExpression'&&(!marked||node._stockRequestCapture)&&requestParameterSite(node,scope)===site){
       if(target)ambiguous=true
       else target={parameter:node,scope}
     }
@@ -638,7 +643,7 @@ function inspectSecurityCalls(block:Node,root:Scope,scopes:Scopes,inventory?:Set
     inventory?.add(key)
     return key
   }
-  function compileDeclaration(declaration:Node,scope:Scope){
+  function compileDeclaration(declaration:Node,scope:Scope,operand:boolean){
     const {id,init}=declaration
     if(id.type!=='Identifier'||!init)return
     const binding=scope.names.get(id.name)?.key
@@ -658,7 +663,9 @@ function inspectSecurityCalls(block:Node,root:Scope,scopes:Scopes,inventory?:Set
     const param=exprBinding&&params.get(exprBinding.key)
     const previous=requests.get(key)
     if(!previous){
-      requests.set(key,{result:id.name,scope,site:param?.arguments[2]})
+      // A request inside another one's expression has no value on the chart
+      // that a later request like it could take.
+      if(!operand)requests.set(key,{result:id.name,scope,site:param?.arguments[2]})
     }else if(method==='security'&&previous.scope===scope){
       declaration.init={type:'Identifier',name:previous.result}
       changed=true
@@ -712,7 +719,7 @@ function inspectSecurityCalls(block:Node,root:Scope,scopes:Scopes,inventory?:Set
       if(statement.type==='VariableDeclaration' && statement.kind==='const'){
         for(const declaration of statement.declarations){
           if(inventory)visitCalls(declaration.init,scope)
-          compileDeclaration(declaration,scope)
+          compileDeclaration(declaration,scope,servesPineRequest(statement))
         }
       }else if(inventory){
         if(statement.type==='ExpressionStatement')visitCalls(statement.expression,scope)

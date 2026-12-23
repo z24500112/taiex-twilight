@@ -693,7 +693,7 @@ export function adaptPineExecution(source:string) {
     // A secondary dataset evaluates its own bars with its own loop clock.
     // Suspend the caller's clock for that build or realtime tail update.
     ['s=t._ltfTruncatedBodies?.[n];return e.runPretranspiled',
-      's=(e.timeframe&&!e.timeframe.endsWith("T")?t._ltfTruncatedBodies?.["time:"+n]:undefined)??t._ltfTruncatedBodies?.[n];return e.runPretranspiled'],
+      's=(e.timeframe&&!e.timeframe.endsWith("T")?t._ltfTruncatedBodies?.["time:"+n]:undefined)??t._ltfTruncatedBodies?.[r]??t._ltfTruncatedBodies?.[n];return e.runPretranspiled'],
     ['return e.runPretranspiled(s??t.transpiledFn,t.inputs)',
       'return t.stockRunSecondary(()=>e.runPretranspiled(s??t.transpiledFn._stockRequestReplay??t.transpiledFn,t.inputs))'],
     ...['Me.pineTS.updateTail(Me.context)','k.pineTS.updateTail(k.context)',

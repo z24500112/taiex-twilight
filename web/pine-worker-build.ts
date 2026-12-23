@@ -550,10 +550,13 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
             replay._ltfSlices=f
           }
           if(d._pineVersion=n,f&&Object.keys(f).length>0){
-            for(const g of Object.values(f)){
+            const finish=g=>{
               g._pineVersion=n;g._stockRequestExpressions=d._stockRequestExpressions;g._stockRequestNeeds=d._stockRequestNeeds;g._stockRequestLastBar=d._stockRequestLastBar;g._ltfSlices=f;
-              if(replay)g._stockRequestReplay=replay
-            }
+              if(replay)g._stockRequestReplay=replay;
+              return g
+            };
+            for(const g of Object.values(f))finish(g);
+            Object.defineProperty(f,"stockFinish",{value:finish});
             d._ltfSlices=f
           }`)
         for(const [site,replacement] of [
@@ -576,11 +579,25 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
                  e["time:"+o]=new Function("", "var _r = "+stockAddStringChecks(Uo(isolated),version)+"\\n; return _r;")();
                }
              }
+             // One program for each way of calls that leads to the request, on
+             // which the conditions around it do not count. The first is
+             // compiled now, the others when the script gets there.
+             const ways=version!==null&&globalThis.stockPineRequestSlices(r.body,s);
+             if(ways){
+               const build=way=>GN(r,way.body,o,version,way.straightened);
+               e[o]=build(ways[0]);
+               if(ways.length>1)for(const way of ways)Object.defineProperty(e,way.key,{configurable:true,get(){
+                 const value=way===ways[0]?e[o]:e.stockFinish(build(way));
+                 Object.defineProperty(e,way.key,{configurable:true,value});
+                 return value;
+               }});
+               continue;
+             }
              const l=a.some(h=>Wa(h));`],
-          ['function GN(t,e){const i=', 'function GN(t,e,site,version){const i='],
+          ['function GN(t,e){const i=', 'function GN(t,e,site,version,straightened){const i='],
           ['},r=`var _r = ${Uo(i)}',`};const slice=structuredClone(i);
             globalThis.stockRemoveUnusedPineCode(slice,site);
-            if(globalThis.stockProjectPineRequestCapture(slice,site))QN(slice);
+            if(globalThis.stockProjectPineRequestCapture(slice,site,straightened))QN(slice);
             const code=Uo(slice);
             const r=\`var _r = \${version===null?code:stockAddStringChecks(code,version)}`],
           ['const u=GN(r,c);e[o]=u','const u=GN(r,c,o,version);e[o]=u'],

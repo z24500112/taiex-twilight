@@ -1,6 +1,6 @@
 import { PineTS, type Context, type IProvider, type Kline } from 'pinets'
 import {createPineClock} from './pine-clock'
-import {noteUnreadData} from './pine-request-reuse'
+import {dropNestedRequests,noteUnreadData} from './pine-request-reuse'
 import {projectExplicitSession} from './pine-session-clock'
 import {createRequestHistory,requestHistoryDepth} from './pine-request-history'
 import {tickRange} from './pine-tick-range'
@@ -832,6 +832,7 @@ export function installPineRequests(fetchEvents:EventLookup,clock:ReturnType<typ
     resetRequestHistory:history.reset,
     hasPending:()=>pending.size>0||history.pending(),
     async hydrate() {
+      if(history.pending())dropNestedRequests()
       history.acknowledge()
       await Promise.all(Array.from(pending,loadDataset))
     },
