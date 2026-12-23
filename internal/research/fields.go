@@ -150,7 +150,7 @@ func init() {
 		}
 		if f.Frequency == "published" {
 			f.StockOnly = true
-			f.Availability = "必須有可驗證公告時間；缺少證據時為未知，禁止正式回測"
+			f.Availability = "依法定申報期限取值：月營收自次月 10 日、季報自 5/15、8/14、11/14、年報自次年 3/31 起（金融業第一至三季為 5/30、8/31、11/29）；本站更早取得的自取得日起。財報更正後以最新數字計算"
 		}
 		if f.ID == "industry" {
 			f.Availability = "必須有歷史有效期間證據，不以目前產業回填"

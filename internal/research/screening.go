@@ -431,7 +431,7 @@ func screenEvaluate(d ScreenDefinition, input Input, date string, intraday bool)
 			}
 			reason := name + "：" + operandMissingReason(bars, k, o)
 			if f.Frequency == "published" {
-				reason = f.Name + "：缺少指定日期前可驗證的公告資料"
+				reason = f.Name + "：到這一天還沒有已公開的資料"
 			}
 			if !f.Implemented {
 				reason = f.Name + "：尚未完成資料介接"

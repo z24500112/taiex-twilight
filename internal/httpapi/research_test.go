@@ -153,10 +153,10 @@ func testResearchAPI(t *testing.T, s *store.Store, request testRequest) {
 	if code != 200 || out["total"] != float64(0) {
 		t.Fatal("job filter", code, out)
 	}
-	t.Run("publication evidence prevents lookahead and revision mismatch", func(t *testing.T) {
+	t.Run("before research-v20 publication evidence alone counts, for its revision", func(t *testing.T) {
 		exec(`INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockFinancialStatements','9796','2026-06-30','EPS','{"type":"EPS","value":7}',1);`)
 		inst := research.Instrument{Symbol: "9796", Market: "twse", Kind: "stock"}
-		input, e := research.Load(ctx, s, d, inst, "2026-10-16", "2026-10-20")
+		input, e := research.LoadVersion(ctx, s, d, inst, "2026-10-16", "2026-10-20", research.IntradayConditionsEngineVersion)
 		if e != nil {
 			t.Fatal(e)
 		}
@@ -164,7 +164,7 @@ func testResearchAPI(t *testing.T, s *store.Store, request testRequest) {
 			t.Fatal("report period was used as publication date")
 		}
 		exec(`INSERT INTO research_publications(dataset,symbol,period,record_key,published_at,available_at,source_url,evidence,revision) VALUES('TaiwanStockFinancialStatements','9796','2026-06-30','EPS','2026-10-18T18:00:00+08:00','2026-10-19T09:00:00+08:00','https://mops.twse.com.tw/','{"test_fixture":true}',1);`)
-		input, e = research.Load(ctx, s, d, inst, "2026-10-16", "2026-10-20")
+		input, e = research.LoadVersion(ctx, s, d, inst, "2026-10-16", "2026-10-20", research.IntradayConditionsEngineVersion)
 		if e != nil {
 			t.Fatal(e)
 		}
@@ -177,7 +177,7 @@ func testResearchAPI(t *testing.T, s *store.Store, request testRequest) {
 			}
 		}
 		exec(`UPDATE dataset_records SET revision=2,payload='{"type":"EPS","value":9}' WHERE symbol='9796' AND dataset='TaiwanStockFinancialStatements';`)
-		input, e = research.Load(ctx, s, d, inst, "2026-10-16", "2026-10-20")
+		input, e = research.LoadVersion(ctx, s, d, inst, "2026-10-16", "2026-10-20", research.IntradayConditionsEngineVersion)
 		if e != nil {
 			t.Fatal(e)
 		}

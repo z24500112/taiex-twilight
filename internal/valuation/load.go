@@ -103,7 +103,7 @@ func Periods(income, balance, cash []Statement) []Period {
 // statementRows reads one statement's lines. A report counts from its filing
 // deadline, or from the day the site had it when that came first: the
 // provider states no publication time.
-func statementRows(ctx context.Context, db Querier, symbol, dataset string, types []string) ([]Statement, error) {
+func statementRows(ctx context.Context, db Querier, symbol, dataset string, types []string, finance bool) ([]Statement, error) {
 	rows, err := db.Query(ctx, `SELECT DISTINCT ON (date,payload->>'type') date::text,payload->>'type',(payload->>'value')::double precision,
  (fetched_at AT TIME ZONE 'Asia/Taipei')::date::text FROM dataset_records
  WHERE dataset=$1 AND symbol=$2 AND payload->>'type'=ANY($3) AND jsonb_typeof(payload->'value')='number'
@@ -114,7 +114,7 @@ func statementRows(ctx context.Context, db Querier, symbol, dataset string, type
 	return pgx.CollectRows(rows, func(row pgx.CollectableRow) (Statement, error) {
 		var s Statement
 		err := row.Scan(&s.End, &s.Type, &s.Value, &s.Visible)
-		s.Visible = min(s.Visible, FilingDeadline(s.End))
+		s.Visible = min(s.Visible, FilingDeadline(s.End, finance))
 		return s, err
 	})
 }
@@ -131,15 +131,15 @@ func load(ctx context.Context, db Querier, symbol, first, day string) (*Company,
 		symbol).Scan(&c.Industry, &c.Issued); err != nil {
 		return nil, err
 	}
-	income, err := statementRows(ctx, db, symbol, "TaiwanStockFinancialStatements", incomeTypes)
+	income, err := statementRows(ctx, db, symbol, "TaiwanStockFinancialStatements", incomeTypes, isFinance(c.Industry))
 	if err != nil {
 		return nil, err
 	}
-	balance, err := statementRows(ctx, db, symbol, "TaiwanStockBalanceSheet", balanceTypes)
+	balance, err := statementRows(ctx, db, symbol, "TaiwanStockBalanceSheet", balanceTypes, isFinance(c.Industry))
 	if err != nil {
 		return nil, err
 	}
-	cash, err := statementRows(ctx, db, symbol, "TaiwanStockCashFlowsStatement", cashTypes)
+	cash, err := statementRows(ctx, db, symbol, "TaiwanStockCashFlowsStatement", cashTypes, isFinance(c.Industry))
 	if err != nil {
 		return nil, err
 	}

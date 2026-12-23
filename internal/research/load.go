@@ -305,7 +305,13 @@ func load(ctx context.Context, s *store.Store, src loadSource, d Definition, ins
 			}
 		}
 	}
-	if !screen || needsPublications(d) {
+	if filingDeadlines(version) {
+		if needsPublications(d) {
+			if e = applyFilings(ctx, src, &input); e != nil {
+				return input, e
+			}
+		}
+	} else if !screen || needsPublications(d) {
 		if e = applyPublications(ctx, src, &input); e != nil {
 			return input, e
 		}

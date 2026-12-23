@@ -57,6 +57,7 @@ func (rowSource) datasetRecords(context.Context, string, string, []string) ([]ma
 }
 func (rowSource) instrumentEvents(context.Context, string) ([]map[string]any, error) { return nil, nil }
 func (rowSource) publications(context.Context, string) ([]map[string]any, error)     { return nil, nil }
+func (rowSource) filings(context.Context, string) ([]map[string]any, error)          { return nil, nil }
 func (rowSource) indexCloses(context.Context, string, string) ([]indexClose, error) {
 	return nil, nil
 }

@@ -45,7 +45,7 @@ func (m made) company() *Company {
 		}
 		tax := math.Max(0, preTax*0.2)
 		net := preTax - tax
-		p := Period{End: day, Months: m.months, Visible: FilingDeadline(day), EPS: ptr(net / shares), Revenue: ptr(revenue), Gross: ptr(revenue * 0.4), Operating: ptr(operating),
+		p := Period{End: day, Months: m.months, Visible: FilingDeadline(day, false), EPS: ptr(net / shares), Revenue: ptr(revenue), Gross: ptr(revenue * 0.4), Operating: ptr(operating),
 			PreTax: ptr(preTax), Tax: ptr(tax), AfterTax: ptr(net), Net: ptr(net), Equity: ptr(2e9), Liabilities: ptr(1e9), Assets: ptr(3e9), OperatingCash: ptr(net)}
 		if m.noProfit {
 			p.Operating, p.Gross = nil, nil
@@ -240,7 +240,7 @@ func TestConsensus(t *testing.T) {
 
 func TestPeriods(t *testing.T) {
 	line := func(end string, value float64) Statement {
-		return Statement{end, "Revenue", FilingDeadline(end), value}
+		return Statement{end, "Revenue", FilingDeadline(end, false), value}
 	}
 	months := func(ends ...string) (out []int) {
 		var rows []Statement
@@ -265,7 +265,7 @@ func TestPeriods(t *testing.T) {
 		}
 	}
 	// The cash flow statement is year to date.
-	flow := func(end string, v float64) Statement { return Statement{end, cashTypes[0], FilingDeadline(end), v} }
+	flow := func(end string, v float64) Statement { return Statement{end, cashTypes[0], FilingDeadline(end, false), v} }
 	p := Periods([]Statement{line("2024-03-31", 1), line("2024-06-30", 1)}, nil, []Statement{flow("2024-03-31", 5), flow("2024-06-30", 12)})
 	near(t, "first quarter", p[0].OperatingCash, 5)
 	near(t, "second quarter", p[1].OperatingCash, 7)
@@ -273,7 +273,7 @@ func TestPeriods(t *testing.T) {
 
 func TestDates(t *testing.T) {
 	for end, want := range map[string]string{"2026-03-31": "2026-05-15", "2026-06-30": "2026-08-14", "2026-09-30": "2026-11-14", "2025-12-31": "2026-03-31"} {
-		if got := FilingDeadline(end); got != want {
+		if got := FilingDeadline(end, false); got != want {
 			t.Error(end, got)
 		}
 	}
@@ -289,5 +289,19 @@ func TestDividends(t *testing.T) {
 	got := Dividends([]Declaration{{"113年第3季", 4.5, 0, ""}, {"113年第4季", 4.5, 0, ""}, {"114年第1季", 5, 0, ""}, {"112年", 2, 0.5, ""}, {"114年前半年度", 1, 0, ""}, {"不適用", 9, 0, ""}})
 	if s := fmt.Sprint(got); s != "[{2023 2 0.5 true} {2024 9 0 true} {2025 6 0 false}]" {
 		t.Error(s)
+	}
+}
+
+func TestFilingDeadline(t *testing.T) {
+	for _, c := range []struct {
+		end              string
+		company, finance string
+	}{{"2025-03-31", "2025-05-15", "2025-05-30"}, {"2025-06-30", "2025-08-14", "2025-08-31"}, {"2025-09-30", "2025-11-14", "2025-11-29"}, {"2025-12-31", "2026-03-31", "2026-03-31"}, {"", "", ""}} {
+		if a, b := FilingDeadline(c.end, false), FilingDeadline(c.end, true); a != c.company || b != c.finance {
+			t.Error(c.end, a, b)
+		}
+	}
+	if d := RevenueDeadline(2025*12 + 11); d != "2026-01-10" {
+		t.Error(d)
 	}
 }

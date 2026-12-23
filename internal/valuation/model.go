@@ -150,8 +150,10 @@ func monthIndex(day string) int {
 
 // FilingDeadline is the day by which a period's report must be public: annual
 // reports by March 31, the first three quarters by May 15, August 14 and
-// November 14.
-func FilingDeadline(end string) string {
+// November 14. A financial company has until May 30, August 31 and November
+// 29: financial holding companies have two weeks more for the first and the
+// third quarter, all of them until the end of August for the second.
+func FilingDeadline(end string, finance bool) string {
 	t, err := time.Parse(time.DateOnly, end)
 	if err != nil {
 		return ""
@@ -160,10 +162,19 @@ func FilingDeadline(end string) string {
 	switch t.Month() {
 	case time.March:
 		month, day, year = time.May, 15, t.Year()
+		if finance {
+			day = 30
+		}
 	case time.June:
 		month, day, year = time.August, 14, t.Year()
+		if finance {
+			day = 31
+		}
 	case time.September:
 		month, day, year = time.November, 14, t.Year()
+		if finance {
+			day = 29
+		}
 	}
 	return time.Date(year, month, day, 0, 0, 0, 0, time.UTC).Format(time.DateOnly)
 }

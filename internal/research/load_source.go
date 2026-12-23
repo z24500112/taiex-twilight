@@ -26,6 +26,7 @@ type loadSource interface {
 	datasetRecords(ctx context.Context, symbol, end string, datasets []string) ([]map[string]any, error)
 	instrumentEvents(ctx context.Context, symbol string) ([]map[string]any, error)
 	publications(ctx context.Context, symbol string) ([]map[string]any, error)
+	filings(ctx context.Context, symbol string) ([]map[string]any, error)
 	// indexCloses is an index's official daily closes up to end, in order.
 	indexCloses(ctx context.Context, product, end string) ([]indexClose, error)
 }
@@ -112,6 +113,25 @@ func (d dbSource) publications(ctx context.Context, symbol string) ([]map[string
 	return d.s.JSON(ctx, publicationsSQL, symbol)
 }
 
+// filingTypes are the statement lines the fields are made of.
+const filingTypes = `'EPS','Revenue','GrossProfit','OperatingIncome','IncomeAfterTaxes','IncomeAfterTax','TotalAssets','Liabilities','Equity','CashFlowsFromOperatingActivities'`
+
+// filingsSQL are a stock's monthly revenue and statement lines as they are
+// now, each with the day the site had it; finance is a company whose
+// quarterly reports are due later. Evidence of the announcement, where there
+// is some for the figure, is when it counts from.
+const filingsSQL = `SELECT jsonb_build_object('dataset',r.dataset,'date',r.date,'payload',r.payload,'finance',i.industry LIKE '%金融%','evidence',p.available_at,
+ 'known',CASE WHEN r.dataset='TaiwanStockMonthRevenue' THEN NULLIF(r.payload->>'create_time','') ELSE (r.fetched_at AT TIME ZONE 'Asia/Taipei')::date::text END)
+ FROM (SELECT DISTINCT ON (dataset,date,record_key) dataset,symbol,date,record_key,revision,payload,fetched_at FROM dataset_records WHERE symbol=$1
+  AND (dataset='TaiwanStockMonthRevenue' OR dataset IN ('TaiwanStockFinancialStatements','TaiwanStockBalanceSheet','TaiwanStockCashFlowsStatement') AND payload->>'type' IN (` + filingTypes + `))
+  ORDER BY dataset,date,record_key,revision DESC) r
+ JOIN instruments i ON i.symbol=r.symbol LEFT JOIN research_publications p ON p.dataset=r.dataset AND p.symbol=r.symbol AND p.period=r.date AND p.record_key=r.record_key AND p.revision=r.revision AND p.available_at>=p.published_at AND p.source_url<>''
+ ORDER BY r.date,r.record_key`
+
+func (d dbSource) filings(ctx context.Context, symbol string) ([]map[string]any, error) {
+	return d.s.JSON(ctx, filingsSQL, symbol)
+}
+
 // cachedRows are the JSON rows of one query, undecoded, with each row's date.
 // Each answer decodes them afresh, so no two dates share a map.
 type cachedRows struct {
@@ -184,6 +204,7 @@ type screenCache struct {
 	records   *cachedRows
 	events    *cachedRows
 	pubs      *cachedRows
+	filed     *cachedRows
 	indices   map[string][]indexClose
 }
 
@@ -319,6 +340,20 @@ func (c *screenCache) instrumentEvents(ctx context.Context, symbol string) ([]ma
 		c.events = rows
 	}
 	return c.events.all()
+}
+
+func (c *screenCache) filings(ctx context.Context, symbol string) ([]map[string]any, error) {
+	if symbol != c.symbol {
+		return c.db.filings(ctx, symbol)
+	}
+	if c.filed == nil {
+		rows, err := c.db.rawUndated(ctx, filingsSQL, symbol)
+		if err != nil {
+			return nil, err
+		}
+		c.filed = rows
+	}
+	return c.filed.all()
 }
 
 func (c *screenCache) publications(ctx context.Context, symbol string) ([]map[string]any, error) {

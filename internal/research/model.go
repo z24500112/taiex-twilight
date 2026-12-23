@@ -7,12 +7,19 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v19 a
+// EngineVersion is the current research engine. From research-v20 monthly
+// revenue and the statements' figures count from the day by which they must
+// be filed, or from the day the site had them when that came first
+// (applyFilings; user, 2026-12-23). Before, only those with evidence of their
+// announcement counted, and there was none.
+const EngineVersion = "research-v20-filing-deadlines"
+
+// From research-v19 a
 // short or swing strategy's conditions may read the 盤中價 fields at a time
 // of the day (intraday-fields-v1): such a condition is judged at that time,
 // every other field from the trading day before, and its order fills at the
 // next minute with a trade, the official minute K's open.
-const EngineVersion = "research-v19-intraday-conditions"
+const IntradayConditionsEngineVersion = "research-v19-intraday-conditions"
 
 // From research-v18 a
 // condition may read the market: the TAIEX's and the TPEx index's official

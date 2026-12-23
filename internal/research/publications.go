@@ -1,10 +1,14 @@
 package research
 
 import (
+	"cmp"
 	"context"
 	"fmt"
+	"slices"
 	"sort"
 	"time"
+
+	"twstock/internal/valuation"
 )
 
 // The rows come from publicationsSQL: only those attached to independently
@@ -15,6 +19,63 @@ func applyPublications(ctx context.Context, src loadSource, in *Input) error {
 		return e
 	}
 	in.Sources = append(in.Sources, rows...)
+	return announced(in, rows)
+}
+
+// applyFilings gives the days the figures their company had to have filed by
+// then: monthly revenue by the 10th of the month after, reports by their
+// deadlines, a financial company's by its later ones. A figure the site had
+// earlier counts from that day, as on the stock page's 估值; one with evidence
+// of its announcement from that. The figures are the latest filed: a
+// restated one stands for the one it replaced.
+func applyFilings(ctx context.Context, src loadSource, in *Input) error {
+	rows, err := src.filings(ctx, in.Instrument.Symbol)
+	if err != nil {
+		return err
+	}
+	for _, r := range rows {
+		// Financial companies' reports name the profit after tax their own way.
+		if p, _ := r["payload"].(map[string]any); text(p["type"]) == "IncomeAfterTax" {
+			p["type"] = "IncomeAfterTaxes"
+		}
+		if at := text(r["evidence"]); at != "" {
+			r["available_at"], r["basis"] = at, "announcement"
+			continue
+		}
+		day, basis := "", "filing_deadline"
+		if p, _ := r["payload"].(map[string]any); text(r["dataset"]) == "TaiwanStockMonthRevenue" {
+			day = valuation.RevenueDeadline(int(number(p["revenue_year"]))*12 + int(number(p["revenue_month"])) - 1)
+		} else {
+			day = valuation.FilingDeadline(text(r["date"]), r["finance"] == true)
+		}
+		if known := text(r["known"]); len(known) >= 10 && known[:10] < day {
+			day, basis = known[:10], "received"
+		}
+		if !validDate(day) {
+			continue
+		}
+		r["available_at"], r["basis"] = day+"T00:00:00+08:00", basis
+	}
+	slices.SortStableFunc(rows, func(a, b map[string]any) int { return cmp.Compare(text(a["available_at"]), text(b["available_at"])) })
+	// What the days up to the last one rest on: each period of each report
+	// once, with when and why it counts from then.
+	if n := len(in.Daily); n > 0 {
+		seen := map[string]bool{}
+		for _, r := range rows {
+			at := text(r["available_at"])
+			key := text(r["dataset"]) + " " + text(r["date"])
+			if at == "" || at[:10] > in.Daily[n-1].Date || seen[key] {
+				continue
+			}
+			seen[key] = true
+			in.Sources = append(in.Sources, map[string]any{"dataset": r["dataset"], "date": r["date"], "record_key": r["date"], "available_at": at, "basis": r["basis"]})
+		}
+	}
+	return announced(in, rows)
+}
+
+// announced fills the days' fields from rows in the order they came out.
+func announced(in *Input, rows []map[string]any) error {
 	periods := map[string]map[string]map[string]float64{}
 	cursor := 0
 	for i := range in.Daily {

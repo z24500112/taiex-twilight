@@ -149,12 +149,12 @@ func InspectVersion(ctx context.Context, s *store.Store, d Definition, start, en
 		field, _ := FieldByID(f)
 		if field.Frequency == "published" {
 			var count int
-			e = s.DB.QueryRow(ctx, `SELECT count(*) FROM research_publications WHERE dataset=$1 AND symbol=ANY($2) AND available_at<=$3::date+interval '1 day'`, FieldDataset[f], symbols, end).Scan(&count)
+			e = s.DB.QueryRow(ctx, `SELECT count(*) FROM dataset_records WHERE dataset=$1 AND symbol=ANY($2) AND date<=$3::date`, FieldDataset[f], symbols, end).Scan(&count)
 			if e != nil {
 				return out, e
 			}
 			if count == 0 {
-				out.Missing = append(out.Missing, Missing{Dataset: FieldDataset[f], Reason: field.Name + "缺可驗證公告證據，無法正式回測"})
+				out.Missing = append(out.Missing, Missing{Dataset: FieldDataset[f], Reason: field.Name + "沒有財報或營收資料，無法回測"})
 			}
 		}
 		if f == "industry" {

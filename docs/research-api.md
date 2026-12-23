@@ -661,3 +661,15 @@ A short or swing strategy's entry, exit, take-profit, stop-loss, hold and add co
 - The preflight lists the traded stock-days whose official minute K is absent (downloadable) or has quiet minutes not yet certified, and warns when the range starts before the stocks' first minute day. The minute K covers 2026; 2021-12..2025-12 is being backfilled after the chip history.
 
 Versions before research-v19 judge every condition at the close; their results do not change.
+
+### Announced figures count from their filing deadline (research-v20-filing-deadlines)
+
+Monthly revenue (月營收 and its 月增率／年增率) and the statements' figures (每股盈餘, the three margins, ROE, ROA, 負債比率, 營業現金流) used to count only with evidence of their announcement in `research_publications`. That table never had a row, so a condition that read one of them was unknown for every stock (user, 2026-12-23: 「可以，改成依法定申報期限取值」).
+
+- From research-v20 a figure counts from the day by which it must be filed: monthly revenue on the 10th of the month after; the first three quarters' reports on May 15, August 14 and November 14 (financial companies May 30, August 31 and November 29); annual reports on March 31.
+- A figure the site had earlier counts from that day (revenue: FinMind's `create_time`; reports: when they were imported), as on the stock page's 估值. One with a row in `research_publications` counts from its `available_at`.
+- The figures are the latest filed. A report restated later stands for the one it replaced, in earlier days too: the provider keeps no earlier version.
+- 月營收年增率 compares the same month a year before, the statements' figures are the latest quarter's; an intraday or live condition reads the trading day before, as for every daily field.
+- The preflight reports a field as missing only when none of the stocks has any of its data.
+
+Backtests and screenings of earlier versions keep their results: those versions still count evidence alone.
