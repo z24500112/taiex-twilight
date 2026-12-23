@@ -445,7 +445,7 @@ func main() {
 			host := func() *pinescreen.Pair { return pinenotify.NewHost(ctx, s, node, dir) }
 			if _, hash := pinenotify.FindRust(dir); hash != "" {
 				w.Rust = hash
-				log.Printf("pine notify: Rust engine %.12s for the scripts approved for it", hash)
+				log.Printf("pine notify: Rust engine %.12s installed", hash)
 			}
 			parallel, _ := strconv.Atoi(env("PINE_NOTIFY_PARALLEL", "4"))
 			for range min(max(parallel, 1), 16) {

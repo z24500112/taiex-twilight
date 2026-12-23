@@ -610,7 +610,7 @@ COPY --from=frontend /src/dist /app/web/dist
 COPY --from=frontend /usr/local/bin/node /usr/local/bin/node
 # The Pine script notifications run it from here in every build.
 COPY --from=frontend /src/pine-server /app/pine
-# It calculates the scripts it is approved for (settings, 'pine-rust-engine').
+# It calculates them when an administrator chooses it (設定 › 腳本通知引擎).
 COPY --from=pine-rust /src/target/release/pine-host /app/pine/pine-host
 USER 10001:10001
 ENV DATA_DIR=/var/lib/twstock WEB_DIR=/app/web/dist PINE_DIR=/app/pine

@@ -18,7 +18,7 @@ const out = process.argv[2] || ''
   page.on('pageerror', e => errors.push(e.message))
   const panel = page.locator('section.pine-engine')
   const shot = async name => { if (out) { fs.mkdirSync(out, {recursive: true}); await panel.screenshot({path: path.join(out, name + '.png')}) } }
-  const kept = () => page.evaluate(async () => (await (await fetch('/api/v1/admin/pine-engine')).json()).mode)
+  const kept = () => page.evaluate(async () => (await (await fetch('/api/v1/admin/pine-engine')).json()).engine)
   const choose = name => panel.getByRole('radio', {name}).check()
   const save = panel.getByRole('button', {name: '儲存設定'})
   // The menu keeps its groups folded.
@@ -32,37 +32,32 @@ const out = process.argv[2] || ''
     await page.locator('.topbar').waitFor()
     await go('管理與設定', '設定')
     await panel.waitFor()
-    await page.waitForFunction(() => document.querySelector('.pine-engine input:checked')?.value === 'auto')
+    await page.waitForFunction(() => document.querySelector('.pine-engine input:checked')?.value === 'javascript')
     assert.equal(await save.isDisabled(), true) // nothing to save
     await panel.getByText('目前使用').waitFor()
-    await shot('auto')
+    await shot('first')
 
-    await choose(/只用原本的引擎/)
-    await save.click()
-    await page.getByText('腳本通知引擎已儲存，從下一檔股票開始生效').waitFor()
-    assert.equal(await kept(), 'javascript')
-    assert.match(await panel.locator('label.selected').innerText(), /只用原本的引擎\s*目前使用/)
-    await panel.getByText(/上次變更/).waitFor()
-
-    // A refusal is told in the form, and the choice in use stays marked.
+    // A refusal is told in the form, and the engine in use stays marked.
     await page.route('**/api/v1/admin/pine-engine', route => route.request().method() === 'PUT' ? route.fulfill({status: 500, json: {error: '資料庫忙碌'}}) : route.continue())
-    await choose(/全部優先用 Rust/)
+    await choose(/Rust 引擎/)
     await save.click()
     await panel.getByRole('alert').getByText('沒有儲存：資料庫忙碌').waitFor()
     assert.equal(await kept(), 'javascript')
     await page.unroute('**/api/v1/admin/pine-engine')
     await save.click()
-    await page.waitForFunction(() => document.querySelector('.pine-engine label.selected em'))
+    await page.getByText('腳本通知引擎已儲存，從下一檔股票開始生效').waitFor()
     assert.equal(await kept(), 'rust')
     assert.equal(await panel.getByRole('alert').count(), 0)
+    assert.match(await panel.locator('label.selected').innerText(), /Rust 引擎\s*目前使用/)
+    await panel.getByText(/上次變更/).waitFor()
 
     // With the service up and a finished run.
-    await page.route('**/api/v1/admin/pine-engine', route => route.fulfill({json: {mode: 'auto', updated_at: '2026-12-24T01:00:00Z', alive: true, rust: '70bd5dd3133c',
-      scripts: {total: 5, enabled: 1, compared: 3, enabled_compared: 1}, last: {date: '2026-12-24', started_at: '2026-12-24T09:41:00Z', completed_at: '2026-12-24T10:52:00Z', done: 1995, rust: 1994}}}))
+    await page.route('**/api/v1/admin/pine-engine', route => route.fulfill({json: {engine: 'rust', updated_at: '2026-12-24T01:00:00Z', alive: true, installed: true,
+      last: {date: '2026-12-24', started_at: '2026-12-24T09:41:00Z', completed_at: '2026-12-24T10:52:00Z', done: 1995, rust: 1994}}}))
     await go('管理與設定', '會員管理')
     await go('管理與設定', '設定')
-    await panel.getByText('2026-12-24：1,995 檔，1,994 檔用 Rust、1 檔用原本的引擎，共 1 小時 11 分鐘').waitFor()
-    await panel.getByText('1 支，其中 1 支已比對相同').waitFor()
+    await panel.getByText('最近一次全市場執行 2026-12-24：1,995 檔，1,994 檔用 Rust 引擎，共 1 小時 11 分鐘').waitFor()
+    assert.equal(await panel.getByText(/沒有回應|沒有安裝/).count(), 0)
     await shot('running')
     await page.emulateMedia({colorScheme: 'light'})
     await page.setViewportSize({width: 390, height: 800})

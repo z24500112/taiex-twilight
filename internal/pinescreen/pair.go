@@ -2,22 +2,20 @@ package pinescreen
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"log"
 	"sync"
 )
 
-// Pair runs a script in the Rust engine where that engine is approved for
-// it, and in the JavaScript engine otherwise. What the Rust engine does not
+// Pair runs scripts in the Rust engine where that engine is chosen, and in
+// the JavaScript engine otherwise. What the Rust engine does not
 // finish — a script it does not support yet, one that fails, a process that
 // ends — is calculated again by the JavaScript engine, whose answer counts.
 type Pair struct {
 	*Host
 	// Rust is a Host with an Engine; nil leaves everything to the other.
 	Rust *Host
-	// Approved tells whether a source runs in the Rust engine.
-	Approved func(ctx context.Context, source string) bool
+	// UseRust tells whether it is the one chosen.
+	UseRust func(ctx context.Context) bool
 
 	mu   sync.Mutex
 	last *Host
@@ -25,7 +23,7 @@ type Pair struct {
 
 // Run calculates one stock.
 func (p *Pair) Run(ctx context.Context, job Job, read Reader) (Result, error) {
-	if p.Rust != nil && p.Approved != nil && p.Approved(ctx, job.Source) {
+	if p.Rust != nil && p.UseRust != nil && p.UseRust(ctx) {
 		result, err := p.Rust.Run(ctx, job, read)
 		if ctx.Err() != nil {
 			return Result{}, ctx.Err()
@@ -72,10 +70,4 @@ func (p *Pair) Close() {
 	if p.Rust != nil {
 		p.Rust.Close()
 	}
-}
-
-// SourceHash names a script without its text.
-func SourceHash(source string) string {
-	sum := sha256.Sum256([]byte(source))
-	return hex.EncodeToString(sum[:])
 }

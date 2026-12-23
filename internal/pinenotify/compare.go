@@ -88,7 +88,7 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 			targets = append(targets, t)
 		}
 	}
-	fmt.Fprintf(c.Out, "run %d of %s, %d stocks, Rust engine %.12s, script %.12s, %d at once\n", runID, run.Date, len(targets), hash, pinescreen.SourceHash(run.Source), c.Parallel)
+	fmt.Fprintf(c.Out, "run %d of %s, %d stocks, Rust engine %.12s, %d at once\n", runID, run.Date, len(targets), hash, c.Parallel)
 
 	work := make(chan Target)
 	done := make(chan compared)

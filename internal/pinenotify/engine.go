@@ -18,46 +18,37 @@ import (
 const RustEngine = "pine-host"
 
 // EngineSetting is the row of settings that says which Pine engine calculates
-// the notifications:
-//
-//   - mode: "auto" (the scripts compared with the JavaScript engine run in
-//     the Rust engine, the others in the JavaScript engine), "javascript" (all
-//     in the JavaScript engine) or "rust" (all tried in the Rust engine
-//     first). An administrator's choice; none is "auto".
-//   - engine and scripts: the build of the Rust engine (its sha256) and the
-//     scripts (theirs) it gave the same results for, stock by stock. A new
-//     build or an edited script waits to be compared again.
-const EngineSetting = "pine-rust-engine"
+// the notifications, {"engine":"javascript"} or {"engine":"rust"}: an
+// administrator's choice (設定 › 腳本通知引擎). Without it, the JavaScript
+// engine.
+const EngineSetting = "pine-notify-engine"
 
-// Modes of EngineSetting.
 const (
-	ModeAuto       = "auto"
-	ModeJavaScript = "javascript"
-	ModeRust       = "rust"
+	EngineJavaScript = "javascript"
+	EngineRust       = "rust"
 )
 
-// Approved reads the setting for each stock: it is one indexed row against
+// UsesRust reads the setting for each stock: it is one indexed row against
 // seconds of calculation, and a change counts from the next stock on.
-func Approved(s *store.Store, engine string) func(ctx context.Context, source string) bool {
-	return func(ctx context.Context, source string) bool {
-		var found bool
-		err := s.DB.QueryRow(ctx, `SELECT coalesce((SELECT CASE coalesce(value->>'mode','auto') WHEN 'rust' THEN true WHEN 'auto' THEN coalesce(value->>'engine'=$2 AND value->'scripts' ? $3,false) ELSE false END
-			FROM settings WHERE key=$1),false)`, EngineSetting, engine, pinescreen.SourceHash(source)).Scan(&found)
+func UsesRust(s *store.Store) func(ctx context.Context) bool {
+	return func(ctx context.Context) bool {
+		var rust bool
+		err := s.DB.QueryRow(ctx, `SELECT coalesce((SELECT value->>'engine'=$2 FROM settings WHERE key=$1),false)`, EngineSetting, EngineRust).Scan(&rust)
 		if err != nil && ctx.Err() == nil {
 			log.Printf("pine notify: the engine setting: %v", err)
 		}
-		return err == nil && found
+		return err == nil && rust
 	}
 }
 
 // NewHost is a notification's calculation: the JavaScript engine in dir, and
-// the Rust engine where it is installed and approved for the script.
+// the Rust engine where it is installed and chosen.
 func NewHost(ctx context.Context, s *store.Store, node, dir string) *pinescreen.Pair {
 	script := filepath.Join(dir, "pine-screen-host.cjs")
 	pair := &pinescreen.Pair{Host: &pinescreen.Host{Node: node, Script: script, Args: NodeArgs(ctx, node, dir), Limit: HostLimit}}
 	if engine, hash := FindRust(dir); hash != "" {
 		pair.Rust = &pinescreen.Host{Node: node, Script: script, Engine: engine, Args: RustArgs(ctx, node, dir), Limit: HostLimit}
-		pair.Approved = Approved(s, hash)
+		pair.UseRust = UsesRust(s)
 	}
 	return pair
 }
