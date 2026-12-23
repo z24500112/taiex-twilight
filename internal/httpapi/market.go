@@ -308,7 +308,7 @@ func (s *Server) prices(w http.ResponseWriter, r *http.Request) {
 	query += ")t"
 	if pineVolume {
 		args = append(args, pineBlockRows(pineTWSEBlockHistory, symbol), pineBlockRows(pineExchangeBlockHistory, symbol))
-		key += ":pine-non-block:v4"
+		key += ":pine-non-block:v5"
 	}
 	s.cached(w, r, key, func() (any, error) {
 		rows, err := s.S.JSON(r.Context(), query, args...)

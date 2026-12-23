@@ -39,7 +39,7 @@ export interface CandleRow {
   previous_average?: NullableNumber
   volume: NullableNumber
   non_block_volume?: NullableNumber
-  volume_basis?: 'twse_non_block'|'tpex_non_block'|'source'|'unverified'
+  volume_basis?: 'twse_non_block'|'tpex_non_block'|'source'|'provisional'|'unverified'
   change: NullableNumber
   market?: string
   foreign_net?: NullableNumber

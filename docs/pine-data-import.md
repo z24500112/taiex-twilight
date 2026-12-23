@@ -2,7 +2,7 @@
 
 ### 上市日 K 的成交股數
 
-進階分析讀取 `/prices/{symbol}?volume_basis=twse_non_block`。上市及上櫃商品的 `volume` 保留原始日量，`non_block_volume` 為一般、零股與盤後定價的合計。僅在鉅額交易資料有涵蓋紀錄且原始日量口徑可確認時填值。欄位無法確認時，`volume_basis` 為 `unverified`，該根 Pine 的 `volume` 為 `na`。興櫃保留來源成交量。週、月 K 先取每日成交股數才加總。[FinMind 資料集定義](https://github.com/FinMind/FinMind-MCP/blob/master/knowledge/datasets.md) · [櫃買中心成交股數定義](https://www.tpex.org.tw/storage/zh-tw/web/stock/trading/intraday_stat/intraday_trading_statD.htm)
+進階分析讀取 `/prices/{symbol}?volume_basis=twse_non_block`。上市及上櫃商品的 `volume` 保留原始日量，`non_block_volume` 為一般、零股與盤後定價的合計。僅在鉅額交易資料有涵蓋紀錄且原始日量口徑可確認時填值。最新交易日的鉅額交易約比日線晚四小時公布，公布前先用交易所的總成交股數，`volume_basis` 為 `provisional`；公布後自動改為扣除後的數字，超過一週仍未公布就視為無法確認。欄位無法確認時，`volume_basis` 為 `unverified`，該根 Pine 的 `volume` 為 `na`。興櫃保留來源成交量。週、月 K 先取每日成交股數才加總。[FinMind 資料集定義](https://github.com/FinMind/FinMind-MCP/blob/master/knowledge/datasets.md) · [櫃買中心成交股數定義](https://www.tpex.org.tw/storage/zh-tw/web/stock/trading/intraday_stat/intraday_trading_statD.htm)
 
 台積電 2026-11-20 的本站日量為 88,179,393 股。七筆鉅額成交合計 633,000 股，扣除後為 87,546,393 股，按百萬股取小數兩位為 87.55M。[證交所個股日成交資訊](https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY?date=20261101&response=html&stockNo=2330)
 

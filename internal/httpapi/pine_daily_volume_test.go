@@ -5,11 +5,13 @@ import (
 	"crypto/sha256"
 	"encoding/csv"
 	"encoding/json"
+	"fmt"
 	"os"
 	"reflect"
 	"slices"
 	"strconv"
 	"testing"
+	"time"
 )
 
 func TestPineExchangeClosingVolume(t *testing.T) {
@@ -246,6 +248,38 @@ func TestPineTWSEDailyVolumeExcludesOnlyDocumentedBlockTrades(t *testing.T) {
 			t.Fatal(row)
 		}
 	}
+}
+
+// The evening's scripts run before the day's block trades are published.
+func TestPineVolumeOfTheNewestDay(t *testing.T) {
+	f := recoverySetup(t)
+	taipei := time.Now().In(time.FixedZone("Asia/Taipei", 8*3600))
+	day := func(back int) string { return taipei.AddDate(0, 0, -back).Format("2006-01-02") }
+	f.sql(t, fmt.Sprintf(`INSERT INTO instruments(symbol,name,market,kind) VALUES('2330','台積電','twse','stock');
+		INSERT INTO prices(symbol,date,volume,market,source,revision) VALUES('2330','%s',700,'twse','finmind',1),
+		('2330','%s',800,'twse','finmind',1),('2330','%s',900,'twse','finmind',1),('2330','%s',1000,'twse','finmind',1);
+		INSERT INTO coverage(symbol,dataset,start_date,end_date,source,status,rows) VALUES('','TaiwanStockBlockTrade','%s','%s','finmind','fetched',36)`,
+		day(40), day(2), day(1), day(0), day(5), day(1)))
+	expect := func(name string, want ...any) {
+		t.Helper()
+		code, data := otpHTTP(t, f.client, f.srv.URL, "GET", "/prices/2330?history=all&end="+day(0)+"&volume_basis=twse_non_block", nil)
+		items, _ := data["items"].([]any)
+		if code != 200 || len(items)*2 != len(want) {
+			t.Fatal(name, code, data)
+		}
+		for i, item := range items {
+			if row := item.(map[string]any); row["non_block_volume"] != want[i*2] || row["volume_basis"] != want[i*2+1] {
+				t.Fatal(name, row["date"], row["non_block_volume"], row["volume_basis"])
+			}
+		}
+	}
+	expect("before the report", nil, "unverified", 800., "twse_non_block", 900., "twse_non_block", 1000., "provisional")
+	f.sql(t, fmt.Sprintf(`UPDATE coverage SET end_date='%s';
+		INSERT INTO dataset_records(dataset,symbol,date,record_key,payload,revision) VALUES('TaiwanStockBlockTrade','2330','%s','0','{"volume":150}',1)`, day(0), day(0)))
+	expect("after it", nil, "unverified", 800., "twse_non_block", 900., "twse_non_block", 850., "twse_non_block")
+	// A report missing for more than a week is a gap, not a delay.
+	f.sql(t, fmt.Sprintf(`DELETE FROM dataset_records WHERE dataset='TaiwanStockBlockTrade'; UPDATE coverage SET start_date='%s',end_date='%s'`, day(60), day(50)))
+	expect("a gap", nil, "unverified", 800., "provisional", 900., "provisional", 1000., "provisional")
 }
 
 func TestPineTaiwanPeriodDailyInputs(t *testing.T) {
