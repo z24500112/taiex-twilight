@@ -1,0 +1,13 @@
+//@version=6
+indicator("Contextual keywords")
+type = 1
+method = 2
+enum = 3
+int type2 = type + method + enum
+t = syminfo.type
+s = switch method
+    2 => 1
+    => 0
+label.new(bar_index, high, text = "x", style = label.style_none)
+[text, range] = ta.macd(close, 1, 2, 3)
+plot(type2 + s)

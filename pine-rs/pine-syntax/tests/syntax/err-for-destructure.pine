@@ -1,0 +1,4 @@
+//@version=6
+indicator("x")
+for [a, b] = 0 to 3
+    a

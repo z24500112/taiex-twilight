@@ -1,0 +1,685 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+//! The engine as a process (DESIGN.md §2.2, `pine-rs/tools/README.md`): one
+//! JSON message a line on standard input (`prepare`, `execute`, ...), the
+//! engine's messages on standard output (`reply`, `logs`, `model`, `done`,
+//! `error`), in the place of the JavaScript worker.
+//!
+//! ```text
+//! pine-host [--raw-plots] [--timing] [--trace] [--keep-calls]
+//!           [--memory-limit <MB>]        the protocol on stdin/stdout
+//! pine-host --ir <script.pine>           print the compiled program
+//! ```
+//!
+//! A run that needs data of the market (`request.security()`, M3) writes
+//! `{kind:'read', id, resource, args}` and reads its input until the
+//! `data` with that id; messages that arrive in between wait their turn.
+//! `--keep-calls` runs in every request the helper calls that cannot fail
+//! too, as the JavaScript engine does (`pine-sema/src/fallible.rs`), to
+//! compare; `--memory-limit` see `memory.rs`.
+//!
+//! `--raw-plots` adds `{kind:'__raw', plots}` (context.plots before the
+//! model) ahead of each `model`, `--timing` adds `{kind:'__timing', ...}`
+//! (microseconds spent compiling, running, building the model) ahead of
+//! `done`, `--trace` adds `{kind:'__trace', bars}` (the L2 trace: after each
+//! bar, `[name, value]` of every global variable that exists, then of the
+//! variables of the user-function frames as `@k.name`, `k` counting in
+//! creation order the frames that hold one) ahead of `model`; all for the comparison harness (`pine-rs/tools/diff-run.mjs`). The
+//! message `{kind:'__ir', id, source}` is answered with the compiled program
+//! (`{hoisted, dump}`, `pine-rs/tools/schedule-phase1.mjs`).
+//! A script using what this engine does not support yet is answered with
+//! `error` "not supported yet: <feature> at line:column".
+
+use std::cell::{Cell, RefCell};
+use std::collections::VecDeque;
+use std::io::{self, BufRead, BufReader, BufWriter, Write};
+use std::rc::Rc;
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+use pine_draw::model::{build_model, context_plots, prepare_reply, raw_plots, screener_view};
+use pine_draw::Json;
+use pine_request::{Chart, ProviderError, Range, RequestEnv, RequestProvider, SymbolInfo};
+use pine_vm::ir::Setting;
+use pine_vm::{Bar, BarData, SessionYear, Vm};
+use serde_json::Value as JsonValue;
+
+mod memory;
+mod wire;
+
+#[global_allocator]
+static ALLOCATOR: memory::Limited = memory::Limited;
+
+struct Options {
+    raw_plots: bool,
+    timing: bool,
+    trace: bool,
+    compile: pine_sema::Options,
+}
+
+/// The stack of the engine: a script nests as deep as its author writes, and
+/// a request's slice runs within the chart's statement (Windows gives a
+/// process one megabyte).
+const STACK: usize = 256 << 20;
+
+fn main() {
+    let engine = std::thread::Builder::new().stack_size(STACK).spawn(run);
+    if engine.expect("a thread").join().is_err() {
+        std::process::exit(101);
+    }
+}
+
+fn run() {
+    let mut args = std::env::args().skip(1);
+    let mut options = Options {
+        raw_plots: false,
+        timing: false,
+        trace: false,
+        compile: pine_sema::Options::default(),
+    };
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--raw-plots" => options.raw_plots = true,
+            "--timing" => options.timing = true,
+            "--trace" => options.trace = true,
+            "--keep-calls" => options.compile.drop_calls = false,
+            "--memory-limit" => {
+                let megabytes = args.next().and_then(|n| n.parse().ok());
+                memory::limit(megabytes.expect("--memory-limit <megabytes>"));
+            }
+            "--ir" => {
+                let path = args.next().expect("--ir <script.pine>");
+                let source = std::fs::read_to_string(&path).expect("script");
+                match pine_sema::compile_with(&source, options.compile) {
+                    Ok(program) => {
+                        print!("{}", program.dump());
+                        println!("hoisted {}", program.hoisted_calls().join(" "));
+                    }
+                    Err(e) => println!("error {e}"),
+                }
+                return;
+            }
+            other => {
+                eprintln!("pine-host: unknown option {other}");
+                std::process::exit(2);
+            }
+        }
+    }
+    // An answer with bars is megabytes on one line.
+    let host = Host {
+        input: RefCell::new(BufReader::with_capacity(1 << 20, io::stdin().lock())),
+        out: RefCell::new(BufWriter::new(io::stdout().lock())),
+        waiting: RefCell::default(),
+        reads: Cell::new(0),
+        waited: Cell::default(),
+        parsed: Cell::default(),
+    };
+    let mut session = Session::default();
+    loop {
+        let waiting = host.waiting.borrow_mut().pop_front();
+        let Some(message) = waiting.or_else(|| host.receive()) else {
+            break;
+        };
+        handle(&message, &options, &mut session, &host);
+        host.flush();
+    }
+}
+
+/// The host at the other end of the two pipes.
+struct Host<'a> {
+    input: RefCell<BufReader<io::StdinLock<'a>>>,
+    out: RefCell<BufWriter<io::StdoutLock<'a>>>,
+    /// Messages that came while a run waited for its data.
+    waiting: RefCell<VecDeque<JsonValue>>,
+    /// The number of the last read.
+    reads: Cell<u64>,
+    /// The time spent waiting for data, and turning it into bars.
+    waited: Cell<Duration>,
+    parsed: Cell<Duration>,
+}
+
+impl Host<'_> {
+    fn send(&self, message: &Json) {
+        let mut text = message.to_line();
+        text.push('\n');
+        let _ = self.out.borrow_mut().write_all(text.as_bytes());
+    }
+
+    fn flush(&self) {
+        let _ = self.out.borrow_mut().flush();
+    }
+
+    /// The next line; `None` at the end of the input.
+    fn line(&self) -> Option<String> {
+        let mut line = String::new();
+        loop {
+            line.clear();
+            match self.input.borrow_mut().read_line(&mut line) {
+                Ok(n) if n > 0 => {}
+                _ => return None,
+            }
+            if !line.trim().is_empty() {
+                return Some(line);
+            }
+        }
+    }
+
+    /// The next message; an unreadable line is answered with an error.
+    fn receive(&self) -> Option<JsonValue> {
+        loop {
+            match serde_json::from_str(&self.line()?) {
+                Ok(message) => return Some(message),
+                Err(e) => {
+                    self.send(&error(&format!("pine-host: unreadable message: {e}")));
+                    self.flush();
+                }
+            }
+        }
+    }
+
+    /// Asks for a resource and waits for its answer: the `data` message.
+    fn read(&self, resource: &str, args: Vec<Json>) -> Result<JsonValue, ProviderError> {
+        let id = self.reads.get() + 1;
+        self.reads.set(id);
+        self.send(
+            &Json::obj()
+                .with("kind", "read")
+                .with("id", id as f64)
+                .with("resource", resource)
+                .with("args", Json::Arr(args)),
+        );
+        self.flush();
+        loop {
+            let started = Instant::now();
+            let line = self.line();
+            self.waited.set(self.waited.get() + started.elapsed());
+            let Some(line) = line else {
+                // Nobody is left to answer, or to read the run's output.
+                std::process::exit(0);
+            };
+            let started = Instant::now();
+            let message = serde_json::from_str::<JsonValue>(&line);
+            self.parsed.set(self.parsed.get() + started.elapsed());
+            let message = message
+                .map_err(|e| ProviderError::new(format!("pine-host: unreadable message: {e}")))?;
+            let kind = message.get("kind").and_then(JsonValue::as_str);
+            if kind != Some("data") {
+                self.waiting.borrow_mut().push_back(message);
+                continue;
+            }
+            if message.get("id").and_then(JsonValue::as_u64) != Some(id) {
+                continue;
+            }
+            // `reject(Object.assign(Error(message.error), {status}))`.
+            if let Some(e) = message.get("error").filter(|e| !e.is_null()) {
+                return Err(ProviderError {
+                    message: e.as_str().map_or_else(|| e.to_string(), str::to_string),
+                    status: message
+                        .get("status")
+                        .and_then(JsonValue::as_u64)
+                        .and_then(|s| u16::try_from(s).ok()),
+                });
+            }
+            return Ok(message);
+        }
+    }
+}
+
+impl RequestProvider for Host<'_> {
+    fn spent(&self) -> Duration {
+        self.waited.get() + self.parsed.get()
+    }
+
+    fn bars(
+        &self,
+        ticker: &str,
+        timeframe: &str,
+        range: &Range,
+    ) -> Result<Rc<BarData>, ProviderError> {
+        let mut wanted = Json::obj();
+        if let Some(from) = range.from {
+            wanted.push("from", from);
+        }
+        wanted.push("to", range.to);
+        if let Some(limit) = range.limit {
+            wanted.push("limit", f64::from(limit));
+        }
+        let answer = self.read("bars", vec![ticker.into(), timeframe.into(), wanted])?;
+        let started = Instant::now();
+        let bars = wire::bars(answer.get("value"))
+            .map(|(bars, forming)| Rc::new(BarData::new(bars).with_forming(forming)))
+            .map_err(|what| ProviderError::new(format!("{}{what}", pine_sema::UNSUPPORTED)));
+        self.parsed.set(self.parsed.get() + started.elapsed());
+        bars
+    }
+
+    fn calendar(&self, year: i64) -> Result<Rc<SessionYear>, ProviderError> {
+        let answer = self.read("calendar", vec![Json::Num(year as f64)])?;
+        wire::calendar(answer.get("value"))
+            .map(Rc::new)
+            .ok_or_else(|| ProviderError::new(format!("{}this calendar", pine_sema::UNSUPPORTED)))
+    }
+
+    fn symbol(&self, ticker: &str) -> Result<Rc<SymbolInfo>, ProviderError> {
+        let answer = self.read("symbol", vec![ticker.into()])?;
+        match answer.get("value") {
+            Some(info @ JsonValue::Object(_)) => Ok(Rc::new(wire::symbol(info))),
+            _ => Err(ProviderError::new("no details")),
+        }
+    }
+}
+
+/// The Pine Logs of a whole recalculation.
+fn logs(entries: &[(&'static str, String)]) -> Json {
+    let entry = |(level, text): &(&'static str, String)| {
+        Json::obj()
+            .with("level", *level)
+            .with("text", text.as_str())
+    };
+    Json::obj()
+        .with("kind", "logs")
+        .with("value", Json::Arr(entries.iter().map(entry).collect()))
+        .with("replace", true)
+}
+
+fn error(message: &str) -> Json {
+    Json::obj().with("kind", "error").with("message", message)
+}
+
+/// What the last static run leaves for the host's questions after `done`
+/// (the screener view and the `context` snapshot of its plots).
+#[derive(Default)]
+struct Session {
+    screener: Option<Json>,
+    plots: Option<Json>,
+}
+
+fn handle(message: &JsonValue, options: &Options, session: &mut Session, host: &Host<'_>) {
+    let kind = message
+        .get("kind")
+        .and_then(JsonValue::as_str)
+        .unwrap_or("");
+    let id = message.get("id").cloned();
+    match kind {
+        "prepare" => {
+            let source = message
+                .get("source")
+                .and_then(JsonValue::as_str)
+                .unwrap_or("");
+            let reply = Json::obj().with("kind", "reply").with("id", wire::id(&id));
+            let reply = match pine_sema::prepare(source) {
+                Ok(decl) => reply.with("value", prepare_reply(&decl)),
+                Err(e) => reply.with("error", e.to_string()),
+            };
+            host.send(&reply);
+        }
+        "execute" => {
+            // `screenerPlots.clear(); screenerAlerts.clear()`.
+            *session = Session::default();
+            execute(message, options, session, host)
+        }
+        // The compiled program, for the schedule check (DESIGN.md §3, L3).
+        "__ir" => {
+            let source = message
+                .get("source")
+                .and_then(JsonValue::as_str)
+                .unwrap_or("");
+            let reply = Json::obj().with("kind", "reply").with("id", wire::id(&id));
+            // What the JavaScript engine compiles for the requests too.
+            let compile = pine_sema::Options {
+                keep_slices: true,
+                ..options.compile
+            };
+            let reply = match pine_sema::compile_with(source, compile) {
+                Ok(program) => reply.with(
+                    "value",
+                    Json::obj()
+                        .with(
+                            "hoisted",
+                            program
+                                .hoisted_calls()
+                                .into_iter()
+                                .map(Json::from)
+                                .collect::<Vec<_>>(),
+                        )
+                        .with("dump", program.dump()),
+                ),
+                Err(e) => reply.with("error", e.to_string()),
+            };
+            host.send(&reply);
+        }
+        // An answer nobody waits for.
+        "data" => {}
+        // `screenerView()`: the plots the model registered and the
+        // `alertcondition()` values.
+        "screener" => {
+            let value = session.screener.clone().unwrap_or_else(|| {
+                Json::obj()
+                    .with("plots", Json::Arr(Vec::new()))
+                    .with("alerts", Json::Arr(Vec::new()))
+            });
+            host.send(
+                &Json::obj()
+                    .with("kind", "reply")
+                    .with("id", wire::id(&id))
+                    .with("value", value),
+            )
+        }
+        // The context snapshot, for `select: ['plots']` (what the server
+        // reads); `null` before a run.
+        "context" => {
+            let select: Vec<&str> = message
+                .get("select")
+                .and_then(JsonValue::as_array)
+                .map(|a| a.iter().filter_map(JsonValue::as_str).collect())
+                .unwrap_or_default();
+            let reply = Json::obj().with("kind", "reply").with("id", wire::id(&id));
+            let reply = match &session.plots {
+                None => reply.with("value", Json::Null),
+                Some(_) if select.iter().any(|s| *s != "plots") => reply.with(
+                    "error",
+                    format!("{}context {}", pine_sema::UNSUPPORTED, select.join(",")),
+                ),
+                Some(plots) => reply.with("value", Json::obj().with("plots", plots.clone())),
+            };
+            host.send(&reply)
+        }
+        other => host.send(&error(&format!(
+            "{}the {other} message",
+            pine_sema::UNSUPPORTED
+        ))),
+    }
+}
+
+fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: &Host<'_>) {
+    host.waited.take();
+    host.parsed.take();
+    let source = message
+        .get("source")
+        .and_then(JsonValue::as_str)
+        .unwrap_or("");
+    let instance_id = message
+        .get("instanceId")
+        .and_then(JsonValue::as_str)
+        .unwrap_or("");
+    let request = message.get("request").cloned().unwrap_or(JsonValue::Null);
+    let unsupported = |what: &str| error(&format!("{}{what}", pine_sema::UNSUPPORTED));
+    if request.get("mode").and_then(JsonValue::as_str) != Some("static") {
+        return host.send(&unsupported("live mode"));
+    }
+    for key in ["props", "inputs"] {
+        if request
+            .get(key)
+            .and_then(JsonValue::as_object)
+            .is_some_and(|o| !o.is_empty())
+        {
+            return host.send(&unsupported(&format!("request.{key}")));
+        }
+    }
+    if request.get("historyState").and_then(JsonValue::as_str) == Some("backfill") {
+        return host.send(&unsupported("deferred history"));
+    }
+    let started = Instant::now();
+    let program = match pine_sema::compile_with(source, options.compile) {
+        Ok(p) => p,
+        // Errors of the transpilation come after the run's first `logs`,
+        // as the worker sends them; type errors and refusals alone.
+        Err(e @ pine_sema::CompileError::Error(_)) => {
+            host.send(&logs(&[]));
+            return host.send(&error(&e.to_string()));
+        }
+        Err(e) => return host.send(&error(&e.to_string())),
+    };
+    let compiled = started.elapsed();
+    let read_started = Instant::now();
+    let bars = match wire::bars(request.get("bars")) {
+        Ok((_, true)) => return host.send(&unsupported("forming bars")),
+        Ok((b, false)) => b,
+        Err(what) => return host.send(&unsupported(&what)),
+    };
+    let chart_read = read_started.elapsed();
+    if bars.is_empty() {
+        return host.send(&unsupported("a run without bars"));
+    }
+    let market = request.get("market").cloned().unwrap_or(JsonValue::Null);
+    let chart = market
+        .get("timeframe")
+        .and_then(JsonValue::as_str)
+        .unwrap_or("");
+    if let Some(Setting::Str(frame)) = program.decl.setting("timeframe") {
+        // `studyTimeframeSettings`: the script runs on another timeframe's
+        // bars (a `bars` read, M3), unless it names the chart's.
+        let name = |text: &str| pine_std::timeframe::parse(text).map(|t| t.name());
+        if !frame.is_empty() && name(frame) != name(chart) {
+            return host.send(&unsupported("indicator(timeframe=) of another timeframe"));
+        }
+    }
+    let run_started = Instant::now();
+    let info = Rc::new(wire::symbol(
+        market.get("symbolInfo").unwrap_or(&JsonValue::Null),
+    ));
+    let hours = market.get("session").and_then(JsonValue::as_str);
+    let declared = match program.decl.setting("calc_bars_count") {
+        Some(Setting::Num(n)) if *n > 0.0 => *n,
+        _ => 0.0,
+    };
+    let requests = RequestEnv::new(
+        host,
+        Chart {
+            ticker: market
+                .get("symbol")
+                .and_then(JsonValue::as_str)
+                .unwrap_or("")
+                .to_string(),
+            timeframe: chart.to_string(),
+            info: Rc::clone(&info),
+            session: hours.map(str::to_string),
+            light: request.get("chartTheme").and_then(JsonValue::as_str) == Some("light"),
+            // `request.requestLimit === 64 ? 64 : 40`.
+            limit: match request.get("requestLimit").and_then(JsonValue::as_u64) {
+                Some(64) => 64,
+                _ => 40,
+            },
+            declared,
+            // One instant for the whole run: the host's, else this one.
+            now: wire::number(request.get("now")).unwrap_or_else(|| {
+                let now = SystemTime::now().duration_since(UNIX_EPOCH);
+                now.map_or(0.0, |d| d.as_millis() as f64)
+            }),
+        },
+    );
+    if !program.requests.is_empty() && hours == Some("extended") {
+        return host.send(&unsupported("request.security() on an extended session"));
+    }
+    let env = match requests.environment(&program, &info, chart) {
+        Ok(env) => env,
+        Err(what) => return host.send(&unsupported(&what)),
+    };
+    // The L2 trace: every global variable that exists, after each bar
+    // (then the frames, below).
+    let traced: Vec<(usize, &str)> = program
+        .slots
+        .iter()
+        .enumerate()
+        .filter(|(_, s)| {
+            options.trace
+                && s.kind != pine_vm::ir::SlotKind::Record
+                && s.name.starts_with("glb1_")
+                && !s.name.starts_with("glb1_temp_")
+                && !s.name.contains("___once_")
+        })
+        .map(|(i, s)| (i, s.name.as_str()))
+        .collect();
+    let trace: RefCell<Vec<Json>> = RefCell::default();
+    let mut after_bar = |vm: &Vm<'_>| {
+        if !options.trace {
+            return;
+        }
+        let mut bar: Vec<(&str, Json)> = traced
+            .iter()
+            .filter(|(i, _)| vm.stores()[*i].created())
+            .map(|(i, name)| (*name, Json::from(vm.stores()[*i].current())))
+            .collect();
+        bar.sort_by(|a, b| a.0.cmp(b.0));
+        let mut entries: Vec<Json> = bar
+            .into_iter()
+            .map(|(name, v)| Json::Arr(vec![Json::from(name), v]))
+            .collect();
+        // The frames of the call paths (`context.lctx`), in creation order,
+        // numbered among those holding a traced variable: `@k.name`.
+        let mut rank = 0;
+        for frame in vm.frames() {
+            let mut found = false;
+            let function = &program.functions[frame.func as usize];
+            for (store, slot) in frame.stores.iter().zip(&function.slots) {
+                let info = &program.slots[*slot as usize];
+                let Some(name) = traced_frame_name(&info.name) else {
+                    continue;
+                };
+                if info.kind == pine_vm::ir::SlotKind::Record || !store.created() {
+                    continue;
+                }
+                found = true;
+                entries.push(Json::Arr(vec![
+                    Json::from(format!("@{rank}.{name}").as_str()),
+                    Json::from(store.current()),
+                ]));
+            }
+            rank += usize::from(found);
+        }
+        trace.borrow_mut().push(Json::Arr(entries));
+    };
+    // The script runs again when a request turns out to need more bars than an
+    // earlier one got (`discover` of `web/src/pine-worker.ts`).
+    let (state, outcome, anchor) = loop {
+        let bars = window(bars.clone(), requests.chart_bars());
+        let anchor = bars.first().map(|b: &Bar| b.time);
+        let bars = BarData::new(bars);
+        let syminfo = info.quotation(chart, hours);
+        if program.calendar {
+            let zone = pine_vm::calendar::zone(syminfo.timezone.as_deref().unwrap_or("UTC"));
+            if !bars.set_zone(zone) {
+                return host.send(&unsupported("the calendar of this time zone"));
+            }
+        }
+        let bars = Rc::new(bars);
+        let caller = requests.chart(Rc::clone(&bars));
+        let mut vm = Vm::new(&program, bars).with_requests(&caller);
+        vm.state.syminfo = syminfo;
+        vm.state.env = env.clone();
+        vm.state.clock = requests.clock();
+        let outcome = vm.run_with(&mut after_bar);
+        let refused = |e: &pine_vm::RunError| e.message.starts_with(pine_sema::UNSUPPORTED);
+        let outcome = match (outcome, requests.again()) {
+            // What a pass gave counts for nothing, unless this engine stopped
+            // it itself.
+            (Err(e), _) if refused(&e) => Err(e),
+            (_, Err(e)) => Err(e),
+            (_, Ok(true)) => {
+                trace.borrow_mut().clear();
+                continue;
+            }
+            (outcome, Ok(false)) => outcome,
+        };
+        break (vm.into_state(), outcome, anchor);
+    };
+    let ran = run_started.elapsed();
+    let (waited, parsed) = (host.waited.get(), host.parsed.get());
+    let [secondary, inner, deepest] = requests.secondary_times();
+    host.send(&logs(&state.logs));
+    if let Err(e) = outcome {
+        return host.send(&error(&e.message));
+    }
+    if !program.declared {
+        // No `indicator()`: no model (`declarationExecuted`), only `done`;
+        // the host reports '腳本沒有輸出'.
+        session.screener = Some(screener_view(&[], &state.alerts));
+        session.plots = Some(context_plots(&state.plots));
+        return host.send(&Json::obj().with("kind", "done"));
+    }
+    let model_started = Instant::now();
+    let live = state.labels.live();
+    let built = build_model(
+        instance_id,
+        &program.decl,
+        &state.plots,
+        &live,
+        &state.tables.list,
+        anchor,
+        &state.input_activity,
+    );
+    if built.past_end {
+        return host.send(&unsupported("a plot offset past the last bar"));
+    }
+    let model = built.model;
+    session.screener = Some(screener_view(&built.screener_plots, &state.alerts));
+    session.plots = Some(context_plots(&state.plots));
+    let modelled = model_started.elapsed();
+    if options.raw_plots {
+        host.send(
+            &Json::obj()
+                .with("kind", "__raw")
+                .with("plots", raw_plots(&state.plots)),
+        );
+    }
+    if options.trace {
+        host.send(
+            &Json::obj()
+                .with("kind", "__trace")
+                .with("bars", Json::Arr(trace.take())),
+        );
+    }
+    host.send(&Json::obj().with("kind", "model").with("value", model));
+    if options.timing {
+        host.send(
+            &Json::obj()
+                .with("kind", "__timing")
+                .with("compile", compiled.as_micros() as f64)
+                // The whole run, and of it the requests' data (waiting for
+                // it, reading it) and their slices.
+                .with("run", ran.as_micros() as f64)
+                .with("wait", waited.as_micros() as f64)
+                .with("read", (chart_read + parsed).as_micros() as f64)
+                .with("secondary", secondary.as_micros() as f64)
+                .with("inner", inner.as_micros() as f64)
+                .with("deepest", deepest.as_micros() as f64)
+                .with(
+                    "chart",
+                    ran.saturating_sub(waited + parsed + secondary).as_micros() as f64,
+                )
+                .with("model", modelled.as_micros() as f64),
+        );
+    }
+    host.send(&Json::obj().with("kind", "done"));
+}
+
+/// `calculationWindow().bars` (`web/src/pine-declaration.ts:52-82`): the
+/// last `calc_bars_count` bars, all of them without a count.
+fn window(mut bars: Vec<Bar>, count: f64) -> Vec<Bar> {
+    if count == 0.0 {
+        return bars;
+    }
+    let count = count as usize;
+    let first = bars[bars.len().saturating_sub(count)].time;
+    let from = bars.partition_point(|b| b.time < first);
+    bars.split_off(from)
+}
+
+/// The name a frame variable is traced under: `$argument_k` (and the entry
+/// captures) as is, a function-level `fnN_x` as `x`; block slots, tuple
+/// temporaries and `once` flags are not traced (`engine-oracle.cjs`).
+fn traced_frame_name(name: &str) -> Option<&str> {
+    if name.starts_with("$argument_") {
+        return Some(name);
+    }
+    let rest = name.strip_prefix("fn")?;
+    let digits = rest.bytes().take_while(u8::is_ascii_digit).count();
+    let local = rest[digits..].strip_prefix('_')?;
+    if digits == 0
+        || local.starts_with("temp_")
+        || local.contains("___once_")
+        || local.contains("__loopValue")
+    {
+        return None;
+    }
+    Some(local)
+}

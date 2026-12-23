@@ -1,0 +1,440 @@
+// b01 one function at three places, the operand its parameter
+f(src) => request.security(syminfo.tickerid, "60", src)
+a = f(close)
+b = f(open)
+c = f(high - low)
+plot(a)
+plot(b)
+plot(c)
+=====
+// b02 one function in two functions with a counter of its own behind the request
+g(x) =>
+    var n = 0
+    n += 1
+    n * x
+f(tf) =>
+    r = request.security(syminfo.tickerid, tf, close > open ? 1 : 2)
+    g(r)
+plot(f("60"))
+plot(f("15"))
+plot(f("60"))
+=====
+// b03 a counter before and behind
+f(tf) =>
+    var before = 0
+    before += 1
+    r = request.security(syminfo.tickerid, tf, ta.cum(1))
+    var behind = 0
+    behind += 1
+    before * 1000 + behind + r
+plot(f("60"))
+plot(f("15"))
+=====
+// b04 a request only on some bars in an if
+v = 0.0
+if bar_index % 3 == 1
+    v := request.security(syminfo.tickerid, "60", ta.cum(1))
+plot(v)
+=====
+// b05 the same in both branches with different timeframes
+v = 0.0
+if close > open
+    v := request.security(syminfo.tickerid, "60", ta.ema(close, 3))
+else if close < open
+    v := request.security(syminfo.tickerid, "15", ta.ema(close, 3))
+else
+    v := request.security(syminfo.tickerid, "1W", ta.ema(close, 3))
+plot(v)
+=====
+// b06 a var set from a request and read in the next operand
+var float keep = na
+if barstate.isfirst
+    keep := 5
+keep := keep + 1
+v = request.security(syminfo.tickerid, "60", keep)
+plot(v)
+plot(keep)
+=====
+// b07 a loop with a request and break
+s = 0.0
+for i = 0 to 4
+    v = request.security(syminfo.tickerid, "60", ta.cum(1))
+    s += v
+    if s > 50
+        break
+plot(s)
+=====
+// b08 a loop with continue before the request
+s = 0.0
+for i = 0 to 4
+    if i % 2 == 0
+        continue
+    s += request.security(syminfo.tickerid, "15", ta.sma(close, 2)) * i
+plot(s)
+=====
+// b09 bool, text and colour in one tuple from a function
+f() =>
+    [close > open, str.tostring(bar_index), close > open ? color.red : color.green, bar_index]
+[b, t, c, n] = request.security(syminfo.tickerid, "60", f())
+plot(b ? 1 : 0)
+plot(str.length(t))
+plot(n, color = c)
+=====
+// b10 history of a bool and of a text from a request
+b = request.security(syminfo.tickerid, "60", close > open)
+t = request.security(syminfo.tickerid, "60", str.tostring(bar_index))
+plot(b[1] ? 1 : 0)
+plot(t[2] == t ? 1 : 0)
+plot(na(t[3]) ? 1 : 0)
+=====
+// b11 history on the call itself
+plot(request.security(syminfo.tickerid, "60", close)[1])
+plot(request.security(syminfo.tickerid, "60", close > open)[1] ? 1 : 0)
+=====
+// b12 ternary around two requests
+x = close > open ? request.security(syminfo.tickerid, "60", ta.cum(1)) : request.security(syminfo.tickerid, "15", ta.cum(1))
+plot(x)
+=====
+// b13 or with numbers compared
+x = close > open or request.security(syminfo.tickerid, "60", ta.cum(1)) > 20
+plot(x ? 1 : 0)
+=====
+// b14 a bool request behind and
+x = close > open and request.security(syminfo.tickerid, "60", close > open)
+plot(x ? 1 : 0)
+=====
+// b15 a bool request in a ternary
+x = close > open ? request.security(syminfo.tickerid, "60", close > open) : false
+plot(x ? 1 : 0)
+=====
+// b16 a text request in a ternary
+x = close > open ? request.security(syminfo.tickerid, "60", syminfo.ticker) : ""
+plot(str.length(x))
+=====
+// b17 switch with requests in its arms and a default
+m = bar_index % 3
+v = switch m
+    0 => request.security(syminfo.tickerid, "60", close)
+    1 => request.security(syminfo.tickerid, "15", open)
+    => request.security(syminfo.tickerid, "1D", high)
+plot(v)
+=====
+// b18 a while around a request
+i = 0
+s = 0.0
+while i < 3
+    i += 1
+    s += request.security(syminfo.tickerid, "60", ta.cum(1))
+plot(s)
+=====
+// b19 a method with a request in it
+method far(float src, string tf) => request.security(syminfo.tickerid, tf, src)
+plot(close.far("60"))
+plot(open.far("15"))
+=====
+// b20 a local position variable beside the namespace
+position = 0
+position := close > open ? position + 1 : position[1]
+var table t = table.new(position.top_right, 1, 1)
+plot(position)
+=====
+// b21 a local named line beside line.new
+line = close > open ? 1 : 2
+plot(line)
+plot(request.security(syminfo.tickerid, "60", line))
+=====
+// b22 a tuple of times
+f() => [time, time_close, close]
+[a, b, c] = request.security(syminfo.tickerid, "60", f())
+plot(a / 1000000)
+plot(b / 1000000)
+plot(c)
+=====
+// b23 times beside others and a history
+f() =>
+    n = ta.cum(1)
+    [time_close, n, time[1]]
+[a, b, c] = request.security(syminfo.tickerid, "15", f())
+plot(a / 1000000)
+plot(b)
+plot(c / 1000000)
+=====
+// b24 last caller of a function used inside and outside of a request
+f(x) =>
+    var n = 0
+    n += 1
+    x * n
+a = f(close)
+b = request.security(syminfo.tickerid, "60", f(open))
+c = f(high)
+plot(a)
+plot(b)
+plot(c)
+=====
+// b25 ta state shared through the operand of two sites
+f() => ta.rsi(close, 3)
+a = request.security(syminfo.tickerid, "60", f())
+b = request.security(syminfo.tickerid, "15", f())
+plot(a)
+plot(b)
+plot(f())
+=====
+// b26 an error only in the secondary
+f() =>
+    n = bar_index > 40 ? 0 : 3
+    ta.sma(close, n)
+x = 0.0
+if bar_index >= 0
+    x := request.security(syminfo.tickerid, "15", f())
+plot(x)
+=====
+// b27 a runtime error behind a condition on the requested timeframe
+f() =>
+    if timeframe.isintraday and bar_index > 20
+        runtime.error("停在這裡")
+    close
+plot(request.security(syminfo.tickerid, "60", f()))
+=====
+// b28 an array built in the function that is the operand
+f() =>
+    a = array.new<float>()
+    for i = 0 to 3
+        array.push(a, close[i])
+    array.avg(a)
+plot(request.security(syminfo.tickerid, "60", f()))
+=====
+// b29 an array kept across bars in the operand
+f() =>
+    var a = array.new<float>()
+    array.push(a, close)
+    if array.size(a) > 5
+        array.shift(a)
+    array.sum(a)
+plot(request.security(syminfo.tickerid, "60", f()))
+plot(f())
+=====
+// b30 a type inside the operand but a number out
+type P
+    float a
+    int n = 0
+f() =>
+    var p = P.new(0.0)
+    p.a += close
+    p.n += 1
+    p.a / p.n
+plot(request.security(syminfo.tickerid, "60", f()))
+=====
+// b31 a global var changed in a function by array
+var g = array.new<int>(1, 0)
+f() =>
+    array.set(g, 0, array.get(g, 0) + 1)
+    array.get(g, 0)
+x = f()
+y = request.security(syminfo.tickerid, "60", f())
+plot(x)
+plot(y)
+=====
+// b32 timeframe chosen by the chart
+tf = timeframe.isintraday ? "1D" : "60"
+plot(request.security(syminfo.tickerid, tf, ta.cum(1)))
+=====
+// b33 symbol and timeframe that change with the bar
+tf = bar_index % 2 == 0 ? "60" : "15"
+s = bar_index % 3 == 0 ? "TWSE:2317" : syminfo.tickerid
+plot(request.security(s, tf, ta.cum(1)))
+=====
+// b34 lookahead on in a function
+f(tf) => request.security(syminfo.tickerid, tf, close, barmerge.gaps_off, barmerge.lookahead_on)
+plot(f("1W"))
+plot(f("60"))
+=====
+// b35 a request as an argument of ta
+plot(ta.sma(request.security(syminfo.tickerid, "60", close), 3))
+plot(ta.crossover(close, request.security(syminfo.tickerid, "1W", close)) ? 1 : 0)
+=====
+// b36 a request in an array and in new
+type P
+    float a
+    bool b
+p = P.new(request.security(syminfo.tickerid, "60", close), request.security(syminfo.tickerid, "15", close > open))
+a = array.from(request.security(syminfo.tickerid, "60", open), 1.0)
+plot(p.a)
+plot(p.b ? 1 : 0)
+plot(array.get(a, 0))
+=====
+// b37 request value fed to a var with := in an if with history
+var float last = 0
+r = request.security(syminfo.tickerid, "60", close > open)
+if r and not r[1]
+    last := close
+plot(last)
+=====
+// b38 values of an enum
+enum E
+    up
+    down
+f() => close > open ? E.up : E.down
+e = request.security(syminfo.tickerid, "60", f())
+plot(e == E.up ? 1 : 0)
+=====
+// b39 na texts and na colours out of a request
+f() => [bar_index % 2 == 0 ? "x" : string(na), bar_index % 2 == 0 ? color.red : color(na)]
+[t, c] = request.security(syminfo.tickerid, "60", f())
+plot(na(t) ? 1 : 0)
+plot(close, color = c)
+=====
+// b40 a deep chain of functions
+h(x) =>
+    var k = 0
+    k += 1
+    request.security(syminfo.tickerid, "60", x + k)
+g(x) => h(x) + h(x * 2)
+f(x) => g(x) - g(x + 1)
+plot(f(close))
+=====
+// b41 a request in a loop inside a function called twice
+f(n) =>
+    s = 0.0
+    for i = 1 to n
+        s += request.security(syminfo.tickerid, "15", ta.change(close))
+    s
+plot(f(2))
+plot(f(3))
+=====
+// b42 a for in around a request
+a = array.from(1.0, 2.0, 3.0)
+s = 0.0
+for [i, v] in a
+    s += v * request.security(syminfo.tickerid, "60", open)
+plot(s)
+=====
+// b43 an int division and an int from a request
+n = request.security(syminfo.tickerid, "60", bar_index)
+plot(n / 2)
+plot(n % 7)
+=====
+// b44 varip and barstate in the operand
+f() =>
+    varip n = 0
+    n += barstate.isconfirmed ? 1 : 10
+    barstate.islast ? -n : n
+plot(request.security(syminfo.tickerid, "60", f()))
+plot(request.security(syminfo.tickerid, "1W", f()))
+=====
+// b45 a request whose operand uses a function reading a global history
+g = close > open ? 1 : 0
+f() => g[1] + nz(g[2])
+plot(request.security(syminfo.tickerid, "60", f()))
+=====
+// b46 a request on another symbol in both branches of an if value
+v = if close > open
+    request.security("TWSE:2317", "1D", close)
+else
+    request.security("TWSE:2317", "60", close)
+plot(v)
+=====
+// b47 max_bars_back style deep history in the operand of a function
+f() => nz(close[20]) + nz(ta.highest(high, 10)[5])
+plot(request.security(syminfo.tickerid, "15", f()))
+=====
+// b48 request in a helper whose result only a drawing uses
+f() => request.security(syminfo.tickerid, "60", high)
+h = f()
+if barstate.islast
+    label.new(bar_index, h, str.tostring(h))
+plot(close)
+=====
+// b49 a request made on the last bar only
+v = 0.0
+if barstate.islast
+    v := request.security(syminfo.tickerid, "60", ta.cum(1))
+plot(v)
+=====
+// b50 once is enough: a request in var
+var v = request.security(syminfo.tickerid, "60", close)
+plot(v)
+=====
+// b51 a compound assignment
+v = 1.0
+v += request.security(syminfo.tickerid, "60", close)
+v *= request.security(syminfo.tickerid, "15", 2)
+plot(v)
+=====
+// b52 two tuple requests of the same function with different lookahead
+f() => [open, close]
+[a, b] = request.security(syminfo.tickerid, "1W", f())
+[c, d] = request.security(syminfo.tickerid, "1W", f(), lookahead = barmerge.lookahead_on)
+plot(a + b)
+plot(c + d)
+=====
+// x1
+htf = close > open and request.security(syminfo.tickerid, "1W", ta.ema(close, 3) > ta.ema(close, 5))
+plot(htf ? 1 : 0)
+=====
+// x2
+use = input.bool(true)
+up = use ? request.security(syminfo.tickerid, "1W", close > open) : true
+plot(up ? 1 : 0)
+=====
+// x3
+f(tf) => request.security(syminfo.tickerid, tf, close > open)
+up = close > open and f("1W")
+plot(up ? 1 : 0)
+=====
+// x4
+up = request.security(syminfo.tickerid, "1W", close > open) and close > open
+plot(up ? 1 : 0)
+=====
+// x5
+s = 0.0
+for i = 0 to int(request.security(syminfo.tickerid, "1W", bar_index % 3))
+    s += close[i]
+plot(s)
+=====
+// y1
+a = close > open ? request.security(syminfo.tickerid, "60", ta.cum(1)) : -1
+b = close > open ? nz(request.security(syminfo.tickerid, "60", ta.cum(1))) : -1
+c = close > open ? math.abs(request.security(syminfo.tickerid, "60", ta.cum(1))) : -1
+r = request.security(syminfo.tickerid, "60", ta.cum(1))
+d = close > open ? nz(r) : -1
+plot(a, "a")
+plot(b, "b")
+plot(c, "c")
+plot(d, "d")
+=====
+// z_a
+x = close > open ? request.security(syminfo.tickerid, "60", ta.cum(1)) : -1
+plot(x)
+=====
+// z_abs
+x = close > open ? math.abs(request.security(syminfo.tickerid, "60", ta.cum(1))) : -1
+plot(x)
+=====
+// z_add
+x = close > open ? 1 + request.security(syminfo.tickerid, "60", ta.cum(1)) : -1
+plot(x)
+=====
+// z_and
+x = close > open and nz(request.security(syminfo.tickerid, "60", ta.cum(1))) > 20 ? 1 : 0
+plot(x)
+=====
+// z_andnum
+x = close > open and request.security(syminfo.tickerid, "60", ta.cum(1)) > 20 ? 1 : 0
+plot(x)
+=====
+// z_max
+x = close > open ? math.max(request.security(syminfo.tickerid, "60", ta.cum(1)), 0) : -1
+plot(x)
+=====
+// z_nz
+x = close > open ? nz(request.security(syminfo.tickerid, "60", ta.cum(1))) : -1
+plot(x)
+=====
+// z_ref
+r = request.security(syminfo.tickerid, "60", ta.cum(1))
+x = close > open ? nz(r) : -1
+plot(x)
+=====
+// z_sma
+x = close > open ? ta.sma(request.security(syminfo.tickerid, "60", ta.cum(1)), 2) : -1
+plot(x)

@@ -1,0 +1,16 @@
+//@version=6
+indicator("Generics")
+a = array.new<float>(3, 0)
+b = array.new<int>()
+c = matrix.new<float>(2, 2)
+d = map.new<string, string>()
+e = map.new<int, string>()
+f = map.new<string, array<float>>()
+g = array.new<chart.point>()
+h = array.new<Foo>()
+k = array.from(1, 2) < 3
+m(x, y) => x + y
+n = m(close < open, high > low)
+o = m(array.new<float>, 1)
+plot(close < open ? 1 : 0)
+z = close < open

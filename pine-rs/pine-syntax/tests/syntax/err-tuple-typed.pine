@@ -1,0 +1,3 @@
+//@version=6
+indicator("x")
+[int a, b] = ta.macd(close, 1, 2, 3)

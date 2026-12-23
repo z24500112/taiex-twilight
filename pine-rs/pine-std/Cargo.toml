@@ -1,0 +1,11 @@
+[package]
+name = "pine-std"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+pine-num = { path = "../pine-num" }
+pine-vm = { path = "../pine-vm" }

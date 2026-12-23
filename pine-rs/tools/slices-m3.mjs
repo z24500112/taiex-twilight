@@ -1,0 +1,402 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// L3 for the requests (DESIGN-M3.md §M9): what the JavaScript engine runs on
+// the bars of each request.security() (the slices it compiles, captured as
+// dump-transpiled.mjs does) against the slices of the Rust compiler
+// (`__ir`, --keep-calls: before the calls that cannot fail are left out),
+// statement by statement: every declaration, assignment, `if`, loop, hoisted
+// built-in call and user call, in order, and the same of every user function.
+// Every kind of plan is compared (§M1.4): the slice along the first way to the
+// request, the projected operand, the function of a time tuple; which one a
+// request gets, too.
+//
+//   node pine-rs/tools/slices-m3.mjs [--count 500] [--seed 1] [--generator gen-m3a.mjs] [--rust-host <exe>] [--show]
+//   node pine-rs/tools/slices-m3.mjs --dir <directory> | <script.pine>...
+//
+// The records of arguments (`const pN = $.param(...)`) and in-place built-ins
+// (`nz(p1)`) are no statements in the Rust IR and are left out on both sides;
+// the operand of another request, which stays in the JavaScript text behind a
+// guard that is false there, too. The operands a request is written in, and
+// those the way to it goes through, count: it is made only where they are
+// evaluated.
+import {spawn} from 'node:child_process'
+import {readdirSync, readFileSync} from 'node:fs'
+import {createInterface} from 'node:readline'
+import path from 'node:path'
+import {createRequire} from 'node:module'
+import {defaultRustHost, random, root, runtimeOption} from './diff-run.mjs'
+const require = createRequire(import.meta.url)
+const acorn = createRequire(path.join(root, 'web', 'package.json'))('acorn')
+const {Oracle} = require('./engine-oracle.cjs')
+const {market, answers} = require('./market.cjs')
+
+const args = process.argv.slice(2)
+const flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1) }
+const option = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args.splice(i, 2)[1] }
+const count = +option('--count', 500), seed = +option('--seed', 1), show = flag('--show')
+const rustHost = path.resolve(option('--rust-host', defaultRustHost))
+const generator = option('--generator', 'gen-m3a.mjs')
+const dir = option('--dir')
+const files = dir ? readdirSync(dir).filter(f => f.endsWith('.pine')).map(f => path.join(dir, f)) : args
+const {generateScript} = files.length ? {} : await import('./' + generator)
+
+const child = spawn(rustHost, ['--keep-calls'], {stdio: ['pipe', 'pipe', 'inherit'], windowsHide: true})
+const waiting = new Map()
+createInterface({input: child.stdout}).on('line', line => {
+  const m = JSON.parse(line)
+  if (m.kind === 'reply') { waiting.get(m.id)?.(m); waiting.delete(m.id) }
+})
+let next = 0
+const rustIr = source => new Promise(resolve => { const id = ++next; waiting.set(id, resolve); child.stdin.write(JSON.stringify({kind: '__ir', id, source}) + '\n') })
+
+// ---------------------------------------------------------------------------
+// The JavaScript side: a slice's program to its statements.
+
+const keys = node => Object.entries(node).filter(([k]) => !['type', 'start', 'end'].includes(k)).flatMap(([, v]) => Array.isArray(v) ? v : [v])
+  .filter(v => v && typeof v.type === 'string')
+const dotted = node => node?.type === 'Identifier' ? node.name : node?.type === 'MemberExpression' && !node.computed ? `${dotted(node.object)}.${node.property.name}` : '?'
+// Scopes and tuple temporaries are numbered in another order: fn1_x and fn7_x
+// are one name, and so is a variable named like a namespace (`math_$1`, T148).
+const slotName = name => name?.replace(/^(fn|if|els|for|whl|while|sw|blk|once)\d+_/, '$1_').replace(/_temp_\d+$/, '_temp').replace(/_\$\d+$/, '')
+/** `f$request1`: the copy of `f` on the way to the request. */
+const written = name => name.replace(/\$request\d+$/, '')
+const slotOf = node => slotName(/^\$\$?\.(?:let|var|const)\.(.+)$/.exec(dotted(node))?.[1])
+const builtin = name => name.replace(/\.any$/, '')
+/** `'p3'`, `$$.id + 'p3'`, `$.stockCheckStringLength($$.id + 'p3')`: the site. */
+const siteName = node => node?.type === 'BinaryExpression' ? siteName(node.right) : dotted(node?.callee) === '$.stockCheckStringLength' ? siteName(node.arguments[0]) : node?.type === 'Literal' ? String(node.value) : undefined
+/** `guard && guard && …`: the sites whose operand a statement serves, and the value. */
+const guards = node => {
+  const sites = []
+  const tests = t => t.type === 'LogicalExpression' ? tests(t.left) && tests(t.right) : dotted(t.callee) === '$.stockRequestEvaluation' && sites.push(siteName(t.arguments[0])) > 0
+  while (node?.type === 'ConditionalExpression' && tests(node.test)) node = node.consequent
+  return {sites, node}
+}
+/** The site a guarded or bare `request.param(…, 'pN')` is of. */
+const siteOf = node => { const p = guards(node).node; return dotted(p?.callee) === 'request.param' ? siteName(p.arguments[2]) : undefined }
+
+/** The enums' slots: no statement in the Rust IR runs for one. */
+const enums = new Set()
+
+/** The user calls of an expression in the order written, and its arrow functions. */
+function calls(node, out, bodies) {
+  if (!node) return
+  if (node.type === 'ArrowFunctionExpression') { bodies.push(node.body); return }
+  if (node.type === 'CallExpression' && dotted(node.callee) === '$.call') {
+    const f = node.arguments[0]
+    out.push('user ' + dotted(f.type === 'CallExpression' ? f.arguments[0] : f).replace(/^\$M_/, ''))
+  }
+  // In the header of a `for`: `$.get(f, 0)(x)` (T173).
+  if (node.type === 'CallExpression' && node.callee.type === 'CallExpression' && dotted(node.callee.callee) === '$.get' && node.callee.arguments[0]?.type === 'Identifier' && !/^(?:na|nz|int|float|bool|string)$/.test(node.callee.arguments[0].name)) out.push('user ' + node.callee.arguments[0].name)
+  for (const k of keys(node)) calls(k, out, bodies)
+}
+
+function jsStatements(list, own, out) {
+  for (const s of list) {
+    const emit = (token, ...nodes) => {
+      const users = [], bodies = []
+      for (const n of nodes) calls(n, users, bodies)
+      out.push(...token ? [token] : [], ...users)
+      for (const b of bodies) if (b.type === 'BlockStatement') jsStatements(b.body, own, out); else { const u = [], inner = []; calls(b, u, inner); out.push(...u) }
+    }
+    switch (s.type) {
+      case 'BlockStatement': jsStatements(s.body, own, out); break
+      case 'FunctionDeclaration': break
+      case 'VariableDeclaration': for (const d of s.declarations) {
+        let init = d.init
+        const served = guards(init)
+        if (served.sites.some(s => !own.has(s))) continue
+        init = served.node
+        // Not what a request asks for: a call may stand there (`request.param(f())`).
+        if (init?.type === 'AwaitExpression' && dotted(init.argument.callee) === 'request.security') continue
+        // `let [i, x] = [...$.entries(f())][0] ?? []`: the first element of a loop's collection.
+        if (d.id.type === 'ArrayPattern' && init?.type === 'LogicalExpression') { emit(undefined, init); continue }
+        const name = d.id.name ?? ''
+        if (d.id.type !== 'Identifier' || /^\$\$$|^\$stock/.test(name) || dotted(init?.callee) === '$.peekCtx' || dotted(init) === '$.data' || dotted(init) === '$.pine') continue
+        const callee = init?.type === 'CallExpression' ? dotted(init.callee) : ''
+        if (callee === 'na.any') { emit(undefined, ...init.arguments); continue }
+        if (/^temp_\d+$/.test(name) && callee.includes('.') && !callee.startsWith('$.')) { emit(undefined, ...init.arguments); out.push('call ' + builtin(callee)) }
+        else if (/^(?:temp|p)_?\d+$/.test(name)) emit(undefined, init)
+        else if (s.kind === 'let' || s.kind === 'const') emit(/^__/.test(name) ? undefined : 'local', init)
+      } break
+      case 'ExpressionStatement': {
+        const e = s.expression
+        if (e.type === 'AssignmentExpression') {
+          const slot = slotOf(e.left), value = e.right?.arguments?.[1]
+          // A type or an enum, a function marked as a method: no statement here.
+          if (slot && value?.type === 'ObjectExpression') enums.add(slot)
+          if (e.left.object?.type === 'Identifier' && !e.left.object.name.startsWith('$$') && e.left.object.name !== '$' || value?.type === 'ObjectExpression' || dotted(value?.callee) === 'Type') break
+          if (slot) { const op = /initVar|stockInitializedLoop/i.test(JSON.stringify(e.right).slice(0, 400)) ? 'initvar' : 'init'; emit(`${/undefined/.test(e.right.name ?? '') ? 'destroy' : op} ${slot}`, e.right) }
+          else if (dotted(e.right?.callee) !== '$.stockFunctionParameter') emit(e.left.type === 'Identifier' ? 'local' : 'setfield', e.right)
+        } else if (e.type === 'CallExpression' && dotted(e.callee) === '$.set') emit('set ' + slotOf(e.arguments[0]), ...e.arguments.slice(1))
+        else if (e.type === 'CallExpression' && dotted(e.callee) === 'indicator') break
+        else if (/stockCheckLoop/.test(dotted(e.callee))) break
+        else emit(undefined, e)
+        break
+      }
+      case 'IfStatement': emit('if', s.test); jsStatements([s.consequent], own, out); if (s.alternate) jsStatements([s.alternate], own, out); break
+      case 'ForStatement': case 'ForOfStatement': emit('for', s.init ?? s.right, s.test); jsStatements([s.body], own, out); break
+      case 'WhileStatement': emit('while', s.test); jsStatements([s.body], own, out); break
+      case 'ReturnStatement': emit('return', s.argument); break
+      // The Rust IR writes a switch as its discriminant and a chain of ifs.
+      case 'SwitchStatement': {
+        emit('local', s.discriminant)
+        for (const c of s.cases) { if (c.test) emit('if', c.test); jsStatements(c.consequent.filter(x => x.type !== 'BreakStatement'), own, out) }
+        break
+      }
+      case 'BreakStatement': out.push('break'); break
+      case 'ContinueStatement': out.push('continue'); break
+      default: out.push(s.type)
+    }
+  }
+}
+
+const parse = code => acorn.parse(code.replace(/; return _r;\s*$/, ''), {ecmaVersion: 'latest', allowReturnOutsideFunction: true}).body[0].declarations[0].init.body.body
+
+/** The tokens of a program compiled for the site `name`; `own`: it and the sites around it. */
+function jsProgram(body, name, own) {
+  const main = [], functions = {}
+  let unguarded = true
+  const operand = node => { if (siteOf(node) === name && guards(node).sites.includes(name)) unguarded = false; for (const k of keys(node)) operand(k) }
+  body.forEach(operand)
+  jsStatements(body, own, main)
+  for (const f of body.filter(s => s.type === 'FunctionDeclaration')) { const out = []; jsStatements(f.body.body, own, out); functions[f.id.name.replace(/^\$M_/, '')] = out }
+  // The function a copy is of stays in the text; it counts where it is called.
+  const called = new Set(), work = [main]
+  for (let next; (next = work.pop());) for (const t of next) {
+    const f = t.startsWith('user ') && t.slice(5)
+    if (f && !called.has(f)) { called.add(f); work.push(functions[f] ?? []) }
+  }
+  const plain = tokens => tokens.map(t => t.startsWith('user ') ? 'user ' + written(t.slice(5)) : t)
+  const kept = {}
+  for (const [f, tokens] of Object.entries(functions)) if (called.has(f)) kept[kept[written(f)] ? f.replace('$request', '$type') : written(f)] = plain(tokens)
+  const copies = body.filter(s => s.type === 'FunctionDeclaration' && s.id.name !== written(s.id.name)).length
+  return {main: plain(main), functions: kept, unguarded, copies}
+}
+
+/** The requests of a program in the order `buildLtfSlices` finds them: the site, and whether it stands in a function. */
+function sitesOf(body) {
+  const out = [], names = new Set()
+  const walk = (node, inside) => {
+    if (node.type === 'CallExpression' && dotted(node.callee) === 'request.security') {
+      const name = node.arguments[2]?.name
+      if (name && !names.has(name)) { names.add(name); out.push({name, inside}) }
+    }
+    if (node.type === 'FunctionDeclaration') inside = true
+    for (const k of keys(node)) walk(k, inside)
+  }
+  for (const s of body) walk(s, false)
+  return out
+}
+
+/** `request.param(…, $.stockRequestCaptureKey())` as the last statement: what it captures. */
+const lifted = body => { const e = body?.at(-1)?.expression; return e?.type === 'CallExpression' && dotted(e.arguments[2]?.callee) === '$.stockRequestCaptureKey' ? e.arguments[0] : undefined }
+
+/**
+ * What the engine compiled before it ran the script, by request: its slices
+ * (`time:pN` first, then `pN`), in the order of the requests; then the chart's
+ * program, then the replay (the program with the operands). The programs of the
+ * other ways to a request follow when the script gets there: each has a copy of
+ * a function in it.
+ */
+function jsRequests(codes, ours) {
+  const programs = codes.map(parse)
+  const copied = body => body.some(s => s.type === 'FunctionDeclaration' && s.id.name !== written(s.id.name))
+  while (programs.length && (copied(programs.at(-1)) || lifted(programs.at(-1)))) programs.pop()
+  if (!programs.length) return undefined
+  const replay = programs.at(-1), sites = sitesOf(replay)
+  // A slice ends at its request: in the last copy of a function on the way, or
+  // in the script's body. One whose operand went when it was merged into an
+  // earlier request like it (§M1.7) is not cut at all, and still draws.
+  const names = node => siteOf(node) !== undefined ? [...keys(node).flatMap(names), siteOf(node)] : keys(node).flatMap(names)
+  const draws = body => body.some(s => s.type === 'VariableDeclaration' && /^plot\w*\.any$/.test(dotted(s.declarations[0].init?.callee)))
+  const order = f => +(/\$request(\d+)$/.exec(f.id.name)?.[1] ?? -1)
+  const captures = body => {
+    const copy = body.filter(s => s.type === 'FunctionDeclaration' && order(s) >= 0).sort((a, b) => order(b) - order(a))[0]
+    return names(copy ?? {type: 'Program', body: body.filter(s => s.type !== 'FunctionDeclaration').slice(-1)}).at(-1)
+  }
+  // Where the operand was lifted, its text tells (its calls have numbers of
+  // their own).
+  const plainText = node => JSON.stringify(node, (k, v) => k === 'start' || k === 'end' ? undefined : v)
+  const operandOf = (node, name) => { if (siteOf(node) === name) return guards(node).node.arguments[0]; for (const k of keys(node)) { const found = operandOf(k, name); if (found) return found } }
+  const timed = body => { const v = lifted(body); return v?.type === 'MemberExpression' && dotted(v.object?.callee) === '$.toTuple' }
+  // Without a guarded operand the chart's program is the replay.
+  const guarded = JSON.stringify(replay).includes('stockRequestEvaluation')
+  const slices = programs.slice(0, guarded ? -2 : -1).filter(body => !draws(body)), used = new Set()
+  return sites.map((site, k) => {
+    const compiled = [], own = new Set([site.name, ...[...ours[k]?.within ?? [], ...ours[k]?.through ?? []].map(i => sites[i]?.name)])
+    const text = plainText(operandOf({type: 'Program', body: replay}, site.name) ?? null)
+    let at = slices.findIndex((body, i) => !used.has(i) && !timed(body) && (lifted(body) ? plainText(lifted(body)) === text : captures(body) === site.name))
+    if (at < 0) at = slices.findIndex((body, i) => !used.has(i) && lifted(body) && !timed(body))
+    const take = (i, kind) => { used.add(i); if (slices[i]) compiled.push({kind, ...jsProgram(slices[i], site.name, own)}) }
+    // The function of a time tuple is compiled just ahead of it.
+    if (site.inside && at > 0 && timed(slices[at - 1])) take(at - 1, 'Time')
+    take(at, slices[at] && lifted(slices[at]) ? 'Projected' : 'Slice')
+    return compiled
+  })
+}
+
+// ---------------------------------------------------------------------------
+// The Rust side: the lines of the dump.
+
+function rustTokens(lines) {
+  const out = []
+  for (const line of lines) {
+    const users = [...line.matchAll(/([\w$]+)\[_fn\d+\]\(/g)].map(m => 'user ' + m[1])
+    const text = line.trim()
+    let m
+    if ((m = /^temp_\d+ = ([\w.]+)\[/.exec(text)) && !/^[\w$]+\[_fn/.test(text.replace(/^temp_\d+ = /, '')) && /^(?:\w+\.\w|plot|fixnan|input|alert|fill|hline|bgcolor|barcolor|label|line|timestamp)$|^(?:\w+\.\w|plot|fixnan|input)/.test(m[1])) out.push(...users, 'call ' + m[1])
+    // Not the history of the variable.
+    else if ((m = /^temp_\d+ = (time|time_close|year|month|weekofyear|dayofmonth|dayofweek|hour|minute|second)\[\]\(/.exec(text))) out.push(...users, 'call ' + m[1])
+    else if (/^temp_\d+ = |^\S+ \(temp_\d+\) = param |^capture /.test(text)) out.push(...users)
+    else if ((m = /^\d+: (init|initvar|initvar-loop|set|destroy) (\S+)/.exec(text))) out.push(`${m[1].replace('-loop', '')} ${slotName(m[2])}`, ...users)
+    else if (/^\d+: local\d+ =/.test(text)) out.push('local', ...users)
+    else if (/^\d+: setfield/.test(text)) out.push('setfield', ...users)
+    else if ((m = /^\d+: (if|for|while|return|break|continue)\b/.exec(text))) out.push(m[1], ...users)
+    else out.push(...users)
+  }
+  return out
+}
+
+/** The requests of the Rust program by where they are written, with what was compiled for each. */
+function rustRequests(dump) {
+  const sites = new Map(), called = new Set([...dump.split(/^request \d+ line /m)[0].matchAll(/request\.security\[(\d+)\]\(/g)].map(m => m[1]))
+  // Or a slice has it where it is not made.
+  for (const [, i] of dump.matchAll(/\(request (\d+) not made/g)) called.add(i)
+  let site, current
+  for (const line of dump.split('\n')) {
+    const r = /^request \d+ line (\d+) column (-?\d+) instance (\d+) /.exec(line)
+    if (r) {
+      const at = r.slice(1).map(Number), key = at.join(':')
+      // A function lowered for several signatures: one written request.
+      const index = /^request (\d+)/.exec(line)[1]
+      site = {at, key, index: +index, called: called.has(index), within: [], through: [], way: [], columns: false, everywhere: / everywhere true$/.test(line), direct: / direct true /.test(line), compiled: []}
+      if (!sites.has(key)) sites.set(key, [])
+      sites.get(key).push(site)
+      current = undefined
+      continue
+    }
+    if (!site) continue
+    const place = /^ {2}within (\[.*\]) through (\[.*\]) way (\[.*\])$/.exec(line)
+    if (place) [site.within, site.through, site.way] = place.slice(1).map(x => JSON.parse(x))
+    const kind = /^ {2}compiled (\w+)$/.exec(line)?.[1]
+    if (kind) site.compiled.push(current = {kind, lines: []})
+    else if (/^ {2}columns /.test(line)) { site.columns = true; current = undefined }
+    else if (/^ {2}runs/.test(line)) current = undefined
+    else if (current && line.startsWith('  | ')) current.lines.push(line.slice(4))
+  }
+  const program = lines => {
+    const functions = {}
+    let main = [], target
+    for (const line of lines) {
+      const f = /^function \d+ (\S+?)\(/.exec(line)
+      if (f) functions[f[1] + (functions[f[1]] ? '$type' + Object.keys(functions).length : '')] = target = []
+      else if (line === 'main') target = main
+      else if (/^(?:slot|declaration) /.test(line)) continue
+      else target?.push(line)
+    }
+    return {main: rustTokens(main), functions: Object.fromEntries(Object.entries(functions).map(([k, v]) => [k, rustTokens(v)]))}
+  }
+  // The JavaScript text has one function for all signatures: the first way to it.
+  const earlier = (a, b) => { const i = a.way.findIndex((w, i) => w !== b.way[i]); return i < 0 ? a.way.length - b.way.length : a.way[i] - (b.way[i] ?? -1) }
+  const requests = [...sites.values()].map(copies => ({...copies.filter(c => c.columns || c.compiled.length).sort(earlier)[0], copies: copies.map(c => c.index), called: copies.some(c => c.called)})).filter(s => s.at)
+    .sort((a, b) => a.at[0] - b.at[0] || a.at[1] - b.at[1] || a.at[2] - b.at[2])
+  // One in the operand of another is awaited ahead of it. One whose value
+  // nothing reads is gone from both programs.
+  const at = i => requests.find(s => s.copies.includes(i)), order = []
+  const made = s => s.called || [...s.within, ...s.through].some(i => at(i) !== s && made(at(i)))
+  const parent = s => at(s.within.at(-1))
+  const place = s => { for (const inner of requests) if (parent(inner) === s) place(inner); if (made(s)) order.push(s) }
+  for (const s of requests) if (!parent(s)) place(s)
+  const index = list => list.map(i => order.indexOf(at(i)))
+  return order.map(s => ({...s, within: index(s.within), through: index(s.through), compiled: s.compiled.map(c => ({kind: c.kind, ...program(c.lines)}))}))
+}
+
+// ---------------------------------------------------------------------------
+
+const chart = market({from: '2025-12-15', to: '2026-02-11'})
+const answer = answers(chart, {'TWSE:2317': market({from: '2025-12-15', to: '2026-02-11', symbol: 'TWSE:2317'}), 'TPEX:6488': market({from: '2025-12-15', to: '2026-02-11', symbol: 'TPEX:6488'})})
+const js = new Oracle({engine: 'js', runtime: await runtimeOption('plain'), dump: true})
+const bars = chart.chart('1D', 3)
+const tally = {scripts: 0, unsupported: 0, notCompiled: 0, unmatched: 0, requests: 0, slices: 0, columns: 0, same: 0, reordered: 0, different: 0, onlyJs: 0, everywhere: 0, otherWay: 0, kinds: {}}
+const seen = new Map()
+// JavaScript locals (loop counters, discriminants, the results of loops), pure
+// functions of a loop's header and constant getters have no fixed place in the
+// two texts and no effect; a field's assignment is recognised in the Rust text
+// only (the traces of the runs compare those); a folded tint is color._stockTint in JavaScript.
+// So are the built-in variables of `ta`: those without a state (`ta.tr`) stand
+// where they are read in the Rust text, the others are hoisted, twice where a
+// function is compiled for two signatures (each copy has its state), and the
+// JavaScript text keeps those of another site's operand, which nothing reads.
+// None can fail. Their order is left out, not their presence: every one the
+// Rust slice runs must be in the JavaScript slice (`onlyJs` counts the
+// slices with one more there), and gen-m3a.mjs compares their values. The Rust
+// name of an `array.from` of ints is array.__from_int (T92).
+const variables = /^call ta\.(?:tr|iii|wvad|obv|pvt|accdist|nvi|pvi|wad)$/
+const stateful = tokens => new Set(tokens.filter(t => variables.test(t) && !/\.(?:tr|iii|wvad)$/.test(t)))
+const plain = tokens => tokens.map(t => t.replace('color._stockTint', 'color.new').replace('array.__from_int', 'array.from'))
+  .filter(t => !enums.has(t.slice(5)) && !variables.test(t) && !/^call (?:request\.(?:merge|unmade)|bgcolor|barcolor|plot(?:shape|char|arrow)|alertcondition)$/.test(t) && t !== 'local' && t !== 'setfield' && !/^call (?:fixnan$|color\.[a-z]+|math\.(?!sum$|random$)\w+)$/.test(t) || /^call color\.(?:new|rgb|from_gradient)$/.test(t))
+/** A function's Pine name: overloads and specialisations are one name, their bodies together. */
+const base = name => name.replace(/\$(?:overload|type)\d+/g, '')
+const grouped = functions => {
+  const out = {}
+  for (const [name, body] of Object.entries(functions)) (out[base(name)] ??= []).push(plain(body.map(t => t.startsWith('user ') ? 'user ' + base(t.slice(5)) : t)).join(' | '))
+  return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, [...new Set(v)].sort()]))
+}
+// The engine hoists the built-ins of an argument that holds a history record of
+// an expression, `f(ta.cum(1) * (ta.change(x) > (c + 1)[1] ? …))`, in an order
+// `pine-sema/src/order.rs` does not know; only which of two errors comes first
+// could show it. Slices that differ in nothing else are counted apart.
+const runs = tokens => { const out = []; let run = []; const end = () => { out.push(...run.sort()); run = [] }; for (const t of tokens) if (/^call (?:ta|math|str)\./.test(t)) run.push(t); else { end(); out.push(t) } end(); return out.join('|') }
+const first = (a, b) => { const i = Array.from({length: Math.max(a.length, b.length)}).findIndex((_, i) => a[i] !== b[i]); return i < 0 ? undefined : i }
+for (let i = 0; i < (files.length || count); i++) {
+  const source = files.length ? readFileSync(files[i], 'utf8') : generateScript(random(seed * 100003 + i), i)
+  tally.scripts++
+  const rust = await rustIr(source)
+  if (rust.error) { tally[rust.error.startsWith('not supported') ? 'unsupported' : 'notCompiled']++; continue }
+  const run = await js.run(source, bars, chart.at('1D'), {answer})
+  const ours = rustRequests(rust.value.dump), theirs = jsRequests(run.code, ours)
+  if (theirs?.length !== ours.length) { tally.unmatched++; console.log(`script ${files[i] ?? i}: ${theirs?.length} requests against ${ours.length}`); continue }
+  theirs.forEach((compiled, k) => {
+    const request = ours[k]
+    tally.requests++
+    if (request.columns) { tally.columns++; return }
+    if (request.everywhere) tally.everywhere++
+    const report = (kind, name, at, x, y) => { if (show || tally.different <= 8) console.log(`script ${files[i] ?? i} request ${k} (${request.key}) ${kind} ${name}, statement ${at}\n  js:   ${x.slice(Math.max(0, at - 3), at + 5).join(' | ')}\n  rust: ${y.slice(Math.max(0, at - 3), at + 5).join(' | ')}`) }
+    const kinds = [compiled, request.compiled].map(c => c.map(p => p.kind).join(' '))
+    if (kinds[0] !== kinds[1]) { tally.different++; report('plan', kinds.join(' against '), 0, [], []); return }
+    compiled.forEach((a, n) => {
+      const b = request.compiled[n], kind = a.kind
+      // The first way of the text goes through a request whose value nothing
+      // reads, which is never made: the Rust program does not have that way.
+      if (kind === 'Slice' && a.copies !== request.way.length) { tally.otherWay++; return }
+      const [variable, own] = [a, b].map(s => stateful([...s.main, ...Object.values(s.functions).flat()]))
+      for (const s of [a, b]) { s.main = plain(s.main.map(t => t.startsWith('user ') ? 'user ' + base(t.slice(5)) : t)); s.functions = grouped(s.functions) }
+      tally.slices++
+      tally.kinds[kind] = (tally.kinds[kind] ?? 0) + 1
+      // The functions the program calls. The JavaScript text also has those
+      // only another request's operand calls, and every method.
+      const used = new Set(), work = [a, b].flatMap(s => s.main.map(t => [s, t]))
+      for (let next; (next = work.pop());) {
+        const [side, text] = next
+        for (const [, name] of text.matchAll(/user (\S+)/g)) if (!used.has(name)) { used.add(name); for (const s of [a, b]) for (const t of s.functions[name] ?? []) work.push([s, t]) }
+      }
+      const parts = [['main', a.main, b.main], ...Object.keys({...a.functions, ...b.functions}).filter(f => used.has(f)).map(f => [f, a.functions[f] ?? ['(absent)'], b.functions[f] ?? ['(absent)']])]
+      for (const t of a.main) seen.set(t.split(' ')[0], (seen.get(t.split(' ')[0]) ?? 0) + 1)
+      // Rust compiles a function once per signature of argument types, and the
+      // bodies may differ where a type decides how a value is written.
+      const bad = parts.filter(([n, x, y]) => n === 'main' ? first(x, y) !== undefined : !x.every(t => y.includes(t)))
+      if ([...variable].some(v => !own.has(v))) tally.onlyJs++
+      if ([...own].some(v => !variable.has(v))) bad.push(['variables', [...variable], [...own]])
+      // An operand of candles and literals alone has no guard either (R32, R40).
+      if (kind !== 'Projected' && kind !== 'Time' && (request.everywhere || request.direct) !== a.unguarded) bad.push(['everywhere', [String(a.unguarded)], [String(request.everywhere)]])
+      if (!bad.length) { tally.same++; return }
+      if (bad.every(([n, x, y]) => n === 'main' ? runs(x) === runs(y) : !['variables', 'everywhere'].includes(n) && x.every(t => y.some(u => runs(t.split(' | ')) === runs(u.split(' | ')))))) { tally.reordered++; return }
+      tally.different++
+      for (const [name, x, y] of bad) report(kind, name, first(x, y), x, y)
+    })
+  })
+}
+js.close()
+child.stdin.end()
+console.log(JSON.stringify({seed, generator: files.length ? undefined : generator, ...tally, statements: Object.fromEntries([...seen].sort((a, b) => b[1] - a[1]))}, null, 1))
+process.exitCode = tally.different ? 1 : 0

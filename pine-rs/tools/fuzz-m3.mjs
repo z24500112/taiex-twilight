@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+//
+// Scripts with request.security() through both engines (DESIGN-M3.md §M9), on
+// the synthetic market of market.cjs, whose reads both engines are answered
+// alike. The reference is the JavaScript engine as the server runs it
+// (server-runtime.cjs). Every script runs in Rust twice: as is, and with
+// --keep-calls (the helper calls that cannot fail kept in the slices, as the
+// JavaScript engine does); both must give what the JavaScript engine gives:
+// raw plots by bit pattern, model, Pine Logs, screener view, error text, and
+// the same set of reads.
+//
+//   node pine-rs/tools/fuzz-m3.mjs [--count 2000] [--seed 1] [--start 0] [--generator gen-m3a.mjs]
+//        [--charts 1D:30,60:60] [--rust-host <exe>] [--runtime server|plain|<file>] [--out <dir>] [--recycle 300]
+//        [--only <index>] [--rows] [--dir <directory> | <script.pine>...]
+//
+// --charts: the timeframes and bar counts each script runs on. Scripts named
+// on the command line run instead of generated ones. --rows sends the bars as
+// objects instead of columns.
+import {mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
+import path from 'node:path'
+import {createRequire} from 'node:module'
+import {compareRuns, defaultRustHost, random, runtimeOption} from './diff-run.mjs'
+const require = createRequire(import.meta.url)
+const {Oracle} = require('./engine-oracle.cjs')
+const {market, answers} = require('./market.cjs')
+
+const args = process.argv.slice(2)
+const flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1) }
+const option = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args.splice(i, 2)[1] }
+const count = +option('--count', 2000), seed = +option('--seed', 1), start = +option('--start', 0)
+const rustHost = path.resolve(option('--rust-host', defaultRustHost))
+const runtime = await runtimeOption(option('--runtime', 'server'))
+const out = option('--out'), recycle = +option('--recycle', 300), only = option('--only')
+const rows = flag('--rows'), verbose = flag('--show')
+const charts = option('--charts', '1D:30,60:50').split(',').map(c => { const [tf, n] = c.split(':'); return {tf, count: +n} })
+const generator = option('--generator', 'gen-m3a.mjs')
+const dir = option('--dir')
+const files = dir ? readdirSync(dir).filter(f => f.endsWith('.pine')).map(f => path.join(dir, f)) : args
+const {generateScript} = files.length ? {} : await import('./' + generator)
+if (out) mkdirSync(out, {recursive: true})
+
+// Two stocks with their own suspensions; the last week and month still run.
+const span = {from: '2025-11-24', to: '2026-02-11', holidays: ['2026-01-01', '2026-01-19', '2026-01-20'], step: 1}
+const chart = market({...span, noise: 11, missing: 0.002, suspended: ['2026-01-14', '2026-01-23', '2026-01-26']})
+const others = {
+  'TWSE:2317': market({...span, symbol: 'TWSE:2317', price: 200, noise: 23, suspended: ['2026-01-08', '2026-02-02']}),
+  'TPEX:6488': market({...span, symbol: 'TPEX:6488', price: 500, noise: 37}),
+}
+const answer = answers(chart, others)
+const sets = charts.map(c => ({name: `${c.tf}:${c.count}`, bars: chart.chart(c.tf, c.count), market: chart.at(c.tf)}))
+
+// Both engines think it is the evening of the last day.
+const now = Date.parse('2026-02-11T18:00:00+08:00')
+
+const LOOP_TOO_LONG = 'Loop is too long (> 500 ms)'
+const start_engines = () => ({
+  js: new Oracle({engine: 'js', runtime, raw: true, screen: true, now}),
+  rust: new Oracle({engine: 'rust', rustHost, raw: true, timing: true, screen: true, rows, now}),
+  kept: new Oracle({engine: 'rust', rustHost, rustArgs: ['--keep-calls'], raw: true, screen: true, rows, now}),
+})
+const close = e => { e.js.close(); e.rust.close(); e.kept.close() }
+
+/**
+ * The reads as a set: Rust reads a dataset once (decision D3). The details of
+ * a symbol and the years of the calendar are left out: the JavaScript worker
+ * keeps them from run to run. With --recycle 1 every script gets a new worker
+ * and they count too.
+ */
+const readSet = run => [...new Set(run.reads.filter(([resource]) => recycle === 1 || !['symbol', 'calendar'].includes(resource)).map(([resource, ...a]) => JSON.stringify([resource, ...a.map(x => x && typeof x === 'object'
+  ? Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined).sort()) : x)])))].sort()
+
+function compare(js, rust, bars) {
+  const result = compareRuns(js, rust, bars)
+  if (result.status !== 'same') return result
+  const a = readSet(js), b = readSet(rust)
+  // A year the calendar does not have: the JavaScript engine finds out on its
+  // second pass, when the first has read everything else (§M7.4).
+  if (js.error?.includes('缺少已確認的交易日曆') && b.every(x => a.includes(x))) return result
+  if (a.join('\n') !== b.join('\n')) return {status: 'different', detail: {kind: 'reads', js: a.filter(x => !b.includes(x)), rust: b.filter(x => !a.includes(x))}}
+  return result
+}
+
+const tally = Object.fromEntries(sets.map(s => [s.name, {scripts: 0, same: 0, sameError: 0, unsupported: 0, different: 0, notComparable: 0, keptDifferent: 0, jsMs: 0, rustMs: 0, rustRunUs: 0}]))
+const reasons = new Map(), errors = new Map(), differences = []
+let engines = start_engines(), runs = 0
+const started = Date.now()
+const indexes = files.length ? files.map((_, i) => i) : only !== undefined ? [+only] : Array.from({length: count}, (_, i) => start + i)
+for (const i of indexes) {
+  const source = files.length ? readFileSync(files[i], 'utf8') : generateScript(random(seed * 100003 + i), i)
+  if (only !== undefined) console.log(source)
+  for (const set of sets) {
+    if (runs++ && runs % recycle === 0) { close(engines); engines = start_engines() }
+    const options = {answer, timeout: 180_000}
+    let js = await engines.js.run(source, set.bars, set.market, options)
+    // A worker that ran out of memory after many runs: once more, all anew.
+    if (/Pine 引擎意外結束/.test(js.error ?? '')) {
+      close(engines)
+      engines = start_engines()
+      js = await engines.js.run(source, set.bars, set.market, options)
+    }
+    const [rust, kept] = await Promise.all([engines.rust, engines.kept].map(e => e.run(source, set.bars, set.market, options)))
+    const t = tally[set.name]
+    t.scripts++; t.jsMs += js.ms; t.rustMs += rust.ms; t.rustRunUs += rust.timing?.run ?? 0
+    const note = (kind, detail) => {
+      differences.push({index: files.length ? files[i] : i, chart: set.name, kind, detail})
+      if (out) writeFileSync(path.join(out, `${kind}-${files.length ? path.basename(files[i]) : i}-${set.name.replace(':', '_')}.pine`), source + '\n// ' + JSON.stringify(detail) + '\n')
+    }
+    // Half a second is another number of steps in each engine; a loop that
+    // never ends is the same error.
+    if (js.error === LOOP_TOO_LONG && rust.error !== LOOP_TOO_LONG || js.timeout) { t.notComparable++; continue }
+    const result = compare(js, rust, set.bars)
+    // The option changes no value, no error text and no read.
+    const twice = compare(rust, kept, set.bars)
+    if (twice.status === 'different' || (twice.status === 'unsupported') !== (result.status === 'unsupported')) { t.keptDifferent++; note('kept', twice.detail) }
+    if (result.status === 'unsupported') {
+      t.unsupported++
+      const reason = result.detail.replace(/ at -?\d+:-?\d+$/, '')
+      reasons.set(reason, (reasons.get(reason) ?? 0) + 1)
+    } else if (result.status === 'different') { t.different++; note('diff', result.detail) }
+    else if (result.error) {
+      t.sameError++
+      const reason = result.error.replace(/第 \d+ 行，第 \d+ 欄：/, '').replace(/\d+/g, 'N').slice(0, 160)
+      errors.set(reason, (errors.get(reason) ?? 0) + 1)
+    } else t.same++
+    if (rust.fatal || kept.fatal) { close(engines); engines = start_engines() }
+    if (verbose || files.length) {
+      console.log(`${result.status.padEnd(11)} ${files.length ? path.basename(files[i]) : i} ${set.name}  js ${js.ms.toFixed(1)} ms  rust ${rust.ms.toFixed(1)} ms${result.detail ? '\n    ' + JSON.stringify(result.detail) : ''}${result.error ? '\n    error: ' + result.error : ''}`)
+      if (verbose) for (const p of js.raw ?? []) console.log(`    ${p.key}: ${p.data.map(d => typeof d[1] === 'number' ? +d[1].toFixed(4) : d[1]).join(' ')}`.slice(0, 400))
+    }
+  }
+  const done = indexes.indexOf(i) + 1
+  if (done % 100 === 0) process.stderr.write(`[${done}/${indexes.length}] ${((Date.now() - started) / 1000).toFixed(0)} s  ${sets.map(s => { const t = tally[s.name]; return `${s.name}: ${t.same}+${t.sameError}/${t.different}d/${t.keptDifferent}k/${t.unsupported}u/${t.notComparable}n` }).join('  ')}\n`)
+}
+close(engines)
+const byCount = m => Object.fromEntries([...m].sort((a, b) => b[1] - a[1]))
+const summary = {count: indexes.length, start, seed, generator: files.length ? undefined : generator, rustHost, runtime, seconds: (Date.now() - started) / 1000,
+  charts: tally, unsupported: byCount(reasons), sameErrors: byCount(errors), differences: differences.slice(0, 100)}
+console.log(JSON.stringify(summary, null, 2))
+if (out) writeFileSync(path.join(out, 'summary.json'), JSON.stringify(summary, null, 2))
+process.exitCode = differences.length ? 1 : 0

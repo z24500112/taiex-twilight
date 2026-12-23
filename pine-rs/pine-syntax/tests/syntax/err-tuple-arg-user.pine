@@ -1,0 +1,4 @@
+//@version=6
+indicator("x")
+f(alpha, beta) => alpha
+v = f(1, [2, 3])

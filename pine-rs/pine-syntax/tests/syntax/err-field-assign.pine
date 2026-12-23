@@ -1,0 +1,6 @@
+//@version=6
+indicator("x")
+type P
+    float v
+f() => P.new(1)
+f().v := 2
