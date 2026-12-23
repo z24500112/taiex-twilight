@@ -95,7 +95,7 @@ const scenes = [
   {name: '個股頁', open: openStock},
   ...['主力／分點', '財務營收', '行情估值', '股利事件', '更多資料', '歷史訊號', '資料缺口']
     .map(name => ({name: '個股頁-' + name, open: async page => { await openStock(page); await tab(page, name) }})),
-  ...['通知方式', '通知紀錄'].map(name => ({name: '通知設定-' + name, open: async page => { await openPage(page, '通知設定'); await tab(page, name) }})),
+  ...['任務完成', '通知方式', '通知紀錄'].map(name => ({name: '通知設定-' + name, open: async page => { await openPage(page, '通知設定'); await tab(page, name) }})),
   ...['Telegram', 'Discord'].map(name => ({name: '通知設定-通知方式-' + name, open: async page => { await openPage(page, '通知設定'); await tab(page, '通知方式'); await tab(page, name) }})),
   {name: '通知歷史', open: async page => { await openPage(page, '盤後總覽'); await page.locator('.topbar').getByRole('button', {name: /^通知歷史/}).click(); await page.getByRole('dialog', {name: '通知歷史'}).waitFor(); await settle(page) }},
   {name: '資料中心-使用者任務', open: async page => { await openPage(page, '資料中心'); await tab(page, '排程任務'); await page.getByRole('group', {name: '工作範圍'}).getByRole('button', {name: '使用者任務', exact: true}).click(); await page.locator('.job-line[data-kind="pine_notify"]').first().waitFor(); await settle(page) }},
