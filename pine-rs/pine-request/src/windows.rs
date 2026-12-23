@@ -18,7 +18,7 @@ use pine_vm::{RunError, Value};
 use crate::{unsupported, Chart};
 
 /// `mu`: no request has more bars.
-const MOST: f64 = 100_000.0;
+pub const MOST: f64 = 100_000.0;
 
 /// Whose bars a request is of.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -87,12 +87,20 @@ impl Windows {
 
     /// `requestHistoryDepth`: the argument, else what the declaration's bars
     /// come to in this timeframe.
-    fn wanted(&self, frame: Timeframe, argument: Option<f64>) -> Result<Option<f64>, RunError> {
+    ///
+    /// `coded`: an error has its number (`request.security_lower_tf()`).
+    fn wanted(
+        &self,
+        frame: Timeframe,
+        argument: Option<f64>,
+        coded: bool,
+    ) -> Result<Option<f64>, RunError> {
         if let Some(n) = argument {
             if n <= 0.0 {
                 return Err(RunError::new(format!(
-                    "Invalid value of the 'calc_bars_count' argument ({}) in the 'request.security' function. It must be > 0.",
-                    Value::Num(n)
+                    "Invalid value of the 'calc_bars_count' argument ({}) in the 'request.security' function. It must be > 0.{}",
+                    Value::Num(n),
+                    if coded { " (RE10001)" } else { "" }
                 )));
             }
             if n.fract() != 0.0 {
@@ -116,12 +124,13 @@ impl Windows {
         ticker: &str,
         timeframe: &str,
         argument: Option<f64>,
+        coded: bool,
         whose: Whose,
     ) -> Result<Option<f64>, RunError> {
         let Some(frame) = timeframe::runtime(timeframe) else {
             return Err(RunError::new(format!("Pine 週期語法無效：{timeframe}")));
         };
-        let wanted = self.wanted(frame, argument)?;
+        let wanted = self.wanted(frame, argument, coded)?;
         if self.declared > 0.0 {
             match whose {
                 Whose::Chart => {
@@ -179,11 +188,13 @@ mod tests {
             limit: 40,
             declared,
             now: 0.0,
+            fixed: false,
         })
     }
 
     fn shared(w: &Windows, timeframe: &str, n: Option<f64>) -> Option<f64> {
-        w.depth("X", timeframe, n, Whose::Shared).expect("a window")
+        w.depth("X", timeframe, n, false, Whose::Shared)
+            .expect("a window")
     }
 
     /// The requests of a dataset share the widest window; a later wider one
@@ -217,10 +228,16 @@ mod tests {
         assert_eq!(shared(&w, "1M", None), Some(0.0));
         assert_eq!(shared(&w, "W", None), Some(1.0));
         // The chart's own bars: it gets more of them.
-        assert_eq!(w.depth("X", "1D", Some(25.0), Whose::Chart), Ok(None));
+        assert_eq!(
+            w.depth("X", "1D", Some(25.0), false, Whose::Chart),
+            Ok(None)
+        );
         assert_eq!(w.chart_bars(), 25.0);
         assert_eq!(w.again(), Ok(true));
-        assert_eq!(w.depth("X", "1D", Some(7.0), Whose::Own), Ok(Some(7.0)));
+        assert_eq!(
+            w.depth("X", "1D", Some(7.0), false, Whose::Own),
+            Ok(Some(7.0))
+        );
     }
 
     #[test]
@@ -231,7 +248,7 @@ mod tests {
             (-2.0, "Invalid value of the 'calc_bars_count' argument (-2) in the 'request.security' function. It must be > 0."),
             (2.5, "not supported yet: a calc_bars_count that is not a whole number"),
         ] {
-            let e = w.depth("X", "60", Some(n), Whose::Shared).expect_err("refused");
+            let e = w.depth("X", "60", Some(n), false, Whose::Shared).expect_err("refused");
             assert_eq!(e.message, message);
         }
         for i in 1..100 {

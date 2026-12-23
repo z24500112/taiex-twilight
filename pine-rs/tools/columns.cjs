@@ -9,14 +9,16 @@
 //
 // A missing price or volume (null) is NaN; `forming` has one byte a bar and is
 // left out when no bar is forming. The array of objects is still accepted by
-// the host, and the JavaScript engine only takes that. Connecting this to
+// the host, and the JavaScript engine only takes that; the bars of a price
+// chart (`syntheticIndex`) always go as objects. Connecting this to
 // web/src/pine-screen-host.ts is a later step (milestone M4).
 'use strict'
 
 const FIELDS = ['time', 'closeTime', 'open', 'high', 'low', 'close', 'volume']
 
-/** The columns of an array of bars. */
+/** The columns of an array of bars; those of a price chart as they are. */
 function toColumns(bars) {
+  if (bars.some(b => b.syntheticIndex != null)) return bars
   const count = bars.length
   const columns = {}
   for (const field of FIELDS) {

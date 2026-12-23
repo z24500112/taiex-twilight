@@ -155,6 +155,16 @@ impl BarState {
     }
 }
 
+/// What the bars of a price chart (Renko, Kagi, …) have besides: several may
+/// be of one candle, and one that is still forming has no close time.
+#[derive(Debug, Clone, Default)]
+pub struct Spans {
+    /// When the candle that ends each bar closed (`observedCloseTime`).
+    pub closes: Vec<f64>,
+    /// Which of its candle's bars each is (`syntheticIndex`).
+    pub places: Vec<f64>,
+}
+
 /// The bars of a run with the derived sources precomputed in the bundle's
 /// order of additions (`web/pine-worker-build.ts:319-328`, §4 T11).
 #[derive(Debug, Default)]
@@ -167,9 +177,11 @@ pub struct BarData {
     /// Each bar's open time and close day in the symbol's time zone, when
     /// a script reads them (a dataset has one symbol, hence one zone).
     calendar: OnceCell<Vec<(Option<Fields>, f64)>>,
-    /// The last bar is still forming: only a requested week or month (the
-    /// host leaves a forming bar out of the chart's; `DESIGN-M3.md` §M2.3).
-    forming: bool,
+    /// How many of the last bars are still forming: a requested week or month,
+    /// the last bars of a price chart (`DESIGN-M3.md` §M2.3, §M15). The host
+    /// leaves them out of the chart's.
+    forming: usize,
+    spans: Option<Spans>,
 }
 
 impl BarData {
@@ -194,24 +206,56 @@ impl BarData {
             ohlc4,
             hlcc4,
             calendar: OnceCell::new(),
-            forming: false,
+            forming: 0,
+            spans: None,
         }
     }
 
-    /// The bars with their last one still forming.
-    pub fn with_forming(mut self, forming: bool) -> BarData {
-        self.forming = forming;
+    /// The bars with the last `count` still forming.
+    pub fn with_forming(mut self, count: usize) -> BarData {
+        self.forming = count.min(self.bars.len());
         self
+    }
+
+    /// The bars as those of a price chart.
+    pub fn with_spans(mut self, spans: Option<Spans>) -> BarData {
+        self.spans = spans;
+        self
+    }
+
+    /// `span.observedCloseTime ?? span.closeTime`.
+    pub fn observed_close(&self, idx: usize) -> f64 {
+        match &self.spans {
+            Some(s) => s.closes[idx],
+            None => self.bars[idx].close_time,
+        }
+    }
+
+    /// `span.syntheticIndex ?? 0`.
+    pub fn place_in_candle(&self, idx: usize) -> f64 {
+        self.spans.as_ref().map_or(0.0, |s| s.places[idx])
     }
 
     /// Whether the last bar is still forming.
     pub fn is_forming(&self) -> bool {
-        self.forming && !self.bars.is_empty()
+        self.forming > 0
     }
 
     /// Whether bar `idx` is still forming.
     pub fn forming(&self, idx: usize) -> bool {
-        self.forming && idx + 1 == self.bars.len()
+        idx + self.forming >= self.bars.len()
+    }
+
+    /// Bars `start..end`, those that are forming among them.
+    pub fn part(&self, start: usize, end: usize) -> BarData {
+        let left = self.bars.len() - end;
+        let spans = self.spans.as_ref().map(|s| Spans {
+            closes: s.closes[start..end].to_vec(),
+            places: s.places[start..end].to_vec(),
+        });
+        BarData::new(self.bars[start..end].to_vec())
+            .with_forming(self.forming.saturating_sub(left))
+            .with_spans(spans)
     }
 
     /// Reads the calendar of every bar in `zone`; `false` where the zone is
@@ -298,14 +342,14 @@ impl BarData {
 
     /// `barstate.*` in a static run (`installBarState`,
     /// `web/src/pine-requests.ts:338-372`): every bar is confirmed history,
-    /// `isrealtime` is never true, `isnew` always; a forming last bar (of a
-    /// requested week or month) is realtime and not confirmed.
+    /// `isrealtime` is never true, `isnew` always; a forming bar (of a
+    /// requested dataset) is realtime and not confirmed.
     pub fn bar_state(&self, state: BarState, idx: usize) -> bool {
         let last = self.bars.len().saturating_sub(1);
         match state {
             BarState::IsFirst => idx == 0,
             BarState::IsLast => idx == last,
-            BarState::IsLastConfirmedHistory => idx + usize::from(self.forming) == last,
+            BarState::IsLastConfirmedHistory => idx + usize::from(self.is_forming()) == last,
             BarState::IsNew => true,
             BarState::IsHistory | BarState::IsConfirmed => !self.forming(idx),
             BarState::IsRealtime => self.forming(idx),

@@ -151,6 +151,7 @@ pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileEr
             front.plot_count
         )));
     }
+    lowered.nested_heikin_ashi = front.nested_heikin_ashi;
     let host = settings::declaration(&source, Some(&front.analysis));
     lowered.decl = Declaration {
         title: lowered.decl.title,
@@ -161,16 +162,8 @@ pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileEr
         ..host
     };
     if !lowered.requests.is_empty() {
-        let refused = |feature: &str| {
-            Err(CompileError::Unsupported {
-                feature: feature.into(),
-                line: lowered.requests[0].line,
-                column: lowered.requests[0].column,
-            })
-        };
-        if lowered.decl.setting("dynamic_requests") == Some(&Setting::Bool(false)) {
-            return refused("request.security() with dynamic_requests = false");
-        }
+        let dynamic = lowered.decl.setting("dynamic_requests");
+        lowered.fixed_requests = dynamic == Some(&Setting::Bool(false));
         slices::build(&mut lowered, options, &slices::words(&tree.body))?;
     }
     Ok(lowered)
@@ -221,7 +214,8 @@ fn rules_first(body: &[ast::Stmt], error: CompileError) -> CompileError {
     let (mut request, mut draws) = (None, false);
     walk::expressions(body, &mut |e| match &e.kind {
         ast::ExprKind::Call { callee, .. } => {
-            if lower::callee_name(callee).as_deref() == Some("request.security") {
+            let name = lower::callee_name(callee);
+            if name.is_some_and(|n| request::Kind::of(&n).is_some()) {
                 request = request.or(Some(e.pos));
             }
         }

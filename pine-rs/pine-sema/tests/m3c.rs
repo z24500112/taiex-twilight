@@ -191,12 +191,13 @@ fn what_stays_refused() {
             "not supported yet: request.security() of a value a drawing makes at 7:6",
         ),
         (
-            "type T\n    float gaps\nx = request.security(\"X\", \"60\", T.new(1))\nplot(x.gaps)",
-            "not supported yet: request.security() of an object with a field \"gaps\" at 5:33",
+            // Evaluated on the chart, where its fields are taken for arguments.
+            "type T\n    float gaps\nvar a = array.new<float>()\nf() =>\n    a.push(1)\n    T.new(1)\nx = request.security(\"X\", \"60\", f())\nplot(x.gaps)",
+            "not supported yet: request.security() of an object with a field named like an argument at 9:5",
         ),
         (
-            "plot(request.security(\"X\", \"60\", request.security_lower_tf(\"X\", \"5\", close).size()))",
-            "not supported yet: request.security_lower_tf() at 3:34",
+            "plot(request.security_lower_tf(\"X\", \"5\", close, currency = \"USD\").size())",
+            "not supported yet: request.security_lower_tf(currency=) at 3:62",
         ),
     ] {
         assert_eq!(refusal(body), message, "{body}");

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! Calls of `request.security()` (M3, `pine-rs/DESIGN-M3.md` §M1.1).
+//! Calls of `request.security()` and `request.security_lower_tf()` (M3,
+//! `pine-rs/DESIGN-M3.md` §M1.1).
 //!
 //! The generated JavaScript hoists the call with its arguments ahead of the
 //! statement that holds it, in a function, a block, an IIFE or a lazy
@@ -18,18 +19,19 @@
 //! condition. Here the operand is one [`Step::Operand`]: `slices.rs` takes
 //! it out of the chart's program and cuts the script at it.
 //!
-//! The value is a number, a bool, a text, a colour, or a tuple of them;
-//! objects and collections are refused so far (phase C). A bool or a text
-//! that is na becomes `false` or `""`, where the type checker knows the type
-//! (`_stockRequestMerge`, §M1.9): `bool(temp_1)`,
+//! The value is a number, a bool, a text, a colour, an object or a collection,
+//! or a tuple of them; of `request.security_lower_tf()` an array of the values
+//! within the bar, for a tuple one a slot. A bool or a text of
+//! `request.security()` that is na becomes `false` or `""`, where the type
+//! checker knows the type (`_stockRequestMerge`, §M1.9): `bool(temp_1)`,
 //! `math.__requestString(temp_1)`, `math.__requestTuple(temp_1, "01")`.
 
 use std::fmt::Write as _;
 use std::rc::Rc;
 
-use pine_std::Ty;
+use pine_std::{Elem, Ty};
 use pine_syntax::ast::{self, BinaryOp, ExprKind, UnaryOp};
-use pine_vm::ir::{Expr, Operand, Plan, PriceColumn, RequestSite, Step};
+use pine_vm::ir::{Expr, Intrabars, Operand, Plan, PriceColumn, RequestOption, RequestSite, Step};
 use pine_vm::{BarState, BuiltinSeries, Value};
 
 use crate::lower::{
@@ -38,17 +40,67 @@ use crate::lower::{
 use crate::order::node_id;
 use crate::CompileError;
 
-/// The parameters in their order (`SECURITY_SIGNATURES`).
-const PARAMETERS: &[&str] = &[
-    "symbol",
-    "timeframe",
-    "expression",
-    "gaps",
-    "lookahead",
-    "ignore_invalid_symbol",
-    "currency",
-    "calc_bars_count",
-];
+/// Which of the two requests of prices.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum Kind {
+    Security,
+    Intrabars,
+}
+
+impl Kind {
+    pub(crate) fn of(name: &str) -> Option<Kind> {
+        match name {
+            "request.security" => Some(Kind::Security),
+            "request.security_lower_tf" => Some(Kind::Intrabars),
+            _ => None,
+        }
+    }
+
+    fn name(self) -> &'static str {
+        match self {
+            Kind::Security => "request.security",
+            Kind::Intrabars => "request.security_lower_tf",
+        }
+    }
+
+    /// The parameters in their order (`SECURITY_SIGNATURES`).
+    fn parameters(self) -> &'static [&'static str] {
+        match self {
+            Kind::Security => &[
+                "symbol",
+                "timeframe",
+                "expression",
+                "gaps",
+                "lookahead",
+                "ignore_invalid_symbol",
+                "currency",
+                "calc_bars_count",
+            ],
+            Kind::Intrabars => &[
+                "symbol",
+                "timeframe",
+                "expression",
+                "ignore_invalid_symbol",
+                "currency",
+                "ignore_invalid_timeframe",
+                "calc_bars_count",
+            ],
+        }
+    }
+}
+
+/// The arguments of a call by parameter.
+struct Bound<'a> {
+    kind: Kind,
+    args: Vec<Option<&'a ast::Arg>>,
+}
+
+impl<'a> Bound<'a> {
+    fn get(&self, name: &str) -> Option<&'a ast::Arg> {
+        let at = self.kind.parameters().iter().position(|p| *p == name)?;
+        self.args[at]
+    }
+}
 
 /// The lowered operand: its steps, its value, the types of its slots, and
 /// whether it is a tuple.
@@ -60,10 +112,11 @@ struct Lifted {
 }
 
 /// A request already made in the block, for the same one written again
-/// (`inspectSecurityCalls`, §M1.7): the temporary of its value.
+/// (`inspectSecurityCalls`, §M1.7): the temporary of its value, or for
+/// `request.security_lower_tf()`, which makes new arrays, the call.
 #[derive(Clone)]
 pub(crate) struct Made {
-    temp: u32,
+    value: Expr,
     types: Vec<Ty>,
     tuple: bool,
 }
@@ -101,14 +154,17 @@ const CANDLES: &[&str] = &[
 ];
 
 impl Lowering {
-    /// Whether a call is the built-in `request.security()`.
-    pub(crate) fn is_security(&self, callee: &ast::Expr) -> bool {
-        callee_name(callee).as_deref() == Some("request.security")
-            && !self.funcs.declared("request.security")
-            && !self.hides("request")
+    /// Which built-in request of prices a call is.
+    fn request_kind(&self, callee: &ast::Expr) -> Option<Kind> {
+        let name = callee_name(callee)?;
+        Kind::of(&name).filter(|_| !self.funcs.declared(&name) && !self.hides("request"))
     }
 
-    /// `request.security(...)` as a value.
+    pub(crate) fn is_request(&self, callee: &ast::Expr) -> bool {
+        self.request_kind(callee).is_some()
+    }
+
+    /// A request as a value.
     pub(crate) fn security_value(
         &mut self,
         e: &ast::Expr,
@@ -118,19 +174,21 @@ impl Lowering {
         match types[..] {
             [ty] if !tuple => Ok((value, ty)),
             _ => Err(unsupported(
-                "the tuple of request.security() outside a tuple declaration",
+                "the tuple of a request outside a tuple declaration",
                 e.pos,
             )),
         }
     }
 
-    /// `[a, b] = request.security(...)`: the call and the slots' types.
+    /// `[a, b] = request.security(...)`: the call and the types of its slots.
+    /// `declared`: in a tuple declaration, a JavaScript block of its own.
     pub(crate) fn security_tuple(
         &mut self,
         e: &ast::Expr,
         args: &[ast::Arg],
+        declared: bool,
     ) -> Result<(Expr, Vec<Ty>), CompileError> {
-        let (value, types, tuple) = self.security_call(e, args, true)?;
+        let (value, types, tuple) = self.security_call(e, args, declared)?;
         if !tuple {
             return Err(unsupported("a tuple from one requested value", e.pos));
         }
@@ -145,7 +203,12 @@ impl Lowering {
         declared: bool,
     ) -> Result<(Expr, Vec<Ty>, bool), CompileError> {
         let pos = e.pos;
-        let refused = |what: &str| Err(unsupported(format!("request.security() {what}"), pos));
+        let ExprKind::Call { callee, .. } = &e.pinets_node().kind else {
+            unreachable!("a call")
+        };
+        let kind = self.request_kind(callee).expect("a request");
+        let name = kind.name();
+        let refused = |what: &str| Err(unsupported(format!("{name}() {what}"), pos));
         // Made anew at every test, where it stands.
         if self.loop_test {
             return refused("in the condition of a loop");
@@ -153,44 +216,42 @@ impl Lowering {
         if self.loose {
             return refused("after an argument that may fail");
         }
-        let bound = bind(args, pos)?;
-        let (Some(symbol), Some(timeframe), Some(expression)) = (bound[0], bound[1], bound[2])
-        else {
+        let bound = bind(kind, args, pos)?;
+        let (Some(symbol), Some(timeframe), Some(expression)) = (
+            bound.get("symbol"),
+            bound.get("timeframe"),
+            bound.get("expression"),
+        ) else {
             return refused("without its symbol, timeframe or expression");
         };
-        if let Some(at) = bound[6] {
-            return Err(unsupported("request.security(currency=)", at.start));
+        if let Some(at) = bound.get("currency") {
+            return Err(unsupported(format!("{name}(currency=)"), at.start));
         }
-        let gaps = merge_flag(bound[3], "gaps")?;
-        if gaps {
-            return Err(unsupported(
-                "request.security() with barmerge.gaps_on",
-                bound[3].map_or(pos, |a| a.start),
-            ));
-        }
-        let lookahead = merge_flag(bound[4], "lookahead")?;
-        let ignore_invalid = match bound[5] {
-            None => false,
-            Some(a) => match a.value.pinets_node().kind {
-                ExprKind::Bool(b) => b,
-                _ => {
-                    return Err(unsupported(
-                        "a computed ignore_invalid_symbol argument",
-                        a.start,
-                    ))
-                }
-            },
+        // What is written out is the site's, anything else the call's.
+        let on = |what: &str| {
+            let value = bound.get(what).map(|a| a.value.pinets_node());
+            match value.map(|v| &v.kind) {
+                Some(ExprKind::Bool(b)) => Some(*b),
+                Some(_) => merge_flag(value.expect("a value"), what),
+                None => Some(false),
+            }
         };
-        let same = if declared {
-            None
-        } else {
-            self.fingerprint(args, pos)
+        let written = |what: &str| on(what).unwrap_or(false);
+        // A tuple declaration is a block of its own: a value of
+        // `request.security()` made in one is no later call's.
+        let same = match declared && kind == Kind::Security {
+            true => None,
+            false => self.fingerprint(kind, args, pos),
         };
         let known = same
             .as_ref()
             .and_then(|f| self.made.last().and_then(|m| m.get(f)).cloned());
         if let Some(made) = known {
-            return Ok(self.merged(pos, Expr::Temp(made.temp), made.types, made.tuple));
+            let value = match made.value {
+                Expr::Temp(_) => made.value,
+                call => Expr::Temp(self.temp(call, node_id(e))),
+            };
+            return Ok(self.merged(pos, value, made.types, made.tuple));
         }
         let outside = self.outside_request();
         let parts = (|| {
@@ -201,34 +262,70 @@ impl Lowering {
             self.in_operands -= 1;
             // What stood in the operand went with it.
             self.loose = false;
-            let depth = match bound[7] {
-                Some(a) => Some(Box::new(self.request_count(a)?)),
-                None => None,
-            };
-            Ok((symbol, timeframe, lifted?, depth))
+            let mut options = Vec::new();
+            for name in &kind.parameters()[3..] {
+                let Some(arg) = bound.get(name) else { continue };
+                let (option, ty) = match *name {
+                    "calc_bars_count" => (RequestOption::Count, Ty::Int),
+                    name if on(name).is_some() => continue,
+                    "gaps" => (RequestOption::Gaps, Ty::Str),
+                    "lookahead" => (RequestOption::Lookahead, Ty::Str),
+                    "ignore_invalid_symbol" => (RequestOption::IgnoreSymbol, Ty::Bool),
+                    _ => (RequestOption::IgnoreTimeframe, Ty::Bool),
+                };
+                options.push((option, self.request_option(arg, name, ty)?));
+            }
+            Ok((symbol, timeframe, lifted?, options))
         })();
         self.back_outside(outside);
         self.loose = false;
-        let (symbol, timeframe, lifted, depth) = parts?;
-        let object = match lifted.types[..] {
-            [ty] if !lifted.tuple => self.object_operand(ty, expression)?,
+        let (symbol, timeframe, lifted, options) = parts?;
+        let mut object = match lifted.types[..] {
+            [ty] if !lifted.tuple => self.object_operand(ty, expression),
             _ => None,
         };
+        let named_field = match lifted.types[..] {
+            [Ty::Udt(id)] if !lifted.tuple => {
+                let names = &self.udts.infos[id as usize].names;
+                names.iter().any(|n| kind.parameters().contains(&&**n))
+            }
+            _ => false,
+        };
+        let intrabars = (kind == Kind::Intrabars).then(|| Intrabars {
+            ints: self.int_slots(pos, expression, lifted.types.len()),
+            ignore_timeframe: written("ignore_invalid_timeframe"),
+            hinted: !lifted.tuple || self.knows_width(&expression.value),
+        });
+        if let Some(i) = &intrabars {
+            let letters: String = i.ints.iter().map(|i| if *i { '1' } else { '0' }).collect();
+            let id = match (lifted.tuple, i.hinted) {
+                (false, _) => letters,
+                (true, true) => format!("({letters}"),
+                (true, false) => format!("?{letters}"),
+            };
+            object = Some(self.site(pine_std::core::INTRABAR, id, vec!["value"], pos.line));
+        }
         let site = self.requests.len() as u32;
         let shape = self.shape(&expression.value);
+        // The intrabars of a field of the symbol take the script.
+        let candles = |c: &PriceColumn| matches!(c, PriceColumn::Price(..));
         let plan = match self.columns(&expression.value) {
-            Some(columns) => Plan::Columns(columns),
-            None => Plan::Pending,
+            Some(columns) if kind == Kind::Security || columns.iter().all(candles) => {
+                Plan::Columns(columns)
+            }
+            _ => Plan::Pending,
         };
         self.requests.push(RequestSite {
-            gaps,
-            lookahead,
-            ignore_invalid,
+            gaps: written("gaps"),
+            lookahead: written("lookahead"),
+            ignore_invalid: written("ignore_invalid_symbol"),
+            intrabars,
             width: lifted.tuple.then_some(lifted.types.len()),
             quota: shape.as_deref().map(Rc::from),
             everywhere: false,
             object,
             objects: lifted.types.iter().any(is_object),
+            named_field,
             id: site,
             line: pos.line,
             column: pos.column,
@@ -238,6 +335,7 @@ impl Lowering {
             place: Default::default(),
             unread: false,
             direct: None,
+            limited: None,
         });
         let temp = self.new_temp();
         let origin = node_id(e);
@@ -260,45 +358,72 @@ impl Lowering {
             site,
             symbol: Box::new(symbol),
             timeframe: Box::new(timeframe),
-            depth,
+            options,
             operand: temp,
         };
+        let again = (kind == Kind::Intrabars).then(|| call.clone());
         let temp = self.temp(call, origin);
+        let types: Vec<Ty> = match kind {
+            Kind::Security => lifted.types,
+            Kind::Intrabars => {
+                let array = |t: &Ty| Ty::Array(Elem::of(*t));
+                lifted.types.iter().map(array).collect()
+            }
+        };
         // One in the operand of another has no value on the chart that a later
         // one like it could take.
         let same = same.filter(|_| self.in_operands == 0);
         if let (Some(f), Some(made)) = (same, self.made.last_mut()) {
             let entry = Made {
-                temp,
-                types: lifted.types.clone(),
+                value: again.unwrap_or(Expr::Temp(temp)),
+                types: types.clone(),
                 tuple: lifted.tuple,
             };
             made.insert(f, entry);
         }
-        Ok(self.merged(pos, Expr::Temp(temp), lifted.types, lifted.tuple))
+        Ok(self.merged(pos, Expr::Temp(temp), types, lifted.tuple))
+    }
+
+    /// `intColumns`: the slots known to be ints, or if none is, the candles'
+    /// times.
+    fn int_slots(&self, pos: ast::Pos, operand: &ast::Arg, count: usize) -> Rc<[bool]> {
+        if let Some(ints) = self.int_intrabars.get(&(pos.line, pos.column)) {
+            return (0..count)
+                .map(|i| ints.get(i).copied().unwrap_or(false))
+                .collect();
+        }
+        let time = |c: &PriceColumn| match c {
+            PriceColumn::Price(series, _) => Some(series.is_helper()),
+            PriceColumn::Symbol(_) => None,
+        };
+        let candles = self
+            .columns(&operand.value)
+            .and_then(|columns| columns.iter().map(time).collect::<Option<Vec<_>>>());
+        match candles {
+            Some(ints) => Rc::from(ints),
+            None => vec![false; count].into(),
+        }
+    }
+
+    /// `operand.width`: a tuple written out, or a function's that ends with one.
+    fn knows_width(&self, e: &ast::Expr) -> bool {
+        match &e.pinets_node().kind {
+            ExprKind::Tuple(_) => true,
+            ExprKind::Call { callee, .. } => match &callee.pinets_node().kind {
+                ExprKind::Ident { name, .. } => self.funcs.ends_with_tuple(name),
+                _ => false,
+            },
+            _ => false,
+        }
     }
 
     /// [`RequestSite::object`] of an operand of this type.
-    fn object_operand(&mut self, ty: Ty, arg: &ast::Arg) -> Result<Option<u32>, CompileError> {
-        if let Ty::Udt(id) = ty {
-            let names = &self.udts.infos[id as usize].names;
-            if let Some(name) = names.iter().find(|n| PARAMETERS.contains(&&***n)) {
-                return Err(unsupported(
-                    format!("request.security() of an object with a field \"{name}\""),
-                    arg.start,
-                ));
-            }
-        }
+    fn object_operand(&mut self, ty: Ty, arg: &ast::Arg) -> Option<u32> {
         if !is_object(&ty) {
-            return Ok(None);
+            return None;
         }
         let name = pine_std::core::UNMADE;
-        Ok(Some(self.site(
-            name,
-            String::new(),
-            vec!["value"],
-            arg.start.line,
-        )))
+        Some(self.site(name, String::new(), vec!["value"], arg.start.line))
     }
 
     /// `_stockRequestMerge`: the na of a bool is `false`, of a text `""`,
@@ -351,13 +476,17 @@ impl Lowering {
         })
     }
 
-    /// `calc_bars_count`: `const pN = request.param(value)`, behind the
-    /// operand.
-    fn request_count(&mut self, arg: &ast::Arg) -> Result<Expr, CompileError> {
+    /// Another argument: `const pN = request.param(value)`, behind the operand.
+    fn request_option(
+        &mut self,
+        arg: &ast::Arg,
+        name: &str,
+        expected: Ty,
+    ) -> Result<Expr, CompileError> {
         let (value, ty) = self.ordered_argument(&arg.value, Cx::STATEMENT, ArgParam::Plain)?;
-        if ty != Ty::Int && ty != Ty::Na {
+        if ty != expected && !(ty == Ty::Na && expected == Ty::Int) {
             return Err(unsupported(
-                format!("request.security() with a {} calc_bars_count", ty.name()),
+                format!("a request with a {} {name}", ty.name()),
                 arg.start,
             ));
         }
@@ -397,7 +526,7 @@ impl Lowering {
                 }
                 (Expr::Tuple(values), types, true)
             }
-            ExprKind::Call { callee, args, .. } if self.is_security(callee) => {
+            ExprKind::Call { callee, args, .. } if self.is_request(callee) => {
                 self.security_call(node, args, false)?
             }
             ExprKind::Call { callee, args, .. } => {
@@ -610,10 +739,10 @@ impl Lowering {
     /// `ta.*` that give one number. `None`: never the same. The code generator
     /// has put named arguments in their places by then, `undefined` for those
     /// left out before the last.
-    fn fingerprint(&self, args: &[ast::Arg], pos: ast::Pos) -> Option<String> {
-        let bound = bind(args, pos).ok()?;
+    fn fingerprint(&self, kind: Kind, args: &[ast::Arg], pos: ast::Pos) -> Option<String> {
+        let bound = bind(kind, args, pos).ok()?.args;
         let last = bound.iter().rposition(Option::is_some)?;
-        let mut out = String::new();
+        let mut out = format!("{}\u{1}", kind.name());
         for a in &bound[..=last] {
             match a {
                 Some(a) => self.write_fingerprint(&crate::reassociate(&a.value), &mut out)?,
@@ -780,7 +909,7 @@ impl Lowering {
             ExprKind::Call { callee, args, .. } => {
                 let name = callee_name(callee);
                 // Hoisted ahead of the operand's value.
-                if self.is_security(callee) {
+                if self.is_request(callee) {
                     return Some(false);
                 }
                 let user = name
@@ -849,17 +978,18 @@ struct Outside {
 }
 
 /// The arguments by parameter; named ones follow the positional ones.
-fn bind(args: &[ast::Arg], pos: ast::Pos) -> Result<Vec<Option<&ast::Arg>>, CompileError> {
-    let mut bound: Vec<Option<&ast::Arg>> = vec![None; PARAMETERS.len()];
+fn bind(kind: Kind, args: &[ast::Arg], pos: ast::Pos) -> Result<Bound<'_>, CompileError> {
+    let (parameters, call) = (kind.parameters(), kind.name());
+    let mut bound: Vec<Option<&ast::Arg>> = vec![None; parameters.len()];
     for (i, arg) in args.iter().enumerate() {
         let k = match &arg.name {
             None => i,
-            Some(n) => PARAMETERS
+            Some(n) => parameters
                 .iter()
                 .position(|p| *p == n.text)
                 .ok_or_else(|| {
                     unsupported(
-                        format!("the argument \"{}\" of request.security()", n.text),
+                        format!("the argument \"{}\" of {call}()", n.text),
                         arg.start,
                     )
                 })?,
@@ -868,26 +998,21 @@ fn bind(args: &[ast::Arg], pos: ast::Pos) -> Result<Vec<Option<&ast::Arg>>, Comp
             Some(slot) if slot.is_none() => *slot = Some(arg),
             _ => {
                 return Err(unsupported(
-                    format!("request.security() with {} arguments", args.len()),
+                    format!("{call}() with {} arguments", args.len()),
                     pos,
                 ))
             }
         }
     }
-    Ok(bound)
+    Ok(Bound { kind, args: bound })
 }
 
 /// `barmerge.gaps_on` / `barmerge.gaps_off` as written.
-fn merge_flag(arg: Option<&ast::Arg>, name: &str) -> Result<bool, CompileError> {
-    let Some(arg) = arg else {
-        return Ok(false);
-    };
-    match callee_name(arg.value.pinets_node()).as_deref() {
-        Some(n) if n == format!("barmerge.{name}_on") => Ok(true),
-        Some(n) if n == format!("barmerge.{name}_off") => Ok(false),
-        _ => Err(unsupported(
-            format!("this {name} argument of request.security()"),
-            arg.start,
-        )),
+fn merge_flag(value: &ast::Expr, name: &str) -> Option<bool> {
+    let flag = callee_name(value)?;
+    match flag.strip_prefix("barmerge.")?.strip_prefix(name)? {
+        "_on" => Some(true),
+        "_off" => Some(false),
+        _ => None,
     }
 }

@@ -3,7 +3,8 @@
 //! `request.security()` end to end (M3): the snippets of `m3a-cases.txt`
 //! (phase A), `m3b-cases.txt` (every position; bools, texts, colours),
 //! `m3c-cases.txt` (requests in requests, objects, `calc_bars_count`, the
-//! clock, tables; §M14), `m3-review-cases.txt` (of the review of phase B) and
+//! clock, tables; §M14), `m3d-cases.txt` (tickers, gaps, the bars within a
+//! bar, no dynamic requests; §M15), `m3-review-cases.txt` (of the review of phase B) and
 //! `m3-tv-cases.txt` (checked on TradingView) give what the JavaScript engine
 //! gave for them (`*.json`, written by `tools/pin-m3.mjs`), with the same
 //! reads, each made once, over the host's protocol; and again with every call
@@ -79,9 +80,15 @@ impl Host {
                     let args = m["args"].as_array().expect("arguments");
                     let words = args.iter().filter(|a| !a.is_object()).map(word);
                     let resource = m["resource"].as_str().expect("a resource");
-                    // A window has bars of its own.
-                    let window = args.get(2).filter(|r| r["limit"].is_number());
-                    let window = window.map(|r| [word(&r["limit"]), word(&r["to"])]);
+                    // A window has bars of its own; with `ranges` every range.
+                    let window = args.get(2).filter(|r| r.is_object()).and_then(|r| {
+                        let from = r.get("from").map_or(String::new(), word);
+                        match r["limit"].is_number() {
+                            true => Some([word(&r["limit"]), word(&r["to"])]),
+                            false if pinned["ranges"] == true => Some([from, word(&r["to"])]),
+                            false => None,
+                        }
+                    });
                     let key: Vec<String> = [resource.to_string()]
                         .into_iter()
                         .chain(words)
@@ -161,6 +168,7 @@ fn text(v: &Value) -> String {
 const PHASE_A: &str = include_str!("m3a-cases.json");
 const PHASE_B: &str = include_str!("m3b-cases.json");
 const PHASE_C: &str = include_str!("m3c-cases.json");
+const PHASE_D: &str = include_str!("m3d-cases.json");
 const REVIEW: &str = include_str!("m3-review-cases.json");
 const TRADINGVIEW: &str = include_str!("m3-tv-cases.json");
 
@@ -233,6 +241,11 @@ fn and_on_the_bars_of_other_requests() {
 }
 
 #[test]
+fn and_on_other_bars_and_within_a_bar() {
+    replay(PHASE_D, &[]);
+}
+
+#[test]
 fn and_what_the_review_of_phase_b_asked() {
     replay(REVIEW, &[]);
 }
@@ -265,7 +278,7 @@ fn and_what_tradingview_was_asked() {
 
 #[test]
 fn and_with_every_call_kept_in_the_slices() {
-    for cases in [PHASE_A, PHASE_B, PHASE_C, REVIEW, TRADINGVIEW] {
+    for cases in [PHASE_A, PHASE_B, PHASE_C, PHASE_D, REVIEW, TRADINGVIEW] {
         replay(cases, &["--keep-calls"]);
     }
 }
@@ -306,11 +319,6 @@ fn refused_so_far() {
             "for i = 0 to int(ta.cum(1))\n    x = i",
             "ta.cum() in a loop header at 3:18",
         ),
-        // Where the operand is evaluated its fields are taken for arguments.
-        (
-            "type T\n    float gaps\nx = request.security(\"X\", \"D\", T.new(close))\nplot(x.gaps)",
-            "request.security() of an object with a field \"gaps\" at 5:32",
-        ),
         // A variable named like a namespace has no fields, and out of its
         // scope the name alone is nobody's (T148).
         (
@@ -321,9 +329,10 @@ fn refused_so_far() {
             "f(v) =>\n    dayofweek = v * 2\n    dayofweek\nplot(f(1))\nplot(dayofweek)",
             "\"dayofweek\" with another meaning beside it at 7:6",
         ),
+        // Only a declaration takes it apart.
         (
-            "x = request.security(\"X\", \"D\", close, barmerge.gaps_on)\nplot(x)",
-            "request.security() with barmerge.gaps_on at 3:39",
+            "x = request.security(\"X\", \"D\", [close, open])\nplot(close)",
+            "the tuple of a request outside a tuple declaration at 3:5",
         ),
         (
             "x = request.security(\"X\", \"D\", close, currency = \"USD\")\nplot(x)",
@@ -332,10 +341,6 @@ fn refused_so_far() {
         (
             "x = request.security(\"X\", \"D\", ta.tr)\nplot(x)",
             "request.security() of ta.tr itself at 3:32",
-        ),
-        (
-            "x = request.security_lower_tf(\"X\", \"1\", close)\nplot(x.size())",
-            "request.security_lower_tf() at 3:5",
         ),
         (
             "f(x) =>\n    label.new(bar_index, x)\n    x\nplot(request.security(\"X\", \"D\", f(close)))",

@@ -1,3 +1,10 @@
+# The Rust Pine engine's time zones, as the Node that is served gives them: the
+# JavaScript engine asks that one.
+FROM node:22-bookworm-slim AS pine-zones
+WORKDIR /pine-rs
+COPY pine-rs/tools/zones.mjs tools/
+RUN mkdir -p pine-vm/src && node tools/zones.mjs
+
 FROM node:22-bookworm-slim AS frontend
 WORKDIR /src
 COPY web/package*.json ./
@@ -572,6 +579,7 @@ COPY reports/pine-taiwan-v6-looks-legend.json /reports/
 COPY scripts/pine-v6-probe.cjs scripts/pine-v6-logs.cjs scripts/pine-v6-reports.mjs scripts/pine-tv-capture.js scripts/pine-tv-ingest.mjs scripts/pine-taiwan-v6-realtime.cjs /scripts/
 # The Rust Pine engine's source is part of the engine's source offer.
 COPY pine-rs/ /pine-rs/
+COPY --from=pine-zones /pine-rs/pine-vm/src/zones.txt /pine-rs/pine-vm/src/zones.txt
 # The Pine script notification service runs the Pine engine on the server
 # whatever the pages offer: the engine's server files are built apart from the
 # web build, and a web build without the Pine workspace still carries the
@@ -583,6 +591,7 @@ RUN node --experimental-strip-types scripts/pine-server-build.mjs /src/pine-serv
 FROM rust:1.90-slim-bookworm AS pine-rust
 WORKDIR /src
 COPY pine-rs/ ./
+COPY --from=pine-zones /pine-rs/pine-vm/src/zones.txt pine-vm/src/zones.txt
 RUN cargo build --release --locked -p pine-host && strip target/release/pine-host
 
 FROM golang:1.27.3-bookworm AS backend

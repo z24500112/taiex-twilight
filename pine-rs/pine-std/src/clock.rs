@@ -121,18 +121,18 @@ pub(crate) fn stamp_zone(name: &str) -> Zone {
                 };
             }
         }
-        // `Intl` knows no other name starting so.
-        return Zone::Invalid;
-    }
-    if name.eq_ignore_ascii_case("Asia/Taipei") {
-        return Zone::Taipei;
+        // `Intl` knows one other name that starts so.
+        return match upper == "GMT0" {
+            true => Zone::Fixed(0.0),
+            false => Zone::Invalid,
+        };
     }
     // `Intl` accepts letters, digits, `/`, `_`, `+`, `-` only.
     let known = |b: u8| b.is_ascii_alphanumeric() || matches!(b, b'/' | b'_' | b'+' | b'-' | b':');
     if name.is_empty() || !name.bytes().all(known) {
         Zone::Invalid
     } else {
-        Zone::Unknown
+        calendar::named(name)
     }
 }
 
@@ -172,23 +172,20 @@ fn wall_time(p: &[f64; 6]) -> f64 {
 }
 
 /// `zone.instant(stamp, 'later')`.
-fn instant(stamp: f64, zone: Zone) -> f64 {
-    let offset = |t: f64| match zone {
-        Zone::Fixed(o) => o,
-        _ => calendar::taipei_offset(t),
-    };
-    let local = |t: f64| t + offset(t);
-    let before = stamp - offset(stamp - DAY);
-    let after = stamp - offset(stamp + DAY);
+fn instant(stamp: f64, zone: Zone) -> Option<f64> {
+    let offset = |t: f64| calendar::offset(zone, t);
+    let before = stamp - offset(stamp - DAY)?;
+    let after = stamp - offset(stamp + DAY)?;
     if before == after {
-        return before;
+        return Some(before);
     }
-    match (local(before) == stamp, local(after) == stamp) {
+    let is = |t: f64| Some(t + offset(t)? == stamp);
+    Some(match (is(before)?, is(after)?) {
         (true, true) => before.max(after),
         (_, true) => after,
         (true, _) => before,
         _ => before.max(after),
-    }
+    })
 }
 
 /// `timestamp(dateString)`, `timestamp([timezone, ]year, month, day, hour,
@@ -232,11 +229,15 @@ pub fn timestamp(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     }
     // 1900-01-01: before it the zone's standard offset.
     if stamp >= -2_208_988_800_000.0 {
-        return Ok(Value::Num(instant(stamp, zone)));
+        return match instant(stamp, zone) {
+            Some(t) => Ok(Value::Num(t)),
+            None => Err(unsupported(site, "at this time")),
+        };
     }
     let standard = match zone {
         Zone::Fixed(o) => o,
-        _ => 28_800_000.0,
+        Zone::Taipei => 28_800_000.0,
+        _ => return Err(unsupported(site, "at this time")),
     };
     Ok(Value::Num(stamp - standard))
 }
@@ -267,7 +268,7 @@ struct Change {
 }
 
 /// `timeframe.change(timeframe)`: the period of this bar's open differs
-/// from that of the bar the call last ran on.
+/// from that of the finished bar the call last ran on.
 pub fn change(call: &mut TaCall<'_>) -> Result {
     let frame = frame_of(call.syminfo, &call.value(0)).map_err(|text| {
         RunError::new(format!(
@@ -278,6 +279,7 @@ pub fn change(call: &mut TaCall<'_>) -> Result {
     let open = call.bars.series(BuiltinSeries::Time, idx);
     let info = call.syminfo;
     let line = call.site.line;
+    let finished = !call.bars.forming(idx);
     let state = call.state(|| Change {
         bar: None,
         previous: f64::NAN,
@@ -287,7 +289,9 @@ pub fn change(call: &mut TaCall<'_>) -> Result {
         state.previous = state.current;
         state.bar = Some(idx);
     }
-    state.current = open;
+    if finished {
+        state.current = open;
+    }
     let previous = state.previous;
     if !previous.is_finite() || !open.is_finite() {
         return Ok(Value::Bool(false));
@@ -461,9 +465,11 @@ fn log_time(state: &State, site: &CallSite) -> std::result::Result<String, RunEr
     let time = state.bars.series(BuiltinSeries::Time, state.idx);
     let minutes = match calendar::zone(symbol_zone(&state.syminfo)) {
         Zone::Fixed(o) => o / 60_000.0,
-        Zone::Taipei => (calendar::taipei_offset(time) / 60_000.0).round(),
         Zone::Invalid => 0.0,
-        Zone::Unknown => return Err(unsupported(site, "in this time zone")),
+        zone => match calendar::offset(zone, time) {
+            Some(o) => (o / 60_000.0).round(),
+            None => return Err(unsupported(site, "in this time zone")),
+        },
     };
     let local = time + minutes * 60_000.0;
     let f = fields(local, Zone::Fixed(0.0)).filter(|f| (0.0..10_000.0).contains(&f.year));
@@ -563,6 +569,7 @@ mod tests {
         assert_eq!(stamp_zone("gmt-5"), Zone::Fixed(-18_000_000.0));
         assert_eq!(stamp_zone("UTC+24"), Zone::Invalid);
         assert_eq!(stamp_zone("no zone"), Zone::Invalid);
-        assert_eq!(stamp_zone("America/New_York"), Zone::Unknown);
+        assert_eq!(stamp_zone("America/New_Amsterdam"), Zone::Unknown);
+        assert_eq!(stamp_zone("asia/taipei"), Zone::Taipei);
     }
 }

@@ -736,9 +736,13 @@ impl Analysis<'_> {
         for stmt in &mut body.stmts {
             // Steps kept for their effect alone keep only the units that
             // hold it, in order (a tuple of them, its value unused).
+            let left = leaves_request(stmt);
             stmt.prelude = self.prune_steps(std::mem::take(&mut stmt.prelude));
             if !self.is_live(stmt, in_live_loop) {
-                stmt.kind = StmtKind::Expr(Expr::Const(Value::Undef));
+                stmt.kind = StmtKind::Expr(match left {
+                    true => Expr::Leftover,
+                    false => Expr::Const(Value::Undef),
+                });
                 continue;
             }
             match &mut stmt.kind {
@@ -757,6 +761,23 @@ impl Analysis<'_> {
             }
         }
     }
+}
+
+/// A tuple declaration with a request in it: `[a, b] = request.security(…)`,
+/// `[a, b] = f(request.security(…))` ([`Expr::Leftover`]).
+fn leaves_request(s: &Stmt) -> bool {
+    let tuple = matches!(
+        &s.kind,
+        StmtKind::Init {
+            value: Expr::ToTuple { .. },
+            ..
+        }
+    );
+    let mut request = matches!(s.kind, StmtKind::Expr(Expr::Leftover));
+    if tuple {
+        crate::irwalk::stmt(s, &mut |e| request |= matches!(e, Expr::Request { .. }));
+    }
+    request
 }
 
 /// What a step kept for its effect alone keeps.
@@ -842,13 +863,13 @@ fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
         Expr::Request {
             symbol,
             timeframe,
-            depth,
+            options,
             ..
         } => {
             visit(symbol, f);
             visit(timeframe, f);
-            for d in depth.iter() {
-                visit(d, f);
+            for (_, e) in options {
+                visit(e, f);
             }
         }
         Expr::Skipped {
@@ -876,6 +897,7 @@ fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
         | Expr::Temp(_)
         | Expr::Local(_)
         | Expr::BarState(_)
+        | Expr::Leftover
         | Expr::Env(_)
         | Expr::Block(_) => {}
     }

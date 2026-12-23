@@ -437,6 +437,7 @@ impl<'p> Facts<'p> {
             Expr::Series { .. } => Abs::of(NUM),
             Expr::RecordRead { temp, offset, .. } => self.history(&self.temp(*temp), offset),
             Expr::Record { value, offset, .. } => self.history(&self.value(value), offset),
+            Expr::Leftover => Abs::of(UNDEF),
             Expr::BarState(_) | Expr::Native { .. } | Expr::StrictEq { .. } => Abs::of(BOOL),
             // A field the symbol does not have is `undefined`.
             Expr::Env(i) => match pine_std::environment::ty(&self.program.env[*i as usize]) {
@@ -687,9 +688,11 @@ impl<'p> Facts<'p> {
                     // Anything but a number is an error.
                     "int" | "float" => args.len() != 1 || self.value(&args[0]).may(ANY & !NUM),
                     "na" | "nz" | "bool" | pine_std::core::MERGE | pine_std::core::UNMADE => false,
+                    pine_std::core::INTRABAR => site.id.starts_with('?'),
                     // Outputs of the script's body: a slice has none, nor
                     // drawings; their getters give na.
                     name if is_output(name) || is_drawing(name) => false,
+                    "ticker.new" => false,
                     name => !pure_number(name),
                 }
             }

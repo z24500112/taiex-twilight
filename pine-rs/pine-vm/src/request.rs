@@ -10,13 +10,14 @@ use std::rc::Rc;
 use std::time::Duration;
 
 use crate::interp::{Frame, RunError, SessionYear, State, MAIN};
-use crate::ir::RequestSite;
+use crate::ir::{RequestOption, RequestSite};
 use crate::object::snapshot;
 use crate::value::Value;
 
 /// The requests of a run, shared by all its contexts.
 pub trait Requests {
-    /// The value of a `request.security()` call on the running bar.
+    /// The value of a `request.security()` or `request.security_lower_tf()` call
+    /// on the running bar.
     fn security(&self, call: &SecurityCall<'_>) -> Result<Value, RunError>;
 
     /// The days of a year of the exchange's calendar.
@@ -36,6 +37,7 @@ pub struct SecurityCall<'a> {
     pub timeframe: &'a Value,
     /// The `calc_bars_count` argument.
     pub depth: Option<&'a Value>,
+    pub flags: Flags,
     /// The operand's value here is an object: the JavaScript engine takes it
     /// for the named arguments (`remaining_options`), and none behind it
     /// counts.
@@ -48,15 +50,57 @@ pub struct SecurityCall<'a> {
     pub frames: &'a [Frame],
 }
 
+/// The arguments of a call that are on or off.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Flags {
+    pub gaps: bool,
+    pub lookahead: bool,
+    pub ignore_symbol: bool,
+    pub ignore_timeframe: bool,
+    /// The one of `gaps` and `lookahead` that is no constant of `barmerge`.
+    pub wrong: Option<&'static str>,
+}
+
+impl Flags {
+    pub fn of(site: &RequestSite) -> Flags {
+        let lower = site.intrabars.as_ref();
+        Flags {
+            gaps: site.gaps,
+            lookahead: site.lookahead,
+            ignore_symbol: site.ignore_invalid,
+            ignore_timeframe: lower.is_some_and(|l| l.ignore_timeframe),
+            wrong: None,
+        }
+    }
+
+    /// A computed argument.
+    pub fn set(&mut self, option: RequestOption, value: &Value) {
+        let mut merge = |name: &'static str| match value {
+            Value::Str(s) => match s.as_str().strip_prefix(name) {
+                Some("_on") => true,
+                Some("_off") => false,
+                _ => {
+                    self.wrong = self.wrong.or(Some(name));
+                    false
+                }
+            },
+            Value::Undef => false,
+            _ => {
+                self.wrong = self.wrong.or(Some(name));
+                false
+            }
+        };
+        match option {
+            RequestOption::Gaps => self.gaps = merge("gaps"),
+            RequestOption::Lookahead => self.lookahead = merge("lookahead"),
+            RequestOption::IgnoreSymbol => self.ignore_symbol = matches!(value, Value::Bool(true)),
+            RequestOption::IgnoreTimeframe => self.ignore_timeframe = value.truthy(),
+            RequestOption::Count => {}
+        }
+    }
+}
+
 impl SecurityCall<'_> {
-    pub fn lookahead(&self) -> bool {
-        self.site.lookahead && !self.bare
-    }
-
-    pub fn ignores_invalid(&self) -> bool {
-        self.site.ignore_invalid && !self.bare
-    }
-
     /// The written calls that lead to the site, from the script's body.
     pub fn path(&self) -> Vec<u32> {
         path(self.frames, self.frame)

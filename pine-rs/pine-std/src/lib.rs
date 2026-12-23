@@ -17,12 +17,14 @@ pub mod core;
 pub mod datetime;
 pub mod environment;
 pub mod input;
+pub mod json;
 pub mod map;
 pub mod math;
 pub mod matrix;
 pub mod projection;
 pub mod string;
 pub mod ta;
+pub mod ticker;
 pub mod timeframe;
 pub mod timestamp;
 

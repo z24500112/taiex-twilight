@@ -5,6 +5,7 @@
 //! 185-186`; DESIGN.md §1.8.7, §4 T12).
 
 use pine_vm::ir::CallSite;
+use pine_vm::object::{ElemKind, PineArray};
 use pine_vm::{RunError, State, Value};
 
 type Result = std::result::Result<Value, RunError>;
@@ -93,6 +94,51 @@ pub fn unmade_request(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
         Value::Obj(_) => Value::Undef,
         value => value,
     })
+}
+
+/// The name of [`intrabar`]'s call sites.
+pub const INTRABAR: &str = "request.intrabar";
+
+/// The array of the values within a bar (`intrabarArray`): of ints where the
+/// compiler knows it, else by its first value; of floats without any.
+pub fn intrabar_array(items: Vec<Value>, int: bool) -> Value {
+    let kind = match items.first() {
+        _ if int => ElemKind::Int,
+        None | Some(Value::Num(_)) => ElemKind::Float,
+        Some(Value::Bool(_)) => ElemKind::Bool,
+        Some(Value::Str(_)) => ElemKind::Str,
+        Some(_) => ElemKind::Any,
+    };
+    PineArray::new(items, kind).into_value()
+}
+
+/// What `request.security_lower_tf()` gives on bars where it is not made: its
+/// operand's value in an array of its own, by slot (`wrapIntrabars`). The
+/// site's id has a letter per slot, `1` for ints, behind `(` for a tuple and
+/// `?` for one of a size the JavaScript engine does not know.
+pub fn intrabar(_: &mut State, site: &CallSite, args: &[Value]) -> Result {
+    let value = match first(args) {
+        // Taken for the named arguments.
+        Value::Obj(_) => Value::Undef,
+        value => value,
+    };
+    let one = |v: &Value, int: bool| intrabar_array(vec![v.clone()], int);
+    let Some(ints) = site.id.strip_prefix(['(', '?']) else {
+        return Ok(one(&value, &*site.id == "1"));
+    };
+    let given =
+        match &value {
+            Value::Tuple(items) => match items.first() {
+                Some(Value::Tuple(inner)) => inner.to_vec(),
+                _ => items.to_vec(),
+            },
+            _ if site.id.starts_with('?') => return Err(RunError::new(
+                "not supported yet: request.security_lower_tf() of a tuple that is not known here",
+            )),
+            _ => Vec::new(),
+        };
+    let slot = |(k, int): (usize, char)| one(given.get(k).unwrap_or(&Value::NA), int == '1');
+    Ok(Value::Tuple(ints.chars().enumerate().map(slot).collect()))
 }
 
 /// The name of [`merge_request`]'s call sites.

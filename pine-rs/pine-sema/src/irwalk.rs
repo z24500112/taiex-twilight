@@ -136,6 +136,7 @@ pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn Fn
         | Expr::Temp(_)
         | Expr::Local(_)
         | Expr::BarState(_)
+        | Expr::Leftover
         | Expr::Env(_) => {}
         Expr::Read { offset: o, .. }
         | Expr::Series { offset: o, .. }
@@ -194,12 +195,12 @@ pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn Fn
         Expr::Request {
             symbol,
             timeframe,
-            depth,
+            options,
             ..
         } => {
             f(symbol);
             f(timeframe);
-            depth.iter().for_each(|d| f(d));
+            options.iter().for_each(|(_, e)| f(e));
         }
         Expr::Skipped {
             symbol,
@@ -336,7 +337,8 @@ pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
         | Expr::Named { .. }
         | Expr::Temp(_)
         | Expr::Local(_)
-        | Expr::BarState(_) => {}
+        | Expr::BarState(_)
+        | Expr::Leftover => {}
         Expr::Env(i) => r.environment(i),
         Expr::Read { slot, offset } => {
             r.slot(slot);
@@ -421,12 +423,12 @@ pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
         Expr::Request {
             symbol,
             timeframe,
-            depth,
+            options,
             ..
         } => {
             renumber_expr(symbol, r);
             renumber_expr(timeframe, r);
-            depth.iter_mut().for_each(|d| renumber_expr(d, r));
+            options.iter_mut().for_each(|(_, e)| renumber_expr(e, r));
         }
         Expr::Skipped {
             symbol,

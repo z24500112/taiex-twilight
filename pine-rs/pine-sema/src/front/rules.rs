@@ -4,9 +4,13 @@
 //! (`validatePineRequestScopes`) a v6 script with dynamic requests can meet:
 //! unused method receivers, divisions by a constant zero, the bounds of
 //! `max_bars_back`, `max_polylines_count` and the `math.round` precision,
-//! `dynamic_requests`; the operand of a `request.security()` that depends on
-//! a variable of a loop around it ([`Rules::requests`]). A drawing in the
-//! arguments of a request (CE10057) is left to `crate::slices::check`.
+//! `dynamic_requests`; of the requests ([`Rules::requests`]) an operand that
+//! depends on a variable of a loop around it, one of
+//! `request.security_lower_tf()` that is a collection or a variable that
+//! changes, a `calc_bars_count` that is negative or that changes; with
+//! `dynamic_requests = false` a call that not every bar makes, a symbol or
+//! another argument that changes. A drawing in the arguments of a request
+//! (CE10057) is left to `crate::slices::check`.
 
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
@@ -14,10 +18,11 @@ use std::rc::Rc;
 
 use pine_syntax::ast::Pos;
 use pine_syntax::js_number_to_string;
+use pine_vm::Value;
 
 use super::declaration::{argument, parameters};
-use super::tree::{Id, Tree, K};
-use super::types::{eval_const, ConstEnv, Folded};
+use super::tree::{Id, Lit, Tree, K};
+use super::types::{eval_const, infer, ConstEnv, ConstType, Folded, Lookup, Qual};
 use super::{located, Fail};
 
 type BindId = usize;
@@ -27,8 +32,14 @@ type ScopeId = usize;
 struct Binding {
     /// A `simple` or `series` annotation: never folded.
     varying: bool,
+    /// The type and what qualifies it, as written.
+    annotation: Option<Rc<str>>,
+    /// A `series` annotation.
+    series: bool,
     parameter: bool,
     collection: bool,
+    /// `:=` gives it another value.
+    reassigned: bool,
     /// The value, and which slot of it a destructured name takes.
     initial: Option<Id>,
     index: Option<usize>,
@@ -43,10 +54,14 @@ struct Binding {
 
 struct Scope {
     parent: Option<ScopeId>,
+    /// The test of the `if` or `?:` this is a branch of, and which.
+    branch: Option<(Id, bool)>,
     names: HashMap<Rc<str>, BindId>,
     loops: Vec<Id>,
     conditions: Vec<Id>,
     in_function: bool,
+    /// In a block, a loop or an operand that not every bar gets to.
+    local: bool,
 }
 
 /// A function or method of the script.
@@ -58,9 +73,26 @@ struct Function {
     sites: Vec<(Id, ScopeId)>,
 }
 
-/// The loops a value may change with, and the variable that shows it
-/// (`Fact`).
-type Fact = Vec<(Id, Rc<str>)>;
+/// What a value changes with (`Fact`): from bar to bar, with which loops, and
+/// the variable that shows it.
+#[derive(Debug, Default, Clone, PartialEq, Eq, Hash)]
+struct Fact {
+    series: bool,
+    loops: Vec<(Id, Rc<str>)>,
+}
+
+impl Fact {
+    /// `merge`: the later name of a loop stands at the place of the first.
+    fn and(&mut self, other: Fact) {
+        self.series |= other.series;
+        for (l, name) in other.loops {
+            match self.loops.iter_mut().find(|(k, _)| *k == l) {
+                Some(entry) => entry.1 = name,
+                None => self.loops.push((l, name)),
+            }
+        }
+    }
+}
 
 /// The values of the parameters of the function being read, and what of it
 /// is known (`Frame`).
@@ -68,7 +100,12 @@ type Fact = Vec<(Id, Rc<str>)>;
 struct Frame {
     parameters: HashMap<BindId, Fact>,
     memo: HashMap<BindId, Fact>,
+    /// The parameters whose values the compiler knows; `None` where it does not
+    /// follow them (`fixedArguments`).
+    fixed: Option<Fixed>,
 }
+
+type Fixed = HashMap<BindId, Folded>;
 
 struct Rules<'t> {
     t: &'t Tree,
@@ -89,11 +126,18 @@ struct Rules<'t> {
     returning: Vec<usize>,
     low: usize,
     known: HashMap<BindId, Fact>,
-    /// A call whose function is not known for certain was read.
-    guessed: bool,
+    /// The fields of the script's types and what they are.
+    types: HashMap<Rc<str>, HashMap<Rc<str>, Rc<str>>>,
+    /// What a call's value is assigned to where it is declared.
+    initializers: HashMap<Id, Id>,
+    /// A request is written for Heikin Ashi of a ticker with settings within
+    /// its settings (`_stockInvalidFixedHeikinAshi`).
+    nested_heikin_ashi: bool,
+    /// `dynamic_requests = false`.
+    fixed_requests: bool,
 }
 
-/// The parameters of `request.security()`.
+/// The parameters of `request.security()` and `request.security_lower_tf()`.
 const REQUEST: &[&str] = &[
     "symbol",
     "timeframe",
@@ -104,16 +148,29 @@ const REQUEST: &[&str] = &[
     "currency",
     "calc_bars_count",
 ];
+const INTRABARS: &[&str] = &[
+    "symbol",
+    "timeframe",
+    "expression",
+    "ignore_invalid_symbol",
+    "currency",
+    "ignore_invalid_timeframe",
+    "calc_bars_count",
+];
 
-pub fn check(t: &Tree) -> Result<(), Fail> {
+/// Whether the script ends before its first bar with
+/// [`pine_std::ticker::NESTED_HEIKIN_ASHI`].
+pub fn check(t: &Tree) -> Result<bool, Fail> {
     let mut r = Rules {
         t,
         scopes: vec![Scope {
             parent: None,
+            branch: None,
             names: HashMap::new(),
             loops: Vec::new(),
             conditions: Vec::new(),
             in_function: false,
+            local: false,
         }],
         bindings: Vec::new(),
         references: HashMap::new(),
@@ -128,13 +185,17 @@ pub fn check(t: &Tree) -> Result<(), Fail> {
         returning: Vec::new(),
         low: usize::MAX,
         known: HashMap::new(),
-        guessed: false,
+        types: HashMap::new(),
+        initializers: HashMap::new(),
+        nested_heikin_ashi: false,
+        fixed_requests: false,
     };
     for id in &t[t.root].list {
         r.scan(Some(*id), 0)?;
     }
     r.finish()?;
-    r.requests()
+    r.requests()?;
+    Ok(r.nested_heikin_ashi)
 }
 
 fn type_error<T>(message: String, at: Option<Pos>) -> Result<T, Fail> {
@@ -182,10 +243,30 @@ fn collection_annotation(ty: &str) -> bool {
             .any(is_collection_namespace)
 }
 
+/// `collectionAnnotation` in a type: which collection it is, `[]` for the old
+/// spelling of an array.
+fn collection_word(ty: &str) -> Option<&str> {
+    let words = ty.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'));
+    let word = words.into_iter().find(|w| is_collection_namespace(w));
+    word.or(ty.contains("[]").then_some("[]"))
+}
+
+/// `drawingTypes`.
+fn is_drawing(name: &str) -> bool {
+    matches!(
+        name,
+        "line" | "label" | "box" | "polyline" | "linefill" | "table"
+    )
+}
+
 /// `/\b(simple|series)\b/`.
 fn varying_annotation(ty: &str) -> bool {
+    has_word(ty, "simple") || has_word(ty, "series")
+}
+
+fn has_word(ty: &str, word: &str) -> bool {
     ty.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
-        .any(|w| w == "simple" || w == "series")
+        .any(|w| w == word)
 }
 
 impl Rules<'_> {
@@ -204,10 +285,12 @@ impl Rules<'_> {
         let s = &self.scopes[scope];
         let new = Scope {
             parent: Some(scope),
+            branch: None,
             names: HashMap::new(),
             loops: s.loops.iter().copied().chain(extra_loop).collect(),
             conditions: s.conditions.iter().copied().chain(condition).collect(),
             in_function: s.in_function,
+            local: true,
         };
         self.scopes.push(new);
         self.scopes.len() - 1
@@ -246,8 +329,11 @@ impl Rules<'_> {
         });
         self.bindings.push(Binding {
             varying: varying_annotation(ty),
+            annotation: (!ty.is_empty()).then(|| Rc::from(ty)),
+            series: has_word(ty, "series"),
             parameter: false,
             collection: collection_annotation(ty) || constructed,
+            reassigned: false,
             initial,
             index,
             name: n.name.clone(),
@@ -261,7 +347,9 @@ impl Rules<'_> {
         Some(b)
     }
 
-    fn write(&mut self, target: Option<Id>, values: &[Id], scope: ScopeId) {
+    /// `assigned`: by `:=`, not into the object or the collection it holds.
+    fn write(&mut self, target: Option<Id>, values: &[Id], scope: ScopeId, assigned: bool) {
+        let named = target.is_some_and(|t| self.t[t].k == K::Identifier);
         let mut target = target;
         while let Some(t) = target {
             if self.t[t].k != K::MemberExpression {
@@ -274,6 +362,7 @@ impl Rules<'_> {
         };
         let s = &self.scopes[scope];
         let binding = &mut self.bindings[b];
+        binding.reassigned |= assigned && named;
         binding.writes.extend(values);
         binding.writes.extend(&s.conditions);
         for l in &s.loops {
@@ -317,11 +406,20 @@ impl Rules<'_> {
             K::VariableDeclaration => {
                 for d in &n.list {
                     let d = &t[*d];
+                    if let (Some(init), Some(name)) = (d.b, d.a) {
+                        self.initializers.insert(init, name);
+                    }
                     self.scan(d.b, scope)?;
                     self.declare(d.a, scope, (d.b, None), d.var_type.as_deref(), None);
                 }
             }
-            K::TypeDefinition => {}
+            K::TypeDefinition => {
+                let fields = n.list.iter().map(|f| {
+                    let ty = t[*f].var_type.clone().unwrap_or_default();
+                    (t[*f].name.clone(), ty)
+                });
+                self.types.insert(n.name.clone(), fields.collect());
+            }
             K::FunctionDeclaration => return self.scan_function(id, scope),
             K::ForStatement => {
                 let inner = self.inner(scope, Some(id), None);
@@ -345,6 +443,8 @@ impl Rules<'_> {
                 self.scan(n.a, scope)?;
                 let then = self.inner(scope, None, n.a);
                 let other = self.inner(scope, None, n.a);
+                self.scopes[then].branch = n.a.map(|test| (test, true));
+                self.scopes[other].branch = n.a.map(|test| (test, false));
                 self.scan(n.b, then)?;
                 self.scan(n.c, other)?;
             }
@@ -385,11 +485,11 @@ impl Rules<'_> {
             K::AssignmentExpression => {
                 self.scan(n.a, scope)?;
                 self.scan(n.b, scope)?;
-                self.write(n.a, n.b.as_slice(), scope);
+                self.write(n.a, n.b.as_slice(), scope, true);
             }
             K::UpdateExpression => {
                 self.scan(n.a, scope)?;
-                self.write(n.a, n.a.as_slice(), scope);
+                self.write(n.a, n.a.as_slice(), scope, true);
             }
             K::CallExpression => return self.scan_call(id, scope),
             _ => {
@@ -416,10 +516,12 @@ impl Rules<'_> {
         let outer = self.function.replace(own);
         self.scopes.push(Scope {
             parent: Some(scope),
+            branch: None,
             names: HashMap::new(),
             loops: Vec::new(),
             conditions: Vec::new(),
             in_function: true,
+            local: false,
         });
         let local = self.scopes.len() - 1;
         let mut receiver = None;
@@ -493,9 +595,10 @@ impl Rules<'_> {
                     n.list.first().copied(),
                     n.list.get(1..).unwrap_or_default(),
                     scope,
+                    false,
                 );
             } else if bound.is_some_and(|b| self.bindings[b].collection) {
-                self.write(Some(object), &n.list, scope);
+                self.write(Some(object), &n.list, scope, false);
             }
         }
         Ok(())
@@ -551,7 +654,7 @@ impl Rules<'_> {
         Ok(())
     }
 
-    fn finish(&self) -> Result<(), Fail> {
+    fn finish(&mut self) -> Result<(), Fail> {
         for (id, scope) in &self.divisions {
             let right = self.t[*id].b.expect("a divisor");
             if self.folded(right, *scope).and_then(|f| f.number()) == Some(0.0) {
@@ -605,8 +708,9 @@ impl Rules<'_> {
             }
         }
         if let Some(flag) = argument(self.t, declaration, names, "dynamic_requests") {
-            if self.folded(flag, 0).and_then(|f| f.boolean()).is_none() {
-                return Err(Fail::Other("dynamic_requests 必須是 const bool".into()));
+            match self.folded(flag, 0).and_then(|f| f.boolean()) {
+                Some(dynamic) => self.fixed_requests = !dynamic,
+                None => return Err(Fail::Other("dynamic_requests 必須是 const bool".into())),
             }
         }
         Ok(())
@@ -615,30 +719,219 @@ impl Rules<'_> {
     // -----------------------------------------------------------------
     // The operands of requests in loops.
 
-    fn is_request(&self, call: Id) -> bool {
-        self.name_of(self.t[call].a).as_deref() == Some("request.security")
+    /// The name and the parameters of a request.
+    fn request(&self, call: Id) -> Option<(&'static str, &'static [&'static str])> {
+        match self.name_of(self.t[call].a).as_deref() {
+            Some("request.security") => Some(("request.security", REQUEST)),
+            Some("request.security_lower_tf") => Some(("request.security_lower_tf", INTRABARS)),
+            _ => None,
+        }
     }
 
-    /// The functions a call may run (`calledFunction`): one, when its name
-    /// is declared once. A method's receiver is not typed here, nor is an
-    /// overload chosen: then the answer holds for all of them.
-    fn called(&self, call: Id) -> (Vec<usize>, bool) {
-        let callee = self.t[call].a.expect("a callee");
-        let (name, method) = match self.t[callee].k {
-            K::Identifier => (Some(&*self.t[callee].name), false),
-            K::MemberExpression if !self.t[callee].computed => {
-                (self.t.ident_name(self.t[callee].b), true)
-            }
-            _ => (None, false),
+    fn is_request(&self, call: Id) -> bool {
+        self.request(call).is_some()
+    }
+
+    /// The function a call runs (`calledFunction`): the one of its name, or the
+    /// method of its name for the receiver's type; none where there are several.
+    fn called(&self, call: Id) -> Option<usize> {
+        self.function_of(call, &mut HashSet::new())
+    }
+
+    fn function_of(&self, call: Id, seen: &mut HashSet<Id>) -> Option<usize> {
+        let callee = &self.t[self.t[call].a?];
+        let only = |found: &mut dyn Iterator<Item = usize>| {
+            let first = found.next();
+            first.filter(|_| found.next().is_none())
         };
-        let found: Vec<usize> = (0..self.functions.len())
-            .filter(|f| {
-                let f = &self.functions[*f];
-                name == Some(&f.name) && (f.method || !method)
-            })
-            .collect();
-        let certain = found.is_empty() || !method && found.len() == 1;
-        (found, certain)
+        let named = |name: &str| {
+            let name: Rc<str> = Rc::from(name);
+            (0..self.functions.len()).filter(move |f| self.functions[*f].name == name)
+        };
+        match callee.k {
+            K::Identifier => only(&mut named(&callee.name)),
+            K::MemberExpression if !callee.computed => {
+                let receiver = self.declared_type(callee.a, seen)?;
+                let method = self.t.ident_name(callee.b)?;
+                let takes = |f: &usize| {
+                    let f = &self.functions[*f];
+                    let first = f.params.first().map(|p| &self.bindings[*p]);
+                    let ty = first.and_then(|b| b.annotation.as_deref());
+                    f.method && ty.and_then(|t| t.split(' ').next_back()) == Some(&*receiver)
+                };
+                only(&mut named(method).filter(takes))
+            }
+            _ => None,
+        }
+    }
+
+    /// `declaredType`: the type written for a value, or for what it comes from.
+    fn declared_type(&self, id: Option<Id>, seen: &mut HashSet<Id>) -> Option<Rc<str>> {
+        let id = id.filter(|id| seen.insert(*id))?;
+        let t = self.t;
+        let n = &t[id];
+        match n.k {
+            K::Identifier => {
+                let binding = &self.bindings[*self.references.get(&id)?];
+                let mut ty = binding.annotation.as_deref().unwrap_or("");
+                while let Some((first, rest)) = ty.split_once(char::is_whitespace) {
+                    if !matches!(first, "const" | "input" | "simple" | "series") {
+                        break;
+                    }
+                    ty = rest.trim_start();
+                }
+                if !ty.is_empty() {
+                    return Some(Rc::from(ty));
+                }
+                match binding.index {
+                    None => self.declared_type(binding.initial, seen),
+                    Some(_) => None,
+                }
+            }
+            K::MemberExpression => {
+                let receiver = self.declared_type(n.a, seen)?;
+                let field = t.ident_name(n.b.filter(|_| !n.computed))?;
+                self.types.get(&receiver)?.get(field).cloned()
+            }
+            K::CallExpression => {
+                if let Some((object, "new")) = n.a.and_then(|c| t.member_names(c)) {
+                    let bound = || {
+                        let object = t[n.a.expect("a callee")].a;
+                        object.is_some_and(|o| self.references.contains_key(&o))
+                    };
+                    if self.types.contains_key(object) || is_drawing(object) && !bound() {
+                        return Some(Rc::from(object));
+                    }
+                }
+                let body = self.functions[self.function_of(id, seen)?].body;
+                self.declared_type(self.returned(body), seen)
+            }
+            _ => None,
+        }
+    }
+
+    /// `returned`: the expression a body gives.
+    fn returned(&self, id: Option<Id>) -> Option<Id> {
+        let id = id?;
+        let n = &self.t[id];
+        match n.k {
+            K::BlockStatement => self.returned(n.list.last().copied()),
+            K::ReturnStatement | K::ExpressionStatement => n.a,
+            _ => Some(id),
+        }
+    }
+
+    /// `returnsCollection`.
+    fn returns_collection(&self, id: Option<Id>, seen: &mut HashSet<Id>) -> bool {
+        let Some(id) = id.filter(|id| seen.insert(*id)) else {
+            return false;
+        };
+        let t = self.t;
+        let n = &t[id];
+        let ty = self.declared_type(Some(id), &mut HashSet::new());
+        if ty.is_some_and(|ty| collection_annotation(&ty)) {
+            return true;
+        }
+        match n.k {
+            K::Identifier => self.references.get(&id).is_some_and(|b| {
+                let binding = &self.bindings[*b];
+                binding.index.is_none() && self.returns_collection(binding.initial, seen)
+            }),
+            K::ConditionalExpression => {
+                self.returns_collection(n.b, seen) || self.returns_collection(n.c, seen)
+            }
+            K::CallExpression => {
+                if let Some(f) = self.called(id) {
+                    return self.returns_collection(self.returned(self.functions[f].body), seen);
+                }
+                let Some((object, member)) = n.a.and_then(|c| t.member_names(c)) else {
+                    return false;
+                };
+                let receiver = t[n.a.expect("a callee")].a.expect("an object");
+                let bound = self.references.get(&receiver);
+                let space = match bound {
+                    Some(b) => {
+                        let ty = self.bindings[*b].annotation.as_deref().unwrap_or("");
+                        collection_word(ty)
+                    }
+                    None => Some(object).filter(|o| is_collection_namespace(o)),
+                };
+                let made = |space: &str| match space {
+                    "array" => matches!(
+                        member,
+                        "from" | "slice" | "copy" | "concat" | "sort_indices"
+                    ),
+                    "matrix" => matches!(
+                        member,
+                        "copy"
+                            | "row"
+                            | "col"
+                            | "diag"
+                            | "submatrix"
+                            | "sum"
+                            | "diff"
+                            | "mult"
+                            | "transpose"
+                            | "pow"
+                            | "inv"
+                            | "pinv"
+                            | "eigenvalues"
+                            | "eigenvectors"
+                            | "kron"
+                    ),
+                    "map" => matches!(member, "copy" | "keys" | "values"),
+                    _ => false,
+                };
+                let new = member == "new" || member.starts_with("new_");
+                match space {
+                    Some(space) if made(space) || bound.is_none() && new => true,
+                    _ => bound.is_none() && object == "str" && member == "split",
+                }
+            }
+            _ => false,
+        }
+    }
+
+    /// `directMutable`: a variable that changes, read outside a call.
+    fn direct_mutable(&self, id: Option<Id>) -> Option<Rc<str>> {
+        let id = id?;
+        let n = &self.t[id];
+        match n.k {
+            K::Identifier => {
+                let binding = &self.bindings[*self.references.get(&id)?];
+                binding.reassigned.then(|| binding.name.clone())
+            }
+            K::BinaryExpression | K::UnaryExpression | K::ConditionalExpression => [n.a, n.b, n.c]
+                .into_iter()
+                .find_map(|part| self.direct_mutable(part)),
+            K::MemberExpression => self
+                .direct_mutable(n.a)
+                .or_else(|| self.direct_mutable(n.b.filter(|_| n.computed))),
+            _ => None,
+        }
+    }
+
+    /// `checkIntrabarExpression`.
+    fn check_intrabars(&self, id: Id) -> Result<(), Fail> {
+        let n = &self.t[id];
+        if n.k == K::ArrayExpression {
+            return n
+                .list
+                .iter()
+                .try_for_each(|item| self.check_intrabars(*item));
+        }
+        if let Some(name) = self.direct_mutable(Some(id)) {
+            return Err(Fail::Other(format!(
+                "request.security_lower_tf() 的 expression 不能直接引用可變變數 {name}"
+            )));
+        }
+        if self.returns_collection(Some(id), &mut HashSet::new()) {
+            return Err(Fail::Other(
+                "request.security_lower_tf() 的 expression 不能直接回傳集合，請使用自訂型別包裝"
+                    .into(),
+            ));
+        }
+        Ok(())
     }
 
     /// What a request asks for may not change with a loop around the call,
@@ -651,16 +944,15 @@ impl Rules<'_> {
             .collect();
         loop {
             let leads = |f: &Function| {
-                f.sites
-                    .iter()
-                    .any(|(id, _)| self.called(*id).0.iter().any(|g| with[*g]))
+                let mut called = f.sites.iter().filter_map(|(id, _)| self.called(*id));
+                called.any(|g| with[g])
             };
             let Some(i) = (0..with.len()).find(|i| !with[*i] && leads(&self.functions[*i])) else {
                 break;
             };
             with[i] = true;
         }
-        let relevant = |id: Id| self.is_request(id) || self.called(id).0.iter().any(|g| with[*g]);
+        let relevant = |id: Id| self.is_request(id) || self.called(id).is_some_and(|g| with[g]);
         let sites = |sites: &[(Id, ScopeId)]| -> Vec<(Id, ScopeId)> {
             sites
                 .iter()
@@ -671,9 +963,15 @@ impl Rules<'_> {
         let global = sites(&self.global_sites);
         let own: Vec<_> = self.functions.iter().map(|f| sites(&f.sites)).collect();
         let checked = |s: &(Id, ScopeId)| {
-            !self.scopes[s.1].loops.is_empty() || self.negative_count(s.0, s.1).is_some()
+            !self.scopes[s.1].loops.is_empty()
+                || self.negative_count(s.0, s.1).is_some()
+                || self
+                    .request(s.0)
+                    .is_some_and(|(name, _)| name != "request.security")
         };
-        if !global.iter().chain(own.iter().flatten()).any(checked) {
+        let heikin_ashi = self.may_nest_heikin_ashi();
+        let mut sites = global.iter().chain(own.iter().flatten());
+        if !heikin_ashi && !self.fixed_requests && !sites.any(checked) {
             return Ok(());
         }
         let mut seen = HashSet::new();
@@ -686,7 +984,189 @@ impl Rules<'_> {
             let frame = self.parameters(f, None, &Frame::default());
             self.check_function(f, frame, &[], &mut walk)?;
         }
-        self.check_sites(&global, Frame::default(), &[], &mut walk)
+        let frame = Frame {
+            fixed: heikin_ashi.then(Fixed::new),
+            ..Frame::default()
+        };
+        self.check_sites(&global, frame, &[], &mut walk)
+    }
+
+    /// Whether the text could make a ticker of Heikin Ashi within settings: with
+    /// a function of `ticker`, or written out.
+    fn may_nest_heikin_ashi(&self) -> bool {
+        super::nodes(self.t).into_iter().any(|id| {
+            let n = &self.t[id];
+            match n.k {
+                K::Identifier => &*n.name == "ticker",
+                K::Literal => {
+                    matches!(&n.lit, Lit::Str(s) if s.contains("BarSetHeikenAshi"))
+                }
+                _ => false,
+            }
+        })
+    }
+
+    /// `fixedValue`: a value the compiler knows, of literals, constants and the
+    /// tickers made of them.
+    fn fixed_value(
+        &self,
+        id: Option<Id>,
+        fixed: &Fixed,
+        resolving: &mut Vec<BindId>,
+    ) -> Option<Folded> {
+        let t = self.t;
+        let id = id?;
+        let n = &t[id];
+        let bound = |id: Option<Id>| id.and_then(|id| self.references.get(&id).copied());
+        let text = |s: String| Folded {
+            value: Lit::Str(Rc::from(s)),
+            ty: ConstType::Str,
+            exact: false,
+        };
+        let string = |f: &Folded| match (&f.value, f.ty) {
+            (Lit::Str(s), ConstType::Str) => Some(s.clone()),
+            _ => None,
+        };
+        match n.k {
+            K::Identifier => {
+                let b = bound(Some(id))?;
+                let binding = &self.bindings[b];
+                if binding.series {
+                    return None;
+                }
+                if binding.parameter {
+                    return fixed.get(&b).cloned();
+                }
+                if binding.index.is_some()
+                    || !binding.writes.is_empty()
+                    || !binding.loops.is_empty()
+                    || resolving.contains(&b)
+                {
+                    return None;
+                }
+                resolving.push(b);
+                let value = self.fixed_value(binding.initial, fixed, resolving);
+                resolving.pop();
+                return value;
+            }
+            K::MemberExpression if bound(n.a).is_some() => return None,
+            K::ConditionalExpression => {
+                let test = self.fixed_value(n.a, fixed, resolving)?.boolean()?;
+                return self.fixed_value(if test { n.b } else { n.c }, fixed, resolving);
+            }
+            K::BinaryExpression if &*n.name == "+" => {
+                let left = self.fixed_value(n.a, fixed, resolving);
+                let right = self.fixed_value(n.b, fixed, resolving);
+                if let (Some(a), Some(b)) = (
+                    left.as_ref().and_then(string),
+                    right.as_ref().and_then(string),
+                ) {
+                    return Some(text(format!("{a}{b}")));
+                }
+            }
+            K::CallExpression => {
+                let callee = n.a?;
+                if let Some(("ticker", method)) = t.member_names(callee) {
+                    if bound(t[callee].a).is_none() {
+                        return self
+                            .fixed_ticker(method, &n.list, fixed, resolving)
+                            .map(text);
+                    }
+                }
+            }
+            _ => {}
+        }
+        match self.name_of(Some(id)).as_deref() {
+            Some("session.regular") => return Some(text("regular".into())),
+            Some("session.extended") => return Some(text("extended".into())),
+            _ => {}
+        }
+        let value = eval_const(
+            t,
+            id,
+            &ConstEnv {
+                lookup: &|_| None,
+                enums: &HashMap::new(),
+            },
+        )?;
+        let known = matches!(
+            value.ty,
+            ConstType::Bool | ConstType::Int | ConstType::Float | ConstType::Str
+        );
+        known.then_some(value)
+    }
+
+    /// `evaluateTicker(method, args)` of arguments that are all known.
+    fn fixed_ticker(
+        &self,
+        method: &str,
+        args: &[Id],
+        fixed: &Fixed,
+        resolving: &mut Vec<BindId>,
+    ) -> Option<String> {
+        let t = self.t;
+        let function = pine_std::function(&format!("ticker.{method}"))?;
+        let mut values = vec![Value::Undef; function.params.len()];
+        for (i, arg) in args.iter().enumerate() {
+            let given = match t[*arg].k {
+                K::ObjectExpression => t[*arg].list.iter().map(|p| (t.key(*p), t[*p].b)).collect(),
+                _ => vec![("", Some(*arg))],
+            };
+            for (name, value) in given {
+                let value = match self.fixed_value(value, fixed, resolving)?.value {
+                    Lit::Str(s) => Value::str(&s),
+                    Lit::Num(n) => Value::Num(n),
+                    Lit::Bool(b) => Value::Bool(b),
+                    Lit::Null => return None,
+                };
+                let at = match name {
+                    "" => i,
+                    // They take the object itself.
+                    _ if matches!(method, "standard" | "heikinashi") => {
+                        values[0] = Value::str("[object Object]");
+                        continue;
+                    }
+                    name => match function.params.iter().position(|p| *p == name) {
+                        Some(at) => at,
+                        None => continue,
+                    },
+                };
+                if let Some(slot) = values.get_mut(at) {
+                    *slot = value;
+                }
+            }
+        }
+        (!args.is_empty()).then_some(())?;
+        pine_std::ticker::evaluate(method, &values)
+    }
+
+    /// `retainedFixedSite`: no test the compiler knows keeps the scope from
+    /// running.
+    fn retained(&self, scope: ScopeId, frame: &Frame) -> bool {
+        let Some(fixed) = frame.fixed.as_ref().filter(|_| !self.nested_heikin_ashi) else {
+            return false;
+        };
+        let mut next = Some(scope);
+        while let Some(s) = next {
+            if let Some((test, taken)) = self.scopes[s].branch {
+                let known = self.fixed_value(Some(test), fixed, &mut Vec::new());
+                if known.and_then(|v| v.boolean()).is_some_and(|v| v != taken) {
+                    return false;
+                }
+            }
+            next = self.scopes[s].parent;
+        }
+        true
+    }
+
+    /// `usesValue`: something reads a declared variable.
+    fn uses_value(&self, pattern: Id) -> bool {
+        let n = &self.t[pattern];
+        if n.k == K::ArrayPattern {
+            return n.list.iter().any(|p| self.uses_value(*p));
+        }
+        let binding = self.references.get(&pattern);
+        binding.is_some_and(|b| self.used.contains(b))
     }
 
     fn check_function(
@@ -699,12 +1179,16 @@ impl Rules<'_> {
         if walk.called.contains(&f) {
             return Ok(());
         }
-        let facts = self.functions[f]
-            .params
+        let params = &self.functions[f].params;
+        let facts = params
             .iter()
             .map(|p| frame.parameters.get(p).cloned().unwrap_or_default())
             .collect();
-        if !walk.seen.insert((f, loops.to_vec(), facts)) {
+        let known = frame.fixed.as_ref().map(|fixed| {
+            let text = |p| fixed.get(p).map(|v: &Folded| format!("{v:?}"));
+            params.iter().map(text).collect()
+        });
+        if !walk.seen.insert((f, loops.to_vec(), facts, known)) {
             return Ok(());
         }
         walk.called.push(f);
@@ -724,63 +1208,127 @@ impl Rules<'_> {
         for (id, scope) in sites {
             let mut loops = outer.to_vec();
             loops.extend(&self.scopes[*scope].loops);
-            if !self.is_request(*id) {
-                for f in self.called(*id).0 {
-                    let inner = self.parameters(f, Some(*id), &frame);
-                    self.check_function(f, inner, &loops, walk)?;
+            if self.fixed_requests && self.scopes[*scope].local {
+                let name = match (self.request(*id), self.called(*id)) {
+                    (Some((name, _)), _) => name.to_string(),
+                    (None, f) => self.functions[f.expect("a function with a request")]
+                        .name
+                        .to_string(),
+                };
+                self.beside_drawings(*id, "a request that not every bar makes")?;
+                return Err(Fail::Other(format!(
+                    "{name}() 的局部呼叫需要 dynamic_requests=true"
+                )));
+            }
+            let Some((method, parameters)) = self.request(*id) else {
+                let f = self.called(*id).expect("a function with a request");
+                let mut inner = self.parameters(f, Some(*id), &frame);
+                if !self.retained(*scope, &frame) {
+                    inner.fixed = None;
                 }
+                self.check_function(f, inner, &loops, walk)?;
                 continue;
+            };
+            let read = self
+                .initializers
+                .get(id)
+                .is_none_or(|p| self.uses_value(*p));
+            if read && self.retained(*scope, &frame) {
+                let symbol = argument(self.t, *id, parameters, "symbol");
+                let fixed = frame.fixed.as_ref().expect("retained");
+                let symbol = self.fixed_value(symbol, fixed, &mut Vec::new());
+                self.nested_heikin_ashi = symbol.is_some_and(|s| {
+                    matches!(&s.value, Lit::Str(s)
+                        if pine_std::ticker::invalid_nested_heikin_ashi(s))
+                });
+            }
+            if let Some(error) = &self.t[*id].count_error {
+                let count = argument(self.t, *id, parameters, "calc_bars_count");
+                if self.read(count, &mut frame, None).series {
+                    self.beside_drawings(*id, "a calc_bars_count that changes")?;
+                    return type_error(error.0.clone(), error.1);
+                }
             }
             if let Some(count) = self.negative_count(*id, *scope) {
-                if self.mentions_drawing() {
-                    let at = self.t.start_pos(*id).unwrap_or_default();
-                    let what = "a negative calc_bars_count in a script with drawings";
-                    return Err(Fail::Unsupported(what.into(), at));
-                }
+                self.beside_drawings(*id, "a negative calc_bars_count")?;
                 return type_error(
-                    "The \"request.security()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)".into(),
+                    format!("The \"{method}()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)"),
                     self.t[count].argument_start,
                 );
             }
-            let Some(value) = argument(self.t, *id, REQUEST, "expression") else {
-                continue;
-            };
-            self.guessed = false;
-            let fact = self.read(Some(value), &mut frame, None);
-            let Some((_, name)) = fact.iter().find(|(l, _)| loops.contains(l)) else {
-                continue;
-            };
-            // Which of several errors comes first is not worked out.
-            if self.guessed || self.mentions_drawing() {
-                let at = self.t.start_pos(*id).unwrap_or_default();
-                let what = "request.security() of a value that may change with a loop";
-                return Err(Fail::Unsupported(what.into(), at));
+            for (argument, value) in self.arguments(*id, parameters) {
+                if argument != "expression" && !self.fixed_requests {
+                    continue;
+                }
+                let fact = self.read(Some(value), &mut frame, None);
+                if argument != "expression" {
+                    if fact.series {
+                        let what = format!("{method}() with a {argument} that changes");
+                        self.beside_drawings(*id, &what)?;
+                        return Err(Fail::Other(format!(
+                            "{method}() 的 {argument} 在 dynamic_requests=false 時必須是 simple 或更弱的型別"
+                        )));
+                    }
+                    continue;
+                }
+                if let Some((_, name)) = fact.loops.iter().find(|(l, _)| loops.contains(l)) {
+                    let what = format!("{method}() of a value that changes with a loop");
+                    self.beside_drawings(*id, &what)?;
+                    return Err(Fail::Other(format!(
+                        "{method}() 的 expression 不能依賴迴圈變數 {name}"
+                    )));
+                }
+                if method != "request.security" {
+                    if let Err(e) = self.check_intrabars(value) {
+                        self.beside_drawings(*id, &format!("this expression of {method}()"))?;
+                        return Err(e);
+                    }
+                }
             }
-            return Err(Fail::Other(format!(
-                "request.security() 的 expression 不能依賴迴圈變數 {name}"
-            )));
         }
         Ok(())
     }
 
+    /// `argumentsFor`: the arguments of a call by name, in the order written.
+    fn arguments(&self, call: Id, names: &[&'static str]) -> Vec<(String, Id)> {
+        let t = self.t;
+        let mut out = Vec::new();
+        for (i, arg) in t[call].list.iter().enumerate() {
+            if t[*arg].k == K::ObjectExpression {
+                for p in &t[*arg].list {
+                    out.extend(t[*p].b.map(|value| (t.key(*p).to_string(), value)));
+                }
+            } else if let Some(name) = names.get(i) {
+                out.push((name.to_string(), *arg));
+            }
+        }
+        out
+    }
+
     /// The `calc_bars_count` of a request where it is a negative constant.
     fn negative_count(&self, id: Id, scope: ScopeId) -> Option<Id> {
-        if !self.is_request(id) {
-            return None;
-        }
-        let count = argument(self.t, id, REQUEST, "calc_bars_count")?;
+        let (_, parameters) = self.request(id)?;
+        let count = argument(self.t, id, parameters, "calc_bars_count")?;
         let value = self.folded(count, scope)?.int()?;
         (value < 0.0).then_some(count)
+    }
+
+    /// An error of a request in a script with drawings: which of several comes
+    /// first is not worked out.
+    fn beside_drawings(&self, id: Id, what: &str) -> Result<(), Fail> {
+        match self.mentions_drawing() {
+            true => Err(Fail::Unsupported(
+                format!("{what} in a script with drawings"),
+                self.t.start_pos(id).unwrap_or_default(),
+            )),
+            false => Ok(()),
+        }
     }
 
     fn mentions_drawing(&self) -> bool {
         super::nodes(self.t).into_iter().any(|id| {
             let n = &self.t[id];
-            n.k == K::Identifier
-                && matches!(
-                    &*n.name,
-                    "line" | "label" | "box" | "polyline" | "linefill" | "table"
-                )
+            n.k == K::Identifier && is_drawing(&n.name)
         })
     }
 
@@ -793,7 +1341,10 @@ impl Rules<'_> {
             .map(|p| self.bindings[*p].name.clone())
             .collect();
         let names: Vec<&str> = names.iter().map(|n| &**n).collect();
-        let mut out = Frame::default();
+        let mut out = Frame {
+            fixed: parent.fixed.clone(),
+            ..Frame::default()
+        };
         for (i, p) in params.iter().enumerate() {
             let given = call.and_then(|call| {
                 let callee = self.t[call].a.expect("a callee");
@@ -806,27 +1357,62 @@ impl Rules<'_> {
                 }
             });
             let value = given.or(self.bindings[*p].initial);
-            let fact = self.read(value, &mut parent, None);
+            let mut fact = self.read(value, &mut parent, None);
+            let binding = &self.bindings[*p];
+            let annotation = binding.annotation.as_deref().unwrap_or("");
+            let varies = binding.series || collection_annotation(annotation);
+            fact.series |= varies;
             out.parameters.insert(*p, fact);
+            if let (Some(fixed), false) = (&parent.fixed, varies) {
+                if let Some(v) = self.fixed_value(value, fixed, &mut Vec::new()) {
+                    out.fixed.as_mut().expect("its own").insert(*p, v);
+                }
+            }
         }
         out
+    }
+
+    /// `isSeries`: the type checker's word on it.
+    fn is_series(&self, id: Id) -> bool {
+        infer(self.t, id, &|_| Lookup::Missing).is_some_and(|q| q.qual == Qual::Series)
     }
 
     /// `read`: what an expression's value (its slot `index`) changes with.
     fn read(&mut self, id: Option<Id>, frame: &mut Frame, index: Option<usize>) -> Fact {
         let Some(id) = id else {
-            return Fact::new();
+            return Fact::default();
         };
         let t = self.t;
         let n = &t[id];
         match n.k {
             K::Identifier => self.read_name(id, frame),
             K::MemberExpression => {
-                let mut out = self.read(n.a, frame, None);
                 if n.computed {
-                    merge(&mut out, self.read(n.b, frame, None));
+                    let mut out = self.read(n.a, frame, None);
+                    out.and(self.read(n.b, frame, None));
+                    out.series = true;
+                    return out;
                 }
-                out
+                // A value of a namespace, though a variable may have its name.
+                if let Some(known) = infer(t, id, &|_| Lookup::Missing) {
+                    return Fact {
+                        series: known.qual == Qual::Series,
+                        loops: Vec::new(),
+                    };
+                }
+                let none = HashMap::new();
+                let constant = eval_const(
+                    t,
+                    id,
+                    &ConstEnv {
+                        lookup: &|_| None,
+                        enums: &none,
+                    },
+                );
+                match constant {
+                    Some(c) if c.ty != ConstType::Other => Fact::default(),
+                    _ => self.read(n.a, frame, None),
+                }
             }
             K::Property => self.read(n.b, frame, index),
             K::ArrayExpression => match index {
@@ -837,37 +1423,42 @@ impl Rules<'_> {
             K::ReturnStatement | K::ExpressionStatement => self.read(n.a, frame, index),
             K::ConditionalExpression => {
                 let mut out = self.read(n.a, frame, None);
-                merge(&mut out, self.read(n.b, frame, index));
-                merge(&mut out, self.read(n.c, frame, index));
+                out.and(self.read(n.b, frame, index));
+                out.and(self.read(n.c, frame, index));
                 out
             }
             K::SwitchExpression => {
                 let mut out = self.read(n.a, frame, None);
                 for arm in &n.list {
-                    merge(&mut out, self.read(t[*arm].a, frame, None));
-                    merge(&mut out, self.read(t[*arm].b, frame, index));
+                    out.and(self.read(t[*arm].a, frame, None));
+                    out.and(self.read(t[*arm].b, frame, index));
                 }
                 out
             }
             K::CallExpression => self.read_call(id, frame, index),
             _ => {
                 let children = t.children(id).into_iter().map(|(_, c)| c).collect();
-                self.read_all(children, frame)
+                let mut out = self.read_all(children, frame);
+                out.series |= self.is_series(id);
+                out
             }
         }
     }
 
     fn read_all(&mut self, ids: Vec<Id>, frame: &mut Frame) -> Fact {
-        let mut out = Fact::new();
+        let mut out = Fact::default();
         for id in ids {
-            merge(&mut out, self.read(Some(id), frame, None));
+            out.and(self.read(Some(id), frame, None));
         }
         out
     }
 
     fn read_name(&mut self, id: Id, frame: &mut Frame) -> Fact {
         let Some(b) = self.references.get(&id).copied() else {
-            return Fact::new();
+            return Fact {
+                series: self.is_series(id),
+                loops: Vec::new(),
+            };
         };
         if self.bindings[b].parameter {
             return frame.parameters.get(&b).cloned().unwrap_or_default();
@@ -879,7 +1470,7 @@ impl Rules<'_> {
         }
         if let Some(depth) = self.resolving.iter().position(|r| *r == b) {
             self.low = self.low.min(depth);
-            return Fact::new();
+            return Fact::default();
         }
         let depth = self.resolving.len();
         let outer = std::mem::replace(&mut self.low, usize::MAX);
@@ -887,12 +1478,15 @@ impl Rules<'_> {
         let (initial, index) = (self.bindings[b].initial, self.bindings[b].index);
         let mut out = self.read(initial, frame, index);
         for w in self.bindings[b].writes.clone() {
-            merge(&mut out, self.read(Some(w), frame, None));
+            out.and(self.read(Some(w), frame, None));
         }
         self.resolving.pop();
         let binding = &self.bindings[b];
         let own = binding.loops.iter().map(|l| (*l, binding.name.clone()));
-        merge(&mut out, own.collect());
+        out.and(Fact {
+            series: !binding.loops.is_empty() || binding.series || !binding.writes.is_empty(),
+            loops: own.collect(),
+        });
         // What reaches a variable still being read is read again later.
         if self.low >= depth {
             let known = if local {
@@ -909,34 +1503,32 @@ impl Rules<'_> {
     fn read_call(&mut self, id: Id, frame: &mut Frame, index: Option<usize>) -> Fact {
         let t = self.t;
         let n = &t[id];
-        let (functions, certain) = self.called(id);
-        self.guessed |= !certain;
-        let mut out = Fact::new();
-        for f in &functions {
-            if self.returning.contains(f) {
-                continue;
-            }
-            let mut inner = self.parameters(*f, Some(id), frame);
-            self.returning.push(*f);
-            let body = self.functions[*f].body;
-            merge(&mut out, self.read(body, &mut inner, index));
+        if let Some(f) = self.called(id).filter(|f| !self.returning.contains(f)) {
+            let mut inner = self.parameters(f, Some(id), frame);
+            self.returning.push(f);
+            let body = self.returned(self.functions[f].body);
+            let out = self.read(body, &mut inner, index);
             self.returning.pop();
-        }
-        if certain
-            && functions
-                .first()
-                .is_some_and(|f| !self.returning.contains(f))
-        {
             return out;
         }
         let name = self.name_of(n.a);
-        if name.is_some_and(|n| n == "input" || n.starts_with("input.")) {
-            return out;
+        let name = name.as_deref().unwrap_or("");
+        if name == "input" || name.starts_with("input.") {
+            return Fact {
+                series: name == "input.source",
+                loops: Vec::new(),
+            };
         }
         let callee = &t[n.a.expect("a callee")];
+        // `node.callee?.object`: also of `a.b[i]()`.
         let object = callee.a.filter(|_| callee.k == K::MemberExpression);
-        merge(&mut out, self.read(object, frame, None));
-        merge(&mut out, self.read_all(n.list.clone(), frame));
+        let collection = match object.and_then(|o| self.references.get(&o)) {
+            Some(b) => self.bindings[*b].collection,
+            None => t.ident_name(object).is_some_and(is_collection_namespace),
+        };
+        let mut out = self.read(object, frame, None);
+        out.and(self.read_all(n.list.clone(), frame));
+        out.series |= collection || name.starts_with("request.") || self.is_series(id);
         out
     }
 }
@@ -947,16 +1539,6 @@ impl Rules<'_> {
 struct Walk<'a> {
     own: &'a [Vec<(Id, ScopeId)>],
     #[allow(clippy::type_complexity)]
-    seen: &'a mut HashSet<(usize, Vec<Id>, Vec<Fact>)>,
+    seen: &'a mut HashSet<(usize, Vec<Id>, Vec<Fact>, Option<Vec<Option<String>>>)>,
     called: Vec<usize>,
-}
-
-/// `merge`: the later name of a loop stands at the place of the first.
-fn merge(into: &mut Fact, other: Fact) {
-    for (l, name) in other {
-        match into.iter_mut().find(|(k, _)| *k == l) {
-            Some(entry) => entry.1 = name,
-            None => into.push((l, name)),
-        }
-    }
 }

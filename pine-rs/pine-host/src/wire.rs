@@ -5,7 +5,7 @@
 //! `null` (the server turns it into NaN, `pine-screen-host.ts`).
 
 use pine_draw::Json;
-use pine_vm::{Bar, SessionDay, SessionYear};
+use pine_vm::{Bar, BarData, SessionDay, SessionYear, Spans};
 use serde_json::Value;
 
 /// A number in the wire format (`null` and anything else: `None`).
@@ -66,11 +66,11 @@ pub fn id(v: &Option<Value>) -> Json {
 /// about 1.3 million): a longer answer is refused before it is read.
 const MOST_BARS: usize = 4_000_000;
 
-/// The bars of a chart (`request.bars`) or of a read, and whether the last
-/// one is still forming. Two shapes:
+/// The bars of a chart (`request.bars`) or of a read, and how many of the last
+/// ones are still forming. Two shapes:
 ///
-/// - an array of `{time, open, high, low, close, volume, closeTime?,
-///   forming?}`, as the JavaScript engine gets them;
+/// - an array of `{time, open, high, low, close, volume, closeTime?, forming?,
+///   syntheticIndex?, pendingClose?}`, as the JavaScript engine gets them;
 /// - `{"columns": {"time": <base64>, "closeTime": …, "open": …, "high": …,
 ///   "low": …, "close": …, "volume": …}, "count": n, "forming": <base64>?}`:
 ///   each column its `count` numbers as 64-bit little-endian floats (na as
@@ -79,34 +79,48 @@ const MOST_BARS: usize = 4_000_000;
 ///
 /// A bar without its close time (which the JavaScript engine derives from
 /// the session) is not supported.
-pub fn bars(v: Option<&Value>) -> Result<(Vec<Bar>, bool), String> {
-    let (bars, forming) = match v {
+pub fn bars(v: Option<&Value>) -> Result<BarData, String> {
+    let (bars, forming, spans) = match v {
         Some(Value::Array(items)) => rows(items)?,
         Some(Value::Object(o)) if o.contains_key("columns") => columns(o)?,
         _ => return Err("a request without bars".into()),
     };
-    match forming.iter().position(|f| *f) {
-        None => Ok((bars, false)),
-        Some(i) if i + 1 == bars.len() => Ok((bars, true)),
-        Some(_) => Err("a forming bar before the last one".into()),
+    let first = forming.iter().position(|f| *f).unwrap_or(bars.len());
+    match forming[first..].iter().all(|f| *f) {
+        true => Ok(BarData::new(bars)
+            .with_forming(forming.len() - first)
+            .with_spans(spans)),
+        false => Err("a finished bar behind a forming one".into()),
     }
 }
 
-fn rows(items: &[Value]) -> Result<(Vec<Bar>, Vec<bool>), String> {
+type Read = (Vec<Bar>, Vec<bool>, Option<Spans>);
+
+fn rows(items: &[Value]) -> Result<Read, String> {
     let mut out = Vec::with_capacity(items.len());
     let mut forming = Vec::with_capacity(items.len());
+    let mut spans = Spans::default();
     for item in items {
         let get = |key: &str| number(item.get(key)).unwrap_or(f64::NAN);
-        forming.push(item.get("forming").and_then(Value::as_bool) == Some(true));
+        let flag = |key: &str| item.get(key).and_then(Value::as_bool);
+        let forms = flag("forming") == Some(true);
+        forming.push(forms);
         let Some(time) = number(item.get("time")) else {
             return Err("a bar without its time".into());
         };
         let Some(close_time) = number(item.get("closeTime")) else {
             return Err("bars without closeTime".into());
         };
+        // `barsToKlines`: a price chart's bar that is not finished has none.
+        let place = number(item.get("syntheticIndex"));
+        let pending = place.is_some() && flag("pendingClose").unwrap_or(forms);
+        if let Some(place) = place {
+            spans.closes.push(close_time);
+            spans.places.push(place);
+        }
         out.push(Bar {
             time,
-            close_time,
+            close_time: if pending { f64::NAN } else { close_time },
             open: get("open"),
             high: get("high"),
             low: get("low"),
@@ -114,10 +128,14 @@ fn rows(items: &[Value]) -> Result<(Vec<Bar>, Vec<bool>), String> {
             volume: get("volume"),
         });
     }
-    Ok((out, forming))
+    match spans.places.len() {
+        0 => Ok((out, forming, None)),
+        n if n == out.len() => Ok((out, forming, Some(spans))),
+        _ => Err("bars of a price chart among others".into()),
+    }
 }
 
-fn columns(o: &serde_json::Map<String, Value>) -> Result<(Vec<Bar>, Vec<bool>), String> {
+fn columns(o: &serde_json::Map<String, Value>) -> Result<Read, String> {
     let count = o
         .get("count")
         .and_then(Value::as_u64)
@@ -164,7 +182,7 @@ fn columns(o: &serde_json::Map<String, Value>) -> Result<(Vec<Bar>, Vec<bool>), 
             .map(|b| b != 0)
             .collect(),
     };
-    Ok((bars, forming))
+    Ok((bars, forming, None))
 }
 
 /// Standard base64 of exactly `length` bytes.
@@ -256,9 +274,9 @@ mod tests {
             "time": encode(&[1.0, 2.0]), "closeTime": encode(&[2.0, 3.0]), "open": encode(&[3.0, 3.5]),
             "high": encode(&[4.0, 4.0]), "low": encode(&[5.0, 5.0]), "close": encode(&[6.0, -0.0]),
             "volume": encode(&[f64::NAN, 9.0])}});
-        let (a, forming_a) = bars(Some(&rows)).unwrap();
-        let (b, forming_b) = bars(Some(&columns)).unwrap();
-        assert!(forming_a && forming_b);
+        let (a, b) = (bars(Some(&rows)).unwrap(), bars(Some(&columns)).unwrap());
+        assert!(a.forming(1) && b.forming(1) && !a.forming(0) && !b.forming(0));
+        let (a, b) = (a.bars, b.bars);
         let bits = |bars: &[Bar]| -> Vec<u64> {
             bars.iter()
                 .flat_map(|b| {

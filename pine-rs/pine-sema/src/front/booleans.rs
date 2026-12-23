@@ -2059,18 +2059,32 @@ impl Booleans<'_> {
         let member = member.unwrap_or("").to_string();
         let own = member_call && !self.has(scope, &owner) && !self.libraries.contains(&owner);
         if own && owner == "request" && member == "security_lower_tf" {
-            let count = self.arg(id, Some(6), "calc_bars_count");
-            if let (Some(count), Some(t)) = (count, self.type_of(count, scope)) {
+            const CALL: &str = "request.security_lower_tf";
+            const COUNT: &str = "calc_bars_count";
+            const EXPECTED: &str = "simple int";
+            let count = self.arg(id, Some(6), COUNT);
+            let actual = self.type_of(count, scope);
+            if let (Some(count), Some(t)) = (count, &actual) {
                 if !t.is("int") && !t.is("na") {
-                    return self.bad_argument(
-                        "request.security_lower_tf",
-                        "calc_bars_count",
-                        count,
-                        &t,
-                        "simple int",
-                        " (CE10123)",
-                    );
+                    return self.bad_argument(CALL, COUNT, count, t, EXPECTED, " (CE10123)");
                 }
+            }
+            // A parameter is what each call gives it: `rules.rs` finds out.
+            if let Some(count) = count {
+                let series = match &actual {
+                    Some(t) => t.with(Qual::Series),
+                    None => Qualified::named("int", Qual::Series),
+                };
+                let message = self.argument_message(
+                    CALL,
+                    COUNT,
+                    count,
+                    &series,
+                    EXPECTED,
+                    " (CE10123)",
+                    None,
+                );
+                self.t[id].count_error = Some(Rc::new((message, self.locate(count))));
             }
         }
         if own && owner == "ta" {

@@ -7,7 +7,7 @@
 
 use pine_vm::BuiltinFn;
 
-use crate::{array, clock, color, core, datetime, map, math, matrix, projection, string};
+use crate::{array, clock, color, core, datetime, map, math, matrix, projection, string, ticker};
 
 /// A static type as far as the compiler tracks one (DESIGN.md §1.11.1). The
 /// runtime is dynamically typed; these decide which scripts the compiler
@@ -308,7 +308,7 @@ macro_rules! ret {
 
 /// A namespace built-in with a kind per parameter, hoisted.
 macro_rules! ns {
-    ($name:literal, [$($p:literal : $k:ident),*], $min:expr, $var:expr, $ret:ident, $f:path) => {
+    ($name:literal, [$($p:literal : $k:ident),*], $min:expr, $var:expr, $ret:ident, $f:expr) => {
         FunctionDef {
             name: $name,
             params: &[$($p),*],
@@ -338,6 +338,19 @@ impl FunctionDef {
 }
 
 static FUNCTIONS: &[FunctionDef] = &[
+    ns!("ticker.new", ["prefix": Str, "ticker": Str, "session": Str, "adjustment": Str,
+        "backadjustment": Str, "settlement_as_close": Str], 2, false, Str, |_, _, args| ticker::new(args)),
+    ns!("ticker.modify", ["tickerid": Str, "session": Str, "adjustment": Str,
+        "backadjustment": Str, "settlement_as_close": Str], 1, false, Str, |_, _, args| ticker::modify(args)),
+    ns!("ticker.inherit", ["from_tickerid": Str, "symbol": Str], 2, false, Str, |_, _, args| ticker::inherit(args)),
+    ns!("ticker.standard", ["symbol": Str], 0, false, Str, |_, _, args| ticker::standard(args)),
+    ns!("ticker.heikinashi", ["symbol": Str], 1, false, Str, |_, _, args| ticker::heikinashi(args)),
+    ns!("ticker.renko", ["symbol": Str, "style": Str, "param": Numeric,
+        "request_wicks": NumericOrBool, "source": Str], 3, false, Str, |_, _, args| ticker::renko(args)),
+    ns!("ticker.kagi", ["symbol": Str, "reversal": Numeric, "style": Str], 2, false, Str, |_, _, args| ticker::kagi(args)),
+    ns!("ticker.linebreak", ["symbol": Str, "number_of_lines": Numeric], 2, false, Str, |_, _, args| ticker::linebreak(args)),
+    ns!("ticker.pointfigure", ["symbol": Str, "source": Str, "style": Str, "param": Numeric,
+        "reversal": Numeric], 5, false, Str, |_, _, args| ticker::pointfigure(args)),
     ns!("runtime.error", ["message": Str], 1, false, Void, core::runtime_error),
     def!("na", ["x"], 1, false, NotBool, Bool, Hoisted, core::na),
     def!(
@@ -915,7 +928,7 @@ pub fn takes_names(name: &str) -> bool {
         Some(("array" | "matrix", method)) => method.starts_with("new"),
         Some(("math", method)) => !matches!(method, "max" | "min" | "avg"),
         Some(("str", method)) => method != "format",
-        Some((space, _)) => matches!(space, "color" | "timeframe" | "runtime"),
+        Some((space, _)) => matches!(space, "color" | "ticker" | "timeframe" | "runtime"),
     }
 }
 
@@ -926,6 +939,7 @@ pub fn has_effect(name: &str) -> bool {
     if name == "plot"
         || name == "max_bars_back"
         || name.starts_with("timeframe.")
+        || name.starts_with("ticker.")
         || name.starts_with("log.")
         || name.starts_with("input.")
         || name == "input"

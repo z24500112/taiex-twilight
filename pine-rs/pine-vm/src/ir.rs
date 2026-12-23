@@ -79,16 +79,26 @@ pub struct Program {
     /// Of a slice with an [`Expr::Skipped`]: the same with every call in it,
     /// for bars whose last is still forming.
     pub forming: Option<Box<Program>>,
+    /// It ends before its first bar: a request of Heikin Ashi within settings
+    /// stands where the compiler knows it.
+    pub nested_heikin_ashi: bool,
+    /// `dynamic_requests = false`: a request's symbol and timeframe are those
+    /// the chart gives it, wherever it is made (§M15).
+    pub fixed_requests: bool,
 }
 
 /// One written `request.security()` call.
 #[derive(Debug, Default, Clone)]
 pub struct RequestSite {
-    /// `barmerge.gaps_on` (refused so far), `barmerge.lookahead_on`.
+    /// `barmerge.gaps_on`, `barmerge.lookahead_on`, and below
+    /// `ignore_invalid_*`: as written; computed ones are the call's
+    /// ([`RequestOption`]).
     pub gaps: bool,
     pub lookahead: bool,
     /// `ignore_invalid_symbol = true`: an unknown symbol (status 404) is na.
     pub ignore_invalid: bool,
+    /// `request.security_lower_tf()`: every value within the bar.
+    pub intrabars: Option<Intrabars>,
     /// The number of values of a tuple; `None`: one value.
     pub width: Option<usize>,
     /// What the limit of 40 requests counts the site as: the shape of an
@@ -98,11 +108,14 @@ pub struct RequestSite {
     /// The operand writes a collection: it runs on the chart's bars and in
     /// every slice too, as an ordinary part of the program.
     pub everywhere: bool,
-    /// The operand is an object or a collection: the call site of what it
-    /// gives where the request is not made (`request.unmade`, §M14).
+    /// The operand is an object or a collection, or the request gives arrays:
+    /// the call site of what it gives where it is not made (`request.unmade`,
+    /// §M14; `request.intrabar`, §M15).
     pub object: Option<u32>,
     /// The operand, or an element of it, is an object or a collection.
     pub objects: bool,
+    /// The operand is an object with a field named like an argument.
+    pub named_field: bool,
     /// The written call (the JavaScript engine's `pN`), a function lowered for
     /// two signatures of argument types counting once: the limit of 40 counts
     /// by it.
@@ -127,6 +140,34 @@ pub struct RequestSite {
     /// it: what a request of the chart's own bars gives
     /// (`stockStatelessRequest`, §M1.3 step 6). Columns need none.
     pub direct: Option<Rc<Program>>,
+    /// Of `request.security_lower_tf()` of candles: what runs on the last bars
+    /// of the caller's own (`calc_bars_count`), the only ones the JavaScript
+    /// engine runs the script for.
+    pub limited: Option<Plan>,
+}
+
+/// An argument of a request besides its symbol, timeframe and operand.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RequestOption {
+    /// `calc_bars_count`.
+    Count,
+    Gaps,
+    Lookahead,
+    /// `ignore_invalid_symbol`, `ignore_invalid_timeframe`.
+    IgnoreSymbol,
+    IgnoreTimeframe,
+}
+
+/// What only `request.security_lower_tf()` has.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Intrabars {
+    /// By slot: the array is one of ints (`intColumns`).
+    pub ints: Rc<[bool]>,
+    /// `ignore_invalid_timeframe = true`: na for one that is not lower.
+    pub ignore_timeframe: bool,
+    /// The JavaScript engine knows how many values the operand has before it is
+    /// evaluated.
+    pub hinted: bool,
 }
 
 /// The written calls of a call path, and what runs for a request on it.
@@ -615,6 +656,10 @@ pub enum Expr {
     },
     /// `barstate.*`
     BarState(BarState),
+    /// What is left of a tuple declaration whose value is gone but whose block
+    /// stays: the transformer leaves the declaration as written in the tree, the
+    /// request in it too (R56). `undefined`; the compiler alone looks at it.
+    Leftover,
     /// A value the market or the chart decides (`syminfo.ticker`,
     /// `timeframe.period`, `session.isfirstbar`): `Program::env`.
     Env(u32),
@@ -760,7 +805,8 @@ pub enum Expr {
         site: u32,
         symbol: Box<Expr>,
         timeframe: Box<Expr>,
-        depth: Option<Box<Expr>>,
+        /// The other arguments that are not constants, in their order.
+        options: Vec<(RequestOption, Expr)>,
         operand: TempId,
     },
     /// The same on the bars of another request, which does not need it: no
@@ -814,9 +860,10 @@ impl Program {
         for (i, r) in self.requests.iter().enumerate() {
             let _ = writeln!(
                 out,
-                "request {i} line {} column {} instance {} gaps {} lookahead {} width {:?} quota {} direct {} everywhere {}",
+                "request {i} line {} column {} instance {} gaps {} lookahead {} width {:?} quota {} direct {} everywhere {}{}",
                 r.line, r.column, r.instance, r.gaps, r.lookahead, r.width,
-                r.quota.as_deref().unwrap_or("-"), r.direct.is_some(), r.everywhere
+                r.quota.as_deref().unwrap_or("-"), r.direct.is_some(), r.everywhere,
+                r.intrabars.as_ref().map_or(String::new(), |i| format!(" {i:?}"))
             );
             let RequestPlace {
                 within,
@@ -839,6 +886,9 @@ impl Program {
                 Plan::Pending => {}
                 Plan::Columns(columns) => {
                     let _ = writeln!(out, "  columns {columns:?}");
+                    if r.limited.is_some() {
+                        let _ = writeln!(out, "  or the script on its last own bars");
+                    }
                 }
                 Plan::Run(slice) => program("runs", slice),
                 Plan::Paths(paths) => {
@@ -1120,6 +1170,7 @@ impl fmt::Display for ExprDump<'_> {
                 p.slots[*slot as usize].name
             ),
             Expr::BarState(s) => write!(f, "barstate.{}", s.name()),
+            Expr::Leftover => f.write_str("undefined"),
             Expr::Env(i) => write!(f, "env{i}"),
             Expr::Unary { op, arg } => write!(f, "{}({})", op.name(), ExprDump(arg, p)),
             Expr::Binary { op, left, right } => write!(
@@ -1314,7 +1365,7 @@ impl fmt::Display for ExprDump<'_> {
                 site,
                 symbol,
                 timeframe,
-                depth,
+                options,
                 ..
             } => {
                 write!(
@@ -1323,8 +1374,15 @@ impl fmt::Display for ExprDump<'_> {
                     ExprDump(symbol, p),
                     ExprDump(timeframe, p)
                 )?;
-                if let Some(depth) = depth {
-                    write!(f, ", calc_bars_count={}", ExprDump(depth, p))?;
+                for (option, e) in options {
+                    let name = match option {
+                        RequestOption::Count => "calc_bars_count",
+                        RequestOption::Gaps => "gaps",
+                        RequestOption::Lookahead => "lookahead",
+                        RequestOption::IgnoreSymbol => "ignore_invalid_symbol",
+                        RequestOption::IgnoreTimeframe => "ignore_invalid_timeframe",
+                    };
+                    write!(f, ", {name}={}", ExprDump(e, p))?;
                 }
                 f.write_str(")")
             }

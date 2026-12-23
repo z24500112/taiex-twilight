@@ -416,6 +416,8 @@ pub struct Lowering {
 
     /// The `array.from` calls written `array.__from_int` (by position).
     pub(crate) from_int: HashSet<(u32, i32)>,
+    /// The int slots of the `request.security_lower_tf()` calls (by position).
+    pub(crate) int_intrabars: HashMap<(u32, i32), Vec<bool>>,
     /// User-defined types (`udt.rs`).
     pub(crate) udts: crate::udt::Udts,
     /// The stateful built-in sites of the script body (`"_taN"`, `ta.rs`).
@@ -458,6 +460,7 @@ impl Lowering {
             new_args_twice: false,
 
             from_int: HashSet::new(),
+            int_intrabars: HashMap::new(),
             udts: Default::default(),
             ta_states: 0,
             shared_ta: HashMap::new(),
@@ -541,7 +544,7 @@ impl Lowering {
         });
         self.static_arrays = crate::collections::static_arrays(stmts);
         self.js_objects = crate::udt::js_object_names(stmts);
-        self.from_int = crate::collections::from_int_sites(stmts);
+        (self.from_int, self.int_intrabars) = crate::collections::from_int_sites(stmts);
         crate::walk::expressions(stmts, &mut |e| {
             if let ExprKind::Ident { name, .. } = &e.kind {
                 self.drawings |= matches!(
@@ -600,6 +603,8 @@ impl Lowering {
             ta_states: self.ta_states,
             requests: std::mem::take(&mut self.requests),
             forming: None,
+            nested_heikin_ashi: false,
+            fixed_requests: false,
         })
     }
 
@@ -2952,7 +2957,7 @@ impl Lowering {
             // The variable hides the built-in: "e is not a function".
             return Err(unsupported(format!("calling the variable \"{name}\""), pos));
         }
-        if self.is_security(callee) {
+        if self.is_request(callee) {
             return self.security_value(e, args);
         }
         if let Some(target) = self.user_target(e, &name) {
@@ -3045,7 +3050,10 @@ impl Lowering {
         }
         let def: &'static FunctionDef =
             pine_std::function(&name).ok_or_else(|| unsupported(format!("{name}()"), pos))?;
-        let ordered = self.positional_arguments(def, args)?;
+        let mut ordered = self.positional_arguments(def, args)?;
+        if def.name == "ticker.standard" && args.is_empty() && !self.hides("syminfo") {
+            ordered = Some(vec![main_ticker(pos)]);
+        }
         let args = ordered.as_deref().unwrap_or(args);
         if cx.native && args.iter().any(|a| has_relational(&a.value)) {
             return Err(unsupported(
@@ -3179,6 +3187,32 @@ impl Lowering {
     }
 }
 
+/// An argument the compiler writes.
+fn written(kind: ExprKind, pos: ast::Pos) -> ast::Arg {
+    ast::Arg {
+        name: None,
+        value: ast::Expr {
+            kind,
+            pos,
+            group_start: None,
+        },
+        start: pos,
+    }
+}
+
+/// `ticker.standard()` is of the running symbol, `syminfo.tickerid`.
+fn main_ticker(pos: ast::Pos) -> ast::Arg {
+    let object = ExprKind::Ident {
+        name: "syminfo".into(),
+        pinets_var: false,
+    };
+    let member = ExprKind::Member {
+        object: Box::new(written(object, pos).value),
+        property: "tickerid".into(),
+    };
+    written(member, pos)
+}
+
 impl Lowering {
     /// Named arguments moved to their parameters (`namedParamsFor`), which
     /// must follow each other without a gap. `None`: there is none.
@@ -3235,14 +3269,29 @@ impl Lowering {
             bound.remove(0);
         }
         let count = bound.iter().rposition(Option::is_some).map_or(0, |i| i + 1);
+        // `ticker.new(p1, p2, undefined, p3)`: a setting that is left out is
+        // an empty text to it.
+        let left_out = |i: usize| {
+            let kind = match def.kind(i) {
+                Accepts::Str => ExprKind::String {
+                    value: String::new(),
+                    multiline: false,
+                },
+                Accepts::NumericOrBool => ExprKind::Bool(false),
+                _ => return None,
+            };
+            (def.name.starts_with("ticker.") && i >= def.min_args)
+                .then(|| written(kind, first.start))
+        };
         bound[..count]
             .iter()
-            .map(|a| {
-                a.map(|a| ast::Arg {
+            .enumerate()
+            .map(|(i, a)| match a {
+                Some(a) => Ok(ast::Arg {
                     name: None,
-                    ..a.clone()
-                })
-                .ok_or_else(refused)
+                    ..(*a).clone()
+                }),
+                None => left_out(i).ok_or_else(refused),
             })
             .collect::<Result<Vec<_>, _>>()
             .map(Some)
@@ -3467,7 +3516,7 @@ impl Lowering {
         for a in args {
             crate::walk::expression(&a.value, &mut |x| {
                 if let ExprKind::Call { callee, .. } = &x.kind {
-                    found |= self.is_security(callee);
+                    found |= self.is_request(callee);
                 }
             });
         }
@@ -3755,6 +3804,12 @@ pub(crate) fn assignable(declared: Ty, value: Ty) -> bool {
         Ty::Bool => matches!(value, Ty::Bool | Ty::Int | Ty::Float),
         Ty::Str => matches!(value, Ty::Str | Ty::Na),
         Ty::Color => matches!(value, Ty::Color | Ty::Na),
+        // Nothing looks at the type written for an array of numbers: the array
+        // itself knows which it holds (§4 T92).
+        Ty::Array(pine_std::Elem::Int | pine_std::Elem::Float) => {
+            let numbers = |e| matches!(e, pine_std::Elem::Int | pine_std::Elem::Float);
+            value == Ty::Na || matches!(value, Ty::Array(e) if numbers(e))
+        }
         Ty::Array(_)
         | Ty::Udt(_)
         | Ty::Enum(_)
@@ -3771,6 +3826,7 @@ pub(crate) fn assignable(declared: Ty, value: Ty) -> bool {
 pub(crate) fn kept(declared: Ty, value: Ty) -> Ty {
     match (declared, value) {
         (Ty::Int | Ty::Float, Ty::Bool) => Ty::Bool,
+        (Ty::Array(_), Ty::Array(_)) => declared.join(value),
         _ => declared,
     }
 }

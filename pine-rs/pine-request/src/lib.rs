@@ -27,17 +27,19 @@ use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
+use pine_std::ticker;
 use pine_std::timeframe::{self, Timeframe};
 use pine_vm::calendar;
 use pine_vm::interp::MAIN;
-use pine_vm::ir::{Plan, PriceColumn, Program, RequestSite};
+use pine_vm::ir::{Intrabars, Plan, PriceColumn, Program, RequestSite};
 use pine_vm::{
-    BarData, Captured, Clock, Requests, RunError, SecurityCall, SessionYear, State, Value, Vm,
+    BarData, Captured, Clock, Flags, Requests, RunError, SecurityCall, SessionYear, State, Value,
+    Vm,
 };
 
 pub use market::{ProviderError, Range, RequestProvider, SymbolInfo};
-use place::{Column, Place, Values};
-use windows::{Whose, Windows};
+use place::{Column, Place, Values, Within};
+use windows::{Whose, Windows, MOST};
 
 /// The chart a script runs on.
 #[derive(Debug, Clone)]
@@ -56,12 +58,79 @@ pub struct Chart {
     pub declared: f64,
     /// `Date.now()`.
     pub now: f64,
+    /// `dynamic_requests = false` ([`Program::fixed_requests`]).
+    pub fixed: bool,
+}
+
+/// What the chart asks for with a request (`bindStaticRequests`), as written and
+/// with its own symbol and timeframe for an empty text.
+#[derive(Clone)]
+struct Binding {
+    raw: [String; 2],
+    symbol: String,
+    timeframe: String,
+}
+
+/// A ticker, and what the rules of requests read off its text.
+struct Ticker {
+    text: String,
+    /// The symbol and the price chart as the bundle takes them apart (`To`),
+    /// `standard` being none.
+    symbol: String,
+    modifier: Option<String>,
+    settings: ticker::Ticker,
+    /// `taiwanTickerSymbol`: the stock, where it is of a Taiwan market.
+    taiwan: Option<String>,
+}
+
+impl Ticker {
+    fn of(text: &str) -> Result<Ticker, RunError> {
+        let settings = ticker::parse(text)?;
+        let (symbol, modifier) = ticker::symbol_and_chart(text)?;
+        let upper = settings.symbol.to_uppercase();
+        let upper = match upper.strip_prefix("TWSE_DLY:") {
+            Some(code) => format!("TWSE:{code}"),
+            None => upper,
+        };
+        let stock = upper.split(';').next().unwrap_or("");
+        let listed = ["TWSE:", "TPEX:"]
+            .iter()
+            .any(|p| stock.strip_prefix(p).is_some_and(|code| !code.is_empty()));
+        Ok(Ticker {
+            text: text.to_string(),
+            symbol,
+            modifier: modifier.filter(|m| m != "standard"),
+            taiwan: listed.then(|| stock.to_string()),
+            settings,
+        })
+    }
+
+    /// `stockSameDataset`, but for the timeframe: the same symbol and price
+    /// chart, and where one has settings the same text.
+    fn same(&self, other: &Ticker) -> bool {
+        let plain = |t: &Ticker| !t.text.starts_with("={");
+        self.symbol == other.symbol
+            && self.modifier == other.modifier
+            && (plain(self) && plain(other) || self.text == other.text)
+    }
+
+    /// What this engine does not have.
+    fn refused(&self) -> Option<&'static str> {
+        if self.settings.currency.is_some() {
+            return Some("a ticker in another currency");
+        }
+        let upper = self.settings.symbol.to_uppercase();
+        let kinds = ["ECONOMICS:", "FUND:", "__PINE_SEED__"];
+        let other = kinds.iter().any(|p| upper.starts_with(p));
+        other.then_some("this kind of ticker")
+    }
 }
 
 /// The requests of one run.
 pub struct RequestEnv<'a> {
     provider: &'a dyn RequestProvider,
     chart: Chart,
+    tickers: RefCell<HashMap<String, Rc<Ticker>>>,
     /// The bars of the chart's run.
     bars: RefCell<Option<Rc<BarData>>>,
     datasets: RefCell<HashMap<DatasetKey, Rc<Dataset>>>,
@@ -69,6 +138,8 @@ pub struct RequestEnv<'a> {
     /// `countUniqueRequests`.
     quota: RefCell<HashSet<String>>,
     windows: Windows,
+    /// With `dynamic_requests = false`: by the written call and its call path.
+    bindings: RefCell<HashMap<(u32, Vec<u32>), Binding>>,
     /// A request that gives objects ran in a pass (`again`).
     objects: Cell<bool>,
     /// The time and the exchange's calendar, shared by every run.
@@ -82,11 +153,12 @@ pub struct RequestEnv<'a> {
 /// A run that makes requests: the chart's, or a request's on its bars.
 pub struct Caller<'e> {
     env: &'e RequestEnv<'e>,
-    ticker: String,
+    ticker: Rc<Ticker>,
     timeframe: String,
     info: Rc<SymbolInfo>,
-    /// `sDate`: where a request's bars were asked for from.
+    /// `sDate`, `eDate`: from where and to where a request's bars were asked for.
     start: Option<f64>,
+    end: Option<f64>,
     /// How many requests it is within.
     depth: usize,
     /// Where its requests find bars before they are read.
@@ -140,8 +212,7 @@ impl Source {
         if start == 0 && end == bars.len() {
             return Rc::clone(&self.bars);
         }
-        let forming = self.bars.is_forming() && end == bars.len();
-        Rc::new(BarData::new(bars[start..end].to_vec()).with_forming(forming))
+        Rc::new(self.bars.part(start, end))
     }
 }
 
@@ -161,11 +232,12 @@ struct Dataset {
     bars: Rc<BarData>,
     /// The times never go back.
     sorted: bool,
-    ticker: String,
+    ticker: Rc<Ticker>,
     info: Rc<SymbolInfo>,
     timeframe: String,
     frame: Timeframe,
     from: Option<f64>,
+    to: f64,
     /// The exchange day or the end of the period of each bar
     /// (`createDailyLookahead`); `None` where a bar has no close time.
     keys: OnceCell<Option<Vec<i64>>>,
@@ -193,8 +265,11 @@ struct Opened {
     depth: Option<u64>,
     /// [`SecurityCall::bare`].
     bare: bool,
+    flags: Flags,
     /// `None`: the window has no bars (§M2.2), na without a read.
     entry: Option<Rc<Entry>>,
+    /// `_prevIdx`, shared by the calls of a frame that get the same dataset.
+    given: Rc<Cell<Option<usize>>>,
 }
 
 impl Opened {
@@ -205,6 +280,7 @@ impl Opened {
         };
         self.frame == call.frame
             && self.bare == call.bare
+            && self.flags == call.flags
             && self.depth == depth_of(call.depth).map(f64::to_bits)
             && same(&self.symbol, call.symbol)
             && same(&self.timeframe, call.timeframe)
@@ -225,9 +301,12 @@ struct Entry {
     timeframe: String,
     frame: u32,
     bare: bool,
+    flags: Flags,
     /// The window the values were read with.
     window: Option<f64>,
-    values: Values,
+    values: Rc<Values>,
+    /// The bars of the values, `None` where it has none to line up.
+    dataset: Option<Rc<Dataset>>,
     place: Place,
 }
 
@@ -242,33 +321,47 @@ impl<'a> RequestEnv<'a> {
             windows: Windows::new(&chart),
             clock: Rc::new(Clock::at(chart.now)),
             chart,
+            tickers: RefCell::default(),
             bars: RefCell::default(),
             datasets: RefCell::default(),
             symbols: RefCell::default(),
             quota: RefCell::default(),
+            bindings: RefCell::default(),
             objects: Cell::default(),
             levels: Default::default(),
         }
     }
 
+    fn ticker(&self, text: &str) -> Result<Rc<Ticker>, RunError> {
+        if let Some(known) = self.tickers.borrow().get(text) {
+            return Ok(Rc::clone(known));
+        }
+        let ticker = Rc::new(Ticker::of(text)?);
+        let mut tickers = self.tickers.borrow_mut();
+        tickers.insert(text.to_string(), Rc::clone(&ticker));
+        Ok(ticker)
+    }
+
     /// The requests of the chart's run on these bars.
-    pub fn chart(&self, bars: Rc<BarData>) -> Caller<'_> {
+    pub fn chart(&self, bars: Rc<BarData>) -> Result<Caller<'_>, RunError> {
         let own = |k: &DatasetKey| self.is_chart(&k.ticker, &k.timeframe);
         self.datasets.borrow_mut().retain(|k, _| !own(k));
         *self.bars.borrow_mut() = Some(bars);
-        Caller {
+        self.bindings.borrow_mut().clear();
+        Ok(Caller {
             env: self,
-            ticker: self.chart.ticker.clone(),
+            ticker: self.ticker(&self.chart.ticker)?,
             timeframe: self.chart.timeframe.clone(),
             info: Rc::clone(&self.chart.info),
             start: None,
+            end: None,
             depth: 0,
             source: None,
             own: OnceCell::new(),
             sites: RefCell::default(),
             tails: RefCell::default(),
             elapsed: Cell::default(),
-        }
+        })
     }
 
     /// `isChartSeries`: what a request made on other bars gets for the chart's
@@ -314,12 +407,14 @@ impl<'a> RequestEnv<'a> {
         }
     }
 
-    /// The values of the market a program reads, on a ticker and timeframe.
+    /// The values of the market a program reads, on a ticker (`session`: its
+    /// own) and timeframe.
     pub fn environment(
         &self,
         program: &Program,
         info: &SymbolInfo,
         timeframe: &str,
+        session: Option<&str>,
     ) -> Result<Vec<pine_vm::EnvValue>, String> {
         let market = pine_std::environment::Market {
             symbol: &|field| info.get(field),
@@ -330,7 +425,7 @@ impl<'a> RequestEnv<'a> {
                 .info
                 .get("tickerid")
                 .unwrap_or_else(|| Value::str(&self.chart.ticker)),
-            session: self.chart.session.as_deref(),
+            session: session.or(self.chart.session.as_deref()),
             light: self.chart.light,
             now: self.chart.now,
         };
@@ -351,7 +446,7 @@ impl<'a> RequestEnv<'a> {
         range: Range,
         source: &Option<Rc<Source>>,
     ) -> Result<Result<Rc<Dataset>, ProviderError>, RunError> {
-        let (ticker, timeframe) = (asked.ticker, asked.timeframe);
+        let (ticker, timeframe) = (&*asked.ticker.text, asked.timeframe);
         let key = DatasetKey {
             ticker: ticker.to_string(),
             timeframe: timeframe.to_string(),
@@ -377,7 +472,13 @@ impl<'a> RequestEnv<'a> {
             Ok(bars) => bars,
             Err(mut e) => {
                 if e.status == Some(404) {
-                    e.message = format!("Invalid symbol: {ticker}");
+                    let nested =
+                        ticker.starts_with("={") && asked.ticker.settings.symbol.starts_with("={");
+                    let what = match nested {
+                        true => "Symbol resolve error",
+                        false => "Invalid symbol",
+                    };
+                    e.message = format!("{what}: {ticker}");
                 }
                 return Ok(Err(e));
             }
@@ -394,6 +495,13 @@ impl<'a> RequestEnv<'a> {
                     let info = self.provider.symbol(ticker).map_err(|e| {
                         unsupported(format!("a symbol without its details ({})", e.message))
                     })?;
+                    let info = match asked.ticker.settings.chart {
+                        ticker::Chart::Standard => info,
+                        _ => {
+                            let own = ticker::of_price_chart(ticker)?;
+                            Rc::new(info.with("tickerid", Value::str(&own)))
+                        }
+                    };
                     self.symbols
                         .borrow_mut()
                         .insert(ticker.to_string(), Rc::clone(&info));
@@ -404,11 +512,12 @@ impl<'a> RequestEnv<'a> {
         let dataset = Rc::new(Dataset {
             sorted: align::sorted(&bars),
             bars,
-            ticker: ticker.to_string(),
+            ticker: Rc::clone(&asked.ticker),
             info,
             timeframe: timeframe.to_string(),
             frame,
             from: range.from,
+            to: range.to,
             keys: OnceCell::new(),
             earlier: OnceCell::new(),
             source: source.clone(),
@@ -421,16 +530,26 @@ impl<'a> RequestEnv<'a> {
 /// The bars a slice runs on, and whose they are.
 struct Run<'r> {
     bars: Rc<BarData>,
-    ticker: &'r str,
+    ticker: &'r Rc<Ticker>,
     info: &'r Rc<SymbolInfo>,
     timeframe: &'r str,
     start: Option<f64>,
+    end: Option<f64>,
     source: Option<Rc<Source>>,
+}
+
+/// The bars the values of a request are of.
+enum Basis {
+    /// The caller's own, but for the first few.
+    Own {
+        ahead: usize,
+    },
+    Read(Rc<Dataset>),
 }
 
 /// The arguments of a call, an empty one replaced by the caller's.
 struct Asked<'r> {
-    ticker: &'r str,
+    ticker: Rc<Ticker>,
     timeframe: &'r str,
     /// `calc_bars_count`, or what the declaration's comes to, the widest of
     /// the requests of the dataset so far.
@@ -443,6 +562,43 @@ impl Caller<'_> {
         self.depth > 0
     }
 
+    /// With `dynamic_requests = false`: the chart's request, which may not
+    /// change, or on other bars what the chart asked for with the same call.
+    fn binding(
+        &self,
+        call: &SecurityCall<'_>,
+        symbol: &str,
+        timeframe: &str,
+    ) -> Result<Binding, RunError> {
+        let or = |given: &str, own: &str| match given.is_empty() {
+            true => own.to_string(),
+            false => given.to_string(),
+        };
+        let own = Binding {
+            raw: [symbol.to_string(), timeframe.to_string()],
+            symbol: or(symbol, &self.ticker.text),
+            timeframe: or(timeframe, &self.timeframe),
+        };
+        if !self.env.chart.fixed {
+            return Ok(own);
+        }
+        let key = (call.site.id, call.path());
+        let mut bindings = self.env.bindings.borrow_mut();
+        let known = bindings.get(&key);
+        if self.nested() {
+            return known.cloned().ok_or_else(|| {
+                unsupported("a request the chart has not made, with dynamic_requests = false")
+            });
+        }
+        if known.is_some_and(|b| (&b.symbol, &b.timeframe) != (&own.symbol, &own.timeframe)) {
+            return Err(RunError::new(
+                "關閉 dynamic_requests 時，資料請求的商品、週期與幣別須為固定值",
+            ));
+        }
+        bindings.insert(key, own.clone());
+        Ok(own)
+    }
+
     /// The first call of a site with these arguments: what it needs is
     /// checked, read and run.
     fn open(
@@ -451,16 +607,27 @@ impl Caller<'_> {
         symbol: &str,
         timeframe: &str,
     ) -> Result<Option<Rc<Entry>>, RunError> {
+        let binding = self.binding(call, symbol, timeframe)?;
+        let (symbol, timeframe) = match self.env.chart.fixed && self.nested() {
+            true => (&*binding.symbol, &*binding.timeframe),
+            false => (symbol, timeframe),
+        };
+        // `validateRequestTimeframes`: the ticker's settings, then the timeframe.
+        let ticker = match symbol.is_empty() {
+            true => Rc::clone(&self.ticker),
+            false => self.env.ticker(symbol)?,
+        };
         if !timeframe.is_empty() && timeframe::parse(timeframe).is_none() {
             return Err(RunError::new(format!("Pine 週期語法無效：{timeframe}")));
         }
+        if let Some(name) = call.flags.wrong {
+            return Err(RunError::new(format!(
+                "request.security() 的 {name} 必須使用 barmerge.{name}_on 或 barmerge.{name}_off"
+            )));
+        }
         let depth = depth_of(call.depth);
         let mut asked = Asked {
-            ticker: if symbol.is_empty() {
-                &self.ticker
-            } else {
-                symbol
-            },
+            ticker,
             timeframe: if timeframe.is_empty() {
                 &self.timeframe
             } else {
@@ -468,19 +635,44 @@ impl Caller<'_> {
             },
             window: None,
         };
-        asked.window = self.window(&asked, depth)?;
-        self.count(call, symbol, timeframe, depth)?;
+        let lower = call.site.intrabars.is_some();
+        asked.window = self.window(&asked, depth, lower)?;
+        if lower {
+            let length = |tf: &str| timeframe::runtime(tf).and_then(periods::seconds);
+            let (requested, own) = (length(asked.timeframe), length(&self.timeframe));
+            if requested.zip(own).is_some_and(|(r, o)| r > o) {
+                if call.flags.ignore_timeframe {
+                    return Ok(Some(Rc::new(Entry {
+                        ticker: asked.ticker.text.clone(),
+                        timeframe: asked.timeframe.to_string(),
+                        frame: call.frame,
+                        bare: call.bare,
+                        flags: call.flags,
+                        window: asked.window,
+                        values: Rc::new(Values::Missing),
+                        dataset: None,
+                        place: Place::Same { ahead: 0 },
+                    })));
+                }
+                return Err(RunError::new(format!(
+                    "Timeframe {} is not lower than or equal to chart timeframe {}",
+                    asked.timeframe, self.timeframe
+                )));
+            }
+        }
+        self.count(call, &binding.raw[0], &binding.raw[1], depth)?;
         if asked.window == Some(0.0) {
             return Ok(None);
         }
         // Only a program made for a call path gives another value there.
-        let by_path = matches!(call.site.plan, Plan::Paths(_));
+        let paths = |p: &Plan| matches!(p, Plan::Paths(_));
+        let by_path = paths(&call.site.plan) || call.site.limited.as_ref().is_some_and(paths);
         let frame = if by_path { call.frame } else { MAIN };
         let known = self.sites.borrow().get(call.index as usize).and_then(|s| {
             let same = |e: &&Rc<Entry>| {
                 e.frame == frame
                     && e.bare == call.bare
-                    && e.ticker == asked.ticker
+                    && e.ticker == asked.ticker.text
                     && e.timeframe == asked.timeframe
             };
             let entries = s.opened.iter().filter_map(|o| o.entry.as_ref());
@@ -493,27 +685,66 @@ impl Caller<'_> {
                     "request.security() with and without calc_bars_count at one place",
                 ));
             }
-            return Ok(Some(entry));
+            if entry.flags == call.flags {
+                return Ok(Some(entry));
+            }
+            // The same values, lined up in another way.
+            let place = match (&entry.dataset, &entry.place) {
+                (Some(dataset), _) => self.lined_up(call, dataset)?,
+                (None, Place::Same { ahead }) => Place::Same { ahead: *ahead },
+                _ => unreachable!("lined up without a dataset"),
+            };
+            return Ok(Some(Rc::new(Entry {
+                ticker: entry.ticker.clone(),
+                timeframe: entry.timeframe.clone(),
+                frame,
+                bare: call.bare,
+                flags: call.flags,
+                window: entry.window,
+                values: Rc::clone(&entry.values),
+                dataset: entry.dataset.clone(),
+                place,
+            })));
         }
-        let (values, place) = self.run_on(call, &asked)?;
+        let (values, basis) = self.run_on(call, &asked)?;
+        let place = match &basis {
+            Basis::Own { ahead } => Place::Same { ahead: *ahead },
+            Basis::Read(dataset) => self.lined_up(call, dataset)?,
+        };
         Ok(Some(Rc::new(Entry {
-            ticker: asked.ticker.to_string(),
+            ticker: asked.ticker.text.clone(),
             timeframe: asked.timeframe.to_string(),
             frame,
             bare: call.bare,
+            flags: call.flags,
             window: asked.window,
-            values,
+            values: Rc::new(values),
+            dataset: match basis {
+                Basis::Own { .. } => None,
+                Basis::Read(dataset) => Some(dataset),
+            },
             place,
         })))
     }
 
+    /// How the caller's bars find those of a dataset.
+    fn lined_up(&self, call: &SecurityCall<'_>, dataset: &Rc<Dataset>) -> Result<Place, RunError> {
+        let own = timeframe::runtime(&self.timeframe).expect("checked by `run_on`");
+        let shorter = periods::seconds(own) > periods::seconds(dataset.frame);
+        match call.site.intrabars {
+            Some(_) => Ok(Place::Within(Within::new(dataset, own, shorter))),
+            None => self.place(call, dataset, own, shorter),
+        }
+    }
+
+    /// Reads what a request asks for and runs what it needs on it.
     fn run_on(
         &self,
         call: &SecurityCall<'_>,
         asked: &Asked<'_>,
-    ) -> Result<(Values, Place), RunError> {
-        for t in [asked.ticker, self.ticker.as_str()] {
-            if let Some(what) = special(t) {
+    ) -> Result<(Values, Basis), RunError> {
+        for t in [&asked.ticker, &self.ticker] {
+            if let Some(what) = t.refused() {
                 return Err(unsupported(format!("request.security() of {what}")));
             }
         }
@@ -534,10 +765,15 @@ impl Caller<'_> {
             ));
         };
         let site = call.site;
-        if site.objects && self.keeps(call, frame, asked.window) {
+        if site.objects && self.keeps(call, asked, frame) {
             self.env.objects.set(true);
         }
-        if frame == own && asked.ticker == self.ticker {
+        let lower = site.intrabars.is_some();
+        let same = match lower {
+            true => self.own_ticker(&asked.ticker),
+            false => asked.ticker.same(&self.ticker),
+        };
+        if frame == own && same {
             // The same dataset (§M1.3 step 6): the caller's bars again, all of
             // them or the last few (`chartRequestSource`).
             let bars = self.tail(&call.state.bars, asked.window);
@@ -548,9 +784,10 @@ impl Caller<'_> {
                 info: &self.info,
                 timeframe: &self.timeframe,
                 start: None,
+                end: None,
                 source: Some(Rc::clone(self.own.get_or_init(|| {
                     Rc::new(Source {
-                        ticker: self.ticker.clone(),
+                        ticker: self.ticker.text.clone(),
                         timeframe: self.timeframe.clone(),
                         bars: Rc::clone(&call.state.bars),
                         beyond: self.source.clone(),
@@ -560,14 +797,23 @@ impl Caller<'_> {
             };
             let values = match (&site.direct, asked.window) {
                 (Some(program), None) => self.captured(program, site, &run)?,
-                _ => self.values(call, &run)?,
+                (_, Some(_)) => self.values(call, &run, site.limited.as_ref())?,
+                _ => self.values(call, &run, None)?,
             };
-            return Ok((values, Place::Same { ahead }));
+            return Ok((values, Basis::Own { ahead }));
         }
-        let range = self.range(call.state, frame, requested, asked.window)?;
+        // `stockPriceSource`.
+        if ticker::invalid_nested_heikin_ashi(&asked.ticker.text) {
+            return Err(RunError::new(ticker::NESTED_HEIKIN_ASHI));
+        }
+        let shorter = length > requested;
+        let range = match lower {
+            true => self.intrabar_range(call.state, asked, shorter)?,
+            false => self.range(call.state, asked, frame, requested)?,
+        };
         match self.env.dataset(asked, frame, range, &self.source)? {
-            Err(e) if call.ignores_invalid() && e.status == Some(404) => {
-                Ok((Values::Missing, Place::Same { ahead: 0 }))
+            Err(e) if call.flags.ignore_symbol && e.status == Some(404) => {
+                Ok((Values::Missing, Basis::Own { ahead: 0 }))
             }
             Err(e) => Err(RunError::new(e.message)),
             Ok(dataset) => {
@@ -577,24 +823,33 @@ impl Caller<'_> {
                     info: &dataset.info,
                     timeframe: &dataset.timeframe,
                     start: dataset.from,
+                    end: Some(dataset.to),
                     source: self.source.clone(),
                 };
-                let values = self.values(call, &run)?;
-                let place = self.place(call, &dataset, own, asked, length > requested)?;
-                Ok((values, place))
+                let values = self.values(call, &run, None)?;
+                Ok((values, Basis::Read(dataset)))
             }
         }
     }
 
     /// `reusable` of `pine-request-reuse.ts`, but for whether the operand can
     /// tell which bar is the last.
-    fn keeps(&self, call: &SecurityCall<'_>, frame: Timeframe, window: Option<f64>) -> bool {
-        !self.nested() && !call.lookahead() && window.is_none() && !whole_history(frame)
+    fn keeps(&self, call: &SecurityCall<'_>, asked: &Asked<'_>, frame: Timeframe) -> bool {
+        !self.nested()
+            && call.site.intrabars.is_none()
+            && !call.flags.lookahead
+            && asked.window.is_none()
+            && !whole_history(&asked.ticker, frame)
     }
 
     /// `stockRequestDepth`: how many bars the request may have.
-    fn window(&self, asked: &Asked<'_>, depth: Option<f64>) -> Result<Option<f64>, RunError> {
-        let own = asked.ticker == self.ticker
+    fn window(
+        &self,
+        asked: &Asked<'_>,
+        depth: Option<f64>,
+        lower: bool,
+    ) -> Result<Option<f64>, RunError> {
+        let own = self.own_ticker(&asked.ticker)
             && timeframe::runtime(asked.timeframe) == timeframe::runtime(&self.timeframe);
         let whose = match (own, self.nested()) {
             (false, _) => Whose::Shared,
@@ -602,7 +857,13 @@ impl Caller<'_> {
             (true, true) => Whose::Own,
         };
         let windows = &self.env.windows;
-        windows.depth(asked.ticker, asked.timeframe, depth, whose)
+        windows.depth(&asked.ticker.text, asked.timeframe, depth, lower, whose)
+    }
+
+    /// The caller's ticker as it is written; `…;standard` is the plain one's.
+    fn own_ticker(&self, ticker: &Ticker) -> bool {
+        let standard = || ticker.text.strip_suffix(";standard") == Some(&self.ticker.text);
+        ticker.text == self.ticker.text || self.ticker.modifier.is_none() && standard()
     }
 
     /// The last bars of this run.
@@ -612,10 +873,9 @@ impl Caller<'_> {
             return Rc::clone(bars);
         }
         let mut tails = self.tails.borrow_mut();
-        let tail = tails.entry(count).or_insert_with(|| {
-            let last = bars.bars[bars.len() - count..].to_vec();
-            Rc::new(BarData::new(last).with_forming(bars.is_forming()))
-        });
+        let tail = tails
+            .entry(count)
+            .or_insert_with(|| Rc::new(bars.part(bars.len() - count, bars.len())));
         Rc::clone(tail)
     }
 
@@ -625,28 +885,62 @@ impl Caller<'_> {
     fn range(
         &self,
         state: &State,
+        asked: &Asked<'_>,
         frame: Timeframe,
         seconds: f64,
-        window: Option<f64>,
     ) -> Result<Range, RunError> {
         let bars = &state.bars.bars;
         let (Some(first), Some(last)) = (bars.first(), bars.last()) else {
             return Err(unsupported("a request without bars on the chart"));
         };
         let start = self.start.unwrap_or(first.time);
-        let full = window.is_some() || whole_history(frame);
+        let full = asked.window.is_some() || whole_history(&asked.ticker, frame);
         Ok(Range {
             from: (!full && start != 0.0)
                 .then(|| start - f64::max(2_592_000_000.0, 2.0 * seconds * 1000.0)),
-            to: last.close_time,
+            to: self.end_of(last),
+            limit: asked.window.map(|n| n as u32),
+        })
+    }
+
+    /// The bars `request.security_lower_tf()` asks for: the last 100,000 that are
+    /// `shorter` than the caller's, or those of a price chart; others from the
+    /// caller's first.
+    fn intrabar_range(
+        &self,
+        state: &State,
+        asked: &Asked<'_>,
+        shorter: bool,
+    ) -> Result<Range, RunError> {
+        let bars = &state.bars.bars;
+        let (Some(first), Some(last)) = (bars.first(), bars.last()) else {
+            return Err(unsupported("a request without bars on the chart"));
+        };
+        let limited = shorter || asked.ticker.settings.chart.price_spans();
+        let window = asked.window.or(limited.then_some(MOST));
+        let start = self.start.filter(|s| *s != 0.0).unwrap_or(first.time);
+        Ok(Range {
+            from: window.is_none().then_some(start),
+            to: self.end_of(last),
             limit: window.map(|n| n as u32),
         })
+    }
+
+    /// `stockRequestedEnd`: a bar of a price chart that is still forming has no
+    /// close time.
+    fn end_of(&self, last: &pine_vm::Bar) -> f64 {
+        let given = |t: &f64| !t.is_nan() && *t != 0.0;
+        Some(last.close_time)
+            .filter(given)
+            .or(self.end.filter(given))
+            .unwrap_or(self.env.chart.now)
     }
 
     /// `stockCountPriceRequest`: the distinct requests of a run, counted by
     /// what the script writes, a site in a function once per call path; made
     /// on requested bars they are counted apart from the chart's, with the
-    /// symbol and the timeframe an empty argument stands for there (§M5.4).
+    /// symbol and the timeframe an empty argument stands for there (§M5.4);
+    /// with `dynamic_requests = false` they are the chart's.
     fn count(
         &self,
         call: &SecurityCall<'_>,
@@ -659,22 +953,24 @@ impl Caller<'_> {
             Some(shape) => shape.to_string(),
             None => format!("p{} {:?}", site.id, call.path()),
         };
-        if self.nested() {
+        if self.nested() && !self.env.chart.fixed {
             let stands_for = |given: &str, own: &str| match given.is_empty() {
                 true => own.to_string(),
                 false => String::new(),
             };
             id = format!(
                 "[{id}\u{0}{}\u{0}{}]",
-                stands_for(symbol, &self.ticker),
+                stands_for(symbol, &self.ticker.text),
                 stands_for(timeframe, &self.timeframe)
             );
         }
         let key = format!(
-            "{id}\u{0}{symbol}\u{0}{timeframe}\u{0}{} {} {} {:?}",
-            site.gaps && !call.bare,
-            call.lookahead(),
-            call.ignores_invalid(),
+            "{} {id}\u{0}{symbol}\u{0}{timeframe}\u{0}{} {} {} {} {:?}",
+            site.intrabars.is_some(),
+            call.flags.ignore_timeframe,
+            call.flags.gaps,
+            call.flags.lookahead,
+            call.flags.ignore_symbol,
             depth
         );
         let limit = self.env.chart.limit;
@@ -690,10 +986,16 @@ impl Caller<'_> {
         Ok(())
     }
 
-    /// Runs what the site needs on the bars.
-    fn values(&self, call: &SecurityCall<'_>, run: &Run<'_>) -> Result<Values, RunError> {
+    /// Runs what the site needs on the bars; `plan`: something else than its
+    /// own.
+    fn values(
+        &self,
+        call: &SecurityCall<'_>,
+        run: &Run<'_>,
+        plan: Option<&Plan>,
+    ) -> Result<Values, RunError> {
         let site = call.site;
-        let program = match &site.plan {
+        let program = match plan.unwrap_or(&site.plan) {
             Plan::Columns(columns) => {
                 let column = |c: &PriceColumn| match c {
                     PriceColumn::Price(series, back) => Column::Price(*series, *back),
@@ -755,9 +1057,9 @@ impl Caller<'_> {
             Some(whole) if run.bars.is_forming() => whole,
             _ => program,
         };
-        let syminfo = run
-            .info
-            .quotation(run.timeframe, env.chart.session.as_deref());
+        let session = run.ticker.settings.session.as_deref();
+        let session = session.or(env.chart.session.as_deref());
+        let syminfo = run.info.quotation(run.timeframe, session);
         if program.calendar
             && !run
                 .bars
@@ -766,14 +1068,15 @@ impl Caller<'_> {
             return Err(unsupported("the calendar of this time zone"));
         }
         let values = env
-            .environment(program, run.info, run.timeframe)
+            .environment(program, run.info, run.timeframe, session)
             .map_err(unsupported)?;
         let inner = Caller {
             env,
-            ticker: run.ticker.to_string(),
+            ticker: Rc::clone(run.ticker),
             timeframe: run.timeframe.to_string(),
             info: Rc::clone(run.info),
             start: run.start,
+            end: run.end,
             depth: self.depth + 1,
             source: run.source.clone(),
             own: OnceCell::new(),
@@ -817,20 +1120,69 @@ impl Caller<'_> {
         let entry = entry?;
         let site = &mut self.sites.borrow_mut()[index];
         site.last = site.opened.len();
+        let twin = |o: &&Opened| match (&o.entry, &entry) {
+            (Some(a), Some(b)) => {
+                o.frame == call.frame && a.ticker == b.ticker && a.timeframe == b.timeframe
+            }
+            _ => false,
+        };
+        let given = site.opened.iter().find(twin).map(|o| Rc::clone(&o.given));
         site.opened.push(Opened {
             frame: call.frame,
             symbol: call.symbol.clone(),
             timeframe: call.timeframe.clone(),
             depth: depth_of(call.depth).map(f64::to_bits),
             bare: call.bare,
+            flags: call.flags,
             entry: entry.clone(),
+            given: given.unwrap_or_default(),
         });
         Ok(entry)
     }
 }
 
+impl Caller<'_> {
+    /// `request.security_lower_tf()`: every value within the bar, in an array of
+    /// its own for each slot of a tuple.
+    fn intrabars(&self, call: &SecurityCall<'_>, i: &Intrabars) -> Result<Value, RunError> {
+        let width = call.site.width;
+        let entry = self.entry(call)?;
+        // Of a tuple whose size only its values could tell.
+        let blank = || match i.hinted {
+            true => Ok(Vec::new()),
+            false => Err(unsupported(
+                "request.security_lower_tf() of a tuple without any bar",
+            )),
+        };
+        let rows: Vec<Value> = match entry.as_ref().map(|e| (&*e.values, &e.place)) {
+            None => blank()?,
+            Some((Values::Missing, _)) => return Ok(Value::NA),
+            Some((values, _)) if values.is_empty() => blank()?,
+            Some((values, place)) => {
+                let bars = place.within(call.state);
+                bars.into_iter().map(|b| values.get(b)).collect()
+            }
+        };
+        let array = pine_std::core::intrabar_array;
+        let Some(width) = width else {
+            return Ok(array(rows, i.ints[0]));
+        };
+        let slot = |k: usize| {
+            let of = |row: &Value| match row {
+                Value::Tuple(items) => items.get(k).cloned().unwrap_or(Value::Undef),
+                _ => Value::Undef,
+            };
+            array(rows.iter().map(of).collect(), i.ints[k])
+        };
+        Ok(Value::Tuple((0..width).map(slot).collect()))
+    }
+}
+
 impl Requests for Caller<'_> {
     fn security(&self, call: &SecurityCall<'_>) -> Result<Value, RunError> {
+        if let Some(intrabars) = &call.site.intrabars {
+            return self.intrabars(call, intrabars);
+        }
         let Some(entry) = self.entry(call)? else {
             return Ok(Value::NA);
         };
@@ -840,12 +1192,19 @@ impl Requests for Caller<'_> {
         if index == 0 && entry.window.is_some() {
             // Another request may have asked for all of them since.
             let asked = Asked {
-                ticker: &entry.ticker,
+                ticker: self.env.ticker(&entry.ticker)?,
                 timeframe: &entry.timeframe,
                 window: None,
             };
-            let limited = self.window(&asked, depth_of(call.depth))?.is_some();
+            let limited = self.window(&asked, depth_of(call.depth), false)?.is_some();
             if limited && entry.place.outside_window(self.env, call.state)? {
+                return Ok(Value::NA);
+            }
+        }
+        if entry.place.once() {
+            let site = &self.sites.borrow()[call.index as usize];
+            let given = &site.opened[site.last].given;
+            if given.replace(Some(index)) == Some(index) {
                 return Ok(Value::NA);
             }
         }
@@ -866,30 +1225,7 @@ impl Requests for Caller<'_> {
 
 /// `stockFullSecurityHistory`: a request of days, weeks or months as traded
 /// gets them from the first.
-fn whole_history(frame: Timeframe) -> bool {
-    matches!(frame.unit, "D" | "W" | "M")
-}
-
-/// `taiwanTickerSymbol(ticker)`: a stock of the two Taiwan markets.
-fn taiwan_stock(ticker: &str) -> bool {
-    let upper = ticker.to_uppercase();
-    let upper = upper
-        .strip_prefix("TWSE_DLY:")
-        .or(upper.strip_prefix("TWSE:").or(upper.strip_prefix("TPEX:")));
-    upper.is_some_and(|code| !code.is_empty())
-}
-
-/// The tickers with rules of their own (phase D and later).
-fn special(ticker: &str) -> Option<&'static str> {
-    if ticker.starts_with('=') || ticker.contains(';') {
-        return Some("an adjusted or synthetic ticker");
-    }
-    let upper = ticker.to_uppercase();
-    if ["ECONOMICS:", "FUND:", "__PINE_SEED__"]
-        .iter()
-        .any(|p| upper.starts_with(p))
-    {
-        return Some("this kind of ticker");
-    }
-    None
+fn whole_history(ticker: &Ticker, frame: Timeframe) -> bool {
+    let adjustment = ticker.settings.adjustment.as_deref();
+    matches!(frame.unit, "D" | "W" | "M") && matches!(adjustment, None | Some("none"))
 }

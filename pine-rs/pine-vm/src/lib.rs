@@ -25,10 +25,10 @@ pub mod store;
 pub mod ta;
 pub mod value;
 
-pub use bars::{Bar, BarData, BarState, BuiltinSeries};
+pub use bars::{Bar, BarData, BarState, BuiltinSeries, Spans};
 pub use interp::{
     BuiltinFn, Clock, EnvValue, RunError, SessionDay, SessionYear, State, SymInfo, Vm,
 };
 pub use ir::Program;
-pub use request::{Captured, Requests, SecurityCall};
+pub use request::{Captured, Flags, Requests, SecurityCall};
 pub use value::{JsStr, Value};

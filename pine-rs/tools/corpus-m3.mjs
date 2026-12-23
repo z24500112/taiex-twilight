@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// The v6 scripts of testdata/*.pine that call request.security() through both
-// engines (DESIGN-M3.md §M9), on the synthetic market of market.cjs: they carry
-// TradingView's values, not the site's, so the engines are compared, not the
-// fixtures. What the Rust front end refuses is listed with its reason.
+// The v6 scripts of testdata/*.pine that call request.security() or
+// request.security_lower_tf() through both engines (DESIGN-M3.md §M9), on the
+// synthetic market of market.cjs: they carry TradingView's values, not the
+// site's, so the engines are compared, not the fixtures. What the Rust front end
+// refuses is listed with its reason.
 //
 //   node pine-rs/tools/corpus-m3.mjs [--rust-host <exe>] [--runtime server|plain|<file>] [--charts 1D:30,60:50]
 //        [--out <dir>] [--only <regex>]
@@ -23,7 +24,7 @@ const charts = option('--charts', '1D:30,60:50').split(',').map(c => { const [tf
 const testdata = path.join(root, 'testdata')
 const versionOf = source => { const m = source.match(/^\s*\/\/\s*@version\s*=\s*(\d+)\s*$/im); return m ? +m[1] : null }
 
-const span = {from: '2025-11-24', to: '2026-02-11', holidays: ['2026-01-01', '2026-01-19', '2026-01-20']}
+const span = {from: '2025-11-24', to: '2026-02-11', since: '2025-01-01', future: 323, holidays: ['2026-01-01', '2026-01-19', '2026-01-20']}
 const chart = market({...span, noise: 11, missing: 0.002, suspended: ['2026-01-14', '2026-01-23', '2026-01-26']})
 // Every listed stock a script names, made when it is asked for.
 const made = new Map([['TWSE:2330', chart]])
@@ -39,13 +40,15 @@ const answer = answers(chart, others)
 
 // The worker keeps the symbols and the years of the calendar it has read.
 const reads = run => [...new Set(run.reads.filter(([r]) => !['symbol', 'calendar'].includes(r)).map(r => JSON.stringify(r)))].sort().join('\n')
-const js = new Oracle({engine: 'js', runtime: await runtimeOption(option('--runtime', 'server')), raw: true, screen: true})
-const rust = new Oracle({engine: 'rust', rustHost, raw: true, screen: true})
+// Both engines think it is the evening of the last day.
+const now = Date.parse('2026-02-11T18:00:00+08:00')
+const js = new Oracle({engine: 'js', runtime: await runtimeOption(option('--runtime', 'server')), raw: true, screen: true, now})
+const rust = new Oracle({engine: 'rust', rustHost, raw: true, screen: true, now})
 const files = readdirSync(testdata).filter(f => f.endsWith('.pine') && (!only || only.test(f))).sort()
 const reasons = new Map(), results = [], tally = {scripts: 0, supported: 0, same: 0, sameError: 0, different: 0, notComparable: 0}
 for (const file of files) {
   const source = readFileSync(path.join(testdata, file), 'utf8')
-  if (versionOf(source.replaceAll('\r\n', '\n')) !== 6 || !/request\s*\.\s*security\s*\(/.test(source)) continue
+  if (versionOf(source.replaceAll('\r\n', '\n')) !== 6 || !/request\s*\.\s*security(?:_lower_tf)?\s*\(/.test(source)) continue
   tally.scripts++
   const entry = {file, runs: []}
   let refused

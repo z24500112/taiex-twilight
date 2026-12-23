@@ -246,7 +246,7 @@ impl RequestProvider for Host<'_> {
         let answer = self.read("bars", vec![ticker.into(), timeframe.into(), wanted])?;
         let started = Instant::now();
         let bars = wire::bars(answer.get("value"))
-            .map(|(bars, forming)| Rc::new(BarData::new(bars).with_forming(forming)))
+            .map(Rc::new)
             .map_err(|what| ProviderError::new(format!("{}{what}", pine_sema::UNSUPPORTED)));
         self.parsed.set(self.parsed.get() + started.elapsed());
         bars
@@ -432,13 +432,17 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
     let compiled = started.elapsed();
     let read_started = Instant::now();
     let bars = match wire::bars(request.get("bars")) {
-        Ok((_, true)) => return host.send(&unsupported("forming bars")),
-        Ok((b, false)) => b,
+        Ok(b) if b.is_forming() => return host.send(&unsupported("forming bars")),
+        Ok(b) => b.bars,
         Err(what) => return host.send(&unsupported(&what)),
     };
     let chart_read = read_started.elapsed();
     if bars.is_empty() {
         return host.send(&unsupported("a run without bars"));
+    }
+    if program.nested_heikin_ashi {
+        host.send(&logs(&[]));
+        return host.send(&error(pine_std::ticker::NESTED_HEIKIN_ASHI));
     }
     let market = request.get("market").cloned().unwrap_or(JsonValue::Null);
     let chart = market
@@ -480,6 +484,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
                 _ => 40,
             },
             declared,
+            fixed: program.fixed_requests,
             // One instant for the whole run: the host's, else this one.
             now: wire::number(request.get("now")).unwrap_or_else(|| {
                 let now = SystemTime::now().duration_since(UNIX_EPOCH);
@@ -490,7 +495,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
     if !program.requests.is_empty() && hours == Some("extended") {
         return host.send(&unsupported("request.security() on an extended session"));
     }
-    let env = match requests.environment(&program, &info, chart) {
+    let env = match requests.environment(&program, &info, chart, None) {
         Ok(env) => env,
         Err(what) => return host.send(&unsupported(&what)),
     };
@@ -562,7 +567,10 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
             }
         }
         let bars = Rc::new(bars);
-        let caller = requests.chart(Rc::clone(&bars));
+        let caller = match requests.chart(Rc::clone(&bars)) {
+            Ok(caller) => caller,
+            Err(e) => return host.send(&error(&e.message)),
+        };
         let mut vm = Vm::new(&program, bars).with_requests(&caller);
         vm.state.syminfo = syminfo;
         vm.state.env = env.clone();

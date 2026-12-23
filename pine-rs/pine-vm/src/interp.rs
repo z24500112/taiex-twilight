@@ -9,14 +9,14 @@ use std::time::{Duration, Instant};
 
 use crate::bars::BarData;
 use crate::ir::{
-    Body, CallSite, Capture, Expr, ForInLoop, FuncId, Offset, Program, SlotId, Step, StmtKind,
-    TaArg, TaSource,
+    Body, CallSite, Capture, Expr, ForInLoop, FuncId, Offset, Program, RequestOption, SlotId, Step,
+    StmtKind, TaArg, TaSource,
 };
 use crate::ir::{FieldKind, UdtInfo};
 use crate::object::{ElemKind, Object, UdtObject};
 use crate::ops::{self, BinOp};
 use crate::plots::PlotStore;
-use crate::request::{Captured, Requests, SecurityCall};
+use crate::request::{Captured, Flags, Requests, SecurityCall};
 use crate::store::Store;
 use crate::ta::{TaCall, TaSeries, TaState};
 use crate::value::Value;
@@ -951,6 +951,7 @@ impl<'p> Vm<'p> {
                 }
             }
             Expr::Env(i) => self.environment(*i),
+            Expr::Leftover => Value::Undef,
             Expr::BarState(state) => Value::Bool(self.state.bars.bar_state(*state, self.state.idx)),
             Expr::Unary { op, arg } => {
                 let a = self.eval(arg)?;
@@ -1160,7 +1161,7 @@ impl<'p> Vm<'p> {
                 site,
                 symbol,
                 timeframe,
-                depth,
+                options,
                 operand,
             } => {
                 let symbol = self.eval(symbol)?;
@@ -1169,10 +1170,14 @@ impl<'p> Vm<'p> {
                 let bare = request.object.is_some()
                     && request.everywhere
                     && matches!(self.temps[*operand as usize], Value::Obj(_));
-                let depth = match depth {
-                    Some(d) => Some(self.eval(d)?),
-                    None => None,
-                };
+                let (mut depth, mut flags) = (None, Flags::of(request));
+                for (option, e) in options {
+                    let value = self.eval(e)?;
+                    match option {
+                        RequestOption::Count => depth = Some(value),
+                        option => flags.set(*option, &value),
+                    }
+                }
                 // On requested bars only: no chart's bar is still forming.
                 if self.state.bars.is_forming() {
                     self.meet(*site, &symbol, &timeframe)?;
@@ -1186,6 +1191,7 @@ impl<'p> Vm<'p> {
                     symbol: &symbol,
                     timeframe: &timeframe,
                     depth: depth.as_ref().filter(|_| !bare),
+                    flags: if bare { Flags::default() } else { flags },
                     bare,
                     state: &self.state,
                     frame: self.frame,
@@ -1210,6 +1216,9 @@ impl<'p> Vm<'p> {
 
     /// `recordRequest` of `web/src/pine-requests.ts`.
     fn meet(&mut self, site: u32, symbol: &Value, timeframe: &Value) -> Result<(), RunError> {
+        if self.program.fixed_requests {
+            return Ok(());
+        }
         let (Value::Str(symbol), Value::Str(timeframe)) = (symbol, timeframe) else {
             return Ok(());
         };
@@ -1219,8 +1228,7 @@ impl<'p> Vm<'p> {
             symbol.as_str().to_string(),
             timeframe.as_str().to_string(),
         );
-        let last = self.state.idx + 1 == self.state.bars.len();
-        if self.met.insert(key) && last {
+        if self.met.insert(key) && self.state.bars.forming(self.state.idx) {
             return Err(RunError::new(
                 "Pine 即時資料請求只能使用歷史 K 棒已存取的資料集與運算式",
             ));

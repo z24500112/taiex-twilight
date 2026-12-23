@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
 // L3 for the requests (DESIGN-M3.md §M9): what the JavaScript engine runs on
-// the bars of each request.security() (the slices it compiles, captured as
+// the bars of each request.security() and request.security_lower_tf() (the
+// slices it compiles, captured as
 // dump-transpiled.mjs does) against the slices of the Rust compiler
 // (`__ir`, --keep-calls: before the calls that cannot fail are left out),
 // statement by statement: every declaration, assignment, `if`, loop, hoisted
@@ -64,15 +65,19 @@ const slotOf = node => slotName(/^\$\$?\.(?:let|var|const)\.(.+)$/.exec(dotted(n
 const builtin = name => name.replace(/\.any$/, '')
 /** `'p3'`, `$$.id + 'p3'`, `$.stockCheckStringLength($$.id + 'p3')`: the site. */
 const siteName = node => node?.type === 'BinaryExpression' ? siteName(node.right) : dotted(node?.callee) === '$.stockCheckStringLength' ? siteName(node.arguments[0]) : node?.type === 'Literal' ? String(node.value) : undefined
+/** `dynamic_requests = false`: an operand with a request in it runs in every context. */
+let fixed = false
 /** `guard && guard && …`: the sites whose operand a statement serves, and the value. */
 const guards = node => {
   const sites = []
-  const tests = t => t.type === 'LogicalExpression' ? tests(t.left) && tests(t.right) : dotted(t.callee) === '$.stockRequestEvaluation' && sites.push(siteName(t.arguments[0])) > 0
+  const tests = t => t.type === 'LogicalExpression' ? tests(t.left) && tests(t.right) : dotted(t.callee) === '$.stockRequestEvaluation' && (fixed && t.arguments[1].value === true || sites.push(siteName(t.arguments[0])) > 0)
   while (node?.type === 'ConditionalExpression' && tests(node.test)) node = node.consequent
   return {sites, node}
 }
 /** The site a guarded or bare `request.param(…, 'pN')` is of. */
 const siteOf = node => { const p = guards(node).node; return dotted(p?.callee) === 'request.param' ? siteName(p.arguments[2]) : undefined }
+
+const requests = new Set(['request.security', 'request.security_lower_tf'])
 
 /** The enums' slots: no statement in the Rust IR runs for one. */
 const enums = new Set()
@@ -107,7 +112,7 @@ function jsStatements(list, own, out) {
         if (served.sites.some(s => !own.has(s))) continue
         init = served.node
         // Not what a request asks for: a call may stand there (`request.param(f())`).
-        if (init?.type === 'AwaitExpression' && dotted(init.argument.callee) === 'request.security') continue
+        if (init?.type === 'AwaitExpression' && requests.has(dotted(init.argument.callee))) continue
         // `let [i, x] = [...$.entries(f())][0] ?? []`: the first element of a loop's collection.
         if (d.id.type === 'ArrayPattern' && init?.type === 'LogicalExpression') { emit(undefined, init); continue }
         const name = d.id.name ?? ''
@@ -175,10 +180,13 @@ function jsProgram(body, name, own) {
 
 /** The requests of a program in the order `buildLtfSlices` finds them: the site, and whether it stands in a function. */
 function sitesOf(body) {
-  const out = [], names = new Set()
+  const out = [], names = new Set(), records = new Map()
+  // Two calls of `request.security_lower_tf()` alike share the record of the first (§M1.7).
+  const note = node => { if (node.type === 'VariableDeclarator' && siteOf(node.init)) records.set(node.id.name, siteOf(node.init)); for (const k of keys(node)) note(k) }
+  body.forEach(note)
   const walk = (node, inside) => {
-    if (node.type === 'CallExpression' && dotted(node.callee) === 'request.security') {
-      const name = node.arguments[2]?.name
+    if (node.type === 'CallExpression' && requests.has(dotted(node.callee))) {
+      const name = records.get(node.arguments[2]?.name) ?? node.arguments[2]?.name
       if (name && !names.has(name)) { names.add(name); out.push({name, inside}) }
     }
     if (node.type === 'FunctionDeclaration') inside = true
@@ -219,8 +227,10 @@ function jsRequests(codes, ours) {
   const plainText = node => JSON.stringify(node, (k, v) => k === 'start' || k === 'end' ? undefined : v)
   const operandOf = (node, name) => { if (siteOf(node) === name) return guards(node).node.arguments[0]; for (const k of keys(node)) { const found = operandOf(k, name); if (found) return found } }
   const timed = body => { const v = lifted(body); return v?.type === 'MemberExpression' && dotted(v.object?.callee) === '$.toTuple' }
-  // Without a guarded operand the chart's program is the replay.
-  const guarded = JSON.stringify(replay).includes('stockRequestEvaluation')
+  // The chart's program is the replay when every operand stays in it (none is
+  // guarded, or runs in every context).
+  const left = node => node.type === 'CallExpression' && dotted(node.callee) === '$.stockRequestEvaluation' && node.arguments[1].value === false || keys(node).some(left)
+  const guarded = replay.some(left)
   const slices = programs.slice(0, guarded ? -2 : -1).filter(body => !draws(body)), used = new Set()
   return sites.map((site, k) => {
     const compiled = [], own = new Set([site.name, ...[...ours[k]?.within ?? [], ...ours[k]?.through ?? []].map(i => sites[i]?.name)])
@@ -269,7 +279,7 @@ function rustRequests(dump) {
       const at = r.slice(1).map(Number), key = at.join(':')
       // A function lowered for several signatures: one written request.
       const index = /^request (\d+)/.exec(line)[1]
-      site = {at, key, index: +index, called: called.has(index), within: [], through: [], way: [], columns: false, everywhere: / everywhere true$/.test(line), direct: / direct true /.test(line), compiled: []}
+      site = {at, key, index: +index, called: called.has(index), within: [], through: [], way: [], columns: false, everywhere: / everywhere true\b/.test(line), direct: / direct true /.test(line), compiled: []}
       if (!sites.has(key)) sites.set(key, [])
       sites.get(key).push(site)
       current = undefined
@@ -334,7 +344,7 @@ const seen = new Map()
 const variables = /^call ta\.(?:tr|iii|wvad|obv|pvt|accdist|nvi|pvi|wad)$/
 const stateful = tokens => new Set(tokens.filter(t => variables.test(t) && !/\.(?:tr|iii|wvad)$/.test(t)))
 const plain = tokens => tokens.map(t => t.replace('color._stockTint', 'color.new').replace('array.__from_int', 'array.from'))
-  .filter(t => !enums.has(t.slice(5)) && !variables.test(t) && !/^call (?:request\.(?:merge|unmade)|bgcolor|barcolor|plot(?:shape|char|arrow)|alertcondition)$/.test(t) && t !== 'local' && t !== 'setfield' && !/^call (?:fixnan$|color\.[a-z]+|math\.(?!sum$|random$)\w+)$/.test(t) || /^call color\.(?:new|rgb|from_gradient)$/.test(t))
+  .filter(t => !enums.has(t.slice(5)) && !variables.test(t) && !/^call (?:request\.(?:merge|unmade|intrabar)|bgcolor|barcolor|plot(?:shape|char|arrow)|alertcondition)$/.test(t) && t !== 'local' && t !== 'setfield' && !/^call (?:fixnan$|color\.[a-z]+|math\.(?!sum$|random$)\w+)$/.test(t) || /^call color\.(?:new|rgb|from_gradient)$/.test(t))
 /** A function's Pine name: overloads and specialisations are one name, their bodies together. */
 const base = name => name.replace(/\$(?:overload|type)\d+/g, '')
 const grouped = functions => {
@@ -351,6 +361,7 @@ const first = (a, b) => { const i = Array.from({length: Math.max(a.length, b.len
 for (let i = 0; i < (files.length || count); i++) {
   const source = files.length ? readFileSync(files[i], 'utf8') : generateScript(random(seed * 100003 + i), i)
   tally.scripts++
+  fixed = /^indicator\(.*\bdynamic_requests\s*=\s*false/m.test(source)
   const rust = await rustIr(source)
   if (rust.error) { tally[rust.error.startsWith('not supported') ? 'unsupported' : 'notCompiled']++; continue }
   const run = await js.run(source, bars, chart.at('1D'), {answer})

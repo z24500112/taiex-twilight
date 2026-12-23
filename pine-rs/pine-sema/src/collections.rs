@@ -91,12 +91,18 @@ struct Pj {
     stack: Vec<HashMap<String, IntNess>>,
     assigned: HashSet<String>,
     sites: HashSet<(u32, i32)>,
+    intrabars: HashMap<(u32, i32), Vec<bool>>,
     zero: HashMap<String, bool>,
 }
 
 /// The positions of the `array.from(...)` calls PineTS writes
-/// `array.__from_int(...)`.
-pub(crate) fn from_int_sites(stmts: &[ast::Stmt]) -> HashSet<(u32, i32)> {
+/// `array.__from_int(...)`; and of the `request.security_lower_tf()` calls whose
+/// operand, or a slot of it, is known to be an int, which of them are
+/// (`_stockIntIntrabars`).
+#[allow(clippy::type_complexity)]
+pub(crate) fn from_int_sites(
+    stmts: &[ast::Stmt],
+) -> (HashSet<(u32, i32)>, HashMap<(u32, i32), Vec<bool>>) {
     let mut assigned = HashSet::new();
     crate::walk::statements(stmts, &mut |s| match &s.kind {
         AstStmt::Assign(a) => {
@@ -119,10 +125,11 @@ pub(crate) fn from_int_sites(stmts: &[ast::Stmt]) -> HashSet<(u32, i32)> {
         stack: vec![HashMap::new()],
         assigned,
         sites: HashSet::new(),
+        intrabars: HashMap::new(),
         zero: HashMap::new(),
     };
     pj.stmts(stmts, false);
-    pj.sites
+    (pj.sites, pj.intrabars)
 }
 
 impl Pj {
@@ -369,6 +376,9 @@ impl Pj {
                 {
                     self.sites.insert((e.pos.line, e.pos.column));
                 }
+                if name == "request.security_lower_tf" {
+                    self.intrabars(e.pos, args);
+                }
                 if name == "int"
                     || INT_CALLS.contains(&name.as_str())
                     || (args.is_empty() && self.zero.get(&name) == Some(&true))
@@ -407,6 +417,23 @@ impl Pj {
             // Any other `if`, a `switch` and a loop used as a value are
             // `(() => {…})()`.
             _ => IntNess::Not,
+        }
+    }
+
+    /// `_stockIntIntrabars`: the third argument's slots that are ints. The code
+    /// generator has put named arguments in their places.
+    fn intrabars(&mut self, pos: ast::Pos, args: &[ast::Arg]) {
+        let named = |a: &&ast::Arg| a.name.as_ref().is_some_and(|n| n.text == "expression");
+        let third = args.get(2).filter(|a| a.name.is_none());
+        let Some(operand) = args.iter().find(named).or(third) else {
+            return;
+        };
+        let ints = match &operand.value.pinets_node().kind {
+            ExprKind::Tuple(items) => items.iter().map(|i| self.expr(i) != IntNess::Not).collect(),
+            _ => vec![self.expr(&operand.value) != IntNess::Not],
+        };
+        if ints.contains(&true) {
+            self.intrabars.insert((pos.line, pos.column), ints);
         }
     }
 

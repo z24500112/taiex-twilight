@@ -9,8 +9,8 @@ use pine_std::timeframe::Timeframe;
 use pine_vm::calendar::{self, Zone};
 use pine_vm::{BarData, Captured, RunError, SecurityCall, State, Value};
 
-use crate::align::{Cursor, Span};
-use crate::{periods, taiwan_stock, unsupported, Asked, Caller, Dataset, Range, RequestEnv};
+use crate::align::{price_span, At, Cursor, Span};
+use crate::{periods, unsupported, Caller, Dataset, Range, RequestEnv};
 
 /// Where a site's values come from.
 pub enum Values {
@@ -36,83 +36,155 @@ pub enum Column {
 /// How a bar finds its requested bar (§M3.1).
 pub enum Place {
     /// The caller's own bars, but for the first few.
-    Same { ahead: usize },
-    Lower {
-        dataset: Rc<Dataset>,
-        cursor: Cursor,
-        lookahead: bool,
-        calendar_child: bool,
+    Same {
+        ahead: usize,
     },
+    Of(Lined),
+    /// Every bar within the caller's (`request.security_lower_tf()`).
+    Within(Within),
+}
+
+/// The bars of a dataset within each of the caller's.
+pub struct Within {
+    dataset: Rc<Dataset>,
+    cursor: Cursor,
+    /// By their close; else by their opening: they are as long as the caller's.
+    lower: bool,
+    /// Bars of a price chart, which finished bars find by their close.
+    spans: bool,
+    /// Renko bricks of a day's candles, on a chart of days or not.
+    bricks: Option<bool>,
+}
+
+/// The bars of a dataset lined up with the caller's.
+pub struct Lined {
+    dataset: Rc<Dataset>,
+    cursor: Cursor,
+    lookahead: bool,
+    gaps: bool,
+    rule: Rule,
+}
+
+enum Rule {
+    /// `calendar_child`: daily bars in a week or a month of Taiwan.
+    Lower { calendar_child: bool },
+    /// A bar that is not shorter than the caller's.
     Higher {
-        dataset: Rc<Dataset>,
-        cursor: Cursor,
-        lookahead: bool,
-    },
-    /// Lookahead by calendar: the chart bar's day (or its week's opening
-    /// day) in the periods of the dataset (§M3.4 d); `fallback` where it has
-    /// none.
-    Calendar {
-        dataset: Rc<Dataset>,
-        cursor: Cursor,
-        fallback: Cursor,
-        zone: Zone,
-        by_week_open: bool,
+        /// The bars of a price chart (§M3.4 a).
+        spans: bool,
+        edges: Option<Edges>,
+        calendar: Option<Calendar>,
     },
 }
 
+/// What a request with gaps gives besides what falls in the bar (§M3.4 b, c).
+struct Edges {
+    /// On the first bar of a script with a `calc_bars_count`: the latest value.
+    first: bool,
+    /// On a bar behind a hole in the caller's bars: a value of the hole.
+    hole: bool,
+}
+
+/// Lookahead by calendar (§M3.4 d).
+enum Calendar {
+    /// A bar of several days, with gaps: on the first of the caller's bars that
+    /// closes after it opened.
+    Days,
+    /// The caller's day, or the day its week opens on, in the periods of the
+    /// dataset.
+    Periods {
+        zone: Zone,
+        by_week_open: bool,
+        cursor: Cursor,
+    },
+}
+
+fn once(tf: Timeframe, unit: &str) -> bool {
+    tf.unit == unit && tf.multiplier == 1
+}
+
 impl Caller<'_> {
-    /// Which rule finds the bars of a dataset.
+    /// Which rule finds the bars of a dataset. `lower`: they are shorter than
+    /// the caller's.
     pub(crate) fn place(
         &self,
         call: &SecurityCall<'_>,
         dataset: &Rc<Dataset>,
         own: Timeframe,
-        asked: &Asked<'_>,
         lower: bool,
     ) -> Result<Place, RunError> {
-        let dataset = Rc::clone(dataset);
-        let cursor = Cursor::default();
-        let lookahead = call.lookahead();
+        let (lookahead, gaps) = (call.flags.lookahead, call.flags.gaps);
         let source = dataset.frame;
-        if lower {
+        let (mine, theirs) = (&self.ticker.taiwan, &dataset.ticker.taiwan);
+        let both = mine.is_some() && theirs.is_some();
+        let rule = if lower {
             // `usesTaiwanCalendarChild`.
-            let calendar_child = matches!(own.unit, "W" | "M")
-                && source.unit == "D"
-                && source.multiplier == 1
-                && taiwan_stock(&self.ticker)
-                && taiwan_stock(asked.ticker);
-            return Ok(Place::Lower {
-                dataset,
-                cursor,
-                lookahead,
-                calendar_child,
-            });
-        }
+            Rule::Lower {
+                calendar_child: matches!(own.unit, "W" | "M") && once(source, "D") && both,
+            }
+        } else {
+            // `crossTaiwanStocks`: by the code, whatever the market.
+            let code = |t: &Option<String>| {
+                let code = t.as_deref().and_then(|t| t.split_once(':'));
+                code.map(|(_, code)| code.to_string())
+            };
+            let cross = both && code(mine) != code(theirs);
+            let minutes = own.unit.is_empty();
+            let day_of = minutes && once(source, "D");
+            let week_of = !lookahead && (minutes || once(own, "D")) && once(source, "W");
+            let edges = Edges {
+                first: !self.nested()
+                    && self.env.chart.declared > 0.0
+                    && (cross || !lookahead && both),
+                hole: (!lookahead || !matches!(own.unit, "D" | "W" | "M"))
+                    && (cross || mine.is_some() && mine == theirs && (day_of || week_of)),
+            };
+            Rule::Higher {
+                spans: dataset.ticker.settings.chart.price_spans(),
+                edges: (gaps && (edges.first || edges.hole)).then_some(edges),
+                calendar: match lookahead {
+                    true => self.calendar_of(dataset, own, gaps)?,
+                    false => None,
+                },
+            }
+        };
+        Ok(Place::Of(Lined {
+            dataset: Rc::clone(dataset),
+            cursor: Cursor::default(),
+            lookahead,
+            gaps,
+            rule,
+        }))
+    }
+
+    /// `calendarLookaheadIndex`, `createDailyLookahead`.
+    fn calendar_of(
+        &self,
+        dataset: &Rc<Dataset>,
+        own: Timeframe,
+        gaps: bool,
+    ) -> Result<Option<Calendar>, RunError> {
+        let source = dataset.frame;
         let zones = [&self.info, &dataset.info].map(|i| i.text("timezone").unwrap_or(""));
-        let once = |tf: Timeframe, unit: &str| tf.unit == unit && tf.multiplier == 1;
-        let by_week_open = zones == ["Asia/Taipei"; 2] && once(own, "W") && once(source, "M");
-        // `calendarLookaheadIndex`, `createDailyLookahead`.
-        let calendar = lookahead
-            && (by_week_open || once(own, "D"))
+        let taipei = zones == ["Asia/Taipei"; 2];
+        if gaps && taipei && source.unit == "D" && source.multiplier > 1 {
+            return Ok(Some(Calendar::Days));
+        }
+        let by_week_open = taipei && once(own, "W") && once(source, "M");
+        let periods = (by_week_open || once(own, "D"))
             && (matches!(source.unit, "W" | "M") || once(source, "D"));
-        if !calendar {
-            return Ok(Place::Higher {
-                dataset,
-                cursor,
-                lookahead,
-            });
+        if !periods {
+            return Ok(None);
         }
         let [zone, source_zone] = zones.map(calendar::zone);
         if matches!(zone, Zone::Unknown) || dataset.keys(source_zone).is_err() {
             return Err(unsupported("the calendar of this time zone"));
         }
-        Ok(Place::Calendar {
-            dataset,
-            cursor,
-            fallback: Cursor::default(),
+        Ok(Some(Calendar::Periods {
             zone,
             by_week_open,
-        })
+            cursor: Cursor::default(),
+        }))
     }
 }
 
@@ -145,77 +217,63 @@ impl Dataset {
     }
 }
 
+/// The caller's bar and the one before it.
+pub fn at(chart: &State) -> At {
+    let span = |i: usize| {
+        let bar = &chart.bars.bars[i];
+        Span {
+            open: bar.time,
+            close: bar.close_time,
+        }
+    };
+    At {
+        bar: span(chart.idx),
+        previous: chart.idx.checked_sub(1).map(span),
+        live: chart.bars.forming(chart.idx),
+    }
+}
+
 impl Place {
     /// The requested bar of the caller's bar.
     pub fn index(&self, chart: &State) -> Result<Option<usize>, RunError> {
-        let bar = &chart.bars.bars[chart.idx];
-        let at = Span {
-            open: bar.time,
-            close: bar.close_time,
-        };
-        Ok(match self {
-            Place::Same { ahead } => chart.idx.checked_sub(*ahead),
-            Place::Lower {
-                dataset: d,
-                cursor,
-                lookahead,
-                calendar_child,
-            } => cursor.lower(&d.bars, d.sorted, at, *lookahead, *calendar_child),
-            Place::Higher {
-                dataset: d,
-                cursor,
-                lookahead,
-            } => cursor.higher(&d.bars, d.sorted, at, *lookahead),
-            Place::Calendar {
-                dataset: d,
-                cursor,
-                fallback,
-                zone,
-                by_week_open,
-            } => {
-                if d.bars.is_empty() {
-                    return Ok(None);
-                }
-                // The week's opening counts for a month, else the bar's
-                // close; an instant on the boundary is the day before's.
-                let stamp = if *by_week_open {
-                    at.open
-                } else {
-                    at.close - 1.0
-                };
-                let day = periods::exchange_day(stamp, *zone)
-                    .map_err(|()| unsupported("the calendar of this time zone"))?;
-                match (day, d.keys.get().and_then(Option::as_deref)) {
-                    (Some(day), Some(keys)) => cursor.calendar(keys, d.sorted, d.key(day)),
-                    // `mergePriceSpan(bars, open, open + 1, …)`.
-                    _ if *by_week_open => {
-                        let week = Span {
-                            open: at.open,
-                            close: at.open + 1.0,
-                        };
-                        fallback.higher(&d.bars, d.sorted, week, true)
-                    }
-                    _ => fallback.higher(&d.bars, d.sorted, at, true),
-                }
-            }
-        })
+        match self {
+            Place::Same { ahead } => Ok(chart.idx.checked_sub(*ahead)),
+            Place::Of(lined) => lined.index(at(chart)),
+            Place::Within(_) => Ok(None),
+        }
+    }
+
+    /// The requested bars within the caller's bar.
+    pub fn within(&self, chart: &State) -> Vec<usize> {
+        match self {
+            Place::Same { ahead } => chart.idx.checked_sub(*ahead).into_iter().collect(),
+            Place::Of(_) => Vec::new(),
+            Place::Within(w) => w.indexes(at(chart)),
+        }
+    }
+
+    /// Whether a value is given once only (`_prevIdx`): one with gaps, of bars
+    /// that are not shorter than the caller's.
+    pub fn once(&self) -> bool {
+        matches!(self, Place::Of(l) if l.gaps && matches!(l.rule, Rule::Higher { .. }))
     }
 
     /// `stockFirstIntrabarOutsideWindow`: with lookahead the first intrabar of
     /// a limited window was chosen, although the bar ahead of it, which is not
     /// in the window, closed in the caller's bar too (R18).
     pub fn outside_window(&self, env: &RequestEnv<'_>, chart: &State) -> Result<bool, RunError> {
-        let Place::Lower {
+        let Place::Of(Lined {
             dataset: d,
             lookahead: true,
+            rule: Rule::Lower { .. },
             ..
-        } = self
+        }) = self
         else {
             return Ok(false);
         };
         let bar = &chart.bars.bars[chart.idx];
         let first = d.bars.bars[0].time;
-        if first <= bar.time {
+        if first <= bar.time || d.ticker.settings.chart.price_spans() {
             return Ok(false);
         }
         if d.earlier.get().is_none() {
@@ -226,10 +284,10 @@ impl Place {
             };
             let bars = match &d.source {
                 Some(source) => source.part(&range),
-                None if env.is_chart(&d.ticker, &d.timeframe) => Rc::clone(&d.bars),
+                None if env.is_chart(&d.ticker.text, &d.timeframe) => Rc::clone(&d.bars),
                 None => env
                     .provider
-                    .bars(&d.ticker, &d.timeframe, &range)
+                    .bars(&d.ticker.text, &d.timeframe, &range)
                     .map_err(|e| RunError::new(e.message))?,
             };
             let _ = d.earlier.set(bars.bars.last().map(|b| b.close_time));
@@ -239,7 +297,170 @@ impl Place {
     }
 }
 
+impl Within {
+    /// `lower`: they are shorter than the caller's bars.
+    pub(crate) fn new(dataset: &Rc<Dataset>, own: Timeframe, lower: bool) -> Within {
+        let chart = &dataset.ticker.settings.chart;
+        Within {
+            dataset: Rc::clone(dataset),
+            cursor: Cursor::default(),
+            lower,
+            spans: chart.price_spans(),
+            bricks: (chart.is_renko() && once(dataset.frame, "D")).then(|| once(own, "D")),
+        }
+    }
+
+    fn indexes(&self, at: At) -> Vec<usize> {
+        let (bars, bar) = (&self.dataset.bars, at.bar);
+        let spans = self.spans && !at.live;
+        if !self.lower && !spans {
+            let opens = |i: &usize| (bar.open..bar.close).contains(&bars.bars[*i].time);
+            let open = |i: &usize| {
+                let close = bars.bars[*i].close_time;
+                opens(i) && (close.is_nan() || close > bar.open)
+            };
+            return (0..bars.len()).filter(open).collect();
+        }
+        let (mut from, to) = self.cursor.within(bars, self.dataset.sorted, bar);
+        // `stockFirstDailyRenkoIntrabar`: the bricks of a candle but the last;
+        // on another chart those of its opening day.
+        match self.bricks.filter(|_| spans) {
+            Some(true) => from = from.max(to.saturating_sub(1)),
+            Some(false) => {
+                let candle = |i: usize| bars.bars[i].time - bars.place_in_candle(i);
+                while from + 1 < to && candle(from + 1) == bar.open {
+                    from += 1;
+                }
+            }
+            None => {}
+        }
+        (from..to).collect()
+    }
+}
+
+impl Lined {
+    fn index(&self, at: At) -> Result<Option<usize>, RunError> {
+        let Lined {
+            dataset: d,
+            cursor,
+            lookahead,
+            gaps,
+            rule,
+        } = self;
+        let (lookahead, gaps) = (*lookahead, *gaps);
+        let (spans, edges, calendar) = match rule {
+            Rule::Lower { calendar_child } => {
+                return Ok(cursor.lower(&d.bars, d.sorted, at, lookahead, gaps, *calendar_child))
+            }
+            Rule::Higher {
+                spans,
+                edges,
+                calendar,
+            } => (*spans, edges, calendar),
+        };
+        // `stockPriceSpanIndex`, of finished bars.
+        if spans && !at.live {
+            let close = at.previous.map(|p| p.close);
+            return Ok(price_span(&d.bars, at.bar, close, lookahead, gaps));
+        }
+        if let Some(edges) = edges.as_ref().filter(|_| !at.live) {
+            match at.previous {
+                None if edges.first => {
+                    return Ok(price_span(&d.bars, at.bar, None, lookahead, false))
+                }
+                Some(p) if edges.hole && p.close < at.bar.open => {
+                    let bar = Span {
+                        open: if lookahead { p.close } else { at.bar.open },
+                        close: at.bar.close,
+                    };
+                    return Ok(price_span(&d.bars, bar, Some(p.close), lookahead, true));
+                }
+                _ => {}
+            }
+        }
+        if let Some(calendar) = calendar {
+            if let Some(found) = calendar.index(d, at, gaps)? {
+                return Ok(found);
+            }
+        }
+        Ok(cursor.higher(&d.bars, d.sorted, at.bar, lookahead, gaps))
+    }
+}
+
+impl Calendar {
+    /// The bar, or none; `None`: the calendar does not decide.
+    #[allow(clippy::option_option)]
+    fn index(&self, d: &Dataset, at: At, gaps: bool) -> Result<Option<Option<usize>>, RunError> {
+        let (zone, by_week_open, cursor) = match self {
+            Calendar::Days => {
+                let bar = Span {
+                    open: at.previous.map_or(at.bar.open, |p| p.close),
+                    close: at.bar.close,
+                };
+                return Ok(Some(price_span(&d.bars, bar, None, true, true)));
+            }
+            Calendar::Periods {
+                zone,
+                by_week_open,
+                cursor,
+            } => (*zone, *by_week_open, cursor),
+        };
+        if d.bars.is_empty() {
+            return Ok(Some(None));
+        }
+        // The week's opening counts for a month, else the bar's close; an
+        // instant on the boundary is the day before's.
+        let day = |span: Span| {
+            let stamp = match by_week_open {
+                true => span.open,
+                false => span.close - 1.0,
+            };
+            periods::exchange_day(stamp, zone)
+                .map_err(|()| unsupported("the calendar of this time zone"))
+        };
+        if let (Some(today), Some(keys)) = (day(at.bar)?, d.keys.get().and_then(Option::as_deref)) {
+            let target = d.key(today);
+            let index = cursor.calendar(keys, d.sorted, target);
+            if !gaps {
+                return Ok(Some(index));
+            }
+            if index.is_none_or(|i| keys[i] != target) {
+                return Ok(Some(None));
+            }
+            // The first of the caller's bars in the period. Where its history
+            // begins within one, only the period's opening can tell.
+            let before = match at.previous.filter(|_| d.frame.unit != "D") {
+                Some(p) => day(p)?.map(|p| d.key(p)),
+                None => None,
+            };
+            match before {
+                _ if d.frame.unit == "D" => return Ok(Some(index)),
+                Some(before) => return Ok(Some(index.filter(|_| before != target))),
+                None if d.key(today - 1) != target => return Ok(Some(index)),
+                None => {}
+            }
+        }
+        if !by_week_open {
+            return Ok(None);
+        }
+        let opening = Span {
+            open: at.bar.open,
+            close: at.bar.open + 1.0,
+        };
+        Ok(Some(price_span(&d.bars, opening, None, true, gaps)))
+    }
+}
+
 impl Values {
+    /// There is no requested bar.
+    pub fn is_empty(&self) -> bool {
+        match self {
+            Values::Captured(c) => c.is_empty(),
+            Values::Columns { bars, .. } => bars.is_empty(),
+            Values::Missing => true,
+        }
+    }
+
     pub fn get(&self, index: usize) -> Value {
         match self {
             Values::Captured(c) => c.get(index),

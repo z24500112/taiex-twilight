@@ -131,6 +131,16 @@ impl Functions {
         self.declared.contains_key(name)
     }
 
+    /// The function's one value is a tuple written out: the transformer knows
+    /// its size (`getFunctionReturnTupleType`).
+    pub fn ends_with_tuple(&self, name: &str) -> bool {
+        let last = self.declared.get(name).and_then(|d| d.decl.body.last());
+        last.is_some_and(|s| {
+            matches!(&s.kind, ast::StmtKind::Expr(e)
+                if matches!(e.pinets_node().kind, ast::ExprKind::Tuple(_)))
+        })
+    }
+
     /// A user method of this name (overloaded or not).
     pub fn is_method(&self, name: &str) -> bool {
         self.overloads
@@ -654,7 +664,7 @@ impl Lowering {
                 let mut request = None;
                 crate::walk::expressions(&declared.decl.body, &mut |e| {
                     if let ExprKind::Call { callee, .. } = &e.kind {
-                        if self.is_security(callee) {
+                        if self.is_request(callee) {
                             request = request.or(Some(e.pos));
                         }
                     }
@@ -1216,7 +1226,7 @@ impl Lowering {
     }
 
     /// `f(x) => ta.kc(x, 3, 2)`, `g(x) => f(x)`: a call of a built-in that
-    /// returns a tuple, or of a function known to.
+    /// returns a tuple, a request of one, or a call of a function known to.
     pub(crate) fn returned_tuple_call(
         &mut self,
         node: &ast::Expr,
@@ -1225,6 +1235,12 @@ impl Lowering {
         let ExprKind::Call { callee, args, .. } = &node.kind else {
             return Ok(None);
         };
+        if self.is_request(callee) {
+            return match self.gives_tuple(node, 0) {
+                true => self.security_tuple(node, args, false).map(Some),
+                false => Ok(None),
+            };
+        }
         let Some(name) = crate::lower::callee_name(callee) else {
             return Ok(None);
         };
@@ -1269,12 +1285,25 @@ impl Lowering {
         }
         let mut ends = Vec::new();
         tail(&f.body, &mut ends);
-        ends.iter().any(|e| match &e.kind {
+        ends.iter().any(|e| self.gives_tuple(e, depth))
+    }
+
+    /// Whether an expression's value is a tuple, from how it is written.
+    fn gives_tuple(&self, e: &ast::Expr, depth: u32) -> bool {
+        match &e.pinets_node().kind {
             ExprKind::Tuple(_) => true,
             ExprKind::Call { callee, args, .. } => {
                 let Some(name) = crate::lower::callee_name(callee) else {
                     return false;
                 };
+                if self.is_request(callee) {
+                    let named =
+                        |a: &&ast::Arg| a.name.as_ref().is_some_and(|n| n.text == "expression");
+                    let third = args.get(2).filter(|a| a.name.is_none());
+                    let operand = args.iter().find(named).or(third);
+                    return depth < 8
+                        && operand.is_some_and(|a| self.gives_tuple(&a.value, depth + 1));
+                }
                 if let Some(d) = self.funcs.declared.get(&name) {
                     return depth < 8 && self.ends_lazy_calls(&d.decl, depth + 1);
                 }
@@ -1283,7 +1312,7 @@ impl Lowering {
                         .is_some_and(|d| matches!(d.returns, pine_std::ta::Returns::Tuple(_)))
             }
             _ => false,
-        })
+        }
     }
 
     /// A function's value written `x[k]` (§4 T74, probes):

@@ -81,6 +81,9 @@ pub struct Front {
     /// overloaded).
     pub calls: Option<overloads::Resolution>,
     pub analysis: inputs::Analysis,
+    /// A request of Heikin Ashi within settings: the script ends before its
+    /// first bar.
+    pub nested_heikin_ashi: bool,
     /// What the sandbox says of names nothing declares.
     pub undeclared: Option<String>,
     /// The writes to an iterated array nothing reads (`loops.rs`).
@@ -89,6 +92,21 @@ pub struct Front {
     /// parameters, counters, locals): the sandbox lets them pass anywhere.
     pub javascript: HashSet<std::rc::Rc<str>>,
 }
+
+/// What this engine has of `request` and `ticker`.
+const KNOWN_CALLS: &[&str] = &[
+    "request.security()",
+    "request.security_lower_tf()",
+    "ticker.heikinashi()",
+    "ticker.inherit()",
+    "ticker.kagi()",
+    "ticker.linebreak()",
+    "ticker.modify()",
+    "ticker.new()",
+    "ticker.pointfigure()",
+    "ticker.renko()",
+    "ticker.standard()",
+];
 
 /// Runs every check of the front end.
 pub fn check(body: &[Stmt]) -> Result<Front, Fail> {
@@ -137,8 +155,8 @@ pub fn check(body: &[Stmt]) -> Result<Front, Fail> {
     }
     check_string_repeats(&t)?;
     check_study_timeframe(&t)?;
-    rules::check(&t)?;
-    if let Some((name, at)) = first_member(&t, &["request", "ticker"], &["request.security()"]) {
+    front.nested_heikin_ashi = rules::check(&t)?;
+    if let Some((name, at)) = first_member(&t, &["request", "ticker"], KNOWN_CALLS) {
         return Err(Fail::Unsupported(name, at));
     }
     front.analysis = inputs::analyze(&mut t)?;

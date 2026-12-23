@@ -124,6 +124,10 @@ pub struct Node {
     pub for_in: bool,
     /// `_stockChartMode` (`runtime.calculation.mode`).
     pub chart_mode: bool,
+    /// `_stockLowerCountError`: what a `calc_bars_count` of
+    /// `request.security_lower_tf()` that changes from bar to bar gets.
+    #[allow(clippy::type_complexity)]
+    pub count_error: Option<Rc<(String, Option<Pos>)>>,
     /// Where the Rust node it comes from starts (the key the lowering finds
     /// the notes with).
     pub at: Pos,
@@ -163,6 +167,7 @@ impl Node {
             loop_result: false,
             for_in: false,
             chart_mode: false,
+            count_error: None,
             at: Pos::default(),
         }
     }

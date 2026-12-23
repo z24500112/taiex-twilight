@@ -1,0 +1,1233 @@
+// a01 new
+log.info(ticker.new("TWSE", "2317"))
+log.info(ticker.new("TWSE", "2317", session.regular, adjustment.none, backadjustment.off, settlement_as_close.inherit))
+log.info(ticker.new("TWSE", "2317", session.extended, adjustment.splits, backadjustment.on, settlement_as_close.on))
+log.info(ticker.new("TWSE", "2317", adjustment = adjustment.dividends))
+log.info(ticker.new(ticker = "2317", prefix = "TWSE", settlement_as_close = settlement_as_close.off))
+log.info(ticker.new("", "2317") + "|" + ticker.new("TWSE", ""))
+=====
+// a02 standard
+log.info(ticker.standard())
+log.info(ticker.standard(syminfo.tickerid))
+log.info(ticker.standard(symbol = "TWSE:2317;heikinashi"))
+log.info(ticker.standard(ticker.heikinashi(ticker.new("TWSE", "2317", session.extended, adjustment.splits))))
+=====
+// a03 heikinashi
+log.info(ticker.heikinashi(syminfo.tickerid))
+log.info(ticker.heikinashi(symbol = "TWSE:2317"))
+log.info(ticker.heikinashi(ticker.new("TWSE", "2317", adjustment = adjustment.splits)))
+log.info(ticker.heikinashi(ticker.heikinashi("TWSE:2317")))
+log.info(ticker.heikinashi("AAPL"))
+=====
+// a04 the price charts
+log.info(ticker.renko(syminfo.tickerid, "Traditional", 50))
+log.info(ticker.renko(syminfo.tickerid, "Traditional", 0.7, true, "OHLC"))
+log.info(ticker.renko(syminfo.tickerid, "ATR", 14.75))
+log.info(ticker.renko(param = 1e21, style = "PercentageLTP", symbol = syminfo.tickerid, request_wicks = false))
+log.info(ticker.kagi(syminfo.tickerid, 3))
+log.info(ticker.kagi(syminfo.tickerid, 0.7, "PercentageLTP"))
+log.info(ticker.kagi(symbol = syminfo.tickerid, reversal = 2.5))
+log.info(ticker.linebreak(syminfo.tickerid, 3))
+log.info(ticker.linebreak(symbol = syminfo.tickerid, number_of_lines = 5))
+log.info(ticker.pointfigure(syminfo.tickerid, "hl", "Traditional", 1, 3))
+log.info(ticker.pointfigure(syminfo.tickerid, "close", "ATR", 14, 2))
+=====
+// a05 modify and inherit
+log.info(ticker.modify(syminfo.tickerid, session.extended))
+log.info(ticker.modify(ticker.new("TWSE", "2317", session.extended, adjustment.splits), session.regular, adjustment.none))
+log.info(ticker.modify(ticker.renko(syminfo.tickerid, "ATR", 14), adjustment = adjustment.dividends))
+log.info(ticker.modify(tickerid = "TWSE:2317", settlement_as_close = settlement_as_close.on, backadjustment = backadjustment.on))
+log.info(ticker.inherit(ticker.renko(ticker.new("TWSE", "2317", session.extended), "Traditional", 2), "TPEX:6488"))
+log.info(ticker.inherit(ticker.heikinashi("TWSE:2317"), "TPEX:6488"))
+log.info(ticker.inherit(from_tickerid = ticker.new("TWSE", "2317", session.extended), symbol = "TPEX:6488"))
+log.info(ticker.inherit(ticker.heikinashi("TWSE:2317"), ticker.new("TPEX", "6488", session.regular, adjustment.splits)))
+=====
+// a06 a renko brick of 0
+log.info(ticker.renko(syminfo.tickerid, "Traditional", 0))
+=====
+// a07 a renko average too long
+log.info(ticker.renko(syminfo.tickerid, "ATR", 200))
+=====
+// a08 a renko style
+log.info(ticker.renko(syminfo.tickerid, "X", 1))
+=====
+// a09 a kagi reversal of 0
+log.info(ticker.kagi(syminfo.tickerid, 0))
+=====
+// a10 no lines
+log.info(ticker.linebreak(syminfo.tickerid, 0))
+=====
+// a11 point and figure of x
+log.info(ticker.pointfigure(syminfo.tickerid, "x", "ATR", 14, 2))
+=====
+// a12 a reversal of 0
+log.info(ticker.pointfigure(syminfo.tickerid, "hl", "ATR", 14, 0))
+=====
+// a13 na in a ticker
+string s = na
+log.info("[" + ticker.new(s, "2330") + "]")
+log.info("[" + ticker.new("TWSE", close > 0 ? "2330" : s, session = s) + "]")
+log.info(ticker.standard(s) + "x")
+=====
+// a14 kept in order, whatever the order written
+f(x) => x + ""
+a = ticker.new(ticker = f("2317"), prefix = f("TWSE"), settlement_as_close = settlement_as_close.off)
+b = ticker.new("TWSE", "2317", adjustment = close > 10 ? adjustment.splits : adjustment.none)
+c = close > 5 ? ticker.standard() : ticker.heikinashi(a)
+d = ticker.renko(param = 2, style = "Traditional", symbol = a)
+log.info(a + b + c + d + (a)[1])
+plot(request.security(ticker.modify(b, session.extended), "60", close, barmerge.gaps_on))
+g() => ticker.new("TWSE", syminfo.ticker, session.regular, adjustment.splits)
+plot(str.length(g()))
+=====
+// a15 a ticker that nothing reads is still made
+x = ticker.renko(syminfo.tickerid, "Traditional", -1)
+plot(close)
+=====
+// a16 in a branch
+x = close > 100000 ? ticker.renko(syminfo.tickerid, "Traditional", -1) : "a"
+plot(str.length(x))
+=====
+// a17 Heikin Ashi within settings, known to the compiler
+t = ticker.modify(ticker.heikinashi(syminfo.tickerid), session.extended)
+log.info(t)
+plot(request.security(t, "60", close))
+=====
+// a18 and not known
+t = ticker.modify(ticker.heikinashi(close > 0 ? syminfo.tickerid : ""), session.extended)
+log.info(t)
+plot(request.security(t, "60", close))
+=====
+// a19 a colon alone
+plot(request.security(":", "60", close, ignore_invalid_symbol = true))
+=====
+// a20 settings without a symbol
+plot(request.security("={}", "60", close))
+=====
+// b01 standard
+t = "TWSE:2330;standard"
+x = request.security(t, "60", close)
+y = request.security(t, "1D", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "60", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "60", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b02 splits
+t = ticker.modify(syminfo.tickerid, adjustment = adjustment.splits)
+x = request.security(t, "", close)
+y = request.security(t, "1W", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b03 dividends
+t = ticker.new("TWSE", "2317", session.regular, adjustment.dividends)
+x = request.security(t, "15", close)
+y = request.security(t, "1M", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "15", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "15", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b04 none
+t = ticker.new("TWSE", "2317", session.regular, adjustment.none)
+x = request.security(t, "60", close)
+y = request.security(t, "1D", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "60", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "60", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b05 extended
+t = ticker.modify(syminfo.tickerid, session.extended)
+x = request.security(t, "", close)
+y = request.security(t, "1W", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b06 heikin ashi
+t = ticker.heikinashi(syminfo.tickerid)
+x = request.security(t, "15", close)
+y = request.security(t, "1M", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "15", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "15", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b07 heikin ashi, extended
+t = ticker.heikinashi(ticker.new("TWSE", "2317", session.extended, adjustment.splits))
+x = request.security(t, "60", close)
+y = request.security(t, "1D", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "60", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "60", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b08 renko
+t = ticker.renko(syminfo.tickerid, "Traditional", 2)
+x = request.security(t, "", close)
+y = request.security(t, "1W", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b09 renko by the average
+t = ticker.renko(syminfo.tickerid, "ATR", 5, true, "OHLC")
+x = request.security(t, "15", close)
+y = request.security(t, "1M", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "15", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "15", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b10 renko in percent
+t = ticker.renko("TWSE:2317", "PercentageLTP", 1)
+x = request.security(t, "60", close)
+y = request.security(t, "1D", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "60", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "60", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b11 line break
+t = ticker.linebreak(syminfo.tickerid, 3)
+x = request.security(t, "", close)
+y = request.security(t, "1W", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b12 kagi
+t = ticker.kagi(syminfo.tickerid, 2)
+x = request.security(t, "15", close)
+y = request.security(t, "1M", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "15", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "15", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b13 point and figure
+t = ticker.pointfigure(syminfo.tickerid, "hl", "Traditional", 1, 3)
+x = request.security(t, "60", close)
+y = request.security(t, "1D", close, barmerge.gaps_on, barmerge.lookahead_on)
+[a, b, c, d] = request.security(t, "60", [bar_index, time, time_close, barstate.isconfirmed ? 1 : barstate.isrealtime ? 2 : 3])
+s = request.security(t, "60", syminfo.tickerid + "|" + syminfo.main_tickerid + "|" + syminfo.session + "|" + timeframe.period)
+plot(x)
+plot(y)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+log.info(s)
+=====
+// b14 one dataset by two names
+a = request.security(syminfo.tickerid, "60", ta.cum(1))
+b = request.security("TWSE:2330;standard", "60", ta.cum(1))
+c = request.security(ticker.standard("TWSE:2330"), "60", ta.cum(1))
+plot(a)
+plot(b)
+plot(c)
+=====
+// b15 read from another chart of prices
+plot(request.security(ticker.linebreak("TWSE:2317", 2), "60", request.security(ticker.renko(syminfo.tickerid, "Traditional", 3), "1D", bar_index, barmerge.gaps_on), barmerge.gaps_on))
+=====
+// b16 a variable read on a renko
+x = request.security(syminfo.tickerid, "1W", close)
+plot(request.security(ticker.renko(syminfo.tickerid, "Traditional", 3), "60", x + bar_index))
+=====
+// b17 the change of a timeframe on forming bricks
+plot(request.security(ticker.renko(syminfo.tickerid, "Traditional", 2), "60", timeframe.change("1D") ? bar_index : -1))
+=====
+// b18 what nobody has
+plot(request.security(ticker.heikinashi("TWSE:9999"), "60", close))
+=====
+// b19 and ignored
+plot(request.security(ticker.heikinashi("TWSE:9999"), "60", close, ignore_invalid_symbol = true))
+=====
+// b20 settings the site has no data for
+plot(request.security(ticker.new("TWSE", "2317", settlement_as_close = settlement_as_close.on), "60", close))
+=====
+// b21 backadjusted
+plot(request.security(ticker.new("TWSE", "2317", backadjustment = backadjustment.on), "60", close))
+=====
+// b22 Heikin Ashi of a renko
+plot(request.security(ticker.heikinashi(ticker.renko(syminfo.tickerid, "Traditional", 2)), "60", close))
+=====
+// c01 own, gaps and lookahead
+plot(request.security(syminfo.tickerid, "", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security(syminfo.tickerid, "", ta.cum(1), barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security("TWSE:2317", "", bar_index, barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "", bar_index, barmerge.gaps_off, barmerge.lookahead_on))
+=====
+// c02 5, gaps and lookahead
+plot(request.security(syminfo.tickerid, "5", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security(syminfo.tickerid, "5", ta.cum(1), barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "5", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security("TWSE:2317", "5", bar_index, barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "5", bar_index, barmerge.gaps_off, barmerge.lookahead_on))
+=====
+// c03 60, gaps and lookahead
+plot(request.security(syminfo.tickerid, "60", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security(syminfo.tickerid, "60", ta.cum(1), barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "60", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security("TWSE:2317", "60", bar_index, barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "60", bar_index, barmerge.gaps_off, barmerge.lookahead_on))
+=====
+// c04 240, gaps and lookahead
+plot(request.security(syminfo.tickerid, "240", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security(syminfo.tickerid, "240", ta.cum(1), barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "240", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security("TWSE:2317", "240", bar_index, barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "240", bar_index, barmerge.gaps_off, barmerge.lookahead_on))
+=====
+// c05 1D, gaps and lookahead
+plot(request.security(syminfo.tickerid, "1D", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security(syminfo.tickerid, "1D", ta.cum(1), barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "1D", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security("TWSE:2317", "1D", bar_index, barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "1D", bar_index, barmerge.gaps_off, barmerge.lookahead_on))
+=====
+// c06 2D, gaps and lookahead
+plot(request.security(syminfo.tickerid, "2D", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security(syminfo.tickerid, "2D", ta.cum(1), barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "2D", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security("TWSE:2317", "2D", bar_index, barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "2D", bar_index, barmerge.gaps_off, barmerge.lookahead_on))
+=====
+// c07 1W, gaps and lookahead
+plot(request.security(syminfo.tickerid, "1W", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security(syminfo.tickerid, "1W", ta.cum(1), barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "1W", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security("TWSE:2317", "1W", bar_index, barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "1W", bar_index, barmerge.gaps_off, barmerge.lookahead_on))
+=====
+// c08 2W, gaps and lookahead
+plot(request.security(syminfo.tickerid, "2W", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security(syminfo.tickerid, "2W", ta.cum(1), barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "2W", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security("TWSE:2317", "2W", bar_index, barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "2W", bar_index, barmerge.gaps_off, barmerge.lookahead_on))
+=====
+// c09 1M, gaps and lookahead
+plot(request.security(syminfo.tickerid, "1M", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security(syminfo.tickerid, "1M", ta.cum(1), barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "1M", close, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.security("TWSE:2317", "1M", bar_index, barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "1M", bar_index, barmerge.gaps_off, barmerge.lookahead_on))
+=====
+// c10 one operand, gaps and none
+a = request.security(syminfo.tickerid, "1W", close)
+b = request.security(syminfo.tickerid, "1W", close, barmerge.gaps_on)
+plot(a)
+plot(b)
+plot(fixnan(b))
+=====
+// c11 once for each written call
+f() => request.security(syminfo.tickerid, "1W", close, barmerge.gaps_on)
+a = f()
+b = f()
+plot(a)
+plot(b)
+=====
+// c12 in a loop, once
+float s = 0
+for i = 0 to 1
+    v = request.security(syminfo.tickerid, "1W", close, barmerge.gaps_on)
+    s += na(v) ? 1 : v
+plot(s)
+=====
+// c13 in a block that misses it
+float s = na
+if bar_index % 3 == 1
+    s := request.security(syminfo.tickerid, "1W", close, barmerge.gaps_on)
+plot(s)
+=====
+// c14 bools and texts
+[a, b, c] = request.security(syminfo.tickerid, "1W", [close > open, timeframe.period, close > open ? color.red : color.blue], barmerge.gaps_on)
+plot(a ? 1 : 0)
+plot(na(b) ? -1 : str.length(b))
+plot(na(c) ? -1 : color.r(c))
+=====
+// c15 an object
+type T
+    float x = 1
+t = request.security(syminfo.tickerid, "1W", T.new(close), barmerge.gaps_on)
+plot(na(t) ? -1 : t.x)
+=====
+// c16 inside a request
+plot(request.security("TWSE:2317", "60", request.security(syminfo.tickerid, "1W", close, barmerge.gaps_on), barmerge.gaps_on))
+plot(request.security(syminfo.tickerid, "1W", request.security(syminfo.tickerid, "60", close, barmerge.gaps_on)))
+=====
+// c17 a script of nine bars
+indicator("t", calc_bars_count = 9)
+plot(request.security(syminfo.tickerid, "1W", ta.cum(1), barmerge.gaps_on))
+plot(request.security(syminfo.tickerid, "1W", ta.cum(1)))
+plot(request.security(syminfo.tickerid, "60", bar_index, barmerge.gaps_on))
+=====
+// c18 a window
+plot(request.security(syminfo.tickerid, "60", ta.cum(1), barmerge.gaps_on, calc_bars_count = 7))
+plot(request.security(syminfo.tickerid, "1W", ta.cum(1), barmerge.gaps_on, calc_bars_count = 2))
+=====
+// c19 computed
+g = bar_index % 4 == 0 ? barmerge.gaps_on : barmerge.gaps_off
+l = bar_index % 6 < 3 ? barmerge.lookahead_on : barmerge.lookahead_off
+plot(request.security(syminfo.tickerid, "1W", ta.cum(1), g, l))
+plot(request.security("TWSE:2317", "60", close, g))
+plot(request.security("TWSE:2317", "60", close + 0 * open, lookahead = l))
+=====
+// c20 by an input
+r = input.bool(true)
+plot(request.security(syminfo.tickerid, "1W", close, r ? barmerge.gaps_on : barmerge.gaps_off, r ? barmerge.lookahead_on : barmerge.lookahead_off))
+=====
+// c21 not one of the two
+plot(request.security(syminfo.tickerid, "60", close, input.string("on")))
+=====
+// c22 lookahead for gaps
+plot(request.security(syminfo.tickerid, "60", close, barmerge.lookahead_on))
+=====
+// c23 after the timeframe is looked at
+plot(request.security(syminfo.tickerid, "7X", close, barmerge.lookahead_on))
+=====
+// c24 invalid symbols ignored by an input
+i = input.bool(true)
+plot(request.security("TWSE:9999", "60", close, ignore_invalid_symbol = i))
+=====
+// d01 the bars of an hour
+a = request.security_lower_tf(syminfo.tickerid, "60", close)
+plot(array.size(a))
+plot(a.size() > 0 ? a.last() : na)
+log.info(str.tostring(a))
+=====
+// d02 a tuple
+[a, b, c, d] = request.security_lower_tf(syminfo.tickerid, "60", [close, bar_index, close > open, syminfo.ticker])
+log.info(str.tostring(a) + str.tostring(b) + str.tostring(c) + str.tostring(d))
+=====
+// d03 functions, days in themselves
+f() => bar_index + 1
+g() => [close, bar_index]
+a = request.security_lower_tf(syminfo.tickerid, "120", f())
+[b, c] = request.security_lower_tf(syminfo.tickerid, "120", g())
+d = request.security_lower_tf(syminfo.tickerid, "1D", bar_index)
+e = request.security_lower_tf(syminfo.tickerid, "1D", hour)
+f2 = request.security_lower_tf("TWSE:2317", "1D", time_close - time)
+log.info(str.tostring(a) + str.tostring(b) + str.tostring(c) + str.tostring(d) + str.tostring(e) + str.tostring(f2))
+=====
+// d04 a higher timeframe
+a = request.security_lower_tf(syminfo.tickerid, "1W", close)
+=====
+// d05 and ignored
+a = request.security_lower_tf(syminfo.tickerid, "1W", close, ignore_invalid_timeframe = true)
+plot(na(a) ? 1 : 0)
+plot(array.size(a))
+=====
+// d06 an unknown symbol ignored
+a = request.security_lower_tf("TWSE:9999", "60", close, ignore_invalid_symbol = true)
+plot(na(a) ? 1 : 0)
+=====
+// d07 an unknown symbol
+a = request.security_lower_tf("TWSE:9999", "60", close)
+plot(na(a) ? 1 : 0)
+=====
+// d08 the last seven
+a = request.security_lower_tf(syminfo.tickerid, "60", close, calc_bars_count = 7)
+log.info(str.tostring(a))
+=====
+// d09 none of them
+a = request.security_lower_tf(syminfo.tickerid, "60", close, calc_bars_count = 0)
+=====
+// d10 fewer than none
+a = request.security_lower_tf(syminfo.tickerid, "60", close, calc_bars_count = -1)
+=====
+// d11 a number of bars that changes
+a = request.security_lower_tf(syminfo.tickerid, "60", close, calc_bars_count = bar_index)
+=====
+// d12 a variable assigned again
+x = close
+x := x + 1
+a = request.security_lower_tf(syminfo.tickerid, "60", x)
+=====
+// d13 an array
+a = request.security_lower_tf(syminfo.tickerid, "60", array.from(close))
+=====
+// d14 objects
+type T
+    float a = 1.5
+    int n
+a = request.security_lower_tf(syminfo.tickerid, "120", T.new(close, bar_index))
+t = a.size() > 0 ? a.get(0) : na
+t.a += 100
+log.info(str.tostring(a.get(0).a) + "|" + str.tostring(a.get(0).n) + "|" + str.tostring(array.size(a)))
+=====
+// d15 two alike are two arrays
+a = request.security_lower_tf(syminfo.tickerid, "60", close)
+b = request.security_lower_tf(syminfo.tickerid, "60", close)
+array.push(a, 1)
+plot(array.size(a))
+plot(array.size(b))
+=====
+// d16 kept, read and nested
+var array<float> k = array.new<float>()
+a = request.security_lower_tf(syminfo.tickerid, "60", ta.cum(volume))
+for x in a
+    k.push(x)
+plot(k.size())
+plot(k.avg())
+plot(a.size() > 1 ? a.get(1) : na)
+b = request.security(syminfo.tickerid, "1W", array.size(a))
+plot(b)
+c = request.security(syminfo.tickerid, "1W", request.security_lower_tf(syminfo.tickerid, "1D", close))
+plot(c.size())
+=====
+// d17 renko
+a = request.security_lower_tf(ticker.renko(syminfo.tickerid, "Traditional", 2), "60", close, ignore_invalid_timeframe = true)
+b = request.security_lower_tf(ticker.renko(syminfo.tickerid, "Traditional", 2), "1D", bar_index, ignore_invalid_timeframe = true)
+c = request.security_lower_tf(ticker.renko(syminfo.tickerid, "Traditional", 2), "1W", close, ignore_invalid_timeframe = true)
+plot(a.size())
+plot(b.size())
+plot(na(c) ? 1 : 0)
+log.info(str.tostring(a) + str.tostring(b))
+=====
+// d18 kagi
+a = request.security_lower_tf(ticker.kagi(syminfo.tickerid, 2), "60", close, ignore_invalid_timeframe = true)
+b = request.security_lower_tf(ticker.kagi(syminfo.tickerid, 2), "1D", bar_index, ignore_invalid_timeframe = true)
+c = request.security_lower_tf(ticker.kagi(syminfo.tickerid, 2), "1W", close, ignore_invalid_timeframe = true)
+plot(a.size())
+plot(b.size())
+plot(na(c) ? 1 : 0)
+log.info(str.tostring(a) + str.tostring(b))
+=====
+// d19 heikin ashi
+a = request.security_lower_tf(ticker.heikinashi(syminfo.tickerid), "60", close, ignore_invalid_timeframe = true)
+b = request.security_lower_tf(ticker.heikinashi(syminfo.tickerid), "1D", bar_index, ignore_invalid_timeframe = true)
+c = request.security_lower_tf(ticker.heikinashi(syminfo.tickerid), "1W", close, ignore_invalid_timeframe = true)
+plot(a.size())
+plot(b.size())
+plot(na(c) ? 1 : 0)
+log.info(str.tostring(a) + str.tostring(b))
+=====
+// d20 splits
+a = request.security_lower_tf(ticker.modify(syminfo.tickerid, adjustment = adjustment.splits), "60", close, ignore_invalid_timeframe = true)
+b = request.security_lower_tf(ticker.modify(syminfo.tickerid, adjustment = adjustment.splits), "1D", bar_index, ignore_invalid_timeframe = true)
+c = request.security_lower_tf(ticker.modify(syminfo.tickerid, adjustment = adjustment.splits), "1W", close, ignore_invalid_timeframe = true)
+plot(a.size())
+plot(b.size())
+plot(na(c) ? 1 : 0)
+log.info(str.tostring(a) + str.tostring(b))
+=====
+// d21 dividends
+a = request.security_lower_tf(ticker.new("TWSE", "2317", session.regular, adjustment.dividends), "60", close, ignore_invalid_timeframe = true)
+b = request.security_lower_tf(ticker.new("TWSE", "2317", session.regular, adjustment.dividends), "1D", bar_index, ignore_invalid_timeframe = true)
+c = request.security_lower_tf(ticker.new("TWSE", "2317", session.regular, adjustment.dividends), "1W", close, ignore_invalid_timeframe = true)
+plot(a.size())
+plot(b.size())
+plot(na(c) ? 1 : 0)
+log.info(str.tostring(a) + str.tostring(b))
+=====
+// d22 other candles than the operand
+[a, b, c] = request.security_lower_tf(syminfo.tickerid, "120", [high, volume, time], ignore_invalid_timeframe = true)
+log.info(str.tostring(a) + str.tostring(b) + str.tostring(c))
+=====
+// d23 bools, texts, colours, na
+[a, b, c, d] = request.security_lower_tf(syminfo.tickerid, "120", [close > open, bar_index % 2 == 0 ? str.tostring(close) : string(na), close > open ? color.red : na, bar_index % 3 == 0 ? close : na], ignore_invalid_timeframe = true)
+log.info(str.tostring(a) + str.tostring(b) + str.tostring(d))
+plot(c.size())
+=====
+// d24 in a function called twice
+g(x) =>
+    q = request.security_lower_tf(syminfo.tickerid, "60", close, ignore_invalid_timeframe = true)
+    q.push(x)
+    q.size() + x
+plot(g(1))
+plot(g(2))
+=====
+// d25 in a block
+float s = na
+if bar_index % 3 == 1
+    q = request.security_lower_tf(syminfo.tickerid, "60", ta.cum(1), ignore_invalid_timeframe = true)
+    s := q.sum()
+plot(s)
+=====
+// d26 in a request
+g() =>
+    q = request.security_lower_tf(syminfo.tickerid, "60", close, ignore_invalid_timeframe = true)
+    na(q) ? -1.0 : q.size() + nz(q.avg())
+plot(request.security(syminfo.tickerid, "1W", g(), lookahead = barmerge.lookahead_on))
+plot(request.security("TWSE:2317", "1D", g()))
+=====
+// d27 of another request
+x = request.security(syminfo.tickerid, "1W", close)
+a = request.security_lower_tf(syminfo.tickerid, "60", x, ignore_invalid_timeframe = true)
+plot(a.size())
+plot(a.last())
+=====
+// d28 two windows
+a = request.security_lower_tf(syminfo.tickerid, "60", ta.cum(1), ignore_invalid_timeframe = true, calc_bars_count = 7)
+b = request.security_lower_tf(syminfo.tickerid, "60", close + 0 * open, ignore_invalid_timeframe = true, calc_bars_count = 12)
+log.info(str.tostring(a) + str.tostring(b))
+=====
+// d29 the chart itself, the last three
+a = request.security_lower_tf(syminfo.tickerid, timeframe.period, close, calc_bars_count = 3)
+[b, c] = request.security_lower_tf(syminfo.tickerid, timeframe.period, [open, time], calc_bars_count = 3)
+log.info(str.tostring(a) + str.tostring(b) + str.tostring(c))
+=====
+// d30 a script of nine bars
+indicator("t", calc_bars_count = 9)
+a = request.security_lower_tf(syminfo.tickerid, "60", ta.cum(1), ignore_invalid_timeframe = true)
+log.info(str.tostring(a))
+=====
+// d31 history of the array
+a = request.security_lower_tf(syminfo.tickerid, "240", close, ignore_invalid_timeframe = true)
+b = a[1]
+plot(na(b) ? -1 : b.last())
+=====
+// d32 empty and typed
+a = request.security_lower_tf(ticker.renko(syminfo.tickerid, "Traditional", 90), "60", close, ignore_invalid_timeframe = true)
+plot(a.size())
+plot(a.sum())
+a.push(1.5)
+plot(a.size())
+=====
+// d33 ignored by an input
+i = input.bool(true)
+a = request.security_lower_tf("TWSE:9999", "60", close, i, ignore_invalid_timeframe = i)
+plot(na(a) ? 1 : 0)
+=====
+// d34 of a built-in tuple
+[a, b, c] = request.security_lower_tf(syminfo.tickerid, "60", ta.macd(close, 3, 5, 2), ignore_invalid_timeframe = true)
+plot(a.size())
+plot(b.last())
+=====
+// d35 a field named like an argument
+type T
+    float symbol
+    int gaps
+a = request.security_lower_tf(syminfo.tickerid, "60", T.new(close, bar_index))
+plot(a.last().gaps)
+b = request.security(syminfo.tickerid, "60", T.new(close, bar_index))
+plot(na(b) ? na : b.symbol)
+=====
+// d36 numbers 1
+f(array<float> a) => a.size() + a.sum()
+g(array<int> a) => a.size() + a.first() / 2
+a = array.from(1, 2, 3)
+b = array.from(1.0, 2.5)
+plot(f(a))
+plot(f(b))
+plot(g(a))
+plot(g(b))
+=====
+// d37 numbers 2
+array<float> a = array.from(1, 2, 3)
+a.push(1.5)
+log.info(str.tostring(a))
+=====
+// d38 numbers 3
+array<int> a = array.from(1.5, 2, 3)
+a.push(1.5)
+log.info(str.tostring(a))
+=====
+// d39 numbers 4
+array<float> a = request.security_lower_tf(syminfo.tickerid, "60", bar_index)
+array<int> b = request.security_lower_tf(syminfo.tickerid, "60", close)
+log.info(str.tostring(a) + str.tostring(b))
+var array<int> c = array.new<int>()
+c := request.security_lower_tf(syminfo.tickerid, "60", close)
+c.push(2.5)
+log.info(str.tostring(c))
+=====
+// d40 numbers 5
+method add(array<float> this, float x) =>
+    this.push(x)
+    this
+a = array.from(1, 2)
+log.info(str.tostring(a.add(3)))
+b = array.from(1.0, 2)
+log.info(str.tostring(b.add(3.5)))
+=====
+// d41 numbers 6
+f() =>
+    var array<int> k = array.new<int>()
+    k.push(bar_index)
+    k
+array<float> z = array.new<float>()
+z := f()
+log.info(str.tostring(z))
+=====
+// e01 and
+indicator("t", overlay = true, dynamic_requests = false)
+plot(close > open and request.security(syminfo.tickerid, "60", close) > 1 ? 1 : 0)
+=====
+// e02 arguments
+indicator("t", overlay = true, dynamic_requests = false)
+f(s, t) => request.security(s, t, close)
+plot(f("TWSE:2317", "60"))
+plot(f(syminfo.tickerid, "15"))
+=====
+// e03 block
+indicator("t", overlay = true, dynamic_requests = false)
+float s = na
+if close > open
+    s := request.security(syminfo.tickerid, "60", close)
+plot(s)
+=====
+// e04 blockfunction
+indicator("t", overlay = true, dynamic_requests = false)
+f() => request.security(syminfo.tickerid, "60", close)
+float s = na
+if close > open
+    s := f()
+plot(s)
+=====
+// e05 chain
+indicator("t", overlay = true, dynamic_requests = false)
+x = ta.sma(close, 3)
+y = request.security(syminfo.tickerid, "1W", x)
+z = request.security(syminfo.tickerid, "60", y + x)
+plot(z)
+plot(y)
+plot(x)
+=====
+// e06 choice
+indicator("t", overlay = true, dynamic_requests = false)
+plot(close > open ? request.security(syminfo.tickerid, "60", close) : na)
+=====
+// e07 count
+indicator("t", overlay = true, dynamic_requests = false)
+plot(request.security(syminfo.tickerid, "60", ta.cum(1), calc_bars_count = 20))
+plot(request.security("TWSE:2317", "60", request.security(syminfo.tickerid, "30", ta.cum(1), calc_bars_count = 9)))
+=====
+// e08 error
+indicator("t", overlay = true, dynamic_requests = false)
+f() =>
+    if bar_index == 3
+        runtime.error("boom")
+    request.security(syminfo.tickerid, "1W", close)
+plot(request.security("TWSE:2317", "1D", f()))
+=====
+// e09 for
+indicator("t", overlay = true, dynamic_requests = false)
+float s = 0
+for i = 0 to 1
+    s += request.security(syminfo.tickerid, "60", close)
+plot(s)
+=====
+// e10 functionblock
+indicator("t", overlay = true, dynamic_requests = false)
+f(x) =>
+    r = 0.0
+    if x > 0
+        r := request.security(syminfo.tickerid, "60", close)
+    r
+plot(f(1))
+=====
+// e11 gaps
+indicator("t", overlay = true, dynamic_requests = false)
+plot(request.security("TWSE:2317", "60", request.security(syminfo.tickerid, "1W", close, barmerge.gaps_on), lookahead = barmerge.lookahead_on))
+=====
+// e12 inlower
+indicator("t", overlay = true, dynamic_requests = false)
+plot(request.security("TWSE:2317", "1W", array.size(request.security_lower_tf(syminfo.tickerid, "60", close))))
+=====
+// e13 inputs
+indicator("t", overlay = true, dynamic_requests = false)
+s = input.symbol("TWSE:2317")
+t = input.timeframe("60")
+plot(request.security(s, t, close))
+=====
+// e14 log
+indicator("t", overlay = true, dynamic_requests = false)
+f() =>
+    log.info("x" + str.tostring(bar_index))
+    request.security(syminfo.tickerid, "1W", close)
+plot(request.security("TWSE:2317", "1D", f()))
+=====
+// e15 looped
+indicator("t", overlay = true, dynamic_requests = false)
+float s = 0
+for i = 0 to 1
+    s += i
+plot(request.security(syminfo.tickerid, "60", s))
+=====
+// e16 lower
+indicator("t", overlay = true, dynamic_requests = false)
+a = request.security_lower_tf("TWSE:2317", "60", request.security(syminfo.tickerid, "1W", close))
+plot(a.size())
+plot(a.size() > 0 ? a.last() : na)
+=====
+// e17 nest
+indicator("t", overlay = true, dynamic_requests = false)
+plot(request.security("TWSE:2317", "60", request.security(syminfo.tickerid, "1W", close)))
+=====
+// e18 nestempty
+indicator("t", overlay = true, dynamic_requests = false)
+plot(request.security("TWSE:2317", "60", request.security("", "", ta.cum(1))))
+=====
+// e19 nestfunction
+indicator("t", overlay = true, dynamic_requests = false)
+f() => request.security(syminfo.tickerid, "1W", ta.cum(1))
+g() => f() + f()
+plot(request.security("TWSE:2317", "60", g()))
+plot(f())
+=====
+// e20 nestvariable
+indicator("t", overlay = true, dynamic_requests = false)
+x = request.security(syminfo.tickerid, "1W", close)
+plot(request.security("TWSE:2317", "60", x + 1))
+plot(x)
+=====
+// e21 object
+indicator("t", overlay = true, dynamic_requests = false)
+type T
+    float a
+    int b
+f() => T.new(close, bar_index)
+t = request.security("TWSE:2317", "60", request.security(syminfo.tickerid, "1W", f()))
+plot(t.a)
+plot(t.b)
+=====
+// e22 persistent
+indicator("t", overlay = true, dynamic_requests = false)
+var s = "TWSE:2317"
+plot(request.security(s, "60", close))
+=====
+// e23 plain
+indicator("t", overlay = true, dynamic_requests = false)
+plot(request.security(syminfo.tickerid, "60", close))
+=====
+// e24 reassigned
+indicator("t", overlay = true, dynamic_requests = false)
+s = "TWSE:2317"
+s := "TWSE:2330"
+plot(request.security(s, "60", close))
+=====
+// e25 series
+indicator("t", overlay = true, dynamic_requests = false)
+f(series string s, t) => request.security(s, t, close)
+plot(f("TWSE:2317", "60"))
+=====
+// e26 seriesargument
+indicator("t", overlay = true, dynamic_requests = false)
+f(s, t) => request.security(s, t, close)
+plot(f(close > 1 ? "TWSE:2317" : "", "60"))
+=====
+// e27 seriescount
+indicator("t", overlay = true, dynamic_requests = false)
+plot(request.security(syminfo.tickerid, "60", ta.cum(1), calc_bars_count = bar_index + 1))
+=====
+// e28 seriesgaps
+indicator("t", overlay = true, dynamic_requests = false)
+plot(request.security(syminfo.tickerid, "60", close, close > open ? barmerge.gaps_on : barmerge.gaps_off))
+=====
+// e29 shared
+indicator("t", overlay = true, dynamic_requests = false)
+x = request.security(syminfo.tickerid, "1W", bar_index)
+y = request.security("TWSE:2317", "1D", x + bar_index)
+z = request.security(syminfo.tickerid, "60", y - x)
+plot(z)
+=====
+// e30 switch
+indicator("t", overlay = true, dynamic_requests = false)
+float s = switch
+    close > open => request.security(syminfo.tickerid, "60", close)
+    => 0
+plot(s)
+=====
+// e31 switchlast
+indicator("t", overlay = true, dynamic_requests = false)
+float s = switch timeframe.period
+    "1D" => 1
+    => request.security(syminfo.tickerid, "60", close)
+plot(s)
+=====
+// e32 symbol
+indicator("t", overlay = true, dynamic_requests = false)
+plot(request.security(close > open ? "TWSE:2330" : "TWSE:2317", "60", close))
+=====
+// e33 three
+indicator("t", overlay = true, dynamic_requests = false)
+plot(request.security("TWSE:2317", "60", request.security("TPEX:6488", "15", request.security(syminfo.tickerid, timeframe.period, bar_index))))
+=====
+// e34 ticker
+indicator("t", overlay = true, dynamic_requests = false)
+t = ticker.heikinashi(syminfo.tickerid)
+plot(request.security(t, "60", close))
+=====
+// e35 timeframe
+indicator("t", overlay = true, dynamic_requests = false)
+plot(request.security(syminfo.tickerid, close > open ? "60" : "30", close))
+=====
+// e36 tuple
+indicator("t", overlay = true, dynamic_requests = false)
+[a, b] = request.security("TWSE:2317", "60", [request.security(syminfo.tickerid, "1W", close), close])
+plot(a)
+plot(b)
+=====
+// e37 variable
+indicator("t", overlay = true, dynamic_requests = false)
+s = "TWSE:2317"
+plot(request.security(s, "60", close))
+=====
+// e38 while
+indicator("t", overlay = true, dynamic_requests = false)
+float s = 0
+i = 0
+while i < 2
+    i += 1
+    s += request.security(syminfo.tickerid, "60", close)
+plot(s)
+=====
+// e39 no dynamic requests, one input decides
+indicator("t", dynamic_requests = false)
+i = input.bool(true)
+plot(request.security(syminfo.tickerid, i ? "60" : "30", close))
+=====
+// f01 the tuple a function gets
+f(tf) => request.security(syminfo.tickerid, tf, [close, bar_index, close > open])
+g(x) =>
+    y = x + 1
+    request.security(syminfo.tickerid, "1W", [y, x])
+[a, b, c] = f("60")
+[d, e] = g(close)
+plot(a)
+plot(b)
+plot(c ? 1 : 0)
+plot(d)
+plot(e)
+=====
+// f02 and of arrays
+f(tf) => request.security_lower_tf(syminfo.tickerid, tf, [close, bar_index], ignore_invalid_timeframe = true)
+[a, b] = f("60")
+[c, d] = f("1W")
+plot(a.size())
+log.info(str.tostring(b))
+plot(na(c) ? 1 : 0)
+=====
+// f03 through two functions
+h() => [close, bar_index]
+f(tf) => request.security(syminfo.tickerid, tf, h())
+[a, b] = f("60")
+[c, d] = request.security("TWSE:2317", "1D", f("30"))
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+=====
+// f04 one of two branches
+f(tf) =>
+    if close > open
+        request.security(syminfo.tickerid, tf, [close, open])
+    else
+        [1.0, 2.0]
+[a, b] = f("60")
+plot(a)
+plot(b)
+=====
+// f05 left over in a function
+f(p) =>
+    [a, b] = request.security(ticker.modify(syminfo.tickerid, adjustment = adjustment.none), "60", [close, nz(p) + 1], barmerge.gaps_on)
+    p + 1
+x = request.security(syminfo.tickerid, "240", close > open ? close : 1, barmerge.gaps_on)
+plot(request.security(syminfo.tickerid, "1D", f(x)))
+plot(f(x))
+=====
+// f06 a call's value whose history a function reads
+g(x) => x * 2
+r = g(close)
+f(tf) =>
+    request.security(syminfo.tickerid, tf, r[3] + ta.cum(1))
+plot(f("1D"))
+plot(f("60"))
+=====
+// f07 and in a tuple
+g(x) =>
+    request.security(syminfo.tickerid, "1W", close) + x
+r = g(close)
+f(tf) =>
+    [a, b] = request.security(syminfo.tickerid, tf, [r[3], bar_index])
+    a + b
+plot(f("1D"))
+plot(f("60"))
+=====
+// f08 41 requests
+x0 = request.security(syminfo.tickerid, "60", close + 0)
+x1 = request.security(syminfo.tickerid, "60", close + 1)
+x2 = request.security(syminfo.tickerid, "60", close + 2)
+x3 = request.security(syminfo.tickerid, "60", close + 3)
+x4 = request.security(syminfo.tickerid, "60", close + 4)
+x5 = request.security(syminfo.tickerid, "60", close + 5)
+x6 = request.security(syminfo.tickerid, "60", close + 6)
+x7 = request.security(syminfo.tickerid, "60", close + 7)
+x8 = request.security(syminfo.tickerid, "60", close + 8)
+x9 = request.security(syminfo.tickerid, "60", close + 9)
+x10 = request.security(syminfo.tickerid, "60", close + 10)
+x11 = request.security(syminfo.tickerid, "60", close + 11)
+x12 = request.security(syminfo.tickerid, "60", close + 12)
+x13 = request.security(syminfo.tickerid, "60", close + 13)
+x14 = request.security(syminfo.tickerid, "60", close + 14)
+x15 = request.security(syminfo.tickerid, "60", close + 15)
+x16 = request.security(syminfo.tickerid, "60", close + 16)
+x17 = request.security(syminfo.tickerid, "60", close + 17)
+x18 = request.security(syminfo.tickerid, "60", close + 18)
+x19 = request.security(syminfo.tickerid, "60", close + 19)
+x20 = request.security(syminfo.tickerid, "60", close + 20)
+x21 = request.security(syminfo.tickerid, "60", close + 21)
+x22 = request.security(syminfo.tickerid, "60", close + 22)
+x23 = request.security(syminfo.tickerid, "60", close + 23)
+x24 = request.security(syminfo.tickerid, "60", close + 24)
+x25 = request.security(syminfo.tickerid, "60", close + 25)
+x26 = request.security(syminfo.tickerid, "60", close + 26)
+x27 = request.security(syminfo.tickerid, "60", close + 27)
+x28 = request.security(syminfo.tickerid, "60", close + 28)
+x29 = request.security(syminfo.tickerid, "60", close + 29)
+x30 = request.security(syminfo.tickerid, "60", close + 30)
+x31 = request.security(syminfo.tickerid, "60", close + 31)
+x32 = request.security(syminfo.tickerid, "60", close + 32)
+x33 = request.security(syminfo.tickerid, "60", close + 33)
+x34 = request.security(syminfo.tickerid, "60", close + 34)
+x35 = request.security(syminfo.tickerid, "60", close + 35)
+x36 = request.security(syminfo.tickerid, "60", close + 36)
+x37 = request.security(syminfo.tickerid, "60", close + 37)
+x38 = request.security(syminfo.tickerid, "60", close + 38)
+x39 = request.security(syminfo.tickerid, "60", close + 39)
+x40 = request.security(syminfo.tickerid, "60", close + 40)
+plot(x40)
+=====
+// f09 40 and one written twice
+x0 = request.security(syminfo.tickerid, "60", close + 0)
+x1 = request.security(syminfo.tickerid, "60", close + 1)
+x2 = request.security(syminfo.tickerid, "60", close + 2)
+x3 = request.security(syminfo.tickerid, "60", close + 3)
+x4 = request.security(syminfo.tickerid, "60", close + 4)
+x5 = request.security(syminfo.tickerid, "60", close + 5)
+x6 = request.security(syminfo.tickerid, "60", close + 6)
+x7 = request.security(syminfo.tickerid, "60", close + 7)
+x8 = request.security(syminfo.tickerid, "60", close + 8)
+x9 = request.security(syminfo.tickerid, "60", close + 9)
+x10 = request.security(syminfo.tickerid, "60", close + 10)
+x11 = request.security(syminfo.tickerid, "60", close + 11)
+x12 = request.security(syminfo.tickerid, "60", close + 12)
+x13 = request.security(syminfo.tickerid, "60", close + 13)
+x14 = request.security(syminfo.tickerid, "60", close + 14)
+x15 = request.security(syminfo.tickerid, "60", close + 15)
+x16 = request.security(syminfo.tickerid, "60", close + 16)
+x17 = request.security(syminfo.tickerid, "60", close + 17)
+x18 = request.security(syminfo.tickerid, "60", close + 18)
+x19 = request.security(syminfo.tickerid, "60", close + 19)
+x20 = request.security(syminfo.tickerid, "60", close + 20)
+x21 = request.security(syminfo.tickerid, "60", close + 21)
+x22 = request.security(syminfo.tickerid, "60", close + 22)
+x23 = request.security(syminfo.tickerid, "60", close + 23)
+x24 = request.security(syminfo.tickerid, "60", close + 24)
+x25 = request.security(syminfo.tickerid, "60", close + 25)
+x26 = request.security(syminfo.tickerid, "60", close + 26)
+x27 = request.security(syminfo.tickerid, "60", close + 27)
+x28 = request.security(syminfo.tickerid, "60", close + 28)
+x29 = request.security(syminfo.tickerid, "60", close + 29)
+x30 = request.security(syminfo.tickerid, "60", close + 30)
+x31 = request.security(syminfo.tickerid, "60", close + 31)
+x32 = request.security(syminfo.tickerid, "60", close + 32)
+x33 = request.security(syminfo.tickerid, "60", close + 33)
+x34 = request.security(syminfo.tickerid, "60", close + 34)
+x35 = request.security(syminfo.tickerid, "60", close + 35)
+x36 = request.security(syminfo.tickerid, "60", close + 36)
+x37 = request.security(syminfo.tickerid, "60", close + 37)
+x38 = request.security(syminfo.tickerid, "60", close + 38)
+x39 = request.security(syminfo.tickerid, "60", close + 39)
+x40 = request.security(syminfo.tickerid, "60", close + 0)
+plot(x40)
+=====
+// f10 arrays count too
+x0 = request.security_lower_tf(syminfo.tickerid, "60", close + 0)
+x1 = request.security_lower_tf(syminfo.tickerid, "60", close + 1)
+x2 = request.security_lower_tf(syminfo.tickerid, "60", close + 2)
+x3 = request.security_lower_tf(syminfo.tickerid, "60", close + 3)
+x4 = request.security_lower_tf(syminfo.tickerid, "60", close + 4)
+x5 = request.security_lower_tf(syminfo.tickerid, "60", close + 5)
+x6 = request.security_lower_tf(syminfo.tickerid, "60", close + 6)
+x7 = request.security_lower_tf(syminfo.tickerid, "60", close + 7)
+x8 = request.security_lower_tf(syminfo.tickerid, "60", close + 8)
+x9 = request.security_lower_tf(syminfo.tickerid, "60", close + 9)
+x10 = request.security_lower_tf(syminfo.tickerid, "60", close + 10)
+x11 = request.security_lower_tf(syminfo.tickerid, "60", close + 11)
+x12 = request.security_lower_tf(syminfo.tickerid, "60", close + 12)
+x13 = request.security_lower_tf(syminfo.tickerid, "60", close + 13)
+x14 = request.security_lower_tf(syminfo.tickerid, "60", close + 14)
+x15 = request.security_lower_tf(syminfo.tickerid, "60", close + 15)
+x16 = request.security_lower_tf(syminfo.tickerid, "60", close + 16)
+x17 = request.security_lower_tf(syminfo.tickerid, "60", close + 17)
+x18 = request.security_lower_tf(syminfo.tickerid, "60", close + 18)
+x19 = request.security_lower_tf(syminfo.tickerid, "60", close + 19)
+x20 = request.security_lower_tf(syminfo.tickerid, "60", close + 20)
+x21 = request.security_lower_tf(syminfo.tickerid, "60", close + 21)
+x22 = request.security_lower_tf(syminfo.tickerid, "60", close + 22)
+x23 = request.security_lower_tf(syminfo.tickerid, "60", close + 23)
+x24 = request.security_lower_tf(syminfo.tickerid, "60", close + 24)
+x25 = request.security_lower_tf(syminfo.tickerid, "60", close + 25)
+x26 = request.security_lower_tf(syminfo.tickerid, "60", close + 26)
+x27 = request.security_lower_tf(syminfo.tickerid, "60", close + 27)
+x28 = request.security_lower_tf(syminfo.tickerid, "60", close + 28)
+x29 = request.security_lower_tf(syminfo.tickerid, "60", close + 29)
+x30 = request.security_lower_tf(syminfo.tickerid, "60", close + 30)
+x31 = request.security_lower_tf(syminfo.tickerid, "60", close + 31)
+x32 = request.security_lower_tf(syminfo.tickerid, "60", close + 32)
+x33 = request.security_lower_tf(syminfo.tickerid, "60", close + 33)
+x34 = request.security_lower_tf(syminfo.tickerid, "60", close + 34)
+x35 = request.security_lower_tf(syminfo.tickerid, "60", close + 35)
+x36 = request.security_lower_tf(syminfo.tickerid, "60", close + 36)
+x37 = request.security_lower_tf(syminfo.tickerid, "60", close + 37)
+x38 = request.security_lower_tf(syminfo.tickerid, "60", close + 38)
+x39 = request.security_lower_tf(syminfo.tickerid, "60", close + 39)
+x40 = request.security_lower_tf(syminfo.tickerid, "60", close + 40)
+plot(x40.size())
+=====
+// g01 America/New_York
+plot(hour(time, "America/New_York"))
+plot(dayofweek(time_close, "America/New_York"))
+plot(timestamp("America/New_York", 2026, 3, 8, 2, 30))
+plot(timestamp("America/New_York", 2025, 11, 2, 1, 30))
+plot(time("60", "1930-0400:23456", "America/New_York"))
+plot(time("1D", "2000-0300", "America/New_York"))
+plot(time_close("1W", "", "America/New_York"))
+=====
+// g02 europe/london
+plot(hour(time, "europe/london"))
+plot(dayofweek(time_close, "europe/london"))
+plot(timestamp("europe/london", 2026, 3, 8, 2, 30))
+plot(timestamp("europe/london", 2025, 11, 2, 1, 30))
+plot(time("60", "1930-0400:23456", "europe/london"))
+plot(time("1D", "2000-0300", "europe/london"))
+plot(time_close("1W", "", "europe/london"))
+=====
+// g03 Europe/Berlin
+plot(hour(time, "Europe/Berlin"))
+plot(dayofweek(time_close, "Europe/Berlin"))
+plot(timestamp("Europe/Berlin", 2026, 3, 8, 2, 30))
+plot(timestamp("Europe/Berlin", 2025, 11, 2, 1, 30))
+plot(time("60", "1930-0400:23456", "Europe/Berlin"))
+plot(time("1D", "2000-0300", "Europe/Berlin"))
+plot(time_close("1W", "", "Europe/Berlin"))
+=====
+// g04 Australia/Lord_Howe
+plot(hour(time, "Australia/Lord_Howe"))
+plot(dayofweek(time_close, "Australia/Lord_Howe"))
+plot(timestamp("Australia/Lord_Howe", 2026, 3, 8, 2, 30))
+plot(timestamp("Australia/Lord_Howe", 2025, 11, 2, 1, 30))
+plot(time("60", "1930-0400:23456", "Australia/Lord_Howe"))
+plot(time("1D", "2000-0300", "Australia/Lord_Howe"))
+plot(time_close("1W", "", "Australia/Lord_Howe"))
+=====
+// g05 Asia/Kolkata
+plot(hour(time, "Asia/Kolkata"))
+plot(dayofweek(time_close, "Asia/Kolkata"))
+plot(timestamp("Asia/Kolkata", 2026, 3, 8, 2, 30))
+plot(timestamp("Asia/Kolkata", 2025, 11, 2, 1, 30))
+plot(time("60", "1930-0400:23456", "Asia/Kolkata"))
+plot(time("1D", "2000-0300", "Asia/Kolkata"))
+plot(time_close("1W", "", "Asia/Kolkata"))
+=====
+// g06 US/Pacific
+plot(hour(time, "US/Pacific"))
+plot(dayofweek(time_close, "US/Pacific"))
+plot(timestamp("US/Pacific", 2026, 3, 8, 2, 30))
+plot(timestamp("US/Pacific", 2025, 11, 2, 1, 30))
+plot(time("60", "1930-0400:23456", "US/Pacific"))
+plot(time("1D", "2000-0300", "US/Pacific"))
+plot(time_close("1W", "", "US/Pacific"))
+=====
+// g07 GMT0
+plot(hour(time, "GMT0"))
+plot(dayofweek(time_close, "GMT0"))
+plot(timestamp("GMT0", 2026, 3, 8, 2, 30))
+plot(timestamp("GMT0", 2025, 11, 2, 1, 30))
+plot(time("60", "1930-0400:23456", "GMT0"))
+plot(time("1D", "2000-0300", "GMT0"))
+plot(time_close("1W", "", "GMT0"))
+=====
+// g08 Etc/GMT+5
+plot(hour(time, "Etc/GMT+5"))
+plot(dayofweek(time_close, "Etc/GMT+5"))
+plot(timestamp("Etc/GMT+5", 2026, 3, 8, 2, 30))
+plot(timestamp("Etc/GMT+5", 2025, 11, 2, 1, 30))
+plot(time("60", "1930-0400:23456", "Etc/GMT+5"))
+plot(time("1D", "2000-0300", "Etc/GMT+5"))
+plot(time_close("1W", "", "Etc/GMT+5"))
+=====
+// g09 a space before the name
+plot(hour(time, " America/New_York"))
+=====
+// g10 no such zone
+plot(timestamp("America/New Amsterdam", 2026, 3, 8, 2, 30))
+=====
+// g11 once in seconds
+plot(minute(timestamp("Africa/Monrovia", 1960, 1, 1, 0, 0), "UTC"))
+plot(second(timestamp("Africa/Monrovia", 1960, 1, 1, 0, 0), "UTC"))
+=====
+// g12 on the bars of a request
+plot(request.security("TWSE:2317", "60", hour(time, "America/New_York")))

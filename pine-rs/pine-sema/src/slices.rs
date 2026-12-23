@@ -40,8 +40,8 @@ use std::rc::Rc;
 
 use pine_syntax::ast::{self, ExprKind, Pos};
 use pine_vm::ir::{
-    Body, Capture, Expr, Function, Offset, Operand, Plan, Program, RequestPlace, RequestSite,
-    SliceKind, SlotId, Step, Stmt, StmtKind, TaSource, DYNAMIC_HISTORY,
+    Body, Capture, Expr, Function, Offset, Operand, Plan, Program, RequestOption, RequestPlace,
+    RequestSite, Setting, SliceKind, SlotId, Step, Stmt, StmtKind, TaSource, DYNAMIC_HISTORY,
 };
 use pine_vm::{BuiltinSeries, Value};
 
@@ -310,6 +310,7 @@ pub fn build(
     bodies(&mut chart, &mut |b| irwalk::renumber_body(b, &mut settle));
     let marked = dead::marked(&chart, u32::MAX);
     dead::remove_dead_code(&mut chart, Mode::Chart, &[], &[], &marked);
+    let mut limited = Vec::new();
     let (compiled, places) = {
         let found = operands(program);
         let compiler = Compiler {
@@ -336,7 +337,9 @@ pub fn build(
             if options.keep_slices {
                 places.push((site, compiler.place(f)?));
             }
+            compiler.passed(site)?;
             if compiler.columns(site) {
+                limited.push((site, compiler.limited(site, &[], false)?));
                 continue;
             }
             let plan = match made.contains(&site) {
@@ -354,6 +357,9 @@ pub fn build(
     chart.requests = std::mem::take(&mut program.requests);
     for (site, place) in places {
         chart.requests[site as usize].place = place;
+    }
+    for (site, plan) in limited {
+        chart.requests[site as usize].limited = plan;
     }
     for (site, plan, slices, direct) in compiled {
         let request = &mut chart.requests[site as usize];
@@ -563,9 +569,10 @@ const NAMESPACES: &[&str] = &[
     "yloc",
 ];
 
-/// The operands that reach a write to a collection
-/// (`reaches(writesCollection)`): the JavaScript engine evaluates them in
-/// every context (R40).
+/// The operands the JavaScript engine evaluates in every context: those that
+/// reach a write to a collection (`reaches(writesCollection)`, R40), and with
+/// `dynamic_requests = false` those that reach another request, whose symbol
+/// and timeframe are found on the chart (`accessesDataset`, §M15).
 fn everywhere(program: &Program, words: &HashSet<String>) -> Result<HashSet<u32>, CompileError> {
     let reach = Reach::of(program, Some(words));
     let writes = |e: &Expr| match e {
@@ -575,6 +582,7 @@ fn everywhere(program: &Program, words: &HashSet<String>) -> Result<HashSet<u32>
             optional: false,
             ..
         } => is_collection_write(&program.sites[*site as usize].name),
+        Expr::Request { .. } | Expr::Leftover => program.fixed_requests,
         _ => false,
     };
     let mut out = HashSet::new();
@@ -802,7 +810,7 @@ impl Compiler<'_> {
         }
         let mut roots = found.roots();
         roots.extend(&found.around);
-        let request = |e: &Expr| matches!(e, Expr::Request { .. });
+        let request = |e: &Expr| matches!(e, Expr::Request { .. } | Expr::Leftover);
         // The JavaScript engine follows names (R40).
         let nests = self.reach.any(&roots, Scope::Controls, &request);
         if nests != self.reach.any(&roots, Scope::Wide, &request) {
@@ -821,6 +829,55 @@ impl Compiler<'_> {
         if self.columns(site) {
             return Ok(self.program.requests[site as usize].plan.clone());
         }
+        self.script(site, around, unread)
+    }
+
+    /// An object that is evaluated where the request stands is taken for the
+    /// named arguments (R49): refused where a field is one's name.
+    fn passed(&self, site: u32) -> Result<(), CompileError> {
+        let named = self.program.requests[site as usize].named_field;
+        match named && self.everywhere.contains(&site) {
+            true => Err(self.refused_field(site)),
+            false => Ok(()),
+        }
+    }
+
+    fn refused_field(&self, site: u32) -> CompileError {
+        refused(
+            self.program,
+            site,
+            "of an object with a field named like an argument",
+        )
+    }
+
+    /// [`RequestSite::limited`], where the script has a `calc_bars_count`.
+    fn limited(
+        &self,
+        site: u32,
+        around: &[Target],
+        unread: bool,
+    ) -> Result<Option<Plan>, CompileError> {
+        let request = &self.program.requests[site as usize];
+        let mut counted = matches!(
+            self.program.decl.setting("calc_bars_count"),
+            Some(Setting::Num(n)) if *n > 0.0
+        );
+        expressions(self.program, &mut |e| {
+            if let Expr::Request {
+                site: s, options, ..
+            } = e
+            {
+                counted |= *s == site && options.iter().any(|(o, _)| *o == RequestOption::Count);
+            }
+        });
+        match request.intrabars.is_some() && counted {
+            true => self.script(site, around, unread).map(Some),
+            false => Ok(None),
+        }
+    }
+
+    /// The programs of the script for a request, whatever its operand is.
+    fn script(&self, site: u32, around: &[Target], unread: bool) -> Result<Plan, CompileError> {
         let ways = self.ways(site)?;
         let mut programs = Vec::with_capacity(ways.len());
         for path in ways.iter() {
@@ -858,7 +915,9 @@ impl Compiler<'_> {
         seen: &mut HashSet<u32>,
         visited: &mut HashSet<(u32, Path)>,
     ) -> Result<(), CompileError> {
-        if self.columns(site) || !visited.insert((site, path.to_vec())) {
+        // Candles take no script, but where they do (`limited`).
+        let first = visited.is_empty();
+        if self.columns(site) && !first || !visited.insert((site, path.to_vec())) {
             return Ok(());
         }
         let cut = self.cut(site, path)?;
@@ -899,6 +958,13 @@ impl Compiler<'_> {
         self.meets(site, &own.path, &mut seen, &mut HashSet::new())?;
         let mut around: Vec<Target> = around.to_vec();
         around.retain(|a| seen.contains(&a.id));
+        let field = |s: &u32| {
+            let r = &self.program.requests[*s as usize];
+            r.named_field && around.iter().any(|a| a.id == r.id)
+        };
+        if let Some(s) = (0..self.program.requests.len() as u32).find(field) {
+            return Err(self.refused_field(s));
+        }
         around.sort_unstable();
         let key = (own.clone(), around.clone(), unread);
         if let Some(known) = self.plans.borrow().get(&key) {
@@ -956,8 +1022,10 @@ impl Compiler<'_> {
                     true => direct.map(|p| self.unread(&p)),
                     false => direct,
                 },
+                limited: self.limited(*site, around, unread)?,
                 everywhere: self.everywhere.contains(site),
                 quota: r.quota.clone(),
+                intrabars: r.intrabars.clone(),
                 unread,
                 ..*r
             })
@@ -1682,21 +1750,32 @@ struct Settle<'a> {
 
 /// The value of its operand as what a request gives.
 fn operand_of(request: &RequestSite, temp: u32) -> Expr {
-    match request.object {
-        None => Expr::Temp(temp),
-        Some(site) => Expr::Call {
+    match (request.object, &request.intrabars) {
+        (None, _) => Expr::Temp(temp),
+        (Some(site), None) => Expr::Call {
             f: pine_std::core::unmade_request,
             site,
             args: vec![Expr::Temp(temp)],
         },
+        (Some(site), Some(_)) => intrabar(site, Expr::Temp(temp)),
     }
 }
 
-/// What a request gives that is not made.
-fn nothing(width: Option<usize>) -> Expr {
-    match width {
-        Some(n) => Expr::Tuple(vec![Expr::Const(Value::NA); n]),
-        None => Expr::Const(Value::NA),
+/// The value of an operand in the arrays of `request.security_lower_tf()`.
+fn intrabar(site: u32, value: Expr) -> Expr {
+    Expr::Call {
+        f: pine_std::core::intrabar,
+        site,
+        args: vec![value],
+    }
+}
+
+/// What a request gives that is not made, nor its operand evaluated.
+fn nothing(request: &RequestSite) -> Expr {
+    match (request.object, &request.intrabars, request.width) {
+        (Some(site), Some(_), _) => intrabar(site, Expr::Const(Value::NA)),
+        (_, _, Some(n)) => Expr::Tuple(vec![Expr::Const(Value::NA); n]),
+        (_, _, None) => Expr::Const(Value::NA),
     }
 }
 
@@ -1748,7 +1827,7 @@ impl Renumber for Settle<'_> {
                 let request = &program.requests[site as usize];
                 let value = match (self.runs)(site) {
                     true => operand_of(request, operand),
-                    false => nothing(request.width),
+                    false => nothing(request),
                 };
                 *e = Expr::Skipped {
                     site,
@@ -1821,7 +1900,7 @@ impl Renumber for Own<'_> {
             let request = &self.compiler.program.requests[*site as usize];
             *e = match self.evaluated(*site) {
                 true => operand_of(request, *operand),
-                false => nothing(request.width),
+                false => nothing(request),
             };
         }
     }
@@ -2695,6 +2774,13 @@ pub(crate) fn history(p: &Program) -> HashMap<SlotId, u32> {
     irwalk::body(&p.main, &mut visit);
     for f in &p.functions {
         irwalk::body(&f.body, &mut visit);
+    }
+    // The value a call hands to a function that reads its history: the global is
+    // read though no expression names it.
+    for (_, capture) in p.functions.iter().flat_map(|f| &f.captures) {
+        if let Capture::Global(slot) = capture {
+            out.entry(*slot).or_insert(0);
+        }
     }
     out
 }

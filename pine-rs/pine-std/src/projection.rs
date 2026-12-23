@@ -771,10 +771,8 @@ impl Schedule {
 
     fn local(&self, stamp: f64) -> f64 {
         stamp
-            + match self.zone {
-                Zone::Fixed(offset) => offset,
-                _ => calendar::taipei_offset(stamp),
-            }
+            // The times are of bars: between 1890 and 2040.
+            + calendar::offset(self.zone, stamp).unwrap_or(0.0)
     }
 
     /// `instant(stamp)`: the earlier of two.

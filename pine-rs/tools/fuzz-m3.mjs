@@ -11,11 +11,12 @@
 //
 //   node pine-rs/tools/fuzz-m3.mjs [--count 2000] [--seed 1] [--start 0] [--generator gen-m3a.mjs]
 //        [--charts 1D:30,60:60] [--rust-host <exe>] [--runtime server|plain|<file>] [--out <dir>] [--recycle 300]
-//        [--only <index>] [--rows] [--dir <directory> | <script.pine>...]
+//        [--only <index>] [--rows] [--limit 40|64] [--dir <directory> | <script.pine>...]
 //
 // --charts: the timeframes and bar counts each script runs on. Scripts named
 // on the command line run instead of generated ones. --rows sends the bars as
-// objects instead of columns.
+// objects instead of columns. --limit: how many different requests a run may
+// make (`requestLimit`, a choice of the Pine page).
 import {mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
 import {createRequire} from 'node:module'
@@ -31,7 +32,7 @@ const count = +option('--count', 2000), seed = +option('--seed', 1), start = +op
 const rustHost = path.resolve(option('--rust-host', defaultRustHost))
 const runtime = await runtimeOption(option('--runtime', 'server'))
 const out = option('--out'), recycle = +option('--recycle', 300), only = option('--only')
-const rows = flag('--rows'), verbose = flag('--show')
+const rows = flag('--rows'), verbose = flag('--show'), requestLimit = +option('--limit', 40)
 const charts = option('--charts', '1D:30,60:50').split(',').map(c => { const [tf, n] = c.split(':'); return {tf, count: +n} })
 const generator = option('--generator', 'gen-m3a.mjs')
 const dir = option('--dir')
@@ -40,7 +41,7 @@ const {generateScript} = files.length ? {} : await import('./' + generator)
 if (out) mkdirSync(out, {recursive: true})
 
 // Two stocks with their own suspensions; the last week and month still run.
-const span = {from: '2025-11-24', to: '2026-02-11', holidays: ['2026-01-01', '2026-01-19', '2026-01-20'], step: 1}
+const span = {from: '2025-11-24', to: '2026-02-11', since: '2025-01-01', future: 323, holidays: ['2026-01-01', '2026-01-19', '2026-01-20'], step: 1}
 const chart = market({...span, noise: 11, missing: 0.002, suspended: ['2026-01-14', '2026-01-23', '2026-01-26']})
 const others = {
   'TWSE:2317': market({...span, symbol: 'TWSE:2317', price: 200, noise: 23, suspended: ['2026-01-08', '2026-02-02']}),
@@ -90,7 +91,7 @@ for (const i of indexes) {
   if (only !== undefined) console.log(source)
   for (const set of sets) {
     if (runs++ && runs % recycle === 0) { close(engines); engines = start_engines() }
-    const options = {answer, timeout: 180_000}
+    const options = {answer, timeout: 180_000, requestLimit}
     let js = await engines.js.run(source, set.bars, set.market, options)
     // A worker that ran out of memory after many runs: once more, all anew.
     if (/Pine 引擎意外結束/.test(js.error ?? '')) {

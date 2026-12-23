@@ -1,9 +1,11 @@
 # pine-rs: design of the cross-timeframe requests (milestone M3)
 
 Companion of `pine-rs/DESIGN.md`: it details §1.13 and extends §1.14, §2.2, §3,
-§4 and §5. The traps found here are numbered R1–R55. **Implemented**: phases A and B (§M12,
-§M13) and, out of turn, what the user's rules needed of C, E, F and G: requests in requests,
-objects and collections as values, `calc_bars_count`, the clock, tables (§M14). **The
+§4 and §5. The traps found here are numbered R1–R71. **Implemented**: phases A and B (§M12,
+§M13), then what the user's rules needed of C, E, F and G: requests in requests,
+objects and collections as values, `calc_bars_count`, the clock, tables (§M14), then D and the
+rest of C, E and F: tickers, gaps, `request.security_lower_tf()`, `dynamic_requests = false`
+(§M15). Left: H, I and the other `request.*`. **The
 JavaScript engine changed on 2026-12-23** (`931fda97`, `e4b67b79`, `0615fcae`; runtime
 `96085b01`): a
 request's expression is calculated on every requested bar whatever surrounds it. §M1.4 and
@@ -972,10 +974,10 @@ often.
 |---|---|---|
 | **A. First speed** | `RequestEnv`, blocking reads, columnar bars, forming flag; `request.security` at the **top level**, same or other symbol, any timeframe of the site, gaps off, both lookaheads; plans *columns* and *slice* (top-level cut, pruning, effects); numbers and tuples of numbers; alignment §M3.2, §M3.3, calendar lookahead; **dropping helper calls that cannot fail** (§M8.5.3), since it decides the result of the first measurement. | large |
 | **B. Positions** (done, §M13; the cut as in §M14 since `e4b67b79`) | sites in functions (cut, last caller), `if`, loops, `?:`; projected slice; time tuple; whole-script replay for IIFEs; the while-loop time-out; the chart-side removal of operands, with the collection-write exception. | large |
-| **C. Values** | bool/string merge masks, colours (done with B); objects and collections (copy at capture, shared on return; done, §M14), `lower_tf` element types; `request.security_lower_tf` complete. | medium |
-| **D. Alignment complete** | gaps on, hole after a suspension, W/M charts, daily child of W/M, first-intrabar read, bounded first bar; adjusted, Heikin Ashi tickers. | medium |
-| **E. Windows, quota, errors** (done, §M14, but for the limit of 64 and the rules' own texts) | `calc_bars_count`, shared windows and restart, quota keys and limits 40/64, identical-request merge, 404 against other errors, compile-time rules of `pine-request-rules.ts` with their texts. | medium |
-| **F. Nesting** (done, §M14, but for `dynamic_requests = false`) | `needs` (with its null and parameter rules), nested scopes, `dynamic_requests = false` binding, wasted nested runs. | medium |
+| **C. Values** (done, §M14, §M15) | bool/string merge masks, colours (done with B); objects and collections (copy at capture, shared on return), `lower_tf` element types; `request.security_lower_tf` complete. | medium |
+| **D. Alignment complete** (done, §M15, with the price charts) | gaps on, hole after a suspension, W/M charts, daily child of W/M, first-intrabar read, bounded first bar; adjusted, Heikin Ashi tickers. | medium |
+| **E. Windows, quota, errors** (done, §M14, §M15) | `calc_bars_count`, shared windows and restart, quota keys and limits 40/64, identical-request merge, 404 against other errors, compile-time rules of `pine-request-rules.ts` with their texts. | medium |
+| **F. Nesting** (done, §M14, §M15) | `needs` (with its null and parameter rules), nested scopes, `dynamic_requests = false` binding, wasted nested runs. | medium |
 | **G. Clock** (done, §M14) | `time(tf)`, `time_close(tf)`, sessions and `timeframe.change` in secondaries; calendar on demand. Depends on decision D1. | small, if M4 has the clock already |
 | **H. Sharing and speed** | merged runs (§M8.5.2); the interpreter's hot path, guided by a profile of the slices that remain (below); comparison with each option on and off. | medium to large |
 | **I. Market** | all ~1,994 stocks, the user's rules, both engines, results identical; memory and time per stock. | medium |
@@ -1139,6 +1141,22 @@ core (M2), found by phase A's generator; phase B's found DESIGN.md T171–T173, 
 | R53 | **When a script runs again (§M2.2), what kept requests gave comes along** (`pine-request-reuse.ts`), and an object with what the chart wrote into it: `o = request.security(t, "60", T.new(close))`, `o.f += 1` adds one more for every pass. An error of the engine, not of Pine; to be corrected with the next batch. Rust refuses a script that runs again after a request without a window gave an object or a collection. The same reuse gave requests made inside others their old, narrower window: corrected in `e4b67b79` (`dropNestedRequests`). | `gen-m3c.mjs` seed 9303 scripts 48, 128 |
 | R54 | **The bar ahead of a window is looked up with the window as it is now.** With lookahead on, a bar ahead of the window's first is read (`stockFirstIntrabarOutsideWindow`) only while the dataset still has one: once another request has asked for all its bars, no more. In the pass that is thrown away this decides a read, never a value. | `gen-m3c.mjs` seed 9302 script 56; `m3c-cases.txt` e06, e07 |
 | R55 | **A function is one function whatever types it is called with.** Rust compiles one version for each; the storage names are one set, so for what R52 keeps the versions count together: with `f(hl2)` left in a slice, the copy of `f(bar_index)` on the way keeps the requests above its own. | `gen-m3c-dense.mjs` seed 9601 script 765; `m3c-cases.txt` e26 |
+| R56 | **A tuple declaration whose value nobody reads leaves itself behind.** The dead-code pass empties `[a, b] = request.security(…)` in a function, but its tickers are effects (R63), so its block stays, and in the tree the declaration as it was written (R42), the request in it too. With that the function still "reaches a request": an operand that calls it has `needs` null (R45) and is evaluated in every context (R68). `x = request.security(…)` leaves nothing. | `gen-m3d.mjs` seed 10103 script 81; `m3d-cases.txt` f05 |
+| R57 | **The last bars of a price chart have no close time.** Renko, Kagi, line break and point & figure bars carry `syntheticIndex`, and one that is not finished `pendingClose`: `closeTime` is na for these (`time_close`, `barstate.isconfirmed`), several at the end of a dataset may be. `observedCloseTime` keeps the real one. A request made on such bars asks for data up to `last.closeTime`, or where that is none the end its own caller asked for, or now. A bar that is forming finds the bars within it by their opening, not by their close. | `m3d-cases.txt` b08–b17; `grid-m3d.mjs` families ticker, around |
+| R58 | **With gaps a value is given once** (`_prevIdx`), by written call, call path, ticker and timeframe, for datasets that are not lower: not by the arguments, so two calls of one site that differ only in `lookahead` share it; and a call in a loop gives it in the first turn alone. | c10–c12; `grid-m3d.mjs arguments` "loop" |
+| R59 | **`…;standard` is the plain dataset**, on the chart's symbol the chart's own bars: no read. `ticker.standard()` of a symbol with settings is the plain symbol; without an argument it is of the running symbol. | b01, b14, a02 |
+| R60 | **A ticker is a text, and two spellings are two datasets.** The functions write the keys in an order of their own (`inputs`, `symbol`, `type`; `adjustment` … `symbol` as given), `syminfo.tickerid` on such bars gives them in ascending order; a setting that is left out is not written. The quota, the cache and the reads go by the text. | a01–a14 |
+| R61 | **Adjusted days, weeks and months are read from 30 days before the chart**, `adjustment.none` and plain ones from the first (`stockFullSecurityHistory`): `bar_index` and `ta.cum()` of a request differ between the two for that reason alone. | b02–b04 |
+| R62 | **Heikin Ashi of a symbol with settings is refused by TradingView's rule**: `Invalid indicator properties. …`, before the first bar if the compiler can tell the ticker (`_stockInvalidFixedHeikinAshi`: literals, constants, `ticker.*` of these, an `input.symbol()`'s default, in a scope no known test rules out), whether or not the request is ever made; else when it is made. | a17, a18; `testdata` ticker-stock-options |
+| R63 | **`ticker.*` calls are effects**: never pruned, so `x = ticker.renko(…, -1)` that nobody reads stops the script, and a slice runs those above its request. Named arguments are put in their places with `undefined` in the holes, which `ticker.renko()` and `ticker.new()` read as the default. | a14–a16 |
+| R64 | **`timeframe.change()` remembers the last finished bar it ran on**: on several forming bars (R57) each is compared with that one. | `grid-m3d.mjs` 6 cases of the family around, "clock"; b17 |
+| R65 | **What `request.security_lower_tf()` gives is typed by the compiler or by its first value.** An int array only where every slot is known to be an int (`intColumns`: static types, or candles that are times); else the first value decides, and an empty array is one of floats: `a.push("x")` fails on a day without bars and works on the next. Where the request is not made (another request's slice) it gives the operand's value in an array of one. | d02, d03, d23, d32, d38–d40 |
+| R66 | **Candles of the caller's own last bars run the script.** `request.security_lower_tf(syminfo.tickerid, timeframe.period, close, calc_bars_count = 3)`, or in a script with a `calc_bars_count`, has a plan of candles, but the path for the caller's own bars does not know it: the slice runs on these bars, with its counters and its errors. | d29, d30; `grid-m3d.mjs arguments` "own" |
+| R67 | **Two calls of `request.security_lower_tf()` alike are one site and two arrays** (§M1.7's merge): one entry in the limit, one read, but what the script writes into one array the other does not have. | d15 |
+| R68 | **`dynamic_requests = false` finds a nested request's symbol on the chart.** An operand that reaches another request is evaluated in every context; on the chart that makes the inner request, by written call and call path, with the chart's symbol and timeframe for `""` and `syminfo.tickerid`; the slice then takes the values of that ticker and timeframe, whatever its own arguments are. The quota counts the chart's key, so the inner one counts once. The rule on forming bars (R46) is not applied. | `grid-m3d.mjs fixed`; e17–e20, e33 |
+| R69 | **The static rules look at names.** `request.security() 的局部呼叫需要 dynamic_requests=true`: a request in an `if`, a loop, a `switch`, `?:`, `and`, `or`, or in a function that has such a place around it, or is called from one. A function called at the top level is none. A series argument is found through variables, parameters and calls (a `var`, a reassigned name, a parameter declared `series`), not by the type checker. The same rule book has the ones for `request.security_lower_tf()` whatever the setting: no variable that changes as the operand itself, no collection, no counter of the loop around it. | e01–e39, d11–d13 |
+| R70 | **A computed `gaps` or `lookahead` is checked when the request is made, after symbol and timeframe.** An ordinary text passes the compiler (`input.string("on")`, and `barmerge.lookahead_on` in the place of `gaps`) and stops the script there: `request.security() 的 gaps 必須使用 barmerge.gaps_on 或 barmerge.gaps_off`. | c19–c24 |
+| R71 | **A zone's name is tried as it is written**: `" America/New_York"` with a space is none, and `hour()` then gives UTC, `timestamp()` its error; `GMT0` is one, `GMT-00` none; the case does not count. | `m3d-cases.txt` g01–g12; every name of `zones.txt` at 1,500 instants |
 
 ---
 
@@ -1382,16 +1400,17 @@ Taken out of the order of §M9 because the measurement on rule 8 said so: its re
 
 Refused, each with a message:
 
-- `security_lower_tf`, gaps on, `dynamic_requests = false`, tickers other than plain ones, `currency`,
-  the other `request.*` (D and later);
+- `security_lower_tf`, gaps on, `dynamic_requests = false`, tickers other than plain ones (all taken
+  since, §M15), `currency`, the other `request.*`;
 - a request in the condition of a `while`: made at every test, where it stands;
-- an object with a field named like an argument of `request.security()` (R49); objects or
+- an object with a field named like an argument of `request.security()` where the operand is
+  evaluated on the caller's bars (R49); objects or
   collections of a request without a window in a script that runs again (R53: until the engine is
   corrected); a `calc_bars_count` that is not whole; one place asked with and without it on one
   dataset; more than 40 passes;
 - what an operand needs where that hangs on a name only the text may have (R51);
 - a drawing in an operand (CE10057 in JavaScript); a negative count beside drawings;
-- `time()` of weeks or of several days with a session, or in a zone other than UTC and Taipei;
+- `time()` of weeks or of several days with a session;
   `session.islastbar` of minutes (T145);
 - more than 400 ways to one request, more than 4,000 programs in all.
 
@@ -1424,23 +1443,26 @@ gives `null` and does nothing, errors of bounds included; there a slice drops th
 
 ### M14.5 What the corpus still lacks
 
-`corpus-m3.mjs` on the 265 v6 scripts of `testdata/` with a `request.security()`: 102 are taken
-(23 before), all equal, 23 of them the same error (most the 41st request). What refuses the other
-163, the first reason met in each:
+`corpus-m3.mjs` on the v6 scripts of `testdata/` with a `request.security()` or a
+`request.security_lower_tf()`, 339: 275 are taken since §M15, all equal, 53 of them the same error
+(most the 41st request, a count of 0 or less, Heikin Ashi of a ticker with settings). Of the 265
+with a `request.security()` §M14 took 102 and phase B 23. What refuses the other 64, the first
+reason met in each:
 
 | Reason | Scripts | Phase |
 |---|---|---|
-| `ticker.new()` 38, `ticker.standard()` 15, `ticker.modify()` 3, `ticker.renko()` 1, an adjusted or synthetic ticker 5 | 62 | D |
-| `barmerge.gaps_on` | 28 | D |
-| `request.security_lower_tf()` | 26 | C |
-| `dynamic_requests = false` | 9 | F |
-| other requests: `financial` 5, `currency_rate` 3, `splits` 2, `footprint` 1, `currency=` 2 | 13 | later |
-| libraries | 8 | later |
-| time zones other than UTC, fixed offsets and Taipei (`timestamp`, `hour`) | 4 | G |
+| libraries (`TradingView/ta`, `TradingView/ZigZag`) | 10 | later |
+| `request.splits()` | 8 | later |
+| `ECONOMICS:` and `FUND:` tickers | 6 | later |
+| `request.financial()` 5, `request.currency_rate()` 5, `request.earnings()` 2, `request.footprint()` 1 | 13 | later |
+| `currency =` of a request | 3 | later |
+| names of the core: `strategy.commission` 3, `bid` 2, `aggressor_side` 2, `label.all`, `polyline.all` | 9 | – |
+| lines, boxes: `line.new()` 2, the types `line` and `box` | 4 | – |
+| a loop as the value of an `if` or a `switch` | 4 | – |
 | `indicator(timeframe=)` of another timeframe | 2 | later |
-| names, types and forms of the language core | 11 | – |
+| a request in the condition of a `while`; on ticks or seconds; of `runtime.calculation.mode` in a tuple; `session.islastbar` of minutes; `ta.nvi[1]` | 5 | – |
 
-So D's tickers and gaps come next: 90 of the 163 stop at them first.
+The data requests come next: 30 of the 64 stop at one of them.
 
 ### M14.6 Checked
 
@@ -1497,3 +1519,109 @@ At most 36 MB for `pine-host`. With a request nobody reads running only what can
 that measurement; Rust alone, three runs, not pinned): 188 to 175 on the first row, 786 to 297 on
 `--rule 1` with 60 days. **Not measured yet** with the final executable: these tables again, and the
 shape of rule 2 (`--window 6000`). The time is in the interpreter on the requested bars: phase H.
+
+---
+
+## M15. Other bars: tickers, gaps, the bars within a bar, static requests (2026-12-24)
+
+§M9's phase D, and what was left of C (`request.security_lower_tf()`), E (the limit of 64, the rules'
+own texts) and F (`dynamic_requests = false`); of the language core the time zones and arrays of
+numbers where a type is written. In this order because §M14.5 counted them.
+
+### M15.1 Where it is
+
+| File | Content |
+|---|---|
+| `pine-std/src/ticker.rs`, `json.rs` | `ticker.*` and `pine-tickers.ts`: a ticker's settings, its price chart, TradingView's text of it and the engine's own; JSON with its keys in the order written |
+| `pine-request/src/place.rs`, `align.rs` | rewritten: `Place::{Same, Of, Within}`; §M3.2–§M3.4 with gaps, the hole, the bounded first bar, price charts, the calendar; the bars within a bar |
+| `pine-request/src/lib.rs` | `Ticker`; `Entry` (one site on one dataset: its values, and how they line up, apart, since one site may ask with and without gaps); `Binding` (static requests); `intrabars` |
+| `pine-vm/src/bars.rs` | `Spans` (a price chart's bars: when the candle closed, which of its bars each is), several forming bars |
+| `pine-vm/src/ir.rs` | `RequestSite::{intrabars, limited, named_field}`, `RequestOption` (computed arguments), `Program::{fixed_requests, nested_heikin_ashi}`, `Expr::Leftover` (R56) |
+| `pine-sema/src/request.rs`, `func.rs` | both requests bound by name, computed arguments, tuples that a function returns from a request, `intColumns` |
+| `pine-sema/src/front/rules.rs` | `pine-request-rules.ts`: the static rules and their texts, `fixedValue` |
+| `pine-vm/src/calendar.rs`, `zones.txt` | the zones of `Intl` from 1890 to 2040 (`tools/zones.mjs`) |
+
+### M15.2 What it takes
+
+- **Tickers**: all nine functions of `ticker`, named arguments, tickers written out (`={…}`,
+  `…;heikinashi`, `…;standard`); adjusted, extended, Heikin Ashi, Renko, Kagi, line break and
+  point & figure bars, what they are to a script (`syminfo.*`, `barstate.*`, `time_close`), requests
+  made on them. What the site refuses is refused with its text.
+- **`barmerge.gaps_on`** in every place and for every kind of value; `gaps`, `lookahead`,
+  `ignore_invalid_*` computed on each bar.
+- **`request.security_lower_tf()`**: all of §M4, on tickers of every kind, in requests, with requests in
+  it, windows, objects, tuples of functions and of built-ins, the caller's own bars.
+- **`dynamic_requests = false`** (§M5.3), its errors, and `requestLimit: 64`.
+- Tuples that a function gets from a request and returns.
+- `hour(…, zone)` and the other fields, `timestamp(zone, …)`, sessions of `time()` in any zone of
+  `Intl`, from 1890 to 2040.
+- An int array where `array<float>` is written, and the other way round: the array keeps its own kind
+  (DESIGN.md T92).
+
+Refused, each with a message:
+
+- `currency =`, the other `request.*`, `ECONOMICS:` and `FUND:` tickers, ticks and seconds;
+- a ticker that begins with `=` and is no JSON (V8's own text); a price chart of a chart that is one
+  itself; the calendar where a stock's zone is not known;
+- `request.security_lower_tf()` of a tuple whose size only its values could tell, on a dataset without bars;
+- `str.format_time()` in a zone other than UTC, fixed offsets and Taipei (it has names of its own);
+- as before: §M14.2, but for what is listed above.
+
+### M15.3 Decisions made on the way
+
+- **The feed makes the bars.** Renko, Kagi, adjusted prices are datasets of the host
+  (`pine-tickers.ts`), for Rust as for JavaScript; the engine reads the ticker's text only for what the
+  rules of alignment and the script see. `market.cjs` answers with the site's own files.
+- **A site's values and their place are two things.** One site with gaps on one bar and without on the
+  next has one run on the requested bars (one read, as the JavaScript engine's cache) and two ways to
+  line it up.
+- **`limited`**: candles need no slice, but on the caller's own last bars the JavaScript engine runs the
+  script for them (R66), so such a site gets a second plan, compiled only where a declaration or an
+  argument can limit it.
+- **The static rules follow the engine's reading, not Pine's**: which call is "local", what is a series,
+  is decided as `pine-request-rules.ts` does, names and all (R69).
+- **Computed arguments are checked after the ticker and the timeframe**, as they come in the bundle.
+- **`Intl`'s offsets, not the zone database's.** The table is read off the Node that runs the tools
+  (rules 2024b). The server's Node is newer (2026e: Morocco, Paraguay, Bogotá, `CST6CDT` and its like,
+  Coyhaique), so the image is built with a table of its own (`Dockerfile`, `pine-zones`);
+  `zones.mjs --check` says whether a Node agrees with a table.
+
+### M15.4 A fault of phase C, corrected
+
+`r = f(close)`, read with a history (`r[3]`) only in a function that makes a request: the slice
+gave na for it. A function takes such a global along when it is entered (`capture`), and no
+expression names it, so `discard_results` (§M14.3, "a request nobody reads") took `f`'s
+result for one that nothing reads. **The engine in production has it** (the sources of `decc4a23`): with
+`f(x) => x * 2`, `r = f(close)`, `g(tf) => request.security(syminfo.tickerid, tf, r[3] + ta.cum(1))`,
+`plot(g("60"))` is na instead of a number. Found by `gen-m3d.mjs` seed 10103 script 208; `m3d-cases.txt`
+f06, f07. The scripts that were moved to Rust had been compared stock by stock first; one written since
+may meet it.
+
+### M15.5 Checked
+
+Against the server variant of `96085b01`, with the executable `64025dc72146e907`; the table with every
+number and seed is the last section of `tools/README.md`. In short: 3,380 scripts of `gen-m3d.mjs` on
+two or four charts, 4,883 of `grid-m3d.mjs` on five, 3,275 of `grid-m3.mjs`, 500 of each generator of
+phases A to C, 1,400 and (on 7,859 bars) 700 of the M2 ones, the corpus of 339 and all of `testdata/`
+(799 of its 1,237 v6 scripts are taken, 621 before), 131 scripts about the limit, 583 zones; L3 on
+19,321 slices: **0 different** in what a run gives or reads. One slice differs in the number of an
+internal variable, as it does with the engine in production.
+
+What each kind of check found that the others had not:
+
+- **`gen-m3d.mjs`** (its first 500 scripts with a second seed): R56 and §M15.4. Its odd scripts are those of
+  the earlier generators with other tickers, gaps and arrays put in: both faults came from these, not
+  from the ones written for this phase.
+- **Matrices**: R64 (6 of 2,268), the hole and the first bar with every pair of timeframes.
+- **The corpus**: the default of a computed argument, R62's reach, `timenow` in the tool itself.
+- **Hand probes** decided R57–R61 and R65–R70 before the code was written.
+
+Not compared: what the site's feed makes of real prices for a price chart (the synthetic market is
+answered with the site's own files); TradingView itself.
+
+### M15.6 Speed
+
+No slower: the executables from before (`1b52a98c48b46634`) and after by turns, `bench-m3.mjs --nested`,
+60, 240 and 500 days: 242 and 258 before, 220 and 228 after; 684 and 681, 736 and 650; 731 and 751, 717
+and 793 ms; `--rule 1`: 510 and 496. The one thing that takes time of its own is the list of zones, read
+when a script first names one that is not UTC or Taipei.

@@ -69,6 +69,13 @@ impl SymbolInfo {
         self.fields.get(field).cloned()
     }
 
+    /// The symbol with another value of a field.
+    pub fn with(&self, field: &str, value: Value) -> SymbolInfo {
+        let mut fields = self.fields.clone();
+        fields.insert(field.to_string(), value);
+        SymbolInfo { fields }
+    }
+
     fn number(&self, field: &str) -> Option<f64> {
         self.fields.get(field).and_then(Value::as_num)
     }

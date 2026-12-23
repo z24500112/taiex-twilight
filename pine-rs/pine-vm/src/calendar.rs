@@ -4,8 +4,11 @@
 //! `dayofmonth`, `hour`, ... and the functions of the same names.
 //!
 //! The bundle asks `Intl` for every zone but UTC and `UTC±h[:mm]`; modelled
-//! here for `Asia/Taipei`, with the changes of its offset as `Intl` gives
-//! them.
+//! here with the changes of the offsets as `Intl` gives them: `Asia/Taipei`'s
+//! at any time, the others' from 1890 to 2040 (`zones.txt`, written by
+//! `pine-rs/tools/zones.mjs`).
+
+use std::sync::OnceLock;
 
 /// The changes of Taipei's offset: the instant (seconds) from which the
 /// minutes hold; +08:06 before the first.
@@ -61,6 +64,81 @@ pub fn taipei_offset(time: f64) -> f64 {
     minutes * 60_000.0
 }
 
+/// Zones that are alike, and their offsets.
+struct Alike {
+    names: &'static str,
+    text: &'static str,
+    /// The first offset, and the changes: from which second on, the offset
+    /// (seconds).
+    changes: OnceLock<(f64, Vec<(f64, f64)>)>,
+}
+
+/// 1890-01-01 and 2040-01-01 (seconds), between which `zones.txt` holds.
+const ZONES_FROM: f64 = -2_524_521_600.0;
+const ZONES_TO: f64 = 2_208_988_800.0;
+
+fn zones() -> &'static [Alike] {
+    static ZONES: OnceLock<Vec<Alike>> = OnceLock::new();
+    ZONES.get_or_init(|| {
+        let lines = include_str!("zones.txt").lines();
+        let parts = lines.filter_map(|l| l.split_once(' '));
+        let zones = parts.filter(|(names, _)| *names != "#");
+        let alike = |(names, text)| Alike {
+            names,
+            text,
+            changes: OnceLock::new(),
+        };
+        zones.map(alike).collect()
+    })
+}
+
+impl Alike {
+    fn offset(&self, seconds: f64) -> f64 {
+        let (first, changes) = self.changes.get_or_init(|| {
+            let number = |s: &str| i64::from_str_radix(s, 36).expect("a table of zones") as f64;
+            let mut numbers = self.text.split(' ').map(number);
+            let first = numbers.next().expect("an offset");
+            let (mut at, mut changes) = (ZONES_FROM, Vec::new());
+            while let (Some(since), Some(offset)) = (numbers.next(), numbers.next()) {
+                at += since;
+                changes.push((at, offset));
+            }
+            (first, changes)
+        });
+        match changes.partition_point(|(from, _)| *from <= seconds) {
+            0 => *first,
+            i => changes[i - 1].1,
+        }
+    }
+}
+
+/// The zone of an IANA name, whose case does not count.
+pub fn named(name: &str) -> Zone {
+    if name.eq_ignore_ascii_case("Asia/Taipei") {
+        return Zone::Taipei;
+    }
+    let is = |z: &Alike| z.names.split(',').any(|n| n.eq_ignore_ascii_case(name));
+    match zones().iter().position(is) {
+        Some(i) => Zone::Named(i as u16),
+        None => Zone::Unknown,
+    }
+}
+
+/// The offset (milliseconds) of a zone at an instant; `None` where it is not
+/// modelled.
+pub fn offset(zone: Zone, time: f64) -> Option<f64> {
+    match zone {
+        Zone::Fixed(offset) => Some(offset),
+        Zone::Taipei => Some(taipei_offset(time)),
+        Zone::Named(i) => {
+            let seconds = time / 1000.0;
+            let known = (ZONES_FROM..ZONES_TO).contains(&seconds);
+            known.then(|| zones()[usize::from(i)].offset(seconds) * 1000.0)
+        }
+        Zone::Invalid | Zone::Unknown => None,
+    }
+}
+
 const DAY: f64 = 86_400_000.0;
 /// 0001-01-01T00:00:00Z.
 const YEAR_ONE: f64 = -62_135_596_800_000.0;
@@ -70,6 +148,8 @@ pub enum Zone {
     /// An offset in milliseconds (UTC, `UTC+8`).
     Fixed(f64),
     Taipei,
+    /// A line of `zones.txt`.
+    Named(u16),
     /// No such zone (`Ll` falls back to UTC, `timestamp()` refuses it).
     Invalid,
     /// Resolved by `Intl`: not modelled.
@@ -82,9 +162,6 @@ pub fn zone(name: &str) -> Zone {
     let r = crate::value::js_trim(name);
     if matches!(r, "UTC" | "GMT" | "Etc/UTC") {
         return Zone::Fixed(0.0);
-    }
-    if r == "Asia/Taipei" {
-        return Zone::Taipei;
     }
     let upper = r.to_ascii_uppercase();
     let fixed = || {
@@ -107,7 +184,11 @@ pub fn zone(name: &str) -> Zone {
         let (h, m): (f64, f64) = (h.parse().ok()?, m.parse().ok()?);
         Some(Zone::Fixed(sign * (h * 60.0 + m) * 60_000.0))
     };
-    fixed().unwrap_or(Zone::Unknown)
+    // `Intl` gets the name as it is written: with a space it knows none.
+    fixed().unwrap_or_else(|| match r == name {
+        true => named(name),
+        false => Zone::Invalid,
+    })
 }
 
 /// The fields of an instant (`{year, month, day, hour, minute, second,
@@ -128,9 +209,8 @@ pub struct Fields {
 pub fn fields(time: f64, zone: Zone) -> Option<Fields> {
     let local = match zone {
         Zone::Fixed(offset) => time + offset,
-        Zone::Taipei => time + taipei_offset(time),
         Zone::Invalid => time,
-        Zone::Unknown => return None,
+        zone => time + offset(zone, time)?,
     };
     // `new Date(t)` truncates and holds ±8.64e15.
     let local = local.trunc();
@@ -282,6 +362,7 @@ mod tests {
         assert_eq!(zone("UTC-3:30"), Zone::Fixed(-12_600_000.0));
         assert_eq!(zone(" gmt+8"), Zone::Fixed(28_800_000.0));
         assert_eq!(zone("GMT+0530"), Zone::Unknown);
-        assert_eq!(zone("America/New_York"), Zone::Unknown);
+        assert_eq!(zone("America/New_Amsterdam"), Zone::Unknown);
+        assert_eq!(zone(" Asia/Taipei"), Zone::Invalid);
     }
 }
