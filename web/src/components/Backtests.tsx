@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { api, post, fmt, pct, labels, type Row } from '../api'
 import { publicText } from '../display'
 import { tone } from '../theme-colors'
@@ -60,7 +60,7 @@ function Metric({ label, note, value, sub, kind = '' }: { label: string; note: s
  * its drawdown, the months, each round trip, the positions left open and
  * why orders were not filled.
  */
-export function Backtests({ initialID, openStock, onStrategy }: { initialID?: number; openStock: (symbol: string, date: string) => void; onStrategy: (id: number) => void }) {
+export function Backtests({ initialID, reveal = false, onRevealed, openStock, onStrategy }: { initialID?: number; reveal?: boolean; onRevealed?: () => void; openStock: (symbol: string, date: string) => void; onStrategy: (id: number) => void }) {
   const [page, setPage] = useState(1), [selected, setSelected] = useState(initialID || 0), [compare, setCompare] = useState<number[]>([]), [comparisonRows, setComparisonRows] = useState<Row[]>([])
   const list = useResource(`/backtests?page=${page}`, 8000)
   // 我的回測 or 他人分享: what other members share, with their comments.
@@ -112,11 +112,11 @@ export function Backtests({ initialID, openStock, onStrategy }: { initialID?: nu
           <td className={tint(p.annual_return)}>{signed(p.annual_return)}</td><td className="down">{pct(p.max_drawdown)}</td><td>{fmt(p.sharpe, 2)}</td>
           <td>{pct(p.win_rate)}</td><td>{fmt(p.profit_factor, 2)}</td><td>{fmt(p.closed_trades)}</td><td>{p.complete ? '完整' : '未完成／資料阻塞'}</td></tr> })}</tbody>
     </table></div></section>}
-    {selected > 0 && <BacktestResult id={selected} openStock={openStock} onStrategy={onStrategy} onShared={() => { void list.reload(); void shared.reload() }} />}
+    {selected > 0 && <BacktestResult id={selected} reveal={reveal && selected === initialID} onRevealed={onRevealed} openStock={openStock} onStrategy={onStrategy} onShared={() => { void list.reload(); void shared.reload() }} />}
   </>
 }
 
-function BacktestResult({ id, openStock, onStrategy, onShared }: { id: number; openStock: (symbol: string, date: string) => void; onStrategy: (id: number) => void; onShared: () => void }) {
+function BacktestResult({ id, reveal, onRevealed, openStock, onStrategy, onShared }: { id: number; reveal: boolean; onRevealed?: () => void; openStock: (symbol: string, date: string) => void; onStrategy: (id: number) => void; onShared: () => void }) {
   const canManage = useManageData()
   const detail = useResource(`/backtests/${id}`, 8000)
   const done = ['completed', 'completed_with_errors'].includes(detail.data?.state)
@@ -128,13 +128,22 @@ function BacktestResult({ id, openStock, onStrategy, onShared }: { id: number; o
     for (const t of [...(a?.round_trips || []), ...(a?.open_positions || [])]) if (t.name) out[t.symbol] = t.name
     return out
   }, [a])
+  // A notification leads to the result, under the list (user, 2026-12-23): in
+  // view once its analysis has given the page its height.
+  const section = useRef<HTMLElement>(null)
+  const drawn = !!d && (!d.result || !!analysis.data || !!analysis.error)
+  useEffect(() => {
+    if (!reveal || !drawn) return
+    const frame = requestAnimationFrame(() => { section.current?.scrollIntoView({ block: 'start' }); onRevealed?.() })
+    return () => cancelAnimationFrame(frame)
+  }, [reveal, drawn])
   if (detail.error) return <p className="notice error">{detail.error}</p>
   if (!d) return <section className="panel"><p className="panel-body" role="status">載入回測…</p></section>
   const taiex = a?.benchmarks?.find((b: Row) => b.symbol === 'TAIEX'), tpex = a?.benchmarks?.find((b: Row) => b.symbol === 'TPEx')
   const stats: Row = a?.trades || {}, dd: Row = a?.drawdown || {}
   const unrealized = (a?.open_positions || []).reduce((sum: number, p: Row) => sum + p.profit, 0)
   const pf = d.preflight
-  return <section className="panel backtest-result" aria-label={`回測 #${id}`}>
+  return <section ref={section} className="panel backtest-result" aria-label={`回測 #${id}`}>
     <header className="backtest-head">
       <div>
         <h2>{d.name} · 版本{d.version}{d.strategy_deleted && <small className="quiet-label">（策略已刪除）</small>}</h2>

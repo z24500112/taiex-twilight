@@ -12,6 +12,7 @@ import (
 	"testing"
 
 	"github.com/xuri/excelize/v2"
+	"twstock/internal/screenexport"
 )
 
 // The 當沖 list: a three-session turnover above 4% admits a stock; the
@@ -105,8 +106,8 @@ SELECT avg(c),stddev_pop(c),(SELECT c FROM w ORDER BY date DESC LIMIT 1) FROM w`
 		return w
 	}
 	var table struct {
-		Columns []screeningColumn `json:"columns"`
-		Items   []map[string]any  `json:"items"`
+		Columns []screenexport.Column `json:"columns"`
+		Items   []map[string]any      `json:"items"`
 	}
 	w := export("side=long&format=json")
 	if w.Code != 200 || w.Header().Get("Content-Disposition") != `attachment; filename="daytrade-2026-11-06-long.json"` {

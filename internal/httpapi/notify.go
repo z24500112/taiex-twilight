@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -351,18 +352,24 @@ func (s *Server) notifyTest(w http.ResponseWriter, r *http.Request) {
 	s.notifyDeliveryJSONOut(ctx, w, 200, u.ID, d.ID)
 }
 
-// notifyTasks are the member's choices for 任務完成通知.
+// notifyTasks are the member's choices of 任務通知, by the kind of task.
 func (s *Server) notifyTasks(w http.ResponseWriter, r *http.Request) {
-	t, err := notify.LoadTaskSettings(r.Context(), s.S, user(r).ID)
+	t, err := notify.LoadTaskChoices(r.Context(), s.S, user(r).ID)
 	if err != nil {
 		s.dbError(w, err)
 		return
 	}
-	write(w, 200, t)
+	write(w, 200, map[string]any{"tasks": t})
 }
 
-func (s *Server) notifyTasksSave(w http.ResponseWriter, r *http.Request) {
-	var in notify.TaskSettings
+// notifyTaskSave keeps one kind's choice.
+func (s *Server) notifyTaskSave(w http.ResponseWriter, r *http.Request) {
+	kind := r.PathValue("kind")
+	if !slices.Contains(notify.TaskKinds, kind) {
+		fail(w, 404, "不支援的任務類型")
+		return
+	}
+	var in notify.TaskChoice
 	if !decode(w, r, &in) {
 		return
 	}
@@ -371,7 +378,7 @@ func (s *Server) notifyTasksSave(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, err.Error())
 		return
 	}
-	if err = notify.SaveTaskSettings(r.Context(), s.S, user(r).ID, t); err != nil {
+	if err = notify.SaveTaskChoice(r.Context(), s.S, user(r).ID, kind, t); err != nil {
 		s.dbError(w, err)
 		return
 	}

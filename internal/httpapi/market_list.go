@@ -14,6 +14,7 @@ import (
 
 	"github.com/xuri/excelize/v2"
 	"twstock/internal/research"
+	"twstock/internal/screenexport"
 	"twstock/internal/valuation"
 )
 
@@ -331,9 +332,9 @@ func (s *Server) marketListExport(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	columns := marketExportColumns(m.date)
-	header := make([]screeningColumn, len(columns))
+	header := make([]screenexport.Column, len(columns))
 	for i, c := range columns {
-		header[i] = screeningColumn{Key: c.key, Label: c.label}
+		header[i] = screenexport.Column{Key: c.key, Label: c.label}
 	}
 	var rows iter.Seq2[map[string]any, error] = func(yield func(map[string]any, error) bool) {
 		for _, item := range items {
@@ -356,11 +357,11 @@ func (s *Server) marketListExport(w http.ResponseWriter, r *http.Request) {
 	output := bufio.NewWriter(file)
 	switch format {
 	case "csv":
-		err = writeScreeningCSV(output, header, rows)
+		err = screenexport.WriteCSV(output, header, rows)
 	case "xlsx":
-		err = writeScreeningXLSX(output, header, rows)
+		err = screenexport.WriteXLSX(output, header, rows)
 	case "json":
-		err = writeScreeningJSON(output, header, rows)
+		err = screenexport.WriteJSON(output, header, rows)
 	}
 	if errors.Is(err, excelize.ErrMaxRows) {
 		fail(w, 422, "資料超過單張 Excel 工作表容量，請選擇 CSV 或 JSON")

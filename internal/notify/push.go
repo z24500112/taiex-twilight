@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"net/url"
 	"strconv"
 	"sync"
@@ -106,6 +107,9 @@ type Delivery struct {
 	Only int64 `json:"-"`
 	// Task is the finished task it tells about (任務完成通知).
 	Task *TaskRef `json:"task,omitempty"`
+	// File makes the file a Telegram or Discord message brings; it is only
+	// asked for when the member has one of those. nil without an error: none.
+	File func(context.Context) (*Attachment, error) `json:"-"`
 }
 
 // DeviceResult is how one browser, Telegram chat or Discord webhook took a
@@ -118,7 +122,13 @@ type DeviceResult struct {
 	Status       int    `json:"status,omitempty"`
 	OK           bool   `json:"ok"`
 	Error        string `json:"error,omitempty"`
+	// File: the message brought its file. FileError is why it did not.
+	File      bool   `json:"file,omitempty"`
+	FileError string `json:"file_error,omitempty"`
 }
+
+// payloadBody keeps a push within the 4 KB a push service takes.
+const payloadBody = 400
 
 // payload is what the service worker reads (web/public/notify-sw.js).
 type payload struct {
@@ -203,16 +213,27 @@ func Deliver(ctx context.Context, s *store.Store, sender *webpush.Sender, messen
 		// Each task keeps its own toast.
 		tag, topic, ttl = "notify-task-"+strconv.FormatInt(d.ID, 10), "task"+strconv.FormatInt(d.ID, 10), taskTTL
 	}
-	body, _ := json.Marshal(payload{Title: d.Title, Body: d.Body, URL: "/?notify_delivery=" + strconv.FormatInt(d.ID, 10), Tag: tag, Delivery: d.ID})
+	body, _ := json.Marshal(payload{Title: d.Title, Body: cut(d.Body, payloadBody), URL: "/?notify_delivery=" + strconv.FormatInt(d.ID, 10), Tag: tag, Delivery: d.ID})
 	results := make([]DeviceResult, len(devices)+len(channels))
 	var wg sync.WaitGroup
 	if len(channels) > 0 {
 		text := TextOf(d, messenger.Origin)
+		var file *Attachment
+		if d.File != nil {
+			var err error
+			if file, err = d.File(ctx); err != nil {
+				log.Printf("notify: file of delivery %d: %v", d.ID, err)
+				text.Note = "Excel 檔案沒有附上，請到網站下載。"
+				if errors.Is(err, ErrLargeFile) {
+					text.Note = "Excel 檔案太大，沒有附上，請到網站下載。"
+				}
+			}
+		}
 		for i, c := range channels {
 			wg.Add(1)
 			go func() {
 				defer wg.Done()
-				results[len(devices)+i] = messenger.send(ctx, s, c, text)
+				results[len(devices)+i] = messenger.send(ctx, s, c, text, file)
 			}()
 		}
 	}

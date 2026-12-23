@@ -15,7 +15,7 @@ export type NotifyHit = {symbol:string;name:string;close?:number;change_rate?:nu
   operands?:{operand:Operand;value:unknown;unit?:string}[]}
 export type NotifyDelivery = {id:number;rule_id:number|null;rule_name:string;date:string;data_at:string|null;title:string;body:string
   count:number;sent:number;failed:number;created_at:string;read_at?:string|null;symbols?:NotifyHit[];task?:NotifyTask|null
-  results?:{subscription?:number;channel?:number;kind?:NotifyKind;label:string;status?:number;ok:boolean;error?:string}[]}
+  results?:{subscription?:number;channel?:number;kind?:NotifyKind;label:string;status?:number;ok:boolean;error?:string;file?:boolean;file_error?:string}[]}
 export type NotifyDevice = {id:number;endpoint:string;label:string;created_at:string;updated_at:string;last_success_at:string|null
   failures:number;last_error:string;disabled_at:string|null}
 /** A Telegram chat (through the site's bot or the member's own) or a Discord webhook. */
@@ -23,19 +23,33 @@ export type NotifyChannel = {id:number;kind:'telegram'|'discord';via:''|'site'|'
   last_success_at:string|null;failures:number;last_error:string;disabled_at:string|null}
 export type ChannelList = {items:NotifyChannel[];limit:number;site_bot:{available:boolean;username?:string};link_minutes:number;list_max:number}
 
-// 任務完成通知 (user, 2026-12-23): the member's own tasks, told about when they end.
-export type TaskKind = 'screening'|'backtest'|'pine_notify'
-/** Where a finished task's result is: a run, a Pine 腳本通知's with its rule. */
-export type NotifyTask = {kind:TaskKind;run:number;rule?:number;failed?:boolean}
-export type TaskSettings = {kinds:TaskKind[];channels:NotifyKind[];min_seconds:number}
+// 任務通知 (user, 2026-12-23): the member's own tasks, told about when they
+// start and when they end, and each evening's 處置股推論.
+export type TaskKind = 'screening'|'backtest'|'pine_notify'|'disposition'
+/** Where a task's result is: a run, a Pine 腳本通知's with its rule. `stage` is
+ *  'started' for one that begins, and 'skipped' for a day a 選股範本 that runs
+ *  by itself (`screener`) went without a run, when `run` is 0. */
+export type NotifyTask = {kind:TaskKind;run:number;rule?:number;failed?:boolean;stage?:'started'|'skipped';screener?:number}
+export type TaskChoice = {start:boolean;end:boolean;channels:NotifyKind[];min_seconds:number;watch_only:boolean}
+export type TaskChoices = {tasks:Record<TaskKind,TaskChoice>}
 export const taskKinds:{kind:TaskKind;label:string;hint:string}[] = [
-  {kind:'screening',label:'快速選股',hint:'符合幾檔與前三檔'},
+  {kind:'screening',label:'快速選股',hint:'你自己按「開始選股」與二次篩選。完成時附上符合股票的 Excel（Telegram、Discord）'},
   {kind:'backtest',label:'策略回測',hint:'總報酬、勝率、最大回落與交易筆數'},
-  {kind:'pine_notify',label:'Pine 腳本通知',hint:'符合幾檔、有幾檔計算失敗'}]
+  {kind:'pine_notify',label:'Pine 腳本通知',hint:'每天傍晚自動執行的，和你自己按執行或試算的，都包含在內'},
+  {kind:'disposition',label:'處置股推論',hint:'每天晚上交易所名單公布、行情與籌碼到齊後，推播下一個交易日可能進入處置的股票；名單之後有變動會再通知'},
+]
 export const taskLabel = (kind:TaskKind) => taskKinds.find(t=>t.kind===kind)?.label??'任務'
-export const taskWaits:[number,string][] = [[0,'每次都通知'],[30,'30 秒以上才通知'],[60,'1 分鐘以上才通知'],[300,'5 分鐘以上才通知']]
+export const taskWaits:[number,string][] = [[0,'每次都通知'],[30,'執行 30 秒以上'],[60,'執行 1 分鐘以上'],[300,'執行 5 分鐘以上']]
+/** Whether a kind's choice tells the member anything. */
+export const taskOn = (c:TaskChoice) => c.start||c.end
+/** What a task's notification opens. */
+export const taskAction = (t:NotifyTask) => t.kind==='disposition'?'看名單':t.stage==='started'?'看進度':t.stage==='skipped'?'看範本':t.failed?'看原因':'看結果'
+/** The Excel of a finished 快速選股's matched stocks, or '' for any other task. */
+export const taskExcel = (t:NotifyTask) => t.kind==='screening'&&t.run&&!t.failed&&!t.stage?`/api/v1/screening-runs/${t.run}/export?format=xlsx&status=matched&scope=range`:''
 /** What a delivery is about, for the lists: a rule, a finished task or a test. */
 export function deliverySource(d:Pick<NotifyDelivery,'rule_id'|'rule_name'|'task'>):string {
+  if (d.task?.kind==='disposition') return '處置股推論'
+  if (d.task?.stage) return d.task.stage==='skipped'?'自動選股沒有執行':(d.task.screener?'自動選股':taskLabel(d.task.kind))+'開始'
   return d.task?`${taskLabel(d.task.kind)}${d.task.failed?'沒有完成':'完成'}`:d.rule_id?`規則「${d.rule_name}」`:'測試通知'
 }
 

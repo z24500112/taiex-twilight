@@ -15,6 +15,9 @@ import { ScreeningDetailDialog, type ScreeningSelection } from './ScreeningDetai
 import { ScreeningRefineDialog, splitRefinement, type RefineSource } from './ScreeningRefineDialog'
 import { ScreeningWatchDialog, type ScreeningWatchSource } from './ScreeningWatchDialog'
 import { ScreeningHistory } from './ScreeningHistory'
+import {ScreeningAuto} from './ScreeningAuto'
+import {sameDefinition} from '../screening-auto'
+import type {NotifyTask} from '../notifications'
 import './Screeners.css'
 import { EChart } from './EChart'
 import { tone } from '../theme-colors'
@@ -44,7 +47,10 @@ function useLineage(run:number,parent?:number){
 }
 function wire(d:Row){const {_prefilled,...definition}=d;return {...definition,condition:clean(d.condition)}}
 const display=formatConditionValue
-export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:string,date:string,hornLookback?:60|120)=>void;notify:(s:string)=>void;onStrategy:(id:number)=>void}){
+/** `task` is what a notification led here for (user, 2026-12-23): a run, whose
+ *  result is brought into view, or a 選股範本 that did not run by itself;
+ *  `onTask` tells that it is shown. */
+export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{openStock:(symbol:string,date:string,hornLookback?:60|120)=>void;notify:(s:string)=>void;onStrategy:(id:number)=>void;onMethods:()=>void;task:NotifyTask|null;onTask:()=>void}){
  const canManage=useManageData(),administrator=useIsAdministrator()
  const [ready,readyDialog]=useReadiness()
  const catalog=useResource('/rule-fields'),templates=useResource('/screeners'),strategies=useResource('/strategies')
@@ -80,6 +86,21 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const results=useResource(run&&resultDate?`/screening-runs/${run}/results?`+new URLSearchParams({date:resultDate,status,page:String(page),page_size:String(size),sort,direction}):null,dayComplete?0:2500)
  useEffect(()=>{if(catalog.data?.screening_defaults&&!d)load(catalog.data.screening_defaults,true)},[catalog.data])
  const load=(value:Row,prefilled=false)=>{setD({...editable(value),_prefilled:prefilled});setSymbolText((value.symbols||[]).join(', '))}
+ // The result a notification leads to is under the editor: it is brought into
+ // view once its first rows are there, when the page has its height.
+ useEffect(()=>{
+   if(task?.kind!=='screening'||!task.run||run!==task.run||!d||!(results.data||results.error||progress.error))return
+   const frame=requestAnimationFrame(()=>{setOpened(n=>n+1);onTask()})
+   return ()=>cancelAnimationFrame(frame)
+ },[task,run,!!d,!!results.data,results.error,progress.error])
+ // A 選股範本 that could not run by itself opens in the editor.
+ useEffect(()=>{
+   if(task?.kind!=='screening'||task.run||!d||!templates.data)return
+   const t=templates.data.items.find((s:Row)=>s.id===task.screener)
+   if(t){setId(t.id);setName(t.name);load(t.definition)}
+   else if(task.screener)notify('這個選股範本已經刪除')
+   onTask()
+ },[task,!!d,templates.data])
  // A position's fields (持有報酬率…) need a held stock: a strategy's take-profit and stop-loss conditions only.
  const fields:Row[]=(catalog.data?.items||[]).map((f:Row)=>f.position?{...f,disabled:true}:f)
  const act=async(f:()=>Promise<void>)=>{setBusy(true);setMessage('');try{await f()}catch(e){setMessage((e as Error).message);if(d?.watch_group_ids)groups.reload()}finally{setBusy(false)}}
@@ -180,6 +201,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const save=(copy=false)=>act(async()=>{const r=await post(id&&!copy?`/screeners/${id}`:'/screeners',{name,definition:wire(d)},id&&!copy?'PUT':'POST');setId(r.id);templates.reload();setMessage('選股範本已保存')})
  const fresh=()=>{setId(0);setName('新的選股範本');setDateMode('latest');load(catalog.data.screening_defaults,true)}
  const current:Row|undefined=templates.data?.items?.find((s:Row)=>s.id===id)
+ const unsaved=!!current&&(name!==current.name||!sameDefinition(wire(d),wire(editable(current.definition))))
  // Another member's template, as 他人分享 shows it.
  const sharedSummary=(item:Row)=>{const x=item.definition||{};return <>
    <p>市場：{(x.markets||[]).map((m:string)=>labels[m]||m).join('、')||'—'}{x.include_etf?'，含 ETF':''}</p>
@@ -195,7 +217,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
  const state=progress.data?.state as string|undefined
  const running=!!state&&!['completed','completed_with_errors'].includes(state)
  const statusCounts:[string,string][]=[['matched','符合'],['unmatched','未符合'],['unknown','未知'],['','全部']]
- return <>{modes}<div className="strategy-layout screener-layout"><aside className="strategy-list panel"><button onClick={fresh}>＋新增選股範本</button>{templates.data?.items?.map((s:Row)=><button key={s.id} className={id===s.id?'selected':''} onClick={()=>{setId(s.id);setName(s.name);load(s.definition)}}>{s.name}{s.shared_at&&<span className="shared-tag">已分享</span>}</button>)}
+ return <>{modes}<div className="strategy-layout screener-layout"><aside className="strategy-list panel"><button onClick={fresh}>＋新增選股範本</button>{templates.data?.items?.map((s:Row)=><button key={s.id} className={id===s.id?'selected':''} onClick={()=>{setId(s.id);setName(s.name);load(s.definition)}}>{s.name}{s.shared_at&&<span className="shared-tag">已分享</span>}{s.auto&&<span className="screener-auto-tag">自動</span>}</button>)}
  <SharedButton kind="screeners" noun="範本" summary={sharedSummary} onCopied={(copy,copied)=>act(async()=>{const t=await api<Row>(`/screeners/${copy}`);setId(t.id);setName(t.name);load(t.definition);templates.reload();setMessage(`已複製「${copied}」到你的選股範本`)})}/></aside><section className="screener-editor panel" ref={editor} tabIndex={-1} aria-label="選股條件編輯器">
  <div className="screener-head">
    <label className="screener-name">範本名稱<input value={name} maxLength={100} onChange={e=>setName(e.target.value)}/></label>
@@ -217,6 +239,7 @@ export function Screeners({openStock,notify,onStrategy}:{openStock:(symbol:strin
      {dateMode==='range'&&<><label>選股起日<input type="date" value={start} max={end||today()} onChange={e=>setStart(e.target.value)}/></label>
      <label>選股迄日<input type="date" value={end} min={start} max={today()} onChange={e=>setEnd(e.target.value)}/></label></>}
    </div>
+   <ScreeningAuto key={id} template={current?id:0} revision={String(current?.updated_at||'')} latest={dateMode==='latest'} dirty={unsaved} onChanged={templates.reload} onMethods={onMethods} onOpenRun={next=>{selectRun(next);setOpened(n=>n+1)}}/>
  </ScreenerStep>
  <ScreenerStep n={2} title="股票範圍" note={scopeText+(d.capital_tiers?.length?` · 股本 ${d.capital_tiers.length} 級`:'')+(d.symbols?.length?` · 指定 ${d.symbols.length} 檔`:'')}>
    <div className="screener-scope-row"><span className="screener-row-label">市場</span><div className="condition-scope">{['twse','tpex','emerging'].map(m=><label key={m}><input type="checkbox" checked={d.markets.includes(m)} onChange={e=>setD({...d,markets:e.target.checked?[...d.markets,m]:d.markets.filter((x:string)=>x!==m)})}/>{labels[m]}</label>)}<label><input type="checkbox" checked={d.include_etf||false} onChange={e=>setD({...d,include_etf:e.target.checked})}/>包含 ETF</label></div></div>

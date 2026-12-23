@@ -26,6 +26,8 @@ type chatStandIn struct {
 	hooks    map[string][]map[string]any
 	blocked  map[string]bool
 	deadHook string
+	// refuseFiles, when set, is how both answer a message with a file.
+	refuseFiles int
 	// onUpdates, when set, adds updates a bot reads (the site preview's
 	// member pressing 開始 at once).
 	onUpdates func(token string) []map[string]any
@@ -35,8 +37,25 @@ func (c *chatStandIn) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	body := map[string]any{}
-	raw, _ := io.ReadAll(r.Body)
-	_ = json.Unmarshal(raw, &body)
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "multipart/form-data") {
+		// A file: its name and bytes beside the message's own fields.
+		_ = r.ParseMultipartForm(32 << 20)
+		for k, v := range r.MultipartForm.Value {
+			body[k] = v[0]
+		}
+		if raw, ok := body["payload_json"].(string); ok {
+			delete(body, "payload_json")
+			_ = json.Unmarshal([]byte(raw), &body)
+		}
+		for field, files := range r.MultipartForm.File {
+			file, _ := files[0].Open()
+			data, _ := io.ReadAll(file)
+			body["file_field"], body["file_name"], body["file_type"], body["file"] = field, files[0].Filename, files[0].Header.Get("Content-Type"), data
+		}
+	} else {
+		raw, _ := io.ReadAll(r.Body)
+		_ = json.Unmarshal(raw, &body)
+	}
 	answer := func(status int, v any) {
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(status)
@@ -49,6 +68,10 @@ func (c *chatStandIn) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 		if r.Method == http.MethodGet {
 			answer(200, map[string]any{"name": "股票頻道", "channel_id": "1"})
+			return
+		}
+		if body["file"] != nil && c.refuseFiles != 0 {
+			answer(c.refuseFiles, map[string]any{"message": "Request entity too large", "code": 40005})
 			return
 		}
 		c.hooks[r.URL.Path] = append(c.hooks[r.URL.Path], body)
@@ -80,7 +103,11 @@ func (c *chatStandIn) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		answer(200, map[string]any{"ok": true, "result": out})
 	case "getChat":
 		answer(200, map[string]any{"ok": true, "result": map[string]any{"id": 8888, "type": "private", "first_name": "會員"}})
-	case "sendMessage":
+	case "sendMessage", "sendDocument":
+		if method == "sendDocument" && c.refuseFiles != 0 {
+			answer(c.refuseFiles, map[string]any{"ok": false, "error_code": c.refuseFiles, "description": "Request Entity Too Large"})
+			return
+		}
 		chat, ok := body["chat_id"].(string)
 		if !ok {
 			chat = jsonNumber(body["chat_id"].(float64))

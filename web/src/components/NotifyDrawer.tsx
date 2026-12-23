@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { fmt, post, timeText } from '../api'
 import { publicText } from '../display'
-import { deliverySource, type NotifyDelivery, type NotifyTask } from '../notifications'
+import { deliverySource, taskAction, type NotifyDelivery, type NotifyTask } from '../notifications'
 import { useResource } from './DataHooks'
 import './NotifyDrawer.css'
 
@@ -73,7 +73,7 @@ export function NotifyDrawer({ onClose, onOpen, onTask, onSettings, icon }: {
         <button type="button" onClick={() => open(d)}>
           <span className="notify-drawer-head"><b>{!d.read_at && <span className="notify-drawer-dot" role="img" aria-label="未讀"/>}{d.title || d.rule_name || '通知'}</b><time dateTime={d.created_at}>{timeText(d.created_at)}</time></span>
           {d.body && <span className="notify-drawer-body">{d.body}</span>}
-          <small>{deliverySource(d)}{d.rule_id ? ` · ${fmt(d.count)} 檔` : ''} · 送達 {fmt(d.sent)}／{fmt(d.sent + d.failed)} 個裝置</small>
+          <small>{deliverySource(d)}{d.rule_id ? ` · ${fmt(d.count)} 檔` : ''} · {d.sent + d.failed ? `送達 ${fmt(d.sent)}／${fmt(d.sent + d.failed)} 個裝置` : '沒有送出（選的通知方式都沒有啟用）'}{d.task && <b className="notify-drawer-go">{taskAction(d.task)} ›</b>}</small>
         </button>
       </li>)}</ol>
       <footer><button type="button" onClick={onSettings}>前往通知設定</button></footer>

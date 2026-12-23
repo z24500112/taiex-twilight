@@ -39,7 +39,7 @@ export function ScreeningHistory({current,fields,refresh,onOpen}:{current:number
           return <tr key={run.id} aria-current={run.id===current?'true':undefined}>
             <td><button type="button" className="link-button" aria-label={`開啟選股結果 #${run.id}`} onClick={()=>onOpen(run.id)}>#{run.id}</button>
               {run.id===current&&<small>目前查看</small>}</td>
-            <td className="screening-history-name"><span title={run.name||undefined}>{run.name||'—'}</span></td>
+            <td className="screening-history-name"><span title={run.name||undefined}>{run.name||'—'}</span>{run.auto&&<small className="screening-history-auto">自動選股</small>}</td>
             <td>{timeText(run.created_at)}</td>
             <td>{run.range_start?<>{run.range_start} ～ {run.range_end}<small>{fmt(run.days)} 個交易日</small></>:run.date}</td>
             <td><button type="button" className="screening-history-condition-button" aria-haspopup="dialog"

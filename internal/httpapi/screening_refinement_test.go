@@ -15,6 +15,7 @@ import (
 
 	"github.com/xuri/excelize/v2"
 	"twstock/internal/research"
+	"twstock/internal/screenexport"
 )
 
 func TestScreeningExportOperandLabels(t *testing.T) {
@@ -23,7 +24,7 @@ func TestScreeningExportOperandLabels(t *testing.T) {
 	long := research.Operand{Field: "sma", Period: 20, Lag: 1, Window: 3, Aggregate: "mean"}
 	d.Condition = research.Condition{Op: "gt", Left: short, Right: long}
 	d.Sort = short
-	cols := screeningColumns(d)
+	cols := screenexport.Columns(d)
 	if len(cols) != 13 || !strings.Contains(cols[10].Label, "5 期") || !strings.Contains(cols[11].Label, "最近 3 根平均 前 1 期") || !strings.Contains(cols[11].Label, "20 期）"+"（元）") {
 		t.Fatal(cols)
 	}
@@ -110,7 +111,7 @@ func TestScreeningRefinementAndDownloads(t *testing.T) {
 				t.Fatalf("download %s %s %v", filename, resp.Status, err)
 			}
 			if format == "json" {
-				var table screeningTable
+				var table screenexport.Table
 				if err = json.Unmarshal(data, &table); err != nil || len(table.Items) != count || len(table.Columns) != 13 {
 					t.Fatalf("json %v %d %d", err, len(table.Items), len(table.Columns))
 				}

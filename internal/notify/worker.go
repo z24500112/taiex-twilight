@@ -42,6 +42,10 @@ type Worker struct {
 	// rows are read once a day for each kind of rule.
 	day     string
 	loaders map[string]*loaderSet
+
+	arrivals arrivals
+	// graded is the day whose 處置股推論 was computed from all of its figures.
+	graded string
 }
 
 type loaderSet struct {
@@ -141,13 +145,28 @@ func (w *Worker) Run(ctx context.Context) error {
 	return nil
 }
 
-// watchTasks tells members about their finished tasks until ctx ends.
+// watchTasks tells members about their finished tasks, and starts the
+// screenings that run by themselves, until ctx ends.
 func (w *Worker) watchTasks(ctx context.Context) {
+	deliver := func(ctx context.Context, d Delivery) (Delivery, error) {
+		return Deliver(ctx, w.S, w.Sender, w.Messenger, d)
+	}
+	screened := time.Time{}
 	for ctx.Err() == nil {
-		if err := Tasks(ctx, w.S, func(ctx context.Context, d Delivery) (Delivery, error) {
-			return Deliver(ctx, w.S, w.Sender, w.Messenger, d)
-		}); err != nil && ctx.Err() == nil {
+		if err := Started(ctx, w.S, deliver); err != nil && ctx.Err() == nil {
+			log.Printf("notify: started tasks: %v", err)
+		}
+		if err := Tasks(ctx, w.S, deliver); err != nil && ctx.Err() == nil {
 			log.Printf("notify: tasks: %v", err)
+		}
+		if time.Since(screened) > 30*time.Second {
+			screened = time.Now()
+			if err := w.AutoScreens(ctx, w.now(), deliver); err != nil && ctx.Err() == nil {
+				log.Printf("notify: self-started screenings: %v", err)
+			}
+			if err := w.Dispositions(ctx, w.now(), deliver); err != nil && ctx.Err() == nil {
+				log.Printf("notify: 處置股推論: %v", err)
+			}
 		}
 		select {
 		case <-ctx.Done():
@@ -169,6 +188,9 @@ func Prune(ctx context.Context, s *store.Store) error {
 		return err
 	}
 	if _, err := s.DB.Exec(ctx, `DELETE FROM notify_deliveries WHERE date < current_date - 30`); err != nil {
+		return err
+	}
+	if _, err := s.DB.Exec(ctx, `DELETE FROM notify_disposition WHERE date < current_date - 30`); err != nil {
 		return err
 	}
 	// Longer than a task can still be found (taskWindow).

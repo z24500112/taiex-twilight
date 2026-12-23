@@ -106,23 +106,49 @@ func TestNotifyTasks(t *testing.T) {
 	}
 
 	// The page: what holds before a choice, a choice, and what it changes.
-	api := func(method string, body any, want int) map[string]any {
+	api := func(method, path string, body any, want int) map[string]any {
 		t.Helper()
-		status, out := otpHTTP(t, f.client, f.srv.URL, method, "/notify/tasks", body)
+		status, out := otpHTTP(t, f.client, f.srv.URL, method, "/notify/tasks"+path, body)
 		if status != want {
 			t.Fatal(status, out)
 		}
 		return out
 	}
-	if out := api("GET", nil, 200); !reflect.DeepEqual(out["kinds"], []any{"screening", "backtest", "pine_notify"}) || !reflect.DeepEqual(out["channels"], []any{"browser"}) || out["min_seconds"] != 30. {
-		t.Fatal(out)
+	choice := func(kind string) map[string]any {
+		return api("GET", "", nil, 200)["tasks"].(map[string]any)[kind].(map[string]any)
 	}
-	for _, bad := range []map[string]any{{"kinds": []string{"daily"}, "channels": []string{"browser"}, "min_seconds": 0}, {"kinds": []string{}, "channels": []string{}, "min_seconds": 0}, {"kinds": []string{}, "channels": []string{"browser"}, "min_seconds": 7}} {
-		api("PUT", bad, 400)
+	want := func(start, end bool, seconds float64, watch bool, channels ...any) map[string]any {
+		return map[string]any{"start": start, "end": end, "min_seconds": seconds, "watch_only": watch, "channels": channels}
 	}
-	api("PUT", map[string]any{"kinds": []string{"pine_notify", "screening"}, "channels": []string{"telegram", "browser"}, "min_seconds": 0}, 200)
-	if out := api("GET", nil, 200); !reflect.DeepEqual(out["kinds"], []any{"screening", "pine_notify"}) || !reflect.DeepEqual(out["channels"], []any{"browser", "telegram"}) {
-		t.Fatal(out)
+	for _, kind := range []string{"screening", "backtest", "pine_notify"} {
+		if got := choice(kind); !reflect.DeepEqual(got, want(false, true, 30, false, "browser")) {
+			t.Fatal(kind, got)
+		}
+	}
+	if got := choice("disposition"); !reflect.DeepEqual(got, want(false, false, 30, false, "browser")) {
+		t.Fatal(got)
+	}
+	// Before a choice, wherever the member can be reached.
+	f.sql(t, `INSERT INTO notify_channels(user_id,kind,via,label,target,hint,fingerprint) VALUES($1,'telegram','site','小明','5551','','a')`, uid)
+	if got := choice("screening"); !reflect.DeepEqual(got, want(false, true, 30, false, "telegram")) {
+		t.Fatal(got)
+	}
+	unset := run(job("screening", "completed", 45), "還沒選過", "")
+	if got := look(); len(got) != 1 || got[0].Task.Run != unset || !reflect.DeepEqual(got[0].Kinds, []string{"telegram"}) {
+		t.Fatalf("%+v", got)
+	}
+	f.sql(t, `UPDATE notify_channels SET disabled_at=now() WHERE user_id=$1`, uid)
+	if got := choice("screening"); !reflect.DeepEqual(got["channels"], []any{"browser"}) {
+		t.Fatal(got)
+	}
+	for _, bad := range []map[string]any{{"start": true, "end": true, "channels": []string{}, "min_seconds": 0}, {"start": true, "end": true, "channels": []string{"line"}, "min_seconds": 0}, {"start": true, "end": true, "channels": []string{"browser"}, "min_seconds": 7}} {
+		api("PUT", "/screening", bad, 400)
+	}
+	api("PUT", "/daily", map[string]any{"start": true, "end": true, "channels": []string{"browser"}, "min_seconds": 0}, 404)
+	api("PUT", "/screening", map[string]any{"start": false, "end": true, "channels": []string{"telegram", "browser"}, "min_seconds": 0}, 200)
+	api("PUT", "/backtest", map[string]any{"start": true, "end": false, "channels": []string{"discord"}, "min_seconds": 0}, 200)
+	if got := choice("screening"); !reflect.DeepEqual(got, want(false, true, 0, false, "browser", "telegram")) {
+		t.Fatal(got)
 	}
 	quick := run(job("screening", "completed", 3), "很快", "")
 	got := look()
@@ -134,13 +160,53 @@ func TestNotifyTasks(t *testing.T) {
 		t.Fatal("a kind that is off", other, got)
 	}
 
+	// 開始: of the kinds that ask for it, once, when the task is under way.
+	begin := func() []notify.Delivery {
+		t.Helper()
+		told = told[:0]
+		if err := notify.Started(ctx, f.app.S, func(ctx context.Context, d notify.Delivery) (notify.Delivery, error) {
+			d, err := notify.Deliver(ctx, f.app.S, nil, nil, d)
+			told = append(told, d)
+			return d, err
+		}); err != nil {
+			t.Fatal(err)
+		}
+		return told
+	}
+	started := func(title, body string, ref notify.TaskRef) {
+		t.Helper()
+		ref.Stage = notify.StageStarted
+		if got := begin(); len(got) != 1 || got[0].Title != title || got[0].Body != body || *got[0].Task != ref {
+			t.Fatalf("%+v\nwant %s\n%s\n%+v", got, title, body, ref)
+		}
+		if again := begin(); len(again) != 0 {
+			t.Fatal("told twice", again)
+		}
+	}
+	waiting := job("backtest", "queued", 5)
+	long := id(`INSERT INTO backtests(user_id,version_id,job_id,start_date,end_date,engine_version) VALUES($1,$2,$3,'2024-01-02','2026-12-22','test')`, uid, version, waiting)
+	run(job("screening", "running", 5), "沒有要開始通知", "")
+	if got := begin(); len(got) != 0 {
+		t.Fatal("queued, or not asked for", got)
+	}
+	f.sql(t, `UPDATE jobs SET state='running' WHERE id=$1`, waiting)
+	started("策略回測開始：波段 第 3 版", "2024/01/02～2026/12/22，完成後的結果在回測紀錄。", notify.TaskRef{Kind: "backtest", Run: long})
+	for _, kind := range []string{"screening", "pine_notify"} {
+		api("PUT", "/"+kind, map[string]any{"start": true, "end": true, "channels": []string{"browser"}, "min_seconds": 0}, 200)
+	}
+	week := run(job("screening", "running", 5), "強股名單", "2026-12-17")
+	f.sql(t, `INSERT INTO screening_run_days(run_id,date,universe) VALUES($1,'2026-12-17','[{},{}]'),($1,'2026-12-18','[{},{},{}]'),($1,'2026-12-21','[{}]'),($1,'2026-12-22','[{}]')`, week)
+	started("快速選股開始：強股名單", "12/17～12/22（4 個交易日），共 3 檔。", notify.TaskRef{Kind: "screening", Run: week})
+	tonight := pine("running", 0, 60)
+	started("腳本通知開始：墓盤", "12/22，共 1,995 檔。", notify.TaskRef{Kind: "pine_notify", Run: tonight, Rule: rule})
+
 	// 通知歷史 has them, unread, with where each leads.
 	status, out := otpHTTP(t, f.client, f.srv.URL, "GET", "/notify/deliveries", nil)
 	items, _ := out["items"].([]any)
-	if status != 200 || len(items) != 8 || out["today"] != 8. || out["unread"] != 8. {
+	if status != 200 || len(items) != 12 || out["today"] != 12. || out["unread"] != 12. {
 		t.Fatal(status, len(items), out["today"], out["unread"])
 	}
-	if task := items[0].(map[string]any)["task"].(map[string]any); task["kind"] != "screening" || task["run"] != float64(quick) {
+	if task := items[0].(map[string]any)["task"].(map[string]any); task["kind"] != "pine_notify" || task["run"] != float64(tonight) || task["stage"] != "started" {
 		t.Fatal(task)
 	}
 }

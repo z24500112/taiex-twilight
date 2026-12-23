@@ -17,6 +17,7 @@ import (
 	"twstock/internal/jobs"
 	"twstock/internal/notify"
 	"twstock/internal/research"
+	"twstock/internal/store"
 )
 
 // TestSitePreview serves a vite build of the site on 127.0.0.1:8081 with
@@ -419,6 +420,53 @@ func TestSitePreview(t *testing.T) {
 		if err := notify.Tasks(ctx, f.app.S, func(ctx context.Context, d notify.Delivery) (notify.Delivery, error) {
 			return notify.Deliver(ctx, f.app.S, nil, f.app.NotifyMessenger, d)
 		}); err != nil {
+			http.Error(w, err.Error(), 500)
+			return
+		}
+		w.WriteHeader(204)
+	})
+	// The evening's import over: the templates that run by themselves start,
+	// and are told about when they are done (screening-auto.cjs). ?late=1 is
+	// the morning after instead.
+	mux.HandleFunc("POST /__qa/auto", func(w http.ResponseWriter, r *http.Request) {
+		db, ctx := f.app.S.DB, r.Context()
+		deliver := func(ctx context.Context, d notify.Delivery) (notify.Delivery, error) {
+			return notify.Deliver(ctx, f.app.S, nil, f.app.NotifyMessenger, d)
+		}
+		err := func() error {
+			if _, err := db.Exec(ctx, `UPDATE screening_auto SET last_date=NULL,last_state=''`); err != nil {
+				return err
+			}
+			_, deadline, err := notify.AutoDay(ctx, f.app.S, store.TaipeiNow())
+			if err != nil {
+				return err
+			}
+			if r.URL.Query().Get("late") == "" {
+				deadline = deadline.Add(-10 * time.Hour)
+			}
+			if r.URL.Query().Get("missing") != "" {
+				// As if the day's prices had not come, for this look only.
+				if _, err = db.Exec(ctx, `ALTER TABLE prices RENAME TO prices_kept; CREATE VIEW prices AS SELECT * FROM prices_kept WHERE date<(SELECT max(date) FROM prices_kept)`); err != nil {
+					return err
+				}
+				defer db.Exec(context.WithoutCancel(ctx), `DROP VIEW prices; ALTER TABLE prices_kept RENAME TO prices`)
+			}
+			if err = (&notify.Worker{S: f.app.S}).AutoScreens(ctx, deadline, deliver); err != nil {
+				return err
+			}
+			for range 100 {
+				var open int
+				if err = db.QueryRow(ctx, `SELECT count(*) FROM jobs WHERE kind='screening' AND state IN ('queued','running','waiting')`).Scan(&open); err != nil {
+					return err
+				}
+				if open == 0 {
+					break
+				}
+				time.Sleep(200 * time.Millisecond)
+			}
+			return notify.Tasks(ctx, f.app.S, deliver)
+		}()
+		if err != nil {
 			http.Error(w, err.Error(), 500)
 			return
 		}

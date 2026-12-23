@@ -2,8 +2,6 @@ package notify
 
 import (
 	"context"
-	"encoding/json"
-	"errors"
 	"fmt"
 	"log"
 	"slices"
@@ -18,8 +16,12 @@ import (
 // 任務完成通知 (user, 2026-12-23): when a member's own 快速選股, 策略回測 or
 // Pine 腳本通知 has finished, the member is told how it went.
 
-// TaskKinds are the tasks a member can be told about, in the page's order.
-var TaskKinds = []string{"screening", "backtest", "pine_notify"}
+// TaskKinds are what a member can be told about, in the page's order: the
+// member's own tasks, and each evening's 處置股推論 (disposition.go).
+var TaskKinds = []string{"screening", "backtest", "pine_notify", KindDisposition}
+
+// KindDisposition is the evening's 處置股推論.
+const KindDisposition = "disposition"
 
 // TaskWaits are the choices of how long a task must have taken, in seconds.
 var TaskWaits = []int{0, 30, 60, 300}
@@ -30,34 +32,23 @@ const (
 	// taskWindow: a task that ended longer ago, while the service was down, is
 	// left alone.
 	taskWindow = "6 hours"
-	taskNames  = 3
+	namesShown = 3
 )
 
-// TaskSettings are a member's choices.
-type TaskSettings struct {
-	Kinds      []string `json:"kinds"`
-	Channels   []string `json:"channels"`
-	MinSeconds int      `json:"min_seconds"`
+// TaskChoice is what a member wants of one kind of task (user, 2026-12-23:
+// 開始 and 結束 of each, on a page of their own).
+type TaskChoice struct {
+	Start    bool     `json:"start"`
+	End      bool     `json:"end"`
+	Channels []string `json:"channels"`
+	// MinSeconds: a task that took less is not told about when it ends.
+	MinSeconds int `json:"min_seconds"`
+	// WatchOnly, of 處置股推論: the member's watchlist stocks alone.
+	WatchOnly bool `json:"watch_only"`
 }
 
-// DefaultTaskSettings hold until a member saves their own.
-func DefaultTaskSettings() TaskSettings {
-	return TaskSettings{Kinds: slices.Clone(TaskKinds), Channels: []string{KindBrowser}, MinSeconds: 30}
-}
-
-// Normalize checks settings as a member sent them and puts them in order.
-func (t TaskSettings) Normalize() (TaskSettings, error) {
-	kinds := []string{}
-	for _, k := range TaskKinds {
-		if slices.Contains(t.Kinds, k) {
-			kinds = append(kinds, k)
-		}
-	}
-	for _, k := range t.Kinds {
-		if !slices.Contains(TaskKinds, k) {
-			return t, fmt.Errorf("不支援的任務類型")
-		}
-	}
+// Normalize checks a choice as a member sent it and puts it in order.
+func (t TaskChoice) Normalize() (TaskChoice, error) {
 	channels, err := NormalizeKinds(t.Channels)
 	if err != nil {
 		return t, err
@@ -65,32 +56,68 @@ func (t TaskSettings) Normalize() (TaskSettings, error) {
 	if !slices.Contains(TaskWaits, t.MinSeconds) {
 		return t, fmt.Errorf("請選擇執行多久以上才通知")
 	}
-	return TaskSettings{Kinds: kinds, Channels: channels, MinSeconds: t.MinSeconds}, nil
+	t.Channels = channels
+	return t, nil
 }
 
-// LoadTaskSettings reads a member's choices, or the defaults.
-func LoadTaskSettings(ctx context.Context, s *store.Store, userID int64) (TaskSettings, error) {
-	var kinds, channels []byte
-	t := TaskSettings{}
-	err := s.DB.QueryRow(ctx, `SELECT kinds,channels,min_seconds FROM notify_task_settings WHERE user_id=$1`, userID).Scan(&kinds, &channels, &t.MinSeconds)
-	if errors.Is(err, pgx.ErrNoRows) {
-		return DefaultTaskSettings(), nil
-	}
+// ReachableKinds are where a member has something enabled, in the page's
+// order; the browsers when there is nothing yet.
+func ReachableKinds(ctx context.Context, s *store.Store, userID int64) ([]string, error) {
+	rows, err := s.DB.Query(ctx, `SELECT 'browser' WHERE EXISTS(SELECT 1 FROM notify_subscriptions WHERE user_id=$1 AND disabled_at IS NULL)
+ UNION SELECT kind FROM notify_channels WHERE user_id=$1 AND disabled_at IS NULL`, userID)
 	if err != nil {
-		return t, err
+		return nil, err
 	}
-	if err = json.Unmarshal(kinds, &t.Kinds); err != nil {
-		return t, err
+	kinds, err := pgx.CollectRows(rows, pgx.RowTo[string])
+	if err != nil {
+		return nil, err
 	}
-	return t, json.Unmarshal(channels, &t.Channels)
+	if len(kinds) == 0 {
+		return []string{KindBrowser}, nil
+	}
+	return NormalizeKinds(kinds)
 }
 
-// SaveTaskSettings keeps a member's choices, normalized.
-func SaveTaskSettings(ctx context.Context, s *store.Store, userID int64, t TaskSettings) error {
-	kinds, _ := json.Marshal(t.Kinds)
-	channels, _ := json.Marshal(t.Channels)
-	_, err := s.DB.Exec(ctx, `INSERT INTO notify_task_settings(user_id,kinds,channels,min_seconds) VALUES($1,$2,$3,$4)
-		ON CONFLICT (user_id) DO UPDATE SET kinds=excluded.kinds,channels=excluded.channels,min_seconds=excluded.min_seconds,updated_at=now()`, userID, kinds, channels, t.MinSeconds)
+// LoadTaskChoices reads a member's choice of every kind of task. One never
+// made is: told when it ends, wherever the member can be reached. (It was the
+// browsers alone at first, and a member with only a Telegram chat was told
+// nowhere, 2026-12-23.)
+func LoadTaskChoices(ctx context.Context, s *store.Store, userID int64) (map[string]TaskChoice, error) {
+	rows, err := s.DB.Query(ctx, `SELECT kind,on_start,on_end,channels,min_seconds,watch_only FROM notify_task_choices WHERE user_id=$1`, userID)
+	if err != nil {
+		return nil, err
+	}
+	out := map[string]TaskChoice{}
+	var kind string
+	var c TaskChoice
+	if _, err = pgx.ForEachRow(rows, []any{&kind, &c.Start, &c.End, &c.Channels, &c.MinSeconds, &c.WatchOnly}, func() error {
+		out[kind] = c
+		c.Channels = nil
+		return nil
+	}); err != nil {
+		return nil, err
+	}
+	if len(out) == len(TaskKinds) {
+		return out, nil
+	}
+	channels, err := ReachableKinds(ctx, s, userID)
+	if err != nil {
+		return nil, err
+	}
+	for _, kind := range TaskKinds {
+		if _, ok := out[kind]; !ok {
+			// The member's own tasks are told about; 處置股推論 is asked for.
+			out[kind] = TaskChoice{End: kind != KindDisposition, Channels: channels, MinSeconds: 30}
+		}
+	}
+	return out, nil
+}
+
+// SaveTaskChoice keeps a member's choice of one kind, normalized.
+func SaveTaskChoice(ctx context.Context, s *store.Store, userID int64, kind string, t TaskChoice) error {
+	_, err := s.DB.Exec(ctx, `INSERT INTO notify_task_choices(user_id,kind,on_start,on_end,channels,min_seconds,watch_only) VALUES($1,$2,$3,$4,$5,$6,$7)
+		ON CONFLICT (user_id,kind) DO UPDATE SET on_start=excluded.on_start,on_end=excluded.on_end,channels=excluded.channels,min_seconds=excluded.min_seconds,watch_only=excluded.watch_only,updated_at=now()`,
+		userID, kind, t.Start, t.End, t.Channels, t.MinSeconds, t.WatchOnly)
 	return err
 }
 
@@ -102,7 +129,17 @@ type TaskRef struct {
 	Rule int64 `json:"rule,omitempty"`
 	// Failed: it ended without a result.
 	Failed bool `json:"failed,omitempty"`
+	// Stage: StageStarted when the task begins; StageSkipped when a day went
+	// by without a 選股範本 that runs by itself (自動選股通知), and Run is 0.
+	Stage string `json:"stage,omitempty"`
+	// Screener is that 選股範本.
+	Screener int64 `json:"screener,omitempty"`
 }
+
+const (
+	StageStarted = "started"
+	StageSkipped = "skipped"
+)
 
 // ended is one task that finished.
 type ended struct {
@@ -115,20 +152,92 @@ type ended struct {
 	failed  bool
 	partial bool // finished with some data missing
 	seconds float64
+	// channels are a self-started screening's own; nil for a member's task.
+	channels []string
 }
 
 const endedSQL = `SELECT j.kind,j.id,COALESCE(r.id,b.id),0::bigint,COALESCE(r.user_id,b.user_id),
   COALESCE(CASE WHEN j.kind='screening' THEN NULLIF(r.name,'') ELSE s.name||' 第 '||v.version||' 版' END,''),
-  j.state='needs_input',j.state='completed_with_errors',extract(epoch FROM j.updated_at-j.created_at)::float8
+  j.state='needs_input',j.state='completed_with_errors',extract(epoch FROM j.updated_at-j.created_at)::float8,r.auto_channels
  FROM jobs j LEFT JOIN screening_runs r ON j.kind='screening' AND r.job_id=j.id
  LEFT JOIN backtests b ON j.kind='backtest' AND b.job_id=j.id LEFT JOIN strategy_versions v ON v.id=b.version_id LEFT JOIN strategies s ON s.id=v.strategy_id
  WHERE j.kind IN ('screening','backtest') AND j.state IN ('completed','completed_with_errors','needs_input') AND j.updated_at>now()-$1::interval
   AND COALESCE(r.id,b.id) IS NOT NULL
   AND NOT EXISTS(SELECT 1 FROM notify_tasks t WHERE t.kind=j.kind AND t.task_id=j.id AND t.outcome=CASE WHEN j.state='needs_input' THEN 'failed' ELSE 'done' END)
-UNION ALL SELECT 'pine_notify',p.id,p.id,p.rule_id,p.user_id,p.name||CASE WHEN p.sample>0 THEN '（試算）' ELSE '' END,p.state='failed',false,extract(epoch FROM p.completed_at-p.created_at)::float8
+UNION ALL SELECT 'pine_notify',p.id,p.id,p.rule_id,p.user_id,p.name||CASE WHEN p.sample>0 THEN '（試算）' ELSE '' END,p.state='failed',false,extract(epoch FROM p.completed_at-p.created_at)::float8,NULL::jsonb
  FROM pine_notify_runs p WHERE p.state IN ('completed','failed') AND p.completed_at>now()-$1::interval
   AND NOT EXISTS(SELECT 1 FROM notify_tasks t WHERE t.kind='pine_notify' AND t.task_id=p.id AND t.outcome=CASE WHEN p.state='failed' THEN 'failed' ELSE 'done' END)
 ORDER BY 2 LIMIT 50`
+
+const startedSQL = `SELECT j.kind,j.id,COALESCE(r.id,b.id),0::bigint,COALESCE(r.user_id,b.user_id),
+  COALESCE(CASE WHEN j.kind='screening' THEN NULLIF(r.name,'') ELSE s.name||' 第 '||v.version||' 版' END,'')
+ FROM jobs j LEFT JOIN screening_runs r ON j.kind='screening' AND r.job_id=j.id
+ LEFT JOIN backtests b ON j.kind='backtest' AND b.job_id=j.id LEFT JOIN strategy_versions v ON v.id=b.version_id LEFT JOIN strategies s ON s.id=v.strategy_id
+ WHERE j.kind IN ('screening','backtest') AND j.state='running' AND COALESCE(r.id,b.id) IS NOT NULL
+  AND NOT EXISTS(SELECT 1 FROM notify_tasks t WHERE t.kind=j.kind AND t.task_id=j.id AND t.outcome='started')
+UNION ALL SELECT 'pine_notify',p.id,p.id,p.rule_id,p.user_id,p.name||CASE WHEN p.sample>0 THEN '（試算）' ELSE '' END
+ FROM pine_notify_runs p WHERE p.state='running'
+  AND NOT EXISTS(SELECT 1 FROM notify_tasks t WHERE t.kind='pine_notify' AND t.task_id=p.id AND t.outcome='started')
+ORDER BY 2 LIMIT 50`
+
+// seen marks an outcome of a task; false when it was marked before. A member
+// is told once, even if the push then fails.
+func seen(ctx context.Context, s *store.Store, t ended, outcome string) (bool, error) {
+	tag, err := s.DB.Exec(ctx, `INSERT INTO notify_tasks(kind,task_id,outcome) VALUES($1,$2,$3) ON CONFLICT DO NOTHING`, t.kind, t.id, outcome)
+	return err == nil && tag.RowsAffected() > 0, err
+}
+
+// tell delivers what was seen of a task.
+func tell(ctx context.Context, s *store.Store, t ended, outcome string, d Delivery, deliver func(context.Context, Delivery) (Delivery, error)) error {
+	d.UserID, d.Date = t.user, time.Now().In(time.FixedZone("Asia/Taipei", 8*3600)).Format(time.DateOnly)
+	d, err := deliver(ctx, d)
+	if err != nil {
+		return err
+	}
+	_, err = s.DB.Exec(ctx, `UPDATE notify_tasks SET delivery_id=$4 WHERE kind=$1 AND task_id=$2 AND outcome=$3`, t.kind, t.id, outcome, d.ID)
+	return err
+}
+
+// Started tells members about their tasks that began since the last look.
+// One that began and ended between two looks is only told about as ended.
+func Started(ctx context.Context, s *store.Store, deliver func(context.Context, Delivery) (Delivery, error)) error {
+	rows, err := s.DB.Query(ctx, startedSQL)
+	if err != nil {
+		return err
+	}
+	list, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (ended, error) {
+		var t ended
+		return t, row.Scan(&t.kind, &t.id, &t.run, &t.rule, &t.user, &t.name)
+	})
+	if err != nil {
+		return err
+	}
+	for _, t := range list {
+		if fresh, err := seen(ctx, s, t, "started"); err != nil {
+			return err
+		} else if !fresh {
+			continue
+		}
+		choices, err := LoadTaskChoices(ctx, s, t.user)
+		if err != nil {
+			return err
+		}
+		choice := choices[t.kind]
+		if !choice.Start {
+			continue
+		}
+		body, err := startText(ctx, s, t)
+		if err != nil {
+			log.Printf("notify: %s %d: %v", t.kind, t.id, err)
+			continue
+		}
+		if err = tell(ctx, s, t, "started", Delivery{Title: cut(taskNames[t.kind]+"開始："+taskName(t), 80), Body: cut(body, 300), Kinds: choice.Channels,
+			Task: &TaskRef{Kind: t.kind, Run: t.run, Rule: t.rule, Stage: StageStarted}}, deliver); err != nil {
+			return err
+		}
+	}
+	return nil
+}
 
 // Tasks tells members about their tasks that finished since the last look.
 func Tasks(ctx context.Context, s *store.Store, deliver func(context.Context, Delivery) (Delivery, error)) error {
@@ -138,7 +247,7 @@ func Tasks(ctx context.Context, s *store.Store, deliver func(context.Context, De
 	}
 	list, err := pgx.CollectRows(rows, func(row pgx.CollectableRow) (ended, error) {
 		var t ended
-		return t, row.Scan(&t.kind, &t.id, &t.run, &t.rule, &t.user, &t.name, &t.failed, &t.partial, &t.seconds)
+		return t, row.Scan(&t.kind, &t.id, &t.run, &t.rule, &t.user, &t.name, &t.failed, &t.partial, &t.seconds, &t.channels)
 	})
 	if err != nil {
 		return err
@@ -148,33 +257,35 @@ func Tasks(ctx context.Context, s *store.Store, deliver func(context.Context, De
 		if t.failed {
 			outcome = "failed"
 		}
-		// Told about once, even if the push then fails.
-		tag, err := s.DB.Exec(ctx, `INSERT INTO notify_tasks(kind,task_id,outcome) VALUES($1,$2,$3) ON CONFLICT DO NOTHING`, t.kind, t.id, outcome)
-		if err != nil {
+		if fresh, err := seen(ctx, s, t, outcome); err != nil {
 			return err
-		}
-		if tag.RowsAffected() == 0 {
+		} else if !fresh {
 			continue
 		}
-		settings, err := LoadTaskSettings(ctx, s, t.user)
-		if err != nil {
-			return err
-		}
-		if !slices.Contains(settings.Kinds, t.kind) || t.seconds < float64(settings.MinSeconds) {
-			continue
+		channels := t.channels
+		// A template that runs by itself says where, and how long it took does
+		// not matter: the member is not waiting in front of it.
+		if channels == nil {
+			choices, err := LoadTaskChoices(ctx, s, t.user)
+			if err != nil {
+				return err
+			}
+			choice := choices[t.kind]
+			if !choice.End || t.seconds < float64(choice.MinSeconds) {
+				continue
+			}
+			channels = choice.Channels
 		}
 		title, body, err := taskText(ctx, s, t)
 		if err != nil {
 			log.Printf("notify: %s %d: %v", t.kind, t.id, err)
 			continue
 		}
-		now := time.Now().In(time.FixedZone("Asia/Taipei", 8*3600))
-		d, err := deliver(ctx, Delivery{UserID: t.user, Date: now.Format(time.DateOnly), Title: title, Body: body, Kinds: settings.Channels,
-			Task: &TaskRef{Kind: t.kind, Run: t.run, Rule: t.rule, Failed: t.failed}})
-		if err != nil {
-			return err
+		d := Delivery{Title: title, Body: body, Kinds: channels, Task: &TaskRef{Kind: t.kind, Run: t.run, Rule: t.rule, Failed: t.failed}}
+		if t.kind == "screening" && !t.failed {
+			d.File = func(ctx context.Context) (*Attachment, error) { return ScreeningFile(ctx, s, t.run) }
 		}
-		if _, err = s.DB.Exec(ctx, `UPDATE notify_tasks SET delivery_id=$4 WHERE kind=$1 AND task_id=$2 AND outcome=$3`, t.kind, t.id, outcome, d.ID); err != nil {
+		if err = tell(ctx, s, t, outcome, d, deliver); err != nil {
 			return err
 		}
 	}
@@ -208,18 +319,50 @@ func percent(v float64, sign bool) string {
 	return fmt.Sprintf(format, v*100)
 }
 
+var taskNames = map[string]string{"screening": "快速選股", "backtest": "策略回測", "pine_notify": "腳本通知"}
+
+func taskName(t ended) string {
+	if t.name == "" {
+		return "未命名的條件"
+	}
+	return t.name
+}
+
+// startText is what a task that begins covers.
+func startText(ctx context.Context, s *store.Store, t ended) (string, error) {
+	var from, to string
+	var days, stocks int
+	switch t.kind {
+	case "screening":
+		if err := s.DB.QueryRow(ctx, `SELECT COALESCE(to_char(r.range_start,'MM/DD'),''),to_char(COALESCE(r.range_end,r.date),'MM/DD'),count(d.date)::int,COALESCE(max(d.total),0)::int
+ FROM screening_runs r LEFT JOIN screening_run_days d ON d.run_id=r.id WHERE r.id=$1 GROUP BY r.id`, t.run).Scan(&from, &to, &days, &stocks); err != nil {
+			return "", err
+		}
+		if from != "" && from != to {
+			to = fmt.Sprintf("%s～%s（%d 個交易日）", from, to, days)
+		}
+	case "backtest":
+		err := s.DB.QueryRow(ctx, `SELECT to_char(start_date,'YYYY/MM/DD'),to_char(end_date,'YYYY/MM/DD') FROM backtests WHERE id=$1`, t.run).Scan(&from, &to)
+		return from + "～" + to + "，完成後的結果在回測紀錄。", err
+	default:
+		if err := s.DB.QueryRow(ctx, `SELECT to_char(trading_date,'MM/DD'),total FROM pine_notify_runs WHERE id=$1`, t.run).Scan(&to, &stocks); err != nil {
+			return "", err
+		}
+	}
+	return fmt.Sprintf("%s，共 %s 檔。", to, grouped(float64(stocks))), nil
+}
+
 // taskText is what the member reads: which task, and its result in one line.
 func taskText(ctx context.Context, s *store.Store, t ended) (title, body string, err error) {
-	names := map[string]string{"screening": "快速選股", "backtest": "策略回測", "pine_notify": "腳本通知"}
-	name := t.name
-	if name == "" {
-		name = "未命名的條件"
+	kind, name := taskNames[t.kind], taskName(t)
+	if t.channels != nil {
+		kind = "選股"
 	}
 	took := "，用時 " + Took(t.seconds)
 	if t.failed {
-		return cut(names[t.kind]+"沒有完成："+name, 80), "執行中斷，原因與重試請看結果頁或「我的任務」" + took + "。", nil
+		return cut(kind+"沒有完成："+name, 80), "執行中斷，原因與重試請看結果頁或「我的任務」" + took + "。", nil
 	}
-	title = cut(names[t.kind]+"完成："+name, 80)
+	title = cut(kind+"完成："+name, 80)
 	switch t.kind {
 	case "screening":
 		body, err = screeningText(ctx, s, t.run)
@@ -264,7 +407,7 @@ func screeningText(ctx context.Context, s *store.Store, run int64) (string, erro
 		order = "DESC"
 	}
 	rows, err := s.DB.Query(ctx, `SELECT x.symbol||' '||COALESCE(i.name,'') FROM (SELECT DISTINCT ON (symbol) symbol,sort_value,date FROM screening_results WHERE run_id=$1 AND status='matched' ORDER BY symbol,date DESC) x
- LEFT JOIN instruments i ON i.symbol=x.symbol ORDER BY x.date DESC,x.sort_value `+order+` NULLS LAST,x.symbol LIMIT $2`, run, taskNames)
+ LEFT JOIN instruments i ON i.symbol=x.symbol ORDER BY x.date DESC,x.sort_value `+order+` NULLS LAST,x.symbol LIMIT $2`, run, namesShown)
 	if err != nil {
 		return "", err
 	}

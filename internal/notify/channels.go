@@ -12,7 +12,9 @@ import (
 	"fmt"
 	"html"
 	"io"
+	"mime/multipart"
 	"net/http"
+	"net/textproto"
 	"net/url"
 	"regexp"
 	"strconv"
@@ -89,6 +91,43 @@ func (m *Messenger) client() *http.Client {
 	return &http.Client{Timeout: 20 * time.Second}
 }
 
+// uploader is client with the time a file takes.
+func (m *Messenger) uploader() *http.Client {
+	if m.Client != nil {
+		return m.Client
+	}
+	return &http.Client{Timeout: 90 * time.Second}
+}
+
+// Attachment is a file a message brings.
+type Attachment struct {
+	Name string
+	Type string
+	Data []byte
+}
+
+// form is a multipart body of fields and one file.
+func form(fields map[string]string, name string, file Attachment) (io.Reader, string, error) {
+	var b bytes.Buffer
+	w := multipart.NewWriter(&b)
+	for k, v := range fields {
+		if err := w.WriteField(k, v); err != nil {
+			return nil, "", err
+		}
+	}
+	h := textproto.MIMEHeader{}
+	h.Set("Content-Disposition", multipart.FileContentDisposition(name, file.Name))
+	h.Set("Content-Type", file.Type)
+	part, err := w.CreatePart(h)
+	if err == nil {
+		_, err = part.Write(file.Data)
+	}
+	if err == nil {
+		err = w.Close()
+	}
+	return &b, w.FormDataContentType(), err
+}
+
 // SendError is a refusal from Telegram or Discord. Gone says the chat or the
 // webhook is no longer there to take messages.
 type SendError struct {
@@ -141,20 +180,33 @@ func CheckBotToken(token string) error {
 }
 
 func (m *Messenger) telegram(ctx context.Context, token, method string, body, out any) error {
-	base := strings.TrimRight(m.TelegramAPI, "/")
-	if base == "" {
-		base = "https://api.telegram.org"
-	}
 	raw, err := json.Marshal(body)
 	if err != nil {
 		return err
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, base+"/bot"+token+"/"+method, bytes.NewReader(raw))
+	return m.telegramCall(ctx, m.client(), token, method, bytes.NewReader(raw), "application/json", out)
+}
+
+// telegramFile sends a document with fields beside it.
+func (m *Messenger) telegramFile(ctx context.Context, token string, fields map[string]string, file Attachment) error {
+	body, kind, err := form(fields, "document", file)
+	if err != nil {
+		return err
+	}
+	return m.telegramCall(ctx, m.uploader(), token, "sendDocument", body, kind, nil)
+}
+
+func (m *Messenger) telegramCall(ctx context.Context, client *http.Client, token, method string, body io.Reader, kind string, out any) error {
+	base := strings.TrimRight(m.TelegramAPI, "/")
+	if base == "" {
+		base = "https://api.telegram.org"
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, base+"/bot"+token+"/"+method, body)
 	if err != nil {
 		return &SendError{Message: "Telegram 位址無效"}
 	}
-	req.Header.Set("Content-Type", "application/json")
-	res, err := m.client().Do(req)
+	req.Header.Set("Content-Type", kind)
+	res, err := client.Do(req)
 	if err != nil {
 		return quiet("Telegram", err)
 	}
@@ -346,14 +398,30 @@ func (m *Messenger) CheckWebhook(raw string) (string, error) {
 }
 
 func (m *Messenger) discord(ctx context.Context, method, hook string, body, out any) error {
-	var reader io.Reader
-	if body != nil {
-		raw, err := json.Marshal(body)
-		if err != nil {
-			return err
-		}
-		reader = bytes.NewReader(raw)
+	if body == nil {
+		return m.discordCall(ctx, m.client(), method, hook, nil, "", out)
 	}
+	raw, err := json.Marshal(body)
+	if err != nil {
+		return err
+	}
+	return m.discordCall(ctx, m.client(), method, hook, bytes.NewReader(raw), "application/json", out)
+}
+
+// discordFile posts a message with a file under it.
+func (m *Messenger) discordFile(ctx context.Context, hook string, message any, file Attachment) error {
+	raw, err := json.Marshal(message)
+	if err != nil {
+		return err
+	}
+	body, kind, err := form(map[string]string{"payload_json": string(raw)}, "files[0]", file)
+	if err != nil {
+		return err
+	}
+	return m.discordCall(ctx, m.uploader(), http.MethodPost, hook, body, kind, nil)
+}
+
+func (m *Messenger) discordCall(ctx context.Context, client *http.Client, method, hook string, reader io.Reader, kind string, out any) error {
 	target := hook
 	if method == http.MethodPost {
 		u, _ := url.Parse(hook)
@@ -366,10 +434,10 @@ func (m *Messenger) discord(ctx context.Context, method, hook string, body, out 
 	if err != nil {
 		return &SendError{Message: "Webhook 網址無效"}
 	}
-	if body != nil {
-		req.Header.Set("Content-Type", "application/json")
+	if kind != "" {
+		req.Header.Set("Content-Type", kind)
 	}
-	res, err := m.client().Do(req)
+	res, err := client.Do(req)
 	if err != nil {
 		return quiet("Discord", err)
 	}
@@ -426,6 +494,8 @@ type Text struct {
 	At    time.Time
 	// Task: the link leads to a finished task's result, not a list of stocks.
 	Task bool
+	// Note is a line under the body: why the file is not here.
+	Note string
 }
 
 // grouped writes v with thousands separators and no trailing zeros.
@@ -492,13 +562,20 @@ func cut(s string, n int) string {
 	return string(r[:n-1]) + "…"
 }
 
+// bodyMax is as long as a message's body is written: 處置股推論 describes each
+// stock in it.
+const bodyMax = 1500
+
 // TelegramText is t as a Bot API message in HTML, within its 4,096 characters.
 func TelegramText(t Text) string {
 	build := func(lines []string, more int) string {
 		var b strings.Builder
 		b.WriteString("<b>" + html.EscapeString(cut(t.Title, 200)) + "</b>")
 		if t.Body != "" {
-			b.WriteString("\n" + html.EscapeString(cut(t.Body, 600)))
+			b.WriteString("\n" + html.EscapeString(cut(t.Body, bodyMax)))
+		}
+		if t.Note != "" {
+			b.WriteString("\n" + html.EscapeString(cut(t.Note, 200)))
 		}
 		if len(lines) > 0 {
 			b.WriteString("\n\n新符合 " + strconv.Itoa(len(lines)+more) + " 檔：")
@@ -533,7 +610,10 @@ func DiscordMessage(t Text) map[string]any {
 	build := func(lines []string, more int) string {
 		parts := []string{}
 		if t.Body != "" {
-			parts = append(parts, cut(t.Body, 600))
+			parts = append(parts, cut(t.Body, bodyMax))
+		}
+		if t.Note != "" {
+			parts = append(parts, cut(t.Note, 200))
 		}
 		if len(lines) > 0 {
 			list := "**新符合 " + strconv.Itoa(len(lines)+more) + " 檔**"
@@ -555,7 +635,7 @@ func DiscordMessage(t Text) map[string]any {
 	}
 	footer := "暮盤・盤中通知"
 	if t.Task {
-		footer = "暮盤・任務完成"
+		footer = "暮盤・任務通知"
 	}
 	embed := map[string]any{"title": cut(t.Title, 250), "description": description, "color": 0xC9A227,
 		"footer": map[string]any{"text": footer}}
@@ -857,10 +937,58 @@ func loadChannels(ctx context.Context, s *store.Store, userID int64, kinds []str
 	})
 }
 
-// send writes t to one channel, retrying once when told to wait a minute or
-// less, and records how it went on the channel.
-func (m *Messenger) send(ctx context.Context, s *store.Store, c channel, t Text) DeviceResult {
+// captionMax is what a Telegram file can say under it; a longer text goes
+// ahead as its own message.
+const captionMax = 1024
+
+// send writes t to one channel, with file when there is one, retrying once
+// when told to wait a minute or less, and records how it went on the channel.
+// A file that is refused does not keep the text back.
+func (m *Messenger) send(ctx context.Context, s *store.Store, c channel, t Text, file *Attachment) DeviceResult {
 	result := DeviceResult{Channel: c.ID, Kind: c.Kind, Label: c.Label}
+	post := func(token string, t Text) error {
+		if c.Kind == KindDiscord {
+			return m.discord(ctx, http.MethodPost, token, DiscordMessage(t), nil)
+		}
+		return m.telegram(ctx, token, "sendMessage", map[string]any{"chat_id": c.Target, "text": TelegramText(t), "parse_mode": "HTML",
+			"link_preview_options": map[string]any{"is_disabled": true}}, nil)
+	}
+	told := false // the text is there already
+	write := func(token string) error {
+		if file == nil {
+			return post(token, t)
+		}
+		var err error
+		if c.Kind == KindDiscord {
+			err = m.discordFile(ctx, token, DiscordMessage(t), *file)
+		} else {
+			fields := map[string]string{"chat_id": c.Target}
+			if text := TelegramText(t); utf8.RuneCountInString(text) <= captionMax {
+				fields["caption"], fields["parse_mode"] = text, "HTML"
+			} else if !told {
+				if err = post(token, t); err != nil {
+					return err
+				}
+				told = true
+			}
+			err = m.telegramFile(ctx, token, fields, *file)
+		}
+		var refused *SendError
+		if err == nil {
+			result.File, result.FileError = true, ""
+			return nil
+		}
+		if errors.As(err, &refused) && (refused.RetryAfter > 0 || channelGone(c, refused)) {
+			return err // the text would be refused as well
+		}
+		result.FileError = err.Error()
+		if told {
+			return nil
+		}
+		without := t
+		without.Note = "Excel 檔案沒有附上，請到網站下載。"
+		return post(token, without)
+	}
 	attempt := func() error {
 		switch c.Kind {
 		case KindTelegram:
@@ -881,14 +1009,13 @@ func (m *Messenger) send(ctx context.Context, s *store.Store, c channel, t Text)
 				}
 				token = raw
 			}
-			return m.telegram(ctx, token, "sendMessage", map[string]any{"chat_id": c.Target, "text": TelegramText(t), "parse_mode": "HTML",
-				"link_preview_options": map[string]any{"is_disabled": true}}, nil)
+			return write(token)
 		case KindDiscord:
 			hook, err := m.decrypt(c.Secret)
 			if err != nil {
 				return err
 			}
-			return m.discord(ctx, http.MethodPost, hook, DiscordMessage(t), nil)
+			return write(hook)
 		}
 		return fmt.Errorf("不支援的通知管道")
 	}
@@ -904,7 +1031,7 @@ func (m *Messenger) send(ctx context.Context, s *store.Store, c channel, t Text)
 	gone := false
 	if errors.As(err, &refused) {
 		result.Status = refused.Status
-		gone = refused.Gone || c.Kind == KindTelegram && (refused.Status == 403 || strings.Contains(refused.Message, "找不到聊天室") || c.Via == "own" && refused.Status == 401)
+		gone = channelGone(c, refused)
 	}
 	var dbErr error
 	if err == nil {
@@ -922,6 +1049,11 @@ func (m *Messenger) send(ctx context.Context, s *store.Store, c channel, t Text)
 		result.Error = dbErr.Error()
 	}
 	return result
+}
+
+// channelGone: the chat or webhook takes no more messages.
+func channelGone(c channel, refused *SendError) bool {
+	return refused.Gone || c.Kind == KindTelegram && (refused.Status == 403 || strings.Contains(refused.Message, "找不到聊天室") || c.Via == "own" && refused.Status == 401)
 }
 
 func (m *Messenger) decrypt(sealed string) (string, error) {

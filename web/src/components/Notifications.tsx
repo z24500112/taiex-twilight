@@ -2,8 +2,8 @@ import {useCallback,useEffect,useMemo,useRef,useState,type ReactNode} from 'reac
 import {api,fmt,post,timeText,type Row} from '../api'
 import {clean,conditionError,groupRoot,operandText,formatConditionValue,type Condition} from '../conditions'
 import {botTokenError,browserLabel,deliverySource,deviceState,draftError,draftOf,draftProblem,fromTemplate,hasUnknownBraces,intervals,keyBytes,kindLabels,kinds,missingKinds,newDraft,placeholders,pushSupport,
-  receiveSeconds,render,resultLabel,sameDraft,sampleMessage,scanTimes,sortChoices,taskKinds,taskWaits,templateError,testSteps,universeOf,webhookError,wire,withUniverse,withoutUnknownBraces,
-  type ChannelList,type DraftProblem,type NotifyChannel,type NotifyDelivery,type NotifyDevice,type NotifyDraft,type NotifyRule,type NotifyTask,type TaskSettings,type TestFacts} from '../notifications'
+  receiveSeconds,render,resultLabel,sameDraft,sampleMessage,scanTimes,sortChoices,taskAction,taskExcel,taskKinds,taskOn,taskWaits,templateError,testSteps,universeOf,webhookError,wire,withUniverse,withoutUnknownBraces,
+  type ChannelList,type DraftProblem,type NotifyChannel,type NotifyDelivery,type NotifyDevice,type NotifyDraft,type NotifyRule,type NotifyTask,type TaskChoice,type TaskChoices,type TaskKind,type TestFacts} from '../notifications'
 import {ruleTemplates,templateDraft} from '../notify-templates'
 import {NotifyTemplates} from './NotifyTemplates'
 import {RuleReplay} from './RuleReplay'
@@ -27,12 +27,12 @@ type Counted = {total:number;date:string}
 /** 通知設定: rules scanned on the live quotes during the session, the
  *  browsers that take their pushes and what was pushed. The notify worker
  *  scans and pushes; this page keeps the member's choices. */
-export default function Notifications({notify,openStock,openTask,delivery}:{notify:(text:string)=>void;openStock:(symbol:string,date:string)=>void;openTask:(task:NotifyTask)=>void;delivery:number}) {
-  const [tab,setTab]=useState<Tab>(delivery?'history':'rules')
+export default function Notifications({notify,openStock,openTask,delivery,start='rules'}:{notify:(text:string)=>void;openStock:(symbol:string,date:string)=>void;openTask:(task:NotifyTask)=>void;delivery:number;start?:Tab}) {
+  const [tab,setTab]=useState<Tab>(delivery?'history':start)
   const [opened,setOpened]=useState(delivery)
   const [method,setMethod]=useState<Method>('browser')
   useEffect(()=>{if(delivery){setTab('history');setOpened(delivery)}},[delivery])
-  const tabs:[Tab,string][]=[['rules','通知規則'],['tasks','任務完成'],['methods','通知方式'],['history','通知紀錄']]
+  const tabs:[Tab,string][]=[['rules','通知規則'],['tasks','任務通知'],['methods','通知方式'],['history','通知紀錄']]
   return <>
     {tab==='rules'&&<div className="notice notify-intro"><div>
       <p>設定條件與市場範圍，盤中依你選的頻率掃描。股票從不符合變成符合時，把當次新符合的股票合併成一則通知，推播到你啟用的瀏覽器；Windows 上的 Chrome、Edge 會顯示成 Windows 通知。同一條規則、同一檔股票，一天只通知一次。</p>
@@ -42,7 +42,7 @@ export default function Notifications({notify,openStock,openTask,delivery}:{noti
       {tabs.map(([id,label])=><button key={id} role="tab" aria-selected={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}>{label}</button>)}
     </div>
     {tab==='rules'&&<Rules notify={notify} onMethods={()=>setTab('methods')}/>}
-    {tab==='tasks'&&<Tasks onMethods={()=>setTab('methods')}/>}
+    {tab==='tasks'&&<Tasks onMethods={()=>setTab('methods')} openTask={openTask}/>}
     {tab==='methods'&&<Methods method={method} onMethod={setMethod} notify={notify}/>}
     {tab==='history'&&<History opened={opened} linked={delivery} onOpen={setOpened} openStock={openStock} openTask={openTask}/>}
   </>
@@ -333,49 +333,64 @@ const methodIcons:Record<Method,ReactNode>={
   discord:<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>,
 }
 type Reach = {count:number;off:number}
-/** 任務完成 (user, 2026-12-23): which of the member's own tasks to tell about
- *  when they end, how long one must have taken and where to send it. A change
- *  is kept at once. */
-function Tasks({onMethods}:{onMethods:()=>void}) {
-  const saved=useResource<TaskSettings>('/notify/tasks')
+/** 任務通知 (user, 2026-12-23): of each kind of task, whether the member is told
+ *  when it starts and when it ends, and where; each evening's 處置股推論; and the
+ *  選股範本 that run by themselves. A change is kept at once. */
+function Tasks({onMethods,openTask}:{onMethods:()=>void;openTask:(task:NotifyTask)=>void}) {
+  const saved=useResource<TaskChoices>('/notify/tasks')
   const devices=useResource<{items:NotifyDevice[]}>('/notify/subscriptions',60000), channelList=useResource<ChannelList>('/notify/channels',60000)
-  const [settings,setSettings]=useState<TaskSettings|null>(null)
+  const templates=useResource<{items:Row[]}>('/screeners')
+  if (!saved.data) return <p className={saved.error?'notice error':'loading-row'} role="status">{saved.error||'載入任務通知設定…'}</p>
+  const reach=devices.data&&channelList.data?{devices:devices.data.items.filter(d=>!d.disabled_at).length,channels:channelList.data.items}:null
+  const auto=(templates.data?.items||[]).filter(t=>t.auto)
+  return <section className="panel notify-tasks" aria-label="任務通知">
+    <h2>任務通知</h2>
+    <p className="small-note">任務開始、完成或中斷時通知你，點通知會直接打開結果；自己取消的不通知。每一項可以分別選擇送到哪裡，變更會立即儲存。</p>
+    <div className="notify-task-cards">{taskKinds.map(t=><TaskCard key={t.kind} {...t} saved={saved.data!.tasks[t.kind]} reach={reach} onMethods={onMethods}/>)}
+      <article className="notify-task-card" aria-label="自動選股">
+        <h3>自動選股</h3>
+        <p className="small-note">資料更新完就自動執行的選股範本。開始與完成都會通知，送到哪裡在各範本裡設定。</p>
+        {templates.error?<p className="notice error">{templates.error}</p>:auto.length?<ul className="notify-auto-list">{auto.map(t=><li key={t.id}><span>{t.name}</span>
+          <button type="button" onClick={()=>openTask({kind:'screening',run:0,stage:'skipped',screener:t.id})}>設定</button></li>)}</ul>
+          :<p className="small-note">{templates.data?'還沒有範本開啟。到「快速選股」選一個範本，在「日期」下方開啟「資料更新完就自動選股並通知」。':'載入範本…'}</p>}
+      </article>
+    </div>
+  </section>
+}
+
+function TaskCard({kind,label,hint,saved,reach,onMethods}:{kind:TaskKind;label:string;hint:string;saved:TaskChoice;reach:{devices:number;channels:NotifyChannel[]}|null;onMethods:()=>void}) {
+  const [choice,setChoice]=useState(saved)
   const [state,setState]=useState<''|'saving'|'saved'>(''),[error,setError]=useState('')
   const turn=useRef(0)
-  useEffect(()=>{if(saved.data&&!turn.current)setSettings(saved.data)},[saved.data])
-  const change=async(next:TaskSettings)=>{
-    const before=settings, mine=++turn.current
-    setSettings(next);setState('saving');setError('')
+  const change=async(part:Partial<TaskChoice>)=>{
+    const before=choice, next={...choice,...part}, mine=++turn.current
+    setChoice(next);setState('saving');setError('')
     try {
-      await api('/notify/tasks',{method:'PUT',body:JSON.stringify(next)})
+      await api('/notify/tasks/'+kind,{method:'PUT',body:JSON.stringify(next)})
       if(turn.current===mine)setState('saved')
-    } catch(e) {if(turn.current===mine){setSettings(before);setState('');setError((e as Error).message)}}
+    } catch(e) {if(turn.current===mine){setChoice(before);setState('');setError((e as Error).message)}}
   }
-  if (!settings) return <p className={saved.error?'notice error':'loading-row'} role="status">{saved.error||'載入任務通知設定…'}</p>
-  const missing=devices.data&&channelList.data&&settings.kinds.length?missingKinds(settings.channels,devices.data.items.filter(d=>!d.disabled_at).length,channelList.data.items):[]
-  return <section className="panel notify-tasks" aria-label="任務完成通知">
-    <h2>任務完成通知</h2>
-    <p className="small-note">你自己執行的任務跑完，或中斷需要處理時通知你；點通知會直接打開結果。自己取消的不通知。</p>
-    <h3>通知哪些任務</h3>
-    <div className="notify-task-kinds" role="group" aria-label="通知哪些任務">
-      {taskKinds.map(t=><label key={t.kind}><input type="checkbox" checked={settings.kinds.includes(t.kind)}
-        onChange={e=>void change({...settings,kinds:taskKinds.map(x=>x.kind).filter(k=>k===t.kind?e.target.checked:settings.kinds.includes(k))})}/>
-        <span><b>{t.label}</b><small>{t.hint}</small></span></label>)}
+  const on=taskOn(choice), own=kind!=='disposition'
+  const missing=reach&&on?missingKinds(choice.channels,reach.devices,reach.channels):[]
+  return <article className="notify-task-card" aria-label={label}>
+    <h3>{label}{!on&&<span className="notify-task-off">未開啟</span>}</h3>
+    <p className="small-note">{hint}</p>
+    <div className="notify-task-options">
+      {own&&<label className="notify-inline"><input type="checkbox" checked={choice.start} onChange={e=>void change({start:e.target.checked})}/>開始時通知</label>}
+      <label className="notify-inline"><input type="checkbox" checked={choice.end} onChange={e=>void change({end:e.target.checked})}/>{own?'完成或中斷時通知':'推論出來就通知'}</label>
+      {own&&choice.end&&<select aria-label={`${label}執行多久以上才通知完成`} value={choice.min_seconds} onChange={e=>void change({min_seconds:Number(e.target.value)})}>
+        {taskWaits.map(([seconds,text])=><option key={seconds} value={seconds}>{text}</option>)}</select>}
+      {!own&&choice.end&&<select aria-label="通知哪些候選股" value={choice.watch_only?'watch':'all'} onChange={e=>void change({watch_only:e.target.value==='watch'})}>
+        <option value="all">全部候選股</option><option value="watch">只有我的自選股</option></select>}
     </div>
-    <h3>執行多久以上才通知</h3>
-    <label className="notify-field"><select aria-label="執行多久以上才通知" value={settings.min_seconds} disabled={!settings.kinds.length}
-      onChange={e=>void change({...settings,min_seconds:Number(e.target.value)})}>{taskWaits.map(([seconds,label])=><option key={seconds} value={seconds}>{label}</option>)}</select></label>
-    <p className="small-note">從按下執行算起，包含排隊。很快跑完的，通常人還在畫面前，可以不必通知。</p>
-    <h3>送到哪裡</h3>
-    <div className="notify-kinds" role="group" aria-label="通知管道">
-      {kinds.map(k=><label key={k} className="notify-inline"><input type="checkbox" checked={settings.channels.includes(k)} disabled={!settings.kinds.length||(settings.channels.length===1&&settings.channels[0]===k)}
-        onChange={e=>void change({...settings,channels:kinds.filter(x=>x===k?e.target.checked:settings.channels.includes(x))})}/>{kindLabels[k]}</label>)}
-    </div>
+    {on&&<div className="notify-kinds" role="group" aria-label={`${label}通知送到哪裡`}><span className="small-note">送到</span>
+      {kinds.map(k=><label key={k} className="notify-inline"><input type="checkbox" checked={choice.channels.includes(k)} disabled={choice.channels.length===1&&choice.channels[0]===k}
+        onChange={e=>void change({channels:kinds.filter(x=>x===k?e.target.checked:choice.channels.includes(x))})}/>{kindLabels[k]}</label>)}
+    </div>}
     {missing.length>0&&<p className="small-note notify-warn" role="status">{missing.map(k=>kindLabels[k]).join('、')} 還沒有可用的{missing.length>1?'管道':missing[0]==='browser'?'瀏覽器':'聊天室'}，收不到通知。
       <button type="button" className="link-button" onClick={onMethods}>到「通知方式」加入</button></p>}
-    <div className="notify-preview" aria-label="通知預覽"><b>策略回測完成：波段策略 第 3 版</b><span>2024/01/02～2026/12/22，總報酬 +12.30%，勝率 55.00%，最大回落 -9.80%，交易 120 筆，用時 3 分 20 秒。回測研究，不是投資建議。</span><small>預覽（示範資料）</small></div>
-    <p className="small-note" role="status">{error?<b className="notify-warn">沒有儲存：{error}</b>:state==='saving'?'儲存中…':state==='saved'?'已儲存。':settings.kinds.length?'變更會立即儲存。':'目前不會通知任何任務。'}</p>
-  </section>
+    {(error||state)&&<p className="small-note" role="status">{error?<b className="notify-warn">沒有儲存：{error}</b>:state==='saving'?'儲存中…':'已儲存。'}</p>}
+  </article>
 }
 
 /** A message's problem under its field; words in braces that are no
@@ -711,7 +726,7 @@ function History({opened,linked,onOpen,openStock,openTask}:{opened:number;linked
       {list.data.items.map(d=><tr key={d.id} className={opened===d.id?'selected':''}>
         <td>{timeText(d.created_at)}</td><td>{d.task?deliverySource(d):d.rule_name}</td><td><b>{d.title}</b><small className="notify-body">{d.body}</small></td>
         <td className="num">{d.task?'—':d.count}</td><td>{d.sent+d.failed?`${d.sent}／${d.sent+d.failed}`:'沒有啟用的裝置'}</td>
-        <td>{d.task?<button onClick={()=>{if(!d.read_at)void markNotifyRead({ids:[d.id]}).catch(()=>{});openTask(d.task!)}}>看結果</button>:<button onClick={()=>onOpen(d.id)}>查看</button>}</td>
+        <td>{d.task?<button onClick={()=>{if(!d.read_at)void markNotifyRead({ids:[d.id]}).catch(()=>{});openTask(d.task!)}}>{taskAction(d.task)}</button>:<button onClick={()=>onOpen(d.id)}>查看</button>}{d.task&&taskExcel(d.task)&&<a className="notify-excel" href={taskExcel(d.task)} download>下載 Excel</a>}</td>
       </tr>)}</tbody></table></div>:<p className="small-note">還沒有通知紀錄。</p>}
     {error&&<p className="notice error" role="alert">{error}</p>}
     {detail&&<div className="notify-detail" aria-label="通知內容">
@@ -726,7 +741,7 @@ function History({opened,linked,onOpen,openStock,openTask}:{opened:number;linked
           <td className="notify-values">{(hit.operands||[]).map((o,i)=><span key={i}>{operandText(o.operand,fields)}：{formatConditionValue(o.value,o.unit)}</span>)}</td>
         </tr>)}</tbody></table></div>}
       {!!detail.results?.length&&<details><summary>各裝置送出結果（{detail.results.length}）</summary><ul className="notify-tips">
-        {detail.results.map(r=><li key={(r.kind??'browser')+':'+(r.subscription??r.channel)}>{resultLabel(r)}：{r.ok?(r.kind&&r.kind!=='browser'?'已送出':'已送達推播服務'):r.error||'失敗'}</li>)}</ul></details>}
+        {detail.results.map(r=><li key={(r.kind??'browser')+':'+(r.subscription??r.channel)}>{resultLabel(r)}：{r.ok?(r.kind&&r.kind!=='browser'?'已送出':'已送達推播服務')+(r.file?'，附上 Excel':r.file_error?`，Excel 沒有附上（${r.file_error}）`:''):r.error||'失敗'}</li>)}</ul></details>}
     </div>}
   </section>
 }

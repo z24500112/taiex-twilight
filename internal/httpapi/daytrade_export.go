@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/xuri/excelize/v2"
+	"twstock/internal/screenexport"
 )
 
 // The 當沖 page's export: the list shown (做多 or 做空) in the order the page
@@ -80,8 +81,8 @@ func daytradeOrder(items []daytradeItem, key, dir string) []int {
 	return order
 }
 
-func daytradeExportColumns() []screeningColumn {
-	return []screeningColumn{
+func daytradeExportColumns() []screenexport.Column {
+	return []screenexport.Column{
 		{Key: "side", Label: "方向"}, {Key: "rank", Label: "排名"}, {Key: "symbol", Label: "代號"}, {Key: "name", Label: "名稱"},
 		{Key: "market", Label: "市場"}, {Key: "date", Label: "資料日"}, {Key: "next", Label: "適用交易日"},
 		{Key: "close", Label: "收盤價（元）"}, {Key: "change_rate", Label: "漲跌幅", Unit: "小數比例"},
@@ -161,7 +162,7 @@ func (s *Server) daytradeExport(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	columns := daytradeExportColumns()
-	rowsOf := func(side string) screeningRows {
+	rowsOf := func(side string) screenexport.Rows {
 		data := daytradeExportRows(list, side, key, dir)
 		return func(yield func(map[string]any, error) bool) {
 			for _, row := range data {
@@ -175,14 +176,14 @@ func (s *Server) daytradeExport(w http.ResponseWriter, r *http.Request) {
 	name := fmt.Sprintf("daytrade-%s-%s.%s", list.Date, side, format)
 	switch {
 	case side == "both":
-		err = writeSheetsXLSX(&out, columns, namedRows{Name: "做多", Rows: rowsOf("long")}, namedRows{Name: "做空", Rows: rowsOf("short")})
+		err = screenexport.WriteSheetsXLSX(&out, columns, screenexport.Sheet{Name: "做多", Rows: rowsOf("long")}, screenexport.Sheet{Name: "做空", Rows: rowsOf("short")})
 		name = fmt.Sprintf("daytrade-%s.xlsx", list.Date)
 	case format == "csv":
-		err = writeScreeningCSV(&out, columns, rowsOf(side))
+		err = screenexport.WriteCSV(&out, columns, rowsOf(side))
 	case format == "xlsx":
-		err = writeSheetXLSX(&out, "當沖名單", columns, rowsOf(side))
+		err = screenexport.WriteSheetXLSX(&out, "當沖名單", columns, rowsOf(side))
 	case format == "json":
-		err = writeScreeningJSON(&out, columns, rowsOf(side))
+		err = screenexport.WriteJSON(&out, columns, rowsOf(side))
 	}
 	if errors.Is(err, excelize.ErrMaxRows) {
 		fail(w, 422, "資料超過單張 Excel 工作表容量，請選擇 CSV 或 JSON")

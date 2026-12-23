@@ -100,14 +100,21 @@
 /* 任務完成: which tasks, how long, where to. */
 .notify-tasks{padding:18px 20px}
 .notify-tasks h2{margin:0 0 6px;font-size:16px}
-.notify-tasks h3{margin:20px 0 10px;font-size:13px}
-.notify-task-kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.notify-task-kinds label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:9px;cursor:pointer}
-.notify-task-kinds label:hover{border-color:var(--accent)}
-.notify-task-kinds b{display:block;font-size:14px;font-weight:600}
-.notify-task-kinds small{display:block;margin-top:2px;font-size:11px;color:var(--muted)}
-.notify-tasks .notify-field{max-width:240px}
-.notify-tasks .notify-preview{margin-top:18px;max-width:560px}
+.notify-task-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px;margin-top:14px}
+.notify-task-card{display:grid;align-content:start;gap:10px;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:9px}
+.notify-task-card h3{display:flex;align-items:center;gap:8px;margin:0;font-size:14px}
+.notify-task-card p{margin:0;overflow-wrap:anywhere}
+.notify-task-off{padding:0 7px;border:1px solid var(--n-50);border-radius:10px;font-size:11px;font-weight:400;line-height:18px;color:var(--n-80)}
+.notify-task-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.notify-task-options label,.notify-task-card .notify-kinds label{font-size:13px}
+.notify-task-options label{white-space:nowrap}
+.notify-task-options input{flex:none;width:auto;margin:0}
+.notify-task-options select{width:auto;min-width:0;margin:0}
+.notify-task-card .notify-kinds{align-items:center;margin:0}
+.notify-auto-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.notify-auto-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;font-size:13px}
+.notify-auto-list span{min-width:0;overflow-wrap:anywhere}
+.notify-auto-list button{flex:none}
 
 /* 範本規則: ready rules as cards, by kind. */
 .notify-templates{padding:20px 22px}
@@ -128,3 +135,4 @@
 .notify-template-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto;padding-top:13px}
 .notify-template-actions button{height:34px;padding:0 13px;font-size:12px}
 @media(max-width:800px){.notify-templates{padding:16px 14px}}
+.notify-excel{margin-left:10px;font-size:12px;white-space:nowrap}

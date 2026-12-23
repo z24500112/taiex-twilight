@@ -82,6 +82,15 @@ Tax policy source: https://www.twse.com.tw/zh/about/company/guide.html (checked 
 ## Daily screening
 
 `GET/POST /screeners`, `GET/PUT/DELETE /screeners/{id}` save and delete owned named ScreenDefinition templates. Deleting one leaves the screening runs made with it, which keep their own copy of the definition.
+
+`GET/PUT /screeners/{id}/auto` is the template's 自動選股通知: whether it runs by
+itself on the newest day once everything its conditions read is in, and where
+its member is told. PUT takes `{enabled, channels}` (`browser`, `telegram`,
+`discord`); 400 for a template with 盤中價 conditions, 409 past five templates.
+The answer adds `sources` (what it waits for, with the clock time each is
+usually in by), `problem` (why it cannot run) and `last` (the latest day: `run`
+with its run, `missing`, `error` or `before`). The list's items carry `auto`.
+A run it started has `auto: true`. See docs/notify.md.
 With `watch_only: true`, omitting `watch_group_ids` selects the full watchlist. Supply 1–50 owned group IDs to select their combined membership. The server counts each stock once and applies the remaining scope filters. An empty group has zero candidates. An empty ID list or an unavailable group returns 400. Templates retain group IDs, and queued runs keep their frozen candidate lists.
 `POST /screening-universe` accepts the same body as run creation and returns `{date,symbols}` for copying the current scope into a strategy draft.
 

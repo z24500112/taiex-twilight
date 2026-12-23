@@ -5,13 +5,13 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
-	"net/url"
 	"strconv"
 	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
 	"twstock/internal/research"
+	"twstock/internal/screenexport"
 	"twstock/internal/store"
 )
 
@@ -35,7 +35,7 @@ func (s *Server) validateScreenGroups(w http.ResponseWriter, r *http.Request, tx
 func (s *Server) screeners(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	if r.Method == "GET" {
-		rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(s) FROM screeners s WHERE user_id=$1 AND ($2='' OR id::text=$2) ORDER BY updated_at DESC,id DESC`, user(r).ID, id)
+		rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(s)||jsonb_build_object('auto',EXISTS(SELECT 1 FROM screening_auto a WHERE a.screener_id=s.id AND a.enabled)) FROM screeners s WHERE user_id=$1 AND ($2='' OR id::text=$2) ORDER BY updated_at DESC,id DESC`, user(r).ID, id)
 		if e != nil {
 			s.dbError(w, e)
 			return
@@ -210,7 +210,7 @@ func (s *Server) screeningRuns(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	page, size := boundedInt(q.Get("page"), 1, 1, 100000), boundedInt(q.Get("page_size"), 10, 1, 50)
 	items, err := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',s.id,'name',s.name,'created_at',s.created_at,'date',s.date,
-		'range_start',s.range_start,'range_end',s.range_end,'parent_run_id',s.parent_run_id,'definition',s.definition,'intraday',s.intraday,'data_time',s.data_time,
+		'range_start',s.range_start,'range_end',s.range_end,'parent_run_id',s.parent_run_id,'definition',s.definition,'intraday',s.intraday,'auto',s.auto_channels IS NOT NULL,'data_time',s.data_time,
 		'completed_at',s.completed_at,'state',j.state,'done',j.done,'total',j.total,
 		'days',(SELECT count(*) FROM screening_run_days d WHERE d.run_id=s.id),
 		'matched',(SELECT count(*) FROM screening_results x WHERE x.run_id=s.id AND x.date=s.date AND x.status='matched'),
@@ -367,35 +367,8 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 	} else if requested == "" {
 		requested = last
 	}
-	var rid, jid int64
-	err = tx.QueryRow(r.Context(), `INSERT INTO screening_runs(user_id,requested_date,date,range_start,range_end,definition,engine_version,revision,parent_run_id,name,intraday)
-		VALUES($1,$2,$3,$4,$5,$6,$7,(SELECT last_value FROM data_revision_seq),$8,
-			COALESCE(NULLIF($9,''),(SELECT p.name FROM screening_runs p WHERE p.id=$8 AND p.user_id=$1),''),$10) RETURNING id`,
-		user(r).ID, requested, last, b.Start, b.End, b.Definition, version, b.ParentRunID, b.Name, intraday).Scan(&rid)
-	if err != nil {
-		s.dbError(w, err)
-		return
-	}
-	total := 0
-	for _, date := range dates {
-		stocks, err := research.ScreenUniverse(r.Context(), tx, b.Definition, date, user(r).ID, b.ParentRunID)
-		if err != nil {
-			s.dbError(w, err)
-			return
-		}
-		if stocks == nil {
-			stocks = []research.Instrument{}
-		}
-		if _, err = tx.Exec(r.Context(), `INSERT INTO screening_run_days(run_id,date,universe) VALUES($1,$2,$3)`, rid, date, stocks); err != nil {
-			s.dbError(w, err)
-			return
-		}
-		total += len(stocks)
-	}
-	err = tx.QueryRow(r.Context(), `INSERT INTO jobs(kind,params,created_by,total,message) VALUES('screening',jsonb_build_object('run_id',$1::bigint),$2,$3,'等待本機選股') RETURNING id`, rid, user(r).ID, total).Scan(&jid)
-	if err == nil {
-		_, err = tx.Exec(r.Context(), `UPDATE screening_runs SET job_id=$1 WHERE id=$2`, jid, rid)
-	}
+	rid, jid, total, err := research.StartScreening(r.Context(), tx, research.ScreeningStart{User: user(r).ID, Requested: requested, Dates: dates, Start: b.Start, End: b.End,
+		Definition: b.Definition, Version: version, Parent: b.ParentRunID, Name: b.Name, Intraday: intraday})
 	if err == nil {
 		err = tx.Commit(r.Context())
 	}
@@ -425,7 +398,7 @@ func (s *Server) screeningResult(w http.ResponseWriter, r *http.Request) {
 	rid := r.PathValue("id")
 	// The member reads their own runs; an administrator reads every member's
 	// from the data center (user, 2026-12-21), and only reads them.
-	rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(s)||jsonb_build_object('state',j.state,'done',j.done,'total',j.total,'message',j.message,
+	rows, e := s.S.JSON(r.Context(), `SELECT to_jsonb(s)-'auto_channels'||jsonb_build_object('auto',s.auto_channels IS NOT NULL,'state',j.state,'done',j.done,'total',j.total,'message',j.message,
 		'selected_date',d.date,'day_complete',d.completed_at IS NOT NULL,'mine',s.user_id=$2,
 		'owner',(SELECT COALESCE(NULLIF(u.display_name,''),u.username) FROM users u WHERE u.id=s.user_id)) FROM screening_runs s JOIN jobs j ON j.id=s.job_id
 		LEFT JOIN screening_run_days d ON d.run_id=s.id AND d.date::text=coalesce(nullif($3,''),s.date::text)
@@ -504,8 +477,7 @@ func (s *Server) screeningResult(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, "分類不正確")
 		return
 	}
-	order := screeningOrder(params, run["definition"].(map[string]any)["descending"] != false)
-	const resultFilter = " FROM screening_results WHERE run_id=$1::text::bigint AND ($2='' OR status=$2) AND ($3::date IS NULL OR date=$3)"
+	order := screenexport.Order(params.Get("sort"), params.Get("direction"), run["definition"].(map[string]any)["descending"] != false)
 	if export {
 		var exportDate any = date
 		filenameDate := date
@@ -532,7 +504,7 @@ func (s *Server) screeningResult(w http.ResponseWriter, r *http.Request) {
 			fail(w, 400, "匯出範圍無效")
 			return
 		}
-		s.exportScreening(w, r, run, status, resultFilter+order, exportDate, filenameDate)
+		s.exportScreening(w, r, run, status, order, exportDate, filenameDate)
 		return
 	}
 	size := boundedInt(r.URL.Query().Get("page_size"), 50, 1, 100)
@@ -540,34 +512,15 @@ func (s *Server) screeningResult(w http.ResponseWriter, r *http.Request) {
 		size = 50
 	}
 	page := boundedInt(r.URL.Query().Get("page"), 1, 1, 100000)
-	items, e := s.S.JSON(r.Context(), "SELECT payload-'sources'-'revisions'"+resultFilter+order+" LIMIT $4 OFFSET $5", rid, status, date, size, (page-1)*size)
+	items, e := s.S.JSON(r.Context(), "SELECT payload-'sources'-'revisions'"+screenexport.Filter+order+" LIMIT $4 OFFSET $5", rid, status, date, size, (page-1)*size)
 	if e != nil {
 		s.dbError(w, e)
 		return
 	}
 	var total int
-	if e = s.S.DB.QueryRow(r.Context(), "SELECT count(*)"+resultFilter, rid, status, date).Scan(&total); e != nil {
+	if e = s.S.DB.QueryRow(r.Context(), "SELECT count(*)"+screenexport.Filter, rid, status, date).Scan(&total); e != nil {
 		s.dbError(w, e)
 		return
 	}
 	write(w, 200, map[string]any{"items": items, "total": total, "page": page, "page_size": size, "total_pages": max(1, (total+size-1)/size)})
-}
-
-func screeningOrder(params url.Values, descending bool) string {
-	column := "sort_value"
-	switch params.Get("sort") {
-	case "paid_capital":
-		column = "(payload->>'paid_capital')::bigint"
-	case "symbol":
-		column = "symbol"
-	case "close", "amount", "volume_lots", "change_rate":
-		column = "(payload->>'" + params.Get("sort") + "')::double precision"
-	}
-	dir := "DESC"
-	if params.Get("direction") == "asc" {
-		dir = "ASC"
-	} else if params.Get("direction") == "" && !descending {
-		dir = "ASC"
-	}
-	return " ORDER BY date ASC," + column + " " + dir + " NULLS LAST,symbol"
 }

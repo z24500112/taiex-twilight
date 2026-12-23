@@ -239,3 +239,6 @@ button.screening-card.is-matched > b { color: var(--accent); }
   .screening-days-head select { flex: 1; }
   .screening-toolbar { align-items: stretch; }
 }
+/* Opened from a list or a notification: clear of the top bar. */
+.screening-result { scroll-margin-top: 84px; }
+.screening-history-auto { color: var(--accent); }
