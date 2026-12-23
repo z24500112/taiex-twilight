@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"path/filepath"
 	"slices"
 	"strings"
 	"sync"
@@ -36,6 +37,9 @@ type Comparison struct {
 	// Another run whose stocks to use, a whole market for a script that ran on
 	// a few: the engines are held against each other alone.
 	StocksOf int64
+	// Another Rust engine (its path) to hold this one against, in place of the
+	// JavaScript engine: one that has already been compared with it.
+	Against string
 	// Now, in milliseconds, in place of the time the run was calculated.
 	Now int64
 	Out io.Writer
@@ -49,7 +53,7 @@ type compared struct {
 // Verdicts of a stock, the first two of them good.
 const (
 	sameKept    = "same as kept"
-	sameNow     = "same as JavaScript now"
+	sameNow     = "same as the other engine now"
 	different   = "DIFFERENT"
 	unsupported = "not run by Rust"
 )
@@ -94,13 +98,20 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 	if now == 0 && run.StartedAt != nil {
 		now = run.StartedAt.Add(time.Hour).UnixMilli()
 	}
+	other := "the JavaScript engine"
+	if c.Against != "" {
+		c.Both, other = true, c.Against
+		if filepath.Dir(c.Against) != filepath.Clean(c.Dir) {
+			return false, fmt.Errorf("%s is not in %s, where the engines may be read", c.Against, c.Dir)
+		}
+	}
 	stocks := run.Symbols
 	if c.StocksOf != 0 {
-		other, err := LoadRun(ctx, c.S.DB, c.StocksOf)
+		from, err := LoadRun(ctx, c.S.DB, c.StocksOf)
 		if err != nil {
 			return false, err
 		}
-		c.Both, stocks = true, other.Symbols
+		c.Both, stocks = true, from.Symbols
 	}
 	targets := []Target{}
 	for _, t := range stocks {
@@ -108,7 +119,7 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 			targets = append(targets, t)
 		}
 	}
-	fmt.Fprintf(c.Out, "run %d of %s, %d stocks, Rust engine %.12s, %d at once\n", runID, run.Date, len(targets), hash, c.Parallel)
+	fmt.Fprintf(c.Out, "run %d of %s, %d stocks, Rust engine %.12s against %s, %d at once\n", runID, run.Date, len(targets), hash, other, c.Parallel)
 
 	work := make(chan Target)
 	done := make(chan compared)
@@ -119,6 +130,9 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 			defer wg.Done()
 			script := NewHost(ctx, c.S, c.Node, c.Dir)
 			js := script.Host
+			if c.Against != "" {
+				js = &pinescreen.Host{Node: c.Node, Script: js.Script, Engine: c.Against, Args: RustArgs(ctx, c.Node, c.Dir), Limit: HostLimit}
+			}
 			rust := &pinescreen.Host{Node: c.Node, Script: js.Script, Engine: engine, Args: RustArgs(ctx, c.Node, c.Dir), Limit: HostLimit}
 			defer js.Close()
 			defer rust.Close()
@@ -187,7 +201,7 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 	}
 	fmt.Fprintf(c.Out, "%d of %d stocks in %s: %v\nRust %d ms a stock, slowest %s %d ms\n", n, len(targets), time.Since(started).Round(time.Second), counts, total/n, slowest.symbol, slowest.rust)
 	if both > 0 {
-		fmt.Fprintf(c.Out, "on the %d stocks of both engines: Rust %d ms, JavaScript %d ms a stock\n", both, rustBoth/both, jsBoth/both)
+		fmt.Fprintf(c.Out, "on the %d stocks of both engines: Rust %d ms, the other %d ms a stock\n", both, rustBoth/both, jsBoth/both)
 	}
 	return n == len(targets) && counts[sameKept]+counts[sameNow] == n, ctx.Err()
 }
