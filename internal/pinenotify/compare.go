@@ -33,6 +33,9 @@ type Comparison struct {
 	// The rule's script as it is now on the run's stocks, instead of the one
 	// the run had: the engines are held against each other alone.
 	Current bool
+	// Another run whose stocks to use, a whole market for a script that ran on
+	// a few: the engines are held against each other alone.
+	StocksOf int64
 	// Now, in milliseconds, in place of the time the run was calculated.
 	Now int64
 	Out io.Writer
@@ -91,9 +94,17 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 	if now == 0 && run.StartedAt != nil {
 		now = run.StartedAt.Add(time.Hour).UnixMilli()
 	}
+	stocks := run.Symbols
+	if c.StocksOf != 0 {
+		other, err := LoadRun(ctx, c.S.DB, c.StocksOf)
+		if err != nil {
+			return false, err
+		}
+		c.Both, stocks = true, other.Symbols
+	}
 	targets := []Target{}
-	for _, t := range run.Symbols {
-		if _, done := stored[t.Symbol]; done && (len(c.Symbols) == 0 || slices.Contains(c.Symbols, t.Symbol)) {
+	for _, t := range stocks {
+		if _, done := stored[t.Symbol]; (done || c.StocksOf != 0) && (len(c.Symbols) == 0 || slices.Contains(c.Symbols, t.Symbol)) {
 			targets = append(targets, t)
 		}
 	}
@@ -116,8 +127,8 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 				mine := &recorder{Host: rust, now: now}
 				got := calculate(ctx, mine, run, t, c.Read)
 				out.rust = mine.result.MS
-				was := stored[t.Symbol]
-				same := !c.Current && got.status == was.status && got.failure == was.failure && slices.Equal(got.texts, was.texts)
+				was, ran := stored[t.Symbol]
+				same := ran && !c.Current && got.status == was.status && got.failure == was.failure && slices.Equal(got.texts, was.texts)
 				if same {
 					out.verdict = sameKept
 				}
