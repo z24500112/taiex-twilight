@@ -330,12 +330,14 @@ export function adaptPineExecution(source:string) {
         const tagged=Array.isArray(i), frame=tagged?i[1]:null;
         if(tagged&&i.length>2)return withPineColorPlan(this,i[2],i[3],()=>this.call(e,[i[0],frame],...r));
         this.pushId(tagged?i[0]:i);
-        try {
-          const result=e(...r);
-          if(result===undefined)return NaN;
-          return frame&&result instanceof Promise?result.catch(error=>{throw stockAppendBuiltinFrame(error,frame)}):result;
-        } catch(error){throw stockAppendBuiltinFrame(error,frame)}
-        finally{this.popId()}
+        let result;
+        try {result=e(...r)} catch(error){this.popId();throw stockAppendBuiltinFrame(error,frame)}
+        if(!(result instanceof Promise)){this.popId();return result===undefined?NaN:result}
+        // A function with a request returns at its first await and goes on
+        // later. Its caller waits for it, so it stays on the call path until
+        // then: what it calls behind the request belongs to this call too.
+        return result.then(value=>{this.popId();return value===undefined?NaN:value},
+          error=>{this.popId();throw stockAppendBuiltinFrame(error,frame)});
       }`],
     ['if(!on.has(e))return;const l=o[e];', `if(!on.has(e))return;
       if(e==="get_price"&&o instanceof _i)return o.get_price(a(s[0]),Array.isArray(i)?i[1]:undefined);
@@ -599,6 +601,22 @@ export function adaptPineExecution(source:string) {
       ForStatement(i,r,n){j.ForStatement(i,r,n);stockGuardLoop(i,e)},
       WhileStatement(i,r,n){j.WhileStatement(i,r,n);stockGuardLoop(i,e)},
       ArrowFunctionExpression(i,r,n){if(i.body)if(i.body.type==="BlockStatement")`],
+    // A request runs on every bar wherever it is written, also as an argument
+    // of a call that is evaluated lazily: its operand must be captured on every
+    // requested bar, not only on those where the condition holds there too.
+    ['function De(t,e,i){if(!t._transformed){', `function De(t,e,i){if(!t._transformed){
+      if(fE(t)&&t.callee.property?.name!=="param"&&e.shouldSuppressHoisting()&&(!e.inLoopTest||e.stockRangeBound)){
+        const inTest=e.inLoopTest;
+        e.setSuppressHoisting(!1);e.setInLoopTest(!1);
+        try{Tc(t,e,i)}finally{e.setSuppressHoisting(!0);e.setInLoopTest(inTest)}
+        return;
+      }`],
+    // The header's own visitor writes calls as they stand. One that needs a
+    // call path, a call site or a request goes through the ordinary one.
+    ['for(const a of s)a.init&&We(a.init,e,{', `for(const a of s)if(a.init&&!/^__for_up\\$?\\d/.test(a.id.name)&&stockRangeBoundCalls(a.init,e)){
+      e.stockRangeBound=!0;
+      try{Jo(a.init,e)}finally{e.stockRangeBound=!1}
+    }else a.init&&We(a.init,e,{`],
     ['ForStatement(n,s,a){xp(n,s,a)},WhileStatement(n,s,a){vp(n,s,a)}',
       'ForOfStatement(n,s,a){stockTransformForEach(n,s,a)},ForStatement(n,s,a){xp(n,s,a)},WhileStatement(n,s,a){vp(n,s,a)}'],
     ['iter(e){return e==null?[]:', 'iter(e){if(e instanceof y)e=e.get(0);return e==null?[]:'],
@@ -675,7 +693,7 @@ export function adaptPineExecution(source:string) {
     // A secondary dataset evaluates its own bars with its own loop clock.
     // Suspend the caller's clock for that build or realtime tail update.
     ['s=t._ltfTruncatedBodies?.[n];return e.runPretranspiled',
-      's=(e.timeframe&&!e.timeframe.endsWith("T")?t._ltfTruncatedBodies?.["time:"+n]:undefined)??t._ltfTruncatedBodies?.[n];return e.runPretranspiled'],
+      's=(e.timeframe&&!e.timeframe.endsWith("T")?t._ltfTruncatedBodies?.["time:"+n]:undefined)??t._ltfTruncatedBodies?.[r]??t._ltfTruncatedBodies?.[n];return e.runPretranspiled'],
     ['return e.runPretranspiled(s??t.transpiledFn,t.inputs)',
       'return t.stockRunSecondary(()=>e.runPretranspiled(s??t.transpiledFn._stockRequestReplay??t.transpiledFn,t.inputs))'],
     ...['Me.pineTS.updateTail(Me.context)','k.pineTS.updateTail(k.context)',
@@ -966,6 +984,17 @@ export function adaptPineExecution(source:string) {
       if(!loop.body)return;
       if(loop.body.type!=="BlockStatement")loop.body={type:"BlockStatement",body:[loop.body]};
       loop.body.body.unshift(guard.guardCheck);
+    }
+    function stockRangeBoundCalls(node,scope){
+      if(!node?.type || /Function/.test(node.type)) return false;
+      if(node.type === "CallExpression"){
+        const {callee} = node, name = callee.property?.name;
+        if(callee.type === "Identifier" ? !scope.isContextBound(callee.name) : !callee.computed &&
+          (callee.object?.name === "request" || callee.object?.name === "math" && ["sum","random"].includes(name) ||
+            scope.isUserFunction(name) && scope.isUserMethod(name))) return true;
+      }
+      return Object.entries(node).some(([key, child]) => key !== "parent" &&
+        (Array.isArray(child) ? child.some(entry => stockRangeBoundCalls(entry,scope)) : stockRangeBoundCalls(child,scope)));
     }
     function stockRangeAwait(node){
       if(!node?.type || /Function/.test(node.type)) return false;

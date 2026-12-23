@@ -272,7 +272,7 @@ export function historyFreePass(program:any,version?:unknown):number {
 const name='[\\w$]+'
 // Where the engine generates a script's code from its tree, followed by the
 // code for the script's Pine version (null when it has none).
-const hook=new RegExp(`globalThis\\.stockProjectPineRequestCapture\\((${name}),(${name})\\)&&${name}\\(\\1\\);`+
+const hook=new RegExp(`globalThis\\.stockProjectPineRequestCapture\\((${name}),(${name}),${name}\\)&&${name}\\(\\1\\);`+
   `(?=let (${name})=${name}\\(\\1\\),${name}=\`var _r = \\$\\{(${name})===null\\?\\3:${name}\\(\\3,\\4\\)\\})`,'g')
 // A series' storage, a function's copy of an argument, and the class of a series.
 const initVar=new RegExp(`(?<![\\w$.])initVar\\((${name}),(${name}),(${name})=!1\\)\\{if\\(\\1\\)return \\1;`,'g')

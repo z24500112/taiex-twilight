@@ -47,7 +47,13 @@ export function withPineColorPlan<T>(context: PineColorContext,site: string,entr
   }
   if(!previous&&!plan)return run()
   context.stockColorPlan=plan===true?undefined:plan
-  try {return run()} finally {context.stockColorPlan=previous}
+  const restore=()=>{context.stockColorPlan=previous}
+  let result:T
+  try {result=run()} catch(error) {restore();throw error}
+  // A function that waits for a request keeps its plan until it is done.
+  if(result instanceof Promise)return result.finally(restore) as T
+  restore()
+  return result
 }
 
 function colorBytes(red: number, green: number, blue: number, alpha: number): string {

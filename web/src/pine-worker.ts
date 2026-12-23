@@ -9,6 +9,7 @@ import {validatePineOrderTypes} from './pine-order-types'
 import {resolvePineBooleans} from './pine-booleans'
 import {resolvePineOverloads} from './pine-overloads'
 import {requestExpressionPlans,removeUnusedPineCode,projectPineRequestCapture,projectTimeTupleRequest,countFixedPineRequests,bindStrategyRateArguments} from './pine-unused'
+import {pineRequestSlices} from './pine-request-slices'
 import {prunePineLoopWrites} from './pine-loop-writes'
 import {addCalculatedBarsInput,bindDeclaration,calculationWindow,requireCalculatedBars} from './pine-declaration'
 import {fetchStudyBars,studyOutputIndexes,studyPlotAlignment,studyTimeframeInputs,studyTimeframeSettings,validateStudyTimeframe,type StudyBar,type StudyExecutionRequest,type StudyTimeframeInputs} from './pine-study-timeframe'
@@ -117,6 +118,7 @@ Object.assign(globalThis,{stockPrunePineLoopWrites:prunePineLoopWrites})
 Object.assign(globalThis,{stockBindStrategyRateArguments:bindStrategyRateArguments})
 Object.assign(globalThis,{stockCountFixedPineRequests:countFixedPineRequests})
 Object.assign(globalThis,{stockProjectPineRequestCapture:projectPineRequestCapture})
+Object.assign(globalThis,{stockPineRequestSlices:pineRequestSlices})
 Object.assign(globalThis,{stockProjectTimeTupleRequest:projectTimeTupleRequest})
 Object.assign(globalThis,{stockRequestExpressionPlans:requestExpressionPlans})
 Object.assign(globalThis,{stockRunDirectSecurity:runDirectSecurity})

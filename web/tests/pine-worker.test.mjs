@@ -1336,6 +1336,186 @@ plot(request.security(syminfo.tickerid, "60", close), "price")`,{
   // The request that read no calendar keeps its context for the second pass.
   assert.equal(read.filter(kind=>kind==='bars').length,5)
 })
+// Five hours a day: 1, 2, 3, … as their closing prices.
+const hourly={options:{bars:Array.from({length:12},(_,i)=>({...bars[0],time:open+i*day,closeTime:open+i*day+4.5*3600_000,open:2,close:i%3?3:1}))},
+  resources:(kind,[symbol,timeframe])=>{
+    assert.equal(kind,'bars')
+    const step=timeframe==='60'?1:.5
+    return Array.from({length:12},(_,i)=>Array.from({length:4.5/step+(step===1?.5:0)},(_,h)=>({...bars[0],
+      time:open+i*day+h*step*3600_000,closeTime:open+i*day+Math.min((h+1)*step,4.5)*3600_000,open:2,close:(i*7+h*3)%5}))).flat()
+  }}
+const plotted=(model,title)=>model.series.find(s=>s.title===title).points.map(p=>p.value)
+test('a request inside a call that is evaluated lazily is made on every bar',async()=>{
+  const {model}=await run(`//@version=6
+indicator("Lazy requests")
+f(string tf) =>
+    close > open ? nz(request.security(syminfo.tickerid, tf, ta.cum(1))) : -1
+g(string tf) =>
+    r = request.security(syminfo.tickerid, tf, ta.cum(1))
+    close > open ? r : -1
+up = close > open
+n = request.security(syminfo.tickerid, "60", ta.cum(1))
+b = request.security(syminfo.tickerid, "60", close > open)
+s = request.security(syminfo.tickerid, "60", str.tostring(bar_index))
+m = request.security(syminfo.tickerid, "30", ta.cum(1))
+plot(up ? nz(request.security(syminfo.tickerid, "60", ta.cum(1))) : -1, "nz")
+plot(up ? n : -1, "nz stored")
+plot(up ? math.max(request.security(syminfo.tickerid, "60", ta.cum(1)), request.security(syminfo.tickerid, "30", ta.cum(1))) : -1, "two")
+plot(up ? math.max(n, m) : -1, "two stored")
+plot(up and request.security(syminfo.tickerid, "60", close > open) ? 1 : 0, "bool")
+plot(up and b ? 1 : 0, "bool stored")
+plot(up ? 0 : request.security(syminfo.tickerid, "60", close > open) ? 1 : 2, "bool behind")
+plot(up ? 0 : b ? 1 : 2, "bool behind stored")
+plot(str.length(up ? request.security(syminfo.tickerid, "60", str.tostring(bar_index)) : ""), "string")
+plot(str.length(up ? s : ""), "string stored")
+plot(f("60"), "function")
+plot(g("60"), "function stored")
+plot(f("30"), "second call")
+plot(g("30"), "second call stored")`,hourly)
+  for(const {title} of model.series.filter(s=>!s.title.endsWith('stored')))
+    assert.deepEqual(plotted(model,title),plotted(model,title+' stored'),title)
+  assert.ok(new Set(plotted(model,'nz')).size>3)
+  assert.ok(new Set(plotted(model,'bool')).size===2)
+})
+test('what a function calls behind a request belongs to that call of the function',async()=>{
+  const {model}=await run(`//@version=6
+indicator("Behind a request")
+count() =>
+    var n = 0
+    n += 1
+    n
+smooth(float x, int n) =>
+    ta.ema(x, n)
+h(string tf, int n) =>
+    a = request.security(syminfo.tickerid, tf, close)
+    [count(), smooth(a, n)]
+[c, x] = h("60", 2)
+[d, y] = h("30", 3)
+plot(c, "count")
+plot(bar_index + 1, "count stored")
+plot(d, "second count")
+plot(bar_index + 1, "second count stored")
+plot(x, "smooth")
+plot(ta.ema(request.security(syminfo.tickerid, "60", close), 2), "smooth stored")
+plot(y, "second smooth")
+plot(ta.ema(request.security(syminfo.tickerid, "30", close), 3), "second smooth stored")`,hourly)
+  for(const {title} of model.series.filter(s=>!s.title.endsWith('stored')))
+    assert.deepEqual(plotted(model,title),plotted(model,title+' stored'),title)
+})
+test('the bounds of a loop take user functions, methods, sums and requests as any expression does',async()=>{
+  const {model}=await run(`//@version=6
+indicator("Loop bounds")
+half(int x) => x / 2
+method rest(int x) => x % 5
+asked(int n) => int(request.security(syminfo.tickerid, "60", bar_index % n))
+f(int x) =>
+    s = 0
+    for i = 1 to int(half(6))
+        s += 1
+    s + x
+times(int n) =>
+    s = 0
+    for i = 1 to n
+        s += 1
+    s
+a = 0
+for i = 1 to bar_index.rest()
+    a += 1
+b = 0
+for i = 1 to int(math.sum(bar_index, 2)) % 5
+    b += 1
+c = 0
+for i = 1 to int(request.security(syminfo.tickerid, "60", bar_index % 3))
+    c += 1
+d = 0
+for i = 1 to asked(3)
+    d += 1
+unread() =>
+    h = 0.0
+    h := half(4)
+    bar_index
+int sum = int(math.sum(bar_index, 2)) % 5
+int hour = int(request.security(syminfo.tickerid, "60", bar_index % 3))
+loops(int n) => n < 1 ? 2 - n : n
+plot(f(100), "argument")
+plot(103, "argument stored")
+plot(a, "method")
+plot(loops(bar_index % 5), "method stored")
+plot(b, "sum")
+plot(na(sum) ? 0 : loops(sum), "sum stored")
+plot(c, "request")
+plot(loops(hour), "request stored")
+plot(d, "request of a function")
+plot(loops(hour), "request of a function stored")
+plot(unread(), "unread")
+plot(bar_index, "unread stored")`,hourly)
+  for(const {title} of model.series.filter(s=>!s.title.endsWith('stored')))
+    assert.deepEqual(plotted(model,title),plotted(model,title+' stored'),title)
+})
+test('the conditions around a request do not count in the requested context',async t=>{
+  // Each form was read on TradingView on 2026-12-23 (1303, daily, 1,693 bars):
+  // the request's expression is calculated on every requested bar, with what
+  // stands ahead of it in its own branch and without the other branches.
+  const asked=(value,timeframe='"60"')=>`request.security(syminfo.tickerid, ${timeframe}, ${value})`
+  const cases={
+    'a condition':[`v = 0.0\nif up\n    v := ${asked('ta.cum(1)')}`,'v','up ? n : 0'],
+    'the last bar only':[`v = 0.0\nif barstate.islast\n    v := ${asked('ta.cum(1)')}`,'v','barstate.islast ? n : 0'],
+    'a local variable':[`v = 0.0\nif up\n    x = ta.cum(1)\n    v := ${asked('x')}`,'v','up ? n : 0'],
+    'a counter of the branch':[`var c = 0\nv = 0.0\nif up\n    c += 1\n    v := ${asked('c')}`,'v','up ? n : 0'],
+    'the other branch':[`c = 1.0\nv = 0.0\nif up\n    c := 2\nelse\n    c += 5\n    v := ${asked('c + ta.cum(1)')}`,'v','up ? 0 : n + 6'],
+    'an else if':[`var c = 0\nv = 0.0\nif up\n    c += 100\nelse if bar_index % 2 == 0\n    c += 1\n    v := ${asked('c')}`,'v','not up and bar_index % 2 == 0 ? n : 0'],
+    'a branch ahead of it':[`v = 0.0\nif up\n    x = 1.0\n    if bar_index % 2 == 0\n        x := 2\n    v := ${asked('x + ta.cum(1)')}\ne = ${asked('(bar_index % 2 == 0 ? 2 : 1) + ta.cum(1)')}`,'v','up ? e : 0'],
+    'statements behind it':[`var c = 0\nv = 0.0\nif up\n    c += 1\n    if bar_index % 2 == 0\n        v := ${asked('c')}\n        c += 10`,'v','up and bar_index % 2 == 0 ? n : 0'],
+    'a condition elsewhere':[`var c = 0\nv = 0.0\nif up\n    c += 1\nif bar_index % 2 == 0\n    v := ${asked('c')}\ng = ${asked('c')}`,'v','bar_index % 2 == 0 ? g : 0'],
+    'an object':[`type T\n    int c = 0\nvar T o = T.new()\nv = 0.0\nif up\n    o.c += 1\n    v := ${asked('o.c')}`,'v','up ? n : 0'],
+    'a function':[`f() =>\n    r = 0.0\n    if up\n        r := ${asked('ta.cum(1)')}\n    r`,'f()','up ? n : 0'],
+    'a function under a condition':[`f() =>\n    var c = 0\n    c += 1\n    ${asked('c')}\nv = 0.0\nif up\n    v := f()`,'v','up ? n : 0'],
+    'a function in either branch':[`f(int a) =>\n    var c = 0\n    c += a\n    ${asked('c')}\nv = up ? f(1) : f(2)`,'v','up ? n : 2 * n'],
+    'functions under conditions':[`f() =>\n    var c = 0\n    c += 1\n    ${asked('c')}\ng() =>\n    v = 0.0\n    if bar_index % 2 == 0\n        v := f()\n    v\nw = 0.0\nif up\n    w := g()`,'w','up and bar_index % 2 == 0 ? n : 0'],
+    'a function behind and':[`f() =>\n    var c = 0\n    c += 1\n    ${asked('c')}\nv = up and f() > 20 ? 1 : 0`,'v','up and n > 20 ? 1 : 0'],
+    'a loop':[`v = 0.0\nfor k = 0 to 2\n    if up\n        v += ${asked('ta.cum(1)')}`,'v','up ? 3 * n : 0'],
+    'a loop with break and continue':[`v = 0.0\nfor k = 0 to 4\n    if k < 2\n        continue\n    v += ${asked('ta.cum(1)')}\n    if k == 3\n        break`,'v','2 * n'],
+    'a while with its counter behind':[`v = 0.0\ni = 0\nwhile i < 3\n    v += ${asked('ta.cum(1)')}\n    i += 1`,'v','3 * n'],
+    'the test of a while':[`i = 0\nwhile i < 3 and up and nz(${asked('ta.cum(1)')}) > 20\n    i += 1`,'i','up and n > 20 ? 3 : 0'],
+    'a loop over timeframes':[`f(string t) =>\n    var c = 0\n    c += 1\n    ${asked('c','t')}\nv = 0.0\nfor t in array.from("60", "60")\n    v += f(t)`,'v','2 * n'],
+    'a switch':[`v = switch\n    up => nz(${asked('ta.cum(1)')})\n    bar_index % 2 == 0 =>\n        a = ta.cum(2)\n        ${asked('a')}\n    => -1`,'v','up ? n : bar_index % 2 == 0 ? 2 * n : -1'],
+    'an if as a value':[`v = if up\n    a = ta.cum(1)\n    ${asked('a')}\nelse if bar_index % 2 == 0\n    ${asked('ta.cum(2)')}\nelse\n    -1`,'v','up ? n : bar_index % 2 == 0 ? 2 * n : -1'],
+    'a switch a function returns':[`f(bool on) =>\n    x = ta.cum(1)\n    switch\n        on =>\n            [a, b] = ${asked('[x, x + 1]')}\n            a + b\n        => 0`,'f(up)','up ? 2 * n + 1 : 0'],
+    'intrabars':[`v = 0.0\nw = request.security_lower_tf(syminfo.tickerid, "60", ta.cum(1))\nif up\n    a = request.security_lower_tf(syminfo.tickerid, "60", ta.cum(1))\n    v := a.last()`,'v','up ? w.last() : 0'],
+  }
+  for(const [name,[body,value,stored]] of Object.entries(cases))await t.test(name,async()=>{
+    const {model}=await run(`//@version=6\nindicator("Conditions")\nup = close > open\nn = ${asked('ta.cum(1)')}\n${body}\nplot(${value}, "value")\nplot(${stored}, "stored")`,hourly)
+    assert.deepEqual(plotted(model,'value'),plotted(model,'stored'))
+    assert.ok(plotted(model,'stored').some(Boolean))
+  })
+})
+test('a request like one inside another expression keeps its own value, and nested ones follow a wider window',async()=>{
+  const asked=(value,timeframe,rest='')=>`request.security(syminfo.tickerid, "${timeframe}", ${value}${rest})`
+  const nested=await run(`//@version=6
+indicator("Like a nested request")
+a = ${asked(asked('ta.sma(close, 2)','30')+' + 1','60')}
+b = ${asked('ta.sma(close, 2)','30')}
+plot(b, "value")
+c = ${asked('ta.sma(close, 2) * 1','30')}
+plot(c, "stored")
+plot(a)`,hourly)
+  assert.deepEqual(plotted(nested.model,'value'),plotted(nested.model,'stored'))
+  assert.ok(plotted(nested.model,'stored').some(Boolean))
+  const wider=await run(`//@version=6
+indicator("Wider window")
+f() => ${asked('ta.cum(1)','30',', calc_bars_count = 10')}
+a = ${asked('f()','60')}
+b = ${asked('ta.cum(1)','30',', calc_bars_count = 25')}
+plot(a, "value")
+plot(b)`,hourly)
+  const wide=await run(`//@version=6
+indicator("Wider window")
+f() => ${asked('ta.cum(1)','30',', calc_bars_count = 25')}
+a = ${asked('f()','60')}
+plot(a, "value")`,hourly)
+  assert.deepEqual(plotted(wider.model,'value'),plotted(wide.model,'value'))
+  assert.ok(plotted(wide.model,'value').some(value=>value>10))
+})
 test('the history of a call or an expression keeps objects, strings and colors as it keeps numbers',async()=>{
   // Every form was read on TradingView on 2026-12-22 (1303, daily, 1,694 bars):
   // f(x)[1] is the value of the last bar on which that call ran.

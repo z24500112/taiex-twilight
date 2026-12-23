@@ -12,9 +12,9 @@ type Context = {
   tickerId?: unknown
   timeframe?: unknown
   chartStyle?: unknown
-  transpiledFn?: {_stockRequestLastBar?: Record<string, boolean>} | null
+  transpiledFn?: {_stockRequestLastBar?: Record<string, boolean>; _stockRequestNeeds?: Record<string, string[] | null>} | null
 }
-type Kept = {start: number | undefined; end: number; pineTS: unknown; context: unknown}
+type Kept = {start: number | undefined; end: number; pineTS: unknown; context: unknown; nested: boolean}
 
 const kept = new Map<string, Kept>()
 // Reads of a calendar year or an event dataset that is not loaded yet. They
@@ -54,7 +54,14 @@ export function keepRequest(ctx: Context, key: string, expression: string, start
   const name = keyOf(ctx, key), entry = kept.get(name)
   if (begunAt.get(name) !== unreadData) return
   if (entry && entry.start === start && entry.end >= end) return
-  kept.set(name, {start, end, pineTS, context})
+  kept.set(name, {start, end, pineTS, context, nested: ctx.transpiledFn?._stockRequestNeeds?.[requestSite(expression)]?.length !== 0})
+}
+
+/** The script starts over because a request wants a longer history of a
+ *  dataset than an earlier one read: what a kept context requested itself may
+ *  still have the shorter one. */
+export function dropNestedRequests() {
+  for (const [name, entry] of kept) if (entry.nested) kept.delete(name)
 }
 
 /** New inputs, properties or history make every kept context stale. */

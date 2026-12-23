@@ -68,6 +68,9 @@ export function recordPineRequestHoist(scope:CompilerScope,statement:Node) {
   if(owners.length)statementOperands.set(statement,owners)
 }
 
+/** Whether a statement serves the expression of a request: on the chart it gives nothing. */
+export const servesPineRequest=(statement:Node)=>statementOperands.has(statement)
+
 export function transformPineRequestExpression(arg:Node,scope:CompilerScope,transform:()=>Node) {
   const parent=currentOperand.get(scope)
   const intColumns=arg._stockIntIntrabars
@@ -322,6 +325,8 @@ export function deferPineRequestExpressions(ast:Node,plans:Record<string,{statel
       node.expression=guarded(node.expression,owners,id('undefined'))
     }
     rewritten.set(node,result)
+    // Two nodes can share one list of arguments: a guard met there again stays.
+    rewritten.set(result,result)
     return result
   }
   rewrite(ast)
