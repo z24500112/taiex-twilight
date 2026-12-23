@@ -21,7 +21,7 @@ import (
 // clock. Where the two differ, or with Both, the JavaScript engine
 // calculates the stock again too, on the same data, and every number the
 // host reports is compared: the plots' last two values, the alerts, the
-// texts and the bars of each request. It writes nothing to the database.
+// texts and which requests came back empty. It writes nothing to the database.
 type Comparison struct {
 	S         *store.Store
 	Read      pinescreen.Reader
@@ -30,6 +30,9 @@ type Comparison struct {
 	// Only these stocks of the run; none means all.
 	Symbols []string
 	Both    bool
+	// The rule's script as it is now on the run's stocks, instead of the one
+	// the run had: the engines are held against each other alone.
+	Current bool
 	// Now, in milliseconds, in place of the time the run was calculated.
 	Now int64
 	Out io.Writer
@@ -54,6 +57,12 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 	run, err := LoadRun(ctx, c.S.DB, runID)
 	if err != nil {
 		return false, err
+	}
+	if c.Current {
+		c.Both = true
+		if err = c.S.DB.QueryRow(ctx, `SELECT source FROM pine_notify_rules WHERE id=$1`, run.RuleID).Scan(&run.Source); err != nil {
+			return false, err
+		}
 	}
 	engine, hash := FindRust(c.Dir)
 	if hash == "" {
@@ -108,7 +117,7 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 				got := calculate(ctx, mine, run, t, c.Read)
 				out.rust = mine.result.MS
 				was := stored[t.Symbol]
-				same := got.status == was.status && got.failure == was.failure && slices.Equal(got.texts, was.texts)
+				same := !c.Current && got.status == was.status && got.failure == was.failure && slices.Equal(got.texts, was.texts)
 				if same {
 					out.verdict = sameKept
 				}
@@ -189,6 +198,17 @@ func (r *recorder) Run(ctx context.Context, job pinescreen.Job, read pinescreen.
 	return result, err
 }
 
+// answered is what a notification uses of the requests: which timeframes came
+// back empty. The bars themselves add up over the reads, and the JavaScript
+// engine reads one source twice where the Rust engine keeps it.
+func answered(requests []pinescreen.Request) map[string]bool {
+	found := map[string]bool{}
+	for _, r := range requests {
+		found[r.Symbol+" "+r.Timeframe] = r.Rows > 0
+	}
+	return found
+}
+
 // unlike names the parts in which two results are not the same.
 func unlike(a, b pinescreen.Result) string {
 	parts := []struct {
@@ -196,7 +216,7 @@ func unlike(a, b pinescreen.Result) string {
 		a, b any
 	}{
 		{"error", a.Error, b.Error}, {"bars", []any{a.Ticker, a.Time, a.Bars, a.Bar, a.PreviousBar}, []any{b.Ticker, b.Time, b.Bars, b.Bar, b.PreviousBar}},
-		{"format", a.Format, b.Format}, {"plots", a.Plots, b.Plots}, {"alerts", a.Alerts, b.Alerts}, {"labels", a.Labels, b.Labels}, {"requests", a.Requests, b.Requests},
+		{"format", a.Format, b.Format}, {"plots", a.Plots, b.Plots}, {"alerts", a.Alerts, b.Alerts}, {"labels", a.Labels, b.Labels}, {"requests", answered(a.Requests), answered(b.Requests)},
 	}
 	names := []string{}
 	for _, p := range parts {

@@ -469,12 +469,13 @@ func main() {
 		// Calculates a finished run's stocks again in the Rust Pine engine and
 		// compares them with what the JavaScript engine gave. Writes nothing
 		// to the database; exits 1 unless every stock is the same.
-		//   twstock pine-notify-compare <run id> [-both] [-parallel <n>] [<symbol,...>]
+		//   twstock pine-notify-compare <run id> [-both] [-current] [-parallel <n>] [<symbol,...>]
 		flags := flag.NewFlagSet(mode, flag.ExitOnError)
 		both := flags.Bool("both", false, "run the JavaScript engine on every stock too")
+		current := flags.Bool("current", false, "the rule's script as it is now, in both engines")
 		parallel := flags.Int("parallel", 4, "stocks at once")
 		if len(os.Args) < 3 {
-			log.Fatal("用法：pine-notify-compare <執行編號> [-both] [-parallel <檔數>] [代號,...]")
+			log.Fatal("用法：pine-notify-compare <執行編號> [-both] [-current] [-parallel <檔數>] [代號,...]")
 		}
 		id, e := strconv.ParseInt(os.Args[2], 10, 64)
 		if e != nil {
@@ -491,7 +492,7 @@ func main() {
 		if e != nil {
 			log.Fatal(e)
 		}
-		c := pinenotify.Comparison{S: s, Read: reader, Node: env("PINE_NODE", "node"), Dir: env("PINE_DIR", webDir), Parallel: min(max(*parallel, 1), 16), Both: *both, Out: os.Stdout}
+		c := pinenotify.Comparison{S: s, Read: reader, Node: env("PINE_NODE", "node"), Dir: env("PINE_DIR", webDir), Parallel: min(max(*parallel, 1), 16), Both: *both, Current: *current, Out: os.Stdout}
 		if flags.NArg() > 0 {
 			c.Symbols = strings.Split(flags.Arg(0), ",")
 		}
