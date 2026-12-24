@@ -10,7 +10,7 @@
   "siteChart": "TWSE:2330",
   "nativeChart": "TWSE_DLY:2330",
   "runtime_sha256": "96085b01030bc143513a92f552230ed68fc996105d7015472d4fa426bced0741",
-  "renderer_sha256": "e45fa166f7b223178c5f24e7ca353fe15ef402b5cbf036e26747ae14a42c6274",
+  "renderer_sha256": "b040eb83fd9fa3624969702c8a4f64ac2c2fe9f690a543df0bf9db97ae66e8f7",
   "charts": [
     {
       "tag": "MOD",
