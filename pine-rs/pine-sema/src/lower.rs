@@ -19,7 +19,7 @@
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
-use pine_std::catalogue::{Accepts, FunctionDef, Returns, Schedule};
+use pine_std::catalogue::{Accepts, Drawing, FunctionDef, Returns, Schedule};
 use pine_std::{projection, Ty};
 use pine_syntax::ast::{
     self, AssignOp, BinaryOp, DeclMode, ExprKind, Pos, StmtKind as AstStmt, UnaryOp,
@@ -188,19 +188,29 @@ pub(crate) struct Cx {
     /// Inside a lazy operand (a `?:` branch, the right side of `and`/`or`,
     /// a loop header): calls stay in place (DESIGN.md §1.5 rule 3).
     pub lazy: bool,
-    /// A loop header or `while` condition: `<`, `<=`, `>`, `>=` are the
-    /// native JavaScript operators (§4 T3).
+    /// A `while` condition: `<`, `<=`, `>`, `>=` are the native JavaScript
+    /// operators, in the arguments of its calls too (§4 T3).
     pub native: bool,
+    /// The header of a loop: evaluated on every turn, nothing hoisted.
+    pub header: bool,
 }
 
 impl Cx {
     pub const STATEMENT: Cx = Cx {
         lazy: false,
         native: false,
+        header: false,
     };
-    pub const HEADER: Cx = Cx {
+    /// The bounds and the step of a `for`.
+    pub const BOUND: Cx = Cx {
+        lazy: true,
+        native: false,
+        header: true,
+    };
+    pub const WHILE: Cx = Cx {
         lazy: true,
         native: true,
+        header: true,
     };
 
     pub fn lazy(self) -> Cx {
@@ -311,6 +321,12 @@ pub struct Lowering {
     pub(crate) temps: u32,
     pub(crate) locals: u32,
     pub(crate) local_names: Vec<Rc<str>>,
+    /// The JavaScript locals that hold a price series itself (`let a = close`),
+    /// and which; `None`: one that may hold a number as well (`c ? close : 5`,
+    /// or assigned later). Read, they are the current value.
+    pub(crate) series_locals: HashMap<u32, Option<BuiltinSeries>>,
+    /// The names that `:=` may give a price series as it is.
+    pub(crate) assigned_series: HashSet<String>,
     pub(crate) parameter_names: Vec<(u32, Rc<str>)>,
     plots: usize,
     /// Built-in variables of `ta` written as arguments inside blocks of the
@@ -432,6 +448,11 @@ pub struct Lowering {
     /// The requests made so far in the block being lowered and in those
     /// around it, by what they ask for (`request.rs`).
     pub(crate) made: Vec<HashMap<String, crate::request::Made>>,
+    /// The next call is a statement of its own.
+    bare_call: bool,
+    /// The next call is run once, by a `var` initialiser: the drawings made in
+    /// its arguments are thunks in it ([`Self::factory_thunk`]).
+    pub(crate) in_thunk: bool,
     /// The script names a drawing somewhere (`label`, `line`, ...).
     pub(crate) drawings: bool,
     /// An argument that may fail (or be seen) is lowered but still stands in
@@ -467,6 +488,8 @@ impl Lowering {
             requests: Vec::new(),
             in_operands: 0,
             made: vec![HashMap::new()],
+            bare_call: false,
+            in_thunk: false,
             drawings: false,
             loose: false,
             scopes: Vec::new(),
@@ -478,6 +501,8 @@ impl Lowering {
             temps: 0,
             locals: 0,
             local_names: Vec::new(),
+            series_locals: HashMap::new(),
+            assigned_series: HashSet::new(),
             parameter_names: Vec::new(),
             plots: 0,
             main_hoists: Vec::new(),
@@ -554,6 +579,7 @@ impl Lowering {
             }
         });
         crate::walk::statements(stmts, &mut |s| collect_assigned(s, &mut self.assigned));
+        self.assigned_series = assigned_series(stmts);
         if let Some(name) = var_conflict(stmts, &mut Vec::new()) {
             return Err(unsupported(
                 format!("a var named like \"{}\" of the block around it", name.text),
@@ -942,7 +968,13 @@ impl Lowering {
                     .ok_or_else(|| unsupported(format!("the type \"{t}\""), d.name.pos))?,
             ),
         };
-        let init = reassociate(&d.init);
+        let mut init = reassociate(&d.init);
+        if let Some(first) = self.front.snapshots.get(&d.init.pos) {
+            init.kind = ExprKind::Ident {
+                name: first.to_string(),
+                pinets_var: false,
+            };
+        }
         if mentions(&init, name) {
             return Err(unsupported(
                 format!("a declaration of \"{name}\" reading an outer \"{name}\""),
@@ -1204,27 +1236,31 @@ impl Lowering {
         body: &mut Body,
     ) -> Result<(), CompileError> {
         let node = init.pinets_node();
-        if self.raw_branches(node) {
-            return Err(unsupported(
-                "a local initialised with a built-in series",
-                init.pos,
-            ));
-        }
-        if matches!(
+        let name = &d.name.text;
+        let mut held = match self.raw_branches(node) {
+            true if self.assigned.contains(name) => Some(None),
+            true => Some(self.held_series(node)),
+            false => self.assigned_series.contains(name).then_some(None),
+        };
+        let block = matches!(
             node.kind,
             ExprKind::If(_) | ExprKind::Switch(_) | ExprKind::ForRange(_) | ExprKind::While(_)
-        ) {
-            return Err(unsupported(
-                "a local initialised with an if, switch or loop",
-                init.pos,
-            ));
-        }
+        );
         let (value, ty) = if string && is_na(init) {
             (Expr::Const(Value::str("")), Ty::Na)
+        } else if block {
+            let v = self.value(init, Cx::STATEMENT, false)?;
+            if v.raw {
+                held = Some(None);
+            }
+            (v.expr, v.ty)
         } else {
             self.expr(init, Cx::STATEMENT)?
         };
         let local = self.new_local(&d.name.text);
+        if let Some(series) = held {
+            self.series_locals.insert(local, series);
+        }
         self.finish(StmtKind::SetLocal { local, value }, line, body);
         let key = self.binding_key(&d.name.text);
         if let Some(declared) = declared {
@@ -1470,6 +1506,9 @@ impl Lowering {
                 assign.value.pos,
             ));
         }
+        if assign.op != AssignOp::Reassign || matches!(binding, Binding::Slot { .. }) {
+            self.no_bare_series(&value)?;
+        }
         let (current, current_ty, declared) = match &binding {
             Binding::Slot {
                 slot, ty, declared, ..
@@ -1491,7 +1530,9 @@ impl Lowering {
                 if *counter {
                     return Err(unsupported("assigning a loop counter", assign.target.pos));
                 }
-                if self.raw_branches(&value) {
+                // `x += close` is a string of the object; the other operators
+                // take its number.
+                if assign.op == AssignOp::Add && self.raw_branches(&value) {
                     return Err(unsupported(
                         "assigning a built-in series to a local",
                         assign.value.pos,
@@ -1599,8 +1640,10 @@ impl Lowering {
             _ => {}
         }
         let e = reassociate(e);
-        let (value, _) = self.expr(&e, Cx::STATEMENT)?;
-        self.finish(StmtKind::Expr(value), line, body);
+        self.bare_call = matches!(e.pinets_node().kind, ExprKind::Call { .. });
+        let value = self.expr(&e, Cx::STATEMENT);
+        self.bare_call = false;
+        self.finish(StmtKind::Expr(value?.0), line, body);
         Ok(())
     }
 
@@ -1634,6 +1677,25 @@ impl Lowering {
         (slot, temp)
     }
 
+    /// Lowers an argument whose getters `getters` are hoisted. Node identities
+    /// are addresses: they only mean something while the argument's tree is
+    /// alive, so they are dropped afterwards.
+    pub(crate) fn with_getters<T>(
+        &mut self,
+        getters: HashSet<usize>,
+        lower: impl FnOnce(&mut Self) -> T,
+    ) -> T {
+        let added: Vec<usize> = getters
+            .into_iter()
+            .filter(|g| self.hoisted_getters.insert(*g))
+            .collect();
+        let lowered = lower(self);
+        for g in &added {
+            self.hoisted_getters.remove(g);
+        }
+        lowered
+    }
+
     /// Lowers a call argument and puts the steps it hoisted in the
     /// JavaScript engine's order (`order.rs`).
     pub(crate) fn ordered_argument(
@@ -1644,17 +1706,7 @@ impl Lowering {
     ) -> Result<Lowered, CompileError> {
         let start = self.prelude.len();
         let (order, getters) = argument_order(arg, cx.lazy);
-        // Node identities are addresses: they only mean something while
-        // this argument's tree is alive, so they are dropped afterwards.
-        let added: Vec<usize> = getters
-            .into_iter()
-            .filter(|g| self.hoisted_getters.insert(*g))
-            .collect();
-        let lowered = self.argument(arg, cx, param);
-        for g in &added {
-            self.hoisted_getters.remove(g);
-        }
-        let lowered = lowered?;
+        let lowered = self.with_getters(getters, |me| me.argument(arg, cx, param))?;
         let rank = |origin: &usize| order.iter().position(|o| o == origin);
         // A step the model does not know keeps the lowering's order (inner
         // calls first), which is always safe to run.
@@ -1741,7 +1793,8 @@ impl Lowering {
             || name.starts_with("map.")
             || name.starts_with("matrix.")
             || name.starts_with("table.cell")
-            || name == "table.clear";
+            || name == "table.clear"
+            || crate::drawings::is_framed(name);
         let frame = (framed && self.frames_on).then(|| self.source_frame(line));
         self.sites.push(CallSite {
             name: Rc::from(name),
@@ -1801,9 +1854,20 @@ impl Lowering {
                 "shorttitle" => decl.shorttitle = Some(text()?),
                 "format" => decl.format = Some(text()?),
                 "overlay" => decl.overlay = Some(value.boolean().ok_or_else(bad)?),
-                "max_labels_count" => {
-                    let count = value.int().filter(|v| (1.0..=500.0).contains(v));
-                    decl.max_labels_count = Some(count.ok_or_else(bad)?);
+                "max_labels_count"
+                | "max_lines_count"
+                | "max_boxes_count"
+                | "max_polylines_count" => {
+                    let kind = match name.as_str() {
+                        "max_labels_count" => 0,
+                        "max_lines_count" => 1,
+                        "max_boxes_count" => 2,
+                        _ => 3,
+                    };
+                    let count = value
+                        .number()
+                        .filter(|_| matches!(value.ty, ConstType::Int | ConstType::Float));
+                    decl.max_drawings[kind] = Some(count.ok_or_else(bad)?);
                 }
                 name if crate::front::declaration::INDICATOR.contains(&name) => {}
                 _ => return Err(bad()),
@@ -1914,7 +1978,9 @@ impl Lowering {
             ExprKind::ForRange(_) | ExprKind::While(_) | ExprKind::ForIn(_) => {
                 self.loop_value(node, crate::control::LoopUse::Value)
             }
-            ExprKind::Ident { name, .. } if tail && self.lookup(name).is_none() => {
+            ExprKind::Ident { name, .. }
+                if tail && !self.funcs.unwrapped && self.lookup(name).is_none() =>
+            {
                 match BuiltinSeries::from_name(name) {
                     // `$.get(time.__value, 0)`: a number, as elsewhere.
                     Some(series) if series.is_helper() => {
@@ -1944,7 +2010,13 @@ impl Lowering {
     /// built-in series: itself, or a branch of a `?:`. `time` and its like are
     /// read there (`$.get(time.__value, 0)`).
     pub(crate) fn raw_branches(&self, e: &ast::Expr) -> bool {
+        if self.funcs.unwrapped {
+            return false;
+        }
         match &e.pinets_node().kind {
+            ExprKind::Ident { name, .. } if self.lookup(name).is_some() => {
+                self.held_by(name).is_some()
+            }
             ExprKind::Ident { name, .. } if self.lookup(name).is_none() => {
                 BuiltinSeries::from_name(name).is_some_and(|s| !s.is_helper())
             }
@@ -1952,6 +2024,44 @@ impl Lowering {
                 then, otherwise, ..
             } => self.raw_branches(then) | self.raw_branches(otherwise),
             _ => false,
+        }
+    }
+
+    /// What a JavaScript local holds: a price series ([`Self::series_locals`]).
+    pub(crate) fn held_by(&self, name: &str) -> Option<Option<BuiltinSeries>> {
+        match self.lookup(name)? {
+            Binding::Local { local, .. } => self.series_locals.get(local).copied(),
+            Binding::Slot { .. } => None,
+        }
+    }
+
+    /// The series a bare name stands for.
+    fn held_series(&self, e: &ast::Expr) -> Option<BuiltinSeries> {
+        let ExprKind::Ident { name, .. } = &e.pinets_node().kind else {
+            return None;
+        };
+        match self.held_by(name) {
+            Some(series) => series,
+            None => BuiltinSeries::from_name(name),
+        }
+    }
+
+    /// Refuses a local that holds a price series where the generated text has
+    /// its bare name (`o := a`, `xs.push(a)`, `switch a`): what is stored or
+    /// compared there is the series object.
+    pub(crate) fn no_bare_series(&self, e: &ast::Expr) -> Result<(), CompileError> {
+        match &e.pinets_node().kind {
+            ExprKind::Ident { name, .. } if self.held_by(name).is_some() => Err(unsupported(
+                format!("\"{name}\", a built-in series in a local, as it is"),
+                e.pos,
+            )),
+            ExprKind::Ternary {
+                then, otherwise, ..
+            } => {
+                self.no_bare_series(then)?;
+                self.no_bare_series(otherwise)
+            }
+            _ => Ok(()),
         }
     }
 
@@ -2104,6 +2214,7 @@ impl Lowering {
         param: ArgParam,
     ) -> Result<Lowered, CompileError> {
         let node = e.pinets_node();
+        self.runs_once(node)?;
         if let ExprKind::Member { .. } = node.kind {
             if let Some(hoisted) = self.getter(node) {
                 return Ok(hoisted);
@@ -2206,7 +2317,10 @@ impl Lowering {
                     },
                     *ty,
                 ),
-                Binding::Local { iife: true, ty, .. } if self.in_offset => {
+                // In a returned `switch` names are what they are.
+                Binding::Local { iife: true, ty, .. }
+                    if self.in_offset && !self.funcs.unwrapped =>
+                {
                     (Expr::Const(Value::Undef), *ty)
                 }
                 Binding::Local { local, ty, .. } => (Expr::Local(*local), *ty),
@@ -2235,6 +2349,9 @@ impl Lowering {
             if let Some(udt) = self.udt_of(object) {
                 return self.field_read(object, property, udt, cx, e.pos);
             }
+            if self.is_made(object) {
+                return self.made_field(object, property, cx, e.pos);
+            }
         }
         if let Some(member) = self.enum_member(e) {
             return member;
@@ -2242,6 +2359,11 @@ impl Lowering {
         if self.hoisted_getters.contains(&node_id(e)) {
             if let Some(hoisted) = self.getter(e) {
                 return Ok(hoisted);
+            }
+            if let Some(def) = callee_name(e).and_then(|n| pine_std::ta::function(&n)) {
+                // In a nested operand: a call like any other.
+                let (call, ty) = self.ta_getter_with(def, e.pos, true)?;
+                return Ok((Expr::Temp(self.temp(call, node_id(e))), ty));
             }
         }
         let name = callee_name(e).ok_or_else(|| unsupported("this member access", e.pos))?;
@@ -2254,6 +2376,9 @@ impl Lowering {
         }
         if let Some(c) = pine_std::color_constant(&name) {
             return Ok((named(Value::str(c), true), Ty::Color));
+        }
+        if let Some(all) = self.all_drawings(&name, e.pos) {
+            return Ok(all);
         }
         // The drawing and output constants (`outputs.rs`); the display
         // symbols only as a `display` argument.
@@ -2536,6 +2661,23 @@ impl Lowering {
                             if self.no_records {
                                 return Err(unsupported("a history record in a loop header", pos));
                             }
+                            // `$.param(a, 1)` of a series is a view of it.
+                            match self.series_locals.get(&local) {
+                                None => {}
+                                Some(Some(series))
+                                    if param != ArgParam::Request && !self.walked_twice(cx) =>
+                                {
+                                    let offset = Offset::Const(k);
+                                    let series = *series;
+                                    return Ok((Expr::Series { series, offset }, ty));
+                                }
+                                Some(_) => {
+                                    return Err(unsupported(
+                                        "the history of a built-in series in a local",
+                                        pos,
+                                    ))
+                                }
+                            }
                             Ok((self.param_value(Expr::Local(local), k, param), ty))
                         } else {
                             // `$.get($.let.i, n)` or `i[n]` on a JavaScript
@@ -2591,6 +2733,18 @@ impl Lowering {
         {
             if let Some(read) = self.field_history(owner, property, index, cx, pos)? {
                 return Ok(read);
+            }
+            if let Some(def) = callee_name(node)
+                .filter(|n| !self.hides(n.split('.').next().unwrap_or("")))
+                .and_then(|n| pine_std::ta::function(&n))
+                .filter(|d| d.getter.is_some())
+            {
+                // `ta.nvi[1]`: `$.param(ta.nvi("_ta0"), undefined, 'p1', true)`
+                // where a getter that is an argument itself goes.
+                let (slot, temp, ty) = self.ta_getter_record(def, pos)?;
+                let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
+                self.need_history(slot, need);
+                return Ok((Expr::RecordRead { slot, temp, offset }, ty));
             }
             if !self.namespace_value(node) {
                 return Err(unsupported("the history of a namespace value", pos));
@@ -2661,7 +2815,9 @@ impl Lowering {
             return Err(unsupported("a history record in a loop header", pos));
         }
         let start = self.prelude.len();
-        let (value, ty) = self.param_expr(object, cx)?;
+        // Its getters are hoisted as an argument's are.
+        let (_, getters) = argument_order(object, cx.lazy);
+        let (value, ty) = self.with_getters(getters, |me| me.param_expr(object, cx))?;
         if matches!(value, Expr::Block(_) | Expr::Tuple(_)) || ty == Ty::Unknown {
             return Err(unsupported("the history of this expression", pos));
         }
@@ -2891,6 +3047,7 @@ impl Lowering {
         cx: Cx,
     ) -> Result<Lowered, CompileError> {
         let pos = e.pos;
+        let bare = std::mem::take(&mut self.bare_call);
         // `id.method(...)` on an array (M2 phase 5, `collections.rs`),
         // `T.new(...)`, `obj.copy()` (`udt.rs`).
         if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
@@ -2899,11 +3056,11 @@ impl Lowering {
                 let call = self.resolved_method_call(e, target, object, args, cx)?;
                 return self.single_value_call(call, property, pos);
             }
-            // A method of a label variable (M2 phase 7, `outputs.rs`).
-            if let Some(lowered) = self.label_method(object, property, args, cx, pos, false)? {
+            // A method of a drawing (`drawings.rs`).
+            if let Some(lowered) = self.drawing_method(object, property, args, cx, pos)? {
                 return Ok(lowered);
             }
-            if let Some(lowered) = self.method_call(object, property, args, cx, pos)? {
+            if let Some(lowered) = self.method_call(object, property, args, cx, pos, bare)? {
                 return Ok(lowered);
             }
             if let Some(lowered) = self.udt_call(object, property, args, cx, pos)? {
@@ -2931,12 +3088,9 @@ impl Lowering {
         if name == "plot" || name == "indicator" {
             return Err(unsupported(format!("{name}() inside an expression"), pos));
         }
-        // `label.*` and the outputs of M2 phase 7 (`outputs.rs`).
+        // The drawings (`drawings.rs`) and the outputs (`outputs.rs`).
         if !self.funcs.declared(&name) && !self.hides(name.split('.').next().unwrap_or("")) {
-            if let Some(lowered) = self.label_call(e, &name, args, cx, false)? {
-                return Ok(lowered);
-            }
-            if let Some(lowered) = self.label_all_size(e, &name, args, cx)? {
+            if let Some(lowered) = self.drawing_call(e, &name, args, cx)? {
                 return Ok(lowered);
             }
             if matches!(
@@ -2944,6 +3098,8 @@ impl Lowering {
                 "plotshape"
                     | "plotchar"
                     | "plotarrow"
+                    | "plotbar"
+                    | "plotcandle"
                     | "bgcolor"
                     | "barcolor"
                     | "hline"
@@ -2970,10 +3126,9 @@ impl Lowering {
         // `array.new<T>` of a user-defined type: `array.new(size, initial)`.
         let mut array_type = None;
         if name == "array.new" || name == "matrix.new" {
-            let first = generic.and_then(|g| g.first_name().map(str::to_string));
-            let elem = match first.and_then(|t| self.udts.by_name.get(&t).copied()) {
-                Some(id) => pine_std::Elem::Udt(id),
-                None => return Err(unsupported(format!("{name}() of this type"), pos)),
+            let elem = match generic.and_then(|g| self.element_type(&g.top_level())) {
+                Some(elem @ (pine_std::Elem::Udt(_) | pine_std::Elem::Drawing(_))) => elem,
+                _ => return Err(unsupported(format!("{name}() of this type"), pos)),
             };
             array_type = Some(if name == "array.new" {
                 Ty::Array(elem)
@@ -3010,15 +3165,14 @@ impl Lowering {
                 return Err(unsupported("map.new() without its two types", pos));
             };
             let elem = |t: &str| {
-                pine_std::Elem::from_name(t)
+                self.element_type(t)
                     .ok_or_else(|| unsupported(format!("a map of {t}"), pos))
             };
-            // Values may be objects of a user-defined type (`map<string, T>`).
-            let value = match self.udts.by_name.get(v.as_str()) {
-                Some(&id) => pine_std::Elem::Udt(id),
-                None => elem(v)?,
+            let key = match elem(k)? {
+                pine_std::Elem::Udt(_) => return Err(unsupported(format!("a map by {k}"), pos)),
+                key => key,
             };
-            map_type = Some(Ty::Map(elem(k)?, value));
+            map_type = Some(Ty::Map(key, elem(v)?));
             let literal = |text: &str| ast::Arg {
                 name: None,
                 value: ast::Expr {
@@ -3055,12 +3209,6 @@ impl Lowering {
             ordered = Some(vec![main_ticker(pos)]);
         }
         let args = ordered.as_deref().unwrap_or(args);
-        if cx.native && args.iter().any(|a| has_relational(&a.value)) {
-            return Err(unsupported(
-                "a comparison inside a call in a loop header",
-                pos,
-            ));
-        }
         let max = if def.variadic {
             usize::MAX
         } else {
@@ -3145,7 +3293,9 @@ impl Lowering {
             )),
             "map.new" => map_type.unwrap_or(Ty::Unknown),
             "array.new" | "matrix.new" => array_type.unwrap_or(Ty::Unknown),
-            "label" => Ty::Label,
+            name if Drawing::from_name(name).is_some() => {
+                Ty::Drawing(Drawing::from_name(name).expect("a drawing"))
+            }
             _ => crate::collections::returns(def, &types),
         };
         // `color.new` of a constant shade and transparency is
@@ -3172,8 +3322,15 @@ impl Lowering {
         } else {
             values
         };
+        // The arguments of a call a function returns are read once more
+        // (§4 T84): values, not series.
+        let read = self.funcs.return_expr && self.in_param == 0 && !cx.lazy;
+        let f: BuiltinFn = match def.name {
+            "nz" if read => pine_std::core::nz_values,
+            _ => def.f,
+        };
         let call = Expr::Call {
-            f: def.f,
+            f,
             site,
             args: values,
         };
@@ -3214,6 +3371,24 @@ fn main_ticker(pos: ast::Pos) -> ast::Arg {
 }
 
 impl Lowering {
+    /// Named arguments that reach the function as an object: a local of an IIFE
+    /// written as one is `{text: $.let.q}`, a slot there is none of, and the
+    /// function gets `undefined` (§4 T178). Refused.
+    pub(crate) fn no_lost_local(&self, args: &[ast::Arg]) -> Result<(), CompileError> {
+        for a in args {
+            let (Some(name), Some(value)) = (&a.name, a.value.pinets_ident()) else {
+                continue;
+            };
+            if matches!(self.lookup(&value), Some(Binding::Local { iife: true, .. })) {
+                return Err(unsupported(
+                    format!("\"{value}\", a local, as the named argument {}=", name.text),
+                    a.start,
+                ));
+            }
+        }
+        Ok(())
+    }
+
     /// Named arguments moved to their parameters (`namedParamsFor`), which
     /// must follow each other without a gap. `None`: there is none.
     fn positional_arguments(
@@ -3225,6 +3400,16 @@ impl Lowering {
             return Ok(None);
         };
         let refused = || unsupported(format!("named arguments of {}()", def.name), first.start);
+        // The functions whose arguments the code generator does not move.
+        let object = is_clock(def.name)
+            || matches!(
+                def.name.split('.').next().unwrap_or(""),
+                "timestamp" | "alert" | "max_bars_back" | "array" | "matrix" | "map"
+            )
+            || pine_vm::calendar::DateField::from_name(def.name).is_some();
+        if object && !def.name.contains(".new") {
+            self.no_lost_local(args)?;
+        }
         // `time(p1, {session: …})`: in the order written, bound at run time.
         if is_clock(def.name) {
             let named = args.iter().filter_map(|a| a.name.as_ref());
@@ -3245,6 +3430,12 @@ impl Lowering {
                     ..only.clone()
                 }]));
             }
+        }
+        let space = def.name.split_once('.').map(|n| n.0);
+        if matches!(space, Some("array" | "matrix" | "map"))
+            && !pine_std::catalogue::takes_names(def.name)
+        {
+            return crate::collections::by_name(def, args, 0);
         }
         let params: &[&str] = if stamp { STAMP } else { def.params };
         if !stamp && !pine_std::catalogue::takes_names(def.name) {
@@ -3339,7 +3530,7 @@ impl Lowering {
             }
             return Err(unsupported(format!("{name}() here"), pos));
         };
-        if cx.native {
+        if cx.header {
             return Err(unsupported(format!("{name}() in a loop header"), pos));
         }
         let function = name.strip_prefix("input.").unwrap_or("");
@@ -3614,6 +3805,70 @@ fn var_conflict<'a>(
     found
 }
 
+/// The names that `:=` gives a price series (`b := close`, `b := c ? a : 1`
+/// where `a = open`), told by their names alone.
+fn assigned_series(stmts: &[ast::Stmt]) -> HashSet<String> {
+    fn names<'a>(e: &'a ast::Expr, out: &mut Vec<&'a str>) {
+        match &e.pinets_node().kind {
+            ExprKind::Ident { name, .. } => out.push(name),
+            ExprKind::Ternary {
+                then, otherwise, ..
+            } => {
+                names(then, out);
+                names(otherwise, out);
+            }
+            _ => {}
+        }
+    }
+    let mut given: Vec<(String, Vec<String>, bool)> = Vec::new();
+    crate::walk::statements(stmts, &mut |s| {
+        let mut add = |name: &str, value: &ast::Expr, assigned: bool| {
+            let mut from = Vec::new();
+            names(value, &mut from);
+            if !from.is_empty() {
+                let from = from.into_iter().map(str::to_string).collect();
+                given.push((name.to_string(), from, assigned));
+            }
+        };
+        match &s.kind {
+            AstStmt::VarDecl(d) => {
+                for x in &d.declarators {
+                    add(&x.name.text, &x.init, false);
+                }
+            }
+            AstStmt::Assign(a) => {
+                if let ExprKind::Ident { name, .. } = &a.target.pinets_node().kind {
+                    add(name, &a.value, true);
+                }
+            }
+            _ => {}
+        }
+    });
+    let is_series = |n: &str| BuiltinSeries::from_name(n).is_some_and(|series| !series.is_helper());
+    let mut held: HashSet<&str> = HashSet::new();
+    loop {
+        let before = held.len();
+        for (name, from, _) in &given {
+            if from
+                .iter()
+                .any(|n| is_series(n) || held.contains(n.as_str()))
+            {
+                held.insert(name);
+            }
+        }
+        if held.len() == before {
+            break;
+        }
+    }
+    let assigned = given.iter().filter(|(_, from, assigned)| {
+        *assigned
+            && from
+                .iter()
+                .any(|n| is_series(n) || held.contains(n.as_str()))
+    });
+    assigned.map(|(name, _, _)| name.clone()).collect()
+}
+
 fn collect_assigned(stmt: &ast::Stmt, out: &mut HashSet<String>) {
     if let AstStmt::Assign(a) = &stmt.kind {
         if let ExprKind::Ident { name, .. } = &a.target.kind {
@@ -3640,18 +3895,11 @@ fn mentions(e: &ast::Expr, name: &str) -> bool {
     alone.iter().any(|id| !spaces.contains(id))
 }
 
-/// A relational operator anywhere in an expression.
-fn has_relational(e: &ast::Expr) -> bool {
+/// A call anywhere in an expression.
+pub(crate) fn has_call(e: &ast::Expr) -> bool {
     let mut found = false;
     crate::walk::expression(e, &mut |x| {
-        if let ExprKind::Binary { op, .. } = &x.kind {
-            if matches!(
-                op,
-                BinaryOp::Lt | BinaryOp::Le | BinaryOp::Gt | BinaryOp::Ge
-            ) {
-                found = true;
-            }
-        }
+        found |= matches!(x.kind, ExprKind::Call { .. });
     });
     found
 }
@@ -3724,8 +3972,7 @@ fn object_operand(a: Ty, b: Ty, at: Pos) -> Result<(), CompileError> {
                 | Ty::Map(..)
                 | Ty::Matrix(_)
                 | Ty::Udt(_)
-                | Ty::Label
-                | Ty::Table
+                | Ty::Drawing(_)
                 | Ty::Plot
                 | Ty::Display
         )
@@ -3784,9 +4031,7 @@ pub(crate) fn annotation(text: &str) -> Option<Ty> {
         "bool" => Ty::Bool,
         "string" => Ty::Str,
         "color" => Ty::Color,
-        "label" => Ty::Label,
-        "table" => Ty::Table,
-        _ => return None,
+        name => Ty::Drawing(Drawing::from_name(name)?),
     })
 }
 
@@ -3810,13 +4055,9 @@ pub(crate) fn assignable(declared: Ty, value: Ty) -> bool {
             let numbers = |e| matches!(e, pine_std::Elem::Int | pine_std::Elem::Float);
             value == Ty::Na || matches!(value, Ty::Array(e) if numbers(e))
         }
-        Ty::Array(_)
-        | Ty::Udt(_)
-        | Ty::Enum(_)
-        | Ty::Map(..)
-        | Ty::Matrix(_)
-        | Ty::Label
-        | Ty::Table => value == declared || value == Ty::Na,
+        Ty::Array(_) | Ty::Udt(_) | Ty::Enum(_) | Ty::Map(..) | Ty::Matrix(_) | Ty::Drawing(_) => {
+            value == declared || value == Ty::Na
+        }
         _ => false,
     }
 }

@@ -12,8 +12,8 @@ use crate::ir::{
     Body, CallSite, Capture, Expr, ForInLoop, FuncId, Offset, Program, RequestOption, SlotId, Step,
     StmtKind, TaArg, TaSource,
 };
-use crate::ir::{FieldKind, UdtInfo};
-use crate::object::{ElemKind, Object, UdtObject};
+use crate::ir::{FieldKind, SlotKind, UdtInfo};
+use crate::object::{ElemKind, ObjRef, Object, UdtObject, POINT};
 use crate::ops::{self, BinOp};
 use crate::plots::PlotStore;
 use crate::request::{Captured, Flags, Requests, SecurityCall};
@@ -170,10 +170,8 @@ pub struct State {
     pub bars: Rc<BarData>,
     pub idx: usize,
     pub plots: PlotStore,
-    /// The labels of `label.new` (M2 phase 7).
-    pub labels: crate::outputs::LabelStore,
-    /// The tables of `table.new` (M3).
-    pub tables: crate::outputs::TableStore,
+    /// The labels, lines, boxes, tables, … the script made.
+    pub drawings: crate::outputs::Drawings,
     /// The `alertcondition()` values the screener view reports.
     pub alerts: crate::outputs::AlertStore,
     /// The symbol's quotation (`syminfo.mintick`, `minmove`, `pricescale`
@@ -225,8 +223,7 @@ impl State {
             bars: bars.into(),
             idx: 0,
             plots: PlotStore::default(),
-            labels: Default::default(),
-            tables: Default::default(),
+            drawings: Default::default(),
             alerts: Default::default(),
             syminfo: SymInfo::default(),
             env: Vec::new(),
@@ -306,7 +303,7 @@ fn next_item(
     i: &mut usize,
 ) -> Result<Option<(Value, Value)>, RunError> {
     Ok(match &*object.borrow() {
-        Object::Array(a) => a.items.get(*i).map(|v| (Value::Num(*i as f64), v.clone())),
+        Object::Array(a) => a.at(*i).map(|v| (Value::Num(*i as f64), v)),
         Object::Map(m) => {
             let mut next = None;
             while *i < m.entries.len() {
@@ -333,9 +330,7 @@ fn next_item(
                 crate::object::PineArray::new(r.clone(), kind).into_value(),
             )
         }),
-        Object::Udt(_) | Object::Label(_) | Object::Plot(_) | Object::Table(_) => {
-            return Err(RunError::new(NOT_ITERABLE))
-        }
+        _ => return Err(RunError::new(NOT_ITERABLE)),
     })
 }
 
@@ -483,15 +478,14 @@ impl<'p> Vm<'p> {
     /// Runs every bar, calling `after_bar` at the end of each (before the
     /// carry): the L2 trace of the comparison harness (DESIGN.md §3).
     pub fn run_with(&mut self, mut after_bar: impl FnMut(&Self)) -> Result<(), RunError> {
-        self.state.labels.max = self.program.decl.max_labels_count.unwrap_or(50.0);
+        self.state.drawings.limit(&self.program.decl);
         for idx in 0..self.state.bars.len() {
             self.state.idx = idx;
             // `_acCounter` restarts on every exec tick.
             self.state.alerts.counter = 0;
             self.exec(&self.program.main)?;
             // `syncToPlot` of the drawing helpers.
-            self.state.labels.sync();
-            self.state.tables.sync();
+            self.state.drawings.sync();
             after_bar(self);
             // The carry (`PTS/PineTS.class.ts:1387-1410`, §4 T16), every
             // frame included.
@@ -512,7 +506,7 @@ impl<'p> Vm<'p> {
         match step {
             Step::Capture { expr } => {
                 let value = self.eval(expr)?;
-                self.captured.write(self.state.idx, &value);
+                self.captured.write(self.state.idx, &value)?;
             }
             // Only the compiler has these.
             Step::Operand(_) => unreachable!("an operand in a program"),
@@ -746,13 +740,46 @@ impl<'p> Vm<'p> {
         Ok(UdtObject::new(udt, info.names.clone(), values).into_value())
     }
 
+    /// A polyline was made: the limit's oldest go, those that a `var` of the
+    /// script or of a call path holds last.
+    #[cold]
+    fn settle_polylines(&mut self) {
+        let slots = &self.program.slots;
+        let is_var = |slot: SlotId| slots[slot as usize].kind == SlotKind::Var;
+        let polyline = |store: &Store| match store.current() {
+            Value::Obj(o) if matches!(&*o.borrow(), Object::Polyline(_)) => Some(Rc::clone(o)),
+            _ => None,
+        };
+        let (stores, frames) = (&self.stores, &self.frames);
+        let functions = &self.program.functions;
+        self.state.drawings.settle(|| -> Vec<ObjRef> {
+            let global = stores
+                .iter()
+                .enumerate()
+                .filter(|(slot, _)| slots[*slot].func.is_none() && is_var(*slot as SlotId));
+            let mut held: Vec<ObjRef> = global.filter_map(|(_, s)| polyline(s)).collect();
+            for frame in frames {
+                let own = functions[frame.func as usize].slots.iter();
+                let vars = own.zip(&frame.stores).filter(|(slot, _)| is_var(**slot));
+                held.extend(vars.filter_map(|(_, s)| polyline(s)));
+            }
+            held
+        });
+    }
+
     /// `$.stockObjectReceiver(obj, "T.f")`: na is an error.
     fn object_guard(&self, object: &Value, udt: u32, field: u32) -> Result<(), RunError> {
         if object.is_missing() {
             let t = &self.program.types[udt as usize];
+            let field = &t.names[field as usize];
+            // A point's field goes by its name alone.
+            let field = match udt {
+                POINT => field.to_string(),
+                _ => format!("{}.{field}", t.name),
+            };
             return Err(RunError::new(format!(
-                "Error on bar {}: Cannot access the '{}.{}' field of an undefined object. The object is 'na'.",
-                self.state.idx, t.name, t.names[field as usize]
+                "Error on bar {}: Cannot access the '{field}' field of an undefined object. The object is 'na'.",
+                self.state.idx
             )));
         }
         Ok(())
@@ -767,12 +794,7 @@ impl<'p> Vm<'p> {
                     .iter()
                     .position(|n| &**n == name)
                     .map_or(Value::Undef, |i| u.values[i].clone()),
-                Object::Array(_)
-                | Object::Map(_)
-                | Object::Matrix(_)
-                | Object::Label(_)
-                | Object::Table(_)
-                | Object::Plot(_) => Value::Undef,
+                _ => Value::Undef,
             }),
             Value::Undef | Value::Null => Err(RunError::new(format!(
                 "Cannot read properties of {object} (reading '{name}')"
@@ -1001,14 +1023,18 @@ impl<'p> Vm<'p> {
                     values.push(self.eval(arg)?);
                 }
                 let site = &self.program.sites[*site as usize];
-                loop {
+                let value = loop {
                     match f(&mut self.state, site, &values) {
                         Err(RunError {
                             year: Some(year), ..
                         }) => self.read_year(year)?,
                         result => break result?,
                     }
+                };
+                if self.state.drawings.due {
+                    self.settle_polylines();
                 }
+                value
             }
             Expr::Block(body) => match self.exec(body)? {
                 Flow::Return(v) => v,
@@ -1045,12 +1071,7 @@ impl<'p> Vm<'p> {
             Expr::CopyObject(object) => match self.eval(object)? {
                 Value::Obj(o) => match &*o.borrow() {
                     Object::Udt(u) => u.copy().into_value(),
-                    Object::Array(_)
-                    | Object::Map(_)
-                    | Object::Matrix(_)
-                    | Object::Label(_)
-                    | Object::Table(_)
-                    | Object::Plot(_) => Value::Undef,
+                    _ => Value::Undef,
                 },
                 _ => Value::Undef,
             },
@@ -1069,12 +1090,19 @@ impl<'p> Vm<'p> {
                     if !matches!(object, Value::Obj(_)) {
                         return Ok(Value::Undef);
                     }
-                } else if object.is_missing() && &*site.id == "chained" {
-                    // A TypeError on what the script's function returned.
-                    return Err(RunError::new(format!(
-                        "not supported yet: a method of a na collection at {}:0",
-                        site.line
-                    )));
+                } else if object.is_missing() && site.id.starts_with(CHAINED) {
+                    // A TypeError of JavaScript.
+                    let method = site.name.rsplit('.').next().unwrap_or("");
+                    return Err(RunError::new(match (&object, &site.id[CHAINED.len()..]) {
+                        (Value::Undef | Value::Null, _) => {
+                            format!("Cannot read properties of {object} (reading '{method}')")
+                        }
+                        (_, "") => format!(
+                            "not supported yet: a method of a na collection at {}:0",
+                            site.line
+                        ),
+                        (_, of) => format!("{of}.{method} is not a function"),
+                    }));
                 } else if object.is_missing() {
                     // `stockNaMap`: the size of a na map is 0.
                     if &*site.name == "map.size" {
@@ -1372,6 +1400,11 @@ fn passes(value: &Value) -> bool {
 
 /// `stockCollectionReceiver` of a na collection: RE10052 (array), RE10053
 /// (matrix), RE10037 (map), with the call's frame.
+/// The key of a method called on what an expression gives, with nothing that
+/// checks it (`x.v.size()` of a JavaScript local, `f().v.size()`); then how V8
+/// writes that expression, where it is known.
+pub const CHAINED: &str = "chained ";
+
 pub fn collection_na(bar: usize, site: &CallSite) -> RunError {
     let kind = site.name.split('.').next().unwrap_or("array");
     let code = match kind {

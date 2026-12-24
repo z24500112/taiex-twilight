@@ -97,13 +97,22 @@ fn with<R>(table: &ObjRef, f: impl FnOnce(&mut Table) -> R) -> Option<R> {
 }
 
 /// `_takePosition(t)`: another table at the same place goes.
-fn take_position(state: &State, table: &ObjRef) {
+fn take_position(state: &mut State, table: &ObjRef) {
     let Some(place) = with(table, |t| t.position.clone()) else {
         return;
     };
-    for other in state.tables.list.iter().filter(|o| !Rc::ptr_eq(o, table)) {
-        with(other, |t| t.deleted |= t.position.strict_eq(&place));
+    let mut gone = 0;
+    for other in state
+        .drawings
+        .tables
+        .list
+        .iter()
+        .filter(|o| !Rc::ptr_eq(o, table))
+    {
+        let taken = with(other, |t| t.position.strict_eq(&place)) == Some(true);
+        gone += usize::from(taken && other.borrow_mut().delete());
     }
+    state.drawings.tables.live_count -= gone;
 }
 
 /// `table.new(…)`.
@@ -114,8 +123,7 @@ pub fn new(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value> 
     let rows = whole(&or(or_default(get("rows"), one.clone()), one));
     let text_or = |name: &str, default: &str| or(get(name), Value::str(default));
     let number = |name: &str| or(get(name), Value::Num(0.0));
-    let id = state.tables.next_id;
-    state.tables.next_id += 1;
+    let id = state.drawings.tables.id();
     let count = |n: f64| if n > 0.0 { n } else { 0.0 };
     if count(rows) * count(columns) > MOST_CELLS {
         return Err(RunError::new(
@@ -141,7 +149,7 @@ pub fn new(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value> 
     };
     let table = Rc::new(RefCell::new(Object::Table(Box::new(table))));
     take_position(state, &table);
-    state.tables.list.push(Rc::clone(&table));
+    state.drawings.tables.push(Rc::clone(&table));
     Ok(Value::Obj(table))
 }
 
@@ -294,11 +302,16 @@ pub fn merge_cells(_: &mut State, site: &CallSite, args: &[Value]) -> Result<Val
 }
 
 /// `table.delete(id)`.
-pub fn delete(_: &mut State, site: &CallSite, args: &[Value]) -> Result<Value> {
+pub fn delete(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value> {
     if let Some(table) = table_of(&arg(site, args, "table_id")) {
-        with(&table, |t| t.deleted = true);
+        state.drawings.tables.delete(&table);
     }
     Ok(Value::Undef)
+}
+
+/// `table.all`: the live tables, a fresh array.
+pub fn all(state: &mut State, _: &CallSite, _: &[Value]) -> Result<Value> {
+    crate::drawing::all(&state.drawings.tables)
 }
 
 /// `_setCellProp`: an na column or row is 0.

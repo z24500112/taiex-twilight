@@ -20,7 +20,7 @@ use std::rc::Rc;
 
 use pine_vm::calendar::{self, Zone};
 use pine_vm::ir::CallSite;
-use pine_vm::{RunError, SessionDay, State, Value};
+use pine_vm::{Bar, BarData, Clock, RunError, SessionDay, State, SymInfo, Value};
 
 use crate::clock::stamp_zone;
 use crate::timeframe::{parse, Timeframe};
@@ -177,8 +177,55 @@ fn frame(text: &str) -> Result<Timeframe> {
     parse(text).ok_or_else(|| RunError::new(format!("Pine 週期語法無效：{text}")))
 }
 
+/// The open time of the chart's next candle after one that opened at `time`
+/// (`placeFuturePlots`, `web/src/pine-worker.ts`): by the exchange's calendar
+/// where it is known, else by the length of a candle.
+pub fn next_open(info: &SymInfo, clock: &Rc<Clock>, time: f64) -> Result<f64> {
+    let main = frame(&info.timeframe)?;
+    let length = match main.unit {
+        "" => MINUTE,
+        "S" => 1000.0,
+        "D" => DAY,
+        "W" => 7.0 * DAY,
+        "M" => 2_628_003_000.0,
+        _ => 1.0,
+    };
+    let regular = time + f64::from(main.multiplier) * length;
+    if info.timezone.as_deref() != Some("Asia/Taipei") || main.unit == "T" {
+        return Ok(regular);
+    }
+    let bar = Bar {
+        time,
+        close_time: time,
+        open: f64::NAN,
+        high: f64::NAN,
+        low: f64::NAN,
+        close: f64::NAN,
+        volume: f64::NAN,
+    };
+    let mut state = State::new(BarData::new(vec![bar]));
+    state.syminfo = info.clone();
+    state.clock = Rc::clone(clock);
+    let ahead = Args {
+        bars_back: Some(-1.0),
+        ..Args::default()
+    };
+    match project_from(&state, Edge::Start, &ahead, false) {
+        Ok(Some(next)) if next > time => Ok(next),
+        // A year of the calendar to read first.
+        Err(e) if e.year.is_some() => Err(e),
+        _ => Ok(regular),
+    }
+}
+
 /// `project(ctx, field, args)`; `None`: `undefined`.
 fn project(state: &State, edge: Edge, args: &Args) -> Result<Option<f64>> {
+    project_from(state, edge, args, true)
+}
+
+/// `forecasts`: later years go by the weekly session, not by the calendar
+/// (`forecastFromWeeklySession`).
+fn project_from(state: &State, edge: Edge, args: &Args, forecasts: bool) -> Result<Option<f64>> {
     let info = &state.syminfo;
     let main = frame(&info.timeframe)?;
     let target = frame(given(&args.timeframe).unwrap_or(&info.timeframe))?;
@@ -287,7 +334,7 @@ fn project(state: &State, edge: Edge, args: &Args) -> Result<Option<f64>> {
     };
     let year = |t: f64| calendar::civil(((t + offset) / DAY).floor()).0;
     let last = bars.last().map_or(f64::NAN, |b| b.time);
-    let forecast = (taiwan && session.is_none())
+    let forecast = (forecasts && taiwan && session.is_none())
         .then(|| calendar::days(year(f64::max(state.clock.now, last)) + 1.0, 1.0, 1.0) as i64);
     let grid = Grid {
         state,

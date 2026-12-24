@@ -160,7 +160,7 @@ fn clean(
         let s = &sites[site as usize];
         pine_std::catalogue::has_effect(&s.name)
             || crate::outputs::has_effect(&s.name)
-            || &*s.id == "chained"
+            || s.id.starts_with(pine_vm::interp::CHAINED)
     };
     // `chartOutputs`.
     let chart_output = |site: u32| {
@@ -170,6 +170,8 @@ fn clean(
                 | "plotshape"
                 | "plotchar"
                 | "plotarrow"
+                | "plotbar"
+                | "plotcandle"
                 | "fill"
                 | "hline"
                 | "bgcolor"
@@ -420,7 +422,10 @@ impl Analysis<'_> {
             // The thunk (`() => label.new(...)`) is a pure function
             // expression: an unused `var lb = label.new(...)` goes, and the
             // label is never made (§1.11.4, §4 T50).
-            StmtKind::InitVarThunk { slot, .. } => is(&live.slots, *slot),
+            // `T.new(() => label.new(...))` is a call all the same.
+            StmtKind::InitVarThunk { slot, value } => {
+                is(&live.slots, *slot) || matches!(value, Expr::New { .. })
+            }
             // An assignment to a member is an effect (`hasEffects`).
             StmtKind::SetField { .. } => true,
             StmtKind::Expr(e) => self.has_effect(e),

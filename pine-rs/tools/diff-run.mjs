@@ -174,7 +174,8 @@ function rawDiff(jsRaw, rustRaw, bars) {
       const [ta, va, ca] = a.data[k], [tb, vb, cb] = b.data[k]
       const bar = bars ? bars.findIndex(x => x.time === ta) : k
       if (!Object.is(ta, tb)) return {plot: a.key, bar, field: 'time', js: show(ta), rust: show(tb)}
-      if (!Object.is(va, vb)) return {plot: a.key, bar, field: 'value', js: show(va), rust: show(vb)}
+      // The four prices of a candle are an array.
+      if (Array.isArray(va) ? deepDiff(va, vb, '') : !Object.is(va, vb)) return {plot: a.key, bar, field: 'value', js: show(va), rust: show(vb)}
       if (!Object.is(ca, cb)) return {plot: a.key, bar, field: 'color', js: show(ca), rust: show(cb)}
     }
   }
@@ -183,11 +184,11 @@ function rawDiff(jsRaw, rustRaw, bars) {
 
 /**
  * The JS model with the ids of its label.new labels (`<instance>:label:<n>#k`,
- * n from the worker's label counter), or of its tables, moved by one shift
- * onto the Rust model's, when one shift maps them all; otherwise unchanged
- * (the comparison then reports them).
+ * n from the worker's label counter), or of another kind of drawing, moved by
+ * one shift onto the Rust model's, when one shift maps them all; otherwise
+ * unchanged (the comparison then reports them).
  */
-function alignIds(js, rust, list = 'labels', kind = 'label') {
+function alignIds(js, rust, list, kind) {
   const id = new RegExp(`^(.*):${kind}:(\\d+)#(\\d+)$`)
   const a = js?.[list], b = rust?.[list]
   if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return js
@@ -203,9 +204,17 @@ function alignIds(js, rust, list = 'labels', kind = 'label') {
   if (!shift) return js
   return {...js, [list]: a.map(l => {
     const x = id.exec(l?.id ?? '')
-    return x ? {...l, id: `${x[1]}:${kind}:${Number(x[2]) - shift}#${x[3]}`} : l
+    if (!x) return l
+    const moved = `${x[1]}:${kind}:${Number(x[2]) - shift}#${x[3]}`
+    // A fill's two lines are named after it.
+    const side = line => line && {...line, id: line.id.replace(l.id, moved)}
+    return kind === 'linefill' ? {...l, id: moved, line1: side(l.line1), line2: side(l.line2)} : {...l, id: moved}
   })}
 }
+
+/** The drawings of a model: each kind has a counter of its own. */
+const DRAWINGS = {labels: 'label', tables: 'table', lines: 'line', boxes: 'box', linefills: 'linefill', polylines: 'polyline'}
+const alignDrawings = (js, rust) => Object.entries(DRAWINGS).reduce((model, [list, kind]) => alignIds(model, rust, list, kind), js)
 
 /** `finite` of pine-screen-host.ts. */
 const finite = value => typeof value === 'number' && Number.isFinite(value) ? value : typeof value === 'boolean' ? Number(value) : null
@@ -257,7 +266,7 @@ export function compareRuns(js, rust, bars) {
   if (raw) return {status: 'different', detail: {kind: 'raw', ...raw}}
   const logs = logDiff(js, rust)
   if (logs) return logs
-  const model = deepDiff(wire(alignIds(alignIds(js.model, rust.model), rust.model, 'tables', 'table')), wire(rust.model), 'model')
+  const model = deepDiff(wire(alignDrawings(js.model, rust.model)), wire(rust.model), 'model')
   if (model) return {status: 'different', detail: {kind: 'model', ...model}}
   if (js.screener !== undefined || rust.screener !== undefined) {
     const screen = deepDiff(wire(screenResult(js, bars)), wire(screenResult(rust, bars)), 'screen')

@@ -826,6 +826,8 @@ pub(crate) fn is_output(name: &str) -> bool {
             | "plotshape"
             | "plotchar"
             | "plotarrow"
+            | "plotbar"
+            | "plotcandle"
             | "bgcolor"
             | "barcolor"
             | "hline"
@@ -834,10 +836,13 @@ pub(crate) fn is_output(name: &str) -> bool {
     )
 }
 
-/// A label's or a table's function: `label.receiver` is a plain call on an
-/// element of an array, an error on na.
+/// A function of a drawing or a point that never fails: not one that checks
+/// where a box is or how a line is placed.
 fn is_drawing(name: &str) -> bool {
-    name.starts_with("table.") || name.starts_with("label.") && name != "label.receiver"
+    match pine_std::catalogue::Drawing::of(name) {
+        Some(_) => !crate::drawings::is_framed(name),
+        None => name.starts_with("chart.point.") && name != "chart.point.copy",
+    }
 }
 
 /// A built-in without state that gives a number and never fails (`int` and

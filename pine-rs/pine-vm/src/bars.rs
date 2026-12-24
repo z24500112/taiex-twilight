@@ -42,6 +42,10 @@ pub enum BuiltinSeries {
     Date(DateField),
     /// The calendar day of the bar's close, as midnight UTC.
     TimeTradingday,
+    /// `bid`, `ask`, `aggressor_side`: na, the site has no quotes.
+    Bid,
+    Ask,
+    AggressorSide,
 }
 
 impl BuiltinSeries {
@@ -62,6 +66,9 @@ impl BuiltinSeries {
             "last_bar_index" => BuiltinSeries::LastBarIndex,
             "last_bar_time" => BuiltinSeries::LastBarTime,
             "time_tradingday" => BuiltinSeries::TimeTradingday,
+            "bid" => BuiltinSeries::Bid,
+            "ask" => BuiltinSeries::Ask,
+            "aggressor_side" => BuiltinSeries::AggressorSide,
             _ => return DateField::from_name(name).map(BuiltinSeries::Date),
         })
     }
@@ -83,6 +90,9 @@ impl BuiltinSeries {
             BuiltinSeries::LastBarIndex => "last_bar_index",
             BuiltinSeries::LastBarTime => "last_bar_time",
             BuiltinSeries::TimeTradingday => "time_tradingday",
+            BuiltinSeries::Bid => "bid",
+            BuiltinSeries::Ask => "ask",
+            BuiltinSeries::AggressorSide => "aggressor_side",
             BuiltinSeries::Date(field) => field.name(),
         }
     }
@@ -112,6 +122,7 @@ impl BuiltinSeries {
                 | BuiltinSeries::LastBarTime
                 | BuiltinSeries::Date(_)
                 | BuiltinSeries::TimeTradingday
+                | BuiltinSeries::AggressorSide
         )
     }
 }
@@ -337,6 +348,7 @@ impl BarData {
                 .and_then(|c| c.0)
                 .map_or(f64::NAN, |f| f.field(field)),
             BuiltinSeries::TimeTradingday => self.day(idx).map_or(f64::NAN, |c| c.1),
+            BuiltinSeries::Bid | BuiltinSeries::Ask | BuiltinSeries::AggressorSide => f64::NAN,
         }
     }
 

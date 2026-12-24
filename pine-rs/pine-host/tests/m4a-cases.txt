@@ -1,0 +1,6881 @@
+// aa a (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    if barstate.isfirst
+        var y = if barstate.ishistory
+            w = 3
+            x[1] + 2
+        [-nz(v[1], y), 7]
+[a, b] = f(1)
+plot(a)
+=====
+// aa b (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    if barstate.isfirst
+        var y = if barstate.ishistory
+            w = 3
+            x[1] + 2
+        nz(v[1], y)
+plot(f(1))
+=====
+// aa c (returned values, fields of calls)
+v = 1.0
+var y = if barstate.ishistory
+    w = 3
+    close + 2
+plot(nz(v[1], y))
+plot(y)
+z = if close > 0
+    -nz(v[1], y)
+plot(z)
+=====
+// aa d (returned values, fields of calls)
+f(x) =>
+    var y = if barstate.ishistory
+        w = 3
+        x + 2
+    y
+plot(f(1))
+plot(nz(f(1), 5))
+plot(-nz(f(1)))
+=====
+// ab a (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    if barstate.isfirst
+        var y = if barstate.ishistory
+            w = 3
+            x[1] + 2
+        [nz(v[1], y), 7]
+[a, b] = f(1)
+plot(a)
+=====
+// ab b (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    if barstate.isfirst
+        var y = if barstate.ishistory
+            w = 3
+            x[1] + 2
+        -nz(v[1], y)
+plot(f(1))
+=====
+// ab c (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    if barstate.isfirst
+        var y = if barstate.ishistory
+            w = 3
+            x[1] + 2
+        nz(v[1], y) + 1
+plot(f(1))
+=====
+// ab d (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    var y = if barstate.ishistory
+        w = 3
+        x[1] + 2
+    nz(v[1], y) + 1
+plot(f(1))
+=====
+// ab e (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    var y = if barstate.ishistory
+        w = 3
+        x[1] + 2
+    [nz(v[1], y), nz(v[1], y) + 1, -nz(v[1], y), math.max(nz(v[1], y), -5)]
+[a, b, c, d] = f(1)
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+=====
+// ac a (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    var y = if barstate.ishistory
+        w = 3
+        x[1] + 2
+    x > 0 ? nz(v[1], y) : 1
+plot(f(1))
+=====
+// ac b (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    var y = if barstate.ishistory
+        w = 3
+        x[1] + 2
+    if x > 0
+        nz(v[1], y)
+    else
+        1
+plot(f(1))
+=====
+// ac c (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    var y = if barstate.ishistory
+        w = 3
+        x[1] + 2
+    switch
+        x > 0 => nz(v[1], y)
+        => 1
+plot(f(1))
+=====
+// ac d (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    var y = if barstate.ishistory
+        w = 3
+        x[1] + 2
+    (nz(v[1], y) + 1) * 2 + nz(y, y)
+plot(f(1))
+=====
+// ac e (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    var y = if barstate.ishistory
+        w = 3
+        x[1] + 2
+    nz(nz(v[1], y), y)
+plot(f(1))
+=====
+// ac g (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    var y = if barstate.ishistory
+        w = 3
+        x[1] + 2
+    q = nz(v[1], y)
+    q
+plot(f(1))
+=====
+// ac h (returned values, fields of calls)
+f(x) =>
+    v = 1.0
+    var y = if barstate.ishistory
+        w = 3
+        x[1] + 2
+    nz(v[1], y) > 0 or nz(v[1], y) == 0
+plot(f(1) ? 1 : 0)
+=====
+// ad a (returned values, fields of calls)
+type T
+    float v
+    array<float> w
+f() => T.new(close, array.from(open))
+plot(f().v)
+plot(f().w.get(0))
+x = f().v + 1
+plot(x)
+g(float q) =>
+    t = T.new(q, array.from(q, 1))
+    t
+plot(g(3).v)
+if g(4).v > 3
+    log.info(str.tostring(g(5).v))
+plot(math.max(g(open).v, 3))
+plot(ta.sma(g(open).v, 2))
+g(7).w.push(3)
+y = g(7).w.size() + g(8).w.last()
+plot(y)
+=====
+// ad b (returned values, fields of calls)
+type T
+    float v
+plot(T.new(close).v)
+x = T.new(3).v
+plot(x)
+=====
+// ad c (returned values, fields of calls)
+type T
+    float v
+f() => T.new()
+plot(f().v)
+h() => f().v
+plot(h())
+k(b) => b ? T.new(3) : T.new(4)
+plot(k(close > open).v)
+m(b) =>
+    if b
+        T.new(3)
+    else
+        na
+plot(m(close > open).v)
+=====
+// ad d (returned values, fields of calls)
+type T
+    float v
+f() => T.new(close)
+f().v := 3
+=====
+// ad drawings (returned values, fields of calls)
+type T
+    line l
+    array<line> w
+f() => T.new(line.new(bar_index, close, bar_index + 1, open), array.from(line.new(bar_index, 3, bar_index + 1, 4)))
+plot(f().l.get_y1())
+f().l.set_y1(3)
+f().w.get(0).set_y1(3)
+f().w.size()
+f().l.delete()
+plot(line.all.size())
+plot(T.new(line.new(1, 2, 3, 4)).l.get_y2())
+=====
+// ad g (returned values, fields of calls)
+type T
+    float v
+    array<float> w
+f() => T.new(close, array.from(open))
+plot(f().v > 100 ? f().v : -f().v)
+x = 0.0
+for i = 0 to 2
+    x += f().v * i
+plot(x)
+z = switch
+    close > open => f().v
+    => f().w.first()
+plot(z)
+q = close > open and f().v > 100
+plot(q ? 1 : 0)
+s = f()
+s.v := f().v + 1
+plot(s.v)
+w = array.from(f().v, 2)
+w.push(f().v)
+plot(w.sum())
+plot(request.security(syminfo.tickerid, "D", f().v))
+u = array.from(T.new(1), f())
+plot(u.last().v)
+=====
+// ad overloads (returned values, fields of calls)
+type T
+    float v
+type U
+    float w
+f(float x) => T.new(x)
+f(string x) => U.new(3)
+plot(f(1.0).v)
+plot(f("a").w)
+=====
+// ae a (returned values, fields of calls)
+type Q
+    array<float> v
+plot(Q.new(array.from(1.0)).v.size())
+plot(Q.new().v.size())
+Q.new(array.from(1.0)).v.push(3)
+q = Q.new(array.from(1.0, 2))
+plot(q.copy().v.size())
+x = q.copy().v.last()
+plot(x)
+=====
+// af a (returned values, fields of calls)
+type Q
+    array<float> v
+type R
+    array<Q> many
+mk() => array.from(Q.new())
+a = mk()
+plot(a.get(0).v.size())
+=====
+// af b (returned values, fields of calls)
+type Q
+    array<float> v
+type R
+    array<Q> many
+f(x) => x.get(0).v.size()
+plot(f(array.from(Q.new())))
+=====
+// af c (returned values, fields of calls)
+type Q
+    array<float> v
+type R
+    array<Q> many
+f(R x) => x.many.get(0).v.size()
+plot(f(R.new(array.from(Q.new()))))
+=====
+// af d (returned values, fields of calls)
+type Q
+    array<float> v
+type R
+    array<Q> many
+u = array.from(R.new(array.from(Q.new())))
+for r in u
+    plot = r.many.get(0).v.size()
+=====
+// af e (returned values, fields of calls)
+type Q
+    array<float> v
+type R
+    array<Q> many
+r = array.from(R.new(array.from(Q.new()))).get(0)
+plot(r.many.get(0).v.size())
+=====
+// af h (returned values, fields of calls)
+type Q
+    array<float> v
+m = map.new<string, Q>()
+m.put("a", Q.new())
+plot(m.get("a").v.size())
+=====
+// af i (returned values, fields of calls)
+type Q
+    array<float> v
+q = Q.new()
+plot(q.copy().v.size())
+c = q.copy()
+plot(c.v.size())
+=====
+// af k (returned values, fields of calls)
+type Q
+    array<float> v
+method z(Q this) => this.copy()
+q = Q.new()
+plot(q.z().v.size())
+=====
+// af l (returned values, fields of calls)
+type Q
+    array<float> v
+mk() => array.from(Q.new(na))
+a = mk()
+plot(a.get(0).v.size())
+=====
+// ag twice in other places (returned values, fields of calls)
+type Q
+    float v
+type R
+    Q q
+f() =>
+    var n = 0
+    n += 1
+    R.new(Q.new(n))
+x = f().q.v
+plot(x)
+y = f().q.v + 1
+plot(y)
+a = array.new<float>()
+a.push(f().q.v)
+plot(a.get(0))
+z = close > open ? f().q.v : 0
+plot(z)
+if f().q.v > 3
+    z := 3
+plot(z)
+w = 0.0
+w := f().q.v
+plot(w)
+u = -f().q.v
+plot(u)
+g() => f().q.v * 2
+plot(g())
+=====
+// ag depth one (returned values, fields of calls)
+type Q
+    float v
+b = array.from(Q.new(close), Q.new(open), Q.new(1))
+plot(nz(b.shift().v))
+plot(b.size())
+plot(b.pop().v)
+plot(b.size())
+f() =>
+    var n = 0
+    n += 1
+    Q.new(n)
+plot(f().v)
+plot(nz(f().v, 3) + ta.sma(f().v, 2))
+=====
+// ag method argument twice (returned values, fields of calls)
+type Q
+    float v
+type R
+    Q q
+b = array.from(R.new(Q.new(close)), R.new(Q.new(open)), R.new(Q.new(1)))
+a = array.new<float>()
+a.push(b.shift().q.v)
+array.push(a, 3)
+plot(b.size())
+x = close > 0 ? nz(b.shift().q.v + 0) : 1
+plot(b.size())
+plot(x)
+=====
+// ah order of drawings in the model with overlay (returned values, fields of calls)
+indicator("a", overlay = false)
+line.new(bar_index, 1, bar_index + 1, 2, force_overlay = true)
+line.new(bar_index, 3, bar_index + 1, 4)
+label.new(bar_index, 1, "o", force_overlay = true)
+label.new(bar_index, 2, "n")
+box.new(bar_index, 1, bar_index + 1, 2, force_overlay = true)
+box.new(bar_index, 3, bar_index + 1, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(2)), force_overlay = true)
+table.new(position.top_left, 1, 1, force_overlay = true).cell(0, 0, "x")
+linefill.new(line.new(bar_index, 1, bar_index + 1, 2, force_overlay = true), line.new(bar_index, 5, bar_index + 1, 6, force_overlay = true), color.red)
+plot(close, force_overlay = true)
+=====
+// ah reassign and delete old handles (returned values, fields of calls)
+var line l = na
+l := line.new(bar_index, close, bar_index + 1, close)
+if not na(l[1])
+    line.delete(l[1])
+plot(line.all.size())
+k = l[1]
+plot(na(k) ? 1 : 0)
+=====
+// ah a collected drawing (returned values, fields of calls)
+indicator("a", max_lines_count = 2)
+l = line.new(bar_index, close, bar_index + 1, close)
+o = l[8]
+plot(na(o) ? 1 : 0)
+plot(na(o) ? 0 : nz(o.get_y1(), -1))
+if not na(o)
+    o.set_y1(1)
+plot(line.all.size())
+=====
+// ah tostring arrays of drawings and points (returned values, fields of calls)
+p = chart.point.now(close)
+log.info(str.tostring(p.price) + str.tostring(p.index))
+q = p
+q.price := 1
+log.info(str.tostring(p.price))
+r = array.from(p, q)
+plot(r.size())
+s = r.get(0)
+s.price := 5
+plot(q.price)
+=====
+// ah bool drawing in if (returned values, fields of calls)
+l = close > open ? line.new(bar_index, 1, bar_index, 2) : na
+if not na(l) and l.get_y1() == 1
+    l.delete()
+plot(na(l) ? 1 : 0)
+=====
+// ah drawing args from inputs (returned values, fields of calls)
+indicator("a", overlay = true)
+c = input.color(color.red, "C")
+w = input.int(2, "W")
+s = input.string("Dashed", "S", options = ["Solid", "Dashed"])
+st = s == "Solid" ? line.style_solid : line.style_dashed
+e = input.bool(true) ? extend.right : extend.none
+l = line.new(bar_index, close, bar_index + 1, open, color = c, width = w, style = st, extend = e)
+b = box.new(bar_index, high, bar_index + 1, low, border_style = st, border_width = w, bgcolor = color.new(c, 90))
+l[1].delete()
+b[1].delete()
+plot(1)
+=====
+// b1 b (locals)
+x = switch
+    bar_index > 0 =>
+        z = 1.0
+        z := open
+        z + 1
+    => 0
+plot(x)
+=====
+// b1 c (locals)
+x = switch
+    bar_index > 0 =>
+        z = 1.0
+        z -= open
+        z *= close
+        z
+    => 0
+plot(x)
+=====
+// b1 d near equal in while (locals)
+a = 0.1 + 0.2
+b = 0.3
+t = 0
+while t < nz(a > b ? 5 : 7)
+    t += 1
+f(x) => x ? 10 : 20
+while t < f(a > b)
+    t += 1
+while t < math.max(a <= b ? 12 : 14, nz(a >= b ? 13 : 12))
+    t += 1
+ar = array.from(30, 40)
+while t < ar.get(a > b ? 0 : 1)
+    t += 1
+plot(t)
+=====
+// b1 e (locals)
+x = switch
+    bar_index > 0 =>
+        z = 1.0
+        for i = 0 to 2
+            z += i * close
+        z
+    => 0
+plot(x)
+=====
+// g1 line all params positional (drawings)
+l = line.new(bar_index, close, bar_index + 2, open, xloc.bar_index, extend.both, color.new(color.red, 20), line.style_arrow_right, 3, true)
+m = line.new(time, close, time_close, open, xloc.bar_time, extend.left, color.new(color.red, 20), line.style_arrow_both, 0)
+n = line.new(bar_index, close, bar_index, open, width = na, color = na, style = na, extend = na, xloc = na)
+o = line.new(bar_index, close, na, open)
+=====
+// g1 line failed binding (drawings)
+l = line.new(bar_index, close, bar_index, open, na, extend.right, color.red)
+m = line.new(bar_index, close, bar_index, open, xloc.bar_time, na, color.red, width = 4)
+n = line.new(na, na, na, na, color = color.red)
+plot(n.get_x1())
+plot(l.get_x1())
+=====
+// g1 line by points (drawings)
+a = chart.point.new(time, bar_index, close)
+b = chart.point.new(time, bar_index + 1, open)
+l1 = line.new(a, b)
+l2 = line.new(a, b, xloc.bar_time)
+l3 = line.new(a, b, xloc = xloc.bar_time, color = color.blue)
+l4 = line.new(first_point = a, second_point = b, style = line.style_dashed)
+l5 = line.new(chart.point.from_time(time, 5), chart.point.from_index(3, 6))
+l6 = line.new(chart.point.from_time(time, 5), chart.point.from_index(3, 6), xloc.bar_index)
+l7 = line.new(chart.point.new(na, na, 5), b)
+l8 = line.new(second_point = b, first_point = a, xloc = na)
+chart.point no = na
+l9 = line.new(a, no)
+l10 = line.new(first_point = no, second_point = b)
+for l in line.all
+    log.info("{0} {1} {2} {3}", l.get_x1(), l.get_y1(), l.get_x2(), l.get_y2())
+=====
+// g1 line setters (drawings)
+l = line.new(bar_index, close, bar_index + 2, open)
+l.set_xy1(bar_index - 1, low)
+l.set_xy2(y = high, x = bar_index)
+l.set_color(color.green)
+l.set_width(0)
+l.set_style(line.style_arrow_left)
+l.set_extend(extend.right)
+line.set_width(l, na)
+line.set_color(l, na)
+line.set_extend(l, na)
+line.set_xloc(l, time, time_close, xloc.bar_time)
+l.set_first_point(chart.point.new(time, bar_index, 7))
+line.set_second_point(l, chart.point.from_index(4, 8))
+line.set_second_point(point = chart.point.from_time(time, 9), id = l)
+chart.point no = na
+l.set_first_point(no)
+plot(l.get_x1())
+plot(l.get_y1())
+plot(l.get_x2())
+plot(l.get_y2())
+=====
+// g1 named arguments out of order with effects (drawings)
+var n = 0
+f(x) =>
+    log.info("{0}", x)
+    x
+l = line.new(1, 2, 3, 4)
+line.set_xy1(y = f(1), x = f(2), id = l)
+line.set_xy1(x = f(3), id = l, y = f(4))
+p = chart.point.new(price = f(5), time = f(6), index = f(7))
+q = polyline.new(line_width = int(f(2)), points = array.from(p, p), curved = f(1) > 0)
+plot(l.get_x1())
+plot(l.get_y1())
+=====
+// g1 get_price (drawings)
+l = line.new(bar_index, close, bar_index + 4, close + 8)
+plot(l.get_price(bar_index + 1))
+plot(line.get_price(l, bar_index - 3))
+plot(line.get_price(id = l, x = 2))
+plot(l.get_price(x = 2))
+plot(l.get_price(na))
+v = line.new(1, 2, 1, 4)
+plot(v.get_price(5))
+w = line.new(na, 2, 1, 4)
+plot(w.get_price(5))
+line no = na
+plot(no.get_price(5))
+plot(line.get_price(no, 5))
+l.delete()
+plot(l.get_price(5))
+=====
+// g1 get_price of a time line (drawings)
+f(line l) =>
+    l.get_price(3)
+l = line.new(time, close, time_close, open, xloc.bar_time)
+if bar_index == 3
+    f(l)
+plot(close)
+=====
+// g1 get_price of a time line 2 (drawings)
+l = line.new(time, close, time_close, open, xloc.bar_time)
+x = bar_index == 2 ? line.get_price(l, 5) : 0
+plot(x)
+=====
+// g1 na line (drawings)
+var line l = na
+plot(l.get_x1())
+plot(line.get_y2(l))
+l.set_x1(5)
+line.set_x1(l, 5)
+l.delete()
+line.delete(l)
+c = l.copy()
+d = line.copy(l)
+plot(na(c) ? 1 : 0)
+plot(na(d) ? 1 : 0)
+plot(line.all.size())
+=====
+// g1 deleted line (drawings)
+l = line.new(1, 2, 3, 4)
+l.delete()
+l.set_x1(9)
+plot(l.get_x1())
+plot(na(l) ? 1 : 0)
+c = l.copy()
+plot(c.get_x1())
+plot(na(c) ? 1 : 0)
+l.delete()
+line.delete(l)
+plot(line.all.size())
+=====
+// g1 limit lines (drawings)
+indicator("t", max_lines_count = 3)
+l = line.new(bar_index, close, bar_index, open)
+var first = l
+plot(line.all.size())
+plot(na(first) ? 1 : 0)
+plot(first.get_x1())
+plot(na(l[3]) ? 1 : 0)
+plot(line.all.first().get_x1())
+if bar_index % 4 == 0
+    line.all.last().delete()
+plot(line.all.size())
+=====
+// g1 limit many a bar (drawings)
+indicator("t", max_lines_count = 7, max_labels_count = 2, max_boxes_count = 5)
+for i = 0 to bar_index % 9
+    line.new(bar_index, i, bar_index, i)
+    box.new(bar_index, i, bar_index + 1, i - 1)
+    label.new(bar_index, i, str.tostring(i))
+plot(line.all.size())
+plot(box.all.size())
+plot(label.all.size())
+=====
+// g1 linefill (drawings)
+indicator("t", max_lines_count = 5)
+a = line.new(bar_index, close, bar_index + 1, close)
+b = line.new(bar_index, open, bar_index + 1, open)
+f = linefill.new(a, b, color.red)
+g = linefill.new(b, a, color.blue)
+plot(f == g ? 1 : 0)
+plot(linefill.all.size())
+h = linefill.new(a, a[1], color.green)
+plot(na(h) ? 1 : 0)
+i = linefill.new(a, na, color.green)
+plot(na(i) ? 1 : 0)
+plot(f.get_line1().get_y1())
+plot(linefill.get_line2(f).get_y1())
+plot(linefill.all.size())
+if bar_index % 3 == 0
+    a.delete()
+plot(linefill.all.size())
+plot(na(f) ? 1 : 0)
+f.set_color(color.yellow)
+=====
+// g1 linefill of deleted lines (drawings)
+a = line.new(bar_index, close, bar_index + 1, close)
+b = line.new(bar_index, open, bar_index + 1, open)
+a.delete()
+f = linefill.new(a, b, color.red)
+plot(linefill.all.size())
+plot(na(f) ? 1 : 0)
+f.delete()
+plot(f.get_line1().get_x1())
+plot(na(f.get_line2()) ? 1 : 0)
+linefill no = na
+plot(na(no.get_line1()) ? 1 : 0)
+plot(na(linefill.get_line1(no)) ? 1 : 0)
+no.set_color(color.red)
+no.delete()
+=====
+// g1 linefill options (drawings)
+a = line.new(bar_index, close, bar_index + 1, close, force_overlay = true)
+b = line.new(bar_index, open, bar_index + 1, open)
+f = linefill.new(line2 = b, line1 = a, color = color.new(color.red, 50))
+c = line.new(bar_index, close, bar_index + 1, close)
+linefill.new(b, c, na)
+linefill.set_color(f, na)
+linefill.set_color(id = f, color = color.lime)
+=====
+// g1 linefill limit na (drawings)
+indicator("t", max_lines_count = 2)
+a = line.new(bar_index, close, bar_index + 1, close)
+b = line.new(bar_index, open, bar_index + 1, open)
+f = linefill.new(a, b, color.red)
+plot(linefill.all.size())
+plot(line.all.size())
+=====
+// g1 box all params (drawings)
+b = box.new(bar_index, high, bar_index + 1, low, color.red, 2, line.style_dotted, extend.right, xloc.bar_index, color.new(color.red, 80), "txt", size.large, color.black, text.align_left, text.align_top, text.wrap_auto, font.family_monospace, true)
+c = box.new(time, high, time_close, low, xloc = xloc.bar_time, text = na, text_size = 12, bgcolor = na, border_color = na, border_width = na, text_color = na)
+d = box.new(bar_index, high, bar_index + 1, low, text_halign = na, text_valign = na, text_wrap = na, text_font_family = na, border_style = na, extend = na, text_size = 0)
+=====
+// g1 box by points (drawings)
+a = chart.point.new(time, bar_index, high)
+b = chart.point.new(time_close, bar_index + 1, low)
+box.new(a, b)
+box.new(a, b, color.red, 3)
+box.new(a, b, xloc = xloc.bar_time)
+box.new(top_left = a, bottom_right = b, bgcolor = color.blue)
+box.new(chart.point.from_time(time, 5), chart.point.from_index(3, 6))
+box.new(chart.point.new(na, na, 5), b)
+chart.point no = na
+box.new(a, no)
+box.new(top_left = no, bottom_right = b)
+for x in box.all
+    log.info("{0} {1} {2} {3}", x.get_left(), x.get_top(), x.get_right(), x.get_bottom())
+=====
+// g1 box setters (drawings)
+b = box.new(bar_index, high, bar_index + 1, low)
+b.set_left(bar_index - 1)
+b.set_right(bar_index + 2)
+b.set_top(1)
+b.set_bottom(bottom = 2)
+b.set_lefttop(bar_index, 3)
+b.set_rightbottom(bar_index, 4)
+b.set_bgcolor(color.red)
+b.set_border_color(color.blue)
+b.set_border_width(5)
+b.set_border_style(line.style_dashed)
+b.set_extend(extend.both)
+b.set_text("hey")
+b.set_text_color(color.green)
+b.set_text_size(size.tiny)
+b.set_text_halign(text.align_right)
+b.set_text_valign(text.align_bottom)
+b.set_text_wrap(text.wrap_auto)
+b.set_text_font_family(font.family_monospace)
+b.set_text_formatting(text.format_bold)
+box.set_text(b, na)
+box.set_text_formatting(b, text.format_italic)
+box.set_border_width(b, na)
+box.set_text_size(b, 25)
+box.set_xloc(b, time, time_close, xloc.bar_time)
+box.set_top_left_point(b, chart.point.new(time, bar_index, 11))
+b.set_bottom_right_point(chart.point.new(time, bar_index, 12))
+c = b.copy()
+c.set_text("copy")
+c.set_xloc(1, 2, xloc.bar_index)
+plot(b.get_left())
+plot(b.get_top())
+plot(b.get_right())
+plot(b.get_bottom())
+plot(c.get_left())
+=====
+// g1 box too far ahead (drawings)
+if bar_index == 2
+    box.new(bar_index, 1, bar_index + 5000, 0)
+plot(close)
+=====
+// g1 box too far ahead in functions (drawings)
+f(x) => box.new(bar_index, 1, x, 0)
+g(x) =>
+    f(x * 2)
+if bar_index == 2
+    g(2000)
+plot(close)
+=====
+// g1 box setter too far (drawings)
+f(box b) =>
+    b.set_right(9999)
+    b
+b = box.new(bar_index, 1, bar_index + 5, 0)
+if bar_index == 2
+    f(b)
+plot(close)
+=====
+// g1 box setter left far behind (drawings)
+b = box.new(bar_index, 1, bar_index + 5, 0)
+box.set_left(b, -10001)
+=====
+// g1 box set_xloc right far behind (drawings)
+b = box.new(time, 1, time_close, 0, xloc = xloc.bar_time)
+b.set_xloc(1, -20000, xloc.bar_index)
+=====
+// g1 box point far (drawings)
+b = box.new(chart.point.from_index(bar_index, 5), chart.point.from_index(bar_index + 600, 4))
+=====
+// g1 box set point far (drawings)
+b = box.new(bar_index, 1, bar_index + 5, 0)
+b.set_bottom_right_point(chart.point.from_index(bar_index + 600, 4))
+=====
+// g1 box of a time far (drawings)
+b = box.new(time, 1, time + 99999999999, 0, xloc = xloc.bar_time)
+b.set_left(5)
+plot(b.get_left())
+=====
+// g1 na box (drawings)
+var box b = na
+b.set_left(-99999)
+b.delete()
+plot(b.get_top())
+plot(na(b.copy()) ? 1 : 0)
+b := box.new(bar_index, 1, bar_index, 0)
+b.delete()
+b.set_right(99999)
+box.set_right(b, 99999)
+plot(b.get_right())
+plot(box.all.size())
+=====
+// g1 polyline options (drawings)
+var pts = array.new<chart.point>()
+pts.push(chart.point.new(time, bar_index, close))
+p1 = polyline.new(pts)
+p2 = polyline.new(pts, true, true, xloc.bar_time, color.red, color.blue, line.style_arrow_both, 4, true)
+p3 = polyline.new(pts, closed = true, line_color = na, fill_color = color.green)
+p4 = polyline.new(pts, false, false, na, na, na, na, na)
+p5 = polyline.new(array.new<chart.point>())
+array<chart.point> none = na
+p6 = polyline.new(none)
+p7 = polyline.new(array.from(chart.point.from_index(1, 5), chart.point.from_time(time, 6), chart.point.new(na, na, 7), chart.point.from_index(4, na), chart.point.from_index(5, 8)))
+p8 = polyline.new(array.from(chart.point.from_index(1, 5), chart.point.from_time(time, 6)), xloc = xloc.bar_time)
+plot(polyline.all.size())
+p1.delete()
+polyline.delete(p2)
+plot(na(p1) ? 1 : 0)
+plot(polyline.all.size())
+=====
+// g1 polyline points are copied (drawings)
+p = chart.point.from_index(bar_index, close)
+q = chart.point.from_index(bar_index + 1, close)
+pts = array.from(p, q)
+l = polyline.new(pts)
+p.price := 0
+pts.push(chart.point.from_index(5, 5))
+chart.point no = na
+pts.push(no)
+m = polyline.new(pts)
+=====
+// g1 polyline limit 1 (drawings)
+indicator("t", max_polylines_count = 1)
+pts = array.from(chart.point.from_index(bar_index, close), chart.point.from_index(bar_index + 1, open))
+var polyline keep = polyline.new(pts)
+var polyline held = na
+p = polyline.new(pts)
+if bar_index == 3
+    held := p
+plot(polyline.all.size())
+plot(na(keep) ? 1 : 0)
+plot(na(held) ? 1 : 0)
+if bar_index % 7 == 5
+    p.delete()
+if bar_index % 11 == 3
+    p[2].delete()
+    p[1].delete()
+plot(polyline.all.size())
+plot(polyline.all.indexof(p))
+=====
+// g1 polyline limit 2 (drawings)
+indicator("t", max_polylines_count = 2)
+pts = array.from(chart.point.from_index(bar_index, close), chart.point.from_index(bar_index + 1, open))
+var polyline keep = polyline.new(pts)
+var polyline held = na
+p = polyline.new(pts)
+if bar_index == 3
+    held := p
+plot(polyline.all.size())
+plot(na(keep) ? 1 : 0)
+plot(na(held) ? 1 : 0)
+if bar_index % 7 == 5
+    p.delete()
+if bar_index % 11 == 3
+    p[2].delete()
+    p[1].delete()
+plot(polyline.all.size())
+plot(polyline.all.indexof(p))
+=====
+// g1 polyline limit 3 (drawings)
+indicator("t", max_polylines_count = 3)
+pts = array.from(chart.point.from_index(bar_index, close), chart.point.from_index(bar_index + 1, open))
+var polyline keep = polyline.new(pts)
+var polyline held = na
+p = polyline.new(pts)
+if bar_index == 3
+    held := p
+plot(polyline.all.size())
+plot(na(keep) ? 1 : 0)
+plot(na(held) ? 1 : 0)
+if bar_index % 7 == 5
+    p.delete()
+if bar_index % 11 == 3
+    p[2].delete()
+    p[1].delete()
+plot(polyline.all.size())
+plot(polyline.all.indexof(p))
+=====
+// g1 polyline limit 5 (drawings)
+indicator("t", max_polylines_count = 5)
+pts = array.from(chart.point.from_index(bar_index, close), chart.point.from_index(bar_index + 1, open))
+var polyline keep = polyline.new(pts)
+var polyline held = na
+p = polyline.new(pts)
+if bar_index == 3
+    held := p
+plot(polyline.all.size())
+plot(na(keep) ? 1 : 0)
+plot(na(held) ? 1 : 0)
+if bar_index % 7 == 5
+    p.delete()
+if bar_index % 11 == 3
+    p[2].delete()
+    p[1].delete()
+plot(polyline.all.size())
+plot(polyline.all.indexof(p))
+=====
+// g1 polyline limit in functions (drawings)
+indicator("t", max_polylines_count = 2)
+pts() => array.from(chart.point.from_index(bar_index, close), chart.point.from_index(bar_index + 1, open))
+f(int every) =>
+    var polyline mine = na
+    if bar_index % every == 0
+        mine := polyline.new(pts())
+    var int n = 0
+    n += na(mine) ? 1 : 0
+    n
+a = f(1)
+b = f(2)
+c = f(5)
+for i = 0 to 2
+    polyline.new(pts())
+plot(a)
+plot(b)
+plot(c)
+plot(polyline.all.size())
+=====
+// g1 polyline.all shared (drawings)
+a = polyline.all
+polyline.new(array.from(chart.point.now(1), chart.point.now(2)))
+b = polyline.all
+c = polyline.all
+c.push(na)
+plot(a.size())
+plot(b.size())
+plot(c.size())
+plot(polyline.all.size())
+f() =>
+    a = polyline.all
+    polyline.new(array.from(chart.point.now(1), chart.point.now(2)))
+    b = polyline.all
+    b.size()
+plot(f())
+d = polyline.all
+d := polyline.all
+plot(d.size())
+if bar_index > 2
+    e = polyline.all
+    plot2 = e.size()
+    log.info("{0}", plot2)
+var g = polyline.all
+plot(g.size())
+=====
+// g1 label points (drawings)
+p = chart.point.new(time, bar_index, close)
+label.new(p, "a")
+label.new(p, "b", xloc.bar_time, yloc.abovebar, color.red, label.style_none, color.blue, size.huge, text.align_left, "tip", font.family_monospace, true, text.format_bold)
+label.new(point = p, text = "c", yloc = yloc.belowbar)
+chart.point no = na
+label.new(no, "d")
+label.new(point = no, text = "e")
+l = label.new(bar_index, 5, "f")
+l.set_point(no)
+l.set_point(chart.point.from_time(time, 6))
+plot(l.get_x())
+plot(l.get_y())
+=====
+// g2 types everywhere (drawings)
+type T
+    line l = na
+    box b
+    array<line> ls
+    chart.point p
+    polyline pl
+    linefill f
+    label lb
+    table t
+    map<string, box> m
+var T t = T.new(ls = array.new<line>(), m = map.new<string, box>())
+t.l := line.new(bar_index, close, bar_index, open)
+t.ls.push(t.l)
+if t.ls.size() > 3
+    t.ls.shift().delete()
+t.b := box.new(bar_index, 1, bar_index + 1, 0)
+t.m.put(str.tostring(bar_index % 3), t.b)
+t.p := chart.point.now(close)
+t.pl := polyline.new(array.from(t.p, t.p.copy()))
+t.lb := label.new(t.p, "x")
+t.lb.set_text("y")
+t.t := table.new(position.top_left, 1, 1)
+t.f := linefill.new(t.l, t.l[1])
+u = t.copy()
+u.l.set_x1(7)
+plot(t.l.get_x1())
+plot(t.m.get("0").get_left())
+plot(t.ls.size())
+plot(t.ls.get(0).get_x1())
+plot(t.p.price)
+t.p.price := 3
+plot(u.p.price)
+plot(na(t.f) ? 1 : 0)
+plot(t.b.get_top())
+=====
+// g2 functions with drawings (drawings)
+f(line l, box b, chart.point p, array<line> ls, float d = 2) =>
+    l.set_y1(p.price + d)
+    b.set_top(l.get_y1())
+    ls.push(l)
+    [l, b, p]
+var ls = array.new<line>()
+[a, b, c] = f(line.new(1, 2, 3, 4), box.new(1, 2, 3, 4), chart.point.now(close), ls)
+plot(a.get_y1())
+plot(b.get_top())
+plot(c.price)
+g(cond) =>
+    if cond
+        line.new(1, 2, 3, 4)
+    else
+        line.copy(a)
+h = g(bar_index % 2 == 0)
+plot(h.get_y1())
+k(x) =>
+    var line l = line.new(bar_index, x, bar_index, x)
+    l.set_x2(bar_index)
+    l
+m = k(close)
+n = k(open)
+plot(m == n ? 1 : 0)
+plot(m.get_y1())
+plot(k(high).get_y1())
+f2(line x) => x.get_y1() * 2
+plot(f2(na))
+plot(f2(a))
+=====
+// g2 conditional drawings (drawings)
+line l = close > open ? line.new(bar_index, 1, bar_index, 2) : na
+plot(na(l) ? 1 : 0)
+line m = if close > open
+    line.new(bar_index, 1, bar_index, 2)
+else
+    na
+box b = if close > open
+    x = close * 2
+    box.new(bar_index, x, bar_index, 2)
+plot(b.get_top())
+var line v = close > 0 ? line.new(bar_index, 1, bar_index, 2) : na
+plot(v.get_x1())
+s = switch bar_index % 3
+    0 => line.new(0, 0, 0, 0)
+    1 => line.new(1, 1, 1, 1)
+plot(s.get_x1())
+plot(line.all.size())
+w = for i = 0 to 3
+    box.new(i, 1, i, 0)
+plot(w.get_left())
+=====
+// g2 var thunks (drawings)
+var a = line.new(bar_index, close, bar_index, close)
+var b = box.new(bar_index, close, bar_index, close, text = str.tostring(close))
+var c = polyline.new(array.from(chart.point.now(1), chart.point.now(2)))
+var a2 = line.copy(a)
+var d = linefill.new(a, a2)
+var e = line.copy(a)
+var f = box.copy(b)
+var unused = line.new(1, 1, 1, 1)
+varip g = line.new(bar_index, 5, 5, 5)
+a.set_x2(bar_index)
+plot(line.all.size())
+plot(b.get_left())
+plot(e.get_x1())
+plot(f.get_left())
+plot(g.get_x1())
+plot(polyline.all.size())
+=====
+// g2 unused ones (drawings)
+a = line.new(1, 1, 1, 1)
+var b = line.new(2, 2, 2, 2)
+line.new(3, 3, 3, 3)
+c = line.new(4, 4, 4, 4).get_x1()
+d = chart.point.now(1)
+var e = polyline.new(array.new<chart.point>())
+f = line.all
+g = line(a)
+plot(array.size(line.all))
+plot(polyline.all.size())
+=====
+// g2 history of drawings (drawings)
+l = line.new(bar_index, close, bar_index, open)
+l[1].delete()
+line.delete(l[2])
+plot(l[1].get_x1())
+plot(line.get_x1(l[2]))
+var line v = na
+if bar_index % 2 == 0
+    v := l
+plot(v[1].get_x1())
+plot(na(v[1]) ? 1 : 0)
+b = box.new(bar_index, 1, bar_index, 0)
+(b[1]).delete()
+plot(box.all.size())
+k = bar_index % 4
+plot(l[k].get_x1())
+f() => line.new(bar_index, 5, bar_index, 6)
+f()[1].delete()
+plot(line.all.size())
+=====
+// g2 loops over drawings (drawings)
+var ls = array.new<line>()
+ls.push(line.new(bar_index, close, bar_index, open))
+ls.push(na)
+for l in ls
+    l.set_x1(l.get_x1() + 1)
+    line.set_y1(l, 3)
+for [i, l] in ls
+    if not na(l)
+        l.set_x2(i)
+s = 0.0
+for l in line.all
+    s += l.get_x1()
+plot(s)
+for i = ls.size() - 1 to 0
+    if na(ls.get(i))
+        ls.remove(i)
+while ls.size() > 4
+    ls.shift().delete()
+plot(ls.size())
+for l in ls
+    if l.get_x1() == 3
+        l.delete()
+        break
+plot(line.all.size())
+=====
+// g2 array of drawings methods (drawings)
+a = array.from(line.new(1, 1, 1, 1), line.new(2, 2, 2, 2), line.new(3, 3, 3, 3))
+b = a.copy()
+b.reverse()
+plot(b.first().get_x1())
+plot(a.indexof(b.get(0)))
+plot(a.includes(b.get(1)) ? 1 : 0)
+b.concat(a)
+plot(b.size())
+plot(b.lastindexof(a.first()))
+b.fill(a.get(1))
+plot(b.get(5).get_x1())
+b.insert(0, na)
+plot(na(b.first()) ? 1 : 0)
+b.set(0, a.last())
+plot(b.first().get_x1())
+b.unshift(a.pop())
+plot(array.get(b, 0).get_x1())
+array.clear(b)
+plot(b.size())
+c = array.new<line>(3, a.first())
+c.get(0).set_x1(9)
+plot(c.get(2).get_x1())
+d = array.new_line(2)
+plot(na(d.get(1)) ? 1 : 0)
+=====
+// g2 maps and matrices of drawings (drawings)
+var m = map.new<int, label>()
+m.put(bar_index % 3, label.new(bar_index, close, "a"))
+plot(m.size())
+m.get(0).set_text("b")
+for [k, v] in m
+    v.set_x(k)
+    label.set_y(v, 5)
+m.remove(1)
+plot(m.contains(1) ? 1 : 0)
+x = matrix.new<box>(2, 2)
+x.set(0, 1, box.new(1, 2, 3, 4))
+plot(x.get(0, 1).get_top())
+plot(na(x.get(0, 0)) ? 1 : 0)
+y = matrix.new<chart.point>(1, 2, chart.point.now(close))
+plot(y.get(0, 1).price)
+plot(matrix.get(y, 0, 0).price)
+z = map.new<string, chart.point>()
+z.put("a", chart.point.now(high))
+plot(z.get("a").price)
+vs = z.values()
+plot(vs.get(0).price)
+=====
+// g2 printing (drawings)
+log.info("{0} {1} {2} {3}", line.style_dashed, extend.both, xloc.bar_time, text.wrap_auto)
+s = line.style_arrow_both
+plot(s == "ab" ? 1 : 0)
+line.new(1, 2, 3, 4, style = close > open ? line.style_dotted : line.style_solid)
+input_style = input.string("sol", options = ["sol", "dsh"])
+line.new(1, 2, 3, 4, style = input_style)
+box.new(1, 2, 3, 4, border_style = "dashed", extend = "right", text_size = "large", xloc = "bar_time")
+line.new(1, 2, 3, 4, style = "style_arrow_left", extend = "both", xloc = "bi")
+label.new(1, 2, "x", style = "label_up")
+=====
+// g2 equality and na (drawings)
+line a = line.new(1, 2, 3, 4)
+line b = a
+line c = na
+plot(a == b ? 1 : 0)
+plot(a != b ? 1 : 0)
+plot(a == line.copy(a) ? 1 : 0)
+plot(c == na ? 1 : 0)
+plot(a != na ? 1 : 0)
+b.delete()
+plot(a == b ? 1 : 0)
+plot(na(a) ? 1 : 0)
+d = nz(c, a)
+plot(na(d) ? 1 : 0)
+chart.point p = chart.point.now(1)
+q = nz(p, p)
+plot(p == q ? 1 : 0)
+=====
+// g2 fields of points (drawings)
+p = chart.point.new(time, bar_index, close)
+p.price += 2
+p.index -= 1
+p.time := na
+p.price *= 2
+plot(p.price)
+plot(p.index)
+plot(na(p.time) ? 1 : 0)
+var chart.point v = chart.point.now(close)
+v.price := v.price + 1
+plot(v.price)
+plot(v.index)
+f(chart.point p) => p.price - p.index
+plot(f(p))
+g(array<chart.point> ps) =>
+    s = 0.0
+    for q in ps
+        s += q.price
+    s
+plot(g(array.from(p, v, chart.point.now(1))))
+p2 = p.copy()
+plot(p2.price)
+p3 = chart.point.copy(v)
+plot(p3.price)
+w = p
+w.price := 0
+plot(p.price)
+=====
+// g2 point na field (drawings)
+f(chart.point p) =>
+    p.price := 5
+    p
+chart.point no = na
+plot(close)
+if bar_index == 2
+    f(no)
+=====
+// g2 point na field in an array (drawings)
+ps = array.new<chart.point>(2)
+plot(ps.get(0).price)
+=====
+// g2 methods on drawings of the script (drawings)
+method move(line this, int dx) =>
+    this.set_x1(this.get_x1() + dx)
+    this.set_x2(this.get_x2() + dx)
+    this
+method up(box this) => this.set_top(this.get_top() + 1)
+method gap(chart.point this, chart.point other) => this.price - other.price
+method move(box this, int dx) =>
+    this.set_left(this.get_left() + dx)
+    this
+l = line.new(bar_index, 1, bar_index, 2)
+l.move(3).move(1)
+plot(l.get_x1())
+b = box.new(bar_index, 1, bar_index, 2)
+b.up()
+b.move(2)
+plot(b.get_top())
+plot(b.get_left())
+plot(chart.point.now(5).gap(chart.point.now(3)))
+array.from(l).first().move(1)
+plot(l.get_x1())
+=====
+// g2 overloads by drawing (drawings)
+f(line x) => x.get_x1()
+f(box x) => x.get_left()
+f(float x) => x
+plot(f(line.new(5, 1, 1, 1)))
+plot(f(box.new(6, 1, 1, 1)))
+plot(f(7.5))
+=====
+// g2 variables named so (drawings)
+line = line.new(bar_index, 1, bar_index, 2)
+box = box.new(bar_index, 1, bar_index, 2)
+plot(array.size(line.all))
+plot(array.size(box.all))
+plot(line.get_x1(line))
+polyline = polyline.new(array.from(chart.point.now(1), chart.point.now(2)))
+plot(array.size(polyline.all))
+=====
+// g2 tables more (drawings)
+t = table.new(position.top_left, 2, 2)
+plot(array.size(table.all))
+ts = array.new<table>()
+ts.push(t)
+ts.get(0).cell(0, 0, "x")
+table.cell(t, 1, 1, "y")
+t2 = table.new(position.top_left, 1, 1)
+plot(na(t) ? 1 : 0)
+plot(table.all.size())
+f() => table.new(position.bottom_left, 1, 1)
+f().cell(0, 0, "z")
+=====
+// g2 drawings in lazy operands (drawings)
+l = line.new(bar_index, 1, bar_index, 2)
+x = close > open and l.get_x1() > 2
+plot(x ? 1 : 0)
+y = close > open ? line.get_y1(l) : l.get_y2()
+plot(y)
+z = close > open ? line.new(9, 9, 9, 9).get_x1() : 5
+plot(z)
+plot(line.all.size())
+bar_index % 2 == 0 ? l.delete() : na
+w = bar_index % 3 == 0 ? l.set_x1(3) : l.set_x1(4)
+plot(l.get_x1())
+=====
+// g2 setter as the last expression (drawings)
+f(line l) => l.set_x1(5)
+g(line l) =>
+    if bar_index % 2 == 0
+        l.delete()
+    else
+        line.set_y1(l, 8)
+l = line.new(1, 2, 3, 4)
+f(l)
+g(l)
+x = f(l)
+plot(l.get_x1())
+plot(l.get_y1())
+switch
+    bar_index == 1 => l.set_x1(6)
+    bar_index == 2 => line.delete(l)
+plot(l.get_x1())
+s = switch bar_index % 2
+    0 => l.get_x1()
+    => l.get_y1()
+plot(s)
+=====
+// g3 plotcandle (drawings)
+plotcandle(open, high, low, close)
+plotcandle(open, high, low, close, "c", close > open ? color.red : color.green, color.blue)
+plotcandle(open, high, low, close, title = "d", color = na, wickcolor = color.new(color.red, 100), bordercolor = close > open ? color.black : na, show_last = 5, display = display.pane, format = format.price, precision = 3, force_overlay = true)
+=====
+// g3 plotcandle na (drawings)
+plotcandle(close > open ? na : open, high, low, na, color = color.red)
+plotcandle(open[1], high[1], low[1], close[1])
+plotcandle(1, true, 0, 5, "x")
+=====
+// g3 plotbar (drawings)
+plotbar(open, high, low, close)
+plotbar(open, high, low, close, "c", close > open ? color.red : color.green)
+plotbar(open, high, low, close, title = "d", color = color.new(color.red, 100), show_last = 3, editable = false, display = display.none)
+plotbar(high, high, low, low, "c")
+=====
+// g3 all kinds of outputs numbered (drawings)
+plot(close)
+plotcandle(open, high, low, close)
+plotbar(open, high, low, close)
+plotbar(open, high, low, close)
+plotshape(true)
+barcolor(close > open ? color.red : na)
+bgcolor(close > open ? color.red : na)
+=====
+// g3 barcolor (drawings)
+barcolor(close > open ? color.red : na)
+barcolor(color.new(color.blue, 50), show_last = 4)
+barcolor(close > 100 ? color.lime : na, offset = 2, title = "b", display = display.pane)
+barcolor(na)
+barcolor(color.red, display = display.none)
+=====
+// g3 offset 1 (drawings)
+plot(close, "a", offset = 1)
+plot(close > 102 ? close : na, "b", color.red, 2, offset = 1, show_last = 4)
+plotshape(close > open, "s", offset = 1)
+plotchar(close, "c", offset = 1, location = location.absolute)
+plotarrow(close - open, "d", offset = 1)
+h = hline(5)
+p = plot(open, offset = 1)
+fill(p, h, color.new(color.red, 80))
+bgcolor(close > open ? color.red : na, offset = 1)
+=====
+// g3 offset 3 (drawings)
+plot(close, "a", offset = 3)
+plot(close > 102 ? close : na, "b", color.red, 2, offset = 3, show_last = 4)
+plotshape(close > open, "s", offset = 3)
+plotchar(close, "c", offset = 3, location = location.absolute)
+plotarrow(close - open, "d", offset = 3)
+h = hline(5)
+p = plot(open, offset = 3)
+fill(p, h, color.new(color.red, 80))
+bgcolor(close > open ? color.red : na, offset = 3)
+=====
+// g3 offset -2 (drawings)
+plot(close, "a", offset = -2)
+plot(close > 102 ? close : na, "b", color.red, 2, offset = -2, show_last = 4)
+plotshape(close > open, "s", offset = -2)
+plotchar(close, "c", offset = -2, location = location.absolute)
+plotarrow(close - open, "d", offset = -2)
+h = hline(5)
+p = plot(open, offset = -2)
+fill(p, h, color.new(color.red, 80))
+bgcolor(close > open ? color.red : na, offset = -2)
+=====
+// g3 offset 0 (drawings)
+plot(close, "a", offset = 0)
+plot(close > 102 ? close : na, "b", color.red, 2, offset = 0, show_last = 4)
+plotshape(close > open, "s", offset = 0)
+plotchar(close, "c", offset = 0, location = location.absolute)
+plotarrow(close - open, "d", offset = 0)
+h = hline(5)
+p = plot(open, offset = 0)
+fill(p, h, color.new(color.red, 80))
+bgcolor(close > open ? color.red : na, offset = 0)
+=====
+// g3 offset 12 (drawings)
+plot(close, "a", offset = 12)
+plot(close > 102 ? close : na, "b", color.red, 2, offset = 12, show_last = 4)
+plotshape(close > open, "s", offset = 12)
+plotchar(close, "c", offset = 12, location = location.absolute)
+plotarrow(close - open, "d", offset = 12)
+h = hline(5)
+p = plot(open, offset = 12)
+fill(p, h, color.new(color.red, 80))
+bgcolor(close > open ? color.red : na, offset = 12)
+=====
+// g3 offset 2.7 (drawings)
+plot(close, "a", offset = 2.7)
+plot(close > 102 ? close : na, "b", color.red, 2, offset = 2.7, show_last = 4)
+plotshape(close > open, "s", offset = 2.7)
+plotchar(close, "c", offset = 2.7, location = location.absolute)
+plotarrow(close - open, "d", offset = 2.7)
+h = hline(5)
+p = plot(open, offset = 2.7)
+fill(p, h, color.new(color.red, 80))
+bgcolor(close > open ? color.red : na, offset = 2.7)
+=====
+// g3 offset of an input (drawings)
+n = input.int(2, "n")
+plot(ta.sma(close, 3), "a", offset = n)
+plot(ta.sma(close, 3), "b", offset = -n)
+=====
+// g3 offset by title (drawings)
+plot(close, close > open ? "up" : "down", offset = 1)
+=====
+// g3 fill signatures (drawings)
+a = plot(close, "a")
+b = plot(open, "b")
+h = hline(100, "h")
+g = hline(105)
+fill(a, b, color.new(color.red, 80))
+fill(a, b, close > open ? color.red : na, "t")
+fill(plot1 = a, plot2 = b, color = color.blue, title = "n", editable = true, show_last = 3, fillgaps = true, display = display.none)
+fill(h, g, color.new(color.green, 70), "hh", true, true, display.pane)
+fill(h, g)
+fill(a, b, 105, 95, color.red, color.blue)
+fill(a, b, close, open, color.new(color.red, 20), color.new(color.blue, 90), "grad", display.all, true, false)
+fill(a, b, top_value = high, bottom_value = low, top_color = close > open ? color.red : na, bottom_color = color.blue)
+fill(a, b, top_color = color.red, bottom_color = color.blue, top_value = na, bottom_value = low)
+fill(a, b, na)
+=====
+// g3 fill named out of order (drawings)
+a = plot(close, "a")
+b = plot(open, "b")
+fill(color = color.red, plot2 = a, plot1 = b)
+fill(a, b, title = "x", color = color.new(color.red, 50))
+=====
+// h1 for header comparison in call (headers of loops)
+t = 0
+for i = 0 to int(nz(close > open ? 2 : 3))
+    t += i
+plot(t)
+=====
+// h1 for header math (headers of loops)
+t = 0
+for i = 0 to math.max(1, bar_index > 2 ? 3 : 1)
+    t += i
+plot(t)
+=====
+// h1 while compare in call (headers of loops)
+t = 0
+while t < nz(close > open ? 3 : 1) and not na(close)
+    t += 1
+plot(t)
+=====
+// h1 while history (headers of loops)
+t = 0
+while t < 5 and close[t] > open[t]
+    t += 1
+plot(t)
+=====
+// h1 for header request (headers of loops)
+t = 0
+for i = 0 to int(request.security(syminfo.tickerid, "D", close))
+    t += 1
+plot(t)
+=====
+// h1 for header request comparison (headers of loops)
+t = 0
+for i = 0 to int(request.security(syminfo.tickerid, "D", close > open ? 1 : 2))
+    t += 1
+plot(t)
+=====
+// h1 while na array (headers of loops)
+a = array.from(1.0, na, 3)
+t = 0
+while t < a.size() and (na(a.get(t)) or a.get(t) > 0)
+    t += 1
+plot(t)
+=====
+// h1 for by (headers of loops)
+t = 0
+for i = 0 to 10 by close > open ? 2 : 3
+    t += i
+plot(t)
+=====
+// h1 for down (headers of loops)
+t = 0
+for i = (bar_index > 3 ? 3 : bar_index) to 0
+    t += i
+plot(t)
+=====
+// h1 user function in header (headers of loops)
+f(x) => x > 2 ? 3 : 1
+g(x) => na(x) ? 1 : 2
+t = 0
+for i = 0 to f(bar_index)
+    t += i
+for i = 0 to g(close[1])
+    t += i
+while t < f(bar_index) * 3
+    t += 1
+plot(t)
+=====
+// h1 not compare (headers of loops)
+t = 0
+while not (t > 3)
+    t += 1
+while not (t > nz(close > open ? 5 : 6))
+    t += 1
+plot(t)
+=====
+// h2 a (headers of loops)
+t = 0
+while t < nz(close > open ? 3 : 1) and not na(close)
+    t += 1
+while t < math.max(close >= open ? 7 : 6, t > 3 ? 1 : 2)
+    t += 1
+while t < 5 + (close <= open ? 7 : 6)
+    t += 1
+f(b) => b ? 20 : 21
+while t < f(close > open and t < 100)
+    t += 1
+while nz(t) < 30 and t != nz(t == 25 ? 25 : 0)
+    t += 1
+plot(t)
+=====
+// h4 a (headers of loops)
+var t = 0
+a = 0.1 + 0.2
+b = 0.3
+for i = a > b ? 3 : 4 to a > b ? 7 : 9
+    t += i
+for i = 0 to 10 by a <= b ? 1 : 2
+    t += i
+plot(t)
+u = 0
+while u < 10 and (a > b ? u < 5 : u < 7)
+    u += 1
+plot(u)
+=====
+// h4 b (headers of loops)
+f(x) =>
+    t = 0
+    for i = x > 0.3 ? 3 : 4 to x > 0.3 ? 7 : 9
+        t += i
+    t
+plot(f(0.1 + 0.2))
+=====
+// h4 c (headers of loops)
+t = 0
+bool n = close[1] > 100
+float z = close[1]
+for i = z > 100 ? 3 : 4 to not (z > 100) ? 7 : 9
+    t += i
+for i = 0 to z == z ? 1 : 2
+    t += i
+for i = 0 to z != z ? 1 : 2
+    t += i
+plot(t)
+=====
+// h5 b (headers of loops)
+f(x) => x[1] > x ? 2 : 3
+g(int n) => ta.sma(close, 2) > n ? 3 : 1
+t = 0
+for i = 0 to f(close)
+    t += 1
+for i = 0 to g(bar_index)
+    t += 1
+for i = 0 to math.min(bar_index, 5)
+    t += 1
+for i = 0 to str.length(str.tostring(close))
+    t += 1
+plot(t)
+=====
+// h5 c (headers of loops)
+a = array.from(1, 2, 3)
+m = matrix.new<int>(2, 3, 0)
+t = 0
+for i = 0 to a.size() - 1
+    t += a.get(i)
+for i = 0 to array.size(a) - 1
+    t += a.get(i)
+for i = a.indexof(2) to matrix.columns(m)
+    t += 1
+for i = 0 to nz(a.get(0)) by nz(a.get(1))
+    t += 1
+plot(t)
+=====
+// l1 a1 (loops as values)
+x = if close > open
+    for i = 0 to 3
+        i * 2
+else
+    5
+plot(x)
+=====
+// l1 a2 (loops as values)
+x = switch
+    close > open =>
+        for i = 0 to 3
+            i * 2
+    => 7
+plot(x)
+=====
+// l1 a3 (loops as values)
+f() =>
+    if close > open
+        for i = 0 to 3
+            i * 2
+    else
+        s = 0
+        while s < 5
+            s += 2
+            s
+plot(f())
+=====
+// l1 a4 (loops as values)
+x = 0
+x := if close > open
+    for i = 0 to 3
+        i * 2
+else
+    5
+plot(x)
+=====
+// l1 a5 (loops as values)
+f() =>
+    switch bar_index % 3
+        0 =>
+            for i = 0 to 3
+                i * 2
+        1 =>
+            for v in array.from(5, 6)
+                v
+        => 7
+plot(f())
+=====
+// l1 a6 (loops as values)
+x = if close > open
+    y = 3
+    for i = 0 to y
+        if i > 1
+            i * 2
+        else
+            i
+plot(x)
+=====
+// l1 a7 nested (loops as values)
+x = if close > open
+    for i = 0 to 3
+        for j = 0 to i
+            i * j
+else
+    for v in array.from(1, 2, 3)
+        if v > 1
+            break
+        v * 2
+plot(x)
+y = switch bar_index % 4
+    0 =>
+        for i = 0 to 3
+            t = i * 3
+    1 =>
+        s = 1
+        for i = 0 to 3
+            s += i
+    2 =>
+        k = 0
+        while k < 4
+            k += 1
+            if k > 2
+                k * 10
+            else if k == 1
+                -1
+    => 3
+plot(y)
+=====
+// l1 a8 functions (loops as values)
+f(n) =>
+    if n > 2
+        for i = 0 to n
+            for j = 0 to 2
+                i + j
+    else if n > 1
+        while false
+            5
+    else
+        for i = 0 to n
+            q = i * 2
+g(n) =>
+    for i = 0 to n
+        for j = 0 to i
+            i * 10 + j
+h(n) =>
+    for i = 0 to n
+        switch i
+            1 => 5
+            2 =>
+                for j = 0 to 3
+                    j
+plot(f(bar_index % 5))
+plot(g(bar_index % 5))
+plot(h(bar_index % 5))
+=====
+// l1 a9 statement switches (loops as values)
+var a = array.new<float>()
+switch
+    close > open =>
+        for i = 0 to 2
+            a.push(i)
+    => a.clear()
+switch bar_index % 2
+    0 =>
+        for i = 0 to 2
+            a.push(i * 2)
+    1 =>
+        for i = 0 to 2
+            i / 0.5
+plot(a.size())
+plot(a.size() > 0 ? a.sum() : 0)
+=====
+// l1 a10 assign to outer (loops as values)
+s = 0.0
+x = if close > open
+    for i = 0 to 3
+        s += i
+else
+    2
+plot(s)
+plot(x)
+z = 0.0
+z := if close > open
+    for i = 0 to 3
+        for j = 0 to 1
+            s += j
+plot(z)
+=====
+// l1 a12 a series (loops as values)
+f() =>
+    if close > open
+        for i = 0 to 3
+            close
+    else
+        for i = 0 to 3
+            high[i]
+plot(f())
+x = if close > open
+    for i = 0 to 2
+        open
+plot(x)
+y = switch
+    close > open =>
+        for i = 0 to 2
+            open
+plot(y)
+=====
+// l2 b1 (loops as values)
+y = switch
+    close > open =>
+        a = open
+        b = a + 1
+        c = a * 2
+        d = a - 1
+        e = a > 100
+        f = math.max(a, 5)
+        g = nz(a)
+        h = a[1]
+        k = -a
+        m = a == open
+        n = e ? a : 5
+        p = str.tostring(a)
+        q = ta.sma(a, 2)
+        r = a + "x"
+        array.from(a, 1).get(0) + d + f + g + k + n + q
+    => 0
+plot(y)
+=====
+// l2 b3 (loops as values)
+f() =>
+    a = close
+    b = a
+    c = time
+    a + b + c
+plot(f())
+x = for i = 0 to 2
+    v = close
+    w = hl2
+    v := open
+    v - w
+plot(x)
+=====
+// l2 b4 (loops as values)
+y = switch
+    close > open =>
+        a = time
+        b = bar_index
+        a + b
+    => 0
+plot(y)
+=====
+// l5 e1 (loops as values)
+f(x) => x
+g(x) => x[1]
+y = switch
+    close > open =>
+        a = open
+        s = 0.0
+        for i = 95 to a
+            s += 1
+        for i = 0 to 200 by a
+            s += 1
+        while a > s
+            s += 50
+        if a == 5 and a > 3 or not (a < 2)
+            s += 1
+        t = f(a)
+        u = f(a[1])
+        v = f(a + 1)
+        w = f(a > 5 ? a : 1)
+        x = close > 5 ? a[1] : 2
+        z = nz(close > 5 ? a[1] : 2)
+        aa = math.max(a > 5 ? a : 1, 2)
+        ab = ta.sma(a > 5 ? a : 1, 2)
+        ac = close[a > 5 ? 1 : 2]
+        ad = close[a]
+        ae = nz(close[a])
+        af = -a + (a - 1) * (a / 2) % 3
+        ag = str.format("{0}", a)
+        ai = nz((a)[1])
+        var1 = a
+        aj = nz(var1[2])
+        ak = ta.highest(a, 3) + ta.sma(a[1], 2) + ta.linreg(a, 3, 0)
+        al = g(a)
+        am = math.max(a[1], 1)
+        an = na(a[1])
+        s + t + u + v + w + z + aa + nz(ab) + ac + nz(ae) + ai + aj + nz(ak) + nz(al) + (an ? 1 : 0)
+    => 0
+plot(y)
+=====
+// l5 e2 (loops as values)
+y = for i = 0 to 2
+    b = i > 0 ? close : 5
+    c = b + 1
+    d = nz(b)
+    f = b
+    f := i
+    g = f + 1
+    if i == 1
+        f := open
+    h = f * 2
+    h + c + d
+plot(y)
+=====
+// l5 e3 (loops as values)
+f() =>
+    switch bar_index % 2
+        0 =>
+            a = close
+            a + 1
+        1 =>
+            a = bar_index
+            b = a > 5 ? a : 0
+            b * 2
+g() =>
+    [a, b] = switch bar_index % 2
+        0 =>
+            a = close
+            [a, 1]
+        => [open, close]
+    a + b
+plot(f())
+plot(g())
+=====
+// l5 e4 (loops as values)
+y = switch
+    close > open =>
+        a = bar_index
+        b = nz(a[1])
+        c = ta.cum(a)
+        d = hl2
+        e = ta.change(d)
+        b + c + nz(e)
+    => 0
+plot(y)
+z = for i = 0 to 2
+    k = volume
+    k + i
+plot(z)
+=====
+// n1 a (histories)
+array<float> values = array.from(close)
+float out = bar_index >= 3 ? (values[3]).get(0) : na
+plot(out)
+plot(bar_index >= 1 ? values[1].get(0) : na)
+plot(bar_index >= 1 ? array.get(values[1], 0) : na)
+if bar_index > 2
+    values[1].push(4)
+    log.info(str.tostring(values[1].size()))
+plot((values[1]).size())
+=====
+// n1 b (histories)
+array<float> values = array.from(close)
+plot(values[1].size())
+=====
+// n1 c (histories)
+plot(ta.nvi / ta.nvi[1])
+plot(ta.obv[1])
+plot(ta.obv - ta.obv[1])
+x = ta.pvt[2]
+plot(x)
+plot(ta.vwap[1])
+plot(ta.tr[1])
+plot(barstate.isfirst[1] ? 1 : 0)
+plot(barstate.islast[2] ? 1 : 0)
+plot(ta.accdist[bar_index % 3])
+plot(ta.nvi[bar_index % 3])
+n = 2
+plot(ta.wad[n])
+plot(ta.iii[n])
+=====
+// n1 d (histories)
+stateAt(series int n) => barstate.isfirst[n]
+plot(stateAt(1) ? 1 : 0)
+plot(stateAt(bar_index % 3) ? 1 : 0)
+f(series int n) => (barstate.isconfirmed[n] ? 1 : 0) + (barstate.ishistory[n] ? 1 : 0) + (barstate.isrealtime[n] ? 1 : 0) + (barstate.isnew[n] ? 1 : 0) + (barstate.islastconfirmedhistory[n] ? 1 : 0) + (barstate.islast[n] ? 1 : 0)
+plot(f(1))
+plot(f(3))
+plot(barstate.isfirst[bar_index % 2] ? 1 : 0)
+=====
+// n1 f (histories)
+m = matrix.new<float>(2, 2, close)
+p = map.new<string, float>()
+p.put("a", close)
+if bar_index > 1
+    log.info(str.tostring(m[1].get(0, 0)) + str.tostring(p[1].get("a")))
+    log.info(str.tostring(matrix.get(m[1], 0, 0)) + str.tostring(map.get(p[1], "a")))
+plot(bar_index > 0 ? m[1].rows() : 0)
+var l = label.new(bar_index, close, "a")
+plot(bar_index > 0 ? l[1].get_y() : 0)
+=====
+// n1 g (histories)
+type T
+    float a = 1
+    array<float> b
+t = T.new(close, array.from(open))
+plot(bar_index > 0 ? t[1].a : 0)
+plot(bar_index > 0 ? (t[1]).a : 0)
+plot(bar_index > 0 ? (t[1]).b.get(0) : 0)
+plot(bar_index > 0 ? t[1].b.get(0) : 0)
+plot(bar_index > 0 ? (t.a)[1] : 0)
+=====
+// n2 b (histories)
+var values = array.from(close)
+s = str.split("a,b", ",")
+y = bar_index > 1 ? values[1].size() : 0
+z = 0.0
+z := bar_index > 1 ? values[1].get(0) : 0
+if bar_index > 2
+    z += values[1].first() + 1
+    if values[1].size() > 2
+        z := 3
+    k = switch values[1].size()
+        1 => values[1].get(0)
+        => 2
+    z += k
+f(array<float> v) => bar_index > 2 ? v[1].size() : 0
+g() =>
+    v = array.from(1, 2)
+    v[1].push(1)
+    bar_index > 3 ? v[1].size() : 5
+z += g()
+z += f(values)
+if bar_index > 5
+    values[1].clear()
+s[1].push("a")
+u = s[1].size()
+values[2].push(1)
+values[bar_index % 3].push(4)
+m = matrix.new<float>(2, 2)
+m[1].set(0, 0, 1)
+v = bar_index > 1 ? m[1].get(0, 0) : 0
+p = map.new<string, float>()
+p[1].put("a", 1)
+q = bar_index > 1 ? p[1].get("a") : 0
+var l = label.new(0, 0)
+l[1].set_x(1)
+w = l[1].get_x()
+array<line> ls = line.all
+ls[1].size()
+plot(z)
+plot(u)
+plot(v)
+plot(nz(q))
+plot(w)
+plot(y)
+log.info(str.tostring(values) + str.tostring(s))
+=====
+// n3 a (histories)
+plot(ta.nvi / ta.nvi[1])
+=====
+// n3 b (histories)
+x = ta.nvi / ta.nvi[1]
+plot(x)
+=====
+// n3 c (histories)
+plot(math.abs(ta.obv * 2))
+plot(ta.obv + 1)
+if ta.obv > 3
+    log.info("a")
+x = close > open ? ta.obv : ta.pvt
+plot(x)
+plot(close > open ? ta.obv : ta.pvt)
+=====
+// n3 d (histories)
+f() => ta.obv * 2
+plot(f())
+g() => math.max(ta.obv * 2, ta.pvt)
+plot(g())
+=====
+// n3 e (histories)
+plot(ta.sma(ta.obv, 3))
+plot(ta.sma(ta.obv * 2, 3))
+plot(ta.ema(ta.tr, 3))
+plot(ta.ema(ta.tr * 2, 3))
+plot(ta.change(ta.accdist) / 1000)
+plot(ta.vwap * 2)
+plot(nz(ta.vwap) - close)
+=====
+// n3 f (histories)
+type T
+    float a = 1
+    array<float> b
+t = T.new(close, array.from(open))
+plot(bar_index > 0 ? t[1].a : 0)
+plot(bar_index > 0 ? (t[1]).a : 0)
+=====
+// n3 g (histories)
+type T
+    float a = 1
+    array<float> b
+t = T.new(close, array.from(open))
+plot(bar_index > 0 ? (t[1]).b.get(0) : 0)
+plot(bar_index > 0 ? t[1].b.get(0) : 0)
+=====
+// n3 i (histories)
+c = request.security(syminfo.tickerid, "D", runtime.calculation.mode)
+log.info(c)
+d = request.security(syminfo.tickerid, "D", syminfo.ticker + timeframe.period)
+log.info(d)
+e = request.security(syminfo.tickerid, "D", barstate.isfirst ? 1 : 2)
+plot(e)
+=====
+// p1 a (drawings)
+indicator("t", max_lines_count=3)
+var line v = line.new(bar_index, close, bar_index + 1, open, color=color.red, style=line.style_dashed)
+l = line.new(bar_index[1], low[1], bar_index, low, xloc.bar_index, extend.right, #ff0000, line.style_dotted, 2)
+line.set_x2(v, bar_index)
+v.set_y2(high)
+line.set_xy1(id=v, x=bar_index, y=close)
+v.set_xy1(x=1, y=2)
+line p = na
+if bar_index > 2
+    p := line.new(chart.point.now(high), chart.point.from_index(bar_index+1, low))
+    p.set_first_point(chart.point.new(time, bar_index, 5))
+    line.delete(p[1])
+plot(line.get_x1(l[1]))
+plot(l.get_price(bar_index))
+plot(line.get_price(v, bar_index))
+plot(array.size(line.all))
+plot(line.all.size())
+plot(p.get_y1())
+=====
+// p1 b (drawings)
+pt = chart.point.from_time(time, close)
+var array<chart.point> pts = array.new<chart.point>()
+pts.push(chart.point.from_index(bar_index, close))
+pts.push(pt)
+polyline.delete(polyline.new(pts))
+var polyline pl = na
+pl.delete()
+pl := polyline.new(pts, curved=true, closed=false, line_color=color.blue, fill_color=color.new(color.blue, 80), line_width=2)
+plot(pt.price)
+plot(pt.time)
+plot(pt.index)
+pt.price := 5.0
+plot(pt.price)
+plot(array.size(polyline.all))
+c = pt.copy()
+d = chart.point.copy(pt)
+plot(c.price + d.price)
+=====
+// p1 c (drawings)
+b = box.new(bar_index, high, bar_index+1, low, border_color=color.red, bgcolor=na, text="x", text_size=size.small)
+b.set_left(bar_index)
+box.set_right(b, bar_index+2)
+b.set_text(str.tostring(close))
+box.set_xloc(b, bar_index, bar_index+1, xloc.bar_index)
+box.set_top_left_point(b, chart.point.now(high))
+plot(box.get_left(b))
+plot(b.get_top())
+f(box z) =>
+    z.set_right(bar_index)
+    z
+g = f(b)
+plot(g.get_right())
+h = box.copy(b)
+h.delete()
+plot(box.all.size())
+=====
+// p1 d (drawings)
+l1 = line.new(bar_index, high, bar_index+1, high)
+l2 = line.new(bar_index, low, bar_index+1, low)
+lf = linefill.new(l1, l2, color.new(color.red, 80))
+lg = linefill.new(l1, l2, color=color.red)
+lf.set_color(color.blue)
+linefill.set_color(lf, color=color.green)
+lx = linefill.get_line1(lf)
+plot(lx.get_y1())
+plot(lf.get_line2().get_y1())
+plot(linefill.all.size())
+linefill.delete(lf)
+=====
+// p2 pt1 (drawings)
+p = chart.point.from_index(bar_index, na)
+q = chart.point.new(na, na, na)
+r = chart.point.new(time, bar_index[1], close[1])
+s = chart.point.new(price = close, index = bar_index, time = time)
+u = chart.point.now()
+v = chart.point.now(price = math.max(close, open))
+plot(p.price)
+plot(q.time)
+plot(q.index)
+plot(r.index)
+plot(r.price)
+plot(s.index)
+plot(u.price)
+plot(v.price)
+plot(na(p.price) ? 1 : 0)
+plot(nz(p.price, 5))
+plot(p.time)
+=====
+// p2 pt2 (drawings)
+chart.point p = na
+if bar_index > 2
+    p := chart.point.now(close)
+plot(p.price)
+=====
+// p2 pt3 (drawings)
+type T
+    chart.point a
+    line l
+    box b = na
+t = T.new(chart.point.now(close))
+plot(t.a.price)
+t.a.price := 7
+plot(t.a.price)
+t.a := chart.point.from_time(time, open)
+plot(t.a.price)
+t.l := line.new(t.a, t.a)
+plot(t.l.get_y1())
+t.l.set_y1(3)
+line.set_y2(t.l, 4)
+plot(line.get_y2(t.l))
+t.l.delete()
+plot(t.b.get_left())
+=====
+// p2 pt4 (drawings)
+var pts = array.new<chart.point>(0)
+array.push(pts, chart.point.now(close))
+p = array.get(pts, 0)
+plot(p.price)
+plot(pts.get(0).price)
+for q in pts
+    q.price += 1
+for [i, q] in pts
+    q.price += i
+plot(pts.last().price)
+f(chart.point a, float d) =>
+    a.price := a.price + d
+    a
+g = f(p, 2)
+plot(g.price)
+plot(pts.last().price)
+pts2 = array.from(chart.point.now(1), chart.point.now(2))
+plot(pts2.size())
+=====
+// p2 pt5 (drawings)
+p = chart.point.now(close)
+plot(p[1].price)
+=====
+// p2 pt7 (drawings)
+p = chart.point.now(close)
+b = p == p[1]
+plot(b ? 1 : 0)
+q = p
+plot(p == q ? 1 : 0)
+plot(p == p.copy() ? 1 : 0)
+plot(na(p) ? 1 : 0)
+var chart.point z = na
+plot(na(z) ? 1 : 0)
+z := bar_index % 2 == 0 ? p : na
+plot(na(z) ? 1 : 0)
+=====
+// p2 pt8 (drawings)
+if bar_index == 1
+    p = chart.point.now(close)
+    label.new(p, "x")
+    label.new(p, "y", xloc.bar_time)
+    label.new(chart.point.from_time(time, 5), "z", color = color.red)
+    l = label.new(chart.point.new(time, na, na), "w", yloc=yloc.abovebar)
+    l.set_point(chart.point.from_index(3, 9))
+    label.set_point(l, chart.point.from_index(4, 9))
+    label.set_point(id = l, point = chart.point.from_index(5, 9))
+    plot2 = l.get_x()
+    log.info("{0}", plot2)
+=====
+// p3 c1 (drawings)
+a = array.new<line>(1)
+b = array.new<box>()
+c = array.new<linefill>(2, na)
+d = array.new<polyline>()
+e = array.new<table>()
+f = array.new<chart.point>(1)
+g = array.new_line()
+h = array.new_box(1, na)
+i = array.new_linefill()
+j = array.new_table()
+line[] k = array.new_line(2)
+a.push(line.new(1,2,3,4))
+d.push(polyline.new(f))
+log.info("{0} {1} {2} {3}", a.size(), d.size(), na(a.get(0)), na(c.get(0)))
+=====
+// p3 c2 (drawings)
+m = map.new<string, line>()
+m.put("a", line.new(1, 2, 3, 4))
+l = m.get("a")
+l.set_x1(5)
+m.get("a").set_x2(7)
+log.info("{0} {1}", m.get("a").get_x1(), line.get_x2(m.get("a")))
+n = map.new<string, chart.point>()
+n.put("a", chart.point.now(3))
+log.info("{0}", n.get("a").price)
+o = map.new<string, box>()
+q = o.get("zz")
+log.info("{0}", na(q))
+=====
+// p3 c3 (drawings)
+m = matrix.new<line>(1, 1)
+m.set(0, 0, line.new(1, 2, 3, 4))
+m.get(0, 0).set_x1(8)
+log.info("{0}", m.get(0, 0).get_x1())
+m2 = matrix.new<chart.point>(1, 1, chart.point.now(4))
+log.info("{0}", m2.get(0, 0).price)
+=====
+// p3 c4 (drawings)
+for l in line.all
+    l.delete()
+line.new(1, 2, 3, 4)
+for [i, l] in line.all
+    l.set_x1(i + 7)
+    log.info("{0}", l.get_x1())
+for b in box.all
+    box.delete(b)
+box.new(1, 2, 3, 4)
+var a = line.all
+log.info("{0} {1}", a.size(), array.size(line.all))
+x = line.all
+log.info("{0}", x.get(0).get_x1())
+if array.size(line.all) > 0
+    array.get(line.all, 0).delete()
+array.shift(box.all).delete()
+log.info("{0} {1}", line.all.size(), box.all.size())
+=====
+// p3 c5 (drawings)
+line l = line(na)
+box b = box(na)
+linefill f = linefill(na)
+label c = label(na)
+table t = table(na)
+log.info("{0} {1} {2} {3} {4}", na(l), na(b), na(f), na(c), na(t))
+l2 = line(line.new(1, 2, 3, 4))
+log.info("{0}", l2.get_x1())
+=====
+// p3 c6 (drawings)
+polyline p = polyline(na)
+=====
+// p3 c7 (drawings)
+f() => line.new(bar_index, close, bar_index, open)
+g() =>
+    b = box.new(bar_index, close, bar_index, open)
+    [b, line.new(1, 2, 3, 4)]
+h(line l) =>
+    l.set_x1(l.get_x1() + 1)
+    l
+[bb, ll] = g()
+k = h(ll)
+z = f()
+z.set_y2(0)
+log.info("{0} {1} {2} {3}", bb.get_top(), ll.get_x1(), k.get_x1(), z.get_y2())
+q = f()[1]
+log.info("{0}", q.get_x1())
+f()[1].delete()
+line.new(1, 2, 3, 4)[1].delete()
+=====
+// p3 c8 (drawings)
+method grow(line this, float d) =>
+    this.set_y2(this.get_y2() + d)
+    this
+method n(chart.point p) => p.price * 2
+l = line.new(1, 2, 3, 4)
+l.grow(3).grow(2)
+log.info("{0}", l.get_y2())
+log.info("{0}", chart.point.now(5).n())
+p = chart.point.now(6)
+log.info("{0}", p.n())
+=====
+// p3 c9 (drawings)
+var line l = na
+var box b = na
+l := line.new(1, 2, 3, 4)
+c = l == l[1]
+d = l != na
+e = close > open ? l : na
+log.info("{0} {1} {2}", c, d, na(e))
+line u = if close > open
+    line.new(1, 2, 3, 4)
+line v = switch
+    close > open => line.new(5, 6, 7, 8)
+    => na
+log.info("{0} {1}", u.get_x1(), v.get_x1())
+if not na(b)
+    b.delete()
+b := box.new(bar_index, 1, bar_index + 1, 0)
+log.info("{0}", box.all.size())
+=====
+// p4 t1 (drawings)
+t = table.new(position.top_left,1,1)
+t.delete()
+plot(na(t) ? 1 : 0)
+=====
+// p4 t2 (drawings)
+var table t = na
+if na(t)
+    t := table.new(position.top_left,1,1)
+else
+    table.delete(t)
+plot(na(t) ? 1 : 0)
+=====
+// p4 t3 (drawings)
+a = label.new(bar_index, close)[1]
+label.new(bar_index, close)[1].delete()
+label.delete(label.new(bar_index, close, "z")[1])
+plot(na(a) ? 1 : 0)
+plot(array.size(label.all))
+=====
+// p4 t4 (drawings)
+label.set_x(id = label.new(1, 2), x = 5)
+=====
+// p4 t5 (drawings)
+t1 = table.new(position.top_left,1,1)
+t2 = table.new(position.top_left,1,1)
+plot(na(t1) ? 1 : 0)
+plot(na(t2) ? 1 : 0)
+=====
+// p5 max_lines_count 0 (drawings)
+indicator("t", max_lines_count=0)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_lines_count 1 (drawings)
+indicator("t", max_lines_count=1)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_lines_count 2 (drawings)
+indicator("t", max_lines_count=2)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_lines_count 100 (drawings)
+indicator("t", max_lines_count=100)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_lines_count 101 (drawings)
+indicator("t", max_lines_count=101)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_lines_count 500 (drawings)
+indicator("t", max_lines_count=500)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_lines_count 501 (drawings)
+indicator("t", max_lines_count=501)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_lines_count -1 (drawings)
+indicator("t", max_lines_count=-1)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_lines_count 2.5 (drawings)
+indicator("t", max_lines_count=2.5)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_lines_count 2.0 (drawings)
+indicator("t", max_lines_count=2.0)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_lines_count 1+1 (drawings)
+indicator("t", max_lines_count=1+1)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_lines_count int(3) (drawings)
+indicator("t", max_lines_count=int(3))
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_labels_count 0 (drawings)
+indicator("t", max_labels_count=0)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_labels_count 1 (drawings)
+indicator("t", max_labels_count=1)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_labels_count 2 (drawings)
+indicator("t", max_labels_count=2)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_labels_count 100 (drawings)
+indicator("t", max_labels_count=100)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_labels_count 101 (drawings)
+indicator("t", max_labels_count=101)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_labels_count 500 (drawings)
+indicator("t", max_labels_count=500)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_labels_count 501 (drawings)
+indicator("t", max_labels_count=501)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_labels_count -1 (drawings)
+indicator("t", max_labels_count=-1)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_labels_count 2.5 (drawings)
+indicator("t", max_labels_count=2.5)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_labels_count 2.0 (drawings)
+indicator("t", max_labels_count=2.0)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_labels_count 1+1 (drawings)
+indicator("t", max_labels_count=1+1)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_labels_count int(3) (drawings)
+indicator("t", max_labels_count=int(3))
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_boxes_count 0 (drawings)
+indicator("t", max_boxes_count=0)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_boxes_count 1 (drawings)
+indicator("t", max_boxes_count=1)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_boxes_count 2 (drawings)
+indicator("t", max_boxes_count=2)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_boxes_count 100 (drawings)
+indicator("t", max_boxes_count=100)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_boxes_count 101 (drawings)
+indicator("t", max_boxes_count=101)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_boxes_count 500 (drawings)
+indicator("t", max_boxes_count=500)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_boxes_count 501 (drawings)
+indicator("t", max_boxes_count=501)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_boxes_count -1 (drawings)
+indicator("t", max_boxes_count=-1)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_boxes_count 2.5 (drawings)
+indicator("t", max_boxes_count=2.5)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_boxes_count 2.0 (drawings)
+indicator("t", max_boxes_count=2.0)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_boxes_count 1+1 (drawings)
+indicator("t", max_boxes_count=1+1)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_boxes_count int(3) (drawings)
+indicator("t", max_boxes_count=int(3))
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_polylines_count 0 (drawings)
+indicator("t", max_polylines_count=0)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_polylines_count 1 (drawings)
+indicator("t", max_polylines_count=1)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_polylines_count 2 (drawings)
+indicator("t", max_polylines_count=2)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_polylines_count 100 (drawings)
+indicator("t", max_polylines_count=100)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_polylines_count 101 (drawings)
+indicator("t", max_polylines_count=101)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_polylines_count 500 (drawings)
+indicator("t", max_polylines_count=500)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_polylines_count 501 (drawings)
+indicator("t", max_polylines_count=501)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_polylines_count -1 (drawings)
+indicator("t", max_polylines_count=-1)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_polylines_count 2.5 (drawings)
+indicator("t", max_polylines_count=2.5)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_polylines_count 2.0 (drawings)
+indicator("t", max_polylines_count=2.0)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_polylines_count 1+1 (drawings)
+indicator("t", max_polylines_count=1+1)
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p5 max_polylines_count int(3) (drawings)
+indicator("t", max_polylines_count=int(3))
+line.new(1, 2, 3, 4)
+label.new(1, 2)
+box.new(1, 2, 3, 4)
+polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
+log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
+=====
+// p6 r1 (drawings)
+ls = array.new<line>()
+ls.push(line.new(1, 2, 3, 4))
+array.get(ls, 0)[1].delete()
+=====
+// p6 r2 (drawings)
+ls = array.new<line>()
+ls.push(line.new(1, 2, 3, 4))
+ls.get(0)[1].delete()
+=====
+// p6 r3 (drawings)
+l = line.new(1, 2, 3, 4)
+l.copy()[1].delete()
+l[1].delete()
+l[bar_index].set_x1(5)
+line.copy(l)[1].set_x1(3)
+=====
+// p6 r5 (drawings)
+l = line.new(1, 2, 3, 4)
+x = close > open ? line.new(1, 2, 3, 4).get_x1() : 5
+y = close > open ? l.get_x1() : 5
+z = close > open ? line.get_x1(l) : line.get_x1(line.copy(l))
+c = close > open ? l.copy() : na
+l.copy().set_x1(7)
+line.copy(l).copy().set_x1(8)
+f() => line.new(1, 2, 3, 4)
+f().copy()
+f().delete()
+f().set_x1(1)
+=====
+// p6 r7 (drawings)
+t = 0
+l = line.new(1, 2, 3, 4)
+for i = 0 to 2
+    k = line.new(i, i, i, i)
+    k.set_x1(9)
+    k.delete()
+    if i == 1
+        l := k
+for i = 0 to 2
+    line.new(i, i, i, i)[1].delete()
+q = switch
+    close > open => line.new(1, 2, 3, 4)
+    => line.new(5, 6, 7, 8)
+q.delete()
+w = for i = 0 to 1
+    line.new(i, i, i, i)
+w.delete()
+while line.all.size() > 3
+    line.all.first().delete()
+=====
+// p6 r8 (drawings)
+array.get(line.all, 0)
+line.new(1, 2, 3, 4)
+line.all.get(0).delete()
+a = line.all
+a.get(0).delete()
+b = array.copy(line.all)
+c = line.all.copy()
+d = array.from(line.new(1, 2, 3, 4), line.new(1, 2, 3, 4))
+d.get(0).delete()
+d.remove(0).delete()
+e = d.pop()
+e.delete()
+=====
+// q2 k1 (drawings)
+a = line.all
+line.new(1, 2, 3, 4)
+b = line.all
+plot(array.size(a))
+plot(array.size(b))
+=====
+// q2 k2 (drawings)
+line.new(1, 2, 3, 4)
+a = array.size(line.all)
+l = line.new(1, 2, 3, 4)
+b = array.size(line.all)
+plot(a)
+plot(b)
+=====
+// q2 k3 (drawings)
+array<label> a = label.all
+label.new(1, 2)
+array<label> b = label.all
+plot(array.size(a))
+plot(array.size(b))
+=====
+// q2 k4 (drawings)
+array<polyline> a = polyline.all
+polyline.new(array.from(chart.point.now(1)))
+array<polyline> b = polyline.all
+plot(array.size(a))
+plot(array.size(b))
+=====
+// q2 k5 (drawings)
+array<polyline> a = polyline.all
+x = polyline.new(array.from(chart.point.now(1)))
+array<polyline> b = polyline.all
+plot(array.size(a))
+plot(array.size(b))
+=====
+// r1 decl (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        2 => open
+        => hl2
+x = f(1)
+plot(x)
+plot(x + 1)
+plot(x[1])
+plot(ta.sma(x, 2))
+=====
+// r1 direct plot (series a function returns)
+f() => close
+plot(f())
+plot(f(), "a", offset = 1)
+=====
+// r1 operator (series a function returns)
+f() => close
+plot(f() + 1)
+=====
+// r1 ta (series a function returns)
+f() => close
+plot(ta.sma(f(), 2))
+plot(ta.highest(f(), 2))
+=====
+// r1 call args (series a function returns)
+f() => close
+plot(nz(f()))
+plot(math.max(f(), 1))
+log.info(str.tostring(f()))
+log.info("{0}", f())
+plot(math.abs(f()))
+=====
+// r1 ternary (series a function returns)
+f() => close
+plot(bar_index > 1 ? f() : 0)
+x = bar_index > 1 ? f() : open
+plot(x)
+=====
+// r1 reassign (series a function returns)
+f() => close
+var x = 0.0
+x := f()
+plot(x)
+plot(x + 1)
+=====
+// r1 history (series a function returns)
+f() => close
+plot(f()[1])
+=====
+// r1 nested (series a function returns)
+f() => close
+g() => f()
+h() => g() + 1
+k() =>
+    a = f()
+    a + 1
+plot(g())
+plot(k())
+=====
+// r1 nested op (series a function returns)
+f() => close
+h() => f() + 1
+plot(h())
+=====
+// r1 tuple (series a function returns)
+f() => [close, open]
+[a, b] = f()
+plot(a)
+plot(b + 1)
+=====
+// r1 compare (series a function returns)
+f() => close
+plot(f() > open ? 1 : 0)
+plot(f() == close ? 1 : 0)
+plot(-f())
+plot(f() - 1)
+=====
+// r1 param of user function (series a function returns)
+f() => close
+g(x) => x + x[1]
+plot(g(f()))
+=====
+// r1 ternary body (series a function returns)
+f(b) => b ? close : open
+plot(f(true) + 1)
+x = f(bar_index % 2 == 0)
+plot(x)
+=====
+// r1 if body (series a function returns)
+f(b) =>
+    if b
+        close
+    else
+        open
+x = f(bar_index % 2 == 0)
+plot(x)
+plot(f(true))
+=====
+// r1 time (series a function returns)
+f() => time
+g() => bar_index
+x = f()
+y = g()
+plot(x)
+plot(y)
+plot(g())
+plot(f())
+plot(g() + 1)
+plot(f() + 1)
+=====
+// r2 sw decl (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        2 => open
+        => hl2
+x = f(1)
+plot(x)
+plot(x + 1)
+plot(x[1])
+plot(ta.sma(x, 2))
+var float v = 0
+v := f(2)
+plot(v)
+plot(v + 1)
+=====
+// r2 sw direct (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        2 => 5
+        => hl2
+plot(f(1))
+plot(f(bar_index))
+=====
+// r2 sw ta (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        => hl2
+plot(ta.sma(f(1), 2))
+plot(ta.highest(f(2), 2))
+plot(ta.ema(f(bar_index % 2), 2))
+=====
+// r2 sw op (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        => hl2
+plot(f(1) + 1)
+=====
+// r2 sw compare (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        => hl2
+plot(f(1) > open ? 1 : 0)
+plot(f(1) == close ? 1 : 0)
+=====
+// r2 sw args (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        => hl2
+plot(nz(f(1)))
+plot(math.max(f(1), 1))
+log.info(str.tostring(f(1)))
+log.info("{0}", f(1))
+plot(math.abs(f(1)))
+a = array.new<float>()
+a.push(f(1))
+plot(a.get(0))
+array.push(a, f(2))
+plot(a.get(1))
+plot(na(f(1)) ? 1 : 0)
+=====
+// r2 sw ternary (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        => hl2
+x = bar_index > 1 ? f(1) : f(2)
+plot(x)
+plot(bar_index > 1 ? f(1) : 2)
+=====
+// r2 sw param (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        => hl2
+g(x) => x + x[1]
+plot(g(f(1)))
+=====
+// r2 sw local (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        => hl2
+g() =>
+    y = f(1)
+    y + 1
+plot(g())
+h() => f(1)
+plot(h())
+k() => f(1) + 1
+plot(k())
+=====
+// r2 sw iife local (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        => hl2
+o = 0.0
+if bar_index > 1
+    y = f(1)
+    o := y + 1
+plot(o)
+=====
+// r2 sw request (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        => hl2
+plot(request.security(syminfo.tickerid, "D", f(1)))
+=====
+// r2 sw history (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        => hl2
+plot(f(1)[1])
+=====
+// r2 if series (series a function returns)
+f(s) =>
+    if s
+        close
+    else
+        hl2
+x = f(true)
+plot(x)
+plot(f(true) + 1)
+=====
+// r2 if series stmts (series a function returns)
+f(s) =>
+    if s
+        q = 1
+        close
+    else
+        hl2
+x = f(true)
+plot(x)
+plot(f(true) + 1)
+=====
+// r2 typed (series a function returns)
+f(s) =>
+    float r = switch s
+        1 => close
+        => hl2
+    r
+plot(f(1) + 1)
+g(s) =>
+    r = switch s
+        1 => close
+        => hl2
+    r + 1
+plot(g(1))
+=====
+// r2 loop (series a function returns)
+f() =>
+    for i = 0 to 2
+        close
+x = f()
+plot(x)
+=====
+// r3 a (series a function returns)
+f(s) =>
+    switch s
+        1 => close
+        2 =>
+            q = 3
+            time
+        3 => bar_index
+        4 => s > 1 ? close : open
+        5 => -close
+        6 => close + 1
+        => hl2
+plot(f(1))
+=====
+// r3 b (series a function returns)
+f(s) =>
+    if s > 1
+        switch s
+            1 => close
+            2 =>
+                q = 3
+                open
+            => hl2
+    else
+        close
+plot(f(1))
+=====
+// r3 c (series a function returns)
+f(s) =>
+    s > 1 ? close : open
+plot(f(1))
+=====
+// r3 d (series a function returns)
+f(s) =>
+    switch
+        s > 1 =>
+            if s > 2
+                close
+            else
+                open
+        => high
+plot(f(1))
+=====
+// r3 e (series a function returns)
+f(s) =>
+    q = switch s
+        1 => close
+        => open
+plot(f(1))
+=====
+// r3 h (series a function returns)
+f(s) =>
+    switch s
+        1 => switch s
+            1 => close
+            => open
+        => high
+plot(f(1))
+=====
+// r4 a (series a function returns)
+f(s) =>
+    switch s
+        1 =>
+            q = switch s
+                1 => close
+                => open
+            q
+        2 =>
+            q = close
+            q
+        3 =>
+            q = 1.0
+            q := close
+            q
+        4 =>
+            float q = close
+            q := q + 1
+        => high
+plot(f(1))
+plot(f(2))
+plot(f(3))
+plot(f(3) + 1)
+plot(f(4))
+x = f(2)
+y = f(1)
+plot(x + y)
+=====
+// r4 b (series a function returns)
+f(s) =>
+    if s > 1
+        q = close
+        q
+    else
+        q = switch s
+            1 => close
+            => open
+        q
+plot(f(1))
+plot(f(2) + 1)
+=====
+// r4 c (series a function returns)
+f(s) =>
+    [a, b] = switch s
+        1 => [close, open]
+        => [open, close]
+    switch s
+        1 => a
+        => b
+plot(f(1))
+plot(f(2) + 1)
+=====
+// r4 d (series a function returns)
+f(s) =>
+    switch s
+        1 => [close, open]
+        => [open, close]
+[a, b] = f(1)
+plot(a)
+plot(b + 1)
+=====
+// r4 e (series a function returns)
+f(s) =>
+    switch s
+        1 => 
+            for i = 0 to 1
+                close
+        => close > open ? close : na
+plot(f(1))
+plot(f(2) + 1)
+=====
+// r4 f (series a function returns)
+type T
+    float p = 1
+f(t) =>
+    switch
+        close > open => t.p
+        => close
+plot(f(T.new()) + 1)
+=====
+// r5 local switch (series a function returns)
+o = 0.0
+if bar_index % 2 == 0
+    q = switch bar_index % 3
+        0 => close + 1
+        1 => 3
+        => open * 2
+    r = if q > 5
+        q - 1
+    float w = if q > 100
+        5
+    else
+        6.5
+    t = q + 1 > 4 ? q : r
+    o := q + nz(r) + w + t
+    p = switch
+        q > 100 =>
+            a = q + 1
+            a * 2
+        => na
+    o += nz(p, 7)
+plot(o)
+=====
+// r5 local switch in function (series a function returns)
+f(x) =>
+    s = 0.0
+    if x > 1
+        for i = 0 to 2
+            k = if i % 2 == 0
+                x * i
+            else
+                x
+            j = switch i
+                1 => ta.sma(close, 2)
+                => 2.0
+            s += k + nz(j)
+    s
+plot(f(bar_index))
+plot(f(close))
+=====
+// r5 local switch with history (series a function returns)
+o = 0.0
+if bar_index > 1
+    q = switch bar_index % 3
+        0 => close[1]
+        => open[2]
+    o := q
+    b = if close > open
+        true
+    else
+        false
+    if b
+        o += 1
+    s = switch
+        b => "x"
+        => "yy"
+    o += str.length(s)
+plot(o)
+=====
+// r5 local switch raw (series a function returns)
+o = 0.0
+if bar_index > 1
+    q = switch bar_index % 3
+        0 => close
+        => open
+    o := q + 1
+plot(o)
+=====
+// r5 local loops as values (series a function returns)
+o = 0.0
+if bar_index > 1
+    q = for i = 0 to 3
+        i * 2
+    w = while q > 2
+        q -= 1
+        q * 3
+    o := q + w
+plot(o)
+=====
+// r5 typed string local (series a function returns)
+o = 0.0
+if bar_index > 1
+    string q = switch bar_index % 3
+        0 => "a"
+    string e = if close > open
+        "abc"
+    o := str.length(q) + str.length(e)
+    log.info(q + e)
+plot(o)
+=====
+// r6 a (series a function returns)
+o = 0.0
+if bar_index > 1
+    q = switch bar_index % 3
+        0 => close
+        => open
+    o := q
+plot(o)
+plot(o + 1)
+=====
+// r6 b (series a function returns)
+o = 0.0
+var a = array.new<float>()
+if bar_index > 1
+    q = switch bar_index % 3
+        0 => close
+        => open
+    a.push(q)
+    o := q[1]
+plot(o)
+=====
+// r6 c (series a function returns)
+o = 0.0
+if bar_index > 1
+    q = if bar_index % 3 == 0
+        close
+    else
+        open
+    o := q[1]
+    o += ta.sma(q, 2)
+plot(o)
+=====
+// r6 d (series a function returns)
+o = 0.0
+if bar_index > 1
+    q = bar_index % 3 == 0 ? close : open
+    o := q[1]
+plot(o)
+=====
+// r6 e (series a function returns)
+o = 0.0
+if bar_index > 1
+    q = if bar_index % 3 == 0
+        close
+    else
+        open
+    r = q
+    o := r + 1
+plot(o)
+=====
+// r7 a (series a function returns)
+o = if bar_index % 2 == 0
+    q = switch bar_index % 3
+        0 => close + 1
+        1 => 3
+        => open * 2
+    r = if q > 5
+        q - 1
+    float w = if q > 100
+        5
+    else
+        6.5
+    t = q + 1 > 4 ? q : r
+    s = q + nz(r) + w + t
+    p = switch
+        q > 100 =>
+            a = q + 1
+            a * 2
+        => na
+    s += nz(p, 7)
+    s
+else
+    4.0
+plot(o)
+=====
+// r7 b (series a function returns)
+o = if bar_index > 1
+    q = switch bar_index % 3
+        0 => close[1]
+        => open[2]
+    b = if close > open
+        true
+    else
+        false
+    s = switch
+        b => "x"
+        => "yy"
+    q + str.length(s) + (b ? 100 : 0)
+plot(o)
+=====
+// r7 c raw (series a function returns)
+o = if bar_index > 1
+    q = switch bar_index % 3
+        0 => close
+        => open
+    q + 1
+plot(o)
+=====
+// r7 d loops (series a function returns)
+o = if bar_index > 1
+    q = for i = 0 to 3
+        i * 2
+    w = while q > 2
+        q -= 1
+        q * 3
+    q + w
+plot(o)
+=====
+// r7 e strings (series a function returns)
+o = switch
+    bar_index > 1 =>
+        string q = switch bar_index % 3
+            0 => "a"
+        string e = if close > open
+            "abc"
+        str.length(q) + str.length(e)
+plot(o)
+=====
+// r7 f ta (series a function returns)
+o = if bar_index >= 0
+    q = switch
+        bar_index % 2 == 0 => ta.ema(close, 3)
+        => ta.sma(high, 2)
+    u = if q > 101
+        ta.highest(low, 3)
+    else
+        ta.change(q)
+    q + nz(u)
+plot(o)
+=====
+// r7 g history of the local (series a function returns)
+o = if bar_index >= 0
+    q = switch
+        bar_index % 2 == 0 => close + 1
+        => high + 2
+    q[1]
+plot(o)
+=====
+// r7 h multi (series a function returns)
+f(x) =>
+    y = if x > 100
+        q = switch
+            x > 102 => x * 2
+            => x
+        z = q * 2
+        z + 1
+    else
+        x
+    y
+plot(f(close))
+=====
+// r7 j raw if (series a function returns)
+o = if bar_index >= 0
+    q = if close > open
+        close
+    else
+        open
+    q
+plot(o)
+plot(o + 1)
+=====
+// r7 k raw nested if with statements (series a function returns)
+o = if bar_index >= 0
+    q = if close > open
+        a = 1
+        close
+    else
+        open
+    q
+plot(o)
+=====
+// r8 a (series a function returns)
+o = switch
+    bar_index % 2 == 0 =>
+        q = switch bar_index % 3
+            0 => close + 1
+            1 => 3
+            => open * 2
+        r = if q > 5
+            q - 1
+        float w = if q > 100
+            5
+        else
+            6.5
+        t = q + 1 > 4 ? q : r
+        s = q + nz(r) + w + t
+        p = switch
+            q > 100 =>
+                a = q + 1
+                a * 2
+            => na
+        s += nz(p, 7)
+        s
+    => 4.0
+plot(o)
+=====
+// r8 b (series a function returns)
+o = switch
+    bar_index > 1 =>
+        q = switch bar_index % 3
+            0 => close[1]
+            => open[2]
+        b = if close > open
+            true
+        else
+            false
+        s = switch
+            b => "x"
+            => "yy"
+        q + str.length(s) + (b ? 100 : 0)
+    => na
+plot(o)
+=====
+// r8 c raw (series a function returns)
+o = switch
+    bar_index > 1 =>
+        q = switch bar_index % 3
+            0 => close
+            => open
+        q + 1
+    => na
+plot(o)
+=====
+// r8 d loops (series a function returns)
+o = switch
+    bar_index > 1 =>
+        q = for i = 0 to 3
+            i * 2
+        w = while q > 2
+            q -= 1
+            q * 3
+        q + w
+    => na
+plot(o)
+=====
+// r8 f ta (series a function returns)
+o = switch
+    bar_index >= 0 =>
+        q = switch
+            bar_index % 2 == 0 => ta.ema(close, 3)
+            => ta.sma(high, 2)
+        u = if q > 101
+            ta.highest(low, 3)
+        else
+            ta.change(q)
+        q + nz(u)
+    => na
+plot(o)
+=====
+// r8 g history of the local (series a function returns)
+o = switch
+    bar_index >= 0 =>
+        q = switch
+            bar_index % 2 == 0 => close + 1
+            => high + 2
+        q[1]
+    => na
+plot(o)
+=====
+// r8 i in returned switch (series a function returns)
+f(x) =>
+    switch
+        x > 100 =>
+            q = if x > 102
+                x * 2
+            else
+                close
+            z = switch
+                q > 200 => high
+                => q
+            z[1]
+        => 
+            z = close
+            z += open
+            z
+plot(f(close))
+=====
+// r8 j raw if (series a function returns)
+o = switch
+    bar_index >= 0 =>
+        q = if close > open
+            close
+        else
+            open
+        q
+    => na
+plot(o)
+plot(o + 1)
+=====
+// r8 k raw nested if with statements (series a function returns)
+o = switch
+    bar_index >= 0 =>
+        q = if close > open
+            a = 1
+            close
+        else
+            open
+        q
+    => na
+plot(o)
+=====
+// s1 slice reads (slices, names and texts)
+var a = array.new<float>()
+a.push(close)
+s = array.slice(a, 0, 1)
+plot(s.get(0))
+plot(s.size())
+plot(array.size(s))
+plot(array.avg(s))
+=====
+// s1 slice writes through (slices, names and texts)
+a = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+s = a.slice(1, 4)
+s.set(0, close)
+s.push(99)
+plot(a.size())
+plot(s.size())
+log.info("{0} {1}", a, s)
+s.insert(1, 7)
+log.info("{0} {1}", a, s)
+s.remove(0)
+log.info("{0} {1}", a, s)
+x = s.pop()
+y = s.shift()
+log.info("{0} {1} {2} {3}", a, s, x, y)
+s.unshift(5)
+s.reverse()
+log.info("{0} {1}", a, s)
+s.sort()
+s.fill(3, 0, 1)
+log.info(str.tostring(a) + str.tostring(s, "0.00") + s.join(","))
+s.clear()
+log.info(str.tostring(a) + str.tostring(s) + s.join(","))
+plot(a.size())
+=====
+// s1 slice out of bounds later (slices, names and texts)
+a = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+s = a.slice(1, 4)
+a.shift()
+plot(s.get(0))
+a.clear()
+plot(s.size())
+=====
+// s1 slice iterated though short (slices, names and texts)
+a = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+s = a.slice(1, 4)
+a.pop()
+a.pop()
+t = 0.0
+n = 0
+for v in s
+    n += 1
+    t += nz(v, 100)
+plot(t)
+plot(n)
+log.info(str.tostring(s))
+log.info("{0}", s)
+=====
+// s1 slice of a slice (slices, names and texts)
+a = array.from(1, 2, 3, 4, 5, 6, 7, 8)
+s = a.slice(1, 7)
+r = array.slice(s, 1, 4)
+r.push(50)
+r.set(0, 60)
+r.insert(0, 70)
+log.info("{0} {1} {2}", a, s, r)
+s.pop()
+r.pop()
+r.pop()
+log.info("{0} {1} {2}", a, s, r)
+s.clear()
+log.info("{0} {1}", a, s)
+plot(r.size())
+=====
+// s1 slice errors 1 (slices, names and texts)
+a = array.from(1, 2, 3)
+s = a.slice(3, 3)
+plot(s.size())
+=====
+// s1 slice errors 2 (slices, names and texts)
+a = array.from(1, 2, 3)
+s = a.slice(2, 1)
+plot(s.size())
+=====
+// s1 slice errors 3 (slices, names and texts)
+a = array.from(1, 2, 3)
+s = a.slice(0, 4)
+plot(s.size())
+=====
+// s1 slice errors 4 (slices, names and texts)
+a = array.new<int>()
+s = a.slice(0, 0)
+plot(s.size())
+=====
+// s1 slice errors 5 (slices, names and texts)
+a = array.from(1, 2, 3)
+s = a.slice(-1, 2)
+plot(s.size())
+=====
+// s1 slice defaults (slices, names and texts)
+a = array.from(1, 2, 3)
+s = a.slice(0)
+r = array.slice(id=a, index_to=2, index_from=1)
+q = array.slice(a, na, na)
+z = array.slice(a, 1, 1)
+z.push(8)
+log.info("{0} {1} {2} {3} {4}", a, s.copy(), r, q, z)
+plot(s.size())
+=====
+// s1 slice chained (slices, names and texts)
+a = array.from(1.5, 2.5, 3.5, 9)
+plot(a.slice(0, 2).sum())
+plot(array.max(array.slice(a, 1, 3)))
+plot(array.slice(a, 1, 3).avg())
+plot(a.slice(1, 4).slice(1, 3).first())
+plot(a.slice(1, 4).last())
+=====
+// s1 slice concat with its parent (slices, names and texts)
+a = array.from(1, 2, 3, 4)
+s = a.slice(1, 3)
+a.concat(s)
+log.info("{0} {1}", a, s)
+s.concat(a)
+log.info("{0} {1}", a, s)
+c = s.concat(s.copy())
+log.info("{0} {1} {2}", a, s, c)
+plot(a.size())
+=====
+// s1 slice in matrix (slices, names and texts)
+a = array.from(1.0, 2, 3, 4)
+m = matrix.new<float>(0, 0)
+m.add_row(0, a.slice(0, 2))
+m.add_row(1, a.slice(2, 4))
+s = a.slice(1, 3)
+p = m.mult(s)
+log.info("{0} {1}", m, p)
+plot(p.get(1))
+plot(array.covariance(a.slice(0, 2), a.slice(1, 3)))
+a.clear()
+m.add_row(0, s)
+=====
+// s1 slice of var, stale (slices, names and texts)
+var a = array.from(1.0, 2.0, 3.0)
+var s = a.slice(0, 2)
+a.push(close)
+if bar_index > 2
+    a.shift()
+s.set(1, open)
+plot(s.sum())
+plot(a.sum())
+plot(a.size())
+=====
+// s1 slice in fields and functions (slices, names and texts)
+type T
+    array<float> v
+f(array<float> x, int n) => x.slice(0, n)
+var t = T.new(array.from(1.0, 2.0, 3.0))
+g = f(t.v, 2)
+g.set(0, close)
+t.v.slice(2, 3).set(0, open)
+h = t.v.slice(0, 2)
+h.push(7)
+plot(t.v.sum())
+plot(t.v.size())
+plot(f(t.v, 1).size())
+=====
+// s1 slice in a request (slices, names and texts)
+f() =>
+    a = array.from(close, open, high)
+    a.slice(0, 2)
+s = request.security(syminfo.tickerid, "W", f())
+if not na(s)
+    s.push(3)
+plot(na(s) ? na : s.sum())
+plot(na(s) ? na : s.size())
+=====
+// s1 slice strings and stats (slices, names and texts)
+a = array.from("b", "a", "c", "z")
+s = a.slice(1, 4)
+s.sort(order.descending)
+log.info(a.join("") + s.join("") + str.tostring(s.includes("b")) + str.tostring(s.indexof("a")))
+b = array.from(5, 1, 4, 2, 3)
+t = b.slice(1, 5)
+plot(t.median())
+plot(t.stdev())
+plot(t.percentile_nearest_rank(50))
+plot(t.range())
+plot(t.mode())
+plot(t.sort_indices().get(0))
+plot(t.binary_search(4))
+plot(t.standardize().get(0))
+plot(t.abs().size())
+plot(t.some() ? 1 : 0)
+plot(t.every() ? 1 : 0)
+plot(t.variance())
+plot(t.lastindexof(3))
+plot(t.min())
+plot(t.percentrank(0))
+=====
+// s1 slice of drawings (slices, names and texts)
+var a = array.new<line>()
+a.push(line.new(bar_index, close, bar_index + 1, open))
+if a.size() > 3
+    s = a.slice(0, 2)
+    for l in s
+        l.delete()
+    s.clear()
+plot(a.size())
+=====
+// s1 slice before the type check (slices, names and texts)
+a = array.from(1, 2, 3)
+s = a.slice(0, 2)
+s.set(5, 1)
+=====
+// s1 slice na array (slices, names and texts)
+array<int> a = na
+s = array.slice(a, 0, 1)
+=====
+// s1 slice na array method (slices, names and texts)
+array<int> a = na
+s = a.slice(0, 1)
+=====
+// s1 slice for loops with index (slices, names and texts)
+a = array.from(3, 1, 2)
+var float t = 0
+for [i, v] in a.slice(1)
+    t += i * v
+plot(t)
+for v in array.slice(a, 0, 2)
+    t -= v
+plot(t)
+=====
+// s1 slice size history (slices, names and texts)
+a = array.from(3, 1, 2)
+s = a.slice(0, 1 + bar_index % 3)
+plot(s.size()[1])
+r = s[1]
+plot(na(r) ? na : r.size())
+=====
+// s2 bid plain (slices, names and texts)
+x = bid
+y = ask - bid
+plot(x)
+plot(nz(y, 3))
+plot(bid)
+plot(nz(ask, 1))
+plot(na(bid) ? 1 : 0)
+plot(ta.sma(bid, 3))
+plot(bid[1])
+z = bid > close ? 1 : 2
+plot(z)
+var b = bid
+b := nz(ask[1], close)
+plot(b)
+if bid > 1
+    log.info("a")
+=====
+// s2 bid in function (slices, names and texts)
+f() =>
+    a = bid
+    b = ask[1]
+    [a, b]
+[p, q] = f()
+plot(p)
+g(x) => nz(x, 2) + nz(bid, 3)
+plot(g(ask))
+plot(math.max(bid, close))
+s = request.security(syminfo.tickerid, "D", bid)
+plot(s)
+t = request.security(syminfo.tickerid, "D", close > ask ? 1 : 0)
+plot(t)
+log.info(str.tostring(bid))
+log.info("{0}", ask)
+array<float> a = array.from(bid, ask)
+plot(a.size())
+plot(input.source(close) + bid)
+=====
+// s2 aggressor (slices, names and texts)
+x = aggressor_side
+plot(x == "buy" ? 1 : 0)
+plot(aggressor_side == "sell" ? 1 : 0)
+log.info(str.tostring(x))
+log.info("{0}", aggressor_side)
+plot(na(aggressor_side) ? 1 : 0)
+y = aggressor_side[1]
+plot(na(y) ? 1 : 0)
+s = switch aggressor_side
+    "buy" => 1
+    "sell" => 2
+    => 3
+plot(s)
+=====
+// s2 match (slices, names and texts)
+log.info(str.match("hello world 123", "[0-9]+") + "|" + str.match("abc", "z") + "|" + str.match(syminfo.tickerid, "^[A-Z]+"))
+x = str.match("a1b22c333", "(\\w)(\\d{2,})")
+log.info(x)
+string s = na
+log.info(str.match(s, "a") + "/" + str.match("a", s))
+=====
+// s2 format_time (slices, names and texts)
+log.info(str.format_time(time, "yyyy-MM-dd HH:mm Z z", "America/New_York"))
+log.info(str.format_time(time, "yyyy-MM-dd HH:mm Z", "GMT+5:30"))
+log.info(str.format_time(time, "yyyy-MM-dd HH:mm:ssZ", "UTC"))
+log.info(str.format_time(time, "yyyy-MM-dd'T'HH:mm", "Asia/Tokyo"))
+log.info(str.format_time(time, "yyyy-MM-dd'T'HH:mm z", "Asia/Taipei"))
+log.info(str.format_time(time, "zzzz", "Asia/Taipei"))
+log.info(str.format_time(time, "zzzz", "Europe/London"))
+log.info(str.format_time(time, "HH z", "Europe/London"))
+log.info(str.format_time(time, "HH z", "Bad/Zone"))
+=====
+// s3 named map (slices, names and texts)
+m = map.new<string, float>()
+map.put(id=m, key="a", value=close)
+m.put(key="b", value=open)
+plot(m.get(key="a"))
+plot(map.get(id=m, key="b"))
+plot(m.contains(key="q") ? 1 : 0)
+=====
+// s3 named matrix (slices, names and texts)
+m = matrix.new<float>(rows=2, columns=2, initial_value=1)
+matrix.set(id=m, row=0, column=1, value=close)
+m.set(row=1, column=1, value=open)
+plot(m.get(row=1, column=0))
+plot(matrix.get(m, column=1, row=0))
+n = m.submatrix(from_row=0, to_row=1, from_column=0, to_column=1)
+m.add_row(row=0, array_id=array.from(1.0, 2.0))
+m.fill(value=3, from_row=0, to_row=1)
+plot(m.rows())
+=====
+// s4 order of effects (slices, names and texts)
+var a = array.new<int>()
+f() =>
+    a.push(1)
+    a.size()
+x = str.substring(source="abcdefghijklmnopqrstuvwxyz", end_pos=f() * 2, begin_pos=f() - 1)
+log.info(x)
+y = color.new(transp=f() * 10, color=f() > 3 ? color.red : color.blue)
+log.info(str.tostring(color.t(y)) + str.tostring(color.r(y)))
+z = math.pow(exponent=f(), base=f())
+plot(z)
+=====
+// s4 named table methods (slices, names and texts)
+var t = table.new(position.top_right, 3, 3)
+t.cell(0, 0, "a")
+t.cell(1, 1, "b")
+t.cell_set_text(row=0, column=0, text="zz")
+t.cell_set_bgcolor(row=1, column=1, bgcolor=color.red)
+t.cell_set_text_color(1, 1, text_color=color.blue)
+t.cell_set_width(column=1, row=1, width=5)
+t.cell_set_height(column=1, row=1, height=6)
+t.cell_set_text_size(column=1, row=1, text_size=size.large)
+t.cell_set_text_size(column=0, row=0, text_size=20)
+t.cell_set_text_halign(column=1, row=1, text_halign=text.align_left)
+t.cell_set_text_valign(column=1, row=1, text_valign=text.align_top)
+t.cell_set_tooltip(column=1, row=1, tooltip="tip")
+t.cell_set_text_font_family(column=1, row=1, text_font_family=font.family_monospace)
+t.set_position(position=position.top_left)
+t.set_bgcolor(bgcolor=color.green)
+t.set_border_color(border_color=color.green)
+t.set_border_width(border_width=3)
+t.set_frame_color(frame_color=color.green)
+t.set_frame_width(frame_width=2)
+=====
+// s4 named table methods with a clear (slices, names and texts)
+var t = table.new(position.top_right, 3, 3)
+if barstate.islast
+    t.cell(row=1, column=0, text="a", text_color=color.red)
+    t.cell_set_text(row=1, column=0, text="Close " + str.tostring(close, "#"))
+    t.cell_set_text_formatting(row=1, column=0, text_formatting=text.format_bold)
+=====
+// t1 if else both requests (requests at a function’s end)
+f(b) =>
+    if b
+        request.security(syminfo.tickerid, "D", close)
+    else
+        request.security(syminfo.tickerid, "D", open)
+plot(f(bar_index % 2 == 0))
+=====
+// t1 if else both requests, tuple (requests at a function’s end)
+f(b) =>
+    if b
+        request.security(syminfo.tickerid, "D", [close, open])
+    else
+        request.security(syminfo.tickerid, "D", [open, close])
+[x, y] = f(bar_index % 2 == 0)
+plot(x)
+plot(y)
+=====
+// t1 switch requests (requests at a function’s end)
+f(b) =>
+    switch b
+        1 => request.security(syminfo.tickerid, "D", close)
+        2 => request.security(syminfo.tickerid, "D", open)
+        => na
+plot(f(bar_index % 3))
+=====
+// t1 ternary requests (requests at a function’s end)
+f(b) => b ? request.security(syminfo.tickerid, "D", close) : request.security(syminfo.tickerid, "D", open)
+plot(f(bar_index % 2 == 0))
+=====
+// t1 tuple by variable (requests at a function’s end)
+f() =>
+    [a, b] = request.security(syminfo.tickerid, "D", [close, open])
+    [a, b]
+[x, y] = f()
+plot(x)
+plot(y)
+=====
+// t1 tuple of request in tuple (requests at a function’s end)
+f() => [request.security(syminfo.tickerid, "D", close), 1]
+[x, y] = f()
+plot(x)
+plot(y)
+=====
+// t1 request then expression (requests at a function’s end)
+f() =>
+    a = request.security(syminfo.tickerid, "D", close)
+    a + 1
+plot(f())
+plot(request.security(syminfo.tickerid, "D", close) + request.security(syminfo.tickerid, "D", open))
+=====
+// t1 request in if in global (requests at a function’s end)
+x = if close > open
+    request.security(syminfo.tickerid, "D", close)
+else
+    request.security(syminfo.tickerid, "D", open)
+plot(x)
+=====
+// t1 request in switch in global (requests at a function’s end)
+x = switch
+    close > open => request.security(syminfo.tickerid, "D", close)
+    => request.security(syminfo.tickerid, "D", open)
+plot(x)
+=====
+// t1 request in loop in function (requests at a function’s end)
+f(n) =>
+    s = 0.0
+    for i = 0 to n
+        s += request.security(syminfo.tickerid, "D", close)
+    s
+plot(f(2))
+=====
+// t1 tuple of a call of a function (requests at a function’s end)
+g() => [close, open]
+f() => request.security(syminfo.tickerid, "D", g())
+[x, y] = f()
+plot(x)
+plot(y)
+=====
+// t1 tuple of a tuple function (requests at a function’s end)
+f() => request.security(syminfo.tickerid, "D", [close, open, high])
+g() => f()
+[x, y, z] = g()
+plot(x)
+plot(y)
+=====
+// t1 tuple block (requests at a function’s end)
+f(b) =>
+    if b
+        [close, open]
+    else
+        [open, close]
+[x, y] = f(bar_index % 2 == 0)
+plot(x)
+plot(y)
+=====
+// t1 tuple switch (requests at a function’s end)
+f(b) =>
+    switch b
+        0 => [close, open]
+        1 =>
+            q = close + 1
+            [q, open]
+        => [open, close]
+[x, y] = f(bar_index % 3)
+plot(x)
+plot(y)
+=====
+// t1 tuple ta in if (requests at a function’s end)
+f(b) =>
+    if b
+        ta.macd(close, 3, 5, 2)
+    else
+        [open, close, high]
+[x, y, z] = f(bar_index % 2 == 0)
+plot(x)
+plot(y)
+=====
+// t1 lower tf in function (requests at a function’s end)
+f() => request.security_lower_tf(syminfo.tickerid, "60", close)
+a = f()
+plot(a.size())
+=====
+// t1 lower tf in if in function (requests at a function’s end)
+f(b) =>
+    if b
+        request.security_lower_tf(syminfo.tickerid, "60", close)
+    else
+        request.security_lower_tf(syminfo.tickerid, "60", open)
+a = f(true)
+plot(a.size())
+=====
+// t1 na collections (requests at a function’s end)
+array<float> a = na
+map<string, float> m = na
+matrix<float> x = na
+plot(na(a) ? 1 : 0)
+plot(na(m) ? 1 : 0)
+plot(na(x) ? 1 : 0)
+if not na(a)
+    a.push(1)
+=====
+// t1 na array method (requests at a function’s end)
+array<float> a = na
+plot(a.size())
+=====
+// t1 na map method (requests at a function’s end)
+map<string, float> a = na
+plot(a.size())
+=====
+// t1 na matrix method (requests at a function’s end)
+matrix<float> a = na
+plot(a.rows())
+=====
+// t1 na array direct (requests at a function’s end)
+array<float> a = na
+plot(array.size(a))
+=====
+// t1 na passed (requests at a function’s end)
+f(array<float> a) => na(a) ? 0 : a.size()
+plot(f(na))
+=====
+// t1 na direct (requests at a function’s end)
+plot(array.size(na))
+=====
+// t1 na loop (requests at a function’s end)
+array<float> a = na
+t = 0
+for x in a
+    t += 1
+plot(t)
+=====
+// t1 na field (requests at a function’s end)
+type T
+    array<float> a
+t = T.new()
+plot(na(t.a) ? 1 : 0)
+t.a.push(1)
+=====
+// v1 a (the variables of ta)
+plot((ta.vwap - 1) * 2)
+plot(close - (ta.vwap - 1))
+plot(ta.vwap > close ? 1 : 0)
+plot(close > open ? ta.vwap : 2)
+plot(-ta.vwap)
+plot(nz(ta.vwap * 2) + ta.vwap)
+plot(math.max(ta.vwap*2, 1) + 1)
+plot(math.max(close > 1 ? ta.vwap : 1, 3))
+plot(ta.sma(ta.vwap * 2, 3))
+plot(ta.sma(close - (ta.vwap - 1), 3))
+f(x) => x * 2
+plot(f(ta.vwap * 2))
+plot(f(ta.vwap))
+plot(f(close - (ta.vwap - (ta.pvt + 1))))
+a = array.new<float>()
+a.push(ta.vwap * 2)
+a.push(ta.vwap)
+array.push(a, ta.vwap * 2)
+array.push(a, ta.vwap)
+plot(a.sum())
+b = ta.vwap * 2
+plot(b)
+c = ta.vwap
+plot(c)
+if ta.vwap > close and ta.pvt > 0
+    b := ta.vwap
+    b += ta.vwap * 2
+log.info(str.tostring(ta.vwap * 2) + str.tostring(ta.pvt - (ta.wad - 1)))
+log.info("{0} {1}", ta.vwap, ta.nvi * 2)
+plot((ta.vwap + close)[1])
+plot((ta.vwap + close > 3 ? ta.pvt : 1))
+plot(not (ta.vwap > close) ? 1 : 0)
+d = nz(ta.vwap - close, 0)
+plot(close > open or ta.vwap > 3 ? 1 : 0)
+plot(math.max(close > open or ta.vwap > 3 ? 1 : 0, 0))
+plot(math.abs(close > open and ta.vwap > 3 and ta.pvi > 1 ? ta.pvi * 2 : ta.iii))
+=====
+// v1 r (the variables of ta)
+x = request.security(syminfo.tickerid, "D", ta.vwap * 2)
+plot(x)
+y = request.security(syminfo.tickerid, "D", ta.vwap - (ta.pvt - 1))
+plot(y)
+=====
+// v2 a (the variables of ta)
+f(x) =>
+    y = math.max((ta.iii - (ta.nvi + ta.pvt)), x)
+    y + ta.sma(math.abs(ta.wad), 2) + nz(ta.wad - (ta.vwap - 1))
+plot(f(close))
+if close > open
+    f(open)
+=====
+// v2 b (the variables of ta)
+f(x) => nz(ta.wad - (ta.vwap - 1)) + x
+v = 0.0
+if close > open
+    v := f(open)
+if close > high[1]
+    v := f(high)
+plot(v)
+=====
+// v3 a (the variables of ta)
+v = 0.0
+f() => ta.nvi[1] + ta.tr[2]
+g(x) =>
+    y = ta.pvt[2]
+    x + y + nz(ta.vwap[1]) + ta.sma(ta.wad[1], 2)
+if close > open
+    v := ta.nvi[1]
+    v += nz(ta.pvi[2])
+    if close > 100
+        v += ta.nvi[bar_index % 3]
+v += f() + g(1)
+plot(ta.obv[1])
+z = switch
+    close > open => ta.wvad[1]
+    => ta.iii[1] + 1
+plot(z)
+while v > 1000 and ta.nvi[1] > 0
+    v := v / 2
+w = close > open ? ta.nvi[1] : ta.nvi[2]
+plot(w)
+plot(close > open ? ta.nvi[1] : nz(ta.nvi[2]))
+plot(barstate.isfirst[1] ? 1 : 0)
+plot(v)
+plot(ta.nvi[1] * 2)
+plot(ta.sma(ta.nvi[1] * 2, 2))
+q = ta.nvi[1]
+plot(q)
+plot(ta.tr[1])
+=====
+// v4 a (the variables of ta)
+n = bar_index % 3
+f(x, int k) => ta.sma(x[k], 2)
+g(x) =>
+    m = int(x) % 2
+    ta.sma(x[m] + 1, 2) + ta.ema(close[m], 3) + ta.sma(math.max(x[m], close[m]), 2)
+plot(ta.sma(close[n], 2))
+plot(ta.sma(close[n] + 1, 2))
+plot(ta.sma(nz(close[n]), 2))
+plot(ta.sma(ta.sma(close[n], 2) - open[bar_index % 2], 2))
+plot(f(close, n))
+plot(g(close))
+v = close * 2
+plot(ta.ema(v[n], 2))
+plot(ta.ema(v[n] * v[n + 1], 2))
+plot(ta.highest(high[n], 3))
+plot(ta.sma((close + open)[n], 3))
+plot(ta.crossover(close[n], open[n + 1]) ? 1 : 0)
+h = switch
+    n > 0 => ta.sma(close[n] + 1, 2)
+    => nz(ta.sma(v[n], 2))
+plot(h)
+plot(n > 0 ? ta.sma(close[n] + 1, 2) : 1)
+plot(ta.valuewhen(close[n] > open[n], close[n], 1))
+if n > 0
+    h := ta.sma(v[n] - 1, 2)
+plot(h)
+=====
+// v5 a (the variables of ta)
+v0 = 0.0
+if (ta.vwap + ta.vwap) < ta.wvad
+    v0 := 1
+plot(v0)
+plot(ta.vwap)
+x = (ta.vwap + ta.pvt) * 2
+plot(x)
+=====
+// v5 b (the variables of ta)
+f(x) =>
+    y = math.max(nz(ta.tr), x)
+    y + ta.sma((ta.wad - (ta.pvt + ta.nvi)), 2)
+v0 = 0.0
+if ta.wvad > 3 or f(ta.nvi) > ta.pvi
+    v0 := 1
+plot(v0)
+=====
+// v5 c (the variables of ta)
+v0 = 0.0
+if ta.iii > 0
+    v0 := math.max(-ta.obv, 1)
+plot(v0)
+=====
+// v5 d (the variables of ta)
+y2 = switch
+    bar_index % 3 == 0 => ta.accdist[bar_index % 3]
+    => math.min(ta.accdist[0], (open - (ta.iii + ta.nvi)))
+plot(y2)
+=====
+// v5 e (the variables of ta)
+v0 = 0.0
+if ta.iii > 0
+    v0 := math.max(-ta.pvt, 1)
+plot(v0)
+=====
+// v5 f (the variables of ta)
+v0 = 0.0
+if ta.iii > 0
+    v0 := math.max(ta.obv, 1)
+plot(v0)
+=====
+// v6 a (the variables of ta)
+f(x) => ta.sma(ta.wad - 1, 2) + x
+v0 = 0.0
+if close > open or f(3) > 0
+    v0 := 1
+plot(v0)
+=====
+// v6 b (the variables of ta)
+f(x) => ta.wad - 1
+v0 = 0.0
+if close > open or f(3) > 0
+    v0 := 1
+plot(v0)
+=====
+// v6 c (the variables of ta)
+f(x) => ta.sma(close - (ta.pvt + 1), 2) + x
+v0 = 0.0
+if close > open or f(3) > 0
+    v0 := 1
+plot(v0)
+=====
+// v6 d (the variables of ta)
+f(x) => ta.sma(close + 1, 2) + x
+v0 = 0.0
+if close > open or f(3) > 0
+    v0 := f(2)
+plot(v0)
+=====
+// v6 e (the variables of ta)
+f(x) =>
+    y = math.max(1, x)
+    y + ta.sma((close - (ta.pvt + ta.nvi)), 2)
+v0 = 0.0
+if (ta.vwap + ta.vwap) < ta.wvad or f(ta.nvi) > ta.pvi
+    v0 := 1
+plot(v0)
+=====
+// v6 f (the variables of ta)
+f(x) =>
+    y = math.max(1, x)
+    y + ta.sma((ta.wad - (close + 1)), 2)
+v0 = 0.0
+if (ta.vwap + ta.vwap) < ta.wvad or f(ta.nvi) > ta.pvi
+    v0 := 1
+plot(v0)
+=====
+// v6 g (the variables of ta)
+f(x) =>
+    y = math.max(1, x)
+    y + ta.sma(ta.wad - (ta.pvt + ta.nvi), 2)
+v0 = 0.0
+if ta.wvad > 0 or f(ta.nvi) > ta.pvi
+    v0 := 1
+plot(v0)
+=====
+// v7 a (the variables of ta)
+f(x) =>
+    ta.sma(ta.wad - ta.pvt + ta.nvi, 2)
+v0 = 0.0
+if 1 < ta.wvad or f(1) > ta.pvi
+    v0 := 2
+plot(v0)
+a1 = array.from(ta.pvt * ta.pvi)
+a1.push(-ta.pvi)
+plot(a1.sum())
+=====
+// v7 b (the variables of ta)
+f(x) =>
+    ta.sma(ta.wad - ta.pvt + ta.nvi, 2)
+v0 = 0.0
+if 1 < ta.wvad or f(1) > ta.pvi
+    v0 := 2
+plot(v0)
+plot(ta.pvt * ta.pvi)
+=====
+// v7 c (the variables of ta)
+v0 = 0.0
+if 1 < ta.wvad or ta.pvt > ta.pvi
+    v0 := 2
+plot(v0)
+plot(ta.pvt * ta.pvi)
+=====
+// v7 d (the variables of ta)
+f(x) => ta.pvt + 1
+v0 = 0.0
+if 1 < ta.wvad or f(1) > 0
+    v0 := 2
+plot(v0)
+plot(ta.pvt * 2)
+=====
+// v7 e (the variables of ta)
+f(x) => nz(ta.pvt + 1)
+v0 = 0.0
+if 1 < ta.wvad or f(1) > 0
+    v0 := 2
+plot(v0)
+plot(ta.pvt * 2)
+=====
+// v7 f (the variables of ta)
+f(x) => ta.sma(ta.pvt + 1, 2)
+v0 = 0.0
+if 1 < ta.wvad or f(1) > 0
+    v0 := 2
+plot(v0)
+plot(ta.pvt * 2)
+=====
+// v8 b (the variables of ta)
+f(x) => ta.sma(ta.wad - ta.pvt + ta.nvi, 2)
+v0 = 0.0
+v1 = 0.0
+if 1 < ta.wvad or f(1) > ta.pvi
+    v0 := 2
+plot(v0)
+plot(ta.pvt * ta.pvi)
+=====
+// v8 b2 (the variables of ta)
+f(x) => ta.sma(ta.wad + ta.nvi, 2)
+v0 = 0.0
+if 1 < ta.wvad or f(1) > 0
+    v0 := f(2)
+plot(v0)
+plot(ta.pvt * ta.pvi)
+=====
+// v8 b3 (the variables of ta)
+f(x) => ta.sma(ta.nvi + 1, 2)
+v1 = 0.0
+if 1 < ta.wvad or f(1) > -5
+    v1 := ta.nvi * 100
+plot(v1)
+=====
+// v8 b4 (the variables of ta)
+f(x) => ta.sma(ta.wad + 1, 2)
+v1 = 0.0
+if 1 < ta.wvad or f(1) > -5
+    v1 := ta.wad
+plot(v1)
+=====
+// v8 b5 (the variables of ta)
+f(x) => ta.sma(ta.pvt + 1, 2)
+v1 = 0.0
+if 1 < ta.wvad or f(1) > -5
+    v1 := ta.pvt
+plot(v1)
+=====
+// v8 b6 (the variables of ta)
+f(x) =>
+    ta.sma(ta.pvt + 1, 2)
+v1 = 0.0
+v2 = 1 < ta.wvad ? 0 : f(1)
+plot(v2)
+plot(ta.pvt * 2)
+=====
+// v9 b (the variables of ta)
+f(x) => ta.sma(ta.wad - ta.pvt + ta.nvi, 2)
+v0 = 0.0
+if 1 < ta.wvad or f(1) > ta.pvi
+    v0 := 2
+plot(v0)
+plot(ta.pvt * ta.pvi)
+=====
+// v9 c (the variables of ta)
+f(x) => ta.sma(ta.wad - ta.pvt + ta.nvi, 2)
+v0 = 0.0
+v0 := 1 < ta.wvad ? 0 : f(1)
+plot(v0)
+plot(ta.pvt * ta.pvi)
+=====
+// v9 d (the variables of ta)
+f(x) => ta.sma(ta.wad - ta.pvt, 2)
+v0 = 0.0
+v0 := 1 < ta.wvad ? 0 : f(1)
+plot(v0)
+plot(ta.pvt)
+=====
+// v9 e (the variables of ta)
+f(x) => nz(ta.wad - ta.pvt)
+v0 = 0.0
+v0 := 1 < ta.wvad ? 0 : f(1)
+plot(v0)
+plot(ta.pvt)
+=====
+// v9 g (the variables of ta)
+f(x) => ta.sma(ta.wad + ta.pvt, 2)
+v0 = 0.0
+v0 := 1 < ta.wvad ? 0 : f(1)
+plot(v0)
+plot(ta.pvt)
+=====
+// v9 h (the variables of ta)
+f(x) => ta.sma(close - ta.pvt, 2)
+v0 = 0.0
+v0 := 1 < ta.wvad ? 0 : f(1)
+plot(v0)
+plot(ta.pvt)
+=====
+// v9 i (the variables of ta)
+f(x) => ta.sma(ta.pvt - close, 2)
+v0 = 0.0
+v0 := 1 < ta.wvad ? 0 : f(1)
+plot(v0)
+plot(ta.pvt)
+=====
+// v10 c (the variables of ta)
+f(x) => ta.sma(ta.wad - ta.pvt + ta.nvi, 2)
+v0 = bar_index % 3 == 0 ? 0 : f(1)
+plot(v0)
+=====
+// v10 d (the variables of ta)
+f(x) => ta.sma(ta.wad - ta.pvt + 1, 2)
+v0 = bar_index % 3 == 0 ? 0 : f(1)
+plot(v0)
+=====
+// v10 e (the variables of ta)
+f(x) => nz(ta.wad - ta.pvt + 1)
+v0 = bar_index % 3 == 0 ? 0 : f(1)
+plot(v0)
+=====
+// v10 g (the variables of ta)
+f(x) => nz(ta.pvt - 1 + 1)
+v0 = bar_index % 3 == 0 ? 0 : f(1)
+plot(v0)
+=====
+// v10 h (the variables of ta)
+f(x) => nz(ta.wad - 1 + 1)
+v0 = bar_index % 3 == 0 ? 0 : f(1)
+plot(v0)
+=====
+// v10 i (the variables of ta)
+v0 = 0.0
+if bar_index % 3 == 0
+    v0 := nz(ta.pvt - 1 + 1)
+plot(v0)
+=====
+// w1 d (collections in fields)
+[a, b] = request.security(syminfo.tickerid, "D", [ta.pvt, ta.vwap * 2])
+plot(a)
+plot(b)
+=====
+// w1 f (collections in fields)
+x = request.security(syminfo.tickerid, "D", ta.vwap[1])
+y = request.security(syminfo.tickerid, "D", ta.pvt - ta.pvt[1])
+plot(x)
+plot(y)
+=====
+// w3 b (collections in fields)
+type I
+    array<float> v
+type T
+    I i
+var u = array.new<T>()
+u.push(T.new())
+plot(u.get(0).i.v.size())
+=====
+// w3 c (collections in fields)
+type I
+    array<float> v
+var u = array.new<I>()
+u.push(I.new())
+plot(u.get(0).v.size())
+=====
+// w3 d (collections in fields)
+type I
+    array<float> v
+var u = array.new<I>()
+u.push(na)
+plot(u.get(0).v.size())
+=====
+// w3 e (collections in fields)
+type I
+    array<float> v
+I u = na
+plot(u.v.size())
+=====
+// w3 f (collections in fields)
+type I
+    array<float> v
+u = I.new()
+u.v.push(3)
+=====
+// w3 h (collections in fields)
+type I
+    array<float> v
+type T
+    I i
+t = T.new()
+plot(t.i.v.size())
+=====
+// w3 i (collections in fields)
+type I
+    array<float> v
+type T
+    I i
+t = T.new(I.new())
+plot(t.i.v.size())
+=====
+// w3 j (collections in fields)
+type I
+    array<float> v
+type T
+    I i
+t = T.new(I.new())
+t.i.v.push(3)
+=====
+// w4 loop local na field (collections in fields)
+type I
+    array<float> v
+var u = array.new<I>()
+u.push(I.new())
+for x in u
+    x.v.push(2)
+=====
+// w4 loop local na field value (collections in fields)
+type I
+    array<float> v
+var u = array.new<I>()
+u.push(I.new())
+t = 0
+for x in u
+    t += x.v.size()
+plot(t)
+=====
+// w4 loop local ok (collections in fields)
+type I
+    array<float> v
+var u = array.new<I>()
+u.push(I.new(array.from(1.0)))
+t = 0
+for x in u
+    x.v.push(2)
+    t += x.v.size()
+for [k, x] in u
+    x.v.set(5, 1)
+plot(t)
+=====
+// w4 iife local (collections in fields)
+type I
+    array<float> v
+u = array.from(I.new(array.from(1.0)))
+t = switch
+    close > 0 =>
+        x = u.get(0)
+        x.v.push(3)
+        x.v.size()
+    => 0
+plot(t)
+=====
+// w4 iife local na (collections in fields)
+type I
+    array<float> v
+u = array.from(I.new())
+t = switch
+    close > 0 =>
+        x = u.get(0)
+        x.v.push(3)
+        x.v.size()
+    => 0
+plot(t)
+=====
+// w4 function param (collections in fields)
+type I
+    array<float> v
+f(I x) =>
+    x.v.push(3)
+    x.v.size()
+g(x) =>
+    x.v.push(3)
+    x.v.size()
+u = I.new(array.from(1.0))
+plot(f(u))
+plot(g(u))
+=====
+// w4 function param na (collections in fields)
+type I
+    array<float> v
+f(I x) =>
+    x.v.push(3)
+    x.v.size()
+u = I.new()
+plot(f(u))
+=====
+// w4 set error via element (collections in fields)
+type I
+    array<float> v
+var u = array.new<I>()
+u.push(I.new(array.from(1.0)))
+u.get(0).v.set(9, 1)
+=====
+// w4 first error via element (collections in fields)
+type I
+    array<float> v
+var u = array.new<I>()
+u.push(I.new(array.new<float>()))
+plot(u.get(0).v.first())
+=====
+// w4 function result (collections in fields)
+type I
+    array<float> v
+f() => I.new(array.from(close, open))
+plot(f().v.size())
+plot(f().v.get(1))
+f().v.push(1)
+=====
+// w4 function result na (collections in fields)
+type I
+    array<float> v
+f() => I.new()
+plot(f().v.size())
+=====
+// w5 method this (collections in fields)
+type I
+    array<float> v
+method m(I this) =>
+    this.v.push(3)
+    this.v.size()
+u = I.new()
+plot(u.m())
+=====
+// w5 method this other param (collections in fields)
+type I
+    array<float> v
+method m(I this, I o, p) =>
+    this.v.push(3)
+    o.v.push(3)
+    p.v.push(3)
+    this.v.size()
+u = I.new(array.from(1.0))
+plot(u.m(u, u))
+=====
+// w5 overloads (collections in fields)
+type I
+    array<float> v
+type J
+    array<float> v
+f(I x) => x.v.size()
+f(J x) => x.v.size() + 10
+plot(f(I.new(array.from(1.0))))
+plot(f(J.new(array.from(1.0))))
+=====
+// w5 overloads na (collections in fields)
+type I
+    array<float> v
+type J
+    array<float> v
+f(I x) => x.v.size()
+f(J x) => x.v.size() + 10
+plot(f(J.new()))
+=====
+// w5 method overloads na (collections in fields)
+type I
+    array<float> v
+type J
+    array<float> v
+method f(I x) => x.v.size()
+method f(J x) => x.v.size() + 10
+plot(J.new().f())
+=====
+// w5 typed iife local (collections in fields)
+type I
+    array<float> v
+u = array.from(I.new())
+t = switch
+    close > 0 =>
+        I x = u.get(0)
+        x.v.size()
+    => 0
+plot(t)
+=====
+// w5 name shared (collections in fields)
+type I
+    array<float> v
+u = array.from(I.new())
+f(x) => x.v.size()
+x = I.new()
+plot(nz(f(u.get(0)), 7))
+=====
+// w5 name shared 2 (collections in fields)
+type I
+    array<float> v
+u = array.from(I.new())
+f(I x) => x.v.size()
+g(x) => x.v.size()
+plot(nz(g(u.get(0)), 7))
+=====
+// w5 map field in loop (collections in fields)
+type I
+    map<string, float> v
+u = array.from(I.new())
+t = 0
+for x in u
+    t += x.v.size()
+plot(t)
+=====
+// w5 matrix field in param (collections in fields)
+type I
+    matrix<float> v
+f(I x) => x.v.rows()
+g(x) => x.v.rows()
+plot(nz(g(I.new()), 7))
+plot(f(I.new()))
+=====
+// w5 map field in param (collections in fields)
+type I
+    map<string, float> v
+f(I x) => x.v.size()
+g(x) => x.v.size()
+plot(nz(g(I.new()), 7))
+plot(f(I.new()))
+=====
+// w5 explicit na field in loop (collections in fields)
+type I
+    array<float> v
+u = array.from(I.new(na))
+t = 0
+for x in u
+    t += x.v.size()
+plot(t)
+=====
+// w6 a (collections in fields)
+type J
+    array<float> v
+method f(J x) => x.v.size() + 10
+plot(J.new().f())
+=====
+// w6 b (collections in fields)
+type J
+    array<float> v
+method f(J x) => x.v.size() + 10
+j = J.new()
+plot(j.f())
+=====
+// w6 c (collections in fields)
+type I
+    array<float> v
+type J
+    array<float> v
+method f(I x) => x.v.size()
+method f(J x) => x.v.size() + 10
+j = J.new()
+plot(j.f())
+=====
+// w6 d (collections in fields)
+type I
+    float v
+type J
+    float v
+method f(I x) => x.v + array.get(array.new<float>(), 1)
+method f(J x) => x.v + array.first(array.new<float>())
+plot(J.new().f())
+=====
+// w6 e (collections in fields)
+type I
+    float v
+type J
+    float v
+method f(I x) => x.v + array.get(array.new<float>(), 1)
+method f(J x) => x.v + array.first(array.new<float>())
+j = J.new()
+plot(j.f())
+=====
+// w6 f (collections in fields)
+type J
+    float v
+method f(J x) => x.v + array.first(array.new<float>())
+plot(J.new().f())
+j = J.new()
+plot(j.f())
+=====
+// w7 a (collections in fields)
+type J
+    float v
+method f(x, y) => array.first(array.new<float>()) + y
+j = J.new()
+z = 3
+plot(j.f(1))
+plot(z.f("a") == "a" ? 1 : 0)
+=====
+// w7 b (collections in fields)
+type I
+    float v
+type J
+    float v
+method f(I x) => x.v + array.get(array.new<float>(), 1)
+method f(J x) => x.v + array.first(array.new<float>())
+g(J k) => k.f()
+j = J.new()
+plot(g(j))
+=====
+// w7 c (collections in fields)
+type J
+    float v
+method f(J x, float y) => x.v + array.first(array.new<float>())
+method f(J x, string y) => x.v + array.get(array.new<float>(), 1)
+j = J.new()
+plot(j.f(1.0))
+=====
+// w7 d (collections in fields)
+method f(float x) => x + array.first(array.new<float>())
+method f(string x) => array.first(array.new<string>())
+plot(close.f())
+=====
+// w7 e (collections in fields)
+method f(float x) => x + array.first(array.new<float>())
+plot(close.f())
+=====
+// w7 f (collections in fields)
+method f(array<float> x) => array.first(x)
+method f(array<string> x) => array.first(x)
+a = array.new<float>()
+plot(a.f())
+=====
+// w7 g (collections in fields)
+type J
+    float v
+method f(J x, y) => array.first(array.new<float>()) + y
+j = J.new()
+plot(j.f(1))
+plot(j.f("a") == "a" ? 1 : 0)
+=====
+// w7 h (collections in fields)
+f(y) => array.first(array.new<float>()) + y
+plot(f(1))
+plot(f("a") == "a" ? 1 : 0)
+=====
+// w7 i (collections in fields)
+type J
+    float v
+method f(J x, y) => str.tostring(array.first(array.new<float>())) + str.tostring(y)
+j = J.new()
+log.info(j.f(1))
+log.info(j.f("a"))
+=====
+// x2 c (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = close + 1
+        k = 3
+        array.new<float>(size = k, initial_value = q).size() + nz(q)
+    => 0
+plot(s)
+=====
+// x2 e (named arguments and var)
+f(x, y) => x + y
+s = switch
+    bar_index > 2 =>
+        q = close + 1
+        f(x = q, y = 1) + str.length(str.substring(source = "abc", begin_pos = 0, end_pos = int(q) % 2)) + math.pow(base = q, exponent = 1)
+    => 0
+plot(s)
+=====
+// x2 h (named arguments and var)
+f() =>
+    for i = 0 to 2
+        label.new(bar_index, i, text = str.tostring(i), style = label.style_none)
+        line.new(x1 = bar_index, y1 = i, x2 = bar_index + 1, y2 = i + 1)
+    1
+f()
+for j = 0 to 1
+    q = j * 2
+    label.new(x = bar_index, y = q, text = "a" + str.tostring(q))
+    label.new(x = bar_index, y = j, text = "a" + str.tostring(q))
+for x in array.from(1, 2)
+    label.new(x = bar_index, y = x)
+=====
+// x3 format_time (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = time
+        str.length(str.format_time(time = q, format = "yyyy"))
+    => 0
+plot(s)
+=====
+// x3 tostring (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = close
+        str.length(str.tostring(value = q, format = "0.00"))
+    => 0
+plot(s)
+=====
+// x3 replace (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = "ab"
+        str.length(str.replace(source = q, target = "a", replacement = "bbb"))
+    => 0
+plot(s)
+=====
+// x3 color (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = 40
+        color.t(color.new(color = color.red, transp = q))
+    => 0
+plot(s)
+=====
+// x3 rgb (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = 40
+        color.r(color.rgb(red = q, green = 1, blue = 2))
+    => 0
+plot(s)
+=====
+// x3 ticker (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = "TWSE:2330"
+        str.length(ticker.heikinashi(symbol = q))
+    => 0
+plot(s)
+=====
+// x3 nz (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = close
+        nz(source = q, replacement = 1)
+    => 0
+plot(s)
+=====
+// x3 na (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = close
+        na(x = q) ? 1 : 2
+    => 0
+plot(s)
+=====
+// x3 int (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = close
+        int(x = q)
+    => 0
+plot(s)
+=====
+// x3 sma (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = close + 1
+        nz(ta.sma(source = q, length = 2))
+    => 0
+plot(s)
+=====
+// x3 sma2 (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = 3
+        nz(ta.sma(source = close, length = q))
+    => 0
+plot(s)
+=====
+// x3 matrixnew (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = 3
+        matrix.new<float>(rows = q, columns = 2, initial_value = 1).rows()
+    => 0
+plot(s)
+=====
+// x3 arraynew (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = 3
+        array.new_float(size = q, initial_value = 1).size()
+    => 0
+plot(s)
+=====
+// x3 round (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = close
+        math.round(number = q, precision = 1)
+    => 0
+plot(s)
+=====
+// x3 user (named arguments and var)
+f(a, b) => a + b * 2
+s = switch
+    bar_index > 2 =>
+        q = close
+        f(b = q, a = 1)
+    => 0
+plot(s)
+=====
+// x3 runtime (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = "err"
+        runtime.error(message = q)
+        na
+    => 0
+plot(s)
+=====
+// x3 change (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = 3
+        nz(ta.change(source = close, length = q))
+    => 0
+plot(s)
+=====
+// x3 tfin (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = "1W"
+        timeframe.in_seconds(timeframe = q)
+    => 0
+plot(s)
+=====
+// x3 req (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = close
+        nz(request.security(symbol = syminfo.tickerid, timeframe = "D", expression = q))
+    => 0
+plot(s)
+=====
+// x3 req2 (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = "D"
+        nz(request.security(symbol = syminfo.tickerid, timeframe = q, expression = close))
+    => 0
+plot(s)
+=====
+// x3 cast (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        q = close
+        float(x = q)
+    => 0
+plot(s)
+=====
+// x4 polyline and fill (named arguments and var)
+s = switch
+    bar_index > 2 =>
+        a = line.new(bar_index, 1, bar_index + 1, 2)
+        b = line.new(bar_index, 1, bar_index + 1, 2)
+        c = color.new(color.red, 20)
+        f = linefill.new(line1 = a, line2 = b, color = c)
+        ps = array.from(chart.point.now(1), chart.point.now(3))
+        p = polyline.new(points = ps, line_color = c)
+        a.get_price(x = bar_index)
+    => 0
+plot(s)
+=====
+// x4 function names (named arguments and var)
+g(line a, float b) => a.get_y1() + b
+s = switch
+    bar_index > 2 =>
+        a = line.new(bar_index, 1, bar_index + 1, 2)
+        k = close + 1
+        g(a = a, b = k)
+    => 0
+plot(s)
+=====
+// x4 in function (named arguments and var)
+f() =>
+    switch
+        bar_index > 2 =>
+            q = "abc" + str.tostring(close)
+            label.new(bar_index, close, q)
+            label.new(bar_index, close, text = q + "")
+            1
+        => 0
+plot(f())
+=====
+// x5 ternary (named arguments and var)
+var b = close > 0 ? line.new(bar_index, 1, bar_index + 1, 3) : na
+plot(b.get_y1())
+=====
+// x5 object (named arguments and var)
+type T
+    line l
+    float v
+var t = T.new(line.new(bar_index, 7, bar_index, 8), 1)
+plot(t.l.get_y1())
+=====
+// x5 object 2 (named arguments and var)
+type T
+    line l
+    float v
+var t = T.new(line.new(bar_index, 7, bar_index, 8), 1)
+t.l.set_y1(3)
+line.set_y2(t.l, 4)
+plot(t.v)
+=====
+// x5 function (named arguments and var)
+f() => line.new(bar_index, 7, bar_index, 8)
+var l = f()
+plot(l.get_y1())
+plot(line.all.size())
+=====
+// x5 array function (named arguments and var)
+f() => line.new(bar_index, 7, bar_index, 8)
+var l = array.from(f())
+plot(l.get(0).get_y1())
+plot(line.all.size())
+=====
+// x5 linefill (named arguments and var)
+var l = linefill.new(line.new(bar_index, 7, bar_index, 8), line.new(bar_index, 7, bar_index, 8), color.red)
+plot(line.all.size())
+plot(linefill.all.size())
+plot(l.get_line1().get_y1())
+=====
+// x6 object (named arguments and var)
+type T
+    line l
+    float v
+    label b
+f() => 
+    var n = 0
+    n += 1
+    n
+var t = T.new(line.new(bar_index, f(), bar_index, 8), f(), label.new(bar_index, f()))
+if bar_index == 2
+    t := T.new(line.new(bar_index, f(), bar_index, 8), f())
+plot(t.l.get_y1() * 100 + t.v)
+plot(line.all.size() + label.all.size() * 10)
+u = T.new(line.new(bar_index, f(), bar_index, 8), f())
+plot(u.l.get_y1() * 100 + u.v)
+var w = linefill.new(line.new(bar_index, f(), bar_index, 8), t.l, color.red)
+plot(w.get_line1().get_y1())
+log.info(str.tostring(t.b.get_y()) + str.tostring(na(t.b)))
+w.get_line2().set_y1(4)
+var k = array.new<T>()
+k.push(T.new(line.new(bar_index, 5, bar_index, 6), 1))
+plot(k.last().l.get_y1())
+=====
+// y1 a (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+var s = 0.0
+q = Q.new()
+if bar_index > 0
+    s += nz(q[1].x.rows(), 5)
+    s += nz(q[1].v.size(), 5)
+    s += q[1].v.size()
+    s += math.max(q[1].v.size(), 2)
+    s += na(q[1].v) ? 1 : 2
+plot(s)
+plot(bar_index > 0 ? nz(q[1].v.size(), 5) : 2)
+=====
+// y1 b (loops assigned, past fields)
+s = 0.0
+v = 0.0
+v := for i = 0 to 2
+    close[i]
+plot(v)
+=====
+// y1 c (loops assigned, past fields)
+f(p) =>
+    switch p
+        1 =>
+            for i = 0 to 2
+                close[i]
+        => 4.0
+v = f(bar_index % 3)
+plot(v)
+=====
+// y1 d (loops assigned, past fields)
+f(p) =>
+    for i = 0 to 2
+        close[i]
+v = f(bar_index % 3)
+plot(v)
+=====
+// y1 e (loops assigned, past fields)
+v = if close > 0
+    for i = 0 to 2
+        close[i]
+plot(v)
+=====
+// y2 nz (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += nz(q[1].x.rows(), 5)
+plot(s)
+=====
+// y2 nz-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = nz(q[1].x.rows(), 5)
+plot(s2)
+=====
+// y2 plain (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += q[1].v.size()
+plot(s)
+=====
+// y2 plain-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = q[1].v.size()
+plot(s2)
+=====
+// y2 max (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += math.max(q[1].v.size(), 2)
+plot(s)
+=====
+// y2 max-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = math.max(q[1].v.size(), 2)
+plot(s2)
+=====
+// y2 na (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += na(q[1].v) ? 1 : 2
+plot(s)
+=====
+// y2 na-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = na(q[1].v) ? 1 : 2
+plot(s2)
+=====
+// y2 nzfield (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += nz(q[1].z)
+plot(s)
+=====
+// y2 nzfield-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = nz(q[1].z)
+plot(s2)
+=====
+// y2 maxop (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += math.max(q[1].v.size() + 1, 2)
+plot(s)
+=====
+// y2 maxop-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = math.max(q[1].v.size() + 1, 2)
+plot(s2)
+=====
+// y2 maxfieldop (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += math.max(q[1].z + 1, 2)
+plot(s)
+=====
+// y2 maxfieldop-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = math.max(q[1].z + 1, 2)
+plot(s2)
+=====
+// y2 user (loops assigned, past fields)
+f(x) => x + 1
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += f(q[1].v.size())
+plot(s)
+=====
+// y2 user-top (loops assigned, past fields)
+f(x) => x + 1
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = f(q[1].v.size())
+plot(s2)
+=====
+// y2 userop (loops assigned, past fields)
+f(x) => x + 1
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += f(q[1].v.size() * 2)
+plot(s)
+=====
+// y2 userop-top (loops assigned, past fields)
+f(x) => x + 1
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = f(q[1].v.size() * 2)
+plot(s2)
+=====
+// y2 method (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    a.push(q[1].v.size())
+plot(s)
+=====
+// y2 method-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+a.push(q[1].v.size())
+plot(s)
+=====
+// y2 tern (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += nz(close > open ? q[1].v.size() : 1)
+plot(s)
+=====
+// y2 tern-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = nz(close > open ? q[1].v.size() : 1)
+plot(s2)
+=====
+// y2 ta (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += nz(ta.sma(q[1].v.size(), 2))
+plot(s)
+=====
+// y2 ta-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = nz(ta.sma(q[1].v.size(), 2))
+plot(s2)
+=====
+// y2 taop (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += nz(ta.sma(q[1].v.size() + 1, 2))
+plot(s)
+=====
+// y2 taop-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = nz(ta.sma(q[1].v.size() + 1, 2))
+plot(s2)
+=====
+// y2 log (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    log.info(str.tostring(q[1].v.size()))
+plot(s)
+=====
+// y2 log-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+log.info(str.tostring(q[1].v.size()))
+plot(s)
+=====
+// y2 get (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += nz(q[1].v.get(0)) + nz(q[1].v.get(1) + 1)
+plot(s)
+=====
+// y2 get-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = nz(q[1].v.get(0)) + nz(q[1].v.get(1) + 1)
+plot(s2)
+=====
+// y2 first (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += nz(q[1].v.first())
+plot(s)
+=====
+// y2 first-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = nz(q[1].v.first())
+plot(s2)
+=====
+// y2 unary (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += nz(-q[1].v.size())
+plot(s)
+=====
+// y2 unary-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = nz(-q[1].v.size())
+plot(s2)
+=====
+// y2 not (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += (not na(q[1].v) and q[1].v.size() > 0) ? 1 : 2
+plot(s)
+=====
+// y2 not-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = (not na(q[1].v) and q[1].v.size() > 0) ? 1 : 2
+plot(s2)
+=====
+// y2 if (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    if q[1].v.size() > 0
+        s += 1
+plot(s)
+=====
+// y2 if-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+if q[1].v.size() > 0
+    s2 = 1
+plot(s)
+=====
+// y2 label (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    s += nz(q[1].l.get_x(), 4)
+plot(s)
+=====
+// y2 label-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+s2 = nz(q[1].l.get_x(), 4)
+plot(s2)
+=====
+// y2 new (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    w = Q.new(q[1].v)
+    s += w.v.size()
+plot(s)
+=====
+// y2 new-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+w = Q.new(q[1].v)
+s2 = w.v.size()
+plot(s2)
+=====
+// y2 newm (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    w = Q.new(z = q[1].v.size())
+    s += w.z
+plot(s)
+=====
+// y2 newm-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+w = Q.new(z = q[1].v.size())
+s2 = w.z
+plot(s2)
+=====
+// y2 array (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index > 0
+    w = array.from(q[1].v.size(), q[1].v.size() + 1)
+    s += w.sum()
+plot(s)
+=====
+// y2 array-top (loops assigned, past fields)
+type Q
+    array<float> v
+    matrix<float> x
+    float z
+    label l
+var s = 0.0
+q = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)
+a = array.new<float>()
+if bar_index < 0
+    s := 1
+w = array.from(q[1].v.size(), q[1].v.size() + 1)
+s2 = w.sum()
+plot(s2)
+=====
+// y3 a (loops assigned, past fields)
+v = switch
+    close > 0 =>
+        t = 0.0
+        for i = 0 to 2
+            t := close[i]
+        t
+plot(v)
+=====
+// y3 b (loops assigned, past fields)
+v = switch
+    close > 0 =>
+        t = 0.0
+        for i = 0 to 2
+            t += nz(close[i])
+        t
+plot(v)
+=====
+// y3 c (loops assigned, past fields)
+v = switch
+    close > 0 =>
+        for i = 0 to 2
+            nz(close[i])
+plot(v)
+=====
+// y3 d (loops assigned, past fields)
+v = switch
+    close > 0 =>
+        for i = 0 to 2
+            close[i] + 1
+plot(v)
+=====
+// y3 f (loops assigned, past fields)
+x = close * 2
+v = switch
+    close > 0 =>
+        for i = 0 to 2
+            x[i]
+plot(v)
+=====
+// y3 g (loops assigned, past fields)
+x = close * 2
+v = switch
+    close > 0 =>
+        for i = 0 to 2
+            (x + 1)[i]
+plot(v)
+=====
+// y4 a (loops assigned, past fields)
+v = 0.0
+v := for i = 0 to 2
+    nz(close[i])
+plot(v)
+=====
+// y4 b (loops assigned, past fields)
+v = 0.0
+x = close * 2
+v := for i = 0 to 2
+    q = i + 1
+    x[i] + nz(x[q])
+plot(v)
+=====
+// y4 c (loops assigned, past fields)
+v = 0.0
+x = close * 2
+v := switch
+    close > 0 =>
+        q = bar_index % 2
+        for i = 0 to 2
+            x[i] + nz(x[q])
+plot(v)
+=====
+// y4 d (loops assigned, past fields)
+v = 0.0
+x = close * 2
+v := if close > 0
+    q = bar_index % 2
+    for i = 0 to 2
+        x[i] + nz(x[q])
+plot(v)
+=====
+// y4 e (loops assigned, past fields)
+v = 0.0
+v := while v < 3
+    v += 1
+    close[int(v)]
+plot(v)
+=====
+// y4 f (loops assigned, past fields)
+f(p) =>
+    switch p
+        1 =>
+            q = bar_index % 2
+            for i = 0 to 2
+                close[q] + close[i] + nz(close[q + i])
+        2 =>
+            q = bar_index % 2
+            close[q] + nz(close[q]) + math.max(close[q] + 1, open[q]) + ta.sma(close[q], 2)
+        => 4.0
+v = f(bar_index % 3)
+plot(v)
+=====
+// y4 g (loops assigned, past fields)
+v = switch
+    close > 0 =>
+        q = bar_index % 2
+        close[q] + nz(close[q]) + math.max(close[q] + 1, open[q]) + ta.sma(close[q], 2)
+plot(v)
+=====
+// y5 a (loops assigned, past fields)
+v = 0.0
+x = close * 2
+v := for i = 0 to 2
+    q = i + 1
+    w = close
+    r = switch q
+        1 => open
+        => high
+    w += open
+    label.new(bar_index, q, text = str.tostring(q), color = color.red)
+    label.new(x = bar_index, y = q)
+    e = q > 1 ? w : r
+    x[i] + nz(x[q]) + w[1] + e + r
+plot(v)
+=====
+// y5 b (loops assigned, past fields)
+v = 0.0
+v := for i = 0 to 2
+    q = i + 1
+    if q > 2
+        z = q
+        close[z]
+    else
+        close
+plot(v)
+=====
+// y5 c (loops assigned, past fields)
+v = 0.0
+v := for i = 0 to 2
+    close
+plot(v)
+=====
+// y5 d (loops assigned, past fields)
+f() =>
+    v = 0.0
+    v := for i = 0 to 2
+        q = i % 2
+        close[q]
+    v
+plot(f())
+=====
+// y5 e (loops assigned, past fields)
+v = 0.0
+if close > 0
+    v := for i = 0 to 2
+        q = i % 2
+        close[q]
+plot(v)
+=====
+// y5 f (loops assigned, past fields)
+v = 0.0
+z = switch
+    close > 0 =>
+        k = 1.0
+        k := for i = 0 to 2
+            q = i % 2
+            close[q]
+        k
+plot(z)
+=====
+// y5 names of an entries loop lead nowhere (R40) (loops assigned, past fields)
+g_4(y) =>
+    request.security("TWSE:2317", "60", close) + y
+r_3 = g_4(1)
+a_6 = request.security_lower_tf(syminfo.tickerid, "60", high)
+var float a_6m = na
+if not na(a_6)
+    for [i, x] in a_6
+        a_6m := 1 + x * i
+f_9(x) => x + 1
+v_10 = f_9(close)
+a_11 = request.security_lower_tf("TWSE:2317", "15", v_10)
+plot(a_6m)
+plot(a_11.size())
+=====
+// y5 a push through an element is no write of a collection (loops assigned, past fields)
+type Q
+    array<float> v
+r1() =>
+    t = 0.0
+    c2 = array.from(Q.new(array.from(1.0)))
+    for x in c2
+        x.v.push(open)
+        t += x.v.size()
+    t
+plot(request.security("TWSE:2330", "1D", r1()))
+=====
+// y5 structure of a request with drawings around (loops assigned, past fields)
+[h1, l1] = request.security(syminfo.tickerid, "60", [ta.highest(high, 3), ta.lowest(low, 3)])
+var box b = na
+if ta.change(h1) != 0
+    b.delete()
+    b := box.new(bar_index - 1, h1, bar_index, l1)
+plot(b.get_top())
+f(tf) => request.security(syminfo.tickerid, tf, ta.vwap * 2)
+plot(f("60"))
+plot(request.security(syminfo.tickerid, "60", array.from(close, open).slice(0, 1).first()))
+=====
+// y5 a parameter named like a global from a request (R51) (loops assigned, past fields)
+a_10 = request.security(ticker.modify(syminfo.tickerid, adjustment = adjustment.splits), "1W", close)
+a_12(x) =>
+    q = request.security("TWSE:2317", "60", x)
+    q
+x = request.security("", "D", 1.5)
+b = array.from(1.0, 2.0).get(a_10 > 0 ? 0 : 1)
+plot(b)
+plot(a_12(1.0))
+plot(x)
+=====
+// z1 draw in requested function (whole scripts and what is far)
+f(x) =>
+    l = line.new(bar_index, x, bar_index + 1, x)
+    l.set_y1(3)
+    nz(l.get_y1(), 7) + x
+plot(f(close))
+=====
+// z1 requested value drawn (whole scripts and what is far)
+[h, l, t] = request.security(syminfo.tickerid, "D", [high[1], low[1], time], lookahead = barmerge.lookahead_on)
+var box b = na
+if ta.change(t) != 0
+    b := box.new(bar_index, h, bar_index + 1, l, border_color = color.red, bgcolor = color.new(color.red, 90))
+else if not na(b)
+    b.set_right(bar_index)
+    b.set_top(math.max(b.get_top(), high))
+plot(na(b) ? na : b.get_top() - b.get_bottom())
+=====
+// z1 requested, last bar (whole scripts and what is far)
+r = request.security(syminfo.tickerid, "W", ta.highest(high, 3))
+if barstate.islast
+    var line l = line.new(bar_index - 5, r, bar_index, r, extend = extend.right)
+    l.set_xy1(bar_index - 5, r)
+    label.new(bar_index, r, "R " + str.tostring(r, "#.##"), style = label.style_label_left)
+plot(r)
+=====
+// z1 unused drawings (whole scripts and what is far)
+var line l = line.new(bar_index, 1, bar_index, 2)
+var a = array.new<box>()
+b = box.new(bar_index, 2, bar_index + 1, 1)
+c = label.new(bar_index, 1)
+f() => line.new(bar_index, 7, bar_index, 8)
+d = f()
+var e = f()
+x = close > open ? line.new(bar_index, 3, bar_index, 4) : na
+plot(line.all.size() + box.all.size() * 100 + label.all.size() * 10000)
+=====
+// z1 fvg (whole scripts and what is far)
+type fvg
+    box area
+    float top
+    float bottom
+    bool filled = false
+var gaps = array.new<fvg>()
+if bar_index > 1 and low > high[2] * 0.99
+    gaps.push(fvg.new(box.new(bar_index - 2, low, bar_index + 3, high[2], bgcolor = color.new(color.green, 80)), low, high[2]))
+if gaps.size() > 0
+    for i = gaps.size() - 1 to 0
+        g = gaps.get(i)
+        if low < g.bottom
+            g.filled := true
+            g.area.set_bgcolor(color.new(color.gray, 90))
+            g.area.set_right(bar_index)
+            gaps.remove(i)
+        else
+            g.area.set_right(bar_index + 3)
+if gaps.size() > 4
+    gaps.shift().area.delete()
+plot(gaps.size())
+plot(box.all.size())
+=====
+// z1 pivots (whole scripts and what is far)
+ph = ta.pivothigh(high, 2, 2)
+pl = ta.pivotlow(low, 2, 2)
+var points = array.new<chart.point>()
+if not na(ph)
+    points.push(chart.point.from_index(bar_index - 2, ph))
+if not na(pl)
+    points.push(chart.point.from_index(bar_index - 2, pl))
+if points.size() > 5
+    points.shift()
+var polyline p = na
+if barstate.islast
+    p.delete()
+    p := polyline.new(points, line_color = color.blue, line_width = 2)
+var line[] lines = array.new_line()
+if points.size() > 1
+    a = points.get(points.size() - 2)
+    b = points.last()
+    lines.push(line.new(a, b, color = a.price < b.price ? color.green : color.red))
+while lines.size() > 3
+    line.delete(lines.shift())
+plot(lines.size())
+plot(points.size() > 0 ? points.last().price : na)
+=====
+// z1 channel (whole scripts and what is far)
+length = 5
+var line upper = line.new(na, na, na, na, color = color.red)
+var line lower = line.new(na, na, na, na, color = color.green)
+var linefill lf = linefill.new(upper, lower, color.new(color.blue, 90))
+hh = ta.highest(length)
+ll = ta.lowest(length)
+upper.set_xy1(bar_index - length + 1, hh)
+upper.set_xy2(bar_index, hh)
+lower.set_xy1(math.max(bar_index - length + 1, 0), ll)
+lower.set_xy2(bar_index, ll)
+if bar_index % 4 == 0
+    lf.set_color(color.new(close > open ? color.green : color.red, 85))
+plot(upper.get_price(bar_index - 1) - lower.get_price(bar_index))
+=====
+// z1 dashboard (whole scripts and what is far)
+var table t = table.new(position.top_right, 3, 4, border_width = 1)
+rows = array.from("RSI", "ATR", "VOL")
+vals = array.from(ta.rsi(close, 5), ta.atr(5), volume / 1000)
+if barstate.islast
+    t.cell(0, 0, "Name", bgcolor = color.gray)
+    t.cell(1, 0, "Value", bgcolor = color.gray)
+    for [i, r] in rows
+        t.cell(0, i + 1, r)
+        t.cell(1, i + 1, str.tostring(vals.get(i), format.mintick), text_color = vals.get(i) > 50 ? color.lime : color.white)
+plot(vals.get(0))
+=====
+// z1 line history (whole scripts and what is far)
+l = line.new(bar_index, low, bar_index, high)
+if bar_index > 3
+    prev = l[2]
+    prev.set_color(color.red)
+    line.set_width(l[1], 4)
+    if (l[3]).get_y2() > high
+        (l[3]).delete()
+plot(nz(line.get_y1(l[1])))
+plot(line.all.size())
+=====
+// z1 method on type (whole scripts and what is far)
+type Zone
+    line a
+    line b
+    label c
+method shift(Zone this, float by) =>
+    this.a.set_y1(this.a.get_y1() + by)
+    this.a.set_y2(this.a.get_y2() + by)
+    this.b.set_xy2(bar_index, this.a.get_y1())
+    this.c.set_text(str.tostring(this.a.get_y1()))
+    this
+method size(Zone this) => this.a.get_y1() - this.b.get_y1()
+var z = Zone.new(line.new(bar_index, close, bar_index + 1, close), line.new(bar_index, open, bar_index + 1, open), label.new(bar_index, high, "z"))
+z.shift(1).shift(0.5)
+w = z.copy()
+w.a := line.copy(z.a)
+w.a.set_y1(0)
+plot(z.size())
+plot(w.size())
+log.info(z.c.get_text())
+=====
+// z2 while history of a loop counter (whole scripts and what is far)
+i = 0
+while i < 5 and close[i] >= close
+    i += 1
+plot(i)
+=====
+// z2 for by with drawings all (whole scripts and what is far)
+for i = 0 to 3
+    line.new(bar_index, i, bar_index + 1, i)
+for l in line.all
+    if l.get_y1() == 2
+        l.delete()
+plot(line.all.size())
+if line.all.size() > 0
+    for i = line.all.size() - 1 to 0
+        line.delete(line.all.get(i))
+plot(line.all.size())
+=====
+// z2 array of labels sorted by nothing (whole scripts and what is far)
+var a = array.new<label>()
+a.push(label.new(bar_index, close, str.tostring(close)))
+a.reverse()
+b = a.slice(0, 1)
+b.get(0).set_text("first")
+c = array.copy(a)
+c.push(na)
+plot(c.size())
+plot(na(c.last()) ? 1 : 0)
+plot(a.indexof(b.get(0)))
+label.delete(a.size() > 3 ? a.pop() : na)
+=====
+// z2 udt with polyline and table (whole scripts and what is far)
+type P
+    polyline p
+    table t
+    linefill f
+var x = P.new()
+if bar_index % 3 == 0
+    x.p.delete()
+    x.p := polyline.new(array.from(chart.point.now(high), chart.point.now(low)))
+if na(x.t)
+    x.t := table.new(position.bottom_left, 1, 1)
+x.t.cell(0, 0, str.tostring(bar_index))
+if na(x.f)
+    x.f := linefill.new(line.new(bar_index, 1, bar_index, 2), line.new(bar_index, 3, bar_index, 4), color.red)
+x.f.get_line1().set_x2(bar_index)
+plot(na(x.p) ? 1 : 0)
+plot(polyline.all.size())
+=====
+// z2 drawing in ternary call args (whole scripts and what is far)
+f(line l, bool b) =>
+    if b
+        l.set_color(color.red)
+    else
+        l.set_color(color.blue)
+    l
+var l = line.new(bar_index, 1, bar_index, 2)
+m = f(close > open ? l : line.new(bar_index, 3, bar_index, 4), high > high[1])
+plot(m.get_y1())
+=====
+// z2 box text (whole scripts and what is far)
+b = box.new(bar_index, high, bar_index + 1, low, text = "a" + str.tostring(bar_index), text_size = close > open ? size.small : size.large, text_color = close > open ? color.red : na)
+b.set_text(b.get_top() > 100 ? "x" : "")
+b[1].set_text("old")
+if bar_index > 5
+    b[5].delete()
+plot(box.all.size())
+=====
+// z2 labels in map (whole scripts and what is far)
+var m = map.new<int, label>()
+m.put(bar_index % 4, label.new(bar_index, close))
+for [k, v] in m
+    v.set_text(str.tostring(k))
+o = m.remove(2)
+if not na(o)
+    o.delete()
+plot(m.size())
+plot(label.all.size())
+=====
+// z2 tostring of drawings (whole scripts and what is far)
+l = line.new(bar_index, 1, bar_index, 2)
+a = array.from(l)
+log.info(str.tostring(na(l)) + str.tostring(a.size()))
+=====
+// z2 extend both and x swap (whole scripts and what is far)
+l = line.new(bar_index + 3, 1, bar_index, 2, extend = extend.both, style = line.style_arrow_both, width = 3)
+plot(l.get_price(bar_index + 1))
+l.set_extend(extend.none)
+l.set_x1(bar_index)
+plot(l.get_price(bar_index))
+plot(l.get_price(bar_index + 5))
+=====
+// z3 structure (whole scripts and what is far)
+indicator("Structure", overlay = true, max_lines_count = 500, max_labels_count = 500, max_boxes_count = 500, max_bars_back = 500)
+string GRP = "Swing"
+int len = input.int(3, "Length", minval = 1, group = GRP)
+bool showBos = input.bool(true, "Show BOS", group = GRP, inline = "a")
+color bull = input.color(color.teal, "", group = GRP, inline = "a")
+color bear = input.color(#ff5252, "", group = GRP, inline = "a")
+string lblSize = input.string("Small", "Size", options = ["Tiny", "Small", "Normal"])
+type swing
+    float price = na
+    int idx = na
+    bool crossed = false
+type block
+    box b
+    float top
+    float btm
+    bool isBull
+    int born
+getSize(string s) =>
+    switch s
+        "Tiny" => size.tiny
+        "Small" => size.small
+        => size.normal
+method crossedBy(swing this, float src) => not this.crossed and not na(this.price) and src > this.price
+var swing hi = swing.new()
+var swing lo = swing.new()
+var int trend = 0
+var array<block> blocks = array.new<block>()
+ph = ta.pivothigh(len, len)
+pl = ta.pivotlow(len, len)
+if not na(ph)
+    hi.price := ph
+    hi.idx := bar_index - len
+    hi.crossed := false
+if not na(pl)
+    lo.price := pl
+    lo.idx := bar_index[len]
+    lo.crossed := false
+drawLevel(swing s, string txt, color c, bool down) =>
+    line.new(s.idx, s.price, bar_index, s.price, color = c, style = line.style_dashed)
+    label.new(math.round(math.avg(s.idx, bar_index)), s.price, txt, color = color(na), textcolor = c, style = down ? label.style_label_down : label.style_label_up, size = getSize(lblSize))
+findBlock(int from, bool isBull) =>
+    int at = 0
+    float ext = isBull ? high : low
+    for i = 0 to math.min(bar_index - from, 20)
+        if isBull ? low[i] < ext : high[i] > ext
+            ext := isBull ? low[i] : high[i]
+            at := i
+    [at, high[at], low[at]]
+if hi.crossedBy(close)
+    if showBos
+        drawLevel(hi, trend < 0 ? "CHoCH" : "BOS", bull, true)
+    hi.crossed := true
+    trend := 1
+    [at, t, b] = findBlock(hi.idx, true)
+    blocks.push(block.new(box.new(bar_index - at, t, bar_index + 5, b, border_color = na, bgcolor = color.new(bull, 80), extend = extend.none), t, b, true, bar_index))
+if not lo.crossed and close < lo.price
+    if showBos
+        drawLevel(lo, trend > 0 ? "CHoCH" : "BOS", bear, false)
+    lo.crossed := true
+    trend := -1
+    [at, t, b] = findBlock(lo.idx, false)
+    blocks.push(block.new(box.new(bar_index - at, t, bar_index + 5, b, border_color = na, bgcolor = color.new(bear, 80)), t, b, false, bar_index))
+if blocks.size() > 0
+    for i = blocks.size() - 1 to 0
+        bl = blocks.get(i)
+        broken = bl.isBull ? close < bl.btm : close > bl.top
+        if broken or bar_index - bl.born > 15
+            bl.b.delete()
+            blocks.remove(i)
+        else
+            bl.b.set_right(bar_index + 5)
+plot(trend, "Trend")
+plot(blocks.size(), "Blocks")
+plotshape(trend != trend[1] and trend > 0, "Up", shape.triangleup, location.belowbar, bull, size = size.tiny)
+alertcondition(trend != trend[1], "Trend change", "{{ticker}} trend")
+=====
+// z3 supertrend mtf dashboard (whole scripts and what is far)
+indicator("Dash", overlay = true)
+i_src = input.source(close, "Source")
+i_tfs = input.string("60,240,D", "TFs")
+st(float f, int l) =>
+    [s, d] = ta.supertrend(f, l)
+    [s, d < 0]
+ma(string t, float s, int l) =>
+    switch t
+        "SMA" => ta.sma(s, l)
+        "EMA" => ta.ema(s, l)
+        "RMA" => ta.rma(s, l)
+        "WMA" => ta.wma(s, l)
+        => na
+t = input.string("EMA", "MA", options = ["SMA", "EMA", "RMA", "WMA"])
+m = ma(t, i_src, 5)
+[s, up] = st(3, 5)
+bodyTop = math.max(open, close)
+p1 = plot(s, "ST", up ? color.green : color.red, 2, plot.style_linebr)
+p2 = plot(hl2, display = display.none)
+fill(p1, p2, up ? color.new(color.green, 85) : color.new(color.red, 85), "Fill", fillgaps = false)
+var table tb = table.new(position.top_right, 2, 5, bgcolor = color.new(color.black, 20), border_width = 1, frame_color = color.gray, frame_width = 1)
+f_cell(int c, int r, string txt, color bg = na) =>
+    table.cell(tb, c, r, txt, text_color = color.white, text_size = size.small, bgcolor = bg)
+if barstate.islast
+    f_cell(0, 0, "TF")
+    f_cell(1, 0, "State")
+    parts = str.split(i_tfs, ",")
+    for [i, p] in parts
+        f_cell(0, i + 1, p)
+        f_cell(1, i + 1, up ? "▲" : "▼", up ? color.green : color.red)
+plot(m, "MA", color.from_gradient(ta.rsi(close, 5), 30, 70, color.red, color.lime))
+bgcolor(ta.crossover(close, m) ? color.new(color.green, 90) : ta.crossunder(close, m) ? color.new(color.red, 90) : na)
+barcolor(close > s ? color.lime : color.maroon)
+=====
+// z3 volume profile (whole scripts and what is far)
+indicator("VP", overlay = true, max_boxes_count = 100)
+int bars = input.int(10, "Bars")
+int rows = input.int(8, "Rows")
+var box[] boxes = array.new_box()
+var line poc = na
+if barstate.islast and bar_index >= bars
+    float top = ta.highest(high, bars)
+    float btm = ta.lowest(low, bars)
+    float step = (top - btm) / rows
+    vols = array.new_float(rows, 0)
+    for i = 0 to bars - 1
+        for j = 0 to rows - 1
+            lo_ = btm + j * step
+            hi_ = lo_ + step
+            if high[i] >= lo_ and low[i] <= hi_
+                vols.set(j, vols.get(j) + volume[i] * (math.min(high[i], hi_) - math.max(low[i], lo_)) / math.max(high[i] - low[i], syminfo.mintick))
+    float mx = vols.max()
+    int k = vols.indexof(mx)
+    while boxes.size() > 0
+        boxes.pop().delete()
+    for [j, v] in vols
+        int w = int(v / mx * 20)
+        boxes.push(box.new(bar_index + 1, btm + (j + 1) * step, bar_index + 1 + w, btm + j * step, border_color = color.new(color.gray, 50), bgcolor = j == k ? color.new(color.orange, 30) : color.new(color.blue, 60)))
+    line.delete(poc)
+    poc := line.new(bar_index - bars, btm + (k + 0.5) * step, bar_index, btm + (k + 0.5) * step, color = color.orange, width = 2)
+    log.info(str.format("{0,number,#.##} {1}", mx, k))
+plot(na(poc) ? na : poc.get_y1())
+=====
+// z3 regression channel (whole scripts and what is far)
+indicator("LR", overlay = true)
+length = input(10)
+calcSlope(source, length) =>
+    max_bars_back(source, 100)
+    if not barstate.islast or length <= 1
+        [float(na), float(na), float(na)]
+    else
+        sumX = 0.0
+        sumY = 0.0
+        sumXSqr = 0.0
+        sumXY = 0.0
+        for i = 0 to length - 1 by 1
+            val = source[i]
+            per = i + 1.0
+            sumX += per
+            sumY += val
+            sumXSqr += per * per
+            sumXY += val * per
+        slope = (length * sumXY - sumX * sumY) / (length * sumXSqr - sumX * sumX)
+        average = sumY / length
+        intercept = average - slope * sumX / length + slope
+        [slope, average, intercept]
+[s, a, i] = calcSlope(close, length)
+startPrice = i + s * (length - 1)
+endPrice = i
+var line baseLine = na
+if na(baseLine) and not na(startPrice)
+    baseLine := line.new(bar_index - length + 1, startPrice, bar_index, endPrice, width = 1, extend = extend.right, color = color.new(color.red, 0))
+else
+    line.set_xy1(baseLine, bar_index - length + 1, startPrice)
+    line.set_xy2(baseLine, bar_index, endPrice)
+plot(s)
+plot(line.get_y2(baseLine))
+=====
+// z3 sessions and htf candles (whole scripts and what is far)
+indicator("HTF", overlay = true)
+[o, h, l, c, tt] = request.security(syminfo.tickerid, "D", [open, high, low, close, time], lookahead = barmerge.lookahead_on)
+isNew = timeframe.change("D")
+var box body = na
+var line wick = na
+var label[] tags = array.new<label>()
+if isNew
+    body := box.new(bar_index, math.max(o, c), bar_index + 1, math.min(o, c), bgcolor = c > o ? color.new(color.green, 70) : color.new(color.red, 70), border_width = 0)
+    wick := line.new(bar_index, h, bar_index, l, color = color.gray)
+    tags.push(label.new(bar_index, h, str.format_time(tt, "MM/dd"), yloc = yloc.price, style = label.style_none, textcolor = color.gray, size = size.tiny, tooltip = str.tostring(c - o, "+#.##;-#.##")))
+else if not na(body)
+    body.set_right(bar_index)
+    int mid = int(math.avg(body.get_left(), bar_index))
+    wick.set_x1(mid), wick.set_x2(mid)
+if tags.size() > 3
+    label.delete(tags.shift())
+plot(isNew ? 1 : 0)
+plotchar(isNew, "New", "▲", location.top, size = size.tiny)
+plot(o), plot(h), plot(l), plot(c)
+=====
+// z3 kernel and matrix (whole scripts and what is far)
+indicator("Poly")
+int n = input.int(6)
+int deg = 2
+fit(float src, int n) =>
+    var matrix<float> x = matrix.new<float>(n, deg + 1, 1)
+    if barstate.isfirst
+        for r = 0 to n - 1
+            for d = 0 to deg
+                x.set(r, d, math.pow(r, d))
+    y = matrix.new<float>(n, 1)
+    for r = 0 to n - 1
+        y.set(r, 0, nz(src[n - 1 - r], src))
+    xt = x.transpose()
+    b = matrix.mult(matrix.mult(matrix.inv(matrix.mult(xt, x)), xt), y)
+    float out = 0
+    for d = 0 to deg
+        out += b.get(d, 0) * math.pow(n - 1, d)
+    [out, matrix.pinv(x).get(0, 0)]
+[v, w] = fit(close, n)
+plot(v, color = v > v[1] ? color.green : color.red, linewidth = 2)
+plot(w)
+hline(0, "Zero", color.gray, hline.style_dotted)
+=====
+// z4 smart loops (whole scripts and what is far)
+indicator("a", overlay = true, max_labels_count = 20)
+zz(int n) =>
+    var float[] px = array.new_float()
+    var int[] ix = array.new_int()
+    ph = ta.highestbars(high, n) == 0 ? high : na
+    pl = ta.lowestbars(low, n) == 0 ? low : na
+    var int dir = 0
+    dir := not na(ph) and na(pl) ? 1 : not na(pl) and na(ph) ? -1 : dir
+    bool chg = ta.change(dir) != 0
+    if not na(ph) or not na(pl)
+        float v = dir == 1 ? ph : pl
+        if chg or px.size() == 0
+            px.unshift(v)
+            ix.unshift(bar_index)
+        else if (dir == 1 and v > px.get(0)) or (dir == -1 and v < px.get(0))
+            px.set(0, v)
+            ix.set(0, bar_index)
+    if px.size() > 6
+        px.pop()
+        ix.pop()
+    [px, ix, dir]
+[px, ix, dir] = zz(4)
+var line l1 = na
+var line l2 = na
+if barstate.islast and px.size() >= 3
+    l1 := line.new(ix.get(1), px.get(1), ix.get(0), px.get(0), color = color.yellow)
+    l2 := line.new(ix.get(2), px.get(2), ix.get(1), px.get(1), color = color.yellow, style = line.style_dotted)
+    for i = 0 to math.min(px.size(), 5) - 1
+        label.new(ix.get(i), px.get(i), str.tostring(px.get(i), "#.00"), style = i % 2 == 0 ? label.style_label_down : label.style_label_up, size = size.small)
+plot(dir)
+plot(px.size() > 0 ? px.first() : na)
+=====
+// z4 order block with enums and libraries of functions (whole scripts and what is far)
+enum Mode
+    wick = "Wick"
+    body = "Body"
+type ob
+    float hi
+    float lo
+    int t
+    Mode m = Mode.wick
+    box b
+    label tag
+Mode mode = input.enum(Mode.body, "Mode")
+method render(ob this, color c, int ext) =>
+    if na(this.b)
+        this.b := box.new(this.t, this.hi, bar_index + ext, this.lo, border_color = c, bgcolor = color.new(c, 85), text = str.tostring(this.m), text_size = size.tiny, text_halign = text.align_right)
+        this.tag := label.new(bar_index, this.hi, "OB", color = #00000000, textcolor = c)
+    else
+        this.b.set_right(bar_index + ext)
+        this.tag.set_x(bar_index + ext)
+    this
+method kill(ob this) =>
+    this.b.delete()
+    this.tag.delete()
+var obs = array.new<ob>()
+bool up = close > high[1] and close[1] < open[1]
+if up and bar_index > 1
+    obs.push(ob.new(mode == Mode.wick ? high[1] : math.max(open[1], close[1]), mode == Mode.wick ? low[1] : math.min(open[1], close[1]), bar_index - 1, mode))
+i = 0
+while i < obs.size()
+    o = obs.get(i)
+    if close < o.lo
+        o.kill()
+        obs.remove(i)
+        continue
+    o.render(color.teal, 3)
+    i += 1
+if obs.size() > 3
+    obs.shift().kill()
+plot(obs.size())
+plot(box.all.size() + label.all.size())
+=====
+// z4 correlation heat table (whole scripts and what is far)
+syms = array.from("TWSE:2330", "TWSE:2317")
+var table t = table.new(position.bottom_right, 3, 3)
+f(string a) => request.security(a, timeframe.period, ta.change(close))
+c1 = f("TWSE:2330")
+c2 = f("TWSE:2317")
+r = ta.correlation(c1, c2, 5)
+cell(int c, int r, float v) =>
+    table.cell(t, c, r, na(v) ? "-" : str.tostring(v, "0.00"), bgcolor = na(v) ? color.gray : color.from_gradient(v, -1, 1, color.red, color.green))
+if barstate.islast
+    for [i, s] in syms
+        table.cell(t, 0, i + 1, str.replace(s, "TWSE:", ""))
+        table.cell(t, i + 1, 0, str.split(s, ":").get(1))
+    cell(1, 1, 1)
+    cell(1, 2, r)
+    cell(2, 1, r)
+    cell(2, 2, 1)
+plot(r)
+=====
+// z4 trendline with polyline and curved fill (whole scripts and what is far)
+var chart.point[] pts = array.new<chart.point>()
+pts.push(chart.point.now(ta.sma(close, 3)))
+if pts.size() > 12
+    pts.shift()
+if barstate.islast
+    for p in polyline.all
+        p.delete()
+    polyline.new(pts, curved = true, closed = false, line_color = color.new(color.purple, 0), fill_color = color.new(color.purple, 90), line_width = 3)
+    m = pts.get(0)
+    line.new(m, pts.last(), xloc.bar_index, extend.right, color.silver, line.style_dashed, 2)
+plot(polyline.all.size())
+plot(pts.first().price)
+plot(pts.size() > 1 ? pts.get(1).index : na)
+=====
+// zf far line (whole scripts and what is far)
+line.new(bar_index + 501, 1, bar_index, 2)
+=====
+// zf far label (whole scripts and what is far)
+label.new(bar_index + 501, 1)
+=====
+// zf far box (whole scripts and what is far)
+box.new(bar_index + 501, 1, bar_index, 2)
+=====
+// zf back box (whole scripts and what is far)
+b = box.new(bar_index - 10001, 1, bar_index, 2)
+plot(b.get_left())
+=====
+// zf back line (whole scripts and what is far)
+b = line.new(bar_index - 10001, 1, bar_index, 2)
+plot(b.get_x1())
+=====
+// zf far line set (whole scripts and what is far)
+b = line.new(bar_index, 1, bar_index, 2)
+b.set_x2(bar_index + 700)
+plot(b.get_x2())
+=====
+// zf far box set (whole scripts and what is far)
+b = box.new(bar_index, 1, bar_index, 2)
+b.set_right(bar_index + 700)
+plot(b.get_right())
+=====
+// zf time price (whole scripts and what is far)
+b = line.new(time, 1, time, 2, xloc = xloc.bar_time)
+plot(b.get_price(bar_index))
+=====
+// zf candle wrong (whole scripts and what is far)
+plotcandle(high, low, open, close)
+=====
+// zg all shared (whole scripts and what is far)
+x = line.all
+y = line.all
+line.new(bar_index, 1, bar_index, 2)
+x.push(line.new(bar_index, 1, bar_index, 2))
+plot(y.size())
+z = line.all
+plot(z.size())
+=====
+// zg na map size (whole scripts and what is far)
+type I
+    map<string, float> m
+f(I x) => x.m.size()
+plot(f(I.new()))
+=====
+// zg slice starts (whole scripts and what is far)
+a = array.from(1, 2, 3)
+b = a.slice(2, 2)
+plot(b.size())
+b.push(7)
+log.info(str.tostring(a))
+=====
+// zh all shared (whole scripts and what is far)
+x = polyline.all
+polyline.new(array.from(chart.point.now(1), chart.point.now(2)))
+y = polyline.all
+plot(x.size())
+plot(y.size())
+=====
+// zh all shared line (whole scripts and what is far)
+x = line.all
+line.new(bar_index, 1, bar_index, 2)
+y = line.all
+plot(x.size())
+plot(y.size())
+=====
+// zh all shared label (whole scripts and what is far)
+x = label.all
+label.new(bar_index, 1)
+y = label.all
+plot(x.size())
+plot(y.size())

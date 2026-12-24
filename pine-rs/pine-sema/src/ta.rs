@@ -30,7 +30,7 @@ use pine_vm::store::FULL_HISTORY;
 use pine_vm::{BuiltinSeries, Value};
 
 use crate::lower::{literal_offset, unsupported, ArgParam, Binding, Cx, Lowered};
-use crate::order::node_id;
+use crate::order::{argument_order, node_id};
 use crate::CompileError;
 
 impl crate::lower::Lowering {
@@ -55,20 +55,13 @@ impl crate::lower::Lowering {
     /// one key (`"accdist"`, `"vwap_0"`), shared by every site and path
     /// (§4 T27). Written as an argument itself it is hoisted with the
     /// site's key (`const temp_1 = ta.accdist("_ta0")`, even in a lazy
-    /// operand): a state of its own (`ta.obv` ignores the key). Inside an
-    /// argument's expression a keyed one is refused (whether the enclosing
-    /// walk hoists it is not modelled).
+    /// operand), and so inside a nested operand of an argument (`order.rs`): a
+    /// state of its own (`ta.obv` ignores the key).
     pub(crate) fn ta_getter(
         &mut self,
         def: &'static TaDef,
         pos: ast::Pos,
     ) -> Result<Lowered, CompileError> {
-        if def.getter == Some(true) && def.name != "ta.obv" && self.in_param > 0 {
-            return Err(unsupported(
-                format!("{} inside an argument's expression", def.name),
-                pos,
-            ));
-        }
         self.ta_getter_with(def, pos, false)
     }
 
@@ -113,6 +106,52 @@ impl crate::lower::Lowering {
         Ok((Expr::Temp(self.temp(call, origin)), ty))
     }
 
+    /// The record of a built-in variable whose history is read
+    /// ([`Self::ta_getter_argument`] says where it is made): its slot and the
+    /// value of the bar.
+    pub(crate) fn ta_getter_record(
+        &mut self,
+        def: &'static TaDef,
+        pos: ast::Pos,
+    ) -> Result<(u32, u32, Ty), CompileError> {
+        let at = match self.funcs.current {
+            Some(_) => match self.function_positions.last() {
+                Some(at) => Some(*at),
+                None => {
+                    return Err(unsupported(
+                        format!("the history of {} inside a function", def.name),
+                        pos,
+                    ))
+                }
+            },
+            None => None,
+        };
+        // Its state and its record are the script body's.
+        let current = self.funcs.current.take();
+        let (expr, ty) = self.ta_getter_main(def, pos);
+        let outside = at.is_some() || self.scopes.len() > 1 || self.nesting > 0;
+        let made = match outside {
+            true => {
+                let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
+                let temp = self.new_temp();
+                let step = Step::Record {
+                    slot,
+                    temp,
+                    expr,
+                    any: true,
+                };
+                match at {
+                    Some(at) => self.function_hoists.entry(at).or_default().push(step),
+                    None => self.main_hoists.push(step),
+                }
+                (slot, temp)
+            }
+            false => self.record(expr, true),
+        };
+        self.funcs.current = current;
+        Ok((made.0, made.1, ty))
+    }
+
     /// A keyed built-in variable whose state is the script body's (hoisted
     /// out of a function body, §4 T113); `ta.obv` keeps its single state.
     fn ta_getter_main(&mut self, def: &'static TaDef, pos: ast::Pos) -> Lowered {
@@ -140,7 +179,7 @@ impl crate::lower::Lowering {
         )
     }
 
-    fn ta_getter_with(
+    pub(crate) fn ta_getter_with(
         &mut self,
         def: &'static TaDef,
         pos: ast::Pos,
@@ -223,7 +262,7 @@ impl crate::lower::Lowering {
         {
             return Err(unsupported(format!("{name}() with parentheses"), pos));
         }
-        if cx.native {
+        if cx.header {
             return Err(unsupported(format!("{name}() in a loop header"), pos));
         }
         // Bind the arguments to the parameters: positional ones first, the
@@ -512,6 +551,25 @@ impl crate::lower::Lowering {
                     ));
                 }
                 Some(Binding::Local { local, ty, .. }) => {
+                    match self.series_locals.get(&local) {
+                        None => {}
+                        Some(Some(series)) if !twice => {
+                            let source = TaSource::Series(*series);
+                            let argument = TaArg {
+                                source,
+                                offset: k,
+                                dynamic,
+                                need: 0,
+                            };
+                            return Ok((argument, ty));
+                        }
+                        Some(_) => {
+                            return Err(unsupported(
+                                "a ta argument of a built-in series in a local",
+                                a.pos,
+                            ))
+                        }
+                    }
                     return Ok((self.ta_record(Expr::Local(local), k, full), ty));
                 }
                 None => {
@@ -565,24 +623,9 @@ impl crate::lower::Lowering {
                 return Ok((self.ta_record(Expr::Const(value), k, full), ty));
             }
         }
-        // A computed history offset inside the value: the transformer's
-        // treatment of names there is not modelled.
-        let mut computed = false;
-        crate::walk::expression(a, &mut |x| {
-            if let ExprKind::Index { index, .. } = &x.kind {
-                if literal_offset(index, 10000).is_none() {
-                    computed = true;
-                }
-            }
-        });
-        if computed {
-            return Err(unsupported(
-                "a computed history offset in a ta argument",
-                a.pos,
-            ));
-        }
-        let start = self.prelude.len();
-        let (value, ty) = self.param_expr(a, cx)?;
+        self.runs_once(a)?;
+        let (_, getters) = argument_order(a, cx.lazy);
+        let (value, ty) = self.with_getters(getters, |me| me.param_expr(a, cx))?;
         if matches!(value, Expr::Block(_) | Expr::Tuple(_)) {
             return Err(unsupported("this ta argument", a.pos));
         }
@@ -596,7 +639,6 @@ impl crate::lower::Lowering {
         } else {
             value
         };
-        let _ = start;
         // A constant whose history nobody reads needs no record.
         if !full {
             if let Expr::Const(v) = &value {

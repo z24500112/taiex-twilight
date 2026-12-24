@@ -4,7 +4,7 @@
 //! (phase A), `m3b-cases.txt` (every position; bools, texts, colours),
 //! `m3c-cases.txt` (requests in requests, objects, `calc_bars_count`, the
 //! clock, tables; §M14), `m3d-cases.txt` (tickers, gaps, the bars within a
-//! bar, no dynamic requests; §M15), `m3-review-cases.txt` (of the review of phase B) and
+//! bar, no dynamic requests; §M15), `m3-review-cases.txt` and `m3d-review-cases.txt` (of the reviews of phases B and D), `m4a-cases.txt` (drawings, outputs and the rest of the core) and
 //! `m3-tv-cases.txt` (checked on TradingView) give what the JavaScript engine
 //! gave for them (`*.json`, written by `tools/pin-m3.mjs`), with the same
 //! reads, each made once, over the host's protocol; and again with every call
@@ -31,6 +31,32 @@ struct Run {
     reads: Vec<String>,
     /// The model's tables, without their numbers.
     tables: Vec<Value>,
+    /// Every drawing of the model as `tools/pin-m3.mjs` writes it.
+    drawings: Vec<String>,
+}
+
+/// A drawing: its keys in order, without the numbers the engines give.
+fn drawn(v: &Value) -> String {
+    match v {
+        Value::Object(o) if o.contains_key("$num") || o.contains_key("$undef") => text(v),
+        Value::Object(o) => {
+            let mut keys: Vec<&String> = o.keys().collect();
+            keys.sort();
+            let known = |k: &&&String| {
+                let number = k.ends_with("id") || k.ends_with("Id");
+                let line = ["line1", "line2"].contains(&k.as_str());
+                !(number || line) && o[**k].get("$undef").is_none()
+            };
+            let parts = keys.iter().filter(known);
+            let parts: Vec<String> = parts.map(|k| format!("{k}:{}", drawn(&o[*k]))).collect();
+            format!("{{{}}}", parts.join(","))
+        }
+        Value::Array(items) => {
+            let items: Vec<String> = items.iter().map(drawn).collect();
+            format!("[{}]", items.join(","))
+        }
+        v => text(v),
+    }
 }
 
 impl Host {
@@ -126,6 +152,18 @@ impl Host {
                     }
                 }
                 "model" => {
+                    for kind in [
+                        "labels",
+                        "lines",
+                        "boxes",
+                        "linefills",
+                        "polylines",
+                        "tables",
+                    ] {
+                        let all = m["value"][kind].as_array().into_iter().flatten();
+                        run.drawings
+                            .extend(all.map(|d| format!("{kind} {}", drawn(d))));
+                    }
                     let tables = m["value"]["tables"].as_array().into_iter().flatten();
                     run.tables = tables.cloned().collect();
                     for t in &mut run.tables {
@@ -161,6 +199,8 @@ fn text(v: &Value) -> String {
         Value::Number(n) => pine_num::js::number_to_string(n.as_f64().expect("a number")),
         Value::Object(o) if o.contains_key("$undef") => "undefined".into(),
         Value::Object(o) => o["$num"].as_str().expect("a number").to_string(),
+        // The four prices of a candle, as `Array.prototype.join`.
+        Value::Array(items) => items.iter().map(text).collect::<Vec<_>>().join(","),
         other => other.to_string(),
     }
 }
@@ -170,6 +210,8 @@ const PHASE_B: &str = include_str!("m3b-cases.json");
 const PHASE_C: &str = include_str!("m3c-cases.json");
 const PHASE_D: &str = include_str!("m3d-cases.json");
 const REVIEW: &str = include_str!("m3-review-cases.json");
+const REVIEW_D: &str = include_str!("m3d-review-cases.json");
+const DRAWINGS: &str = include_str!("m4a-cases.json");
 const TRADINGVIEW: &str = include_str!("m3-tv-cases.json");
 
 fn replay(cases: &str, args: &[&str]) {
@@ -202,15 +244,17 @@ fn replay(cases: &str, args: &[&str]) {
             Some(e) => run.error.as_deref() == Some(e),
             None => {
                 let tables = case["tables"].as_array().cloned().unwrap_or_default();
-                run.error.is_none()
-                    && Value::Array(run.plots.clone()) == case["plots"]
-                    && run.tables == tables
+                let model = match case["drawings"].as_array() {
+                    Some(drawings) => run.drawings == *drawings,
+                    None => run.tables == tables,
+                };
+                run.error.is_none() && Value::Array(run.plots.clone()) == case["plots"] && model
             }
         };
         if !same || !once || reads != expected || run.logs != logs {
             failures.push(format!(
-                "{}\n{}\n  expected {} {} {expected:?} {logs:?}\n  got {run:?}",
-                case["name"], case["source"], case["error"], case["plots"]
+                "{}\n{}\n  expected {} {} {expected:?} {logs:?} {}\n  got {run:?}",
+                case["name"], case["source"], case["error"], case["plots"], case["drawings"]
             ));
         }
     }
@@ -245,9 +289,17 @@ fn and_on_other_bars_and_within_a_bar() {
     replay(PHASE_D, &[]);
 }
 
+/// M4: the drawings, the outputs and the rest of the core; what they leave in
+/// the model too.
 #[test]
-fn and_what_the_review_of_phase_b_asked() {
+fn and_with_drawings() {
+    replay(DRAWINGS, &[]);
+}
+
+#[test]
+fn and_what_the_reviews_asked() {
     replay(REVIEW, &[]);
+    replay(REVIEW_D, &[]);
 }
 
 /// Each of these plots a value next to one that TradingView gives the same,
@@ -278,7 +330,16 @@ fn and_what_tradingview_was_asked() {
 
 #[test]
 fn and_with_every_call_kept_in_the_slices() {
-    for cases in [PHASE_A, PHASE_B, PHASE_C, PHASE_D, REVIEW, TRADINGVIEW] {
+    for cases in [
+        PHASE_A,
+        PHASE_B,
+        PHASE_C,
+        PHASE_D,
+        REVIEW,
+        REVIEW_D,
+        TRADINGVIEW,
+        DRAWINGS,
+    ] {
         replay(cases, &["--keep-calls"]);
     }
 }
@@ -359,7 +420,7 @@ fn refused_so_far() {
         // Its text names what it reads, though nothing calls it: those
         // statements run (T174). One that is not compiled may read anything.
         (
-            "a = array.from(1.0)\nx = a.get(bar_index)\nf(float v) => box.new(bar_index, v, bar_index, x)\nplot(close)",
+            "a = array.from(1.0)\nx = a.get(bar_index)\nf(float v) => ta.sma(x) + v\nplot(close)",
             "a function nothing calls that reads what may fail at 1:1",
         ),
         // Found on the way, of the language core (R34, R31).

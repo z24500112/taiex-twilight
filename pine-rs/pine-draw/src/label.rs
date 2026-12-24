@@ -11,14 +11,16 @@ use std::cell::RefCell;
 use std::rc::Rc;
 
 use pine_vm::ir::CallSite;
-use pine_vm::object::{ElemKind, Label, Object, PineArray};
+use pine_vm::object::{Label, Object};
 use pine_vm::{RunError, State, Value};
 
 use crate::args::{bind, ArgType, Passing};
+use crate::drawing::{
+    absent, all as every, getters, live, or, or_default, point_of, resolve_point, setters,
+};
 
 /// `label.new`'s first signature (`yX[0]`); the second starts with a
-/// `chart.point`, which the compiler refuses but whose positions still
-/// take part in the binding.
+/// `chart.point`.
 pub const NEW_PARAMS: &[&str] = &[
     "x",
     "y",
@@ -36,7 +38,7 @@ pub const NEW_PARAMS: &[&str] = &[
     "text_formatting",
 ];
 
-const POINT_PARAMS: &[&str] = &[
+pub const NEW_POINT: &[&str] = &[
     "point",
     "text",
     "xloc",
@@ -74,14 +76,6 @@ fn resolve(v: Value) -> Value {
     }
 }
 
-/// A JavaScript default parameter: applies to `undefined` only.
-fn or_default(v: Value, default: &str) -> Value {
-    match v {
-        Value::Undef => Value::str(default),
-        v => v,
-    }
-}
-
 fn label_value(label: Label) -> Value {
     Value::Obj(Rc::new(RefCell::new(Object::Label(Box::new(label)))))
 }
@@ -89,33 +83,41 @@ fn label_value(label: Label) -> Value {
 /// Adds a label (`_labels.push(g)`, `_enforceMaxCount()`).
 fn add(state: &mut State, label: Value) -> Value {
     if let Value::Obj(o) = &label {
-        state.labels.add(Rc::clone(o));
+        state.drawings.labels.add(Rc::clone(o));
     }
     label
 }
 
 fn next_id(state: &mut State) -> u32 {
-    let id = state.labels.next_id;
-    state.labels.next_id += 1;
-    id
+    state.drawings.labels.id()
 }
 
 /// `label.new(...)` (`rn.new`, `_createLabel`).
 pub fn new(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
     let r = bind(
-        &[NEW_PARAMS, POINT_PARAMS],
+        &[NEW_PARAMS, NEW_POINT],
         new_type,
         &site.params,
         args,
         Passing::Plain,
     );
+    let mut xloc = r.value("xloc");
+    let (x, y) = match point_of(r.get("point")) {
+        Some(point) => {
+            let (x, place) = resolve_point(&point, &xloc);
+            xloc = or(xloc, place);
+            let [_, _, price] = point;
+            (x, price)
+        }
+        None => (resolve(r.value("x")), resolve(r.value("y"))),
+    };
     let id = next_id(state);
     let label = Label {
         id,
-        x: resolve(r.value("x")),
-        y: resolve(r.value("y")),
+        x,
+        y,
         text: resolve(or_default(r.value("text"), "")),
-        xloc: resolve(or_default(r.value("xloc"), "bi")),
+        xloc: resolve(or_default(xloc, "bi")),
         yloc: resolve(or_default(r.value("yloc"), "pr")),
         // v6: `#2962ff` with white text (`pine-drawing-build.ts:72-78`).
         color: resolve(or_default(r.value("color"), "#2962ff")),
@@ -202,326 +204,55 @@ fn label_of(v: &Value) -> Option<Rc<RefCell<Object>>> {
 /// `label.delete(id)`: `e && (e._deleted = true)`.
 pub fn delete(state: &mut State, _site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
     if let Some(o) = args.first().and_then(label_of) {
-        state.labels.delete(&o);
+        state.drawings.labels.delete(&o);
     }
     Ok(Value::Undef)
 }
 
-/// A setter's property.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Prop {
-    X,
-    Y,
-    Xy,
-    Text,
-    Color,
-    TextColor,
-    Size,
-    Style,
-    TextAlign,
-    Tooltip,
-    /// `set_xloc(id, x, xloc)`: both resolved.
-    Xloc,
-    Yloc,
-    /// Resolved (`this._resolve(r)`).
-    FontFamily,
-    /// Resolved.
-    Formatting,
+setters! { Label:
+    set_x { x |v| v }
+    set_y { y |v| v }
+    set_xy { x |v| v, y |v| v }
+    set_text { text |v| v }
+    set_color { color |v| v }
+    set_textcolor { textcolor |v| v }
+    set_size { size |v| v }
+    set_style { style |v| v }
+    set_textalign { textalign |v| v }
+    set_tooltip { tooltip |v| v }
+    set_xloc { x resolve, xloc resolve }
+    set_yloc { yloc |v| v }
+    set_text_font_family { text_font_family resolve }
+    set_text_formatting { text_formatting resolve }
 }
 
-impl Prop {
-    pub fn of_setter(name: &str) -> Option<Prop> {
-        Some(match name {
-            "set_x" => Prop::X,
-            "set_y" => Prop::Y,
-            "set_xy" => Prop::Xy,
-            "set_text" => Prop::Text,
-            "set_color" => Prop::Color,
-            "set_textcolor" => Prop::TextColor,
-            "set_size" => Prop::Size,
-            "set_style" => Prop::Style,
-            "set_textalign" => Prop::TextAlign,
-            "set_tooltip" => Prop::Tooltip,
-            "set_xloc" => Prop::Xloc,
-            "set_yloc" => Prop::Yloc,
-            "set_text_font_family" => Prop::FontFamily,
-            "set_text_formatting" => Prop::Formatting,
-            _ => return None,
-        })
-    }
-
-    /// The number of values after the id.
-    pub fn arity(self) -> usize {
-        match self {
-            Prop::Xy | Prop::Xloc => 2,
-            _ => 1,
+/// `label.set_point(id, point)`: na does nothing.
+pub fn set_point(_: &mut State, _: &CallSite, args: &[Value]) -> Result<Value, RunError> {
+    if let (Some(o), Some(point)) = (live(args), point_of(args.get(1))) {
+        if let Object::Label(l) = &mut *o.borrow_mut() {
+            let (x, _) = resolve_point(&point, &l.xloc);
+            let [_, _, price] = point;
+            (l.x, l.y) = (x, price);
         }
     }
+    Ok(Value::Undef)
 }
 
-/// `rn.set_*(e, r[, n])`: `e && !e._deleted && (e.prop = r)`.
-fn set(prop: Prop, args: &[Value]) {
-    let Some(o) = args.first().and_then(label_of) else {
-        return;
+getters! { Label: get_x x get_y y }
+
+/// `label.get_text(id)`: `""` of a na or a deleted one.
+pub fn get_text(_: &mut State, site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
+    let Some(o) = live(args) else {
+        return Ok(absent(site, args, Value::str("")));
     };
-    let a = args.get(1).cloned().unwrap_or(Value::Undef);
-    let b = args.get(2).cloned().unwrap_or(Value::Undef);
-    let Object::Label(l) = &mut *o.borrow_mut() else {
-        return;
+    let text = match &*o.borrow() {
+        Object::Label(l) => l.text.clone(),
+        _ => Value::str(""),
     };
-    if l.deleted {
-        return;
-    }
-    match prop {
-        Prop::X => l.x = a,
-        Prop::Y => l.y = a,
-        Prop::Xy => {
-            l.x = a;
-            l.y = b;
-        }
-        Prop::Text => l.text = a,
-        Prop::Color => l.color = a,
-        Prop::TextColor => l.textcolor = a,
-        Prop::Size => l.size = a,
-        Prop::Style => l.style = a,
-        Prop::TextAlign => l.textalign = a,
-        Prop::Tooltip => l.tooltip = a,
-        Prop::Xloc => {
-            l.x = resolve(a);
-            l.xloc = resolve(b);
-        }
-        Prop::Yloc => l.yloc = a,
-        Prop::FontFamily => l.text_font_family = resolve(a),
-        Prop::Formatting => l.text_formatting = resolve(a),
-    }
-}
-
-macro_rules! setter {
-    ($name:ident, $prop:ident) => {
-        pub fn $name(
-            _state: &mut State,
-            _site: &CallSite,
-            args: &[Value],
-        ) -> Result<Value, RunError> {
-            set(Prop::$prop, args);
-            Ok(Value::Undef)
-        }
-    };
-}
-
-setter!(set_x, X);
-setter!(set_y, Y);
-setter!(set_xy, Xy);
-setter!(set_text, Text);
-setter!(set_color, Color);
-setter!(set_textcolor, TextColor);
-setter!(set_size, Size);
-setter!(set_style, Style);
-setter!(set_textalign, TextAlign);
-setter!(set_tooltip, Tooltip);
-setter!(set_xloc, Xloc);
-setter!(set_yloc, Yloc);
-setter!(set_text_font_family, FontFamily);
-setter!(set_text_formatting, Formatting);
-
-/// The setter of a property.
-pub fn setter(prop: Prop) -> pine_vm::BuiltinFn {
-    match prop {
-        Prop::X => set_x,
-        Prop::Y => set_y,
-        Prop::Xy => set_xy,
-        Prop::Text => set_text,
-        Prop::Color => set_color,
-        Prop::TextColor => set_textcolor,
-        Prop::Size => set_size,
-        Prop::Style => set_style,
-        Prop::TextAlign => set_textalign,
-        Prop::Tooltip => set_tooltip,
-        Prop::Xloc => set_xloc,
-        Prop::Yloc => set_yloc,
-        Prop::FontFamily => set_text_font_family,
-        Prop::Formatting => set_text_formatting,
-    }
-}
-
-/// A getter: `e && !e._deleted ? e.prop : NaN` (`""` for the text).
-fn get(args: &[Value], read: impl Fn(&Label) -> Value, na: Value) -> Value {
-    let Some(o) = args.first().and_then(label_of) else {
-        return na;
-    };
-    let Object::Label(l) = &*o.borrow() else {
-        return na;
-    };
-    if l.deleted {
-        na
-    } else {
-        read(l)
-    }
-}
-
-pub fn get_x(_state: &mut State, _site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
-    Ok(get(args, |l| l.x.clone(), Value::NA))
-}
-
-pub fn get_y(_state: &mut State, _site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
-    Ok(get(args, |l| l.y.clone(), Value::NA))
-}
-
-pub fn get_text(_state: &mut State, _site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
-    Ok(get(args, |l| l.text.clone(), Value::str("")))
+    Ok(text)
 }
 
 /// `label.all`: the live labels, a fresh array.
 pub fn all(state: &mut State, _site: &CallSite, _args: &[Value]) -> Result<Value, RunError> {
-    let items = state.labels.live().into_iter().map(Value::Obj).collect();
-    Ok(PineArray::new(items, ElemKind::Any).into_value())
-}
-
-/// What a method call on a label variable does
-/// (`$.drawingOrNa(lb)?.set_x?.(v)`, `$.get(lb, 0)?.delete?.()`): a na
-/// receiver is `NA_DRAWING`, whose getters give NaN (`""` for the text) and
-/// whose setters do nothing; a label runs its method, which goes through
-/// its helper (the namespace function). The receiver comes first.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Method {
-    Set(Prop),
-    GetX,
-    GetY,
-    GetText,
-    /// `?.delete?.()`
-    Delete,
-    /// `?.copy?.()`
-    Copy,
-}
-
-impl Method {
-    pub fn of(name: &str) -> Option<Method> {
-        if let Some(p) = Prop::of_setter(name) {
-            return Some(Method::Set(p));
-        }
-        Some(match name {
-            "get_x" => Method::GetX,
-            "get_y" => Method::GetY,
-            "get_text" => Method::GetText,
-            "delete" => Method::Delete,
-            "copy" => Method::Copy,
-            _ => return None,
-        })
-    }
-
-    /// The number of arguments after the receiver.
-    pub fn arity(self) -> usize {
-        match self {
-            Method::Set(p) => p.arity(),
-            _ => 0,
-        }
-    }
-}
-
-fn is_na(v: &Value) -> bool {
-    matches!(v, Value::Undef | Value::Null) || matches!(v, Value::Num(n) if n.is_nan())
-}
-
-fn method(
-    m: Method,
-    state: &mut State,
-    site: &CallSite,
-    args: &[Value],
-) -> Result<Value, RunError> {
-    let receiver = args.first().cloned().unwrap_or(Value::Undef);
-    match m {
-        // `$.get(lb, 0)?.delete?.()`: no `drawingOrNa`; only a label has
-        // the method.
-        Method::Delete => delete(state, site, args),
-        Method::Copy => {
-            if label_of(&receiver).is_some() {
-                copy(state, site, args)
-            } else {
-                Ok(Value::Undef)
-            }
-        }
-        _ if is_na(&receiver) => Ok(match m {
-            Method::GetText => Value::str(""),
-            _ => Value::NA,
-        }),
-        _ if label_of(&receiver).is_none() => Ok(Value::Undef),
-        Method::Set(p) => {
-            set(p, args);
-            Ok(Value::Undef)
-        }
-        Method::GetX => get_x(state, site, args),
-        Method::GetY => get_y(state, site, args),
-        Method::GetText => get_text(state, site, args),
-    }
-}
-
-macro_rules! method_fn {
-    ($name:ident, $m:expr) => {
-        pub fn $name(
-            state: &mut State,
-            site: &CallSite,
-            args: &[Value],
-        ) -> Result<Value, RunError> {
-            method($m, state, site, args)
-        }
-    };
-}
-
-method_fn!(m_set_x, Method::Set(Prop::X));
-method_fn!(m_set_y, Method::Set(Prop::Y));
-method_fn!(m_set_xy, Method::Set(Prop::Xy));
-method_fn!(m_set_text, Method::Set(Prop::Text));
-method_fn!(m_set_color, Method::Set(Prop::Color));
-method_fn!(m_set_textcolor, Method::Set(Prop::TextColor));
-method_fn!(m_set_size, Method::Set(Prop::Size));
-method_fn!(m_set_style, Method::Set(Prop::Style));
-method_fn!(m_set_textalign, Method::Set(Prop::TextAlign));
-method_fn!(m_set_tooltip, Method::Set(Prop::Tooltip));
-method_fn!(m_set_xloc, Method::Set(Prop::Xloc));
-method_fn!(m_set_yloc, Method::Set(Prop::Yloc));
-method_fn!(m_set_text_font_family, Method::Set(Prop::FontFamily));
-method_fn!(m_set_text_formatting, Method::Set(Prop::Formatting));
-method_fn!(m_get_x, Method::GetX);
-method_fn!(m_get_y, Method::GetY);
-method_fn!(m_get_text, Method::GetText);
-method_fn!(m_delete, Method::Delete);
-method_fn!(m_copy, Method::Copy);
-
-/// The implementation of a method call.
-/// The receiver of `a.get(0).set_text(…)`: a plain call, a TypeError of the
-/// JavaScript engine on na.
-pub fn receiver(_: &mut State, site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
-    match args {
-        [Value::Obj(o)] if matches!(&*o.borrow(), Object::Label(_)) => Ok(args[0].clone()),
-        _ => Err(RunError::new(format!(
-            "not supported yet: a method of a na label at {}:0",
-            site.line
-        ))),
-    }
-}
-
-pub fn method_fn(m: Method) -> pine_vm::BuiltinFn {
-    match m {
-        Method::Set(p) => match p {
-            Prop::X => m_set_x,
-            Prop::Y => m_set_y,
-            Prop::Xy => m_set_xy,
-            Prop::Text => m_set_text,
-            Prop::Color => m_set_color,
-            Prop::TextColor => m_set_textcolor,
-            Prop::Size => m_set_size,
-            Prop::Style => m_set_style,
-            Prop::TextAlign => m_set_textalign,
-            Prop::Tooltip => m_set_tooltip,
-            Prop::Xloc => m_set_xloc,
-            Prop::Yloc => m_set_yloc,
-            Prop::FontFamily => m_set_text_font_family,
-            Prop::Formatting => m_set_text_formatting,
-        },
-        Method::GetX => m_get_x,
-        Method::GetY => m_get_y,
-        Method::GetText => m_get_text,
-        Method::Delete => m_delete,
-        Method::Copy => m_copy,
-    }
+    every(&state.drawings.labels)
 }

@@ -14,6 +14,8 @@
 
 use pine_vm::Value;
 
+use crate::drawing::point_of;
+
 /// The parameter types the binder checks (`rx`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ArgType {
@@ -31,7 +33,7 @@ pub enum ArgType {
     Boolean,
     /// `typeof x == "object"`.
     Object,
-    /// `chart.point` (never passed by this engine).
+    /// `chart.point`: `x instanceof li`.
     Point,
 }
 
@@ -70,7 +72,7 @@ fn check(t: ArgType, v: &Value, series: bool) -> bool {
         ArgType::Size => !series && matches!(v, Value::Num(_) | Value::Str(_)),
         ArgType::Boolean => !series && matches!(v, Value::Bool(_)),
         ArgType::Object => series || matches!(v, Value::Null | Value::Obj(_) | Value::Tuple(_)),
-        ArgType::Point => false,
+        ArgType::Point => point_of(Some(v)).is_some(),
     }
 }
 

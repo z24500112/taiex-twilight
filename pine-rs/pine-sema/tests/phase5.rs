@@ -633,7 +633,6 @@ fn matrix_errors() {
     )
     .starts_with("not supported yet: matrix.swap_rows() outside the matrix"));
     for src in [
-        "m = matrix.new<float>(2, 2)\nx = m.pinv()\nplot(1)",
         "m = matrix.new<float>(2, 2)\nm.add_row(0, array.from(\"a\", \"b\"))\nplot(1)",
         "m = matrix.new<string>(2, 2)\nplot(m.avg())",
         "m = matrix.new<int>(2, 2, 1.5)\nplot(1)",
@@ -694,10 +693,11 @@ fn format_time() {
         values(&p[0]),
         ["2026-01-05 01:00|01:00:00+0000|{1,date,yyyy}|{2,date,yyyy}|{0,date}| Mon|{3,time,HH}"]
     );
-    assert!(
-        refused("plot(str.format_time(time, \"yyyy\", \"America/New_York\"), \"s\")")
-            .contains("time zone")
+    let p = run(
+        "plot(str.format_time(time, \"yyyy-MM-dd HH:mm\", \"America/New_York\"), \"s\")",
+        1,
     );
+    assert_eq!(values(&p[0]), ["2026-01-04 20:00"]);
 }
 
 /// T110: functions returning objects and arrays: the same object each call

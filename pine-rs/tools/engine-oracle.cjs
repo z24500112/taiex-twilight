@@ -94,7 +94,11 @@ const wrapFactory = factory => function (...args) {
   if (typeof program !== 'function') return program;
   return function (...inner) {
     const context = inner[0];
-    if (context && typeof context === 'object' && context.plots && !context.isSecondaryContext) lastContext = context;
+    if (context && typeof context === 'object' && context.plots && !context.isSecondaryContext && context !== lastContext) {
+      // The script starts again when a year of the calendar was read (T194).
+      lastContext = context;
+      traceBars = [];
+    }
     const result = Reflect.apply(program, this, inner);
     if (${trace ? 'true' : 'false'} && context === lastContext) return Promise.resolve(result).then(value => { snapshot(context); return value });
     return result;
@@ -110,7 +114,8 @@ OracleFunction.prototype = NativeFunction.prototype;
 globalThis.Function = OracleFunction;
 const primitive = v => typeof v === 'symbol' ? '<symbol>' : v === null || (typeof v !== 'object' && typeof v !== 'function') ? v : '<' + typeof v + '>';
 const rawPlots = context => Object.entries(context.plots ?? {}).map(([key, p]) => ({key, title: primitive(p?.title),
-  data: Array.isArray(p?.data) ? p.data.map(d => [d.time, primitive(d.value), primitive(d.options?.color)]) : []}));
+  // A candle of plotcandle() or plotbar() is an array of its four prices.
+  data: Array.isArray(p?.data) ? p.data.map(d => [d.time, Array.isArray(d.value) ? d.value.map(primitive) : primitive(d.value), primitive(d.options?.color)]) : []}));
 const post = self.postMessage;
 self.postMessage = message => {
   if (${raw ? 'true' : 'false'} && message && message.kind === 'model') {

@@ -39,8 +39,8 @@ use pine_vm::Value;
 use crate::lower::{callee_name, literal_offset, unsupported, Binding, Cx, Lowering};
 use crate::CompileError;
 
-/// The user-defined types as the compiler sees them.
-#[derive(Default)]
+/// The user-defined types as the compiler sees them, after `chart.point`
+/// ([`pine_vm::object::POINT`]).
 pub(crate) struct Udts {
     pub by_name: HashMap<String, u32>,
     pub infos: Vec<UdtInfo>,
@@ -54,6 +54,28 @@ pub(crate) struct Udts {
 /// its members with their titles.
 pub(crate) type EnumInfo = (u32, u32, Vec<(String, String)>);
 
+impl Default for Udts {
+    fn default() -> Udts {
+        let names = pine_draw::drawing::POINT_FIELDS;
+        let field = UdtField {
+            kind: FieldKind::Other,
+            default: None,
+        };
+        let types = [Ty::Int, Ty::Int, Ty::Float];
+        let typed = names.iter().map(|n| n.to_string()).zip(types);
+        Udts {
+            by_name: HashMap::from([("chart.point".to_string(), pine_vm::object::POINT)]),
+            infos: vec![UdtInfo {
+                name: Rc::from("chart.point"),
+                names: names.map(Rc::from).into(),
+                fields: vec![field.clone(), field.clone(), field],
+            }],
+            fields: vec![typed.collect()],
+            enums: HashMap::new(),
+        }
+    }
+}
+
 impl Udts {
     pub fn field(&self, udt: u32, name: &str) -> Option<(u32, Ty)> {
         self.fields[udt as usize]
@@ -64,6 +86,14 @@ impl Udts {
 }
 
 impl Lowering {
+    /// The element type a collection is made of (`array.new<T>()`).
+    pub(crate) fn element_type(&self, name: &str) -> Option<pine_std::Elem> {
+        match self.udts.by_name.get(name.trim()) {
+            Some(&id) => Some(pine_std::Elem::Udt(id)),
+            None => pine_std::Elem::from_name(name.trim()),
+        }
+    }
+
     /// A declared type: a UDT name, else [`crate::lower::annotation`].
     pub(crate) fn annotation_ty(&self, text: &str) -> Option<Ty> {
         let t = text.trim();
@@ -303,19 +333,26 @@ impl Lowering {
                 const ELEMENT: &[&str] = &[
                     "get", "first", "last", "pop", "shift", "remove", "max", "min",
                 ];
-                let elem_of = |e: &ast::Expr| match &e.pinets_node().kind {
-                    ExprKind::Ident { name, .. } => match self.lookup(name)?.ty() {
-                        Ty::Array(pine_std::Elem::Udt(id)) => Some(id),
-                        _ => None,
-                    },
+                // `m.get(row, column)`, `matrix.get(m, row, column)`.
+                let matrix = matches!(&callee.pinets_node().kind,
+                    ExprKind::Member { property, .. } if property == "get");
+                let held = |e: &ast::Expr| match &e.pinets_node().kind {
+                    ExprKind::Ident { name, .. } => Some(self.lookup(name)?.ty()),
+                    // A collection in a field: `o.items.get(0)`.
+                    ExprKind::Member { object, property } => {
+                        let owner = self.udt_of(object)?;
+                        Some(self.udts.field(owner, property)?.1)
+                    }
+                    _ => None,
+                };
+                let elem_of = |e: &ast::Expr| match held(e)? {
+                    Ty::Array(pine_std::Elem::Udt(id)) => Some(id),
+                    Ty::Matrix(pine_std::Elem::Udt(id)) if matrix => Some(id),
                     _ => None,
                 };
                 // A value of a map of objects: `m.get(k)`, `map.get(m, k)`.
-                let value_of = |e: &ast::Expr| match &e.pinets_node().kind {
-                    ExprKind::Ident { name, .. } => match self.lookup(name)?.ty() {
-                        Ty::Map(_, pine_std::Elem::Udt(id)) => Some(id),
-                        _ => None,
-                    },
+                let value_of = |e: &ast::Expr| match held(e)? {
+                    Ty::Map(_, pine_std::Elem::Udt(id)) => Some(id),
                     _ => None,
                 };
                 if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
@@ -341,7 +378,9 @@ impl Lowering {
                     }
                 }
                 let name = ast::pinets_callee_name(callee, generic.as_ref())?;
-                let m = name.strip_prefix("array.")?;
+                let m = name
+                    .strip_prefix("array.")
+                    .or_else(|| name.strip_prefix("matrix.").filter(|m| *m == "get"))?;
                 if !ELEMENT.contains(&m) {
                     return None;
                 }
@@ -398,6 +437,85 @@ impl Lowering {
             },
             ty,
         ))
+    }
+
+    /// What a function or a method of the script gives, `T.new(…)`, or a field
+    /// of one: an object whose type only its call tells.
+    pub(crate) fn is_made(&self, e: &ast::Expr) -> bool {
+        let Some(root) = chain_root(e) else {
+            return false;
+        };
+        let ExprKind::Call { callee, .. } = &root.kind else {
+            return false;
+        };
+        match &callee.pinets_node().kind {
+            ExprKind::Ident { name, .. } => {
+                self.funcs.declared(name) || self.funcs.overloads.contains_key(name)
+            }
+            ExprKind::Member { object, property } => {
+                let made = property == "new"
+                    && matches!(&object.pinets_node().kind, ExprKind::Ident { name, .. }
+                        if self.lookup(name).is_none() && self.udts.by_name.contains_key(name));
+                let copied = property == "copy" && self.udt_of(object).is_some();
+                made || copied || self.funcs.is_method(property)
+            }
+            _ => false,
+        }
+    }
+
+    /// `f().q.v` as an argument itself is `na.param($.call(f, …).q)` and then
+    /// `na.param($.call(f, …).q.v)`: the call runs twice, `a.pop()` takes two
+    /// (§4 T198). Refused where that could be told.
+    pub(crate) fn runs_once(&self, argument: &ast::Expr) -> Result<(), CompileError> {
+        let node = argument.pinets_node();
+        let ExprKind::Member { object, .. } = &node.kind else {
+            return Ok(());
+        };
+        if !matches!(object.pinets_node().kind, ExprKind::Member { .. }) {
+            return Ok(());
+        }
+        let Some(ExprKind::Call { callee, .. }) = chain_root(object).map(|r| &r.kind) else {
+            return Ok(());
+        };
+        let pure = match &callee.pinets_node().kind {
+            ExprKind::Member { property, .. } => {
+                let reads = ["get", "first", "last", "max", "min", "new", "copy"];
+                reads.contains(&property.as_str()) && !self.funcs.is_method(property)
+            }
+            _ => false,
+        };
+        match pure {
+            true => Ok(()),
+            false => Err(unsupported(
+                "a field of a field of a call as an argument",
+                node.pos,
+            )),
+        }
+    }
+
+    /// `f(x).v`: a field of what a call gives (`$.call(f, …).v`).
+    pub(crate) fn made_field(
+        &mut self,
+        object: &ast::Expr,
+        property: &str,
+        cx: Cx,
+        pos: Pos,
+    ) -> Result<(Expr, Ty), CompileError> {
+        let guard = self.guarded(object);
+        let (o, Ty::Udt(udt)) = self.expr(object, cx)? else {
+            return Err(unsupported("this member access", pos));
+        };
+        let (field, ty) = self
+            .udts
+            .field(udt, property)
+            .ok_or_else(|| unsupported(format!("the field \"{property}\""), pos))?;
+        let read = Expr::Field {
+            object: Box::new(o),
+            udt,
+            field,
+            guard,
+        };
+        Ok((read, ty))
     }
 
     /// An object the transformer leaves as bare JavaScript (§4 T97, T143):
@@ -576,7 +694,7 @@ impl Lowering {
         Ok(Some((Expr::CopyObject(Box::new(o)), Ty::Udt(udt))))
     }
 
-    fn new_call(
+    pub(crate) fn new_call(
         &mut self,
         udt: u32,
         args: &[ast::Arg],
@@ -586,6 +704,7 @@ impl Lowering {
         let fields = self.udts.fields[udt as usize].clone();
         let mut seen = vec![false; fields.len()];
         let mut lowered = Vec::with_capacity(args.len());
+        let once = std::mem::take(&mut self.in_thunk);
         let mut positional = true;
         for (i, a) in args.iter().enumerate() {
             let k = match &a.name {
@@ -613,8 +732,18 @@ impl Lowering {
                 return Err(unsupported("a field given twice", a.start));
             }
             seen[k] = true;
+            self.no_lost_local(std::slice::from_ref(a))?;
+            self.no_bare_series(&a.value)?;
             let twice = std::mem::replace(&mut self.new_args_twice, self.funcs.return_expr);
-            let lowered_arg = self.expr(&crate::reassoc::reassociate(&a.value), cx);
+            let lowered_arg = match once {
+                true => self.factory_thunk(&a.value),
+                false => Ok(None),
+            };
+            let lowered_arg = match lowered_arg {
+                Ok(Some(made)) => Ok(made),
+                Ok(None) => self.expr(&crate::reassoc::reassociate(&a.value), cx),
+                Err(e) => Err(e),
+            };
             self.new_args_twice = twice;
             let (v, ty) = lowered_arg?;
             if !fits(fields[k].1, ty) {
@@ -626,6 +755,19 @@ impl Lowering {
             lowered.push((k as u32, v));
         }
         let _ = pos;
+        if once {
+            // The other arguments on every bar, the drawings on the first in
+            // the order of the fields (`for(let o in r.__def__)`).
+            for (_, v) in &mut lowered {
+                let drawing = matches!(v, Expr::Call { site, .. }
+                    if crate::drawings::is_factory(&self.sites[*site as usize].name));
+                if !drawing && !matches!(v, Expr::Const(_) | Expr::Temp(_)) {
+                    let e = std::mem::replace(v, Expr::Const(Value::Undef));
+                    *v = Expr::Temp(self.temp(e, 0));
+                }
+            }
+            lowered.sort_by_key(|(k, _)| *k);
+        }
         Ok((Expr::New { udt, args: lowered }, Ty::Udt(udt)))
     }
 
@@ -662,6 +804,7 @@ impl Lowering {
         } else {
             self.expr(object, Cx::STATEMENT)?.0
         };
+        self.no_bare_series(&assign.value)?;
         let rhs = self.value(
             &crate::reassoc::reassociate(&assign.value),
             Cx::STATEMENT,

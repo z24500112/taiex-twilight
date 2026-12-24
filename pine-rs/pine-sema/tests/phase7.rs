@@ -46,13 +46,12 @@ fn run_source(source: &str, n: usize) -> Run {
     let mut vm = Vm::new(&program, BarData::new(bars));
     vm.run().unwrap_or_else(|e| panic!("{e}"));
     let state = vm.into_state();
-    let live = state.labels.live();
     let built = build_model(
         "screener",
         &program.decl,
         &state.plots,
-        &live,
-        &[],
+        &state.drawings,
+        &|_| f64::NAN,
         anchor,
         &[],
     );
@@ -346,7 +345,7 @@ fn a_script_without_indicator_has_no_model() {
     assert!(!program.declared);
     let mut vm = Vm::new(&program, BarData::new(bars(3)));
     vm.run().unwrap();
-    assert_eq!(vm.into_state().labels.live().len(), 3);
+    assert_eq!(vm.into_state().drawings.labels.live().len(), 3);
 }
 
 /// §4 T137: `runtime.error` (RE10142) names its frame and each user call

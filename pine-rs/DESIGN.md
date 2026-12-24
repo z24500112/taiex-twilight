@@ -901,6 +901,65 @@ finite (`label.new(bar_index, na, "X")` never reaches the notification).
 `#2962ff`, text `#ffffff` (`pine-drawing-build.ts:72-78`). `x` with
 `xloc.bar_index` is `context.idx` (counted from the window's first bar).
 
+#### 1.12.2a The other drawings (M4)
+
+`line`, `box`, `linefill`, `polyline`, `chart.point`, and what phase 7 left of
+`label` and `table`.
+
+**What the server keeps and the host reads.** The server's build
+(`web/src/pine-server-runtime.ts`) does not touch the drawings: each of them is
+made, changed, collected and put into the model as in the browser. The host
+(`web/src/pine-screen-host.ts`) reads of the model the labels of the last bar,
+the series and their formats (§1.12.6), never `lines`, `boxes`, `linefills`,
+`polylines` or `tables`. What a script *reads back* (`l.get_price()`, `na(b)`,
+`line.all.size()`, `b.get_top()`) decides its plots and labels, though, and
+with it the notification: the collection has to be exact. The Rust engine
+therefore keeps them whole and writes the whole model, as phase M3 decided for
+the tables: the comparison then covers every property, and the page may use
+the engine one day.
+
+*Objects* (`pine-vm/src/object.rs`): `Object::Label Line Box Linefill Polyline
+Table`, each with an id counted per kind and `deleted`: `None` for what is no
+drawing, `Some(true)` for one the script or the collection removed.
+`chart.point` is an ordinary object of the script's kind (`UdtObject`), type 0
+(`POINT`) of every program, with the fields `time`, `index`, `price`.
+*The lists* (`pine-vm/src/outputs.rs`, `Drawings`): one `DrawingStore` a kind,
+in the order made, with its limit and how many live.
+
+*Collection* (`_enforceMaxCount` of each helper). Lines, labels and boxes:
+when more than `max + 5` live and `max > 0`, the oldest go until `max` are
+left. `linefill` uses `max_lines_count`. The limits are the numbers given to
+`indicator()`: a fraction, a negative number or 0 are taken as they are (0 and
+less never collect); `max_polylines_count` alone is checked (1 to 100). A line
+that is deleted takes its fills along (`na(fill)` becomes true); one that is
+*collected* does not, but a fill with such a line is not drawn. Polylines have
+a budget of their own (`Drawings::settle`, from the bundle's `_budget`): how
+many may still be made before the next round, moved by what the script deletes
+itself, and those a `var` holds directly go last.
+
+*Requested bars* (`Me` of the bundle): `new`, `copy`, `delete` and every
+`set_…` give `null` there and do nothing; getters, `get_price`, `all` and
+`chart.point.*` work as anywhere. A request whose operand is made by a drawing
+stays refused (CE10057, `DESIGN-M3.md` R).
+
+*Arguments* (`pine-sema/src/drawings.rs`, `Names`). A constructor with two sets
+of parameters (coordinates or points) is bound at run time by `sr`
+(`pine-draw/src/args.rs`); the code generator puts the named arguments of
+`linefill.new`, `polyline.new`, `chart.point.*` and `line.get_price` in their
+places; the setters and getters look their names up themselves (`Nj`, `ae`),
+the arguments being evaluated as written. The defaults differ by argument:
+`line` widths by `|| 1`, `box` border widths by `?? 1`, texts by `|| ""`.
+A constructor's `xloc` decides which field of a point is its place.
+
+*The model* (`pine-draw/src/scene.rs`): lines, boxes, fills, polylines with
+their final state, those of `force_overlay` behind the others, those with a
+place that is no finite number left out, numbers and colours made as the
+bundle's `Yoe`, `Xoe`, `Koe` and `rle` make them. The ids count on per kind
+over the runs of a worker; the comparison lines them up by one shift a kind
+(a fill's two lines by the lines' shift).
+
+Traps T175–T185.
+
 #### 1.12.3 Markers as labels
 
 vela `markersToLabels` (`index.js:1030-1074`, patched at
@@ -924,7 +983,7 @@ has no `height` option anywhere and is drawn as `plotshape` circles; each
 of the three also gives a hidden value series (`marker-value`, the Data
 Window). A positive `offset` makes the value series longer than the chart,
 and the worker then times the extra points with the trading calendar
-(`placeFuturePlots`, a `calendar` read): refused.
+(`placeFuturePlots`, a `calendar` read): done in M4 (T145, T194).
 
 #### 1.12.3a The rest of the model (M2 phase 7)
 
@@ -943,6 +1002,16 @@ symbols reach the options as `g_`'s strings (`"none"`, `"pane"`, ...,
 `"pine_screener"`). Every series made by `cv` (lines, marker values,
 hline-fill endpoints) is registered for the screener view
 (`stockScreenerPlot`). T134, T140.
+
+`plotcandle` and `plotbar` (M4; `PlotKind::Candles`, `Bars`): a point's value
+is the four prices `[open, high, low, close]` as an array, counted
+`plotcandle#N` and `plotbar#N`; the options are the colour, for candles also
+`wickcolor` and `bordercolor`, of each bar. The model's series has the prices of
+every bar (`bars`) and the colours beside them. A `fill` takes two plots or two
+lines, positional or named (`hline1`, `hline2` are written over to `plot1`,
+`plot2`); it is a gradient when one of its gradient arguments is named, or when
+it has four positional arguments of which the third and fourth are numbers; of
+two lines it has no `show_last`. T193.
 
 #### 1.12.4 Alerts
 
@@ -1669,8 +1738,10 @@ skipped with a reason, and the skip count is reported per phase.
   tuple ones in tuple declarations. Traps T112–T128 (§4.10).
   Verification: `tools/gen-phase6.mjs` through `fuzz-phase23.mjs
   --generator gen-phase6.mjs --trace`, `tools/stocks-phase6.mjs` on the
-  captured stocks; results in `tools/README.md`. Not supported yet
-  (refused with a position, or at run time with `not supported yet`):
+  captured stocks; results in `tools/README.md`. Not supported yet at the
+  end of this phase (refused with a position, or at run time with `not
+  supported yet`; the variables' histories, those in an argument's expression
+  and computed offsets came with M4):
   `ta.pivot_point_levels`, a `ta.*` call in a loop header, a
   computed history offset on a local or in a function's twice-walked
   `return` (T114), `time`,
@@ -1732,7 +1803,8 @@ skipped with a reason, and the skip count is reported per phase.
   model with the label ids aligned by one shift per run, and the
   `ScreenResult`), `tools/stocks-phase7.mjs` on the captured stocks;
   results in `tools/README.md`; unit tests `pine-sema/tests/phase7.rs`.
-  Not supported yet (refused with a position): `label.new(point)`
+  Not supported yet at the end of this phase (done in phase 8 or M4; refused
+  with a position): `label.new(point)`
   (`chart.point`), `force_overlay`, a positive marker `offset` (the
   calendar of `placeFuturePlots`), a `display` other than one constant,
   titles, chars and messages that are not string literals, the drawing
@@ -1797,7 +1869,8 @@ skipped with a reason, and the skip count is reported per phase.
   corpus; results in `tools/README.md`. Unit tests: `pine-host/tests/phase8.rs`
   replays `phase8-cases.txt` against what the JavaScript engine gave
   (`tools/pin-cases.mjs`).
-  Not supported yet (refused with a position, or at run time with `not
+  Not supported yet at the end of this phase (most of it is since M4, below;
+  refused with a position, or at run time with `not
   supported yet`): `request.*` other than `request.security()` and
   `request.security_lower_tf()` (M3, `DESIGN-M3.md`), `strategy`, libraries, `line`,
   `box`, `linefill`, `polyline`, `chart.point`, `plotcandle`,
@@ -1813,6 +1886,88 @@ skipped with a reason, and the skip count is reported per phase.
   `if` branch of a function (`return color.red;`, the getter itself, T86);
   scripts Pine itself refuses but the JavaScript engine runs (a string as a
   length, a wrong number of tuple names, unknown arguments).
+
+### M4, first part: drawings, outputs, the rest of the core
+
+- **Done (2026-12-24).** The drawings of §1.12.2a (`pine-draw/src/drawing.rs`,
+  `line.rs`, `boxes.rs`, `scene.rs`, `label.rs`, `table.rs`;
+  `pine-sema/src/drawings.rs`): every function and method of `line`, `box`,
+  `linefill`, `polyline`, `label`, `table` and `chart.point`, on anything that
+  gives one (a variable, a field, an element, a function's result, a history,
+  `line(na)`), arrays, maps, matrices and fields of them, `.all`, the limits
+  and the collection, `na()`, `==` and histories, drawings made in the
+  arguments of a `var` object (`var h = Holder.new(line.new(…), 1)`).
+  `plotbar`, `plotcandle`, every form of `fill`, plots shifted past the last
+  bar (`pine-std/src/projection.rs`, `next_open`).
+  Of the core: a loop as the value of an `if`, a `switch` or a function's
+  branch (`pine-sema/src/trailing.rs`, the rewrite `__loopValue_N` of the
+  parser); `array.slice()` as a view of its array (`PineArray::slice`);
+  `matrix.eigenvalues`, `eigenvectors`, `pinv` (`pine-std/src/eigen.rs`);
+  `str.match()` (`pine-std/src/regex.rs`); `str.format_time()` in any zone of
+  `zones.txt` from 1900 to 2040; `syminfo.prefix()`, `syminfo.ticker()`;
+  `bid`, `ask`, `aggressor_side` (na: the site has no quotes); named arguments
+  of `array.*`, `matrix.*`, `map.*` and their methods; methods of a
+  collection in a field of anything (`a.get(i).items.push(x)`, `o.p.q.size()`),
+  of its history (`a[1].size()`); fields of what a call gives (`f(x).v`); the variables of `ta` inside arguments and
+  their histories (`ta.vwap * 2`, `ta.obv[1]`); computed offsets in the
+  arguments of `ta.*`; a function that returns a `switch` of built-in series;
+  a local that holds one; comparisons in the calls of a loop's header.
+  Traps T175–T198 (§4.13), and T3, T27, T60, T88, T91, T144, T145 amended.
+- Verification: `tools/gen-m4a.mjs` (the subjects one after the other; every
+  second script is one of the earlier generators' with drawings put in),
+  `tools/grid-m4a.mjs` (every function of a drawing by how it is written and
+  where the drawing comes from; every argument of the constructors; the
+  counts; the outputs; the core), through `fuzz-m3.mjs`;
+  `pine-host/tests/m4a-cases.txt` and `m3d-review-cases.txt`, replayed by
+  `m3a.rs` with the drawings of the model; results in `tools/README.md`.
+- Not supported yet (refused with a position, or at run time with `not
+  supported yet`): `strategy.*`, libraries, `request.*` other than
+  `security` and `security_lower_tf`, `currency=`, `indicator(timeframe=)`,
+  `footprint`, `volume_row`, `dividends.future_*`, `earnings.future_*`; an
+  output inside a block; what the original loses or breaks and a script can
+  hardly mean: named arguments of the box setters of T177, a local of an IIFE
+  as a named argument (T178), `var a = array.from(line.new(…))` (T182), a
+  bare built-in series stored by a `switch` or `if` through `:=` or added to a
+  local (T61, T78, T189), a request of `ta.vwap` itself (R28), an argument that
+  runs its call twice (T198); a request in
+  the condition of a `while`; `ta.*` in a loop's header, a history of an
+  expression there; `na()` in the header of a `for` (T85); a pattern of
+  `str.match()` that JavaScript refuses, one with a look behind or a reference
+  by name; a zone's name (`z`) for zones but the fourteen of `CALLED`
+  or before 2000; `array.slice()` at a fraction; a decomposition that never
+  ends (T191); a method on a na collection an expression gives; the history of
+  a call's field (`f().v[1]`); a method of an element of an array a call gives
+  (`f().get(0).v.size()`); sorting objects by a field; a text cut inside a
+  character of two units (T88).
+- **What is refused, by count** (2026-12-24, the first reason met in each
+  script). Of the 1,237 scripts of version 6 in `testdata/` 943 are taken (799
+  before) and 294 are not:
+
+  | Reason | Scripts |
+  |---|---|
+  | `strategy.*`: `strategy.entry()` 38, `strategy.commission` 18, `strategy.risk` 12, `strategy.order()` 11, `strategy.position_size` 9, `strategy.fixed` 5, `strategy.cash` 3, seven more names 10 | 106 |
+  | `request.financial()` | 80 |
+  | libraries: `import` 28, `library()` 5 | 33 |
+  | `request.earnings()` 18, `request.splits()` 10, `request.dividends()` 8 | 36 |
+  | `request.currency_rate()` 7, `currency=` of a request 3 | 10 |
+  | `ECONOMICS:` and `FUND:` tickers 6, `request.economic()` 1 | 7 |
+  | `indicator(timeframe=)` of another timeframe | 5 |
+  | `request.footprint()` | 4 |
+  | a request of a value a drawing makes (CE10057 in JavaScript) | 3 |
+  | `dividends.future_amount` | 2 |
+  | one each: a request in the condition of a `while`; of ticks or seconds; of `runtime.calculation.mode` in a tuple; `timestamp()` of the year 50; in a zone that does not exist; `aggressor.buy`; a field of `chart.point.copy(p)` in place; `barstate.isfirst[n]` with a computed `n` | 8 |
+
+  All but 11 of the 294 wait for a feature of a later phase. Next by count:
+  `strategy.*`, then `request.financial()` with the other data requests, then
+  libraries.
+
+  Of 2,600 generated scripts (200 of each of the thirteen generators, seed
+  777001) 161 (6.2 %) are refused, many of them written to be wrong (`phase8`):
+  two meanings of one name side by side 6, a global variable assigned in a
+  function 5, a history record in a loop's header 4, locals that share their
+  names beside another request 4, a function that returns a constant's getter 3,
+  a negative `calc_bars_count` beside drawings 3, an array of objects for a
+  parameter `array<float>` 3; the other reasons stand once or twice.
 
 ### Phase 9: market scale
 
@@ -1837,7 +1992,7 @@ entry should cite its number.
 |---|---|---|
 | T1 | **Re-association.** A right operand of the same precedence is not parenthesised for `+` and `*`: `a + (b + c)` → `(a + b) + c`, `a + (b - c)` → `(a + b) - c`, `a * (b * c)` → `(a * b) * c`, `a * (b / c)` → `(a * b) / c`. `-`, `/`, `%` (and `%` under `*`) keep their parentheses. Lower the AST the same way before anything else. Probe. | `PTS/transpiler/pineToJS/codegen.ts:1578-1590`; `pine-direction-build.ts:86-87` |
 | T2 | `*` is `pine_multiply` (finite overflow → NaN); `*=` is a raw product (→ ±Inf). | `pine-execution-build.ts:475-488` |
-| T3 | Comparisons: tolerance `abs(a-b) <= 1e-10` (inclusive); `Inf == Inf` is false; v6 na operand → `false`, or `false` substituted when the other side is a boolean; non-numbers compare with `===`. **Native** comparisons (no tolerance) in `for` headers and `while` conditions, in `switch` arm matching (`===`) and inside the built-ins (crossover etc.). | `pine-execution-build.ts:96-118`; `MainTransformer.ts:180-203` |
+| T3 | Comparisons: tolerance `abs(a-b) <= 1e-10` (inclusive); `Inf == Inf` is false; v6 na operand → `false`, or `false` substituted when the other side is a boolean; non-numbers compare with `===`. **Native** comparisons (no tolerance) in `while` conditions, the arguments of the calls there included (`while n < nz(a > b ? 5 : 7)`; `==` and `!=` are not native there), in `switch` arm matching (`===`) and inside the built-ins (crossover etc.). The bounds and the step of a `for` compare as elsewhere: `for i = 0 to a > b ? 3 : 7` with `a = 0.1 + 0.2`, `b = 0.3` runs to 7. Until M4 the Rust engine took them for native: wrong values for nearly equal numbers. | `pine-execution-build.ts:96-118`; `MainTransformer.ts:180-203`; `grid-m4a.mjs` "header" |
 | T4 | Else-less if-expressions: simple branches → **`null`** (acts as 0 in arithmetic, na for `na()`, null when plotted); statement branches → **`false`** for any type; bool type → `false`; string branches that are literally `na` → `""`. | `pine-booleans.ts:667-676`; `codegen.ts:962-975, 1150-1160, 1274-1283, 1363-1372`; probes |
 | T5 | **Carry-if**: `x = if c ⏎ v` (no else, int/float/bool) with any `x[k]`, literal `k > 0`, becomes `var x = na/false; if c: x := v` and keeps its last value. | `pine-booleans.ts:570-631`; `pine-execution-build.ts:437-446` |
 | T6 | `and`/`or` return JavaScript operand values (`NaN && x` is NaN), not booleans; right operand lazy in v6. | `LazyOperandPass.ts:95-100` |
@@ -1871,7 +2026,7 @@ entry should cite its number.
 | T24 | State (frames, `var`s, argument series, built-in states, records) is per **call path**: same function from two sites (or via two callers) → independent; same site in a loop → shared. Frames live for the whole run and are carried every bar. | `Context.class.ts:969-1011` |
 | T25 | Parameters are re-bound to per-path series of argument values (`$argument_k`): `x[1]` is the argument at this path's previous bar, carried when the path was not called. | `pine-execution-build.ts:140-145` |
 | T26 | Inside a function, `bar_index[n]`, `global[n]`, `session.isX[n]` with `n ≠ 0` read a **per-path copy captured at function entry** (`stockScopeFunctionHistory`), while `close[n]` reads the real bar history. | `pine-execution-build.ts:813-861` |
-| T27 | Auto-called built-in variables (`ta.tr`, `ta.obv`, …) and their history use literal ids even inside functions: one state shared by all paths. | `ExpressionTransformer.ts:1495-1530, 541-560` |
+| T27 | Auto-called built-in variables (`ta.tr`, `ta.obv`, …) and their history use literal ids even inside functions: one state shared by all paths. For which are hoisted with a state of their own, and for their history, T188. | `ExpressionTransformer.ts:1495-1530, 541-560` |
 | T28 | A function falling off the end returns NaN (`undefined` → NaN in `$.call`); an IIFE falling off returns `undefined`. | `pine-execution-build.ts:328-339` |
 | T29 | Overloads are renamed and untyped callers cloned per argument signature; with no match the built-in method of the same name wins. | `pine-overloads.ts:85-373` |
 
@@ -1928,7 +2083,7 @@ fuzzer (`tools/fuzz-phase23.mjs`); implemented in `pine-sema/src/lower.rs`,
 |---|---|---|
 | T58 | **History of a literal or of a history** (`(5)[1]`, `(true)[2]`, `(x[1])[2]`) is a JavaScript member, not a record: as a plain declaration's value it is `$.init(x, lit, k)`, i.e. the literal (or `x[1]`) itself; anywhere else (`var x = …` included) `lit[k]` → `undefined`; a tagged offset (`(5)[-1]`, `(5)[bar_index % 3]`) makes a computed member: the sandbox refuses the program (`dynamic computed member access is not allowed`) when it is compiled, after the constant checks (`prepare` succeeds). `(-5)[1]` (a unary expression) is a record. | probes |
 | T59 | **An argument `x[n]` whose `x` is not a series** (a loop counter, an IIFE local, a literal) depends on the callee's `param`: `nz`/`int`/`float`/`bool` (`$.param`) and `math.*` (`math.param`) **record** the value under the call site's `pN` and read it `n` back (carried every bar, NaN — `false` for a boolean in `$.param` — before the record's start); `na()` and `plot()` (`Series.from(x).get(n)`) give the value at `n = 0` and NaN further back. Not as an argument, `x[n]` is `undefined` (T7). | `Context.class.ts:825-850`; `rH`, `Vi.param`, `da.param` in the bundle |
-| T60 | **An IIFE's local named in a history offset** (`v[i]`, `v[t - 1]` inside a loop value or a switch value, not as a call argument, not inside a lazy operand such as a `?:` branch, and not inside the expression of a `param` record) is written `$.get($.let.i, 0)` → `undefined` → offset 0. As an argument (`nz(v[i])`) the offset is hoisted with `$.param(i)` and is the counter's value; inside a record's expression or a call's argument below its root (`(v[j] * 2)[1]`, `math.abs(v[j] * 2)`, `f(v[j] * 2)`) it is `$.get(j, 0)`, the counter itself (fuzzer, M2 phase 4 re-run of seed 22, script 1536); in a statement loop or a switch statement's arm the counter is itself. The same holds for an IIFE's locals (loop counters, an arm's or a loop body's declarations) anywhere in the argument of a checked collection method that reads a history (`for i13 … ⏎ arr.indexof(i13 % (10 * v1[1]))` in a loop value is `indexof($.get($.let.i13, 0) % …)`, NaN; phase-5 large comparison `seed 5` script 41). | probes; fuzzer |
+| T60 | **An IIFE's local named in a history offset** (`v[i]`, `v[t - 1]` inside a loop value (but one assigned with `:=`, T179) or a switch value (but a function's own, T189), not as a call argument, not inside a lazy operand such as a `?:` branch, and not inside the expression of a `param` record) is written `$.get($.let.i, 0)` → `undefined` → offset 0. As an argument (`nz(v[i])`) the offset is hoisted with `$.param(i)` and is the counter's value; inside a record's expression or a call's argument below its root (`(v[j] * 2)[1]`, `math.abs(v[j] * 2)`, `f(v[j] * 2)`) it is `$.get(j, 0)`, the counter itself (fuzzer, M2 phase 4 re-run of seed 22, script 1536); in a statement loop or a switch statement's arm the counter is itself. The same holds for an IIFE's locals (loop counters, an arm's or a loop body's declarations) anywhere in the argument of a checked collection method that reads a history (`for i13 … ⏎ arr.indexof(i13 % (10 * v1[1]))` in a loop value is `indexof($.get($.let.i13, 0) % …)`, NaN; phase-5 large comparison `seed 5` script 41). | probes; fuzzer |
 | T61 | **A bare built-in series in an IIFE's `return`** (a switch arm `0 => close`, `c ? a : close` in an arm or an if-expression IIFE, a loop value's tail, a tuple literal element, `let k = close`) is the series object. `$.init`/`$.initVar` read its value, so a declaration gets the right number; `$.set` (`x := switch …`) **stores the object**, whose later reads (the carry copies the object) give the *current* bar's value and whose `+` is `"[object Object]…"`; a bare `time`/`time_close` is a `TimeHelper` object even for `$.init`. The Rust engine refuses these assignments. | probes |
 | T62 | **An assignment used as a value** keeps its target a bare JavaScript name: a loop value's last statement `s += 1` (`__result = s = …`), a declaration-form if-expression's branch ending in `b := 1` (`x = b = 1`), a one-statement if-expression branch `b := 1`. Unless the target is a JavaScript local, the sandbox refuses the program: `Undeclared identifier "s"` (compile time, after the constant checks). A switch arm ending in `b := 1` is `return $.set(…)` (fine, `undefined`). | probes; sandbox validator (`fa` errors) |
 | T63 | `plot(x)` of `null` (an else-less if-expression's value) or of an array: the argument binder (`sr`, `rx.series`) leaves the series unbound, so the raw point is `undefined` (the model shows null). | bundle `plot.any`; probe |
@@ -1977,10 +2132,10 @@ in `pine-sema/tests/phase5.rs`.
 |---|---|---|
 | T86 | **A function returning a bare constant getter** (`f() => color.red`, `math.pi`, also a branch value of the function's last `if`) returns the getter *function* (`return color.red;`): stored as is, unbound when plotted (the plot's title then binds as its series: key `#N`), unequal to everything, read as its colour by `color.*` and by a plot's `color` option. IIFEs (switch and if values, loop values) and operators call it (`math.pi * 2`). Refused. | probes; fuzzer |
 | T87 | **Source frames of runtime errors.** The errors of `stockBuiltinRuntimeError` (RE10007/RE10008 of `$.stockHistoryOffset`, RE10045 `array.set`, RE10052 na collections, RE10108 `array.first`, RE10124 `str.substring`, RE10126 `str.repeat`) end with `（第 L 行）` and keep their frame (`"f():4"`, `"#main():12"`); each tagged `$.call` they leave appends ` at <frame>`, the first one also the builtin's own (`… at f():4 at #main():6`). User calls are tagged only when the source text, comments and strings included, has one of the words of `stockBuiltinFrames` (`box`, `table`, `first`, `set`, `substring`, `repeat`, `array`, `matrix`, `map`, `change`, `mom`, `roc`, `range`, …) between JavaScript word boundaries (`lib.rs` `frames_on`). `array.set` and `ta.mom/roc/change` name their `#main()` frame at once. Every other error is its bare message: `vt` (`Index 5 is out of bounds, array size is 2.`, `The requested size exceeds the 100000 element limit.`, `Cannot call \`pop()\` if array is empty.`) and JavaScript's own (`Invalid array length` of `str.repeat(s, 2.5)`). | `pine-execution-build.ts:214-300, 728-743`; probes |
-| T88 | Strings are UTF-16 in JavaScript, UTF-8 in `JsStr`: a slice through a surrogate pair (`str.substring`, `str.replace` with an empty target, `str.split(s, "")` of an emoji) is U+FFFD in Rust where JavaScript keeps a lone surrogate. Not met by the fuzzer (text of the Basic Multilingual Plane only); a known limit. | design |
+| T88 | Strings are UTF-16 in JavaScript, UTF-8 in `JsStr`: a cut through a surrogate pair (`str.substring`, `str.replace` and `str.replace_all` with an empty target, `str.split(s, "")` of an emoji) leaves a lone surrogate in JavaScript, which a `JsStr` cannot hold. Until M4 it became U+FFFD (two of them compared equal, and the text of a log differed); now the run is refused: `not supported yet: str.split() of half a character`. | `testdata/pine-tv-taiwan-strings-20261126-v6.pine` |
 | T89 | **Tint folding** (`color.new(shade, t)` written `color._stockTint(shade, t, true)` when the type checker sees a `const` colour and a `const` number: `t` truncated, a na shade na; `constantTintAlpha`). The qualifier is the type checker's: `na` is `simple`, so a colour built with `na` (`color.rgb(17.9, na, 300)`) is not constant and `color.new(it, 99.9)` keeps 99.9 (fuzzer); `color.from_gradient` is always `series` (fuzzer), `str.format` at least `simple`, most other built-ins untyped; only `color.new/rgb/r/g/b/t`, `str.tostring`, `na`, `bool`, `nz`, `fixnan`, `int`, `float` and `math.*` take their arguments' qualifier (`is_const_js` in `lower.rs`); a variable has its initialiser's qualifier, a colour turns `series` once assigned (T73). A `const color` is never na, so folding only truncates: harmless for an integer literal. Inside a *straight* function (declarations, then the returned expression) called with constant arguments, the tints planned on its parameters fold per call (`traceColorCall`, `withPineColorPlan`): refused when the transparency or the shade names a parameter (a shade parameter given a constant colour folds per call: `f(color c) => color.new(c, math.log(12))` called with `color.white` gives `#FFFFFFFA`, fuzzer `seed 91`), or when the shade or transparency is a user function's result. *Phase 8*: the folding is the ported walk of `pine-booleans.ts` itself (`front/booleans.rs`: `Front::tints` and the per-call plans), so the plans on parameters and the results of user functions are followed instead of refused; a user function returning a constant colour gives a constant (`c41 = f()`, then `color.new(c41, 50.5)` folds to 50: phase-5 fuzzer `seed 511` script 30). | `pine-booleans.ts:259-354, 725, 853-866`; `pine-worker-build.ts:800-805`; fuzzer |
 | T90 | **`str.param`, `color.param` and `array.param` are `Series.from(x).get(n)`**, like `na.param`: an argument `x[n]` of a value that is not a series is itself at 0 and na further back, no record; inside a function `bar_index` as such an argument is not captured (fuzzer: `array.from(p, bar_index)` had made an extra `$argument_bar_index`). Such a record is still a hoisted `const pN = color.param(<expr>)` statement in the arguments' order: an argument that calls a user function (its frame, its effects) runs before a later argument's hoisted calls; the Rust engine makes it a temporary in place (large comparison `seed 5` script 811, where the frames' order differed). | bundle `sd.param`, `Q_.param`, `kj`; fuzzer |
-| T91 | **Array method calls** are written two ways, by the receiver's static type, which the transformer keeps *by name* over the whole script (`setVarStaticType`, `zx`): a name declared with `array.new*`, `array.from`, `array.copy` (or a `?:` of two) or annotated `array<T>`/`T[]` gets `$.stockCollectionReceiver(id, "array", "m", "#main():L").m(args)` — the receiver checked (RE10052 with its line) before the arguments, which are plain values (no records), in place (not hoisted); `set` gets the frame as well (RE10045 ` at #main():L`), `first` does not (RE10108 without a line). Any other name (`str.split(...)`, a field) gets `$.get(id, 0)?.m?.(args)`: na gives `undefined`, no check, no frame at all (fuzzer: RE10045 without a line). Namespace calls (`array.get(id, i)`) are hoisted with `array.param` arguments and the frame. A collection field (`o.items.push(x)`, `o.m.get(k)`) is checked the same way (`$.stockCollectionReceiver(o.items, "array", "push", frame)`) when the transformer types `o` by name (T110), else — `this` in a method, an untyped object — it is the optional form; a field of a field is refused. A method of a collection a built-in returns (`m.values().size()`, `str.split(s, ",").size()`, `a.copy().set(i, x)`) is a plain call `….size()`: no check, no frame (RE10045 without ` at …`); the result is never na. `hasEffects` (T95) does not know such a call's namespace: an unused one is an effect (phase-5 fuzzer `seed 142`). **The name's last typed declaration counts, wherever it stands** (`__pineTypedVar`): `var float m = 0.0` in one function, or a global `float m`, takes the check from `m.put(…)` in another above it, which is then `$.get(m, 0)?.put?.(…)` (na passes, and it is no write of a collection for the requests, DESIGN-M3.md R40). A name that is an object of the script's types anywhere (`T m`, `m = T.new(…)`, `m = f()` where `f` gives one; not a parameter) is no collection anywhere (`markVariableAsUdtInstance`). | probes; fuzzer  |
+| T91 | **Array method calls** are written two ways, by the receiver's static type, which the transformer keeps *by name* over the whole script (`setVarStaticType`, `zx`): a name declared with `array.new*`, `array.from`, `array.copy` (or a `?:` of two) or annotated `array<T>`/`T[]` gets `$.stockCollectionReceiver(id, "array", "m", "#main():L").m(args)` — the receiver checked (RE10052 with its line) before the arguments, which are plain values (no records), in place (not hoisted); `set` gets the frame as well (RE10045 ` at #main():L`), `first` does not (RE10108 without a line). Any other name (`str.split(...)`, a field) gets `$.get(id, 0)?.m?.(args)`: na gives `undefined`, no check, no frame at all (fuzzer: RE10045 without a line). Namespace calls (`array.get(id, i)`) are hoisted with `array.param` arguments and the frame. A collection field (`o.items.push(x)`, `o.m.get(k)`) is checked the same way (`$.stockCollectionReceiver(o.items, "array", "push", frame)`) when the transformer types `o` by name (T110), else — `this` in a method, an untyped object — it is the optional form; for the other ways to reach a field, an annotated parameter and a JavaScript name, T190. A method of a collection a built-in returns (`m.values().size()`, `str.split(s, ",").size()`, `a.copy().set(i, x)`) is a plain call `….size()`: no check, no frame (RE10045 without ` at …`); the result is never na. `hasEffects` (T95) does not know such a call's namespace: an unused one is an effect (phase-5 fuzzer `seed 142`). **The name's last typed declaration counts, wherever it stands** (`__pineTypedVar`): `var float m = 0.0` in one function, or a global `float m`, takes the check from `m.put(…)` in another above it, which is then `$.get(m, 0)?.put?.(…)` (na passes, and it is no write of a collection for the requests, DESIGN-M3.md R40). A name that is an object of the script's types anywhere (`T m`, `m = T.new(…)`, `m = f()` where `f` gives one; not a parameter) is no collection anywhere (`markVariableAsUdtInstance`). | probes; fuzzer  |
 | T92 | `array.from(...)` whose arguments `TypeInferencePass` sees as ints (int literals, `bar_index`/`time`…, `int()`, `math.floor/ceil`, `array.size`, `str.length`, integer arithmetic but `/`, names declared with them, assigned ones demoted from constant to int, in source order) is `array.__from_int`: an int array — `join` truncates, a pushed fraction is an error (`Cannot call 'array.push' with argument 'value'='1.5'. An argument of 'literal number' type was used but a 'int' is expected.`). Any other `array.from` takes its element type from the values at run time (all numbers: float). The pass sees the arguments of a call, not a function called where it is written: nothing inside `(() => {…})()` is `__from_int` — a `switch` with a discriminant (statement or value), one without as a value, a loop as a value, an `if` value with statements that is assigned with `:=` or stands behind `else if` — and an assignment there demotes nothing (`n := math.round(x)` leaves `n` an int). An `if` value of one expression a branch is `?:`: an int if both are (found in phase M3c by `gen-phase6.mjs` seed 9745 script 16; `phase8-cases.txt` "int arrays"). So one name can hold either kind: the type is `array<float>` and the array itself knows. **The type written for an array of numbers counts for nothing**: `array<float> a = array.from(1, 2)`, a parameter `array<int> a` given floats, `:=` of the one to the other are all accepted, and the array stays what it was made as (DESIGN-M3.md §M15.2). | `PJ` in the bundle (`collections.rs` `from_int_sites`); probe |
 | T93 | Printing arrays: `str.tostring(a)` and `+` use `toString()` (`[98, 101]`: numbers by `formatFloat`, a string array's na `""`, any other na `NaN`); `str.format("{0}", a)` and `array.join` use Java `Double.toString` for a float array or one holding a fraction (`[1.5, 98.0]`) and `String(Math.trunc(x))` for an int array; `str.tostring(a, format)` formats every element. | `IV`, `bS`, `MV`, `DQ` |
 | T94 | `for x in a` is `for (const x of $.iter(a))`: live (the array iterator reads the length at every step); `$.iter(na)` is not iterable (`$.iter is not a function or its return value is not iterable`), while `for [i, x] in a` (`$.entries`) iterates nothing over na. A write to the iterated array inside the loop may be pruned (T51, T163). The variables its body declares are the enclosing block's (T171). Over a variable's collection field (`for x in o.items`, `for [i, x] in this.items`) the iterable is the field read (guarded as any field read), never pruned. | `iter`, `entries` in the bundle; probes |
@@ -2067,7 +2222,7 @@ snippets of each are in `pine-host/tests/phase8-cases.txt`.
 | T142 | **Names nothing declares** are left bare by the transformer; the sandbox that validates the generated program refuses it with `Undeclared identifier "x"` — no position, no `Failed to transpile` — whether or not the code runs, before the plot budget. What the generated program declares itself (functions, parameters, loop counters, the locals of IIFEs) passes there and fails at run time where it is out of scope (`x is not defined`): refused as not modelled, as is a name in a history offset, a default, an assignment's target or an argument of `T.new` (`?.new?.($.let.foo)`: undefined, accepted). `true := x` fails in the JavaScript parser first (`Assigning to rvalue (4:0)`, a position of the generated code): refused before any name is looked up. | `f2` in the bundle; probes |
 | T143 | **A field of a history or of a call's result as a function's own value** (`f() => o[1].a`, also in a branch of the last `if`) is returned as bare JavaScript: `$.stockObjectReceiver(o[1], 'T.a').a`. A variable or type in it is undeclared for the sandbox, a computed offset is `dynamic computed member access is not allowed`, a parameter `p[1]` is `undefined` (the na object's error). The same for `o[1].a := v` and `q[1] := v` anywhere (`q[0] := v` assigns `q`). Functions nothing calls count too. Not in an IIFE's or a `switch`'s value, a loop's tail, an operator or a declaration. *M3*: `(x[1])[2]`, `(c ? x : y)[1]` and `T.new()` of no type in a function nothing calls: refused (`DESIGN-M3.md` R31). A `var` in a block beside a plain variable of its name around it does not compile (R34). | phase-6 fuzzer `seed 611` script 24; probes |
 | T144 | **The result of a loop used as a value.** `x := for …` registers the IIFE's `__result` as a variable of the scope (`$.let.glb1___result`, set to NaN before the loop); every later loop value of that scope (and of scopes in it) writes and returns that variable instead of its own, *without* setting it to NaN first: `z = while false …` after it gives the earlier loop's value, from the bar before too. A `var` declaration's loop stops at the first value: `_$0 = {value: v}; break`, in every branch of a last `if`, with a nested loop's value as its value; a plain loop ending in an `if` or a loop is NaN. A loop value whose body ends in `break` is a syntax error of the generated program (refused). | probes |
-| T145 | **Points past the last bar.** A plot whose offset is positive has points after the last bar; `placeFuturePlots` gives them the times of the exchange's next sessions, which the worker reads from the host (`calendar`), running the script again. Refused at run time (`a plot offset past the last bar`) until the reads exist (M3); the comparison harness answers no reads, so its JavaScript run shows evenly spaced times instead. | `pine-worker.ts:79-108`; probe |
+| T145 | **Points past the last bar.** A plot whose offset is positive has points after the last bar; `placeFuturePlots` gives them the times of the exchange's next sessions, which the worker reads from the host (`calendar`), running the script again. Done in M4 (T194): the Rust host asks for the calendar when it makes the model. | `pine-worker.ts:79-108`; probe |
 | T146 | **Inputs.** A constant default is written into the call by the analysis (`inlineDefval`), the call's id is `in_N` (sites in source order, an input inside a specialised function once per copy); typed inputs evaluate their arguments once and keep them (`_inputOptionsCache`), `input()` and `input.source()` every bar; `input.color` sends the opacity through whole percents (`#AA` → `#AB`); `active` is evaluated last and recorded per id (`stockInputActivity` → `inputs[].pineActive` of the model). An input in the branch a constant `?:` never takes has no site. `input.*` calls are effects for dead code and keep what their arguments read. | `ax`, `$i`, `Fs`, `d0`, `pine-worker-build.ts:397-430`; probes |
 | T147 | **The history of a namespace's value**: in the script body `barstate.isfirst[1]` and `session.is*[1]` are typed records of the flag (`false` before the first bar); `syminfo.mintick[1]`, `timeframe.isdaily[1]` and, inside functions, `barstate.*[1]` too are members of a plain value: the value itself as a whole declaration (`$.init(x, syminfo.mintick, 1)`), a record as an argument, `undefined` elsewhere. Inside functions `session.is*[k]` is captured at entry like a global's history (`stockScopeFunctionHistory`, `Capture::Flag`), except that a whole declaration still gives the flag itself. | `pine-execution-build.ts:186-193, 822-860`; probes; `type-fuzz.mjs` seed 26 |
 | T148 | **Variables named like built-ins.** The code generator renames a variable named like a namespace or an output (`line`, `size`, `position`, `color`, `plot`, …: `Y0`) wherever the name stands *alone*. A member (`position.top_right`, `label.new(…)`) and a call (`plot(…)`) keep the built-in's meaning everywhere, also where the variable is in scope, whether it is declared before or after, in a function, a block or at the script's level: `position = x * 2` in a function beside `position.top_left`, `label = label.new(…)`, `color = color.red` are all fine. So a field or a method of an object in such a variable is not reached (`position.x` is `undefined`, `map.push(x)` "not a function"): refused. The name alone out of the variable's scope is `Undeclared identifier "dayofweek_$0"`: refused. The transformer resolves a price series' name to neither the variable nor the series before its declaration or outside its scope (`x = close[1]` before `close = 5` is `undefined`; `plot(close)` beside a function's own `close` is `Undeclared identifier "close"`): refused. Declaring a name twice in one scope is a syntax error of the generated program (refused). | `renameConflictingVariables`, `renameVariableRefsInAST`; `phase8-cases.txt` "names", `m3b-cases.txt` "names" |
@@ -2097,6 +2252,38 @@ snippets of each are in `pine-host/tests/phase8-cases.txt`.
 | T172 | **Gone (`931fda97`)**: the target of an assignment keeps the frame. **A function may lose its frame.** The dead-code pass drops `const $$ = $.peekCtx()` when it finds no use of `$$`, and the target of an assignment is none for it: `f() => ⏎ h = 0.0 ⏎ h := g() ⏎ bar_index` keeps `$.set($$.let.fn1_h, $.call(g, …))` for the call and loses both declarations. The whole script then ends with `Undeclared identifier "$$"` (the sandbox), or `$$ is not defined` where the line runs. It takes a function without parameters that reads no variable of its own and hoists no argument; also in the slice of a request (DESIGN-M3.md §M1.5), which has fewer statements. An error of the engine, not of Pine: refused, on the chart and in a slice. M2 gave values. | probes; `gen-m3b.mjs` seed 9302 script 467; `pine-host/tests/m3a.rs` |
 | T173 | **Gone (`931fda97`)**: such a call goes through `$.call` like any other, once for every time the bound is read. **A user function in the bounds of a `for` has no call path.** The header is written `$.get(f, 0)(x)`, not `$.call(f, "_fn0", …)` (as T85 for `int`), so `f` runs in the frame of its caller: `var`s, histories and `ta` states of every such call of `f` on a path are the same ones (`for i = 0 to count(1) % 3` twice counts on), while a call anywhere else has its own. Its parameters are kept by place (`$argument_0`): they write over the caller's own, `f(x) => ⏎ for i = 0 to int(half(6)) … ⏎ s + x` adds 6 and not `x`. And a function that makes a request gives a promise there. In a loop used as a value, or anywhere in an IIFE, the header is written as elsewhere. Shared in Rust; refused: arguments over a caller's arguments, or over another function's whose history is read; a request; one function for two types. M2 gave every call its own frame. | `grid-m3.mjs position`; `phase8-cases.txt` "bounds"; `gen-scopes.mjs` |
 | T174 | **A function with a typed parameter, and a method, need what they read though nothing calls them.** The text sets a property of each (`f.__pineParamTypes__ = {"v": "float"}` where any parameter has a type, `$M_f.__pineMethod__ = true`), an effect that names the function: the dead-code pass keeps it, and with it every global statement its live statements read, transitively. `x = a.get(bar_index) ⏎ f(float v) => v + x ⏎ plot(close)` ends with `Index 1 is out of bounds …`; with `f(v) => v + x`, or where `f` does not read `x`, or reads it into a variable nothing reads, it does not. In the slice of a request too, for the functions declared ahead of it. Rust compiles the functions nothing calls for the sandbox's errors (T143); a marked one now stays in the program (`Function::marked`) and counts as called for the dead-code pass only. One that cannot be compiled: the script is refused where a variable it names may depend on something that fails. | matrix of 26 scripts (`m3c-cases.txt` "a marked function"); `pine-sema/tests/m3c.rs` |
+
+### 4.13 Drawings and the rest of the core (found in M4)
+
+Found by probes, by `tools/gen-m4a.mjs` and by `tools/grid-m4a.mjs`; the
+snippets are in `pine-host/tests/m4a-cases.txt`.
+
+| # | Trap | Source |
+|---|---|---|
+| T175 | **On requested bars nothing is drawn**: `new`, `copy`, `delete`, `set_…` of every drawing give `null` without looking at their arguments; getters, `get_price`, `.all` and `chart.point.*` run. | `Me`; probes |
+| T176 | **A method of a na drawing** goes through `$.drawingOrNa(x)`, a proxy whose every method gives NaN (`get_text`, `get_tooltip` `""`); `delete` and `copy` are `$.get(x, 0)?.delete?.()`; on `false` (what an `if` without `else` leaves) a method gives `undefined` and the function form NaN. A plain call (`a.get(0).delete()`, `x.copy()` of a loop's local) is a TypeError on na. | probes; grid "methods" |
+| T177 | **Named arguments of some box setters get lost**: `set_left`, `set_right`, `set_lefttop`, `set_rightbottom`, `set_top_left_point`, `set_bottom_right_point`, `box.set_xloc`, and `set_xloc` as a method of any drawing, get their source line as one more object behind the arguments, and the lookup of names (`ae`) takes the last argument alone. What they store is the object of names. Refused. | `Pre`, `md`; probes |
+| T178 | **A local of an IIFE as a named argument is lost.** Where the arguments stay an object (drawings and tables, `T.new(…)`, `array.*`, `matrix.*`, `map.*` and their methods, `timestamp`, `time`, `year` … `second`, `alert`), a bare name in it is a property the transformer writes as `$.let.q`, a slot there is none of: the function gets `undefined` (`label.new(bar_index, close, text = q)` in the arm of a `switch` has no text). `q + ""` is read before and works; the functions whose arguments the code generator moves (`nz`, `str.*`, `math.*`, `color.*`, `ta.*`) are not concerned. Refused; until M4 the Rust engine gave the value. | probes; grid "arm" |
+| T179 | **A loop assigned to a variable** (`x := for …`): its IIFE holds the loop directly, and such an IIFE is left to the ordinary walk (`n(t.right)` of the bundle: `_iifeTransformed` only without a loop in it). The names in it are slots and are unwrapped as in a statement: `close[i]` reads `i` where the loop of a declaration (T60) reads nothing. Until M4 the Rust engine treated both alike: wrong values. | `g1` of the bundle; probes |
+| T180 | **Collected and deleted are not the same**: §1.12.2a. `na(x)` is true for either, of every kind of drawing, **tables too**: a table that was deleted, or whose place another took. (Until M4 `na(t)` of such a table was false in Rust.) | probes |
+| T181 | **The history of a hoisted call is the call**: `line.new(…)[1].delete()`, `label.new(…)[1].delete()`, `array.get(ls, 0)[1].delete()` delete the drawing just made, not the one of the bar before: `$.get(temp, 1)` of a value that is no series is the value. Of `f()[1]`, `l.copy()[1]`, `ls.get(0)[1]` there is a record. | probes |
+| T182 | **Drawings in the arguments of a `var` initialiser** are thunks. `linefill.new(line.new(…), …)` calls them when it is called; `$.initVar` calls those in the fields of an object, in the order of the fields, on the first bar only, while the other arguments run on every bar. Nobody calls the ones in `array.from(line.new(…))`, `array.new<line>(2, line.new(…))` or an object in an object: the elements are functions, and `a.get(0).get_y1()` is no function. Refused. | `initVar`; probes |
+| T183 | **`x = polyline.all` twice in a scope** (of polylines alone): the plain declarations that are never assigned again share the first one's array, `y = polyline.all` after another polyline was made does not hold it. Written in place, or of another kind, each reads the list anew. | `pine-request-rules.ts`; probes |
+| T184 | **Places too far**: of a box alone, with `xloc.bar_index`: more than 500 bars ahead is RE10020, more than 10,000 back RE10026 (both with the source line, from the constructor and the setters); lines and labels go anywhere. `l.get_price(x)` needs `xloc.bar_index` (RE10119). | probes |
+| T185 | **`chart.point.*` runs where it stands** and is an effect for dead code; a field of a na point says `Cannot access the 'price' field of an undefined object. The object is 'na'.` (no type's name); a requested point is not copied. A `polyline` copies its points. | probes |
+| T186 | **`array.slice()` is a view** (a proxy, `_j`): reads and writes go to the array, `push`, `insert`, `pop`, `clear` … change its length too, in every array above. A slice keeps its place by index: an array that got shorter makes every function of the slice fail with `Slice is out of bounds of the parent array.` (`stockCheckArrayView`) — but not `for … in`, `str.tostring()` or `str.format()`, which read na there. The start must name an element (`slice(3, 3)` of three fails, `slice(2, 2)` is empty), na counts as left out. A requested slice is an array of its own. | `xj`, `_j`; probes |
+| T187 | **`str.match()` is JavaScript's `RegExp`** without flags: annex B (`{` and `]` alone, octal escapes, `\k` a letter), a group is undefined again on every turn, a turn that takes nothing ends the loop; units of UTF-16. An invalid pattern ends the script with V8's words (refused). | probes; 4,500 random patterns |
+| T188 | **Which of `ta`'s variables are hoisted.** `ta.vwap` in an argument's expression is `ta.vwap()` in place, with the one state all such places share; as an argument itself it is hoisted out of every block and function with a state of its own (T113); inside a *nested* operand of an argument (`(ta.vwap - 1) * 2`, `close - (ta.vwap - 1)`, `a - b + ta.nvi` for its first two) it is walked twice and becomes a call like any other: hoisted ahead of its statement, in its block and function, with a state of its own there. A shared state that is only read behind a condition misses the bars between, one of its own does not: the values differ. `ta.nvi[k]` is a record of a hoisted one (`$.param(ta.nvi("_ta0"), undefined, 'p1', true)`), where an argument itself goes, also out of the header of a loop. | `order.rs`; 1,800 random scripts |
+| T189 | **The `switch` a function returns has no bare series.** The transformer walks a `return` once more and unwraps every name, in the statements of its arms too: `=> close` returns a number there, a local of an arm is one, `close[i]` finds the counter. In the value of a declaration or an assignment (`x = switch …`) they stay objects (T61, T78). There, `z += close` makes a string of the object (refused), `z -= close`, `z *= close`, `z /= close` take its number. | probes |
+| T190 | **Three ways to call a method of a collection in a field.** `$.stockCollectionReceiver(o.v, "array", …)` where `o` is typed by name (T91) *or an annotated parameter in its function* (`f(I x) => x.v.size()`; not `this`): na is RE10052, `size` of a na map 0. `x.v.size()` plain where `x` is a JavaScript name, the variable of `for … in` or a local of an IIFE, and on what a method or a function gives (`a.get(0).v.size()`, `f().v.size()`): a field left out is `Cannot read properties of undefined (reading 'size')`, one set to na `x.v.size is not a function`. `o.v?.size?.()` everywhere else, for a field of a field (`o.p.v.size()`), for a history (`o[1].v.size()`), and where the way there has a `?.` already (`a.get(0).v.size()` of an array the transformer has no type of, `T.new(…).v`, `o.copy().v`): nothing at all on na. The same holds for `copy()` of a drawing in a field; its `delete()` always is `?.`. Until M4 the Rust engine used the last way for the first two: it went on where JavaScript stops, and gave na for 0. A method on a history of a name (`a[1].size()`) is checked in an expression and `?.` as a statement. | `stockCollectionMethod`; grid "field" |
+| T191 | **`matrix.eigenvalues()` of a matrix that is not symmetric** may never end: `hqr2` has no limit (`[[c, -s, 0], [s, c, -s], [0, s, c]]`, and values whose squares overflow). The Rust engine gives up after 100,000 rounds. A symmetric one (within `5n²ε`) goes another way, which ends with `matrix eigenvalue decomposition did not converge.` | `pine-matrix.ts`; 4,100 random matrices |
+| T192 | **An overloaded method loses its frame**: `x.m()` of a name with overloads is `$.call($M_m$overload1, "_fn0", …)`, no `["_fn0", frame]`, so an error in it names the place of the next call around, or none. The function form keeps it. | probes |
+| T193 | **`plotcandle` and `plotbar`** take the four prices as they come: a high below the low stays one, na stays na, a price left out is 0 in the model (`s[0] ?? 0`); the bars before `show_last` are holes. | `cv`; grid "outputs" |
+| T194 | **Points past the last bar** (T145) take the opens of the next sessions after the last bar, by the calendar of the years they fall in; a year that cannot be read is empty; where the calendar gives nothing the length of a candle is added on. | `placeFuturePlots`, `next_open`; probes |
+| T195 | **`str.format_time()` in a zone of `Intl`**: the short and long names (`z`) are the bundle's own list (`RQ`), with daylight time by a rule that asks `Intl` for the long name; `EST`, `HST`, `MST` and `ROC` are no zones there; names count by their case. | `O_`, `bT`; probes |
+| T196 | **`syminfo.prefix(t)`, `syminfo.ticker(t)`** are of the ticker without its settings and price chart, split at the first colon; without one both are `""`. `aggressor_side` is a series, `bid` and `ask` are numbers: na all. | `RE`; probes |
+| T197 | **`nz(x, undefined)`** is `undefined` where its arguments are series (`nz(p1, p2)`), and 0 in what a function returns outside a lazy operand, where they are read once more (`return nz($.get(p1, 0), $.get(p2, 0))`, T84): a replacement that is `undefined` is one left out there. `undefined` is what a `var` holds whose value is an `if` with statements (`needs_iife`). | `gen-m4a.mjs` seed 777007 script 123 |
+| T198 | **A field of a field of a call as an argument runs the call twice**: `plot(a.pop().p.v)` is `plot.param(a.pop().p)` and `plot.param(a.pop().p.v)`, two records, and takes two elements; `f().p.v` calls `f` twice with one key. In an operator (`a.pop().p.v + 1`), a declaration or a method's argument it runs once, and a field of the call itself does everywhere. Refused where the call may have an effect; until M4 the Rust engine ran `a.pop()` once. | probes |
 
 ---
 

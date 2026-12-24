@@ -9,6 +9,48 @@ use pine_vm::BuiltinFn;
 
 use crate::{array, clock, color, core, datetime, map, math, matrix, projection, string, ticker};
 
+/// The drawings a script makes and changes (`label.new`, `line.new`, …).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Drawing {
+    Label,
+    Line,
+    Box,
+    Linefill,
+    Polyline,
+    Table,
+}
+
+impl Drawing {
+    /// Its type's name, which is its namespace's.
+    pub fn name(self) -> &'static str {
+        match self {
+            Drawing::Label => "label",
+            Drawing::Line => "line",
+            Drawing::Box => "box",
+            Drawing::Linefill => "linefill",
+            Drawing::Polyline => "polyline",
+            Drawing::Table => "table",
+        }
+    }
+
+    pub fn from_name(name: &str) -> Option<Drawing> {
+        Some(match name {
+            "label" => Drawing::Label,
+            "line" => Drawing::Line,
+            "box" => Drawing::Box,
+            "linefill" => Drawing::Linefill,
+            "polyline" => Drawing::Polyline,
+            "table" => Drawing::Table,
+            _ => return None,
+        })
+    }
+
+    /// The namespace of a built-in's name (`line.new`, `label.method.set_x`).
+    pub fn of(name: &str) -> Option<Drawing> {
+        Drawing::from_name(name.split_once('.')?.0)
+    }
+}
+
 /// A static type as far as the compiler tracks one (DESIGN.md §1.11.1). The
 /// runtime is dynamically typed; these decide which scripts the compiler
 /// accepts and which overloads apply.
@@ -33,10 +75,8 @@ pub enum Ty {
     Map(Elem, Elem),
     /// `matrix<T>`.
     Matrix(Elem),
-    /// A label (`label.new`, M2 phase 7).
-    Label,
-    /// A table (`table.new`, M3).
-    Table,
+    /// A drawing (`label.new`, M2 phase 7; `line.new` and the others, M4).
+    Drawing(Drawing),
     /// What `plot()` and `hline()` return (`fill()`'s arguments).
     Plot,
     /// `display.*`: where a plot shows.
@@ -53,8 +93,8 @@ pub enum Elem {
     Color,
     /// Objects of a user-defined type.
     Udt(u32),
-    /// Labels.
-    Label,
+    /// Drawings.
+    Drawing(Drawing),
     /// Mixed or unknown elements.
     Any,
 }
@@ -69,7 +109,7 @@ impl Elem {
             Ty::Str => Elem::Str,
             Ty::Color => Elem::Color,
             Ty::Udt(id) => Elem::Udt(id),
-            Ty::Label => Elem::Label,
+            Ty::Drawing(d) => Elem::Drawing(d),
             _ => Elem::Any,
         }
     }
@@ -83,7 +123,7 @@ impl Elem {
             Elem::Str => Ty::Str,
             Elem::Color => Ty::Color,
             Elem::Udt(id) => Ty::Udt(id),
-            Elem::Label => Ty::Label,
+            Elem::Drawing(d) => Ty::Drawing(d),
             Elem::Any => Ty::Unknown,
         }
     }
@@ -96,7 +136,7 @@ impl Elem {
             "bool" => Elem::Bool,
             "string" => Elem::Str,
             "color" => Elem::Color,
-            _ => return None,
+            name => Elem::Drawing(Drawing::from_name(name)?),
         })
     }
 }
@@ -121,14 +161,13 @@ impl Ty {
                 Elem::Bool => "array<bool>",
                 Elem::Str => "array<string>",
                 Elem::Color => "array<color>",
-                Elem::Udt(_) | Elem::Label | Elem::Any => "array",
+                Elem::Udt(_) | Elem::Drawing(_) | Elem::Any => "array",
             },
             Ty::Udt(_) => "object",
             Ty::Enum(_) => "enum",
             Ty::Map(..) => "map",
             Ty::Matrix(_) => "matrix",
-            Ty::Label => "label",
-            Ty::Table => "table",
+            Ty::Drawing(d) => d.name(),
             Ty::Plot => "plot",
             Ty::Display => "plot_display",
         }
@@ -186,8 +225,12 @@ pub enum Accepts {
     Pattern,
     /// An array (or na: RE10052 at run time).
     Array,
-    /// A label (or na).
+    /// A drawing of this kind (or na).
     Label,
+    Line,
+    Box,
+    Linefill,
+    Table,
     /// Any value: it is not read.
     Anything,
     /// A map (or na: RE10037 at run time).
@@ -281,7 +324,19 @@ macro_rules! ret {
         Returns::ArrayOf(Elem::Str)
     };
     (ArrayOfLabel) => {
-        Returns::ArrayOf(Elem::Label)
+        Returns::ArrayOf(Elem::Drawing(Drawing::Label))
+    };
+    (ArrayOfLine) => {
+        Returns::ArrayOf(Elem::Drawing(Drawing::Line))
+    };
+    (ArrayOfBox) => {
+        Returns::ArrayOf(Elem::Drawing(Drawing::Box))
+    };
+    (ArrayOfLinefill) => {
+        Returns::ArrayOf(Elem::Drawing(Drawing::Linefill))
+    };
+    (ArrayOfTable) => {
+        Returns::ArrayOf(Elem::Drawing(Drawing::Table))
     };
     (ArrayOfColor) => {
         Returns::ArrayOf(Elem::Color)
@@ -300,6 +355,21 @@ macro_rules! ret {
     };
     (MatrixOfColor) => {
         Returns::MatrixOf(Elem::Color)
+    };
+    (MatrixOfLabel) => {
+        Returns::MatrixOf(Elem::Drawing(Drawing::Label))
+    };
+    (MatrixOfLine) => {
+        Returns::MatrixOf(Elem::Drawing(Drawing::Line))
+    };
+    (MatrixOfBox) => {
+        Returns::MatrixOf(Elem::Drawing(Drawing::Box))
+    };
+    (MatrixOfLinefill) => {
+        Returns::MatrixOf(Elem::Drawing(Drawing::Linefill))
+    };
+    (MatrixOfTable) => {
+        Returns::MatrixOf(Elem::Drawing(Drawing::Table))
     };
     ($r:ident) => {
         Returns::$r
@@ -343,6 +413,8 @@ static FUNCTIONS: &[FunctionDef] = &[
     ns!("ticker.modify", ["tickerid": Str, "session": Str, "adjustment": Str,
         "backadjustment": Str, "settlement_as_close": Str], 1, false, Str, |_, _, args| ticker::modify(args)),
     ns!("ticker.inherit", ["from_tickerid": Str, "symbol": Str], 2, false, Str, |_, _, args| ticker::inherit(args)),
+    ns!("syminfo.prefix", ["symbol": Str], 1, false, Str, |_, _, args| ticker::part(args, false)),
+    ns!("syminfo.ticker", ["symbol": Str], 1, false, Str, |_, _, args| ticker::part(args, true)),
     ns!("ticker.standard", ["symbol": Str], 0, false, Str, |_, _, args| ticker::standard(args)),
     ns!("ticker.heikinashi", ["symbol": Str], 1, false, Str, |_, _, args| ticker::heikinashi(args)),
     ns!("ticker.renko", ["symbol": Str, "style": Str, "param": Numeric,
@@ -604,6 +676,7 @@ static FUNCTIONS: &[FunctionDef] = &[
     ns!("str.contains", ["source": Str, "str": Str], 2, false, Bool, string::contains),
     ns!("str.startswith", ["source": Str, "str": Str], 2, false, Bool, string::startswith),
     ns!("str.endswith", ["source": Str, "str": Str], 2, false, Bool, string::endswith),
+    ns!("str.match", ["source": Str, "regex": Str], 2, false, Str, string::match_first),
     ns!("str.pos", ["source": Str, "str": Str], 2, false, Int, string::pos),
     ns!(
         "str.substring",
@@ -670,7 +743,11 @@ static FUNCTIONS: &[FunctionDef] = &[
         color::from_gradient
     ),
     ns!("color", ["x": Color], 1, false, Color, color::any),
-    ns!("label", ["x": Label], 1, false, First, core::getter),
+    ns!("label", ["x": Label], 1, false, First, core::drawing),
+    ns!("line", ["x": Line], 1, false, First, core::drawing),
+    ns!("box", ["x": Box], 1, false, First, core::drawing),
+    ns!("linefill", ["x": Linefill], 1, false, First, core::drawing),
+    ns!("table", ["x": Table], 1, false, First, core::drawing),
     ns!("color.r", ["color": Color], 1, false, Float, color::r),
     ns!("color.g", ["color": Color], 1, false, Float, color::g),
     ns!("color.b", ["color": Color], 1, false, Float, color::b),
@@ -729,6 +806,10 @@ static FUNCTIONS: &[FunctionDef] = &[
     ns!("array.new_string", ["size": Numeric, "initial_value": Str], 0, false, ArrayOfStr, array::new_string),
     ns!("array.new_color", ["size": Numeric, "initial_value": Color], 0, false, ArrayOfColor, array::new_color),
     ns!("array.new_label", ["size": Numeric, "initial_value": Label], 0, false, ArrayOfLabel, array::new_label),
+    ns!("array.new_line", ["size": Numeric, "initial_value": Line], 0, false, ArrayOfLine, array::new_label),
+    ns!("array.new_box", ["size": Numeric, "initial_value": Box], 0, false, ArrayOfBox, array::new_label),
+    ns!("array.new_linefill", ["size": Numeric, "initial_value": Linefill], 0, false, ArrayOfLinefill, array::new_label),
+    ns!("array.new_table", ["size": Numeric, "initial_value": Table], 0, false, ArrayOfTable, array::new_label),
     ns!("array.from", ["arg0": Element], 0, true, Void, array::from),
     // `array.new<T>` of a user-defined type (`pj`: no element type).
     ns!("array.new", ["size": Numeric, "initial_value": Element], 0, false, Void, array::new_any),
@@ -810,6 +891,7 @@ static FUNCTIONS: &[FunctionDef] = &[
     ns!("array.clear", ["id": Array], 1, false, Void, array::clear),
     ns!("array.reverse", ["id": Array], 1, false, Void, array::reverse),
     ns!("array.sort", ["id": Array, "order": Numeric], 1, false, Void, array::sort),
+    ns!("array.slice", ["id": Array, "index_from": Numeric, "index_to": Numeric], 1, false, SameArray, array::slice),
     ns!("array.concat", ["id1": Array, "id2": Array], 2, false, SameArray, array::concat),
     // `map.*` (DESIGN.md §1.8.6; `map.rs`). `map.new<K, V>` is written
     // `map.new('V', 'K')`: the compiler passes the type names.
@@ -839,6 +921,11 @@ static FUNCTIONS: &[FunctionDef] = &[
     ns!("matrix.new_bool", ["rows": Numeric, "columns": Numeric, "initial_value": NumericOrBool], 0, false, MatrixOfBool, matrix::new),
     ns!("matrix.new_string", ["rows": Numeric, "columns": Numeric, "initial_value": Str], 0, false, MatrixOfStr, matrix::new),
     ns!("matrix.new_color", ["rows": Numeric, "columns": Numeric, "initial_value": Color], 0, false, MatrixOfColor, matrix::new),
+    ns!("matrix.new_label", ["rows": Numeric, "columns": Numeric, "initial_value": Label], 0, false, MatrixOfLabel, matrix::new),
+    ns!("matrix.new_line", ["rows": Numeric, "columns": Numeric, "initial_value": Line], 0, false, MatrixOfLine, matrix::new),
+    ns!("matrix.new_box", ["rows": Numeric, "columns": Numeric, "initial_value": Box], 0, false, MatrixOfBox, matrix::new),
+    ns!("matrix.new_linefill", ["rows": Numeric, "columns": Numeric, "initial_value": Linefill], 0, false, MatrixOfLinefill, matrix::new),
+    ns!("matrix.new_table", ["rows": Numeric, "columns": Numeric, "initial_value": Table], 0, false, MatrixOfTable, matrix::new),
     ns!("matrix.get", ["id": Matrix, "row": Numeric, "column": Numeric], 3, false, Elem, matrix::get),
     ns!("matrix.set", ["id": Matrix, "row": Numeric, "column": Numeric, "value": Element], 4, false, Void, matrix::set),
     ns!("matrix.rows", ["id": Matrix], 1, false, Int, matrix::rows),
@@ -888,6 +975,9 @@ static FUNCTIONS: &[FunctionDef] = &[
     ns!("matrix.median", ["id": Matrix], 1, false, Float, matrix::median),
     ns!("matrix.mode", ["id": Matrix], 1, false, Elem, matrix::mode),
     ns!("matrix.sort", ["id": Matrix, "column": Numeric, "order": Numeric], 1, false, Void, matrix::sort),
+    ns!("matrix.eigenvalues", ["id": Matrix], 1, false, ArrayOfFloat, matrix::eigenvalues),
+    ns!("matrix.eigenvectors", ["id": Matrix], 1, false, MatrixOfFloat, matrix::eigenvectors),
+    ns!("matrix.pinv", ["id": Matrix], 1, false, MatrixOfFloat, matrix::pinv),
     ns!("matrix.is_square", ["id": Matrix], 1, false, Bool, matrix::is_square),
     ns!("matrix.is_zero", ["id": Matrix], 1, false, Bool, matrix::is_zero),
     ns!("matrix.is_binary", ["id": Matrix], 1, false, Bool, matrix::is_binary),
@@ -958,7 +1048,7 @@ pub fn has_effect(name: &str) -> bool {
             "get" | "size" | "contains" | "keys" | "values" | "copy" | "new"
         );
     }
-    if name == "label" {
+    if Drawing::from_name(name).is_some() {
         return true;
     }
     match name.strip_prefix("array.") {

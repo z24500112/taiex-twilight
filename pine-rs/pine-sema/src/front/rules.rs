@@ -135,6 +135,18 @@ struct Rules<'t> {
     nested_heikin_ashi: bool,
     /// `dynamic_requests = false`.
     fixed_requests: bool,
+    /// The plain declarations `x = polyline.all` of each scope: the value and
+    /// the variable.
+    polyline_lists: Vec<(ScopeId, Id, BindId)>,
+}
+
+/// What the rules found out for the lowering.
+pub struct Found {
+    /// The script ends before its first bar with
+    /// [`pine_std::ticker::NESTED_HEIKIN_ASHI`].
+    pub nested_heikin_ashi: bool,
+    /// See [`super::Front::snapshots`].
+    pub snapshots: HashMap<Pos, Rc<str>>,
 }
 
 /// The parameters of `request.security()` and `request.security_lower_tf()`.
@@ -158,9 +170,7 @@ const INTRABARS: &[&str] = &[
     "calc_bars_count",
 ];
 
-/// Whether the script ends before its first bar with
-/// [`pine_std::ticker::NESTED_HEIKIN_ASHI`].
-pub fn check(t: &Tree) -> Result<bool, Fail> {
+pub fn check(t: &Tree) -> Result<Found, Fail> {
     let mut r = Rules {
         t,
         scopes: vec![Scope {
@@ -189,13 +199,18 @@ pub fn check(t: &Tree) -> Result<bool, Fail> {
         initializers: HashMap::new(),
         nested_heikin_ashi: false,
         fixed_requests: false,
+        polyline_lists: Vec::new(),
     };
     for id in &t[t.root].list {
         r.scan(Some(*id), 0)?;
     }
+    let snapshots = r.share_snapshots();
     r.finish()?;
     r.requests()?;
-    Ok(r.nested_heikin_ashi)
+    Ok(Found {
+        nested_heikin_ashi: r.nested_heikin_ashi,
+        snapshots,
+    })
 }
 
 fn type_error<T>(message: String, at: Option<Pos>) -> Result<T, Fail> {
@@ -410,7 +425,17 @@ impl Rules<'_> {
                         self.initializers.insert(init, name);
                     }
                     self.scan(d.b, scope)?;
-                    self.declare(d.a, scope, (d.b, None), d.var_type.as_deref(), None);
+                    let b = self.declare(d.a, scope, (d.b, None), d.var_type.as_deref(), None);
+                    let list = d.b.filter(|init| {
+                        &*n.name == "let"
+                            && self.name_of(Some(*init)).as_deref() == Some("polyline.all")
+                            && t[*init]
+                                .a
+                                .is_some_and(|o| !self.references.contains_key(&o))
+                    });
+                    if let (Some(b), Some(init)) = (b, list) {
+                        self.polyline_lists.push((scope, init, b));
+                    }
                 }
             }
             K::TypeDefinition => {
@@ -652,6 +677,26 @@ impl Rules<'_> {
             }
         }
         Ok(())
+    }
+
+    /// Plain declarations of `polyline.all` in one scope share the first one's
+    /// list, unless they are assigned again.
+    fn share_snapshots(&mut self) -> HashMap<Pos, Rc<str>> {
+        let mut first: HashMap<ScopeId, BindId> = HashMap::new();
+        let mut shared = HashMap::new();
+        for (scope, init, b) in std::mem::take(&mut self.polyline_lists) {
+            if self.bindings[b].reassigned {
+                continue;
+            }
+            let of = *first.entry(scope).or_insert(b);
+            if of != b {
+                let start = self.t[init].a.expect("a member of polyline");
+                if let Some(at) = self.t[start].pos {
+                    shared.insert(at, self.bindings[of].name.clone());
+                }
+            }
+        }
+        shared
     }
 
     fn finish(&mut self) -> Result<(), Fail> {

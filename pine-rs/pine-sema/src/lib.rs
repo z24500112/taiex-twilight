@@ -25,6 +25,7 @@ mod collections;
 mod control;
 mod cut;
 mod dead;
+mod drawings;
 mod fallible;
 pub mod front;
 mod func;
@@ -38,6 +39,7 @@ mod settings;
 mod slices;
 mod ta;
 mod tables;
+mod trailing;
 mod udt;
 mod walk;
 
@@ -158,7 +160,7 @@ pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileEr
         shorttitle: lowered.decl.shorttitle,
         overlay: lowered.decl.overlay,
         format: lowered.decl.format,
-        max_labels_count: lowered.decl.max_labels_count,
+        max_drawings: lowered.decl.max_drawings,
         ..host
     };
     if !lowered.requests.is_empty() {
@@ -219,7 +221,9 @@ fn rules_first(body: &[ast::Stmt], error: CompileError) -> CompileError {
                 request = request.or(Some(e.pos));
             }
         }
-        ast::ExprKind::Ident { name, .. } => draws |= matches!(name.as_str(), "label" | "table"),
+        ast::ExprKind::Ident { name, .. } => {
+            draws |= pine_std::catalogue::Drawing::from_name(name).is_some()
+        }
         _ => {}
     });
     match request {

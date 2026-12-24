@@ -124,6 +124,13 @@ pub fn named(name: &str) -> Zone {
     }
 }
 
+/// The zone of a name written as `zones.txt` has it.
+pub fn exactly(name: &str) -> Option<Zone> {
+    let is = |z: &Alike| z.names.split(',').any(|n| n == name);
+    let i = zones().iter().position(is)?;
+    Some(Zone::Named(i as u16))
+}
+
 /// The offset (milliseconds) of a zone at an instant; `None` where it is not
 /// modelled.
 pub fn offset(zone: Zone, time: f64) -> Option<f64> {

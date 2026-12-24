@@ -16,7 +16,8 @@
 //! (`math.phi()`) by the walk of the expression that holds it, and hoisted
 //! as a call by the next enclosing walk, if there is one: in
 //! `nz(low + math.phi)` it stays in place, in `nz((low + math.phi) * 2)` it
-//! is hoisted.
+//! is hoisted. A built-in variable of `ta` (`ta.vwap`) too: in place it has
+//! the state all of them share, hoisted one of its own (M4).
 //!
 //! Calls inside lazy operands (`?:` branches, the right side of `and`/`or`)
 //! are not hoisted, and nothing in their arguments is (`_lazyOperand`
@@ -61,7 +62,9 @@ fn is_getter(e: &Expr) -> bool {
         return false;
     }
     pine_syntax::ast::pinets_callee_name(e, None).is_some_and(|name| {
-        pine_std::math_constant(&name).is_some() || pine_std::color_constant(&name).is_some()
+        pine_std::math_constant(&name).is_some()
+            || pine_std::color_constant(&name).is_some()
+            || pine_std::ta::function(&name).is_some_and(|d| d.getter.is_some())
     })
 }
 

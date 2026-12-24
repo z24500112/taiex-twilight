@@ -12,8 +12,9 @@
 //! The arguments, positional ones and then named ones, are bound to their
 //! parameters here; the site names them for the implementation.
 
+use pine_std::catalogue::Drawing;
 use pine_std::Ty;
-use pine_syntax::ast::{self, ExprKind, Pos};
+use pine_syntax::ast::{self, Pos};
 use pine_vm::ir::Expr;
 use pine_vm::BuiltinFn;
 
@@ -29,7 +30,7 @@ const fn plain(name: &'static str, kind: Kind) -> Parameter {
     (name, name, kind)
 }
 
-const ID: Parameter = plain("table_id", Kind::Table);
+const ID: Parameter = plain("table_id", Kind::Drawing(Drawing::Table));
 const COLUMN: Parameter = plain("column", Kind::Number);
 const ROW: Parameter = plain("row", Kind::Number);
 
@@ -127,6 +128,7 @@ impl Lowering {
         skip: usize,
         hoisted: bool,
     ) -> Result<(Vec<&'static str>, Vec<Expr>), CompileError> {
+        self.no_lost_local(args)?;
         let mut names: Vec<&'static str> = Vec::new();
         let mut values = Vec::new();
         let mut named = false;
@@ -177,23 +179,19 @@ impl Lowering {
         Ok((names, values))
     }
 
-    /// `table.*(…)`. `statement`: the call is an expression statement.
+    /// `table.*(…)`.
     pub(crate) fn table_call(
         &mut self,
         e: &ast::Expr,
         method: &str,
         args: &[ast::Arg],
         cx: Cx,
-        statement: bool,
     ) -> Result<Lowered, CompileError> {
         let refused = |what: &str| Err(unsupported(format!("table.{method}() {what}"), e.pos));
         let Some(function) = function(method) else {
             return refused("");
         };
-        if method != "new" && !statement {
-            return refused("as a value");
-        }
-        if cx.native {
+        if cx.header {
             return refused("in a loop header");
         }
         let (names, values) = self.table_arguments(method, &function, args, cx, 0, true)?;
@@ -204,7 +202,7 @@ impl Lowering {
             args: values,
         };
         let ty = if method == "new" {
-            Ty::Table
+            Ty::Drawing(Drawing::Table)
         } else {
             Ty::Unknown
         };
@@ -235,63 +233,32 @@ impl Lowering {
             site,
             args: values,
         };
-        Ok((call, Ty::Table))
-    }
-
-    /// Whether `x` in `x.m(…)` is a table variable or a field that holds one.
-    pub(crate) fn table_receiver(&self, object: &ast::Expr) -> bool {
-        match &object.pinets_node().kind {
-            ExprKind::Ident { name, .. } => {
-                self.hides(name) && self.lookup(name).is_some_and(|b| b.ty() == Ty::Table)
-            }
-            ExprKind::Member {
-                object: owner,
-                property: field,
-            } => self
-                .udt_of(owner)
-                .and_then(|udt| self.udts.field(udt, field))
-                .is_some_and(|(_, ty)| ty == Ty::Table),
-            _ => false,
-        }
+        Ok((call, Ty::Drawing(Drawing::Table)))
     }
 
     /// `t.cell(…)`: `$.get(t, 0)?.cell?.(…)`, the arguments in place and only
     /// evaluated when there is a table.
     pub(crate) fn table_method(
         &mut self,
-        object: &ast::Expr,
+        receiver: Expr,
         method: &str,
         args: &[ast::Arg],
         pos: Pos,
-        statement: bool,
-    ) -> Result<Option<Expr>, CompileError> {
-        if !self.table_receiver(object) || self.own_method(object, method) {
-            return Ok(None);
-        }
+    ) -> Result<Expr, CompileError> {
         let refused = |what: &str| unsupported(format!("{method}() {what} on a table"), pos);
         let function = function(method)
             .filter(|_| method != "new")
             .ok_or_else(|| refused(""))?;
-        if !statement {
-            return Err(refused("as a value"));
-        }
-        // Only these three look for named arguments themselves.
-        if !matches!(method, "cell" | "clear" | "merge_cells")
-            && args.iter().any(|a| a.name.is_some())
-        {
-            return Err(refused("with named arguments"));
-        }
-        let (receiver, _) = self.expr(object, Cx::STATEMENT)?;
         let (mut names, values) =
             self.table_arguments(method, &function, args, Cx::STATEMENT, 1, false)?;
         names.insert(0, "table_id");
         let site = self.site(&format!("table.{method}"), String::new(), names, pos.line);
-        Ok(Some(Expr::Method {
+        Ok(Expr::Method {
             f: function.f,
             site,
             receiver: Box::new(receiver),
             args: values,
             optional: true,
-        }))
+        })
     }
 }

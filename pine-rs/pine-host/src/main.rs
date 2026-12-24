@@ -605,19 +605,37 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         return host.send(&Json::obj().with("kind", "done"));
     }
     let model_started = Instant::now();
-    let live = state.labels.live();
+    // A plot moved past the last bar (`placeFuturePlots`): the years of the
+    // calendar it needs are read as they are met, one that cannot be is empty.
+    let last = state.bars.bars.last().map_or(f64::NAN, |b| b.time);
+    let next: RefCell<Vec<f64>> = RefCell::new(vec![last]);
+    let future = |distance: usize| {
+        let mut next = next.borrow_mut();
+        while next.len() <= distance {
+            let time = next[next.len() - 1];
+            let after = loop {
+                match pine_std::projection::next_open(&state.syminfo, &state.clock, time) {
+                    Ok(after) => break after,
+                    Err(e) => {
+                        let year = e.year.expect("a year to read");
+                        let days = host.calendar(year).unwrap_or_default();
+                        state.clock.years.borrow_mut().insert(year, days);
+                    }
+                }
+            };
+            next.push(after);
+        }
+        next[distance]
+    };
     let built = build_model(
         instance_id,
         &program.decl,
         &state.plots,
-        &live,
-        &state.tables.list,
+        &state.drawings,
+        &future,
         anchor,
         &state.input_activity,
     );
-    if built.past_end {
-        return host.send(&unsupported("a plot offset past the last bar"));
-    }
     let model = built.model;
     session.screener = Some(screener_view(&built.screener_plots, &state.alerts));
     session.plots = Some(context_plots(&state.plots));

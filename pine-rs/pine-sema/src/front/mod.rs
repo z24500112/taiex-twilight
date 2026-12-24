@@ -84,6 +84,10 @@ pub struct Front {
     /// A request of Heikin Ashi within settings: the script ends before its
     /// first bar.
     pub nested_heikin_ashi: bool,
+    /// The declarations `x = polyline.all` that take the list of an earlier
+    /// one of their scope, by where the value starts: its variable
+    /// (`pine-request-rules.ts`: such a list is one, changes and all).
+    pub snapshots: HashMap<Pos, std::rc::Rc<str>>,
     /// What the sandbox says of names nothing declares.
     pub undeclared: Option<String>,
     /// The writes to an iterated array nothing reads (`loops.rs`).
@@ -155,7 +159,9 @@ pub fn check(body: &[Stmt]) -> Result<Front, Fail> {
     }
     check_string_repeats(&t)?;
     check_study_timeframe(&t)?;
-    front.nested_heikin_ashi = rules::check(&t)?;
+    let found = rules::check(&t)?;
+    front.nested_heikin_ashi = found.nested_heikin_ashi;
+    front.snapshots = found.snapshots;
     if let Some((name, at)) = first_member(&t, &["request", "ticker"], KNOWN_CALLS) {
         return Err(Fail::Unsupported(name, at));
     }

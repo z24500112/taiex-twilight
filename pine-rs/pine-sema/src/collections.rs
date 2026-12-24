@@ -21,12 +21,13 @@
 
 use std::collections::{HashMap, HashSet};
 
-use pine_std::catalogue::{Accepts, FunctionDef, Returns};
+use pine_std::catalogue::{Accepts, Drawing, FunctionDef, Returns};
 use pine_std::{Elem, Ty};
 use pine_syntax::ast::{
     self, BinaryOp, DeclMode, Else, ElseExpr, ExprKind, ForTarget, Pos, StmtKind as AstStmt,
     UnaryOp,
 };
+use pine_vm::interp::CHAINED;
 use pine_vm::ir::{Body, Expr, ForInLoop, Offset, StmtKind};
 use pine_vm::BuiltinFn;
 
@@ -486,13 +487,10 @@ pub(crate) fn array_annotation(text: &str) -> Option<Elem> {
         Some(inner) => inner,
         None => t.strip_prefix("array<")?.strip_suffix('>')?,
     };
-    match inner.trim() {
-        "label" => Some(Elem::Label),
-        inner => Elem::from_name(inner),
-    }
+    Elem::from_name(inner.trim())
 }
 
-/// The array functions a label array takes: those that only move elements.
+/// The array functions an array of drawings takes: those that only move elements.
 fn moves_elements(name: &str) -> bool {
     matches!(
         name.strip_prefix("array."),
@@ -516,6 +514,7 @@ fn moves_elements(name: &str) -> bool {
                 | "reverse"
                 | "concat"
                 | "fill"
+                | "slice"
         )
     )
 }
@@ -618,6 +617,88 @@ fn is_method(m: &str) -> bool {
     !(m == "new" || m.starts_with("new_") || m == "from" || m == "__from_int")
 }
 
+/// A collection function's named arguments in the places of its parameters
+/// (`Nj`, `ae` of the bundle: looked up in the call), `None` where there is
+/// none; `skip`: the receiver takes the first. The original evaluates them as
+/// they are written: refused where that could be told.
+pub(crate) fn by_name(
+    def: &FunctionDef,
+    args: &[ast::Arg],
+    skip: usize,
+) -> Result<Option<Vec<ast::Arg>>, CompileError> {
+    let Some(first) = args.iter().position(|a| a.name.is_some()) else {
+        return Ok(None);
+    };
+    let refused = || {
+        unsupported(
+            format!("these named arguments of {}()", def.name),
+            args[first].start,
+        )
+    };
+    let mut places = Vec::with_capacity(args.len());
+    for (i, arg) in args.iter().enumerate() {
+        places.push(match &arg.name {
+            None if i > first => return Err(refused()),
+            None => i + skip,
+            Some(n) => {
+                let known = def.params.iter().skip(skip).position(|p| *p == n.text);
+                known.ok_or_else(refused)? + skip
+            }
+        });
+    }
+    let moved = places.windows(2).any(|w| w[0] > w[1]);
+    if moved {
+        let plain = |a: &&ast::Arg| {
+            let kind = &a.value.pinets_node().kind;
+            matches!(
+                kind,
+                ExprKind::Ident { .. }
+                    | ExprKind::Number { .. }
+                    | ExprKind::String { .. }
+                    | ExprKind::Bool(_)
+            )
+        };
+        let calls = args.iter().any(|a| crate::lower::has_call(&a.value));
+        if calls && args.iter().filter(|a| !plain(a)).count() > 1 {
+            return Err(refused());
+        }
+    }
+    let mut moved: Vec<(usize, &ast::Arg)> = places.into_iter().zip(args).collect();
+    moved.sort_by_key(|(place, _)| *place);
+    // One given twice, or one left out before others.
+    if moved.iter().enumerate().any(|(i, (at, _))| *at != i + skip) {
+        return Err(refused());
+    }
+    let plain = |(_, a): (usize, &ast::Arg)| ast::Arg {
+        name: None,
+        ..a.clone()
+    };
+    Ok(Some(moved.into_iter().map(plain).collect()))
+}
+
+/// Whether a receiver is reached through an optional call: `$.get(a, 0)?.get?.(0)`,
+/// `$.get(T, 0)?.new?.(…)`, `$.get(o, 0)?.copy?.()`.
+fn in_optional_chain(e: &Expr) -> bool {
+    match e {
+        Expr::Field { object, .. } => in_optional_chain(object),
+        Expr::Method { optional, .. } => *optional,
+        Expr::New { .. } | Expr::CopyObject(_) => true,
+        _ => false,
+    }
+}
+
+/// How a method of a collection in an object's field is written.
+#[derive(PartialEq)]
+enum FieldForm {
+    /// `$.stockCollectionReceiver(o.v, "array", "size", frame).size()`: the
+    /// transformer has the type of `o` by its name.
+    Checked,
+    /// `o.v?.size?.()`.
+    Optional,
+    /// `x.v.size()`, and the expression where it is a JavaScript local's.
+    Plain(String),
+}
+
 /// The key an object's name is learnt under ([`Lowering::learn_object`]).
 fn object_key(name: &str) -> String {
     format!("object {name}")
@@ -660,7 +741,9 @@ impl Lowering {
 
     /// `id.method(args)` on a name holding an array: in place, the
     /// receiver checked first (or `?.method?.()` for a receiver the
-    /// transformer does not type), the arguments as values.
+    /// transformer does not type), the arguments as values. `bare`: the call is
+    /// a statement.
+    #[allow(clippy::too_many_arguments)]
     pub(crate) fn method_call(
         &mut self,
         object: &ast::Expr,
@@ -668,6 +751,7 @@ impl Lowering {
         args: &[ast::Arg],
         cx: Cx,
         pos: Pos,
+        bare: bool,
     ) -> Result<Option<(Expr, Ty)>, CompileError> {
         if self.own_method(object, property) {
             return Ok(None);
@@ -679,6 +763,33 @@ impl Lowering {
                 return self.chained_method_call(object, property, args, cx, pos);
             }
             return Ok(None);
+        }
+        // `f(…)[1].delete()`: what a function of the script gave a bar ago.
+        if let ExprKind::Index { object: made, .. } = &object.pinets_node().kind {
+            if let ExprKind::Ident { name, .. } = &made.pinets_node().kind {
+                // `values[1].size()`: the collection of a bar ago.
+                return self.past_method_call(object, name, property, args, cx, pos, bare);
+            }
+            let ExprKind::Call { callee, .. } = &made.pinets_node().kind else {
+                return Ok(None);
+            };
+            if !matches!(callee.pinets_node().kind, ExprKind::Ident { .. })
+                || self.funcs.is_method(property)
+            {
+                return Ok(None);
+            }
+            return match self.expr(object, cx)? {
+                (receiver, Ty::Drawing(drawing)) => {
+                    let call =
+                        self.method_of(receiver, drawing, object, property, args, cx, pos)?;
+                    Ok(Some(call))
+                }
+                _ => Err(unsupported("a method call on this history", pos)),
+            };
+        }
+        // `line.all.size()`: the property's array, a plain call too.
+        if self.is_all_drawings(object) {
+            return self.chained_method_call(object, property, args, cx, pos);
         }
         // A collection field of an object (`o.items.push(x)`).
         if let ExprKind::Member {
@@ -697,7 +808,55 @@ impl Lowering {
         let Some(binding) = self.lookup(name).cloned() else {
             return Ok(None);
         };
-        let kind = match binding.ty() {
+        let receiver = match &binding {
+            Binding::Slot { slot, .. } => Expr::Read {
+                slot: *slot,
+                offset: Offset::Const(0.0),
+            },
+            Binding::Local { local, .. } => Expr::Local(*local),
+        };
+        self.held_method_call(name, receiver, binding.ty(), property, args, cx, pos, false)
+    }
+
+    /// `values[1].size()`: checked as `values.size()` is; where it is a
+    /// statement, `$.get(values, 1)?.size?.()`; no check in the bounds of a
+    /// `for`.
+    #[allow(clippy::too_many_arguments)]
+    fn past_method_call(
+        &mut self,
+        object: &ast::Expr,
+        name: &str,
+        property: &str,
+        args: &[ast::Arg],
+        cx: Cx,
+        pos: Pos,
+        bare: bool,
+    ) -> Result<Option<(Expr, Ty)>, CompileError> {
+        let collection = |ty| matches!(ty, Ty::Array(_) | Ty::Map(..) | Ty::Matrix(_));
+        if !self.lookup(name).is_some_and(|b| collection(b.ty())) {
+            return Ok(None);
+        }
+        if cx.header {
+            return Err(unsupported("a method of a history in a loop header", pos));
+        }
+        let (receiver, ty) = self.expr(object, cx)?;
+        self.held_method_call(name, receiver, ty, property, args, cx, pos, bare)
+    }
+
+    /// A method of the collection a name holds.
+    #[allow(clippy::too_many_arguments)]
+    fn held_method_call(
+        &mut self,
+        name: &str,
+        receiver: Expr,
+        held: Ty,
+        property: &str,
+        args: &[ast::Arg],
+        cx: Cx,
+        pos: Pos,
+        bare: bool,
+    ) -> Result<Option<(Expr, Ty)>, CompileError> {
+        let kind = match held {
             Ty::Array(_) => "array",
             Ty::Map(..) => "map",
             Ty::Matrix(_) => "matrix",
@@ -711,7 +870,7 @@ impl Lowering {
                 return Ok(None);
             }
         };
-        if matches!(binding.ty(), Ty::Array(Elem::Udt(_)))
+        if matches!(held, Ty::Array(Elem::Udt(_)))
             && matches!(
                 property,
                 "sort"
@@ -731,27 +890,17 @@ impl Lowering {
             Some(d) if is_method(property) => d,
             _ => return Err(unsupported(format!("the {kind} method {property}()"), pos)),
         };
-        if let Some(a) = args.iter().find(|a| a.name.is_some()) {
-            return Err(unsupported(
-                format!("named arguments of {def_name}()"),
-                a.start,
-            ));
-        }
+        self.no_lost_local(args)?;
+        let named = by_name(def, args, 1)?;
+        let args = named.as_deref().unwrap_or(args);
         if args.len() + 1 < def.min_args || args.len() + 1 > def.params.len() {
             return Err(unsupported(
                 format!("{def_name}() with {} arguments", args.len() + 1),
                 pos,
             ));
         }
-        let receiver = match &binding {
-            Binding::Slot { slot, .. } => Expr::Read {
-                slot: *slot,
-                offset: Offset::Const(0.0),
-            },
-            Binding::Local { local, .. } => Expr::Local(*local),
-        };
         let mut values = Vec::with_capacity(args.len());
-        let mut types = vec![binding.ty()];
+        let mut types = vec![held];
         let mut params = vec![def.params[0]];
         for (i, a) in args.iter().enumerate() {
             let (v, ty) = self.method_argument(&a.value, cx)?;
@@ -777,15 +926,13 @@ impl Lowering {
         } else {
             def.f
         };
-        let optional = self.static_arrays.get(name) != Some(&kind)
+        let optional = bare
+            || self.static_arrays.get(name) != Some(&kind)
             || self.known.contains_key(&object_key(name));
         // A user method of this name: the transformer may dispatch an
         // untyped receiver's call at run time (`$.callMethod`), and calls
         // it on an array of objects (`$M_last$overload1`, probe).
-        let objects = matches!(
-            binding.ty(),
-            Ty::Array(Elem::Udt(_)) | Ty::Map(_, Elem::Udt(_))
-        );
+        let objects = matches!(held, Ty::Array(Elem::Udt(_)) | Ty::Map(_, Elem::Udt(_)));
         if (optional || objects)
             && (self.funcs.declared(property) || self.funcs.overloads.contains_key(property))
         {
@@ -817,6 +964,7 @@ impl Lowering {
     /// `undefined` (§4 T60; `for i … ⏎ a.indexof(i % v[1])` in a loop
     /// value, phase-5 fuzzer `seed 5`).
     fn method_argument(&mut self, e: &ast::Expr, cx: Cx) -> Result<(Expr, Ty), CompileError> {
+        self.no_bare_series(e)?;
         let mut history = false;
         crate::walk::expression(e, &mut |x| {
             if matches!(x.kind, ExprKind::Index { .. }) {
@@ -844,6 +992,11 @@ impl Lowering {
             Ty::Array(_) => "array",
             Ty::Map(..) => "map",
             Ty::Matrix(_) => "matrix",
+            // `f().set_x1(…)`, of a function of the script.
+            Ty::Drawing(drawing) => {
+                let call = self.method_of(receiver, drawing, object, property, args, cx, pos)?;
+                return Ok(Some(call));
+            }
             _ => return Err(unsupported("a method call on this expression", pos)),
         };
         if matches!(ty, Ty::Array(Elem::Udt(_)))
@@ -856,12 +1009,9 @@ impl Lowering {
             Some(d) if is_method(property) => d,
             _ => return Err(unsupported(format!("the {kind} method {property}()"), pos)),
         };
-        if let Some(a) = args.iter().find(|a| a.name.is_some()) {
-            return Err(unsupported(
-                format!("named arguments of {def_name}()"),
-                a.start,
-            ));
-        }
+        self.no_lost_local(args)?;
+        let named = by_name(def, args, 1)?;
+        let args = named.as_deref().unwrap_or(args);
         if args.len() + 1 < def.min_args || args.len() + 1 > def.params.len() {
             return Err(unsupported(
                 format!("{def_name}() with {} arguments", args.len() + 1),
@@ -895,7 +1045,7 @@ impl Lowering {
             def.f
         };
         // Marked for the dead-code analysis (`dead.rs`).
-        let site = self.site(&def_name, "chained".to_string(), params, pos.line);
+        let site = self.site(&def_name, CHAINED.to_string(), params, pos.line);
         self.sites[site as usize].frame = None;
         Ok(Some((
             Expr::Method {
@@ -924,15 +1074,27 @@ impl Lowering {
         cx: Cx,
         pos: Pos,
     ) -> Result<Option<(Expr, Ty)>, CompileError> {
-        // A field of a variable only (a nested field's form is not known).
-        if !matches!(&owner.pinets_node().kind, ExprKind::Ident { .. }) {
-            return Ok(None);
-        }
-        let Some(udt) = self.udt_of(owner) else {
-            return Ok(None);
-        };
-        let Some((_, ty)) = self.udts.field(udt, field) else {
-            return Ok(None);
+        let mut made = None;
+        let ty = match self.udt_of(owner) {
+            Some(udt) => match self.udts.field(udt, field) {
+                Some((_, ty)) => ty,
+                None => return Ok(None),
+            },
+            // `f().items.size()`: the call tells the type.
+            None if self.is_made(owner) => {
+                let bare = std::mem::replace(&mut self.bare_fields, false);
+                let receiver = self.expr(object, cx);
+                self.bare_fields = bare;
+                let (receiver, ty) = receiver?;
+                if let Ty::Drawing(drawing) = ty {
+                    let call =
+                        self.method_of(receiver, drawing, object, property, args, cx, pos)?;
+                    return Ok(Some(call));
+                }
+                made = Some(receiver);
+                ty
+            }
+            None => return Ok(None),
         };
         let kind = match ty {
             Ty::Array(_) => "array",
@@ -940,9 +1102,8 @@ impl Lowering {
             Ty::Matrix(_) => "matrix",
             _ => return Ok(None),
         };
-        let typed = matches!(&owner.pinets_node().kind,
-            ExprKind::Ident { name, .. } if self.js_objects.contains(name));
-        let optional = !typed;
+        let mut form = self.field_form(owner, field, cx, pos)?;
+        let checked = form == FieldForm::Checked;
         if matches!(ty, Ty::Array(Elem::Udt(_)))
             && matches!(
                 property,
@@ -963,7 +1124,7 @@ impl Lowering {
             Some(d) if is_method(property) => d,
             _ => return Err(unsupported(format!("the {kind} method {property}()"), pos)),
         };
-        if optional
+        if !checked
             && (self.funcs.declared(property) || self.funcs.overloads.contains_key(property))
         {
             return Err(unsupported(
@@ -971,19 +1132,31 @@ impl Lowering {
                 pos,
             ));
         }
-        if let Some(a) = args.iter().find(|a| a.name.is_some()) {
-            return Err(unsupported(
-                format!("named arguments of {def_name}()"),
-                a.start,
-            ));
-        }
+        self.no_lost_local(args)?;
+        let named = by_name(def, args, 1)?;
+        let args = named.as_deref().unwrap_or(args);
         if args.len() + 1 < def.min_args || args.len() + 1 > def.params.len() {
             return Err(unsupported(
                 format!("{def_name}() with {} arguments", args.len() + 1),
                 pos,
             ));
         }
-        let (receiver, _) = self.expr(object, cx)?;
+        // `q[1].v.size()` is one even in a `param` (`$.get(q, 1).v?.size?.()`),
+        // where `q[1].v` alone is not (§4 T97).
+        let receiver = match made {
+            Some(receiver) => receiver,
+            None => {
+                let bare = std::mem::replace(&mut self.bare_fields, false);
+                let receiver = self.expr(object, cx);
+                self.bare_fields = bare;
+                receiver?.0
+            }
+        };
+        // `$.get(a, 0)?.get?.(0).v?.size?.()`: a chain with a `?.` goes on so.
+        if form == FieldForm::Plain(String::new()) && in_optional_chain(&receiver) {
+            form = FieldForm::Optional;
+        }
+        let optional = form == FieldForm::Optional;
         let mut values = Vec::with_capacity(args.len());
         let mut types = vec![ty];
         let mut params = vec![def.params[0]];
@@ -1010,8 +1183,12 @@ impl Lowering {
         } else {
             def.f
         };
-        let site = self.site(&def_name, String::new(), params, pos.line);
-        if optional {
+        let id = match form {
+            FieldForm::Plain(text) => format!("{CHAINED}{text}"),
+            _ => String::new(),
+        };
+        let site = self.site(&def_name, id, params, pos.line);
+        if !checked {
             self.sites[site as usize].frame = None;
         }
         Ok(Some((
@@ -1024,6 +1201,74 @@ impl Lowering {
             },
             result,
         )))
+    }
+
+    /// How a method of the collection in `owner.field` is written.
+    fn field_form(
+        &self,
+        owner: &ast::Expr,
+        field: &str,
+        cx: Cx,
+        pos: Pos,
+    ) -> Result<FieldForm, CompileError> {
+        let refused = || Err(unsupported("a method of a field of this expression", pos));
+        let owner = owner.pinets_node();
+        let mut root = owner;
+        let mut path = field.to_string();
+        while let ExprKind::Member { object, property } = &root.kind {
+            path = format!("{property}.{path}");
+            root = object.pinets_node();
+        }
+        let direct = std::ptr::eq(root, owner);
+        match &root.kind {
+            ExprKind::Ident { name, .. } => {
+                let binding = self.lookup(name);
+                // An annotated parameter has its type in the body, but for
+                // `this`, which is `self` there.
+                let annotated = matches!(binding, Some(Binding::Slot {
+                    slot,
+                    declared: Some(Ty::Udt(_)),
+                    ..
+                }) if self.is_parameter(*slot) && name != "this");
+                Ok(match binding {
+                    _ if direct && (annotated || self.js_objects.contains(name)) => {
+                        FieldForm::Checked
+                    }
+                    Some(Binding::Local { .. }) => FieldForm::Plain(format!("{name}.{path}")),
+                    _ => FieldForm::Optional,
+                })
+            }
+            ExprKind::Index { object, .. } => match &object.pinets_node().kind {
+                ExprKind::Ident { name, .. }
+                    if matches!(self.lookup(name), Some(Binding::Slot { .. })) =>
+                {
+                    Ok(FieldForm::Optional)
+                }
+                _ => refused(),
+            },
+            ExprKind::Call { callee, .. } => match &callee.pinets_node().kind {
+                // `const temp_1 = array.get(p1, p2)`, `$.get(temp_1, 0).v?.size?.()`.
+                ExprKind::Member { object, .. }
+                    if matches!(&object.pinets_node().kind,
+                        ExprKind::Ident { name, .. } if self.lookup(name).is_none()) =>
+                {
+                    match &object.pinets_node().kind {
+                        ExprKind::Ident { name, .. }
+                            if !cx.lazy && matches!(name.as_str(), "array" | "map" | "matrix") =>
+                        {
+                            Ok(FieldForm::Optional)
+                        }
+                        // `T.new(…).v.size()`.
+                        ExprKind::Ident { name, .. } if self.udts.by_name.contains_key(name) => {
+                            Ok(FieldForm::Optional)
+                        }
+                        _ => refused(),
+                    }
+                }
+                _ => Ok(FieldForm::Plain(String::new())),
+            },
+            _ => refused(),
+        }
     }
 
     /// `for x in id`, `for [i, x] in id` over a name holding an array
@@ -1191,7 +1436,11 @@ pub(crate) fn accepts(kind: Accepts, ty: Ty) -> bool {
         Accepts::Pattern => true,
         Accepts::Array => matches!(ty, Ty::Array(_) | Ty::Na),
         Accepts::Anything => true,
-        Accepts::Label => matches!(ty, Ty::Label | Ty::Na),
+        Accepts::Label => accepts_drawing(Drawing::Label, ty),
+        Accepts::Line => accepts_drawing(Drawing::Line, ty),
+        Accepts::Box => accepts_drawing(Drawing::Box, ty),
+        Accepts::Linefill => accepts_drawing(Drawing::Linefill, ty),
+        Accepts::Table => accepts_drawing(Drawing::Table, ty),
         Accepts::Map => matches!(ty, Ty::Map(..) | Ty::Na),
         Accepts::Matrix => matches!(ty, Ty::Matrix(_) | Ty::Na),
         Accepts::MatrixOrNumeric => {
@@ -1205,6 +1454,10 @@ pub(crate) fn accepts(kind: Accepts, ty: Ty) -> bool {
     }
 }
 
+fn accepts_drawing(kind: Drawing, ty: Ty) -> bool {
+    ty == Ty::Drawing(kind) || ty == Ty::Na
+}
+
 /// Objects in arrays: an array of objects takes objects of its type (or
 /// `na`), and other arrays take no objects (the type checker's errors,
 /// which the JavaScript runtime does not make: refused).
@@ -1212,8 +1465,8 @@ pub(crate) fn element_fits(receiver: Option<Ty>, ty: Ty) -> bool {
     match receiver {
         Some(Ty::Matrix(e)) => matrix_value_fits(e, ty),
         Some(Ty::Array(Elem::Udt(id))) => matches!(ty, Ty::Na) || ty == Ty::Udt(id),
-        Some(Ty::Array(Elem::Label)) => matches!(ty, Ty::Label | Ty::Na),
-        Some(Ty::Array(_)) => !matches!(ty, Ty::Udt(_) | Ty::Label | Ty::Table),
+        Some(Ty::Array(Elem::Drawing(kind))) => accepts_drawing(kind, ty),
+        Some(Ty::Array(_)) => !matches!(ty, Ty::Udt(_) | Ty::Drawing(_)),
         _ => true,
     }
 }
@@ -1228,7 +1481,8 @@ pub(crate) fn matrix_value_fits(elem: Elem, ty: Ty) -> bool {
         Elem::Str => matches!(ty, Ty::Str | Ty::Na),
         Elem::Color => matches!(ty, Ty::Color | Ty::Na),
         Elem::Udt(id) => ty == Ty::Udt(id) || ty == Ty::Na,
-        Elem::Label | Elem::Any => false,
+        Elem::Drawing(kind) => accepts_drawing(kind, ty),
+        Elem::Any => false,
     }
 }
 
@@ -1241,12 +1495,13 @@ pub(crate) fn matrix_ok(name: &str, types: &[Ty]) -> bool {
         if let (Some(Ty::Map(_, v)), Some(value)) = (types.first(), types.get(2)) {
             return match v {
                 Elem::Udt(id) => matches!(value, Ty::Na) || *value == Ty::Udt(*id),
-                _ => !matches!(value, Ty::Udt(_)),
+                Elem::Drawing(kind) => accepts_drawing(*kind, *value),
+                _ => !matches!(value, Ty::Udt(_) | Ty::Drawing(_)),
             };
         }
         return true;
     }
-    if types.first() == Some(&Ty::Array(Elem::Label)) && name.starts_with("array.") {
+    if matches!(types.first(), Some(Ty::Array(Elem::Drawing(_)))) && name.starts_with("array.") {
         return moves_elements(name);
     }
     let Some(m) = name.strip_prefix("matrix.") else {
@@ -1274,7 +1529,7 @@ pub(crate) fn matrix_ok(name: &str, types: &[Ty]) -> bool {
         // `sum`/`diff` add an array as a string: refused.
         "sum" | "diff" if matches!(types.get(1), Some(Ty::Array(_))) => false,
         "sum" | "diff" | "avg" | "min" | "max" | "trace" | "median" | "mode" | "det" | "rank"
-        | "pow" | "inv" => {
+        | "pow" | "inv" | "pinv" | "eigenvalues" | "eigenvectors" => {
             matches!(elem, Elem::Int | Elem::Float)
         }
         m if m.starts_with("is_") => matches!(elem, Elem::Int | Elem::Float),
@@ -1304,7 +1559,7 @@ pub(crate) fn matrix_result(name: &str, types: &[Ty]) -> Option<Ty> {
         return Some(Ty::Array(Elem::Float));
     }
     // An inverse is fractional.
-    if name == "matrix.inv" {
+    if matches!(name, "matrix.inv" | "matrix.pinv") {
         return Some(Ty::Matrix(Elem::Float));
     }
     if !matches!(
@@ -1388,8 +1643,11 @@ pub(crate) fn from_elem(types: &[Ty], int: bool) -> Elem {
         Elem::Bool
     } else if types.iter().all(|t| *t == Ty::Color) {
         Elem::Color
-    } else if types.iter().all(|t| *t == Ty::Label) {
-        Elem::Label
+    } else if let Some(Ty::Drawing(kind)) = types.first() {
+        match types.iter().all(|t| *t == Ty::Drawing(*kind)) {
+            true => Elem::Drawing(*kind),
+            false => Elem::Any,
+        }
     } else if let Some(Ty::Udt(id)) = types.first() {
         if types.iter().all(|t| *t == Ty::Udt(*id)) {
             Elem::Udt(*id)
