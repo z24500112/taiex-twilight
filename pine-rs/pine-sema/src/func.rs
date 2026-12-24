@@ -193,6 +193,8 @@ struct Saved {
     unwrapped: bool,
     new_args_twice: bool,
     string_vars: HashMap<String, bool>,
+    body_hoists: Vec<pine_vm::ir::Step>,
+    body_nesting: u32,
     current: Option<u32>,
     cx: Option<FuncCx>,
 }
@@ -798,6 +800,8 @@ impl Lowering {
             unwrapped: std::mem::replace(&mut self.funcs.unwrapped, false),
             new_args_twice: std::mem::replace(&mut self.new_args_twice, false),
             string_vars: std::mem::replace(&mut self.string_vars, declared.string_vars.clone()),
+            body_hoists: std::mem::take(&mut self.body_hoists),
+            body_nesting: self.body_nesting,
             current: self.funcs.current.replace(func),
             cx: self.funcs.cx.replace(FuncCx::default()),
         }
@@ -820,6 +824,8 @@ impl Lowering {
         self.funcs.unwrapped = saved.unwrapped;
         self.new_args_twice = saved.new_args_twice;
         self.string_vars = saved.string_vars;
+        self.body_hoists = saved.body_hoists;
+        self.body_nesting = saved.body_nesting;
         self.funcs.current = saved.current;
         std::mem::replace(&mut self.funcs.cx, saved.cx).unwrap_or_default()
     }
@@ -835,6 +841,7 @@ impl Lowering {
     ) -> Result<(Body, Vec<u32>, Ty, Option<Vec<Ty>>), CompileError> {
         let decl = &declared.decl;
         self.nested(|me| {
+            me.body_nesting = me.nesting;
             me.push_scope(Storage::Slot, "fn");
             let mut params = Vec::with_capacity(decl.params.len());
             for (k, (p, ty)) in decl.params.iter().zip(types).enumerate() {
@@ -901,6 +908,9 @@ impl Lowering {
                 }
             }
             let (ty, tuple) = tail?;
+            if !me.body_hoists.is_empty() {
+                return Err(unsupported("the history of a field here", pos));
+            }
             me.scopes.pop();
             Ok((body, params, ty, tuple))
         })

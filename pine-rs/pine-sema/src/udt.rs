@@ -32,7 +32,7 @@ use std::rc::Rc;
 
 use pine_std::Ty;
 use pine_syntax::ast::{self, AssignOp, ExprKind, Pos};
-use pine_vm::ir::{Expr, FieldKind, Offset, SlotKind, StmtKind, UdtField, UdtInfo};
+use pine_vm::ir::{Expr, FieldKind, Offset, SlotKind, Step, StmtKind, UdtField, UdtInfo};
 use pine_vm::ops::BinOp;
 use pine_vm::Value;
 
@@ -619,7 +619,7 @@ impl Lowering {
         }
         if self.slots[slot as usize].kind == SlotKind::Var {
             let (value, ty) = self.field_read(object, property, udt, cx, pos)?;
-            let (record, temp) = self.record(value, false);
+            let (record, temp) = self.field_record(name, value);
             self.need_history(record, k as u32);
             return Ok(Some((
                 Expr::RecordRead {
@@ -656,6 +656,38 @@ impl Lowering {
             },
             ty,
         )))
+    }
+
+    /// The record of a `var` object's field: of an object declared in no
+    /// block, taken ahead of the statement of the body that holds the read,
+    /// so whether or not the block runs; of a block's own, where it is read
+    /// (§4 T97).
+    fn field_record(&mut self, name: &str, value: Expr) -> (u32, u32) {
+        let own = match self.funcs.current {
+            Some(_) => 2,
+            None => 1,
+        };
+        let in_block = self
+            .scopes
+            .iter()
+            .rposition(|s| s.names.contains_key(name))
+            .is_some_and(|k| k >= own);
+        if in_block || self.at_body_top() {
+            return self.record(value, false);
+        }
+        let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
+        let temp = self.new_temp();
+        let step = Step::Record {
+            slot,
+            temp,
+            expr: value,
+            any: false,
+        };
+        match self.funcs.current {
+            Some(_) => self.body_hoists.push(step),
+            None => self.main_hoists.push(step),
+        }
+        (slot, temp)
     }
 
     /// `T.new(...)` and `obj.copy()`.

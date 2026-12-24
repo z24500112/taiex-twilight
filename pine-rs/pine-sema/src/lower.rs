@@ -332,6 +332,11 @@ pub struct Lowering {
     /// Built-in variables of `ta` written as arguments inside blocks of the
     /// script body, hoisted to its enclosing statement (§4 T113).
     pub(crate) main_hoists: Vec<Step>,
+    /// The records of fields read in blocks of the function being lowered,
+    /// hoisted to its body's enclosing statement (§4 T97), and the nesting of
+    /// that body.
+    pub(crate) body_hoists: Vec<Step>,
+    pub(crate) body_nesting: u32,
     /// How many [`Lowering::nested`] statements the current one is in: the
     /// `if` of an `else if` and an IIFE's statements open no scope, and yet
     /// what they hoist to the script body goes ahead of the whole statement
@@ -506,6 +511,8 @@ impl Lowering {
             parameter_names: Vec::new(),
             plots: 0,
             main_hoists: Vec::new(),
+            body_hoists: Vec::new(),
+            body_nesting: 0,
             nesting: 0,
             function_hoists: HashMap::new(),
             function_hoist_slots: HashMap::new(),
@@ -911,6 +918,9 @@ impl Lowering {
         if self.scopes.len() == 1 && self.nesting == 0 && self.funcs.current.is_none() {
             prelude.append(&mut self.main_hoists);
         }
+        if self.funcs.current.is_some() && self.at_body_top() {
+            prelude.append(&mut self.body_hoists);
+        }
         // `blockTransfers`: what follows may not run (`inspectSecurityCalls`).
         if matches!(
             kind,
@@ -931,6 +941,15 @@ impl Lowering {
             kind,
             line,
         });
+    }
+
+    /// Whether the statement being lowered stands in no block, of the script
+    /// or of the function it is in.
+    pub(crate) fn at_body_top(&self) -> bool {
+        match self.funcs.current {
+            Some(_) => self.scopes.len() == 2 && self.nesting == self.body_nesting,
+            None => self.scopes.len() == 1 && self.nesting == 0,
+        }
     }
 
     /// Runs `f` with an empty prelude of its own (a nested statement) and

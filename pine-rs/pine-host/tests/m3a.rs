@@ -212,6 +212,7 @@ const PHASE_D: &str = include_str!("m3d-cases.json");
 const REVIEW: &str = include_str!("m3-review-cases.json");
 const REVIEW_D: &str = include_str!("m3d-review-cases.json");
 const DRAWINGS: &str = include_str!("m4a-cases.json");
+const REVIEW_DRAWINGS: &str = include_str!("m4a-review-cases.json");
 const TRADINGVIEW: &str = include_str!("m3-tv-cases.json");
 
 fn replay(cases: &str, args: &[&str]) {
@@ -300,6 +301,7 @@ fn and_with_drawings() {
 fn and_what_the_reviews_asked() {
     replay(REVIEW, &[]);
     replay(REVIEW_D, &[]);
+    replay(REVIEW_DRAWINGS, &[]);
 }
 
 /// Each of these plots a value next to one that TradingView gives the same,
@@ -337,6 +339,7 @@ fn and_with_every_call_kept_in_the_slices() {
         PHASE_D,
         REVIEW,
         REVIEW_D,
+        REVIEW_DRAWINGS,
         TRADINGVIEW,
         DRAWINGS,
     ] {
