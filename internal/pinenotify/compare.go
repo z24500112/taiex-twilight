@@ -34,6 +34,9 @@ type Comparison struct {
 	// The rule's script as it is now on the run's stocks, instead of the one
 	// the run had: the engines are held against each other alone.
 	Current bool
+	// A script of one's own on the run's stocks, in place of the run's: the
+	// engines are held against each other alone.
+	Source string
 	// Another run whose stocks to use, a whole market for a script that ran on
 	// a few: the engines are held against each other alone.
 	StocksOf int64
@@ -65,7 +68,9 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 	if err != nil {
 		return false, err
 	}
-	if c.Current {
+	if c.Source != "" {
+		c.Current, c.Both, run.Source = true, true, c.Source
+	} else if c.Current {
 		c.Both = true
 		if err = c.S.DB.QueryRow(ctx, `SELECT source FROM pine_notify_rules WHERE id=$1`, run.RuleID).Scan(&run.Source); err != nil {
 			return false, err
