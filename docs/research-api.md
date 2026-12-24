@@ -705,3 +705,12 @@ Monthly revenue (月營收 and its 月增率／年增率) and the statements' fi
 - The preflight reports a field as missing only when none of the stocks has any of its data.
 
 Backtests and screenings of earlier versions keep their results: those versions still count evidence alone.
+
+### A held stock's conditions read the bars before its purchase (research-v21-recent-bars)
+
+The steps of a backtest read one day of the snapshot at a time and are handed the recent bars of a held stock when its set has a take-profit, stop-loss, hold or add condition (research-v14, v16). Two things were wrong with those bars until 2026-12-25:
+
+- The day after a purchase they were read from the snapshot and came back empty. The day before then had no volume, so an order for that day was turned down for the lack of it (`liquidity`, `cash_or_volume`): a sale the day of the purchase had decided went out a day late, an add was dropped. Of the eighteen combinations of the example strategy (five years) up to 86 sales a run were put off, and the total return was off by up to 12.9 points, either way.
+- On the day of the purchase itself, and in the first days of the range, the bars before were not there: a condition that reads back (`close < the lowest low of the last 10 days`) stopped the backtest as unknown.
+
+From research-v21 the bars are those of the snapshot, a stock the day may buy gets them too, and the snapshot keeps the bars the conditions read back from before the first day (`backtest_bars`, kind `before`). Finished backtests keep their results; one without such conditions trades the same as before. The first eighteen backtests replayed with the correction trade as an independent calculation over the whole series does (`TestTheDayAfterAPurchaseMatchesTheWholeSeries` keeps it so).

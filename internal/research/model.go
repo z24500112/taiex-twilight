@@ -7,12 +7,20 @@ import (
 	"time"
 )
 
-// EngineVersion is the current research engine. From research-v20 monthly
+// EngineVersion is the current research engine. From research-v21 a strategy
+// with a take-profit, stop-loss, hold or add condition reads the bars before
+// the purchase on that day and after it. From research-v14 on they were not
+// there on the day itself, which stopped a backtest whose condition reads
+// back, and came back empty the day after: without a volume of the day before
+// an order was turned down, a sale put off a day and an add dropped.
+const EngineVersion = "research-v21-recent-bars"
+
+// From research-v20 monthly
 // revenue and the statements' figures count from the day by which they must
 // be filed, or from the day the site had them when that came first
 // (applyFilings; user, 2026-12-23). Before, only those with evidence of their
 // announcement counted, and there was none.
-const EngineVersion = "research-v20-filing-deadlines"
+const FilingDeadlinesEngineVersion = "research-v20-filing-deadlines"
 
 // From research-v19 a
 // short or swing strategy's conditions may read the 盤中價 fields at a time
