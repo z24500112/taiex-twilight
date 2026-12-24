@@ -12,13 +12,15 @@ export const navigationGroups: NavigationGroup[] = [
 
 type NavigationCapabilities = { manage_data?: boolean; manage_members?: boolean; manage_sources?: boolean; manage_rules?: boolean }
 
-export function navigationForCapabilities(capabilities: NavigationCapabilities = {}): NavigationGroup[] {
+export function navigationForCapabilities(capabilities: NavigationCapabilities = {}, reminders = false): NavigationGroup[] {
  const groups = navigationGroups.map(group => ({ ...group, items: group.items
   .filter(item => (item.id !== 'data' || capabilities.manage_data)
    && (item.id !== 'members' || capabilities.manage_members)
    && (item.id !== 'settings' || capabilities.manage_sources)
    && (item.id !== 'margin-levels' || capabilities.manage_rules))
   .map(item => ({ ...item })) }))
+ // 個股提醒 is a module (策略優化模組): in the menu of who has it on.
+ if (reminders) groups.find(group => group.id === 'afterhours')!.items.push({ id: 'reminders', icon: 'bell', label: '個股提醒' })
  if (!capabilities.manage_data) {
   groups.find(group => group.id === 'afterhours')!.items.push({ id: 'data', icon: 'database', label: '我的任務' })
  }

@@ -58,7 +58,12 @@ are isolated by the authenticated user. Foreign-owned identifiers return 404.
   `POST /strategies/{id}/combo-check` and `/combo-backtests` take
   `{combos,start,end,fill_missing}`; the second answers 202 `{id}` and 409 while
   the strategy's last comparison runs. `DELETE /backtest-batches/{id}` stops one.
-* `GET/PUT /preferences/modules`: `{modules:{conditions,combos}}`, the optional modules
+* 個股提醒: `GET /position-reminders` (`items`, the `hits` told about, `unseen`;
+  `?count=1` for `unseen` alone), `POST` (`{symbol,entry_date,entry_price,note,
+  rule:{days,op,condition}}`, or `run_id` with `symbol` for a stock that backtest
+  still holds), `PUT/DELETE /position-reminders/{id}` (also `enabled`),
+  `POST /position-reminders/seen` (`{ids}` or `{all:true}`).
+* `GET/PUT /preferences/modules`: `{modules:{conditions,combos,reminders}}`, the optional modules
   the member has on. PUT changes the ones named.
 * `GET/PUT /preferences/workbench`: user-specific validated layout JSON.
 * `GET /jobs/schedules`: scheduler metadata, last matching execution and estimated next eligible time.

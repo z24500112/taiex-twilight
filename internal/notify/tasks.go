@@ -19,7 +19,10 @@ import (
 
 // TaskKinds are what a member can be told about, in the page's order: the
 // member's own tasks, and each evening's 處置股推論 (disposition.go).
-var TaskKinds = []string{"screening", "backtest", "pine_notify", KindDisposition}
+var TaskKinds = []string{"screening", "backtest", "pine_notify", KindDisposition, KindReminder}
+
+// KindReminder is 個股提醒 (reminders.go): a held stock to look at.
+const KindReminder = "reminder"
 
 // KindDisposition is the evening's 處置股推論.
 const KindDisposition = "disposition"

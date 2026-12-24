@@ -30,7 +30,10 @@ type Arrival struct {
 // of the readiness list. The weekly 大戶持股 and what counts from its
 // announcement (財報, 營收) are not waited for: a run reads the newest there is.
 func WaitedSources(d ScreenDefinition) []string {
-	fields := NeededFields(d.Research())
+	return waitedSources(NeededFields(d.Research()))
+}
+
+func waitedSources(fields map[string]bool) []string {
 	needed := map[string]bool{"price": true}
 	for _, f := range Fields {
 		if fields[f.ID] {

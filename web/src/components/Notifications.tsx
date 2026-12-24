@@ -16,6 +16,7 @@ import {useResource} from './DataHooks'
 import {markNotifyRead} from './NotifyDrawer'
 import {UniversePicker} from './UniversePicker'
 import './PineNotify.css'
+import {useModules} from '../modules'
 import './Notifications.css'
 
 type Tab = 'rules'|'tasks'|'methods'|'history'
@@ -337,7 +338,7 @@ type Reach = {count:number;off:number}
  *  when it starts and when it ends, and where; each evening's 處置股推論; and the
  *  選股範本 that run by themselves. A change is kept at once. */
 function Tasks({onMethods,openTask}:{onMethods:()=>void;openTask:(task:NotifyTask)=>void}) {
-  const saved=useResource<TaskChoices>('/notify/tasks')
+  const saved=useResource<TaskChoices>('/notify/tasks'), reminding=!!useModules().modules?.reminders
   const devices=useResource<{items:NotifyDevice[]}>('/notify/subscriptions',60000), channelList=useResource<ChannelList>('/notify/channels',60000)
   const templates=useResource<{items:Row[]}>('/screeners')
   if (!saved.data) return <p className={saved.error?'notice error':'loading-row'} role="status">{saved.error||'載入任務通知設定…'}</p>
@@ -346,7 +347,7 @@ function Tasks({onMethods,openTask}:{onMethods:()=>void;openTask:(task:NotifyTas
   return <section className="panel notify-tasks" aria-label="任務通知">
     <h2>任務通知</h2>
     <p className="small-note">任務開始、完成或中斷時通知你，點通知會直接打開結果；自己取消的不通知。每一項可以分別選擇送到哪裡，變更會立即儲存。</p>
-    <div className="notify-task-cards">{taskKinds.map(t=><TaskCard key={t.kind} {...t} saved={saved.data!.tasks[t.kind]} reach={reach} onMethods={onMethods}/>)}
+    <div className="notify-task-cards">{taskKinds.filter(t=>t.kind!=='reminder'||reminding).map(t=><TaskCard key={t.kind} {...t} saved={saved.data!.tasks[t.kind]} reach={reach} onMethods={onMethods}/>)}
       <article className="notify-task-card" aria-label="自動選股">
         <h3>自動選股</h3>
         <p className="small-note">資料更新完就自動執行的選股範本。開始與完成都會通知，送到哪裡在各範本裡設定。</p>
@@ -370,17 +371,17 @@ function TaskCard({kind,label,hint,saved,reach,onMethods}:{kind:TaskKind;label:s
       if(turn.current===mine)setState('saved')
     } catch(e) {if(turn.current===mine){setChoice(before);setState('');setError((e as Error).message)}}
   }
-  const on=taskOn(choice), own=kind!=='disposition'
+  const on=taskOn(choice), own=kind!=='disposition'&&kind!=='reminder'
   const missing=reach&&on?missingKinds(choice.channels,reach.devices,reach.channels):[]
   return <article className="notify-task-card" aria-label={label}>
     <h3>{label}{!on&&<span className="notify-task-off">未開啟</span>}</h3>
     <p className="small-note">{hint}</p>
     <div className="notify-task-options">
       {own&&<label className="notify-inline"><input type="checkbox" checked={choice.start} onChange={e=>void change({start:e.target.checked})}/>開始時通知</label>}
-      <label className="notify-inline"><input type="checkbox" checked={choice.end} onChange={e=>void change({end:e.target.checked})}/>{own?'完成或中斷時通知':'推論出來就通知'}</label>
+      <label className="notify-inline"><input type="checkbox" checked={choice.end} onChange={e=>void change({end:e.target.checked})}/>{own?'完成或中斷時通知':kind==='reminder'?'提醒成立就通知':'推論出來就通知'}</label>
       {own&&choice.end&&<select aria-label={`${label}執行多久以上才通知完成`} value={choice.min_seconds} onChange={e=>void change({min_seconds:Number(e.target.value)})}>
         {taskWaits.map(([seconds,text])=><option key={seconds} value={seconds}>{text}</option>)}</select>}
-      {!own&&choice.end&&<select aria-label="通知哪些候選股" value={choice.watch_only?'watch':'all'} onChange={e=>void change({watch_only:e.target.value==='watch'})}>
+      {kind==='disposition'&&choice.end&&<select aria-label="通知哪些候選股" value={choice.watch_only?'watch':'all'} onChange={e=>void change({watch_only:e.target.value==='watch'})}>
         <option value="all">全部候選股</option><option value="watch">只有我的自選股</option></select>}
     </div>
     {on&&<div className="notify-kinds" role="group" aria-label={`${label}通知送到哪裡`}><span className="small-note">送到</span>
