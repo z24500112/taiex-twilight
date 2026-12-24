@@ -161,16 +161,13 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 						}
 						// Of a script of one's own, what was the same.
 						if c.Source != "" {
-							out.detail = strings.TrimSpace("error: " + mine.result.Error)
-							if n := len(mine.result.Labels); mine.result.Error == "" {
-								out.detail = fmt.Sprintf("%d labels", n)
-								if n > 0 {
-									out.detail += ": " + strings.ReplaceAll(mine.result.Labels[n-1].Text, "\n", " / ")
-								}
-							}
+							out.detail = gave(mine.result)
 						}
 					} else {
 						out.verdict, out.detail = different, what
+						if c.Source != "" {
+							out.detail += "\n  this:  " + gave(mine.result) + "\n  other: " + gave(theirs.result)
+						}
 						if strings.HasPrefix(mine.result.Error, "not supported yet") {
 							out.verdict, out.detail = unsupported, mine.result.Error
 						}
@@ -219,6 +216,17 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 		fmt.Fprintf(c.Out, "on the %d stocks of both engines: Rust %d ms, the other %d ms a stock\n", both, rustBoth/both, jsBoth/both)
 	}
 	return n == len(targets) && counts[sameKept]+counts[sameNow] == n, ctx.Err()
+}
+
+// gave is what a script of one's own said: its error, or its last label.
+func gave(r pinescreen.Result) string {
+	if r.Error != "" {
+		return "error: " + r.Error
+	}
+	if len(r.Labels) == 0 {
+		return "no labels"
+	}
+	return fmt.Sprintf("%d labels: %s", len(r.Labels), strings.ReplaceAll(r.Labels[len(r.Labels)-1].Text, "\n", " / "))
 }
 
 // recorder keeps the whole result calculate() reads its texts from.
