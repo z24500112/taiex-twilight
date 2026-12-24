@@ -159,6 +159,16 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 						if !same {
 							out.verdict = sameNow
 						}
+						// Of a script of one's own, what was the same.
+						if c.Source != "" {
+							out.detail = strings.TrimSpace("error: " + mine.result.Error)
+							if n := len(mine.result.Labels); mine.result.Error == "" {
+								out.detail = fmt.Sprintf("%d labels", n)
+								if n > 0 {
+									out.detail += ": " + strings.ReplaceAll(mine.result.Labels[n-1].Text, "\n", " / ")
+								}
+							}
+						}
 					} else {
 						out.verdict, out.detail = different, what
 						if strings.HasPrefix(mine.result.Error, "not supported yet") {
