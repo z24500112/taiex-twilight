@@ -1,11 +1,11 @@
 # pine-rs: design of the cross-timeframe requests (milestone M3)
 
 Companion of `pine-rs/DESIGN.md`: it details §1.13 and extends §1.14, §2.2, §3,
-§4 and §5. The traps found here are numbered R1–R71. **Implemented**: phases A and B (§M12,
+§4 and §5. The traps found here are numbered R1–R72. **Implemented**: phases A and B (§M12,
 §M13), then what the user's rules needed of C, E, F and G: requests in requests,
 objects and collections as values, `calc_bars_count`, the clock, tables (§M14), then D and the
 rest of C, E and F: tickers, gaps, `request.security_lower_tf()`, `dynamic_requests = false`
-(§M15). Left: H, I and the other `request.*`. **The
+(§M15), and the requests of data (§M16). Left: H, I, `request.footprint()`. **The
 JavaScript engine changed on 2026-12-23** (`931fda97`, `e4b67b79`, `0615fcae`; runtime
 `96085b01`): a
 request's expression is calculated on every requested bar whatever surrounds it. §M1.4 and
@@ -1138,7 +1138,7 @@ core (M2), found by phase A's generator; phase B's found DESIGN.md T171–T173, 
 | R50 | **A tuple declaration is a block of its own** (`{ const p3 = …; const temp_4 = await …; … }`), so its slice is always "more than the beginning of the body": an operand that needs nothing around it is lifted, and the statements ahead of it do not run there, with their errors. `x = request.security(…, hlc3 * 2)` at the top level is not lifted. | `gen-m3a.mjs` seed 9101 scripts 47, 140, 212, 472; `m3c-cases.txt` e01, e02 |
 | R51 | **What an operand needs, and whether it writes a collection (R40), is decided by Pine names.** The transformer leaves every declaration as it was written in the tree (R42), so a name stands for each variable declared so, in any function or block, with its value and its conditions; a `:=` gives a name nothing. And any identifier is such a name: a parameter (read or not; until M4 the Rust compiler forgot the parameter that the operand itself reads, `f(x) => request.security(t, tf, x)` beside a global `x` from another request: the other requests of the slice were not made, `gen-m4a.mjs` seed 777009 script 233), a variable that a function on the way declares, all names of a tuple declaration, the fields of a type that is made, the `sma` of `ta.sma`, the `first` of `a.first()`. Two functions with a local `a`, one of them from a request, are enough to make `needs` null for the other's: the slice then makes every request left in it, which costs reads and can end the script at the 41st. Read global variables count by their storage, not by name. What stands in a loop also depends on its counter, so `for i = 0 to 2` around an assignment leads to the bounds of every other loop over an `i`. The values functions capture for their history (`w[1]` in a function) are called `$stock_history_0`, `_1`, … in each; `bar_index` has its own (`$stock_bar_index`). A write into an object or a collection gives a name nothing (for the rule against drawings it does, R37). Rust follows the same names; where the answer hangs on a word that only the generated text may have (`value`, `title`, the arguments of built-ins, constants of namespaces) the script is refused. | matrices of 170 scripts (`m3c-cases.txt` "one name", e19, e21–e25); `gen-m3c.mjs` seed 9302 scripts 65, 185, seed 9501 script 1378; `gen-m3c-dense.mjs` |
 | R52 | **The function a copy is made of may stay, and with it what it reads.** Copy and function have the same storage names. A declaration that stays in the copy reads its own name (`$.init($$.let.fn1_x, …)`), so the dead-code pass keeps the function's declaration too, with it the whole function though nothing calls it, and with that every global statement it reads: these run on the requested bars and may fail there. A copy none of whose variables is read leaves nothing behind. | `gen-m3b.mjs` seed 9202 script 669; L3 seeds 9401, 9402; `m3c-cases.txt` e10 |
-| R53 | **When a script runs again (§M2.2), what kept requests gave comes along** (`pine-request-reuse.ts`), and an object with what the chart wrote into it: `o = request.security(t, "60", T.new(close))`, `o.f += 1` adds one more for every pass. An error of the engine, not of Pine; to be corrected with the next batch. Rust refuses a script that runs again after a request without a window gave an object or a collection. The same reuse gave requests made inside others their old, narrower window: corrected in `e4b67b79` (`dropNestedRequests`). | `gen-m3c.mjs` seed 9303 scripts 48, 128 |
+| R53 | **When a script runs again (§M2.2), what kept requests gave comes along** (`pine-request-reuse.ts`), and an object with what the chart wrote into it: `o = request.security(t, "60", T.new(close))`, `o.f += 1` adds one more for every pass. An error of the engine, not of Pine; to be corrected with the next batch. Rust refuses a script that runs again after a request without a window gave an object or a collection. The same reuse gave requests made inside others their old, narrower window: corrected in `e4b67b79` (`dropNestedRequests`). Since §M16 Rust refuses only where the script did write into one, and for every reason to run again (DESIGN.md T203). | `gen-m3c.mjs` seed 9303 scripts 48, 128 |
 | R54 | **The bar ahead of a window is looked up with the window as it is now.** With lookahead on, a bar ahead of the window's first is read (`stockFirstIntrabarOutsideWindow`) only while the dataset still has one: once another request has asked for all its bars, no more. In the pass that is thrown away this decides a read, never a value. | `gen-m3c.mjs` seed 9302 script 56; `m3c-cases.txt` e06, e07 |
 | R55 | **A function is one function whatever types it is called with.** Rust compiles one version for each; the storage names are one set, so for what R52 keeps the versions count together: with `f(hl2)` left in a slice, the copy of `f(bar_index)` on the way keeps the requests above its own. | `gen-m3c-dense.mjs` seed 9601 script 765; `m3c-cases.txt` e26 |
 | R56 | **A tuple declaration whose value nobody reads leaves itself behind.** The dead-code pass empties `[a, b] = request.security(…)` in a function, but its tickers are effects (R63), so its block stays, and in the tree the declaration as it was written (R42), the request in it too. With that the function still "reaches a request": an operand that calls it has `needs` null (R45) and is evaluated in every context (R68). `x = request.security(…)` leaves nothing. | `gen-m3d.mjs` seed 10103 script 81; `m3d-cases.txt` f05 |
@@ -1157,6 +1157,7 @@ core (M2), found by phase A's generator; phase B's found DESIGN.md T171–T173, 
 | R69 | **The static rules look at names.** `request.security() 的局部呼叫需要 dynamic_requests=true`: a request in an `if`, a loop, a `switch`, `?:`, `and`, `or`, or in a function that has such a place around it, or is called from one. A function called at the top level is none. A series argument is found through variables, parameters and calls (a `var`, a reassigned name, a parameter declared `series`), not by the type checker. The same rule book has the ones for `request.security_lower_tf()` whatever the setting: no variable that changes as the operand itself, no collection, no counter of the loop around it. | e01–e39, d11–d13 |
 | R70 | **A computed `gaps` or `lookahead` is checked when the request is made, after symbol and timeframe.** An ordinary text passes the compiler (`input.string("on")`, and `barmerge.lookahead_on` in the place of `gaps`) and stops the script there: `request.security() 的 gaps 必須使用 barmerge.gaps_on 或 barmerge.gaps_off`. | c19–c24 |
 | R71 | **A zone's name is tried as it is written**: `" America/New_York"` with a space is none, and `hour()` then gives UTC, `timestamp()` its error; `GMT0` is one, `GMT-00` none; the case does not count. | `m3d-cases.txt` g01–g12; every name of `zones.txt` at 1,500 instants |
+| R72 | **The arguments behind the expression run behind it**, on the requested bars too: `const p3 = …the operand…; const p5 = request.param($.call(f, …))` belong to one statement, and the slice ends behind them. `request.security(t, "D", a.size(), gaps = f(close))` with a push into `a` in `f` counts one less than with `f` ahead. Until 2026-12-24 the Rust compiler ran them ahead of the operand (`calc_bars_count`, `gaps`, `lookahead`, `ignore_invalid_*`): another value where they write what the operand reads. Named arguments go in the places of the parameters first. | `m4b-cases.txt` "a second argument behind that pushes"; `grid-m4b.mjs effects` |
 
 ---
 
@@ -1627,3 +1628,166 @@ No slower: the executables from before (`1b52a98c48b46634`) and after by turns, 
 60, 240 and 500 days: 242 and 258 before, 220 and 228 after; 684 and 681, 736 and 650; 731 and 751, 717
 and 793 ms; `--rule 1`: 510 and 496. The one thing that takes time of its own is the list of zones, read
 when a script first names one that is not UTC or Taipei.
+
+---
+
+## M16. The requests of data (2026-12-24)
+
+`request.financial()`, `dividends()`, `earnings()`, `splits()`, `economic()`, `currency_rate()`,
+`quandl()`, `seed()`; `dividends.future_*` and `earnings.future_*`; `currency =` of
+`request.security()` and `request.security_lower_tf()`; the tickers `FUND:` and `ECONOMICS:`.
+Everything here was read in `web/src/pine-requests.ts` (**PR**), `pine-worker.ts`, `pine-seed.ts`,
+`pine-tickers.ts`, `pine-events.ts` and `pine-unused.ts`, and then compared (§M16.8).
+
+### M16.1 What is asked of the host, and when
+
+| Read | Arguments | Answer | When |
+|---|---|---|---|
+| `events` | `financial`, symbol, field, period | `{items, unit}` (or the array of items alone) | after the pass that met it |
+| `events` | `dividends`, `earnings`, `splits`, symbol, field | the same | the same |
+| `events` | `economic`, country, series, both in capitals | the same | the same |
+| `events` | `quandl`, name, index as a text | the same | the same |
+| `events` | `currency_rate`, from, to, in capitals | the same | after the pass; **at once** where prices are converted (§M16.5) |
+| `events` | `forecast`, symbol, `dividends` or `earnings` | `{items: [], unit, forecast: {amount, ex_date, pay_date}` or `{time, period_end_time, revenue, eps}}` | after the pass |
+| `seed` | source, symbol | days: `{openTime, closeTime, availableAt, open, high, low, close, volume}` | where the request is met |
+
+- An item is `{time, value, openTime?, closeTime?, availableAt?, historicalOpenTime?,
+  historicalIntradayTime?}`, milliseconds; `value` may be `null`. Fields are left out, never `null`
+  (`omitempty` in `pine_events.go`). An answer that is an error has its text and status.
+- The arguments are the text as the script gives it (`"twse:2330"` and `"TWSE:2330"` are two
+  datasets); only economic series and currencies go in capitals. The fourth argument is left out
+  where there is no period: a `null` there would become `period=null` on the way to the site.
+- **A dataset is read once in the life of a script**, whatever its options are. Its key is the read's
+  arguments; gaps, lookahead, ignore, currency are the call's.
+- **A dataset nobody has read is na, and the run goes on** (`requestDataset`, `pending`). At the end of
+  the pass, whether it ended well or with an error, all it met are read in the order they were met
+  (`hydrate`), then the missing years of the calendar, and the script starts again (`discover`). What
+  the pass gave, its error and logs too, counts for nothing. So: what is asked for because something
+  was na (`na(a) ? request.financial(…) : 0`) is read; what is asked for because of a value is met in
+  the second pass; a sum of money is converted by a rate that the second pass meets (three passes).
+
+Rust does the same passes (`RequestEnv::again`, `data.rs`): it is the only way to ask for the same
+data in the same order. The calendar is still read where it is needed (§M7.4).
+
+Not the same as for bars: `bars` and `symbol` are read once by Rust and at every site and pass by the
+JavaScript engine (D3); the `events` and `seed` reads are the same, one by one.
+
+### M16.2 One call
+
+The generated code hoists the call ahead of its statement, out of lazy operands too, with a
+`request.param(…)` for each argument in the order of the parameters, `undefined` for one left out
+(`const temp_1 = request.dividends(p9, undefined, undefined, undefined, undefined, p10)`). It is no
+`await`. In the condition of a `while` it stays where it is and is made at every test. For the dead-code
+pass it is pure: unread, it goes, with the error it would give. Two alike are never merged (§M1.7 knows
+`security` alone).
+
+`series` (PR:536-579), in this order:
+
+1. `currency_rate`: `from` and `to` in capitals, the symbol's currency for an empty text or na. The same
+   twice: 1, nothing else happens. `NONE` on bars of a Taiwan stock: na if the call ignores, else
+   `Symbol resolve error: ={"base-currency-id":"NONE","currency-id":"USD"}`; on other bars it is a pair
+   like any.
+2. An empty symbol or na is the bars' ticker, settings and price chart included. An empty field is
+   `gross`, `numerator`, `actual` (of `financial()` too); one prefix `dividends_`, `earnings_` or
+   `splits_` is cut off, whichever call it is.
+3. The limit of 40: kind, call path, symbol, field, period, gaps, ignore, lookahead, currency. **Not the
+   place in the text**: two calls alike in the script's body, or in one function on one call path, are
+   one. The set is that of the prices (§M5.4).
+4. On a bar still forming: the error of R46, if no finished bar asked for this dataset, on the chart or
+   in any request before (one set for all contexts, unlike that of the prices).
+5. The value (§M16.3); a dataset that failed gives its error, na only with status 404 and
+   `ignore_invalid_symbol = true` (`true` itself: `na` or 1 are not).
+6. `financialMerge` (§M16.4), then the currency: nothing for `NONE`, splits, or a value that is na. A
+   unit `XXX` or `XXX/share` is converted by the rate of the bar; `percent`, `ratio`, `shares`, `count`, …
+   stay; any other is `相容性缺口：無法從來源單位「…」判定 … 的換算幣別`, on the first bar with a value.
+
+### M16.3 Which value a bar gets (`valueAt`, PR:479-535)
+
+`Loaded::at` is that function on the bar's times: opening, close, those of the bar before, the opening
+of the next. The values are in the order of their times; of equal times the last in that order.
+
+| | samples | up to | from |
+|---|---|---|---|
+| `financial` | as given | the bar's close | its opening; the close of the bar before for a value whose `openTime` is its `time` |
+| `economic` | as given; on a forming bar by when each was known, revisions of older ones left out | the bar's close | the close of the bar before |
+| `currency_rate` | as given | its opening, that included | – |
+| `quandl` | as given | the bar's close | its opening |
+| `dividends`, `earnings`, `splits`, lookahead on | by their openings (`eventTimeline`) | the bar's close | the close of the bar before |
+| the same, lookahead off | by when each was sure | the bar's close | the close of the bar before |
+| the same, off, on weeks and months for ex-dates, on days and longer for reports with a `historicalOpenTime` each | by their openings | the bar's **opening** | the opening of the bar before |
+
+With gaps a bar gets a value only where the last one lies in that window; `financial` and `economic`
+give the first bar the value there is. With lookahead on it is the **first** value in the window, without
+the last. Bars without an earlier one start at their own opening. On minutes, corporate data have two
+lines of their own (an ex-date counts from the opening of the session); with a
+`historicalIntradayTime` and lookahead on a minute's bar reaches to its nominal end or the next opening.
+A chart of months whose first bar follows a dividend's month gets it there with gaps on.
+
+### M16.4 Weeks, months, small windows
+
+`request.financial()` of a Taiwan stock on bars of weeks or months, of the chart or a request: ratios, and
+the six margins and growth rates in percent, are rounded to eight decimals (`toFixed(8)`: ties away from
+zero). On minutes with a window (`calc_bars_count` of the chart's declaration or of the request the bars
+belong to) of less than a day (`floor(count × minutes / 1440) = 0`): na, after the dataset was read and
+its error given.
+
+### M16.5 Prices in another currency (`stockPriceSource`)
+
+`currency = "USD"` makes another ticker, `={"currency-id":"USD","symbol":"TWSE:2330"}`: another
+dataset, never the chart's own bars, `syminfo.tickerid` of it, inherited by requests on it. The text is
+`setPineTickerCurrency`'s: the settings in alphabetical order, a price chart as TradingView writes it.
+Any text but `NONE` counts, in capitals; na, `""` are none. The host is asked for the ticker as traded:
+
+1. `bars` of it, with the request's range; the caller's own bars where these are its ticker and timeframe
+   (`"D"` on a chart of `1D` too, unlike R48);
+2. no bars: nothing more. Else `symbol` of it; without a currency
+   `Pine 的商品來源缺少計價幣別：…` (`ECONOMICS:`);
+3. the same currency: the bars as they are. Else `events currency_rate` **at once**, not after the pass;
+4. weeks, months and several days: `bars` `1D` from the first bar's opening to the last one's close.
+
+Each price times the last rate at or before the bar's opening (na before the first); longer bars are
+put together again from the converted days: the first opening, the extremes of the days that are
+numbers, the last close. The volume, the times and `forming` stay. `syminfo.mintick` is a unit of the
+last decimal the currency has in `Intl` (`JPY` 1, `KWD` 0.001, two for a text it does not know),
+`minmove` 1. A pair without data (`{items: []}`) gives na prices, on all bars.
+
+### M16.6 `FUND:`, `ECONOMICS:`, `request.seed()`
+
+- `FUND:TWSE;2317;TOTAL_EQUITY_FQ` and `ECONOMICS:USINTR` are datasets of the feed like any other; the
+  engine knows the time zone (New York, UTC), and two rules: days of `ECONOMICS:` without lookahead are
+  lined up as price charts are (§M3.4 a), but give nothing before the caller's second bar with gaps on
+  what closed before its first; `FUND:` with gaps on the first bar of a chart with a
+  `calc_bars_count` gives the value there is (`stockMergeGaps`).
+- `request.seed(source, symbol, expression, ignore, count)` is rewritten in the text, before the parser,
+  into `request.security("__PINE_SEED__~" + (source) + "~" + (symbol) + …, "1D", expression,
+  gaps_on, lookahead_off)`: `pine-syntax/src/seed.rs`. Its errors (`request.seed() 缺少 symbol`) come
+  before any other. The host is asked once for each ticker, in any pass, for an error too; the answer is
+  all its days whatever the window. `installSeedMerge` lines them up by when each day *and all before it*
+  were known, between the close of the bar before and this one's.
+
+### M16.7 In Rust
+
+| File | Content |
+|---|---|
+| `pine-request/src/data.rs` | datasets, their preparation (`Loaded::of`), `valueAt` (`Loaded::at`), `series` (`Caller::question`: once for each call and its arguments), forecasts, the pending ones |
+| `pine-request/src/convert.rs`, `Caller::quoted` | prices in another currency |
+| `pine-request/src/lib.rs`, `place.rs` | passes, the limit, `RequestEnv::seed`, `Place::Known`, the two rules of §M16.6 |
+| `pine-vm/src/ir.rs` | `Expr::Data` (a call, `DataKind`), `RequestOption::Currency`, `Held` |
+| `pine-vm/src/interp.rs`, `pine-std/src/environment.rs` | `EnvValue::Forecast`: `dividends.future_*` is a value like `syminfo.mintick`, histories included (T147), but its read may fail |
+| `pine-sema/src/request.rs` | `data_call`; `front/rules.rs`: the rules of `dynamic_requests = false` for them |
+| `pine-syntax/src/seed.rs` | §M16.6 |
+
+`Expr::Data` in the compiler's passes: pure for the dead-code pass (`dead.rs`), something that may fail
+for §M8.5.3 (`fallible.rs`), not closed and not numeric for the plans of §M1.4 (`slices.rs`), a call by
+its name for the names of R51; it has no state, no record and no number of its own.
+
+### M16.8 Checked
+
+Against the server variant of `96085b01`, with the executable `a272ae0062fb5065`; every number and seed is
+in the last section of `tools/README.md`. `gen-m4b.mjs`: 2,800 scripts on two or three charts, 0 different;
+`grid-m4b.mjs`: 11,044 scripts on two charts, 1 different, in a read of bars and not in a value (DESIGN.md
+T214; the engine before did the same); the corpus of 455 scripts with a request: 420 taken, all equal;
+the earlier generators, matrices and L3: 0 different.
+
+Not compared: real data of the site (the answers are made up, `tools/events.cjs`); TradingView.
+Found on the way and older than this part, so in the engine in production: DESIGN.md T202, T203 and R72.

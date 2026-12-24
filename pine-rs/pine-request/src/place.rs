@@ -10,7 +10,7 @@ use pine_vm::calendar::{self, Zone};
 use pine_vm::{BarData, Captured, RunError, SecurityCall, State, Value};
 
 use crate::align::{price_span, At, Cursor, Span};
-use crate::{periods, unsupported, Caller, Dataset, Range, RequestEnv};
+use crate::{periods, unsupported, Caller, Dataset, Range};
 
 /// Where a site's values come from.
 pub enum Values {
@@ -42,6 +42,8 @@ pub enum Place {
     Of(Lined),
     /// Every bar within the caller's (`request.security_lower_tf()`).
     Within(Within),
+    /// The bars of `request.seed()`, by when each and all before it were known.
+    Known(Rc<Dataset>),
 }
 
 /// The bars of a dataset within each of the caller's.
@@ -63,6 +65,9 @@ pub struct Lined {
     lookahead: bool,
     gaps: bool,
     rule: Rule,
+    /// Financial data in a script with a `calc_bars_count`: the chart's first
+    /// bar gets the value there is, gaps or not (`stockMergeGaps`).
+    first_filled: bool,
 }
 
 enum Rule {
@@ -72,6 +77,9 @@ enum Rule {
     Higher {
         /// The bars of a price chart (§M3.4 a).
         spans: bool,
+        /// Days of `ECONOMICS:`, without lookahead: the same rule, but for the
+        /// caller's first bar.
+        economic: bool,
         edges: Option<Edges>,
         calendar: Option<Calendar>,
     },
@@ -139,8 +147,10 @@ impl Caller<'_> {
                 hole: (!lookahead || !matches!(own.unit, "D" | "W" | "M"))
                     && (cross || mine.is_some() && mine == theirs && (day_of || week_of)),
             };
+            let ticker = dataset.ticker.text.to_uppercase();
             Rule::Higher {
                 spans: dataset.ticker.settings.chart.price_spans(),
+                economic: !lookahead && once(source, "D") && ticker.starts_with("ECONOMICS:"),
                 edges: (gaps && (edges.first || edges.hole)).then_some(edges),
                 calendar: match lookahead {
                     true => self.calendar_of(dataset, own, gaps)?,
@@ -154,6 +164,9 @@ impl Caller<'_> {
             lookahead,
             gaps,
             rule,
+            first_filled: !self.nested()
+                && self.env.chart.declared > 0.0
+                && matches!(dataset.ticker.text.get(..5), Some(p) if p.eq_ignore_ascii_case("FUND:")),
         }))
     }
 
@@ -239,6 +252,14 @@ impl Place {
         match self {
             Place::Same { ahead } => Ok(chart.idx.checked_sub(*ahead)),
             Place::Of(lined) => lined.index(at(chart)),
+            // `installSeedMerge`: what became known since the bar before closed.
+            Place::Known(d) => {
+                let known = d.known.as_deref().unwrap_or(&[]);
+                let At { bar, previous, .. } = at(chart);
+                let start = previous.map_or(bar.open, |p| p.close);
+                let last = known.partition_point(|t| *t < bar.close).checked_sub(1);
+                Ok(last.filter(|i| known[*i] >= start))
+            }
             Place::Within(_) => Ok(None),
         }
     }
@@ -247,7 +268,7 @@ impl Place {
     pub fn within(&self, chart: &State) -> Vec<usize> {
         match self {
             Place::Same { ahead } => chart.idx.checked_sub(*ahead).into_iter().collect(),
-            Place::Of(_) => Vec::new(),
+            Place::Of(_) | Place::Known(_) => Vec::new(),
             Place::Within(w) => w.indexes(at(chart)),
         }
     }
@@ -261,7 +282,12 @@ impl Place {
     /// `stockFirstIntrabarOutsideWindow`: with lookahead the first intrabar of
     /// a limited window was chosen, although the bar ahead of it, which is not
     /// in the window, closed in the caller's bar too (R18).
-    pub fn outside_window(&self, env: &RequestEnv<'_>, chart: &State) -> Result<bool, RunError> {
+    pub(crate) fn outside_window(
+        &self,
+        caller: &Caller<'_>,
+        chart: &State,
+    ) -> Result<bool, RunError> {
+        let env = caller.env;
         let Place::Of(Lined {
             dataset: d,
             lookahead: true,
@@ -283,6 +309,11 @@ impl Place {
                 limit: Some(1),
             };
             let bars = match &d.source {
+                _ if d.ticker.settings.currency.is_some() => {
+                    let (bars, _) =
+                        caller.quoted(chart, &d.ticker, &d.timeframe, d.frame, range)?;
+                    bars
+                }
                 Some(source) => source.part(&range),
                 None if env.is_chart(&d.ticker.text, &d.timeframe) => Rc::clone(&d.bars),
                 None => env
@@ -346,21 +377,25 @@ impl Lined {
             lookahead,
             gaps,
             rule,
+            first_filled,
         } = self;
-        let (lookahead, gaps) = (*lookahead, *gaps);
-        let (spans, edges, calendar) = match rule {
+        let filled = *first_filled && at.previous.is_none() && !at.live;
+        let (lookahead, gaps) = (*lookahead, *gaps && !filled);
+        let (spans, economic, edges, calendar) = match rule {
             Rule::Lower { calendar_child } => {
                 return Ok(cursor.lower(&d.bars, d.sorted, at, lookahead, gaps, *calendar_child))
             }
             Rule::Higher {
                 spans,
+                economic,
                 edges,
                 calendar,
-            } => (*spans, edges, calendar),
+            } => (*spans, *economic, edges, calendar),
         };
         // `stockPriceSpanIndex`, of finished bars.
-        if spans && !at.live {
+        if (spans || economic) && !at.live {
             let close = at.previous.map(|p| p.close);
+            let gaps = gaps && (!economic || close.is_some());
             return Ok(price_span(&d.bars, at.bar, close, lookahead, gaps));
         }
         if let Some(edges) = edges.as_ref().filter(|_| !at.live) {

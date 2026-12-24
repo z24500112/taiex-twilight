@@ -172,9 +172,10 @@ function market({from = '2026-01-05', to = '2026-02-27', holidays = [], suspende
 /**
  * The host's side of the reads: `answer(resource, args)` gives `{value}` or
  * `{error, status}`. The same window of the same dataset is the same array, so
- * it is converted once however often it is asked for.
+ * it is converted once however often it is asked for. `data`: the requests of
+ * data (events.cjs).
  */
-function answers(chart, others = {}) {
+function answers(chart, others = {}, data) {
   const windows = new Map()
   const of = ticker => ticker === chart.symbol ? chart : others[ticker]
   /** The market of a ticker with settings, and the settings; `error` as the site's feed fails. */
@@ -184,6 +185,17 @@ function answers(chart, others = {}) {
   }
   return function answer(resource, args) {
     const [a, b, c] = args
+    if (data && resource === 'events') return data.events(args)
+    if (data && resource === 'seed') return data.seed(args)
+    const special = data && (resource === 'symbol' || resource === 'bars') ? data.special(String(a)) : undefined
+    if (special?.error) return special
+    if (special && resource === 'symbol') return {value: special.info}
+    if (special) {
+      const {value, error: failed, status} = data.bars(a, b), key = JSON.stringify([a, b, c?.from ?? null, c?.to ?? null, c?.limit ?? null])
+      if (failed) return {error: failed, status}
+      if (!windows.has(key)) windows.set(key, chart.window(value, c))
+      return {value: windows.get(key)}
+    }
     if (resource === 'calendar') return {value: chart.calendar.filter(d => d.date.startsWith(String(a)))}
     const {who, context, error} = resource === 'symbol' || resource === 'bars' ? find(a) : {}
     if (error) return {error}

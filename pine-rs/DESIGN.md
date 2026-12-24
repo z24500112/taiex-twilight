@@ -1174,7 +1174,7 @@ pine-host    → all of the above
 | Crate | Responsibility |
 |---|---|
 | `pine-num` (done) | java.lang.Math bit for bit, `pine-numbers.ts`. To add: JavaScript number semantics used by the engine itself (§2.8): `Number.prototype.toString`, `toFixed`, `toPrecision`, `toExponential`, `Math.round`, JS `Math.min/max`, `Math.sign`, ToInt32, V8's own `Math.pow`/`Math.exp`/`Math.log` where the bundle still calls them, Neumaier/Kahan helpers of `pine-moments.ts`. |
-| `pine-syntax` (done) | Lexer, parser, AST (`ast.rs`), identical to PineTS's parser on the corpus. M2 adds `lower_seeds` (stage 1) if `request.seed` is ever supported. |
+| `pine-syntax` (done) | Lexer, parser, AST (`ast.rs`), identical to PineTS's parser on the corpus. `seed.rs`: `lower_seeds` (stage 1). |
 | `pine-sema` | Everything between the tree and the IR: scopes and slots (§1.3), type and qualifier inference, the site's compile checks with their exact messages (§1.11), overload resolution and specialisation, the semantic rewrites (bool/string branch defaults, carry-if, bool switch default, re-association, loop-write pruning, dead-code removal), the evaluation schedule (§1.5), call-site and record numbering, history analysis (§2.6), lowering to IR. |
 | `pine-vm` | The IR types, `Value`, series storage, frames and call paths, the interpreter loop, the bar loop, runtime errors (message format), loop guards, the trace hook used by the comparison harness. |
 | `pine-std` | Built-ins: `ta.*`, `math.*`, `str.*`, `array/map/matrix.*`, `color.*`, `na/nz/fixnan/int/float/bool/string`, time and calendar functions, `input.*` (defaults and supplied values), `syminfo/timeframe/barstate/chart` variables, `runtime.error`, `log.*`. Also the **catalogue**: each built-in's signature(s), qualifiers, purity class (for dead-code removal), hoisting class, and the shape of its per-site state. |
@@ -1958,8 +1958,8 @@ skipped with a reason, and the skip count is reported per phase.
   | one each: a request in the condition of a `while`; of ticks or seconds; of `runtime.calculation.mode` in a tuple; `timestamp()` of the year 50; in a zone that does not exist; `aggressor.buy`; a field of `chart.point.copy(p)` in place; `barstate.isfirst[n]` with a computed `n` | 8 |
 
   All but 11 of the 294 wait for a feature of a later phase. Next by count:
-  `strategy.*`, then `request.financial()` with the other data requests, then
-  libraries.
+  `strategy.*`, then `request.financial()` with the other data requests (done:
+  the second part, below), then libraries.
 
   Of 2,600 generated scripts (200 of each of the thirteen generators, seed
   777001) 161 (6.2 %) are refused, many of them written to be wrong (`phase8`):
@@ -1969,6 +1969,40 @@ skipped with a reason, and the skip count is reported per phase.
   a negative `calc_bars_count` beside drawings 3, an array of objects for a
   parameter `array<float>` 3; the other reasons stand once or twice.
 
+### M4, second part: the requests of data
+
+- **Done (2026-12-24).** `request.financial()`, `dividends()`, `earnings()`, `splits()`, `economic()`,
+  `currency_rate()`, `quandl()`, `seed()`, `dividends.future_*`, `earnings.future_*`, `currency =` of the
+  requests of prices, the tickers `FUND:` and `ECONOMICS:`, wherever they stand, with the reads of the
+  JavaScript engine one by one: `DESIGN-M3.md` §M16, traps T199–T214 (§4.14).
+- Verification: `tools/gen-m4b.mjs`, `tools/grid-m4b.mjs` on the made-up datasets of `tools/events.cjs`,
+  through `fuzz-m3.mjs`; `corpus-m3.mjs`; `pine-host/tests/m4b-cases.txt`. Results in `tools/README.md`.
+- Refused of these: an argument of a type the parameter does not have (`request.splits(s, close)`); one
+  behind an argument of a `ta.*` that may fail; bars of a price chart without a close time in another
+  currency on weeks and longer; writing into the objects of a request in a script that runs again
+  (T203); `request.footprint()`.
+
+- **What is refused, by count** (2026-12-24, the first reason met in each script). Of the 1,237
+  scripts of version 6 in `testdata/` 1,077 are taken (943 before) and 160 are not:
+
+  | Reason | Scripts |
+  |---|---|
+  | `strategy.*`: `strategy.entry()` 38, `commission` 18, `risk` 12, `order()` 11, `position_size` 9, `fixed` 5, `cash` 3, `strategy()`, `cancel_all()`, `direction`, `percent_of_equity` 2 each, `account_currency`, `closedtrades` 1 each | 106 |
+  | libraries: `import` 28, `library()` 5 | 33 |
+  | `indicator(timeframe=)` of another timeframe | 5 |
+  | `request.footprint()` | 4 |
+  | a request of a value a drawing makes (CE10057 in JavaScript) | 3 |
+  | one each: a request in the condition of a `while`; of ticks or seconds; of `runtime.calculation.mode` in a tuple; an `if` with statements inside an expression; `aggressor.buy`; `timestamp()` of the year 50; in a zone that does not exist; a field of `chart.point.copy(p)` in place; `barstate.isfirst[n]` with a computed `n` | 9 |
+
+  Next by count: `strategy.*`, libraries. Nothing of this part's requests is refused in `testdata/`.
+
+  Of 2,800 generated scripts (200 of each of the fourteen generators, seed 777001) 166 (5.9 %) are
+  refused, 5 of the 200 of `gen-m4b.mjs`: a built-in series in an operator of a branch's value 22, a
+  request of a value a drawing makes 22, assigning a built-in series a `switch`, `if` or loop gives 20,
+  a drawing inside a `var` initialiser 12, a history as an operand of an argument's `and`/`or` 6, a name
+  with two meanings 6, a global variable assigned in a function 6, a history record in a loop's header
+  4, locals that share their names beside another request 4, a negative `calc_bars_count` beside
+  drawings 4; the others three times or less.
 ### Phase 9: market scale
 
 - The user's rules that use no `request.*` on every stock and date of a
@@ -2066,7 +2100,7 @@ entry should cite its number.
 |---|---|---|
 | T50 | **Dead-code removal** decides what exists: an unused `var l = label.new(…)` is deleted (no label); errors in removed code never fire (a dead `t = s + s` over 40960 units, a dead loop's step error); removed loops never time out; an unused IIFE value and anything with `$.stockHistoryOffset` are kept (§1.11.4). Purity table: `pine-unused.ts:15-31, 260-292`. | `pine-unused.ts:749-891`; probes |
 | T51 | for-in write pruning (`if (false)` around unobserved writes to the iterated array); the conditions in T163. | `pine-loop-writes.ts:31-122` |
-| T52 | Source normalisation (CRLF → LF; `request.seed` rewrite) before parsing; positions refer to the rewritten text. | `pine-seed.ts:51-71` |
+| T52 | Source normalisation (CRLF → LF; `request.seed` rewrite, T212) before parsing; positions refer to the rewritten text. | `pine-seed.ts:51-71` |
 | T53 | Plot values: null for NaN, ±Inf, non-numbers and \|v\| ≥ 1e100; plot keys by title with call-site suffix on collision; integer-like titles sort first. | `Plots.ts:158-170`; `pine-worker-build.ts:180-181` |
 | T54 | Labels: dropped from the model when `x` is not finite or `yloc` is price and `y` is not finite; collection at `max + 5`; final state shown; default colours. | vela `index.js:483-515`; `pine-worker-build.ts:709-719` |
 | T55 | Markers: `plotchar` text frozen at its first call, default char `★`, label text `char + "\n" + text`; shapes skip 0; invisible colour drops the marker; offset from the last data point. | `Plots.ts:229-331`; `pine-worker-build.ts:184-225` |
@@ -2236,7 +2270,7 @@ snippets of each are in `pine-host/tests/phase8-cases.txt`.
 | T156 | **Imports come first**: the worker fetches the libraries before it parses the script, so not even a syntax error precedes them. Refused before any check. | type fuzzer |
 | T157 | **`indicator(calc_bars_count = n)`** runs the last n bars only: `bar_index` starts at 0 there, the model's `anchorTime` is the first of them. The setting itself is reported as an input. | `pine-declaration.ts:52-82`; probes |
 | T158 | **`math.random(min, max, seed)`** is Java's 48-bit generator, one per site and path, seeded by the first call, two draws a number, committed once a bar; without a seed `Math.random()` (refused at run time). It is an effect for dead code. `math.round_to_mintick` judges a half on the exact binary value against the tick's decimal text. | `lH`, `oH`, `fH`, `mH`; probes |
-| T159 | **`dividends.future_*`, `earnings.future_*`** look like constants of their namespaces but read the next event (`events` read): refused. | type fuzzer |
+| T159 | **`dividends.future_*`, `earnings.future_*`** look like constants of their namespaces but read the next event (an `events` read). Done in M4 (T206; `DESIGN-M3.md` §M16). | type fuzzer |
 | T160 | **`prepare`** fails only on a type error; any other error of the transpilation leaves it the default settings and no inputs, with the title and `overlay` found by scanning the text; an error of the sandbox does not show there. | `ple`, `hR`; probes |
 | T161 | **Functions passing on a tuple** (`f(x) => ta.kc(x, 3, 2)`, `g(x) => f(x)`, a branch's `ta.bb(…)`): the built-in's `[[a, b, c]]` or the inner `$.call(…)` is returned as is. | probes |
 | T162 | **`ta.pivot_point_levels`** keeps the finished period and the running one per site; a period starts on the bar whose anchor is `true` and includes it; `"Woodie"` uses the new period's open. Its error texts carry the source line. | `OG`, `H6`; probes |
@@ -2284,6 +2318,30 @@ snippets are in `pine-host/tests/m4a-cases.txt`.
 | T196 | **`syminfo.prefix(t)`, `syminfo.ticker(t)`** are of the ticker without its settings and price chart, split at the first colon; without one both are `""`. `aggressor_side` is a series, `bid` and `ask` are numbers: na all. | `RE`; probes |
 | T197 | **`nz(x, undefined)`** is `undefined` where its arguments are series (`nz(p1, p2)`), and 0 in what a function returns outside a lazy operand, where they are read once more (`return nz($.get(p1, 0), $.get(p2, 0))`, T84): a replacement that is `undefined` is one left out there. `undefined` is what a `var` holds whose value is an `if` with statements (`needs_iife`). | `gen-m4a.mjs` seed 777007 script 123 |
 | T198 | **A field of a field of a call as an argument runs the call twice**: `plot(a.pop().p.v)` is `plot.param(a.pop().p)` and `plot.param(a.pop().p.v)`, two records, and takes two elements; `f().p.v` calls `f` twice with one key. In an operator (`a.pop().p.v + 1`), a declaration or a method's argument it runs once, and a field of the call itself does everywhere. Refused where the call may have an effect; until M4 the Rust engine ran `a.pop()` once. | probes |
+
+### 4.14 Requests of data (found in M4, second part)
+
+Read in `web/src/pine-requests.ts` and probed; described as a whole in `DESIGN-M3.md` §M16. The
+snippets are in `pine-host/tests/m4b-cases.txt`.
+
+| # | Trap | Source |
+|---|---|---|
+| T199 | **A dataset nobody has read is na, and the script goes on.** What it asks for because of that na is read too; its errors, logs and drawings of that pass count for nothing; then it starts again from the first bar. A script whose data are converted into another currency runs three times. | `requestDataset`, `discover`; "asked for what was na", "three passes", "an error in the first pass alone" |
+| T200 | **The limit knows no places for these.** `request.financial("X", "A", "FQ")` twice in one function on one call path, or twice in the script's body, is one request, whatever stands between them; the same in two functions is two. For the prices it is the other way round (`DESIGN-M3.md` §M5.4). | `series`, `context.peekId()`; "the limit", grid "order limit" |
+| T201 | **On a bar still forming** (the last of a requested week or month) a dataset that no finished bar asked for ends the script, as R46; but the chart's bars and those of all requests count together, and in the order they run: the same script passes or not by which of two lines comes first. | `eventsSeen`; "forming bar meets …" |
+| T202 | **Status 404 is looked at where a request ignores unknown symbols, wherever on its bars it was raised**: `request.security("TWSE:2317", "D", request.security("TWSE:9999", "D", close), ignore_invalid_symbol = true)` is na, and so is one of a dataset that does not exist. Until this part the Rust engine stopped the script. | `security` in the bundle, `ct?.status!==404`; "404 inside a request that ignores" |
+| T203 | **R53 for the calendar too**: whatever makes the script start again (a year of the calendar for `time("W")` or a plot moved ahead, data, a wider window) starts it with the objects of kept requests as the pass before left them. `o = request.security(t, "60", T.new(close))`, `o.f += 1` beside `time("W")` is one more than without. Until this part the Rust engine gave the value of one pass. Now it refuses a script that has written into such an object by the end of a pass (`Captured::digest`), and no other: before, any object beside a second pass for a window was refused. | `pine-request-reuse.ts`; "objects over calendar passes" |
+| T204 | **A rate that prices need is read at once**, and with it any `request.currency_rate()` of the same pair: `a = request.currency_rate("TWD", "USD")` ahead of the script's first `request.security(…, currency = "USD")` is na on the first bar and right from the second on, for good: nothing is left to read, so the script does not start again. With the two lines the other way round it is right everywhere. | `stockPriceSource`; "other currency and a rate" |
+| T205 | **In a second pass the limit counts less**: what a kept request asked for on its bars is not counted again. Rust refuses a script that meets the limit in such a pass with requests in requests. | `keptRequest`; `count_once` |
+| T206 | **`dividends.future_amount[1]` is no history but a member of a number**, `undefined` (na where an argument), like `syminfo.mintick[1]` (T147); the dataset is read all the same. | probe; grid "place" |
+| T207 | **The field of a call is cut at its front once**: `dividends_`, `earnings_`, `splits_`, in whichever call; `request.dividends(s, "splits_net")` is `net`. An empty field or na is the default, for `request.financial()` `actual`. A symbol that is empty is the ticker of the bars with its settings (`={"adjustment":…}`), which the site knows none of. | `series` |
+| T208 | **`toFixed(8)`** of a ratio on weeks and months: the exact binary value, a tie away from zero (`0.001953125` → `0.00195313`); Rust's `{:.8}` rounds a tie to even. | `to_eight_decimals` |
+| T209 | **Two values of one time**: of the plain values the last in the answer's order counts (the sort is stable); of an event's line too, but by the time it was moved to, so an event may hide one of another day. | `eventTimeline` |
+| T210 | **A rate is of the bar's opening**, that instant included; the other data are of the bar's close, that excluded. | `valueAt`: `openTime+1` against `closeTime` |
+| T211 | **`request.*` in the condition of a `while`** is made at every test where it stands, its arguments too; in the bounds of a `for` it is hoisted, and the header is then written like any expression (T85). | dump |
+| T212 | **`request.seed()` is gone before the parser runs**: columns behind it on its line are of the new text (the frames of errors, the ids by place), its own errors come before a syntax error, also as the answer of `prepare`. A comment and a text are left alone. The host is asked once for a series, for one that fails too. | `pine-seed.ts` |
+| T213 | **The first bar of a chart with a `calc_bars_count`** gets a value of `FUND:` with gaps on, and the last dividend with gaps on on months; without one a dividend only of the month before. | `stockMergeGaps`, `valueAt` |
+| T214 | **A time the calendar does not know yet is na for a pass too**: `if na(time("W"))` ahead of a request of data asks for them. The Rust engine reads the calendar where it needs it, except in a script that asks for data (`Program::data`): there it goes through the same passes. So `if na(time("W"))` ahead of a request of prices, in a script without data, still reads bars in JavaScript that Rust does not; no value differs. | `createPineClock`, `waiting`; grid "order … week" |
 
 ---
 

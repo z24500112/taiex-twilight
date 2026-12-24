@@ -24,6 +24,7 @@ import {compareRuns, defaultRustHost, random, runtimeOption} from './diff-run.mj
 const require = createRequire(import.meta.url)
 const {Oracle} = require('./engine-oracle.cjs')
 const {market, answers} = require('./market.cjs')
+const {events} = require('./events.cjs')
 
 const args = process.argv.slice(2)
 const flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1) }
@@ -47,7 +48,7 @@ const others = {
   'TWSE:2317': market({...span, symbol: 'TWSE:2317', price: 200, noise: 23, suspended: ['2026-01-08', '2026-02-02']}),
   'TPEX:6488': market({...span, symbol: 'TPEX:6488', price: 500, noise: 37}),
 }
-const answer = answers(chart, others)
+const answer = answers(chart, others, events())
 const sets = charts.map(c => ({name: `${c.tf}:${c.count}`, bars: chart.chart(c.tf, c.count), market: chart.at(c.tf)}))
 
 // Both engines think it is the evening of the last day.
@@ -65,10 +66,15 @@ const close = e => { e.js.close(); e.rust.close(); e.kept.close() }
  * The reads as a set: Rust reads a dataset once (decision D3). The details of
  * a symbol and the years of the calendar are left out: the JavaScript worker
  * keeps them from run to run. With --recycle 1 every script gets a new worker
- * and they count too.
+ * and they count too. The reads of data (`events`, `seed`) are compared one by
+ * one, in their order.
  */
-const readSet = run => [...new Set(run.reads.filter(([resource]) => recycle === 1 || !['symbol', 'calendar'].includes(resource)).map(([resource, ...a]) => JSON.stringify([resource, ...a.map(x => x && typeof x === 'object'
+const readSet = run => [...new Set(run.reads.filter(([resource]) => !DATA.includes(resource) && (recycle === 1 || !['symbol', 'calendar'].includes(resource))).map(([resource, ...a]) => JSON.stringify([resource, ...a.map(x => x && typeof x === 'object'
   ? Object.fromEntries(Object.entries(x).filter(([, v]) => v !== undefined).sort()) : x)])))].sort()
+
+const DATA = ['events', 'seed']
+/** `[kind, symbol, field, undefined]` of the JavaScript engine has no fourth. */
+const dataReads = run => run.reads.filter(([resource]) => DATA.includes(resource)).map(r => JSON.stringify(r.filter(x => x !== undefined)))
 
 function compare(js, rust, bars) {
   const result = compareRuns(js, rust, bars)
@@ -78,6 +84,8 @@ function compare(js, rust, bars) {
   // second pass, when the first has read everything else (§M7.4).
   if (js.error?.includes('缺少已確認的交易日曆') && b.every(x => a.includes(x))) return result
   if (a.join('\n') !== b.join('\n')) return {status: 'different', detail: {kind: 'reads', js: a.filter(x => !b.includes(x)), rust: b.filter(x => !a.includes(x))}}
+  const [x, y] = [js, rust].map(run => dataReads(run).join('\n'))
+  if (x !== y) return {status: 'different', detail: {kind: 'data reads', js: x, rust: y}}
   return result
 }
 
@@ -99,6 +107,9 @@ for (const i of indexes) {
       engines = start_engines()
       js = await engines.js.run(source, set.bars, set.market, options)
     }
+    // The worker keeps the datasets and the calendar it has read, and with them
+    // runs a script fewer times: the next one gets another.
+    if (js.reads.some(([resource]) => resource === 'calendar' || DATA.includes(resource))) { engines.js.close(); engines.js = new Oracle({engine: 'js', runtime, raw: true, screen: true, now}) }
     const [rust, kept] = await Promise.all([engines.rust, engines.kept].map(e => e.run(source, set.bars, set.market, options)))
     const t = tally[set.name]
     t.scripts++; t.jsMs += js.ms; t.rustMs += rust.ms; t.rustRunUs += rust.timing?.run ?? 0

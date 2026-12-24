@@ -377,6 +377,36 @@ pub fn of_price_chart(ticker: &str) -> Result<String> {
     native(&internal(ticker)?, Order::Ascending, false)
 }
 
+/// `setPineTickerCurrency`: the ticker with its prices in a currency, or as
+/// they are traded.
+pub fn in_currency(ticker: &str, currency: Option<&str>) -> Result<String> {
+    let own = internal(ticker)?;
+    let (base, chart) = own.split_at(separator(&own).unwrap_or(own.len()));
+    let mut entries = match base.starts_with("={") {
+        false => vec![("symbol".to_string(), Json::Str(base.to_string()))],
+        true => match Json::parse(&base[1..]) {
+            Some(Json::Obj(entries)) => entries,
+            _ => return Err(unreadable()),
+        },
+    };
+    let settings = entries.len();
+    entries.retain(|(k, _)| k != "currency-id");
+    let text = match currency {
+        None if entries.len() == settings => return Ok(ticker.to_string()),
+        None => match &entries[..] {
+            [(_, Json::Str(symbol))] => symbol.clone(),
+            [_] => return Err(unreadable()),
+            _ => format!("={}", Json::object(entries).to_text()),
+        },
+        Some(currency) => {
+            entries.push(("currency-id".into(), Json::Str(currency.to_string())));
+            entries.sort_by(|(a, _), (b, _)| a.encode_utf16().cmp(b.encode_utf16()));
+            format!("={}", Json::object(entries).to_text())
+        }
+    };
+    native(&format!("{text}{chart}"), Order::Constructor, false)
+}
+
 /// `[\de.+-]+`: a finite number above zero.
 fn amount(text: &str) -> Option<f64> {
     let known = |c: char| c.is_ascii_digit() || matches!(c, 'e' | '.' | '+' | '-');

@@ -487,6 +487,11 @@ impl Analysis<'_> {
                     }
                 }
             }
+            Expr::Data { args, .. } => {
+                for a in args.iter().filter(|a| self.has_effect(a)) {
+                    self.effect_parts(a, out);
+                }
+            }
             Expr::Read {
                 offset: o @ Offset::Checked { value, .. },
                 ..
@@ -840,7 +845,10 @@ fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
             visit(then, f);
             visit(otherwise, f);
         }
-        Expr::Call { args, .. } | Expr::Tuple(args) | Expr::CallUser { args, .. } => {
+        Expr::Call { args, .. }
+        | Expr::Data { args, .. }
+        | Expr::Tuple(args)
+        | Expr::CallUser { args, .. } => {
             for a in args {
                 visit(a, f);
             }

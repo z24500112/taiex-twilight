@@ -470,6 +470,7 @@ impl<'p> Facts<'p> {
                     f(&mut State::new(BarData::default()), site, v).unwrap_or(Value::Undef)
                 })
             }
+            Expr::Data { .. } => Abs::of(NUM),
             Expr::Ta { site, args, .. } => {
                 let name = &*self.program.sites[*site as usize].name;
                 let bands = |n: usize| Abs::tuple(vec![Abs::of(NUM); n]).joined(&Abs::of(NUM));
@@ -710,7 +711,11 @@ impl<'p> Facts<'p> {
             Expr::CallUser { func, .. } => self.functions[*func as usize],
             // `undefined[k]` is a TypeError.
             Expr::TupleGet { tuple, .. } => self.value(tuple).kinds != TUPLE,
-            Expr::Method { .. } | Expr::Request { .. } | Expr::Field { .. } => true,
+            // A request counts in the limit, its data may be missing.
+            Expr::Method { .. } | Expr::Request { .. } | Expr::Data { .. } | Expr::Field { .. } => {
+                true
+            }
+            Expr::Env(i) => pine_std::environment::is_forecast(&self.program.env[*i as usize]),
             // Not of a value that is no collection.
             Expr::First { entries, .. } => !entries,
             _ => false,

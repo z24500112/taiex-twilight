@@ -31,7 +31,9 @@ use std::rc::Rc;
 
 use pine_std::{Elem, Ty};
 use pine_syntax::ast::{self, BinaryOp, ExprKind, UnaryOp};
-use pine_vm::ir::{Expr, Intrabars, Operand, Plan, PriceColumn, RequestOption, RequestSite, Step};
+use pine_vm::ir::{
+    DataKind, Expr, Held, Intrabars, Operand, Plan, PriceColumn, RequestOption, RequestSite, Step,
+};
 use pine_vm::{BarState, BuiltinSeries, Value};
 
 use crate::lower::{
@@ -164,6 +166,103 @@ impl Lowering {
         self.request_kind(callee).is_some()
     }
 
+    /// Which request of data a call is.
+    pub(crate) fn data_kind(&self, callee: &ast::Expr) -> Option<DataKind> {
+        let name = callee_name(callee)?;
+        data_kind(&name).filter(|_| !self.funcs.declared(&name) && !self.hides("request"))
+    }
+
+    /// A member of `request` that is called: hoisted ahead of its statement
+    /// wherever it stands, but for the condition of a `while`.
+    pub(crate) fn is_hoisted_request(&self, callee: &ast::Expr) -> bool {
+        self.is_request(callee) || self.data_kind(callee).is_some()
+    }
+
+    /// `const temp_1 = request.financial(p1, p2, …)`: the arguments in the order
+    /// of the parameters, `undefined` for those left out.
+    pub(crate) fn data_call(
+        &mut self,
+        e: &ast::Expr,
+        kind: DataKind,
+        args: &[ast::Arg],
+    ) -> Result<Lowered, CompileError> {
+        let name = format!("request.{}", kind.name());
+        let bound = bind_to(kind.parameters(), &name, args, e.pos)?;
+        // `while n < request.financial(…)`: made anew at every test, where it
+        // stands.
+        let in_place = self.loop_test;
+        let cx = Cx {
+            lazy: in_place,
+            ..Cx::STATEMENT
+        };
+        if self.loose && !in_place {
+            return Err(unsupported(
+                format!("{name}() after an argument that may fail"),
+                e.pos,
+            ));
+        }
+        let (loose, start) = (self.loose, self.origins.len());
+        let outside = (!in_place).then(|| self.outside_request());
+        let values: Result<Vec<Expr>, CompileError> = kind
+            .parameters()
+            .iter()
+            .zip(&bound)
+            .map(|(parameter, arg)| {
+                let Some(arg) = arg else {
+                    return Ok(Expr::Const(Value::Undef));
+                };
+                let (value, ty) = self.ordered_argument(&arg.value, cx, ArgParam::Request)?;
+                let fits = match *parameter {
+                    "index" => ty.is_numeric(),
+                    p if p.starts_with("ignore_") => ty == Ty::Bool,
+                    _ => ty == Ty::Str,
+                };
+                if !fits && ty != Ty::Na {
+                    return Err(unsupported(
+                        format!("{name}() with a {} {parameter}", ty.name()),
+                        arg.start,
+                    ));
+                }
+                Ok(match value {
+                    Expr::Const(_) | Expr::Temp(_) | Expr::Env(_) => value,
+                    value if in_place => value,
+                    value => Expr::Temp(self.temp(value, node_id(&arg.value))),
+                })
+            })
+            .collect();
+        if let Some(outside) = outside {
+            self.back_outside(outside);
+        }
+        self.loose = loose;
+        let values = values?;
+        let site = self.site(&name, String::new(), Vec::new(), e.pos.line);
+        let call = Expr::Data {
+            kind,
+            site,
+            args: values,
+        };
+        if in_place {
+            return Ok((call, Ty::Float));
+        }
+        let temp = self.temp(call, node_id(e));
+        self.order_of_parameters(start, kind.parameters(), args);
+        Ok((Expr::Temp(temp), Ty::Float))
+    }
+
+    /// The generator has put named arguments in the places of the parameters:
+    /// where they are written in another order, the steps from `start` on keep
+    /// the one they were lowered in.
+    fn order_of_parameters(&mut self, start: usize, parameters: &[&str], args: &[ast::Arg]) {
+        let place = |(i, a): (usize, &ast::Arg)| match &a.name {
+            Some(n) => parameters.iter().position(|p| *p == n.text),
+            None => Some(i),
+        };
+        let places: Vec<Option<usize>> = args.iter().enumerate().map(place).collect();
+        if !places.is_sorted() {
+            self.origins[start..].fill(0);
+        }
+    }
+
     /// A request as a value.
     pub(crate) fn security_value(
         &mut self,
@@ -224,9 +323,6 @@ impl Lowering {
         ) else {
             return refused("without its symbol, timeframe or expression");
         };
-        if let Some(at) = bound.get("currency") {
-            return Err(unsupported(format!("{name}(currency=)"), at.start));
-        }
         // What is written out is the site's, anything else the call's.
         let on = |what: &str| {
             let value = bound.get(what).map(|a| a.value.pinets_node());
@@ -254,6 +350,7 @@ impl Lowering {
             return Ok(self.merged(pos, value, made.types, made.tuple));
         }
         let outside = self.outside_request();
+        let start = self.origins.len();
         let parts = (|| {
             let symbol = self.request_text(symbol, "symbol")?;
             let timeframe = self.request_text(timeframe, "timeframe")?;
@@ -262,11 +359,14 @@ impl Lowering {
             self.in_operands -= 1;
             // What stood in the operand went with it.
             self.loose = false;
+            // The arguments behind it run behind it, there too.
+            let place = self.prelude.len();
             let mut options = Vec::new();
             for name in &kind.parameters()[3..] {
                 let Some(arg) = bound.get(name) else { continue };
                 let (option, ty) = match *name {
                     "calc_bars_count" => (RequestOption::Count, Ty::Int),
+                    "currency" => (RequestOption::Currency, Ty::Str),
                     name if on(name).is_some() => continue,
                     "gaps" => (RequestOption::Gaps, Ty::Str),
                     "lookahead" => (RequestOption::Lookahead, Ty::Str),
@@ -275,11 +375,11 @@ impl Lowering {
                 };
                 options.push((option, self.request_option(arg, name, ty)?));
             }
-            Ok((symbol, timeframe, lifted?, options))
+            Ok((symbol, timeframe, lifted?, place, options))
         })();
         self.back_outside(outside);
         self.loose = false;
-        let (symbol, timeframe, lifted, options) = parts?;
+        let (symbol, timeframe, lifted, place, options) = parts?;
         let mut object = match lifted.types[..] {
             [ty] if !lifted.tuple => self.object_operand(ty, expression),
             _ => None,
@@ -324,7 +424,7 @@ impl Lowering {
             quota: shape.as_deref().map(Rc::from),
             everywhere: false,
             object,
-            objects: lifted.types.iter().any(is_object),
+            objects: self.held(&lifted.types),
             named_field,
             id: site,
             line: pos.line,
@@ -339,7 +439,7 @@ impl Lowering {
         });
         let temp = self.new_temp();
         let origin = node_id(e);
-        self.prelude.push(Step::Operand(Box::new(Operand {
+        let operand = Step::Operand(Box::new(Operand {
             site,
             temp,
             steps: lifted.steps,
@@ -352,8 +452,9 @@ impl Lowering {
                 }
                 _ => self.closed(&expression.value, false),
             },
-        })));
-        self.origins.push(origin);
+        }));
+        self.prelude.insert(place, operand);
+        self.origins.insert(place, node_id(&expression.value));
         let call = Expr::Request {
             site,
             symbol: Box::new(symbol),
@@ -363,6 +464,7 @@ impl Lowering {
         };
         let again = (kind == Kind::Intrabars).then(|| call.clone());
         let temp = self.temp(call, origin);
+        self.order_of_parameters(start, kind.parameters(), args);
         let types: Vec<Ty> = match kind {
             Kind::Security => lifted.types,
             Kind::Intrabars => {
@@ -382,6 +484,39 @@ impl Lowering {
             made.insert(f, entry);
         }
         Ok(self.merged(pos, Expr::Temp(temp), types, lifted.tuple))
+    }
+
+    /// The objects a value of these types may hold.
+    fn held(&self, types: &[Ty]) -> Option<Held> {
+        if !types.iter().any(is_object) {
+            return None;
+        }
+        let mut held = Held::default();
+        let mut work = types.to_vec();
+        while let Some(ty) = work.pop() {
+            let element = |e: Elem| match e {
+                Elem::Udt(id) => vec![Ty::Udt(id)],
+                _ => Vec::new(),
+            };
+            let inner = match ty {
+                Ty::Udt(id) if !held.types.contains(&id) => {
+                    held.types.push(id);
+                    let fields = self.udts.fields.get(id as usize);
+                    fields.map_or(Vec::new(), |f| f.iter().map(|(_, ty)| *ty).collect())
+                }
+                Ty::Array(e) | Ty::Matrix(e) => {
+                    held.collections = true;
+                    element(e)
+                }
+                Ty::Map(_, value) => {
+                    held.collections = true;
+                    element(value)
+                }
+                _ => Vec::new(),
+            };
+            work.extend(inner);
+        }
+        Some(held)
     }
 
     /// `intColumns`: the slots known to be ints, or if none is, the candles'
@@ -484,7 +619,7 @@ impl Lowering {
         expected: Ty,
     ) -> Result<Expr, CompileError> {
         let (value, ty) = self.ordered_argument(&arg.value, Cx::STATEMENT, ArgParam::Plain)?;
-        if ty != expected && !(ty == Ty::Na && expected == Ty::Int) {
+        if ty != expected && !(ty == Ty::Na && matches!(expected, Ty::Int | Ty::Str)) {
             return Err(unsupported(
                 format!("a request with a {} {name}", ty.name()),
                 arg.start,
@@ -909,7 +1044,7 @@ impl Lowering {
             ExprKind::Call { callee, args, .. } => {
                 let name = callee_name(callee);
                 // Hoisted ahead of the operand's value.
-                if self.is_request(callee) {
+                if self.is_hoisted_request(callee) {
                     return Some(false);
                 }
                 let user = name
@@ -979,7 +1114,21 @@ struct Outside {
 
 /// The arguments by parameter; named ones follow the positional ones.
 fn bind(kind: Kind, args: &[ast::Arg], pos: ast::Pos) -> Result<Bound<'_>, CompileError> {
-    let (parameters, call) = (kind.parameters(), kind.name());
+    let bound = bind_to(kind.parameters(), kind.name(), args, pos)?;
+    Ok(Bound { kind, args: bound })
+}
+
+fn data_kind(name: &str) -> Option<DataKind> {
+    let member = name.strip_prefix("request.")?;
+    DataKind::ALL.into_iter().find(|k| k.name() == member)
+}
+
+fn bind_to<'a>(
+    parameters: &[&str],
+    call: &str,
+    args: &'a [ast::Arg],
+    pos: ast::Pos,
+) -> Result<Vec<Option<&'a ast::Arg>>, CompileError> {
     let mut bound: Vec<Option<&ast::Arg>> = vec![None; parameters.len()];
     for (i, arg) in args.iter().enumerate() {
         let k = match &arg.name {
@@ -1004,7 +1153,7 @@ fn bind(kind: Kind, args: &[ast::Arg], pos: ast::Pos) -> Result<Bound<'_>, Compi
             }
         }
     }
-    Ok(Bound { kind, args: bound })
+    Ok(bound)
 }
 
 /// `barmerge.gaps_on` / `barmerge.gaps_off` as written.

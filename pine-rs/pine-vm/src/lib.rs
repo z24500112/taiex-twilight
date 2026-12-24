@@ -30,5 +30,5 @@ pub use interp::{
     BuiltinFn, Clock, EnvValue, RunError, SessionDay, SessionYear, State, SymInfo, Vm,
 };
 pub use ir::Program;
-pub use request::{Captured, Flags, Requests, SecurityCall};
+pub use request::{Captured, DataCall, Flags, Requests, SecurityCall};
 pub use value::{JsStr, Value};

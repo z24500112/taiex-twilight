@@ -145,12 +145,12 @@ fn refused_with_a_position() {
     };
     for (body, message) in [
         (
-            "plot(request.currency_rate(\"USD\", \"TWD\"))",
-            "request.currency_rate() at 3:6",
+            "plot(request.footprint(100, 70).delta())",
+            "request.footprint() at 3:6",
         ),
         (
-            "plot(dividends.future_amount)",
-            "\"dividends.future_amount\" at 3:6",
+            "plot(dividends.future_amount[bar_index])",
+            "a computed history offset on a literal at 3:6",
         ),
         ("import a/b/1\nplot(close)", "libraries at 3:1"),
         (
@@ -158,8 +158,8 @@ fn refused_with_a_position() {
             "\"close\" with another meaning beside it at 3:5",
         ),
         (
-            "plot(request.earnings(syminfo.tickerid))",
-            "request.earnings() at 3:6",
+            "plot(request.earnings(syminfo.tickerid, close))",
+            "request.earnings() with a float field at 3:41",
         ),
     ] {
         assert_eq!(refused(body), format!("not supported yet: {message}"));

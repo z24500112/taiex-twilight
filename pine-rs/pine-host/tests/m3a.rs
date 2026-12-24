@@ -29,6 +29,8 @@ struct Run {
     plots: Vec<Value>,
     logs: Vec<String>,
     reads: Vec<String>,
+    /// The `events` and `seed` reads, as they came.
+    data: Vec<String>,
     /// The model's tables, without their numbers.
     tables: Vec<Value>,
     /// Every drawing of the model as `tools/pin-m3.mjs` writes it.
@@ -98,7 +100,7 @@ impl Host {
             "request": {"mode": "static", "bars": pinned["bars"], "market": pinned["market"], "now": pinned["now"],
                 "props": {}, "inputs": {}}}),
         );
-        let mut run = Run::default();
+        let (mut run, mut questions) = (Run::default(), 0);
         loop {
             let m = self.receive();
             match m["kind"].as_str().expect("a kind") {
@@ -124,9 +126,13 @@ impl Host {
                         run.reads
                             .push(json!([resource, args[0], args[1], args[2]]).to_string());
                     }
+                    if ["events", "seed"].contains(&resource) {
+                        run.data.push(key.join(" "));
+                    }
                     let answer = &pinned["answers"][key.join(" ")];
                     // A message of another kind may come first.
                     self.send(&json!({"kind": "context", "id": 7, "select": ["plots"]}));
+                    questions += 1;
                     self.send(
                         &json!({"kind": "data", "id": m["id"], "value": answer["value"],
                         "error": answer["error"], "status": answer["status"]}),
@@ -179,7 +185,7 @@ impl Host {
             }
         }
         // The questions asked while the run waited are answered after it.
-        for _ in 0..run.reads.len() {
+        for _ in 0..questions {
             while self.receive()["kind"] != "reply" {}
         }
         run
@@ -213,6 +219,8 @@ const REVIEW: &str = include_str!("m3-review-cases.json");
 const REVIEW_D: &str = include_str!("m3d-review-cases.json");
 const DRAWINGS: &str = include_str!("m4a-cases.json");
 const REVIEW_DRAWINGS: &str = include_str!("m4a-review-cases.json");
+const DATA: &str = include_str!("m4b-cases.json");
+const REVIEW_DATA: &str = include_str!("m4b-review-cases.json");
 const TRADINGVIEW: &str = include_str!("m3-tv-cases.json");
 
 fn replay(cases: &str, args: &[&str]) {
@@ -241,6 +249,8 @@ fn replay(cases: &str, args: &[&str]) {
             .flatten()
             .filter_map(Value::as_str)
             .collect();
+        let data = case["data"].as_array().cloned().unwrap_or_default();
+        let data = data == run.data || case["data"].is_null();
         let same = match case["error"].as_str() {
             Some(e) => run.error.as_deref() == Some(e),
             None => {
@@ -252,10 +262,15 @@ fn replay(cases: &str, args: &[&str]) {
                 run.error.is_none() && Value::Array(run.plots.clone()) == case["plots"] && model
             }
         };
-        if !same || !once || reads != expected || run.logs != logs {
+        if !same || !data || !once || reads != expected || run.logs != logs {
             failures.push(format!(
-                "{}\n{}\n  expected {} {} {expected:?} {logs:?} {}\n  got {run:?}",
-                case["name"], case["source"], case["error"], case["plots"], case["drawings"]
+                "{}\n{}\n  expected {} {} {expected:?} {logs:?} {} {}\n  got {run:?}",
+                case["name"],
+                case["source"],
+                case["error"],
+                case["plots"],
+                case["drawings"],
+                case["data"]
             ));
         }
     }
@@ -297,11 +312,18 @@ fn and_with_drawings() {
     replay(DRAWINGS, &[]);
 }
 
+/// M4: the requests of data, the datasets they read in their order.
+#[test]
+fn and_of_data() {
+    replay(DATA, &[]);
+}
+
 #[test]
 fn and_what_the_reviews_asked() {
     replay(REVIEW, &[]);
     replay(REVIEW_D, &[]);
     replay(REVIEW_DRAWINGS, &[]);
+    replay(REVIEW_DATA, &[]);
 }
 
 /// Each of these plots a value next to one that TradingView gives the same,
@@ -342,6 +364,8 @@ fn and_with_every_call_kept_in_the_slices() {
         REVIEW_DRAWINGS,
         TRADINGVIEW,
         DRAWINGS,
+        DATA,
+        REVIEW_DATA,
     ] {
         replay(cases, &["--keep-calls"]);
     }
@@ -375,8 +399,8 @@ fn refused_so_far() {
         // A function whose requests a loop over a collection asks for: the
         // slice of the first starts with the loop's first element.
         (
-            "c() => ta.cum(1)\nf(string id) =>\n    a = request.security(syminfo.tickerid, \"60\", c())\n    b = request.financial(syminfo.tickerid, id, \"FQ\")\n    nz(a) + nz(b)\nv = 0.0\nfor id in array.from(\"TOTAL_REVENUE\", \"NET_INCOME\")\n    v += f(id) + f(id)\nplot(v)",
-            "request.financial() at 6:9",
+            "c() => ta.cum(1)\nf(string id) =>\n    a = request.security(syminfo.tickerid, \"60\", c())\n    b = request.footprint(100, 70)\n    nz(a) + nz(b)\nv = 0.0\nfor id in array.from(\"TOTAL_REVENUE\", \"NET_INCOME\")\n    v += f(id) + f(id)\nplot(v)",
+            "request.footprint() at 6:9",
         ),
         // In a loop's header next to a request the calls are hoisted.
         (
@@ -398,9 +422,14 @@ fn refused_so_far() {
             "x = request.security(\"X\", \"D\", [close, open])\nplot(close)",
             "the tuple of a request outside a tuple declaration at 3:5",
         ),
+        // The arguments of a `ta.*` keep no place of their own (R36).
         (
-            "x = request.security(\"X\", \"D\", close, currency = \"USD\")\nplot(x)",
-            "request.security(currency=) at 3:52",
+            "plot(ta.sma(close[bar_index - 3], int(request.financial(\"X\", \"A\", \"FQ\"))))",
+            "request.financial() after an argument that may fail at 3:39",
+        ),
+        (
+            "plot(request.splits(syminfo.tickerid, close))",
+            "request.splits() with a float field at 3:39",
         ),
         (
             "x = request.security(\"X\", \"D\", ta.tr)\nplot(x)",

@@ -21,9 +21,11 @@ pub mod token;
 mod imports;
 mod js;
 mod parser;
+mod seed;
 
 pub use error::SyntaxError;
 pub use js::number_to_string as js_number_to_string;
+pub use seed::{lower_seeds, SEED};
 
 /// How deep a script may nest. PineTS recurses without a limit of its own
 /// until JavaScript runs out of stack (`RangeError: Maximum call stack size

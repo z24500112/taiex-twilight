@@ -145,6 +145,47 @@ pub fn unseen(program: &Program) -> Result<(), CompileError> {
     }
 }
 
+/// Of what requests give, the objects no statement of the script writes into are
+/// the same however often it runs (R53).
+pub fn settle_objects(program: &mut Program) {
+    let (mut types, mut collections) = (HashSet::new(), false);
+    for b in std::iter::once(&program.main).chain(program.functions.iter().map(|f| &f.body)) {
+        statements(b, &mut |s| {
+            if let StmtKind::SetField { udt, .. } = &s.kind {
+                types.insert(*udt);
+            }
+        });
+    }
+    expressions(program, &mut |e| {
+        if let Expr::Call { site, .. } | Expr::Method { site, .. } = e {
+            collections |= is_collection_write(&program.sites[*site as usize].name);
+        }
+    });
+    for r in &mut program.requests {
+        let written = |held: &pine_vm::ir::Held| {
+            held.collections && collections || held.types.iter().any(|t| types.contains(t))
+        };
+        r.objects = r.objects.take().filter(written);
+    }
+}
+
+/// [`Program::data`], but for `request.seed()`.
+pub fn asks_for_data(program: &Program) -> bool {
+    let mut found = false;
+    expressions(program, &mut |e| {
+        found |= match e {
+            Expr::Data { .. } => true,
+            Expr::Env(i) => pine_std::environment::is_forecast(&program.env[*i as usize]),
+            Expr::Request { options, .. } => {
+                let currency = |(o, _): &(RequestOption, _)| *o == RequestOption::Currency;
+                options.iter().any(currency)
+            }
+            _ => false,
+        };
+    });
+    found
+}
+
 /// Every expression of a program.
 fn expressions<'a>(program: &'a Program, f: &mut dyn FnMut(&'a Expr)) {
     irwalk::body(&program.main, f);
@@ -1027,6 +1068,7 @@ impl Compiler<'_> {
                 quota: r.quota.clone(),
                 intrabars: r.intrabars.clone(),
                 unread,
+                objects: r.objects.clone(),
                 ..*r
             })
         };
@@ -1459,7 +1501,7 @@ fn calls_closed(p: &Program, e: &Expr, tree: bool) -> bool {
             closed &= match e {
                 Expr::Temp(id) => own.contains(id),
                 Expr::Named { called, .. } => !(tree && *called),
-                Expr::New { .. } | Expr::Request { .. } => false,
+                Expr::New { .. } | Expr::Request { .. } | Expr::Data { .. } => false,
                 Expr::Call { site, .. } => !(tree && is_getter(&p.sites[*site as usize].name)),
                 Expr::Ta { site, args, .. } => {
                     !(tree && args.is_empty() && is_getter(&p.sites[*site as usize].name))
@@ -1532,6 +1574,7 @@ fn calls_numeric(p: &Program, e: &Expr) -> bool {
                 | Expr::Field { .. }
                 | Expr::CopyObject(_)
                 | Expr::Method { .. }
+                | Expr::Data { .. }
                 | Expr::Request { .. } => false,
                 _ => true,
             };
@@ -2262,7 +2305,9 @@ impl<'a> Reach<'a> {
                             }
                         }
                     }
-                    Expr::Call { site, .. } | Expr::Method { site, .. } => {
+                    Expr::Call { site, .. }
+                    | Expr::Data { site, .. }
+                    | Expr::Method { site, .. } => {
                         names.push(member(&program.sites[*site as usize].name));
                     }
                     // No type is written for a point: the one field.

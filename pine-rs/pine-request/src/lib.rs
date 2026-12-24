@@ -17,6 +17,8 @@
 //! `calc_bars_count` are the whole run's ([`RequestEnv`]).
 
 mod align;
+mod convert;
+mod data;
 mod market;
 mod periods;
 mod place;
@@ -33,10 +35,11 @@ use pine_vm::calendar;
 use pine_vm::interp::MAIN;
 use pine_vm::ir::{Intrabars, Plan, PriceColumn, Program, RequestSite};
 use pine_vm::{
-    BarData, Captured, Clock, Flags, Requests, RunError, SecurityCall, SessionYear, State, Value,
-    Vm,
+    BarData, Captured, Clock, DataCall, Flags, Requests, RunError, SecurityCall, SessionYear,
+    State, Value, Vm,
 };
 
+pub use data::{Event, Events};
 pub use market::{ProviderError, Range, RequestProvider, SymbolInfo};
 use place::{Column, Place, Values, Within};
 use windows::{Whose, Windows, MOST};
@@ -60,6 +63,8 @@ pub struct Chart {
     pub now: f64,
     /// `dynamic_requests = false` ([`Program::fixed_requests`]).
     pub fixed: bool,
+    /// [`Program::data`].
+    pub data: bool,
 }
 
 /// What the chart asks for with a request (`bindStaticRequests`), as written and
@@ -69,6 +74,7 @@ struct Binding {
     raw: [String; 2],
     symbol: String,
     timeframe: String,
+    currency: String,
 }
 
 /// A ticker, and what the rules of requests read off its text.
@@ -114,15 +120,18 @@ impl Ticker {
             && (plain(self) && plain(other) || self.text == other.text)
     }
 
-    /// What this engine does not have.
-    fn refused(&self) -> Option<&'static str> {
-        if self.settings.currency.is_some() {
-            return Some("a ticker in another currency");
+    /// `parseSeedTicker`: the source and the symbol of a `request.seed()`, and
+    /// whether one that does not exist is empty.
+    fn seed(&self) -> Result<Option<(&str, &str, bool)>, RunError> {
+        let Some(seed) = self.text.strip_prefix(pine_syntax::SEED) else {
+            return Ok(None);
+        };
+        match seed.split('~').collect::<Vec<_>>()[..] {
+            [source, symbol, ignore] if !source.is_empty() && !symbol.is_empty() => {
+                Ok(Some((source, symbol, ignore == "i")))
+            }
+            _ => Err(RunError::new("request.seed() 的來源或代號無效")),
         }
-        let upper = self.settings.symbol.to_uppercase();
-        let kinds = ["ECONOMICS:", "FUND:", "__PINE_SEED__"];
-        let other = kinds.iter().any(|p| upper.starts_with(p));
-        other.then_some("this kind of ticker")
     }
 }
 
@@ -135,13 +144,24 @@ pub struct RequestEnv<'a> {
     bars: RefCell<Option<Rc<BarData>>>,
     datasets: RefCell<HashMap<DatasetKey, Rc<Dataset>>>,
     symbols: RefCell<HashMap<String, Rc<SymbolInfo>>>,
+    /// `seedFeeds`: the series of `request.seed()`, by their ticker.
+    seeds: RefCell<HashMap<String, Result<Rc<Dataset>, ProviderError>>>,
     /// `countUniqueRequests`.
     quota: RefCell<HashSet<String>>,
     windows: Windows,
     /// With `dynamic_requests = false`: by the written call and its call path.
     bindings: RefCell<HashMap<(u32, Vec<u32>), Binding>>,
-    /// A request that gives objects ran in a pass (`again`).
-    objects: Cell<bool>,
+    /// What the requests that the JavaScript engine keeps for the next pass gave
+    /// of objects, and what these were made of then ([`Captured::digest`]).
+    objects: RefCell<Vec<(Rc<Values>, u64)>>,
+    /// The years of the calendar the pass has met: the JavaScript engine reads
+    /// them behind it and runs again. Rust does where the script asks for data
+    /// (it may ask for some because a time was na), else it reads each at once.
+    years: RefCell<Vec<i64>>,
+    /// The datasets of `request.financial()` and its like.
+    data: data::Store,
+    /// A request that another one makes counts in the limit.
+    inner_counts: Cell<bool>,
     /// The time and the exchange's calendar, shared by every run.
     clock: Rc<Clock>,
     /// The time the runs on requested bars took, without that of the reads:
@@ -161,6 +181,12 @@ pub struct Caller<'e> {
     end: Option<f64>,
     /// How many requests it is within.
     depth: usize,
+    /// How many bars it was asked for at most (`context.limit`), the chart's by
+    /// its declaration.
+    limit: Option<f64>,
+    merge: OnceCell<Option<data::Merge>>,
+    /// The requests of data it has made, by their site.
+    data: RefCell<Vec<Vec<data::Asked>>>,
     /// Where its requests find bars before they are read.
     source: Option<Rc<Source>>,
     /// What the requests of its own bars get instead.
@@ -199,20 +225,7 @@ impl Source {
 
     /// The bars that open in a range, the last ones of a window.
     fn part(&self, range: &Range) -> Rc<BarData> {
-        let bars = &self.bars.bars;
-        let end = bars.iter().rposition(|b| b.time <= range.to);
-        let end = end.map_or(0, |i| i + 1);
-        let start = range.from.map_or(0, |from| {
-            let before = bars[..end].iter().rposition(|b| b.time < from);
-            before.map_or(0, |i| i + 1)
-        });
-        let start = range
-            .limit
-            .map_or(start, |n| start.max(end.saturating_sub(n as usize)));
-        if start == 0 && end == bars.len() {
-            return Rc::clone(&self.bars);
-        }
-        Rc::new(self.bars.part(start, end))
+        convert::part(&self.bars, range)
     }
 }
 
@@ -224,6 +237,18 @@ struct DatasetKey {
     from: Option<u64>,
     to: u64,
     limit: Option<u32>,
+}
+
+impl DatasetKey {
+    fn of(asked: &Asked<'_>, range: &Range) -> DatasetKey {
+        DatasetKey {
+            ticker: asked.ticker.text.clone(),
+            timeframe: asked.timeframe.to_string(),
+            from: range.from.map(f64::to_bits),
+            to: range.to.to_bits(),
+            limit: range.limit,
+        }
+    }
 }
 
 /// The bars of a ticker on a timeframe, shared by the sites that ask for
@@ -246,6 +271,8 @@ struct Dataset {
     earlier: OnceCell<Option<f64>>,
     /// Not read.
     source: Option<Rc<Source>>,
+    /// Of `request.seed()`: by when each bar and those before it were known.
+    known: Option<Vec<f64>>,
 }
 
 /// What a site keeps: every call path and dataset it was asked for
@@ -263,6 +290,7 @@ struct Opened {
     timeframe: Value,
     /// The bits of `calc_bars_count`.
     depth: Option<u64>,
+    currency: String,
     /// [`SecurityCall::bare`].
     bare: bool,
     flags: Flags,
@@ -282,6 +310,9 @@ impl Opened {
             && self.bare == call.bare
             && self.flags == call.flags
             && self.depth == depth_of(call.depth).map(f64::to_bits)
+            && call
+                .currency
+                .map_or(self.currency.is_empty(), |c| is_currency(c, &self.currency))
             && same(&self.symbol, call.symbol)
             && same(&self.timeframe, call.timeframe)
     }
@@ -291,6 +322,31 @@ impl Opened {
 /// NaN).
 fn depth_of(value: Option<&Value>) -> Option<f64> {
     value.and_then(Value::as_num).filter(|n| !n.is_nan())
+}
+
+/// `requestCurrency`: the currency an argument names, none for `NONE`.
+fn currency_of(value: Option<&Value>) -> String {
+    match value {
+        Some(Value::Str(s)) => Some(s.as_str().to_uppercase())
+            .filter(|c| c != "NONE")
+            .unwrap_or_default(),
+        _ => String::new(),
+    }
+}
+
+/// The same currency as on the bar before, without a text of its own.
+fn is_currency(value: &Value, known: &str) -> bool {
+    match value {
+        Value::Str(s) if s.as_str() == known => known != "NONE",
+        value => currency_of(Some(value)) == known,
+    }
+}
+
+/// What the symbol of a ticker in another currency is as traded; `shared`: its
+/// bars are the same for whoever asks.
+struct Traded {
+    info: Rc<SymbolInfo>,
+    shared: bool,
 }
 
 /// A site on one dataset.
@@ -310,6 +366,14 @@ struct Entry {
     place: Place,
 }
 
+/// A read that failed, with its status.
+fn failed(e: ProviderError) -> RunError {
+    RunError {
+        status: e.status,
+        ..RunError::new(e.message)
+    }
+}
+
 fn unsupported(what: impl std::fmt::Display) -> RunError {
     RunError::new(format!("not supported yet: {what}"))
 }
@@ -325,9 +389,13 @@ impl<'a> RequestEnv<'a> {
             bars: RefCell::default(),
             datasets: RefCell::default(),
             symbols: RefCell::default(),
+            seeds: RefCell::default(),
             quota: RefCell::default(),
             bindings: RefCell::default(),
-            objects: Cell::default(),
+            objects: RefCell::default(),
+            years: RefCell::default(),
+            data: Default::default(),
+            inner_counts: Cell::default(),
             levels: Default::default(),
         }
     }
@@ -348,6 +416,7 @@ impl<'a> RequestEnv<'a> {
         self.datasets.borrow_mut().retain(|k, _| !own(k));
         *self.bars.borrow_mut() = Some(bars);
         self.bindings.borrow_mut().clear();
+        self.objects.borrow_mut().clear();
         Ok(Caller {
             env: self,
             ticker: self.ticker(&self.chart.ticker)?,
@@ -356,6 +425,9 @@ impl<'a> RequestEnv<'a> {
             start: None,
             end: None,
             depth: 0,
+            limit: Some(self.chart.declared).filter(|n| *n > 0.0),
+            merge: OnceCell::new(),
+            data: RefCell::default(),
             source: None,
             own: OnceCell::new(),
             sites: RefCell::default(),
@@ -394,17 +466,74 @@ impl<'a> RequestEnv<'a> {
     /// it got, and all of them share the widest window (§M2.2). What the pass
     /// gave counts for nothing then, its error included.
     ///
+    /// So it does when the pass met data nobody had read, which is read now
+    /// (§M16.1).
+    ///
     /// The JavaScript engine keeps what most requests gave for the next pass,
     /// objects with what the chart has written into them.
     pub fn again(&self) -> Result<bool, RunError> {
         self.quota.borrow_mut().clear();
-        let objects = self.objects.take();
-        match self.windows.again()? {
-            true if objects => Err(unsupported(
-                "objects of a request in a script whose requests share a longer calc_bars_count",
-            )),
-            again => Ok(again),
+        self.inner_counts.set(false);
+        let years = self.years.take();
+        let wider = self.windows.again()?;
+        let mut again = self.read_pending() || wider;
+        if self.chart.data {
+            for year in &years {
+                let days = self.provider.calendar(*year);
+                let days = days.map_err(|e| RunError::new(e.message))?;
+                self.clock.years.borrow_mut().insert(*year, days);
+                again = true;
+            }
         }
+        if again {
+            self.data.passes.set(self.data.passes.get() + 1);
+        }
+        match again || !years.is_empty() {
+            true => self.objects_kept().map(|()| again),
+            false => Ok(false),
+        }
+    }
+
+    /// Refuses a pass that wrote into the objects of a request (`Held`) and that
+    /// the JavaScript engine does not end with.
+    pub fn objects_kept(&self) -> Result<(), RunError> {
+        let objects = self.objects.borrow();
+        let written = |(values, before): &(Rc<Values>, u64)| match &**values {
+            Values::Captured(c) => c.digest() != *before,
+            _ => false,
+        };
+        match objects.iter().any(written) {
+            true => Err(unsupported(
+                "writing into the objects of a request in a script that runs again",
+            )),
+            false => Ok(()),
+        }
+    }
+
+    /// `countUniqueRequests`. `inner`: made on the bars of another request.
+    fn count_once(&self, key: String, inner: bool) -> Result<(), RunError> {
+        let limit = self.chart.limit;
+        let mut seen = self.quota.borrow_mut();
+        if !seen.contains(&key) {
+            if seen.len() == limit {
+                // In a pass after the first the JavaScript engine does not count
+                // what a request asked for that it kept from the one before.
+                let kept = self.data.passes.get() > 0 || !self.clock.years.borrow().is_empty();
+                if kept && self.inner_counts.get() {
+                    return Err(unsupported(
+                        "the limit of requests in a script that runs again",
+                    ));
+                }
+                return Err(RunError::new(format!(
+                    "The script executes too many unique request.*() function calls. Limit: {limit}."
+                )));
+            }
+            seen.insert(key);
+        }
+        if inner {
+            self.inner_counts.set(true);
+        }
+        Ok(())
     }
 
     /// The values of the market a program reads, on a ticker (`session`: its
@@ -447,13 +576,7 @@ impl<'a> RequestEnv<'a> {
         source: &Option<Rc<Source>>,
     ) -> Result<Result<Rc<Dataset>, ProviderError>, RunError> {
         let (ticker, timeframe) = (&*asked.ticker.text, asked.timeframe);
-        let key = DatasetKey {
-            ticker: ticker.to_string(),
-            timeframe: timeframe.to_string(),
-            from: range.from.map(f64::to_bits),
-            to: range.to.to_bits(),
-            limit: range.limit,
-        };
+        let key = DatasetKey::of(asked, &range);
         let source = Source::find(source, ticker, timeframe);
         let datasets = source.as_ref().map_or(&self.datasets, |s| &s.parts);
         if let Some(known) = datasets.borrow().get(&key) {
@@ -521,14 +644,78 @@ impl<'a> RequestEnv<'a> {
             keys: OnceCell::new(),
             earlier: OnceCell::new(),
             source: source.clone(),
+            known: None,
         });
         datasets.borrow_mut().insert(key, Rc::clone(&dataset));
         Ok(Ok(dataset))
     }
 }
 
+impl RequestEnv<'_> {
+    /// The days of a `request.seed()`, all of them whatever is asked for.
+    fn seed(
+        &self,
+        asked: &Asked<'_>,
+        frame: Timeframe,
+        range: Range,
+        (source, symbol, ignore): (&str, &str, bool),
+    ) -> Result<Rc<Dataset>, RunError> {
+        if let Some(known) = self.seeds.borrow().get(&asked.ticker.text) {
+            return known.clone().map_err(failed);
+        }
+        let (bars, mut known) = match self.provider.seed(source, symbol) {
+            Err(e) if ignore && e.status == Some(404) => Default::default(),
+            Err(e) => {
+                // Not asked for again when the script runs again.
+                let mut seeds = self.seeds.borrow_mut();
+                seeds.insert(asked.ticker.text.clone(), Err(e.clone()));
+                return Err(failed(e));
+            }
+            Ok(read) => read,
+        };
+        if known.iter().any(|t| !t.is_finite()) {
+            return Err(RunError::new("Pine Seeds 資料缺少可取得時間"));
+        }
+        let mut latest = f64::NEG_INFINITY;
+        for t in &mut known {
+            latest = latest.max(*t);
+            *t = latest;
+        }
+        let text = |field: &str, value: &str| (field.to_string(), Value::str(value));
+        let fields = [
+            text("ticker", symbol),
+            text("tickerid", &asked.ticker.text),
+            text("prefix", source),
+            text("timezone", "Etc/UTC"),
+            text("session", "24x7"),
+            text("type", "economic"),
+        ];
+        let dataset = Rc::new(Dataset {
+            sorted: align::sorted(&bars),
+            bars: Rc::new(bars),
+            ticker: Rc::clone(&asked.ticker),
+            info: Rc::new(SymbolInfo {
+                fields: fields.into_iter().collect(),
+            }),
+            timeframe: asked.timeframe.to_string(),
+            frame,
+            from: range.from,
+            to: range.to,
+            keys: OnceCell::new(),
+            earlier: OnceCell::new(),
+            source: None,
+            known: Some(known),
+        });
+        let mut seeds = self.seeds.borrow_mut();
+        seeds.insert(asked.ticker.text.clone(), Ok(Rc::clone(&dataset)));
+        Ok(dataset)
+    }
+}
+
 /// The bars a slice runs on, and whose they are.
 struct Run<'r> {
+    /// `context.limit`.
+    limit: Option<f64>,
     bars: Rc<BarData>,
     ticker: &'r Rc<Ticker>,
     info: &'r Rc<SymbolInfo>,
@@ -578,6 +765,7 @@ impl Caller<'_> {
             raw: [symbol.to_string(), timeframe.to_string()],
             symbol: or(symbol, &self.ticker.text),
             timeframe: or(timeframe, &self.timeframe),
+            currency: currency_of(call.currency),
         };
         if !self.env.chart.fixed {
             return Ok(own);
@@ -590,7 +778,10 @@ impl Caller<'_> {
                 unsupported("a request the chart has not made, with dynamic_requests = false")
             });
         }
-        if known.is_some_and(|b| (&b.symbol, &b.timeframe) != (&own.symbol, &own.timeframe)) {
+        let changed = |b: &Binding| {
+            b.symbol != own.symbol || b.timeframe != own.timeframe || b.currency != own.currency
+        };
+        if known.is_some_and(changed) {
             return Err(RunError::new(
                 "關閉 dynamic_requests 時，資料請求的商品、週期與幣別須為固定值",
             ));
@@ -625,6 +816,17 @@ impl Caller<'_> {
                 "request.security() 的 {name} 必須使用 barmerge.{name}_on 或 barmerge.{name}_off"
             )));
         }
+        // One left out stays so where the chart's symbol is taken.
+        let currency = match call.currency {
+            Some(_) => &*binding.currency,
+            None => "",
+        };
+        let ticker = match currency {
+            "" => ticker,
+            currency => self
+                .env
+                .ticker(&ticker::in_currency(&ticker.text, Some(currency))?)?,
+        };
         let depth = depth_of(call.depth);
         let mut asked = Asked {
             ticker,
@@ -660,8 +862,10 @@ impl Caller<'_> {
                 )));
             }
         }
-        self.count(call, &binding.raw[0], &binding.raw[1], depth)?;
+        self.count(call, &binding.raw[0], &binding.raw[1], currency, depth)?;
         if asked.window == Some(0.0) {
+            // `installSeedMerge` looks at the name behind the request.
+            asked.ticker.seed()?;
             return Ok(None);
         }
         // Only a program made for a call path gives another value there.
@@ -706,11 +910,26 @@ impl Caller<'_> {
                 place,
             })));
         }
-        let (values, basis) = self.run_on(call, &asked)?;
+        // `error.status`: of the request's own symbol, or of one that its bars
+        // ask for.
+        let (values, basis) = match self.run_on(call, &asked) {
+            Err(e) if call.flags.ignore_symbol && e.status == Some(404) => {
+                (Values::Missing, Basis::Own { ahead: 0 })
+            }
+            result => result?,
+        };
         let place = match &basis {
             Basis::Own { ahead } => Place::Same { ahead: *ahead },
             Basis::Read(dataset) => self.lined_up(call, dataset)?,
         };
+        let values = Rc::new(values);
+        if call.site.objects.is_some() {
+            let frame = timeframe::runtime(asked.timeframe).expect("checked by `run_on`");
+            if let (true, Values::Captured(c)) = (self.keeps(call, &asked, frame), &*values) {
+                let known = (Rc::clone(&values), c.digest());
+                self.env.objects.borrow_mut().push(known);
+            }
+        }
         Ok(Some(Rc::new(Entry {
             ticker: asked.ticker.text.clone(),
             timeframe: asked.timeframe.to_string(),
@@ -718,7 +937,7 @@ impl Caller<'_> {
             bare: call.bare,
             flags: call.flags,
             window: asked.window,
-            values: Rc::new(values),
+            values,
             dataset: match basis {
                 Basis::Own { .. } => None,
                 Basis::Read(dataset) => Some(dataset),
@@ -732,6 +951,7 @@ impl Caller<'_> {
         let own = timeframe::runtime(&self.timeframe).expect("checked by `run_on`");
         let shorter = periods::seconds(own) > periods::seconds(dataset.frame);
         match call.site.intrabars {
+            None if dataset.known.is_some() => Ok(Place::Known(Rc::clone(dataset))),
             Some(_) => Ok(Place::Within(Within::new(dataset, own, shorter))),
             None => self.place(call, dataset, own, shorter),
         }
@@ -743,11 +963,6 @@ impl Caller<'_> {
         call: &SecurityCall<'_>,
         asked: &Asked<'_>,
     ) -> Result<(Values, Basis), RunError> {
-        for t in [&asked.ticker, &self.ticker] {
-            if let Some(what) = t.refused() {
-                return Err(unsupported(format!("request.security() of {what}")));
-            }
-        }
         let (Some(frame), Some(own)) = (
             timeframe::runtime(asked.timeframe),
             timeframe::runtime(&self.timeframe),
@@ -765,9 +980,6 @@ impl Caller<'_> {
             ));
         };
         let site = call.site;
-        if site.objects && self.keeps(call, asked, frame) {
-            self.env.objects.set(true);
-        }
         let lower = site.intrabars.is_some();
         let same = match lower {
             true => self.own_ticker(&asked.ticker),
@@ -779,6 +991,7 @@ impl Caller<'_> {
             let bars = self.tail(&call.state.bars, asked.window);
             let ahead = call.state.bars.len() - bars.len();
             let run = Run {
+                limit: asked.window,
                 bars,
                 ticker: &self.ticker,
                 info: &self.info,
@@ -811,25 +1024,137 @@ impl Caller<'_> {
             true => self.intrabar_range(call.state, asked, shorter)?,
             false => self.range(call.state, asked, frame, requested)?,
         };
-        match self.env.dataset(asked, frame, range, &self.source)? {
-            Err(e) if call.flags.ignore_symbol && e.status == Some(404) => {
-                Ok((Values::Missing, Basis::Own { ahead: 0 }))
-            }
-            Err(e) => Err(RunError::new(e.message)),
-            Ok(dataset) => {
-                let run = Run {
-                    bars: Rc::clone(&dataset.bars),
-                    ticker: &dataset.ticker,
-                    info: &dataset.info,
-                    timeframe: &dataset.timeframe,
-                    start: dataset.from,
-                    end: Some(dataset.to),
-                    source: self.source.clone(),
-                };
-                let values = self.values(call, &run, None)?;
-                Ok((values, Basis::Read(dataset)))
-            }
+        let dataset = self.read(call.state, asked, frame, range)?;
+        let run = Run {
+            limit: range.limit.map(f64::from),
+            bars: Rc::clone(&dataset.bars),
+            ticker: &dataset.ticker,
+            info: &dataset.info,
+            timeframe: &dataset.timeframe,
+            start: dataset.from,
+            end: Some(dataset.to),
+            source: self.source.clone(),
+        };
+        let values = self.values(call, &run, None)?;
+        Ok((values, Basis::Read(dataset)))
+    }
+
+    /// The bars of a ticker, in its currency.
+    fn read(
+        &self,
+        state: &State,
+        asked: &Asked<'_>,
+        frame: Timeframe,
+        range: Range,
+    ) -> Result<Rc<Dataset>, RunError> {
+        let env = self.env;
+        if let Some(seed) = asked.ticker.seed()? {
+            return self.env.seed(asked, frame, range, seed);
         }
+        if asked.ticker.settings.currency.is_none() {
+            return env
+                .dataset(asked, frame, range, &self.source)?
+                .map_err(failed);
+        }
+        let key = DatasetKey::of(asked, &range);
+        if let Some(known) = env.datasets.borrow().get(&key) {
+            return Ok(Rc::clone(known));
+        }
+        let (bars, traded) = self.quoted(state, &asked.ticker, asked.timeframe, frame, range)?;
+        let Traded { info, shared } = traded;
+        let text = &asked.ticker.text;
+        let currency = asked.ticker.settings.currency.as_deref();
+        let mut info = convert::symbol(&info, text, currency.unwrap_or(""));
+        if asked.ticker.settings.chart != ticker::Chart::Standard {
+            info = info.with("tickerid", Value::str(&ticker::of_price_chart(text)?));
+        }
+        let dataset = Rc::new(Dataset {
+            sorted: align::sorted(&bars),
+            bars,
+            ticker: Rc::clone(&asked.ticker),
+            info: Rc::new(info),
+            timeframe: asked.timeframe.to_string(),
+            frame,
+            from: range.from,
+            to: range.to,
+            keys: OnceCell::new(),
+            earlier: OnceCell::new(),
+            source: None,
+            known: None,
+        });
+        if shared {
+            env.datasets.borrow_mut().insert(key, Rc::clone(&dataset));
+        }
+        Ok(dataset)
+    }
+
+    /// `stockPriceSource`: the prices of a ticker in the currency it names, and
+    /// what the symbol is as traded.
+    fn quoted(
+        &self,
+        state: &State,
+        ticker: &Ticker,
+        timeframe: &str,
+        frame: Timeframe,
+        range: Range,
+    ) -> Result<(Rc<BarData>, Traded), RunError> {
+        let env = self.env;
+        let traded = env.ticker(&ticker::in_currency(&ticker.text, None)?)?;
+        let own = timeframe::runtime(&self.timeframe);
+        let read = |timeframe: &str, frame: Timeframe, range: Range| {
+            if traded.text == self.ticker.text && Some(frame) == own {
+                let traded = Traded {
+                    info: Rc::clone(&self.info),
+                    shared: false,
+                };
+                return Ok((convert::part(&state.bars, &range), traded));
+            }
+            let asked = Asked {
+                ticker: Rc::clone(&traded),
+                timeframe,
+                window: None,
+            };
+            let dataset = env.dataset(&asked, frame, range, &self.source)?;
+            let dataset = dataset.map_err(failed)?;
+            let traded = Traded {
+                info: Rc::clone(&dataset.info),
+                shared: dataset.source.is_none() && !env.is_chart(&traded.text, timeframe),
+            };
+            Ok((Rc::clone(&dataset.bars), traded))
+        };
+        let (bars, traded) = read(timeframe, frame, range)?;
+        let (Some(first), Some(last)) = (bars.bars.first(), bars.bars.last()) else {
+            return Ok((bars, traded));
+        };
+        let base = traded.info.text("currency").unwrap_or("").to_string();
+        if base.is_empty() {
+            return Err(RunError::new(format!(
+                "Pine 的商品來源缺少計價幣別：{}",
+                ticker::in_currency(&ticker.text, None)?
+            )));
+        }
+        let currency = ticker.settings.currency.as_deref().unwrap_or("");
+        if base == currency {
+            return Ok((bars, traded));
+        }
+        let rates = env.rates(&base, currency)?;
+        let days = match convert::of_days(frame) {
+            false => None,
+            true => {
+                if last.close_time.is_nan() {
+                    return Err(unsupported("a bar without its close in another currency"));
+                }
+                let range = Range {
+                    from: Some(first.time),
+                    to: range.to.min(last.close_time),
+                    limit: None,
+                };
+                let day = timeframe::runtime("1D").expect("a day");
+                Some(read("1D", day, range)?.0)
+            }
+        };
+        let bars = Rc::new(convert::bars(&bars, days.as_deref(), &rates));
+        Ok((bars, traded))
     }
 
     /// `reusable` of `pine-request-reuse.ts`, but for whether the operand can
@@ -946,6 +1271,7 @@ impl Caller<'_> {
         call: &SecurityCall<'_>,
         symbol: &str,
         timeframe: &str,
+        currency: &str,
         depth: Option<f64>,
     ) -> Result<(), RunError> {
         let site = call.site;
@@ -965,7 +1291,7 @@ impl Caller<'_> {
             );
         }
         let key = format!(
-            "{} {id}\u{0}{symbol}\u{0}{timeframe}\u{0}{} {} {} {} {:?}",
+            "{} {id}\u{0}{symbol}\u{0}{timeframe}\u{0}{currency} {} {} {} {} {:?}",
             site.intrabars.is_some(),
             call.flags.ignore_timeframe,
             call.flags.gaps,
@@ -973,17 +1299,7 @@ impl Caller<'_> {
             call.flags.ignore_symbol,
             depth
         );
-        let limit = self.env.chart.limit;
-        let mut seen = self.env.quota.borrow_mut();
-        if !seen.contains(&key) {
-            if seen.len() == limit {
-                return Err(RunError::new(format!(
-                    "The script executes too many unique request.*() function calls. Limit: {limit}."
-                )));
-            }
-            seen.insert(key);
-        }
-        Ok(())
+        self.env.count_once(key, self.nested())
     }
 
     /// Runs what the site needs on the bars; `plan`: something else than its
@@ -1078,6 +1394,9 @@ impl Caller<'_> {
             start: run.start,
             end: run.end,
             depth: self.depth + 1,
+            limit: run.limit,
+            merge: OnceCell::new(),
+            data: RefCell::default(),
             source: run.source.clone(),
             own: OnceCell::new(),
             sites: RefCell::default(),
@@ -1132,6 +1451,7 @@ impl Caller<'_> {
             symbol: call.symbol.clone(),
             timeframe: call.timeframe.clone(),
             depth: depth_of(call.depth).map(f64::to_bits),
+            currency: currency_of(call.currency),
             bare: call.bare,
             flags: call.flags,
             entry: entry.clone(),
@@ -1197,7 +1517,7 @@ impl Requests for Caller<'_> {
                 window: None,
             };
             let limited = self.window(&asked, depth_of(call.depth), false)?.is_some();
-            if limited && entry.place.outside_window(self.env, call.state)? {
+            if limited && entry.place.outside_window(self, call.state)? {
                 return Ok(Value::NA);
             }
         }
@@ -1211,11 +1531,26 @@ impl Requests for Caller<'_> {
         Ok(entry.values.get(index))
     }
 
-    fn calendar(&self, year: i64) -> Result<Rc<SessionYear>, RunError> {
+    fn data(&self, call: &DataCall<'_>) -> Result<f64, RunError> {
+        self.data_value(call)
+    }
+
+    fn forecast(&self, space: &str, field: &str) -> Result<f64, RunError> {
+        self.next_event(space, field)
+    }
+
+    fn calendar(&self, year: i64) -> Result<Option<Rc<SessionYear>>, RunError> {
+        let mut years = self.env.years.borrow_mut();
+        if !years.contains(&year) {
+            years.push(year);
+        }
+        if self.env.chart.data {
+            return Ok(None);
+        }
         let started = Instant::now();
         let days = self.env.provider.calendar(year);
         self.elapsed.set(self.elapsed.get() + started.elapsed());
-        days.map_err(|e| RunError::new(e.message))
+        days.map(Some).map_err(|e| RunError::new(e.message))
     }
 
     fn elapsed(&self) -> Duration {

@@ -5,6 +5,7 @@
 //! `null` (the server turns it into NaN, `pine-screen-host.ts`).
 
 use pine_draw::Json;
+use pine_request::{Event, Events};
 use pine_vm::{Bar, BarData, SessionDay, SessionYear, Spans};
 use serde_json::Value;
 
@@ -51,6 +52,62 @@ pub fn calendar(v: Option<&Value>) -> Option<SessionYear> {
             Some((day(d.get("date")?.as_str()?)?, entry))
         })
         .collect()
+}
+
+/// A dataset of `request.financial()` and its like: `[point, …]` or `{items,
+/// unit?, forecast?}` (`PineEventDataset`).
+pub fn events(v: Option<&Value>) -> Option<Events> {
+    let answer = v?;
+    let point = |p: &Value| {
+        let value = match p.get("value") {
+            None | Some(Value::Null) => f64::NAN,
+            value => number(value)?,
+        };
+        Some(Event {
+            time: number(p.get("time"))?,
+            value,
+            open_time: number(p.get("openTime")),
+            close_time: number(p.get("closeTime")),
+            available_at: number(p.get("availableAt")),
+            historical_open: number(p.get("historicalOpenTime")),
+            historical_intraday: number(p.get("historicalIntradayTime")),
+        })
+    };
+    let items = answer.as_array().or(answer.get("items")?.as_array())?;
+    let next = answer.get("forecast").and_then(Value::as_object);
+    Some(Events {
+        items: items.iter().map(point).collect::<Option<_>>()?,
+        unit: answer
+            .get("unit")
+            .and_then(Value::as_str)
+            .unwrap_or("")
+            .to_string(),
+        forecast: next
+            .into_iter()
+            .flatten()
+            .filter_map(|(k, v)| Some((k.clone(), number(Some(v))?)))
+            .collect(),
+    })
+}
+
+/// The days of a `request.seed()` (`PineSeedBar`), and when each was known.
+pub fn seed(v: Option<&Value>) -> Option<(BarData, Vec<f64>)> {
+    let rows = v?.as_array()?;
+    let known = |r: &Value| number(r.get("availableAt")).unwrap_or(f64::NAN);
+    let bar = |r: &Value| {
+        let get = |key: &str| number(r.get(key)).unwrap_or(f64::NAN);
+        Some(Bar {
+            time: number(r.get("openTime"))?,
+            close_time: number(r.get("closeTime"))?,
+            open: get("open"),
+            high: get("high"),
+            low: get("low"),
+            close: get("close"),
+            volume: get("volume"),
+        })
+    };
+    let bars = rows.iter().map(bar).collect::<Option<_>>()?;
+    Some((BarData::new(bars), rows.iter().map(known).collect()))
 }
 
 /// The message id echoed in a reply.

@@ -1,0 +1,766 @@
+// in a while test
+i = 0
+while i < math.min(4, nz(request.splits(syminfo.tickerid, splits.numerator), 2))
+    i += 1
+plot(i)
+=====
+// for bound
+i = 0
+for j = 0 to int(math.min(5, nz(request.splits(syminfo.tickerid, splits.numerator), 1)))
+    i += j
+plot(i)
+=====
+// lazy operands
+x = close > open and request.dividends(syminfo.tickerid, dividends.gross) > 1
+y = close > open ? request.dividends("TWSE:2317", dividends.net) : na
+plot(x ? 1 : 0)
+plot(y)
+=====
+// function returns and histories
+f(s) => request.financial(s, "A", "FQ")
+g(s) => request.financial(s, "A", "FQ")[1]
+h(s) =>
+    if bar_index > 3
+        request.financial(s, "B", "FQ")
+    else
+        dividends.future_amount
+z = switch bar_index
+    3 => request.financial(syminfo.tickerid, "C", "FQ")
+    => request.financial(syminfo.tickerid, "D", "FQ")
+plot(f("TWSE:2330"))
+plot(g("TWSE:2330"))
+plot(h("TPEX:6488"))
+plot(z)
+=====
+// forecasts
+plot(dividends.future_amount)
+plot(nz(dividends.future_amount))
+plot(dividends.future_amount[1])
+plot(math.max(dividends.future_amount * 2, 1))
+x = dividends.future_ex_date
+plot(x)
+plot(x[1])
+plot(earnings.future_eps + earnings.future_revenue)
+plot(earnings.future_time - earnings.future_period_end_time)
+plot(dividends.future_pay_date)
+label.new(bar_index, close, str.tostring(dividends.future_amount) + str.tostring(earnings.future_eps, "#.#"))
+=====
+// 404
+plot(request.financial("TWSE:E404", "X", "FQ"))
+=====
+// 404 of the field
+plot(request.financial(syminfo.tickerid, "XE404", "FQ"))
+=====
+// 404 ignored
+plot(request.financial(syminfo.tickerid, "XE404", "FQ", ignore_invalid_symbol = true))
+=====
+// 422 ignored
+plot(request.financial(syminfo.tickerid, "XE422", "FQ", ignore_invalid_symbol = true))
+=====
+// two errors in order
+plot(request.financial(syminfo.tickerid, "XE500", "FQ"))
+plot(request.financial(syminfo.tickerid, "XE404", "FQ"))
+=====
+// a bad ticker
+plot(request.financial("2330", "X", "FQ"))
+=====
+// currency
+plot(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ", currency = "USD"))
+plot(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ", currency = currency.TWD))
+plot(request.financial(syminfo.tickerid, "EPS", "FQ", currency = currency.JPY))
+plot(request.financial(syminfo.tickerid, "GROSS_MARGIN", "FQ", currency = currency.JPY))
+plot(request.earnings(syminfo.tickerid, earnings.actual, currency = "EUR"))
+plot(request.dividends(syminfo.tickerid, dividends.gross, currency = "xyz"))
+=====
+// odd unit
+plot(request.financial(syminfo.tickerid, "ODD", "FQ", currency = "USD"))
+=====
+// bare unit
+plot(request.financial(syminfo.tickerid, "BARE", "FQ", currency = "USD"))
+=====
+// rates
+plot(request.currency_rate("USD", "TWD"))
+plot(request.currency_rate("USD", "usd"))
+plot(request.currency_rate(syminfo.currency, "JPY"))
+plot(request.currency_rate("", "JPY"))
+plot(request.currency_rate("TWD", "TWD"))
+plot(request.currency_rate("USD", "ZZZ"))
+plot(request.currency_rate("USD", "NONE", true))
+=====
+// rate none
+plot(request.currency_rate(currency.NONE, currency.USD))
+=====
+// rate error
+plot(request.currency_rate("E422", currency.USD, true))
+=====
+// economic
+plot(request.economic("US", "GDP"))
+plot(request.economic("us", "gdp", barmerge.gaps_on))
+plot(request.economic("TW", "CPI", ignore_invalid_symbol = true))
+=====
+// economic unknown
+plot(request.economic("XX", "GDP"))
+=====
+// economic unknown ignored
+plot(request.economic("XX", "GDP", ignore_invalid_symbol = true))
+=====
+// quandl
+plot(request.quandl("CFTC/X", barmerge.gaps_off, 1))
+=====
+// quandl test
+plot(request.quandl("TEST/X", barmerge.gaps_off, 1))
+plot(request.quandl("TEST/X", barmerge.gaps_on))
+=====
+// the limit
+f(x) => request.financial(syminfo.tickerid, "F" + str.tostring(x), "FQ")
+s = 0.0
+for i = 0 to 40
+    s += nz(f(i))
+plot(s)
+=====
+// the limit just met
+f(x) => request.financial(syminfo.tickerid, "F" + str.tostring(x), "FQ")
+s = 0.0
+for i = 0 to 39
+    s += nz(f(i))
+plot(s)
+=====
+// asked for what was na
+a = request.financial(syminfo.tickerid, "A", "FQ")
+b = na(a) ? request.financial(syminfo.tickerid, "B", "FQ") : 0
+c = 0.0
+if na(a)
+    c := request.financial(syminfo.tickerid, "C", "FQ")
+plot(a + b)
+plot(c)
+=====
+// asked for later
+a = request.financial(syminfo.tickerid, "DENSEA", "FQ")
+v = 0.0
+if not na(a)
+    v := request.financial(syminfo.tickerid, "DENSEB" + (a > 0 ? "x" : "y"), "FQ")
+if not na(v) and v != 0
+    v := request.splits("TWSE:2317", splits.denominator)
+plot(v)
+=====
+// in a requested slice
+plot(request.security(syminfo.tickerid, "W", request.financial(syminfo.tickerid, "NET_INCOME", "FQ") + close))
+plot(request.security(syminfo.tickerid, "60", request.earnings(syminfo.tickerid, earnings.actual, barmerge.gaps_on)))
+plot(request.security("TWSE:2317", "M", request.dividends("", dividends.gross)))
+plot(request.security("TWSE:2317", "D", dividends.future_amount))
+=====
+// in a function used by a request
+f(k) => request.financial(syminfo.tickerid, k, "FQ")
+v = f("A")
+plot(request.security("TWSE:2317", "D", v + f("B")))
+=====
+// weeks round
+plot(request.security(syminfo.tickerid, "W", request.financial(syminfo.tickerid, "GROSS_MARGIN", "FQ")))
+plot(request.security(syminfo.tickerid, "M", request.financial(syminfo.tickerid, "CURRENT_RATIO", "FQ")))
+plot(request.security(syminfo.tickerid, "W", request.financial(syminfo.tickerid, "XMARGIN", "FQ")))
+=====
+// other currency of prices
+plot(request.security(syminfo.tickerid, "D", close, currency = currency.USD))
+=====
+// other currency of weeks
+plot(request.security(syminfo.tickerid, "W", close, currency = currency.USD))
+plot(request.security("TWSE:2317", "M", ohlc4, currency = "JPY"))
+=====
+// other currency and a rate
+a = request.currency_rate("TWD", "USD")
+b = request.security(syminfo.tickerid, "D", close * 2, currency = "USD")
+plot(a)
+plot(b)
+=====
+// what a symbol in another currency is
+[a, b, c, d, e] = request.security("TWSE:2317", "60", [syminfo.currency, syminfo.mintick, syminfo.tickerid, syminfo.pricescale, syminfo.minmove], currency = "KWD")
+label.new(bar_index, close, a + str.tostring(b) + c + str.tostring(d) + str.tostring(e))
+=====
+// currency none
+plot(request.security("TWSE:2317", "60", close, currency = currency.NONE))
+plot(request.security("TWSE:2317", "60", close, currency = "TWD"))
+=====
+// nested currency
+plot(request.security("TWSE:2317", "D", request.security(syminfo.tickerid, "60", close), currency = "USD"))
+plot(request.security("TWSE:2317", "D", request.security("TWSE:2317", "60", close), currency = "USD"))
+=====
+// lower tf in another currency
+a = request.security_lower_tf(syminfo.tickerid, "60", close, currency = "USD")
+plot(a.size() > 0 ? a.last() : na)
+=====
+// 404 inside a request that ignores
+plot(request.security("TWSE:2317", "D", request.security("TWSE:9999", "D", close), ignore_invalid_symbol = true))
+=====
+// 404 of data inside a request that ignores
+plot(request.security("TWSE:2317", "D", request.financial(syminfo.tickerid, "XE404", "FQ"), ignore_invalid_symbol = true))
+=====
+// economics ticker
+plot(request.security("ECONOMICS:USGDP", "D", close))
+plot(request.security("ECONOMICS:USGDP", "D", close, barmerge.gaps_on))
+plot(request.security("ECONOMICS:TWCPI", "D", close, barmerge.gaps_on, barmerge.lookahead_on))
+=====
+// fund ticker
+plot(request.security("FUND:TWSE;2317;TOTAL_EQUITY_FQ", "D", close))
+plot(request.security("FUND:TWSE;2317;TOTAL_EQUITY_FQ", "D", close, barmerge.gaps_on))
+plot(request.security("FUND:TWSE;2317;TOTAL_EQUITY_FQ", "W", ta.cum(1), barmerge.gaps_on, barmerge.lookahead_on))
+=====
+// fund bounded
+indicator("x", calc_bars_count = 10)
+plot(request.security("FUND:TWSE;2317;TOTAL_EQUITY_FQ", "D", close, barmerge.gaps_on))
+plot(request.financial("TWSE:2317", "TOTAL_EQUITY", "FQ", barmerge.gaps_on))
+plot(request.dividends("TWSE:2317", dividends.gross, barmerge.gaps_on))
+=====
+// static
+indicator("x", dynamic_requests = false)
+plot(request.financial(syminfo.tickerid, "A", "FQ"))
+plot(request.security("TWSE:2317", "D", request.financial(syminfo.tickerid, "A", "FQ")))
+=====
+// static local
+indicator("x", dynamic_requests = false)
+if close > open
+    plot(1)
+x = close > open ? request.financial(syminfo.tickerid, "A", "FQ") : 0
+plot(x)
+=====
+// static series
+indicator("x", dynamic_requests = false)
+plot(request.financial(close > open ? "TWSE:2317" : "TWSE:2330", "A", "FQ"))
+=====
+// arguments by name in another order
+plot(request.dividends(gaps = barmerge.gaps_on, field = dividends.net, ticker = "TWSE:2317", lookahead = barmerge.lookahead_on))
+plot(request.earnings(syminfo.tickerid, earnings.actual, barmerge.gaps_on, barmerge.lookahead_on, true, "USD"))
+=====
+// na arguments
+string s = na
+plot(request.financial(s, "A", "FQ"))
+plot(request.dividends(syminfo.tickerid, na))
+=====
+// unused
+x = request.financial("bad", "A", "FQ")
+plot(close)
+=====
+// seed
+plot(request.seed("seed_test", "AAA", close))
+plot(request.seed("seed_test", "DENSE", ta.sma(close, 3)))
+[a, b] = request.seed("seed_test", "FIRST", [open, time])
+plot(a)
+plot(b)
+=====
+// seed empty
+plot(request.seed("seed_test", "EMPTYX", close))
+=====
+// seed unknown
+plot(request.seed("x", "AAA", close))
+=====
+// seed unknown ignored
+plot(request.seed("x", "AAA", close, true))
+=====
+// seed count
+plot(request.seed("seed_test", "DENSE", ta.cum(1), calc_bars_count = 3))
+plot(request.seed("seed_test", "DENSE", bar_index, calc_bars_count = 20))
+=====
+// seed symbol
+s = request.seed("seed_test", "DENSE", syminfo.ticker + syminfo.prefix + syminfo.tickerid + syminfo.timezone + str.tostring(syminfo.mintick))
+label.new(bar_index, close, s)
+=====
+// seed nested
+plot(request.security("TWSE:2317", "D", request.seed("seed_test", "DENSE", close) + close))
+plot(request.seed("seed_test", "DENSE", request.security("TWSE:2317", "D", close) + close))
+=====
+// seed no symbol
+plot(request.seed("seed_test"))
+=====
+// seed in function
+f(s) => request.seed("seed_test", s, close + bar_index)
+plot(f("AAA"))
+plot(f("NULLSX"))
+=====
+// seed bounded
+indicator("x", calc_bars_count = 5)
+plot(request.seed("seed_test", "DENSE", ta.cum(1)))
+=====
+// next history
+plot(dividends.future_pay_date[1])
+x = dividends.future_pay_date[1]
+plot(x)
+plot(nz(earnings.future_eps[2]))
+plot(1 + nz(earnings.future_eps[2] + 1, 7))
+=====
+// forming bar meets data first
+f() => bar_index > 9 ? request.financial(syminfo.tickerid, "A", "FQ") : 0
+x = request.security(syminfo.tickerid, "W", barstate.isrealtime ? request.financial(syminfo.tickerid, "A", "FQ") : 0, lookahead = barmerge.lookahead_on)
+plot(x)
+=====
+// forming bar meets data first in a branch
+f() =>
+    v = 0.0
+    if barstate.isrealtime
+        v := request.splits("TWSE:DENSE1")
+    v
+plot(request.security(syminfo.tickerid, "W", f(), lookahead = barmerge.lookahead_on))
+=====
+// forming bar meets what the chart has asked for
+f() =>
+    v = 0.0
+    if barstate.isrealtime
+        v := request.splits("TWSE:DENSE1")
+    v
+plot(request.splits("TWSE:DENSE1"))
+plot(request.security(syminfo.tickerid, "W", f(), lookahead = barmerge.lookahead_on))
+=====
+// forming bar meets it behind the chart
+f() =>
+    v = 0.0
+    if barstate.isrealtime
+        v := request.splits("TWSE:DENSE1")
+    v
+plot(request.security(syminfo.tickerid, "W", f(), lookahead = barmerge.lookahead_on))
+plot(request.splits("TWSE:DENSE1"))
+=====
+// forming values
+plot(request.security(syminfo.tickerid, "W", request.economic("US", "DENSE"), lookahead = barmerge.lookahead_on))
+plot(request.security(syminfo.tickerid, "M", request.dividends("TWSE:DENSE1", gaps = barmerge.gaps_on), lookahead = barmerge.lookahead_on))
+plot(request.security(syminfo.tickerid, "M", request.earnings("TWSE:DENSE1", earnings.actual, lookahead = barmerge.lookahead_on), lookahead = barmerge.lookahead_on))
+plot(request.security(syminfo.tickerid, "M", request.currency_rate("USD", "TWD"), lookahead = barmerge.lookahead_on))
+=====
+// price chart bars
+plot(request.security(ticker.renko("TWSE:2317", "Traditional", 2), "D", request.financial("", "DENSE_A", "FQ")))
+=====
+// price chart bars named
+plot(request.security(ticker.renko("TWSE:2317", "Traditional", 2), "D", request.financial("TWSE:2317", "DENSE_A", "FQ")))
+plot(request.security(ticker.heikinashi("TWSE:2317"), "D", request.dividends("TWSE:2317", gaps = barmerge.gaps_on)))
+plot(request.security(ticker.heikinashi("TWSE:2317"), "D", dividends.future_amount))
+plot(request.security(ticker.modify("TWSE:2317", adjustment = adjustment.splits), "D", earnings.future_eps))
+=====
+// variables named like the data
+financial = 3
+rate = request.currency_rate("USD", "TWD")
+earnings1 = request.earnings(syminfo.tickerid, earnings.actual)
+plot(financial + rate)
+plot(earnings1)
+=====
+// a variable named earnings
+earnings = request.earnings(syminfo.tickerid, earnings.actual)
+plot(earnings)
+=====
+// a variable named dividends
+dividends = request.dividends(syminfo.tickerid)
+plot(dividends)
+plot(dividends.future_amount)
+=====
+// a variable named request
+request = 3
+plot(request)
+=====
+// objects left alone in a pass for data
+type T
+    float v
+type U
+    float w
+o = request.security("TWSE:2317", "60", T.new(close))
+u = U.new(1)
+u.w += 1
+plot(o.v + u.w)
+plot(request.splits("TWSE:DENSE1"))
+=====
+// arrays not written
+a = request.security("TWSE:2317", "60", array.from(close, open))
+b = array.new<float>()
+b.push(3)
+plot(na(a) ? 0 : a.size() + b.size())
+plot(time("M"))
+=====
+// the limit with a pass for the calendar
+f(i) => request.security("TWSE:2317", "60", request.security("TWSE:2317", "D", close * 2) + i)
+s = 0.0
+for i = 1 to 5
+    s += nz(f(1))
+g(k) => request.financial(syminfo.tickerid, k, "FQ")
+for i = 1 to 38
+    s += nz(g(str.tostring(i)))
+plot(s)
+plot(time("W"))
+=====
+// units
+plot(request.financial(syminfo.tickerid, "ODD", "FQ"))
+plot(request.financial(syminfo.tickerid, "BARE", "FQ"))
+plot(request.dividends("TWSE:BARE1"))
+=====
+// three passes
+a = request.financial(syminfo.tickerid, "DENSE_INCOME", "FQ", currency = "USD")
+b = nz(a) != 0 ? request.financial(syminfo.tickerid, "DENSE_B", "FQ", currency = "JPY") : 0
+if nz(b) != 0
+    b += nz(request.splits("TWSE:DENSE1"))
+plot(a)
+plot(b)
+=====
+// an error in the first pass alone
+a = request.financial(syminfo.tickerid, "DENSE_INCOME", "FQ")
+x = array.from(1, 2)
+plot(x.get(na(a) and bar_index > 3 ? 7 : 0))
+=====
+// an error of the second pass
+a = request.financial(syminfo.tickerid, "DENSE_INCOME", "FQ")
+x = array.from(1, 2)
+plot(x.get(na(a) ? 0 : 7))
+=====
+// logs of the last pass alone
+a = request.financial(syminfo.tickerid, "DENSE_INCOME", "FQ")
+if bar_index < 3
+    log.info(str.tostring(a))
+plot(a)
+=====
+// labels of the last pass
+a = request.financial(syminfo.tickerid, "DENSE_INCOME", "FQ")
+if bar_index > 26
+    label.new(bar_index, close, str.tostring(a))
+plot(a)
+=====
+// static binding of a currency
+indicator("x", dynamic_requests = false)
+plot(request.security("TWSE:2317", "D", request.security(syminfo.tickerid, "60", close, currency = "USD")))
+plot(request.security("TWSE:2317", "D", request.security(syminfo.tickerid, "60", close), currency = "USD"))
+=====
+// static currency that changes
+indicator("x", dynamic_requests = false)
+c = input.string("USD", "c")
+plot(request.security("TWSE:2317", "D", close, currency = c))
+=====
+// one place in two currencies
+f(c) => request.security("TWSE:2317", "D", close, currency = c)
+plot(f("USD"))
+plot(f("JPY"))
+plot(f("NONE"))
+=====
+// one place in a currency that changes
+plot(request.security("TWSE:2317", "D", close * 2, currency = bar_index % 2 == 0 ? "USD" : "JPY"))
+=====
+// a ticker in a currency already
+t = '={"currency-id":"JPY","symbol":"TWSE:2317"}'
+plot(request.security(t, "D", close))
+plot(request.security(t, "D", close, currency = "USD"))
+plot(request.security(t, "D", close, currency = "NONE"))
+plot(str.length(request.security(t, "D", syminfo.tickerid)))
+=====
+// inherited currency
+plot(request.security("TWSE:2317", "D", request.security(ticker.inherit(syminfo.tickerid, "TWSE:2330"), "60", close), currency = "USD"))
+plot(request.security("TWSE:2317", "D", request.security(ticker.standard(), "60", close), currency = "USD"))
+=====
+// the chart's own days in another currency on minutes
+plot(request.security(syminfo.tickerid, "1D", close, currency = "USD"))
+plot(request.security(syminfo.tickerid, timeframe.period, close, currency = "USD"))
+plot(request.security(syminfo.tickerid, "2W", low, currency = "USD"))
+plot(request.security(syminfo.tickerid, "5D", high, currency = "USD"))
+=====
+// ticks of a currency in formats
+s = request.security("TWSE:2317", "D", str.tostring(close, format.mintick), currency = "JPY")
+u = request.security("TWSE:2317", "D", str.tostring(math.round_to_mintick(close)), currency = "KWD")
+log.info(s + " " + u)
+=====
+// gaps on an economic series
+plot(request.security("ECONOMICS:USDENSE", "1D", close, barmerge.gaps_on))
+plot(request.security("ECONOMICS:USDENSE", "1D", close, barmerge.gaps_on, barmerge.lookahead_on))
+=====
+// financial data within a day's window
+plot(request.security(syminfo.tickerid, "30", request.financial(syminfo.tickerid, "DENSE_A", "FQ"), calc_bars_count = 5))
+plot(request.security(syminfo.tickerid, "30", request.financial(syminfo.tickerid, "DENSE_A", "FQ"), calc_bars_count = 100))
+plot(request.security(syminfo.tickerid, "30", request.financial("E:X", "DENSE_A", "FQ"), calc_bars_count = 6))
+=====
+// financial data in a small window of the chart
+indicator("x", calc_bars_count = 3)
+plot(request.financial(syminfo.tickerid, "DENSE_RATIO", "FQ"))
+plot(request.financial(syminfo.tickerid, "DENSE_RATIO", "FQ", barmerge.gaps_on))
+=====
+// tables and data in a method
+type T
+    string s
+method last(T this) => request.financial(this.s, "DENSE_A", "FQ")
+t = T.new("TWSE:2317")
+plot(t.last())
+plot(T.new("TPEX:6488").last())
+=====
+// recursion of arguments
+plot(request.financial(request.financial(syminfo.tickerid, "DENSE_A", "FQ") > 1 ? "TWSE:2317" : "TPEX:6488", "DENSE_B", "FQ"))
+plot(request.currency_rate(request.economic("US", "DENSE") > 1 ? "USD" : "JPY", "TWD"))
+=====
+// data as an argument of a request's symbol
+plot(request.security(request.splits("TWSE:DENSE1") > 1 ? "TWSE:2317" : syminfo.tickerid, "D", close))
+=====
+// an earlier argument that may fail
+a = array.from(1.0, 2.0)
+plot(math.max(a.get(bar_index > 5 ? 9 : 1), request.financial(syminfo.tickerid, "A", "FQ")))
+=====
+// history of a bad offset ahead
+plot(math.max(close[bar_index - 3], request.financial(syminfo.tickerid, "A", "FQ")))
+=====
+// loop over seeds and data
+s = 0.0
+for x in array.from("AAA", "DENSE")
+    s += nz(request.seed("seed_test", x, close))
+plot(s)
+=====
+// a seed that fails beside data
+plot(request.financial(syminfo.tickerid, "A", "FQ"))
+plot(request.seed("x", "AAA", close, true))
+plot(request.seed("seed_test", "E404", close))
+=====
+// currency by a function that fails there
+f(x) =>
+    if x > 150
+        runtime.error("boom " + str.tostring(bar_index))
+    "USD"
+plot(request.security("TWSE:2317", "D", close * 2, currency = f(close)))
+=====
+// count by a function that fails there
+f(x) =>
+    if x > 150
+        runtime.error("boom " + str.tostring(bar_index))
+    5
+plot(request.security("TWSE:2317", "D", close * 2, calc_bars_count = f(close)))
+=====
+// gaps by a function that fails there
+f(x) =>
+    if x > 150
+        runtime.error("boom " + str.tostring(bar_index))
+    barmerge.gaps_on
+plot(request.security("TWSE:2317", "D", close * 2, gaps = f(close)))
+=====
+// currency by data that is not there
+f(x) => request.financial(x > 150 ? "TWSE:E404" : "TWSE:2330", "DENSE_A", "FQ") > 1 ? "USD" : "JPY"
+plot(request.security("TWSE:2317", "D", close * 2, currency = f(close)))
+=====
+// currency by data in place
+plot(request.security("TWSE:2317", "D", close * 2, currency = request.financial(close > 150 ? "TWSE:E404" : "TWSE:2330", "DENSE_A", "FQ") > 1 ? "USD" : "JPY"))
+=====
+// a second argument behind that pushes
+var a = array.new<float>()
+f(x) =>
+    a.push(x)
+    "USD"
+plot(request.security("TWSE:2317", "D", a.size(), currency = f(close)))
+plot(a.size())
+=====
+// gaps by a function that pushes
+var a = array.new<float>()
+f(x) =>
+    a.push(x)
+    barmerge.gaps_off
+plot(request.security("TWSE:2317", "D", a.size(), gaps = f(close)))
+plot(a.size())
+=====
+// a count by a function that pushes
+var a = array.new<float>()
+f(x) =>
+    a.push(x)
+    5
+plot(request.security("TWSE:2317", "D", a.size(), calc_bars_count = f(close)))
+=====
+// arguments within an argument in their order
+var a = array.new<float>()
+f(x) =>
+    a.push(x)
+    barmerge.gaps_off
+plot(math.max(1, request.security("TWSE:2317", "D", a.size(), gaps = f(close)) + a.size()))
+=====
+// arguments within an argument in another order
+var a = array.new<float>()
+f(x) =>
+    a.push(x)
+    a.size() % 2 == 0 ? barmerge.gaps_off : barmerge.gaps_on
+g(x) =>
+    a.push(x)
+    a.size() > 9 ? "TWSE:DENSE1" : "TWSE:DENSE2"
+plot(math.max(0, nz(request.splits(gaps = f(close), ticker = g(open))) + a.size()))
+plot(math.max(0, nz(request.splits(g(open), gaps = f(close))) + a.size()))
+plot(math.max(0, nz(request.security(expression = close * a.size(), gaps = f(close), timeframe = "D", symbol = "TWSE:2317")) + a.size()))
+=====
+// intrabars by a function that pushes
+var a = array.new<float>()
+f(x) =>
+    a.push(x)
+    true
+b = request.security_lower_tf("TWSE:2317", "60", a.size(), ignore_invalid_timeframe = f(close))
+plot(na(b) or b.size() == 0 ? na : b.last())
+plot(a.size())
+=====
+// p counter
+f(x) =>
+    var n = 0
+    n += 1
+    barmerge.gaps_off
+plot(request.security("TWSE:2317", "D", close * 2, gaps = f(close)))
+=====
+// record of data in an else if
+x = 0.0
+if close > open
+    x := 1
+else if (request.splits("TWSE:DENSE1") + 1)[1] > 2
+    x := 2
+plot(x)
+=====
+// data of a history in an else if
+x = 0.0
+if close > open
+    x := 1
+else if request.splits(syminfo.tickerid, gaps = (close > open)[1] ? barmerge.gaps_on : barmerge.gaps_off) > 1
+    x := 2
+plot(x)
+=====
+// history of data in a loop
+x = 0.0
+for i = 0 to 2
+    x += nz((request.splits("TWSE:DENSE1"))[i], 0.5)
+plot(x)
+=====
+// symbol with a history in a function
+s = close > open ? "TWSE:2317" : "TPEX:6488"
+f(t) => request.financial(t[1], "DENSE_A", "FQ")
+g(t) => close > open ? request.financial(t, "DENSE_A", "FQ") : request.financial(t[2], "DENSE_A", "FQ")
+h() => request.financial(s[1], "DENSE_A", "FQ")
+plot(f(s))
+plot(g(s))
+plot(h())
+=====
+// texts put together in a function
+f(t, k) => nz(request.financial("TWSE:" + t, "DENSE_" + str.tostring(k), "F" + (k > 2 ? "Q" : "Y"), currency = k > 1 ? "USD" : na), k)
+plot(f("2317", 1) + f("2330", 3))
+=====
+// data in the test of a switch arm
+x = switch
+    close > open => 1.0
+    request.splits("TWSE:DENSE1") > 1 => 2.0
+    (request.splits("TWSE:DENSE1"))[1] > 1 => 3.0
+    => 4.0
+plot(x)
+=====
+// in a nested value of an if
+x = if close > open
+    if high > high[1]
+        request.splits("TWSE:DENSE1")
+    else
+        dividends.future_amount
+else
+    y = request.economic("US", "DENSE")
+    y[1]
+plot(x)
+=====
+// a tuple by a condition
+f() =>
+    if close > open
+        [request.splits("TWSE:DENSE1"), 1.0]
+    else
+        [2.0, request.economic("US", "DENSE")]
+[a, b] = f()
+plot(a)
+plot(b)
+=====
+// a loop as a value in a function
+f() =>
+    for i = 0 to 2
+        request.financial(syminfo.tickerid, "DENSE_" + str.tostring(i), "FQ") + i
+plot(f())
+=====
+// data on both sides of an assignment
+x = request.splits("TWSE:DENSE1")
+x := x + request.splits("TWSE:DENSE2")
+x += request.splits("TWSE:DENSE3")
+x *= request.economic("US", "DENSE")
+plot(x)
+=====
+// a var object read back in a block
+type T
+    float f = 0
+var o = T.new(0)
+x = 0.0
+if close > open
+    o.f := nz(request.splits("TWSE:DENSE1"))
+    x := o.f[1]
+plot(x)
+=====
+// a function called in a request and beside it
+f(s) =>
+    var n = 0
+    n += 1
+    nz(request.splits(s)) + n
+plot(f("TWSE:DENSE1"))
+plot(request.security("TWSE:2317", "D", f("TWSE:DENSE1")))
+plot(request.security("TWSE:2317", "D", f(syminfo.tickerid)))
+=====
+// a method with data and an overload
+type A
+    float v
+type B
+    string s
+method get(A this) => this.v + nz(request.splits("TWSE:DENSE1"))
+method get(B this) => request.financial(this.s, "DENSE_A", "FQ")
+plot(A.new(1).get())
+b = B.new("TWSE:2317")
+plot(b.get())
+=====
+// inputs as arguments
+s = input.symbol("TWSE:2317", "s")
+p = input.string("FQ", "p", options = ["FQ", "FY"])
+i = input.bool(true, "i")
+c = input.string("USD", "c")
+g = input.string("gaps_on", "g")
+plot(request.financial(s, "DENSE_INCOME", p, g, i, c))
+=====
+// data where a request is refused its symbol
+plot(request.security(request.financial(syminfo.tickerid, "DENSE_A", "FQ") > 0 ? "TWSE:9999" : "TWSE:2317", "D", close, ignore_invalid_symbol = true))
+=====
+// data and alerts and arrays of it
+a = array.new<float>()
+for s in array.from("TWSE:DENSE1", "TWSE:DENSE2", "TWSE:EMPTY1")
+    a.push(request.splits(s))
+    a.push(nz(request.earnings(s, earnings.actual, currency = "USD"), -1))
+plot(a.sum())
+plot(a.size())
+=====
+// matrix and map of data
+m = matrix.new<float>(1, 2, request.splits("TWSE:DENSE1"))
+m.set(0, 1, request.economic("US", "DENSE"))
+p = map.new<string, float>()
+p.put("a", request.currency_rate("USD", "TWD"))
+plot(m.sum(1).get(0, 0) + p.get("a"))
+=====
+// plots shifted beside data
+plot(request.splits("TWSE:DENSE1"), offset = 2)
+plot(close, offset = -1)
+=====
+// weeks and sessions beside data
+plot(time("W") - time)
+plot(time_close("M"))
+plot(request.splits("TWSE:DENSE1"))
+plot(timeframe.change("W") ? 1 : 0)
+=====
+// data of a symbol in lower case and by its code
+plot(request.financial("twse:2330", "DENSE_A", "FQ"))
+plot(request.financial("TWSE:2330", "DENSE_A", "FQ"))
+plot(request.economic("us", "Dense") + request.economic("US", "DENSE"))
+=====
+// a comment on request.seed( and a text
+x = "request.seed(" // request.seed("a"
+y = 'it\'s request.seed(1, 2)'
+plot(str.length(x) + str.length(y))
+plot(request.seed("seed_test", "DENSE", close > open ? high : low))
+=====
+// seeds within the arguments of seeds
+plot(request.seed("seed_test", request.seed("seed_test", "DENSE", close) > 55 ? "AAA" : "NULLSX", close))
+plot(request.seed("seed_test", "AAA", request.seed("seed_test", "DENSE", close)))
+=====
+// an error with a frame behind a seed
+plot(request.seed("seed_test", "DENSE", close) + array.first(array.new<float>()))
+=====
+// once with data
+once
+    log.info(str.tostring(request.splits("TWSE:DENSE1")))
+plot(close)
+=====
+// a seed without a name in no window
+indicator("x", calc_bars_count = 6)
+plot(request.seed("", "DENSE", close))
+plot(request.security(syminfo.tickerid, "M", close))
+=====
+// a seed in no window
+indicator("x", calc_bars_count = 6)
+plot(request.seed("x", "E404", close))

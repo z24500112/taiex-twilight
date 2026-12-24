@@ -82,6 +82,9 @@ pub struct Program {
     /// It ends before its first bar: a request of Heikin Ashi within settings
     /// stands where the compiler knows it.
     pub nested_heikin_ashi: bool,
+    /// It asks for data (`request.financial()` and its like): the JavaScript
+    /// engine's passes are kept to, so that both ask for the same.
+    pub data: bool,
     /// `dynamic_requests = false`: a request's symbol and timeframe are those
     /// the chart gives it, wherever it is made (§M15).
     pub fixed_requests: bool,
@@ -112,8 +115,9 @@ pub struct RequestSite {
     /// the call site of what it gives where it is not made (`request.unmade`,
     /// §M14; `request.intrabar`, §M15).
     pub object: Option<u32>,
-    /// The operand, or an element of it, is an object or a collection.
-    pub objects: bool,
+    /// The operand, or an element of it, is an object or a collection, and the
+    /// script writes into one like it.
+    pub objects: Option<Held>,
     /// The operand is an object with a field named like an argument.
     pub named_field: bool,
     /// The written call (the JavaScript engine's `pN`), a function lowered for
@@ -156,6 +160,85 @@ pub enum RequestOption {
     /// `ignore_invalid_symbol`, `ignore_invalid_timeframe`.
     IgnoreSymbol,
     IgnoreTimeframe,
+    Currency,
+}
+
+/// The requests of data that give one number a bar, from a dataset of dated
+/// values and without a script of their own (`pine-request/src/data.rs`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum DataKind {
+    Financial,
+    Dividends,
+    Earnings,
+    Splits,
+    Economic,
+    CurrencyRate,
+    Quandl,
+}
+
+impl DataKind {
+    pub const ALL: [DataKind; 7] = [
+        DataKind::Financial,
+        DataKind::Dividends,
+        DataKind::Earnings,
+        DataKind::Splits,
+        DataKind::Economic,
+        DataKind::CurrencyRate,
+        DataKind::Quandl,
+    ];
+
+    /// The member of `request`, which is also what the host is asked for.
+    pub fn name(self) -> &'static str {
+        match self {
+            DataKind::Financial => "financial",
+            DataKind::Dividends => "dividends",
+            DataKind::Earnings => "earnings",
+            DataKind::Splits => "splits",
+            DataKind::Economic => "economic",
+            DataKind::CurrencyRate => "currency_rate",
+            DataKind::Quandl => "quandl",
+        }
+    }
+
+    /// The parameters in their order (`SECURITY_SIGNATURES` of the bundle).
+    pub fn parameters(self) -> &'static [&'static str] {
+        match self {
+            DataKind::Financial => &[
+                "symbol",
+                "financial_id",
+                "period",
+                "gaps",
+                "ignore_invalid_symbol",
+                "currency",
+            ],
+            DataKind::Dividends | DataKind::Earnings => &[
+                "ticker",
+                "field",
+                "gaps",
+                "lookahead",
+                "ignore_invalid_symbol",
+                "currency",
+            ],
+            DataKind::Splits => &[
+                "ticker",
+                "field",
+                "gaps",
+                "lookahead",
+                "ignore_invalid_symbol",
+            ],
+            DataKind::Economic => &["country_code", "field", "gaps", "ignore_invalid_symbol"],
+            DataKind::CurrencyRate => &["from", "to", "ignore_invalid_currency"],
+            DataKind::Quandl => &["ticker", "gaps", "index", "ignore_invalid_symbol"],
+        }
+    }
+}
+
+/// What a requested value may be made of: the types of its objects, and whether
+/// a collection is among them.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Held {
+    pub types: Vec<u32>,
+    pub collections: bool,
 }
 
 /// What only `request.security_lower_tf()` has.
@@ -810,7 +893,15 @@ pub enum Expr {
         options: Vec<(RequestOption, Expr)>,
         operand: TempId,
     },
-    /// The same on the bars of another request, which does not need it: no
+    /// `request.financial(p1, p2, …)` and its like, `request.splits(…)`: a
+    /// number, by the bar's times and the arguments alone.
+    Data {
+        kind: DataKind,
+        site: SiteId,
+        /// One for each of its parameters, `undefined` for one left out.
+        args: Vec<Expr>,
+    },
+    /// [`Expr::Request`] on the bars of another request, which does not need it: no
     /// request is made, the call gives its operand's value where that runs,
     /// else na. On a bar still forming the JavaScript engine refuses one it
     /// has not met on an earlier bar (R46).
@@ -1362,6 +1453,14 @@ impl fmt::Display for ExprDump<'_> {
                 ExprDump(timeframe, p),
                 ExprDump(value, p)
             ),
+            Expr::Data { kind, args, .. } => {
+                write!(f, "request.{}[](", kind.name())?;
+                for (i, a) in args.iter().enumerate() {
+                    let comma = if i > 0 { ", " } else { "" };
+                    write!(f, "{comma}{}", ExprDump(a, p))?;
+                }
+                f.write_str(")")
+            }
             Expr::Request {
                 site,
                 symbol,
@@ -1382,6 +1481,7 @@ impl fmt::Display for ExprDump<'_> {
                         RequestOption::Lookahead => "lookahead",
                         RequestOption::IgnoreSymbol => "ignore_invalid_symbol",
                         RequestOption::IgnoreTimeframe => "ignore_invalid_timeframe",
+                        RequestOption::Currency => "currency",
                     };
                     write!(f, ", {name}={}", ExprDump(e, p))?;
                 }

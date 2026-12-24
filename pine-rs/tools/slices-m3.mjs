@@ -231,12 +231,15 @@ function jsRequests(codes, ours) {
   // A slice ends at its request: in the last copy of a function on the way, or
   // in the script's body. One whose operand went when it was merged into an
   // earlier request like it (§M1.7) is not cut at all, and still draws.
-  const names = node => siteOf(node) !== undefined ? [...keys(node).flatMap(names), siteOf(node)] : keys(node).flatMap(names)
+  // Arguments behind the operand (`currency = input.string(…)`) are records too,
+  // and stay behind it.
+  const known = new Set(sites.map(s => s.name))
+  const names = node => known.has(siteOf(node)) ? [...keys(node).flatMap(names), siteOf(node)] : keys(node).flatMap(names)
   const draws = body => body.some(s => s.type === 'VariableDeclaration' && /^plot\w*\.any$/.test(dotted(s.declarations[0].init?.callee)))
   const order = f => +(/\$request(\d+)$/.exec(f.id.name)?.[1] ?? -1)
   const captures = body => {
     const copy = body.filter(s => s.type === 'FunctionDeclaration' && order(s) >= 0).sort((a, b) => order(b) - order(a))[0]
-    return names(copy ?? {type: 'Program', body: body.filter(s => s.type !== 'FunctionDeclaration').slice(-1)}).at(-1)
+    return names(copy ?? {type: 'Program', body: body.filter(s => s.type !== 'FunctionDeclaration' && names(s).length).slice(-1)}).at(-1)
   }
   // Where the operand was lifted, its text tells (its calls have numbers of
   // their own).

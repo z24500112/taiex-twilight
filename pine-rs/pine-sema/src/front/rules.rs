@@ -18,6 +18,7 @@ use std::rc::Rc;
 
 use pine_syntax::ast::Pos;
 use pine_syntax::js_number_to_string;
+use pine_vm::ir::DataKind;
 use pine_vm::Value;
 
 use super::declaration::{argument, parameters};
@@ -766,9 +767,18 @@ impl Rules<'_> {
 
     /// The name and the parameters of a request.
     fn request(&self, call: Id) -> Option<(&'static str, &'static [&'static str])> {
+        let data = |name, kind: DataKind| Some((name, kind.parameters()));
         match self.name_of(self.t[call].a).as_deref() {
             Some("request.security") => Some(("request.security", REQUEST)),
             Some("request.security_lower_tf") => Some(("request.security_lower_tf", INTRABARS)),
+            // The requests of data: with `dynamic_requests = false` alone.
+            Some("request.currency_rate") => data("request.currency_rate", DataKind::CurrencyRate),
+            Some("request.dividends") => data("request.dividends", DataKind::Dividends),
+            Some("request.earnings") => data("request.earnings", DataKind::Earnings),
+            Some("request.economic") => data("request.economic", DataKind::Economic),
+            Some("request.financial") => data("request.financial", DataKind::Financial),
+            Some("request.quandl") => data("request.quandl", DataKind::Quandl),
+            Some("request.splits") => data("request.splits", DataKind::Splits),
             _ => None,
         }
     }
@@ -1012,7 +1022,7 @@ impl Rules<'_> {
                 || self.negative_count(s.0, s.1).is_some()
                 || self
                     .request(s.0)
-                    .is_some_and(|(name, _)| name != "request.security")
+                    .is_some_and(|(name, _)| name == "request.security_lower_tf")
         };
         let heikin_ashi = self.may_nest_heikin_ashi();
         let mut sites = global.iter().chain(own.iter().flatten());
@@ -1278,7 +1288,8 @@ impl Rules<'_> {
                 .initializers
                 .get(id)
                 .is_none_or(|p| self.uses_value(*p));
-            if read && self.retained(*scope, &frame) {
+            let prices = method.starts_with("request.security");
+            if prices && read && self.retained(*scope, &frame) {
                 let symbol = argument(self.t, *id, parameters, "symbol");
                 let fixed = frame.fixed.as_ref().expect("retained");
                 let symbol = self.fixed_value(symbol, fixed, &mut Vec::new());

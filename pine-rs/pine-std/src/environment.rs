@@ -64,6 +64,7 @@ pub fn ty(name: &str) -> Option<Ty> {
             | "islastbar" | "islastbar_regular" => Ty::Bool,
             _ => return None,
         }),
+        "dividends" | "earnings" => forecast(name).map(|(_, _, ty)| ty),
         "chart" => Some(match field {
             "bg_color" | "fg_color" => Ty::Color,
             "is_standard" | "is_heikinashi" | "is_kagi" | "is_linebreak" | "is_pnf"
@@ -72,6 +73,26 @@ pub fn ty(name: &str) -> Option<Ty> {
         }),
         _ => None,
     }
+}
+
+/// The next dividend and report of the symbol: the namespace, the field of the
+/// host's answer, the type.
+fn forecast(name: &str) -> Option<(&'static str, &'static str, Ty)> {
+    Some(match name {
+        "dividends.future_amount" => ("dividends", "amount", Ty::Float),
+        "dividends.future_ex_date" => ("dividends", "ex_date", Ty::Int),
+        "dividends.future_pay_date" => ("dividends", "pay_date", Ty::Int),
+        "earnings.future_eps" => ("earnings", "eps", Ty::Float),
+        "earnings.future_revenue" => ("earnings", "revenue", Ty::Float),
+        "earnings.future_time" => ("earnings", "time", Ty::Int),
+        "earnings.future_period_end_time" => ("earnings", "period_end_time", Ty::Int),
+        _ => return None,
+    })
+}
+
+/// Whether the value is one of those, whose read may fail.
+pub fn is_forecast(name: &str) -> bool {
+    forecast(name).is_some()
 }
 
 /// `timenow`: one instant for the whole run (`Date.now()` as the host's
@@ -135,6 +156,9 @@ pub fn resolve(name: &str, market: &Market) -> Result<EnvValue, String> {
     let chart = timeframe::runtime(market.timeframe);
     let unit = chart.as_ref().map(|c| c.unit);
     let constant = |v: Value| Ok(EnvValue::Const(v));
+    if let Some((space, field, _)) = forecast(name) {
+        return Ok(EnvValue::Forecast(space, field));
+    }
     match space {
         NOW => constant(Value::Num(market.now)),
         "syminfo" => constant(match field {

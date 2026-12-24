@@ -16,7 +16,7 @@ use crate::ir::{FieldKind, SlotKind, UdtInfo};
 use crate::object::{ElemKind, ObjRef, Object, UdtObject, POINT};
 use crate::ops::{self, BinOp};
 use crate::plots::PlotStore;
-use crate::request::{Captured, Flags, Requests, SecurityCall};
+use crate::request::{Captured, DataCall, Flags, Requests, SecurityCall};
 use crate::store::Store;
 use crate::ta::{TaCall, TaSeries, TaState};
 use crate::value::Value;
@@ -38,6 +38,9 @@ pub struct RunError {
     /// No error of the script: a built-in needs this year of the exchange's
     /// calendar, which is read before it is called again ([`Clock`]).
     pub year: Option<i64>,
+    /// `error.status` of a read that failed: a request that ignores an unknown
+    /// symbol ignores one with 404, wherever on its bars it was raised.
+    pub status: Option<u16>,
 }
 
 impl RunError {
@@ -46,6 +49,7 @@ impl RunError {
             message: message.into(),
             frames: Vec::new(),
             year: None,
+            status: None,
         }
     }
 
@@ -76,6 +80,7 @@ impl RunError {
             message: format!("{code} · Error on bar {bar}: {message}{location}{main}"),
             frames: frame.map(|f| vec![Rc::clone(f)]).unwrap_or_default(),
             year: None,
+            status: None,
         }
     }
 
@@ -195,6 +200,9 @@ pub enum EnvValue {
     /// `session.isfirstbar`, `session.islastbar`.
     FirstOfDay,
     LastOfDay,
+    /// `dividends.future_amount`, …: the namespace, and the field of its next
+    /// event the host knows ([`crate::Requests::forecast`]).
+    Forecast(&'static str, &'static str),
 }
 
 /// What `format.mintick` reads of the symbol (`yre` in the bundle).
@@ -293,6 +301,8 @@ pub struct Vm<'p> {
     /// ([`Expr::Skipped`]).
     met: HashSet<(u32, u32, String, String)>,
 }
+
+const NO_DATA: &str = "not supported yet: a request of data here";
 
 const NOT_ITERABLE: &str = "$.iter is not a function or its return value is not iterable";
 
@@ -461,7 +471,7 @@ impl<'p> Vm<'p> {
                 let next = self.state.idx + 1;
                 Value::Bool(next >= self.state.bars.len() || self.state.bars.opens_day(next))
             }
-            None => Value::Undef,
+            Some(EnvValue::Forecast(..)) | None => Value::Undef,
         }
     }
 
@@ -972,7 +982,13 @@ impl<'p> Vm<'p> {
                     store.get_with(k, &before)
                 }
             }
-            Expr::Env(i) => self.environment(*i),
+            Expr::Env(i) => match self.state.env.get(*i as usize) {
+                Some(EnvValue::Forecast(space, field)) => match self.requests {
+                    Some(requests) => Value::Num(requests.forecast(space, field)?),
+                    None => return Err(RunError::new(NO_DATA)),
+                },
+                _ => self.environment(*i),
+            },
             Expr::Leftover => Value::Undef,
             Expr::BarState(state) => Value::Bool(self.state.bars.bar_state(*state, self.state.idx)),
             Expr::Unary { op, arg } => {
@@ -1027,7 +1043,8 @@ impl<'p> Vm<'p> {
                     match f(&mut self.state, site, &values) {
                         Err(RunError {
                             year: Some(year), ..
-                        }) => self.read_year(year)?,
+                        }) if !self.read_year(year)? => break Value::NA,
+                        Err(RunError { year: Some(_), .. }) => {}
                         result => break result?,
                     }
                 };
@@ -1172,6 +1189,23 @@ impl<'p> Vm<'p> {
                 self.call_user(*func, *call, values)
                     .map_err(|e| e.through_call(frame.as_ref()))?
             }
+            Expr::Data { kind, site, args } => {
+                let mut values = Vec::with_capacity(args.len());
+                for arg in args {
+                    values.push(self.eval(arg)?);
+                }
+                let Some(requests) = self.requests else {
+                    return Err(RunError::new(NO_DATA));
+                };
+                Value::Num(requests.data(&DataCall {
+                    kind: *kind,
+                    site: *site,
+                    args: &values,
+                    state: &self.state,
+                    frame: self.frame,
+                    frames: &self.frames,
+                })?)
+            }
             Expr::Skipped {
                 site,
                 symbol,
@@ -1198,11 +1232,13 @@ impl<'p> Vm<'p> {
                 let bare = request.object.is_some()
                     && request.everywhere
                     && matches!(self.temps[*operand as usize], Value::Obj(_));
-                let (mut depth, mut flags) = (None, Flags::of(request));
+                let (mut depth, mut currency) = (None, None);
+                let mut flags = Flags::of(request);
                 for (option, e) in options {
                     let value = self.eval(e)?;
                     match option {
                         RequestOption::Count => depth = Some(value),
+                        RequestOption::Currency => currency = Some(value),
                         option => flags.set(*option, &value),
                     }
                 }
@@ -1219,6 +1255,7 @@ impl<'p> Vm<'p> {
                     symbol: &symbol,
                     timeframe: &timeframe,
                     depth: depth.as_ref().filter(|_| !bare),
+                    currency: currency.as_ref().filter(|_| !bare),
                     flags: if bare { Flags::default() } else { flags },
                     bare,
                     state: &self.state,
@@ -1229,17 +1266,20 @@ impl<'p> Vm<'p> {
         })
     }
 
-    /// Reads a year of the exchange's calendar.
+    /// Reads a year of the exchange's calendar; `false`: it is read behind this
+    /// pass, and what needs it is na until then.
     #[cold]
-    fn read_year(&self, year: i64) -> Result<(), RunError> {
+    fn read_year(&self, year: i64) -> Result<bool, RunError> {
         let Some(requests) = self.requests else {
             return Err(RunError::new(
                 "not supported yet: the exchange's calendar here",
             ));
         };
-        let days = requests.calendar(year)?;
+        let Some(days) = requests.calendar(year)? else {
+            return Ok(false);
+        };
         self.state.clock.years.borrow_mut().insert(year, days);
-        Ok(())
+        Ok(true)
     }
 
     /// `recordRequest` of `web/src/pine-requests.ts`.

@@ -637,6 +637,7 @@ impl Lowering {
             requests: std::mem::take(&mut self.requests),
             forming: None,
             nested_heikin_ashi: false,
+            data: false,
             fixed_requests: false,
         })
     }
@@ -1774,11 +1775,13 @@ impl Lowering {
                 | Expr::Block(_)
                 | Expr::New { .. }
                 | Expr::CopyObject(_)
+                | Expr::Data { .. }
                 | Expr::Field { .. } => true,
                 Expr::Read { offset, .. }
                 | Expr::Series { offset, .. }
                 | Expr::RecordRead { offset, .. }
                 | Expr::Record { offset, .. } => matches!(offset, Offset::Checked { .. }),
+                Expr::Env(i) => pine_std::environment::is_forecast(self.environment_name(*i)),
                 Expr::Call { site, .. } => {
                     let name = &*self.sites[*site as usize].name;
                     !(name.starts_with("math.")
@@ -2809,12 +2812,12 @@ impl Lowering {
                 let (_, ty) = self.expr(object, cx)?;
                 return Ok((Expr::Const(Value::Undef), ty));
             }
-            let (_, ty) = self.expr(object, cx)?;
+            let (value, ty) = self.expr(object, cx)?;
             // `"abc"[1]` is a character.
             if !matches!(ty, Ty::Int | Ty::Float | Ty::Bool) {
                 return Err(unsupported("the history of a string", pos));
             }
-            return Ok((Expr::Const(Value::Undef), ty));
+            return Ok((self.instead(value, Value::Undef), ty));
         }
         // `(x[a])[b]`: a JavaScript member of `$.get(x, a)` whose generated
         // form depends on where it is written (a bare `x` in a parameter or
@@ -2875,7 +2878,7 @@ impl Lowering {
         match param {
             ArgParam::Plain if k == 0.0 => value,
             ArgParam::Request => value,
-            ArgParam::Plain => Expr::Const(Value::NA),
+            ArgParam::Plain => self.instead(value, Value::NA),
             ArgParam::Dollar | ArgParam::Math => {
                 let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
                 self.need_history(slot, k as u32);
@@ -2886,6 +2889,23 @@ impl Lowering {
                     typed: param == ArgParam::Dollar,
                 }
             }
+        }
+    }
+
+    /// A value in the place of another that is not used: one of the host's data
+    /// is read all the same (`dividends.future_amount[1]`).
+    fn instead(&self, value: Expr, result: Value) -> Expr {
+        let name = match value {
+            Expr::Env(i) => self.environment_name(i),
+            _ => "",
+        };
+        if !pine_std::environment::is_forecast(name) {
+            return Expr::Const(result);
+        }
+        Expr::Cond {
+            test: Box::new(value),
+            then: Box::new(Expr::Const(result.clone())),
+            otherwise: Box::new(Expr::Const(result)),
         }
     }
 
@@ -3134,6 +3154,9 @@ impl Lowering {
         }
         if self.is_request(callee) {
             return self.security_value(e, args);
+        }
+        if let Some(kind) = self.data_kind(callee) {
+            return self.data_call(e, kind, args);
         }
         if let Some(target) = self.user_target(e, &name) {
             let call = self.user_call(e, target, args, cx)?;
@@ -3726,7 +3749,7 @@ impl Lowering {
         for a in args {
             crate::walk::expression(&a.value, &mut |x| {
                 if let ExprKind::Call { callee, .. } = &x.kind {
-                    found |= self.is_request(callee);
+                    found |= self.is_hoisted_request(callee);
                 }
             });
         }

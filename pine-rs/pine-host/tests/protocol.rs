@@ -63,7 +63,7 @@ fn prepare_and_unsupported_scripts() {
     let messages = converse(
         &(prepare.to_string()
             + "\n"
-            + &execute("//@version=6\nindicator(\"T\")\nrequest.financial(\"TWSE:2330\", \"TOTAL_REVENUE\", \"FQ\")\n")),
+            + &execute("//@version=6\nindicator(\"T\")\nrequest.footprint(100, 70)\n")),
         &[],
     );
     assert_eq!(messages[0]["kind"], "reply");
@@ -72,7 +72,7 @@ fn prepare_and_unsupported_scripts() {
     assert_eq!(messages[1]["kind"], "error");
     assert_eq!(
         messages[1]["message"],
-        "not supported yet: request.financial() at 3:1"
+        "not supported yet: request.footprint() at 3:1"
     );
 }
 

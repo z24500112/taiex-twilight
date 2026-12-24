@@ -8,4 +8,6 @@ publish.workspace = true
 
 [dependencies]
 pine-vm = { path = "../pine-vm" }
+pine-num = { path = "../pine-num" }
 pine-std = { path = "../pine-std" }
+pine-syntax = { path = "../pine-syntax" }

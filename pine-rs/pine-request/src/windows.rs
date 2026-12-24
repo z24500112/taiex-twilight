@@ -187,6 +187,7 @@ mod tests {
             light: false,
             limit: 40,
             declared,
+            data: false,
             now: 0.0,
             fixed: false,
         })
