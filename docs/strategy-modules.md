@@ -6,6 +6,7 @@
 
 - `user_modules`（migration 084）存每位會員開啟的模組。`GET /preferences/modules` 傳回 `{modules:{conditions:false}}`；`PUT` 傳要變更的項目，其他不動；不認得的模組傳回 400。
 - 入口：「策略研究」與「回測結果」的「功能模組」按鈕，以及「我的帳號」的「功能模組」。
+- 「功能模組」是獨立的對話視窗（`<dialog>`，放在頁面最外層）：區塊的 `.panel` 會裁掉超出的內容，側欄也有自己的按鈕樣式，不能把視窗放在裡面。新增畫面後跑 `web/tests/browser/strategy-modules-layout.cjs`，它在五種寬度檢查裁切、重疊、超出畫面與勾選框位置。
 - 模組清單在後端 `strategyModules` 與前端 `moduleList`，兩邊要一起加。
 
 ## 條件分析（回測結果）

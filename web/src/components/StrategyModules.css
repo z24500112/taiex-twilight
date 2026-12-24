@@ -1,15 +1,17 @@
-.strategy-modules ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.strategy-modules label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
-.strategy-modules input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+.strategy-modules ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.strategy-modules li { margin: 0; }
+/* A form around the list has a look of its own for labels and inputs. */
+.strategy-modules li > label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; cursor: pointer; }
+.strategy-modules li > label:hover { border-color: var(--accent); }
+.strategy-modules li > label > input[type=checkbox] { width: 18px; min-width: 0; height: 18px; min-height: 0; margin: 2px 0 0; padding: 0; accent-color: var(--accent); }
 .strategy-modules b { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .strategy-modules em { padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; font-style: normal; font-weight: 400; color: var(--muted); }
 .strategy-modules small { display: block; margin-top: 4px; font-size: 12px; line-height: 1.6; color: var(--muted); }
-.strategy-modules-entry { position: relative; }
-.strategy-modules-popup { position: absolute; z-index: 60; top: calc(100% + 6px); right: 0; width: min(420px, calc(100vw - 48px)); padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 36px var(--shade-00-a53); text-align: left; }
-.strategy-modules-popup h3 { margin: 0 0 6px; font-size: 15px; }
+.strategy-modules-popup { width: min(520px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px); margin: auto; padding: 0; overflow: auto; background: var(--panel); color: inherit; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 36px var(--shade-00-a53); }
+.strategy-modules-popup::backdrop { background: var(--tint-14-a70); }
+.strategy-modules-popup > div { padding: 20px; }
+.strategy-modules-popup header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.strategy-modules-popup h2 { margin: 0; font-size: 17px; }
+.strategy-modules-popup header button { padding: 6px 11px; }
 .strategy-list .strategy-modules-entry { margin-top: 10px; }
 .strategy-list .strategy-modules-entry > button { width: 100%; }
-.strategy-list .strategy-modules-popup { left: 0; right: auto; }
-@media (max-width: 900px) {
-  .strategy-modules-popup, .strategy-list .strategy-modules-popup { position: fixed; top: 72px; left: auto; right: 12px; width: min(420px, calc(100vw - 80px)); max-height: calc(100vh - 90px); overflow: auto; }
-}

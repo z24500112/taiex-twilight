@@ -15,7 +15,8 @@
 .rule-editor .strategy-actions, .combo-expand .strategy-actions { margin-top: 12px; }
 .combo-expand-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .combo-expand fieldset { margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
-.combo-expand label { display: flex; align-items: center; gap: 8px; margin: 5px 0; font-size: 13px; overflow-wrap: anywhere; }
+.combo-expand label { display: flex; align-items: flex-start; gap: 8px; margin: 7px 0; font-size: 13px; overflow-wrap: anywhere; }
+.combo-expand label > input[type=checkbox], .combo-on > input[type=checkbox] { flex: 0 0 16px; width: 16px; min-width: 0; height: 16px; min-height: 0; margin: 0; padding: 0; }
 .combo-expand ul { max-height: 260px; overflow: auto; }
 .combo-expand li small { color: var(--muted); }
 .combo-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -25,7 +26,7 @@
 .combo-card.off .combo-rules { opacity: .6; }
 .combo-card header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .combo-card header > input { flex: 1; min-width: 0; }
-.combo-on { display: flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; }
+.combo-on { display: flex; align-items: center; gap: 5px; margin: 0; font-size: 12px; white-space: nowrap; }
 .combo-rules label { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 8px; margin: 5px 0; font-size: 12px; }
 .combo-rules select { width: 100%; min-width: 0; }
 .combo-old { margin: 8px 0 0; font-size: 12px; color: var(--gold-74); }
@@ -38,7 +39,8 @@
 .combo-node rect { fill: var(--n-26b); stroke: var(--line); }
 .combo-node.none text { fill: var(--muted); }
 .combo-node.active rect { stroke: var(--accent); stroke-width: 2; }
-.combo-run { align-items: end; }
+.strategy-combos .combo-run { align-items: end; }
+.combo-expand > p { margin: 12px 0 8px; }
 .combo-history { display: block; margin: 8px 0; font-size: 13px; }
 .combo-batch-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 12px 0 8px; }
 .combo-batch .condition-analysis { padding: 0; border: 0; margin: 0 0 12px; }

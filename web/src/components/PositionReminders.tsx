@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api, fmt, pct, post, today, type Row } from '../api'
 import { useResource } from './DataHooks'
 import { ConditionEditor } from './ConditionEditor'
@@ -25,7 +25,9 @@ export function ReminderForm({ from, item, onSaved, onClose }: { from?: { run: n
   const [note, setNote] = useState(item?.note || ''), [busy, setBusy] = useState(false), [error, setError] = useState('')
   // What a strategy may read, the held position's fields too; 盤中價 has its own rules.
   const fields: Row[] = (catalog.data?.items || []).map((f: Row) => ({ ...f, disabled: f.screen_only || f.intraday }))
-  const count = Number(days)
+  const count = Number(days), box = useRef<HTMLElement>(null)
+  // In braces: a browser's scrollIntoView gives a promise, which is no clean-up.
+  useEffect(() => { box.current?.scrollIntoView({ block: 'nearest' }) }, [])
   const problem = !fixed && !item && !/^\w{4,8}$/.test(symbol.trim()) ? '請輸入股票代號' : !fixed && !entry ? '請選擇進場日' : !fixed && !(Number(price) > 0) ? '請輸入進場價'
     : mode !== 'condition' && !(Number.isInteger(count) && count >= 1 && count <= 1250) ? '提醒天數需為 1～1250 的整數' : mode !== 'days' && conditionError(condition, fields as any) || ''
   async function save() {
@@ -34,7 +36,7 @@ export function ReminderForm({ from, item, onSaved, onClose }: { from?: { run: n
     try { await post(item ? `/position-reminders/${item.id}` : '/position-reminders', body, item ? 'PUT' : 'POST'); changed(); onSaved() }
     catch (e) { setError((e as Error).message); setBusy(false) }
   }
-  return <section className="reminder-form" aria-label={item ? '修改提醒' : '新增提醒'}>
+  return <section ref={box} className="reminder-form" aria-label={item ? '修改提醒' : '新增提醒'}>
     <h4>{item ? `修改提醒：${item.symbol} ${item.name || ''}` : from ? `提醒我：${from.symbol} ${from.name}` : '登記股票與提醒'}</h4>
     {fixed ? <p className="small-note">進場日 {item?.entry_date || from?.entry}。沿用這次回測結束時的持倉，持有天數與報酬率接著往下算。</p>
       : <div className="strategy-fields"><label>股票代號<input value={symbol} disabled={!!item} maxLength={8} onChange={e => setSymbol(e.target.value)} /></label>
@@ -55,7 +57,7 @@ export function ReminderForm({ from, item, onSaved, onClose }: { from?: { run: n
 export function PositionReminders({ openStock, openRun }: { openStock: (symbol: string, date?: string) => void; openRun: (id: number) => void }) {
   const list = useResource<ReminderList>('/position-reminders', 60000), catalog = useResource('/rule-fields'), on = !!useModules().modules?.reminders
   const [form, setForm] = useState<'new' | number | null>(null), [open, setOpen] = useState(0), [error, setError] = useState(''), [busy, setBusy] = useState(false), [ask, dialog] = useConfirm()
-  const fields: Row[] = catalog.data?.items || [], items = list.data?.items || [], hits = list.data?.hits || []
+  const fields: Row[] = catalog.data?.items || [], items = list.data?.items || [], hits = list.data?.hits || [], changing = items.find(r => r.id === form)
   useEffect(() => { const f = () => void list.reload(); window.addEventListener(remindersEvent, f); return () => window.removeEventListener(remindersEvent, f) }, [list.reload])
   async function act(work: () => Promise<unknown>) { setBusy(true); setError(''); try { await work(); changed() } catch (e) { setError((e as Error).message) } finally { setBusy(false) } }
   const remove = async (r: Reminder) => { if (await ask({ title: `刪除 ${r.symbol} ${r.name || ''} 的提醒？`, message: '這筆提醒和它的提醒紀錄都會刪除。', confirm: '刪除', danger: true })) await act(() => api(`/position-reminders/${r.id}`, { method: 'DELETE' })) }
@@ -74,18 +76,18 @@ export function PositionReminders({ openStock, openRun }: { openStock: (symbol: 
             {!h.seen_at && <button type="button" className="link-button" disabled={busy} onClick={() => void act(() => post('/position-reminders/seen', { ids: [h.id] }))}>標為已查看</button>}</span></li>)}</ul>}</div></section>
     <section className="panel"><div className="panel-header"><h2>設定中的提醒{items.length > 0 && `（${items.length}）`}</h2><button type="button" className="primary" onClick={() => setForm(form === 'new' ? null : 'new')}>＋登記股票</button></div>
       <div className="panel-body">
-        {form === 'new' && <ReminderForm onSaved={() => setForm(null)} onClose={() => setForm(null)} />}
+        {form === 'new' && <ReminderForm key="new" onSaved={() => setForm(null)} onClose={() => setForm(null)} />}
+        {changing && <ReminderForm key={changing.id} item={changing} onSaved={() => setForm(null)} onClose={() => setForm(null)} />}
         {list.data && !items.length && form !== 'new' && <p className="small-note">還沒有提醒。可以按「登記股票」輸入自己買進的股票，或在「回測結果」的期末持倉按「提醒我」。</p>}
         {items.length > 0 && <div className="table-scroll"><table className="reminder-table"><thead><tr><th>股票</th><th>進場</th><th>提醒條件</th><th>目前狀態</th><th>持有</th><th>收盤／報酬</th><th aria-label="操作" /></tr></thead>
           <tbody>{items.map(r => { const state = reminderState(r, on)
-            return [<tr key={r.id}><td>{stock(r)}{r.from_backtest ? <small>{r.run_id ? <button type="button" className="link-button" onClick={() => openRun(r.run_id!)}>回測 #{r.run_id}</button> : '來自回測'}</small> : <small>自己登記</small>}</td>
+            return <tr key={r.id}><td>{stock(r)}{r.from_backtest ? <small>{r.run_id ? <button type="button" className="link-button" onClick={() => openRun(r.run_id!)}>回測 #{r.run_id}</button> : '來自回測'}</small> : <small>自己登記</small>}</td>
               <td>{r.entry_date}<small>{fmt(r.entry_price, 2)} 元</small></td><td className="reminder-rule">{ruleWords(r.rule, fields)}{r.note && <small>{r.note}</small>}</td>
               <td><span className={'reminder-state ' + state.tone}>{state.text}</span>{r.last && <small>資料日 {r.last.date}</small>}</td><td>{r.last ? `${fmt(r.last.days)} 天` : '—'}</td>
               <td>{r.last ? <>{fmt(r.last.close, 2)}<small className={tint(r.last.return)}>{signed(r.last.return)}</small></> : '—'}</td>
               <td><span className="reminder-tools"><button type="button" className="link-button" onClick={() => setForm(form === r.id ? null : r.id)}>修改</button>
                 {!r.hit && <button type="button" className="link-button" disabled={busy} onClick={() => void act(() => post(`/position-reminders/${r.id}`, { rule: r.rule, note: r.note, enabled: !r.enabled }, 'PUT'))}>{r.enabled ? '暫停' : '繼續'}</button>}
-                <button type="button" className="link-button" disabled={busy} onClick={() => void remove(r)}>刪除</button></span></td></tr>,
-              form === r.id && <tr key={r.id + '-form'}><td colSpan={7}><ReminderForm key={r.id} item={r} onSaved={() => setForm(null)} onClose={() => setForm(null)} /></td></tr>] })}</tbody></table></div>}
+                <button type="button" className="link-button" disabled={busy} onClick={() => void remove(r)}>刪除</button></span></td></tr> })}</tbody></table></div>}
         <p className="small-note">提醒成立時會列在上面的清單，並送到你已設定的通知方式；可在「通知設定」的「任務通知」關閉。自己登記的報酬率以價格計算並加上股利，不含手續費與交易稅。這是研究工具，不是個人化的投資建議，我也不是持牌的投資顧問。</p></div></section>
     {dialog}
   </div>

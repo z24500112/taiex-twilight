@@ -2,7 +2,8 @@
 .position-reminders .up { color: var(--red); }
 .position-reminders .down { color: var(--teal); }
 .position-reminders .panel-header { flex-wrap: wrap; gap: 8px; }
-.reminder-form { margin: 0 0 14px; padding: 14px; border: 1px solid var(--accent); border-radius: 8px; white-space: normal; text-align: left; }
+/* The condition editor and the fields fold by the width of what they are in. */
+.reminder-form { container-type: inline-size; margin: 0 0 14px; padding: 14px; border: 1px solid var(--accent); border-radius: 8px; }
 .reminder-form h4 { margin: 0 0 8px; }
 .reminder-form .strategy-actions { margin-top: 10px; }
 .reminder-note { display: block; margin: 10px 0; }

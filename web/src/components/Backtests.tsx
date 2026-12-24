@@ -413,12 +413,13 @@ function OpenPositions({ rows, stock, run }: { rows: Row[]; stock: (symbol: stri
   // 個股提醒 (a module): a reminder of a stock still held.
   const reminding = !!useModules().modules?.reminders, [form, setForm] = useState(''), [set, setSet] = useState<string[]>([])
   if (!rows.length) return <p className="small-note">回測結束時沒有持倉。</p>
-  return <div className="table-scroll"><table className="backtest-trips"><thead><tr><th>股票</th><th>進場</th><th>持有</th><th>成本價</th><th>最後價格</th><th>張數</th><th>未實現報酬</th><th>未實現損益</th>{reminding && <th aria-label="提醒" />}</tr></thead>
-    <tbody>{rows.map(p => [<tr key={p.symbol}><td>{stock(p.symbol, p.entry)}</td><td>{day(p.entry)}<small>訊號 {day(p.signal)}</small></td><td>{fmt(p.days)} 天</td>
+  const chosen = reminding && rows.find(p => p.symbol === form)
+  return <>{chosen && <ReminderForm key={form} from={{ run, symbol: chosen.symbol, name: chosen.name, entry: day(chosen.entry) }} onSaved={() => { setSet([...set, chosen.symbol]); setForm('') }} onClose={() => setForm('')} />}
+    <div className="table-scroll"><table className="backtest-trips"><thead><tr><th>股票</th><th>進場</th><th>持有</th><th>成本價</th><th>最後價格</th><th>張數</th><th>未實現報酬</th><th>未實現損益</th>{reminding && <th aria-label="提醒" />}</tr></thead>
+    <tbody>{rows.map(p => <tr key={p.symbol}><td>{stock(p.symbol, p.entry)}</td><td>{day(p.entry)}<small>訊號 {day(p.signal)}</small></td><td>{fmt(p.days)} 天</td>
       <td>{fmt(p.entry_price, 2)}</td><td>{fmt(p.last_price, 2)}</td><td>{fmt(p.shares / 1000, 3)}</td><td className={tint(p.return)}>{signed(p.return)}</td>
-      <td className={tint(p.profit)}>{money(p.profit)}</td>{reminding && <td>{set.includes(p.symbol) ? <span className="small-note">已加上提醒</span> : <button type="button" className="link-button" aria-expanded={form === p.symbol} onClick={() => setForm(form === p.symbol ? '' : p.symbol)}>提醒我</button>}</td>}</tr>,
-      reminding && form === p.symbol && <tr key={p.symbol + '-remind'} className="backtest-evidence"><td colSpan={9}><ReminderForm from={{ run, symbol: p.symbol, name: p.name, entry: day(p.entry) }} onSaved={() => { setSet([...set, p.symbol]); setForm('') }} onClose={() => setForm('')} /></td></tr>])}</tbody></table>
-    <p className="small-note">以最後有效價格估值，尚未扣除賣出的手續費與交易稅。</p></div>
+      <td className={tint(p.profit)}>{money(p.profit)}</td>{reminding && <td>{set.includes(p.symbol) ? <span className="small-note">已加上提醒</span> : <button type="button" className="link-button" aria-expanded={form === p.symbol} onClick={() => setForm(form === p.symbol ? '' : p.symbol)}>提醒我</button>}</td>}</tr>)}</tbody></table>
+    <p className="small-note">以最後有效價格估值，尚未扣除賣出的手續費與交易稅。</p></div></>
 }
 
 function Trades({ id, stock }: { id: number; stock: (symbol: string, key: string) => ReactNode }) {

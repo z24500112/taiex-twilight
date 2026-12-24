@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { moduleList, turnModule, useModules, type ModuleID } from '../modules'
 import './StrategyModules.css'
 
@@ -20,18 +21,26 @@ export function StrategyModules() {
   </div>
 }
 
-/** The way to the switches from the pages they change. */
+/** The way to the switches from the pages they change: a dialog, over
+ * the page and outside the panel the button is in, which cuts off what reaches
+ * past it and has its own look for the buttons in it. */
 export function StrategyModulesButton() {
-  const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null), id = useId()
-  useEffect(() => {
-    if (!open) return
-    const away = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
-    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); box.current?.querySelector('button')?.focus() } }
-    document.addEventListener('pointerdown', away); document.addEventListener('keydown', key)
-    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', key) }
-  }, [open])
-  return <div className="strategy-modules-entry" ref={box}>
-    <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>功能模組</button>
-    {open && <div id={id} className="strategy-modules-popup" role="group" aria-label="功能模組"><h3>策略優化模組</h3><StrategyModules /></div>}
+  const [open, setOpen] = useState(false)
+  return <div className="strategy-modules-entry">
+    <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>功能模組</button>
+    {open && <ModulesDialog onClose={() => setOpen(false)} />}
   </div>
+}
+
+function ModulesDialog({ onClose }: { onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null), title = useId()
+  useEffect(() => {
+    const dialog = ref.current!, trigger = document.activeElement as HTMLElement | null
+    dialog.showModal()
+    return () => { dialog.close(); if (trigger?.isConnected) trigger.focus({ preventScroll: true }) }
+  }, [])
+  return createPortal(<dialog ref={ref} className="strategy-modules-popup" aria-labelledby={title} onCancel={e => { e.preventDefault(); onClose() }}
+    onKeyDown={e => e.stopPropagation()} onClick={e => { if (e.target === e.currentTarget) onClose() }}>
+    <div><header><h2 id={title}>功能模組</h2><button type="button" aria-label="關閉功能模組" onClick={onClose}>✕</button></header>
+      <StrategyModules /></div></dialog>, document.body)
 }
