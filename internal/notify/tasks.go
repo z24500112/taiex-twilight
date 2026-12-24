@@ -282,8 +282,13 @@ func Tasks(ctx context.Context, s *store.Store, deliver func(context.Context, De
 			continue
 		}
 		d := Delivery{Title: title, Body: body, Kinds: channels, Task: &TaskRef{Kind: t.kind, Run: t.run, Rule: t.rule, Failed: t.failed}}
-		if t.kind == "screening" && !t.failed {
-			d.File = func(ctx context.Context) (*Attachment, error) { return ScreeningFile(ctx, s, t.run) }
+		if !t.failed {
+			switch t.kind {
+			case "screening":
+				d.File = func(ctx context.Context) (*Attachment, error) { return ScreeningFile(ctx, s, t.run) }
+			case "pine_notify":
+				d.File = func(ctx context.Context) (*Attachment, error) { return PineFile(ctx, s, t.run) }
+			}
 		}
 		if err = tell(ctx, s, t, outcome, d, deliver); err != nil {
 			return err

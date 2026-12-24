@@ -61,11 +61,12 @@ func ScreeningFile(ctx context.Context, s *store.Store, run int64) (*Attachment,
 	if from != "" && from != to {
 		to = from + "_" + to
 	}
-	return &Attachment{Name: fileName(name) + "_" + to + ".xlsx", Type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", Data: out.Bytes()}, nil
+	return &Attachment{Name: fileName(name, "快速選股") + "_" + to + ".xlsx", Type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", Data: out.Bytes()}, nil
 }
 
-// fileName is a template's name as a file can have it.
-func fileName(name string) string {
+// fileName is a template's or a script's name as a file can have it, or other
+// when nothing is left of it.
+func fileName(name, other string) string {
 	name = strings.Map(func(r rune) rune {
 		if r < ' ' || strings.ContainsRune(`\/:*?"<>|`, r) {
 			return '_'
@@ -73,7 +74,7 @@ func fileName(name string) string {
 		return r
 	}, name)
 	if name = strings.Trim(cut(name, 60), " ."); name == "" {
-		return "快速選股"
+		return other
 	}
 	return name
 }
