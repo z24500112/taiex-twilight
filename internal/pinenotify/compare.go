@@ -164,7 +164,7 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 							out.detail = gave(mine.result)
 						}
 					} else {
-						out.verdict, out.detail = different, what
+						out.verdict, out.detail = different, what+onlyOne(mine.result, theirs.result)
 						if c.Source != "" {
 							out.detail += "\n  this:  " + gave(mine.result) + "\n  other: " + gave(theirs.result)
 						}
@@ -218,6 +218,20 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 	return n == len(targets) && counts[sameKept]+counts[sameNow] == n, ctx.Err()
 }
 
+// onlyOne tells of a difference that is one engine giving up, as the JavaScript
+// engine does on a busy machine when a stock takes it longer than StockSeconds.
+// What it said may quote the script, so only the time is given.
+func onlyOne(mine, theirs pinescreen.Result) string {
+	who, ms := "this", mine.MS
+	switch {
+	case (mine.Error != "") == (theirs.Error != ""):
+		return ""
+	case theirs.Error != "":
+		who, ms = "the other", theirs.MS
+	}
+	return fmt.Sprintf(" (only %s engine failed, after %d s of at most %d)", who, ms/1000, StockSeconds)
+}
+
 // gave is what a script of one's own said: its error, or its last label.
 func gave(r pinescreen.Result) string {
 	if r.Error != "" {
@@ -238,10 +252,11 @@ type recorder struct {
 
 func (r *recorder) Run(ctx context.Context, job pinescreen.Job, read pinescreen.Reader) (pinescreen.Result, error) {
 	job.Now = r.now
+	started := time.Now()
 	result, err := r.Host.Run(ctx, job, read)
 	r.result = result
 	if err != nil {
-		r.result.Error = err.Error()
+		r.result.Error, r.result.MS = err.Error(), int(time.Since(started).Milliseconds())
 	}
 	return result, err
 }
