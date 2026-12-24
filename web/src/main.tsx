@@ -227,6 +227,7 @@ function App() {
       const q = new URLSearchParams(location.search); if (task.run) q.set('screen_run', String(task.run)); else q.delete('screen_run'); q.delete('screen_date'); history.replaceState(null, '', location.pathname + '?' + q)
       navigate('screeners')
     } else if (task.kind === 'backtest') { setRunID(task.run); navigate('backtests') }
+    else if (task.kind === 'backtest_batch') { sessionStorage.setItem('open-strategy', String(task.rule || 0)); sessionStorage.setItem('open-combos', '1'); navigate('strategies') }
     else if (task.kind === 'disposition') navigate('disposition')
     else { navigate('pine-notify'); setPineRun({ rule: task.rule || 0, run: task.run }) }
   }
@@ -252,7 +253,7 @@ function App() {
   {view === 'screeners' && <Screeners key={taskTurn} task={openedTask} onTask={()=>setOpenedTask(null)} onMethods={()=>{navigate('notify');setNotifyStart('methods')}} notify={setToast} openStock={(symbol,date,hornLookback)=>{setQualityDetail({symbol,date,tab:"analysis",hornLookback});setSymbol(symbol)}} onStrategy={id=>{sessionStorage.setItem('open-strategy',String(id));navigate('strategies')}}/>}
   {view === 'pine-notify' && <React.Suspense fallback={<div className="loading-row" role="status">載入 Pine 腳本通知…</div>}><PineNotify key={pineRun?'run-'+pineRun.run:'rules'} openRun={pineRun} notify={setToast} openStock={(symbol,date)=>{setQualityDetail({symbol,date,tab:"analysis"});setSymbol(symbol)}}/></React.Suspense>}
   {view === 'notify' && <React.Suspense fallback={<div className="loading-row" role="status">載入通知設定…</div>}><Notifications key={notifyStart} start={notifyStart} notify={setToast} delivery={notifyDelivery} openTask={openTask} openStock={(symbol,date)=>{setQualityDetail({symbol,date,tab:"analysis"});setSymbol(symbol)}}/></React.Suspense>}
-  {view === 'strategies' && <Strategies notify={setToast} onRun={id=>{setRunID(id);navigate('backtests')}}/>}
+  {view === 'strategies' && <Strategies key={taskTurn} notify={setToast} onRun={id=>{setRunID(id);navigate('backtests')}}/>}
   {view === 'backtests' && <Backtests key={taskTurn} initialID={runID} reveal={openedTask?.kind==='backtest'} onRevealed={()=>setOpenedTask(null)} openStock={(symbol,date)=>{setQualityDetail({symbol,date,tab:"analysis"});setSymbol(symbol)}} onStrategy={id=>{sessionStorage.setItem('open-strategy',String(id));navigate('strategies')}}/>}
   {view === 'rules' && <Rules data={rules} notify={setToast}/>}
   {view === 'members' && canManageMembers && <AdminOnly><MemberManagement/></AdminOnly>}

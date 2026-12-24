@@ -1,0 +1,48 @@
+.strategy-combos h4 { margin: 20px 0 8px; }
+.combo-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.rule-list, .combo-board ul, .combo-expand ul { margin: 0; padding: 0; list-style: none; }
+.rule-list { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.rule-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; align-items: start; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.rule-list li:last-child { border-bottom: 0; }
+.rule-list em { margin-left: 8px; font-size: 11px; font-style: normal; color: var(--accent); }
+.rule-list small { display: block; margin-top: 3px; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.rule-kind { padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; white-space: nowrap; }
+.rule-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 10px; }
+.rule-tools small { margin: 0; }
+.rule-editor, .combo-expand { margin: 0 0 14px; padding: 14px; border: 1px solid var(--accent); border-radius: 8px; }
+.rule-editor h4, .combo-expand h4 { margin-top: 0; }
+.rule-editor > label { display: block; margin: 0 0 12px; }
+.rule-editor .strategy-actions, .combo-expand .strategy-actions { margin-top: 12px; }
+.combo-expand-kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.combo-expand fieldset { margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.combo-expand label { display: flex; align-items: center; gap: 8px; margin: 5px 0; font-size: 13px; overflow-wrap: anywhere; }
+.combo-expand ul { max-height: 260px; overflow: auto; }
+.combo-expand li small { color: var(--muted); }
+.combo-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.combo-board ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.combo-card { padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--n-26b); min-width: 0; }
+.combo-card.active { border-color: var(--accent); }
+.combo-card.off .combo-rules { opacity: .6; }
+.combo-card header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.combo-card header > input { flex: 1; min-width: 0; }
+.combo-on { display: flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; }
+.combo-rules label { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 8px; margin: 5px 0; font-size: 12px; }
+.combo-rules select { width: 100%; min-width: 0; }
+.combo-old { margin: 8px 0 0; font-size: 12px; color: var(--gold-74); }
+.combo-map svg { display: block; max-width: none; }
+.combo-map path { fill: none; stroke: var(--n-61b); stroke-width: 1.5; opacity: .55; cursor: pointer; }
+.combo-map path.off { stroke-dasharray: 4 4; }
+.combo-map path.active { stroke: var(--accent); stroke-width: 3; opacity: 1; }
+.combo-map text { fill: currentColor; font-size: 12px; }
+.combo-map .combo-map-head { fill: var(--muted); }
+.combo-node rect { fill: var(--n-26b); stroke: var(--line); }
+.combo-node.none text { fill: var(--muted); }
+.combo-node.active rect { stroke: var(--accent); stroke-width: 2; }
+.combo-run { align-items: end; }
+.combo-history { display: block; margin: 8px 0; font-size: 13px; }
+.combo-batch-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 12px 0 8px; }
+.combo-batch .condition-analysis { padding: 0; border: 0; margin: 0 0 12px; }
+@media (max-width: 700px) {
+  .rule-list li { grid-template-columns: auto minmax(0, 1fr); }
+  .rule-tools { grid-column: 1 / -1; justify-content: flex-start; }
+}

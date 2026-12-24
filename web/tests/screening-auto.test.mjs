@@ -37,4 +37,7 @@ test('a notification says what it opens',()=>{
   assert.deepEqual(of({kind:'screening',run:7,stage:'started'}),['快速選股開始','看進度',''])
   assert.deepEqual(of({kind:'disposition',run:0}),['處置股推論','看名單',''])
   assert.deepEqual(of({kind:'backtest',run:9}),['策略回測完成','看結果',''])
+  assert.deepEqual(of({kind:'backtest_batch',run:3,rule:8}),['組合回測完成','看結果',''])
+  assert.deepEqual(of({kind:'pine_notify',run:5,rule:8}),['Pine 腳本通知完成','看結果','/api/v1/pine-notify/runs/5/export'])
+  assert.deepEqual(of({kind:'pine_notify',run:5,rule:8,failed:true}),['Pine 腳本通知沒有完成','看原因',''])
 })

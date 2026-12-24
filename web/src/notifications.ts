@@ -28,24 +28,26 @@ export type ChannelList = {items:NotifyChannel[];limit:number;site_bot:{availabl
 export type TaskKind = 'screening'|'backtest'|'pine_notify'|'disposition'
 /** Where a task's result is: a run, a Pine 腳本通知's with its rule. `stage` is
  *  'started' for one that begins, and 'skipped' for a day a 選股範本 that runs
- *  by itself (`screener`) went without a run, when `run` is 0. */
-export type NotifyTask = {kind:TaskKind;run:number;rule?:number;failed?:boolean;stage?:'started'|'skipped';screener?:number}
+ *  by itself (`screener`) went without a run, when `run` is 0. A comparison of
+ *  a strategy's 規則組合 is a 'backtest_batch', `rule` its strategy. */
+export type NotifyTask = {kind:TaskKind|'backtest_batch';run:number;rule?:number;failed?:boolean;stage?:'started'|'skipped';screener?:number}
 export type TaskChoice = {start:boolean;end:boolean;channels:NotifyKind[];min_seconds:number;watch_only:boolean}
 export type TaskChoices = {tasks:Record<TaskKind,TaskChoice>}
 export const taskKinds:{kind:TaskKind;label:string;hint:string}[] = [
   {kind:'screening',label:'快速選股',hint:'你自己按「開始選股」與二次篩選。完成時附上符合股票的 Excel（Telegram、Discord）'},
-  {kind:'backtest',label:'策略回測',hint:'總報酬、勝率、最大回落與交易筆數'},
-  {kind:'pine_notify',label:'Pine 腳本通知',hint:'每天傍晚自動執行的，和你自己按執行或試算的，都包含在內'},
+  {kind:'backtest',label:'策略回測',hint:'總報酬、勝率、最大回落與交易筆數；規則組合的一批回測全部完成時通知一次'},
+  {kind:'pine_notify',label:'Pine 腳本通知',hint:'每天傍晚自動執行的，和你自己按執行或試算的，都包含在內。完成時附上 Excel（Telegram、Discord）'},
   {kind:'disposition',label:'處置股推論',hint:'每天晚上交易所名單公布、行情與籌碼到齊後，推播下一個交易日可能進入處置的股票；名單之後有變動會再通知'},
 ]
-export const taskLabel = (kind:TaskKind) => taskKinds.find(t=>t.kind===kind)?.label??'任務'
+export const taskLabel = (kind:NotifyTask['kind']) => kind==='backtest_batch'?'組合回測':taskKinds.find(t=>t.kind===kind)?.label??'任務'
 export const taskWaits:[number,string][] = [[0,'每次都通知'],[30,'執行 30 秒以上'],[60,'執行 1 分鐘以上'],[300,'執行 5 分鐘以上']]
 /** Whether a kind's choice tells the member anything. */
 export const taskOn = (c:TaskChoice) => c.start||c.end
 /** What a task's notification opens. */
 export const taskAction = (t:NotifyTask) => t.kind==='disposition'?'看名單':t.stage==='started'?'看進度':t.stage==='skipped'?'看範本':t.failed?'看原因':'看結果'
-/** The Excel of a finished 快速選股's matched stocks, or '' for any other task. */
-export const taskExcel = (t:NotifyTask) => t.kind==='screening'&&t.run&&!t.failed&&!t.stage?`/api/v1/screening-runs/${t.run}/export?format=xlsx&status=matched&scope=range`:''
+/** The Excel of a finished 快速選股's matched stocks or a 腳本通知's, or '' for any other task. */
+export const taskExcel = (t:NotifyTask) => t.kind==='screening'&&t.run&&!t.failed&&!t.stage?`/api/v1/screening-runs/${t.run}/export?format=xlsx&status=matched&scope=range`
+  :t.kind==='pine_notify'&&t.run&&!t.failed&&!t.stage?`/api/v1/pine-notify/runs/${t.run}/export`:''
 /** What a delivery is about, for the lists: a rule, a finished task or a test. */
 export function deliverySource(d:Pick<NotifyDelivery,'rule_id'|'rule_name'|'task'>):string {
   if (d.task?.kind==='disposition') return '處置股推論'

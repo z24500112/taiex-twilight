@@ -5,13 +5,14 @@ import {useEffect, useSyncExternalStore} from 'react'
 import {api, post} from './api'
 import {useAuth} from './components/AuthContext'
 
-export type ModuleID = 'conditions'
+export type ModuleID = 'conditions'|'combos'
 export const moduleList:{id:ModuleID;name:string;where:string;note:string}[] = [
   {id:'conditions',name:'條件分析',where:'回測結果',note:'比較每個進場條件與組合的勝率、平均單日報酬和報酬分布，並標出達到勝率目標的條件。以前跑過的回測也能分析，不用重跑。'},
+  {id:'combos',name:'規則組合',where:'策略研究',note:'把進場、出場、停損、續抱、加碼存成可重複使用的規則，自由搭配成多個組合，一次送出回測並排比較。'},
 ]
 export type Modules = Record<ModuleID,boolean>
 type State = {user?:number;modules:Modules|null;error:string}
-const off:Modules = {conditions:false}
+const off:Modules = {conditions:false,combos:false}
 let state:State = {modules:null,error:''}
 const listeners = new Set<() => void>()
 const set = (next:State) => { state=next; listeners.forEach(f=>f()) }

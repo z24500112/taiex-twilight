@@ -50,7 +50,15 @@ are isolated by the authenticated user. Foreign-owned identifiers return 404.
   `open` in its `open_positions`; `terms` and `groups` hold a letter for each
   (`1` held, `0` did not, `?` data missing, `-` not judged); `values` the
   operands' values on the signal's day.
-* `GET/PUT /preferences/modules`: `{modules:{conditions}}`, the optional modules
+* 規則組合 (docs/strategy-modules.md): `GET/POST /strategy-rules`,
+  `PUT/DELETE /strategy-rules/{id}` (`{kind,name,rule}`; a changed rule is a new
+  version; 409 while a combination uses it). `GET/POST /strategies/{id}/combos`
+  (`{combos:[{name,enabled,rules:{entry,exit,stop,hold,add}}]}`, each a rule
+  version's id, 0 for none), `PUT/DELETE /strategy-combos/{id}`.
+  `POST /strategies/{id}/combo-check` and `/combo-backtests` take
+  `{combos,start,end,fill_missing}`; the second answers 202 `{id}` and 409 while
+  the strategy's last comparison runs. `DELETE /backtest-batches/{id}` stops one.
+* `GET/PUT /preferences/modules`: `{modules:{conditions,combos}}`, the optional modules
   the member has on. PUT changes the ones named.
 * `GET/PUT /preferences/workbench`: user-specific validated layout JSON.
 * `GET /jobs/schedules`: scheduler metadata, last matching execution and estimated next eligible time.

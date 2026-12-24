@@ -29,6 +29,7 @@
 .condition-analysis .condition-mark.reached { border-color: var(--accent); color: var(--accent); }
 .condition-bands { width: 220px; }
 .condition-bar { display: flex; gap: 2px; height: 16px; }
+.condition-bar button:disabled { opacity: 1; cursor: default; }
 .condition-bar button { flex: 1 1 0; min-width: 3px; height: 100%; padding: 0; border: 0; border-radius: 2px; cursor: pointer; }
 .condition-bar button:hover, .condition-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .condition-analysis .condition-bands small { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 5px; }
@@ -47,3 +48,6 @@
 }
 .condition-own form { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; }
 .condition-own form h4, .condition-own form p { flex-basis: 100%; }
+.condition-table small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
+.condition-table .condition-bands small { display: flex; }
+.condition-table .condition-mark { display: table; }

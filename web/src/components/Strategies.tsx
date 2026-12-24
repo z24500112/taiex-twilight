@@ -17,6 +17,8 @@ import { StrategyBar, StrategySection, strategyTypes } from './StrategySummary'
 import { BehindList, useReadiness } from './DataReadiness'
 import { isReady, type Readiness } from '../readiness'
 import { StrategyModulesButton } from './StrategyModules'
+import { StrategyCombos } from './StrategyCombos'
+import { useModules } from '../modules'
 import './Strategies.css'
 
 /** The editor keeps every strategy as condition sets: one without sets has
@@ -93,7 +95,7 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   const [message, setMessage] = useState(''), [busy, setBusy] = useState(false), [preview, setPreview] = useState<Row | null>(null)
   const [symbol, setSymbol] = useState('2330'), [date, setDate] = useState(yesterday()), [start, setStart] = useState(yearsAgo()), [end, setEnd] = useState(yesterday())
   const [version, setVersion] = useState(0), [preflight, setPreflight] = useState<Row | null>(null), [behind, setBehind] = useState<Readiness | null>(null)
-  const [ready, readyDialog] = useReadiness()
+  const [ready, readyDialog] = useReadiness(), combining = !!useModules().modules?.combos
   const [closed, setClosed] = useState<Record<string, boolean>>({}), [saved, setSaved] = useState('')
   const versions = useResource(id ? `/strategies/${id}/versions` : null)
   // A new strategy gets its id while it is being published: the list of versions is read again through its latest reader.
@@ -109,6 +111,8 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   }
   useEffect(() => { if (catalog.data?.defaults && !d) open(null, '我的均線策略', catalog.data.defaults) }, [catalog.data])
   useEffect(() => { const sid = Number(sessionStorage.getItem('open-strategy')); const found = list.data?.items?.find((s: Row) => s.id === sid); if (found) { open(found.id, found.name, found.draft); sessionStorage.removeItem('open-strategy') } }, [list.data])
+  // A comparison's notification leads to its strategy's 規則組合.
+  useEffect(() => { if (id && combining && sessionStorage.getItem('open-combos')) { sessionStorage.removeItem('open-combos'); jump('strategy-combos') } }, [id, combining])
   // A held position's fields (持有報酬率…) are for the take-profit and stop-loss conditions alone.
   const riskFields: Row[] = (catalog.data?.items || []).map((f: Row) => ({ ...f, disabled: f.screen_only || (d?.type === 'intraday' && f.intraday) || (!!d?.include_etf && f.stock_only) }))
   const fields: Row[] = riskFields.map(f => f.position ? { ...f, disabled: true } : f)
@@ -153,11 +157,12 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   const dirty = snapshot(name, d) !== saved
   const isOpen = (key: string) => !closed[key]
   const toggle = (key: string) => setClosed(c => ({ ...c, [key]: !c[key] }))
-  const jump = (key: string) => { setClosed(c => ({ ...c, [key]: false })); requestAnimationFrame(() => document.getElementById(key)?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }
+  function jump(key: string) { setClosed(c => ({ ...c, [key]: false })); requestAnimationFrame(() => document.getElementById(key)?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }
   const sets: Row[] = d.sets
   const steps: [string, string, string][] = [
     ['strategy-basics', '基本設定', nameProblem], ['strategy-pool', '股票池', poolProblem], ['strategy-sets', '進出場條件', setProblem],
     ['strategy-money', '排序與資金風控', ''], ['strategy-preview', '試算', ''], ['strategy-run', '發布與回測', ''],
+    ...(combining ? [['strategy-combos', '規則組合', ''] as [string, string, string]] : []),
   ]
   const sortField = fields.find(f => f.id === d.sort?.field)?.name || '固定值'
   return <div className="strategy-layout">
@@ -235,6 +240,10 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
         {preflight && <PreflightView value={preflight} />}
         {readyDialog}
       </StrategySection>
+
+      {combining && <StrategySection n={7} id="strategy-combos" title="規則組合" open={isOpen('strategy-combos')} onToggle={() => toggle('strategy-combos')} summary="把規則搭配成不同組合，並排比較回測結果">
+        <StrategyCombos id={id} d={d} sets={sets} dirty={dirty} fields={fields} riskFields={riskFields} start={start} end={end} onSpan={(from, to) => { setStart(from); setEnd(to); setPreflight(null) }} onOpenRun={onRun} />
+      </StrategySection>}
 
       <details className="strategy-glossary"><summary>全部條件欄位與資料定義</summary><div className="table-scroll"><table><thead><tr><th>欄位</th><th>單位／暖機</th><th>可用條件</th></tr></thead><tbody>{fields.map(f => <tr key={f.id}><td><GlossaryText text={f.name} /></td><td>{f.unit}／{f.warmup}根</td><td>{fieldAvailabilityText(f, administrator)}</td></tr>)}</tbody></table></div></details>
       <StrategyBar d={d} dirty={dirty} problem={problem} busy={busy} message={message} onSave={() => save()} onPublish={() => save(true)} />

@@ -43,6 +43,9 @@ func (w Worker) Run(ctx context.Context) error {
 		return e
 	}
 	for ctx.Err() == nil {
+		if e = w.nextOfBatches(ctx); e != nil && ctx.Err() == nil {
+			log.Printf("backtest comparisons: %v", e)
+		}
 		var jid, rid int64
 		e = w.S.DB.QueryRow(ctx, `UPDATE jobs SET state='running',updated_at=now() WHERE id=(SELECT id FROM jobs WHERE kind='backtest' AND state IN ('queued','waiting') AND next_run<=now() ORDER BY id FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING id,(params->>'run_id')::bigint`).Scan(&jid, &rid)
 		if e == nil {

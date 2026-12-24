@@ -59,7 +59,7 @@ export function riskText(set: Row, d: Row): string {
 }
 
 /** A number field of a set's own: blank takes the strategy's value. */
-function RiskField({ label, value, shared, percent, onChange }: { label: string; value: number | undefined; shared: number; percent?: boolean; onChange: (v: number | undefined) => void }) {
+export function RiskField({ label, value, shared, percent, onChange }: { label: string; value: number | undefined; shared: number; percent?: boolean; onChange: (v: number | undefined) => void }) {
   const show = (v: number) => percent ? Number((v * 100).toPrecision(12)) : v
   return <label>{label}{percent ? '（%）' : ''}
     <input type="number" min="0" step={percent ? .01 : 1} value={value == null ? '' : show(value)}

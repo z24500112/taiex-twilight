@@ -19,7 +19,7 @@ function read<T>(key: string, fallback: T): T {
 }
 const keep = (key: string, v: unknown) => { try { localStorage.setItem(key, JSON.stringify(v)) } catch { /* this visit only */ } }
 const settingsKey = 'condition-analysis'
-function savedSettings(): AnalysisSettings {
+export function savedSettings(): AnalysisSettings {
   const s = { ...defaultSettings, ...read<Partial<AnalysisSettings>>(settingsKey, {}) }
   return settingsError(s) ? defaultSettings : s
 }
@@ -32,10 +32,10 @@ function PercentField({ label, value, onChange }: { label: string; value: number
 }
 
 /** How the closed trades of a row spread, from the worst returns to the best. */
-function Distribution({ stats, onPick }: { stats: RowStats; onPick: (band: number) => void }) {
+export function Distribution({ stats, onPick }: { stats: RowStats; onPick?: (band: number) => void }) {
   if (!stats.closed) return <span className="small-note">尚無已完成結果</span>
   return <div className="condition-bands"><div className="condition-bar">{stats.bands.map((n, i) => n > 0 && <button key={i} type="button" className={'band-' + i} style={{ flexGrow: n }}
-    title={`${bandNames[i]}：${n} 筆，${pct(n / stats.closed)}`} aria-label={`${bandNames[i]} ${n} 筆，占 ${pct(n / stats.closed)}，查看這些交易`} onClick={() => onPick(i)} />)}</div>
+    title={`${bandNames[i]}：${n} 筆，${pct(n / stats.closed)}`} aria-label={`${bandNames[i]} ${n} 筆，占 ${pct(n / stats.closed)}，${onPick ? '查看這些交易' : ''}`} disabled={!onPick} onClick={() => onPick?.(i)} />)}</div>
     <small>{stats.bands.map((n, i) => n > 0 && <span key={i}><i className={'band-' + i} />{(n / stats.closed * 100).toFixed(n === stats.closed ? 0 : 1)}%</span>)}</small></div>
 }
 

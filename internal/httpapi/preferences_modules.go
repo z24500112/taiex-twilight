@@ -11,7 +11,7 @@ import (
 
 // strategyModules are the optional parts of 策略研究 and 回測結果 a member
 // turns on (user, 2026-12-24); all are off until then.
-var strategyModules = []string{"conditions"}
+var strategyModules = []string{"conditions", "combos"}
 
 func (s *Server) userModules(ctx context.Context, uid int64) (map[string]bool, error) {
 	out := map[string]bool{}

@@ -141,6 +141,9 @@ type Definition struct {
 	// Screen links the pool to a 快速選股 template (research-v15): each day
 	// only the stocks it selects are tried for entry.
 	Screen *PoolScreen `json:"screen,omitempty"`
+	// Combo is the combination of rules a published version was made from
+	// (規則組合); it changes nothing of how it trades.
+	Combo *ComboSource `json:"combo,omitempty"`
 }
 
 // PoolScreen is the template a strategy's pool follows. A draft names it;
