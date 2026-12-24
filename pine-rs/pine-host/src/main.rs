@@ -38,7 +38,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use pine_draw::model::{build_model, context_plots, prepare_reply, raw_plots, screener_view};
 use pine_draw::Json;
-use pine_request::{Chart, ProviderError, Range, RequestEnv, RequestProvider, SymbolInfo};
+use pine_request::{Chart, Events, ProviderError, Range, RequestEnv, RequestProvider, SymbolInfo};
 use pine_vm::ir::Setting;
 use pine_vm::{Bar, BarData, SessionYear, Vm};
 use serde_json::Value as JsonValue;
@@ -257,6 +257,19 @@ impl RequestProvider for Host<'_> {
         wire::calendar(answer.get("value"))
             .map(Rc::new)
             .ok_or_else(|| ProviderError::new(format!("{}this calendar", pine_sema::UNSUPPORTED)))
+    }
+
+    fn events(&self, query: &[&str]) -> Result<Events, ProviderError> {
+        let args = query.iter().map(|q| Json::from(*q)).collect();
+        let answer = self.read("events", args)?;
+        wire::events(answer.get("value"))
+            .ok_or_else(|| ProviderError::new(format!("{}this data", pine_sema::UNSUPPORTED)))
+    }
+
+    fn seed(&self, source: &str, symbol: &str) -> Result<(BarData, Vec<f64>), ProviderError> {
+        let answer = self.read("seed", vec![source.into(), symbol.into()])?;
+        wire::seed(answer.get("value"))
+            .ok_or_else(|| ProviderError::new(format!("{}this data", pine_sema::UNSUPPORTED)))
     }
 
     fn symbol(&self, ticker: &str) -> Result<Rc<SymbolInfo>, ProviderError> {
@@ -485,6 +498,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
             },
             declared,
             fixed: program.fixed_requests,
+            data: program.data,
             // One instant for the whole run: the host's, else this one.
             now: wire::number(request.get("now")).unwrap_or_else(|| {
                 let now = SystemTime::now().duration_since(UNIX_EPOCH);
@@ -609,6 +623,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
     // calendar it needs are read as they are met, one that cannot be is empty.
     let last = state.bars.bars.last().map_or(f64::NAN, |b| b.time);
     let next: RefCell<Vec<f64>> = RefCell::new(vec![last]);
+    let more_years = Cell::new(false);
     let future = |distance: usize| {
         let mut next = next.borrow_mut();
         while next.len() <= distance {
@@ -619,6 +634,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
                     Err(e) => {
                         let year = e.year.expect("a year to read");
                         let days = host.calendar(year).unwrap_or_default();
+                        more_years.set(true);
                         state.clock.years.borrow_mut().insert(year, days);
                     }
                 }
@@ -636,6 +652,12 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         anchor,
         &state.input_activity,
     );
+    // The JavaScript engine runs the script again for these years.
+    if more_years.get() {
+        if let Err(e) = requests.objects_kept() {
+            return host.send(&error(&e.message));
+        }
+    }
     let model = built.model;
     session.screener = Some(screener_view(&built.screener_plots, &state.alerts));
     session.plots = Some(context_plots(&state.plots));

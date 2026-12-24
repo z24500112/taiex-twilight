@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //
-// The v6 scripts of testdata/*.pine that call request.security() or
-// request.security_lower_tf() through both engines (DESIGN-M3.md §M9), on the
-// synthetic market of market.cjs: they carry TradingView's values, not the
+// The v6 scripts of testdata/*.pine with a request of any kind (or the next
+// dividend or report) through both engines (DESIGN-M3.md §M9, §M16), on the
+// synthetic market of market.cjs and the made-up data of events.cjs: they carry TradingView's values, not the
 // site's, so the engines are compared, not the fixtures. What the Rust front end
 // refuses is listed with its reason.
 //
@@ -15,6 +15,7 @@ import {compareRuns, defaultRustHost, root, runtimeOption, UNSUPPORTED} from './
 const require = createRequire(import.meta.url)
 const {Oracle} = require('./engine-oracle.cjs')
 const {market, answers} = require('./market.cjs')
+const {events} = require('./events.cjs')
 
 const args = process.argv.slice(2)
 const option = (name, fallback) => { const i = args.indexOf(name); return i < 0 ? fallback : args[i + 1] }
@@ -36,19 +37,23 @@ const others = new Proxy({}, {get(_, ticker) {
   }
   return made.get(ticker)
 }})
-const answer = answers(chart, others)
+const answer = answers(chart, others, events())
 
-// The worker keeps the symbols and the years of the calendar it has read.
-const reads = run => [...new Set(run.reads.filter(([r]) => !['symbol', 'calendar'].includes(r)).map(r => JSON.stringify(r)))].sort().join('\n')
+// The worker keeps the symbols and the years of the calendar it has read; the
+// reads of data are compared one by one, in their order, each script in a worker
+// that has read none.
+const data = run => run.reads.filter(([r]) => ['events', 'seed'].includes(r)).map(r => JSON.stringify(r.filter(x => x !== undefined)))
+const reads = run => [...new Set(run.reads.filter(([r]) => !['symbol', 'calendar', 'events', 'seed'].includes(r)).map(r => JSON.stringify(r)))].sort().concat(data(run)).join('\n')
 // Both engines think it is the evening of the last day.
 const now = Date.parse('2026-02-11T18:00:00+08:00')
-const js = new Oracle({engine: 'js', runtime: await runtimeOption(option('--runtime', 'server')), raw: true, screen: true, now})
+const runtime = await runtimeOption(option('--runtime', 'server')), worker = () => new Oracle({engine: 'js', runtime, raw: true, screen: true, now})
+let js = worker()
 const rust = new Oracle({engine: 'rust', rustHost, raw: true, screen: true, now})
 const files = readdirSync(testdata).filter(f => f.endsWith('.pine') && (!only || only.test(f))).sort()
 const reasons = new Map(), results = [], tally = {scripts: 0, supported: 0, same: 0, sameError: 0, different: 0, notComparable: 0}
 for (const file of files) {
   const source = readFileSync(path.join(testdata, file), 'utf8')
-  if (versionOf(source.replaceAll('\r\n', '\n')) !== 6 || !/request\s*\.\s*security(?:_lower_tf)?\s*\(/.test(source)) continue
+  if (versionOf(source.replaceAll('\r\n', '\n')) !== 6 || !/\brequest\s*\.\s*\w+\s*\(|\.future_\w+/.test(source)) continue
   tally.scripts++
   const entry = {file, runs: []}
   let refused
@@ -57,6 +62,7 @@ for (const file of files) {
     const b = await rust.run(source, bars, at, {answer})
     if (b.error?.startsWith(UNSUPPORTED)) { refused ??= b.error; continue }
     const a = await js.run(source, bars, at, {answer, timeout: 120_000})
+    if (data(a).length || a.reads.some(([r]) => r === 'calendar')) { js.close(); js = worker() }
     let r = compareRuns(a, b, bars)
     if (a.timeout || a.error === 'Loop is too long (> 500 ms)') r = {status: 'not-comparable', detail: a.error}
     if (r.status === 'same' && reads(a) !== reads(b)) r = {status: 'different', detail: {kind: 'reads', js: reads(a), rust: reads(b)}}

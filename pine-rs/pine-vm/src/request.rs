@@ -10,8 +10,8 @@ use std::rc::Rc;
 use std::time::Duration;
 
 use crate::interp::{Frame, RunError, SessionYear, State, MAIN};
-use crate::ir::{RequestOption, RequestSite};
-use crate::object::snapshot;
+use crate::ir::{DataKind, RequestOption, RequestSite};
+use crate::object::{snapshot, Object};
 use crate::value::Value;
 
 /// The requests of a run, shared by all its contexts.
@@ -20,8 +20,14 @@ pub trait Requests {
     /// on the running bar.
     fn security(&self, call: &SecurityCall<'_>) -> Result<Value, RunError>;
 
-    /// The days of a year of the exchange's calendar.
-    fn calendar(&self, year: i64) -> Result<Rc<SessionYear>, RunError>;
+    /// The days of a year of the exchange's calendar; `None`: not in this pass.
+    fn calendar(&self, year: i64) -> Result<Option<Rc<SessionYear>>, RunError>;
+
+    /// The value of a request of company or economic data on the running bar.
+    fn data(&self, call: &DataCall<'_>) -> Result<f64, RunError>;
+
+    /// `dividends.future_*`, `earnings.future_*`.
+    fn forecast(&self, space: &str, field: &str) -> Result<f64, RunError>;
 
     /// How long the reads and the runs on requested bars took so far: no
     /// part of the time a loop around a request may take.
@@ -37,6 +43,8 @@ pub struct SecurityCall<'a> {
     pub timeframe: &'a Value,
     /// The `calc_bars_count` argument.
     pub depth: Option<&'a Value>,
+    /// The `currency` argument.
+    pub currency: Option<&'a Value>,
     pub flags: Flags,
     /// The operand's value here is an object: the JavaScript engine takes it
     /// for the named arguments (`remaining_options`), and none behind it
@@ -48,6 +56,26 @@ pub struct SecurityCall<'a> {
     /// call path.
     pub frame: u32,
     pub frames: &'a [Frame],
+}
+
+/// One execution of a request of data ([`crate::ir::Expr::Data`]).
+pub struct DataCall<'a> {
+    pub kind: DataKind,
+    /// The call's site in its program.
+    pub site: u32,
+    /// By parameter, `undefined` for one left out.
+    pub args: &'a [Value],
+    pub state: &'a State,
+    pub frame: u32,
+    pub frames: &'a [Frame],
+}
+
+impl DataCall<'_> {
+    /// `context.peekId()`: the written calls that lead to the function the call
+    /// is in; two calls in one function are the same request for the limit.
+    pub fn path(&self) -> Vec<u32> {
+        path(self.frames, self.frame)
+    }
 }
 
 /// The arguments of a call that are on or off.
@@ -95,7 +123,7 @@ impl Flags {
             RequestOption::Lookahead => self.lookahead = merge("lookahead"),
             RequestOption::IgnoreSymbol => self.ignore_symbol = matches!(value, Value::Bool(true)),
             RequestOption::IgnoreTimeframe => self.ignore_timeframe = value.truthy(),
-            RequestOption::Count => {}
+            RequestOption::Count | RequestOption::Currency => {}
         }
     }
 }
@@ -276,6 +304,59 @@ impl Captured {
             }
         }
         Ok(())
+    }
+
+    /// What the values are made of now, the parts of their objects too: another
+    /// number once one of these was written into.
+    pub fn digest(&self) -> u64 {
+        use std::hash::{DefaultHasher, Hash, Hasher};
+        fn add(value: &Value, seen: &mut Vec<*const ()>, out: &mut DefaultHasher) {
+            std::mem::discriminant(value).hash(out);
+            match value {
+                Value::Num(n) => n.to_bits().hash(out),
+                Value::Bool(b) => b.hash(out),
+                Value::Str(s) => s.as_str().hash(out),
+                Value::Tuple(items) => items.iter().for_each(|v| add(v, seen, out)),
+                Value::Obj(object) => {
+                    let place: *const () = std::rc::Rc::as_ptr(object).cast();
+                    if let Some(i) = seen.iter().position(|p| *p == place) {
+                        return i.hash(out);
+                    }
+                    seen.push(place);
+                    match &*object.borrow() {
+                        Object::Udt(o) => o.values.iter().for_each(|v| add(v, seen, out)),
+                        Object::Array(a) => {
+                            a.items.len().hash(out);
+                            a.items.iter().for_each(|v| add(v, seen, out));
+                        }
+                        Object::Map(m) => {
+                            for (k, v) in m.entries.iter().flatten() {
+                                add(k, seen, out);
+                                add(v, seen, out);
+                            }
+                        }
+                        Object::Matrix(m) => {
+                            for row in &m.rows {
+                                row.len().hash(out);
+                                row.iter().for_each(|v| add(v, seen, out));
+                            }
+                        }
+                        _ => {}
+                    }
+                }
+                _ => {}
+            }
+        }
+        let mut out = DefaultHasher::new();
+        for column in &self.columns {
+            if let Column::Any(values) = column {
+                for v in values {
+                    // One object shared by two bars is written into on both.
+                    add(v, &mut Vec::new(), &mut out);
+                }
+            }
+        }
+        out.finish()
     }
 
     /// The bars captured (the last one's value holds for those after it).

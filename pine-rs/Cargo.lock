@@ -89,7 +89,9 @@ dependencies = [
 name = "pine-request"
 version = "0.1.0"
 dependencies = [
+ "pine-num",
  "pine-std",
+ "pine-syntax",
  "pine-vm",
 ]
 

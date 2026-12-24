@@ -111,6 +111,11 @@ pub fn trim(text: &str) -> &str {
     text.trim_matches(is_js_space)
 }
 
+/// `String.prototype.trimStart`.
+pub fn trim_start(text: &str) -> &str {
+    text.trim_start_matches(is_js_space)
+}
+
 /// `/^[ \t]*\/\/@version[ \t]*=[ \t]*6\b/m.test(source)`: the test the site's
 /// engine uses to apply its Pine v6 lexer rules.
 pub fn declares_version_6(source: &[u16]) -> bool {

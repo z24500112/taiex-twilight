@@ -164,9 +164,10 @@ pub fn children<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr), block: &mut dyn Fn
             f(then);
             f(otherwise);
         }
-        Expr::Call { args, .. } | Expr::Tuple(args) | Expr::CallUser { args, .. } => {
-            args.iter().for_each(f)
-        }
+        Expr::Call { args, .. }
+        | Expr::Data { args, .. }
+        | Expr::Tuple(args)
+        | Expr::CallUser { args, .. } => args.iter().for_each(f),
         Expr::Method { receiver, args, .. } => {
             f(receiver);
             args.iter().for_each(f);
@@ -376,7 +377,7 @@ pub fn renumber_expr(e: &mut Expr, r: &mut impl Renumber) {
             renumber_expr(then, r);
             renumber_expr(otherwise, r);
         }
-        Expr::Call { args, .. } | Expr::Tuple(args) => {
+        Expr::Call { args, .. } | Expr::Data { args, .. } | Expr::Tuple(args) => {
             args.iter_mut().for_each(|a| renumber_expr(a, r))
         }
         Expr::CallUser { func, args, .. } => {

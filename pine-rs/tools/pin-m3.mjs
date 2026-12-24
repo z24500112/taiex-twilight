@@ -17,6 +17,10 @@
 // A file of M4 (`m4*`) also gets the drawings of the model, each as a text:
 // its keys in order, without the numbers the engines give (`…id`).
 //
+// A file of the requests of data (`m4b*`) is answered with the datasets of
+// events.cjs; its reads of them are pinned in their order, each case in a worker
+// of its own (it keeps what it has read).
+//
 // Both engines think it is the evening of the last day (`now`).
 import {readFileSync, writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
@@ -24,6 +28,7 @@ import path from 'node:path'
 const require = createRequire(import.meta.url)
 const {Oracle} = require('./engine-oracle.cjs')
 const {market, answers} = require('./market.cjs')
+const {events} = require('./events.cjs')
 const {toColumns} = require('./columns.cjs')
 const {serverRuntimePath} = require('./server-runtime.cjs')
 
@@ -31,7 +36,8 @@ const files = process.argv.slice(2).filter(a => a !== '--long'), ranges = proces
 const span = {...ranges ? {since: '2025-01-01', future: 323} : {}, from: '2026-01-05', to: '2026-02-11', holidays: ['2026-01-19', '2026-01-20'], step: 5}
 const chart = market({...span, noise: 11, missing: 0.01, suspended: ['2026-01-14', '2026-02-02']})
 const other = market({...span, symbol: 'TWSE:2317', price: 200, noise: 23, suspended: ['2026-01-29', '2026-02-03']})
-const given = answers(chart, {'TWSE:2317': other})
+const given = answers(chart, {'TWSE:2317': other}, events())
+const DATA = ['events', 'seed']
 const bars = chart.chart('1D', 12)
 const now = Date.parse('2026-02-11T18:00:00+08:00')
 const text = v => v === undefined ? 'undefined' : Object.is(v, -0) ? '-0' : typeof v === 'string' ? JSON.stringify(v) : String(v)
@@ -44,14 +50,15 @@ let pinned = {}
 const answer = (resource, args) => {
   // A window has bars of its own.
   const window = args[2]?.limit !== undefined ? [args[2].limit, args[2].to] : ranges && args[2] ? [args[2].from ?? '', args[2].to] : []
-  const r = given(resource, args), key = [resource, ...args.slice(0, 2).filter(a => typeof a === 'string' || typeof a === 'number'), ...window].join(' ')
+  const r = given(resource, args), key = [resource, ...args.slice(0, DATA.includes(resource) ? 4 : 2).filter(a => typeof a === 'string' || typeof a === 'number'), ...window].join(' ')
   pinned[key] = r.error ? r : {value: resource === 'bars' ? toColumns(r.value) : r.value}
   return r
 }
 for (const file of files) {
   pinned = {}
   // A worker of its own: it keeps the symbols and the calendar it has read.
-  const js = new Oracle({engine: 'js', runtime, raw: true, now})
+  const worker = () => new Oracle({engine: 'js', runtime, raw: true, now}), data = path.basename(file).startsWith('m4b')
+  let js = worker()
   const cases = []
   for (const block of readFileSync(file, 'utf8').replaceAll('\r\n', '\n').split(/^=====\n/m)) {
     const name = /^\/\/ (.*)\n/.exec(block)?.[1] ?? ''
@@ -61,7 +68,9 @@ for (const file of files) {
     const plots = (r.raw ?? []).filter(p => !p.key.startsWith('__')).map(p => [p.key, p.data.map(d => text(d[1])).join('|')])
     cases.push({name, source, ...r.error ? {error: r.error} : {plots}, ...r.logs.length ? {logs: r.logs.map(l => l.level + ' ' + l.text)} : {},
       ...path.basename(file).startsWith('m4') && r.model ? {drawings: DRAWN.flatMap(k => (r.model[k] ?? []).map(d => `${k} ${drawn(d)}`))} : r.model?.tables?.length ? {tables: r.model.tables.map(({id, ...t}) => t)} : {},
+      ...data ? {data: r.reads.filter(([kind]) => DATA.includes(kind)).map(a => a.filter(x => x !== undefined).join(' '))} : {},
       reads: [...new Set(r.reads.filter(([kind]) => kind === 'bars').map(a => JSON.stringify(a)))].sort()})
+    if (data) { js.close(); js = worker() }
   }
   writeFileSync(file.replace(/\.txt$/, '.json'), JSON.stringify({now, ...ranges ? {ranges} : {}, bars: toColumns(bars), market: chart.at('1D'), answers: pinned, cases}, null, 1) + '\n')
   console.log(`${path.basename(file)}：${cases.length} 個案例`)

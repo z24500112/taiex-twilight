@@ -1133,7 +1133,7 @@ impl Lowering {
         // The arguments of a request are hoisted, written as anywhere else.
         let mut hoisted = HashSet::new();
         crate::walk::expression(e, &mut |x| match &x.kind {
-            ExprKind::Call { callee, args, .. } if self.is_request(callee) => {
+            ExprKind::Call { callee, args, .. } if self.is_hoisted_request(callee) => {
                 for a in args {
                     crate::walk::expression(&a.value, &mut |x| {
                         hoisted.insert(crate::order::node_id(x));
@@ -1208,7 +1208,7 @@ impl Lowering {
             crate::walk::expression(e.unwrap_or(&f.from), &mut |x| {
                 if let ExprKind::Call { callee, .. } = &x.kind {
                     let name = crate::lower::callee_name(callee);
-                    found |= self.is_request(callee)
+                    found |= self.is_hoisted_request(callee)
                         || name.is_some_and(|n| self.user_target(x, &n).is_some())
                         || match &callee.pinets_node().kind {
                             ExprKind::Member { property, .. } => self.funcs.is_method(property),

@@ -99,8 +99,15 @@ pub struct Front {
 
 /// What this engine has of `request` and `ticker`.
 const KNOWN_CALLS: &[&str] = &[
+    "request.currency_rate()",
+    "request.dividends()",
+    "request.earnings()",
+    "request.economic()",
+    "request.financial()",
+    "request.quandl()",
     "request.security()",
     "request.security_lower_tf()",
+    "request.splits()",
     "ticker.heikinashi()",
     "ticker.inherit()",
     "ticker.kagi()",

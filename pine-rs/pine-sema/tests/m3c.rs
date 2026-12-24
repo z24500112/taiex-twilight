@@ -196,8 +196,8 @@ fn what_stays_refused() {
             "not supported yet: request.security() of an object with a field named like an argument at 9:5",
         ),
         (
-            "plot(request.security_lower_tf(\"X\", \"5\", close, currency = \"USD\").size())",
-            "not supported yet: request.security_lower_tf(currency=) at 3:62",
+            "plot(request.security_lower_tf(\"X\", \"5\", close, currency = close).size())",
+            "not supported yet: a request with a float currency at 3:60",
         ),
     ] {
         assert_eq!(refusal(body), message, "{body}");

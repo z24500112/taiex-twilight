@@ -154,6 +154,7 @@ pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileEr
         )));
     }
     lowered.nested_heikin_ashi = front.nested_heikin_ashi;
+    lowered.data = source.contains(pine_syntax::SEED) || slices::asks_for_data(&lowered);
     let host = settings::declaration(&source, Some(&front.analysis));
     lowered.decl = Declaration {
         title: lowered.decl.title,
@@ -166,6 +167,7 @@ pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileEr
     if !lowered.requests.is_empty() {
         let dynamic = lowered.decl.setting("dynamic_requests");
         lowered.fixed_requests = dynamic == Some(&Setting::Bool(false));
+        slices::settle_objects(&mut lowered);
         slices::build(&mut lowered, options, &slices::words(&tree.body))?;
     }
     Ok(lowered)
@@ -177,6 +179,8 @@ pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileEr
 /// text), an error of the generated program does not show. A script this
 /// engine does not support is refused as `compile` refuses it.
 pub fn prepare(source: &str) -> Result<Declaration, CompileError> {
+    // `lowerPineSeeds` runs ahead of the transpilation: its error is the answer.
+    pine_syntax::lower_seeds(&normalize_source(source)).map_err(CompileError::Error)?;
     let (source, tree) = match parsed(source) {
         // `Ob` fails: not a type error, so the scans come back empty.
         Err(CompileError::Error(_)) => {
@@ -263,6 +267,7 @@ fn parsed(source: &str) -> Result<(String, ast::Program), CompileError> {
         Some(v) => return unsupported(format!("Pine Script version {v}")),
         None => return unsupported("a script without //@version".into()),
     }
+    let source = pine_syntax::lower_seeds(&source).map_err(CompileError::Error)?;
     let tree = pine_syntax::parse(&source).map_err(|e| syntax_error(&e))?;
     Ok((source, tree))
 }

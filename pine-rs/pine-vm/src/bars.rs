@@ -257,6 +257,13 @@ impl BarData {
         idx + self.forming >= self.bars.len()
     }
 
+    /// Other prices on the same bars.
+    pub fn with_bars(&self, bars: Vec<Bar>) -> BarData {
+        BarData::new(bars)
+            .with_forming(self.forming)
+            .with_spans(self.spans.clone())
+    }
+
     /// Bars `start..end`, those that are forming among them.
     pub fn part(&self, start: usize, end: usize) -> BarData {
         let left = self.bars.len() - end;

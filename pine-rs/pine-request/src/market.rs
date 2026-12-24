@@ -10,6 +10,8 @@ use std::time::Duration;
 
 use pine_vm::{BarData, SessionYear, SymInfo, Value};
 
+use crate::data::Events;
+
 /// What a request asks of a dataset: the bars whose open time lies in
 /// `[from, to]`, the last `limit` of them.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -31,6 +33,13 @@ pub trait RequestProvider {
 
     /// The days of a year of the exchange's calendar.
     fn calendar(&self, year: i64) -> Result<Rc<SessionYear>, ProviderError>;
+
+    /// A dataset of `request.financial()` and its like: the kind, the symbol, the
+    /// field, and the period where the kind has one.
+    fn events(&self, query: &[&str]) -> Result<Events, ProviderError>;
+
+    /// The days of a series of `request.seed()`, and when each was known.
+    fn seed(&self, source: &str, symbol: &str) -> Result<(BarData, Vec<f64>), ProviderError>;
 
     /// How long the reads took so far.
     fn spent(&self) -> Duration {

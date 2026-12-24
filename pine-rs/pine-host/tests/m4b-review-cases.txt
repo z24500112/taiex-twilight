@@ -1,0 +1,1270 @@
+// f001 cur-0 (review of the second part of M4)
+indicator("t")
+plot(request.security(syminfo.tickerid, "D", close, currency=currency.USD))
+plot(request.security("TWSE:2317", "W", close, currency="USD", ignore_invalid_symbol=true))
+=====
+// f002 cur-1 (review of the second part of M4)
+indicator("t")
+plot(request.security(syminfo.tickerid, "D", volume, currency=currency.USD))
+plot(request.security("TWSE:2317", "W", volume, currency="USD", ignore_invalid_symbol=true))
+=====
+// f003 cur-2 (review of the second part of M4)
+indicator("t")
+plot(request.security(syminfo.tickerid, "D", hl2, currency=currency.USD))
+plot(request.security("TWSE:2317", "W", hl2, currency="USD", ignore_invalid_symbol=true))
+=====
+// f004 cur-3 (review of the second part of M4)
+indicator("t")
+plot(request.security(syminfo.tickerid, "D", close > open ? 1 : 0, currency=currency.USD))
+plot(request.security("TWSE:2317", "W", close > open ? 1 : 0, currency="USD", ignore_invalid_symbol=true))
+=====
+// f005 cur-4 (review of the second part of M4)
+indicator("t")
+plot(request.security(syminfo.tickerid, "D", ta.sma(close, 3), currency=currency.USD))
+plot(request.security("TWSE:2317", "W", ta.sma(close, 3), currency="USD", ignore_invalid_symbol=true))
+=====
+// f006 cur-5 (review of the second part of M4)
+indicator("t")
+plot(request.security(syminfo.tickerid, "D", close[1], currency=currency.USD))
+plot(request.security("TWSE:2317", "W", close[1], currency="USD", ignore_invalid_symbol=true))
+=====
+// f007 cur-6 (review of the second part of M4)
+indicator("t")
+plot(request.security(syminfo.tickerid, "D", high - low, currency=currency.USD))
+plot(request.security("TWSE:2317", "W", high - low, currency="USD", ignore_invalid_symbol=true))
+=====
+// f008 cur-7 (review of the second part of M4)
+indicator("t")
+plot(request.security(syminfo.tickerid, "D", bar_index, currency=currency.USD))
+plot(request.security("TWSE:2317", "W", bar_index, currency="USD", ignore_invalid_symbol=true))
+=====
+// f009 cur-8 (review of the second part of M4)
+indicator("t")
+plot(request.security(syminfo.tickerid, "D", time, currency=currency.USD))
+plot(request.security("TWSE:2317", "W", time, currency="USD", ignore_invalid_symbol=true))
+=====
+// f010 cur-9 (review of the second part of M4)
+indicator("t")
+plot(request.security(syminfo.tickerid, "D", close / open, currency=currency.USD))
+plot(request.security("TWSE:2317", "W", close / open, currency="USD", ignore_invalid_symbol=true))
+=====
+// f011 cur-dynamic (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+c = bar_index % 2 == 0 ? "USD" : "EUR"
+plot(request.security(syminfo.tickerid, "D", close, currency=c))
+=====
+// f012 cur-lower (review of the second part of M4)
+indicator("t")
+a = request.security_lower_tf(syminfo.tickerid, "15", close, currency="USD")
+plot(a.size() > 0 ? a.avg() : na)
+=====
+// f013 cur-same (review of the second part of M4)
+indicator("t")
+plot(request.security(syminfo.tickerid, "D", close, currency=syminfo.currency))
+plot(request.security(syminfo.tickerid, "D", close, currency=currency.NONE))
+=====
+// f014 cur-syminfo (review of the second part of M4)
+indicator("t")
+plot(request.security(syminfo.tickerid, "D", str.length(syminfo.currency), currency="USD"))
+s = request.security(syminfo.tickerid, "D", syminfo.currency, currency="USD")
+plot(s == "USD" ? 1 : 0)
+=====
+// f015 cur-tuple (review of the second part of M4)
+indicator("t")
+[a, b, c] = request.security(syminfo.tickerid, "W", [open, volume, close[1]], currency=currency.EUR)
+plot(a)
+plot(b)
+plot(c)
+=====
+// f016 div-array (review of the second part of M4)
+indicator("t")
+var a = array.new_float()
+a.push(request.dividends(syminfo.tickerid))
+if a.size() > 4
+    a.shift()
+plot(a.sum())
+plot(a.last())
+=====
+// f017 div-cum (review of the second part of M4)
+indicator("t")
+plot(ta.cum(nz(request.dividends(syminfo.tickerid))))
+plot(math.max(request.dividends(syminfo.tickerid), close))
+plot(math.round(request.dividends(syminfo.tickerid), 2))
+=====
+// f018 div-early (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+var float r = -3
+if bar_index == 2
+    r := nz(request.dividends(syminfo.tickerid), -9)
+plot(r)
+=====
+// f019 div-fn-var (review of the second part of M4)
+indicator("t")
+f() =>
+    var t = 0.0
+    t := t + nz(request.dividends(syminfo.tickerid))
+    t
+plot(f())
+plot(f())
+=====
+// f020 div-fn (review of the second part of M4)
+indicator("t")
+f(m) => nz(request.dividends(syminfo.tickerid)) * m
+plot(f(1))
+plot(f(2))
+plot(f(3)[1])
+=====
+// f021 div-hist-call (review of the second part of M4)
+indicator("t")
+plot(request.dividends(syminfo.tickerid)[1])
+plot(nz(request.dividends(syminfo.tickerid)[2], -5))
+=====
+// f022 div-if-hist (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if bar_index % 3 == 1
+    q = request.dividends(syminfo.tickerid)
+    r := q[1]
+plot(r)
+=====
+// f023 div-if (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if bar_index % 3 == 1
+    r := request.dividends(syminfo.tickerid)
+plot(r)
+plot(r[1])
+=====
+// f024 div-ifvalue (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = if close > open
+    request.dividends(syminfo.tickerid)
+else
+    -1.0
+plot(r)
+plot(r[1])
+=====
+// f025 div-insec-fn (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+f() =>
+    a = request.dividends(syminfo.tickerid)
+    a[1]
+plot(request.security(syminfo.tickerid, "W", f()))
+plot(request.security(syminfo.tickerid, "M", f(), lookahead=barmerge.lookahead_on))
+=====
+// f026 div-insec-gaps (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+plot(request.security(syminfo.tickerid, "W", request.dividends(syminfo.tickerid), gaps=barmerge.gaps_on))
+plot(request.security("TWSE:2317", "D", request.dividends(syminfo.tickerid)))
+=====
+// f027 div-insec (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+plot(request.security(syminfo.tickerid, "W", request.dividends(syminfo.tickerid)))
+plot(request.security(syminfo.tickerid, "D", nz(request.dividends(syminfo.tickerid)[1])))
+=====
+// f028 div-late (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if barstate.islast
+    r := nz(request.dividends(syminfo.tickerid), -9)
+plot(r)
+=====
+// f029 div-loop (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+s = 0.0
+for i = 0 to 2
+    s += nz(request.dividends(syminfo.tickerid)) * i
+plot(s)
+=====
+// f030 div-lower (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+a = request.security_lower_tf(syminfo.tickerid, "15", nz(request.dividends(syminfo.tickerid)))
+plot(a.size())
+plot(a.size() > 0 ? a.last() : na)
+=====
+// f031 div-map (review of the second part of M4)
+indicator("t")
+var m = map.new<string, float>()
+m.put(str.tostring(bar_index % 3), nz(request.dividends(syminfo.tickerid)))
+plot(m.get("1"))
+plot(m.size())
+=====
+// f032 div-method (review of the second part of M4)
+indicator("t")
+method twice(float v) => v * 2
+plot(twice(request.dividends(syminfo.tickerid)))
+=====
+// f033 div-plain (review of the second part of M4)
+indicator("t")
+x = request.dividends(syminfo.tickerid)
+plot(x)
+plot(x[1])
+plot(nz(x, -1))
+=====
+// f034 div-short (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+c = close > open and request.dividends(syminfo.tickerid) > 0
+plot(c ? 1 : 0)
+d = close > open or na(request.dividends(syminfo.tickerid))
+plot(d ? 1 : 0)
+=====
+// f035 div-str (review of the second part of M4)
+indicator("t")
+s = str.tostring(request.dividends(syminfo.tickerid))
+plot(str.length(s))
+plot(str.length(str.format("{0}", nz(request.dividends(syminfo.tickerid)))))
+=====
+// f036 div-switch (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = switch
+    close > open => request.dividends(syminfo.tickerid)
+    bar_index % 2 == 0 => 7.0
+    => na
+plot(r)
+=====
+// f037 div-ta (review of the second part of M4)
+indicator("t")
+plot(ta.sma(request.dividends(syminfo.tickerid), 3))
+plot(ta.change(request.dividends(syminfo.tickerid)))
+plot(ta.barssince(ta.change(nz(request.dividends(syminfo.tickerid))) != 0))
+plot(ta.valuewhen(not na(request.dividends(syminfo.tickerid)), request.dividends(syminfo.tickerid), 0))
+=====
+// f038 div-tern (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = close > open ? request.dividends(syminfo.tickerid) : 0
+plot(r)
+plot(fixnan(r))
+=====
+// f039 div-tuple (review of the second part of M4)
+indicator("t")
+f() => [request.dividends(syminfo.tickerid), close]
+[a, b] = f()
+plot(a)
+plot(b[1])
+=====
+// f040 div-udt-if (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+type T
+    float v
+var T o = T.new(1.0)
+o.v := nz(request.dividends(syminfo.tickerid), o.v)
+float r = na
+if bar_index % 4 == 2
+    r := o.v[1]
+plot(r)
+=====
+// f041 div-udt (review of the second part of M4)
+indicator("t")
+type T
+    float v
+    float w = 3
+var T o = T.new()
+o.v := request.dividends(syminfo.tickerid)
+plot(o.v)
+plot(o.w)
+=====
+// f042 div-unused (review of the second part of M4)
+indicator("t")
+x = request.dividends(syminfo.tickerid)
+plot(close)
+=====
+// f043 div-var (review of the second part of M4)
+indicator("t")
+var a = request.dividends(syminfo.tickerid)
+plot(a)
+var b = 0.0
+b := nz(b[1]) + nz(request.dividends(syminfo.tickerid))
+plot(b)
+=====
+// f044 div-varip (review of the second part of M4)
+indicator("t")
+varip a = 0.0
+a := a + nz(request.dividends(syminfo.tickerid))
+plot(a)
+=====
+// f045 div-while (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+s = 0.0
+i = 0
+while i < 2
+    s += nz(request.dividends(syminfo.tickerid)[i])
+    i += 1
+plot(s)
+=====
+// f046 earn-array (review of the second part of M4)
+indicator("t")
+var a = array.new_float()
+a.push(request.earnings(syminfo.tickerid))
+if a.size() > 4
+    a.shift()
+plot(a.sum())
+plot(a.last())
+=====
+// f047 earn-cum (review of the second part of M4)
+indicator("t")
+plot(ta.cum(nz(request.earnings(syminfo.tickerid))))
+plot(math.max(request.earnings(syminfo.tickerid), close))
+plot(math.round(request.earnings(syminfo.tickerid), 2))
+=====
+// f048 earn-early (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+var float r = -3
+if bar_index == 2
+    r := nz(request.earnings(syminfo.tickerid), -9)
+plot(r)
+=====
+// f049 earn-fn-var (review of the second part of M4)
+indicator("t")
+f() =>
+    var t = 0.0
+    t := t + nz(request.earnings(syminfo.tickerid))
+    t
+plot(f())
+plot(f())
+=====
+// f050 earn-fn (review of the second part of M4)
+indicator("t")
+f(m) => nz(request.earnings(syminfo.tickerid)) * m
+plot(f(1))
+plot(f(2))
+plot(f(3)[1])
+=====
+// f051 earn-hist-call (review of the second part of M4)
+indicator("t")
+plot(request.earnings(syminfo.tickerid)[1])
+plot(nz(request.earnings(syminfo.tickerid)[2], -5))
+=====
+// f052 earn-if-hist (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if bar_index % 3 == 1
+    q = request.earnings(syminfo.tickerid)
+    r := q[1]
+plot(r)
+=====
+// f053 earn-if (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if bar_index % 3 == 1
+    r := request.earnings(syminfo.tickerid)
+plot(r)
+plot(r[1])
+=====
+// f054 earn-ifvalue (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = if close > open
+    request.earnings(syminfo.tickerid)
+else
+    -1.0
+plot(r)
+plot(r[1])
+=====
+// f055 earn-insec-fn (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+f() =>
+    a = request.earnings(syminfo.tickerid)
+    a[1]
+plot(request.security(syminfo.tickerid, "W", f()))
+plot(request.security(syminfo.tickerid, "M", f(), lookahead=barmerge.lookahead_on))
+=====
+// f056 earn-insec-gaps (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+plot(request.security(syminfo.tickerid, "W", request.earnings(syminfo.tickerid), gaps=barmerge.gaps_on))
+plot(request.security("TWSE:2317", "D", request.earnings(syminfo.tickerid)))
+=====
+// f057 earn-insec (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+plot(request.security(syminfo.tickerid, "W", request.earnings(syminfo.tickerid)))
+plot(request.security(syminfo.tickerid, "D", nz(request.earnings(syminfo.tickerid)[1])))
+=====
+// f058 earn-late (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if barstate.islast
+    r := nz(request.earnings(syminfo.tickerid), -9)
+plot(r)
+=====
+// f059 earn-loop (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+s = 0.0
+for i = 0 to 2
+    s += nz(request.earnings(syminfo.tickerid)) * i
+plot(s)
+=====
+// f060 earn-lower (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+a = request.security_lower_tf(syminfo.tickerid, "15", nz(request.earnings(syminfo.tickerid)))
+plot(a.size())
+plot(a.size() > 0 ? a.last() : na)
+=====
+// f061 earn-map (review of the second part of M4)
+indicator("t")
+var m = map.new<string, float>()
+m.put(str.tostring(bar_index % 3), nz(request.earnings(syminfo.tickerid)))
+plot(m.get("1"))
+plot(m.size())
+=====
+// f062 earn-method (review of the second part of M4)
+indicator("t")
+method twice(float v) => v * 2
+plot(twice(request.earnings(syminfo.tickerid)))
+=====
+// f063 earn-plain (review of the second part of M4)
+indicator("t")
+x = request.earnings(syminfo.tickerid)
+plot(x)
+plot(x[1])
+plot(nz(x, -1))
+=====
+// f064 earn-short (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+c = close > open and request.earnings(syminfo.tickerid) > 0
+plot(c ? 1 : 0)
+d = close > open or na(request.earnings(syminfo.tickerid))
+plot(d ? 1 : 0)
+=====
+// f065 earn-str (review of the second part of M4)
+indicator("t")
+s = str.tostring(request.earnings(syminfo.tickerid))
+plot(str.length(s))
+plot(str.length(str.format("{0}", nz(request.earnings(syminfo.tickerid)))))
+=====
+// f066 earn-switch (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = switch
+    close > open => request.earnings(syminfo.tickerid)
+    bar_index % 2 == 0 => 7.0
+    => na
+plot(r)
+=====
+// f067 earn-ta (review of the second part of M4)
+indicator("t")
+plot(ta.sma(request.earnings(syminfo.tickerid), 3))
+plot(ta.change(request.earnings(syminfo.tickerid)))
+plot(ta.barssince(ta.change(nz(request.earnings(syminfo.tickerid))) != 0))
+plot(ta.valuewhen(not na(request.earnings(syminfo.tickerid)), request.earnings(syminfo.tickerid), 0))
+=====
+// f068 earn-tern (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = close > open ? request.earnings(syminfo.tickerid) : 0
+plot(r)
+plot(fixnan(r))
+=====
+// f069 earn-tuple (review of the second part of M4)
+indicator("t")
+f() => [request.earnings(syminfo.tickerid), close]
+[a, b] = f()
+plot(a)
+plot(b[1])
+=====
+// f070 earn-udt-if (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+type T
+    float v
+var T o = T.new(1.0)
+o.v := nz(request.earnings(syminfo.tickerid), o.v)
+float r = na
+if bar_index % 4 == 2
+    r := o.v[1]
+plot(r)
+=====
+// f071 earn-udt (review of the second part of M4)
+indicator("t")
+type T
+    float v
+    float w = 3
+var T o = T.new()
+o.v := request.earnings(syminfo.tickerid)
+plot(o.v)
+plot(o.w)
+=====
+// f072 earn-unused (review of the second part of M4)
+indicator("t")
+x = request.earnings(syminfo.tickerid)
+plot(close)
+=====
+// f073 earn-var (review of the second part of M4)
+indicator("t")
+var a = request.earnings(syminfo.tickerid)
+plot(a)
+var b = 0.0
+b := nz(b[1]) + nz(request.earnings(syminfo.tickerid))
+plot(b)
+=====
+// f074 earn-varip (review of the second part of M4)
+indicator("t")
+varip a = 0.0
+a := a + nz(request.earnings(syminfo.tickerid))
+plot(a)
+=====
+// f075 earn-while (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+s = 0.0
+i = 0
+while i < 2
+    s += nz(request.earnings(syminfo.tickerid)[i])
+    i += 1
+plot(s)
+=====
+// f076 economic-ticker (review of the second part of M4)
+indicator("t")
+plot(request.security("ECONOMICS:USGDP", "M", close))
+plot(request.security("FRED:GDP", "M", close, ignore_invalid_symbol=true))
+=====
+// f077 economic (review of the second part of M4)
+indicator("t")
+plot(request.economic("US", "GDP"))
+plot(request.economic("TW", "CPI", barmerge.gaps_on))
+=====
+// f078 fin-array (review of the second part of M4)
+indicator("t")
+var a = array.new_float()
+a.push(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"))
+if a.size() > 4
+    a.shift()
+plot(a.sum())
+plot(a.last())
+=====
+// f079 fin-cum (review of the second part of M4)
+indicator("t")
+plot(ta.cum(nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"))))
+plot(math.max(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"), close))
+plot(math.round(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"), 2))
+=====
+// f080 fin-dynamic (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+id = bar_index % 2 == 0 ? "TOTAL_REVENUE" : "NET_INCOME"
+plot(request.financial(syminfo.tickerid, id, "FQ"))
+plot(request.financial(bar_index % 3 == 0 ? "TWSE:2317" : syminfo.tickerid, id, "FQ"))
+=====
+// f081 fin-early (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+var float r = -3
+if bar_index == 2
+    r := nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"), -9)
+plot(r)
+=====
+// f082 fin-fn-var (review of the second part of M4)
+indicator("t")
+f() =>
+    var t = 0.0
+    t := t + nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"))
+    t
+plot(f())
+plot(f())
+=====
+// f083 fin-fn (review of the second part of M4)
+indicator("t")
+f(m) => nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")) * m
+plot(f(1))
+plot(f(2))
+plot(f(3)[1])
+=====
+// f084 fin-hist-call (review of the second part of M4)
+indicator("t")
+plot(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")[1])
+plot(nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")[2], -5))
+=====
+// f085 fin-if-hist (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if bar_index % 3 == 1
+    q = request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+    r := q[1]
+plot(r)
+=====
+// f086 fin-if (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if bar_index % 3 == 1
+    r := request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+plot(r)
+plot(r[1])
+=====
+// f087 fin-ifvalue (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = if close > open
+    request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+else
+    -1.0
+plot(r)
+plot(r[1])
+=====
+// f088 fin-insec-fn (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+f() =>
+    a = request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+    a[1]
+plot(request.security(syminfo.tickerid, "W", f()))
+plot(request.security(syminfo.tickerid, "M", f(), lookahead=barmerge.lookahead_on))
+=====
+// f089 fin-insec-gaps (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+plot(request.security(syminfo.tickerid, "W", request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"), gaps=barmerge.gaps_on))
+plot(request.security("TWSE:2317", "D", request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")))
+=====
+// f090 fin-insec (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+plot(request.security(syminfo.tickerid, "W", request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")))
+plot(request.security(syminfo.tickerid, "D", nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")[1])))
+=====
+// f091 fin-late (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if barstate.islast
+    r := nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"), -9)
+plot(r)
+=====
+// f092 fin-loop (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+s = 0.0
+for i = 0 to 2
+    s += nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")) * i
+plot(s)
+=====
+// f093 fin-lower (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+a = request.security_lower_tf(syminfo.tickerid, "15", nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")))
+plot(a.size())
+plot(a.size() > 0 ? a.last() : na)
+=====
+// f094 fin-map (review of the second part of M4)
+indicator("t")
+var m = map.new<string, float>()
+m.put(str.tostring(bar_index % 3), nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")))
+plot(m.get("1"))
+plot(m.size())
+=====
+// f095 fin-method (review of the second part of M4)
+indicator("t")
+method twice(float v) => v * 2
+plot(twice(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")))
+=====
+// f096 fin-period-0 (review of the second part of M4)
+indicator("t")
+plot(request.financial(syminfo.tickerid, "NET_INCOME", "FQ"))
+plot(request.financial("TWSE:2317", "TOTAL_ASSETS", "FQ", barmerge.gaps_on))
+=====
+// f097 fin-period-1 (review of the second part of M4)
+indicator("t")
+plot(request.financial(syminfo.tickerid, "NET_INCOME", "FY"))
+plot(request.financial("TWSE:2317", "TOTAL_ASSETS", "FY", barmerge.gaps_on))
+=====
+// f098 fin-period-2 (review of the second part of M4)
+indicator("t")
+plot(request.financial(syminfo.tickerid, "NET_INCOME", "TTM"))
+plot(request.financial("TWSE:2317", "TOTAL_ASSETS", "TTM", barmerge.gaps_on))
+=====
+// f099 fin-period-3 (review of the second part of M4)
+indicator("t")
+plot(request.financial(syminfo.tickerid, "NET_INCOME", "FH"))
+plot(request.financial("TWSE:2317", "TOTAL_ASSETS", "FH", barmerge.gaps_on))
+=====
+// f100 fin-plain (review of the second part of M4)
+indicator("t")
+x = request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+plot(x)
+plot(x[1])
+plot(nz(x, -1))
+=====
+// f101 fin-short (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+c = close > open and request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ") > 0
+plot(c ? 1 : 0)
+d = close > open or na(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"))
+plot(d ? 1 : 0)
+=====
+// f102 fin-str (review of the second part of M4)
+indicator("t")
+s = str.tostring(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"))
+plot(str.length(s))
+plot(str.length(str.format("{0}", nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")))))
+=====
+// f103 fin-switch (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = switch
+    close > open => request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+    bar_index % 2 == 0 => 7.0
+    => na
+plot(r)
+=====
+// f104 fin-ta (review of the second part of M4)
+indicator("t")
+plot(ta.sma(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"), 3))
+plot(ta.change(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")))
+plot(ta.barssince(ta.change(nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"))) != 0))
+plot(ta.valuewhen(not na(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")), request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"), 0))
+=====
+// f105 fin-tern (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = close > open ? request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ") : 0
+plot(r)
+plot(fixnan(r))
+=====
+// f106 fin-tuple (review of the second part of M4)
+indicator("t")
+f() => [request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"), close]
+[a, b] = f()
+plot(a)
+plot(b[1])
+=====
+// f107 fin-udt-if (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+type T
+    float v
+var T o = T.new(1.0)
+o.v := nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"), o.v)
+float r = na
+if bar_index % 4 == 2
+    r := o.v[1]
+plot(r)
+=====
+// f108 fin-udt (review of the second part of M4)
+indicator("t")
+type T
+    float v
+    float w = 3
+var T o = T.new()
+o.v := request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+plot(o.v)
+plot(o.w)
+=====
+// f109 fin-unused (review of the second part of M4)
+indicator("t")
+x = request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+plot(close)
+=====
+// f110 fin-var (review of the second part of M4)
+indicator("t")
+var a = request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+plot(a)
+var b = 0.0
+b := nz(b[1]) + nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"))
+plot(b)
+=====
+// f111 fin-varip (review of the second part of M4)
+indicator("t")
+varip a = 0.0
+a := a + nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ"))
+plot(a)
+=====
+// f112 fin-while (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+s = 0.0
+i = 0
+while i < 2
+    s += nz(request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")[i])
+    i += 1
+plot(s)
+=====
+// f113 fund-ticker (review of the second part of M4)
+indicator("t")
+plot(request.security("FUND:2330_TOTAL_REVENUE_FQ", "D", close, ignore_invalid_symbol=true))
+=====
+// f114 future (review of the second part of M4)
+indicator("t")
+plot(dividends.future_amount)
+plot(earnings.future_eps)
+plot(nz(dividends.future_ex_date, 1))
+plot(earnings.future_time > time ? 1 : 0)
+=====
+// f115 gl-00 (review of the second part of M4)
+indicator("t")
+plot(request.dividends(syminfo.tickerid, dividends.gross, barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.earnings(syminfo.tickerid, earnings.estimate, barmerge.gaps_on, barmerge.lookahead_on))
+plot(request.splits(syminfo.tickerid, splits.denominator, barmerge.gaps_on, barmerge.lookahead_on))
+=====
+// f116 gl-01 (review of the second part of M4)
+indicator("t")
+plot(request.dividends(syminfo.tickerid, dividends.gross, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.earnings(syminfo.tickerid, earnings.estimate, barmerge.gaps_on, barmerge.lookahead_off))
+plot(request.splits(syminfo.tickerid, splits.denominator, barmerge.gaps_on, barmerge.lookahead_off))
+=====
+// f117 gl-10 (review of the second part of M4)
+indicator("t")
+plot(request.dividends(syminfo.tickerid, dividends.gross, barmerge.gaps_off, barmerge.lookahead_on))
+plot(request.earnings(syminfo.tickerid, earnings.estimate, barmerge.gaps_off, barmerge.lookahead_on))
+plot(request.splits(syminfo.tickerid, splits.denominator, barmerge.gaps_off, barmerge.lookahead_on))
+=====
+// f118 gl-11 (review of the second part of M4)
+indicator("t")
+plot(request.dividends(syminfo.tickerid, dividends.gross, barmerge.gaps_off, barmerge.lookahead_off))
+plot(request.earnings(syminfo.tickerid, earnings.estimate, barmerge.gaps_off, barmerge.lookahead_off))
+plot(request.splits(syminfo.tickerid, splits.denominator, barmerge.gaps_off, barmerge.lookahead_off))
+=====
+// f119 missing-in-branch (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if bar_index == 5
+    r := request.financial("TWSE:9999", "TOTAL_REVENUE", "FQ")
+plot(r)
+=====
+// f120 missing-symbol-err (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+plot(request.financial("TWSE:9999", "TOTAL_REVENUE", "FQ"))
+=====
+// f121 missing-symbol (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+plot(request.financial("TWSE:9999", "TOTAL_REVENUE", "FQ", ignore_invalid_symbol=true))
+=====
+// f122 rate-array (review of the second part of M4)
+indicator("t")
+var a = array.new_float()
+a.push(request.currency_rate("TWD", "USD"))
+if a.size() > 4
+    a.shift()
+plot(a.sum())
+plot(a.last())
+=====
+// f123 rate-cum (review of the second part of M4)
+indicator("t")
+plot(ta.cum(nz(request.currency_rate("TWD", "USD"))))
+plot(math.max(request.currency_rate("TWD", "USD"), close))
+plot(math.round(request.currency_rate("TWD", "USD"), 2))
+=====
+// f124 rate-dynamic (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+c = bar_index % 2 == 0 ? "USD" : "EUR"
+plot(request.currency_rate("TWD", c))
+plot(request.currency_rate(c, "TWD", ignore_invalid_currency=true))
+=====
+// f125 rate-early (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+var float r = -3
+if bar_index == 2
+    r := nz(request.currency_rate("TWD", "USD"), -9)
+plot(r)
+=====
+// f126 rate-fn-var (review of the second part of M4)
+indicator("t")
+f() =>
+    var t = 0.0
+    t := t + nz(request.currency_rate("TWD", "USD"))
+    t
+plot(f())
+plot(f())
+=====
+// f127 rate-fn (review of the second part of M4)
+indicator("t")
+f(m) => nz(request.currency_rate("TWD", "USD")) * m
+plot(f(1))
+plot(f(2))
+plot(f(3)[1])
+=====
+// f128 rate-hist-call (review of the second part of M4)
+indicator("t")
+plot(request.currency_rate("TWD", "USD")[1])
+plot(nz(request.currency_rate("TWD", "USD")[2], -5))
+=====
+// f129 rate-if-hist (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if bar_index % 3 == 1
+    q = request.currency_rate("TWD", "USD")
+    r := q[1]
+plot(r)
+=====
+// f130 rate-if (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if bar_index % 3 == 1
+    r := request.currency_rate("TWD", "USD")
+plot(r)
+plot(r[1])
+=====
+// f131 rate-ifvalue (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = if close > open
+    request.currency_rate("TWD", "USD")
+else
+    -1.0
+plot(r)
+plot(r[1])
+=====
+// f132 rate-insec-fn (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+f() =>
+    a = request.currency_rate("TWD", "USD")
+    a[1]
+plot(request.security(syminfo.tickerid, "W", f()))
+plot(request.security(syminfo.tickerid, "M", f(), lookahead=barmerge.lookahead_on))
+=====
+// f133 rate-insec-gaps (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+plot(request.security(syminfo.tickerid, "W", request.currency_rate("TWD", "USD"), gaps=barmerge.gaps_on))
+plot(request.security("TWSE:2317", "D", request.currency_rate("TWD", "USD")))
+=====
+// f134 rate-insec (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+plot(request.security(syminfo.tickerid, "W", request.currency_rate("TWD", "USD")))
+plot(request.security(syminfo.tickerid, "D", nz(request.currency_rate("TWD", "USD")[1])))
+=====
+// f135 rate-late (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if barstate.islast
+    r := nz(request.currency_rate("TWD", "USD"), -9)
+plot(r)
+=====
+// f136 rate-loop (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+s = 0.0
+for i = 0 to 2
+    s += nz(request.currency_rate("TWD", "USD")) * i
+plot(s)
+=====
+// f137 rate-lower (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+a = request.security_lower_tf(syminfo.tickerid, "15", nz(request.currency_rate("TWD", "USD")))
+plot(a.size())
+plot(a.size() > 0 ? a.last() : na)
+=====
+// f138 rate-map (review of the second part of M4)
+indicator("t")
+var m = map.new<string, float>()
+m.put(str.tostring(bar_index % 3), nz(request.currency_rate("TWD", "USD")))
+plot(m.get("1"))
+plot(m.size())
+=====
+// f139 rate-method (review of the second part of M4)
+indicator("t")
+method twice(float v) => v * 2
+plot(twice(request.currency_rate("TWD", "USD")))
+=====
+// f140 rate-plain (review of the second part of M4)
+indicator("t")
+x = request.currency_rate("TWD", "USD")
+plot(x)
+plot(x[1])
+plot(nz(x, -1))
+=====
+// f141 rate-short (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+c = close > open and request.currency_rate("TWD", "USD") > 0
+plot(c ? 1 : 0)
+d = close > open or na(request.currency_rate("TWD", "USD"))
+plot(d ? 1 : 0)
+=====
+// f142 rate-str (review of the second part of M4)
+indicator("t")
+s = str.tostring(request.currency_rate("TWD", "USD"))
+plot(str.length(s))
+plot(str.length(str.format("{0}", nz(request.currency_rate("TWD", "USD")))))
+=====
+// f143 rate-switch (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = switch
+    close > open => request.currency_rate("TWD", "USD")
+    bar_index % 2 == 0 => 7.0
+    => na
+plot(r)
+=====
+// f144 rate-ta (review of the second part of M4)
+indicator("t")
+plot(ta.sma(request.currency_rate("TWD", "USD"), 3))
+plot(ta.change(request.currency_rate("TWD", "USD")))
+plot(ta.barssince(ta.change(nz(request.currency_rate("TWD", "USD"))) != 0))
+plot(ta.valuewhen(not na(request.currency_rate("TWD", "USD")), request.currency_rate("TWD", "USD"), 0))
+=====
+// f145 rate-tern (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = close > open ? request.currency_rate("TWD", "USD") : 0
+plot(r)
+plot(fixnan(r))
+=====
+// f146 rate-tuple (review of the second part of M4)
+indicator("t")
+f() => [request.currency_rate("TWD", "USD"), close]
+[a, b] = f()
+plot(a)
+plot(b[1])
+=====
+// f147 rate-udt-if (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+type T
+    float v
+var T o = T.new(1.0)
+o.v := nz(request.currency_rate("TWD", "USD"), o.v)
+float r = na
+if bar_index % 4 == 2
+    r := o.v[1]
+plot(r)
+=====
+// f148 rate-udt (review of the second part of M4)
+indicator("t")
+type T
+    float v
+    float w = 3
+var T o = T.new()
+o.v := request.currency_rate("TWD", "USD")
+plot(o.v)
+plot(o.w)
+=====
+// f149 rate-unused (review of the second part of M4)
+indicator("t")
+x = request.currency_rate("TWD", "USD")
+plot(close)
+=====
+// f150 rate-var (review of the second part of M4)
+indicator("t")
+var a = request.currency_rate("TWD", "USD")
+plot(a)
+var b = 0.0
+b := nz(b[1]) + nz(request.currency_rate("TWD", "USD"))
+plot(b)
+=====
+// f151 rate-varip (review of the second part of M4)
+indicator("t")
+varip a = 0.0
+a := a + nz(request.currency_rate("TWD", "USD"))
+plot(a)
+=====
+// f152 rate-while (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+s = 0.0
+i = 0
+while i < 2
+    s += nz(request.currency_rate("TWD", "USD")[i])
+    i += 1
+plot(s)
+=====
+// f153 split-array (review of the second part of M4)
+indicator("t")
+var a = array.new_float()
+a.push(request.splits(syminfo.tickerid))
+if a.size() > 4
+    a.shift()
+plot(a.sum())
+plot(a.last())
+=====
+// f154 split-cum (review of the second part of M4)
+indicator("t")
+plot(ta.cum(nz(request.splits(syminfo.tickerid))))
+plot(math.max(request.splits(syminfo.tickerid), close))
+plot(math.round(request.splits(syminfo.tickerid), 2))
+=====
+// f155 split-early (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+var float r = -3
+if bar_index == 2
+    r := nz(request.splits(syminfo.tickerid), -9)
+plot(r)
+=====
+// f156 split-fn-var (review of the second part of M4)
+indicator("t")
+f() =>
+    var t = 0.0
+    t := t + nz(request.splits(syminfo.tickerid))
+    t
+plot(f())
+plot(f())
+=====
+// f157 split-fn (review of the second part of M4)
+indicator("t")
+f(m) => nz(request.splits(syminfo.tickerid)) * m
+plot(f(1))
+plot(f(2))
+plot(f(3)[1])
+=====
+// f158 split-hist-call (review of the second part of M4)
+indicator("t")
+plot(request.splits(syminfo.tickerid)[1])
+plot(nz(request.splits(syminfo.tickerid)[2], -5))
+=====
+// f159 split-if-hist (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if bar_index % 3 == 1
+    q = request.splits(syminfo.tickerid)
+    r := q[1]
+plot(r)
+=====
+// f160 split-if (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if bar_index % 3 == 1
+    r := request.splits(syminfo.tickerid)
+plot(r)
+plot(r[1])
+=====
+// f161 split-ifvalue (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = if close > open
+    request.splits(syminfo.tickerid)
+else
+    -1.0
+plot(r)
+plot(r[1])
+=====
+// f162 split-insec-fn (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+f() =>
+    a = request.splits(syminfo.tickerid)
+    a[1]
+plot(request.security(syminfo.tickerid, "W", f()))
+plot(request.security(syminfo.tickerid, "M", f(), lookahead=barmerge.lookahead_on))
+=====
+// f163 split-insec-gaps (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+plot(request.security(syminfo.tickerid, "W", request.splits(syminfo.tickerid), gaps=barmerge.gaps_on))
+plot(request.security("TWSE:2317", "D", request.splits(syminfo.tickerid)))
+=====
+// f164 split-insec (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+plot(request.security(syminfo.tickerid, "W", request.splits(syminfo.tickerid)))
+plot(request.security(syminfo.tickerid, "D", nz(request.splits(syminfo.tickerid)[1])))
+=====
+// f165 split-late (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+float r = na
+if barstate.islast
+    r := nz(request.splits(syminfo.tickerid), -9)
+plot(r)
+=====
+// f166 split-loop (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+s = 0.0
+for i = 0 to 2
+    s += nz(request.splits(syminfo.tickerid)) * i
+plot(s)
+=====
+// f167 split-lower (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+a = request.security_lower_tf(syminfo.tickerid, "15", nz(request.splits(syminfo.tickerid)))
+plot(a.size())
+plot(a.size() > 0 ? a.last() : na)
+=====
+// f168 split-map (review of the second part of M4)
+indicator("t")
+var m = map.new<string, float>()
+m.put(str.tostring(bar_index % 3), nz(request.splits(syminfo.tickerid)))
+plot(m.get("1"))
+plot(m.size())
+=====
+// f169 split-method (review of the second part of M4)
+indicator("t")
+method twice(float v) => v * 2
+plot(twice(request.splits(syminfo.tickerid)))
+=====
+// f170 split-plain (review of the second part of M4)
+indicator("t")
+x = request.splits(syminfo.tickerid)
+plot(x)
+plot(x[1])
+plot(nz(x, -1))
+=====
+// f171 split-short (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+c = close > open and request.splits(syminfo.tickerid) > 0
+plot(c ? 1 : 0)
+d = close > open or na(request.splits(syminfo.tickerid))
+plot(d ? 1 : 0)
+=====
+// f172 split-str (review of the second part of M4)
+indicator("t")
+s = str.tostring(request.splits(syminfo.tickerid))
+plot(str.length(s))
+plot(str.length(str.format("{0}", nz(request.splits(syminfo.tickerid)))))
+=====
+// f173 split-switch (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = switch
+    close > open => request.splits(syminfo.tickerid)
+    bar_index % 2 == 0 => 7.0
+    => na
+plot(r)
+=====
+// f174 split-ta (review of the second part of M4)
+indicator("t")
+plot(ta.sma(request.splits(syminfo.tickerid), 3))
+plot(ta.change(request.splits(syminfo.tickerid)))
+plot(ta.barssince(ta.change(nz(request.splits(syminfo.tickerid))) != 0))
+plot(ta.valuewhen(not na(request.splits(syminfo.tickerid)), request.splits(syminfo.tickerid), 0))
+=====
+// f175 split-tern (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+r = close > open ? request.splits(syminfo.tickerid) : 0
+plot(r)
+plot(fixnan(r))
+=====
+// f176 split-tuple (review of the second part of M4)
+indicator("t")
+f() => [request.splits(syminfo.tickerid), close]
+[a, b] = f()
+plot(a)
+plot(b[1])
+=====
+// f177 split-udt-if (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+type T
+    float v
+var T o = T.new(1.0)
+o.v := nz(request.splits(syminfo.tickerid), o.v)
+float r = na
+if bar_index % 4 == 2
+    r := o.v[1]
+plot(r)
+=====
+// f178 split-udt (review of the second part of M4)
+indicator("t")
+type T
+    float v
+    float w = 3
+var T o = T.new()
+o.v := request.splits(syminfo.tickerid)
+plot(o.v)
+plot(o.w)
+=====
+// f179 split-unused (review of the second part of M4)
+indicator("t")
+x = request.splits(syminfo.tickerid)
+plot(close)
+=====
+// f180 split-var (review of the second part of M4)
+indicator("t")
+var a = request.splits(syminfo.tickerid)
+plot(a)
+var b = 0.0
+b := nz(b[1]) + nz(request.splits(syminfo.tickerid))
+plot(b)
+=====
+// f181 split-varip (review of the second part of M4)
+indicator("t")
+varip a = 0.0
+a := a + nz(request.splits(syminfo.tickerid))
+plot(a)
+=====
+// f182 split-while (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+s = 0.0
+i = 0
+while i < 2
+    s += nz(request.splits(syminfo.tickerid)[i])
+    i += 1
+plot(s)
+=====
+// f183 two-pass-array (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+var a = array.new_float()
+x = request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+if not na(x)
+    a.push(x)
+plot(a.size())
+plot(a.size() > 1 ? a.get(1) : na)
+=====
+// f184 two-pass-branch (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+a = request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+float r = na
+if na(a)
+    r := request.earnings(syminfo.tickerid)
+else
+    r := request.dividends(syminfo.tickerid)
+plot(r)
+=====
+// f185 two-pass-label (review of the second part of M4)
+indicator("t", dynamic_requests=true)
+x = request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+if not na(x) and na(x[1])
+    label.new(bar_index, high, str.tostring(x))
+plot(array.size(label.all))
