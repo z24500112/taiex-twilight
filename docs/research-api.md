@@ -42,6 +42,16 @@ are isolated by the authenticated user. Foreign-owned identifiers return 404.
     earned and that lost most.
   - `open_positions`: at their last valid price, before a sale's costs.
   - `diagnostics`: counted by code, with the stocks they concern.
+* `GET /backtests/{id}/conditions`: 條件分析 (docs/strategy-modules.md), read from
+  the evidence saved with each purchase. `terms` (each comparison of the entry
+  conditions, once), `groups` (each set's whole entry, `root`, and the ANDs and
+  ORs in it, with their `parent`), `operands` (the numbers they read) and
+  `entries`: `trip` is the entry's place in the analysis' `round_trips`, or
+  `open` in its `open_positions`; `terms` and `groups` hold a letter for each
+  (`1` held, `0` did not, `?` data missing, `-` not judged); `values` the
+  operands' values on the signal's day.
+* `GET/PUT /preferences/modules`: `{modules:{conditions}}`, the optional modules
+  the member has on. PUT changes the ones named.
 * `GET/PUT /preferences/workbench`: user-specific validated layout JSON.
 * `GET /jobs/schedules`: scheduler metadata, last matching execution and estimated next eligible time.
 

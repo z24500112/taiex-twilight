@@ -16,6 +16,7 @@ import { StrategyPool, poolText } from './StrategyPool'
 import { StrategyBar, StrategySection, strategyTypes } from './StrategySummary'
 import { BehindList, useReadiness } from './DataReadiness'
 import { isReady, type Readiness } from '../readiness'
+import { StrategyModulesButton } from './StrategyModules'
 import './Strategies.css'
 
 /** The editor keeps every strategy as condition sets: one without sets has
@@ -160,7 +161,7 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   ]
   const sortField = fields.find(f => f.id === d.sort?.field)?.name || '固定值'
   return <div className="strategy-layout">
-    <aside className="strategy-list panel"><button className="primary" onClick={fresh}>＋建立策略</button>{list.data?.items?.map((s: Row) => <button key={s.id} className={s.id === id ? 'selected' : ''} onClick={() => open(s.id, s.name, s.draft)}>{s.name}{s.shared_at && <span className="shared-tag">已分享</span>}<small>{strategyTypes[s.draft.type]}{s.draft.sets?.length > 1 ? ` · ${s.draft.sets.length} 套` : ''}{s.draft.screen ? ' · 連動選股' : ''}</small></button>)}
+    <aside className="strategy-list panel"><button className="primary" onClick={fresh}>＋建立策略</button><StrategyModulesButton />{list.data?.items?.map((s: Row) => <button key={s.id} className={s.id === id ? 'selected' : ''} onClick={() => open(s.id, s.name, s.draft)}>{s.name}{s.shared_at && <span className="shared-tag">已分享</span>}<small>{strategyTypes[s.draft.type]}{s.draft.sets?.length > 1 ? ` · ${s.draft.sets.length} 套` : ''}{s.draft.screen ? ' · 連動選股' : ''}</small></button>)}
       <SharedButton kind="strategies" noun="策略" summary={sharedSummary} onCopied={async (copy, copied) => { setMessage(''); try { const all = await api<Row>('/strategies'); const s = all.items.find((x: Row) => x.id === copy); if (s) open(s.id, s.name, s.draft); list.reload(); setMessage(`已複製「${copied}」到你的策略`) } catch (e) { setMessage((e as Error).message) } }} /></aside>
     <section className="strategy-editor panel">
       <AdminOnly><div className="research-readonly">視覺化策略與既有 Excel 分析規則各自保存。條件中的百分比直接輸入百分比數值，例如 1 表示 1%。資金與費用欄位另有單位標示。</div></AdminOnly>

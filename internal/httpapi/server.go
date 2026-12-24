@@ -107,6 +107,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/v1/screening-runs/{id}/watchlist", s.protect(s.screeningWatch))
 	mux.HandleFunc("GET /api/v1/preferences/theme", s.protect(s.themePreference))
 	mux.HandleFunc("PUT /api/v1/preferences/theme", s.protect(s.themePreference))
+	mux.HandleFunc("GET /api/v1/preferences/modules", s.protect(s.modulePreferences))
+	mux.HandleFunc("PUT /api/v1/preferences/modules", s.protect(s.modulePreferences))
 	mux.HandleFunc("GET /api/v1/preferences/market-columns", s.protect(s.marketColumnsPreference))
 	mux.HandleFunc("PUT /api/v1/preferences/market-columns", s.protect(s.marketColumnsPreference))
 	mux.HandleFunc("GET /api/v1/preferences/table-columns/{page}", s.protect(s.tableColumnsPreference))

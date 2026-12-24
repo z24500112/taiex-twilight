@@ -3,6 +3,7 @@ import {createPortal} from 'react-dom'
 import {api,post,timeText,type Row} from '../api'
 import {useAuth,memberRoles,memberStatuses} from './Membership'
 import {OTPCode,OTPSecurity,type SecurityGuard} from './OTP'
+import {StrategyModules} from './StrategyModules'
 import '../account.css'
 
 const emptyGuard:SecurityGuard={dirty:false,busy:false,locked:false}
@@ -44,10 +45,10 @@ export function AccountDrawer({onClose,onAuth,onSignedOut}:{onClose:()=>void;onA
  async function discard(){const next=confirm!;try{await guard.current.cancel?.();guard.current=emptyGuard;setConfirm(null);setWarning('');if(next==='close')onClose();else setTab(next)}catch{setConfirm(null);setWarning('無法取消驗證器變更，請稍後重試。')}}
  return createPortal(<div className="account-overlay" onPointerDown={e=>{if(e.target===e.currentTarget)void navigate('close')}}><div className="account-drawer" role="dialog" aria-modal="true" aria-labelledby="account-title" tabIndex={-1} ref={panel}>
   <header className="account-heading"><div><span className="eyebrow">個人資料與安全</span><h2 id="account-title">我的帳號</h2></div><button type="button" aria-label="關閉我的帳號" onClick={()=>navigate('close')}>✕</button></header>
-  <div className="account-tabs" role="tablist" aria-label="帳號分類">{[['profile','基本資料'],['password','修改密碼'],['otp','兩步驟驗證']].map(([key,label])=><button id={'account-tab-'+key} role="tab" aria-selected={tab===key} aria-controls="account-content" key={key} className={tab===key?'active':''} onClick={()=>key!==tab&&navigate(key)}>{label}</button>)}</div>
+  <div className="account-tabs" role="tablist" aria-label="帳號分類">{[['profile','基本資料'],['password','修改密碼'],['otp','兩步驟驗證'],['modules','功能模組']].map(([key,label])=><button id={'account-tab-'+key} role="tab" aria-selected={tab===key} aria-controls="account-content" key={key} className={tab===key?'active':''} onClick={()=>key!==tab&&navigate(key)}>{label}</button>)}</div>
   <div className="account-body" id="account-content" role="tabpanel" aria-labelledby={'account-tab-'+tab}>
    {warning&&<p className="notice" role="alert">{warning}</p>}
-   {tab==='profile'?<ProfileForm onAuth={onAuth} onGuard={updateGuard}/>:tab==='password'?<PasswordForm onSignedOut={onSignedOut} onGuard={updateGuard}/>:<OTPSecurity onAuth={onAuth} onGuard={updateGuard}/>}
+   {tab==='profile'?<ProfileForm onAuth={onAuth} onGuard={updateGuard}/>:tab==='modules'?<section className="account-section"><h3>策略優化模組</h3><StrategyModules/></section>:tab==='password'?<PasswordForm onSignedOut={onSignedOut} onGuard={updateGuard}/>:<OTPSecurity onAuth={onAuth} onGuard={updateGuard}/>}
   </div>
   {confirm&&<div className="account-confirm-backdrop"><section className="account-confirm" role="alertdialog" aria-modal="true" aria-labelledby="discard-title"><h3 id="discard-title">放棄尚未儲存的編輯？</h3><p>尚未送出的內容將清除；驗證器更換流程會取消。已寄出的 Email 驗證申請仍可稍後回來完成。</p><div className="form-actions"><button onClick={()=>{setConfirm(null);panel.current?.focus()}}>繼續編輯</button><button className="primary" onClick={discard}>確認放棄</button></div></section></div>}
  </div></div>,document.body)

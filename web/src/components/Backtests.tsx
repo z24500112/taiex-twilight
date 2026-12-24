@@ -11,6 +11,9 @@ import { FillProgress, jobStateText, waitingOnFills } from './JobFill'
 import { describe, groupRoot } from '../conditions'
 import { BacktestComments, BacktestShare, BacktestVersion, CommentCount, SharedBacktestList, commentsReadEvent } from './BacktestSharing'
 import { sharedTime } from './SharedItems'
+import { useModules } from '../modules'
+import { StrategyModulesButton } from './StrategyModules'
+import { ConditionAnalysis, OverallMetrics, overall, perDayText, type Focus } from './ConditionAnalysis'
 import './Backtests.css'
 
 const types: Row = { intraday: '當沖', short: '短線', swing: '波段' }
@@ -62,7 +65,7 @@ function Metric({ label, note, value, sub, kind = '' }: { label: string; note: s
  */
 export function Backtests({ initialID, reveal = false, onRevealed, openStock, onStrategy }: { initialID?: number; reveal?: boolean; onRevealed?: () => void; openStock: (symbol: string, date: string) => void; onStrategy: (id: number) => void }) {
   const [page, setPage] = useState(1), [selected, setSelected] = useState(initialID || 0), [compare, setCompare] = useState<number[]>([]), [comparisonRows, setComparisonRows] = useState<Row[]>([])
-  const list = useResource(`/backtests?page=${page}`, 8000)
+  const list = useResource(`/backtests?page=${page}`, 8000), byCondition = !!useModules().modules?.conditions
   // 我的回測 or 他人分享: what other members share, with their comments.
   const [tab, setTab] = useState<'mine' | 'shared'>('mine')
   const shared = useResource<{ items: Row[] }>('/shared/backtests', 60000)
@@ -91,7 +94,7 @@ export function Backtests({ initialID, reveal = false, onRevealed, openStock, on
         <button type="button" role="tab" aria-selected={tab === 'shared'} onClick={() => { setTab('shared'); void shared.reload() }}>
           他人分享{shared.data ? `（${shared.data.items.length}）` : ''}{sharedUnread > 0 && <b className="comment-unread">{sharedUnread}</b>}</button>
       </div>
-      <span>{tab === 'mine' ? '勾選最多4筆比較' : '其他會員打開分享的回測'}</span></div>
+      <span>{tab === 'mine' ? '勾選最多4筆比較' : '其他會員打開分享的回測'}</span><StrategyModulesButton /></div>
       {tab === 'shared' ? <SharedBacktestList list={shared} selected={selected} onSelect={setSelected} /> : <>
       <div className="table-scroll"><table className="research-table"><thead><tr><th>比較</th><th>策略／版本</th><th>類型／期間</th><th>狀態</th><th>進度</th><th>分享／留言</th></tr></thead>
         <tbody>{list.data?.items?.map((r: Row) => <tr key={r.id} aria-current={r.id === selected ? 'true' : undefined}>
@@ -105,12 +108,12 @@ export function Backtests({ initialID, reveal = false, onRevealed, openStock, on
       <div className="pagination"><button disabled={page <= 1} onClick={() => setPage(page - 1)}>上一頁</button><span>{page}／{list.data?.total_pages || 1}</span>
         <button disabled={page >= (list.data?.total_pages || 1)} onClick={() => setPage(page + 1)}>下一頁</button></div></>}</section>
     {comparisonRows.length > 0 && <section className="panel backtest-compare"><div className="panel-header"><h2>版本比較</h2></div><div className="table-scroll"><table>
-      <thead><tr><th>策略</th><th>期間</th><th>總報酬</th><th>同期加權</th><th>年化報酬</th><th>最大回落</th><th>夏普值</th><th>勝率</th><th>獲利因子</th><th>已平倉</th><th>完整性</th></tr></thead>
+      <thead><tr><th>策略</th><th>期間</th><th>總報酬</th><th>同期加權</th><th>年化報酬</th><th>最大回落</th><th>夏普值</th><th>勝率</th>{byCondition && <th>平均單日報酬</th>}<th>獲利因子</th><th>已平倉</th><th>完整性</th></tr></thead>
       <tbody>{comparisonRows.map(r => { const p = r.result?.performance || {}; const taiex = r.analysis?.benchmarks?.find((b: Row) => b.symbol === 'TAIEX')
         return <tr key={r.id}><td>{r.name} v{r.version}<small>#{r.id}</small></td><td>{r.start_date?.slice(0, 10)}～{r.end_date?.slice(0, 10)}</td>
           <td className={tint(p.total_return)}>{signed(p.total_return)}</td><td className={tint(taiex?.return)}>{signed(taiex?.return)}</td>
           <td className={tint(p.annual_return)}>{signed(p.annual_return)}</td><td className="down">{pct(p.max_drawdown)}</td><td>{fmt(p.sharpe, 2)}</td>
-          <td>{pct(p.win_rate)}</td><td>{fmt(p.profit_factor, 2)}</td><td>{fmt(p.closed_trades)}</td><td>{p.complete ? '完整' : '未完成／資料阻塞'}</td></tr> })}</tbody>
+          <td>{pct(p.win_rate)}</td>{byCondition && <td>{perDayText(overall(r.analysis)?.perDay ?? null)}</td>}<td>{fmt(p.profit_factor, 2)}</td><td>{fmt(p.closed_trades)}</td><td>{p.complete ? '完整' : '未完成／資料阻塞'}</td></tr> })}</tbody>
     </table></div></section>}
     {selected > 0 && <BacktestResult id={selected} reveal={reveal && selected === initialID} onRevealed={onRevealed} openStock={openStock} onStrategy={onStrategy} onShared={() => { void list.reload(); void shared.reload() }} />}
   </>
@@ -123,6 +126,9 @@ function BacktestResult({ id, reveal, onRevealed, openStock, onStrategy, onShare
   // The analysis reads every step: ask once the run has finished, and again only if it is still running.
   const analysis = useResource(detail.data?.result ? `/backtests/${id}/analysis` : null, done ? 0 : 8000, detail.data?.completed_at || '')
   const d = detail.data, perf = d?.result?.performance || {}, a: Row | undefined = analysis.data
+  // 條件分析 (a module): the trades of the row picked in it, for the details.
+  const byCondition = !!useModules().modules?.conditions, [focus, setFocus] = useState<Focus | null>(null)
+  useEffect(() => setFocus(null), [id, byCondition])
   const names = useMemo(() => {
     const out: Record<string, string> = {}
     for (const t of [...(a?.round_trips || []), ...(a?.open_positions || [])]) if (t.name) out[t.symbol] = t.name
@@ -196,12 +202,14 @@ function BacktestResult({ id, reveal, onRevealed, openStock, onStrategy, onShare
           sub={a && <>未實現 <span className={tint(unrealized)}>{money(unrealized)}</span> 元</>} />
         <Metric label="同期櫃買" note="櫃買含息報酬指數同期報酬與策略的超額報酬。" value={signed(tpex?.return)} kind={tint(tpex?.return)}
           sub={tpex?.excess != null ? <>超額 <span className={tint(tpex.excess)}>{signed(tpex.excess)}</span></> : '無報酬指數資料'} />
+        {byCondition && <OverallMetrics a={a} />}
       </div>
     </>}
     {analysis.error && <p className="notice error">{analysis.error}</p>}
     {a?.pool && <PoolSection id={id} pool={a.pool} />}
     {a && a.series?.length > 0 && <Charts a={a} />}
-    {d.result && <Details id={id} a={a} names={names} openStock={openStock} />}
+    {byCondition && a && d.result && <ConditionAnalysis key={id} id={id} a={a} onFocus={setFocus} />}
+    {d.result && <Details id={id} a={a} names={names} openStock={openStock} focus={focus} onFocus={setFocus} more={byCondition} />}
     <BacktestComments id={id} d={d} />
   </section>
 }
@@ -328,30 +336,41 @@ function Contributions({ gains, losses }: { gains: Row[]; losses: Row[] }) {
 
 const pageSize = 50
 
-function Details({ id, a, names, openStock }: { id: number; a?: Row; names: Record<string, string>; openStock: (symbol: string, date: string) => void }) {
-  const [tab, setTab] = useState('trips')
-  const tabs: [string, string][] = [['trips', `每趟交易${a ? `（${fmt(a.round_trips.length)}）` : ''}`], ['open', `期末持倉${a ? `（${fmt(a.open_positions.length)}）` : ''}`], ['trades', '逐筆買賣'], ['diagnostics', '未成交與診斷']]
+function Details({ id, a, names, openStock, focus, onFocus, more }: { id: number; a?: Row; names: Record<string, string>; openStock: (symbol: string, date: string) => void; focus: Focus | null; onFocus: (focus: Focus | null) => void; more: boolean }) {
+  const [tab, setTab] = useState('trips'), box = useRef<HTMLDivElement>(null)
+  // A row picked in 條件分析 leads to its trades: the closed ones, or the held when it has no other.
+  useEffect(() => {
+    if (!focus) return
+    setTab(focus.trips.size || !focus.opens.size ? 'trips' : 'open')
+    box.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }, [focus])
+  const trips = useMemo<Row[]>(() => focus ? (a?.round_trips || []).filter((_: Row, i: number) => focus.trips.has(i)) : a?.round_trips || [], [a, focus])
+  const held = useMemo<Row[]>(() => focus ? (a?.open_positions || []).filter((_: Row, i: number) => focus.opens.has(i)) : a?.open_positions || [], [a, focus])
+  const tabs: [string, string][] = [['trips', `每趟交易${a ? `（${fmt(trips.length)}）` : ''}`], ['open', `期末持倉${a ? `（${fmt(held.length)}）` : ''}`], ['trades', '逐筆買賣'], ['diagnostics', '未成交與診斷']]
   const stock = (symbol: string, key: string) => <button className="link-button" onClick={() => openStock(symbol, day(key))}>{symbol}<small>{names[symbol] || ''}</small></button>
-  return <div className="backtest-details">
+  return <div className="backtest-details" ref={box}>
+    {focus && <p className="backtest-focus" role="status"><span>只看：{focus.label}（已有結果 {fmt(focus.trips.size)} 筆{focus.opens.size > 0 && `、庫存 ${fmt(focus.opens.size)} 筆`}）</span><button type="button" onClick={() => onFocus(null)}>顯示全部交易</button></p>}
     <div className="research-tabs" role="tablist" aria-label="回測明細">{tabs.map(([k, v]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'active' : ''} onClick={() => setTab(k)}>{v}</button>)}</div>
-    {tab === 'trips' && (a ? <RoundTrips id={id} trips={a.round_trips} stock={stock} /> : <p role="status">載入分析…</p>)}
-    {tab === 'open' && (a ? <OpenPositions rows={a.open_positions} stock={stock} /> : <p role="status">載入分析…</p>)}
+    {tab === 'trips' && (a ? <RoundTrips id={id} trips={trips} stock={stock} more={more} /> : <p role="status">載入分析…</p>)}
+    {tab === 'open' && (a ? <OpenPositions rows={held} stock={stock} /> : <p role="status">載入分析…</p>)}
     {tab === 'trades' && <Trades id={id} stock={stock} />}
     {tab === 'diagnostics' && <Diagnostics id={id} summary={a?.diagnostics || []} stock={stock} />}
   </div>
 }
 
 type Sort = { key: string; desc: boolean }
-function RoundTrips({ id, trips, stock }: { id: number; trips: Row[]; stock: (symbol: string, key: string) => ReactNode }) {
+function RoundTrips({ id, trips, stock, more }: { id: number; trips: Row[]; stock: (symbol: string, key: string) => ReactNode; more: boolean }) {
   const [filter, setFilter] = useState(''), [sort, setSort] = useState<Sort>({ key: 'exit', desc: true }), [page, setPage] = useState(1), [open, setOpen] = useState('')
-  const [set, setSet] = useState('')
+  const [set, setSet] = useState(''), [reason, setReason] = useState('')
+  const reasons = useMemo(() => [...new Set(trips.map(t => t.reason as string))].sort(), [trips])
+  const why = reasons.includes(reason) ? reason : ''
   // A strategy with several condition sets names each trip's.
   const sets = useMemo(() => [...new Map(trips.filter(t => t.set_name).map(t => [t.set, t.set_name])).entries()].sort((a, b) => a[0] - b[0]), [trips])
   const rows = useMemo(() => {
-    const kept = trips.filter(t => (filter === 'win' ? t.profit > 0 : filter === 'loss' ? t.profit <= 0 : true) && (set === '' || String(t.set) === set))
+    const kept = trips.filter(t => (filter === 'win' ? t.profit > 0 : filter === 'loss' ? t.profit <= 0 : true) && (set === '' || String(t.set) === set) && (!why || t.reason === why))
     return [...kept].sort((x, y) => { const a = x[sort.key], b = y[sort.key]; const c = typeof a === 'number' ? a - b : String(a).localeCompare(String(b)); return sort.desc ? -c : c })
-  }, [trips, filter, sort, set])
-  useEffect(() => setPage(1), [filter, sort, set])
+  }, [trips, filter, sort, set, why])
+  useEffect(() => setPage(1), [trips, filter, sort, set, why])
   const pages = Math.max(1, Math.ceil(rows.length / pageSize))
   const head = (key: string, label: string) => <th aria-sort={sort.key === key ? (sort.desc ? 'descending' : 'ascending') : undefined}>
     <button className="sort-button" onClick={() => setSort({ key, desc: sort.key === key ? !sort.desc : true })}>{label}{sort.key === key ? (sort.desc ? ' ▼' : ' ▲') : ''}</button></th>
@@ -359,7 +378,8 @@ function RoundTrips({ id, trips, stock }: { id: number; trips: Row[]; stock: (sy
   return <>
     <div className="task-toolbar"><span className="small-note">共 {fmt(rows.length)} 趟</span>{[['', '全部'], ['win', '只看獲利'], ['loss', '只看虧損']].map(([k, v]) =>
       <button key={k} className={filter === k ? 'selected' : ''} aria-pressed={filter === k} onClick={() => setFilter(k)}>{v}</button>)}
-      {sets.length > 1 && <select aria-label="套別" value={set} onChange={e => setSet(e.target.value)}><option value="">全部套別</option>{sets.map(([k, v]) => <option key={k} value={String(k)}>{v}</option>)}</select>}</div>
+      {sets.length > 1 && <select aria-label="套別" value={set} onChange={e => setSet(e.target.value)}><option value="">全部套別</option>{sets.map(([k, v]) => <option key={k} value={String(k)}>{v}</option>)}</select>}
+      {more && reasons.length > 1 && <select aria-label="出場原因" value={why} onChange={e => setReason(e.target.value)}><option value="">全部出場原因</option>{reasons.map(r => <option key={r}>{r}</option>)}</select>}</div>
     <div className="table-scroll"><table className="backtest-trips"><thead><tr><th>股票</th>{head('entry', '進場')}{head('exit', '出場')}{head('held_days', '持有')}
       <th>進出價</th>{head('shares', '張數')}{head('return', '報酬率')}{head('profit', '損益')}{head('reason', '出場原因')}{sets.length > 1 && head('set', '套別')}<th aria-label="條件值" /></tr></thead>
       <tbody>{rows.slice((page - 1) * pageSize, page * pageSize).map(t => { const key = `${t.symbol}|${t.entry}`

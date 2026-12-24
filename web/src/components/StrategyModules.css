@@ -1,0 +1,15 @@
+.strategy-modules ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.strategy-modules label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.strategy-modules input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+.strategy-modules b { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.strategy-modules em { padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; font-style: normal; font-weight: 400; color: var(--muted); }
+.strategy-modules small { display: block; margin-top: 4px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.strategy-modules-entry { position: relative; }
+.strategy-modules-popup { position: absolute; z-index: 60; top: calc(100% + 6px); right: 0; width: min(420px, calc(100vw - 48px)); padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 36px var(--shade-00-a53); text-align: left; }
+.strategy-modules-popup h3 { margin: 0 0 6px; font-size: 15px; }
+.strategy-list .strategy-modules-entry { margin-top: 10px; }
+.strategy-list .strategy-modules-entry > button { width: 100%; }
+.strategy-list .strategy-modules-popup { left: 0; right: auto; }
+@media (max-width: 900px) {
+  .strategy-modules-popup, .strategy-list .strategy-modules-popup { position: fixed; top: 72px; left: auto; right: 12px; width: min(420px, calc(100vw - 80px)); max-height: calc(100vh - 90px); overflow: auto; }
+}

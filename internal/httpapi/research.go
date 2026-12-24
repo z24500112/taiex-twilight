@@ -414,6 +414,17 @@ func (s *Server) backtestResult(w http.ResponseWriter, r *http.Request) {
 		write(w, 200, analysis)
 		return
 	}
+	// 條件分析: how each entry stood to the entry conditions.
+	if section == "conditions" {
+		id, _ := strconv.ParseInt(rid, 10, 64)
+		analysis, err := research.AnalyzeConditions(r.Context(), s.S, id)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		write(w, 200, analysis)
+		return
+	}
 	// One trade, by its stock and time: a round trip's signal evidence.
 	if q := r.URL.Query(); section == "trades" && q.Get("symbol") != "" && q.Get("key") != "" {
 		data, err := s.S.JSON(r.Context(), `SELECT x FROM backtest_steps s CROSS JOIN LATERAL jsonb_array_elements(s.trades) WITH ORDINALITY a(x,n)
