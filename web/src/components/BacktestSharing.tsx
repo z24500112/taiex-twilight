@@ -6,6 +6,7 @@ import { describe, groupRoot, operandText } from '../conditions'
 import { riskConditions, riskText, setName } from './StrategySets'
 import { sharedTime } from './SharedItems'
 import './SharedItems.css'
+import { kindLabel } from '../strategy-rules'
 import './BacktestSharing.css'
 
 // A backtest's version, sharing and discussion: every backtest shows the
@@ -57,6 +58,7 @@ export function BacktestVersion({ id, d, onStrategy }: { id: number; d: Row; onS
           {v.type === 'intraday' && <> · {v.last_entry} 停止進場 · {v.flatten} 平倉</>}</dd></div>
         <div><dt>交易成本</dt><dd>雙邊手續費率 {pct(v.commission)} · 最低 {fmt(v.minimum_fee)} 元 · 單邊滑價 {pct(v.slippage)} · 成交量參與上限 {pct(v.participation)}</dd></div>
       </dl>
+      {v.combo && <p className="backtest-version-line"><span className="refine-tag">規則組合</span>{v.combo.name}：{(v.combo.rules || []).map((r: Row) => `${kindLabel(r.kind)}「${r.name}」第 ${r.version} 版`).join('、')}</p>}
       {v.screen?.definition?.condition && <p className="backtest-version-line"><span className="refine-tag">選股範本條件</span>{text(v.screen.definition.condition)}</p>}
       {sets.map((s, i) => <section className="backtest-version-set" key={i} aria-label={setName(s, i)}>
         <h4>{sets.length > 1 || s.name ? setName(s, i) : '進出場條件'}<small>{riskText(s, v)}</small></h4>

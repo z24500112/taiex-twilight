@@ -130,6 +130,9 @@ const exact = name => ({name, exact: true})
     await batch.locator('.condition-name button').first().click()
     await page.locator('.backtest-result').waitFor()
     assert.match(await page.locator('.backtest-head').innerText(), /驗收兩套回測/)
+    // The run says which combination it is, in the list and with its rules.
+    assert.match(await page.locator('.research-table tr[aria-current]').innerText(), /組合：均線多頭/)
+    assert.match(await page.locator('.backtest-version').innerText(), /規則組合\s*均線多頭：進場「均線多頭－進場」第 1 版/)
     // As the comparison's notification leads: the strategy, at its combinations.
     await page.evaluate(id => { sessionStorage.setItem('open-strategy', id); sessionStorage.setItem('open-combos', '1') }, String(strategy.id))
     await page.getByRole('button', exact('策略研究')).click()
