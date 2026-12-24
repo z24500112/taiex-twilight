@@ -94,6 +94,40 @@ pub const ARROW_PARAMS: &[&str] = &[
     "force_overlay",
 ];
 
+/// `fX`.
+pub const BAR_PARAMS: &[&str] = &[
+    "open",
+    "high",
+    "low",
+    "close",
+    "title",
+    "color",
+    "editable",
+    "show_last",
+    "display",
+    "format",
+    "precision",
+    "force_overlay",
+];
+
+/// `mX`.
+pub const CANDLE_PARAMS: &[&str] = &[
+    "open",
+    "high",
+    "low",
+    "close",
+    "title",
+    "color",
+    "wickcolor",
+    "editable",
+    "show_last",
+    "bordercolor",
+    "display",
+    "format",
+    "precision",
+    "force_overlay",
+];
+
 /// `uE`.
 pub const BGCOLOR_PARAMS: &[&str] = &[
     "color",
@@ -138,10 +172,12 @@ pub const ALERT_PARAMS: &[&str] = &["condition", "title", "message"];
 /// parameters they share have the same type).
 fn output_type(name: &str) -> Option<ArgType> {
     Some(match name {
-        "series" | "price" => ArgType::Series,
+        "series" | "price" | "open" | "high" | "low" | "close" => ArgType::Series,
         "title" | "style" | "location" | "text" | "size" | "display" | "format" | "char"
         | "linestyle" => ArgType::Str,
-        "color" | "textcolor" | "colorup" | "colordown" => ArgType::Color,
+        "color" | "textcolor" | "colorup" | "colordown" | "wickcolor" | "bordercolor" => {
+            ArgType::Color
+        }
         "offset" | "show_last" | "precision" | "minheight" | "maxheight" | "linewidth"
         | "histbase" => ArgType::Number,
         "editable" | "force_overlay" | "fillgaps" | "trackprice" | "join" => ArgType::Boolean,
@@ -412,6 +448,51 @@ pub fn plotarrow(state: &mut State, site: &CallSite, args: &[Value]) -> Result<V
             time,
             value,
             options,
+        },
+    );
+    Ok(Value::Undef)
+}
+
+/// `plotbar(...)`: the point's value is `[open, high, low, close]` (na for one
+/// that did not bind), its options the colour.
+pub fn plotbar(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
+    candles(state, site, args, PlotKind::Bars, BAR_PARAMS, &["color"])
+}
+
+/// `plotcandle(...)`: the same with the colours of the wick and the border.
+pub fn plotcandle(state: &mut State, site: &CallSite, args: &[Value]) -> Result<Value, RunError> {
+    let colors = &["color", "wickcolor", "bordercolor"];
+    candles(state, site, args, PlotKind::Candles, CANDLE_PARAMS, colors)
+}
+
+fn candles(
+    state: &mut State,
+    site: &CallSite,
+    args: &[Value],
+    kind: PlotKind,
+    params: &'static [&'static str],
+    colors: &[&'static str],
+) -> Result<Value, RunError> {
+    let b = bind(&[params], output_type, &site.params, args, Passing::Dollar);
+    let title = bound_title(&b);
+    let prices = ["open", "high", "low", "close"];
+    let candle = prices.map(|n| b.get(n).cloned().unwrap_or(Value::NA));
+    let options = colors.iter().map(|n| (*n, b.value(n))).collect();
+    let key = resolve_key(state, &title, &site.id);
+    let time = state.time();
+    record(
+        state,
+        key,
+        title,
+        site,
+        || {
+            let others = b.without(&["open", "high", "low", "close", "title"]);
+            (kind, others)
+        },
+        PlotPoint {
+            time,
+            value: Value::Tuple(Rc::from(candle)),
+            options: PointOptions::Fields(options),
         },
     );
     Ok(Value::Undef)

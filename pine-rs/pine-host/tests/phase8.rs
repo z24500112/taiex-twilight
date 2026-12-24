@@ -157,7 +157,10 @@ fn refused_with_a_position() {
             "x = close[1]\nclose = 5\nplot(x)",
             "\"close\" with another meaning beside it at 3:5",
         ),
-        ("plotcandle(open, high, low, close)", "plotcandle() at 3:1"),
+        (
+            "plot(request.earnings(syminfo.tickerid))",
+            "request.earnings() at 3:6",
+        ),
     ] {
         assert_eq!(refused(body), format!("not supported yet: {message}"));
     }

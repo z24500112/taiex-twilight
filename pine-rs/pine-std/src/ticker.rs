@@ -583,6 +583,18 @@ fn number(args: &[Value], i: usize) -> f64 {
     string_to_number(&text(args, i))
 }
 
+/// `syminfo.prefix(symbol)` and `syminfo.ticker(symbol)` (`RE`): the parts of a
+/// ticker before and after its first colon, both empty without one.
+pub fn part(args: &[Value], after: bool) -> Result {
+    let missing = args.first().is_none_or(Value::is_missing);
+    let ticker = match missing {
+        true => String::new(),
+        false => symbol_and_chart(&text(args, 0))?.0,
+    };
+    let parts = ticker.split_once(':').unwrap_or(("", ""));
+    Ok(Value::str(if after { parts.1 } else { parts.0 }))
+}
+
 fn done(ticker: Result<String>) -> Result {
     ticker.map(|t| Value::str(&t))
 }

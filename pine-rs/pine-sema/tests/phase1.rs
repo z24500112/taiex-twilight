@@ -114,12 +114,8 @@ fn constant_checks() {
 #[test]
 fn later_features_are_refused_with_a_position() {
     for (body, feature) in [
-        (
-            "m = matrix.new<float>(2, 2)\nx = m.pinv()\nplot(1)",
-            "the matrix method pinv() at 4:5",
-        ),
         ("if close > open\n    plot(1)", "plot() in a block at 4:5"),
-        ("line.new(1, 2, 3, 4)", "line.new() at 3:1"),
+        ("strategy.entry(1, 2)", "strategy.entry() at 3:1"),
     ] {
         let err = compile(&format!("//@version=6\nindicator(\"T\")\n{body}\n")).unwrap_err();
         assert!(err.is_unsupported(), "{body}: {err}");

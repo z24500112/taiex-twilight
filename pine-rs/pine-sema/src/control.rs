@@ -74,7 +74,10 @@ pub(crate) enum LoopUse {
     Value,
     /// A `var` declaration's.
     Var,
-    /// An assignment's (`x := for …`): its `__result` is registered as a
+    /// An assignment's (`x := for …`): the transformer leaves an IIFE with a
+    /// loop to its ordinary walk, so that the loop's variables are slots
+    /// (`$.let.for1_q`) and names are unwrapped (§4 T179). Its `__result` is
+    /// registered as a
     /// variable of the scope, which the values of later loops there use too,
     /// without starting it at NaN (§4 T144).
     Assigned,
@@ -113,6 +116,23 @@ impl Lowering {
         tails: &mut Tails,
         body: &mut Body,
     ) -> Result<(), CompileError> {
+        // A loop at the end gives its value through a variable.
+        let taken_apart;
+        let mut stmts = stmts;
+        if !matches!(tail, Tail::None | Tail::VarLoop(_))
+            && stmts.last().is_some_and(crate::trailing::is_loop)
+        {
+            if crate::trailing::assigns_member(stmts) {
+                return Err(unsupported(
+                    "an assignment to a field as a loop's value",
+                    stmts[stmts.len() - 1].start,
+                ));
+            }
+            if let Some(valued) = crate::trailing::valued(stmts, &mut self.funcs.loop_values) {
+                taken_apart = valued;
+                stmts = &taken_apart;
+            }
+        }
         for (i, stmt) in stmts.iter().enumerate() {
             let last = i + 1 == stmts.len();
             if !last || tail == Tail::None {
@@ -167,9 +187,9 @@ impl Lowering {
             }
             if let Tail::LoopValue(lv) = tail {
                 let value = match &stmt.kind {
-                    AstStmt::Expr(e) if self.void_label_call(e) => self
+                    AstStmt::Expr(e) if self.void_drawing_call(e) => self
                         .void_tail(e, stmt.line, tails, body)?
-                        .expect("a label call"),
+                        .expect("a drawing's call"),
                     AstStmt::Expr(e) => {
                         let v = self.value(e, Cx::STATEMENT, false)?;
                         if v.raw {
@@ -218,6 +238,11 @@ impl Lowering {
                         self.finish(kind, stmt.line, body);
                         continue;
                     }
+                    // A loop in it that gives nothing.
+                    _ if crate::trailing::is_loop(stmt) => {
+                        self.statement(stmt, body)?;
+                        continue;
+                    }
                     _ => {
                         return Err(unsupported(
                             "this statement ending a loop of a function",
@@ -252,11 +277,12 @@ impl Lowering {
             }
             match &stmt.kind {
                 AstStmt::Expr(e)
-                    if matches!(tail, Tail::Return | Tail::Discard) && self.void_label_call(e) =>
+                    if matches!(tail, Tail::Return | Tail::Discard)
+                        && self.void_drawing_call(e) =>
                 {
                     let nothing = self
                         .void_tail(e, stmt.line, tails, body)?
-                        .expect("a label call");
+                        .expect("a drawing's call");
                     self.finish(StmtKind::Return(nothing), stmt.line, body);
                 }
                 AstStmt::Expr(e) => {
@@ -350,13 +376,6 @@ impl Lowering {
                 AstStmt::VarDecl(_) | AstStmt::Tuple(_) | AstStmt::Sequence(_) => {
                     return Err(unsupported(
                         "a declaration as the value of an if/switch",
-                        stmt.start,
-                    ))
-                }
-                // `_valueOfTrailingLoop` rewrites a trailing loop.
-                AstStmt::ForRange(_) | AstStmt::ForIn(_) | AstStmt::While(_) => {
-                    return Err(unsupported(
-                        "a loop as the value of an if/switch",
                         stmt.start,
                     ))
                 }
@@ -868,6 +887,7 @@ impl Lowering {
                             d.pos,
                         ));
                     }
+                    me.no_bare_series(d)?;
                     let (e, _) = me.expr(&reassociate(d), Cx::STATEMENT)?;
                     Some((me.new_local(""), e))
                 }
@@ -885,6 +905,7 @@ impl Lowering {
                         t.pos,
                     ));
                 }
+                me.no_bare_series(t)?;
                 let (e, ty) = me.expr(&reassociate(t), Cx::STATEMENT)?;
                 if discriminant.is_none() && !me.conditional(ty, t) {
                     return Err(unsupported(format!("a {} switch arm", ty.name()), t.pos));
@@ -1027,17 +1048,6 @@ impl Lowering {
                     Pos { line, column: 1 },
                 ));
             }
-        }
-        if sw.cases.iter().any(|c| {
-            matches!(
-                c.body.last().map(|s| &s.kind),
-                Some(AstStmt::ForRange(_) | AstStmt::ForIn(_) | AstStmt::While(_))
-            )
-        }) {
-            return Err(unsupported(
-                "a loop as the last statement of a switch arm",
-                Pos { line, column: 1 },
-            ));
         }
         let mut records = Vec::new();
         let kind = self.switch_chain(&sw.cases, &mut records, true, line)?;
@@ -1185,7 +1195,7 @@ impl Lowering {
                 return Err(unsupported("na() in a for loop header", e.pos));
             }
             let saved = std::mem::replace(&mut me.no_records, true);
-            let r = me.expr(&reassociate(e), Cx::HEADER);
+            let r = me.expr(&reassociate(e), Cx::BOUND);
             me.no_records = saved;
             let (e2, ty) = r?;
             if !ty.is_numeric() {
@@ -1208,6 +1218,8 @@ impl Lowering {
             });
             found
         });
+        // `let i = a`: the counter itself starts as the series.
+        self.no_bare_series(&f.from)?;
         let (from, from_ty) = header(self, &f.from)?;
         let (to, _) = header(self, &f.to)?;
         let (step, step_ty) = match &f.step {
@@ -1271,7 +1283,7 @@ impl Lowering {
     ) -> Result<StmtKind, CompileError> {
         let saved = std::mem::replace(&mut self.no_records, true);
         let outer = std::mem::replace(&mut self.loop_test, true);
-        let test = self.condition(&w.test, Cx::HEADER);
+        let test = self.condition(&w.test, Cx::WHILE);
         self.loop_test = outer;
         self.no_records = saved;
         let test = test?;
@@ -1324,6 +1336,10 @@ impl Lowering {
             LoopUse::Value => self.scopes.iter().rev().find_map(|s| s.loop_result),
         };
         let mut tails = Tails::default();
+        let storage = match used {
+            LoopUse::Assigned => Storage::Slot,
+            _ => Storage::Local,
+        };
         let body = self.iife(Storage::Local, |me| {
             let result = me.new_local("__result");
             let mut body = Body::default();
@@ -1356,7 +1372,7 @@ impl Lowering {
                     let last = i + 1 == stmts.len();
                     match (&stmt.kind, last) {
                         (AstStmt::Expr(e), true) => {
-                            let v = me.value(e, Cx::STATEMENT, true)?;
+                            let v = me.value(e, Cx::STATEMENT, storage == Storage::Local)?;
                             tails.types.push(v.ty);
                             tails.raw |= v.raw;
                             me.finish(store(v.expr), stmt.line, out);
@@ -1381,9 +1397,9 @@ impl Lowering {
                 Ok(())
             };
             let kind = match &node.kind {
-                ExprKind::ForRange(f) => me.for_loop(f, Storage::Local, &mut lower_body)?,
-                ExprKind::While(w) => me.while_loop(w, Storage::Local, &mut lower_body)?,
-                ExprKind::ForIn(f) => me.for_in(f, Storage::Local, &mut lower_body)?,
+                ExprKind::ForRange(f) => me.for_loop(f, storage, &mut lower_body)?,
+                ExprKind::While(w) => me.while_loop(w, storage, &mut lower_body)?,
+                ExprKind::ForIn(f) => me.for_in(f, storage, &mut lower_body)?,
                 _ => unreachable!("a loop"),
             };
             me.finish(kind, node.pos.line, &mut body);

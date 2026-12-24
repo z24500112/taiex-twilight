@@ -21,6 +21,7 @@ use pine_vm::ir::CallSite;
 use pine_vm::object::{ElemKind, Object, PineArray, PineMatrix};
 use pine_vm::{RunError, State, Value};
 
+use crate::eigen;
 use crate::string::SIZE_LIMIT;
 
 type Result = std::result::Result<Value, RunError>;
@@ -327,7 +328,7 @@ fn line_values(v: &Value) -> Option<Vec<Value>> {
     match v {
         Value::Undef => None,
         Value::Obj(o) => match &*o.borrow() {
-            Object::Array(a) => Some(a.items.clone()),
+            Object::Array(a) => Some(a.elements().into_owned()),
             _ => Some(vec![v.clone()]),
         },
         v if !v.truthy() => Some(Vec::new()),
@@ -339,7 +340,7 @@ fn line_values(v: &Value) -> Option<Vec<Value>> {
 fn insert_check(
     at: &Value,
     count: usize,
-    values: &[Value],
+    (line, values): (&Value, &[Value]),
     expected: usize,
     explicit: bool,
     size: f64,
@@ -352,6 +353,11 @@ fn insert_check(
             "Index {} is out of bounds. Insertion requires 0 <= index <= {count}.",
             key(at)
         )));
+    }
+    if let Value::Obj(o) = line {
+        if let Object::Array(a) = &*o.borrow() {
+            a.whole()?;
+        }
     }
     if explicit && expected != 0 && values.len() != expected {
         return Err(plain(format!(
@@ -377,7 +383,14 @@ pub fn add_row(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
             r.clone()
         };
         let expected = if rows > 0 { a } else { 0 };
-        let at = insert_check(&at, rows, &s, expected, explicit, ((rows + 1) * a) as f64)?;
+        let at = insert_check(
+            &at,
+            rows,
+            (&values, &s),
+            expected,
+            explicit,
+            ((rows + 1) * a) as f64,
+        )?;
         let line: Vec<Value> = (0..a)
             .map(|c| s.get(c).cloned().unwrap_or(Value::NA))
             .collect();
@@ -400,7 +413,7 @@ pub fn add_col(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
             } else {
                 c.clone()
             };
-            insert_check(&at, 0, &s, 0, explicit, s.len() as f64)?;
+            insert_check(&at, 0, (&values, &s), 0, explicit, s.len() as f64)?;
             for v in s {
                 m.rows.push(vec![v]);
             }
@@ -412,7 +425,14 @@ pub fn add_col(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
         } else {
             c.clone()
         };
-        let at = insert_check(&at, a, &s, rows, explicit, (rows * (a + 1)) as f64)?;
+        let at = insert_check(
+            &at,
+            a,
+            (&values, &s),
+            rows,
+            explicit,
+            (rows * (a + 1)) as f64,
+        )?;
         for (l, line) in m.rows.iter_mut().enumerate() {
             line.insert(at, s.get(l).cloned().unwrap_or(Value::NA));
         }
@@ -1108,14 +1128,16 @@ pub fn mult(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
         }
         if let Value::Obj(o) = &other {
             if let Object::Array(arr) = &*o.borrow() {
-                if i != arr.items.len() {
+                arr.whole()?;
+                let elements = arr.elements();
+                if i != elements.len() {
                     return Err(mismatch());
                 }
                 let items: Vec<Value> = (0..n)
                     .map(|r| {
                         let mut l = 0.0;
                         for c in 0..i {
-                            l += x[r][c] * num(&arr.items[c]);
+                            l += x[r][c] * num(&elements[c]);
                         }
                         Value::Num(l)
                     })
@@ -1249,6 +1271,48 @@ pub fn inv(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
         let out =
             inverse(&g).unwrap_or_else(|| g.iter().map(|row| vec![f64::NAN; row.len()]).collect());
         Ok(from_grid(out).into_value())
+    })
+}
+
+/// Why a decomposition gives nothing.
+fn failed(site: &CallSite, failure: eigen::Failure) -> RunError {
+    RunError::new(match failure {
+        eigen::Failure::Diverges => "matrix eigenvalue decomposition did not converge.".to_string(),
+        eigen::Failure::Endless => format!(
+            "not supported yet: {}() of this matrix at {}:0",
+            site.name, site.line
+        ),
+    })
+}
+
+/// `eigenvalues()`: an empty array for a matrix that is not square.
+pub fn eigenvalues(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
+    with_matrix(state, site, &arg(args, 0), |m| {
+        let values = match m.rows.len() == m.columns() {
+            true => eigen::eigen(&grid(m)).map_err(|e| failed(site, e))?.0,
+            false => Vec::new(),
+        };
+        let values = values.into_iter().map(Value::Num).collect();
+        Ok(PineArray::new(values, ElemKind::Float).into_value())
+    })
+}
+
+/// `eigenvectors()`: by columns; an empty matrix for one that is not square.
+pub fn eigenvectors(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
+    with_matrix(state, site, &arg(args, 0), |m| {
+        let vectors = match m.rows.len() == m.columns() {
+            true => eigen::eigen(&grid(m)).map_err(|e| failed(site, e))?.1,
+            false => Vec::new(),
+        };
+        Ok(from_grid(vectors).into_value())
+    })
+}
+
+/// `pinv()`: the pseudo-inverse.
+pub fn pinv(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
+    with_matrix(state, site, &arg(args, 0), |m| {
+        let inverse = eigen::pseudo_inverse(&grid(m), inverse).map_err(|e| failed(site, e))?;
+        Ok(from_grid(inverse).into_value())
     })
 }
 

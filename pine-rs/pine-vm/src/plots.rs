@@ -29,6 +29,10 @@ pub enum PlotKind {
     Background,
     /// `barcolor()` (`"barcolor"`).
     Bar,
+    /// `plotbar()` (`"bar"`): the value is `[open, high, low, close]`.
+    Bars,
+    /// `plotcandle()` (`"candle"`).
+    Candles,
     /// `hline()` (`"hline"`, recorded by `plot.any`).
     Hline,
     /// `fill()` (`"fill"`).
@@ -126,6 +130,8 @@ impl PlotEntry {
             PlotKind::Char => Some("char"),
             PlotKind::Background => Some("background"),
             PlotKind::Bar => Some("barcolor"),
+            PlotKind::Bars => Some("bar"),
+            PlotKind::Candles => Some("candle"),
             PlotKind::Hline => Some("hline"),
             PlotKind::Fill => Some("fill"),
         }

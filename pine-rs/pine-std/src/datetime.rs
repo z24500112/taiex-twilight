@@ -5,12 +5,12 @@
 //! `SimpleDateFormat` pattern over the proleptic Gregorian calendar, in a
 //! time zone given in UTC/GMT notation or by IANA name.
 //!
-//! The zones the bundle resolves with `Intl` are modelled for
-//! `Asia/Taipei` only, at the times its offset is +08:00 without doubt
-//! (1970-01-01, where a na time lands, and from 1980 on); any other IANA
-//! zone, or another time, is "not supported yet" (the compiler refuses a
-//! literal one).
+//! The bundle asks `Intl` for the offset of an IANA zone: here the tables of
+//! [`pine_vm::calendar`], from 1900 (the bundle has a rule of its own for the
+//! times before) to 2040. What a zone is called at a time (`z`) only for the
+//! zones of [`CALLED`], from 2000 on. The rest is "not supported yet".
 
+use pine_vm::calendar;
 use pine_vm::ir::CallSite;
 use pine_vm::value::JsStr;
 use pine_vm::{RunError, State, Value};
@@ -22,8 +22,33 @@ type Result = std::result::Result<Value, RunError>;
 const DAY: f64 = 86_400_000.0;
 /// `oT`: the first Gregorian day (1582-10-15) in days since the epoch.
 const GREGORIAN: f64 = -141_427.0;
-/// 1980-01-01T00:00:00Z: Taiwan has kept +08:00 without daylight time since.
-const TAIPEI_SINCE: f64 = 315_532_800_000.0;
+/// `sd`: 1900-01-01, before which a zone keeps its first standard time.
+const ZONES_SINCE: f64 = -2_208_988_800_000.0;
+/// 1967-01-01, before which `EST5EDT` and its like have rules of their own.
+const POSIX_SINCE: f64 = -94_694_400_000.0;
+/// 2000-01-01: since then the zones of [`CALLED`] have daylight time exactly
+/// when their offset is not the standard one.
+const CALLED_SINCE: f64 = 946_684_800_000.0;
+
+/// `RQ` of the bundle for the zones people write: the standard offset in
+/// minutes, the short and long names, those of daylight time.
+#[rustfmt::skip]
+const CALLED: &[(&str, f64, [&str; 4])] = &[
+    ("America/New_York America/Toronto US/Eastern", -300.0, ["EST", "Eastern Standard Time", "EDT", "Eastern Daylight Time"]),
+    ("America/Chicago US/Central", -360.0, ["CST", "Central Standard Time", "CDT", "Central Daylight Time"]),
+    ("America/Denver US/Mountain", -420.0, ["MST", "Mountain Standard Time", "MDT", "Mountain Daylight Time"]),
+    ("America/Los_Angeles America/Vancouver US/Pacific", -480.0, ["PST", "Pacific Standard Time", "PDT", "Pacific Daylight Time"]),
+    ("Europe/London", 0.0, ["GMT", "Greenwich Mean Time", "BST", "British Summer Time"]),
+    ("Europe/Paris Europe/Berlin Europe/Zurich Europe/Madrid Europe/Amsterdam Europe/Brussels Europe/Rome", 60.0, ["CET", "Central European Standard Time", "CEST", "Central European Summer Time"]),
+    ("Asia/Taipei", 480.0, ["CST", "Taipei Standard Time", "CDT", "Taipei Daylight Time"]),
+    ("Asia/Shanghai", 480.0, ["CST", "China Standard Time", "CDT", "China Daylight Time"]),
+    ("Asia/Hong_Kong", 480.0, ["HKT", "Hong Kong Standard Time", "HKST", "Hong Kong Summer Time"]),
+    ("Asia/Singapore", 480.0, ["SGT", "Singapore Standard Time", "SGST", "Singapore Summer Time"]),
+    ("Asia/Tokyo", 540.0, ["JST", "Japan Standard Time", "JDT", "Japan Daylight Time"]),
+    ("Asia/Seoul", 540.0, ["KST", "Korean Standard Time", "KDT", "Korean Daylight Time"]),
+    ("Asia/Kolkata", 330.0, ["IST", "India Standard Time", "IDT", "India Daylight Time"]),
+    ("Australia/Sydney", 600.0, ["AEST", "Australian Eastern Standard Time", "AEDT", "Australian Eastern Daylight Time"]),
+];
 const LETTERS: &str = "GyMdkHmsSEDFwWahKzZYuXL";
 const DEFAULT_FORMAT: &str = "yyyy-MM-dd'T'HH:mm:ssZ";
 const MONTHS: [&str; 12] = [
@@ -55,8 +80,43 @@ const DAYS: [&str; 7] = [
 pub enum Zone {
     /// A fixed offset (ms) and its short and long names.
     Fixed { ms: f64, names: [String; 2] },
-    /// `Asia/Taipei` (`CST`, `Taipei Standard Time`).
-    Taipei,
+    /// An IANA zone, by the name written.
+    Named(calendar::Zone, String),
+}
+
+impl Zone {
+    /// The offset at a time (milliseconds), where it is known.
+    fn offset(&self, time: f64) -> Option<f64> {
+        let (zone, name) = match self {
+            Zone::Fixed { ms, .. } => return Some(*ms),
+            Zone::Named(zone, name) => (*zone, name.as_str()),
+        };
+        let since = match name {
+            "EST5EDT" | "CST6CDT" | "MST7MDT" | "PST8PDT" => POSIX_SINCE,
+            _ => ZONES_SINCE,
+        };
+        if time < since {
+            return None;
+        }
+        calendar::offset(zone, time)
+    }
+
+    /// What it is called at a time, in short or in full.
+    fn called(&self, time: f64, offset: f64, full: bool) -> Option<&str> {
+        let name = match self {
+            Zone::Fixed { names, .. } => return Some(&names[usize::from(full)]),
+            Zone::Named(_, name) => name,
+        };
+        let (_, standard, names) = CALLED
+            .iter()
+            .find(|(zones, ..)| zones.split(' ').any(|z| z == name))?;
+        // A na time is 1970.
+        if time < CALLED_SINCE && !(time == 0.0 && name == "Asia/Taipei") {
+            return None;
+        }
+        let daylight = offset != standard * 60_000.0;
+        Some(names[2 * usize::from(daylight) + usize::from(full)])
+    }
 }
 
 /// The outcome of resolving a zone name.
@@ -65,7 +125,7 @@ pub enum Resolved {
     Zone(Zone),
     /// `lT` gives null: the bundle's `Incorrect \`timezone\`` error.
     Invalid,
-    /// A name the bundle may resolve through `Intl`: not modelled.
+    /// A name the bundle resolves through `Intl`: not modelled.
     Unsupported,
 }
 
@@ -123,22 +183,44 @@ pub fn resolve(name: &str) -> Resolved {
             names: gmt(),
         });
     }
-    if e == "Asia/Taipei" {
-        return Resolved::Zone(Zone::Taipei);
+    match e.as_str() {
+        "Asia/Taipei" => return Resolved::Zone(Zone::Named(calendar::Zone::Taipei, e)),
+        "Etc/UTC" => {
+            return Resolved::Zone(Zone::Fixed {
+                ms: 0.0,
+                names: ["UTC".to_string(), "Coordinated Universal Time".to_string()],
+            })
+        }
+        "Etc/GMT" => {
+            return Resolved::Zone(Zone::Fixed {
+                ms: 0.0,
+                names: gmt(),
+            })
+        }
+        // `Intl` knows these, the bundle's list does not.
+        "EST" | "HST" | "MST" | "ROC" => return Resolved::Invalid,
+        // Of the bundle's list, and not of `zones.txt`.
+        "America/Argentina/Catamarca"
+        | "America/Argentina/ComodRivadavia"
+        | "America/Argentina/Cordoba"
+        | "America/Argentina/Jujuy"
+        | "America/Argentina/Mendoza"
+        | "America/Coyhaique"
+        | "Asia/Choibalsan" => return Resolved::Unsupported,
+        _ => {}
+    }
+    if let Some(zone) = calendar::exactly(&e) {
+        return Resolved::Zone(Zone::Named(zone, e));
     }
     // `bQ`: `(GMT|UT)[+-]` then `h`, `hh`, `h:mm`, `hhmm`, `hh:mm:ss` or
     // `hhmmss`.
     let rest = e.strip_prefix("GMT").or_else(|| e.strip_prefix("UT"));
     let Some(rest) = rest else {
-        return if e.is_empty() || !e.contains(|c: char| c.is_ascii_alphabetic()) {
-            Resolved::Invalid
-        } else {
-            Resolved::Unsupported
-        };
+        return Resolved::Invalid;
     };
     let (sign, digits) = match rest.chars().next() {
         Some(c @ ('+' | '-')) => (c, &rest[1..]),
-        _ => return Resolved::Unsupported,
+        _ => return Resolved::Invalid,
     };
     let all_digits = |s: &str| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit());
     let num = |s: &str| s.parse::<f64>().unwrap_or(0.0);
@@ -167,9 +249,8 @@ pub fn resolve(name: &str) -> Resolved {
             _ => None,
         }
     };
-    // Not the notation: perhaps a name of the zone table (`Etc/...`).
     let Some((i, s, a)) = parts else {
-        return Resolved::Unsupported;
+        return Resolved::Invalid;
     };
     let o = i * 3600.0 + s * 60.0 + a;
     if s > 59.0 || a > 59.0 || o > 18.0 * 3600.0 {
@@ -277,18 +358,7 @@ fn civil_from_days(t: f64) -> (f64, f64, f64) {
 /// `R_(time, pattern, zone)` once the pattern and the zone are known.
 fn render(t: f64, parts: &[Part], zone: &Zone) -> Option<String> {
     let s = t.floor();
-    let (offset, names) = match zone {
-        Zone::Fixed { ms, names } => (*ms, names.clone()),
-        Zone::Taipei => {
-            if !(s == 0.0 || s >= TAIPEI_SINCE) || s > 8.64e15 {
-                return None;
-            }
-            (
-                28_800_000.0,
-                ["CST".to_string(), "Taipei Standard Time".to_string()],
-            )
-        }
-    };
+    let offset = zone.offset(s)?;
     let l = s + offset;
     let c = (l / DAY).floor();
     if c < GREGORIAN || !c.is_finite() {
@@ -369,7 +439,7 @@ fn render(t: f64, parts: &[Part], zone: &Zone) -> Option<String> {
             'm' => out.push_str(&ri((u / 60_000.0).floor() % 60.0, b)),
             's' => out.push_str(&ri((u / 1000.0).floor() % 60.0, b)),
             'S' => out.push_str(&ri(u % 1000.0, b)),
-            'z' => out.push_str(&names[usize::from(b >= 4)]),
+            'z' => out.push_str(zone.called(s, offset, b >= 4)?),
             'Z' | 'X' => {
                 let a = (offset / 60_000.0).trunc();
                 if x == 'X' && a == 0.0 {
@@ -496,6 +566,26 @@ mod tests {
     }
 
     #[test]
+    fn named_zones() {
+        let t = 1_767_574_800_000.0;
+        let summer = t + 182.0 * DAY;
+        assert_eq!(
+            fmt(t, "yyyy-MM-dd HH:mm z Z", "America/New_York"),
+            "2026-01-04 20:00 EST -0500"
+        );
+        assert_eq!(
+            fmt(summer, "HH:mm zzzz X", "Europe/London"),
+            "02:00 British Summer Time +01"
+        );
+        assert_eq!(fmt(t, "HH:mm XXX", "Asia/Kathmandu"), "06:45 +05:45");
+        let Resolved::Zone(zone) = resolve("Asia/Kathmandu") else {
+            panic!("a zone")
+        };
+        assert_eq!(render(t, &parse("z").expect("pattern"), &zone), None);
+        assert_eq!(render(-3e12, &parse("yyyy").expect("pattern"), &zone), None);
+    }
+
+    #[test]
     fn beyond_a_date() {
         let parts = parse("yyyy-MM-dd").expect("pattern");
         let utc = Zone::Fixed {
@@ -510,7 +600,10 @@ mod tests {
     fn zones() {
         assert_eq!(resolve("UTC+25"), Resolved::Invalid);
         assert_eq!(resolve(""), Resolved::Invalid);
-        assert_eq!(resolve("America/New_York"), Resolved::Unsupported);
+        assert_eq!(resolve("America/Nowhere"), Resolved::Invalid);
+        assert_eq!(resolve("asia/taipei"), Resolved::Invalid);
+        assert_eq!(resolve("America/Coyhaique"), Resolved::Unsupported);
+        assert_eq!(resolve("EST"), Resolved::Invalid);
         assert!(matches!(resolve("UTC+0"), Resolved::Zone(Zone::Fixed { ms, .. }) if ms == 0.0));
         assert!(parse("yyyy-MM-dd 'at' HH").is_some());
         assert!(parse("yyyy 'open").is_none());

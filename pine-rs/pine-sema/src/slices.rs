@@ -43,10 +43,12 @@ use pine_vm::ir::{
     Body, Capture, Expr, Function, Offset, Operand, Plan, Program, RequestOption, RequestPlace,
     RequestSite, Setting, SliceKind, SlotId, Step, Stmt, StmtKind, TaSource, DYNAMIC_HISTORY,
 };
+use pine_vm::object::POINT;
 use pine_vm::{BuiltinSeries, Value};
 
 use crate::cut;
 use crate::dead::{self, Mode};
+use crate::drawings::{draws, is_of_drawing};
 use crate::fallible::{is_output, Facts};
 use crate::irwalk::{self, Renumber};
 use crate::lower::unsupported;
@@ -87,8 +89,7 @@ pub fn check(program: &Program) -> Result<(), CompileError> {
     let reach = Reach::of(program, None);
     let draws = |e: &Expr| match e {
         Expr::Call { site, .. } | Expr::Method { site, .. } => {
-            let name = &program.sites[*site as usize].name;
-            name.starts_with("label") || name.starts_with("table")
+            is_of_drawing(&program.sites[*site as usize].name)
         }
         _ => false,
     };
@@ -142,14 +143,6 @@ pub fn unseen(program: &Program) -> Result<(), CompileError> {
         )),
         false => Ok(()),
     }
-}
-
-/// A function that makes, changes or deletes a drawing.
-fn draws(name: &str) -> bool {
-    name.starts_with("table.")
-        || name
-            .strip_prefix("label.")
-            .is_some_and(|m| matches!(m, "new" | "copy" | "delete") || m.starts_with("set_"))
 }
 
 /// Every expression of a program.
@@ -497,9 +490,11 @@ pub fn words(body: &[ast::Stmt]) -> HashSet<String> {
                     out.extend(own(name));
                     own(name).is_some()
                 }
-                ExprKind::Member { object, .. } => match &object.pinets_node().kind {
-                    ExprKind::Ident { name, .. } => NAMESPACES.contains(&name.as_str()),
-                    _ => false,
+                // The names of a drawing's method are written too
+                // (`l.set_x1({x: 5})`), not those of a method of the script.
+                ExprKind::Member { object, property } => match &object.pinets_node().kind {
+                    ExprKind::Ident { name, .. } if NAMESPACES.contains(&name.as_str()) => true,
+                    _ => property != "new" && own(property).is_some(),
                 },
                 _ => false,
             };
@@ -581,7 +576,12 @@ fn everywhere(program: &Program, words: &HashSet<String>) -> Result<HashSet<u32>
             site,
             optional: false,
             ..
-        } => is_collection_write(&program.sites[*site as usize].name),
+        } => {
+            // `x.v.push(1)`, `a.copy().push(1)`: a receiver that is neither
+            // checked nor named is none for `writesCollection`.
+            let site = &program.sites[*site as usize];
+            !site.id.starts_with(pine_vm::interp::CHAINED) && is_collection_write(&site.name)
+        }
         Expr::Request { .. } | Expr::Leftover => program.fixed_requests,
         _ => false,
     };
@@ -2108,11 +2108,12 @@ impl<'a> Reach<'a> {
                 }
                 // Their declaration has no value (`for (const x of a)`), so
                 // only `controlled` leads to what they are taken from.
+                // Not even that for `for (const [i, x] of $.entries(a))`: a
+                // pattern has no name.
+                StmtKind::ForIn(l) if l.index.is_some() => {}
                 StmtKind::ForIn(l) => {
                     let controls = [&[&l.iterable][..], around].concat();
-                    for local in l.index.iter().chain([&l.value]) {
-                        self.local(*local, &[], &controls);
-                    }
+                    self.local(l.value, &[], &controls);
                 }
                 StmtKind::SetField { object, value, .. } => self.inside(object, value, around),
                 _ => {}
@@ -2264,6 +2265,10 @@ impl<'a> Reach<'a> {
                     Expr::Call { site, .. } | Expr::Method { site, .. } => {
                         names.push(member(&program.sites[*site as usize].name));
                     }
+                    // No type is written for a point: the one field.
+                    Expr::Field { udt, field, .. } if *udt == POINT => {
+                        names.push(&program.types[*udt as usize].names[*field as usize]);
+                    }
                     Expr::New { udt, .. } | Expr::Field { udt, .. } => {
                         names.extend(program.types[*udt as usize].names.iter().map(|n| &**n));
                     }
@@ -2326,6 +2331,14 @@ impl<'a> Reach<'a> {
                 if scope.controls() {
                     work.extend(&self.controls[slot as usize]);
                 }
+                // A parameter stands in the text by its name (`request.param(x,
+                // …)` in `f(x)`).
+                let parameters = program.parameter_names.iter();
+                names.extend(
+                    parameters
+                        .filter(|(s, _)| *s == slot)
+                        .map(|(_, name)| &**name),
+                );
             }
             for l in used {
                 if !std::mem::replace(&mut locals[l as usize], true) {

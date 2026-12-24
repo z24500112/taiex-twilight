@@ -1,0 +1,1656 @@
+// e001 (review of the first part of M4)
+indicator("h")
+if bar_index % 5 == 0
+    line.new(bar_index, low, bar_index + 3, high, extend = extend.right, color = close > open ? color.red : na)
+plot(line.all.size())
+=====
+// e002 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+if bar_index % 5 == 0
+    line.new(bar_index, low, bar_index + 3, high, extend = extend.right, color = close > open ? color.red : na)
+plot(line.all.size())
+=====
+// e003 (review of the first part of M4)
+indicator("h")
+var ls = array.new<line>()
+ls.push(line.new(bar_index, close, bar_index + 1, close))
+if ls.size() > 3
+    ls.shift().delete()
+plot(ls.size())
+plot(ls.first().get_y1())
+=====
+// e004 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+var ls = array.new<line>()
+ls.push(line.new(bar_index, close, bar_index + 1, close))
+if ls.size() > 3
+    ls.shift().delete()
+plot(ls.size())
+plot(ls.first().get_y1())
+=====
+// e005 (review of the first part of M4)
+indicator("h")
+l = line.new(bar_index, close, bar_index + 1, open)
+l[1].delete()
+plot(line.all.size())
+plot(na(l[1]) ? 1 : 0)
+plot(na(l[2]) ? 1 : 0)
+=====
+// e006 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+l = line.new(bar_index, close, bar_index + 1, open)
+l[1].delete()
+plot(line.all.size())
+plot(na(l[1]) ? 1 : 0)
+plot(na(l[2]) ? 1 : 0)
+=====
+// e007 (review of the first part of M4)
+indicator("h")
+var line l = na
+if na(l) or close > l.get_price(bar_index)
+    l := line.new(bar_index, high, bar_index + 10, low)
+plot(l.get_price(bar_index))
+plot(l.get_price(bar_index + 20))
+=====
+// e008 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+var line l = na
+if na(l) or close > l.get_price(bar_index)
+    l := line.new(bar_index, high, bar_index + 10, low)
+plot(l.get_price(bar_index))
+plot(l.get_price(bar_index + 20))
+=====
+// e009 (review of the first part of M4)
+indicator("h")
+l = line.new(time, close, time + 86400000, open, xloc.bar_time)
+plot(l.get_x1())
+plot(l.get_x2() - l.get_x1())
+=====
+// e010 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+l = line.new(time, close, time + 86400000, open, xloc.bar_time)
+plot(l.get_x1())
+plot(l.get_x2() - l.get_x1())
+=====
+// e011 (review of the first part of M4)
+indicator("h")
+a = line.new(bar_index, high, bar_index + 2, high)
+b = line.new(bar_index, low, bar_index + 2, low)
+f = linefill.new(a, b, color.new(color.blue, 80))
+f[1].delete()
+plot(linefill.all.size())
+plot(f.get_line1().get_y1() - f.get_line2().get_y1())
+=====
+// e012 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+a = line.new(bar_index, high, bar_index + 2, high)
+b = line.new(bar_index, low, bar_index + 2, low)
+f = linefill.new(a, b, color.new(color.blue, 80))
+f[1].delete()
+plot(linefill.all.size())
+plot(f.get_line1().get_y1() - f.get_line2().get_y1())
+=====
+// e013 (review of the first part of M4)
+indicator("h")
+a = line.new(bar_index, high, bar_index + 2, high)
+b = line.new(bar_index, low, bar_index + 2, low)
+linefill.new(a, b, color.red)
+linefill.new(b, a, color.green)
+a.delete()
+plot(linefill.all.size())
+=====
+// e014 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+a = line.new(bar_index, high, bar_index + 2, high)
+b = line.new(bar_index, low, bar_index + 2, low)
+linefill.new(a, b, color.red)
+linefill.new(b, a, color.green)
+a.delete()
+plot(linefill.all.size())
+=====
+// e015 (review of the first part of M4)
+indicator("h")
+var box b = na
+if ta.crossover(close, ta.sma(close, 3))
+    b := box.new(bar_index, high, bar_index + 1, low, text = str.tostring(close), text_size = size.small, text_halign = text.align_left)
+else if not na(b)
+    b.set_right(bar_index)
+    b.set_top(math.max(b.get_top(), high))
+plot(b.get_top())
+plot(b.get_right())
+=====
+// e016 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+var box b = na
+if ta.crossover(close, ta.sma(close, 3))
+    b := box.new(bar_index, high, bar_index + 1, low, text = str.tostring(close), text_size = size.small, text_halign = text.align_left)
+else if not na(b)
+    b.set_right(bar_index)
+    b.set_top(math.max(b.get_top(), high))
+plot(b.get_top())
+plot(b.get_right())
+=====
+// e017 (review of the first part of M4)
+indicator("h")
+b = box.new(chart.point.now(high), chart.point.from_index(bar_index + 4, low))
+b.set_bgcolor(color.new(color.red, bar_index % 100))
+c = b.copy()
+c.set_left(bar_index - 2)
+plot(b.get_left() - c.get_left())
+plot(box.all.size())
+=====
+// e018 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+b = box.new(chart.point.now(high), chart.point.from_index(bar_index + 4, low))
+b.set_bgcolor(color.new(color.red, bar_index % 100))
+c = b.copy()
+c.set_left(bar_index - 2)
+plot(b.get_left() - c.get_left())
+plot(box.all.size())
+=====
+// e019 (review of the first part of M4)
+indicator("h")
+var pts = array.new<chart.point>()
+pts.push(chart.point.from_index(bar_index, close))
+if pts.size() > 4
+    pts.shift()
+if barstate.islast
+    polyline.new(pts, curved = true, closed = true, line_color = color.red, fill_color = color.new(color.red, 90))
+plot(polyline.all.size())
+=====
+// e020 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+var pts = array.new<chart.point>()
+pts.push(chart.point.from_index(bar_index, close))
+if pts.size() > 4
+    pts.shift()
+if barstate.islast
+    polyline.new(pts, curved = true, closed = true, line_color = color.red, fill_color = color.new(color.red, 90))
+plot(polyline.all.size())
+=====
+// e021 (review of the first part of M4)
+indicator("h")
+pts = array.from(chart.point.now(), chart.point.now(open))
+p = polyline.new(pts)
+pts.get(0).price := 0.0
+p[1].delete()
+plot(pts.first().price)
+plot(polyline.all.size())
+=====
+// e022 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+pts = array.from(chart.point.now(), chart.point.now(open))
+p = polyline.new(pts)
+pts.get(0).price := 0.0
+p[1].delete()
+plot(pts.first().price)
+plot(polyline.all.size())
+=====
+// e023 (review of the first part of M4)
+indicator("h")
+p = chart.point.new(time, bar_index, close)
+q = p.copy()
+q.price += 1
+plot(p.price - q.price)
+plot(p.index)
+plot(p.time - time)
+=====
+// e024 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+p = chart.point.new(time, bar_index, close)
+q = p.copy()
+q.price += 1
+plot(p.price - q.price)
+plot(p.index)
+plot(p.time - time)
+=====
+// e025 (review of the first part of M4)
+indicator("h")
+p = chart.point.from_time(time[1], open)
+plot(na(p.index) ? 1 : 0)
+plot(p.price)
+label.new(p, "x", xloc.bar_time)
+=====
+// e026 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+p = chart.point.from_time(time[1], open)
+plot(na(p.index) ? 1 : 0)
+plot(p.price)
+label.new(p, "x", xloc.bar_time)
+=====
+// e027 (review of the first part of M4)
+indicator("h")
+type Z
+    box b
+    line l
+    float top
+var zs = array.new<Z>()
+if high > high[1] and high > high[2]
+    zs.push(Z.new(box.new(bar_index - 1, high, bar_index, low), line.new(bar_index, high, bar_index + 1, high), high))
+for z in zs
+    z.b.set_right(bar_index)
+    z.l.set_x2(bar_index)
+if zs.size() > 0 and close > zs.last().top
+    z = zs.pop()
+    z.b.delete()
+    z.l.delete()
+plot(zs.size())
+plot(box.all.size())
+=====
+// e028 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+type Z
+    box b
+    line l
+    float top
+var zs = array.new<Z>()
+if high > high[1] and high > high[2]
+    zs.push(Z.new(box.new(bar_index - 1, high, bar_index, low), line.new(bar_index, high, bar_index + 1, high), high))
+for z in zs
+    z.b.set_right(bar_index)
+    z.l.set_x2(bar_index)
+if zs.size() > 0 and close > zs.last().top
+    z = zs.pop()
+    z.b.delete()
+    z.l.delete()
+plot(zs.size())
+plot(box.all.size())
+=====
+// e031 (review of the first part of M4)
+indicator("h")
+var t = table.new(position.top_right, 3, 3, bgcolor = color.gray, border_width = 1, frame_color = color.red, frame_width = 2)
+if barstate.islast
+    for i = 0 to 2
+        for j = 0 to 2
+            t.cell(i, j, str.tostring(i * j), text_color = i > j ? color.red : color.green, tooltip = "t")
+    t.merge_cells(0, 0, 1, 1)
+    t.cell_set_text(2, 2, "z")
+    t.clear(2, 0)
+plot(table.all.size())
+=====
+// e032 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+var t = table.new(position.top_right, 3, 3, bgcolor = color.gray, border_width = 1, frame_color = color.red, frame_width = 2)
+if barstate.islast
+    for i = 0 to 2
+        for j = 0 to 2
+            t.cell(i, j, str.tostring(i * j), text_color = i > j ? color.red : color.green, tooltip = "t")
+    t.merge_cells(0, 0, 1, 1)
+    t.cell_set_text(2, 2, "z")
+    t.clear(2, 0)
+plot(table.all.size())
+=====
+// e033 (review of the first part of M4)
+indicator("h")
+var t = table.new(position.top_right, 2, 2)
+if barstate.islast
+    t.cell(5, 0, "x")
+plot(1)
+=====
+// e034 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+var t = table.new(position.top_right, 2, 2)
+if barstate.islast
+    t.cell(5, 0, "x")
+plot(1)
+=====
+// e035 (review of the first part of M4)
+indicator("h")
+t = table.new(position.bottom_left, 1, 1)
+t.cell(0, 0, str.format("{0,number,#.##}", close), text_formatting = text.format_bold)
+plot(table.all.size())
+=====
+// e036 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+t = table.new(position.bottom_left, 1, 1)
+t.cell(0, 0, str.format("{0,number,#.##}", close), text_formatting = text.format_bold)
+plot(table.all.size())
+=====
+// e037 (review of the first part of M4)
+indicator("h")
+lb = label.new(bar_index, high, "a", style = label.style_label_down, textalign = text.align_left, force_overlay = true)
+lb.set_text(lb.get_text() + "b")
+lb.set_y(low)
+lb.set_xy(bar_index - 1, open)
+plot(lb.get_x())
+plot(lb.get_y())
+plot(str.length(lb.get_text()))
+=====
+// e038 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+lb = label.new(bar_index, high, "a", style = label.style_label_down, textalign = text.align_left, force_overlay = true)
+lb.set_text(lb.get_text() + "b")
+lb.set_y(low)
+lb.set_xy(bar_index - 1, open)
+plot(lb.get_x())
+plot(lb.get_y())
+plot(str.length(lb.get_text()))
+=====
+// e039 (review of the first part of M4)
+indicator("h")
+lb = label.new(bar_index, na, "a", yloc = yloc.abovebar)
+plot(na(lb.get_y()) ? 1 : 0)
+label.delete(lb[3])
+plot(label.all.size())
+=====
+// e040 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+lb = label.new(bar_index, na, "a", yloc = yloc.abovebar)
+plot(na(lb.get_y()) ? 1 : 0)
+label.delete(lb[3])
+plot(label.all.size())
+=====
+// e041 (review of the first part of M4)
+indicator("h")
+for l in line.all
+    l.delete()
+line.new(bar_index, close, bar_index + 1, close)
+line.new(bar_index, open, bar_index + 1, open)
+plot(line.all.size())
+=====
+// e042 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+for l in line.all
+    l.delete()
+line.new(bar_index, close, bar_index + 1, close)
+line.new(bar_index, open, bar_index + 1, open)
+plot(line.all.size())
+=====
+// e043 (review of the first part of M4)
+indicator("h")
+line.new(bar_index, close, bar_index + 1, close)
+n = 0.0
+for [i, l] in line.all
+    n += i * l.get_y1()
+plot(n)
+=====
+// e044 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+line.new(bar_index, close, bar_index + 1, close)
+n = 0.0
+for [i, l] in line.all
+    n += i * l.get_y1()
+plot(n)
+=====
+// e045 (review of the first part of M4)
+indicator("h")
+a = plot(close)
+b = plot(open)
+fill(a, b, close > open ? color.red : color.green)
+fill(a, b, high, low, color.red, color.blue)
+=====
+// e046 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+a = plot(close)
+b = plot(open)
+fill(a, b, close > open ? color.red : color.green)
+fill(a, b, high, low, color.red, color.blue)
+=====
+// e047 (review of the first part of M4)
+indicator("h")
+h = hline(100)
+k = hline(50, "k", color.red, hline.style_dotted, 2)
+fill(h, k, color.new(color.red, 90), "f")
+plot(close)
+=====
+// e048 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+h = hline(100)
+k = hline(50, "k", color.red, hline.style_dotted, 2)
+fill(h, k, color.new(color.red, 90), "f")
+plot(close)
+=====
+// e049 (review of the first part of M4)
+indicator("h")
+plotcandle(open, high, low, close, "c", color = close > open ? color.red : na, wickcolor = color.black, bordercolor = color.blue)
+barcolor(close > close[1] ? color.red : color.green, offset = -1)
+=====
+// e050 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+plotcandle(open, high, low, close, "c", color = close > open ? color.red : na, wickcolor = color.black, bordercolor = color.blue)
+barcolor(close > close[1] ? color.red : color.green, offset = -1)
+=====
+// e051 (review of the first part of M4)
+indicator("h")
+plotbar(open, high, low, na(close[1]) ? na : close[1], "b", color.red, editable = false)
+bgcolor(bar_index % 2 == 0 ? color.new(color.red, 90) : na, offset = 2)
+=====
+// e052 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+plotbar(open, high, low, na(close[1]) ? na : close[1], "b", color.red, editable = false)
+bgcolor(bar_index % 2 == 0 ? color.new(color.red, 90) : na, offset = 2)
+=====
+// e053 (review of the first part of M4)
+indicator("h")
+ha_c = (open + high + low + close) / 4
+var float ha_o = na
+ha_o := na(ha_o) ? open : (ha_o[1] + ha_c[1]) / 2
+plotcandle(ha_o, math.max(high, ha_o, ha_c), math.min(low, ha_o, ha_c), ha_c)
+=====
+// e054 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+ha_c = (open + high + low + close) / 4
+var float ha_o = na
+ha_o := na(ha_o) ? open : (ha_o[1] + ha_c[1]) / 2
+plotcandle(ha_o, math.max(high, ha_o, ha_c), math.min(low, ha_o, ha_c), ha_c)
+=====
+// e055 (review of the first part of M4)
+indicator("h")
+plotshape(close > open, "s", shape.triangleup, location.belowbar, color.red, 1, "up", color.blue, size = size.small)
+plotchar(close < open, "c", "x", location.top, text = "t")
+plotarrow(close - open, "a", color.red, color.blue, minheight = 3, maxheight = 9)
+=====
+// e056 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+plotshape(close > open, "s", shape.triangleup, location.belowbar, color.red, 1, "up", color.blue, size = size.small)
+plotchar(close < open, "c", "x", location.top, text = "t")
+plotarrow(close - open, "a", color.red, color.blue, minheight = 3, maxheight = 9)
+=====
+// e057 (review of the first part of M4)
+indicator("h")
+f(x) =>
+    var line l = line.new(na, na, na, na)
+    l.set_xy1(bar_index, x)
+    l.set_xy2(bar_index + 1, x[1])
+    l
+a = f(high)
+b = f(low)
+plot(a.get_y1() - b.get_y1())
+plot(a.get_y2())
+plot(line.all.size())
+=====
+// e058 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+f(x) =>
+    var line l = line.new(na, na, na, na)
+    l.set_xy1(bar_index, x)
+    l.set_xy2(bar_index + 1, x[1])
+    l
+a = f(high)
+b = f(low)
+plot(a.get_y1() - b.get_y1())
+plot(a.get_y2())
+plot(line.all.size())
+=====
+// e059 (review of the first part of M4)
+indicator("h")
+f(x) =>
+    l = line.new(bar_index, x, bar_index + 1, x)
+    l[1].delete()
+    [l, x]
+[a, p] = f(close)
+[b, q] = f(open)
+plot(line.all.size())
+plot(a.get_y1() - p + b.get_y1() - q)
+=====
+// e060 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+f(x) =>
+    l = line.new(bar_index, x, bar_index + 1, x)
+    l[1].delete()
+    [l, x]
+[a, p] = f(close)
+[b, q] = f(open)
+plot(line.all.size())
+plot(a.get_y1() - p + b.get_y1() - q)
+=====
+// e061 (review of the first part of M4)
+indicator("h")
+var m = map.new<string, line>()
+k = close > open ? "u" : "d"
+if m.contains(k)
+    m.get(k).delete()
+m.put(k, line.new(bar_index, close, bar_index, open))
+plot(m.size())
+plot(line.all.size())
+=====
+// e062 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+var m = map.new<string, line>()
+k = close > open ? "u" : "d"
+if m.contains(k)
+    m.get(k).delete()
+m.put(k, line.new(bar_index, close, bar_index, open))
+plot(m.size())
+plot(line.all.size())
+=====
+// e063 (review of the first part of M4)
+indicator("h")
+m = matrix.new<box>(2, 2)
+m.set(0, 1, box.new(bar_index, high, bar_index, low))
+plot(na(m.get(0, 0)) ? 1 : 0)
+plot(m.get(0, 1).get_top())
+=====
+// e064 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+m = matrix.new<box>(2, 2)
+m.set(0, 1, box.new(bar_index, high, bar_index, low))
+plot(na(m.get(0, 0)) ? 1 : 0)
+plot(m.get(0, 1).get_top())
+=====
+// e065 (review of the first part of M4)
+indicator("h")
+line l = na
+l.set_x1(5)
+plot(l.get_x1())
+plot(na(l) ? 1 : 0)
+=====
+// e066 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+line l = na
+l.set_x1(5)
+plot(l.get_x1())
+plot(na(l) ? 1 : 0)
+=====
+// e067 (review of the first part of M4)
+indicator("h")
+l = close > open ? line.new(bar_index, high, bar_index, low) : na
+plot(l.get_y1())
+plot(l[1].get_y1())
+=====
+// e068 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+l = close > open ? line.new(bar_index, high, bar_index, low) : na
+plot(l.get_y1())
+plot(l[1].get_y1())
+=====
+// e069 (review of the first part of M4)
+indicator("h")
+l = switch
+    close > open => line.new(bar_index, 1, bar_index, 2)
+    close < open => line.new(bar_index, 3, bar_index, 4)
+plot(l.get_y2())
+=====
+// e070 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+l = switch
+    close > open => line.new(bar_index, 1, bar_index, 2)
+    close < open => line.new(bar_index, 3, bar_index, 4)
+plot(l.get_y2())
+=====
+// e071 (review of the first part of M4)
+indicator("h")
+x = request.security(syminfo.tickerid, "1W", high)
+var box b = na
+if x != x[1]
+    b := box.new(bar_index, x, bar_index + 1, low)
+else
+    b.set_right(bar_index)
+plot(b.get_right())
+=====
+// e072 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+x = request.security(syminfo.tickerid, "1W", high)
+var box b = na
+if x != x[1]
+    b := box.new(bar_index, x, bar_index + 1, low)
+else
+    b.set_right(bar_index)
+plot(b.get_right())
+=====
+// e075 (review of the first part of M4)
+indicator("h")
+piv = ta.pivothigh(high, 2, 2)
+var line[] ls = array.new_line()
+if not na(piv)
+    ls.unshift(line.new(bar_index[2], piv, bar_index, piv, color = color.red, style = line.style_dashed, width = 2))
+i = 0
+while i < ls.size()
+    l = ls.get(i)
+    if high > l.get_y1() and bar_index > l.get_x1() + 2
+        ls.remove(i)
+    else
+        l.set_x2(bar_index)
+        i += 1
+plot(ls.size())
+=====
+// e076 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+piv = ta.pivothigh(high, 2, 2)
+var line[] ls = array.new_line()
+if not na(piv)
+    ls.unshift(line.new(bar_index[2], piv, bar_index, piv, color = color.red, style = line.style_dashed, width = 2))
+i = 0
+while i < ls.size()
+    l = ls.get(i)
+    if high > l.get_y1() and bar_index > l.get_x1() + 2
+        ls.remove(i)
+    else
+        l.set_x2(bar_index)
+        i += 1
+plot(ls.size())
+=====
+// e077 (review of the first part of M4)
+indicator("h")
+varip int n = 0
+n += 1
+varip line l = line.new(0, 0, 1, 1)
+l.set_y1(n)
+plot(l.get_y1())
+=====
+// e078 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+varip int n = 0
+n += 1
+varip line l = line.new(0, 0, 1, 1)
+l.set_y1(n)
+plot(l.get_y1())
+=====
+// e079 (review of the first part of M4)
+indicator("h")
+l1 = line.new(bar_index, high, bar_index + 5, high)
+l2 = line.copy(l1)
+l1.delete()
+l2.set_color(color.red)
+l2.set_extend(extend.both)
+l2.set_style(line.style_arrow_both)
+l2.set_width(4)
+plot(l2.get_y1())
+plot(line.all.size())
+l1.set_y1(3)
+plot(l1.get_y1())
+=====
+// e080 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+l1 = line.new(bar_index, high, bar_index + 5, high)
+l2 = line.copy(l1)
+l1.delete()
+l2.set_color(color.red)
+l2.set_extend(extend.both)
+l2.set_style(line.style_arrow_both)
+l2.set_width(4)
+plot(l2.get_y1())
+plot(line.all.size())
+l1.set_y1(3)
+plot(l1.get_y1())
+=====
+// e081 (review of the first part of M4)
+indicator("h")
+b = box.new(bar_index, high, bar_index + 5, low, border_width = 0, border_style = line.style_dotted, extend = extend.left, bgcolor = na, text = "é中", text_wrap = text.wrap_auto, text_valign = text.align_top)
+b.set_text(b[1].get_top() > high ? "h" : "l")
+b.set_border_color(color.red)
+b.set_text_size(12)
+b.delete()
+plot(box.all.size())
+=====
+// e082 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+b = box.new(bar_index, high, bar_index + 5, low, border_width = 0, border_style = line.style_dotted, extend = extend.left, bgcolor = na, text = "é中", text_wrap = text.wrap_auto, text_valign = text.align_top)
+b.set_text(b[1].get_top() > high ? "h" : "l")
+b.set_border_color(color.red)
+b.set_text_size(12)
+b.delete()
+plot(box.all.size())
+=====
+// e083 (review of the first part of M4)
+indicator("h")
+if bar_index == 3
+    label.new(bar_index, close, "only")
+if barstate.islastconfirmedhistory
+    label.new(bar_index, close, str.tostring(label.all.size()))
+plot(label.all.size())
+=====
+// e084 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+if bar_index == 3
+    label.new(bar_index, close, "only")
+if barstate.islastconfirmedhistory
+    label.new(bar_index, close, str.tostring(label.all.size()))
+plot(label.all.size())
+=====
+// e087 (review of the first part of M4)
+indicator("h")
+ds = array.from(label.new(bar_index, close), label.new(bar_index, open))
+ds.reverse()
+plot(ds.first().get_y() - open)
+plot(ds.includes(ds.last()) ? 1 : 0)
+plot(ds.indexof(ds.last()))
+=====
+// e088 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+ds = array.from(label.new(bar_index, close), label.new(bar_index, open))
+ds.reverse()
+plot(ds.first().get_y() - open)
+plot(ds.includes(ds.last()) ? 1 : 0)
+plot(ds.indexof(ds.last()))
+=====
+// e089 (review of the first part of M4)
+indicator("h")
+a = line.new(bar_index, close, bar_index, open)
+b = a
+b.set_y1(7)
+plot(a.get_y1())
+plot(a == b ? 1 : 0)
+=====
+// e090 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+a = line.new(bar_index, close, bar_index, open)
+b = a
+b.set_y1(7)
+plot(a.get_y1())
+plot(a == b ? 1 : 0)
+=====
+// e091 (review of the first part of M4)
+indicator("h")
+s = array.from(1.0, 5.0, 3.0, close)
+t = s.slice(1, 3)
+t.push(9)
+t.set(0, high)
+plot(s.size())
+plot(s.get(1))
+plot(t.sum())
+=====
+// e092 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+s = array.from(1.0, 5.0, 3.0, close)
+t = s.slice(1, 3)
+t.push(9)
+t.set(0, high)
+plot(s.size())
+plot(s.get(1))
+plot(t.sum())
+=====
+// e093 (review of the first part of M4)
+indicator("h")
+m = matrix.new<float>(2, 2, 1.0)
+m.set(0, 1, close)
+m.set(1, 0, open)
+plot(m.det())
+plot(m.inv().get(0, 0))
+plot(m.mult(m.transpose()).trace())
+plot(m.rank())
+=====
+// e094 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+m = matrix.new<float>(2, 2, 1.0)
+m.set(0, 1, close)
+m.set(1, 0, open)
+plot(m.det())
+plot(m.inv().get(0, 0))
+plot(m.mult(m.transpose()).trace())
+plot(m.rank())
+=====
+// e095 (review of the first part of M4)
+indicator("h")
+x = for i = 0 to 4
+    close[i]
+plot(x)
+y = 0.0
+y := for i = 0 to 2
+    y + open[i]
+plot(y)
+=====
+// e096 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+x = for i = 0 to 4
+    close[i]
+plot(x)
+y = 0.0
+y := for i = 0 to 2
+    y + open[i]
+plot(y)
+=====
+// e097 (review of the first part of M4)
+indicator("h")
+x = if close > open
+    for i = 0 to 3
+        i * close
+else
+    -1
+plot(x)
+=====
+// e098 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+x = if close > open
+    for i = 0 to 3
+        i * close
+else
+    -1
+plot(x)
+=====
+// e099 (review of the first part of M4)
+indicator("h")
+n = 0
+for i = 0.1 + 0.2 to 0.3 by 0.1
+    n += 1
+plot(n)
+k = 0
+for i = 5 to 1 by 2
+    k += i
+plot(k)
+=====
+// e100 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+n = 0
+for i = 0.1 + 0.2 to 0.3 by 0.1
+    n += 1
+plot(n)
+k = 0
+for i = 5 to 1 by 2
+    k += i
+plot(k)
+=====
+// e103 (review of the first part of M4)
+indicator("h")
+plot(str.length(str.format_time(time, "yyyy-MM-dd HH:mm:ss zzz", "America/New_York")))
+plot(str.tonumber(str.format_time(time, "HHmm", "Europe/London")))
+plot(str.tonumber(str.format_time(time, "D")))
+=====
+// e104 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+plot(str.length(str.format_time(time, "yyyy-MM-dd HH:mm:ss zzz", "America/New_York")))
+plot(str.tonumber(str.format_time(time, "HHmm", "Europe/London")))
+plot(str.tonumber(str.format_time(time, "D")))
+=====
+// e107 (review of the first part of M4)
+indicator("h")
+type N
+    float v
+    array<float> h
+var N n = N.new(0.0, array.new<float>())
+n.h.push(close)
+n.v += n.h.last()
+if n.h.size() > 5
+    n.h.shift()
+plot(n.h.avg())
+plot(n.v)
+plot(n[1].h.size())
+=====
+// e108 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+type N
+    float v
+    array<float> h
+var N n = N.new(0.0, array.new<float>())
+n.h.push(close)
+n.v += n.h.last()
+if n.h.size() > 5
+    n.h.shift()
+plot(n.h.avg())
+plot(n.v)
+plot(n[1].h.size())
+=====
+// e109 (review of the first part of M4)
+indicator("h")
+type N
+    float v
+    array<float> h
+n = N.new(close)
+plot(na(n.h) ? 1 : 0)
+plot(n.h.size())
+=====
+// e110 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+type N
+    float v
+    array<float> h
+n = N.new(close)
+plot(na(n.h) ? 1 : 0)
+plot(n.h.size())
+=====
+// e111 (review of the first part of M4)
+indicator("h")
+var t = table.new(position.top_right, 1, 1)
+t.delete()
+plot(na(t) ? 1 : 0)
+t.cell(0, 0, "a")
+=====
+// e112 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+var t = table.new(position.top_right, 1, 1)
+t.delete()
+plot(na(t) ? 1 : 0)
+t.cell(0, 0, "a")
+=====
+// e113 (review of the first part of M4)
+indicator("h")
+a = table.new(position.top_right, 1, 1)
+b = table.new(position.top_right, 1, 1)
+plot(na(a) ? 1 : 0)
+plot(na(b) ? 1 : 0)
+=====
+// e114 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+a = table.new(position.top_right, 1, 1)
+b = table.new(position.top_right, 1, 1)
+plot(na(a) ? 1 : 0)
+plot(na(b) ? 1 : 0)
+=====
+// e115 (review of the first part of M4)
+indicator("h")
+f(line l, float y) =>
+    l.set_y1(y)
+    l.set_y2(y)
+    l.get_y1() + y
+l = line.new(bar_index, 0, bar_index, 0)
+plot(f(l, close) + f(l, open))
+plot(l.get_y1() - open)
+=====
+// e116 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+f(line l, float y) =>
+    l.set_y1(y)
+    l.set_y2(y)
+    l.get_y1() + y
+l = line.new(bar_index, 0, bar_index, 0)
+plot(f(l, close) + f(l, open))
+plot(l.get_y1() - open)
+=====
+// e117 (review of the first part of M4)
+indicator("h")
+method mid(line l) => (l.get_y1() + l.get_y2()) / 2
+method mid(box b) => (b.get_top() + b.get_bottom()) / 2
+plot(line.new(bar_index, high, bar_index, low).mid())
+plot(box.new(bar_index, high, bar_index, low).mid())
+=====
+// e118 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+method mid(line l) => (l.get_y1() + l.get_y2()) / 2
+method mid(box b) => (b.get_top() + b.get_bottom()) / 2
+plot(line.new(bar_index, high, bar_index, low).mid())
+plot(box.new(bar_index, high, bar_index, low).mid())
+=====
+// e119 (review of the first part of M4)
+indicator("h")
+enum E
+    up = "Up"
+    dn
+e = close > open ? E.up : E.dn
+label.new(bar_index, close, str.tostring(e))
+plot(str.length(str.tostring(e)))
+=====
+// e120 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+enum E
+    up = "Up"
+    dn
+e = close > open ? E.up : E.dn
+label.new(bar_index, close, str.tostring(e))
+plot(str.length(str.tostring(e)))
+=====
+// e121 (review of the first part of M4)
+indicator("h")
+line.new(bar_index, close, bar_index + 501, close)
+plot(1)
+=====
+// e122 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+line.new(bar_index, close, bar_index + 501, close)
+plot(1)
+=====
+// e123 (review of the first part of M4)
+indicator("h")
+line.new(bar_index - 20000, close, bar_index, close)
+plot(1)
+=====
+// e124 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+line.new(bar_index - 20000, close, bar_index, close)
+plot(1)
+=====
+// e125 (review of the first part of M4)
+indicator("h")
+l = line.new(bar_index, close, bar_index, open)
+plot(l.get_price(bar_index))
+l.set_xloc(time, time[1], xloc.bar_time)
+plot(l.get_x1())
+=====
+// e126 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+l = line.new(bar_index, close, bar_index, open)
+plot(l.get_price(bar_index))
+l.set_xloc(time, time[1], xloc.bar_time)
+plot(l.get_x1())
+=====
+// e127 (review of the first part of M4)
+indicator("h")
+l = line.new(bar_index, close, bar_index + 1, open)
+l.set_first_point(chart.point.from_index(bar_index - 1, high))
+l.set_second_point(chart.point.now(low))
+plot(l.get_x1())
+plot(l.get_y2())
+=====
+// e128 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+l = line.new(bar_index, close, bar_index + 1, open)
+l.set_first_point(chart.point.from_index(bar_index - 1, high))
+l.set_second_point(chart.point.now(low))
+plot(l.get_x1())
+plot(l.get_y2())
+=====
+// e129 (review of the first part of M4)
+indicator("h")
+b = box.new(bar_index, 1, bar_index + 1, 2)
+b.set_lefttop(bar_index - 3, high)
+b.set_rightbottom(bar_index + 3, low)
+plot(b.get_left() + b.get_right())
+plot(b.get_top() - b.get_bottom())
+=====
+// e130 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+b = box.new(bar_index, 1, bar_index + 1, 2)
+b.set_lefttop(bar_index - 3, high)
+b.set_rightbottom(bar_index + 3, low)
+plot(b.get_left() + b.get_right())
+plot(b.get_top() - b.get_bottom())
+=====
+// e131 (review of the first part of M4)
+indicator("h")
+var a = array.new<box>(3)
+a.set(bar_index % 3, box.new(bar_index, high, bar_index, low))
+s = 0.0
+for b in a
+    s += nz(b.get_top())
+plot(s)
+=====
+// e132 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+var a = array.new<box>(3)
+a.set(bar_index % 3, box.new(bar_index, high, bar_index, low))
+s = 0.0
+for b in a
+    s += nz(b.get_top())
+plot(s)
+=====
+// e133 (review of the first part of M4)
+indicator("h")
+var line l = na
+if barstate.isconfirmed and close > open
+    line.delete(l)
+    l := line.new(bar_index, close, bar_index, open)
+plot(l.get_y1())
+plot(ta.change(l.get_y1()))
+plot(ta.sma(nz(l.get_y1()), 3))
+=====
+// e134 (review of the first part of M4)
+indicator("h", overlay = true, max_lines_count = 3, max_labels_count = 2, max_boxes_count = 2, max_polylines_count = 1, max_bars_back = 30)
+var line l = na
+if barstate.isconfirmed and close > open
+    line.delete(l)
+    l := line.new(bar_index, close, bar_index, open)
+plot(l.get_y1())
+plot(ta.change(l.get_y1()))
+plot(ta.sma(nz(l.get_y1()), 3))
+=====
+// a-a1 (review of the first part of M4)
+indicator("t")
+type Z
+    box b
+method ext(Z this, int x) =>
+    this.b.set_right(x)
+    this
+z = Z.new(box.new(bar_index, high, bar_index + 1, low))
+w = z.ext(bar_index + 7)
+plot(z.b.get_right())
+=====
+// a-a2 (review of the first part of M4)
+indicator("t")
+type Z
+    box b
+method ext(Z this, int x) =>
+    this.b.set_right(x)
+    1
+z = Z.new(box.new(bar_index, high, bar_index + 1, low))
+w = z.ext(bar_index + 7)
+plot(z.b.get_right())
+=====
+// a-a3 (review of the first part of M4)
+indicator("t")
+type Z
+    line b
+method ext(Z this, int x) =>
+    this.b.set_x2(x)
+    this
+z = Z.new(line.new(bar_index, high, bar_index + 1, low))
+w = z.ext(bar_index + 7)
+plot(z.b.get_x2())
+=====
+// a-a4 (review of the first part of M4)
+indicator("t")
+type Z
+    box b
+method ext(Z this, float x) =>
+    this.b.set_top(x)
+    this
+z = Z.new(box.new(bar_index, high, bar_index + 1, low))
+w = z.ext(high + 7)
+plot(z.b.get_top())
+=====
+// a-a5 (review of the first part of M4)
+indicator("t")
+type Z
+    box b
+z = Z.new(box.new(bar_index, high, bar_index + 1, low))
+z.b.set_right(bar_index + 7)
+plot(z.b.get_right())
+=====
+// a-a6 (review of the first part of M4)
+indicator("t")
+type Z
+    box b
+ext(Z z, int x) =>
+    z.b.set_right(x)
+    z
+z = Z.new(box.new(bar_index, high, bar_index + 1, low))
+w = ext(z, bar_index + 7)
+plot(w.b.get_right())
+=====
+// a-a7 (review of the first part of M4)
+indicator("t")
+ext(box b, int x) =>
+    b.set_right(x)
+    b
+z = box.new(bar_index, high, bar_index + 1, low)
+w = ext(z, bar_index + 7)
+plot(w.get_right())
+=====
+// a-b1 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+x = 5.0
+if barstate.islast
+    x /= bar_index > 2 ? o.f[2] : 0
+plot(x)
+=====
+// a-b2 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+x = 5.0
+if true
+    if barstate.islast
+        x := o.f[2]
+plot(x)
+=====
+// a-b3 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+x = 5.0
+if barstate.islast
+    x := (o.f)[2]
+plot(x)
+=====
+// a-b4 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+x = 5.0
+if barstate.islast
+    x := bar_index > 2 ? o.f[2] : 0
+plot(x)
+=====
+// a-b5 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+x = 5.0
+[a, b] = if close > open
+    [1, 2]
+else
+    if barstate.islast
+        x := bar_index > 2 ? o.f[2] : 0
+    [3, 4]
+plot(x)
+=====
+// a-b6 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+x = 5.0
+[a, b] = if close > open
+    [1, 2]
+else
+    if barstate.islast
+        x := bar_index > 2 ? o.f[2] : 0
+plot(x)
+=====
+// a-b7 (review of the first part of M4)
+indicator("t")
+x = 5.0
+[a, b] = if close > open
+    [1, 2]
+else
+    if barstate.islast
+        x := 7
+plot(x)
+=====
+// b-a1 (review of the first part of M4)
+indicator("t")
+type Z
+    box b
+method ext(Z this, int x) =>
+    this.b.set_right(x)
+    this
+z = Z.new(box.new(bar_index, high, bar_index + 1, low))
+w = z.ext(bar_index + 7)
+plot(z.b.get_right() - bar_index)
+=====
+// b-a2 (review of the first part of M4)
+indicator("t")
+z = box.new(bar_index, high, bar_index + 1, low)
+plot(z.get_right() - bar_index)
+=====
+// b-a3 (review of the first part of M4)
+indicator("t")
+type Z
+    box b
+z = Z.new(box.new(bar_index, high, bar_index + 1, low))
+plot(z.b.get_right() - bar_index)
+=====
+// b-a4 (review of the first part of M4)
+indicator("t")
+type Z
+    box b
+z = Z.new(box.new(bar_index, high, bar_index + 1, low))
+plot(z.b.get_right() + 1)
+=====
+// b-a5 (review of the first part of M4)
+indicator("t")
+type Z
+    line b
+z = Z.new(line.new(bar_index, high, bar_index + 1, low))
+plot(z.b.get_x2() - bar_index)
+=====
+// b-a6 (review of the first part of M4)
+indicator("t")
+type Z
+    box b
+z = Z.new(box.new(bar_index, high, bar_index + 1, low))
+q = z.b.get_right() - bar_index
+plot(q)
+=====
+// b-c1 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+x = 5.0
+if close > open
+    x := o.f[1]
+plot(x)
+=====
+// b-c2 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+x = o.f[1]
+plot(x)
+=====
+// b-c3 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+o = T.new(bar_index)
+x = 5.0
+if close > open
+    x := o[1].f
+plot(x)
+=====
+// b-c4 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+g() => o.f[2]
+x = 5.0
+if close > open
+    x := g()
+plot(x)
+=====
+// b-c5 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+o = T.new(bar_index)
+x = close > open ? o.f[2] : 0
+plot(x)
+=====
+// b-c7 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+o = T.new(bar_index)
+x = 5
+if close > open
+    if o.f > o.f[1]
+        x := 1
+plot(x)
+=====
+// b-c8 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+o = T.new(bar_index)
+x = 5.0
+if barstate.islast
+    x := ta.change(o.f)
+plot(x)
+=====
+// c-n1 (review of the first part of M4)
+indicator("t")
+type Z
+    box b
+    float zed
+z = Z.new(box.new(bar_index, high, bar_index + 1, low))
+plot(z.b.get_top())
+=====
+// c-n2 (review of the first part of M4)
+indicator("t")
+type Z
+    box b
+    float top
+z = Z.new(b = box.new(bar_index, high, bar_index + 1, low))
+plot(z.b.get_top())
+=====
+// c-n3 (review of the first part of M4)
+indicator("t")
+type Z
+    box b
+    float top
+z = Z.new(box.new(bar_index, high, bar_index + 1, low), 5)
+plot(z.b.get_top())
+=====
+// c-n4 (review of the first part of M4)
+indicator("t")
+type Z
+    label b
+    string text
+z = Z.new(label.new(bar_index, high, "a"))
+plot(z.b.get_y())
+=====
+// c-n5 (review of the first part of M4)
+indicator("t")
+type A
+    float v
+type Z
+    A b
+    float v
+z = Z.new(A.new(close))
+plot(z.b.v)
+=====
+// d-g1 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+g(x) =>
+    y = 0
+    if x > open
+        y := o.f[2]
+    y
+plot(g(close))
+=====
+// d-g2 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+g(x) =>
+    var o = T.new()
+    o.f := bar_index
+    y = 0
+    if x > open
+        y := o.f[2]
+    y
+plot(g(close))
+=====
+// d-g3 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+y = 0
+for i = 0 to 2
+    if close > open
+        y += nz(o.f[1])
+plot(y)
+=====
+// d-g4 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+y = 0
+if close > open
+    o.f := bar_index
+    y := o.f[1]
+    o.f := 7
+plot(y)
+=====
+// d-g5 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+y = close > open ? o.f[1] : -5
+plot(y)
+=====
+// d-g6 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+y = if close > open
+    o.f[1]
+else if close > high[1]
+    o.f[2]
+plot(y)
+=====
+// d-g7 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+if close > open
+    var o = T.new()
+    o.f := bar_index
+    plot2 = o.f[1]
+    label.new(bar_index, plot2)
+plot(1)
+=====
+// d-g8 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var T o = na
+if na(o) and bar_index > 3
+    o := T.new(5)
+y = 0
+if close > open
+    y := o.f[1]
+plot(y)
+=====
+// d-g9 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+y = switch
+    close > open => o.f[1]
+    => 3
+plot(y)
+=====
+// e-h1 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+if close > open
+    var o = T.new()
+    o.f := bar_index
+    if high > high[1]
+        label.new(bar_index, o.f[1])
+plot(1)
+=====
+// e-h3 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+y = 0
+if close > open
+    y := 1
+else if o.f[1] > 3
+    y := o.f[2]
+plot(y)
+=====
+// e-h4 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+y = 0
+if close > open
+    z = o.f[1]
+    if z > 2
+        w = o.f[2] + z
+        y := w
+plot(y)
+=====
+// e-h5 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+g(x) =>
+    var o = T.new()
+    if x > open
+        var p = T.new(4)
+        p.f := bar_index
+        if x > open + 1
+            o.f := p.f[1]
+    o.f
+plot(g(close))
+=====
+// e-h7 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+y = 0
+while y < 4
+    if close > open
+        y += nz(o.f[1]) + 1
+    else
+        y += 1
+plot(y)
+=====
+// f-q1 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+g(tf) =>
+    y = 0.0
+    if close > open
+        y := request.security(syminfo.tickerid, tf, o.f[2] + close)
+    y
+plot(g("1W"))
+=====
+// f-q2 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+var o = T.new()
+o.f := bar_index
+y = 0
+if close > open
+    y := o.f[2]
+plot(request.security(syminfo.tickerid, "1W", y))
+=====
+// f-q3 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+g(x) =>
+    var o = T.new()
+    o.f := bar_index
+    y = 0
+    if x > open
+        y := o.f[2]
+    y
+plot(request.security(syminfo.tickerid, "1W", g(close)))
+plot(g(open))
+=====
+// f-q4 (review of the first part of M4)
+indicator("t")
+type T
+    int f = -1
+    float v = 2.0
+var o = T.new()
+o.f := bar_index
+o.v := close
+g(x) =>
+    y = 0.0
+    for i = 0 to 2
+        if x > open
+            y += nz(o.v[1]) + nz(o.f[3])
+    y
+h(x) =>
+    z = 0.0
+    if x > high[1]
+        z := g(x) + nz(o.v[2])
+    z
+plot(h(high))
+plot(g(close))
+=====
+// f-q5 (review of the first part of M4)
+indicator("t")
+type T
+    float v = 2.0
+var o = T.new()
+var T p = T.new(3)
+if close > open
+    o.v := close
+    if high > high[1]
+        p.v := o.v[1]
+    else
+        p.v := nz(p.v[1]) + 1
+plot(o.v)
+plot(p.v)
+=====
+// f-q6 (review of the first part of M4)
+indicator("t")
+type T
+    float v = 2.0
+var o = T.new()
+o.v := close
+g(x) =>
+    if x > open
+        o.v
+    else
+        q = o.v[1]
+        q + 1
+plot(g(close))
+=====
+// f-q8 (review of the first part of M4)
+indicator("t")
+type T
+    float v = 2.0
+var o = T.new()
+o.v := close
+y = switch bar_index % 3
+    0 => 
+        a = o.v[1]
+        a * 2
+    1 => o.v[2]
+    => 0
+plot(y)

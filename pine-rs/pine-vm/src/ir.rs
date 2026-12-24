@@ -377,8 +377,9 @@ pub struct Declaration {
     pub overlay: Option<bool>,
     /// `format.*`'s value (`"price"`, ...).
     pub format: Option<String>,
-    /// `max_labels_count` (M2 phase 7).
-    pub max_labels_count: Option<f64>,
+    /// `max_labels_count`, `max_lines_count`, `max_boxes_count`,
+    /// `max_polylines_count`: whatever number they are given.
+    pub max_drawings: [Option<f64>; 4],
     /// The settings as their scan reads them (`_sourcePropArgs`).
     pub settings: Vec<(String, Setting)>,
     /// The title written in the call (`meta.title`).

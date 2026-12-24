@@ -14,6 +14,9 @@
 // and months are counted from the year's first), and each read has an answer of
 // its own by its range (`ranges`), for the datasets that several read.
 //
+// A file of M4 (`m4*`) also gets the drawings of the model, each as a text:
+// its keys in order, without the numbers the engines give (`…id`).
+//
 // Both engines think it is the evening of the last day (`now`).
 import {readFileSync, writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
@@ -32,6 +35,10 @@ const given = answers(chart, {'TWSE:2317': other})
 const bars = chart.chart('1D', 12)
 const now = Date.parse('2026-02-11T18:00:00+08:00')
 const text = v => v === undefined ? 'undefined' : Object.is(v, -0) ? '-0' : typeof v === 'string' ? JSON.stringify(v) : String(v)
+// A drawing as pine-host/tests/m3a.rs writes one.
+const drawn = v => v === undefined ? 'undefined' : typeof v === 'string' ? JSON.stringify(v) : v === null || typeof v !== 'object' ? String(v) : Array.isArray(v) ? `[${v.map(drawn).join(',')}]`
+  : `{${Object.keys(v).filter(k => !/[iI]d$|^line[12]$/.test(k) && v[k] !== undefined).sort().map(k => `${k}:${drawn(v[k])}`).join(',')}}`
+const DRAWN = ['labels', 'lines', 'boxes', 'linefills', 'polylines', 'tables']
 const runtime = await serverRuntimePath()
 let pinned = {}
 const answer = (resource, args) => {
@@ -53,7 +60,7 @@ for (const file of files) {
     const r = await js.run(source, bars, chart.at('1D'), {answer})
     const plots = (r.raw ?? []).filter(p => !p.key.startsWith('__')).map(p => [p.key, p.data.map(d => text(d[1])).join('|')])
     cases.push({name, source, ...r.error ? {error: r.error} : {plots}, ...r.logs.length ? {logs: r.logs.map(l => l.level + ' ' + l.text)} : {},
-      ...r.model?.tables?.length ? {tables: r.model.tables.map(({id, ...t}) => t)} : {},
+      ...path.basename(file).startsWith('m4') && r.model ? {drawings: DRAWN.flatMap(k => (r.model[k] ?? []).map(d => `${k} ${drawn(d)}`))} : r.model?.tables?.length ? {tables: r.model.tables.map(({id, ...t}) => t)} : {},
       reads: [...new Set(r.reads.filter(([kind]) => kind === 'bars').map(a => JSON.stringify(a)))].sort()})
   }
   writeFileSync(file.replace(/\.txt$/, '.json'), JSON.stringify({now, ...ranges ? {ranges} : {}, bars: toColumns(bars), market: chart.at('1D'), answers: pinned, cases}, null, 1) + '\n')

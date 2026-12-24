@@ -1,0 +1,606 @@
+// h001 (review of phase D)
+indicator("h")
+g(x) => x * 2
+r = g(close)
+f(tf) => request.security(syminfo.tickerid, tf, r[3] + ta.cum(1))
+plot(f("60"))
+plot(f("1W"))
+=====
+// h002 (review of phase D)
+indicator("h", dynamic_requests = false)
+g(x) => x * 2
+r = g(close)
+f(tf) => request.security(syminfo.tickerid, tf, r[3] + ta.cum(1))
+plot(f("60"))
+plot(f("1W"))
+=====
+// h003 (review of phase D)
+indicator("h")
+g(x) => x * 2
+r = g(close)
+q = g(r)
+f(tf) => request.security(syminfo.tickerid, tf, q[1] - r[2])
+plot(f("240"))
+=====
+// h004 (review of phase D)
+indicator("h", dynamic_requests = false)
+g(x) => x * 2
+r = g(close)
+q = g(r)
+f(tf) => request.security(syminfo.tickerid, tf, q[1] - r[2])
+plot(f("240"))
+=====
+// h005 (review of phase D)
+indicator("h")
+[a, b] = ta.macd(close, 3, 6, 2)[0] > 0 ? [close, open] : [open, close]
+plot(a)
+=====
+// h006 (review of phase D)
+indicator("h", dynamic_requests = false)
+[a, b] = ta.macd(close, 3, 6, 2)[0] > 0 ? [close, open] : [open, close]
+plot(a)
+=====
+// h007 (review of phase D)
+indicator("h")
+g(x) => [x, x[1]]
+[a, b] = g(close)
+f(tf) => request.security(syminfo.tickerid, tf, a[1] + b)
+plot(f("60"))
+=====
+// h008 (review of phase D)
+indicator("h", dynamic_requests = false)
+g(x) => [x, x[1]]
+[a, b] = g(close)
+f(tf) => request.security(syminfo.tickerid, tf, a[1] + b)
+plot(f("60"))
+=====
+// h009 (review of phase D)
+indicator("h")
+g(x) =>
+    var float s = 0.0
+    s += x
+    s
+r = g(volume)
+f(tf) =>
+    z = r[2]
+    request.security(syminfo.tickerid, tf, z + r)
+plot(f("30"))
+=====
+// h010 (review of phase D)
+indicator("h", dynamic_requests = false)
+g(x) =>
+    var float s = 0.0
+    s += x
+    s
+r = g(volume)
+f(tf) =>
+    z = r[2]
+    request.security(syminfo.tickerid, tf, z + r)
+plot(f("30"))
+=====
+// h011 (review of phase D)
+indicator("h")
+r = ta.sma(close, 3)
+f(tf) => request.security(syminfo.tickerid, tf, r[1], barmerge.gaps_on)
+plot(f("1W"))
+plot(f("15"))
+=====
+// h012 (review of phase D)
+indicator("h", dynamic_requests = false)
+r = ta.sma(close, 3)
+f(tf) => request.security(syminfo.tickerid, tf, r[1], barmerge.gaps_on)
+plot(f("1W"))
+plot(f("15"))
+=====
+// h013 (review of phase D)
+indicator("h")
+g(x) => x > open
+r = g(close)
+f(tf) => request.security(syminfo.tickerid, tf, r[1] ? 1 : 0)
+plot(f("60"))
+=====
+// h014 (review of phase D)
+indicator("h", dynamic_requests = false)
+g(x) => x > open
+r = g(close)
+f(tf) => request.security(syminfo.tickerid, tf, r[1] ? 1 : 0)
+plot(f("60"))
+=====
+// h015 (review of phase D)
+indicator("h")
+g(x) => str.tostring(x)
+r = g(close)
+f(tf) => request.security(syminfo.tickerid, tf, str.length(r[1]))
+plot(f("60"))
+=====
+// h016 (review of phase D)
+indicator("h", dynamic_requests = false)
+g(x) => str.tostring(x)
+r = g(close)
+f(tf) => request.security(syminfo.tickerid, tf, str.length(r[1]))
+plot(f("60"))
+=====
+// h017 (review of phase D)
+indicator("h")
+g(x) => array.from(x, x[1])
+r = g(close)
+f(tf) => request.security(syminfo.tickerid, tf, r.get(0))
+plot(f("60"))
+=====
+// h018 (review of phase D)
+indicator("h", dynamic_requests = false)
+g(x) => array.from(x, x[1])
+r = g(close)
+f(tf) => request.security(syminfo.tickerid, tf, r.get(0))
+plot(f("60"))
+=====
+// h019 (review of phase D)
+indicator("h")
+x = request.security(syminfo.tickerid, "1W", close, bar_index % 2 == 0 ? barmerge.gaps_on : barmerge.gaps_off)
+plot(x)
+=====
+// h020 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(syminfo.tickerid, "1W", close, bar_index % 2 == 0 ? barmerge.gaps_on : barmerge.gaps_off)
+plot(x)
+=====
+// h021 (review of phase D)
+indicator("h")
+x = request.security(syminfo.tickerid, "1W", close, lookahead = close > open ? barmerge.lookahead_on : barmerge.lookahead_off)
+plot(x)
+=====
+// h022 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(syminfo.tickerid, "1W", close, lookahead = close > open ? barmerge.lookahead_on : barmerge.lookahead_off)
+plot(x)
+=====
+// h023 (review of phase D)
+indicator("h")
+x = request.security(syminfo.tickerid, "60", close, barmerge.gaps_on, barmerge.lookahead_on)
+plot(x)
+plot(nz(x, -1))
+=====
+// h024 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(syminfo.tickerid, "60", close, barmerge.gaps_on, barmerge.lookahead_on)
+plot(x)
+plot(nz(x, -1))
+=====
+// h025 (review of phase D)
+indicator("h")
+x = request.security_lower_tf(syminfo.tickerid, "30", close)
+plot(x.size())
+plot(x.size() > 0 ? x.last() : na)
+plot(x.avg())
+=====
+// h026 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security_lower_tf(syminfo.tickerid, "30", close)
+plot(x.size())
+plot(x.size() > 0 ? x.last() : na)
+plot(x.avg())
+=====
+// h027 (review of phase D)
+indicator("h")
+[o, c] = request.security_lower_tf(syminfo.tickerid, "15", [open, close])
+plot(o.size() == c.size() ? c.max() - o.min() : -1)
+=====
+// h028 (review of phase D)
+indicator("h", dynamic_requests = false)
+[o, c] = request.security_lower_tf(syminfo.tickerid, "15", [open, close])
+plot(o.size() == c.size() ? c.max() - o.min() : -1)
+=====
+// h029 (review of phase D)
+indicator("h")
+x = request.security_lower_tf(syminfo.tickerid, "60", bar_index)
+y = x[1]
+plot(na(y) ? -1 : y.size())
+plot(x.sum())
+=====
+// h030 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security_lower_tf(syminfo.tickerid, "60", bar_index)
+y = x[1]
+plot(na(y) ? -1 : y.size())
+plot(x.sum())
+=====
+// h031 (review of phase D)
+indicator("h")
+f(tf) => request.security_lower_tf(syminfo.tickerid, tf, ta.ema(close, 3))
+a = f("60")
+b = f("30")
+plot(a.sum() - b.sum())
+=====
+// h032 (review of phase D)
+indicator("h", dynamic_requests = false)
+f(tf) => request.security_lower_tf(syminfo.tickerid, tf, ta.ema(close, 3))
+a = f("60")
+b = f("30")
+plot(a.sum() - b.sum())
+=====
+// h033 (review of phase D)
+indicator("h")
+x = request.security_lower_tf(syminfo.tickerid, "1W", close, ignore_invalid_timeframe = true)
+plot(x.size())
+=====
+// h034 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security_lower_tf(syminfo.tickerid, "1W", close, ignore_invalid_timeframe = true)
+plot(x.size())
+=====
+// h035 (review of phase D)
+indicator("h")
+x = request.security_lower_tf(syminfo.tickerid, "1W", close)
+plot(x.size())
+=====
+// h036 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security_lower_tf(syminfo.tickerid, "1W", close)
+plot(x.size())
+=====
+// h037 (review of phase D)
+indicator("h")
+x = request.security_lower_tf(syminfo.tickerid, timeframe.period, close)
+plot(x.size())
+plot(x.sum())
+=====
+// h038 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security_lower_tf(syminfo.tickerid, timeframe.period, close)
+plot(x.size())
+plot(x.sum())
+=====
+// h039 (review of phase D)
+indicator("h")
+x = request.security_lower_tf(syminfo.tickerid, "60", close > open)
+n = 0
+for v in x
+    if v
+        n += 1
+plot(n)
+=====
+// h040 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security_lower_tf(syminfo.tickerid, "60", close > open)
+n = 0
+for v in x
+    if v
+        n += 1
+plot(n)
+=====
+// h041 (review of phase D)
+indicator("h")
+x = request.security_lower_tf(syminfo.tickerid, "60", str.tostring(close))
+plot(x.size() > 0 ? str.length(x.first()) : 0)
+=====
+// h042 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security_lower_tf(syminfo.tickerid, "60", str.tostring(close))
+plot(x.size() > 0 ? str.length(x.first()) : 0)
+=====
+// h043 (review of phase D)
+indicator("h")
+type P
+    float a
+    int b
+x = request.security_lower_tf(syminfo.tickerid, "60", P.new(close, bar_index))
+s = 0.0
+for p in x
+    s += p.a + p.b
+plot(s)
+=====
+// h044 (review of phase D)
+indicator("h", dynamic_requests = false)
+type P
+    float a
+    int b
+x = request.security_lower_tf(syminfo.tickerid, "60", P.new(close, bar_index))
+s = 0.0
+for p in x
+    s += p.a + p.b
+plot(s)
+=====
+// h045 (review of phase D)
+indicator("h")
+x = request.security(syminfo.tickerid, "1W", request.security_lower_tf(syminfo.tickerid, "1D", close).size())
+plot(x)
+=====
+// h046 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(syminfo.tickerid, "1W", request.security_lower_tf(syminfo.tickerid, "1D", close).size())
+plot(x)
+=====
+// h047 (review of phase D)
+indicator("h")
+x = request.security_lower_tf(syminfo.tickerid, "60", request.security(syminfo.tickerid, "1D", close[1], lookahead = barmerge.lookahead_on))
+plot(x.size() > 0 ? x.last() : na)
+=====
+// h048 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security_lower_tf(syminfo.tickerid, "60", request.security(syminfo.tickerid, "1D", close[1], lookahead = barmerge.lookahead_on))
+plot(x.size() > 0 ? x.last() : na)
+=====
+// h049 (review of phase D)
+indicator("h")
+x = request.security(ticker.heikinashi(syminfo.tickerid), "1W", close - open)
+plot(x)
+=====
+// h050 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(ticker.heikinashi(syminfo.tickerid), "1W", close - open)
+plot(x)
+=====
+// h051 (review of phase D)
+indicator("h")
+x = request.security(ticker.heikinashi(syminfo.tickerid), timeframe.period, open)
+plot(x)
+=====
+// h052 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(ticker.heikinashi(syminfo.tickerid), timeframe.period, open)
+plot(x)
+=====
+// h053 (review of phase D)
+indicator("h")
+x = request.security(ticker.new("TWSE", "2317"), "60", close)
+plot(x)
+y = request.security(ticker.new(syminfo.prefix, "2317", session.regular), "60", close, barmerge.gaps_on)
+plot(y)
+=====
+// h054 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(ticker.new("TWSE", "2317"), "60", close)
+plot(x)
+y = request.security(ticker.new(syminfo.prefix, "2317", session.regular), "60", close, barmerge.gaps_on)
+plot(y)
+=====
+// h055 (review of phase D)
+indicator("h")
+x = request.security(ticker.renko(syminfo.tickerid, "ATR", 5), "1D", close)
+plot(x)
+=====
+// h056 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(ticker.renko(syminfo.tickerid, "ATR", 5), "1D", close)
+plot(x)
+=====
+// h057 (review of phase D)
+indicator("h")
+x = request.security(ticker.modify(syminfo.tickerid, adjustment = adjustment.dividends), "1D", close)
+plot(x)
+=====
+// h058 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(ticker.modify(syminfo.tickerid, adjustment = adjustment.dividends), "1D", close)
+plot(x)
+=====
+// h059 (review of phase D)
+indicator("h")
+x = request.security(ticker.standard(ticker.heikinashi(syminfo.tickerid)), "1D", close)
+plot(x)
+=====
+// h060 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(ticker.standard(ticker.heikinashi(syminfo.tickerid)), "1D", close)
+plot(x)
+=====
+// h061 (review of phase D)
+indicator("h")
+x = request.security(ticker.heikinashi(syminfo.tickerid), "1D", request.security(syminfo.tickerid, "1W", close))
+plot(x)
+=====
+// h062 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(ticker.heikinashi(syminfo.tickerid), "1D", request.security(syminfo.tickerid, "1W", close))
+plot(x)
+=====
+// h063 (review of phase D)
+indicator("h")
+x = request.security("TWSE:9999", "1D", close, ignore_invalid_symbol = true)
+plot(nz(x, -5))
+=====
+// h064 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security("TWSE:9999", "1D", close, ignore_invalid_symbol = true)
+plot(nz(x, -5))
+=====
+// h065 (review of phase D)
+indicator("h")
+x = request.security("TWSE:9999", "1D", close)
+plot(x)
+=====
+// h066 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security("TWSE:9999", "1D", close)
+plot(x)
+=====
+// h067 (review of phase D)
+indicator("h")
+f(s, tf) =>
+    v = ta.rsi(close, 5)
+    request.security(s, tf, [v, v[1]], barmerge.gaps_on)
+[a, b] = f(syminfo.tickerid, "1W")
+[c, d] = f("TWSE:2317", "240")
+plot(a - b)
+plot(c - d)
+=====
+// h068 (review of phase D)
+indicator("h", dynamic_requests = false)
+f(s, tf) =>
+    v = ta.rsi(close, 5)
+    request.security(s, tf, [v, v[1]], barmerge.gaps_on)
+[a, b] = f(syminfo.tickerid, "1W")
+[c, d] = f("TWSE:2317", "240")
+plot(a - b)
+plot(c - d)
+=====
+// h069 (review of phase D)
+indicator("h")
+for i = 0 to 2
+    tf = i == 0 ? "60" : i == 1 ? "1D" : "1W"
+    x = request.security(syminfo.tickerid, tf, close)
+    if barstate.islast
+        label.new(bar_index, x, str.tostring(x))
+plot(close)
+=====
+// h071 (review of phase D)
+indicator("h")
+x = request.security(syminfo.tickerid, "60", hour(time, "America/New_York") * 100 + dayofmonth(time, "Europe/London"))
+plot(x)
+=====
+// h072 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(syminfo.tickerid, "60", hour(time, "America/New_York") * 100 + dayofmonth(time, "Europe/London"))
+plot(x)
+=====
+// h073 (review of phase D)
+indicator("h")
+plot(timestamp("Australia/Sydney", year, month, dayofmonth, 9, 30) - time)
+plot(hour(time, "Asia/Kolkata"))
+=====
+// h074 (review of phase D)
+indicator("h", dynamic_requests = false)
+plot(timestamp("Australia/Sydney", year, month, dayofmonth, 9, 30) - time)
+plot(hour(time, "Asia/Kolkata"))
+=====
+// h075 (review of phase D)
+indicator("h")
+x = request.security(syminfo.tickerid, "30", time("60", "0900-1030", "Asia/Tokyo"))
+plot(na(x) ? 0 : 1)
+=====
+// h076 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(syminfo.tickerid, "30", time("60", "0900-1030", "Asia/Tokyo"))
+plot(na(x) ? 0 : 1)
+=====
+// h077 (review of phase D)
+indicator("h")
+var float[] keep = array.new_float()
+x = request.security_lower_tf(syminfo.tickerid, "60", volume)
+keep := array.concat(keep, x)
+plot(keep.size())
+plot(keep.sum())
+=====
+// h078 (review of phase D)
+indicator("h", dynamic_requests = false)
+var float[] keep = array.new_float()
+x = request.security_lower_tf(syminfo.tickerid, "60", volume)
+keep := array.concat(keep, x)
+plot(keep.size())
+plot(keep.sum())
+=====
+// h079 (review of phase D)
+indicator("h")
+x = request.security_lower_tf(syminfo.tickerid, "60", close)
+if x.size() > 1
+    x.push(0)
+    x.sort()
+plot(x.size() > 0 ? x.first() : na)
+plot(x[1].size())
+=====
+// h080 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security_lower_tf(syminfo.tickerid, "60", close)
+if x.size() > 1
+    x.push(0)
+    x.sort()
+plot(x.size() > 0 ? x.first() : na)
+plot(x[1].size())
+=====
+// h081 (review of phase D)
+indicator("h")
+g(x) => x + 1
+r = g(hl2)
+m(tf) =>
+    if close > open
+        request.security(syminfo.tickerid, tf, r[2])
+    else
+        request.security(syminfo.tickerid, tf, r[1])
+plot(m("60"))
+=====
+// h082 (review of phase D)
+indicator("h", dynamic_requests = false)
+g(x) => x + 1
+r = g(hl2)
+m(tf) =>
+    if close > open
+        request.security(syminfo.tickerid, tf, r[2])
+    else
+        request.security(syminfo.tickerid, tf, r[1])
+plot(m("60"))
+=====
+// h085 (review of phase D)
+indicator("h")
+g(x) => x + 1
+var r = 0.0
+r := g(nz(r[1])) 
+m(tf) => request.security(syminfo.tickerid, tf, r[4] + r)
+plot(m("60"))
+plot(m("1M"))
+=====
+// h086 (review of phase D)
+indicator("h", dynamic_requests = false)
+g(x) => x + 1
+var r = 0.0
+r := g(nz(r[1])) 
+m(tf) => request.security(syminfo.tickerid, tf, r[4] + r)
+plot(m("60"))
+plot(m("1M"))
+=====
+// h087 (review of phase D)
+indicator("h")
+g(x) => x + 1
+r = g(close)
+m(tf) => request.security(syminfo.tickerid, tf, r[3])
+n(tf) => m(tf) + r[1]
+plot(n("60"))
+=====
+// h088 (review of phase D)
+indicator("h", dynamic_requests = false)
+g(x) => x + 1
+r = g(close)
+m(tf) => request.security(syminfo.tickerid, tf, r[3])
+n(tf) => m(tf) + r[1]
+plot(n("60"))
+=====
+// h089 (review of phase D)
+indicator("h")
+x = request.security(syminfo.tickerid, "1M", close, barmerge.gaps_on)
+var c = 0
+if not na(x)
+    c += 1
+plot(c)
+plot(x)
+=====
+// h090 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(syminfo.tickerid, "1M", close, barmerge.gaps_on)
+var c = 0
+if not na(x)
+    c += 1
+plot(c)
+plot(x)
+=====
+// h091 (review of phase D)
+indicator("h")
+x = request.security(syminfo.tickerid, "60", ta.valuewhen(close > open, close, 1), barmerge.gaps_on, calc_bars_count = 40)
+plot(x)
+=====
+// h092 (review of phase D)
+indicator("h", dynamic_requests = false)
+x = request.security(syminfo.tickerid, "60", ta.valuewhen(close > open, close, 1), barmerge.gaps_on, calc_bars_count = 40)
+plot(x)
+=====
+// h095 (review of phase D)
+indicator("h")
+[a, b, c] = request.security(syminfo.tickerid, "1W", [close, ta.change(close), bar_index], barmerge.gaps_on)
+plot(a)
+plot(b)
+plot(c)
+=====
+// h096 (review of phase D)
+indicator("h", dynamic_requests = false)
+[a, b, c] = request.security(syminfo.tickerid, "1W", [close, ta.change(close), bar_index], barmerge.gaps_on)
+plot(a)
+plot(b)
+plot(c)

@@ -1,33 +1,34 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
 //! The outputs a run keeps besides `context.plots` (M2 phase 7, DESIGN.md
-//! §1.12): the labels of `label.new` (PineTS `LabelHelper` with the site's
-//! collection rule) and the last two values of each `alertcondition()`
-//! the Pine Screener reads (`stockAlertCondition`, `web/src/pine-worker.ts`).
+//! §1.12): the drawings (PineTS's `LabelHelper`, `LineHelper`, … with the
+//! site's collection rules; M4, §1.12.2a) and the last two values of each
+//! `alertcondition()` the Pine Screener reads (`stockAlertCondition`,
+//! `web/src/pine-worker.ts`).
 
+use crate::ir::Declaration;
 use crate::object::{ObjRef, Object};
 use crate::value::Value;
 
-/// `LabelHelper._labels`: the labels in creation order. Deleted ones are
-/// dropped at the end of each bar (`syncToPlot`); the model is made of the
-/// rest after the last bar.
+/// The drawings of one kind in creation order (`_labels`, `_lines`, …).
+/// Deleted ones are dropped at the end of each bar (`syncToPlot`); the model
+/// is made of the rest after the last bar.
 #[derive(Debug)]
-pub struct LabelStore {
+pub struct DrawingStore {
     pub list: Vec<ObjRef>,
-    /// `dX`: the next label id. The worker evaluates the bundle once per
-    /// stock (`pine-screen-host.ts` starts a worker per run), so it starts
-    /// at 0.
+    /// The next id: a counter of the worker. It evaluates the bundle once per
+    /// stock (`pine-screen-host.ts` starts a worker per run), so it starts at 0.
     pub next_id: u32,
-    /// `indicator(max_labels_count=)`, 50 by default.
+    /// `indicator(max_labels_count=)` and the like, 50 by default.
     pub max: f64,
-    /// The number of live labels (`_labels.filter(r => !r._deleted)`),
-    /// kept as labels are made and deleted.
+    /// The number of live drawings (`_labels.filter(r => !r._deleted)`),
+    /// kept as they are made and deleted.
     pub live_count: usize,
 }
 
-impl Default for LabelStore {
-    fn default() -> LabelStore {
-        LabelStore {
+impl Default for DrawingStore {
+    fn default() -> DrawingStore {
+        DrawingStore {
             list: Vec::new(),
             next_id: 0,
             max: 50.0,
@@ -36,79 +37,191 @@ impl Default for LabelStore {
     }
 }
 
-impl LabelStore {
-    /// Adds a label (`_labels.push(g)`), then `_enforceMaxCount`: above
-    /// `max + 5` live labels (v6, `web/pine-worker-build.ts:709-719`), the
+impl DrawingStore {
+    /// The id of a new drawing.
+    pub fn id(&mut self) -> u32 {
+        let id = self.next_id;
+        self.next_id += 1;
+        id
+    }
+
+    /// Adds a drawing (`_labels.push(g)`), then `_enforceMaxCount`: above
+    /// `max + 5` live ones (v6, `web/pine-worker-build.ts:709-719`), the
     /// oldest are deleted down to `max`.
-    pub fn add(&mut self, label: ObjRef) {
-        self.list.push(label);
-        self.live_count += 1;
+    pub fn add(&mut self, drawing: ObjRef) {
+        self.push(drawing);
         let e = self.max;
         let live = self.live_count as f64;
         let allowance = if e > 0.0 { 5.0 } else { 0.0 };
         if live > e + allowance {
-            let n = live - e;
-            let mut i = 0.0;
-            for l in &self.list {
-                if i >= n {
-                    break;
-                }
-                if let Object::Label(label) = &mut *l.borrow_mut() {
-                    if !label.deleted {
-                        label.deleted = true;
-                        i += 1.0;
-                    }
-                }
-            }
-            self.live_count -= i as usize;
+            self.retire(live - e);
         }
     }
 
-    /// `label.delete(id)`: marks a label deleted (once).
-    pub fn delete(&mut self, label: &ObjRef) {
-        if let Object::Label(l) = &mut *label.borrow_mut() {
-            if !l.deleted {
-                l.deleted = true;
-                self.live_count -= 1;
+    /// Adds a drawing without a look at the limit.
+    pub fn push(&mut self, drawing: ObjRef) {
+        self.list.push(drawing);
+        self.live_count += 1;
+    }
+
+    /// Deletes the oldest live drawings: `for (…) { if (i >= n) break; … }`.
+    pub fn retire(&mut self, n: f64) {
+        let mut i = 0.0;
+        for drawing in &self.list {
+            if i >= n {
+                break;
             }
+            if drawing.borrow_mut().delete() {
+                i += 1.0;
+            }
+        }
+        self.live_count -= i as usize;
+    }
+
+    /// `label.delete(id)`: marks a drawing deleted (once).
+    pub fn delete(&mut self, drawing: &ObjRef) {
+        if drawing.borrow_mut().delete() {
+            self.live_count -= 1;
         }
     }
 
-    /// `syncToPlot`: drops the deleted labels.
+    /// `syncToPlot`: drops the deleted ones.
     pub fn sync(&mut self) {
-        self.list.retain(|l| !is_deleted(l));
+        if self.live_count != self.list.len() {
+            self.list.retain(|d| !is_deleted(d));
+        }
     }
 
-    /// The live labels (`label.all`, the model's last data point).
+    /// The live ones (`label.all`, the model's last data point).
     pub fn live(&self) -> Vec<ObjRef> {
-        self.list
-            .iter()
-            .filter(|l| !is_deleted(l))
-            .cloned()
-            .collect()
+        let live = self.list.iter().filter(|d| !is_deleted(d));
+        live.cloned().collect()
     }
 }
 
-fn is_deleted(l: &ObjRef) -> bool {
-    match &*l.borrow() {
-        Object::Label(label) => label.deleted,
-        _ => false,
-    }
+fn is_deleted(d: &ObjRef) -> bool {
+    d.borrow().deleted() == Some(true)
 }
 
-/// `TableHelper._tables`: the tables in creation order; deleted ones are
-/// dropped at the end of each bar.
+/// Every drawing of a run.
 #[derive(Debug, Default)]
-pub struct TableStore {
-    pub list: Vec<ObjRef>,
-    /// `XX`: the next table id.
-    pub next_id: u32,
+pub struct Drawings {
+    pub labels: DrawingStore,
+    pub lines: DrawingStore,
+    pub boxes: DrawingStore,
+    pub linefills: DrawingStore,
+    pub polylines: DrawingStore,
+    pub tables: DrawingStore,
+    /// A polyline was made: what the limit leaves depends on the script's
+    /// variables, so the interpreter settles it ([`Drawings::settle`]).
+    pub due: bool,
+    budget: Option<Budget>,
 }
 
-impl TableStore {
+/// `_collection` of the polylines (`web/pine-drawing-build.ts:116-160`): how
+/// many more may be made before the oldest go.
+#[derive(Debug, Clone, Copy)]
+struct Budget {
+    remaining: f64,
+    target: f64,
+    live: f64,
+    retired: f64,
+}
+
+/// How many polylines go at once, and how many may stay beyond the limit.
+const ALLOWANCE: f64 = 5.0;
+
+impl Drawings {
+    /// The limits of `indicator()`.
+    pub fn limit(&mut self, declaration: &Declaration) {
+        let [labels, lines, boxes, polylines] =
+            declaration.max_drawings.map(|count| count.unwrap_or(50.0));
+        self.labels.max = labels;
+        self.lines.max = lines;
+        self.boxes.max = boxes;
+        self.linefills.max = lines;
+        self.polylines.max = polylines;
+    }
+
+    /// `syncToPlot` of the drawing helpers, at the end of each bar.
     pub fn sync(&mut self) {
-        let gone = |t: &ObjRef| matches!(&*t.borrow(), Object::Table(t) if t.deleted);
-        self.list.retain(|t| !gone(t));
+        self.labels.sync();
+        self.lines.sync();
+        self.boxes.sync();
+        self.linefills.sync();
+        self.polylines.sync();
+        self.tables.sync();
+    }
+
+    /// `line.delete(id)`: the fills between it and another line go too
+    /// (`deleteForLine`), which a line the collection takes leaves behind.
+    pub fn delete_line(&mut self, line: &ObjRef) {
+        self.lines.delete(line);
+        for fill in &self.linefills.list {
+            let of_line = match &*fill.borrow() {
+                Object::Linefill(f) => {
+                    std::rc::Rc::ptr_eq(&f.line1, line) || std::rc::Rc::ptr_eq(&f.line2, line)
+                }
+                _ => false,
+            };
+            if of_line && fill.borrow_mut().delete() {
+                self.linefills.live_count -= 1;
+            }
+        }
+    }
+
+    /// `_enforceMaxCount` of the polylines after one was made. `held`: those
+    /// the script's `var`s hold, which go last.
+    pub fn settle(&mut self, held: impl FnOnce() -> Vec<ObjRef>) {
+        self.due = false;
+        let max = self.polylines.max;
+        let live = self.polylines.live_count as f64;
+        let before = live - 1.0;
+        let mut b = self.budget.unwrap_or(Budget {
+            remaining: max + ALLOWANCE,
+            target: ALLOWANCE,
+            live: 0.0,
+            retired: 0.0,
+        });
+        let deleted = b.live - before;
+        let retired = b.retired;
+        if retired != 0.0 || deleted > 0.0 {
+            b.target -= retired + 2.0 * deleted;
+            if b.target <= 0.0 {
+                b.remaining = max + ALLOWANCE - before;
+                if deleted == 0.0 {
+                    b.remaining = b.remaining.max(0.0);
+                }
+                b.target = ALLOWANCE;
+            } else if retired != 0.0 {
+                b.remaining += 2.0 * (retired + deleted) - 1.0;
+            } else {
+                b.remaining += 2.0 * deleted;
+            }
+        }
+        b.retired = 0.0;
+        if b.remaining <= 0.0 {
+            let mut held = held();
+            let live = self.polylines.live();
+            held.extend(live.last().cloned());
+            let is_held = |p: &&ObjRef| held.iter().any(|h| std::rc::Rc::ptr_eq(h, p));
+            let unheld: Vec<&ObjRef> = live.iter().filter(|p| !is_held(p)).collect();
+            let candidates = match unheld.is_empty() {
+                true => live[..live.len() - 1].iter().collect(),
+                false => unheld,
+            };
+            for p in candidates
+                .into_iter()
+                .take((ALLOWANCE + 1.0 - b.remaining) as usize)
+            {
+                self.polylines.delete(p);
+                b.retired += 1.0;
+            }
+        } else {
+            b.remaining -= 1.0;
+        }
+        b.live = live - b.retired;
+        self.budget = Some(b);
     }
 }
 

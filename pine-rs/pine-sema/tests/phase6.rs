@@ -171,10 +171,11 @@ fn momentum_length_errors() {
 #[test]
 fn refused_forms() {
     // As an argument inside a function it is hoisted since phase 7
-    // (`phase7.rs`); inside an argument's expression it is still refused.
+    // (`phase7.rs`), inside an argument's expression since M4 (T188).
+    assert!(compile(&source("plot(ta.sma(ta.wad * 2, 3))")).is_ok());
     assert_eq!(
-        refused("plot(ta.sma(ta.wad * 2, 3))"),
-        "not supported yet: ta.wad inside an argument's expression at 3:13"
+        refused("strategy.entry(\"a\", strategy.long)"),
+        "not supported yet: strategy.entry() at 3:1"
     );
 }
 

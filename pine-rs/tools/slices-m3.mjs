@@ -20,6 +20,11 @@
 // guard that is false there, too. The operands a request is written in, and
 // those the way to it goes through, count: it is made only where they are
 // evaluated.
+//
+// The points of a chart (`chart.point.now(open)`) and the methods of a drawing
+// (`x.get_y1()`) are called in place in the JavaScript text and have a line of
+// their own in the Rust one, so they have no common order: which of them a
+// program and each function calls, and how often, is compared.
 import {spawn} from 'node:child_process'
 import {readdirSync, readFileSync} from 'node:fs'
 import {createInterface} from 'node:readline'
@@ -82,10 +87,21 @@ const requests = new Set(['request.security', 'request.security_lower_tf'])
 /** The enums' slots: no statement in the Rust IR runs for one. */
 const enums = new Set()
 
+/** What is called in place, in the tokens of either side. */
+const inPlace = name => 'place ' + name
+/** The methods of the drawings; not `clear`, which collections have too. */
+const drawing = /^(?:delete|[gs]et_\w+|cell\w*|merge_cells)$/
+const drawn = /^(?:label|line|box|linefill|polyline|table)$/
+
 /** The user calls of an expression in the order written, and its arrow functions. */
 function calls(node, out, bodies) {
   if (!node) return
   if (node.type === 'ArrowFunctionExpression') { bodies.push(node.body); return }
+  if (node.type === 'CallExpression' && node.callee.type === 'MemberExpression' && !node.callee.computed) {
+    const name = dotted(node.callee), method = node.callee.property.name, object = node.callee.object
+    if (/^chart\.point\.\w+$/.test(name)) out.push(inPlace(name))
+    else if (drawing.test(method) && !drawn.test(dotted(object))) out.push(inPlace(method))
+  }
   if (node.type === 'CallExpression' && dotted(node.callee) === '$.call') {
     const f = node.arguments[0]
     out.push('user ' + dotted(f.type === 'CallExpression' ? f.arguments[0] : f).replace(/^\$M_/, ''))
@@ -250,11 +266,20 @@ function jsRequests(codes, ours) {
 
 function rustTokens(lines) {
   const out = []
+  let returned
   for (const line of lines) {
     const users = [...line.matchAll(/([\w$]+)\[_fn\d+\]\(/g)].map(m => 'user ' + m[1])
+    for (const [, name] of line.matchAll(/(chart\.point\.\w+)\[/g)) users.push(inPlace(name))
+    for (const [, name] of line.matchAll(/\b(?:label|line|box|linefill|polyline|table)\.(\w+)\[method\]/g)) if (drawing.test(name)) users.push(inPlace(name))
+    for (const [, name] of line.matchAll(/\?\.table\.(\w+)\(/g)) if (drawing.test(name)) users.push(inPlace(name))
     const text = line.trim()
+    // Behind the `return` of a loop's value: nothing runs it.
+    const before = returned
+    returned = /^( *)\d+: return\b/.exec(line)?.[1]
+    if (before !== undefined && before === returned && /: return null$/.test(line)) continue
     let m
-    if ((m = /^temp_\d+ = ([\w.]+)\[/.exec(text)) && !/^[\w$]+\[_fn/.test(text.replace(/^temp_\d+ = /, '')) && /^(?:\w+\.\w|plot|fixnan|input|alert|fill|hline|bgcolor|barcolor|label|line|timestamp)$|^(?:\w+\.\w|plot|fixnan|input)/.test(m[1])) out.push(...users, 'call ' + m[1])
+    if (/^temp_\d+ = (?:chart\.point\.|\w+\.\w+\[method\])/.test(text)) out.push(...users)
+    else if ((m = /^temp_\d+ = ([\w.]+)\[/.exec(text)) && !/^[\w$]+\[_fn/.test(text.replace(/^temp_\d+ = /, '')) && /^(?:\w+\.\w|plot|fixnan|input|alert|fill|hline|bgcolor|barcolor|label|line|timestamp)$|^(?:\w+\.\w|plot|fixnan|input)/.test(m[1])) out.push(...users, 'call ' + m[1])
     // Not the history of the variable.
     else if ((m = /^temp_\d+ = (time|time_close|year|month|weekofyear|dayofmonth|dayofweek|hour|minute|second)\[\]\(/.exec(text))) out.push(...users, 'call ' + m[1])
     else if (/^temp_\d+ = |^\S+ \(temp_\d+\) = param |^capture /.test(text)) out.push(...users)
@@ -327,10 +352,10 @@ const chart = market({from: '2025-12-15', to: '2026-02-11'})
 const answer = answers(chart, {'TWSE:2317': market({from: '2025-12-15', to: '2026-02-11', symbol: 'TWSE:2317'}), 'TPEX:6488': market({from: '2025-12-15', to: '2026-02-11', symbol: 'TPEX:6488'})})
 const js = new Oracle({engine: 'js', runtime: await runtimeOption('plain'), dump: true})
 const bars = chart.chart('1D', 3)
-const tally = {scripts: 0, unsupported: 0, notCompiled: 0, unmatched: 0, requests: 0, slices: 0, columns: 0, same: 0, reordered: 0, different: 0, onlyJs: 0, everywhere: 0, otherWay: 0, kinds: {}}
+const tally = {scripts: 0, unsupported: 0, notCompiled: 0, unmatched: 0, requests: 0, slices: 0, columns: 0, same: 0, reordered: 0, different: 0, onlyJs: 0, everywhere: 0, otherWay: 0, places: 0, kinds: {}}
 const seen = new Map()
 // JavaScript locals (loop counters, discriminants, the results of loops), pure
-// functions of a loop's header and constant getters have no fixed place in the
+// functions of a loop's header, casts (`box(na)`) and constant getters have no fixed place in the
 // two texts and no effect; a field's assignment is recognised in the Rust text
 // only (the traces of the runs compare those); a folded tint is color._stockTint in JavaScript.
 // So are the built-in variables of `ta`: those without a state (`ta.tr`) stand
@@ -343,8 +368,9 @@ const seen = new Map()
 // name of an `array.from` of ints is array.__from_int (T92).
 const variables = /^call ta\.(?:tr|iii|wvad|obv|pvt|accdist|nvi|pvi|wad)$/
 const stateful = tokens => new Set(tokens.filter(t => variables.test(t) && !/\.(?:tr|iii|wvad)$/.test(t)))
-const plain = tokens => tokens.map(t => t.replace('color._stockTint', 'color.new').replace('array.__from_int', 'array.from'))
-  .filter(t => !enums.has(t.slice(5)) && !variables.test(t) && !/^call (?:request\.(?:merge|unmade|intrabar)|bgcolor|barcolor|plot(?:shape|char|arrow)|alertcondition)$/.test(t) && t !== 'local' && t !== 'setfield' && !/^call (?:fixnan$|color\.[a-z]+|math\.(?!sum$|random$)\w+)$/.test(t) || /^call color\.(?:new|rgb|from_gradient)$/.test(t))
+const plain = tokens => tokens.map(t => t.replace('color._stockTint', 'color.new').replace('array.__from_int', 'array.from').replace(/^call syminfo\.__(prefix|ticker)$/, 'call syminfo.$1'))
+  .filter(t => !t.startsWith('place ') && !enums.has(t.slice(5)) && !variables.test(t) && !/^call (?:request\.(?:merge|unmade|intrabar)|bgcolor|barcolor|plot(?:shape|char|arrow)|alertcondition)$/.test(t) && t !== 'local' && t !== 'setfield' && !/^call (?:fixnan$|(?:box|label|line|linefill|polyline|table)$|color\.[a-z]+|math\.(?!sum$|random$)\w+)$/.test(t) || /^call color\.(?:new|rgb|from_gradient)$/.test(t))
+const places = tokens => tokens.filter(t => t.startsWith('place ')).sort()
 /** A function's Pine name: overloads and specialisations are one name, their bodies together. */
 const base = name => name.replace(/\$(?:overload|type)\d+/g, '')
 const grouped = functions => {
@@ -381,6 +407,7 @@ for (let i = 0; i < (files.length || count); i++) {
       // reads, which is never made: the Rust program does not have that way.
       if (kind === 'Slice' && a.copies !== request.way.length) { tally.otherWay++; return }
       const [variable, own] = [a, b].map(s => stateful([...s.main, ...Object.values(s.functions).flat()]))
+      for (const s of [a, b]) s.places = {main: places(s.main).join(' | '), functions: Object.entries(s.functions).map(([f, body]) => [base(f), places(body).join(' | ')])}
       for (const s of [a, b]) { s.main = plain(s.main.map(t => t.startsWith('user ') ? 'user ' + base(t.slice(5)) : t)); s.functions = grouped(s.functions) }
       tally.slices++
       tally.kinds[kind] = (tally.kinds[kind] ?? 0) + 1
@@ -396,12 +423,20 @@ for (let i = 0; i < (files.length || count); i++) {
       // Rust compiles a function once per signature of argument types, and the
       // bodies may differ where a type decides how a value is written.
       const bad = parts.filter(([n, x, y]) => n === 'main' ? first(x, y) !== undefined : !x.every(t => y.includes(t)))
+      const placed = (s, f) => s.places.functions.filter(([n]) => n === f).map(([, t]) => t)
+      if (a.places.main || b.places.main) tally.places++
+      if (a.places.main !== b.places.main) bad.push(['places', [a.places.main], [b.places.main]])
+      for (const f of used) {
+        const [x, y] = [placed(a, f), placed(b, f)]
+        if (x.some(t => t)) tally.places++
+        if (!x.every(t => y.includes(t)) || y.some(t => t) && !x.some(t => t)) bad.push(['places of ' + f, x, y])
+      }
       if ([...variable].some(v => !own.has(v))) tally.onlyJs++
       if ([...own].some(v => !variable.has(v))) bad.push(['variables', [...variable], [...own]])
       // An operand of candles and literals alone has no guard either (R32, R40).
       if (kind !== 'Projected' && kind !== 'Time' && (request.everywhere || request.direct) !== a.unguarded) bad.push(['everywhere', [String(a.unguarded)], [String(request.everywhere)]])
       if (!bad.length) { tally.same++; return }
-      if (bad.every(([n, x, y]) => n === 'main' ? runs(x) === runs(y) : !['variables', 'everywhere'].includes(n) && x.every(t => y.some(u => runs(t.split(' | ')) === runs(u.split(' | ')))))) { tally.reordered++; return }
+      if (bad.every(([n, x, y]) => n === 'main' ? runs(x) === runs(y) : !/^(?:variables|everywhere|places)/.test(n) && x.every(t => y.some(u => runs(t.split(' | ')) === runs(u.split(' | ')))))) { tally.reordered++; return }
       tally.different++
       for (const [name, x, y] of bad) report(kind, name, first(x, y), x, y)
     })

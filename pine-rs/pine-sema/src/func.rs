@@ -122,6 +122,10 @@ pub(crate) struct Functions {
     /// Lowering a function's own `return` expression or a returned tuple,
     /// which the transformer walks twice (§4 T84).
     pub return_expr: bool,
+    /// In the `switch` a function returns: the transformer unwraps every name
+    /// there, in its arms' statements too (`return $.get(close, 0)`, `let q =
+    /// $.get(close, 0)`); no bare series.
+    pub unwrapped: bool,
     /// [`Program::unseen`](pine_vm::Program).
     pub unseen: Vec<u32>,
 }
@@ -186,8 +190,11 @@ struct Saved {
     in_hoisted_param: u32,
     bare_records: bool,
     return_expr: bool,
+    unwrapped: bool,
     new_args_twice: bool,
     string_vars: HashMap<String, bool>,
+    body_hoists: Vec<pine_vm::ir::Step>,
+    body_nesting: u32,
     current: Option<u32>,
     cx: Option<FuncCx>,
 }
@@ -300,7 +307,8 @@ impl Lowering {
     }
 
     /// `x.m(args)` of an overloaded or specialised method: the resolution
-    /// has written `m$overloadN(x, args)`, a plain call.
+    /// has written `m$overloadN(x, args)`, a plain call, and lost where it was:
+    /// `$.call($M_m$overload1, "_fn0", …)`, no frame.
     pub(crate) fn resolved_method_call(
         &mut self,
         e: &ast::Expr,
@@ -316,7 +324,11 @@ impl Lowering {
             start: receiver.pos,
         });
         all.extend(args.iter().cloned());
-        self.user_call_with(e, target, &all, cx, false)
+        let mut call = self.user_call_with(e, target, &all, cx, false)?;
+        if let Expr::CallUser { frame, .. } = &mut call.expr {
+            *frame = None;
+        }
+        Ok(call)
     }
 
     /// `f(args)`: the arguments in parameter order (named ones moved to
@@ -419,12 +431,6 @@ impl Lowering {
                     bound[k] = Some(arg);
                 }
             }
-        }
-        if cx.native && args.iter().any(|a| has_comparison(&a.value)) {
-            return Err(unsupported(
-                "a comparison inside a call in a loop header",
-                e.pos,
-            ));
         }
         let mut slots: Vec<Option<(Expr, Ty)>> = vec![None; params.len()];
         let order: Vec<usize> = if receiver_last && !params.is_empty() {
@@ -727,6 +733,7 @@ impl Lowering {
                 self.temps = kept.2;
                 self.locals = kept.3;
                 self.local_names.truncate(kept.3 as usize);
+                self.series_locals.retain(|local, _| *local < kept.3);
                 self.parameter_names
                     .retain(|(slot, _)| (*slot as usize) < self.slots.len());
                 self.funcs.calls = kept.4;
@@ -790,8 +797,11 @@ impl Lowering {
             in_hoisted_param: std::mem::replace(&mut self.in_hoisted_param, 0),
             bare_records: std::mem::replace(&mut self.bare_records, false),
             return_expr: std::mem::replace(&mut self.funcs.return_expr, false),
+            unwrapped: std::mem::replace(&mut self.funcs.unwrapped, false),
             new_args_twice: std::mem::replace(&mut self.new_args_twice, false),
             string_vars: std::mem::replace(&mut self.string_vars, declared.string_vars.clone()),
+            body_hoists: std::mem::take(&mut self.body_hoists),
+            body_nesting: self.body_nesting,
             current: self.funcs.current.replace(func),
             cx: self.funcs.cx.replace(FuncCx::default()),
         }
@@ -811,8 +821,11 @@ impl Lowering {
         self.in_hoisted_param = saved.in_hoisted_param;
         self.bare_records = saved.bare_records;
         self.funcs.return_expr = saved.return_expr;
+        self.funcs.unwrapped = saved.unwrapped;
         self.new_args_twice = saved.new_args_twice;
         self.string_vars = saved.string_vars;
+        self.body_hoists = saved.body_hoists;
+        self.body_nesting = saved.body_nesting;
         self.funcs.current = saved.current;
         std::mem::replace(&mut self.funcs.cx, saved.cx).unwrap_or_default()
     }
@@ -828,6 +841,7 @@ impl Lowering {
     ) -> Result<(Body, Vec<u32>, Ty, Option<Vec<Ty>>), CompileError> {
         let decl = &declared.decl;
         self.nested(|me| {
+            me.body_nesting = me.nesting;
             me.push_scope(Storage::Slot, "fn");
             let mut params = Vec::with_capacity(decl.params.len());
             for (k, (p, ty)) in decl.params.iter().zip(types).enumerate() {
@@ -894,6 +908,9 @@ impl Lowering {
                 }
             }
             let (ty, tuple) = tail?;
+            if !me.body_hoists.is_empty() {
+                return Err(unsupported("the history of a field here", pos));
+            }
             me.scopes.pop();
             Ok((body, params, ty, tuple))
         })
@@ -1008,13 +1025,7 @@ impl Lowering {
         };
         if matches!(
             stmts.last().map(|s| &s.kind),
-            Some(
-                AstStmt::Break
-                    | AstStmt::Continue
-                    | AstStmt::ForRange(_)
-                    | AstStmt::While(_)
-                    | AstStmt::ForIn(_)
-            )
+            Some(AstStmt::Break | AstStmt::Continue)
         ) {
             return Err(unsupported(
                 "this statement ending a loop of a function",
@@ -1200,8 +1211,10 @@ impl Lowering {
                 // all of it is walked twice, the arms' blocks too (§4 T84,
                 // probe); not a branch's.
                 let saved = std::mem::replace(&mut self.funcs.return_expr, !nested);
+                let unwrapped = std::mem::replace(&mut self.funcs.unwrapped, true);
                 let v = self.switch_value(sw, node.pos, false);
                 self.funcs.return_expr = saved;
+                self.funcs.unwrapped = unwrapped;
                 let v = v?;
                 tails.raw |= v.raw;
                 tails.types.push(v.ty);
@@ -1549,21 +1562,6 @@ fn if_falls_off(s: &ast::IfStmt) -> bool {
             Some(ast::Else::Block(b)) => falls_off(b),
             Some(ast::Else::If(inner)) => if_falls_off(inner),
         }
-}
-
-fn has_comparison(e: &ast::Expr) -> bool {
-    let mut found = false;
-    crate::walk::expression(e, &mut |x| {
-        if let ExprKind::Binary { op, .. } = &x.kind {
-            if matches!(
-                op,
-                ast::BinaryOp::Lt | ast::BinaryOp::Le | ast::BinaryOp::Gt | ast::BinaryOp::Ge
-            ) {
-                found = true;
-            }
-        }
-    });
-    found
 }
 
 /// `BuiltinSeries::BarIndex` as written (`bar_index`, not shadowed).

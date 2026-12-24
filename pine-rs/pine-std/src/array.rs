@@ -44,8 +44,32 @@ pub fn receiver(state: &State, site: &CallSite, id: &Value) -> std::result::Resu
     Ok(())
 }
 
-/// The array of a checked receiver.
+/// The array of a checked receiver, a slice's elements as an array of their
+/// own that goes back to where they are.
 fn with_array<T>(
+    state: &State,
+    site: &CallSite,
+    id: &Value,
+    f: impl FnOnce(&mut PineArray) -> std::result::Result<T, RunError>,
+) -> std::result::Result<T, RunError> {
+    with_view(state, site, id, |a| {
+        if !a.is_view() {
+            return f(a);
+        }
+        let mut held = PineArray::new(a.elements().into_owned(), a.kind);
+        let old = held.items.len();
+        let result = f(&mut held)?;
+        if held.items.len() > old {
+            // `_1`: the limit holds for the arrays above too.
+            size_check((a.longest() + held.items.len() - old) as f64)?;
+        }
+        a.splice(0, old, held.items);
+        Ok(result)
+    })
+}
+
+/// The array of a checked receiver itself, by `len()` and `at()`.
+fn with_view<T>(
     state: &State,
     site: &CallSite,
     id: &Value,
@@ -54,13 +78,11 @@ fn with_array<T>(
     receiver(state, site, id)?;
     match id {
         Value::Obj(o) => match &mut *o.borrow_mut() {
-            Object::Array(a) => f(a),
-            Object::Udt(_)
-            | Object::Map(_)
-            | Object::Matrix(_)
-            | Object::Label(_)
-            | Object::Table(_)
-            | Object::Plot(_) => Err(RunError::new(format!(
+            Object::Array(a) => {
+                a.whole()?;
+                f(a)
+            }
+            _ => Err(RunError::new(format!(
                 "{}.{} is not a function",
                 v_text(id),
                 method(site)
@@ -151,8 +173,8 @@ fn property(i: &Value) -> bool {
 
 /// `e.array[n]`: `undefined` for a fractional or NaN position.
 fn element(a: &PineArray, n: f64) -> Value {
-    if n.fract() == 0.0 && n >= 0.0 && (n as usize) < a.items.len() {
-        a.items[n as usize].clone()
+    if n.fract() == 0.0 && n >= 0.0 {
+        a.at(n as usize).unwrap_or(Value::Undef)
     } else {
         Value::Undef
     }
@@ -270,7 +292,7 @@ pub fn from_int(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
 }
 
 /// `str.split(string, separator)`: a string array.
-pub fn split(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+pub fn split(_: &mut State, site: &CallSite, args: &[Value]) -> Result {
     let s = text(&arg(args, 0));
     let sep = text(&arg(args, 1));
     let items: Vec<Value> = if sep.is_empty() {
@@ -278,8 +300,8 @@ pub fn split(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
         let units: Vec<u16> = s.as_str().encode_utf16().collect();
         units
             .iter()
-            .map(|u| Value::str(&String::from_utf16_lossy(std::slice::from_ref(u))))
-            .collect()
+            .map(|u| crate::string::from_utf16(site, std::slice::from_ref(u)))
+            .collect::<std::result::Result<_, _>>()?
     } else {
         s.as_str().split(sep.as_str()).map(Value::str).collect()
     };
@@ -290,8 +312,8 @@ pub fn split(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
 // Queries.
 
 pub fn size(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
-    with_array(state, site, &arg(args, 0), |a| {
-        Ok(Value::Num(a.items.len() as f64))
+    with_view(state, site, &arg(args, 0), |a| {
+        Ok(Value::Num(a.len() as f64))
     })
 }
 
@@ -299,10 +321,10 @@ pub fn size(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
 /// index reads `undefined`.
 pub fn get(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     let i = arg(args, 1);
-    with_array(state, site, &arg(args, 0), |a| {
-        let n = index(&i, a.items.len());
-        if n < 0.0 || n >= a.items.len() as f64 {
-            return Err(out_of_bounds(&i, a.items.len()));
+    with_view(state, site, &arg(args, 0), |a| {
+        let n = index(&i, a.len());
+        if n < 0.0 || n >= a.len() as f64 {
+            return Err(out_of_bounds(&i, a.len()));
         }
         if property(&i) {
             return Ok(Value::Undef);
@@ -569,11 +591,14 @@ fn java_elements(a: &PineArray) -> Vec<String> {
 pub fn java_text(v: &Value) -> String {
     match v {
         Value::Obj(o) => match &*o.borrow() {
-            Object::Array(a) => format!("[{}]", java_elements(a).join(", ")),
+            Object::Array(a) => {
+                let a = PineArray::new(a.elements().into_owned(), a.kind);
+                format!("[{}]", java_elements(&a).join(", "))
+            }
             Object::Udt(u) => u.to_text(),
             Object::Map(m) => format!("PineMapObject({})", m.len()),
             Object::Matrix(m) => m.to_text(),
-            Object::Label(_) | Object::Plot(_) | Object::Table(_) => "[object Object]".to_string(),
+            _ => "[object Object]".to_string(),
         },
         other => other.to_js_string().as_str().to_string(),
     }
@@ -608,6 +633,43 @@ pub fn copy(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     with_array(state, site, &arg(args, 0), |a| {
         Ok(PineArray::new(a.items.clone(), a.kind).into_value())
     })
+}
+
+/// `array.slice(id, index_from = 0, index_to = size)`: the elements where they
+/// are, not a copy ([`PineArray::slice`]).
+pub fn slice(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
+    let id = arg(args, 0);
+    let (from, to) = (arg(args, 1), arg(args, 2));
+    let (kind, len) = with_view(state, site, &id, |a| Ok((a.kind, a.len())))?;
+    let place = |v: &Value, default: usize| match v.is_missing() {
+        true => default as f64,
+        false => v.to_number(),
+    };
+    let size = len as f64;
+    let (start, end) = (place(&from, 0), place(&to, len));
+    if start < 0.0 || start >= size {
+        return Err(out_of_bounds(&Value::Num(start), len));
+    }
+    if end < 0.0 || end > size {
+        return Err(out_of_bounds(&Value::Num(end), len));
+    }
+    if start > end {
+        return Err(plain(
+            "Index 'from' should be less than index 'to'.".to_string(),
+        ));
+    }
+    if start.fract() != 0.0 || end.fract() != 0.0 {
+        // The proxy of the original reads properties no element has.
+        return Err(RunError::new(format!(
+            "not supported yet: array.slice() at a fraction at {}:0",
+            site.line
+        )));
+    }
+    let Value::Obj(parent) = &id else {
+        unreachable!("an array")
+    };
+    let slice = PineArray::slice(parent, kind, start as usize, (end - start) as usize);
+    Ok(slice.into_value())
 }
 
 /// `array.abs`: a new array of the absolute values (`Math.abs`).
@@ -758,18 +820,19 @@ pub fn concat(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
             "array.concat of a value that is not an array",
         ));
     };
+    if let Object::Array(a) = &*a.borrow() {
+        a.whole()?;
+    }
     let items = match &*b.borrow() {
-        Object::Array(b) => b.items.clone(),
-        Object::Udt(_)
-        | Object::Map(_)
-        | Object::Matrix(_)
-        | Object::Label(_)
-        | Object::Table(_)
-        | Object::Plot(_) => return Err(RunError::new("e.array is not iterable")),
+        Object::Array(b) => {
+            b.whole()?;
+            b.elements().into_owned()
+        }
+        _ => return Err(RunError::new("e.array is not iterable")),
     };
     if let Object::Array(a) = &mut *a.borrow_mut() {
-        size_check((a.items.len() + items.len()) as f64)?;
-        a.items.extend(items);
+        size_check((a.longest() + items.len()) as f64)?;
+        a.splice(a.len(), 0, items);
     }
     Ok(first)
 }
@@ -875,7 +938,7 @@ pub fn to_string_with(v: &Value, format: &Value) -> Option<String> {
         return Some(a.to_text());
     }
     let parts: Vec<String> = a
-        .items
+        .elements()
         .iter()
         .map(|x| match x {
             Value::Obj(_) => to_string_with(x, format).unwrap_or_default(),
@@ -1180,7 +1243,7 @@ pub fn covariance(state: &mut State, site: &CallSite, args: &[Value]) -> Result 
     let biased = biased(args, 2);
     let second: Vec<Value> = match &other {
         Value::Obj(o) => match &*o.borrow() {
-            Object::Array(b) => b.items.clone(),
+            Object::Array(b) => b.elements().into_owned(),
             _ => Vec::new(),
         },
         _ => {

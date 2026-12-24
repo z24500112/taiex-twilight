@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! The outputs of M2 phase 7 (DESIGN.md §1.12, §3 phase 7): `label.*`
-//! (namespace calls, the method calls on a label variable, `var lb =
-//! label.new(...)` thunks), `plotshape`, `plotchar`, `plotarrow`,
-//! `bgcolor`, `hline`, `fill` and `alertcondition` at the top level, the
-//! constants they take (`label.style_*`, `xloc.*`, `yloc.*`, `size.*`,
-//! `text.*`, `font.*`, `shape.*`, `location.*`, `hline.style_*`,
-//! `display.*`).
+//! The outputs of M2 phase 7 (DESIGN.md §1.12, §3 phase 7): `plotshape`,
+//! `plotchar`, `plotarrow`, `bgcolor`, `hline`, `fill` and
+//! `alertcondition` at the top level, the constants they and the drawings
+//! take (`label.style_*`, `line.style_*`, `xloc.*`, `yloc.*`, `extend.*`,
+//! `size.*`, `text.*`, `font.*`, `shape.*`, `location.*`,
+//! `hline.style_*`, `display.*`), and the thunks of `var lb = label.new(...)`
+//! (`drawings.rs` has the drawings' own functions).
 //!
 //! The calls pass their arguments as the transformer does: positional ones
 //! first (the call site names them `""`, the binder of the bundle, `sr`,
@@ -14,11 +14,14 @@
 //! order written. What the JavaScript engine's front end would reject, or
 //! would run through paths this engine does not model, is refused.
 
+use pine_std::catalogue::Drawing;
 use pine_std::Ty;
 use pine_syntax::ast::{self, ExprKind, Pos};
 use pine_vm::ir::{Expr, StmtKind};
+use pine_vm::object::POINT;
 use pine_vm::{BuiltinFn, Value};
 
+use crate::drawings::is_factory;
 use crate::lower::{callee_name, unsupported, ArgParam, Cx, Lowered, Lowering};
 use crate::order::node_id;
 use crate::reassoc::reassociate;
@@ -58,6 +61,28 @@ pub(crate) fn drawing_constant(name: &str) -> Option<(&'static str, &'static str
                 _ => return None,
             };
             return Some(("label.style", code));
+        }
+        "line" => {
+            let code = match member.strip_prefix("style_")? {
+                "solid" => "sol",
+                "dashed" => "dsh",
+                "dotted" => "dot",
+                "arrow_left" => "al",
+                "arrow_right" => "ar",
+                "arrow_both" => "ab",
+                _ => return None,
+            };
+            return Some(("line.style", code));
+        }
+        "extend" => {
+            let code = match member {
+                "none" => "n",
+                "left" => "l",
+                "right" => "r",
+                "both" => "b",
+                _ => return None,
+            };
+            return Some(("extend", code));
         }
         "xloc" => match member {
             "bar_index" => "bi",
@@ -191,12 +216,42 @@ pub(crate) enum Kind {
     Bool,
     /// `display.*`.
     Display,
-    /// A label (or na).
-    Label,
-    /// A table (or na).
-    Table,
+    /// `true`, `false` or `display.*`.
+    BoolOrDisplay,
+    /// A drawing of this kind (or na).
+    Drawing(Drawing),
+    /// A `chart.point` (or na).
+    Point,
+    /// An array of points.
+    Points,
     /// A plot or hline variable.
     Plot,
+}
+
+impl Kind {
+    /// Whether a parameter takes a value of this type, written so.
+    pub fn takes(self, ty: Ty, value: &ast::Expr) -> bool {
+        match self {
+            Kind::Number => matches!(ty, Ty::Int | Ty::Float | Ty::Na),
+            Kind::Value => matches!(ty, Ty::Int | Ty::Float | Ty::Bool | Ty::Na),
+            // `plot(lb)` takes the label's own style.
+            Kind::Any => !matches!(ty, Ty::Display | Ty::Drawing(_)),
+            Kind::Condition => ty == Ty::Bool,
+            Kind::Text => matches!(ty, Ty::Str | Ty::Na),
+            Kind::Color => matches!(ty, Ty::Color | Ty::Str | Ty::Na),
+            Kind::Drawing(kind) => ty == Ty::Drawing(kind) || ty == Ty::Na,
+            Kind::Point => matches!(ty, Ty::Udt(POINT) | Ty::Na),
+            Kind::Points => matches!(ty, Ty::Array(pine_std::Elem::Udt(POINT)) | Ty::Na),
+            Kind::Plot => {
+                matches!(&value.pinets_node().kind, ExprKind::Ident { .. }) && ty == Ty::Plot
+            }
+            Kind::Constant => matches!(ty, Ty::Str | Ty::Na),
+            Kind::Size => ty == Ty::Str || ty.is_numeric(),
+            Kind::Bool => ty == Ty::Bool,
+            Kind::Display => ty == Ty::Display,
+            Kind::BoolOrDisplay => matches!(ty, Ty::Bool | Ty::Display),
+        }
+    }
 }
 
 /// One built-in output or drawing function: its parameters in order.
@@ -208,23 +263,6 @@ struct Output {
     /// The arguments it must have.
     required: &'static [&'static str],
 }
-
-const NEW: &[(&str, Kind)] = &[
-    ("x", Kind::Number),
-    ("y", Kind::Number),
-    ("text", Kind::Text),
-    ("xloc", Kind::Constant),
-    ("yloc", Kind::Constant),
-    ("color", Kind::Color),
-    ("style", Kind::Constant),
-    ("textcolor", Kind::Color),
-    ("size", Kind::Size),
-    ("textalign", Kind::Constant),
-    ("tooltip", Kind::Text),
-    ("text_font_family", Kind::Constant),
-    ("force_overlay", Kind::Bool),
-    ("text_formatting", Kind::Constant),
-];
 
 const PLOT: &[(&str, Kind)] = &[
     ("series", Kind::Any),
@@ -297,6 +335,38 @@ const ARROW: &[(&str, Kind)] = &[
     ("force_overlay", Kind::Bool),
 ];
 
+const BARS: &[(&str, Kind)] = &[
+    ("open", Kind::Value),
+    ("high", Kind::Value),
+    ("low", Kind::Value),
+    ("close", Kind::Value),
+    ("title", Kind::Text),
+    ("color", Kind::Color),
+    ("editable", Kind::Bool),
+    ("show_last", Kind::Number),
+    ("display", Kind::Display),
+    ("format", Kind::Text),
+    ("precision", Kind::Number),
+    ("force_overlay", Kind::Bool),
+];
+
+const CANDLES: &[(&str, Kind)] = &[
+    ("open", Kind::Value),
+    ("high", Kind::Value),
+    ("low", Kind::Value),
+    ("close", Kind::Value),
+    ("title", Kind::Text),
+    ("color", Kind::Color),
+    ("wickcolor", Kind::Color),
+    ("editable", Kind::Bool),
+    ("show_last", Kind::Number),
+    ("bordercolor", Kind::Color),
+    ("display", Kind::Display),
+    ("format", Kind::Text),
+    ("precision", Kind::Number),
+    ("force_overlay", Kind::Bool),
+];
+
 const BGCOLOR: &[(&str, Kind)] = &[
     ("color", Kind::Color),
     ("offset", Kind::Number),
@@ -325,6 +395,19 @@ const FILL: &[(&str, Kind)] = &[
     ("editable", Kind::Bool),
     ("show_last", Kind::Number),
     ("fillgaps", Kind::Bool),
+    ("display", Kind::Display),
+];
+
+/// `fill()`'s positional arguments between two plots or two price lines (these
+/// take no `show_last`): which it is shows at run time.
+const EITHER_FILL: &[(&str, Kind)] = &[
+    ("plot1", Kind::Plot),
+    ("plot2", Kind::Plot),
+    ("color", Kind::Color),
+    ("title", Kind::Text),
+    ("editable", Kind::Bool),
+    ("show_last", Kind::Value),
+    ("fillgaps", Kind::BoolOrDisplay),
     ("display", Kind::Display),
 ];
 
@@ -386,6 +469,20 @@ fn output(name: &str) -> Option<Output> {
             f: p::barcolor,
             required: &["color"],
         },
+        "plotbar" => Output {
+            name: "plotbar",
+            params: BARS,
+            passing: ArgParam::Dollar,
+            f: p::plotbar,
+            required: &["open", "high", "low", "close"],
+        },
+        "plotcandle" => Output {
+            name: "plotcandle",
+            params: CANDLES,
+            passing: ArgParam::Dollar,
+            f: p::plotcandle,
+            required: &["open", "high", "low", "close"],
+        },
         "hline" => Output {
             name: "hline",
             params: HLINE,
@@ -411,74 +508,26 @@ fn output(name: &str) -> Option<Output> {
     })
 }
 
-/// The `label.*` namespace functions: parameters, implementation, whether
-/// the result is a value (`Some(type)`) or the call is a statement only.
-/// A `label.*` function: its parameters, its implementation and its
-/// result's type (`None`: a statement only).
-type LabelFunction = (&'static [(&'static str, Kind)], BuiltinFn, Option<Ty>);
-
 /// The arguments of a call: each one's name (`""` for a positional one),
 /// its value, and the parameters bound.
 pub(crate) type Arguments = (Vec<&'static str>, Vec<Expr>, Vec<&'static str>);
 
-fn label_function(name: &str) -> Option<LabelFunction> {
-    use pine_draw::label as l;
-    const ID: (&str, Kind) = ("id", Kind::Label);
-    Some(match name {
-        "label.new" => (NEW, l::new as BuiltinFn, Some(Ty::Label)),
-        "label.copy" => (&[ID], l::copy, Some(Ty::Label)),
-        "label.delete" => (&[ID], l::delete, None),
-        "label.get_x" => (&[ID], l::get_x, Some(Ty::Float)),
-        "label.get_y" => (&[ID], l::get_y, Some(Ty::Float)),
-        "label.get_text" => (&[ID], l::get_text, Some(Ty::Str)),
-        "label.set_x" => (&[ID, ("x", Kind::Number)], l::set_x, None),
-        "label.set_y" => (&[ID, ("y", Kind::Number)], l::set_y, None),
-        "label.set_xy" => (
-            &[ID, ("x", Kind::Number), ("y", Kind::Number)],
-            l::set_xy,
-            None,
-        ),
-        "label.set_text" => (&[ID, ("text", Kind::Text)], l::set_text, None),
-        "label.set_color" => (&[ID, ("color", Kind::Color)], l::set_color, None),
-        "label.set_textcolor" => (&[ID, ("textcolor", Kind::Color)], l::set_textcolor, None),
-        "label.set_size" => (&[ID, ("size", Kind::Size)], l::set_size, None),
-        "label.set_style" => (&[ID, ("style", Kind::Constant)], l::set_style, None),
-        "label.set_textalign" => (&[ID, ("textalign", Kind::Constant)], l::set_textalign, None),
-        "label.set_tooltip" => (&[ID, ("tooltip", Kind::Text)], l::set_tooltip, None),
-        "label.set_xloc" => (
-            &[ID, ("x", Kind::Number), ("xloc", Kind::Constant)],
-            l::set_xloc,
-            None,
-        ),
-        "label.set_yloc" => (&[ID, ("yloc", Kind::Constant)], l::set_yloc, None),
-        "label.set_text_font_family" => (
-            &[ID, ("text_font_family", Kind::Constant)],
-            l::set_text_font_family,
-            None,
-        ),
-        "label.set_text_formatting" => (
-            &[ID, ("text_formatting", Kind::Constant)],
-            l::set_text_formatting,
-            None,
-        ),
-        _ => return None,
-    })
-}
-
 /// Whether a built-in of this phase has an effect for dead-code removal
-/// (`hasEffects`: every `label.*` call, the chart outputs; `label.all` is
-/// a property read).
+/// (`hasEffects`: every call of a drawing's namespace or of
+/// `chart.point`, the chart outputs; `label.all` is a property read).
 pub fn has_effect(name: &str) -> bool {
-    if name == "label.all" {
-        return false;
+    if Drawing::of(name).is_some() {
+        return !name.ends_with(".all");
     }
-    name.starts_with("label.")
-        || name.starts_with("table.")
+    name.starts_with("chart.point.")
+        || name == "drawing.receiver"
         || matches!(
             name,
             "plotshape"
                 | "plotchar"
                 | "plotarrow"
+                | "plotbar"
+                | "plotcandle"
                 | "bgcolor"
                 | "barcolor"
                 | "hline"
@@ -488,16 +537,45 @@ pub fn has_effect(name: &str) -> bool {
         )
 }
 
-/// Whether `fill()` is called with the values and colours of a gradient: a
-/// named one of them, or numbers in the third and fourth places.
-fn gradient(args: &[ast::Arg]) -> bool {
-    const NAMES: &[&str] = &["top_value", "bottom_value", "top_color", "bottom_color"];
-    args.iter()
-        .any(|a| a.name.as_ref().is_some_and(|n| NAMES.contains(&&*n.text)))
-        || args.iter().take_while(|a| a.name.is_none()).count() >= 6
-}
-
 impl Lowering {
+    /// Whether `fill()` is called with the values and colours of a gradient: a
+    /// named one of them, or numbers in the third and fourth places. One that
+    /// is told wrongly has an argument of another type, and is refused.
+    fn gradient(&self, args: &[ast::Arg]) -> bool {
+        const NAMES: &[&str] = &["top_value", "bottom_value", "top_color", "bottom_color"];
+        let named = |a: &ast::Arg| a.name.as_ref().is_some_and(|n| NAMES.contains(&&*n.text));
+        let positional = args.iter().take_while(|a| a.name.is_none()).count();
+        args.iter().any(named)
+            || positional >= 4
+                && !self.surely(&args[2].value, Ty::Color)
+                && !self.surely(&args[3].value, Ty::Str)
+    }
+
+    /// Whether the text of an expression tells that it is a colour or a string.
+    fn surely(&self, e: &ast::Expr, ty: Ty) -> bool {
+        match &e.pinets_node().kind {
+            ExprKind::String { .. } => ty == Ty::Str,
+            ExprKind::Color { .. } => ty == Ty::Color,
+            ExprKind::Ident { name, .. } => self.lookup(name).is_some_and(|b| b.ty() == ty),
+            ExprKind::Member { .. } => {
+                ty == Ty::Color
+                    && callee_name(e).is_some_and(|n| pine_std::color_constant(&n).is_some())
+            }
+            ExprKind::Call { callee, .. } => {
+                let name = callee_name(callee).unwrap_or_default();
+                match ty {
+                    Ty::Color => name.starts_with("color.") || name == "input.color",
+                    _ => name.starts_with("str.to") || name == "input.string",
+                }
+            }
+            ExprKind::Ternary {
+                then, otherwise, ..
+            } => self.surely(then, ty) || self.surely(otherwise, ty),
+            ExprKind::Binary { left, right, .. } => self.surely(left, ty) || self.surely(right, ty),
+            _ => false,
+        }
+    }
+
     /// A drawing constant, unless its namespace is a variable's name.
     pub(crate) fn drawing_constant_of(
         &self,
@@ -541,29 +619,12 @@ impl Lowering {
     ) -> Result<Expr, CompileError> {
         let pos = value.pos;
         let bad = |what: &str| unsupported(format!("{function}({param}=) {what}"), pos);
-        let node = value.pinets_node();
         let written = reassociate(value);
         let (e, ty) = match passing {
             Some(passing) => self.ordered_argument(&written, cx, passing)?,
             None => self.expr(&written, cx)?,
         };
-        let ok = match kind {
-            Kind::Number => matches!(ty, Ty::Int | Ty::Float | Ty::Na),
-            Kind::Value => matches!(ty, Ty::Int | Ty::Float | Ty::Bool | Ty::Na),
-            // `plot(lb)` takes the label's own style.
-            Kind::Any => !matches!(ty, Ty::Display | Ty::Label | Ty::Table),
-            Kind::Condition => ty == Ty::Bool,
-            Kind::Text => matches!(ty, Ty::Str | Ty::Na),
-            Kind::Color => matches!(ty, Ty::Color | Ty::Str | Ty::Na),
-            Kind::Label => matches!(ty, Ty::Label | Ty::Na),
-            Kind::Table => matches!(ty, Ty::Table | Ty::Na),
-            Kind::Plot => matches!(&node.kind, ExprKind::Ident { .. }) && ty == Ty::Plot,
-            Kind::Constant => matches!(ty, Ty::Str | Ty::Na),
-            Kind::Size => ty == Ty::Str || ty.is_numeric(),
-            Kind::Bool => ty == Ty::Bool,
-            Kind::Display => ty == Ty::Display,
-        };
-        if !ok {
+        if !kind.takes(ty, value) {
             return Err(bad(&format!("of a {} value", ty.name())));
         }
         Ok(e)
@@ -602,7 +663,11 @@ impl Lowering {
                             arg.start,
                         ));
                     }
-                    let (p, k) = params.get(positional).copied().ok_or_else(|| {
+                    let places = match std::ptr::eq(params, FILL) {
+                        true => EITHER_FILL,
+                        false => params,
+                    };
+                    let (p, k) = places.get(positional).copied().ok_or_else(|| {
                         unsupported(
                             format!("{function}() with {} arguments", args.len()),
                             arg.start,
@@ -647,9 +712,25 @@ impl Lowering {
         let Some(mut out) = output(name) else {
             return Ok(None);
         };
-        if name == "fill" && gradient(args) {
-            out.params = GRADIENT;
-            out.f = pine_draw::plot::fill_gradient;
+        // `fill(hline1 = …, hline2 = …)`.
+        let renamed: Vec<ast::Arg>;
+        let mut args = args;
+        if name == "fill" {
+            if self.gradient(args) {
+                out.params = GRADIENT;
+                out.f = pine_draw::plot::fill_gradient;
+            }
+            renamed = args
+                .iter()
+                .cloned()
+                .map(|mut a| {
+                    if let Some(n) = &mut a.name {
+                        n.text = n.text.replace("hline", "plot");
+                    }
+                    a
+                })
+                .collect();
+            args = &renamed;
         }
         if self.scopes.len() != 1 || self.funcs.current.is_some() {
             return Err(unsupported(format!("{name}() in a block"), pos));
@@ -682,66 +763,6 @@ impl Lowering {
         Ok(Some((call, ty)))
     }
 
-    /// A `label.*` namespace call. `statement`: the call is an expression
-    /// statement (a setter, `delete`); elsewhere only the functions with a
-    /// value are accepted.
-    pub(crate) fn label_call(
-        &mut self,
-        e: &ast::Expr,
-        name: &str,
-        args: &[ast::Arg],
-        cx: Cx,
-        statement: bool,
-    ) -> Result<Option<Lowered>, CompileError> {
-        if let Some(method) = name.strip_prefix("table.") {
-            return self.table_call(e, method, args, cx, statement).map(Some);
-        }
-        if !name.starts_with("label.") {
-            return Ok(None);
-        }
-        let Some((params, f, ty)) = label_function(name) else {
-            return Err(unsupported(format!("{name}()"), e.pos));
-        };
-        if ty.is_none() && !statement {
-            return Err(unsupported(format!("{name}() as a value"), e.pos));
-        }
-        if cx.native {
-            return Err(unsupported(format!("{name}() in a loop header"), e.pos));
-        }
-        if name != "label.new" {
-            if let Some(a) = args.iter().find(|a| a.name.is_some()) {
-                return Err(unsupported(format!("named arguments of {name}()"), a.start));
-            }
-            if args.len() != params.len() {
-                return Err(unsupported(
-                    format!("{name}() with {} arguments", args.len()),
-                    e.pos,
-                ));
-            }
-        }
-        let (names, values, _) = self.output_arguments(name, params, args, cx, ArgParam::Plain)?;
-        // The setters and getters take their arguments by position.
-        let names = if name == "label.new" {
-            names
-        } else {
-            params.iter().map(|(p, _)| *p).collect()
-        };
-        let line = e.pos.line;
-        let site = self.site(name, String::new(), names, line);
-        let call = Expr::Call {
-            f,
-            site,
-            args: values,
-        };
-        let ty = ty.unwrap_or(Ty::Unknown);
-        if !cx.lazy {
-            let id = self.temp(call, node_id(e));
-            Ok(Some((Expr::Temp(id), ty)))
-        } else {
-            Ok(Some((call, ty)))
-        }
-    }
-
     /// `var lb = label.new(...)` / `label.copy(...)`: the call wrapped in a
     /// thunk, its arguments hoisted (every bar) as temporaries (§4 T21).
     pub(crate) fn factory_thunk(
@@ -752,7 +773,7 @@ impl Lowering {
         let ExprKind::Call { callee, args, .. } = &node.kind else {
             if factory_inside(init, false) {
                 return Err(unsupported(
-                    "label.new()/label.copy() inside a var initialiser",
+                    "a drawing made inside a var initialiser",
                     init.pos,
                 ));
             }
@@ -760,86 +781,48 @@ impl Lowering {
         };
         let name = callee_name(callee).unwrap_or_default();
         let space = name.split('.').next().unwrap_or("");
-        if !is_factory(&name) || self.hides(space) {
-            if factory_inside(init, false) {
-                return Err(unsupported(
-                    "a drawing made inside a var initialiser",
-                    init.pos,
-                ));
-            }
-            return Ok(None);
+        let own = !is_factory(&name) || self.hides(space);
+        // `T.new(line.new(…), 1)`, `linefill.new(line.new(…), l)`: thunks that
+        // `$.initVar` and the drawing itself call.
+        let direct = |e: &ast::Expr| {
+            let ExprKind::Call { callee, args, .. } = &e.pinets_node().kind else {
+                return false;
+            };
+            callee_name(callee).is_some_and(|n| is_factory(&n))
+                && !args.iter().any(|a| factory_inside(&a.value, false))
+        };
+        let object = space != name
+            && self.lookup(space).is_none()
+            && self.udts.by_name.contains_key(space)
+            && name == format!("{space}.new");
+        let deep = |a: &ast::Arg| factory_inside(&a.value, false) && !direct(&a.value);
+        let nested = match (own, name.as_str()) {
+            (true, _) if object => args.iter().any(deep),
+            (false, "linefill.new") => args.iter().any(deep),
+            (true, _) => factory_inside(init, false),
+            (false, _) => args.iter().any(|a| factory_inside(&a.value, false)),
+        };
+        if own && object && !nested && factory_inside(init, false) {
+            let udt = self.udts.by_name[space];
+            self.in_thunk = true;
+            let made = self.new_call(udt, args, Cx::STATEMENT, init.pos);
+            self.in_thunk = false;
+            return made.map(Some);
         }
-        if args.iter().any(|a| factory_inside(&a.value, false)) {
+        if nested {
             return Err(unsupported(
                 "a drawing made inside a var initialiser",
                 init.pos,
             ));
         }
-        if name == "table.new" {
-            return self.table_thunk(init, args).map(Some);
-        }
-        let (params, f, ty) = label_function(&name).expect("a label factory");
-        if name == "label.copy" && (args.len() != 1 || args[0].name.is_some()) {
-            return Err(unsupported("label.copy() of this form", init.pos));
-        }
-        let (names, values, _) =
-            self.output_arguments(&name, params, args, Cx::STATEMENT, ArgParam::Plain)?;
-        let values = values
-            .into_iter()
-            .map(|v| match v {
-                Expr::Const(_) | Expr::Temp(_) => v,
-                v => Expr::Temp(self.temp(v, node_id(init))),
-            })
-            .collect();
-        let names = if name == "label.new" {
-            names
-        } else {
-            params.iter().map(|(p, _)| *p).collect()
-        };
-        let site = self.site(&name, String::new(), names, init.pos.line);
-        Ok(Some((
-            Expr::Call {
-                f,
-                site,
-                args: values,
-            },
-            ty.unwrap_or(Ty::Unknown),
-        )))
-    }
-
-    /// Whether `x` in `x.m(…)` is a label, and then whether the call is a
-    /// plain one (`x.m(…)`, a TypeError on na) instead of `x?.m?.(…)`.
-    fn label_receiver(&self, object: &ast::Expr, method: &str) -> Option<bool> {
-        match &object.pinets_node().kind {
-            ExprKind::Ident { name, .. } => {
-                if !self.hides(name) {
-                    return None;
-                }
-                let binding = self.lookup(name)?;
-                // `for l in ls`: `l.delete()`, but `$.drawingOrNa(l).set_x(v)`.
-                let local = matches!(binding, crate::lower::Binding::Local { .. });
-                (binding.ty() == Ty::Label).then_some(local && matches!(method, "delete" | "copy"))
-            }
-            // `t.l.set_y(…)`: a field that holds a label.
-            ExprKind::Member {
-                object: owner,
-                property: field,
-            } => {
-                let (_, ty) = self.udts.field(self.udt_of(owner)?, field)?;
-                (ty == Ty::Label).then_some(false)
-            }
-            ExprKind::Call { callee, .. } if self.gives_label(object) => {
-                // `ls.shift().delete()`; `array.shift(ls).delete()` is safe.
-                Some(
-                    callee_name(callee)
-                        .is_none_or(|n| self.hides(n.split('.').next().unwrap_or(""))),
-                )
-            }
-            _ => None,
+        match (own, name.as_str()) {
+            (true, _) => Ok(None),
+            (false, "table.new") => self.table_thunk(init, args).map(Some),
+            (false, _) => self.drawing_thunk(init, &name, args).map(Some),
         }
     }
 
-    /// A label call without a value where the last expression of a body is
+    /// A drawing's call without a value where the last expression of a body is
     /// its value: the call as a statement, then what it returns
     /// (`undefined`, which a function's call turns into na). `None`: `e` is
     /// no such call.
@@ -850,198 +833,18 @@ impl Lowering {
         tails: &mut crate::control::Tails,
         body: &mut pine_vm::ir::Body,
     ) -> Result<Option<Expr>, CompileError> {
-        if !self.void_label_call(e) {
+        if !self.void_drawing_call(e) {
             return Ok(None);
         }
         let node = e.pinets_node();
         if !self.output_statement(node, line, body)? {
-            return Err(unsupported("this label call as a value", node.pos));
+            return Err(unsupported("this call of a drawing as a value", node.pos));
         }
         tails.types.push(Ty::Na);
         Ok(Some(Expr::Const(Value::Undef)))
     }
 
-    /// Whether `e` is a label function or method without a value
-    /// (`lb.set_x(v)`, `label.delete(lb)`).
-    pub(crate) fn void_label_call(&self, e: &ast::Expr) -> bool {
-        let ExprKind::Call { callee, .. } = &e.pinets_node().kind else {
-            return false;
-        };
-        let ExprKind::Member { object, property } = &callee.pinets_node().kind else {
-            return false;
-        };
-        let space = |space: &str| {
-            matches!(&object.pinets_node().kind,
-                ExprKind::Ident { name, .. } if name == space && !self.hides(name))
-        };
-        if crate::tables::is_void(property) && (space("table") || self.table_receiver(object)) {
-            return true;
-        }
-        if property != "delete" && !property.starts_with("set_") {
-            return false;
-        }
-        let namespace = space("label");
-        namespace || self.label_receiver(object, property).is_some()
-    }
-
-    /// `lb.set_x(v)`, `lb.get_x()`, `lb.delete()`, `lb.copy()` on a label
-    /// variable: in place, the receiver first (`$.drawingOrNa(lb)?.m?.(v)`,
-    /// `$.get(lb, 0)?.delete?.()`).
-    pub(crate) fn label_method(
-        &mut self,
-        object: &ast::Expr,
-        property: &str,
-        args: &[ast::Arg],
-        cx: Cx,
-        pos: Pos,
-        statement: bool,
-    ) -> Result<Option<Lowered>, CompileError> {
-        if self.own_method(object, property) {
-            return Ok(None);
-        }
-        let Some(plain) = self.label_receiver(object, property) else {
-            return Ok(None);
-        };
-        let method = pine_draw::label::Method::of(property)
-            .ok_or_else(|| unsupported(format!("{property}() on a label"), pos))?;
-        let value_ty = match method {
-            pine_draw::label::Method::GetX | pine_draw::label::Method::GetY => Some(Ty::Float),
-            pine_draw::label::Method::GetText => Some(Ty::Str),
-            pine_draw::label::Method::Copy => Some(Ty::Label),
-            _ => None,
-        };
-        if value_ty.is_none() && !statement {
-            return Err(unsupported(format!("{property}() as a value"), pos));
-        }
-        if cx.native {
-            return Err(unsupported(format!("{property}() in a loop header"), pos));
-        }
-        if args.iter().any(|a| a.name.is_some()) || args.len() != method.arity() {
-            return Err(unsupported(
-                format!("{property}() with these arguments"),
-                pos,
-            ));
-        }
-        let (mut receiver, _) = self.expr(object, cx)?;
-        if plain {
-            let site = self.site("label.receiver", String::new(), vec!["id"], pos.line);
-            receiver = Expr::Call {
-                f: pine_draw::label::receiver,
-                site,
-                args: vec![receiver],
-            };
-        }
-        let qualified = format!("label.{property}");
-        let params: &[(&str, Kind)] = match label_function(&qualified) {
-            Some((params, _, _)) => params,
-            None => &[("id", Kind::Label)],
-        };
-        let mut values = vec![receiver];
-        for (arg, (param, kind)) in args.iter().zip(params.iter().skip(1)) {
-            // Plain values in place: no `param`.
-            let v =
-                self.label_method_argument(&qualified, param, *kind, &arg.value, cx, arg.start)?;
-            values.push(v);
-        }
-        let site = self.site(
-            &format!("label.method.{property}"),
-            String::new(),
-            std::iter::once("id")
-                .chain(params.iter().skip(1).map(|(p, _)| *p))
-                .collect(),
-            pos.line,
-        );
-        let call = Expr::Call {
-            f: pine_draw::label::method_fn(method),
-            site,
-            args: values,
-        };
-        Ok(Some((call, value_ty.unwrap_or(Ty::Unknown))))
-    }
-
-    /// Whether a call returns a label: `label.new(…)`, an element of a label
-    /// array.
-    fn gives_label(&self, e: &ast::Expr) -> bool {
-        let ExprKind::Call { callee, args, .. } = &e.pinets_node().kind else {
-            return false;
-        };
-        let labels = |x: &ast::Expr| {
-            matches!(&x.pinets_node().kind, ExprKind::Ident { name, .. }
-                if self.lookup(name).map(|b| b.ty()) == Some(Ty::Array(pine_std::Elem::Label)))
-        };
-        let element = |m: &str| matches!(m, "get" | "first" | "last" | "pop" | "shift" | "remove");
-        if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
-            if labels(object) {
-                return element(property);
-            }
-        }
-        match callee_name(callee).as_deref() {
-            Some("label.new" | "label.copy") => true,
-            Some(name) => {
-                name.strip_prefix("array.").is_some_and(element)
-                    && args.first().is_some_and(|a| labels(&a.value))
-            }
-            None => false,
-        }
-    }
-
-    /// An argument of a label method: a plain value in place.
-    fn label_method_argument(
-        &mut self,
-        function: &str,
-        param: &str,
-        kind: Kind,
-        value: &ast::Expr,
-        cx: Cx,
-        pos: Pos,
-    ) -> Result<Expr, CompileError> {
-        let bad = |what: &str| unsupported(format!("{function}({param}=) {what}"), pos);
-        let (e, ty) = self.expr(&reassociate(value), cx)?;
-        let ok = match kind {
-            Kind::Number => matches!(ty, Ty::Int | Ty::Float | Ty::Na),
-            Kind::Text => matches!(ty, Ty::Str | Ty::Na),
-            Kind::Color => matches!(ty, Ty::Color | Ty::Str | Ty::Na),
-            Kind::Constant => matches!(ty, Ty::Str | Ty::Na),
-            Kind::Size => ty == Ty::Str || ty.is_numeric(),
-            _ => false,
-        };
-        if !ok {
-            return Err(bad(&format!("of a {} value", ty.name())));
-        }
-        Ok(e)
-    }
-
-    /// `array.size(label.all)`: the number of live labels (`label.all` is a
-    /// property read, pure).
-    pub(crate) fn label_all_size(
-        &mut self,
-        e: &ast::Expr,
-        name: &str,
-        args: &[ast::Arg],
-        cx: Cx,
-    ) -> Result<Option<Lowered>, CompileError> {
-        let is_all = |a: &ast::Arg| {
-            a.name.is_none()
-                && callee_name(a.value.pinets_node()).as_deref() == Some("label.all")
-                && !self.hides("label")
-        };
-        if name == "array.size" && args.len() == 1 && is_all(&args[0]) {
-            let site = self.site("label.all", String::new(), vec!["id"], e.pos.line);
-            let call = Expr::Call {
-                f: label_all_size,
-                site,
-                args: Vec::new(),
-            };
-            return Ok(Some(if cx.lazy {
-                (call, Ty::Int)
-            } else {
-                (Expr::Temp(self.temp(call, node_id(e))), Ty::Int)
-            }));
-        }
-        Ok(None)
-    }
-
-    /// An expression statement that is an output or a label call.
+    /// An expression statement that is an output or a drawing's call.
     pub(crate) fn output_statement(
         &mut self,
         e: &ast::Expr,
@@ -1052,31 +855,16 @@ impl Lowering {
             return Ok(false);
         };
         if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
-            if let Some(call) = self.table_method(object, property, args, e.pos, true)? {
-                self.finish(StmtKind::Expr(call), line, body);
-                return Ok(true);
-            }
-        }
-        let Some(name) = callee_name(callee) else {
-            // `lb.set_x(...)` on a label variable.
-            if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
-                if let Some((call, _)) =
-                    self.label_method(object, property, args, Cx::STATEMENT, e.pos, true)?
-                {
-                    self.finish(StmtKind::Expr(call), line, body);
-                    return Ok(true);
-                }
-            }
-            return Ok(false);
-        };
-        if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
             if let Some((call, _)) =
-                self.label_method(object, property, args, Cx::STATEMENT, e.pos, true)?
+                self.drawing_method(object, property, args, Cx::STATEMENT, e.pos)?
             {
                 self.finish(StmtKind::Expr(call), line, body);
                 return Ok(true);
             }
         }
+        let Some(name) = callee_name(callee) else {
+            return Ok(false);
+        };
         if self.hides(name.split('.').next().unwrap_or("")) || self.funcs.declared(&name) {
             return Ok(false);
         }
@@ -1085,7 +873,7 @@ impl Lowering {
             self.finish(StmtKind::Expr(Expr::Temp(id)), line, body);
             return Ok(true);
         }
-        if let Some((value, _)) = self.label_call(e, &name, args, Cx::STATEMENT, true)? {
+        if let Some((value, _)) = self.drawing_call(e, &name, args, Cx::STATEMENT)? {
             self.finish(StmtKind::Expr(value), line, body);
             return Ok(true);
         }
@@ -1093,21 +881,7 @@ impl Lowering {
     }
 }
 
-/// `FACTORY_METHODS`: a `var` initialiser wraps these calls in a thunk.
-fn is_factory(name: &str) -> bool {
-    matches!(name, "label.new" | "label.copy" | "table.new")
-}
-
-/// `label.all.size()`'s value: the live labels.
-fn label_all_size(
-    state: &mut pine_vm::State,
-    _site: &pine_vm::ir::CallSite,
-    _args: &[Value],
-) -> Result<Value, pine_vm::RunError> {
-    Ok(Value::Num(state.labels.live_count as f64))
-}
-
-/// Whether a `label.new`/`label.copy` call is written in `e` outside the
+/// Whether a drawing is made (`label.new`, `line.copy`, …) in `e` outside the
 /// lazy operands (`?:` branches, the right side of `and`/`or`): in a `var`
 /// initialiser the transformer would wrap it in a thunk where it is.
 fn factory_inside(e: &ast::Expr, lazy: bool) -> bool {
@@ -1145,7 +919,7 @@ fn factory_inside(e: &ast::Expr, lazy: bool) -> bool {
     }
 }
 
-/// Whether `label.new`/`label.copy` is written anywhere in `e`.
+/// Whether a drawing is made anywhere in `e`.
 fn contains_factory(e: &ast::Expr) -> bool {
     let mut found = false;
     crate::walk::expression(e, &mut |x| {

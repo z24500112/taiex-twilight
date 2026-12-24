@@ -230,7 +230,7 @@ impl Captured {
     }
 
     /// The operand's value on bar `idx` (again, when the bar runs it twice).
-    pub fn write(&mut self, idx: usize, value: &Value) {
+    pub fn write(&mut self, idx: usize, value: &Value) -> Result<(), RunError> {
         self.first = self.first.min(idx);
         self.len = idx + 1;
         // One object in two slots of a tuple stays one.
@@ -244,7 +244,7 @@ impl Captured {
         let copied;
         let value = match holds(value) {
             true => {
-                copied = snapshot(value);
+                copied = snapshot(value)?;
                 &copied
             }
             false => value,
@@ -275,6 +275,7 @@ impl Captured {
                 }
             }
         }
+        Ok(())
     }
 
     /// The bars captured (the last one's value holds for those after it).
@@ -314,9 +315,9 @@ mod tests {
     #[test]
     fn carries_between_captures() {
         let mut c = Captured::new(None, 6);
-        c.write(1, &Value::Num(5.0));
-        c.write(4, &Value::Num(7.0));
-        c.write(4, &Value::Num(8.0));
+        c.write(1, &Value::Num(5.0)).expect("written");
+        c.write(4, &Value::Num(7.0)).expect("written");
+        c.write(4, &Value::Num(8.0)).expect("written");
         assert!(num(c.get(0)).is_nan());
         assert_eq!(
             [1, 2, 3, 4, 5].map(|i| num(c.get(i))),
@@ -328,12 +329,14 @@ mod tests {
     fn tuples_and_other_values() {
         let mut c = Captured::new(Some(2), 3);
         let pair = |a: Value, b: Value| Value::Tuple(Rc::from(vec![a, b]));
-        c.write(0, &pair(Value::Num(1.0), Value::Num(2.0)));
-        c.write(1, &Value::NA);
+        c.write(0, &pair(Value::Num(1.0), Value::Num(2.0)))
+            .expect("written");
+        c.write(1, &Value::NA).expect("written");
         c.write(
             2,
             &Value::Tuple(Rc::from(vec![pair(Value::Num(3.0), Value::Undef)])),
-        );
+        )
+        .expect("written");
         let Value::Tuple(last) = c.get(2) else {
             panic!("a tuple")
         };
@@ -344,26 +347,26 @@ mod tests {
         };
         assert!(num(middle[0].clone()).is_nan() && num(middle[1].clone()).is_nan());
         let mut s = Captured::new(None, 1);
-        s.write(0, &Value::Null);
+        s.write(0, &Value::Null).expect("written");
         assert!(num(s.get(0)).is_nan());
     }
 
     #[test]
     fn booleans_and_texts() {
         let mut c = Captured::new(None, 8);
-        c.write(0, &Value::NA);
-        c.write(2, &Value::Bool(true));
-        c.write(4, &Value::Bool(false));
-        c.write(5, &Value::NA);
+        c.write(0, &Value::NA).expect("written");
+        c.write(2, &Value::Bool(true)).expect("written");
+        c.write(4, &Value::Bool(false)).expect("written");
+        c.write(5, &Value::NA).expect("written");
         assert!(matches!(c.columns[0], Column::Bool(_)));
         assert!(num(c.get(1)).is_nan() && num(c.get(5)).is_nan());
         assert!(matches!(c.get(3), Value::Bool(true)));
         assert!(matches!(c.get(4), Value::Bool(false)));
-        c.write(6, &Value::str("up"));
+        c.write(6, &Value::str("up")).expect("written");
         assert!(matches!(c.get(3), Value::Bool(true)));
         assert!(matches!(c.get(7), Value::Str(s) if s.as_str() == "up"));
         let mut s = Captured::new(None, 2);
-        s.write(1, &Value::str("late"));
+        s.write(1, &Value::str("late")).expect("written");
         assert!(num(s.get(0)).is_nan());
     }
 }

@@ -34,10 +34,16 @@ fn utf16(s: &str) -> Vec<u16> {
     s.encode_utf16().collect()
 }
 
-/// Back from UTF-16 units. A slice through a surrogate pair cannot be held
-/// by a `JsStr` (UTF-8): it becomes U+FFFD (DESIGN.md §4 T88).
-fn from_utf16(units: &[u16]) -> Value {
-    Value::Str(JsStr::from(String::from_utf16_lossy(units)))
+/// Back from UTF-16 units. A cut through a surrogate pair cannot be held by a
+/// `JsStr` (UTF-8): refused (DESIGN.md §4 T88).
+pub(crate) fn from_utf16(site: &CallSite, units: &[u16]) -> Result {
+    match String::from_utf16(units) {
+        Ok(text) => Ok(Value::Str(JsStr::from(text))),
+        Err(_) => Err(RunError::new(format!(
+            "not supported yet: {}() of half a character at {}:0",
+            site.name, site.line
+        ))),
+    }
 }
 
 /// `indexOf` in UTF-16 units, from `from`.
@@ -81,7 +87,7 @@ pub fn tostring(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     // built (no allocation of a string JavaScript could not hold).
     if let Value::Obj(o) = &arg(args, 0) {
         if let pine_vm::object::Object::Array(a) = &*o.borrow() {
-            if array_text_length(&a.items, 2) > MAX_STRING {
+            if array_text_length(&a.elements(), 2) > MAX_STRING {
                 return Err(RunError::new("Invalid string length"));
             }
         }
@@ -285,7 +291,7 @@ pub fn replace_all(state: &mut State, site: &CallSite, args: &[Value]) -> Result
     limited(replace_all_value(state, site, args)?)
 }
 
-fn replace_all_value(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+fn replace_all_value(_: &mut State, site: &CallSite, args: &[Value]) -> Result {
     let source = text(&arg(args, 0));
     let target = text(&arg(args, 1));
     let replacement = text(&arg(args, 2));
@@ -298,7 +304,7 @@ fn replace_all_value(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
             out.push(*unit);
         }
         out.extend_from_slice(&r);
-        return Ok(from_utf16(&out));
+        return from_utf16(site, &out);
     }
     Ok(Value::Str(JsStr::from(
         source
@@ -314,7 +320,7 @@ pub fn replace(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     limited(replace_value(state, site, args)?)
 }
 
-fn replace_value(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+fn replace_value(_: &mut State, site: &CallSite, args: &[Value]) -> Result {
     let s = utf16(text(&arg(args, 0)).as_str());
     let a = utf16(text(&arg(args, 1)).as_str());
     let o = utf16(text(&arg(args, 2)).as_str());
@@ -332,25 +338,25 @@ fn replace_value(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
     if a.is_empty() {
         let h = l.min(s.len() as f64);
         if h < 0.0 {
-            return Ok(from_utf16(&s));
+            return from_utf16(site, &s);
         }
         let h = h as usize;
         let mut out = s[..h].to_vec();
         out.extend_from_slice(&o);
         out.extend_from_slice(&s[h..]);
-        return Ok(from_utf16(&out));
+        return from_utf16(site, &out);
     }
     let mut c = 0;
     let mut u = 0.0;
     loop {
         let Some(h) = index_of(&s, &a, c) else {
-            return Ok(from_utf16(&s));
+            return from_utf16(site, &s);
         };
         if u == l {
             let mut out = s[..h].to_vec();
             out.extend_from_slice(&o);
             out.extend_from_slice(&s[h + a.len()..]);
-            return Ok(from_utf16(&out));
+            return from_utf16(site, &out);
         }
         u += 1.0;
         c = h + a.len();
@@ -384,6 +390,22 @@ pub fn pos(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
         Some(i) => i as f64,
         None => f64::NAN,
     }))
+}
+
+/// `str.match(source, regex)`: the first match, `""` without one.
+pub fn match_first(_: &mut State, site: &CallSite, args: &[Value]) -> Result {
+    let s = utf16(text(&arg(args, 0)).as_str());
+    let pattern = utf16(text(&arg(args, 1)).as_str());
+    match crate::regex::first_match(&s, &pattern) {
+        Some(found) => {
+            let (from, to) = found.unwrap_or((0, 0));
+            from_utf16(site, &s[from..to])
+        }
+        None => Err(RunError::new(format!(
+            "not supported yet: str.match() of this pattern at {}:0",
+            site.line
+        ))),
+    }
 }
 
 /// `str.length`: UTF-16 code units.
@@ -422,7 +444,7 @@ pub fn substring(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     if start >= stop {
         return Ok(Value::str(""));
     }
-    Ok(from_utf16(&a[start..stop]))
+    from_utf16(site, &a[start..stop])
 }
 
 /// `str.format(pattern, ...args)` (`sd.format`): `MessageFormat` as the

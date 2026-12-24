@@ -15,7 +15,7 @@ fn first(args: &[Value]) -> Value {
 }
 
 /// `na(x)` (`na.any`): `null`/`undefined`, a non-finite number, `""` and a
-/// deleted label are na.
+/// deleted drawing are na.
 pub fn na(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
     Ok(Value::Bool(is_na(&first(args))))
 }
@@ -26,9 +26,7 @@ pub fn is_na(v: &Value) -> bool {
         Value::Num(n) => !n.is_finite(),
         Value::Str(s) => s.is_empty(),
         // A deleted drawing.
-        Value::Obj(o) => {
-            matches!(&*o.borrow(), pine_vm::object::Object::Label(l) if l.deleted)
-        }
+        Value::Obj(o) => o.borrow().deleted() == Some(true),
         Value::Bool(_) | Value::Tuple(_) => false,
     }
 }
@@ -47,6 +45,15 @@ pub fn nz(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
         Value::Num(n) if !n.is_finite() => replacement,
         other => other,
     })
+}
+
+/// `nz($.get(p1, 0), $.get(p2, 0))`: given values, as in what a function
+/// returns, where an `undefined` replacement is a missing one.
+pub fn nz_values(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
+    match args.get(1) {
+        Some(Value::Undef) => nz(state, site, &args[..1]),
+        _ => nz(state, site, args),
+    }
 }
 
 /// `int(x)`: `Math.trunc`; a non-number throws.
@@ -186,6 +193,14 @@ pub fn merge_request(_: &mut State, site: &CallSite, args: &[Value]) -> Result {
 /// the compiler passes the constant's value.
 pub fn getter(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
     Ok(first(args))
+}
+
+/// `line(x)`, `box(x)`, … (`line.any`): anything but the drawing is `null`.
+pub fn drawing(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
+    Ok(match first(args) {
+        object @ Value::Obj(_) => object,
+        _ => Value::Null,
+    })
 }
 
 /// `runtime.error(message)` (`web/pine-execution-build.ts:372-379`):
