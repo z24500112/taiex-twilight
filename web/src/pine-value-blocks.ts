@@ -74,9 +74,10 @@ export function lowerPineValueBlocks(ast:Node) {
       (collectionReads.has(node.callee.property.name)||functions.has(node.callee.property.name)))
   const fresh=(what:string)=>'__stock_'+what+count++
 
-  /** The statements of a block with a value, which `give` receives; `empty` where no branch runs. */
-  function written(node:Node,give:Give,empty:Node|null=missing(node)):Node[] {
-    const otherwise=()=>empty?block(give({...empty})):null
+  /** The statements of a block with a value, which `give` receives; `empty` where no branch
+      runs, but for an `open` if without an else. */
+  function written(node:Node,give:Give,empty:Node|null=missing(node),open=false):Node[] {
+    const otherwise=()=>empty&&!(open&&node.type==='ConditionalExpression')?block(give({...empty})):null
     if(node.type==='SwitchExpression'){
       const before:Node[]=[]
       let subject=node.discriminant
@@ -94,8 +95,8 @@ export function lowerPineValueBlocks(ast:Node) {
       return chain?[...before,chain]:before
     }
     if(node.type==='ConditionalExpression'){
-      const other=node.alternateExpr?block(written(node.alternateExpr,give,empty)):node.alternateStmts?.length?block(ended(node.alternateStmts,give,empty)):
-        node.needsIIFE||none(node.alternate)?otherwise():isIf(node.alternate)?block(written(node.alternate,give,empty)):block(ended([statement(node.alternate)],give,empty))
+      const other=node.alternateExpr?block(written(node.alternateExpr,give,empty,open)):node.alternateStmts?.length?block(ended(node.alternateStmts,give,empty)):
+        node.needsIIFE||none(node.alternate)?otherwise():isIf(node.alternate)?block(written(node.alternate,give,empty,open)):block(ended([statement(node.alternate)],give,empty))
       return [{type:'IfStatement',test:node.test,consequent:block(ended(node.needsIIFE?node.consequentStmts:[statement(node.consequent)],give,empty)),alternate:other}]
     }
     return [{...node,isExpression:undefined,body:block(ended(node.body.body,give,empty))}]
@@ -138,7 +139,7 @@ export function lowerPineValueBlocks(ast:Node) {
           // The past of an if without an else is read: it keeps its value where no branch runs.
           if(declarator._stockCarryIf){
             const {_stockCarryIf:kind,...kept}=declarator
-            return [{...node,kind:'var',declarations:[{...kept,init:kind==='bool'?literal(false):na()}]},...written(init,to,null)]
+            return [{...node,kind:'var',declarations:[{...kept,init:kind==='bool'?literal(false):na()}]},...written(init,to,missing(init),true)]
           }
           if(isIf(init)&&!init.needsIIFE&&!some(init,n=>n!==init&&(n.type==='SwitchExpression'||n.type==='AssignmentExpression'||isLoop(n)))){complete(init);return [node]}
           return [{...node,declarations:[{...declarator,init:missing(init)}]},...written(init,to,isLoop(init)?undefined:null)]
@@ -163,10 +164,14 @@ export function lowerPineValueBlocks(ast:Node) {
     if(node.type==='ReturnStatement'&&node.argument){
       const {argument}=node
       if(isBlock(argument))return returned(written(argument,value=>[{type:'ReturnStatement',argument:value}],null),missing(argument))
-      if(ownVariable(argument)){
+      const before:Node[]=[], own=(value:Node)=>{
+        if(!ownVariable(value))return value
         const name=fresh('value')
-        return [declare(name,argument),{...node,argument:id(name)}]
+        before.push(declare(name,value))
+        return id(name)
       }
+      const value=argument.type==='ArrayExpression'?{...argument,elements:argument.elements.map(own)}:own(argument)
+      if(before.length)return [...before,{...node,argument:value}]
     }
     if(node.type==='IfStatement'&&node._stockReturnsValue&&
       returns([node]).some(value=>value.type!=='Identifier'&&value.type!=='Literal'&&value.type!=='CallExpression'))return returned([node],missing(node))
@@ -179,10 +184,16 @@ export function lowerPineValueBlocks(ast:Node) {
     else if(none(node.alternate))node.alternate=empty
   }
 
+  /** The past or a call in a part that is not always read. */
+  const lazy=(node:Node)=>some(node,part=>(part.type==='ConditionalExpression'||part.type==='LogicalExpression')&&
+    some(part,inside=>past(inside)||inside.type==='CallExpression'))
+
   /** A function's last expression that needs a variable of its own: the past, a copy or a
-      method's result of a local object read by a field, and the past inside a call or a ?:. */
+      method's result of a local object read by a field, and the past inside a call, a ?:, an
+      and or an or, wherever it stands: it is the past of the function, not of that part. */
   function ownVariable(node:Node):boolean {
-    if(node.type==='CallExpression'||node.type==='ConditionalExpression')return some(node,past)
+    if(['CallExpression','ConditionalExpression','LogicalExpression','BinaryExpression','UnaryExpression'].includes(node.type))
+      return lazy(node)||some(node,part=>part.type==='CallExpression'&&some(part,past))
     if(node.type!=='MemberExpression'||node.computed)return false
     let inside=node
     while(inside?.type==='MemberExpression'&&!inside.computed)inside=inside.object
@@ -217,15 +228,20 @@ export function lowerPineValueBlocks(ast:Node) {
       {type:'ReturnStatement',argument:width===undefined?id(names[0]):{type:'ArrayExpression',elements:names.map(id)}}]
   }
 
-  /** A first value that does something is computed when it is taken, once. A loop
-      stops after its first turn, whether that has a value or not. */
+  /** A first value that does something is computed when it is taken, once. A loop stops
+      after its first whole turn. One left by break, and an if without an else that does not
+      hold, give no value: the next bar tries again. */
   function once(node:Node,declarator:Node):Node[] {
     const {id:target,init}=declarator, first=fresh('first'), {callee}=init
     const type=declarator.varType??(dotted(callee)&&callee.property.name==='new'?callee.object.name:null)
-    const done=()=>assign(id(first),literal(false)), when=(body:Node[]):Node=>({type:'IfStatement',test:id(first),consequent:block(body),alternate:null})
+    const done=()=>assign(id(first),literal(false)), set=(value:Node)=>assign(id(target.name),value)
+    let taken:Node[]
+    if(isLoop(init)){
+      taken=written(init,value=>[set(value)])
+      taken.at(-1)!.body.body.push(done(),statement(id('break')))
+    }else taken=isBlock(init)?written(init,value=>[done(),set(value)],missing(init),true):[done(),set(init)]
     return [declare(first,literal(true),'bool',node.kind),{...node,declarations:[{...declarator,init:missing(init),varType:type}]},
-      when(isLoop(init)?written(init,value=>[when([done(),assign(id(target.name),value),statement(id('break'))])]):
-        [done(),...isBlock(init)?written(init,into([target.name]),null):[assign(id(target.name),init)]])]
+      {type:'IfStatement',test:id(first),consequent:block(taken),alternate:null}]
   }
 
   /** ta.tr, math.pi or strategy.opentrades where the runtime takes the function for the value. */
@@ -275,7 +291,7 @@ export function lowerPineValueBlocks(ast:Node) {
       else if(own&&(owner==='barstate'||owner==='session'))
         node.object={type:'ConditionalExpression',test:object,consequent:literal(true),alternate:literal(false)}
     }
-    if(node.type==='BlockStatement')loopEnd(node.body)
+    for(const list of [node.type==='BlockStatement'?node.body:undefined,node.statements,node.consequentStmts,node.alternateStmts])if(Array.isArray(list))loopEnd(list)
     for(const [key,value] of Object.entries(node)){
       if(key.startsWith('_')||key==='parent'||key==='args')continue
       if(Array.isArray(value)){
