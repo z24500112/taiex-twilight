@@ -488,6 +488,61 @@
     1,
     0
    ]
+  },
+  {
+   "name": "past-in-a-part",
+   "source": "//@version=6\nindicator(\"past-in-a-part\", overlay=true)\nc = bar_index % 2 == 0\nf(x) => x - (bar_index % 2 == 0 ? nz(x[1], x) : x)\ng(x) => [bar_index % 2 == 0 ? nz(x[1]) : 0, x]\nk(x) => x > 0 and (bar_index % 2 == 0 ? x > nz(x[1]) : false)\na = close - (c ? nz(close[1], close) : close)\n[p, q] = g(close)\nz = c ? close > nz(close[1]) : false\nvar int d1 = 0\nvar int d2 = 0\nvar int d3 = 0\nif math.abs(f(close) - a) > 0.000001\n    d1 += 1\nif c and math.abs(p - nz(close[1])) > 0.000001\n    d2 += 1\nif k(close) != z\n    d3 += 1\nplot(d1)\nplot(d2)\nplot(d3)\n",
+   "last": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "loop-in-switch",
+   "source": "//@version=6\nindicator(\"loop-in-switch\", overlay=true)\nx = switch bar_index % 2\n    1 =>\n        for i = 0 to 3\n            if i == 2\n                break\n            i\n    => -1\ny = switch\n    close > 0 =>\n        for i = 0 to 5\n            if i % 2 == 1\n                continue\n            i\n    => -1\nplot(x)\nplot(y)\n",
+   "last": [
+    1,
+    4
+   ]
+  },
+  {
+   "name": "var-nested",
+   "source": "//@version=6\nindicator(\"var-nested\", overlay=true)\nvar t = array.new<float>(0)\nvar u = array.new<float>(0)\nvar a = for i = 0 to 2\n    for j = 5 to 7\n        t.push(1)\n        i * 10 + j\nvar b = if bar_index > 3\n    5.0\nvar c = if close > 0\n    for j = 5 to 7\n        u.push(1)\n        j\nelse\n    0\nvar d = switch\n    bar_index > 3 => 5.0\nvar f = for i = 0 to 2\n    if bar_index < 4\n        break\n    i + 7\nvar g = for i = 0 to 2\n    s = 0\n    for k = 1 to 3\n        s += k\n    s + i\nplot(a)\nplot(t.size())\nplot(na(b) ? -1 : b)\nplot(c)\nplot(u.size())\nplot(na(d) ? -1 : d)\nplot(na(f) ? -1 : f)\nplot(g)\n",
+   "last": [
+    7,
+    3,
+    5,
+    7,
+    3,
+    -1,
+    7,
+    6
+   ]
+  },
+  {
+   "name": "var-left",
+   "source": "//@version=6\nindicator(\"var-left\", overlay=true)\nx = if bar_index % 2 == 0\n    if bar_index % 4 == 0\n        5.0\nvar b = if bar_index > 3\n    if bar_index > 5\n        5.0\nvar c = if bar_index > 9\n    1.0\nelse if bar_index > 6\n    2.0\nvar ys = array.new<float>(0)\nvar d = for i = 0 to 4\n    ys.push(i)\n    if i < 2\n        continue\n    i\nvar zs = array.new<float>(0)\nvar e = for i = 0 to 2\n    for j = 0 to -1\n        zs.push(1)\n        if j < 9\n            break\n        j\nvar k = 0\nvar g = while k < 5\n    k += 1\n    if k > 2\n        k * 1.0\nplot(na(x) ? -1 : x)\nplot(nz(x[1], -1))\nplot(na(b) ? -1 : b)\nplot(na(c) ? -1 : c)\nplot(na(d) ? -1 : d)\nplot(ys.size())\nplot(na(e) ? -1 : e)\nplot(zs.size())\nplot(na(g) ? -1 : g)\nplot(k)\nplot(bar_index % 4)\n",
+   "last": [
+    -1,
+    -1,
+    -1,
+    2,
+    2,
+    3,
+    -1,
+    1,
+    -1,
+    1,
+    3
+   ]
+  },
+  {
+   "name": "past-in-a-method",
+   "source": "//@version=6\nindicator(\"past-in-a-method\", overlay=true)\narr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)\nw(int k, array<float> a) => a.get(k[1] % 5) + a.get(k % 5)\nk = bar_index\nj = nz(k[1])\nplot(bar_index > 1 ? w(bar_index, arr) - arr.get(j % 5) - arr.get(k % 5) : 0)\n",
+   "last": [
+    0
+   ]
   }
  ],
  "cases": [
