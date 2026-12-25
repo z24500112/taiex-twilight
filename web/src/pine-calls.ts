@@ -34,6 +34,9 @@ const constantNamespaces=new Set(['shape','location','size','position','text','x
   'dayofweek','order','scale','adjustment','barmerge','font','hline','plot'])
 const constantMembers=new Set(['math.pi','math.e','math.phi','math.rphi','strategy.long','strategy.short','strategy.fixed','strategy.cash',
   'strategy.percent_of_equity','alert.freq_all','alert.freq_once_per_bar','alert.freq_once_per_bar_close','session.regular','session.extended'])
+const drawn=new Set(['line','label','box','table','linefill','polyline']), collections=new Set(['array','matrix','map'])
+const constructors=new Set(['from'])
+const unknownNa='Value with NA type cannot be assigned to a variable that was defined without type keyword'
 const notFound=(name:string)=>`Could not find method or method reference '${name}' (CE10271)`
 
 export function validatePineCalls(ast:Node,version:number,infer:Infer,locate:Locate,describe:Describe,builtinMethods:ReadonlySet<string>) {
@@ -54,6 +57,12 @@ export function validatePineCalls(ast:Node,version:number,infer:Infer,locate:Loc
     pineTypes(ast,version,(node,env)=>sourced(node)?undefined:infer(node,env))
   const enums=new Map<string,Set<string>>(), written=new Map<string,string>()
   const reading=new Set<Node>()
+  const called=new Set<string>()
+  ;(function calls(node:Node):void {
+    if(node.type==='CallExpression'&&node.callee.type==='Identifier')called.add(node.callee.name)
+    for(const [key,value] of Object.entries(node))
+      if(!key.startsWith('_')&&key!=='parent'&&key!=='args')for(const child of Array.isArray(value)?value:[value])if(typeof child?.type==='string')calls(child)
+  })(ast)
   for(const node of ast.body)
     if(node.type==='VariableDeclaration'&&node._enum)
       enums.set(node.declarations[0].id.name,new Set(node.declarations[0].init.properties.map((p:Node)=>p.key.name??p.key.value)))
@@ -175,6 +184,11 @@ export function validatePineCalls(ast:Node,version:number,infer:Infer,locate:Loc
       }
     }
     const right=shape(init,scope), left=node.id.elements.length
+    const lists=init?.type==='SwitchExpression'?init.cases.map((c:Node)=>c.consequent):
+      init?.type==='CallExpression'&&init.callee.object?.name==='request'?[argument(init,2,'expression')]:[]
+    if(lists.length&&Array.isArray(right)&&lists.every((list:Node|undefined)=>list?.type==='ArrayExpression'))
+      for(const [i,name] of node.id.elements.entries())
+        if(lists.every((list:Node)=>list.elements[i]?.type==='Identifier'&&list.elements[i].name==='na'))fail(`${unknownNa} (CE10097)`,name._pos??node.id._pos)
     if(right==='single')
       fail('Cannot assign a variable to a tuple. The right side must be a function call or structure ("if", "switch", "for", "while") '+
         'returning a tuple with the same number of elements. (CE10172)',node.id._pos)
@@ -246,6 +260,8 @@ export function validatePineCalls(ast:Node,version:number,infer:Infer,locate:Loc
 
   function member(node:Node,scope:Scope,callee:boolean) {
     if(node.computed){
+      const counter=node.object.type==='Identifier'?scope.get(node.object.name):undefined
+      if(counter&&counters.has(counter))fail(`Variable "${node.object.name}" doesn't have history values. (CE10070)`,locate(node.object))
       if(constant(node.object,scope))
         fail('The history-referencing operator can not be used on literals or built-in constants. (CE10167)',node.object._stockGroupStart??locate(node.object))
       // The field of an object with a name: (object[1]).field reads the past. A field of
@@ -275,6 +291,68 @@ export function validatePineCalls(ast:Node,version:number,infer:Infer,locate:Loc
     for(const {key} of named.properties)
       if(!(declarationParameters[name] as string[]).includes(key.name??key.value)&&(key.name??key.value)!=='calc_on_every_history_tick')
         fail(`The "${name}" function does not have an argument with the name "${key.name??key.value}" (CE10120)`,key._pos??locate(node))
+  }
+
+  // The variables of a loop have a value for each turn, not for each bar.
+  const counters=new WeakSet<Qualified>()
+  function count(id:Node,scope:Scope) {
+    for(const {name} of id.type==='ArrayPattern'?id.elements:[id]){
+      const type=scope.get(name)
+      if(!type)continue
+      const own={...type}
+      counters.add(own)
+      scope.set(name,own)
+    }
+  }
+
+  // A drawing's or a collection's function called without the one it works on, or with
+  // another value first: label.get_y() stays the namespace's function where a variable
+  // is named label.
+  function ownerCall(node:Node,scope:Scope) {
+    const {callee}=node
+    if(callee.type!=='MemberExpression'||callee.computed||callee.object.type!=='Identifier')return
+    const owner=callee.object.name, name=callee.property.name, call=owner+'.'+name
+    if(!drawn.has(owner)&&!collections.has(owner)||constructors.has(name)||/^new(?:_|$)/.test(name))return
+    if(collections.has(owner)&&!builtinMethods.has(name)||drawn.has(owner)&&!/^(?:[gs]et_|delete$|copy$|cell(?:_set_|$)|clear$|merge_cells$)/.test(name))return
+    const value=argument(node,0,'id')??argument(node,0,'id1')
+    if(!value)fail(`No value assigned to the "id" parameter in ${call}() (CE10165)`,locate(node))
+    const actual=valueType(value,scope)
+    if(actual&&scalars.has(actual.type))badArgument(call,'id',value,actual,drawn.has(owner)?'series '+owner:owner+'<any>')
+  }
+
+  /** What the branches of an if or a switch end with, if each ends with an expression. */
+  function ends(node:Node|undefined):Node[]|undefined {
+    const all=(list:(Node|undefined)[])=>{const found=list.map(ends);return found.every(Boolean)?found.flat() as Node[]:undefined}
+    switch(node?.type){
+      case 'ReturnStatement':return ends(node.argument)
+      case 'ExpressionStatement':return ends(node.expression)
+      case 'BlockStatement':return ends(node.body.at(-1))
+      case 'IfStatement':return all([node.consequent,node.alternate].filter(Boolean))
+      case 'SwitchExpression':return all(node.cases.map((c:Node)=>c.statements?.at(-1)??c.consequent))
+      case 'ConditionalExpression':
+        if(node.needsIIFE)return all([node.consequentStmts.at(-1),node.alternateExpr??node.alternateStmts?.at(-1)].filter(Boolean))
+        return node._stockIfBlock?all([node.consequent,node.alternate?.value===null?undefined:node.alternate].filter(Boolean)):[node]
+      case 'Identifier':case 'ArrayExpression':case 'Literal':case 'BinaryExpression':case 'CallExpression':case 'MemberExpression':
+      case 'LogicalExpression':case 'UnaryExpression':return [node!]
+    }
+  }
+
+  /** A function gives no na, alone or in a tuple: its type would be unknown. One without
+      types for its parameters is only read where it is called. */
+  function missingValue(node:Node,scope:Scope) {
+    const body=node.body.type==='BlockStatement'?node.body.body:[node.body], tail=body.at(-1)
+    const value=tail?.type==='ReturnStatement'?tail.argument:tail?.type==='ExpressionStatement'?tail.expression:tail
+    if(!value||node.params.some((parameter:Node)=>!annotation((parameter.left??parameter).varType).type)&&!called.has(node.id.name))return
+    const lost=(item:Node|undefined)=>item?.type==='Identifier'&&item.name==='na'&&!scope.has('na')
+    if(value.type==='ArrayExpression'&&value.elements.some(lost))
+      fail(`${unknownNa} (CE10097)`,value._pos??tail._stockStart??locate(value))
+    if(lost(value))fail(`The "${node.id.name}()" function cannot return "na". (CE10096)`,locate(value))
+    // The last block: every branch gives na, alone or in one place of its tuples.
+    const found=ends(value), start=value._stockStart??tail._stockStart??locate(value)
+    if(!found?.length)return
+    if(found.every(lost))fail(`The "${node.id.name}()" function cannot return "na". (CE10096)`,start)
+    if(found.every(item=>item.type==='ArrayExpression')&&found[0].elements.some((_:Node,i:number)=>found.every(item=>lost(item.elements[i]))))
+      fail(`${unknownNa} (CE10097)`,start)
   }
 
   function builtinCall(node:Node,scope:Scope) {
@@ -317,6 +395,7 @@ export function validatePineCalls(ast:Node,version:number,infer:Infer,locate:Loc
         // A library's own source is checked when it is read, not in each script that imports it.
         const body=node.body.type==='BlockStatement'?node.body.body:[node.body]
         for(const child of body)visit(child,local,checked&&!node._stockLibrary,position)
+        if(checked&&!node._stockLibrary)missingValue(node,local)
         return
       }
       case 'TypeDefinition':
@@ -333,10 +412,12 @@ export function validatePineCalls(ast:Node,version:number,infer:Infer,locate:Loc
         if(node.isForIn){
           visit(node.init.declarations[0].init,scope,checked,position)
           bindElements(node,local)
+          count(node.init.declarations[0].id,local)
           visit(node.body,local,checked,position)
           return
         }
         visit(node.init,local,checked,position)
+        count(node.init.declarations[0].id,local)
         for(const child of [node.test,node.update,node.body])visit(child,local,checked,position)
         return
       }
@@ -348,6 +429,10 @@ export function validatePineCalls(ast:Node,version:number,infer:Infer,locate:Loc
           if(checked&&d.id.type==='ArrayPattern'&&d.id._pos)tupleDeclaration(d,scope)
           if(checked&&d.id.type==='Identifier'&&d.init&&Array.isArray(shape(d.init,scope)))
             fail(`Invalid assignment. Cannot assign a tuple to a variable "${d.id.name}". (CE10092)`,position)
+          // x = na: only a type can tell what the variable holds.
+          if(checked&&d.id.type==='Identifier'&&(node._stockStart??d.id._stockFrom??d.id._pos)!==undefined&&d.init&&!annotation(d.varType??d.id.varType).type&&!scope.has('na')&&
+            (d.init.type==='Identifier'||d.init._stockIfBlock||d.init.type==='SwitchExpression')&&ends(d.init)?.every(item=>item.type==='Identifier'&&item.name==='na'))
+            fail(`${unknownNa} (CE10097)`,node._stockStart??d.id._stockFrom??d.id._pos)
           bindVariable(d,scope)
         }
         return
@@ -394,6 +479,7 @@ export function validatePineCalls(ast:Node,version:number,infer:Infer,locate:Loc
         declaration(node,scope)
         userCall(node,scope)
         method(node,scope)
+        ownerCall(node,scope)
         builtinCall(node,scope)
         return
     }

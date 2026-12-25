@@ -8,6 +8,7 @@ import {deferPineRequestExpressions,pineRequestSite,projectChartRequestExpressio
 import {validatePineOrderTypes} from './pine-order-types'
 import {resolvePineBooleans} from './pine-booleans'
 import {validatePineCalls} from './pine-calls'
+import {lowerPineValueBlocks} from './pine-value-blocks'
 import {markPineLibrary,resolvePineShadows} from './pine-shadows'
 import {resolvePineOverloads} from './pine-overloads'
 import {requestExpressionPlans,removeUnusedPineCode,projectPineRequestCapture,projectTimeTupleRequest,countFixedPineRequests,bindStrategyRateArguments} from './pine-unused'
@@ -113,7 +114,7 @@ Object.assign(globalThis,{stockInternalTickerID:internalPineTickerID,stockNative
   stockNestedHeikinAshiError:nestedHeikinAshiError})
 Object.assign(globalThis,{stockValidateOrderTypes:validatePineOrderTypes})
 Object.assign(globalThis,{stockRequirePinePlotLimit:requirePinePlotLimit})
-Object.assign(globalThis,{stockResolvePineBooleans:resolvePineBooleans,stockMarkPineLibrary:markPineLibrary,stockValidatePineCalls:validatePineCalls,stockResolvePineShadows:resolvePineShadows})
+Object.assign(globalThis,{stockResolvePineBooleans:resolvePineBooleans,stockMarkPineLibrary:markPineLibrary,stockValidatePineCalls:validatePineCalls,stockResolvePineShadows:resolvePineShadows,stockLowerPineValueBlocks:lowerPineValueBlocks})
 Object.assign(globalThis,{stockResolvePineOverloads:resolvePineOverloads})
 Object.assign(globalThis,{stockRemoveUnusedPineCode:removeUnusedPineCode})
 Object.assign(globalThis,{stockPrunePineLoopWrites:prunePineLoopWrites})

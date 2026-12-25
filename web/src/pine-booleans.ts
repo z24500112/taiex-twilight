@@ -17,6 +17,11 @@ const logical:Record<string,string>={'&&':'and','||':'or'}
 const order:Qualified['qual'][]=['const','input','simple','series']
 const comparison=new Set(['<','<=','>','>=','==','!=','===','!=='])
 const emptyBranch=(node:Node|undefined)=>!node||node.type==='Literal'&&node.value===null
+/** An if with a value that has an else at its end. */
+function completeIf(node:Node):boolean {
+  if(node.type!=='ConditionalExpression'||!node._stockIfBlock)return !emptyBranch(node)
+  return node.alternateExpr?completeIf(node.alternateExpr):node.needsIIFE?Boolean(node.alternateStmts?.length):completeIf(node.alternate??{type:'Literal',value:null})
+}
 export const missingOverloads:Record<string,{argument:string;expected:string}>={
   na:{argument:'x',expected:'simple float'},
   nz:{argument:'source',expected:'simple int'},
@@ -479,6 +484,13 @@ export function resolvePineBooleans(ast:Node,version:number,infer:Infer,locate:L
     }
   }
 
+  /** The type of an if without an else is that of its one branch. */
+  function onlyBranch(node:Node,result:Qualified|undefined) {
+    if(!result||result.type==='na'||result.type==='void')return
+    branchResults.set(node,result)
+    return result
+  }
+
   function visitBlock(body:Node[],scope:Scope,position?:string,needsValue=false) {
     let value:Qualified|undefined
     for(const [i,child] of body.entries())value=visit(child,scope,position,undefined,needsValue&&i===body.length-1)
@@ -567,7 +579,7 @@ export function resolvePineBooleans(ast:Node,version:number,infer:Infer,locate:L
         return
       case 'VariableDeclarator':{
         const init=node.init
-        const defaultless=init?._stockIfBlock&&!init.needsIIFE&&emptyBranch(init.alternate)
+        const defaultless=init?._stockIfBlock&&!completeIf(init)
         visit(node.init,scope,position,undefined,true)
         const {type,qual}=annotation(node.varType??node.id.varType),value=typeOf(node.init,scope)
         if(node.id.type==='Identifier'){
@@ -579,7 +591,7 @@ export function resolvePineBooleans(ast:Node,version:number,infer:Infer,locate:L
           if(version>=6&&type==='bool'&&value?.type==='na')fail(`Cannot assign a value of the "${value.qual} na" type to the "${node.id.name}" variable. The variable is declared with the "${qual??'const'} bool" type.`,position)
           const binding=type?{type,qual:qual??(value?.type==='na'?undefined:value?.qual)??'series'}:value&&{...value}
           scope.set(node.id.name,binding??null)
-          if(kind==='let'&&defaultless&&binding&&(['int','float'].includes(binding.type)||version>=6&&binding.type==='bool'))
+          if(kind==='let'&&defaultless&&binding&&(['int','float','string','color'].includes(binding.type)||version>=6&&binding.type==='bool'))
             historyBranches.set(binding,node)
         }else if(node.id.type==='ArrayPattern'){
           const slots=tupleFields(securityValue(node.init)??node.init,scope)
@@ -660,12 +672,16 @@ export function resolvePineBooleans(ast:Node,version:number,infer:Infer,locate:L
           const a=visitBlock(node.consequentStmts??[],new Map(scope),position,true)
           const b=node.alternateExpr?visit(node.alternateExpr,scope,position,undefined,true):
             visitBlock(node.alternateStmts??[],new Map(scope),position,true)
-          return node._stockIfBlock?unifyReturns(node,[a,b],position):undefined
+          const type=node._stockIfBlock?node.alternateExpr||node.alternateStmts?.length?unifyReturns(node,[a,b],position):onlyBranch(node,a):undefined
+          if(version>=6&&type?.type==='bool')node._stockBooleanBlock=true
+          return type
         }
         const a=visit(node.consequent,scope,position,undefined,true)
         const b=visit(node.alternate,scope,position,undefined,true)
-        if(version>=6&&node._stockIfBlock&&emptyBranch(node.alternate)&&typeOf(node.consequent,scope)?.type==='bool')
-          node.alternate={type:'Literal',value:false}
+        if(version>=6&&node._stockIfBlock&&emptyBranch(node.alternate)&&typeOf(node.consequent,scope)?.type==='bool'){
+          node.alternate={type:'Literal',value:false,_stockMissing:true}
+          node._stockBooleanBlock=true
+        }
         if(node._stockIfBlock&&!emptyBranch(node.alternate)&&(a?.type==='void'||b?.type==='void'))unifyReturns(node,[a,b],position)
         const result=typeOf(node,scope)
         if(result?.type==='string'){
@@ -689,7 +705,7 @@ export function resolvePineBooleans(ast:Node,version:number,infer:Infer,locate:L
         if(version===6&&needsValue&&typeOf(node.discriminant,scope)?.qual==='series'&&results.some(value=>isDisplay(value?.type)))
           fail('const built-in variable can not be used as return value in if statement in case its condition is not constant. (CE10139)',position)
         const type=needsValue?unifyReturns(node,results,position)??typeOf(node,scope):typeOf(node,scope)
-        if(version>=6&&type?.type==='bool')node._stockBooleanSwitch=true
+        if(version>=6&&type?.type==='bool')node._stockBooleanBlock=true
         return type
       }
       case 'IfStatement':{
@@ -698,8 +714,9 @@ export function resolvePineBooleans(ast:Node,version:number,infer:Infer,locate:L
         const returns=needsValue||node._stockReturnsValue
         const a=visit(node.consequent,scope,position,undefined,returns)
         const b=visit(node.alternate,scope,position,undefined,returns)
-        if(returns)return unifyReturns(node,[a,b],position)
-        return
+        const type=returns?node.alternate?unifyReturns(node,[a,b],position):onlyBranch(node,a):undefined
+        if(version>=6&&type?.type==='bool')node._stockBooleanBlock=true
+        return type
       }
       case 'WhileStatement':condition(node.test,scope,'while');break
       case 'CallExpression':{

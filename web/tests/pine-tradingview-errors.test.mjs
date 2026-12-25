@@ -6,6 +6,8 @@ import {workerBundle} from '../pine-worker-build.ts'
 
 const input=file=>readFileSync(new URL('../../'+file,import.meta.url),'utf8')
 const evidence=JSON.parse(input('testdata/pine-tv-taiwan-call-errors-20261225.json'))
+const blocks=JSON.parse(input('testdata/pine-tv-taiwan-value-blocks-20261226.json'))
+const written=[...evidence.cases,...blocks.cases]
 const libraries={'TradingView/ta/14':'ta-14','TradingView/RelativeValue/3':'RelativeValue-3-compat'}
 const day=86_400_000, open=Date.UTC(2025,1,3,1)
 const bars=Array.from({length:8},(_,i)=>({time:open+i*day,closeTime:open+i*day+4.5*3600_000,
@@ -49,7 +51,7 @@ const texts={CE10239:/quantities of tuple elements/,CE10092:/Cannot assign a tup
 
 test('the compiler errors of TradingView are reported with their codes and places',async()=>{
   const wrong=[]
-  const cases=evidence.cases.filter(c=>c.tradingview.error)
+  const cases=written.filter(c=>c.tradingview.error)
   const check=async({name,source,tradingview})=>{
     const {error}=await run(source)
     if(!error||!(error.includes('('+tradingview.error+')')||texts[tradingview.error]?.test(error))||place(error)!==tradingview.at)
@@ -61,7 +63,7 @@ test('the compiler errors of TradingView are reported with their codes and place
 
 test('the scripts TradingView runs also run here',async()=>{
   const wrong=[]
-  const cases=evidence.cases.filter(c=>c.tradingview.runs)
+  const cases=written.filter(c=>c.tradingview.runs)
   const check=async({name,source})=>{const {error}=await run(source);if(error)wrong.push([name,error])}
   for(let i=0;i<cases.length;i+=6)await Promise.all(cases.slice(i,i+6).map(check))
   assert.deepEqual(wrong,[])
@@ -140,4 +142,19 @@ for [i, row] in matrix.new<float>(2, 2, 1.0)
 plot(r)`))
   // TradingView, 2026-12-25: 20, 4 and 14.
   assert.deepEqual(plots.map(p=>p.at(-1)),[20,4,14])
+})
+
+test('blocks that give a value, first values and the past agree with TradingView',async()=>{
+  const wrong=[], close=(a,b)=>(a==null||Number.isNaN(a))&&(b==null||Number.isNaN(b))||Math.abs(a-b)<1e-6
+  const pair=async({name,source})=>{
+    const {error,plots}=await run(source)
+    if(error||!plots[0].every((value,i)=>close(value,plots[1][i])))wrong.push([name,error??plots])
+  }
+  const value=async({name,source,last})=>{
+    const {error,plots}=await run(source)
+    if(error||!last.every((expected,i)=>close(plots[i].at(-1),expected)))wrong.push([name,error??plots.map(p=>p.at(-1))])
+  }
+  for(let i=0;i<blocks.pairs.length;i+=6)await Promise.all(blocks.pairs.slice(i,i+6).map(pair))
+  for(let i=0;i<blocks.values.length;i+=6)await Promise.all(blocks.values.slice(i,i+6).map(value))
+  assert.deepEqual(wrong,[])
 })

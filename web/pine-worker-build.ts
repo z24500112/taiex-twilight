@@ -372,7 +372,7 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
           dynamicRequests=(globalThis.stockValidatePineCalls(n,i,ti,Ut,Bc,on),globalThis.stockResolvePineOverloads(n,i,ti,on),globalThis.stockValidateOrderTypes(n,i),stockValidatePineStrings(n,i),
             globalThis.stockValidateStudyTimeframe(n,i),globalThis.stockValidateRequestScopes(n,i,Gt,ti,jc,undefined,
               (method,args)=>new N1(null)[method](...args))),
-          l=(globalThis.stockResolvePineShadows(n,i,Ut),kN(n,{version:i}))`)
+          l=(globalThis.stockResolvePineShadows(n,i,Ut),globalThis.stockLowerPineValueBlocks(n,i),kN(n,{version:i}))`)
         // At the start of a call's argument list, TradingView reports the
         // entire dollar-prefixed token at its first character. Strings and
         // comments have already been consumed by the lexer at this point.
@@ -451,6 +451,10 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
           // The types of map.new<k, v>() type the pairs of a loop over the map.
           ['e=this.parseCallExpression(e),l&&a.split(",")[1]==="string"', 'e=this.parseCallExpression(e),l&&(e._stockMapTypes=a),l&&a.split(",")[1]==="string"'],
           ['new Mt(new $c(i),n)', 'new Mt(Object.assign(new $c(i),{_pos:this.startOf(e)}),n)'],
+          // The statements of a function lose their places when it is linked; the name keeps its own.
+          ['parseVarDeclaration(){const e=this.advance(),i=e.value;',
+            'parseVarDeclaration(){const from=this.startOf(this.peek()),node=this.stockParseVarDeclaration();node.declarations[0].id._stockFrom=from;return node}stockParseVarDeclaration(){const e=this.advance(),i=e.value;'],
+          ['o=this.variableName(o),i.push(new he(o))', 'o=this.variableName(o),i.push(Object.assign(new he(o),{_pos:this.startOf(a)}))'],
           ['o(u,c,l?.[r.length]),r.push(u)',
             `o(u,c,l?.[r.length]);
              if(s==="max_bars_back"||s==="indicator"&&r.length===6||s==="strategy"&&r.length===9||

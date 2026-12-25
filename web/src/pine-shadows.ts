@@ -5,7 +5,7 @@
 type Node = {type:string; [key:string]:any}
 type Locate = (node:Node)=>string|undefined
 type Declaration = {names:Node[]; library:boolean; parameter:boolean}
-type Scope = {names:Map<string,Declaration>; parent?:Scope}
+type Scope = {names:Map<string,Declaration>; parent?:Scope; own?:boolean}
 
 export const builtinVariables=new Set(['open','high','low','close','volume','bid','ask','hl2','hlc3','ohlc4','hlcc4',
   'bar_index','last_bar_index','last_bar_time','time','time_close','time_tradingday','timenow',
@@ -21,19 +21,31 @@ export function resolvePineShadows(ast:Node,version:number,locate:Locate) {
   const read=new Set<string>(), builtin=new Set<string>()
   const seen=new WeakSet<Node>()
 
-  function declare(id:Node|undefined,scope:Scope,library:boolean,parameter=false) {
+  // A var in a block, and any variable in a loop over a collection, shares the JavaScript
+  // name of an outer variable: it gets one of its own.
+  const inner:[string,Declaration][]=[]
+  function hides(name:string,scope:Scope) {
+    for(let at=scope.parent;at;at=at.parent)if(at.names.has(name))return true
+    return false
+  }
+  const looped=(scope:Scope|undefined):boolean=>!!scope&&(scope.own===true||looped(scope.parent))
+
+  function declare(id:Node|undefined,scope:Scope,library:boolean,parameter=false,kept=false) {
     if(!id)return
     if(id.type==='ArrayPattern'){
-      for(const item of id.elements)declare(item,scope,library,parameter)
+      for(const item of id.elements)declare(item,scope,library,parameter,kept)
       return
     }
-    if(id.type!=='Identifier')return
+    // A block with a value holds its last statement twice.
+    if(id.type!=='Identifier'||seen.has(id))return
+    seen.add(id)
     if(version===6&&!parameter&&!library&&read.has(id.name)){
       const [line,column]=locate(id)?.split(':')??[]
       throw Object.assign(Error((line&&column?`第 ${line} 行，第 ${column} 欄：`:'')+
         `Cannot shadow the built-in variable "${id.name}" because it has already been used as a built-in. (CE10190)`),{name:'PineTypeError'})
     }
     const declaration={names:[id],library,parameter}
+    if(!parameter&&(kept||looped(scope))&&hides(id.name,scope))inner.push([id.name,declaration])
     scope.names.set(id.name,declaration)
     if(builtinVariables.has(id.name))declarations.push([id.name,declaration])
   }
@@ -75,12 +87,14 @@ export function resolvePineShadows(ast:Node,version:number,locate:Locate) {
         if(node._sequence)for(const child of node.body)visit(child,scope,library)
         else block(node.body,scope,library)
         return
-      case 'VariableDeclarator':
-        visit(node.init,scope,library)
-        declare(node.id,scope,library)
+      case 'VariableDeclaration':
+        for(const declarator of node.declarations){
+          visit(declarator.init,scope,library)
+          declare(declarator.id,scope,library,false,node.kind==='var'||node.kind==='varip')
+        }
         return
       case 'ForStatement':{
-        const local:Scope={names:new Map(),parent:scope}
+        const local:Scope={names:new Map(),parent:scope,own:node.isForIn===true}
         for(const child of [node.init,node.test,node.update,node.body])visit(child,local,library)
         return
       }
@@ -130,4 +144,5 @@ export function resolvePineShadows(ast:Node,version:number,locate:Locate) {
   for(const [name,declaration] of declarations)
     if(!declaration.parameter&&builtin.has(name))
       for(const id of declaration.names)id.name=name+'$own'
+  for(const [i,[name,declaration]] of inner.entries())for(const id of declaration.names)id.name=name+'$'+(i+1)
 }

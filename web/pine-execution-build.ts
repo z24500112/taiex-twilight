@@ -138,6 +138,8 @@ export function adaptPineExecution(source:string) {
     ['e.enterFunctionHoistingRoot(),i(t.body,e),e.exitFunctionHoistingRoot(),t.params.forEach',
       'e.enterFunctionHoistingRoot(),i(t.body,e),e.exitFunctionHoistingRoot(),stockBindFunctionParameters(t,r),t.params.forEach'],
     ['call(e,i,...r){this.pushId(i);', `stockFunctionParameter(frame,index,source){
+      // The default color.red or math.pi arrives as the function that reads it.
+      if(typeof source==="function")source=source();
       const slot="$argument_"+index, input=y.from(source);
       const value=this.init(frame.let[slot],input);
       if(input.beforeStart===false)value.beforeStart=false;
@@ -178,8 +180,12 @@ export function adaptPineExecution(source:string) {
     // Keep v5 logical calls eager even at the outermost expression. Both
     // operands contribute to the call's history regardless of their values.
     ['e&&t.operator!=="??"&&(t._strictLogical=!0)', 't.operator!=="??"&&(t._strictLogical=!0)'],
-    ['s={type:"LogicalExpression",operator:t.operator,left:r,right:n,start:t.start,end:t.end}',
-      's={type:"LogicalExpression",operator:t.operator,left:r,right:n,start:t.start,end:t.end,_strictLogical:t._strictLogical}'],
+    // b and b[1] as an argument: the past of a side is read as it is in a sum.
+    ['s={type:"LogicalExpression",operator:t.operator,left:r,right:n,start:t.start,end:t.end};return We(s,e,{CallExpression(a,o){a._transformed||De(a,o)}}),s}',
+      's={type:"LogicalExpression",operator:t.operator,left:r,right:n,start:t.start,end:t.end,_strictLogical:t._strictLogical};return We(s,e,{CallExpression(a,o){a._transformed||De(a,o)},MemberExpression(a){we(a,"",e)}}),s}'],
+    // (c ? close[1] : ta.sma(close, 2))[1]: the same inside the branches of a ?:.
+    ['case"ConditionalExpression":{const r=mt(t.test,e,i),n=mt(t.consequent,e,i),s=mt(t.alternate,e,i);return{type:"ConditionalExpression",test:r,consequent:n,alternate:s,start:t.start,end:t.end}}',
+      'case"ConditionalExpression":{const r=mt(t.test,e,i),n=mt(t.consequent,e,i),s=mt(t.alternate,e,i),o={type:"ConditionalExpression",test:r,consequent:n,alternate:s,start:t.start,end:t.end};return We(o,e,{CallExpression(a,l){a._transformed||De(a,l)},MemberExpression(a){we(a,"",e)}}),o}'],
     ['function L_(t){return(e,i)=>e&&i}', 'function L_(t){return(e,i)=>Boolean(y.from(e).get(0))&&Boolean(y.from(i).get(0))}'],
     ['function G_(t){return(e,i)=>e||i}', 'function G_(t){return(e,i)=>Boolean(y.from(e).get(0))||Boolean(y.from(i).get(0))}'],
     ['bool(e){const i=y.from(e).get(0);return typeof i=="boolean"?i:i!=null&&!isNaN(i)&&i!==0}',
@@ -449,7 +455,7 @@ export function adaptPineExecution(source:string) {
         !stockTableBounds(this.context,o,u,h,"table.clear",frame))return;
       for(let p=c;p<=h;p++)for(let f=l;f<=u;f++)o.clearCell(f,p)`],
     ['writeNaForMissingDefault(e){if(e.cases.some(n=>!n.test))return;',
-      'writeNaForMissingDefault(e){if(e.cases.some(n=>!n.test))return;if(e._stockBooleanSwitch){this.write(this.indentStr.repeat(this.indent));this.write("return false;\\n");return}'],
+      'writeNaForMissingDefault(e){if(e.cases.some(n=>!n.test))return;if(e._stockBooleanBlock){this.write(this.indentStr.repeat(this.indent));this.write("return false;\\n");return}'],
     // On series with history storage these defaultless branches write only
     // when selected. Use the normal var storage and conditional assignment.
     ['const n=e.declarations[r];if(n.id?.type==="Identifier"&&n.id.name==="_"?', `const n=e.declarations[r];
@@ -599,6 +605,13 @@ export function adaptPineExecution(source:string) {
     `],
     [guard, 'init:stockLoopCall("stockLoopDeadline",[])}]},i=stockLoopCheck(t);return{counterDecl:e,guardCheck:i}}'],
     [forEachVisitor, 'ForOfStatement(a,o,l){stockTransformForEach(a,o,l)},'],
+    // for i = 0 to (na(x) ? 1 : 3): the function na, as in an expression, not its value.
+    ['function xp(t,e,i){', `function xp(t,e,i){
+      for(const part of [t.init,t.test,t.update])if(part)et(part,{CallExpression(node){
+        const {callee}=node;
+        if(callee.type==="Identifier"&&(Si.includes(callee.name)||lt.includes(callee.name))&&e.isContextBound(callee.name))
+          node.callee=S.createMemberExpression(callee,S.createIdentifier("any"));
+      }},{...j,LineComment:()=>{}});`],
     // Initializer IIFEs have their own walker. They must resolve collection
     // entries and guard loops using the same rules as ordinary statements.
     // AnalysisPass wraps destructuring inside a value block in $.toTuple(rhs,
