@@ -147,8 +147,13 @@ export function lowerPineValueBlocks(ast:Node) {
         const names:string[]=target.elements.map((name:Node|null)=>name?.name??fresh('part'))
         return [...names.map(name=>declare(name,na())),...written(init,into(names),null)]
       }
-      if((node.kind==='var'||node.kind==='varip')&&target.type==='Identifier'&&(isBlock(init)||some(init,acts)))
-        return once(node,declarator)
+      if((node.kind==='var'||node.kind==='varip')&&target.type==='Identifier'){
+        // The transpiler makes a drawing when its variable is first read, so one nobody reads
+        // is missing. Of a table that shows nothing, and its declaration tells t.cell() what t
+        // is: an error of it names the line.
+        if(makesDrawing(init)&&init.callee.object.name==='table'&&!children(init).some(part=>some(part,acts)))return [node]
+        if(isBlock(init)||some(init,acts))return once(node,declarator)
+      }
     }
     if(node.type==='ExpressionStatement'){
       const {expression}=node
