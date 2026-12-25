@@ -434,6 +434,11 @@ export function validatePineCalls(ast:Node,version:number,infer:Infer,locate:Loc
             (d.init.type==='Identifier'||d.init._stockIfBlock||d.init.type==='SwitchExpression')&&ends(d.init)?.every(item=>item.type==='Identifier'&&item.name==='na'))
             fail(`${unknownNa} (CE10097)`,node._stockStart??d.id._stockFrom??d.id._pos)
           bindVariable(d,scope)
+          // j = i in a loop takes the counter's type, and has a past of its own.
+          if(d.id.type==='Identifier'){
+            const type=scope.get(d.id.name)
+            if(type&&counters.has(type))scope.set(d.id.name,{...type})
+          }
         }
         return
       case 'AssignmentExpression':

@@ -454,6 +454,13 @@
     null,
     1
    ]
+  },
+  {
+   "name": "counter-copied",
+   "source": "//@version=6\nindicator(\"counter-copied\", overlay=true)\ns = 0.0\nfor i = 0 to 2\n    j = i\n    s += nz(j[1])\nplot(s)\n",
+   "last": [
+    6
+   ]
   }
  ],
  "cases": [
