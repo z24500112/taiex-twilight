@@ -158,3 +158,8 @@ test('blocks that give a value, first values and the past agree with TradingView
   for(let i=0;i<blocks.values.length;i+=6)await Promise.all(blocks.values.slice(i,i+6).map(value))
   assert.deepEqual(wrong,[])
 })
+
+test('an error of t.cell() names its line',async()=>{
+  const {error}=await run(script('var t = table.new(position.top_right, 1, 1)\nif barstate.islast\n    t.cell(3, 0, "x")\nplot(close)'))
+  assert.match(error,/^RE10039 .*（第 5 行）$/)
+})
