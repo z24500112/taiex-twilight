@@ -37,6 +37,7 @@ mod reassoc;
 mod request;
 mod settings;
 mod slices;
+mod strategy;
 mod ta;
 mod tables;
 mod trailing;

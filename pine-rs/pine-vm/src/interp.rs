@@ -7,7 +7,10 @@ use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
+use crate::again::{lasting, Contents};
 use crate::bars::BarData;
+use crate::broker::finer::{self, FinerBars};
+use crate::broker::{Broker, Candle, Now};
 use crate::ir::{
     Body, CallSite, Capture, Expr, ForInLoop, FuncId, Offset, Program, RequestOption, SlotId, Step,
     StmtKind, TaArg, TaSource,
@@ -17,7 +20,7 @@ use crate::object::{ElemKind, ObjRef, Object, UdtObject, POINT};
 use crate::ops::{self, BinOp};
 use crate::plots::PlotStore;
 use crate::request::{Captured, DataCall, Flags, Requests, SecurityCall};
-use crate::store::Store;
+use crate::store::{Kept, Store};
 use crate::ta::{TaCall, TaSeries, TaState};
 use crate::value::Value;
 
@@ -41,6 +44,10 @@ pub struct RunError {
     /// `error.status` of a read that failed: a request that ignores an unknown
     /// symbol ignores one with 404, wherever on its bars it was raised.
     pub status: Option<u16>,
+    /// No error of the script: a function of `strategy` needs the rate of the
+    /// account's currency, which is looked up before it is called again
+    /// ([`Broker::rate`]).
+    pub rate: bool,
 }
 
 impl RunError {
@@ -50,6 +57,7 @@ impl RunError {
             frames: Vec::new(),
             year: None,
             status: None,
+            rate: false,
         }
     }
 
@@ -81,6 +89,7 @@ impl RunError {
             frames: frame.map(|f| vec![Rc::clone(f)]).unwrap_or_default(),
             year: None,
             status: None,
+            rate: false,
         }
     }
 
@@ -174,6 +183,8 @@ pub struct State {
     /// dataset.
     pub bars: Rc<BarData>,
     pub idx: usize,
+    /// `_execTick`: how many times the script has run.
+    pub tick: i64,
     pub plots: PlotStore,
     /// The labels, lines, boxes, tables, … the script made.
     pub drawings: crate::outputs::Drawings,
@@ -191,6 +202,8 @@ pub struct State {
     /// `stockInputActivity`: the `active` of the inputs that give one.
     pub input_activity: Vec<(String, bool)>,
     pub clock: Rc<Clock>,
+    /// `context.strategy`, once `strategy()` ran.
+    pub strategy: Option<Box<Broker>>,
 }
 
 /// A value of the market or the chart.
@@ -223,6 +236,12 @@ pub struct SymInfo {
     /// `info.exchangeHours`, `info.type === 'crypto'`.
     pub hours: Option<Rc<str>>,
     pub crypto: bool,
+    // What the broker of a strategy reads besides.
+    pub pointvalue: Option<f64>,
+    pub mincontract: Option<f64>,
+    pub currency: Option<Rc<str>>,
+    /// A ticker of Taiwan (`taiwanTickerSymbol`).
+    pub taiwan: bool,
 }
 
 impl State {
@@ -230,6 +249,7 @@ impl State {
         State {
             bars: bars.into(),
             idx: 0,
+            tick: 0,
             plots: PlotStore::default(),
             drawings: Default::default(),
             alerts: Default::default(),
@@ -239,6 +259,25 @@ impl State {
             inputs: HashMap::new(),
             input_activity: Vec::new(),
             clock: Rc::default(),
+            strategy: None,
+        }
+    }
+
+    /// The current bar as the broker of a strategy takes it.
+    pub fn now(&self) -> Now {
+        let bar = &self.bars.bars[self.idx];
+        let before = self.idx.checked_sub(1).map(|i| &self.bars.bars[i]);
+        Now {
+            idx: self.idx as i64,
+            candle: Candle {
+                open: bar.open,
+                high: bar.high,
+                low: bar.low,
+                close: bar.close,
+            },
+            open_time: bar.time,
+            close_time: bar.close_time,
+            previous_close: before.map_or(f64::NAN, |b| b.close),
         }
     }
 
@@ -300,6 +339,17 @@ pub struct Vm<'p> {
     /// The requests met so far, where the last bar is still forming
     /// ([`Expr::Skipped`]).
     met: HashSet<(u32, u32, String, String)>,
+    /// The finer bars of the chart's, once a bar needed them
+    /// (`use_bar_magnifier`).
+    finer: Option<FinerBars>,
+}
+
+/// What a calculation on a fill puts back ([`crate::again`]).
+struct Before<'p> {
+    stores: Vec<Option<Kept>>,
+    /// Those of each frame there was.
+    frames: Vec<Vec<Option<Kept>>>,
+    contents: Contents<'p>,
 }
 
 const NO_DATA: &str = "not supported yet: a request of data here";
@@ -364,6 +414,7 @@ impl<'p> Vm<'p> {
             requests: None,
             captured: Captured::default(),
             met: HashSet::new(),
+            finer: None,
         }
     }
 
@@ -491,9 +542,16 @@ impl<'p> Vm<'p> {
         self.state.drawings.limit(&self.program.decl);
         for idx in 0..self.state.bars.len() {
             self.state.idx = idx;
+            self.state.tick += 1;
+            if self.state.strategy.is_some() {
+                self.fill_orders()?;
+            }
             // `_acCounter` restarts on every exec tick.
             self.state.alerts.counter = 0;
             self.exec(&self.program.main)?;
+            if self.state.strategy.is_some() {
+                self.close_bar()?;
+            }
             // `syncToPlot` of the drawing helpers.
             self.state.drawings.sync();
             after_bar(self);
@@ -508,6 +566,177 @@ impl<'p> Vm<'p> {
                 }
             }
         }
+        Ok(())
+    }
+
+    fn broker(&mut self) -> &mut Broker {
+        self.state.strategy.as_mut().expect("a strategy")
+    }
+
+    /// `stockStrategyRate()` of this bar, for an account in another currency.
+    fn read_rate(&mut self) -> Result<(), RunError> {
+        let Some(requests) = self.requests else {
+            return Err(RunError::new(NO_DATA));
+        };
+        let b = self.state.strategy.as_ref().expect("a strategy");
+        let from = b.market.currency.clone().unwrap_or_default();
+        let rate = requests.account_rate(&from, &b.account, &self.state)?;
+        self.broker().rate = Some(rate);
+        Ok(())
+    }
+
+    /// What a strategy's broker does with a bar ahead of the script
+    /// (`_executeIterations`; DESIGN.md §1.16).
+    fn fill_orders(&mut self) -> Result<(), RunError> {
+        let now = self.state.now();
+        self.broker().next_bar(now);
+        if self.broker().needs_rate() {
+            self.read_rate()?;
+        }
+        self.broker().begin();
+        let finer = match self.broker().config.bar_magnifier {
+            true => self.finer_way(),
+            false => None,
+        };
+        let b = self.broker();
+        if let Some(way) = &finer {
+            b.take_path(way);
+        }
+        match finer {
+            way if b.config.calc_on_order_fills => {
+                let way = way.unwrap_or_else(|| b.way());
+                self.calculate_on_fills(&way)?;
+            }
+            Some(way) => b.magnified_fills(&way),
+            None => b.fills(),
+        }
+        self.broker().end_fills();
+        Ok(())
+    }
+
+    /// `stockMagnifiedPath`: the way of the bar's price through its finer bars.
+    fn finer_way(&mut self) -> Option<Vec<f64>> {
+        let state = &self.state;
+        if self.finer.is_none() {
+            let frame = finer::timeframe_of(&state.syminfo.timeframe);
+            let read = frame.and_then(|f| self.requests?.finer(f, state));
+            self.finer = Some(match read {
+                Some(finer) => FinerBars::new(&state.bars.bars, &finer.bars),
+                None => FinerBars::default(),
+            });
+        }
+        let bar = state.strategy.as_ref()?.candle();
+        self.finer.as_ref()?.way(state.idx, &bar)
+    }
+
+    /// `_processBarWithOrderFills`: the bar in the parts of its way, the script
+    /// run again behind each on which an order was filled, but the last.
+    fn calculate_on_fills(&mut self, way: &[f64]) -> Result<(), RunError> {
+        let mut before = None;
+        let mut again = false;
+        for f in 0..way.len() {
+            let filled = self.broker().fill_leg(way, f) || again;
+            again = false;
+            if f + 1 == way.len() || !filled {
+                continue;
+            }
+            if before.is_none() {
+                before = Some(self.keep()?);
+            }
+            let plots = self.state.plots.lengths();
+            let drawings = self.state.drawings.counts();
+            self.state.tick += 1;
+            let queue = self.broker().begin_calculation(way[f]);
+            self.state.alerts.counter = 0;
+            self.exec(&self.program.main)?;
+            again = self.broker().end_calculation(way, f, queue);
+            self.state.plots.cut(&plots);
+            if !self.state.drawings.roll_back(drawings) {
+                return Err(RunError::new(
+                    "not supported yet: a polyline with calc_on_order_fills = true",
+                ));
+            }
+            if let Some(before) = &before {
+                self.put_back(before)?;
+            }
+        }
+        if before.is_some() {
+            self.state.tick += 1;
+        }
+        Ok(())
+    }
+
+    /// `_snapshotVarState`.
+    fn keep(&self) -> Result<Before<'p>, RunError> {
+        let program = self.program;
+        let mut contents = Contents::new(&program.types);
+        let mut keep = |slot: SlotId, store: &Store| {
+            let info = &program.slots[slot as usize];
+            if info.varip {
+                lasting(store.current())?;
+            }
+            if info.kind == SlotKind::Record || info.varip {
+                return Ok(None);
+            }
+            if info.kind == SlotKind::Var && store.created() {
+                contents.keep(store.current())?;
+            }
+            Ok(Some(store.keep()))
+        };
+        let stores = self.stores.iter().enumerate();
+        let stores = stores
+            .map(|(slot, s)| keep(slot as SlotId, s))
+            .collect::<Result<_, _>>()?;
+        let mut frames = Vec::with_capacity(self.frames.len());
+        for frame in &self.frames {
+            let slots = &program.functions[frame.func as usize].slots;
+            let kept = slots
+                .iter()
+                .zip(&frame.stores)
+                .map(|(slot, s)| keep(*slot, s));
+            frames.push(kept.collect::<Result<_, _>>()?);
+        }
+        Ok(Before {
+            stores,
+            frames,
+            contents,
+        })
+    }
+
+    /// `_restoreVarState`.
+    fn put_back(&mut self, before: &Before<'p>) -> Result<(), RunError> {
+        before.contents.put_back()?;
+        let program = self.program;
+        let goes_back = |slot: SlotId, store: &Store| {
+            let info = &program.slots[slot as usize];
+            if info.varip {
+                lasting(store.current())?;
+            }
+            Ok::<bool, RunError>(info.kind != SlotKind::Record && !info.varip)
+        };
+        for (slot, store) in self.stores.iter_mut().enumerate() {
+            if goes_back(slot as SlotId, store)? {
+                store.put_back(before.stores[slot].as_ref());
+            }
+        }
+        for (i, frame) in self.frames.iter_mut().enumerate() {
+            let slots = &program.functions[frame.func as usize].slots;
+            for (k, (slot, store)) in slots.iter().zip(&mut frame.stores).enumerate() {
+                if goes_back(*slot, store)? {
+                    store.put_back(before.frames.get(i).and_then(|f| f[k].as_ref()));
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// And behind it.
+    fn close_bar(&mut self) -> Result<(), RunError> {
+        let b = self.broker();
+        if b.needs_rate() && !(b.open().is_empty() && b.orders().is_empty()) {
+            self.read_rate()?;
+        }
+        self.broker().close_bar();
         Ok(())
     }
 
@@ -1045,6 +1274,7 @@ impl<'p> Vm<'p> {
                             year: Some(year), ..
                         }) if !self.read_year(year)? => break Value::NA,
                         Err(RunError { year: Some(_), .. }) => {}
+                        Err(RunError { rate: true, .. }) => self.read_rate()?,
                         result => break result?,
                     }
                 };
@@ -1372,6 +1602,7 @@ impl<'p> Vm<'p> {
             .collect();
         let result = f(&mut TaCall {
             idx,
+            tick: self.state.tick,
             bars: &self.state.bars,
             site: &self.program.sites[site as usize],
             state: &mut taken,
@@ -1522,6 +1753,7 @@ mod tests {
                 ],
             },
             slots: vec![SlotInfo {
+                varip: false,
                 name: "glb1_s".into(),
                 kind: SlotKind::Let,
                 history: 0,

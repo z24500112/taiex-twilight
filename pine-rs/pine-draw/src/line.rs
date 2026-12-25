@@ -219,6 +219,7 @@ pub fn fill_new(state: &mut State, _: &CallSite, args: &[Value]) -> Result {
             let of = |a: &ObjRef, b: &ObjRef| Rc::ptr_eq(&f.line1, a) && Rc::ptr_eq(&f.line2, b);
             if !f.deleted && (of(&line1, &line2) || of(&line2, &line1)) {
                 f.color = shade;
+                fills.renewed.push(Rc::clone(fill));
                 return Ok(Value::Obj(Rc::clone(fill)));
             }
         }

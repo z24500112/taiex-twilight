@@ -19,7 +19,12 @@
 //
 // A file of the requests of data (`m4b*`) is answered with the datasets of
 // events.cjs; its reads of them are pinned in their order, each case in a worker
-// of its own (it keeps what it has read).
+// of its own (it keeps what it has read; of strategies, behind one that read).
+//
+// A file of strategies (`m5*`) runs on 24 days with limit days and gaps (`days` of
+// market.cjs) on ticks of 0.05; the marks of its trades (`trades`) and the
+// broker's state after every bar (`broker`, `strategy` of engine-oracle.cjs; not
+// for `m5-forms*`, the forms of the calls) are pinned too.
 //
 // Both engines think it is the evening of the last day (`now`).
 import {readFileSync, writeFileSync} from 'node:fs'
@@ -34,15 +39,17 @@ const {serverRuntimePath} = require('./server-runtime.cjs')
 
 const files = process.argv.slice(2).filter(a => a !== '--long'), ranges = process.argv.includes('--long')
 const span = {...ranges ? {since: '2025-01-01', future: 323} : {}, from: '2026-01-05', to: '2026-02-11', holidays: ['2026-01-19', '2026-01-20'], step: 5}
-const chart = market({...span, noise: 11, missing: 0.01, suspended: ['2026-01-14', '2026-02-02']})
+const strategies = files.every(f => path.basename(f).startsWith('m5'))
+if (!strategies && files.some(f => path.basename(f).startsWith('m5'))) throw Error('the files of strategies have a market of their own')
+const chart = market({...span, noise: 11, missing: 0.01, suspended: ['2026-01-14', '2026-02-02'], ...strategies ? {noise: 4, days: true, tick: 0.05, info: {mintick: 0.05, minmove: 5, pricescale: 100}} : {}})
 const other = market({...span, symbol: 'TWSE:2317', price: 200, noise: 23, suspended: ['2026-01-29', '2026-02-03']})
 const given = answers(chart, {'TWSE:2317': other}, events())
 const DATA = ['events', 'seed']
-const bars = chart.chart('1D', 12)
+const bars = chart.chart('1D', strategies ? 24 : 12)
 const now = Date.parse('2026-02-11T18:00:00+08:00')
 const text = v => v === undefined ? 'undefined' : Object.is(v, -0) ? '-0' : typeof v === 'string' ? JSON.stringify(v) : String(v)
 // A drawing as pine-host/tests/m3a.rs writes one.
-const drawn = v => v === undefined ? 'undefined' : typeof v === 'string' ? JSON.stringify(v) : v === null || typeof v !== 'object' ? String(v) : Array.isArray(v) ? `[${v.map(drawn).join(',')}]`
+const drawn = v => v === undefined ? 'undefined' : typeof v === 'string' ? JSON.stringify(v) : v === null || typeof v !== 'object' ? text(v) : Array.isArray(v) ? `[${v.map(drawn).join(',')}]`
   : `{${Object.keys(v).filter(k => !/[iI]d$|^line[12]$/.test(k) && v[k] !== undefined).sort().map(k => `${k}:${drawn(v[k])}`).join(',')}}`
 const DRAWN = ['labels', 'lines', 'boxes', 'linefills', 'polylines', 'tables']
 const runtime = await serverRuntimePath()
@@ -57,20 +64,21 @@ const answer = (resource, args) => {
 for (const file of files) {
   pinned = {}
   // A worker of its own: it keeps the symbols and the calendar it has read.
-  const worker = () => new Oracle({engine: 'js', runtime, raw: true, now}), data = path.basename(file).startsWith('m4b')
+  const worker = () => new Oracle({engine: 'js', runtime, raw: true, strategy: strategies, now}), data = /^m(4b|5)/.test(path.basename(file))
   let js = worker()
   const cases = []
   for (const block of readFileSync(file, 'utf8').replaceAll('\r\n', '\n').split(/^=====\n/m)) {
     const name = /^\/\/ (.*)\n/.exec(block)?.[1] ?? ''
     const body = block.replace(/^\/\/ .*\n/, '')
-    const source = '//@version=6\n' + (/^indicator\(/m.test(body) ? '' : 'indicator("t", overlay = true)\n') + body
+    const source = '//@version=6\n' + (/^(indicator|strategy)\(/m.test(body) ? '' : strategies ? 'strategy("t")\n' : 'indicator("t", overlay = true)\n') + body
     const r = await js.run(source, bars, chart.at('1D'), {answer})
     const plots = (r.raw ?? []).filter(p => !p.key.startsWith('__')).map(p => [p.key, p.data.map(d => text(d[1])).join('|')])
     cases.push({name, source, ...r.error ? {error: r.error} : {plots}, ...r.logs.length ? {logs: r.logs.map(l => l.level + ' ' + l.text)} : {},
-      ...path.basename(file).startsWith('m4') && r.model ? {drawings: DRAWN.flatMap(k => (r.model[k] ?? []).map(d => `${k} ${drawn(d)}`))} : r.model?.tables?.length ? {tables: r.model.tables.map(({id, ...t}) => t)} : {},
+      .../^m[45]/.test(path.basename(file)) && r.model ? {drawings: DRAWN.flatMap(k => (r.model[k] ?? []).map(d => `${k} ${drawn(d)}`))} : r.model?.tables?.length ? {tables: r.model.tables.map(({id, ...t}) => t)} : {},
+      ...r.strategy ? {trades: (r.model.trades ?? []).map(drawn), ...path.basename(file).startsWith('m5-forms') ? {} : {broker: r.strategy.map(drawn)}} : {},
       ...data ? {data: r.reads.filter(([kind]) => DATA.includes(kind)).map(a => a.filter(x => x !== undefined).join(' '))} : {},
       reads: [...new Set(r.reads.filter(([kind]) => kind === 'bars').map(a => JSON.stringify(a)))].sort()})
-    if (data) { js.close(); js = worker() }
+    if (data && (!strategies || r.reads.length || r.error)) { js.close(); js = worker() }
   }
   writeFileSync(file.replace(/\.txt$/, '.json'), JSON.stringify({now, ...ranges ? {ranges} : {}, bars: toColumns(bars), market: chart.at('1D'), answers: pinned, cases}, null, 1) + '\n')
   console.log(`${path.basename(file)}：${cases.length} 個案例`)

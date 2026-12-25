@@ -24,6 +24,9 @@ pub struct DrawingStore {
     /// The number of live drawings (`_labels.filter(r => !r._deleted)`),
     /// kept as they are made and deleted.
     pub live_count: usize,
+    /// The older fills `linefill.new()` gave again in this calculation: as new
+    /// ones for [`Drawings::roll_back`].
+    pub renewed: Vec<ObjRef>,
 }
 
 impl Default for DrawingStore {
@@ -33,6 +36,7 @@ impl Default for DrawingStore {
             next_id: 0,
             max: 50.0,
             live_count: 0,
+            renewed: Vec::new(),
         }
     }
 }
@@ -90,6 +94,15 @@ impl DrawingStore {
         if self.live_count != self.list.len() {
             self.list.retain(|d| !is_deleted(d));
         }
+    }
+
+    /// `rollbackFromBar`: those made since there were `n` go, and the deleted.
+    fn cut(&mut self, n: usize) {
+        self.list.truncate(n);
+        let renewed = std::mem::take(&mut self.renewed);
+        let is = |d: &ObjRef| renewed.iter().any(|r| std::rc::Rc::ptr_eq(r, d));
+        self.list.retain(|d| !is_deleted(d) && !is(d));
+        self.live_count = self.list.len();
     }
 
     /// The live ones (`label.all`, the model's last data point).
@@ -151,6 +164,31 @@ impl Drawings {
         self.linefills.sync();
         self.polylines.sync();
         self.tables.sync();
+    }
+
+    /// How many of each kind there are ahead of a calculation on a fill.
+    pub fn counts(&mut self) -> [usize; 5] {
+        self.linefills.renewed.clear();
+        let list = [
+            &self.labels,
+            &self.lines,
+            &self.boxes,
+            &self.linefills,
+            &self.polylines,
+        ];
+        list.map(|s| s.list.len())
+    }
+
+    /// `rollbackDrawings`: the drawings a calculation on a fill made go; a table
+    /// stays. Whether it could: the polylines go back to what they were at the
+    /// close of the bar before, which nothing here keeps.
+    pub fn roll_back(&mut self, counts: [usize; 5]) -> bool {
+        self.labels.cut(counts[0]);
+        self.lines.cut(counts[1]);
+        self.boxes.cut(counts[2]);
+        self.linefills.cut(counts[3]);
+        self.tables.sync();
+        counts[4] == 0 && self.polylines.list.is_empty()
     }
 
     /// `line.delete(id)`: the fills between it and another line go too

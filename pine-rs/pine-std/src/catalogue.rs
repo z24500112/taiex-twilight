@@ -81,6 +81,13 @@ pub enum Ty {
     Plot,
     /// `display.*`: where a plot shows.
     Display,
+    /// What `strategy.opentrades` and `strategy.closedtrades` give: an object that
+    /// acts as a number in most places. What tells the two apart refuses it, or
+    /// does what JavaScript does with an object (DESIGN.md §4 T216).
+    Trades,
+    /// That, or a number: only the script's run knows which.
+    TradesOrInt,
+    TradesOrFloat,
 }
 
 /// The element type of an array as the compiler tracks it.
@@ -142,6 +149,20 @@ impl Elem {
 }
 
 impl Ty {
+    /// The type where the count of [`Ty::Trades`] and the number are the same.
+    pub fn counted(self) -> Ty {
+        match self {
+            Ty::Trades | Ty::TradesOrInt => Ty::Int,
+            Ty::TradesOrFloat => Ty::Float,
+            t => t,
+        }
+    }
+
+    /// [`Ty::Trades`], or perhaps.
+    pub fn is_trades(self) -> bool {
+        matches!(self, Ty::Trades | Ty::TradesOrInt | Ty::TradesOrFloat)
+    }
+
     pub fn is_numeric(self) -> bool {
         matches!(self, Ty::Int | Ty::Float | Ty::Na)
     }
@@ -170,6 +191,7 @@ impl Ty {
             Ty::Drawing(d) => d.name(),
             Ty::Plot => "plot",
             Ty::Display => "plot_display",
+            Ty::Trades | Ty::TradesOrInt | Ty::TradesOrFloat => "trades",
         }
     }
 
@@ -181,6 +203,11 @@ impl Ty {
             (Ty::Na, Ty::Bool) | (Ty::Bool, Ty::Na) => Ty::Unknown,
             (Ty::Na, b) | (b, Ty::Na) => b,
             (Ty::Int, Ty::Float) | (Ty::Float, Ty::Int) => Ty::Float,
+            (a, b) if (a.is_trades() || b.is_trades()) => match (a.counted(), b.counted()) {
+                (Ty::Int, Ty::Int) => Ty::TradesOrInt,
+                (Ty::Int | Ty::Float, Ty::Int | Ty::Float) => Ty::TradesOrFloat,
+                _ => Ty::Unknown,
+            },
             // An array of numbers: the array itself knows which (`array.from`
             // of whole numbers gives either, §4 T92).
             (Ty::Array(Elem::Int), Ty::Array(Elem::Float))

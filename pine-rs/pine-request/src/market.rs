@@ -117,6 +117,10 @@ impl SymbolInfo {
                 .is_some_and(|t| t.starts_with("TWSE_DLY:")),
             hours: hours.map(Rc::from),
             crypto: self.text("type") == Some("crypto"),
+            pointvalue: self.number("pointvalue"),
+            mincontract: self.number("mincontract"),
+            currency: self.text("currency").map(Rc::from),
+            taiwan: false,
         }
     }
 }

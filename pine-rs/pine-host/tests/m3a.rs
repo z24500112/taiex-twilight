@@ -4,7 +4,8 @@
 //! (phase A), `m3b-cases.txt` (every position; bools, texts, colours),
 //! `m3c-cases.txt` (requests in requests, objects, `calc_bars_count`, the
 //! clock, tables; §M14), `m3d-cases.txt` (tickers, gaps, the bars within a
-//! bar, no dynamic requests; §M15), `m3-review-cases.txt` and `m3d-review-cases.txt` (of the reviews of phases B and D), `m4a-cases.txt` (drawings, outputs and the rest of the core) and
+//! bar, no dynamic requests; §M15), `m3-review-cases.txt` and `m3d-review-cases.txt` (of the reviews of phases B and D), `m4a-cases.txt` (drawings, outputs and the rest of the core),
+//! `m5-cases.txt`, `m5-forms-cases.txt` and `m5-forms-review-cases.txt` (strategies) and
 //! `m3-tv-cases.txt` (checked on TradingView) give what the JavaScript engine
 //! gave for them (`*.json`, written by `tools/pin-m3.mjs`), with the same
 //! reads, each made once, over the host's protocol; and again with every call
@@ -35,6 +36,9 @@ struct Run {
     tables: Vec<Value>,
     /// Every drawing of the model as `tools/pin-m3.mjs` writes it.
     drawings: Vec<String>,
+    /// The marks of the trades, and the broker's state after every bar.
+    trades: Vec<String>,
+    broker: Vec<String>,
 }
 
 /// A drawing: its keys in order, without the numbers the engines give.
@@ -157,7 +161,13 @@ impl Host {
                         run.plots.push(json!([p["key"], values.join("|")]));
                     }
                 }
+                "__strategy" => {
+                    let bars = m["bars"].as_array().into_iter().flatten();
+                    run.broker = bars.map(drawn).collect();
+                }
                 "model" => {
+                    let trades = m["value"]["trades"].as_array().into_iter().flatten();
+                    run.trades = trades.map(drawn).collect();
                     for kind in [
                         "labels",
                         "lines",
@@ -221,6 +231,10 @@ const DRAWINGS: &str = include_str!("m4a-cases.json");
 const REVIEW_DRAWINGS: &str = include_str!("m4a-review-cases.json");
 const DATA: &str = include_str!("m4b-cases.json");
 const REVIEW_DATA: &str = include_str!("m4b-review-cases.json");
+const STRATEGIES: &str = include_str!("m5-cases.json");
+const FORMS: &str = include_str!("m5-forms-cases.json");
+/// Of the review of M5.
+const REVIEW_STRATEGIES: &str = include_str!("m5-forms-review-cases.json");
 const TRADINGVIEW: &str = include_str!("m3-tv-cases.json");
 
 fn replay(cases: &str, args: &[&str]) {
@@ -259,7 +273,11 @@ fn replay(cases: &str, args: &[&str]) {
                     Some(drawings) => run.drawings == *drawings,
                     None => run.tables == tables,
                 };
-                run.error.is_none() && Value::Array(run.plots.clone()) == case["plots"] && model
+                let traded = case["trades"].is_null()
+                    || case["trades"] == json!(run.trades)
+                        && (case["broker"].is_null() || case["broker"] == json!(run.broker));
+                let plots = Value::Array(run.plots.clone()) == case["plots"];
+                run.error.is_none() && plots && model && traded
             }
         };
         if !same || !data || !once || reads != expected || run.logs != logs {
@@ -318,12 +336,21 @@ fn and_of_data() {
     replay(DATA, &[]);
 }
 
+/// M5: strategies, the broker's state after every bar too.
+#[test]
+fn and_of_strategies() {
+    replay(STRATEGIES, &["--strategy"]);
+    replay(STRATEGIES, &["--strategy", "--keep-calls"]);
+    replay(FORMS, &[]);
+}
+
 #[test]
 fn and_what_the_reviews_asked() {
     replay(REVIEW, &[]);
     replay(REVIEW_D, &[]);
     replay(REVIEW_DRAWINGS, &[]);
     replay(REVIEW_DATA, &[]);
+    replay(REVIEW_STRATEGIES, &[]);
 }
 
 /// Each of these plots a value next to one that TradingView gives the same,
@@ -385,6 +412,37 @@ fn too_much_memory_ends_the_process() {
     );
     drop(host.input);
     assert_eq!(host.child.wait().expect("an end").code(), Some(3));
+}
+
+/// What a run of a strategy leaves to the JavaScript engine: only the values
+/// tell.
+#[test]
+fn refused_on_the_way() {
+    let pinned: Value = serde_json::from_str(STRATEGIES).expect("cases");
+    let mut host = Host::start(&[]);
+    for (body, message) in [
+        (
+            "var a = array.new<float>(4, 1)\nvar b = a.slice(0, 2)\nplot(b.sum())",
+            "a slice in a var with calc_on_order_fills = true",
+        ),
+        (
+            "type T\n    int a = 0\nvarip t = T.new()\nplot(t.a)",
+            "a varip object with calc_on_order_fills = true",
+        ),
+        (
+            "polyline.new(array.from(chart.point.from_index(0, 1), chart.point.from_index(1, 2)))",
+            "a polyline with calc_on_order_fills = true",
+        ),
+    ] {
+        let source = format!(
+            "//@version=6\nstrategy(\"t\", calc_on_order_fills = true)\nstrategy.entry(\"R\", bar_index % 2 == 0 ? strategy.long : strategy.short)\n{body}\n"
+        );
+        let run = host.run(&pinned, &source);
+        let message = format!("not supported yet: {message}");
+        assert_eq!(run.error, Some(message), "{body}");
+    }
+    drop(host.input);
+    host.child.wait().expect("an end");
 }
 
 /// What is left to the JavaScript engine.
@@ -454,6 +512,28 @@ fn refused_so_far() {
         (
             "a = array.from(1.0)\nx = a.get(bar_index)\nf(float v) => ta.sma(x) + v\nplot(close)",
             "a function nothing calls that reads what may fail at 1:1",
+        ),
+        // The counts of trades are objects (T216).
+        (
+            "var last = 0\nif bar_index == 3\n    last := strategy.closedtrades\nlog.info(str.tostring(last, \"0.0\"))",
+            "str.tostring() of a unknown value at 6:23",
+        ),
+        (
+            "x = switch strategy.closedtrades\n    0 => 1\n    => 2\nplot(x)",
+            "a switch over a count of trades at 3:12",
+        ),
+        (
+            "x = strategy.closedtrades\nplot(ta.sma(x, 3))",
+            "ta.sma() of a trades value at 4:13",
+        ),
+        (
+            "a = array.new<int>()\na.push(strategy.closedtrades)\nplot(a.size())",
+            "array.push() of a trades value at 4:8",
+        ),
+        // The request does not find the getter (T226).
+        (
+            "plot(request.security(syminfo.tickerid, \"D\", strategy.equity))",
+            "request.security() of strategy.equity itself at 3:46",
         ),
         // Found on the way, of the language core (R34, R31).
         (

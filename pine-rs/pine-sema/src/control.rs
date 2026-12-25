@@ -888,7 +888,11 @@ impl Lowering {
                         ));
                     }
                     me.no_bare_series(d)?;
-                    let (e, _) = me.expr(&reassociate(d), Cx::STATEMENT)?;
+                    let (e, ty) = me.expr(&reassociate(d), Cx::STATEMENT)?;
+                    // An object is no number to `===`.
+                    if ty.is_trades() {
+                        return Err(unsupported("a switch over a count of trades", d.pos));
+                    }
                     Some((me.new_local(""), e))
                 }
                 None => None,
@@ -907,7 +911,7 @@ impl Lowering {
                 }
                 me.no_bare_series(t)?;
                 let (e, ty) = me.expr(&reassociate(t), Cx::STATEMENT)?;
-                if discriminant.is_none() && !me.conditional(ty, t) {
+                if ty.is_trades() || discriminant.is_none() && !me.conditional(ty, t) {
                     return Err(unsupported(format!("a {} switch arm", ty.name()), t.pos));
                 }
                 tests.push(Some(e));
@@ -1198,10 +1202,10 @@ impl Lowering {
             let r = me.expr(&reassociate(e), Cx::BOUND);
             me.no_records = saved;
             let (e2, ty) = r?;
-            if !ty.is_numeric() {
+            if !ty.counted().is_numeric() {
                 return Err(unsupported(format!("a {} loop bound", ty.name()), e.pos));
             }
-            Ok((e2, ty))
+            Ok((e2, ty.counted()))
         };
         let ordinary = [Some(&f.from), Some(&f.to), f.step.as_ref()].map(|e| {
             let mut found = false;

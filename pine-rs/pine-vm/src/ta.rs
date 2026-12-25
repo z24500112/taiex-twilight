@@ -97,6 +97,8 @@ impl TaSeries<'_> {
 pub struct TaCall<'a> {
     /// `context.idx`.
     pub idx: usize,
+    /// `context._execTick`: how many times the script has run.
+    pub tick: i64,
     pub bars: &'a BarData,
     pub site: &'a CallSite,
     /// The call site's state in the running frame.

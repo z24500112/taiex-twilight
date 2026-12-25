@@ -13,6 +13,7 @@ use crate::interp::{Frame, RunError, SessionYear, State, MAIN};
 use crate::ir::{DataKind, RequestOption, RequestSite};
 use crate::object::{snapshot, Object};
 use crate::value::Value;
+use crate::BarData;
 
 /// The requests of a run, shared by all its contexts.
 pub trait Requests {
@@ -28,6 +29,14 @@ pub trait Requests {
 
     /// `dividends.future_*`, `earnings.future_*`.
     fn forecast(&self, space: &str, field: &str) -> Result<f64, RunError>;
+
+    /// What one unit of the symbol's currency is worth in the account's at the
+    /// opening of the running bar; na where the rates are not known yet.
+    fn account_rate(&self, from: &str, to: &str, state: &State) -> Result<f64, RunError>;
+
+    /// The finer bars of the chart's own for `use_bar_magnifier`; `None` within a
+    /// request, and where they cannot be read.
+    fn finer(&self, timeframe: &str, state: &State) -> Option<Rc<BarData>>;
 
     /// How long the reads and the runs on requested bars took so far: no
     /// part of the time a loop around a request may take.

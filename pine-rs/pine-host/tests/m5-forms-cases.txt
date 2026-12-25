@@ -1,0 +1,2752 @@
+// declared pyramiding=-1
+strategy("s", pyramiding=-1)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared pyramiding=1.7
+strategy("s", pyramiding=1.7)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared margin_long=-5
+strategy("s", margin_long=-5)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared margin_long=150
+strategy("s", margin_long=150)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared margin_short=0.5
+strategy("s", margin_short=0.5)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared default_qty_type="shares"
+strategy("s", default_qty_type="shares")
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared default_qty_type=strategy.long
+strategy("s", default_qty_type=strategy.long)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared default_qty_value=-1
+strategy("s", default_qty_value=-1)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared default_qty_value=0
+strategy("s", default_qty_value=0)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared initial_capital=0
+strategy("s", initial_capital=0)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared initial_capital=-10
+strategy("s", initial_capital=-10)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared initial_capital=1e15
+strategy("s", initial_capital=1e15)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared slippage=-1
+strategy("s", slippage=-1)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared slippage=1.5
+strategy("s", slippage=1.5)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared commission_value=-1
+strategy("s", commission_value=-1)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared commission_type="x"
+strategy("s", commission_type="x")
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared commission_type=strategy.cash
+strategy("s", commission_type=strategy.cash)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared commission_value=100
+strategy("s", commission_value=100)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared currency="usd"
+strategy("s", currency="usd")
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared currency="TWD"
+strategy("s", currency="TWD")
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared currency=""
+strategy("s", currency="")
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared currency=syminfo.currency
+strategy("s", currency=syminfo.currency)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared backtest_fill_limits_assumption=-1
+strategy("s", backtest_fill_limits_assumption=-1)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared process_orders_on_close=close > open
+strategy("s", process_orders_on_close=close > open)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared close_entries_rule="LIFO"
+strategy("s", close_entries_rule="LIFO")
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared risk_free_rate=-3
+strategy("s", risk_free_rate=-3)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared risk_free_rate="a"
+strategy("s", risk_free_rate="a")
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared fill_orders_on_standard_ohlc=1
+strategy("s", fill_orders_on_standard_ohlc=1)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared calc_on_every_tick=na
+strategy("s", calc_on_every_tick=na)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared max_bars_back=-1
+strategy("s", max_bars_back=-1)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared max_bars_back=6000
+strategy("s", max_bars_back=6000)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared calc_bars_count=-1
+strategy("s", calc_bars_count=-1)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared calc_bars_count=2.5
+strategy("s", calc_bars_count=2.5)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared max_labels_count=0
+strategy("s", max_labels_count=0)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared max_labels_count=501
+strategy("s", max_labels_count=501)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared max_lines_count=501
+strategy("s", max_lines_count=501)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared max_boxes_count=0
+strategy("s", max_boxes_count=0)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared max_polylines_count=101
+strategy("s", max_polylines_count=101)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared format=format.mintick
+strategy("s", format=format.mintick)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared format="x"
+strategy("s", format="x")
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared precision=17
+strategy("s", precision=17)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared precision=-1
+strategy("s", precision=-1)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared scale=scale.right
+strategy("s", scale=scale.right)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared scale="x"
+strategy("s", scale="x")
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared title=1
+strategy("s", title=1)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared timeframe_gaps=true
+strategy("s", timeframe_gaps=true)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared explicit_plot_zorder=true
+strategy("s", explicit_plot_zorder=true)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared pyramiding=2, pyramiding=3
+strategy("s", pyramiding=2, pyramiding=3)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared pyramiding=input.int(2)
+strategy("s", pyramiding=input.int(2))
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared initial_capital=input.float(5000)
+strategy("s", initial_capital=input.float(5000))
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared default_qty_value=input.float(2, "q")
+strategy("s", default_qty_value=input.float(2, "q"))
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared pyramiding=1+1
+strategy("s", pyramiding=1+1)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared initial_capital=1000*2
+strategy("s", initial_capital=1000*2)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared overlay=not true
+strategy("s", overlay=not true)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared pyramiding=int(2.5)
+strategy("s", pyramiding=int(2.5))
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared behind_chart=false
+strategy("s", behind_chart=false)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared dynamic_requests=false
+strategy("s", dynamic_requests=false)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared precision=4
+strategy("s", precision=4)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// declared calc_on_every_history_tick=false
+strategy("s", calc_on_every_history_tick=false)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+=====
+// form 0
+strategy()
+plot(close)
+=====
+// form 1
+strategy("a", "b", true, format.price, 2, scale.right, 2)
+plot(close)
+=====
+// form 2
+strategy("a", "b", true, format.price, 2, scale.right, 2, false, true, 100, 1, strategy.cash, 5000, 90000, currency.TWD, 1, strategy.commission.percent, 0.1, false, "ANY", 50, 50, 10, 11, 12, 20, 2, false, false)
+plot(close)
+=====
+// form 7
+strategy("a", pyramiding=2)
+strategy.risk.max_position_size(1)
+plot(close)
+=====
+// form 9
+strategy = 5
+indicator("a")
+plot(strategy)
+plot(close)
+=====
+// form 14
+strategy("a")
+plot(strategy.long)
+plot(close)
+=====
+// form 15
+strategy("a")
+log.info(strategy.position_size)
+plot(close)
+=====
+// form 16
+strategy("a")
+plot(strategy.position_entry_name)
+plot(close)
+=====
+// form 23
+strategy("a")
+f(strategy) => strategy + 1
+plot(f(2))
+plot(close)
+=====
+// call strategy.exit("X", "L", profit=5, when=close > open)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.exit("X", "L", profit=5, when=close > open)
+plot(strategy.position_size)
+=====
+// call strategy.exit(profit=5)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.exit(profit=5)
+plot(strategy.position_size)
+=====
+// call strategy.exit()
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.exit()
+plot(strategy.position_size)
+=====
+// call strategy.exit("X", 5)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.exit("X", 5)
+plot(strategy.position_size)
+=====
+// call strategy.exit(5, "L", profit=5)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.exit(5, "L", profit=5)
+plot(strategy.position_size)
+=====
+// call strategy.entry()
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry()
+plot(strategy.position_size)
+=====
+// call strategy.entry("L")
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L")
+plot(strategy.position_size)
+=====
+// call strategy.entry(direction=strategy.long)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry(direction=strategy.long)
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", "long")
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L", "long")
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", "abc")
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L", "abc")
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", 1)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L", 1)
+plot(strategy.position_size)
+=====
+// call strategy.entry(5, strategy.long)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry(5, strategy.long)
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", strategy.direction.all)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L", strategy.direction.all)
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", strategy.fixed)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L", strategy.fixed)
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", strategy.long, oca_type="x", oca_name="g")
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L", strategy.long, oca_type="x", oca_name="g")
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", strategy.long, oca_type=strategy.long)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L", strategy.long, oca_type=strategy.long)
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", bar_index > 5 ? strategy.long : strategy.short, qty=1e13)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L", bar_index > 5 ? strategy.long : strategy.short, qty=1e13)
+plot(strategy.position_size)
+=====
+// call strategy.order("L", strategy.long, when=true)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.order("L", strategy.long, when=true)
+plot(strategy.position_size)
+=====
+// call strategy.order("L", strategy.long, qty=0)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.order("L", strategy.long, qty=0)
+plot(strategy.position_size)
+=====
+// call strategy.close(when=true)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.close(when=true)
+plot(strategy.position_size)
+=====
+// call strategy.close("L", when=true)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.close("L", when=true)
+plot(strategy.position_size)
+=====
+// call strategy.close(id="L", comment="c", qty=1, qty_percent=50)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.close(id="L", comment="c", qty=1, qty_percent=50)
+plot(strategy.position_size)
+=====
+// call strategy.close("L", qty=-1)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.close("L", qty=-1)
+plot(strategy.position_size)
+=====
+// call strategy.close("L", qty_percent=-1)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.close("L", qty_percent=-1)
+plot(strategy.position_size)
+=====
+// call strategy.close(5)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.close(5)
+plot(strategy.position_size)
+=====
+// call strategy.close_all(when=true)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.close_all(when=true)
+plot(strategy.position_size)
+=====
+// call strategy.close_all(true)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.close_all(true)
+plot(strategy.position_size)
+=====
+// call strategy.close_all(5)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.close_all(5)
+plot(strategy.position_size)
+=====
+// call strategy.cancel()
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.cancel()
+plot(strategy.position_size)
+=====
+// call strategy.cancel("L", true)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.cancel("L", true)
+plot(strategy.position_size)
+=====
+// call strategy.cancel("L", when=true)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.cancel("L", when=true)
+plot(strategy.position_size)
+=====
+// call strategy.cancel(5)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.cancel(5)
+plot(strategy.position_size)
+=====
+// call strategy.cancel_all(true)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.cancel_all(true)
+plot(strategy.position_size)
+=====
+// call strategy.cancel_all(when=true)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.cancel_all(when=true)
+plot(strategy.position_size)
+=====
+// call strategy.cancel_all("L")
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.cancel_all("L")
+plot(strategy.position_size)
+=====
+// call strategy.risk.max_drawdown(5)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.risk.max_drawdown(5)
+plot(strategy.position_size)
+=====
+// call strategy.risk.max_drawdown(5, "x")
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.risk.max_drawdown(5, "x")
+plot(strategy.position_size)
+=====
+// call strategy.risk.max_drawdown()
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.risk.max_drawdown()
+plot(strategy.position_size)
+=====
+// call strategy.risk.max_drawdown(-5, strategy.cash)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.risk.max_drawdown(-5, strategy.cash)
+plot(strategy.position_size)
+=====
+// call strategy.risk.max_position_size()
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.risk.max_position_size()
+plot(strategy.position_size)
+=====
+// call strategy.risk.max_position_size(close)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.risk.max_position_size(close)
+plot(strategy.position_size)
+=====
+// call strategy.risk.max_position_size(input.int(3))
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.risk.max_position_size(input.int(3))
+plot(strategy.position_size)
+=====
+// call strategy.risk.allow_entry_in()
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.risk.allow_entry_in()
+plot(strategy.position_size)
+=====
+// call strategy.risk.allow_entry_in("long")
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.risk.allow_entry_in("long")
+plot(strategy.position_size)
+=====
+// call strategy.risk.allow_entry_in("x")
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.risk.allow_entry_in("x")
+plot(strategy.position_size)
+=====
+// call strategy.risk.max_cons_loss_days(1.5)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.risk.max_cons_loss_days(1.5)
+plot(strategy.position_size)
+=====
+// call x = strategy.risk.max_position_size(3)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+x = strategy.risk.max_position_size(3)
+plot(strategy.position_size)
+=====
+// call plot(strategy.convert_to_account())
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+plot(strategy.convert_to_account())
+plot(strategy.position_size)
+=====
+// call plot(strategy.convert_to_account("5"))
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+plot(strategy.convert_to_account("5"))
+plot(strategy.position_size)
+=====
+// call plot(strategy.default_entry_qty())
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+plot(strategy.default_entry_qty())
+plot(strategy.position_size)
+=====
+// call plot(strategy.default_entry_qty(true))
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+plot(strategy.default_entry_qty(true))
+plot(strategy.position_size)
+=====
+// call plot(strategy.default_entry_qty(fill_price=50))
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+plot(strategy.default_entry_qty(fill_price=50))
+plot(strategy.position_size)
+=====
+// call plot(strategy.opentrades.profit(trade_num=0))
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+plot(strategy.opentrades.profit(trade_num=0))
+plot(strategy.position_size)
+=====
+// call strategy.entry(id, strategy.long)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+string id = na
+strategy.entry(id, strategy.long)
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", strategy.long, comment=str.tostring(na))
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L", strategy.long, comment=str.tostring(na))
+plot(strategy.position_size)
+=====
+// call strategy.entry(id="L", direction=strategy.long, 5)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry(id="L", direction=strategy.long, 5)
+plot(strategy.position_size)
+=====
+// call      comment="multi")
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L", strategy.long,
+     qty=2,
+     comment="multi")
+plot(strategy.position_size)
+=====
+// call strategy.entry("E" + str.tostring(bar_index), d)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+d = close > open ? strategy.long : strategy.short
+strategy.entry("E" + str.tostring(bar_index), d)
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", d)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+string d = strategy.long
+strategy.entry("L", d)
+plot(strategy.position_size)
+=====
+// call f(strategy.long)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+f(d) => strategy.entry("L", d)
+f(strategy.long)
+plot(strategy.position_size)
+=====
+// call f(strategy.long)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+f(string d) => strategy.entry("L", d)
+f(strategy.long)
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", d)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+var d = strategy.long
+d := strategy.short
+strategy.entry("L", d)
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", d)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+d = input.string("long", "d")
+strategy.entry("L", d)
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", d.get(0))
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+d = array.from(strategy.long)
+strategy.entry("L", d.get(0))
+plot(strategy.position_size)
+=====
+// call strategy.entry("L", str.lower("LONG"))
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L", str.lower("LONG"))
+plot(strategy.position_size)
+=====
+// call     => strategy.short)
+strategy("a", pyramiding=2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.entry("L", switch
+    close > open => strategy.long
+    => strategy.short)
+plot(strategy.position_size)
+=====
+// count held 0
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(math.abs(v))
+plot(math.acos(v))
+plot(math.asin(v))
+plot(math.atan(v))
+plot(math.avg(v, 1))
+plot(math.avg(1, v, v))
+plot(math.ceil(v))
+plot(math.cos(v))
+plot(math.exp(v))
+plot(math.floor(v))
+plot(math.log(v))
+plot(math.log10(v))
+=====
+// count held 1
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(math.max(v, 1))
+plot(math.max(1, v))
+plot(math.min(v, 1))
+plot(math.min(v, v))
+plot(math.pow(v, 2))
+plot(math.pow(2, v))
+plot(math.round(v))
+plot(math.round(v, 1))
+plot(math.round(close, v))
+plot(math.round_to_mintick(v))
+plot(math.sign(v))
+plot(math.sin(v))
+=====
+// count held 2
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(math.sqrt(v))
+plot(math.sum(close, v + 1))
+plot(math.tan(v))
+plot(math.todegrees(v))
+plot(math.toradians(v))
+plot(nz(v))
+plot(nz(v, 3))
+plot(nz(close[3], v))
+plot(na(v) ? 1 : 0)
+plot(timestamp(2020, 1, v + 1))
+plot(ta.highest(close, v + 1))
+plot(ta.change(v, 2))
+=====
+// count held 3
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(ta.valuewhen(v > 1, v, 0))
+plot(ta.barssince(v > 1))
+plot(ta.crossover(v, 2) ? 1 : 0)
+plot(ta.cross(close, v) ? 1 : 0)
+plot(ta.rising(v, 2) ? 1 : 0)
+plot(ta.falling(v, v + 1) ? 1 : 0)
+plot(request.security(syminfo.tickerid, "D", close[v]))
+plot(v == 3 ? 1 : 0)
+plot(3 == v ? 1 : 0)
+plot(v != v ? 1 : 0)
+plot((v) % 2 == 0 ? 1 : 0)
+=====
+// count held 4
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(-v)
+plot(+v)
+plot(not (v > 1) ? 1 : 0)
+plot(strategy.closedtrades.profit(v))
+plot(strategy.closedtrades.profit(v - 1))
+plot(strategy.opentrades.size(v % 2))
+=====
+// count held label.new(v, v, "a")
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+label.new(v, v, "a")
+plot(strategy.position_size)
+=====
+// count held line.new(v, v, bar_index, close, width = v + 1)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+line.new(v, v, bar_index, close, width = v + 1)
+plot(strategy.position_size)
+=====
+// count held var t = table.new(position.top_left, v + 1, 1)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+var t = table.new(position.top_left, v + 1, 1)
+plot(strategy.position_size)
+=====
+// count held alertcondition(v > 1, "a", "b")
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+alertcondition(v > 1, "a", "b")
+plot(strategy.position_size)
+=====
+// count held plot(a.get(v % 2))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+a = array.from(1.0, 2)
+plot(a.get(v % 2))
+plot(strategy.position_size)
+=====
+// count held plot(m.rows())
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+m = matrix.new<float>(v + 1, 2, 0)
+plot(m.rows())
+plot(strategy.position_size)
+=====
+// count held plot(x)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+x = v
+x += v
+plot(x)
+plot(strategy.position_size)
+=====
+// count held plot(x)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+x = v
+x := v
+plot(x)
+plot(strategy.position_size)
+=====
+// count held plot(x)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+x = v
+x -= 1
+plot(x)
+plot(strategy.position_size)
+=====
+// count held plot(f(v))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+f(int a) => a + 1
+plot(f(v))
+plot(strategy.position_size)
+=====
+// count held plot(f(v))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+f(float a = 1) => a
+plot(f(v))
+plot(strategy.position_size)
+=====
+// count held plot(f(v))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+f(a) => a[1]
+plot(f(v))
+plot(strategy.position_size)
+=====
+// count held plot(f(v))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+f(a) => nz(a[1]) + a
+plot(f(v))
+plot(strategy.position_size)
+=====
+// count held plot(f(v))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+f(a) => ta.change(a)
+plot(f(v))
+plot(strategy.position_size)
+=====
+// count held plot(f(v))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+f(a) => a > 2 ? a : 0
+plot(f(v))
+plot(strategy.position_size)
+=====
+// count held plot(f(v))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+f(a) =>
+    b = a
+    b += 1
+    b
+plot(f(v))
+plot(strategy.position_size)
+=====
+// count held plot(f(v))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+f(a) =>
+    s = 0
+    for i = 0 to a
+        s += i
+    s
+plot(f(v))
+plot(strategy.position_size)
+=====
+// count held plot(f(v))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+f(a) => close[a]
+plot(f(v))
+plot(strategy.position_size)
+=====
+// count held log.info(f(v))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+f(a) => str.tostring(a)
+log.info(f(v))
+plot(strategy.position_size)
+=====
+// count held f(v)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+f(a) => label.new(bar_index, a, "x")
+f(v)
+plot(strategy.position_size)
+=====
+// count held plot(f(v))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+f(a) => math.max(a, 2)
+plot(f(v))
+plot(strategy.position_size)
+=====
+// count held log.info(str.tostring(x))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+x = close > open ? v : na
+plot(nz(x, -1))
+log.info(str.tostring(x))
+plot(strategy.position_size)
+=====
+// count held log.info(str.tostring(x))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+x = close > open ? v : 2.5
+plot(math.round(x))
+log.info(str.tostring(x))
+plot(strategy.position_size)
+=====
+// count held plot(a)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+[a, b] = request.security(syminfo.tickerid, "D", [v + 0, close])
+plot(a)
+plot(strategy.position_size)
+=====
+// count held log.info(strategy.opentrades.entry_id(v))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+log.info(strategy.opentrades.entry_id(v))
+plot(strategy.position_size)
+=====
+// count direct 0
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(math.abs(strategy.closedtrades))
+plot(math.acos(strategy.closedtrades))
+plot(math.asin(strategy.closedtrades))
+plot(math.atan(strategy.closedtrades))
+plot(math.avg(strategy.closedtrades, 1))
+plot(math.avg(1, strategy.closedtrades, strategy.closedtrades))
+plot(math.ceil(strategy.closedtrades))
+plot(math.cos(strategy.closedtrades))
+plot(math.exp(strategy.closedtrades))
+plot(math.floor(strategy.closedtrades))
+plot(math.log(strategy.closedtrades))
+plot(math.log10(strategy.closedtrades))
+=====
+// count direct 1
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(math.max(strategy.closedtrades, 1))
+plot(math.max(1, strategy.closedtrades))
+plot(math.min(strategy.closedtrades, 1))
+plot(math.min(strategy.closedtrades, strategy.closedtrades))
+plot(math.pow(strategy.closedtrades, 2))
+plot(math.pow(2, strategy.closedtrades))
+plot(math.round(strategy.closedtrades))
+plot(math.round(strategy.closedtrades, 1))
+plot(math.round(close, strategy.closedtrades))
+plot(math.round_to_mintick(strategy.closedtrades))
+plot(math.sign(strategy.closedtrades))
+plot(math.sin(strategy.closedtrades))
+=====
+// count direct 2
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(math.sqrt(strategy.closedtrades))
+plot(math.sum(strategy.closedtrades, 3))
+plot(math.sum(close, strategy.closedtrades + 1))
+plot(math.tan(strategy.closedtrades))
+plot(math.todegrees(strategy.closedtrades))
+plot(math.toradians(strategy.closedtrades))
+plot(math.random(strategy.closedtrades, 5, 1))
+plot(nz(strategy.closedtrades))
+plot(nz(strategy.closedtrades, 3))
+plot(nz(close[3], strategy.closedtrades))
+plot(na(strategy.closedtrades) ? 1 : 0)
+plot(int(strategy.closedtrades))
+=====
+// count direct 3
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(float(strategy.closedtrades))
+plot(bool(strategy.closedtrades) ? 1 : 0)
+plot(timestamp(2020, 1, strategy.closedtrades + 1))
+plot(ta.sma(close, strategy.closedtrades))
+plot(ta.sma(strategy.closedtrades, 3))
+plot(ta.ema(strategy.closedtrades, 3))
+plot(ta.highest(strategy.closedtrades, 3))
+plot(ta.highest(close, strategy.closedtrades + 1))
+plot(ta.change(strategy.closedtrades, 2))
+plot(ta.valuewhen(strategy.closedtrades > 1, strategy.closedtrades, 0))
+plot(ta.valuewhen(close > open, close, strategy.closedtrades))
+plot(ta.barssince(strategy.closedtrades > 1))
+=====
+// count direct 4
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(ta.crossover(strategy.closedtrades, 2) ? 1 : 0)
+plot(ta.cross(close, strategy.closedtrades) ? 1 : 0)
+plot(ta.rising(strategy.closedtrades, 2) ? 1 : 0)
+plot(ta.falling(strategy.closedtrades, strategy.closedtrades + 1) ? 1 : 0)
+plot(ta.cum(strategy.closedtrades))
+plot(ta.rsi(strategy.closedtrades, 3))
+plot(ta.linreg(strategy.closedtrades, 3, 0))
+plot(ta.linreg(close, 3, strategy.closedtrades))
+plot(ta.stdev(strategy.closedtrades, 3))
+plot(ta.percentrank(strategy.closedtrades, 3))
+plot(ta.pivothigh(strategy.closedtrades, 1, 1))
+plot(ta.wma(strategy.closedtrades, 3))
+=====
+// count direct 5
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(ta.rma(strategy.closedtrades, 3))
+plot(ta.vwma(strategy.closedtrades, 3))
+plot(ta.max(strategy.closedtrades))
+plot(ta.min(strategy.closedtrades))
+plot(ta.mom(strategy.closedtrades, 1))
+plot(ta.roc(strategy.closedtrades, 1))
+plot(ta.dev(strategy.closedtrades, 3))
+plot(ta.median(strategy.closedtrades, 3))
+plot(ta.mode(strategy.closedtrades, 3))
+plot(ta.range(strategy.closedtrades, 3))
+plot(ta.variance(strategy.closedtrades, 3))
+plot(ta.correlation(strategy.closedtrades, close, 3))
+=====
+// count direct 6
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(ta.cog(strategy.closedtrades, 3))
+plot(ta.cci(strategy.closedtrades, 3))
+plot(ta.lowestbars(strategy.closedtrades, 3))
+plot(ta.swma(strategy.closedtrades))
+plot(ta.alma(strategy.closedtrades, 3, 0.85, 6))
+plot(ta.hma(strategy.closedtrades, 4))
+plot(ta.stoch(strategy.closedtrades, high, low, 3))
+plot(ta.tsi(strategy.closedtrades, 2, 3))
+plot(request.security(syminfo.tickerid, "D", close[strategy.closedtrades + 0]))
+plot(strategy.closedtrades == 3 ? 1 : 0)
+plot(3 == strategy.closedtrades ? 1 : 0)
+=====
+// count direct 7
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+plot(strategy.closedtrades != strategy.closedtrades ? 1 : 0)
+plot((strategy.closedtrades) % 2 == 0 ? 1 : 0)
+plot(-strategy.closedtrades)
+plot(+strategy.closedtrades)
+plot(not (strategy.closedtrades > 1) ? 1 : 0)
+plot(strategy.closedtrades.profit(strategy.closedtrades))
+plot(strategy.closedtrades.profit(strategy.closedtrades - 1))
+plot(strategy.opentrades.size(strategy.closedtrades % 2))
+=====
+// nz strategy.entry("Q", strategy.long, X)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.entry("Q", strategy.long, nz(v))
+plot(strategy.position_size)
+=====
+// nz strategy.order("Q", strategy.long, stop = X)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.order("Q", strategy.long, stop = nz(v))
+plot(strategy.position_size)
+=====
+// nz strategy.exit("Q", "E0", profit = X, qty = X)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.exit("Q", "E0", profit = nz(v), qty = nz(v))
+plot(strategy.position_size)
+=====
+// nz strategy.close("E0", qty = X)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.close("E0", qty = nz(v))
+plot(strategy.position_size)
+=====
+// nz if close > open
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+if close > open
+    strategy.close("E0", qty_percent = nz(v))
+plot(strategy.position_size)
+=====
+// nz plot(ta.change(X))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(ta.change(nz(v)))
+plot(strategy.position_size)
+=====
+// nz plot(ta.valuewhen(true, X, 0))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(ta.valuewhen(true, nz(v), 0))
+plot(strategy.position_size)
+=====
+// nz plot(ta.crossover(X, 2) ? 1 : 0)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(ta.crossover(nz(v), 2) ? 1 : 0)
+plot(strategy.position_size)
+=====
+// nz plot(ta.sma(close, X + 1))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(ta.sma(close, nz(v) + 1))
+plot(strategy.position_size)
+=====
+// nz label.new(bar_index, X, "a")
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+label.new(bar_index, nz(v), "a")
+plot(strategy.position_size)
+=====
+// nz plot(math.max(X, 1))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(math.max(nz(v), 1))
+plot(strategy.position_size)
+=====
+// nz plot(int(X))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(int(nz(v)))
+plot(strategy.position_size)
+=====
+// nz plot(strategy.closedtrades.profit(X))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(strategy.closedtrades.profit(nz(v)))
+plot(strategy.position_size)
+=====
+// nz log.info(str.repeat("a", X))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+log.info(str.repeat("a", nz(v)))
+plot(strategy.position_size)
+=====
+// nz plot(close, color = color.rgb(X, 1, 2))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(close, color = color.rgb(nz(v), 1, 2))
+plot(strategy.position_size)
+=====
+// nz a = array.from(X, 1)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+a = array.from(nz(v), 1)
+log.info(str.tostring(a))
+plot(strategy.position_size)
+=====
+// nz plot(bool(X) ? 1 : 0)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(bool(nz(v)) ? 1 : 0)
+plot(strategy.position_size)
+=====
+// nz plot(timestamp(2020, 1, X + 1))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(timestamp(2020, 1, nz(v) + 1))
+plot(strategy.position_size)
+=====
+// nz x = switch
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+x = switch
+    nz(v) > 2 => 1
+    => 2
+plot(x)
+plot(strategy.position_size)
+=====
+// either strategy.entry("Q", strategy.long, X)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.entry("Q", strategy.long, (close > open ? v : 1))
+plot(strategy.position_size)
+=====
+// either strategy.order("Q", strategy.long, stop = X)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.order("Q", strategy.long, stop = (close > open ? v : 1))
+plot(strategy.position_size)
+=====
+// either strategy.exit("Q", "E0", profit = X, qty = X)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.exit("Q", "E0", profit = (close > open ? v : 1), qty = (close > open ? v : 1))
+plot(strategy.position_size)
+=====
+// either strategy.close("E0", qty = X)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.close("E0", qty = (close > open ? v : 1))
+plot(strategy.position_size)
+=====
+// either if close > open
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+if close > open
+    strategy.close("E0", qty_percent = (close > open ? v : 1))
+plot(strategy.position_size)
+=====
+// either plot(ta.change(X))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(ta.change((close > open ? v : 1)))
+plot(strategy.position_size)
+=====
+// either plot(ta.valuewhen(true, X, 0))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(ta.valuewhen(true, (close > open ? v : 1), 0))
+plot(strategy.position_size)
+=====
+// either plot(ta.crossover(X, 2) ? 1 : 0)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(ta.crossover((close > open ? v : 1), 2) ? 1 : 0)
+plot(strategy.position_size)
+=====
+// either plot(ta.sma(close, X + 1))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(ta.sma(close, (close > open ? v : 1) + 1))
+plot(strategy.position_size)
+=====
+// either label.new(bar_index, X, "a")
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+label.new(bar_index, (close > open ? v : 1), "a")
+plot(strategy.position_size)
+=====
+// either plot(math.max(X, 1))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(math.max((close > open ? v : 1), 1))
+plot(strategy.position_size)
+=====
+// either plot(int(X))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(int((close > open ? v : 1)))
+plot(strategy.position_size)
+=====
+// either plot(strategy.closedtrades.profit(X))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(strategy.closedtrades.profit((close > open ? v : 1)))
+plot(strategy.position_size)
+=====
+// either log.info(str.repeat("a", X))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+log.info(str.repeat("a", (close > open ? v : 1)))
+plot(strategy.position_size)
+=====
+// either plot(close, color = color.rgb(X, 1, 2))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(close, color = color.rgb((close > open ? v : 1), 1, 2))
+plot(strategy.position_size)
+=====
+// either a = array.from(X, 1)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+a = array.from((close > open ? v : 1), 1)
+log.info(str.tostring(a))
+plot(strategy.position_size)
+=====
+// either plot(bool(X) ? 1 : 0)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(bool((close > open ? v : 1)) ? 1 : 0)
+plot(strategy.position_size)
+=====
+// either plot(timestamp(2020, 1, X + 1))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(timestamp(2020, 1, (close > open ? v : 1) + 1))
+plot(strategy.position_size)
+=====
+// either x = switch
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+x = switch
+    (close > open ? v : 1) > 2 => 1
+    => 2
+plot(x)
+plot(strategy.position_size)
+=====
+// function strategy.entry("Q", strategy.long, X)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.entry("Q", strategy.long, f(v))
+plot(strategy.position_size)
+=====
+// function strategy.order("Q", strategy.long, stop = X)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.order("Q", strategy.long, stop = f(v))
+plot(strategy.position_size)
+=====
+// function strategy.exit("Q", "E0", profit = X, qty = X)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.exit("Q", "E0", profit = f(v), qty = f(v))
+plot(strategy.position_size)
+=====
+// function strategy.close("E0", qty = X)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.close("E0", qty = f(v))
+plot(strategy.position_size)
+=====
+// function if close > open
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+if close > open
+    strategy.close("E0", qty_percent = f(v))
+plot(strategy.position_size)
+=====
+// function plot(ta.change(X))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(ta.change(f(v)))
+plot(strategy.position_size)
+=====
+// function plot(ta.valuewhen(true, X, 0))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(ta.valuewhen(true, f(v), 0))
+plot(strategy.position_size)
+=====
+// function plot(ta.crossover(X, 2) ? 1 : 0)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(ta.crossover(f(v), 2) ? 1 : 0)
+plot(strategy.position_size)
+=====
+// function plot(ta.sma(close, X + 1))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(ta.sma(close, f(v) + 1))
+plot(strategy.position_size)
+=====
+// function label.new(bar_index, X, "a")
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+label.new(bar_index, f(v), "a")
+plot(strategy.position_size)
+=====
+// function plot(math.max(X, 1))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(math.max(f(v), 1))
+plot(strategy.position_size)
+=====
+// function plot(int(X))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(int(f(v)))
+plot(strategy.position_size)
+=====
+// function plot(strategy.closedtrades.profit(X))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(strategy.closedtrades.profit(f(v)))
+plot(strategy.position_size)
+=====
+// function log.info(str.repeat("a", X))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+log.info(str.repeat("a", f(v)))
+plot(strategy.position_size)
+=====
+// function plot(close, color = color.rgb(X, 1, 2))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(close, color = color.rgb(f(v), 1, 2))
+plot(strategy.position_size)
+=====
+// function a = array.from(X, 1)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+a = array.from(f(v), 1)
+log.info(str.tostring(a))
+plot(strategy.position_size)
+=====
+// function plot(bool(X) ? 1 : 0)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(bool(f(v)) ? 1 : 0)
+plot(strategy.position_size)
+=====
+// function plot(timestamp(2020, 1, X + 1))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+plot(timestamp(2020, 1, f(v) + 1))
+plot(strategy.position_size)
+=====
+// function x = switch
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+x = switch
+    f(v) > 2 => 1
+    => 2
+plot(x)
+plot(strategy.position_size)
+=====
+// id strategy.close(strategy.position_entry_name)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.close(strategy.position_entry_name)
+plot(strategy.position_size)
+=====
+// id strategy.close(strategy.opentrades.entry_id(0))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.close(strategy.opentrades.entry_id(0))
+plot(strategy.position_size)
+=====
+// id     strategy.close(strategy.opentrades.entry_id(i))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+for i = 0 to strategy.opentrades - 1
+    strategy.close(strategy.opentrades.entry_id(i))
+plot(strategy.position_size)
+=====
+// id strategy.exit("X", strategy.position_entry_name, profit = 3)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.exit("X", strategy.position_entry_name, profit = 3)
+plot(strategy.position_size)
+=====
+// id strategy.exit("X" + strategy.opentrades.entry_id(0), strategy.opentrades.entry_id(0), loss
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.exit("X" + strategy.opentrades.entry_id(0), strategy.opentrades.entry_id(0), loss = 3)
+plot(strategy.position_size)
+=====
+// id strategy.entry(strategy.closedtrades.entry_id(0), strategy.long, comment = strategy.closed
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.entry(strategy.closedtrades.entry_id(0), strategy.long, comment = strategy.closedtrades.exit_comment(0))
+plot(strategy.position_size)
+=====
+// id strategy.cancel(strategy.opentrades.entry_id(1))
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.cancel(strategy.opentrades.entry_id(1))
+plot(strategy.position_size)
+=====
+// id strategy.entry("Q", strategy.long, strategy.position_size)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.entry("Q", strategy.long, strategy.position_size)
+plot(strategy.position_size)
+=====
+// id strategy.entry("Q", strategy.long, math.abs(strategy.position_size) + 1, limit = strategy.
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.entry("Q", strategy.long, math.abs(strategy.position_size) + 1, limit = strategy.position_avg_price)
+plot(strategy.position_size)
+=====
+// id strategy.order("Q", strategy.short, qty = strategy.opentrades.size(0), stop = strategy.ope
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.order("Q", strategy.short, qty = strategy.opentrades.size(0), stop = strategy.opentrades.entry_price(0) - 1)
+plot(strategy.position_size)
+=====
+// id strategy.exit("X", stop = strategy.opentrades.entry_price(strategy.opentrades - 1) - 1)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.exit("X", stop = strategy.opentrades.entry_price(strategy.opentrades - 1) - 1)
+plot(strategy.position_size)
+=====
+// id strategy.exit("X", stop = strategy.position_avg_price[1] - 1, limit = strategy.position_av
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.exit("X", stop = strategy.position_avg_price[1] - 1, limit = strategy.position_avg_price[1] + 1)
+plot(strategy.position_size)
+=====
+// id strategy.entry("Q", strategy.long, comment = strategy.account_currency + strategy.position
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.entry("Q", strategy.long, comment = strategy.account_currency + strategy.position_entry_name)
+plot(strategy.position_size)
+=====
+// id strategy.exit("X", profit = strategy.wintrades + 1, loss = strategy.losstrades + 1)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.exit("X", profit = strategy.wintrades + 1, loss = strategy.losstrades + 1)
+plot(strategy.position_size)
+=====
+// id strategy.exit("X", profit = strategy.wintrades, loss = strategy.losstrades)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.exit("X", profit = strategy.wintrades, loss = strategy.losstrades)
+plot(strategy.position_size)
+=====
+// id strategy.close("E0", qty = strategy.max_contracts_held_long)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.close("E0", qty = strategy.max_contracts_held_long)
+plot(strategy.position_size)
+=====
+// id strategy.risk.max_position_size(strategy.initial_capital / 1000000 + 1)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.risk.max_position_size(strategy.initial_capital / 1000000 + 1)
+plot(strategy.position_size)
+=====
+// id strategy.risk.max_intraday_filled_orders(strategy.wintrades + 1)
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.risk.max_intraday_filled_orders(strategy.wintrades + 1)
+plot(strategy.position_size)
+=====
+// id strategy.entry("Q", strategy.position_size > 0 ? strategy.short : strategy.long, comment =
+strategy("t", pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
+if bar_index % 3 == 2
+    strategy.close_all()
+v = strategy.closedtrades
+h() =>
+    k = strategy.closedtrades
+    k
+f(x) =>
+    y = x
+    y
+strategy.entry("Q", strategy.position_size > 0 ? strategy.short : strategy.long, comment = strategy.position_size > 0 ? "s" : "l")
+plot(strategy.position_size)

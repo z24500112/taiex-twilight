@@ -552,6 +552,11 @@ impl Lowering {
                 None => self.bound_value(&a.value, cx, passing)?,
             };
             let (param, kind) = params[places[i]];
+            // A place on the chart is the number of the object, not a width.
+            let ty = match function.names {
+                Names::AtRunTime if crate::strategy::PLACES.contains(&param) => ty.counted(),
+                _ => ty,
+            };
             if !kind.takes(ty, &a.value) {
                 return Err(unsupported(
                     format!("{name}({param}=) of a {} value", ty.name()),

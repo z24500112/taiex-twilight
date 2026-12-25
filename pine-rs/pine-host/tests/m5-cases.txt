@@ -1,0 +1,853 @@
+// market orders fill at the next open
+if bar_index == 2
+    strategy.entry("L", strategy.long, 3, comment = "in")
+if bar_index == 6
+    strategy.close("L", comment = "out")
+plot(strategy.position_size)
+plot(strategy.position_avg_price)
+plot(strategy.equity)
+plot(strategy.closedtrades)
+=====
+// one entry on every bar, one side
+strategy.entry("L", strategy.long)
+plot(strategy.position_size)
+plot(strategy.openprofit)
+=====
+// both sides on one bar
+strategy.entry("L", strategy.long, 2)
+strategy.entry("S", strategy.short, 3)
+plot(strategy.position_size)
+plot(strategy.closedtrades)
+=====
+// a limit below, a limit above
+if bar_index % 4 == 0
+    strategy.entry("A", strategy.long, 1, limit = close * 0.98)
+    strategy.entry("B", strategy.long, 1, limit = close * 1.02)
+plot(strategy.position_size)
+plot(strategy.opentrades.entry_price(0))
+plot(strategy.opentrades.entry_price(1))
+=====
+// stops above and below, and the gaps beyond them
+if bar_index % 4 == 0
+    strategy.order("A", strategy.long, 1, stop = high)
+    strategy.order("B", strategy.short, 2, stop = low)
+plot(strategy.position_size)
+plot(strategy.position_avg_price)
+=====
+// stop and limit
+if bar_index % 5 == 0
+    strategy.entry("A", strategy.long, 2, limit = close * 0.99, stop = close * 1.01)
+if bar_index % 5 == 2
+    strategy.entry("B", strategy.short, 2, limit = close * 1.005, stop = close * 0.995)
+plot(strategy.position_size)
+plot(strategy.position_avg_price)
+=====
+// the order of its id is replaced
+strategy.entry("A", strategy.long, bar_index + 1, limit = low - bar_index * 0.1)
+plot(strategy.position_size)
+plot(strategy.opentrades.entry_bar_index(0))
+=====
+// target and stop on one bar
+if strategy.position_size == 0
+    strategy.entry("L", strategy.long)
+strategy.exit("X", "L", profit = 10, loss = 10, comment_profit = "tp", comment_loss = "sl")
+if strategy.closedtrades > 0
+    log.info(strategy.closedtrades.exit_comment(strategy.closedtrades - 1))
+plot(strategy.closedtrades)
+plot(strategy.netprofit)
+=====
+// the same for a short
+if strategy.position_size == 0
+    strategy.entry("S", strategy.short)
+strategy.exit("X", "S", limit = strategy.position_avg_price * 0.995, stop = strategy.position_avg_price * 1.005)
+plot(strategy.closedtrades.exit_price(strategy.closedtrades - 1))
+plot(strategy.netprofit)
+=====
+// na levels of a first call, and an exit ahead of its entry
+if bar_index == 1
+    strategy.entry("L", strategy.long, limit = low - 1)
+strategy.exit("X", "L", limit = strategy.position_avg_price + 1, stop = strategy.position_avg_price - 2)
+if bar_index == 3
+    strategy.exit("Y", "L", profit = 40)
+plot(strategy.position_size)
+plot(strategy.closedtrades)
+=====
+// parts of a position
+if bar_index == 1
+    strategy.entry("L", strategy.long, 10)
+strategy.exit("a", "L", qty = 3, limit = close * 1.01)
+strategy.exit("b", "L", qty_percent = 30, stop = close * 0.99)
+strategy.exit("c", "L", profit = 60)
+plot(strategy.position_size)
+for i = 0 to math.max(0, strategy.closedtrades - 1)
+    log.info(strategy.closedtrades.exit_id(i) + " " + str.tostring(strategy.closedtrades.size(i)))
+=====
+// more exits than there is
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.exit("a", "L", qty = 3, profit = 5)
+strategy.exit("b", "L", qty = 3, profit = 5)
+plot(strategy.position_size)
+plot(strategy.closedtrades.size(1))
+=====
+// trailing by points
+if bar_index == 1
+    strategy.entry("L", strategy.long)
+strategy.exit("T", "L", trail_points = 10, trail_offset = 6, comment_trailing = "t")
+plot(strategy.position_size)
+plot(strategy.closedtrades.exit_price(0))
+plot(strategy.closedtrades.max_runup(0))
+=====
+// trailing from a price, short, moved by each call
+if bar_index == 1
+    strategy.entry("S", strategy.short)
+strategy.exit("T", "S", trail_price = low, trail_offset = bar_index * 2)
+plot(strategy.closedtrades.exit_price(0))
+plot(strategy.closedtrades.exit_bar_index(0))
+=====
+// trailing without an offset, below nothing
+if bar_index % 6 == 1
+    strategy.entry("L", strategy.long)
+strategy.exit("T", "L", trail_points = 0, trail_offset = 0)
+plot(strategy.closedtrades)
+plot(strategy.netprofit)
+=====
+// reversing at the market
+strategy.entry("R", bar_index % 4 < 2 ? strategy.long : strategy.short, 2)
+plot(strategy.position_size)
+plot(strategy.closedtrades)
+plot(strategy.netprofit)
+=====
+// reversing at a stop
+if bar_index % 3 == 0
+    strategy.entry("L", strategy.long, 2, stop = high)
+if bar_index % 3 == 1
+    strategy.entry("S", strategy.short, 5, stop = low)
+plot(strategy.position_size)
+plot(strategy.position_avg_price)
+=====
+// strategy.order adds and turns round
+strategy("s", pyramiding = 0)
+strategy.order("a" + str.tostring(bar_index), bar_index % 3 == 2 ? strategy.short : strategy.long, bar_index % 3 + 1)
+plot(strategy.position_size)
+plot(strategy.opentrades)
+plot(strategy.closedtrades)
+=====
+// pyramiding of 0, 1 and 3
+strategy("s", pyramiding = 3)
+strategy.entry("E" + str.tostring(bar_index), strategy.long)
+if bar_index == 8
+    strategy.close("E3")
+if bar_index == 9
+    strategy.close("E0", qty = 0.5)
+plot(strategy.opentrades)
+plot(strategy.position_avg_price)
+log.info(strategy.position_entry_name)
+=====
+// pyramiding counts what this bar has ordered
+strategy("s", pyramiding = 1)
+if bar_index == 2
+    strategy.entry("A", strategy.long)
+    strategy.entry("B", strategy.long)
+    strategy.entry("C", strategy.long, limit = close)
+plot(strategy.opentrades)
+=====
+// first in first out and any entry
+strategy("s", pyramiding = 3)
+if bar_index == 1
+    strategy.entry("A", strategy.long, 1)
+if bar_index == 3
+    strategy.entry("B", strategy.long, 2)
+if bar_index == 6
+    strategy.close("B")
+plot(strategy.closedtrades.entry_price(0))
+plot(strategy.opentrades.entry_price(0))
+plot(strategy.netprofit)
+=====
+// the same by the name of the entry
+strategy("s", pyramiding = 3, close_entries_rule = "ANY")
+if bar_index == 1
+    strategy.entry("A", strategy.long, 1)
+if bar_index == 3
+    strategy.entry("B", strategy.long, 2)
+if bar_index == 6
+    strategy.close("B")
+plot(strategy.closedtrades.entry_price(0))
+plot(strategy.opentrades.entry_price(0))
+plot(strategy.netprofit)
+=====
+// a group that cancels
+if bar_index % 5 == 0
+    strategy.order("up", strategy.long, 1, stop = high, oca_name = "g", oca_type = strategy.oca.cancel)
+    strategy.order("down", strategy.short, 1, stop = low, oca_name = "g", oca_type = strategy.oca.cancel)
+plot(strategy.position_size)
+=====
+// a group that reduces
+if bar_index % 5 == 0
+    strategy.order("one", strategy.long, 5, limit = close * 0.995, oca_name = "g", oca_type = strategy.oca.reduce)
+    strategy.order("two", strategy.long, 8, limit = close * 0.99, oca_name = "g", oca_type = strategy.oca.reduce)
+plot(strategy.position_size)
+=====
+// exits in a group with an entry
+strategy("s", pyramiding = 2)
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+if bar_index == 2
+    strategy.exit("x", "L", qty = 3, limit = high + 1, oca_name = "g")
+    strategy.exit("y", "L", qty = 3, stop = low - 1, oca_name = "g")
+plot(strategy.position_size)
+=====
+// close by a part, twice
+if bar_index == 1
+    strategy.entry("L", strategy.long, 10)
+if bar_index == 4
+    strategy.close("L", qty_percent = 50)
+    strategy.close("L", qty = 2)
+if bar_index == 7
+    strategy.close("nothing")
+    strategy.close_all(comment = "all")
+plot(strategy.position_size)
+log.info(strategy.closedtrades.exit_id(strategy.closedtrades - 1) + "|" + strategy.closedtrades.exit_comment(strategy.closedtrades - 1))
+=====
+// close at once
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long, 2)
+if bar_index % 4 == 3
+    strategy.close("L", immediately = true)
+if bar_index == 9
+    strategy.close_all("c", "m", true)
+plot(strategy.position_size)
+plot(strategy.closedtrades.exit_bar_index(strategy.closedtrades - 1))
+plot(strategy.closedtrades.exit_price(strategy.closedtrades - 1))
+=====
+// close by its place
+if bar_index == 1
+    strategy.entry("L", strategy.long)
+if bar_index == 4
+    strategy.close("L", na)
+plot(strategy.position_size)
+=====
+// cancel one, all, an exit
+if bar_index % 3 == 0
+    strategy.entry("A", strategy.long, limit = low - 1)
+    strategy.entry("B", strategy.long, 2, stop = high + 0.5)
+if bar_index % 3 == 1
+    strategy.cancel("A")
+strategy.exit("X", "B", limit = close + 2, stop = close - 2)
+if bar_index == 7
+    strategy.cancel("X")
+if bar_index == 9
+    strategy.cancel_all()
+plot(strategy.position_size)
+=====
+// at the close
+strategy("s", process_orders_on_close = true, pyramiding = 2)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long, 2)
+if bar_index % 4 == 3
+    strategy.close("L")
+strategy.entry("S", strategy.short, 1, limit = close * 1.001)
+strategy.exit("X", "L", limit = close * 0.999)
+plot(strategy.position_size)
+plot(strategy.position_avg_price)
+plot(strategy.netprofit)
+=====
+// fees in per cent and slippage
+strategy("s", commission_type = strategy.commission.percent, commission_value = 0.1425, slippage = 2)
+strategy.entry("R", bar_index % 4 < 2 ? strategy.long : strategy.short, 1000)
+plot(strategy.netprofit)
+plot(strategy.openprofit)
+plot(strategy.closedtrades.commission(0))
+plot(strategy.closedtrades.profit_percent(0))
+plot(strategy.opentrades.commission(0))
+plot(strategy.opentrades.profit(0))
+=====
+// a fee for each contract
+strategy("s", commission_type = strategy.commission.cash_per_contract, commission_value = 0.35)
+strategy.entry("R", bar_index % 4 < 2 ? strategy.long : strategy.short, 7)
+plot(strategy.netprofit)
+plot(strategy.closedtrades.commission(1))
+plot(strategy.avg_trade)
+plot(strategy.avg_trade_percent)
+=====
+// a fee for each order, shared
+strategy("s", commission_type = strategy.commission.cash_per_order, commission_value = 20, pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("E" + str.tostring(bar_index % 6), strategy.long, bar_index % 3 + 1)
+if bar_index % 7 == 6
+    strategy.close_all()
+if bar_index == 9
+    strategy.entry("S", strategy.short, 4)
+plot(strategy.netprofit)
+plot(strategy.closedtrades.commission(0))
+plot(strategy.closedtrades.commission(1))
+plot(strategy.closedtrades.commission(2))
+plot(strategy.grossloss)
+=====
+// sizes by the equity
+strategy("s", default_qty_type = strategy.percent_of_equity, default_qty_value = 50, initial_capital = 100000, commission_value = 0.1)
+strategy.entry("R", bar_index % 5 < 3 ? strategy.long : strategy.short)
+plot(strategy.position_size)
+plot(strategy.default_entry_qty(close))
+plot(strategy.default_entry_qty(na))
+=====
+// sizes by money
+strategy("s", default_qty_type = strategy.cash, default_qty_value = 5000)
+if bar_index % 4 == 0
+    strategy.entry("L", strategy.long, limit = close * 0.99)
+if bar_index % 4 == 3
+    strategy.close_all()
+plot(strategy.position_size)
+plot(strategy.default_entry_qty(50))
+=====
+// too little money
+strategy("s", initial_capital = 150)
+strategy.entry("L", strategy.long, bar_index % 3 + 1)
+plot(strategy.position_size)
+plot(strategy.opentrades.capital_held)
+=====
+// margin calls, long
+strategy("s", initial_capital = 1000, margin_long = 10, default_qty_type = strategy.percent_of_equity, default_qty_value = 900)
+if strategy.position_size == 0
+    strategy.entry("L", strategy.long)
+plot(strategy.position_size)
+plot(strategy.margin_liquidation_price)
+plot(strategy.closedtrades)
+log.info(strategy.closedtrades.exit_comment(strategy.closedtrades - 1))
+=====
+// margin calls, short, two trades
+strategy("s", initial_capital = 1000, margin_short = 25, pyramiding = 2)
+strategy.entry("S" + str.tostring(bar_index), strategy.short, 18)
+plot(strategy.position_size)
+plot(strategy.margin_liquidation_price)
+plot(strategy.netprofit)
+=====
+// no margin
+strategy("s", initial_capital = 10, margin_long = 0, margin_short = 0)
+strategy.entry("R", bar_index % 4 < 2 ? strategy.long : strategy.short, 100)
+plot(strategy.position_size)
+plot(strategy.equity)
+plot(strategy.margin_liquidation_price)
+plot(strategy.opentrades.capital_held)
+=====
+// one side only
+strategy.risk.allow_entry_in(strategy.direction.long)
+strategy.entry("R", bar_index % 4 < 2 ? strategy.long : strategy.short, 2)
+plot(strategy.position_size)
+plot(strategy.closedtrades)
+=====
+// the largest position
+strategy("s", pyramiding = 10)
+strategy.risk.max_position_size(3.5)
+strategy.entry("E" + str.tostring(bar_index), strategy.long, 2)
+if bar_index == 8
+    strategy.entry("S", strategy.short, 9)
+plot(strategy.position_size)
+=====
+// orders in a day, on days
+strategy("s", pyramiding = 10)
+strategy.risk.max_intraday_filled_orders(1)
+strategy.entry("E" + str.tostring(bar_index), strategy.long, 2)
+plot(strategy.position_size)
+plot(strategy.closedtrades)
+log.info(strategy.closedtrades.exit_id(strategy.closedtrades - 1))
+=====
+// the loss of a day
+strategy.risk.max_intraday_loss(2, strategy.cash)
+strategy.entry("R", bar_index % 4 < 2 ? strategy.long : strategy.short, 2)
+plot(strategy.position_size)
+log.info(strategy.closedtrades.exit_id(strategy.closedtrades - 1))
+=====
+// the drawdown, for good
+strategy("s", initial_capital = 1000)
+strategy.risk.max_drawdown(1, strategy.percent_of_equity)
+strategy.entry("R", bar_index % 4 < 2 ? strategy.long : strategy.short, 5)
+plot(strategy.position_size)
+plot(strategy.max_drawdown)
+log.info(strategy.closedtrades.exit_id(strategy.closedtrades - 1))
+=====
+// days of loss
+strategy.risk.max_cons_loss_days(2)
+strategy.entry("R", bar_index % 2 < 1 ? strategy.long : strategy.short, 5)
+plot(strategy.position_size)
+log.info(strategy.closedtrades.exit_id(strategy.closedtrades - 1))
+=====
+// histories in blocks
+f(x) =>
+    y = 0.0
+    if x > 0
+        y := strategy.position_size[1]
+    else
+        y := strategy.equity[2]
+    y
+g() => nz(strategy.netprofit[1]) + 1
+if bar_index % 3 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 3 == 2
+    strategy.close("L")
+x = 0.0
+if close > open
+    x := strategy.openprofit[1]
+    log.info(str.tostring(strategy.position_avg_price[1]))
+plot(f(close - open))
+plot(g())
+plot(x)
+plot(strategy.closedtrades[1])
+plot(strategy.max_drawdown[bar_index % 3])
+=====
+// a history in a loop and in a lazy operand
+strategy.entry("L", strategy.long)
+s = 0.0
+for i = 0 to 2
+    s += nz(strategy.equity[i])
+plot(s)
+plot(close > open ? strategy.equity[1] : strategy.position_size[1])
+a = close > open and strategy.equity[1] > 0
+plot(a ? 1 : 0)
+=====
+// getters as arguments of ta
+if bar_index % 3 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 3 == 2
+    strategy.close("L")
+plot(ta.sma(strategy.equity, 3))
+plot(ta.change(strategy.position_size))
+plot(ta.highest(strategy.openprofit, 4))
+plot(ta.cum(strategy.closedtrades))
+v = strategy.netprofit
+plot(ta.sma(v, 3))
+y = 0.0
+if bar_index > 3
+    y := ta.sma(strategy.equity, 3)
+plot(y)
+=====
+// counts of trades as numbers
+strategy("s", pyramiding = 5)
+strategy.entry("E" + str.tostring(bar_index), strategy.long)
+if bar_index % 4 == 3
+    strategy.close("E" + str.tostring(bar_index - 2))
+v = strategy.closedtrades
+plot(v + 1)
+plot(-v)
+plot(v == 2 ? 1 : 0)
+plot(v > v[1] ? 1 : 0)
+plot(math.max(v, strategy.opentrades))
+plot(nz(v[1], -1))
+plot(na(v[1]) ? 1 : 0)
+plot(ta.change(v))
+plot(ta.valuewhen(v > 1, v, 0))
+plot(close[v])
+s = 0
+for i = 0 to v
+    s += i
+plot(s)
+=====
+// counts of trades as texts
+strategy("s", pyramiding = 5)
+strategy.entry("E" + str.tostring(bar_index), strategy.long)
+if bar_index % 4 == 3
+    strategy.close("E" + str.tostring(bar_index - 2))
+n(x) => str.tostring(x, "0.0")
+v = strategy.closedtrades
+log.info(str.tostring(v) + " " + str.tostring(v, "0.0") + " " + str.tostring(v[1], "0.0") + " " + str.tostring(strategy.closedtrades[1], "0.0"))
+log.info(n(v) + " " + n(strategy.closedtrades) + " " + n(nz(v)) + " " + n(v[1]) + " " + str.tostring(strategy.opentrades, format.percent))
+log.info("{0} {0,number,0.0} {1,number,0.0}", v, strategy.opentrades)
+log.info(str.format("{0,number,integer}", v))
+=====
+// a variable that takes the count
+strategy("s", pyramiding = 5)
+strategy.entry("E" + str.tostring(bar_index), strategy.long)
+if bar_index % 4 == 3
+    strategy.close("E" + str.tostring(bar_index - 2))
+var last = 0
+if strategy.closedtrades > last
+    last := strategy.closedtrades
+    label.new(bar_index, high, str.tostring(last))
+plot(last)
+plot(last - last[1])
+f(k) =>
+    m = k
+    m
+plot(f(strategy.opentrades))
+=====
+// trades that are none
+strategy.entry("L", strategy.long)
+plot(strategy.closedtrades.profit(0))
+plot(strategy.closedtrades.entry_price(5))
+plot(strategy.closedtrades.entry_time(-1))
+plot(strategy.opentrades.size(1))
+plot(strategy.opentrades.entry_price(na))
+plot(strategy.opentrades.profit(0.5))
+plot(strategy.opentrades.max_drawdown_percent(0))
+log.info("<" + strategy.closedtrades.exit_id(0) + ">" + strategy.opentrades.entry_comment(0) + "<" + strategy.opentrades.entry_comment(3) + ">")
+=====
+// every number of a trade
+strategy("s", pyramiding = 2, commission_value = 0.2)
+if bar_index % 3 == 0
+    strategy.entry("E" + str.tostring(bar_index % 2), strategy.long, bar_index + 1, comment = "c" + str.tostring(bar_index))
+if bar_index % 5 == 4
+    strategy.close("E1", comment = "x")
+c = strategy.closedtrades - 1
+plot(strategy.closedtrades.profit(c))
+plot(strategy.closedtrades.profit_percent(c))
+plot(strategy.closedtrades.size(c))
+plot(strategy.closedtrades.entry_bar_index(c))
+plot(strategy.closedtrades.entry_time(c))
+plot(strategy.closedtrades.exit_time(c))
+plot(strategy.closedtrades.max_runup(c))
+plot(strategy.closedtrades.max_runup_percent(c))
+plot(strategy.closedtrades.max_drawdown(c))
+plot(strategy.closedtrades.max_drawdown_percent(c))
+plot(strategy.closedtrades.first_index)
+log.info(strategy.closedtrades.entry_id(c) + strategy.closedtrades.entry_comment(c) + strategy.closedtrades.exit_id(c) + strategy.closedtrades.exit_comment(c))
+=====
+// every sum
+strategy("s", commission_value = 0.1, initial_capital = 5000)
+strategy.entry("R", bar_index % 3 < 1 ? strategy.long : strategy.short, 3)
+plot(strategy.grossprofit)
+plot(strategy.grossprofit_percent)
+plot(strategy.grossloss)
+plot(strategy.grossloss_percent)
+plot(strategy.netprofit_percent)
+plot(strategy.openprofit_percent)
+plot(strategy.wintrades + strategy.losstrades * 10 + strategy.eventrades * 100)
+plot(strategy.avg_winning_trade)
+plot(strategy.avg_winning_trade_percent)
+plot(strategy.avg_losing_trade)
+plot(strategy.avg_losing_trade_percent)
+plot(strategy.max_drawdown_percent)
+plot(strategy.max_runup)
+plot(strategy.max_runup_percent)
+plot(strategy.max_contracts_held_all)
+plot(strategy.max_contracts_held_long + strategy.max_contracts_held_short * 100)
+plot(strategy.initial_capital)
+=====
+// orders in functions, loops, a method
+strategy("s", pyramiding = 4)
+enter(string id, bool up, float q) =>
+    if q > 0
+        strategy.entry(id, up ? strategy.long : strategy.short, q)
+        strategy.exit("x" + id, id, profit = 20, loss = 20)
+    q
+method leave(string id) =>
+    strategy.close(id)
+    nz(strategy.position_size)
+for i = 0 to 1
+    if bar_index % 3 == i
+        enter("F" + str.tostring(i), i == 0, i + 1)
+if bar_index % 5 == 4
+    "F0".leave()
+plot(strategy.position_size)
+plot(strategy.opentrades)
+=====
+// orders behind a declaration in the middle
+x = close * 2
+strategy("s", pyramiding = 2)
+if x > 0
+    strategy.entry("L", strategy.long)
+plot(strategy.position_size)
+=====
+// orders in the arms of a switch and of a value
+strategy("s", pyramiding = 2)
+switch bar_index % 4
+    0 => strategy.entry("L", strategy.long)
+    1 =>
+        strategy.exit("X", "L", profit = 3)
+        strategy.entry("M", strategy.long, limit = low)
+    3 => strategy.close_all()
+v = if close > open
+    strategy.cancel("M")
+    strategy.position_size
+else
+    strategy.equity
+plot(v)
+=====
+// a value asked for in a request
+if bar_index % 3 == 0
+    strategy.entry("L", strategy.long, 2)
+if bar_index % 3 == 2
+    strategy.close_all()
+plot(request.security(syminfo.tickerid, "W", strategy.position_size + 0))
+plot(request.security("TWSE:2317", "D", strategy.equity + close))
+plot(request.security(syminfo.tickerid, "D", strategy.netprofit[1]))
+plot(strategy.position_size)
+=====
+// orders in a request
+f() =>
+    if bar_index % 2 == 0
+        strategy.entry("in", strategy.long, 3)
+    else
+        strategy.close("in")
+    strategy.position_size + strategy.closedtrades
+plot(request.security(syminfo.tickerid, "60", f()))
+plot(strategy.position_size)
+plot(f())
+=====
+// a request that decides an order
+w = request.security(syminfo.tickerid, "W", close[1], lookahead = barmerge.lookahead_on)
+if close > w
+    strategy.entry("L", strategy.long)
+else
+    strategy.close("L")
+plot(strategy.position_size)
+=====
+// an account in dollars
+strategy("s", currency = currency.USD, default_qty_type = strategy.percent_of_equity, default_qty_value = 10, commission_type = strategy.commission.cash_per_order, commission_value = 1)
+if bar_index % 4 == 1
+    strategy.entry("L", strategy.long)
+if bar_index % 4 == 3
+    strategy.close("L")
+plot(strategy.equity)
+plot(strategy.position_size)
+plot(strategy.convert_to_account(100))
+plot(strategy.convert_to_symbol(100))
+plot(strategy.convert_to_account(0))
+log.info(strategy.account_currency)
+=====
+// an account nobody has rates for
+strategy("s", currency = "ZZZ")
+strategy.entry("L", strategy.long)
+plot(strategy.equity)
+=====
+// declared currency
+strategy("s", currency = currency.USD)
+x = strategy.account_currency
+plot(request.currency_rate("USD", strategy.account_currency))
+plot(request.currency_rate("TWD", x))
+log.info(x)
+=====
+// declared currency, none
+plot(request.currency_rate("TWD", strategy.account_currency, true))
+x = strategy.account_currency
+plot(request.currency_rate("TWD", x))
+=====
+// calculations on fills
+strategy("s", calc_on_order_fills = true, pyramiding = 3)
+var n = 0
+varip m = 0
+n += 1
+m += 1
+if strategy.position_size == 0
+    strategy.entry("L", strategy.long)
+strategy.exit("X", "L", profit = 5, loss = 5)
+plot(n)
+plot(m)
+plot(strategy.closedtrades)
+log.info(str.tostring(strategy.position_size) + " " + str.tostring(strategy.openprofit))
+=====
+// what a calculation on a fill keeps
+strategy("s", calc_on_order_fills = true, pyramiding = 3)
+if bar_index % 3 == 0
+    strategy.entry("L", strategy.long, limit = low)
+strategy.exit("X", "L", profit = 15, loss = 10)
+s = 0.0
+if strategy.position_size > 0
+    s := ta.cum(1)
+plot(s)
+plot(ta.cum(strategy.position_size))
+plot(ta.rising(strategy.equity, 1) ? 1 : 0)
+plot(ta.percentrank(strategy.equity, 3))
+plot(ta.percentile_nearest_rank(strategy.equity, 3, 50))
+plot((strategy.position_size + 1)[1])
+=====
+// what it takes back
+strategy("s", calc_on_order_fills = true, pyramiding = 3)
+type T
+    float a
+    array<float> b
+if bar_index % 2 == 0
+    strategy.entry("L", strategy.long, stop = high)
+strategy.exit("X", "L", profit = 15, loss = 10)
+var a = array.new<float>()
+var m = map.new<string, int>()
+var x = matrix.new<float>(1, 1, 0)
+var t = T.new(0, array.new<float>())
+if strategy.position_size > 0
+    a.push(close)
+    m.put(str.tostring(a.size()), bar_index)
+    x.set(0, 0, x.get(0, 0) + 1)
+    t.a += 1
+    t.b.push(t.a)
+    label.new(bar_index, high, str.tostring(a.size()))
+plot(a.size())
+plot(m.size())
+plot(x.get(0, 0))
+plot(t.a + t.b.size())
+=====
+// drawings of a calculation on a fill
+strategy("s", calc_on_order_fills = true, pyramiding = 3)
+if bar_index % 2 == 0
+    strategy.entry("L", strategy.long, limit = close)
+strategy.exit("X", "L", profit = 15, loss = 10)
+var label l = na
+var line p = line.new(0, 1, 1, 2)
+var line q = line.new(0, 2, 1, 3)
+if strategy.position_size > 0
+    label.delete(l)
+    l := label.new(bar_index, close, str.tostring(strategy.equity))
+    linefill.new(p, q, color.red)
+    p.set_x2(bar_index)
+plot(linefill.all.size())
+plot(label.all.size())
+=====
+// orders of a calculation on a fill
+strategy("s", calc_on_order_fills = true, pyramiding = 9)
+if bar_index == 1
+    strategy.entry("A", strategy.long)
+if strategy.opentrades > 0 and strategy.opentrades < 8
+    strategy.entry("B" + str.tostring(strategy.opentrades), strategy.long, 1)
+if bar_index == 6
+    strategy.close_all(immediately = true)
+plot(strategy.opentrades)
+plot(strategy.position_avg_price)
+plot(strategy.closedtrades)
+=====
+// a varip label in a calculation on a fill
+strategy("s", calc_on_order_fills = true)
+strategy.entry("L", strategy.long)
+varip label l = label.new(bar_index, close)
+plot(strategy.position_size)
+=====
+// finer bars
+strategy("s", use_bar_magnifier = true)
+if strategy.position_size == 0
+    strategy.entry("L", strategy.long, stop = high)
+strategy.exit("X", "L", profit = 10, loss = 10)
+plot(strategy.closedtrades)
+plot(strategy.netprofit)
+plot(strategy.closedtrades.max_runup(strategy.closedtrades - 1))
+=====
+// finer bars and calculations on fills
+strategy("s", use_bar_magnifier = true, calc_on_order_fills = true, pyramiding = 4)
+if strategy.opentrades < 3
+    strategy.entry("L" + str.tostring(strategy.opentrades), strategy.long, stop = high)
+strategy.exit("X", trail_points = 5, trail_offset = 5)
+plot(strategy.closedtrades)
+plot(strategy.netprofit)
+=====
+// limits verified by ticks beyond
+strategy("s", backtest_fill_limits_assumption = 8)
+if bar_index % 3 == 0
+    strategy.entry("L", strategy.long, limit = close - 0.3)
+strategy.exit("X", "L", limit = strategy.position_avg_price + 0.5)
+plot(strategy.position_size)
+plot(strategy.closedtrades)
+=====
+// limits of drawings
+strategy("s", max_labels_count = 1, max_lines_count = 1)
+label.new(bar_index, close, "a")
+label.new(bar_index, close, "b")
+line.new(bar_index, close, bar_index + 1, close)
+plot(label.all.size())
+=====
+// na texts
+strategy.entry("L", strategy.long, comment = na)
+strategy.exit("X", na, profit = 3, loss = 3, comment = na)
+if strategy.closedtrades > 0
+    log.info(strategy.closedtrades.exit_comment(0) + "|" + strategy.closedtrades.entry_comment(0) + "|" + strategy.closedtrades.exit_id(0))
+=====
+// a na id
+strategy.entry(na, strategy.long)
+if bar_index == 5
+    strategy.close(na)
+if bar_index == 7
+    strategy.cancel(na)
+plot(strategy.position_size)
+log.info("<" + strategy.opentrades.entry_id(0) + ">" + strategy.position_entry_name)
+=====
+// empty comments
+strategy.entry("L", strategy.long, comment = "")
+strategy.exit("X", "", profit = 3, loss = 3, comment = "")
+if strategy.closedtrades > 0
+    log.info(strategy.closedtrades.exit_comment(0) + "|" + strategy.closedtrades.entry_comment(0))
+=====
+// a direction that cannot change
+strategy.entry("L", strategy.long, limit = low - 5)
+if bar_index == 3
+    strategy.entry("L", strategy.short)
+=====
+// a size below nothing
+strategy.entry("L", strategy.long, qty = bar_index > 2 ? -1 : 1)
+=====
+// a size of nothing
+strategy.entry("L", strategy.long, qty = 0)
+strategy.order("M", strategy.long, qty = na)
+plot(strategy.position_size)
+=====
+// more than all of it
+if bar_index == 1
+    strategy.entry("L", strategy.long, 4)
+strategy.exit("X", "L", qty_percent = bar_index > 4 ? 120 : 50, profit = 3)
+=====
+// an exit without a price
+strategy.entry("L", strategy.long)
+strategy.exit("X", "L", qty = 1)
+=====
+// an exit with every price na
+if bar_index == 1
+    strategy.entry("L", strategy.long)
+strategy.exit("X", "L", limit = bar_index < 3 ? high + 50 : na, stop = na)
+plot(strategy.position_size)
+=====
+// when is gone
+strategy.entry("L", strategy.long, when = close > open)
+=====
+// a direction that is none
+strategy.entry("L", close > open)
+=====
+// a rule in a block
+if bar_index == 1
+    strategy.risk.max_position_size(1)
+=====
+// a direction in a number
+int x = strategy.long
+plot(x)
+=====
+// orders without a strategy
+indicator("i")
+if bar_index == 3
+    strategy.entry("L", strategy.long)
+plot(close)
+=====
+// values without a strategy
+indicator("i")
+plot(strategy.equity)
+plot(strategy.position_size)
+plot(strategy.position_avg_price)
+plot(strategy.closedtrades)
+plot(strategy.closedtrades.profit(0))
+plot(strategy.avg_trade)
+plot(strategy.initial_capital)
+plot(strategy.default_entry_qty(close))
+plot(strategy.convert_to_account(5))
+log.info("<" + strategy.account_currency + strategy.position_entry_name + ">")
+=====
+// every historical tick
+strategy("s", calc_on_every_history_tick = true)
+plot(close)
+=====
+// the last bars only
+strategy("s", calc_bars_count = 5)
+strategy.entry("L", strategy.long)
+plot(strategy.position_size)
+plot(strategy.equity)
+=====
+// an exit of unknown side, a stop on the wrong side
+if bar_index == 2
+    strategy.entry("L", strategy.long, 2)
+strategy.exit("X", limit = close - 3, stop = close + 3)
+plot(strategy.position_size)
+plot(strategy.closedtrades)
+=====
+// exits taken by one trade once
+strategy("s", pyramiding = 3)
+if bar_index < 6
+    strategy.entry("L", strategy.long, 2)
+strategy.exit("X", "L", qty = 1, profit = 2)
+plot(strategy.position_size)
+plot(strategy.closedtrades)
+=====
+// constants
+log.info(str.tostring(strategy.long) + strategy.short + strategy.fixed + strategy.cash + strategy.percent_of_equity)
+log.info(strategy.commission.percent + strategy.commission.cash_per_order + strategy.commission.cash_per_contract + strategy.oca.none + strategy.oca.cancel + strategy.oca.reduce)
+plot(strategy.long == strategy.direction.long ? 1 : 0)

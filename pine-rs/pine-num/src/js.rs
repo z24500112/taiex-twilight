@@ -180,6 +180,89 @@ pub fn math_min(values: impl IntoIterator<Item = f64>) -> f64 {
     }
 }
 
+/// `Number(x.toFixed(n))`, `n` at most 40: the exact value rounded at the
+/// `n`th decimal, a tie away from zero (Rust's formatting takes the even one).
+pub fn to_fixed(x: f64, n: usize) -> f64 {
+    let size = x.abs();
+    if !x.is_finite() || size >= 1e21 {
+        return x;
+    }
+    let rounded = near_decimal(size, n).unwrap_or_else(|| written_fixed(size, n));
+    if x < 0.0 {
+        -rounded
+    } else {
+        rounded
+    }
+}
+
+/// [`to_fixed`] of a size that is not near the middle between two decimals: the
+/// product with the power of ten is off by less than that, and the quotient of
+/// two whole numbers is the number nearest to the decimal.
+fn near_decimal(size: f64, n: usize) -> Option<f64> {
+    let power = *POWERS.get(n)?;
+    let scaled = size * power;
+    if scaled >= 1_099_511_627_776.0 || (scaled.fract() - 0.5).abs() < 1e-3 {
+        return None;
+    }
+    Some(scaled.round() / power)
+}
+
+const POWERS: [f64; 13] = [
+    1.0, 1e1, 1e2, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10, 1e11, 1e12,
+];
+
+/// How many decimals the shortest text of a number has (`String(x)`).
+pub fn decimals(x: f64) -> usize {
+    let short = |n: &usize| {
+        let whole = (x * POWERS[*n]).round();
+        whole.abs() < 1e15 && whole / POWERS[*n] == x
+    };
+    if let Some(n) = (0..POWERS.len()).find(short) {
+        return n;
+    }
+    let text = number_to_string(x);
+    let behind = |s: &str| s.split_once('.').map_or(0, |(_, d)| d.len());
+    match text.split_once("e-") {
+        Some((mantissa, exponent)) => {
+            exponent.parse::<usize>().expect("an exponent") + behind(mantissa)
+        }
+        None => behind(&text),
+    }
+}
+
+/// [`to_fixed`] by the text.
+fn written_fixed(size: f64, n: usize) -> f64 {
+    // A tie has exactly `n + 1` binary decimals: `x * 2^(n + 1)` is odd.
+    let scaled = size * 2f64.powi(n as i32 + 1);
+    let tie = scaled < 9_007_199_254_740_992.0 && scaled % 2.0 == 1.0;
+    let size = if tie { size.next_up() } else { size };
+    format!("{size:.n$}").parse().expect("a number")
+}
+
+/// `Number(x.toPrecision(p))`: `p` significant digits, a tie away from zero.
+pub fn to_precision(x: f64, p: usize) -> f64 {
+    if !x.is_finite() || x == 0.0 {
+        return x + 0.0;
+    }
+    let size = x.abs();
+    // A tie is a 5 with nothing behind it.
+    let wider = format!("{size:.p$e}");
+    let digit = wider.split('e').next().and_then(|m| m.bytes().last());
+    let tie = digit == Some(b'5') && {
+        let exact = format!("{size:.800e}");
+        let (mantissa, _) = exact.split_once('e').expect("an exponent");
+        let rest = &mantissa.as_bytes()[p + 1..];
+        rest[0] == b'5' && rest[1..].iter().all(|b| *b == b'0')
+    };
+    let size = if tie { size.next_up() } else { size };
+    let rounded: f64 = format!("{size:.*e}", p - 1).parse().expect("a number");
+    if x < 0.0 {
+        -rounded
+    } else {
+        rounded
+    }
+}
+
 /// `ToInt32`.
 pub fn to_int32(x: f64) -> i32 {
     if !x.is_finite() {
@@ -230,5 +313,62 @@ mod tests {
         assert_eq!(to_int32(-1.5), -1);
         assert_eq!(to_int32(2147483648.0), -2147483648);
         assert_eq!(shortest_digits(1.005), ("1005".to_string(), 0));
+        assert_eq!(to_fixed(2.5, 0), 3.0);
+        assert_eq!(to_fixed(-0.125, 2), -0.13);
+        assert_eq!(to_fixed(1.005, 2), 1.0);
+        assert_eq!(to_fixed(0.375, 2), 0.38);
+        assert_eq!(to_fixed(1e21, 2), 1e21);
+        assert!(to_fixed(-0.001, 2).is_sign_negative() && !to_fixed(-0.0, 2).is_sign_negative());
+        assert_eq!(to_precision(2.5, 1), 3.0);
+        assert_eq!(to_precision(1234567890.5, 10), 1234567891.0);
+        assert_eq!(to_precision(12345678915.0, 10), 12345678920.0);
+        assert_eq!(to_precision(0.1 + 0.2, 10), 0.3);
+        assert_eq!(to_precision(-1.25, 2), -1.3);
+    }
+
+    /// The short way gives what the text gives, near a middle too.
+    #[test]
+    fn fixed_decimals_without_a_text() {
+        let mut state = 7u64;
+        let mut next = || {
+            state = state
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1_442_695_040_888_963_407);
+            (state >> 11) as f64 / 9_007_199_254_740_992.0
+        };
+        let mut short = 0;
+        for i in 0..400_000 {
+            let n = i % 13;
+            let whole = (next() * 10f64.powi(i as i32 % 9)).floor();
+            let size = match i % 4 {
+                0 => next() * 10f64.powi(i as i32 % 11 - 3),
+                1 => (whole + 0.5) / POWERS[n],
+                2 => whole / POWERS[n],
+                _ => (whole * 0.05 * (1.0 + (next() - 0.5) * 1e-15)).abs(),
+            };
+            if let Some(rounded) = near_decimal(size, n) {
+                assert_eq!(
+                    rounded.to_bits(),
+                    written_fixed(size, n).to_bits(),
+                    "{size} {n}"
+                );
+                short += 1;
+            }
+        }
+        assert!(short > 250_000, "{short}");
+        for (x, n) in [
+            (0.05, 2),
+            (1.0, 0),
+            (0.25, 2),
+            (1e-7, 7),
+            (2.5e-9, 10),
+            (0.1 + 0.2, 17),
+            (123.456, 3),
+            (5e-324, 324),
+            (1e21, 0),
+            (0.0, 0),
+        ] {
+            assert_eq!(decimals(x), n, "{x}");
+        }
     }
 }

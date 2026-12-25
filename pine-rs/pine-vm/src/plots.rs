@@ -154,6 +154,21 @@ impl PlotStore {
         &mut self.entries[i]
     }
 
+    /// How many points each entry has.
+    pub fn lengths(&self) -> Vec<usize> {
+        self.entries.iter().map(|e| e.data.len()).collect()
+    }
+
+    /// Takes the entries and the points made since away.
+    pub fn cut(&mut self, lengths: &[usize]) {
+        for entry in self.entries.drain(lengths.len()..) {
+            self.index.remove(&entry.key);
+        }
+        for (entry, n) in self.entries.iter_mut().zip(lengths) {
+            entry.data.truncate(*n);
+        }
+    }
+
     /// The entries in `Object.entries(context.plots)` order: integer-like
     /// keys first, ascending, then the others in insertion order.
     pub fn ordered(&self) -> Vec<&PlotEntry> {

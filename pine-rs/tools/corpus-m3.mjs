@@ -46,9 +46,9 @@ const data = run => run.reads.filter(([r]) => ['events', 'seed'].includes(r)).ma
 const reads = run => [...new Set(run.reads.filter(([r]) => !['symbol', 'calendar', 'events', 'seed'].includes(r)).map(r => JSON.stringify(r)))].sort().concat(data(run)).join('\n')
 // Both engines think it is the evening of the last day.
 const now = Date.parse('2026-02-11T18:00:00+08:00')
-const runtime = await runtimeOption(option('--runtime', 'server')), worker = () => new Oracle({engine: 'js', runtime, raw: true, screen: true, now})
+const runtime = await runtimeOption(option('--runtime', 'server')), worker = () => new Oracle({engine: 'js', runtime, raw: true, screen: true, strategy: true, now})
 let js = worker()
-const rust = new Oracle({engine: 'rust', rustHost, raw: true, screen: true, now})
+const rust = new Oracle({engine: 'rust', rustHost, raw: true, screen: true, strategy: true, now})
 const files = readdirSync(testdata).filter(f => f.endsWith('.pine') && (!only || only.test(f))).sort()
 const reasons = new Map(), results = [], tally = {scripts: 0, supported: 0, same: 0, sameError: 0, different: 0, notComparable: 0}
 for (const file of files) {

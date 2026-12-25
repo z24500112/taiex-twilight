@@ -50,7 +50,7 @@ const barsOf = file => {
 }
 
 const answer = weekdayCalendar()
-const pair = engines({now: Date.parse('2026-12-10T18:00:00+08:00'), rustHost, runtime: await runtimeOption(option('--runtime'))})
+const pair = engines({now: Date.parse('2026-12-10T18:00:00+08:00'), rustHost, strategy: true, runtime: await runtimeOption(option('--runtime'))})
 const reasons = new Map()
 const results = []
 let supported = 0, identical = 0, different = 0, notComparable = 0, jsOnlyError = 0

@@ -1130,6 +1130,180 @@ history analysis of §2.6.
 | `timestamp("…")` | V8 `Date.parse` heuristics; v6 rejects `YYYY-MM-DDTHH:MMZ`; strings without offset are UTC | `pine-timestamp.ts:10-17` |
 | Host time-out | `'Pine 執行逾時，已停止該腳本'` | `pine-screen-host.ts:162-165` |
 
+### 1.16 `strategy()`: the broker (M5)
+
+PineTS's `namespaces/strategy` as this site changes it (`web/pine-broker-build.ts`,
+`pine-risk-build.ts`, `pine-order-path-build.ts`, `pine-math-build.ts`, `web/src/pine-order-types.ts`),
+read in the server's bundle (`96085b01`; the names in brackets are its functions). In Rust:
+`pine-vm/src/broker/`, a port function by function; the calls in `pine-draw/src/strategy.rs`; the
+lowering in `pine-sema/src/strategy.rs`; the checks ahead of it in `pine-sema/src/front/orders.rs`.
+
+#### 1.16.1 A bar
+
+`_executeIterations`, for the chart and for the bars of every request alike (a slice keeps `strategy()`
+and what it needs of the orders: a request has an account and orders of its own):
+
+1. From the second bar on, once `strategy()` has run: the bar is put on the symbol's ticks (`wo`: the
+   four prices, each rounded to a multiple of `mintick`), the equity's course on the bar begins (`Lx`),
+   a new day resets the day's rules (`Rx`), what a margin call left for the close before is sold (`pE`).
+2. The fills (`L0`, §1.16.4), or those of the legs of the bar (§1.16.6).
+3. The open trades are valued at the close, the bar's highest and lowest equity are worked out fill by
+   fill (`rK`, `nK`), and the bar is as traded again.
+4. The script runs. The account does not change while it does: every `strategy.*` value is the same
+   wherever it is read on the bar, and an order placed there is only put in the queue. Its bar is this one.
+5. A drawdown rule's close (`lE`), a margin call at the close (`qp`), then the orders that fill at the
+   close of the bar they were placed on (`aE`): all of it with `process_orders_on_close`, else only the
+   closes with `immediately = true`.
+
+An order at the market of bar *n* thus fills at the open of *n* + 1, or at the close of *n*.
+
+#### 1.16.2 The settings
+
+`strategy()` runs on every bar: the first makes the account, a later one only changes the settings. The
+defaults are PineTS's: `pyramiding` 1 (the settings panel shows 0, the default of its list), the size
+`fixed` 1, capital 1,000,000, commission percent 0, slippage 0, margins 100, FIFO.
+
+| Setting | Effect |
+|---|---|
+| `pyramiding` | how many trades one side may have open, looked at when an entry is placed, not when it fills (T229); 0 lets nothing be added, but a first entry always |
+| `default_qty_type`, `_value` | the size of an order without `qty`: contracts; money ÷ (price × point value); a percentage of the equity, less what the fee will take. The price is the close, slipped for an order without a limit, or the order's own. With a margin of 0 no more than 100 % |
+| `initial_capital`, `currency` | the account; `currency.NONE` or none: the symbol's own. An account in another currency reads the pair's rates (`request.currency_rate`, one read, in the script's first pass) and multiplies by the rate of the bar's opening; only for tickers of Taiwan, elsewhere the point value alone counts |
+| `slippage` | ticks added against the order at the market, at a stop, at a trailing stop; none at a limit |
+| `commission_type`, `_value` | percent of the money, an amount a contract, an amount an order, shared among the trades one order closes or by how much of a reversing order closes and opens; at ten significant digits (`Gu`) |
+| `process_orders_on_close` | step 5 above |
+| `close_entries_rule` | `"ANY"` (whatever its case): what an exit that names an entry closes is booked against that entry; else against the first ones in the ledger (§1.16.4), though its price and its size are of the trades it names |
+| `margin_long`, `margin_short` | per cent of the money a position needs. 0: never asked. An entry the equity does not cover is cancelled; a position it no longer covers is sold in part (§1.16.5) |
+| `backtest_fill_limits_assumption` | a limit fills when the price has gone so many ticks beyond it, at the limit |
+| `calc_on_order_fills`, `use_bar_magnifier` | §1.16.6 |
+| `calc_bars_count`, `max_bars_back`, `overlay`, `format`, `precision`, `scale`, titles | as `indicator()`'s |
+| `calc_on_every_tick`, `fill_orders_on_standard_ohlc`, `risk_free_rate`, `max_*_count`, `explicit_plot_zorder`, `behind_chart` | nothing in a run over history (the counts are T217) |
+| `calc_on_every_history_tick = true` | the script ends: 「本站尚未實作 calc_on_every_history_tick=true …」 |
+
+A script without `strategy()` that reads `strategy.*` gets the values of an account nobody opened (0, na
+or the empty text); one that places an order ends with `strategy.entry() called before strategy()
+declaration`. The arguments are typed as `indicator()`'s are (§1.11.6).
+
+#### 1.16.3 The orders
+
+- `strategy.entry(id, direction, qty, limit, stop, oca_name, oca_type, comment, …)`: nothing when the side
+  has `pyramiding` trades already (T229). Against a position, that which the orders at the market of this bar
+  will leave (`position_ahead`), it closes it and opens its own size (`reversal`); at the market it is dropped when
+  the equity does not cover its margin now.
+- `strategy.order(…)`: the same without pyramiding, without the direction rule and without reversing: the
+  size is added to the position whatever it is.
+- One id has one direction while its order waits: another ends the script (`The 'strategy.entry' call
+  already generated an order …`). An order takes the place of the waiting one of its id.
+- `strategy.exit(id, from_entry, qty, qty_percent, profit, limit, loss, stop, trail_price, trail_points,
+  trail_offset, …)`: one order with up to three legs for each trade it is for. Without one of the
+  prices (or a trailing pair) the script ends; with all of them na the waiting one of its id is
+  cancelled. An entry that is neither open nor waiting: nothing. `profit` and `loss` are ticks rounded up,
+  `trail_offset` ticks cut off; of two prices for one leg the nearer counts. It waits until one leg fills or its
+  trades are gone, and moves with every call of its id; what a trailing stop had reached stays when
+  its arguments are the same.
+- `strategy.close(id, comment, qty, qty_percent, …)`: an exit at the market for the trades open now under
+  that entry id; without a part it cancels the exits of that entry. `strategy.close_all()`: for all.
+- `strategy.cancel(id)` takes every waiting order of the id, exits and closes too, and the rest of its
+  `oca.cancel` groups; `cancel_all()` all.
+- Sizes are cut to the symbol's `mincontract` (none: 0.000001). `qty` of 0 or less, `qty_percent` outside 0–100
+  end the script. na is an argument left out; a na text is not (T225).
+- Prices are put on ticks: a limit towards the market, a stop away from it (`nd`); those of an exit whose
+  side is not known yet away from the price now (`sE`).
+- `alert_message`, `alert_*` and `disable_alert` do nothing: the engine sends no alerts for fills.
+
+What the checks refuse ahead of the run (§1.11, `front/orders.rs`): a direction that is not
+`strategy.long` or `strategy.short` (nor a value made of them), `when`, a variable of another type that gets
+a direction, `strategy.risk.*` in a block or function, `strategy.close(id, true)` by its place.
+
+#### 1.16.4 The fills of a bar (`L0`)
+
+The price goes from the open to the nearer of high and low, to the other, to the close (`_a`; as far from
+both: the low first). Places on the way are 0 to 3.
+
+1. **The open.** The closes at the market (`Em`, first phase), then the entries (`oT`) in the order of where
+   their level is first met: at the market first, buys ahead of sales; of those met at the same place the
+   stops ahead of the limits, then the nearer to the open, then the older. Beyond its level at the open an
+   order fills at the open; else at its level. A stop-limit waits for its stop, then fills at its limit where the
+   rest of the way touches it, on a later bar if need be.
+2. An entry whose level comes behind an exit's waits until that exit has filled, and is looked at again (`HY`).
+3. **Margin and the day's loss** at the open; at the bar's worst price, ahead of the exits when the bar goes
+   against the position first.
+4. **The exits** (`Em`, second phase) in the order in which the way meets their legs; a stop and a target met
+   at the same place: the stop. A trade opened within the bar is followed from there on. A trailing stop starts at
+   its price, follows the way's extremes and fills where the way comes back by its offset. Each exit closes a trade
+   once: it is marked on the trade, and an exit placed later gets what the earlier ones leave.
+5. A fill of `oca.cancel` cancels the group, one of `oca.reduce` takes its size off the others; every
+   `strategy.exit()` with an `oca_name` is of the latter kind.
+
+`strategy.risk.allow_entry_in`: an entry against it only closes. The equity must cover the margin of what is opened
+where it fills (`Nx`): of an order at the market the equity at the price where the bar's orders were placed; one that
+cannot open but reverses still closes.
+
+A fill opens a trade or closes trades first in first out. Two books are kept: `opentrades` (what an exit
+sees) and the ledger (`_ledger_entries`), from which the money, the closed trades' rows and the averages come;
+with an exit that names a later entry they differ in what is left. One close makes a row for every part of the ledger
+it takes.
+
+#### 1.16.5 Margin calls and rules
+
+`qp`: with the equity below the margin at the open, at the bar's extremes or at the close, four times the size
+that would cover the lack is sold there, whole contracts (at least one, no more than there is); behind it only the
+exits of the first trade still open fill on that bar. Of the worst price the rest beyond the first trade is sold at the bar's
+close (`pE`). Its rows have the exit id `Close position order`, the comment `Margin call`.
+
+The rules are calls at the top of the script, run on every bar; a later value takes the place of an earlier one.
+A day is that of the bar's opening in the symbol's time zone (`QY`).
+
+| Rule | When |
+|---|---|
+| `max_position_size` | an entry gets what is left up to it |
+| `max_intraday_filled_orders` | at that many fills in a day the position is closed behind the last one, and nothing is placed until the next day |
+| `max_intraday_loss` | the loss of the day from its highest equity, at each fill and at the bar's worst price: the position is closed there, for the day |
+| `max_drawdown` | at each fill from the highest balance: the position is closed, for good |
+| `max_cons_loss_days` | at the first bar of a day: a close at the market of that bar's open, for good |
+
+#### 1.16.6 Within a bar
+
+`use_bar_magnifier = true` (the chart only): the bars of one minute for days and minutes, of a day for weeks and
+months (`tV`; none for one minute), one read `bars [ticker, "1", {from: the first opening, to: the last close}]`,
+errors ignored. A bar whose finer bars have its own high and low goes the way of all their corners (`nV`); each stretch
+of it is filled as a bar of its own. Any other bar goes as in §1.16.4.
+
+`calc_on_order_fills = true` (`_processBarWithOrderFills`): the way of the bar in four parts (or those of the
+finer bars), each filled as a bar of its own; behind each on which an order was filled, but the last, the script
+runs once more on the bar, with the account of that place, the price there in `openprofit` and `equity`, and the whole
+bar in `close` and the rest. What it orders counts from the bar before, so the next part may fill it. Then the
+variables, the plots and the drawings of that calculation are taken back: `let` and `var` have what they had, a slot it made is
+gone, the arrays, maps, matrices and objects a `var` holds have what was in them. What stays: a `varip`, the records of
+arguments (`(x + 1)[1]`), the states of `ta.*` (each calculates the bar anew, as in a loop; `rising`, `falling`,
+`cross*` and the percentiles tell the calculations apart by `_execTick`), the logs, what was done to an
+older drawing, the orders. In Rust: `pine-vm/src/again.rs`, `Vm::calculate_on_fills`.
+
+#### 1.16.7 The values
+
+- `equity` = capital + `netprofit` + `openprofit`; `openprofit` has the entry's fee, not the exit's; `netprofit` both of
+  what is closed. The sums are kept by the engine's own order of additions, which decides their last bits.
+- `position_size`, `position_avg_price` (na when flat), `position_entry_name` (of the first open trade), counts and sums of
+  won, lost and even trades; the averages at ten significant digits (`b0`), those in per cent the means of each trade's return on
+  what it cost.
+- `max_drawdown`, `max_runup` (from the peak and the trough of the equity within bars), their percentages each of the peak
+  or the trough it began at.
+- `strategy.closedtrades.*(n)` and `opentrades.*(n)`: 0 or na or `""` for a number that is none (which, by
+  function: `plain_figure`); na is trade 0; the closed trades' rows are kept from the last 9,000 on (`first_index`).
+  Of an open trade the profit has the fee of closing it now.
+- `margin_liquidation_price`, `opentrades.capital_held`, `convert_to_account()`, `convert_to_symbol()`,
+  `default_entry_qty(price)` (the size with that price in the place of the close).
+- `strategy.closedtrades` and `strategy.opentrades` are objects that act as numbers (T216).
+- A read with a history is recorded by the script's body on every bar (T215); as an argument of `ta.*` the getter gives a
+  number without one (T215).
+
+#### 1.16.8 What the host gets
+
+The model of §1.12 with the properties of `strategy()` in place of `indicator()`'s, and `trades` where there are any
+(`Uoe`, `ule`): one mark `{time, price, side, kind, label, qty, tradeId}` for each entry and exit, those of one time, side and
+label in one with their sizes added, an entry's price ahead of an exit's; sorted by time. The label is the comment, else the id.
+The report of the strategy (`HF`, the equity's curve) is the page's work and no part of the run. The notification service takes no
+strategies so far (`internal/pinenotify/rule.go`).
+
 ---
 
 ## 2. Proposed Rust architecture
@@ -2003,6 +2177,48 @@ skipped with a reason, and the skip count is reported per phase.
   with two meanings 6, a global variable assigned in a function 6, a history record in a loop's header
   4, locals that share their names beside another request 4, a negative `calc_bars_count` beside
   drawings 4; the others three times or less.
+### M5: strategies
+
+- **Done (2026-12-25).** `strategy()` with all its settings, every order function, `strategy.risk.*`, every value of
+  `strategy.*` with its history, `strategy.closedtrades.*`, `strategy.opentrades.*`, the constants, the
+  conversions; `calc_on_order_fills` and `use_bar_magnifier`; strategies on the bars of a request; `trades` and the
+  strategy's properties in the model: §1.16, traps T215–T230 (§4.15).
+- No new node of the IR: every member of `strategy` is an `Expr::Call` whose site is named `strategy.…`, which the dead
+  code (`dead.rs`), the slices and the analysis of what may fail take for an effect that may fail (`outputs::has_effect`,
+  `fallible.rs`); a history of one is a `Record` of the script's body, put ahead of the function or the block it is
+  read in (`strategy_record`); an argument of `ta.*` is a plain value. New in the types: `Ty::Trades` and its two mixtures
+  (T216).
+- Verification: `tools/gen-m5.mjs`, `tools/grid-m5.mjs` (ten families) on the charts of `fuzz-m3.mjs --orders`: two stocks, one
+  in dollars, a future; days at the limit, gaps, wild days, days without a trade, suspensions. Every run of every tool
+  compares the broker's state after each bar: the account, the waiting orders, the open trades, the ledger, the trades closed on it
+  with every field (`strategy` of `engine-oracle.cjs`, `--strategy` of the host). `slices-m3.mjs`,
+  `pine-host/tests/m5-cases.txt`, `m5-forms-cases.txt`. Results in `tools/README.md`.
+- Refused of these: a count of trades where only the run knows whether it is the object (T216), in arrays, fields, `switch`, a
+  tuple of a request, as an argument of an order, as a width or a length; `request.security(…, strategy.equity)` itself (T226); a function or a method that ends with a bare
+  `strategy.x` (T86); `strategy.*` in a statement ahead of `strategy()`; a second declaration; arguments of a type the
+  parameter does not have (a na direction too); with `calc_on_order_fills = true` a slice of an array in a `var`, an object in a
+  `varip`, polylines.
+
+- **What is refused, by count** (2026-12-25, the first reason met in each script). Of the 1,237 scripts of version 6 in
+  `testdata/` 1,182 are taken (1,077 before) and 55 are not:
+
+  | Reason | Scripts |
+  |---|---|
+  | libraries: `import` 28, `library()` 5 | 33 |
+  | `indicator(timeframe=)` of another timeframe | 5 |
+  | `request.footprint()` | 4 |
+  | a request of a value a drawing makes (CE10057 in JavaScript) | 3 |
+  | one each: a request in the condition of a `while`; of ticks or seconds; of `runtime.calculation.mode` in a tuple; an `if` with statements inside an expression; two scripts of constants (`aggressor.buy`); `timestamp()` of the year 50; in a zone that does not exist; a field of `chart.point.copy(p)` in place; `barstate.isfirst[n]` with a computed `n` | 10 |
+
+  Next by count: libraries. Of the 106 scripts that `strategy.*` stopped before, 105 run; the other also prints
+  `aggressor.buy`.
+
+  Of 3,000 generated scripts (200 of each of the fifteen generators, seed 777001) 175 (5.8 %) are refused, 9 of the
+  200 of `gen-m5.mjs`: a request of a value a drawing makes 24, a built-in series in an operator of a branch's value 22,
+  assigning a built-in series a `switch`, `if` or loop gives 20, a drawing inside a `var` initialiser 12, a history as an
+  operand of an argument's `and`/`or` 6, a name with two meanings 6, a global variable assigned in a function 6, a history
+  record in a loop's header 4, locals that share their names beside another request 4, a negative `calc_bars_count` beside
+  drawings 4; the others three times or less (a count of trades with a format 3).
 ### Phase 9: market scale
 
 - The user's rules that use no `request.*` on every stock and date of a
@@ -2342,6 +2558,30 @@ snippets are in `pine-host/tests/m4b-cases.txt`.
 | T212 | **`request.seed()` is gone before the parser runs**: columns behind it on its line are of the new text (the frames of errors, the ids by place), its own errors come before a syntax error, also as the answer of `prepare`. A comment and a text are left alone. The host is asked once for a series, for one that fails too. | `pine-seed.ts` |
 | T213 | **The first bar of a chart with a `calc_bars_count`** gets a value of `FUND:` with gaps on, and the last dividend with gaps on on months; without one a dividend only of the month before. | `stockMergeGaps`, `valueAt` |
 | T214 | **A time the calendar does not know yet is na for a pass too**: `if na(time("W"))` ahead of a request of data asks for them. The Rust engine reads the calendar where it needs it, except in a script that asks for data (`Program::data`): there it goes through the same passes. So `if na(time("W"))` ahead of a request of prices, in a script without data, still reads bars in JavaScript that Rust does not; no value differs. | `createPineClock`, `waiting`; grid "order … week" |
+
+### 4.15 Strategies (found in M5)
+
+Read in the server's bundle and probed (`tmp/rust-handover/m5` has the probes); described as a whole in §1.16. The
+snippets are in `pine-host/tests/m5-cases.txt`.
+
+| # | Trap | Source |
+|---|---|---|
+| T215 | **`strategy.equity[1]` is recorded by the script's body on every bar**, wherever it stands, as `ta.nvi[1]` is (T188): in a function or a block that does not run on a bar it still has that bar's value. An argument of `ta.*` that is the getter itself is a bare number: `ta.sma(strategy.equity, 3)` in a block has no earlier bars to begin with. `f() => strategy.equity` returns the getter, a function (T86), refused. | `strategy.param`, `Record`; "histories in blocks" |
+| T216 | **`strategy.closedtrades` and `strategy.opentrades` are objects** with a `valueOf`: they add, compare, plot and count loops as numbers. But a `switch` over one never matches; `str.tostring(x, "0.0")` prints `12`, `str.format("{0,number,0.0}", x)` and `log.info("{0}", x)` too, without a separator of thousands; `array.push`, `map.put`, `int()`, `ta.sma(x, 3)` of a variable that holds one are errors or something else; as the size or a price of an order (`strategy.entry("L", strategy.long, strategy.closedtrades)`) it counts as left out, as the width of a line as 1, `ta.valuewhen(c, x, n)` with one for `n` gives `undefined`. A variable, a parameter, a history of a variable keep the object; an argument that is any other expression, a history of the member and what a function gives inside an argument are numbers (`tmp/rust-handover/m5/texts.mjs` has the table). Before the first bar of a history there is a na, a number: `NaN%`. In Rust the type of the expression knows (`Ty::Trades`), or that it may be either (`TradesOrInt`, `TradesOrFloat`), and what tells them apart is then refused. | `K0`, `$.param`; "counts of trades …" |
+| T217 | **`strategy(max_labels_count = 3)` keeps 50 labels**, and the lines, boxes and polylines theirs: the drawings ask `context.indicator`, which a strategy does not have. The checks of the values do run (1 to 500, polylines 1 to 100). | `_enforceMaxCount`; "limits of drawings" |
+| T218 | **`request.currency_rate("USD", strategy.account_currency)` asks for the declared currency**, `NONE` where `strategy()` names none (an unknown symbol then), for tickers of Taiwan; `x = strategy.account_currency` and then `x` for the account's own, the symbol's. | `stockRequestAccountCurrency`; "declared currency" |
+| T219 | **`strategy.exit()` takes a number of the plots' ids**: a `plot()` behind it is `#1`, not `#0`. No other order does. | `NE` in the bundle; every case with an exit |
+| T220 | **Every `strategy.*`, a read too, is an effect to the engine**: nothing removes a statement that has one, and a request's slice keeps `strategy()` and every order it meets on the way. The bars of a request have an account and orders of their own, filled at their prices. | `hasEffects`; "orders in a request" |
+| T221 | **A calculation on a fill leaves more behind than it takes back** (§1.16.6): the state of `ta.cum()` in `if strategy.position_size > 0` has that bar though the last calculation of the bar did not reach it; a log is printed by each; `label.delete(old)` stays done; a `linefill.new()` of two lines that have one gives that one again and takes it away with the calculation. | `_restoreVarState`, `rollbackDrawings`; grids "again", "ta" |
+| T222 | **The finer bars of `use_bar_magnifier` are not put on ticks**, the bar is: `wo(price, mintick)` gets a number where it looks for `mintick` in an object. One finer price off the symbol's ticks at the bar's high or low, and the bar goes its plain way. | `nV`; "finer bars off the ticks" |
+| T223 | **`pyramiding` is 1 without a value, but the properties of the model say 0.** | `hK`, the list of `strategy()`; every model |
+| T224 | **`strategy.close("L", true)` in version 6** passes the checks when the value's type is only known at run time (`na`, a number): 「Pine v6 的 strategy.close() 不接受位置 when 參數」 ends the script on the bar that gets there. | `dQ`; "close by its place" |
+| T225 | **A na text is no missing one**: with `comment = na` the trade's comment prints `NaN`, though its mark on the chart has the id; with `comment = ""` both have the id. `strategy.exit("X", na, …)` and `from_entry = ""` are for every entry. An order may have the id na. | `Al`, `??`; "na texts" |
+| T226 | **`request.security(s, "D", strategy.equity)` gives na on every bar**: the getter alone is hoisted without a name the request could find it by (R28). `strategy.equity + 0` works. Refused, as `ta.tr` is. | probe |
+| T227 | **The money is rounded in places**: a fee of per cent to ten significant digits, twice (the contract's, then the order's); an average to ten, half away from zero on the decimal digits; parts of a fixed fee too. The balance is summed anew from the closed trades at every fill, not carried on. | `Gu`, `b0`, `tm`, `AS`; `price.rs` tests |
+| T228 | **An exit without an entry to belong to is cancelled where it meets the bar**, not where it is placed: `strategy.exit("X", "L", …)` on the bar of `strategy.entry("L", …, limit = …)` waits as long as that entry waits. | `Em`; "exit ahead of its entry" |
+| T229 | **`pyramiding` is no limit of what is open**: with 1, two entries of different ids placed on one bar (or two that wait with a limit) are both filled. Only the trades open when an entry is placed count, those that this bar's orders at the market will open do not, though they decide whether it adds or reverses. | `oQ`; "pyramiding counts what this bar has ordered" |
+| T230 | **A built-in value itself as a history offset** (`ta.obv[strategy.opentrades]`, `(close > open)[ta.tr]`, `f() => close[math.pi]`) is the function that reads it, not its number, where the history is a record's or a comparison's, or the last expression of a function: `undefined`, false or na on every bar. `close[strategy.opentrades]` in the script's body, `x[strategy.opentrades + 0]` and a variable with the value work. Refused wherever it stands. The live engines up to `bf257e20` gave the number's bar (with a value of `ta` or `math`, which no script uses so). | the review; `m5-review/offsets.txt` |
 
 ---
 

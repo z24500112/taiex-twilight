@@ -6,7 +6,7 @@
 //! `error`), in the place of the JavaScript worker.
 //!
 //! ```text
-//! pine-host [--raw-plots] [--timing] [--trace] [--keep-calls]
+//! pine-host [--raw-plots] [--timing] [--trace] [--strategy] [--keep-calls]
 //!           [--memory-limit <MB>]        the protocol on stdin/stdout
 //! pine-host --ir <script.pine>           print the compiled program
 //! ```
@@ -24,8 +24,10 @@
 //! `done`, `--trace` adds `{kind:'__trace', bars}` (the L2 trace: after each
 //! bar, `[name, value]` of every global variable that exists, then of the
 //! variables of the user-function frames as `@k.name`, `k` counting in
-//! creation order the frames that hold one) ahead of `model`; all for the comparison harness (`pine-rs/tools/diff-run.mjs`). The
-//! message `{kind:'__ir', id, source}` is answered with the compiled program
+//! creation order the frames that hold one) ahead of `model`, `--strategy` adds
+//! `{kind:'__strategy', bars}` (the broker's state after each bar, `null`
+//! without `strategy()`) there; all for the comparison harness
+//! (`pine-rs/tools/diff-run.mjs`). The message `{kind:'__ir', id, source}` is answered with the compiled program
 //! (`{hoisted, dump}`, `pine-rs/tools/schedule-phase1.mjs`).
 //! A script using what this engine does not support yet is answered with
 //! `error` "not supported yet: <feature> at line:column".
@@ -53,6 +55,7 @@ struct Options {
     raw_plots: bool,
     timing: bool,
     trace: bool,
+    strategy: bool,
     compile: pine_sema::Options,
 }
 
@@ -74,6 +77,7 @@ fn run() {
         raw_plots: false,
         timing: false,
         trace: false,
+        strategy: false,
         compile: pine_sema::Options::default(),
     };
     while let Some(arg) = args.next() {
@@ -81,6 +85,7 @@ fn run() {
             "--raw-plots" => options.raw_plots = true,
             "--timing" => options.timing = true,
             "--trace" => options.trace = true,
+            "--strategy" => options.strategy = true,
             "--keep-calls" => options.compile.drop_calls = false,
             "--memory-limit" => {
                 let megabytes = args.next().and_then(|n| n.parse().ok());
@@ -529,7 +534,13 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         .map(|(i, s)| (i, s.name.as_str()))
         .collect();
     let trace: RefCell<Vec<Json>> = RefCell::default();
+    let brokers: RefCell<Vec<Json>> = RefCell::default();
     let mut after_bar = |vm: &Vm<'_>| {
+        if options.strategy {
+            let broker = vm.state.strategy.as_ref();
+            let state = broker.map_or(Json::Null, |b| pine_draw::strategy::trace(&b.trace()));
+            brokers.borrow_mut().push(state);
+        }
         if !options.trace {
             return;
         }
@@ -586,7 +597,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
             Err(e) => return host.send(&error(&e.message)),
         };
         let mut vm = Vm::new(&program, bars).with_requests(&caller);
-        vm.state.syminfo = syminfo;
+        vm.state.syminfo = caller.quoted_as(syminfo);
         vm.state.env = env.clone();
         vm.state.clock = requests.clock();
         let outcome = vm.run_with(&mut after_bar);
@@ -598,6 +609,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
             (_, Err(e)) => Err(e),
             (_, Ok(true)) => {
                 trace.borrow_mut().clear();
+                brokers.borrow_mut().clear();
                 continue;
             }
             (outcome, Ok(false)) => outcome,
@@ -658,7 +670,14 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
             return host.send(&error(&e.message));
         }
     }
-    let model = built.model;
+    let mut model = built.model;
+    let trades = state
+        .strategy
+        .as_ref()
+        .map(|b| pine_draw::strategy::trades(b));
+    if let Some(trades) = trades.filter(|t| !t.is_empty()) {
+        model.push("trades", Json::Arr(trades));
+    }
     session.screener = Some(screener_view(&built.screener_plots, &state.alerts));
     session.plots = Some(context_plots(&state.plots));
     let modelled = model_started.elapsed();
@@ -667,6 +686,13 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
             &Json::obj()
                 .with("kind", "__raw")
                 .with("plots", raw_plots(&state.plots)),
+        );
+    }
+    if options.strategy {
+        host.send(
+            &Json::obj()
+                .with("kind", "__strategy")
+                .with("bars", Json::Arr(brokers.take())),
         );
     }
     if options.trace {

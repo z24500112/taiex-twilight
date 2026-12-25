@@ -41,10 +41,14 @@ const at = (date, hhmm) => Date.parse(date + 'T' + hhmm + ':00+08:00')
  * noise: a seed for prices that jump about (0: the smooth wave of the probes);
  * missing: the share of minutes without a volume; since: the first day of the
  * calendar, `from` without it (a bar of several days is counted from the
- * year's first session: without its January the clock has no `2D`).
+ * year's first session: without its January the clock has no `2D`);
+ * days: another kind of day now and then (DESIGN.md §1.16, for orders): one
+ * price at the limit up or down, an opening gap, a wild day, a day without a
+ * trade; its prices are multiples of `tick`; info: what the symbol says of
+ * itself otherwise.
  */
 function market({from = '2026-01-05', to = '2026-02-27', holidays = [], suspended = [], step = 1, cutoff, future = 40, price = 100,
-  symbol = 'TWSE:2330', noise = 0, missing = 0, since = from} = {}) {
+  symbol = 'TWSE:2330', noise = 0, missing = 0, since = from, days = false, tick = 0.01, info = {}} = {}) {
   const closed = new Set(holidays), halted = new Set(suspended)
   const calendar = [], open = []
   for (let t = Date.parse(since); t <= Date.parse(to) + future * DAY; t += DAY) {
@@ -62,9 +66,24 @@ function market({from = '2026-01-05', to = '2026-02-27', holidays = [], suspende
   const round = x => Math.round(x * 100) / 100
   const minutes = []
   let k = 0, last = price
+  const onTick = x => Math.max(tick, Math.round(Math.round(x / tick) * tick * 1e6) / 1e6)
   for (const d of open) {
     if (halted.has(d)) continue
     const t0 = at(d, '09:00')
+    if (days) {
+      const kind = random(), turn = random() < 0.5 ? 1 : -1, still = kind < 0.12 || kind >= 0.32 && kind < 0.38
+      if (kind < 0.12) last = onTick(last * (1 + turn * 0.1))
+      else if (kind < 0.32) last = onTick(last * (1 + turn * (0.02 + random() * 0.05)))
+      const swing = kind >= 0.38 && kind < 0.5 ? 0.02 : 0.004
+      for (let m = 0; m < 265; m += step) {
+        const times = {date: d, time: t0 + m * MIN, closeTime: t0 + Math.min(m + step, 265) * MIN}
+        const o = last, c = still ? o : onTick(o * (1 + (random() - 0.5) * swing))
+        last = c
+        minutes.push({...times, open: o, close: c, high: still ? o : onTick(Math.max(o, c) * (1 + random() * swing / 4)), low: still ? o : onTick(Math.min(o, c) * (1 - random() * swing / 4)),
+          volume: still && kind >= 0.32 ? 0 : random() < missing ? null : Math.floor(random() * 900)})
+      }
+      continue
+    }
     for (let m = 0; m < 265; m += step) {
       k++
       const times = {date: d, time: t0 + m * MIN, closeTime: t0 + Math.min(m + step, 265) * MIN}
@@ -163,7 +182,7 @@ function market({from = '2026-01-05', to = '2026-02-27', holidays = [], suspende
   }
   const symbolInfo = {ticker: symbol.split(':')[1], tickerid: symbol, prefix: symbol.split(':')[0], root: symbol.split(':')[1], description: 'probe', type: 'stock',
     currency: 'TWD', timezone: 'Asia/Taipei', session: '0900-1325', session_extended: '0900-1431', pricescale: 1, minmove: 1, mintick: 1,
-    pointvalue: 1, mincontract: 1, country: 'TW', volumetype: 'n/a', timeframes: {finest: '1S', default: '1D'}}
+    pointvalue: 1, mincontract: 1, country: 'TW', volumetype: 'n/a', timeframes: {finest: '1S', default: '1D'}, ...info}
   return {calendar, bars, window, symbolInfo, symbol, open, bare, chart,
     /** `request.market` of a chart of this symbol. */
     at: timeframe => ({symbol, timeframe, symbolInfo})}

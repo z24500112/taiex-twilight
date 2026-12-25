@@ -521,6 +521,9 @@ pub fn has_effect(name: &str) -> bool {
     }
     name.starts_with("chart.point.")
         || name == "drawing.receiver"
+        // `hasEffects` knows no namespace `strategy`: what only reads it too.
+        || name == "strategy"
+        || name.starts_with("strategy.")
         || matches!(
             name,
             "plotshape"

@@ -790,6 +790,22 @@ impl Caller<'_> {
         Ok(value * read(&rates, DataKind::CurrencyRate, false, None)?)
     }
 
+    /// `accountRate` (`installStrategyRate`): the rate of a strategy's account,
+    /// at the opening of the bar.
+    pub(crate) fn rate_of_account(
+        &self,
+        from: &str,
+        to: &str,
+        state: &State,
+    ) -> Result<f64, RunError> {
+        let bar = self.moment(state);
+        match self.env.data(rates_query(from, to)).loaded.get() {
+            None => Ok(f64::NAN),
+            Some(Ok(rates)) => Ok(rates.at(&bar, DataKind::CurrencyRate, false, None)),
+            Some(Err(e)) => Err(failed(e.clone())),
+        }
+    }
+
     /// `dividends.future_*`, `earnings.future_*`.
     pub(crate) fn next_event(&self, space: &str, field: &str) -> Result<f64, RunError> {
         let own = self.info.text("tickerid").filter(|t| !t.is_empty());

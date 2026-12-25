@@ -15,6 +15,7 @@ pub mod line;
 pub mod model;
 pub mod plot;
 mod scene;
+pub mod strategy;
 pub mod table;
 
 pub use json::Json;
