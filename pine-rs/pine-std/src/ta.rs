@@ -3305,6 +3305,17 @@ fn median(call: &mut TaCall<'_>) -> Result<Value, RunError> {
         return Ok(Value::Undef);
     }
     let sorted = sorted_window(w);
+    // The original keeps the window sorted value by value, and which of two
+    // zeros leaves it depends on all that came before.
+    let zero = |negative: bool| {
+        let of = |v: &f64| *v == 0.0 && v.is_sign_negative() == negative;
+        sorted.iter().any(of)
+    };
+    if zero(true) && zero(false) {
+        return Err(RunError::new(
+            "not supported yet: ta.median() of zeros of both signs",
+        ));
+    }
     let o = (i / 2.0).floor();
     let kth = |k: f64| at(&sorted, k);
     Ok(Value::Num(if i % 2.0 == 0.0 {

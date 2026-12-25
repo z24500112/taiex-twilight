@@ -213,7 +213,9 @@ impl Lowering {
                 };
                 let (value, ty) = self.ordered_argument(&arg.value, cx, ArgParam::Request)?;
                 let fits = match *parameter {
-                    "index" => ty.is_numeric(),
+                    "index" | "ticks_per_row" | "va_percent" | "imbalance_percent" => {
+                        ty.is_numeric()
+                    }
                     p if p.starts_with("ignore_") => ty == Ty::Bool,
                     _ => ty == Ty::Str,
                 };
@@ -254,17 +256,21 @@ impl Lowering {
         self.loose = loose;
         let values = values?;
         let site = self.site(&name, String::new(), Vec::new(), e.pos.line);
+        let ty = match kind {
+            DataKind::Footprint => Ty::Udt(pine_vm::object::FOOTPRINT),
+            _ => Ty::Float,
+        };
         let call = Expr::Data {
             kind,
             site,
             args: values,
         };
         if in_place {
-            return Ok((call, Ty::Float));
+            return Ok((call, ty));
         }
         let temp = self.temp(call, node_id(e));
         self.order_of_parameters(start, kind.parameters(), args);
-        Ok((Expr::Temp(temp), Ty::Float))
+        Ok((Expr::Temp(temp), ty))
     }
 
     /// The generator has put named arguments in the places of the parameters:
@@ -326,10 +332,75 @@ impl Lowering {
         let kind = self.request_kind(callee).expect("a request");
         let name = kind.name();
         let refused = |what: &str| Err(unsupported(format!("{name}() {what}"), pos));
-        // Made anew at every test, where it stands.
-        if self.loop_test {
-            return refused("in the condition of a loop");
+        // Made anew at every test, where it stands (`while n < request…`).
+        let in_place = std::mem::replace(&mut self.loop_test, false);
+        if in_place {
+            self.loop_test = true;
+            if declared || self.in_operands > 0 || self.changing(args) {
+                return refused("in the condition of a loop that changes it");
+            }
+            self.loop_test = false;
+            let made = self.security_parts(e, kind, args, declared, true);
+            self.loop_test = true;
+            return made;
         }
+        self.security_parts(e, kind, args, declared, false)
+    }
+
+    /// Whether the arguments of a request in the condition of a `while` may
+    /// change from test to test: they call the script's functions, read an
+    /// object, or a variable that the loop writes.
+    fn changing(&self, args: &[ast::Arg]) -> bool {
+        let mut changes = false;
+        for a in args {
+            crate::walk::expression(&a.value, &mut |e| {
+                changes |= match &e.kind {
+                    ExprKind::Ident { name, .. } => {
+                        self.loop_writes.contains(name)
+                            || self.funcs.declared(name)
+                            || matches!(self.lookup(name), Some(b) if is_object(&b.ty()))
+                    }
+                    ExprKind::Call { callee, .. } => match callee_name(callee) {
+                        Some(name) => {
+                            self.funcs.declared(&name)
+                                || self.is_request(callee)
+                                || self.data_kind(callee).is_some()
+                                || !(name.starts_with("ta.")
+                                    || name.starts_with("math.")
+                                    || matches!(
+                                        name.as_str(),
+                                        "nz" | "na" | "int" | "float" | "str.tostring"
+                                    ))
+                        }
+                        None => true,
+                    },
+                    ExprKind::Index { .. } => false,
+                    ExprKind::If(_)
+                    | ExprKind::Switch(_)
+                    | ExprKind::ForRange(_)
+                    | ExprKind::ForIn(_)
+                    | ExprKind::While(_) => true,
+                    _ => false,
+                };
+            });
+        }
+        changes
+    }
+
+    /// `in_place`: in the condition of a `while`, the arguments evaluated where
+    /// they stand. The operand goes ahead of the loop: a slice makes the call
+    /// there, once, without the loop (`cut.rs`).
+    fn security_parts(
+        &mut self,
+        e: &ast::Expr,
+        kind: Kind,
+        args: &[ast::Arg],
+        declared: bool,
+        in_place: bool,
+    ) -> Result<(Expr, Vec<Ty>, bool), CompileError> {
+        let pos = e.pos;
+        let name = kind.name();
+        let refused = |what: &str| Err(unsupported(format!("{name}() {what}"), pos));
         if self.loose {
             return refused("after an argument that may fail");
         }
@@ -353,7 +424,7 @@ impl Lowering {
         let written = |what: &str| on(what).unwrap_or(false);
         // A tuple declaration is a block of its own: a value of
         // `request.security()` made in one is no later call's.
-        let same = match declared && kind == Kind::Security {
+        let same = match declared && kind == Kind::Security || in_place {
             true => None,
             false => self.fingerprint(kind, args, pos),
         };
@@ -369,11 +440,17 @@ impl Lowering {
         }
         let outside = self.outside_request();
         let start = self.origins.len();
+        let alone = self.prelude.len();
         let parts = (|| {
-            let symbol = self.request_text(symbol, "symbol")?;
-            let timeframe = self.request_text(timeframe, "timeframe")?;
+            let symbol = self.request_text(symbol, "symbol", in_place)?;
+            let timeframe = self.request_text(timeframe, "timeframe", in_place)?;
             self.in_operands += 1;
-            let lifted = self.operand(&expression.value);
+            // `>` and its like are JavaScript's own in the condition of a loop.
+            let cx = Cx {
+                native: in_place,
+                ..Cx::STATEMENT
+            };
+            let lifted = self.operand(&expression.value, cx);
             self.in_operands -= 1;
             // What stood in the operand went with it.
             self.loose = false;
@@ -391,13 +468,19 @@ impl Lowering {
                     "ignore_invalid_symbol" => (RequestOption::IgnoreSymbol, Ty::Bool),
                     _ => (RequestOption::IgnoreTimeframe, Ty::Bool),
                 };
-                options.push((option, self.request_option(arg, name, ty)?));
+                options.push((option, self.request_option(arg, name, ty, in_place)?));
             }
             Ok((symbol, timeframe, lifted?, place, options))
         })();
         self.back_outside(outside);
         self.loose = false;
         let (symbol, timeframe, lifted, place, options) = parts?;
+        let held = self.held(&lifted.types);
+        if let Some(h) = &held {
+            if h.types.iter().any(|t| crate::udt::is_footprint(*t)) {
+                return refused("of a footprint");
+            }
+        }
         let mut object = match lifted.types[..] {
             [ty] if !lifted.tuple => self.object_operand(ty, expression),
             _ => None,
@@ -424,9 +507,10 @@ impl Lowering {
             object = Some(self.site(pine_std::core::INTRABAR, id, vec!["value"], pos.line));
         }
         let site = self.requests.len() as u32;
-        let shape = self.shape(&expression.value);
+        let shape = self.shape(&expression.value, in_place);
         // The intrabars of a field of the symbol take the script.
         let candles = |c: &PriceColumn| matches!(c, PriceColumn::Price(..));
+        let imported = self.in_library();
         let plan = match self.columns(&expression.value) {
             Some(columns) if kind == Kind::Security || columns.iter().all(candles) => {
                 Plan::Columns(columns)
@@ -439,12 +523,16 @@ impl Lowering {
             ignore_invalid: written("ignore_invalid_symbol"),
             intrabars,
             width: lifted.tuple.then_some(lifted.types.len()),
-            quota: shape.as_deref().map(Rc::from),
+            // In a function of a library a call counts by where it stands.
+            quota: shape.as_deref().filter(|_| !imported).map(Rc::from),
+            imported,
             everywhere: false,
+            tested: in_place,
             object,
-            objects: self.held(&lifted.types),
+            objects: held,
             named_field,
             id: site,
+            file: pos.file,
             line: pos.line,
             column: pos.column,
             instance: self.funcs.instance,
@@ -480,6 +568,13 @@ impl Lowering {
             options,
             operand: temp,
         };
+        if in_place {
+            let types = lifted.types;
+            if kind != Kind::Security || lifted.tuple || self.prelude.len() != alone + 1 {
+                return refused("of these arguments in the condition of a loop");
+            }
+            return Ok((call, types, false));
+        }
         let again = (kind == Kind::Intrabars).then(|| call.clone());
         let temp = self.temp(call, origin);
         self.order_of_parameters(start, kind.parameters(), args);
@@ -540,7 +635,7 @@ impl Lowering {
     /// `intColumns`: the slots known to be ints, or if none is, the candles'
     /// times.
     fn int_slots(&self, pos: ast::Pos, operand: &ast::Arg, count: usize) -> Rc<[bool]> {
-        if let Some(ints) = self.int_intrabars.get(&(pos.line, pos.column)) {
+        if let Some(ints) = self.int_intrabars.get(&pos) {
             return (0..count)
                 .map(|i| ints.get(i).copied().unwrap_or(false))
                 .collect();
@@ -614,7 +709,12 @@ impl Lowering {
 
     /// The symbol or the timeframe: `const pN = request.param(value)`. One
     /// that cannot fail stays in the call.
-    fn request_text(&mut self, arg: &ast::Arg, name: &str) -> Result<Expr, CompileError> {
+    fn request_text(
+        &mut self,
+        arg: &ast::Arg,
+        name: &str,
+        in_place: bool,
+    ) -> Result<Expr, CompileError> {
         let (value, ty) = self.ordered_argument(&arg.value, Cx::STATEMENT, ArgParam::Plain)?;
         if ty != Ty::Str {
             return Err(unsupported(
@@ -625,6 +725,7 @@ impl Lowering {
         self.loose = false;
         Ok(match value {
             Expr::Const(_) | Expr::Temp(_) | Expr::Env(_) => value,
+            value if in_place => value,
             value => Expr::Temp(self.temp(value, node_id(&arg.value))),
         })
     }
@@ -635,6 +736,7 @@ impl Lowering {
         arg: &ast::Arg,
         name: &str,
         expected: Ty,
+        in_place: bool,
     ) -> Result<Expr, CompileError> {
         let (value, ty) = self.ordered_argument(&arg.value, Cx::STATEMENT, ArgParam::Plain)?;
         if ty != expected && !(ty == Ty::Na && matches!(expected, Ty::Int | Ty::Str)) {
@@ -646,12 +748,13 @@ impl Lowering {
         self.loose = false;
         Ok(match value {
             Expr::Const(_) | Expr::Temp(_) => value,
+            value if in_place => value,
             value => Expr::Temp(self.temp(value, node_id(&arg.value))),
         })
     }
 
     /// The operand, taken out of the statement with what it hoisted.
-    fn operand(&mut self, e: &ast::Expr) -> Result<Lifted, CompileError> {
+    fn operand(&mut self, e: &ast::Expr, cx: Cx) -> Result<Lifted, CompileError> {
         let param = ArgParam::Request;
         let start = self.prelude.len();
         let ahead = self.redirected_records.as_ref().map_or(0, Vec::len);
@@ -673,7 +776,18 @@ impl Lowering {
                 let mut values = Vec::with_capacity(items.len());
                 let mut types = Vec::with_capacity(items.len());
                 for item in items {
-                    let (v, ty) = self.expr(item, Cx::STATEMENT)?;
+                    // `[make(src).v, close]`: a field of a call stays as it is
+                    // written there, and with it the script's variables.
+                    if let ExprKind::Member { object, .. } = &item.pinets_node().kind {
+                        let root = crate::udt::chain_root(object).map(|r| &r.kind);
+                        if matches!(root, Some(ExprKind::Call { .. })) {
+                            if let Some(message) = self.bare_error(object)? {
+                                self.sandbox_error(message);
+                                return Err(unsupported("a bare object", item.pos));
+                            }
+                        }
+                    }
+                    let (v, ty) = self.expr(item, cx)?;
                     values.push(v);
                     types.push(ty);
                 }
@@ -697,17 +811,17 @@ impl Lowering {
                         None => (call.expr, vec![call.ty], false),
                     },
                     (None, Some(def)) => {
-                        let (expr, n) = self.ta_tuple_call(node, def, args, Cx::STATEMENT)?;
+                        let (expr, n) = self.ta_tuple_call(node, def, args, cx)?;
                         (expr, vec![Ty::Float; n], true)
                     }
                     (None, None) => {
-                        let (v, ty) = self.ordered_argument(e, Cx::STATEMENT, param)?;
+                        let (v, ty) = self.ordered_argument(e, cx, param)?;
                         (v, vec![ty], false)
                     }
                 }
             }
             _ => {
-                let (v, ty) = self.ordered_argument(e, Cx::STATEMENT, param)?;
+                let (v, ty) = self.ordered_argument(e, cx, param)?;
                 (v, vec![ty], false)
             }
         };
@@ -791,10 +905,24 @@ impl Lowering {
         Some((BuiltinSeries::from_name(name)?, offset))
     }
 
+    /// Whether this is in a function of a library, but for a method, by the
+    /// name the generated JavaScript has for it (`user$Library$3$f`).
+    fn in_library(&self) -> bool {
+        let Some(name) = self.funcs.active.last() else {
+            return false;
+        };
+        !self.funcs.is_method(name)
+            && name.match_indices('$').any(|(i, _)| {
+                let rest = &name[i + 1..];
+                let digits = rest.bytes().take_while(u8::is_ascii_digit).count();
+                digits > 0 && rest[digits..].starts_with('$')
+            })
+    }
+
     /// The shape of a stateless operand (`stableExpression`): candles,
     /// literals and the operators the generator writes as such. Equal
     /// shapes are one request for the limit.
-    fn shape(&self, e: &ast::Expr) -> Option<String> {
+    fn shape(&self, e: &ast::Expr, native: bool) -> Option<String> {
         if let Some(columns) = self.columns(e) {
             if columns.iter().all(|c| matches!(c, PriceColumn::Price(..))) {
                 let tuple = matches!(e.pinets_node().kind, ExprKind::Tuple(_));
@@ -802,10 +930,10 @@ impl Lowering {
             }
         }
         let mut out = String::new();
-        self.write_shape(e, &mut out).then_some(out)
+        self.write_shape(e, native, &mut out).then_some(out)
     }
 
-    fn write_shape(&self, e: &ast::Expr, out: &mut String) -> bool {
+    fn write_shape(&self, e: &ast::Expr, native: bool, out: &mut String) -> bool {
         let node = e.pinets_node();
         if let Some((series, offset)) = self.column(node) {
             let _ = write!(out, "{}[{offset}]", series.name());
@@ -830,28 +958,35 @@ impl Lowering {
                     UnaryOp::Plus => "(plus ",
                     UnaryOp::Not | UnaryOp::Bang => "(not ",
                 });
-                let ok = self.write_shape(operand, out);
+                let ok = self.write_shape(operand, native, out);
                 out.push(')');
                 ok
             }
             ExprKind::Binary { op, left, right } => {
-                // A comparison is a call (`math.__gt`).
-                if !matches!(
+                // A comparison is a call (`math.__gt`), but for these in the
+                // condition of a loop.
+                let compared = matches!(
                     op,
-                    BinaryOp::Add
-                        | BinaryOp::Sub
-                        | BinaryOp::Mul
-                        | BinaryOp::Div
-                        | BinaryOp::Mod
-                        | BinaryOp::And
-                        | BinaryOp::Or
-                ) {
+                    BinaryOp::Lt | BinaryOp::Le | BinaryOp::Gt | BinaryOp::Ge
+                );
+                if !(native && compared
+                    || matches!(
+                        op,
+                        BinaryOp::Add
+                            | BinaryOp::Sub
+                            | BinaryOp::Mul
+                            | BinaryOp::Div
+                            | BinaryOp::Mod
+                            | BinaryOp::And
+                            | BinaryOp::Or
+                    ))
+                {
                     return false;
                 }
                 let _ = write!(out, "({} ", op.pinets_operator());
-                let ok = self.write_shape(left, out) && {
+                let ok = self.write_shape(left, native, out) && {
                     out.push(' ');
-                    self.write_shape(right, out)
+                    self.write_shape(right, native, out)
                 };
                 out.push(')');
                 ok
@@ -863,7 +998,7 @@ impl Lowering {
             } => {
                 out.push_str("(? ");
                 let ok = [test, then, otherwise].iter().all(|x| {
-                    let ok = self.write_shape(x, out);
+                    let ok = self.write_shape(x, native, out);
                     out.push(' ');
                     ok
                 });
@@ -873,7 +1008,7 @@ impl Lowering {
             ExprKind::Tuple(items) => {
                 out.push('[');
                 let ok = items.iter().all(|x| {
-                    let ok = self.write_shape(x, out);
+                    let ok = self.write_shape(x, native, out);
                     out.push(' ');
                     ok
                 });
@@ -1021,9 +1156,11 @@ impl Lowering {
                 if self.hides(space) || crate::slices::is_getter(&name) {
                     return Some(false);
                 }
-                let known = name
-                    .strip_prefix("barstate.")
-                    .is_some_and(|n| BarState::from_name(n).is_some())
+                let mode = name.strip_prefix("runtime.calculation.mode");
+                let known = mode.is_some_and(|m| matches!(m, "" | ".chart" | ".alert"))
+                    || name
+                        .strip_prefix("barstate.")
+                        .is_some_and(|n| BarState::from_name(n).is_some())
                     || pine_std::environment::ty(&name).is_some()
                     || pine_std::environment::constant_value(&name).is_some();
                 known.then_some(true)
@@ -1099,6 +1236,7 @@ impl Lowering {
         Outside {
             return_expr: std::mem::replace(&mut self.funcs.return_expr, false),
             new_args_twice: std::mem::replace(&mut self.new_args_twice, false),
+            in_receiver: std::mem::replace(&mut self.in_receiver, false),
             in_offset: std::mem::replace(&mut self.in_offset, false),
             no_records: std::mem::replace(&mut self.no_records, false),
             bare_records: std::mem::replace(&mut self.bare_records, false),
@@ -1109,6 +1247,7 @@ impl Lowering {
     fn back_outside(&mut self, saved: Outside) {
         self.funcs.return_expr = saved.return_expr;
         self.new_args_twice = saved.new_args_twice;
+        self.in_receiver = saved.in_receiver;
         self.in_offset = saved.in_offset;
         self.no_records = saved.no_records;
         self.bare_records = saved.bare_records;
@@ -1124,6 +1263,7 @@ fn is_object(ty: &Ty) -> bool {
 struct Outside {
     return_expr: bool,
     new_args_twice: bool,
+    in_receiver: bool,
     in_offset: bool,
     no_records: bool,
     bare_records: bool,
@@ -1148,6 +1288,14 @@ fn bind_to<'a>(
     pos: ast::Pos,
 ) -> Result<Vec<Option<&'a ast::Arg>>, CompileError> {
     let mut bound: Vec<Option<&ast::Arg>> = vec![None; parameters.len()];
+    // One behind a named one goes to another place in JavaScript.
+    let named = args.iter().position(|a| a.name.is_some());
+    if let Some(arg) = named.and_then(|n| args[n..].iter().find(|a| a.name.is_none())) {
+        return Err(unsupported(
+            format!("a positional argument of {call}() after a named one"),
+            arg.start,
+        ));
+    }
     for (i, arg) in args.iter().enumerate() {
         let k = match &arg.name {
             None => i,

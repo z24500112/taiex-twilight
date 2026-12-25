@@ -180,7 +180,7 @@ fn the_sandbox_refuses_assignments_used_as_values() {
         CompileError::Error("Undeclared identifier \"s\"".into())
     );
     // `prepare` does not compile the program.
-    assert!(pine_sema::prepare(source).is_ok());
+    assert!(pine_sema::prepare(source, &pine_sema::NoLibraries).is_ok());
 }
 
 #[test]

@@ -84,10 +84,12 @@ const NAMESPACE_COLLISION_NAMES: &[&str] = &[
     "splits",
 ];
 
-/// Parse the tokens of a script within `limits`.
-pub fn parse_tokens(tokens: &[Token], limits: Limits) -> R<Vec<Stmt>> {
+/// Parse the tokens of a script, or of a library (`file`, see [`Pos::file`]),
+/// within `limits`.
+pub fn parse_tokens(tokens: &[Token], limits: Limits, file: u16) -> R<Vec<Stmt>> {
     let mut parser = Parser::new(tokens);
     parser.limits = limits;
+    parser.file = file;
     parser.parse()
 }
 
@@ -118,6 +120,7 @@ struct Parser<'t> {
     // loops (`a + b + c`, `a.b.c`).
     chain: u32,
     limits: Limits,
+    file: u16,
 }
 
 impl<'t> Parser<'t> {
@@ -138,6 +141,7 @@ impl<'t> Parser<'t> {
             depth: 0,
             chain: 0,
             limits: Limits::default(),
+            file: 0,
         }
     }
 
@@ -332,6 +336,7 @@ impl<'t> Parser<'t> {
         Pos {
             line: token.line,
             column: token.column - token.value_len(),
+            file: self.file,
         }
     }
 
@@ -2291,6 +2296,7 @@ impl<'t> Parser<'t> {
             let pos = Pos {
                 line: token.line,
                 column: token.column - js_len(&raw),
+                file: self.file,
             };
             return Ok(Expr {
                 kind: ExprKind::Number {
@@ -2308,6 +2314,7 @@ impl<'t> Parser<'t> {
                 let pos = Pos {
                     line: token.line,
                     column: token.quote_column.unwrap_or(token.start_column),
+                    file: self.file,
                 };
                 return Ok(Expr {
                     kind: ExprKind::Color {
@@ -2323,6 +2330,7 @@ impl<'t> Parser<'t> {
                     Pos {
                         line: token.line,
                         column,
+                        file: self.file,
                     },
                     false,
                 ),
@@ -2330,6 +2338,7 @@ impl<'t> Parser<'t> {
                     Pos {
                         line: token.start_line,
                         column: token.start_column,
+                        file: self.file,
                     },
                     true,
                 ),

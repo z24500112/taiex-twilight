@@ -235,7 +235,16 @@ impl Kind {
             Kind::Number => matches!(ty, Ty::Int | Ty::Float | Ty::Na),
             Kind::Value => matches!(ty, Ty::Int | Ty::Float | Ty::Bool | Ty::Na),
             // `plot(lb)` takes the label's own style.
-            Kind::Any => !matches!(ty, Ty::Display | Ty::Drawing(_)),
+            // The bars' colour of what is no number is another (T254).
+            Kind::Any => !matches!(
+                ty,
+                Ty::Display
+                    | Ty::Drawing(_)
+                    | Ty::Array(_)
+                    | Ty::Map(..)
+                    | Ty::Matrix(_)
+                    | Ty::Udt(_)
+            ),
             Kind::Condition => ty == Ty::Bool,
             Kind::Text => matches!(ty, Ty::Str | Ty::Na),
             Kind::Color => matches!(ty, Ty::Color | Ty::Str | Ty::Na),
@@ -387,7 +396,8 @@ const HLINE: &[(&str, Kind)] = &[
     ("display", Kind::Display),
 ];
 
-const FILL: &[(&str, Kind)] = &[
+/// Told by its address, which a constant does not have to itself.
+static FILL: &[(&str, Kind)] = &[
     ("plot1", Kind::Plot),
     ("plot2", Kind::Plot),
     ("color", Kind::Color),

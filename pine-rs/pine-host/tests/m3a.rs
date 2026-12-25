@@ -5,7 +5,8 @@
 //! `m3c-cases.txt` (requests in requests, objects, `calc_bars_count`, the
 //! clock, tables; §M14), `m3d-cases.txt` (tickers, gaps, the bars within a
 //! bar, no dynamic requests; §M15), `m3-review-cases.txt` and `m3d-review-cases.txt` (of the reviews of phases B and D), `m4a-cases.txt` (drawings, outputs and the rest of the core),
-//! `m5-cases.txt`, `m5-forms-cases.txt` and `m5-forms-review-cases.txt` (strategies) and
+//! `m5-cases.txt`, `m5-forms-cases.txt` and `m5-forms-review-cases.txt` (strategies),
+//! `m6-cases.txt` (libraries, `indicator(timeframe=)`, footprints) and
 //! `m3-tv-cases.txt` (checked on TradingView) give what the JavaScript engine
 //! gave for them (`*.json`, written by `tools/pin-m3.mjs`), with the same
 //! reads, each made once, over the host's protocol; and again with every call
@@ -98,7 +99,8 @@ impl Host {
         serde_json::from_str(&line).unwrap_or_else(|_| panic!("no message: {line:?}"))
     }
 
-    fn run(&mut self, pinned: &Value, source: &str) -> Run {
+    fn run(&mut self, pinned: &Value, case: &Value) -> Run {
+        let source = case["source"].as_str().expect("a source");
         self.send(
             &json!({"kind": "execute", "source": source, "instanceId": "screener",
             "request": {"mode": "static", "bars": pinned["bars"], "market": pinned["market"], "now": pinned["now"],
@@ -110,14 +112,32 @@ impl Host {
             match m["kind"].as_str().expect("a kind") {
                 "read" => {
                     let args = m["args"].as_array().expect("arguments");
+                    if m["resource"] == "library" {
+                        let path = args.iter().map(word).collect::<Vec<_>>().join("/");
+                        let answer = match case["libraries"][&path].as_str() {
+                            Some("//=== null\n") => json!({"value": null}),
+                            Some(source) => json!({"value": source}),
+                            None => json!({"error": "找不到腳本或指定的函式庫版本", "status": 404}),
+                        };
+                        self.send(
+                            &json!({"kind": "data", "id": m["id"], "value": answer["value"],
+                            "error": answer["error"], "status": answer["status"]}),
+                        );
+                        continue;
+                    }
                     let words = args.iter().filter(|a| !a.is_object()).map(word);
                     let resource = m["resource"].as_str().expect("a resource");
                     // A window has bars of its own; with `ranges` every range.
                     let window = args.get(2).filter(|r| r.is_object()).and_then(|r| {
                         let from = r.get("from").map_or(String::new(), word);
                         match r["limit"].is_number() {
-                            true => Some([word(&r["limit"]), word(&r["to"])]),
-                            false if pinned["ranges"] == true => Some([from, word(&r["to"])]),
+                            true if resource == "footprints" => Some(vec![
+                                word(&r["limit"]),
+                                word(&r["to"]),
+                                word(&r["ticksPerRow"]),
+                            ]),
+                            true => Some(vec![word(&r["limit"]), word(&r["to"])]),
+                            false if pinned["ranges"] == true => Some(vec![from, word(&r["to"])]),
                             false => None,
                         }
                     });
@@ -235,6 +255,8 @@ const STRATEGIES: &str = include_str!("m5-cases.json");
 const FORMS: &str = include_str!("m5-forms-cases.json");
 /// Of the review of M5.
 const REVIEW_STRATEGIES: &str = include_str!("m5-forms-review-cases.json");
+/// Libraries, `indicator(timeframe=)`, footprints and the odds and ends (M6).
+const LIBRARIES: &str = include_str!("m6-cases.json");
 const TRADINGVIEW: &str = include_str!("m3-tv-cases.json");
 
 fn replay(cases: &str, args: &[&str]) {
@@ -243,7 +265,7 @@ fn replay(cases: &str, args: &[&str]) {
     let mut host = Host::start(args);
     let mut failures = Vec::new();
     for case in cases {
-        let run = host.run(&pinned, case["source"].as_str().expect("a source"));
+        let run = host.run(&pinned, case);
         let mut reads = run.reads.clone();
         reads.sort();
         let once = reads.windows(2).all(|w| w[0] != w[1]);
@@ -344,6 +366,12 @@ fn and_of_strategies() {
     replay(FORMS, &[]);
 }
 
+/// M6: libraries, `indicator(timeframe=)`, footprints, and the rest.
+#[test]
+fn and_with_libraries() {
+    replay(LIBRARIES, &[]);
+}
+
 #[test]
 fn and_what_the_reviews_asked() {
     replay(REVIEW, &[]);
@@ -393,6 +421,7 @@ fn and_with_every_call_kept_in_the_slices() {
         DRAWINGS,
         DATA,
         REVIEW_DATA,
+        LIBRARIES,
     ] {
         replay(cases, &["--keep-calls"]);
     }
@@ -405,7 +434,7 @@ fn too_much_memory_ends_the_process() {
     let pinned: Value = serde_json::from_str(PHASE_A).expect("cases");
     let mut host = Host::start(&["--memory-limit", "32"]);
     let source = "//@version=6\nindicator(\"t\")\nvar a = array.new<string>()\nfor i = 0 to 100\n    a.push(str.repeat(\"abcdefgh\", 5000) + str.tostring(i + bar_index * 1000))\nplot(a.size())\n";
-    let run = host.run(&pinned, source);
+    let run = host.run(&pinned, &json!({"source": source}));
     assert_eq!(
         run.error.as_deref(),
         Some("not supported yet: a script that needs this much memory")
@@ -437,7 +466,7 @@ fn refused_on_the_way() {
         let source = format!(
             "//@version=6\nstrategy(\"t\", calc_on_order_fills = true)\nstrategy.entry(\"R\", bar_index % 2 == 0 ? strategy.long : strategy.short)\n{body}\n"
         );
-        let run = host.run(&pinned, &source);
+        let run = host.run(&pinned, &json!({"source": source}));
         let message = format!("not supported yet: {message}");
         assert_eq!(run.error, Some(message), "{body}");
     }
@@ -449,16 +478,30 @@ fn refused_on_the_way() {
 #[test]
 fn refused_so_far() {
     for (body, message) in [
-        // Made anew at every test, where it stands.
+        // Made anew at every test, with another operand (T234).
         (
-            "i = 0\nwhile i < request.security(\"X\", \"D\", close)\n    i += 1",
-            "request.security() in the condition of a loop at 4:11",
+            "i = 0\nwhile i < request.security(\"X\", \"D\", close + i)\n    i += 1\nplot(i)",
+            "request.security() in the condition of a loop that changes it at 4:11",
         ),
-        // A function whose requests a loop over a collection asks for: the
-        // slice of the first starts with the loop's first element.
+        // The history of a field has no methods in JavaScript (T236).
+        (
+            "type T\n    volume_row r\nfp = request.footprint(5)\nvar t = T.new()\nplot(na(t.r[1]) ? na : t.r[1].up_price())",
+            "this call at 7:24",
+        ),
+        // The function that reads the value, not the value (T86).
+        (
+            "f() => strategy.position_size\nplot(f())",
+            "a function returning a constant getter (the getter function itself) at 3:8",
+        ),
+        // A field of what a method gives (T233).
+        (
+            "type P\n    float x = 1\nmethod m(P this) => this\nf(P p) => p.m().x\nplot(f(P.new()))",
+            "a field of what a method gives as a function's result at 6:11",
+        ),
+        // A footprint is no number, na or not.
         (
             "c() => ta.cum(1)\nf(string id) =>\n    a = request.security(syminfo.tickerid, \"60\", c())\n    b = request.footprint(100, 70)\n    nz(a) + nz(b)\nv = 0.0\nfor id in array.from(\"TOTAL_REVENUE\", \"NET_INCOME\")\n    v += f(id) + f(id)\nplot(v)",
-            "request.footprint() at 6:9",
+            "an operator on a object value at 7:5",
         ),
         // In a loop's header next to a request the calls are hoisted.
         (
@@ -492,20 +535,6 @@ fn refused_so_far() {
         (
             "x = request.security(\"X\", \"D\", ta.tr)\nplot(x)",
             "request.security() of ta.tr itself at 3:32",
-        ),
-        (
-            "f(x) =>\n    label.new(bar_index, x)\n    x\nplot(request.security(\"X\", \"D\", f(close)))",
-            "request.security() of a value a drawing makes at 6:6",
-        ),
-        // A label within what a collection holds, and beside another error
-        // (R37).
-        (
-            "d(x) =>\n    label.new(bar_index, x)\n    x\nvar q = array.new_float(0)\nq.push(d(close))\nplot(request.security(\"\", \"60\", q.size() > 0 ? 1.0 : 2.0))",
-            "request.security() of a value a drawing makes at 8:6",
-        ),
-        (
-            "f() => nothing\nlabel.new(bar_index, 1)\nplot(request.security(\"\", \"60\", close))",
-            "request.security() in a script with drawings and another error at 5:6",
         ),
         // Its text names what it reads, though nothing calls it: those
         // statements run (T174). One that is not compiled may read anything.
@@ -550,5 +579,22 @@ fn refused_so_far() {
             Ok(_) => panic!("compiled: {body}"),
             Err(e) => assert_eq!(e.to_string(), format!("not supported yet: {message}")),
         }
+    }
+}
+
+/// A drawing on the way to what a request is asked for: an error, also within
+/// what a collection holds (R37).
+#[test]
+fn what_draws_is_no_operand() {
+    for body in [
+        "f(x) =>\n    label.new(bar_index, x)\n    x\nplot(request.security(\"X\", \"D\", f(close)))",
+        "d(x) =>\n    label.new(bar_index, x)\n    x\nvar q = array.new_float(0)\nq.push(d(close))\nplot(request.security(\"\", \"60\", q.size() > 0 ? 1.0 : 2.0))",
+    ] {
+        let source = format!("//@version=6\nindicator(\"t\")\n{body}\n");
+        let error = pine_sema::compile(&source).map(|_| ()).expect_err(body);
+        assert_eq!(
+            error.to_string(),
+            "built-in \"label.new\" cannot be used with any parameter of the \"security()\" function. (CE10057)"
+        );
     }
 }

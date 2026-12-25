@@ -12,7 +12,7 @@ use std::rc::Rc;
 use pine_syntax::ast::Pos;
 
 use super::context::{CONTEXT_NAMES, JAVASCRIPT_WORDS};
-use super::tree::{Id, Tree, K};
+use super::tree::{Id, Lit, Tree, K};
 
 /// What the undeclared names do to the script.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -107,6 +107,8 @@ struct Names<'t> {
     stray: Option<(Rc<str>, Pos)>,
     /// `x[k] := v` somewhere: another error of the sandbox, maybe first.
     element: bool,
+    /// Within the value of a declaration or an assignment, not in a call.
+    in_value: bool,
 }
 
 /// The names nothing declares, and those the generated JavaScript declares
@@ -122,8 +124,9 @@ pub fn check(t: &Tree) -> (Undeclared, HashSet<Rc<str>>) {
         renamed: HashSet::new(),
         stray: None,
         element: false,
+        in_value: false,
     };
-    for id in 0..t.nodes.len() as Id {
+    for id in super::nodes(t) {
         let node = &t[id];
         let target = match node.k {
             K::VariableDeclarator => node.a,
@@ -168,7 +171,14 @@ impl Names<'_> {
                 return unknown(u);
             }
         }
-        if n.javascript.contains(&first.name) || n.element {
+        // `p10`, `temp_3`: the generated program has these.
+        let made = |name: &str| {
+            let rest = name
+                .strip_prefix("temp_")
+                .or_else(|| name.strip_prefix('p'));
+            rest.is_some_and(|r| !r.is_empty() && r.bytes().all(|b| b.is_ascii_digit()))
+        };
+        if n.javascript.contains(&first.name) || n.element || made(&first.name) {
             return unknown(first);
         }
         if &*first.name == "this" {
@@ -226,7 +236,7 @@ impl Names<'_> {
             K::VariableDeclaration => {
                 for d in &n.list {
                     let d = &self.t[*d];
-                    self.read(d.b, true);
+                    self.value(d.b);
                     self.declare(d.a, iife);
                 }
             }
@@ -294,9 +304,46 @@ impl Names<'_> {
         }
     }
 
+    /// The value of a declaration or an assignment. The argument of a method in
+    /// it, `q = a.get(foo + 1)`, `q := strategy.opentrades.profit(foo - 2) + 1`, is
+    /// `$.get($.let.foo, 0)`, no error; a name alone, or the call within the
+    /// arguments of another or anywhere else, is one (§4 T253).
+    fn value(&mut self, id: Option<Id>) {
+        let saved = std::mem::replace(&mut self.in_value, true);
+        self.read(id, true);
+        self.in_value = saved;
+    }
+
+    /// The call of a method: of what is no namespace.
+    fn is_method_call(&self, n: &super::tree::Node) -> bool {
+        let callee = n.a.filter(|_| n.k == K::CallExpression).map(|a| &self.t[a]);
+        let object = callee.and_then(|c| {
+            let member = c.k == K::MemberExpression && !c.computed;
+            c.a.filter(|_| member).map(|o| &self.t[o])
+        });
+        object.is_some_and(|o| {
+            let known = CONTEXT_NAMES.binary_search(&&*o.name).is_ok();
+            o.k != K::Identifier || !known
+        })
+    }
+
     fn read(&mut self, id: Option<Id>, ordinary: bool) {
         let Some(id) = id else { return };
         let n = &self.t[id];
+        if self.in_value && n.k == K::CallExpression {
+            if self.is_method_call(n) {
+                self.read(n.a, ordinary);
+                for argument in &n.list {
+                    let alone = self.t[*argument].k == K::Identifier;
+                    self.read(Some(*argument), ordinary && alone);
+                }
+                return;
+            }
+            self.in_value = false;
+            self.read(Some(id), ordinary);
+            self.in_value = true;
+            return;
+        }
         match n.k {
             K::Identifier => {
                 if self.renamed.contains(&n.name)
@@ -334,16 +381,28 @@ impl Names<'_> {
                     }) => {}
             K::MemberExpression => {
                 let history = n.computed;
+                // `barstate.isfirst[close]`: that is an error of its own too.
+                let of = |id: Option<Id>| id.map(|i| self.t[i].k);
+                let number = n.b.is_some_and(|i| matches!(self.t[i].lit, Lit::Num(..)));
+                self.element |=
+                    history && !number && matches!(of(n.a), Some(K::MemberExpression | K::Literal));
                 self.read(n.a, ordinary && !history);
                 if history {
                     self.read(n.b, false);
+                }
+            }
+            // `[foo, 1]` is written `[$.let.foo, 1]`, as in `T.new(foo)`.
+            K::ArrayExpression => {
+                for item in &n.list {
+                    let alone = self.t[*item].k == K::Identifier;
+                    self.read(Some(*item), ordinary && !alone);
                 }
             }
             K::AssignmentExpression => {
                 self.element |=
                     n.a.is_some_and(|a| self.t[a].k == K::MemberExpression && self.t[a].computed);
                 self.read(n.a, false);
-                self.read(n.b, ordinary);
+                self.value(n.b);
             }
             K::Property => self.read(n.b, false),
             // `T.new(foo)` is written `…?.new?.($.let.foo)`: undefined, and
@@ -357,6 +416,20 @@ impl Names<'_> {
             {
                 for argument in &n.list {
                     self.read(Some(*argument), false);
+                }
+            }
+            // `fill(p1, p2)` of what is no plot: no error of the sandbox.
+            K::CallExpression
+                if n.a.is_some_and(|a| {
+                    let callee = &self.t[a];
+                    callee.k == K::Identifier
+                        && &*callee.name == "fill"
+                        && !self.scopes.iter().any(|s| s.contains(&callee.name))
+                }) =>
+            {
+                for argument in &n.list {
+                    let alone = self.t[*argument].k == K::Identifier;
+                    self.read(Some(*argument), ordinary && !alone);
                 }
             }
             // `plot(...)`, `fill(...)`: neither what is called.

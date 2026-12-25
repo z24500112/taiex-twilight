@@ -55,6 +55,21 @@ pub enum Tint {
     Site(u32),
 }
 
+impl Notes {
+    /// The notes of another text (a library); its plots are nobody's.
+    pub fn add(&mut self, other: Notes) {
+        self.tints.extend(other.tints);
+        self.plans.extend(other.plans);
+        self.sites.extend(other.sites);
+        self.carry_if.extend(other.carry_if);
+        self.boolean_switches.extend(other.boolean_switches);
+        self.false_ifs.extend(other.false_ifs);
+        self.empty_strings.extend(other.empty_strings);
+        self.guards.extend(other.guards);
+        self.merges.extend(other.merges);
+    }
+}
+
 /// What the checks leave for the later stages.
 #[derive(Default)]
 pub struct Notes {
@@ -111,6 +126,7 @@ pub struct Booleans<'t> {
     cascades: Vec<Diagnostic>,
     unresolved: HashSet<Id>,
     notes: Notes,
+    source: u16,
 }
 
 const DISPLAY_MEMBERS: &[&str] = &[
@@ -187,8 +203,9 @@ fn is_logical(op: &str) -> bool {
 
 type Typed = Option<Qualified>;
 
-/// `resolvePineBooleans`.
-pub fn resolve(t: &mut Tree) -> Result<Notes, Fail> {
+/// `resolvePineBooleans`. `source`: the text ([`Pos::file`]), which the colour
+/// sites are numbered by.
+pub fn resolve(t: &mut Tree, source: u16) -> Result<Notes, Fail> {
     let mut b = Booleans {
         t,
         scopes: Scopes::new(),
@@ -213,6 +230,7 @@ pub fn resolve(t: &mut Tree) -> Result<Notes, Fail> {
         cascades: Vec::new(),
         unresolved: HashSet::new(),
         notes: Notes::default(),
+        source,
     };
     b.run()?;
     Ok(b.notes)
@@ -594,6 +612,15 @@ impl Booleans<'_> {
                 if let Some(t) = self.call_type(id, scope) {
                     return Some(t);
                 }
+                // These have the type of their source, and none where it is not
+                // known: no table is asked.
+                let source = match self.call_names(id) {
+                    (Some("ta"), Some("valuewhen")) => true,
+                    _ => matches!(self.callee_ident(id), Some("nz" | "fixnan")),
+                };
+                if source {
+                    return None;
+                }
             }
             _ => {}
         }
@@ -831,7 +858,7 @@ impl Booleans<'_> {
     // Constant tints.
 
     fn color_site(&mut self, id: Id) -> u32 {
-        let next = self.notes.sites.len() as u32 + 1;
+        let next = (u32::from(self.source) << 20) + self.notes.sites.len() as u32 + 1;
         *self.notes.sites.entry(id).or_insert(next)
     }
 

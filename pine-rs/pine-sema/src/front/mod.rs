@@ -11,6 +11,7 @@ pub mod booleans;
 mod context;
 pub mod declaration;
 pub mod inputs;
+pub mod link;
 mod loops;
 pub mod methods;
 pub mod names;
@@ -96,6 +97,12 @@ pub struct Front {
     /// The names the generated JavaScript declares itself (functions,
     /// parameters, counters, locals): the sandbox lets them pass anywhere.
     pub javascript: HashSet<std::rc::Rc<str>>,
+    /// Where the calls of a library's function by its alias are: written by the
+    /// linker, they have no place of their own, and an error in the function
+    /// does not name one.
+    pub placeless: HashSet<Pos>,
+    /// Statements of libraries are among the script's.
+    pub linked: bool,
 }
 
 /// What this engine has of `request` and `ticker`.
@@ -105,6 +112,7 @@ const KNOWN_CALLS: &[&str] = &[
     "request.earnings()",
     "request.economic()",
     "request.financial()",
+    "request.footprint()",
     "request.quandl()",
     "request.security()",
     "request.security_lower_tf()",
@@ -120,20 +128,50 @@ const KNOWN_CALLS: &[&str] = &[
     "ticker.standard()",
 ];
 
-/// Runs every check of the front end.
-pub fn check(body: &[Stmt]) -> Result<Front, Fail> {
+/// The checks of a script with imports without its libraries: the JavaScript
+/// engine reads its settings that way, whatever becomes of it with them.
+pub fn alone(body: &[Stmt]) -> Result<inputs::Analysis, Fail> {
     let mut t = Tree::build(body);
-    // The linker (`DN`) fetches the libraries before any check.
-    if let Some(library) = body
-        .iter()
-        .find(|s| matches!(s.kind, pine_syntax::ast::StmtKind::Import(_)))
-    {
-        return Err(Fail::Unsupported("libraries".into(), library.start));
+    booleans::resolve(&mut t, 0)?;
+    overloads::resolve(&mut t)?;
+    orders::check(&t)?;
+    check_string_repeats(&t)?;
+    check_study_timeframe(&t)?;
+    rules::check(&t, None)?;
+    inputs::analyze(&mut t)
+}
+
+/// Runs every check of the front end; with the script's statements and those of
+/// the libraries it uses, where it imports any.
+pub fn check(body: &[Stmt], sources: &link::Sources) -> Result<(Front, Option<Vec<Stmt>>), Fail> {
+    let mut t = Tree::build(body);
+    let mut notes = booleans::resolve(&mut t, 0)?;
+    let mut linked = None;
+    let mut placeless = HashSet::new();
+    if !link::imports_of(body).is_empty() {
+        let mut linker = link::Linker::new(sources);
+        // What is checked of a library alone.
+        let mut file = 0;
+        let mut library = |t: &mut Tree, path: &str| {
+            file += 1;
+            notes.add(booleans::resolve(t, file)?);
+            check_string_repeats(t)?;
+            let dynamic = rules::check(t, Some(path))?.dynamic;
+            for id in t[t.root].list.clone() {
+                if t[id].k == K::FunctionDeclaration {
+                    t[id].request_mode = Some(dynamic);
+                }
+            }
+            Ok(())
+        };
+        linked = Some(linker.link(&mut t, body, &mut library)?);
+        placeless = std::mem::take(&mut linker.placeless);
     }
-    let notes = booleans::resolve(&mut t)?;
     let at = |t: &Tree, id: Id| t[id].at;
     let mut front = Front {
         plot_count: notes.plot_count,
+        placeless,
+        linked: linked.is_some(),
         ..Front::default()
     };
     for (id, tint) in &notes.tints {
@@ -165,7 +203,7 @@ pub fn check(body: &[Stmt]) -> Result<Front, Fail> {
     orders::check(&t)?;
     check_string_repeats(&t)?;
     check_study_timeframe(&t)?;
-    let found = rules::check(&t)?;
+    let found = rules::check(&t, None)?;
     front.nested_heikin_ashi = found.nested_heikin_ashi;
     front.snapshots = found.snapshots;
     if let Some((name, at)) = first_member(&t, &["request", "ticker"], KNOWN_CALLS) {
@@ -199,7 +237,7 @@ pub fn check(body: &[Stmt]) -> Result<Front, Fail> {
         names::Undeclared::Refused(message) => front.undeclared = Some(message),
         names::Undeclared::Unknown(name, at) => return Err(Fail::Unsupported(name, at)),
     }
-    Ok(front)
+    Ok((front, linked))
 }
 
 /// Every node, parents first, shared ones once.
@@ -360,4 +398,9 @@ fn check_study_timeframe(t: &Tree) -> Result<(), Fail> {
         ))),
         _ => Ok(()),
     }
+}
+
+/// Whether the generated program has a name of its own like this one.
+pub fn is_context_name(name: &str) -> bool {
+    context::CONTEXT_NAMES.binary_search(&name).is_ok()
 }

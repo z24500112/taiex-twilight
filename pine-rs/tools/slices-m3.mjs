@@ -39,6 +39,7 @@ const require = createRequire(import.meta.url)
 const acorn = createRequire(path.join(root, 'web', 'package.json'))('acorn')
 const {Oracle} = require('./engine-oracle.cjs')
 const {market, answers} = require('./market.cjs')
+const {splitLibraries, answerLibrary} = require('./libraries.cjs')
 
 const args = process.argv.slice(2)
 const flag = name => { const i = args.indexOf(name); return i >= 0 && !!args.splice(i, 1) }
@@ -54,10 +55,15 @@ const child = spawn(rustHost, ['--keep-calls'], {stdio: ['pipe', 'pipe', 'inheri
 const waiting = new Map()
 createInterface({input: child.stdout}).on('line', line => {
   const m = JSON.parse(line)
+  // The libraries of the script (libraries.cjs), one read after another.
+  if (m.kind === 'read' && m.resource === 'library') child.stdin.write(JSON.stringify({kind: 'data', id: m.id, ...answerLibrary(libraries, m.args)}) + '\n')
   if (m.kind === 'reply') { waiting.get(m.id)?.(m); waiting.delete(m.id) }
 })
-let next = 0
-const rustIr = source => new Promise(resolve => { const id = ++next; waiting.set(id, resolve); child.stdin.write(JSON.stringify({kind: '__ir', id, source}) + '\n') })
+let next = 0, libraries = new Map()
+const rustIr = text => new Promise(resolve => {
+  const {source, libraries: own} = splitLibraries(text)
+  libraries = own
+  const id = ++next; waiting.set(id, resolve); child.stdin.write(JSON.stringify({kind: '__ir', id, source}) + '\n') })
 
 // ---------------------------------------------------------------------------
 // The JavaScript side: a slice's program to its statements.
@@ -101,6 +107,9 @@ const drawn = /^(?:label|line|box|linefill|polyline|table)$/
 const orders = /^strategy\.(?:entry|order|exit|close|close_all|cancel|cancel_all|convert_to_account|convert_to_symbol|default_entry_qty|risk)$/
 const constants = /^strategy\.(?:long|short|fixed|cash|percent_of_equity|commission|oca|direction)$/
 
+/** The functions of the program being read. */
+let ownFunctions = new Set()
+
 /** The user calls of an expression in the order written, and its arrow functions. */
 function calls(node, out, bodies) {
   if (!node) return
@@ -111,6 +120,8 @@ function calls(node, out, bodies) {
     else if (drawing.test(method) && !drawn.test(dotted(object))) out.push(inPlace(method))
     else if (dotted(object) === 'strategy' && !['any', 'param'].includes(method) && !orders.test(name) && !constants.test(name)) out.push('read ' + name)
   }
+  // `b.wrap(x).i.w`, all that a function gives: called as in JavaScript.
+  if (node.type === 'CallExpression' && node.callee.type === 'Identifier' && ownFunctions.has(node.callee.name)) out.push('user ' + node.callee.name)
   if (node.type === 'CallExpression' && dotted(node.callee) === '$.call') {
     const f = node.arguments[0]
     out.push('user ' + dotted(f.type === 'CallExpression' ? f.arguments[0] : f).replace(/^\$M_/, ''))
@@ -138,8 +149,11 @@ function jsStatements(list, own, out) {
         init = served.node
         // Not what a request asks for: a call may stand there (`request.param(f())`).
         if (init?.type === 'AwaitExpression' && requests.has(dotted(init.argument.callee))) continue
+        if (init?.type === 'AwaitExpression' && dotted(init.argument.callee) === 'request.footprint') init = init.argument
         // `let [i, x] = [...$.entries(f())][0] ?? []`: the first element of a loop's collection.
         if (d.id.type === 'ArrayPattern' && init?.type === 'LogicalExpression') { emit(undefined, init); continue }
+        // `let [p, o] = $.toTuple(await $.call(f), 2)[0]`, in the value of a declaration.
+        if (d.id.type === 'ArrayPattern' && init?.type === 'MemberExpression' && dotted(init.object?.callee) === '$.toTuple') { emit(undefined, init); continue }
         const name = d.id.name ?? ''
         if (d.id.type !== 'Identifier' || /^\$\$$|^\$stock/.test(name) || dotted(init?.callee) === '$.peekCtx' || dotted(init) === '$.data' || dotted(init) === '$.pine') continue
         const callee = init?.type === 'CallExpression' ? dotted(init.callee) : ''
@@ -188,6 +202,7 @@ const parse = code => acorn.parse(code.replace(/; return _r;\s*$/, ''), {ecmaVer
 function jsProgram(body, name, own) {
   const main = [], functions = {}
   let unguarded = true
+  ownFunctions = new Set(body.filter(s => s.type === 'FunctionDeclaration').map(f => f.id.name))
   const operand = node => { if (siteOf(node) === name && guards(node).sites.includes(name)) unguarded = false; for (const k of keys(node)) operand(k) }
   body.forEach(operand)
   jsStatements(body, own, main)
@@ -309,7 +324,7 @@ function rustTokens(lines) {
 }
 
 /** The requests of the Rust program by where they are written, with what was compiled for each. */
-function rustRequests(dump) {
+function rustRequests(dump, text, named) {
   const sites = new Map(), called = new Set([...dump.split(/^request \d+ line /m)[0].matchAll(/request\.security\[(\d+)\]\(/g)].map(m => m[1]))
   // Or a slice has it where it is not made.
   for (const [, i] of dump.matchAll(/\(request (\d+) not made/g)) called.add(i)
@@ -347,10 +362,20 @@ function rustRequests(dump) {
     }
     return {main: rustTokens(main), functions: Object.fromEntries(Object.entries(functions).map(([k, v]) => [k, rustTokens(v)]))}
   }
+  // A library's request has the line it has there. Its functions stand where the
+  // script imports it, ahead of the script's own requests, behind those of
+  // the libraries it imports itself.
+  const asks = (source, s) => source?.split('\n')[s.at[0] - 1]?.slice(s.at[1] - 1).startsWith('request.')
+  const linked = new Set()
+  const link = source => { for (const [, path] of source.matchAll(/^import (\S+)/gm)) if (libraries.has(path) && !linked.has(path)) { link(libraries.get(path) ?? ''); linked.add(path) } }
+  link(text)
+  const borrowed = s => !linked.size || asks(text, s) ? 0 : [...linked].findIndex(path => asks(libraries.get(path), s)) - linked.size
+  // One in the condition of a `while` has no name in the JavaScript text (§4 T234).
+  const tested = s => [text, ...libraries.values()].some(t => { const line = t?.split('\n')[s.at[0] - 1] ?? ''; return /^\s*(?:\S+ := )?while\b/.test(line) && line.slice(s.at[1] - 1).startsWith('request.') })
   // The JavaScript text has one function for all signatures: the first way to it.
   const earlier = (a, b) => { const i = a.way.findIndex((w, i) => w !== b.way[i]); return i < 0 ? a.way.length - b.way.length : a.way[i] - (b.way[i] ?? -1) }
-  const requests = [...sites.values()].map(copies => ({...copies.filter(c => c.columns || c.compiled.length).sort(earlier)[0], copies: copies.map(c => c.index), called: copies.some(c => c.called)})).filter(s => s.at)
-    .sort((a, b) => a.at[0] - b.at[0] || a.at[1] - b.at[1] || a.at[2] - b.at[2])
+  const requests = [...sites.values()].map(copies => ({...copies.filter(c => c.columns || c.compiled.length).sort(earlier)[0], copies: copies.map(c => c.index), called: copies.some(c => c.called)})).filter(s => s.at && !(named && tested(s) && ++tally.tested))
+    .sort((a, b) => borrowed(a) - borrowed(b) || a.at[0] - b.at[0] || a.at[1] - b.at[1] || a.at[2] - b.at[2])
   // One in the operand of another is awaited ahead of it. One whose value
   // nothing reads is gone from both programs.
   const at = i => requests.find(s => s.copies.includes(i)), order = []
@@ -368,7 +393,7 @@ const chart = market({from: '2025-12-15', to: '2026-02-11'})
 const answer = answers(chart, {'TWSE:2317': market({from: '2025-12-15', to: '2026-02-11', symbol: 'TWSE:2317'}), 'TPEX:6488': market({from: '2025-12-15', to: '2026-02-11', symbol: 'TPEX:6488'})})
 const js = new Oracle({engine: 'js', runtime: await runtimeOption('plain'), dump: true})
 const bars = chart.chart('1D', 3)
-const tally = {scripts: 0, unsupported: 0, notCompiled: 0, unmatched: 0, requests: 0, slices: 0, columns: 0, same: 0, reordered: 0, different: 0, onlyJs: 0, everywhere: 0, unread: 0, otherWay: 0, places: 0, kinds: {}}
+const tally = {scripts: 0, unsupported: 0, notCompiled: 0, unmatched: 0, tested: 0, requests: 0, slices: 0, columns: 0, same: 0, reordered: 0, different: 0, onlyJs: 0, everywhere: 0, unread: 0, otherWay: 0, places: 0, kinds: {}}
 const seen = new Map()
 // JavaScript locals (loop counters, discriminants, the results of loops), pure
 // functions of a loop's header, casts (`box(na)`) and constant getters have no fixed place in the
@@ -407,7 +432,8 @@ for (let i = 0; i < (files.length || count); i++) {
   const rust = await rustIr(source)
   if (rust.error) { tally[rust.error.startsWith('not supported') ? 'unsupported' : 'notCompiled']++; continue }
   const run = await js.run(source, bars, chart.at('1D'), {answer})
-  const ours = rustRequests(rust.value.dump), theirs = jsRequests(run.code, ours)
+  let ours = rustRequests(rust.value.dump, splitLibraries(source).source, false), theirs = jsRequests(run.code, ours)
+  if (theirs?.length !== ours.length) theirs = jsRequests(run.code, ours = rustRequests(rust.value.dump, splitLibraries(source).source, true))
   if (theirs?.length !== ours.length) { tally.unmatched++; console.log(`script ${files[i] ?? i}: ${theirs?.length} requests against ${ours.length}`); continue }
   theirs.forEach((compiled, k) => {
     const request = ours[k]

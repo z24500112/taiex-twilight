@@ -91,8 +91,8 @@ const INT_CALLS: &[&str] = &[
 struct Pj {
     stack: Vec<HashMap<String, IntNess>>,
     assigned: HashSet<String>,
-    sites: HashSet<(u32, i32)>,
-    intrabars: HashMap<(u32, i32), Vec<bool>>,
+    sites: HashSet<ast::Pos>,
+    intrabars: HashMap<ast::Pos, Vec<bool>>,
     zero: HashMap<String, bool>,
 }
 
@@ -103,7 +103,7 @@ struct Pj {
 #[allow(clippy::type_complexity)]
 pub(crate) fn from_int_sites(
     stmts: &[ast::Stmt],
-) -> (HashSet<(u32, i32)>, HashMap<(u32, i32), Vec<bool>>) {
+) -> (HashSet<ast::Pos>, HashMap<ast::Pos, Vec<bool>>) {
     let mut assigned = HashSet::new();
     crate::walk::statements(stmts, &mut |s| match &s.kind {
         AstStmt::Assign(a) => {
@@ -375,7 +375,7 @@ impl Pj {
                     && !kinds.is_empty()
                     && kinds.iter().all(|k| *k != IntNess::Not)
                 {
-                    self.sites.insert((e.pos.line, e.pos.column));
+                    self.sites.insert(e.pos);
                 }
                 if name == "request.security_lower_tf" {
                     self.intrabars(e.pos, args);
@@ -434,7 +434,7 @@ impl Pj {
             _ => vec![self.expr(&operand.value) != IntNess::Not],
         };
         if ints.contains(&true) {
-            self.intrabars.insert((pos.line, pos.column), ints);
+            self.intrabars.insert(pos, ints);
         }
     }
 
@@ -973,7 +973,7 @@ impl Lowering {
         });
         let saved = self.in_offset;
         self.in_offset = saved || history;
-        let lowered = self.expr(&crate::reassoc::reassociate(e), cx);
+        let lowered = self.in_a_return(|me| me.expr(&crate::reassoc::reassociate(e), cx));
         self.in_offset = saved;
         lowered
     }
@@ -987,7 +987,7 @@ impl Lowering {
         cx: Cx,
         pos: Pos,
     ) -> Result<Option<(Expr, Ty)>, CompileError> {
-        let (receiver, ty) = self.expr(object, cx)?;
+        let (receiver, ty) = self.method_receiver(object, cx)?;
         let kind = match ty {
             Ty::Array(_) => "array",
             Ty::Map(..) => "map",

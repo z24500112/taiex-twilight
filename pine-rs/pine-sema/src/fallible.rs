@@ -294,6 +294,11 @@ impl<'p> Facts<'p> {
                 StmtKind::Destroy { slot } => {
                     changed |= self.slots[*slot as usize].join(&Abs::of(UNDEF));
                 }
+                StmtKind::SetField {
+                    into: Some(local), ..
+                } => {
+                    changed |= self.locals[*local as usize].join(&Abs::of(ANY));
+                }
                 StmtKind::SetLocal { local, value } => {
                     let v = self.value(value);
                     changed |= self.assign_local(*local, &v);

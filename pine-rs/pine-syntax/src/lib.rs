@@ -24,6 +24,7 @@ mod parser;
 mod seed;
 
 pub use error::SyntaxError;
+pub use imports::imports;
 pub use js::number_to_string as js_number_to_string;
 pub use seed::{lower_seeds, SEED};
 
@@ -63,8 +64,18 @@ pub fn parse(source: &str) -> Result<ast::Program, SyntaxError> {
 /// [`parse`] with other nesting limits, for a caller that runs the parser
 /// on a thread with more (or less) stack.
 pub fn parse_with_limits(source: &str, limits: Limits) -> Result<ast::Program, SyntaxError> {
+    parse_file(source, limits, 0)
+}
+
+/// Parses the source of a library: `file` marks its positions
+/// ([`ast::Pos::file`]).
+pub fn parse_library(source: &str, file: u16) -> Result<ast::Program, SyntaxError> {
+    parse_file(source, Limits::default(), file)
+}
+
+fn parse_file(source: &str, limits: Limits, file: u16) -> Result<ast::Program, SyntaxError> {
     let lexed = lexer::tokenize(source)?;
-    let body = parser::parse_tokens(&lexed.tokens, limits)?;
+    let body = parser::parse_tokens(&lexed.tokens, limits, file)?;
     Ok(ast::Program {
         body,
         comments: lexed.comments,

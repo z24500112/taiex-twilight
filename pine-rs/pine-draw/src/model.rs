@@ -809,7 +809,11 @@ fn candle_series(
         })
     };
     let holes = std::iter::repeat_with(|| Json::Undef).take(first);
-    let bars = holes.chain(plot.data[first..].iter().map(candle)).collect();
+    // A point without prices (`indicator(timeframe=)` on a bar of the chart
+    // that shows none) is left out, or with `show_last` a hole.
+    let shown = plot.data[first..].iter();
+    let shown = shown.filter(|p| first > 0 || matches!(p.value, Value::Tuple(_)));
+    let bars = holes.chain(shown.map(candle)).collect();
     let mut j = Json::obj()
         .with("id", id)
         .with("title", title)

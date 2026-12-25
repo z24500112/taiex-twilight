@@ -14,6 +14,8 @@ use Constant::{Num, Str};
 
 /// `(namespace, member, value)`.
 pub const CONSTANTS: &[(&str, &str, Constant)] = &[
+    ("aggressor", "buy", Num(1.0)),
+    ("aggressor", "sell", Num(2.0)),
     ("order", "ascending", Num(1.0)),
     ("order", "descending", Num(0.0)),
     ("currency", "AED", Str("AED")),

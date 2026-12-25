@@ -215,6 +215,15 @@ function answers(chart, others = {}, data) {
       if (!windows.has(key)) windows.set(key, chart.window(value, c))
       return {value: windows.get(key)}
     }
+    if (resource === 'footprints') {
+      const {who, context, error} = find(a), key = JSON.stringify([resource, ...args])
+      if (error) return {error}
+      const known = data?.special(String(a)) ? data.bars(a, b).value : who?.bars(b, context)
+      if (!known) return {error: '找不到商品', status: 404}
+      const {from, to, limit, ticksPerRow} = c, info = data?.special(String(a))?.info ?? who.symbolInfo
+      if (!windows.has(key)) windows.set(key, footprints(chart.window(known, {from, to: to - 1, limit}), ticksPerRow * info.mintick))
+      return {value: windows.get(key)}
+    }
     if (resource === 'calendar') return {value: chart.calendar.filter(d => d.date.startsWith(String(a)))}
     const {who, context, error} = resource === 'symbol' || resource === 'bars' ? find(a) : {}
     if (error) return {error}
@@ -233,6 +242,34 @@ function answers(chart, others = {}, data) {
     }
     return {error: '測試行情未提供此外部資源 (' + resource + ')'}
   }
+}
+
+/**
+ * Made-up volumes at the prices of bars (`FootprintBar`, web/src/pine-footprints.ts): by the time of a bar and
+ * the size of a row alone. Bars without one, rows without volume between others, two levels in a row, levels
+ * outside the bar or without a price, in any order.
+ */
+function footprints(rows, size) {
+  const out = []
+  for (const bar of rows) {
+    let a = (bar.time / MIN + Math.round(size * 1e4)) >>> 0
+    const random = () => { a = Math.imul(a ^ (a >>> 15), 0x2C1B3C6D) + 0x9E3779B9 >>> 0; a = Math.imul(a ^ (a >>> 12), 0x297A2D39) >>> 0; return ((a ^ (a >>> 15)) >>> 0) / 4294967296 }
+    const kind = random()
+    if (kind < 0.1) continue
+    const levels = [], first = Math.floor(bar.low / size + 1e-9), last = Math.max(first, Math.ceil(bar.high / size - 1e-9) - 1)
+    const step = Math.max(1, Math.ceil((last - first + 1) / 40)), even = random() < 0.2
+    for (let i = first; i <= last; i += step) {
+      if (random() < 0.15) continue
+      const amount = () => even ? 100 : random() < 0.15 ? 0 : Math.floor(random() * 900)
+      levels.push({price: Math.round(i * size * 1e8) / 1e8, buyVolume: amount(), sellVolume: amount()})
+      if (random() < 0.05) levels.push({price: Math.round(i * size * 1e8) / 1e8, buyVolume: 7, sellVolume: random() < 0.5 ? null : 3})
+    }
+    if (kind < 0.15) levels.push({price: null, buyVolume: 5, sellVolume: 5})
+    if (kind < 0.2) levels.push({price: Math.round((last + 3) * size * 1e8) / 1e8, buyVolume: 11, sellVolume: 0})
+    if (kind < 0.3) levels.reverse()
+    out.push({openTime: bar.time, levels: kind > 0.97 ? [] : levels})
+  }
+  return out
 }
 
 /** The bars of a price chart (Heikin Ashi, Renko, …) of all the bars before the end of a range. */

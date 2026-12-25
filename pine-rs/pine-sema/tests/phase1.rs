@@ -174,5 +174,5 @@ fn plot_budget_counts_non_constant_colours() {
         "RE10140 · The script creates too many plots (65). The limit is 64."
     );
     // prepare does not count plots.
-    assert!(pine_sema::prepare(&source).is_ok());
+    assert!(pine_sema::prepare(&source, &pine_sema::NoLibraries).is_ok());
 }
