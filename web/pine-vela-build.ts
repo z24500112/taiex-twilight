@@ -478,6 +478,28 @@ function stockIndicatorReadout(model, series, value, surface, format) {
       ctx.font`)
         const drawText='lines.forEach((line, i) => ctx.fillText(line, tx, blockTop + (i + 0.5) * px * LINE_HEIGHT));'
         replaceTable(drawText,drawText+'\n      ctx.restore();')
+        // A table is read, not looked through (user, 2026-12-25: 「表格每次都會很不清楚」):
+        // it stands in front of the candles and of every script's drawings, and a cell
+        // with a background hides them. TradingView keeps a table in its script's layer,
+        // under the candles until the member brings the script to the front.
+        // The borders between such cells belong to the table too.
+        replaceTable('  if (t9.bgColor) {\n    ctx.fillStyle = t9.bgColor;',
+          '  if (t9.bgColor || layout.boxes.every((box) => box.cell.bgColor)) {\n    ctx.fillStyle = args.theme.background;\n    ctx.fillRect(x0, y0, layout.w, layout.h);\n    args.stockCover?.(x, y, layout.w + 2 * fw, layout.h + 2 * fw);\n  }\n  if (t9.bgColor) {\n    ctx.fillStyle = t9.bgColor;')
+        replaceTable('    if (cell.bgColor) {\n      ctx.fillStyle = cell.bgColor;',
+          '    if (cell.bgColor) {\n      ctx.fillStyle = args.theme.background;\n      ctx.fillRect(rx, ry, rw, rh);\n      ctx.fillStyle = cell.bgColor;')
+        replaceTable('    const add = (paneId, beforeZ, entry) => {\n      const key = `${paneId}|${beforeZ}`;\n      const bucket = buckets.get(key);\n      if (bucket) bucket.entries.push(entry);',
+          '    const stockTables = [];\n    const add = (paneId, beforeZ, entry) => {\n      if (entry.tables.length) {\n        stockTables.push([paneId, { ...entry, tablesOnly: true }]);\n        if (drawingSetEmpty(entry.set)) return;\n        entry = { ...entry, tables: [] };\n      }\n      stockAdd(paneId, beforeZ, entry);\n    };\n    const stockAdd = (paneId, beforeZ, entry) => {\n      const key = `${paneId}|${beforeZ}`;\n      const bucket = buckets.get(key);\n      if (bucket) bucket.entries.push(entry);')
+        replaceTable('    for (const [key, { paneId, beforeZ, entries }] of buckets) {',
+          '    for (const [paneId, entry] of stockTables) stockAdd(paneId, Infinity, entry);\n    for (const [key, { paneId, beforeZ, entries }] of buckets) {')
+        replaceTable('    this.drawScene.setSet(e.set, e.indexOffset);\n    this.drawScene.render(','    if (!e.tablesOnly) this.drawScene.setSet(e.set, e.indexOffset);\n    if (!e.tablesOnly) this.drawScene.render(')
+        // The strategy's trades are painted later, on the axes' canvas: they leave out
+        // the places of such tables.
+        replaceTable('    paneTips.push(...this.drawScene.labelTipRegions());\n    for (const t9 of e.tables) paintTable(ctx, t9, { paneHeight: pane.bounds.height, plotWidth: dataW, theme }, paneTips);',
+          '    if (!e.tablesOnly) paneTips.push(...this.drawScene.labelTipRegions());\n    const stockCover = (x, y, w, h) => this.stockCovers.push({ pane: pane.id, x, y, w, h });\n    for (const t9 of e.tables) paintTable(ctx, t9, { paneHeight: pane.bounds.height, plotWidth: dataW, theme, stockCover }, paneTips);')
+        replaceTable('  prepare(scene, coords, theme, ref) {\n    this.tips = [];\n    const out = /* @__PURE__ */ new Map();\n    if (ref.width',
+          '  prepare(scene, coords, theme, ref) {\n    this.tips = [];\n    this.stockCovers = scene.stockCovers = [];\n    const out = /* @__PURE__ */ new Map();\n    if (ref.width')
+        replaceTable('    ctx.rect(0, 0, dataW, pane.bounds.height);\n    ctx.clip();\n    renderTradeMarkers(',
+          '    ctx.rect(0, 0, dataW, pane.bounds.height);\n    ctx.clip();\n    for (const cover of scene.stockCovers ?? []) if (cover.pane === pane.id) {\n      ctx.beginPath();\n      ctx.rect(0, 0, dataW, pane.bounds.height);\n      ctx.rect(cover.x, cover.y, cover.w, cover.h);\n      ctx.clip("evenodd");\n    }\n    renderTradeMarkers(')
         // Borders occupy the space between cells. A merged cell owns its internal gaps.
         replaceTable('  const spanning = [];\n  for (const box of boxes)',`  const gap = t9.borderWidth > 0 ? t9.borderWidth : 0;
   const spanning = [];

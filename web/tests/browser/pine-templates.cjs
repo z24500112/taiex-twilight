@@ -55,6 +55,27 @@ const faults = eval(text.slice(text.indexOf('const faults = ') + 15, text.indexO
     await dialog.getByLabel('MACD 的原始碼', {exact: true}).getByText('indicator("MACD")').waitFor()
     await shot('templates-source')
     await dialog.getByRole('button', exact('檢視 MACD 的原始碼')).click()
+    // A table is read whatever else is on the chart (user, 2026-12-25: 「表格每次都會很不清楚」):
+    // the board looks the same alone and behind lines, trades and zones added after it.
+    const board = async () => {
+      const box = await workspace.locator('.pine-canvas').boundingBox()
+      await page.mouse.move(5, 5); await page.waitForTimeout(700)
+      return page.screenshot({clip: {x: box.x + box.width - 235, y: box.y + 14, width: 155, height: 205}})
+    }
+    await dialog.getByRole('button', exact('套用 多空儀表板 到圖表')).click()
+    await workspace.locator('.pine-studies > div').first().waitFor({timeout: 60000})
+    const alone = await board()
+    if (out) fs.writeFileSync(path.join(out, 'board-alone.png'), alone)
+    for (const [i, name] of ['均線組合', '支撐壓力區間', '均線交叉策略'].entries()) {
+      await openTemplates()
+      await dialog.getByRole('button', exact(`套用 ${name} 到圖表`)).click()
+      await workspace.locator('.pine-studies > div').nth(i + 1).waitFor({timeout: 60000})
+    }
+    const crowded = await board()
+    if (out) fs.writeFileSync(path.join(out, 'board-crowded.png'), crowded)
+    assert.ok(alone.equals(crowded), 'the table is in front of everything')
+    while (await workspace.locator('.pine-studies > div').count()) { await workspace.locator('.pine-studies').getByRole('button', {name: /^移除/}).first().click(); await page.waitForTimeout(150) }
+    await openTemplates()
     // One click each; the second beside the first.
     const studies = workspace.locator('.pine-studies > div')
     for (const [i, name] of ['均線組合', '多空儀表板', 'KD 指標', '支撐壓力區間', '成交量分布', '均線交叉策略'].entries()) {
