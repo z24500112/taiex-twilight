@@ -57,6 +57,8 @@ export function validatePineCalls(ast:Node,version:number,infer:Infer,locate:Loc
     pineTypes(ast,version,(node,env)=>sourced(node)?undefined:infer(node,env))
   const enums=new Map<string,Set<string>>(), written=new Map<string,string>()
   const reading=new Set<Node>()
+  // Read for its declaration alone, a script stands without its libraries: a method may be theirs.
+  const unlinked=ast.body.some((node:Node)=>node.type==='ImportDeclaration')
   const called=new Set<string>()
   ;(function calls(node:Node):void {
     if(node.type==='CallExpression'&&node.callee.type==='Identifier')called.add(node.callee.name)
@@ -233,7 +235,7 @@ export function validatePineCalls(ast:Node,version:number,infer:Infer,locate:Loc
   // the script's own to the type of their first parameter.
   function method(node:Node,scope:Scope) {
     const {callee}=node
-    if(callee.type!=='MemberExpression'||callee.computed)return
+    if(callee.type!=='MemberExpression'||callee.computed||unlinked)return
     const {object}=callee, name=callee.property.name
     if(object.type==='Identifier'&&namespaces.has(object.name))return
     const type=valueType(object,scope)?.type

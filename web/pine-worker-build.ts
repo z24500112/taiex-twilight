@@ -502,7 +502,7 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
                const ints=columns.map(column=>integerValues.has(column));
                if(ints.some(Boolean))expression._stockIntIntrabars=ints;
              }
-             return c==="int"||sE.has(c)||o.arguments.length===0&&integerReturns.get(c)?"int":"notint"`],
+             return c==="int"||sE.has(c)||c==="math.round"&&o.arguments.length===1||o.arguments.length===0&&integerReturns.get(c)?"int":"notint"`],
           ['return s(o.body),r.pop(),"notint"',
             `s(o.body);r.pop();
              // Infer a direct return from an unambiguous zero-parameter helper.

@@ -34,8 +34,14 @@ const isIf=(node:Node|undefined)=>node?.type==='ConditionalExpression'&&(node.ne
 const isLoop=(node:Node|undefined)=>(node?.type==='ForStatement'||node?.type==='WhileStatement'||node?.type==='ForOfStatement')&&node.isExpression===true
 const isBlock=(node:Node|undefined):node is Node=>!!node&&(node.type==='SwitchExpression'||isLoop(node)||isIf(node)===true)
 const none=(node:Node|undefined)=>!node||node._stockMissing||node.type==='Literal'&&node.value===null
-/** What a block gives where no branch runs: false for a bool. */
-const missing=(node:Node)=>node._stockBooleanBlock?literal(false):na()
+/** What a block gives where no branch runs: false for a bool, an empty text. The mark is on
+    the last else if where each branch is one expression. */
+const emptyOf=(node:Node):unknown=>node._stockEmpty??
+  [node.alternateExpr,node.alternate].map(part=>isIf(part)||part?.type==='IfStatement'?emptyOf(part):undefined).find(value=>value!==undefined)
+const missing=(node:Node)=>emptyOf(node)===undefined?na():literal(emptyOf(node))
+/** Whether every way through an if ends in a branch, those of an if at a branch's end too. */
+const hasElse=(node:Node|null|undefined):boolean=>!!node&&(node.type==='BlockStatement'?node.body.at(-1)?.type!=='IfStatement'||hasElse(node.body.at(-1)):
+  node.type!=='IfStatement'||hasElse(node.consequent)&&hasElse(node.alternate))
 const makesDrawing=(node:Node)=>node.type==='CallExpression'&&node.callee.type==='MemberExpression'&&!node.callee.computed&&
   drawings.has(node.callee.object?.name)&&node.callee.property.name==='new'
 const past=(node:Node)=>node.type==='MemberExpression'&&node.computed
@@ -123,7 +129,8 @@ export function lowerPineValueBlocks(ast:Node) {
     if(last.type!=='ExpressionStatement')return statements
     const {expression}=last
     if(isBlock(expression))return [...before,...written(expression,give,empty)]
-    if(expression.type==='AssignmentExpression')return expression.left.type==='Identifier'?[...statements,...give(id(expression.left.name))]:statements
+    // x := 1 and object.field := 1 give what they set.
+    if(expression.type==='AssignmentExpression')return expression.left.type==='ArrayPattern'?statements:[...statements,...give(structuredClone(expression.left))]
     if(expression.type==='Identifier'&&(expression.name==='break'||expression.name==='continue'))return statements
     return [...before,...give(expression)]
   }
@@ -138,8 +145,8 @@ export function lowerPineValueBlocks(ast:Node) {
           const to:Give=value=>[assign(id(target.name),value)]
           // The past of an if without an else is read: it keeps its value where no branch runs.
           if(declarator._stockCarryIf){
-            const {_stockCarryIf:kind,...kept}=declarator
-            return [{...node,kind:'var',declarations:[{...kept,init:kind==='bool'?literal(false):na()}]},...written(init,to,missing(init),true)]
+            const {_stockCarryIf:_,...kept}=declarator
+            return [{...node,kind:'var',declarations:[{...kept,init:missing(init)}]},...written(init,to,missing(init),true)]
           }
           if(isIf(init)&&!init.needsIIFE&&!some(init,n=>n!==init&&(n.type==='SwitchExpression'||n.type==='AssignmentExpression'||isLoop(n)))){complete(init);return [node]}
           return [{...node,declarations:[{...declarator,init:missing(init)}]},...written(init,to,isLoop(init)?undefined:null)]
@@ -178,8 +185,8 @@ export function lowerPineValueBlocks(ast:Node) {
       const value=argument.type==='ArrayExpression'?{...argument,elements:argument.elements.map(own)}:own(argument)
       if(before.length)return [...before,{...node,argument:value}]
     }
-    if(node.type==='IfStatement'&&node._stockReturnsValue&&
-      returns([node]).some(value=>value.type!=='Identifier'&&value.type!=='Literal'&&value.type!=='CallExpression'))return returned([node],missing(node))
+    if(node.type==='IfStatement'&&node._stockReturnsValue&&(emptyOf(node)!==undefined&&!hasElse(node)||
+      returns([node]).some(value=>value.type!=='Identifier'&&value.type!=='Literal'&&value.type!=='CallExpression')))return returned([node],missing(node))
     return [node]
   }
 
@@ -283,8 +290,9 @@ export function lowerPineValueBlocks(ast:Node) {
     }
   }
 
+  let states:Node[]=[]
   function visit(node:Node,own?:Set<string>) {
-    if(node.type==='FunctionDeclaration')own=namesIn(node)
+    if(node.type==='FunctionDeclaration'){own=namesIn(node);states=[]}
     if(node.type==='CallExpression')call(node,own)
     if(past(node)){
       const {object,property}=node, owner=dotted(object)
@@ -293,8 +301,12 @@ export function lowerPineValueBlocks(ast:Node) {
       else if(past(object))node.object=itself(object)
       else if(object.type==='Identifier'&&object.name==='timenow'||owner==='timeframe'||owner==='syminfo')
         become(node,{type:'ConditionalExpression',test:{type:'BinaryExpression',operator:'>=',left:id('bar_index'),right:property},consequent:object,alternate:na()})
-      else if(own&&(owner==='barstate'||owner==='session'))
-        node.object={type:'ConditionalExpression',test:object,consequent:literal(true),alternate:literal(false)}
+      else if(own&&(owner==='barstate'||owner==='session')){
+        // Its past counts the turns of the function, not those of the branch it stands in.
+        const name=fresh('state')
+        states.push(declare(name,{type:'ConditionalExpression',test:object,consequent:literal(true),alternate:literal(false)}))
+        node.object=id(name)
+      }
     }
     for(const list of [node.type==='BlockStatement'?node.body:undefined,node.statements,node.consequentStmts,node.alternateStmts])if(Array.isArray(list))loopEnd(list)
     for(const [key,value] of Object.entries(node)){
@@ -306,6 +318,7 @@ export function lowerPineValueBlocks(ast:Node) {
           node[key]=value.flatMap(lowered)
       }else if(typeof value?.type==='string')visit(value,own)
     }
+    if(node.type==='FunctionDeclaration'&&states.length){node.body.body.unshift(...states);states=[]}
   }
 
   /** The parser gives a loop at a function's end a variable that starts anew each turn. A turn
