@@ -52,6 +52,10 @@ export function adaptPineDirection(source:string) {
     // VWMA divides the two moving averages, with one rounding step in each mean.
     ['return!l||!c?NaN:t.precision(l.sum/c.sum)',
       'return!l||!c?NaN:t.pineVersion===6?(l.sum/n)/(c.sum/n):t.precision(l.sum/c.sum)'],
+    // The change of a price that is as it was can be 1e-15: Pine takes that for none.
+    ['return this.volume.get(e)*(this.up?r<=0?0:i:r>=0?0:i)', 'return this.volume.get(e)*(this.up?r<=1e-10?0:i:r>=-1e-10?0:i)'],
+    ['a.up,n,!1,f*(p<=0?0:u))', 'a.up,n,!1,f*(p<=1e-10?0:u))'],
+    ['a.down,n,!1,f*(p>=0?0:u))', 'a.down,n,!1,f*(p>=-1e-10?0:u))'],
     ['const v=100-100/(1+m/_);return t.precision(v)', 'const v=100-100/(1+m/_);return stockVolumeValue(t,v)'],
     ['if(!s)return isNaN(m)?NaN:t.precision(m)', 'if(!s)return stockVolumeValue(t,m)'],
     ['return[[t.precision(m),t.precision(m+_*E),t.precision(m-_*E)]]',

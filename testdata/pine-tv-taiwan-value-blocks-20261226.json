@@ -1,0 +1,712 @@
+{
+ "source": "TradingView Pine Editor, layout for compatibility checks, TWSE:8926 1D",
+ "captured": "2026-12-25",
+ "note": "Blocks that give a value, first values of var, the past in functions and in branches. pairs: a and b are the same on every bar of the chart; values: the plots of the last bar, whose bar_index is odd; cases: it runs, or the compiler error with its code and place (line:column).",
+ "pairs": [
+  {
+   "name": "p0",
+   "source": "//@version=6\nindicator(\"p0\")\ng(x) => x * 2\nc = close > open\na = (c ? g(open) : close + 1)[1]\nz = c ? g(open) : close + 1\nb = z[1]\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p1",
+   "source": "//@version=6\nindicator(\"p1\")\nc = close > open\na = (c ? ta.sma(close + 1, 2) : 0.0)[1]\nz = c ? ta.sma(close + 1, 2) : 0.0\nb = z[1]\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p2",
+   "source": "//@version=6\nindicator(\"p2\")\nc = close > open\na = (c ? close[1] : open)[1]\nz = c ? close[1] : open\nb = z[1]\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p5",
+   "source": "//@version=6\nindicator(\"p5\")\nf() =>\n    if bar_index > 2\n        close[1]\n    else\n        0.0\na = f()\nb = bar_index > 2 ? close[1] : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p6",
+   "source": "//@version=6\nindicator(\"p6\")\nf() =>\n    x = close * 2\n    if bar_index > 2\n        x[1]\n    else\n        0.0\na = f()\nb = bar_index > 2 ? close[1] * 2 : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p7",
+   "source": "//@version=6\nindicator(\"p7\")\nf(x) =>\n    if bar_index > 2\n        x[1]\n    else\n        0.0\na = f(close)\nb = bar_index > 2 ? close[1] : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p8",
+   "source": "//@version=6\nindicator(\"p8\")\nf() =>\n    if bar_index > 2\n        close * 2 + high\n    else\n        close + 0\na = f()\nb = bar_index > 2 ? close * 2 + high : close\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p9",
+   "source": "//@version=6\nindicator(\"p9\")\nf(x) =>\n    if bar_index > 2\n        x * 2 + 1\n    else\n        x + 1\na = f(close)\nb = bar_index > 2 ? close * 2 + 1 : close + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p10",
+   "source": "//@version=6\nindicator(\"p10\")\nf(x) =>\n    if bar_index > 2\n        x > open ? x + 1 : open - 1\n    else\n        x\na = f(close)\nb = bar_index > 2 ? (close > open ? close + 1 : open - 1) : close\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p11",
+   "source": "//@version=6\nindicator(\"p11\")\nf(x) =>\n    if bar_index > 2\n        x == close and x > low\n    else\n        false\na = f(close) ? 1 : 0\nb = bar_index > 2 and close > low ? 1 : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p12",
+   "source": "//@version=6\nindicator(\"p12\")\nf(x) =>\n    if bar_index > 2\n        x - x[1]\n    else\n        0.0\na = f(close)\nb = bar_index > 2 ? close - close[1] : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p13",
+   "source": "//@version=6\nindicator(\"p13\")\ntype T\n    float v\nmethod grow(T x) => T.new(x.v + 1)\nmethod get(T x) => x.v\nf(x) => T.new(x[1])\na = f(close).v\nb = close[1]\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p14",
+   "source": "//@version=6\nindicator(\"p14\")\ntype T\n    float v\nmethod grow(T x) => T.new(x.v + 1)\nmethod get(T x) => x.v\nf() => T.new(close[1])\na = f().v\nb = close[1]\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p15",
+   "source": "//@version=6\nindicator(\"p15\")\ntype T\n    float v\nmethod grow(T x) => T.new(x.v + 1)\nmethod get(T x) => x.v\nf(x) => T.new(x[1] + 1)\na = f(close).v\nb = close[1] + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p16",
+   "source": "//@version=6\nindicator(\"p16\")\nf(x) => math.max(x[1], 0)\na = f(close)\nb = nz(close[1])\na := nz(a)\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p17",
+   "source": "//@version=6\nindicator(\"p17\")\nf(x) => bar_index > 2 ? x[1] : x\na = f(close)\nb = bar_index > 2 ? close[1] : close\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p18",
+   "source": "//@version=6\nindicator(\"p18\")\nf(x) => bar_index > 2 ? math.max(x[1], x[2]) : x\na = f(close)\nb = bar_index > 2 ? math.max(close[1], close[2]) : close\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p20",
+   "source": "//@version=6\nindicator(\"p20\")\nf(k) =>\n    q = array.new<float>()\n    q.push(k[1])\n    q.get(0)\na = f(close)\nb = close[1]\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p21",
+   "source": "//@version=6\nindicator(\"p21\")\nf() =>\n    x = barstate.isfirst[1]\n    x ? 1 : 0\na = f()\nb = bar_index == 1 ? 1 : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p22",
+   "source": "//@version=6\nindicator(\"p22\")\nx = barstate.isfirst[1]\na = x ? 1 : 0\nb = bar_index == 1 ? 1 : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p23",
+   "source": "//@version=6\nindicator(\"p23\")\nx = 0.0\nx := switch\n    close > open => open\n    => close\na = x + 1\nb = close > open ? open + 1 : close + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p24",
+   "source": "//@version=6\nindicator(\"p24\")\nx = 0.0\nx := if close > open\n    q = 1\n    open\nelse\n    close\na = ta.sma(x, 2)\nz = close > open ? open : close\nb = ta.sma(z, 2)\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p25",
+   "source": "//@version=6\nindicator(\"p25\")\nx = switch\n    close > open => open\n    => close\na = x + 1\nb = close > open ? open + 1 : close + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p26",
+   "source": "//@version=6\nindicator(\"p26\")\nx = 0.0\nif bar_index > 1\n    x := switch\n        close > open => open\n        => close\na = x + 1\nb = bar_index > 1 ? (close > open ? open + 1 : close + 1) : 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p27",
+   "source": "//@version=6\nindicator(\"p27\")\nf() =>\n    x = 0.0\n    x := if close > open\n        q = 1\n        open\n    else\n        close\n    x * 2\na = f()\nb = close > open ? open * 2 : close * 2\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p28",
+   "source": "//@version=6\nindicator(\"p28\")\nx = 1.0\nx += switch\n    close > open => open\n    => close\na = x\nb = close > open ? open + 1 : close + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p29",
+   "source": "//@version=6\nindicator(\"p29\")\ntype T\n    float v\nmethod grow(T x) => T.new(x.v + 1)\nmethod get(T x) => x.v\nt = T.new(0)\nt.v := switch\n    close > open => open\n    => close\na = t.v + 1\nb = close > open ? open + 1 : close + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p30",
+   "source": "//@version=6\nindicator(\"p30\")\nf(x) => x * 2\ny = switch\n    close > open => open\n    => close\na = f(y)\nb = close > open ? open * 2 : close * 2\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p32",
+   "source": "//@version=6\nindicator(\"p32\")\ntype T\n    float v\nmethod grow(T x) => T.new(x.v + 1)\nmethod get(T x) => x.v\nf() =>\n    o = T.new(close)\n    o.copy().v\na = f()\nb = close\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p33",
+   "source": "//@version=6\nindicator(\"p33\")\ntype T\n    float v\nmethod grow(T x) => T.new(x.v + 1)\nmethod get(T x) => x.v\nf() =>\n    o = T.new(close)\n    o.grow().v\na = f()\nb = close + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p34",
+   "source": "//@version=6\nindicator(\"p34\")\ntype T\n    float v\nmethod grow(T x) => T.new(x.v + 1)\nmethod get(T x) => x.v\nmk(x) => T.new(x)\nf(x) => mk(x).grow().v\na = f(close)\nb = close + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p35",
+   "source": "//@version=6\nindicator(\"p35\")\ntype T\n    float v\nmethod grow(T x) => T.new(x.v + 1)\nmethod get(T x) => x.v\nf() =>\n    q = array.from(T.new(close))\n    q.get(0).v\na = f()\nb = close\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p37",
+   "source": "//@version=6\nindicator(\"p37\")\nx = switch bar_index % 2\n    0 =>\n        var n = 0\n        n += 1\n        n\n    => 0\na = x\nb = bar_index % 2 == 0 ? bar_index / 2 + 1 : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p38",
+   "source": "//@version=6\nindicator(\"p38\")\nx = for i = 0 to 0\n    var n = 0\n    n += 1\n    n\na = x\nb = bar_index + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p39",
+   "source": "//@version=6\nindicator(\"p39\")\nk = 0\nx = while k < 1\n    k += 1\n    var n = 0\n    n += 1\n    n\na = x\nb = bar_index + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p40",
+   "source": "//@version=6\nindicator(\"p40\")\nf() =>\n    switch\n        close > 0 =>\n            var n = 0\n            n += 1\n            n\n        => 0\na = f()\nb = bar_index + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p41",
+   "source": "//@version=6\nindicator(\"p41\")\na = bar_index > 0 ? (timenow[1] > 0 ? 1 : 0) : 1\nb = 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p42",
+   "source": "//@version=6\nindicator(\"p42\")\nx = timeframe.period[1]\na = bar_index > 0 ? (x == timeframe.period ? 1 : 0) : 1\nb = 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p43",
+   "source": "//@version=6\nindicator(\"p43\")\na = bar_index > 0 ? syminfo.mintick[1] : 0\nb = bar_index > 0 ? syminfo.mintick : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p44",
+   "source": "//@version=6\nindicator(\"p44\")\ni = bar_index % 2\nx = syminfo.mintick[i]\na = bar_index > 0 ? x : 0\nb = bar_index > 0 ? syminfo.mintick : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p45",
+   "source": "//@version=6\nindicator(\"p45\")\nk = 5\na = bar_index > 0 ? k[1] : 5\nb = 5\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p46",
+   "source": "//@version=6\nindicator(\"p46\")\ns = 0.0\nfor i = 0 to 2\n    j = i * 2\n    s += j\na = s\nb = 6\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p48",
+   "source": "//@version=6\nindicator(\"p48\")\nv = for i = 0 to 1\n    x = close\n    x + i\na = v\nb = close + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p49",
+   "source": "//@version=6\nindicator(\"p49\")\nv = for i = 0 to 1\n    x = close\n    x[1]\na = v\nb = close[1]\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p50",
+   "source": "//@version=6\nindicator(\"p50\")\nv = if close > 0\n    x = close * 2\n    x[1]\nelse\n    0.0\na = v\nb = close[1] * 2\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p51",
+   "source": "//@version=6\nindicator(\"p51\")\nv = switch\n    close > 0 =>\n        x = close * 2\n        x[1]\n    => 0.0\na = v\nb = close[1] * 2\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p52",
+   "source": "//@version=6\nindicator(\"p52\")\na = request.security(syminfo.tickerid, \"D\", ta.tr)\nb = ta.tr\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p53",
+   "source": "//@version=6\nindicator(\"p53\")\na = request.security(syminfo.tickerid, \"D\", math.pi)\nb = math.pi\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p54",
+   "source": "//@version=6\nindicator(\"p54\")\nf() => ta.tr\na = request.security(syminfo.tickerid, \"D\", f())\nb = ta.tr\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p55",
+   "source": "//@version=6\nindicator(\"p55\")\nx = ta.tr\na = request.security(syminfo.tickerid, \"D\", x)\nb = ta.tr\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p56",
+   "source": "//@version=6\nindicator(\"p56\")\na = request.security(syminfo.tickerid, \"D\", close[1])\nb = close[1]\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p57",
+   "source": "//@version=6\nindicator(\"p57\")\na = request.security(syminfo.tickerid, \"D\", close > open ? close : open)\nb = math.max(close, open)\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p58",
+   "source": "//@version=6\nindicator(\"p58\")\nvar q = array.from(label.new(bar_index, close, \"x\"))\na = q.get(0).get_y()\nvar float f0 = close\nb = f0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p59",
+   "source": "//@version=6\nindicator(\"p59\")\ntype L\n    label l\nvar o = L.new(label.new(bar_index, close, \"x\"))\na = o.l.get_y()\nvar float f0 = close\nb = f0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p63",
+   "source": "//@version=6\nindicator(\"p63\")\ncolor = color.new(color.red, 50)\na = color.t(color)\nb = 50\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p64",
+   "source": "//@version=6\nindicator(\"p64\")\nmethod m(int x) => x * 2\na = (3).m()\nb = 6\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p65",
+   "source": "//@version=6\nindicator(\"p65\")\nmethod m(int x) => x * 2\nk = 3\na = k.m()\nb = 6\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p66",
+   "source": "//@version=6\nindicator(\"p66\")\nfloat x = na\na = x == x ? 1 : 0\nb = 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p67",
+   "source": "//@version=6\nindicator(\"p67\")\nx = close > open ? close : na\na = nz(x, 7)\nb = close > open ? close : 7\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p68",
+   "source": "//@version=6\nindicator(\"p68\")\ng(x) => ta.sma(x, 2)\nf(x) => g(x) + g(x + 1)\na = f(close)\nb = ta.sma(close, 2) * 2 + 1\na := math.round(a, 6)\nb := math.round(b, 6)\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p69",
+   "source": "//@version=6\nindicator(\"p69\")\nf(x) => ta.sma(x, 2)\na = f(ta.tr)\nb = ta.sma(ta.tr, 2)\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p70",
+   "source": "//@version=6\nindicator(\"p70\")\nf() => ta.sma(ta.tr, 2)\na = f()\nb = ta.sma(ta.tr, 2)\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p71",
+   "source": "//@version=6\nindicator(\"p71\")\n[p, q] = switch\n    close > open => [open, 1]\n    => [close, 2]\na = p + 1\nb = math.min(close, open) + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p72",
+   "source": "//@version=6\nindicator(\"p72\")\n[p, q] = if close > open\n    z = 1\n    [open, z]\nelse\n    [close, 2]\na = ta.sma(p, 2)\nz2 = math.min(close, open)\nb = ta.sma(z2, 2)\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p73",
+   "source": "//@version=6\nindicator(\"p73\")\nq = array.new<float>()\ny = switch\n    close > open => open\n    => close\nq.push(y)\na = q.sum()\nb = math.min(close, open)\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p74",
+   "source": "//@version=6\nindicator(\"p74\")\ny = switch\n    close > open => open\n    => close\na = str.length(str.tostring(y))\nb = str.length(str.tostring(math.min(close, open)))\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p75",
+   "source": "//@version=6\nindicator(\"p75\")\ny = switch\n    close > open => open\n    => close\na = math.max(y, 0)\nb = math.min(close, open)\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p76",
+   "source": "//@version=6\nindicator(\"p76\")\nf(n) =>\n    s = 0.0\n    for i = 0 to n\n        s += close\na = f(2)\nb = close * 3\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p77",
+   "source": "//@version=6\nindicator(\"p77\")\nf(x) =>\n    float y = na\n    y := x + 1\na = f(close)\nb = close + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p78",
+   "source": "//@version=6\nindicator(\"p78\")\nf(x) =>\n    if x > 0\n        x\na = f(close)\nb = close\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p79",
+   "source": "//@version=6\nindicator(\"p79\")\nx = close > open ? close : open\ny = x[1]\na = y\nb = (math.max(close, open))[1]\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p80",
+   "source": "//@version=6\nindicator(\"p80\")\nc = close > open\na = c and c[1] ? 1 : 0\nb = close > open and close[1] > open[1] ? 1 : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p81",
+   "source": "//@version=6\nindicator(\"p81\")\nf(c) => c and c[1]\na = f(close > open) ? 1 : 0\nb = close > open and close[1] > open[1] ? 1 : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p82",
+   "source": "//@version=6\nindicator(\"p82\")\ns = 0\nwhile s < 3 and (close > open)[1]\n    s += 1\na = s\nb = close[1] > open[1] ? 3 : 0\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p83",
+   "source": "//@version=6\nindicator(\"p83\")\nvarip x = 0\nx += 1\na = x\nb = bar_index + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p84",
+   "source": "//@version=6\nindicator(\"p84\")\ntype T\n    float v\nmethod grow(T x) => T.new(x.v + 1)\nmethod get(T x) => x.v\nmp = map.new<string, T>()\nmp.put(\"a\", T.new(close))\na = mp.get(\"a\").v\nb = close\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p85",
+   "source": "//@version=6\nindicator(\"p85\")\nmx = matrix.new<float>(1, 1, close)\na = mx.get(0, 0)\nb = close\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p86",
+   "source": "//@version=6\nindicator(\"p86\")\ntype T\n    float v\nmethod grow(T x) => T.new(x.v + 1)\nmethod get(T x) => x.v\nt = request.security(syminfo.tickerid, \"D\", T.new(close))\na = t.v\nb = close\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p87",
+   "source": "//@version=6\nindicator(\"p87\")\nf() =>\n    if close > open\n        close + 1\n    else\n        open + 1\na = request.security(syminfo.tickerid, \"D\", f())\nb = math.max(close, open) + 1\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p88",
+   "source": "//@version=6\nindicator(\"p88\")\nf(x = close) => x * 2\na = f()\nb = close * 2\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p89",
+   "source": "//@version=6\nindicator(\"p89\")\nf(x = close) => x[1]\na = f()\nb = close[1]\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p90",
+   "source": "//@version=6\nindicator(\"p90\")\nf(x) => x[1]\na = f(close) + f(open)\nb = close[1] + open[1]\nplot(a)\nplot(b)\n"
+  },
+  {
+   "name": "p91",
+   "source": "//@version=6\nindicator(\"p91\")\nf(x) => x[1]\na = bar_index % 2 == 0 ? f(close) : 0\nb = bar_index % 2 == 0 ? close[2] : 0\nplot(a)\nplot(b)\n"
+  }
+ ],
+ "values": [
+  {
+   "name": "once",
+   "source": "//@version=6\nindicator(\"once\", overlay=true)\nmk() => label.new(bar_index, high, \"x\")\nvar l = mk()\nvar u = label.new(bar_index, low, \"y\")\nvar xs = array.new<float>(0)\ng(float v) =>\n    xs.push(v)\n    xs.size()\nvar a = g(close)\nplot(label.all.size())\nplot(xs.size())\n",
+   "last": [
+    2,
+    1
+   ]
+  },
+  {
+   "name": "loop-shadow",
+   "source": "//@version=6\nindicator(\"loop-shadow\", overlay=true)\nx = 7.0\nq = array.from(1.0, 2.0)\ns = 0.0\nfor v in q\n    x = v * 2\n    s += x\nplot(x)\nplot(s)\n",
+   "last": [
+    7,
+    6
+   ]
+  },
+  {
+   "name": "defaults",
+   "source": "//@version=6\nindicator(\"defaults\", overlay=true)\nf(x, k = math.pi) => x * k\ng(c = color.red) => c == color.red ? 1 : 0\nh(t = \"ab\") => str.length(t)\nplot(f(2) - 2 * math.pi)\nplot(g())\nplot(h())\n",
+   "last": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "name": "constants-past",
+   "source": "//@version=6\nindicator(\"constants-past\", overlay=true)\nmethod m(int x) => x * 2\nplot((3).m())\ni = 1\nplot(nz(syminfo.mintick[i]) / syminfo.mintick)\nplot(timenow[1] == timenow ? 1 : 0)\n",
+   "last": [
+    6,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "break",
+   "source": "//@version=6\nindicator(\"break\", overlay=true)\nx = for i = 0 to 5\n    t = i * 2\n    if t > 6\n        break\n    t\nf() =>\n    for i = 0 to 5\n        if i % 2 == 1\n            continue\n        i\nplot(x)\nplot(f())\n",
+   "last": [
+    6,
+    4
+   ]
+  },
+  {
+   "name": "loop-without-value",
+   "source": "//@version=6\nindicator(\"loop-without-value\", overlay=true)\nx = for i = 0 to 3\n    if i < 2\n        i + 1\nplot(na(x) ? -1 : x)\n",
+   "last": [
+    -1
+   ]
+  },
+  {
+   "name": "var-first-turn",
+   "source": "//@version=6\nindicator(\"var-first-turn\", overlay=true)\nvar x = if close > 0\n    q = 2.0\n    q + 1\nelse\n    0.0\nvar y = for i = 0 to 3\n    i\nk = 0\nvar w = while k < 3\n    k += 1\n    k\nplot(x)\nplot(y)\nplot(w)\n",
+   "last": [
+    3,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "named",
+   "source": "//@version=6\nindicator(\"named\", overlay=true)\nb = box.new(bar_index, high, bar_index + 1, low)\nb.set_left(left = bar_index - 2)\nbox.set_right(b, right = bar_index + 5)\nbox.set_top(b, top = 99)\nplot(b.get_left() - bar_index)\nplot(b.get_right() - bar_index)\nplot(b.get_top())\nplot(ta.highest(length = 2) - ta.highest(high, 2))\nplot(ta.lowest(length = 2) - ta.lowest(low, 2))\n",
+   "last": [
+    -2,
+    5,
+    99,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "switch-in-turn",
+   "source": "//@version=6\nindicator(\"switch-in-turn\", overlay=true)\nxs = array.new<float>(0)\nvar a = array.new<float>(0), var b = array.new<float>(0)\nf(array<float> z) =>\n    z.push(1)\n    z.size()\nn = 0\nswitch\n    bar_index % 2 == 0 => n := 1\n    f(a) > 0 => n := 2\nm = switch\n    bar_index % 2 == 0 => 1\n    f(b) > 0 => 2\nplot(a.size() - math.floor((bar_index + 1) / 2))\nplot(b.size() - a.size())\n",
+   "last": [
+    0,
+    0
+   ]
+  },
+  {
+   "name": "calls-past",
+   "source": "//@version=6\nindicator(\"calls-past\", overlay=true)\ng = bar_index * 2\nf() => nz(g[1])\nh() => math.max(g[1], 0)\nk() => ta.sma(g[1], 1)\neven = bar_index % 2 == 0\nplot(even ? f() - (bar_index * 2 - 4) : 0)\nplot(even ? h() - (bar_index * 2 - 4) : 0)\nplot(even ? k() - (bar_index * 2 - 4) : 0)\n",
+   "last": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "kept",
+   "source": "//@version=6\nindicator(\"kept\", overlay=true)\nx = if bar_index % 2 == 0\n    q = 4.0\n    q + 1\ny = if bar_index % 2 == 0\n    5.0\nz = if bar_index % 2 == 0\n    \"abc\"\nplot(na(x) ? 1 : 0)\nplot(nz(x[1], -1))\nplot(na(y) ? 1 : 0)\nplot(nz(y * 2, -1))\nplot(str.length(z))\nplot(str.length(z[1]))\n",
+   "last": [
+    0,
+    5,
+    1,
+    -1,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "false",
+   "source": "//@version=6\nindicator(\"false\", overlay=true)\nf() =>\n    if bar_index % 2 == 0\n        close > 0\nb = f()\nc = switch\n    bar_index % 2 == 0 => close > 0\nplot(b ? 1 : b == false ? 0 : 2)\nplot(c ? 1 : c == false ? 0 : 2)\nplot(str.tostring(b) == \"false\" ? 1 : 0)\n",
+   "last": [
+    0,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "var-loop-stops",
+   "source": "//@version=6\nindicator(\"var-loop-stops\", overlay=true)\nvar xs = array.new<float>(0)\nvar ys = array.new<float>(0)\nvar k = 0\nvar w = while k < 3\n    k += 1\n    xs.push(k)\n    k * 10\nvar z = for i = 0 to 4\n    ys.push(i)\n    if i > 1\n        i\nplot(w)\nplot(k)\nplot(xs.size())\nplot(z)\nplot(ys.size())\n",
+   "last": [
+    10,
+    1,
+    1,
+    null,
+    1
+   ]
+  },
+  {
+   "name": "counter-copied",
+   "source": "//@version=6\nindicator(\"counter-copied\", overlay=true)\ns = 0.0\nfor i = 0 to 2\n    j = i\n    s += nz(j[1])\nplot(s)\n",
+   "last": [
+    6
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "name": "na-n1",
+   "source": "//@version=6\nindicator(\"na-n1\", overlay=true)\nf() => [na, close]\n[p, q] = f()\nplot(q)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "3:8"
+   }
+  },
+  {
+   "name": "na-n4",
+   "source": "//@version=6\nindicator(\"na-n4\", overlay=true)\nf() => na\nx = f()\nplot(x)\n",
+   "tradingview": {
+    "error": "CE10096",
+    "at": "3:8"
+   }
+  },
+  {
+   "name": "na-r7",
+   "source": "//@version=6\nindicator(\"na-r7\", overlay=true)\nf() =>\n    if close > open\n        na\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10096",
+    "at": "4:5"
+   }
+  },
+  {
+   "name": "na-n7",
+   "source": "//@version=6\nindicator(\"na-n7\", overlay=true)\n[p, q] = request.security(syminfo.tickerid, \"D\", [na, close])\nplot(q)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "3:2"
+   }
+  },
+  {
+   "name": "na-n8",
+   "source": "//@version=6\nindicator(\"na-n8\", overlay=true)\n[p, q] = switch\n    close > open => [na, 1]\n    => [na, 2]\nplot(q)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "3:2"
+   }
+  },
+  {
+   "name": "na-s1",
+   "source": "//@version=6\nindicator(\"na-s1\", overlay=true)\nf(x) => [x, na]\n[p, q] = f(close)\nplot(p)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "3:9"
+   }
+  },
+  {
+   "name": "na-s2",
+   "source": "//@version=6\nindicator(\"na-s2\", overlay=true)\nf(x) => na\ny = f(1)\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10096",
+    "at": "3:9"
+   }
+  },
+  {
+   "name": "na-s3",
+   "source": "//@version=6\nindicator(\"na-s3\", overlay=true)\nf() =>\n    x = 1\n    [na, na, x]\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "5:5"
+   }
+  },
+  {
+   "name": "na-s4",
+   "source": "//@version=6\nindicator(\"na-s4\", overlay=true)\nf(int x) => [x, na]\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "3:13"
+   }
+  },
+  {
+   "name": "na-r8",
+   "source": "//@version=6\nindicator(\"na-r8\", overlay=true)\nf(x) => [x, na]\nplot(close)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "na-n6",
+   "source": "//@version=6\nindicator(\"na-n6\", overlay=true)\nf() =>\n    if close > open\n        [na, 1]\n    else\n        [1.0, 2]\n[p, q] = f()\nplot(q)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "na-l1",
+   "source": "//@version=6\nindicator(\"na-l1\", overlay=true)\nlabel = label.new(bar_index, high, \"x\")\nplot(label.get_y())\n",
+   "tradingview": {
+    "error": "CE10165",
+    "at": "4:6"
+   }
+  },
+  {
+   "name": "na-l5",
+   "source": "//@version=6\nindicator(\"na-l5\", overlay=true)\nline = line.new(bar_index, close, bar_index, open)\nline.delete()\n",
+   "tradingview": {
+    "error": "CE10165",
+    "at": "4:1"
+   }
+  },
+  {
+   "name": "na-l3",
+   "source": "//@version=6\nindicator(\"na-l3\", overlay=true)\narray = array.from(close, open)\nplot(array.get(0))\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "4:16"
+   }
+  },
+  {
+   "name": "na-l6",
+   "source": "//@version=6\nindicator(\"na-l6\", overlay=true)\nbox = box.new(bar_index, high, bar_index + 1, low)\nbox.set_bgcolor(color.red)\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "4:17"
+   }
+  },
+  {
+   "name": "na-l11",
+   "source": "//@version=6\nindicator(\"na-l11\", overlay=true)\nlabel.set_text(\"zz\")\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "3:16"
+   }
+  },
+  {
+   "name": "na-l12",
+   "source": "//@version=6\nindicator(\"na-l12\", overlay=true)\nplot(array.size())\n",
+   "tradingview": {
+    "error": "CE10165",
+    "at": "3:6"
+   }
+  },
+  {
+   "name": "na-l10",
+   "source": "//@version=6\nindicator(\"na-l10\", overlay=true)\nm = 5\nplot(matrix.get(m, 0, 0))\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "4:17"
+   }
+  },
+  {
+   "name": "na2-c1",
+   "source": "//@version=6\nindicator(\"na2-c1\", overlay=true)\nt = 0.0\nfor i = 0 to 2\n    t += i[1]\nplot(t)\n",
+   "tradingview": {
+    "error": "CE10070",
+    "at": "5:10"
+   }
+  },
+  {
+   "name": "na2-c2",
+   "source": "//@version=6\nindicator(\"na2-c2\", overlay=true)\na = array.from(1.0, 2.0)\ns = 0.0\nfor v in a\n    s += nz(v[1])\nplot(s)\n",
+   "tradingview": {
+    "error": "CE10070",
+    "at": "6:13"
+   }
+  },
+  {
+   "name": "na2-c3",
+   "source": "//@version=6\nindicator(\"na2-c3\", overlay=true)\nx = na\nplot(x)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "3:1"
+   }
+  },
+  {
+   "name": "na2-c4",
+   "source": "//@version=6\nindicator(\"na2-c4\", overlay=true)\nvar x = na\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "3:1"
+   }
+  },
+  {
+   "name": "na2-c5",
+   "source": "//@version=6\nindicator(\"na2-c5\", overlay=true)\nf() =>\n    y = na\n    1\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "4:5"
+   }
+  },
+  {
+   "name": "na2-c6",
+   "source": "//@version=6\nindicator(\"na2-c6\", overlay=true)\nx = close > open ? na : na\nplot(x)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "na2-c7",
+   "source": "//@version=6\nindicator(\"na2-c7\", overlay=true)\n[p, q] = request.security(syminfo.tickerid, \"D\", [close, na])\nplot(p)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "3:5"
+   }
+  },
+  {
+   "name": "na2-c8",
+   "source": "//@version=6\nindicator(\"na2-c8\", overlay=true)\nx = if close > open\n    na\nplot(x)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "3:1"
+   }
+  },
+  {
+   "name": "na2-c9",
+   "source": "//@version=6\nindicator(\"na2-c9\", overlay=true)\nx = nz(na)\nplot(x)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "na2-c10",
+   "source": "//@version=6\nindicator(\"na2-c10\", overlay=true)\nfor [i, v] in array.from(1, 2)\n    y = i[1]\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10070",
+    "at": "4:9"
+   }
+  },
+  {
+   "name": "na2-l19",
+   "source": "//@version=6\nindicator(\"na2-l19\", overlay=true)\nf(int n) =>\n    if n > 1\n        [na, 1]\n    else\n        [na, 2]\n[a, b] = f(1)\nplot(b)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "4:5"
+   }
+  },
+  {
+   "name": "na2-l20",
+   "source": "//@version=6\nindicator(\"na2-l20\", overlay=true)\nf() =>\n    switch\n        close > open => na\n        => na\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10096",
+    "at": "4:5"
+   }
+  },
+  {
+   "name": "na2-l21",
+   "source": "//@version=6\nindicator(\"na2-l21\", overlay=true)\nf() =>\n    x = na\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10097",
+    "at": "4:5"
+   }
+  }
+ ]
+}
