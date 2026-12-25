@@ -1,0 +1,12 @@
+//@version=6
+indicator("成交量與均量", format = format.volume)
+n1 = input.int(5, "短期均量", minval = 1)
+n2 = input.int(20, "長期均量", minval = 1)
+times = input.float(2.0, "爆量倍數（和長期均量比）", minval = 1, step = 0.5)
+average = ta.sma(volume, n2)
+burst = volume >= average[1] * times
+up = close >= close[1]
+plot(volume, "成交量", burst ? color.orange : up ? color.new(color.red, 40) : color.new(color.green, 40), style = plot.style_columns)
+plot(ta.sma(volume, n1), "短期均量", color.yellow)
+plot(average, "長期均量", color.blue, 2)
+alertcondition(burst, "爆量", "成交量達到長期均量的設定倍數")

@@ -13,7 +13,7 @@ import { indexSymbolInfo } from '../pine-index-symbols'
 import { loadPineEventDataset, loadPineSeedBars } from '../pine-events'
 import { footprintSource, type TapeDownload } from '../pine-footprints'
 import type {SessionDate} from '../pine-periods'
-import { PineLibraryDialog, PineSaveBar, initialPineDraft, usePineLibrary } from './PineLibrary'
+import { PineLibraryDialog, PineSaveBar, initialPineDraft, usePineLibrary, type PineLibraryTab } from './PineLibrary'
 import { useConfirm } from './ConfirmDialog'
 import { useTheme } from '../theme'
 import './PineWorkspace.css'
@@ -109,7 +109,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const noteDirty = useCallback((value: boolean) => setDirty(value), [])
   const [ask, confirmDialog] = useConfirm()
   const library = usePineLibrary(draft, setDraft, noteDirty, ask)
-  const [libraryOpen, setLibraryOpen] = useState(false)
+  const [libraryOpen, setLibraryOpen] = useState<PineLibraryTab | null>(null)
   useEffect(() => {
     const change = () => { setFullscreen(!!document.fullscreenElement); chart.current?.resize() }
     document.addEventListener('fullscreenchange', change)
@@ -298,7 +298,8 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
             <button aria-expanded={readoutOpen} aria-controls="pine-data-window" onClick={() => readout.current?.toggle()}>資料視窗</button>
             <button aria-pressed={fullscreen} onClick={() => document.fullscreenElement ? void document.exitFullscreen()
               : void chartFrame.current?.closest('.pine-market')?.requestFullscreen()}>{fullscreen ? '結束全螢幕' : '全螢幕'}</button>
-            <button aria-haspopup="dialog" onClick={() => setLibraryOpen(true)}>我的腳本庫</button>
+            <button aria-haspopup="dialog" onClick={() => setLibraryOpen('templates')}>指標範本</button>
+            <button aria-haspopup="dialog" onClick={() => setLibraryOpen('mine')}>我的腳本庫</button>
             <button aria-expanded={editorOpen} aria-controls="pine-editor" onClick={toggleEditor}>{editorOpen ? '隱藏編輯器' : 'Pine 編輯器'}</button>
             <a className="pine-attribution" href="https://velacharts.dev" target="_blank" rel="noreferrer">圖表由 Vela™ 提供</a>
           </div>
@@ -330,7 +331,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
       </section>
       <aside id="pine-editor" className="pine-editor" hidden={!editorOpen}>
         <div className="pine-editor-title"><h3>Pine 編輯器</h3>
-          <button aria-haspopup="dialog" onClick={() => setLibraryOpen(true)}>我的腳本庫（{library.items.length}）</button>
+          <button aria-haspopup="dialog" onClick={() => setLibraryOpen('mine')}>我的腳本庫（{library.items.length}）</button>
           <button onClick={toggleEditor} aria-controls="pine-editor" aria-expanded={editorOpen}>隱藏</button></div>
         <small id="pine-version-hint">請貼上含 <code>//@version=6</code> 的原稿。Pine v1 至 v5 暫緩支援。</small>
         <PineCodeEditor label="Pine Script 原始碼" describedBy="pine-version-hint" placeholder="貼上台股 TradingView Pine Script v6 原始碼"
@@ -344,7 +345,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
         <button className="primary" disabled={running || !!dataStatus || !draft.source.trim()} onClick={() => void apply()}>
           {running ? '執行中…' : '套用到圖表'}</button>
         {error && <pre className="pine-error" role="alert">{error}</pre>}
-        <PineSaveBar library={library} draft={draft} setDraft={setDraft} onBrowse={() => setLibraryOpen(true)}/>
+        <PineSaveBar library={library} draft={draft} setDraft={setDraft} onBrowse={() => setLibraryOpen('mine')}/>
         {Object.values(runs).flatMap(run => run.warnings.map((warn, i) => <p className="pine-warning" key={run.id + i}>{run.title} · {warn.message}</p>))}
         {Object.entries(tapeDownloads).map(([code, d]) => <p className="pine-warning" key={'tape-' + code}>
           Footprint · {code} 有 {d.days} 個交易日（{d.from}～{d.to}）尚無逐筆成交，已向 FinMind 下載（工作 #{d.job}）。下載期間這些日子的 Footprint 為 na，完成後重新套用即可顯示。</p>)}
@@ -352,7 +353,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
         <footer><a href="/pine-coverage.csv" download>相容性清單</a><a href="/pine-source.tgz" download>本站對應原始碼</a><a href="/pine-licenses/pinets.txt" target="_blank" rel="noreferrer">引擎授權</a></footer>
       </aside>
     </div>
-    {libraryOpen && <PineLibraryDialog library={library} onClose={() => setLibraryOpen(false)} onApply={source => void apply(source, true)}/>}
+    {libraryOpen && <PineLibraryDialog library={library} start={libraryOpen} ready={!running && !dataStatus} onClose={() => setLibraryOpen(null)} onApply={source => void apply(source, true)}/>}
     {confirmDialog}
   </dialog>
 }

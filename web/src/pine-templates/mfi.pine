@@ -1,0 +1,8 @@
+//@version=6
+indicator("資金流量指標（MFI）", precision = 2)
+length = input.int(14, "期數", minval = 1)
+mfi = ta.mfi(hlc3, length)
+plot(mfi, "資金流量", mfi >= 80 ? color.red : mfi <= 20 ? color.green : color.blue, 2)
+top = hline(80, "過熱", color.red)
+bottom = hline(20, "過冷", color.green)
+fill(top, bottom, color.new(color.gray, 92))

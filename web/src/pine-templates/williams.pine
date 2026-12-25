@@ -1,0 +1,7 @@
+//@version=6
+indicator("威廉指標", precision = 2)
+length = input.int(14, "期數", minval = 1)
+plot(ta.wpr(length), "威廉指標", color.purple, 2)
+top = hline(-20, "超買", color.red)
+bottom = hline(-80, "超賣", color.green)
+fill(top, bottom, color.new(color.gray, 92))

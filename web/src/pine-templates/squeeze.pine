@@ -1,0 +1,14 @@
+//@version=6
+indicator("布林帶寬與壓縮", format = format.percent, precision = 2)
+length = input.int(20, "布林期數", minval = 1)
+multiplier = input.float(2.0, "標準差倍數", minval = 0.1, step = 0.1)
+lookback = input.int(120, "和過去幾根比較", minval = 10)
+[middle, upper, lower] = ta.bb(close, length, multiplier)
+width = (upper - lower) / middle * 100
+// 帶寬是過去一段時間的最低水準，稱為壓縮。
+narrowest = ta.lowest(width, lookback)
+squeezed = width <= narrowest * 1.1
+plot(width, "帶寬", squeezed ? color.orange : color.blue, 2)
+plot(narrowest, "期間最窄", color.gray)
+bgcolor(squeezed ? color.new(color.orange, 85) : na, title = "壓縮中")
+alertcondition(squeezed and not squeezed[1], "進入壓縮", "布林帶寬縮到近期最窄")

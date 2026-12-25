@@ -1,0 +1,10 @@
+//@version=6
+indicator("樞軸點（今日支撐與壓力）", overlay = true)
+period = input.timeframe("D", "用哪個週期的前一根計算", options = ["D", "W", "M"])
+[h, l, c] = request.security(syminfo.tickerid, period, [high[1], low[1], close[1]], lookahead = barmerge.lookahead_on)
+pivot = (h + l + c) / 3
+plot(pivot, "樞軸點", color.orange, 2, plot.style_stepline)
+plot(pivot * 2 - l, "壓力一", color.red, 1, plot.style_stepline)
+plot(pivot + h - l, "壓力二", color.new(color.red, 40), 1, plot.style_stepline)
+plot(pivot * 2 - h, "支撐一", color.green, 1, plot.style_stepline)
+plot(pivot - h + l, "支撐二", color.new(color.green, 40), 1, plot.style_stepline)

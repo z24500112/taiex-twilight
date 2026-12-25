@@ -1,0 +1,32 @@
+//@version=6
+indicator("RSI 背離", precision = 2)
+length = input.int(14, "RSI 期數", minval = 1)
+side = input.int(5, "轉折左右各看幾根", minval = 1)
+farthest = input.int(60, "兩個轉折最多相隔幾根", minval = 5)
+rsi = ta.rsi(close, length)
+plot(rsi, "RSI", color.purple, 2)
+hline(70, "超買", color.red)
+hline(30, "超賣", color.green)
+// 轉折要等右邊幾根走完才能確定，所以標示會晚幾根出現。
+low1 = ta.pivotlow(rsi, side, side)
+high1 = ta.pivothigh(rsi, side, side)
+var float lastLow = na
+var float lastLowPrice = na
+var int lastLowBar = na
+var float lastHigh = na
+var float lastHighPrice = na
+var int lastHighBar = na
+if not na(low1)
+    if not na(lastLow) and bar_index - side - lastLowBar <= farthest and low[side] < lastLowPrice and low1 > lastLow
+        line.new(lastLowBar, lastLow, bar_index - side, low1, color = color.red, width = 2)
+        label.new(bar_index - side, low1, "底背離", style = label.style_label_up, color = color.red, textcolor = color.white, size = size.small)
+    lastLow := low1
+    lastLowPrice := low[side]
+    lastLowBar := bar_index - side
+if not na(high1)
+    if not na(lastHigh) and bar_index - side - lastHighBar <= farthest and high[side] > lastHighPrice and high1 < lastHigh
+        line.new(lastHighBar, lastHigh, bar_index - side, high1, color = color.green, width = 2)
+        label.new(bar_index - side, high1, "頂背離", style = label.style_label_down, color = color.green, textcolor = color.white, size = size.small)
+    lastHigh := high1
+    lastHighPrice := high[side]
+    lastHighBar := bar_index - side

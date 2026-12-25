@@ -1,0 +1,22 @@
+//@version=6
+indicator("常見 K 線型態", overlay = true)
+showEngulfing = input.bool(true, "吞噬")
+showHammer = input.bool(true, "錘子與流星")
+showDoji = input.bool(false, "十字線")
+body = math.abs(close - open)
+length = high - low
+upperShadow = high - math.max(open, close)
+lowerShadow = math.min(open, close) - low
+average = ta.sma(body, 14)
+falling = close[1] < ta.sma(close, 10)[1]
+rising = close[1] > ta.sma(close, 10)[1]
+bullEngulfing = showEngulfing and falling and close[1] < open[1] and close > open and close >= open[1] and open <= close[1] and body > average
+bearEngulfing = showEngulfing and rising and close[1] > open[1] and close < open and close <= open[1] and open >= close[1] and body > average
+hammer = showHammer and falling and length > 0 and lowerShadow >= body * 2 and upperShadow <= length * 0.15 and body > 0
+star = showHammer and rising and length > 0 and upperShadow >= body * 2 and lowerShadow <= length * 0.15 and body > 0
+doji = showDoji and length > 0 and body <= length * 0.1
+plotshape(bullEngulfing, "多頭吞噬", shape.labelup, location.belowbar, color.red, text = "多頭吞噬", textcolor = color.white, size = size.tiny)
+plotshape(bearEngulfing, "空頭吞噬", shape.labeldown, location.abovebar, color.green, text = "空頭吞噬", textcolor = color.white, size = size.tiny)
+plotshape(hammer, "錘子", shape.labelup, location.belowbar, color.orange, text = "錘子", textcolor = color.white, size = size.tiny)
+plotshape(star, "流星", shape.labeldown, location.abovebar, color.blue, text = "流星", textcolor = color.white, size = size.tiny)
+plotshape(doji, "十字線", shape.cross, location.abovebar, color.gray, size = size.tiny)

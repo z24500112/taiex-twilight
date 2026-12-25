@@ -1,0 +1,9 @@
+//@version=6
+indicator("大週期均線", overlay = true)
+period = input.timeframe("W", "均線的週期", options = ["60", "D", "W", "M"])
+n1 = input.int(5, "短均線", minval = 1)
+n2 = input.int(20, "長均線", minval = 1)
+// 只用已經走完的大週期 K 棒，畫出來的線之後不會再變。
+[fast, slow] = request.security(syminfo.tickerid, period, [ta.sma(close, n1)[1], ta.sma(close, n2)[1]], lookahead = barmerge.lookahead_on)
+plot(fast, "短均線", color.orange, 2, plot.style_stepline)
+plot(slow, "長均線", color.blue, 2, plot.style_stepline)

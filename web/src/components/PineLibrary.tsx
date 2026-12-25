@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
 import { useResource } from './DataHooks'
 import type { ConfirmRequest } from './ConfirmDialog'
+import { PineTemplates } from './PineTemplates'
+import type { PineTemplate } from '../pine-templates'
+import { pineTemplates } from '../pine-templates'
 
 export interface PineDraft {
   name: string
@@ -114,23 +117,41 @@ export function usePineLibrary(draft: PineDraft, setDraft: (draft: PineDraft) =>
     return id
   }
 
-  return { saved, busy, message, dirty, renamed, items: list.data?.items ?? [], loading: list.loading, error: list.error, open, save, remove, share, copyShared }
+  /** Keeps a copy of a ready indicator in the library; resolves to its id. */
+  async function copyTemplate(template: PineTemplate, source: string): Promise<number | undefined> {
+    let id: number | undefined
+    await action(async signal => {
+      const copied = await api<{ id: number }>('/pine-scripts', { method: 'POST', signal, body: JSON.stringify({ name: template.name, source, import_path: '' }) })
+      id = copied.id
+      setMessage('已複製「' + template.name + '」到我的腳本庫')
+      void list.reload()
+    })
+    return id
+  }
+
+  return { saved, busy, message, dirty, renamed, items: list.data?.items ?? [], loading: list.loading, error: list.error, open, save, remove, share, copyShared, copyTemplate }
 }
 
 export type PineLibraryState = ReturnType<typeof usePineLibrary>
 
 const stamp = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
 
+export type PineLibraryTab = 'templates' | 'mine' | 'shared'
+
 /** The lightbox listing every saved script by name, as TradingView's「開啟腳本」. */
-export function PineLibraryDialog({ library, onClose, onApply }: {
+export function PineLibraryDialog({ library, start, ready, onClose, onApply }: {
   library: PineLibraryState
+  /** The page it opens on. */
+  start: PineLibraryTab
+  /** The chart can take a script now. */
+  ready: boolean
   onClose: () => void
   onApply: (source: string) => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const [query, setQuery] = useState('')
-  // 我的腳本, or 他人分享: what other members share.
-  const [tab, setTab] = useState<'mine' | 'shared'>('mine')
+  // 指標範本, 我的腳本, or 他人分享: what other members share.
+  const [tab, setTab] = useState<PineLibraryTab>(start)
   const shared = useResource<{ items: SharedScript[] }>(tab === 'shared' ? '/shared/pine-scripts' : null)
   const [viewing, setViewing] = useState<{ id: number; source?: string; error?: string } | null>(null)
   useEffect(() => {
@@ -162,6 +183,10 @@ export function PineLibraryDialog({ library, onClose, onApply }: {
     if (id) await open(id)
     else void shared.reload()
   }
+  async function keep(template: PineTemplate, source: string) {
+    const id = await library.copyTemplate(template, source)
+    if (id) await open(id)
+  }
   async function open(id: number | null, apply = false) {
     const source = await library.open(id)
     if (source === undefined) return
@@ -171,18 +196,21 @@ export function PineLibraryDialog({ library, onClose, onApply }: {
   return <dialog ref={ref} className="pine-library-dialog" aria-labelledby="pine-library-title"
     onCancel={e => { e.preventDefault(); onClose() }} onKeyDown={e => { if (e.key === 'Escape') e.stopPropagation() }}>
     <header>
-      <h2 id="pine-library-title">{tab === 'mine' ? <>我的腳本庫<span>{library.items.length} 份</span></> : <>他人分享的腳本{shared.data && <span>{sharedItems.length} 份</span>}</>}</h2>
+      <h2 id="pine-library-title">{tab === 'templates' ? <>指標範本<span>{pineTemplates.length} 個</span></> : tab === 'mine' ? <>我的腳本庫<span>{library.items.length} 份</span></> : <>他人分享的腳本{shared.data && <span>{sharedItems.length} 份</span>}</>}</h2>
       <button onClick={onClose}>關閉</button>
     </header>
     <div className="pine-library-tabs" role="tablist" aria-label="腳本來源">
+      <button role="tab" aria-selected={tab === 'templates'} className={tab === 'templates' ? 'active' : ''} onClick={() => setTab('templates')}>指標範本</button>
       <button role="tab" aria-selected={tab === 'mine'} className={tab === 'mine' ? 'active' : ''} onClick={() => setTab('mine')}>我的腳本</button>
       <button role="tab" aria-selected={tab === 'shared'} className={tab === 'shared' ? 'active' : ''} onClick={() => { setTab('shared'); void shared.reload() }}>他人分享</button>
     </div>
     <div className="pine-library-tools">
-      <input type="search" aria-label="搜尋腳本名稱" placeholder="搜尋腳本名稱或匯入路徑" value={query}
+      <input type="search" aria-label={tab === 'templates' ? '搜尋範本' : '搜尋腳本名稱'} placeholder={tab === 'templates' ? '搜尋範本，例如 均線、KD、支撐' : '搜尋腳本名稱或匯入路徑'} value={query}
         onChange={e => setQuery(e.target.value)} autoFocus={library.items.length > 6}/>
       {tab === 'mine' && <button disabled={library.busy} onClick={() => void open(null)}>＋ 新腳本</button>}
     </div>
+    {tab === 'templates' && <PineTemplates query={query} busy={library.busy} ready={ready} onCopy={(template, source) => void keep(template, source)}
+      onApply={(_, source) => { onApply(source); onClose() }}/>}
     {tab === 'shared' && <fieldset className="pine-library-list" aria-label="他人分享的腳本" disabled={library.busy}>
       <p className="pine-library-note">其他會員開啟分享的腳本。複製到我的腳本庫後就能修改、套用到圖表；之後原分享者修改或取消分享，都不影響你的那一份。</p>
       {shared.loading && !shared.data && <p>讀取中…</p>}
@@ -210,7 +238,7 @@ export function PineLibraryDialog({ library, onClose, onApply }: {
     {tab === 'mine' && <fieldset className="pine-library-list" disabled={library.busy}>
       <legend className="pine-library-hidden">已儲存的腳本</legend>
       {library.loading && !library.items.length && <p>讀取中…</p>}
-      {!library.loading && !library.items.length && <p className="pine-library-empty">還沒有儲存的腳本。在編輯器寫好腳本後，按「儲存為新腳本」就會出現在這裡。</p>}
+      {!library.loading && !library.items.length && <p className="pine-library-empty">還沒有儲存的腳本。不會寫程式可以先到「指標範本」挑一個；自己寫的腳本，按編輯器下方的「儲存為新腳本」就會出現在這裡。</p>}
       {library.items.length > 0 && !shown.length && <p className="pine-library-empty">沒有符合「{query}」的腳本。</p>}
       {shown.length > 0 && <ul>{shown.map(item => {
         const current = library.saved?.id === item.id

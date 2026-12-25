@@ -1,0 +1,6 @@
+//@version=6
+indicator("平均真實波幅", precision = 2)
+length = input.int(14, "期數", minval = 1)
+asPercent = input.bool(true, "用股價的百分比顯示")
+atr = ta.atr(length)
+plot(asPercent ? atr / close * 100 : atr, "平均波幅", color.maroon, 2)

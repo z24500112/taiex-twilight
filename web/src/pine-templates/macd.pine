@@ -1,0 +1,14 @@
+//@version=6
+indicator("MACD")
+fastLength = input.int(12, "快線期數", minval = 1)
+slowLength = input.int(26, "慢線期數", minval = 1)
+signalLength = input.int(9, "訊號線期數", minval = 1)
+[dif, signal, histogram] = ta.macd(close, fastLength, slowLength, signalLength)
+growing = histogram >= histogram[1]
+shade = histogram >= 0 ? (growing ? color.red : color.new(color.red, 55)) : (growing ? color.new(color.green, 55) : color.green)
+plot(histogram, "柱狀體", shade, style = plot.style_columns)
+plot(dif, "快線（DIF）", color.orange, 2)
+plot(signal, "慢線（訊號線）", color.blue, 2)
+hline(0, "零軸", color.gray)
+alertcondition(ta.crossover(dif, signal), "MACD 黃金交叉", "快線由下往上穿過慢線")
+alertcondition(ta.crossunder(dif, signal), "MACD 死亡交叉", "快線由上往下穿過慢線")

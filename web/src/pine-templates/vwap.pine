@@ -1,0 +1,9 @@
+//@version=6
+indicator("成交量加權均價", overlay = true)
+anchor = input.string("每日", "從何時重新計算", options = ["每日", "每週", "每月"])
+start = timeframe.change(anchor == "每日" ? "D" : anchor == "每週" ? "W" : "M")
+price = ta.vwap(hlc3, start)
+plot(price, "加權均價", start ? na : color.purple, 2)
+// 日線的「每日」每根都重新計算，只會等於當天的均價，請改用分鐘線或每週、每月。
+if barstate.islast and timeframe.isdaily and anchor == "每日"
+    label.new(bar_index, high, "日線請改選每週或每月", style = label.style_label_down, color = color.gray, textcolor = color.white)

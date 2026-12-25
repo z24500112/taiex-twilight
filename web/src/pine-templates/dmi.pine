@@ -1,0 +1,9 @@
+//@version=6
+indicator("趨勢強度（DMI 與 ADX）")
+length = input.int(14, "DI 期數", minval = 1)
+smoothing = input.int(14, "ADX 平滑", minval = 1, maxval = 50)
+[plus, minus, adx] = ta.dmi(length, smoothing)
+plot(plus, "+DI（買方）", color.red)
+plot(minus, "-DI（賣方）", color.green)
+plot(adx, "ADX（強度）", color.orange, 2)
+hline(25, "趨勢門檻", color.gray)

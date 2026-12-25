@@ -140,6 +140,20 @@
 .pine-library-tabs button.active { border-color:var(--accent); color:var(--accent); }
 .pine-library-note { margin:0 0 10px; color:#8fa5bd; font-size:12px; line-height:1.6; }
 .pine-library-shared { color:var(--accent); }
+.pine-template-groups { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+.pine-template-groups button { padding:6px 12px; border-radius:16px; font-size:12px; }
+.pine-template-groups button.active { border-color:var(--accent); color:var(--accent); }
+.pine-template-groups small { margin-left:6px; color:#8fa5bd; font-size:11px; }
+.pine-library-list ul.pine-template-list { margin-bottom:14px; }
+.pine-library-list .pine-template-list li { display:block; padding:12px 14px; }
+.pine-template-head { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
+.pine-template-head b { font-size:15px; }
+.pine-template-head small { color:#8fa5bd; font-size:12px; }
+.pine-template-list p { margin:6px 0 0; color:inherit; font-size:13px; line-height:1.7; }
+.pine-template-list strong { font-weight:600; }
+.pine-template-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.pine-template-actions button { padding:6px 12px; font-size:12px; }
+.pine-template-list .pine-library-source { margin-top:10px; }
 .pine-library-list li.pine-library-shared-row { flex-direction:column; align-items:stretch; }
 .pine-library-shared-main { display:flex; align-items:center; gap:12px; min-width:0; }
 .pine-library-shared-main .pine-library-name { cursor:default; }
@@ -182,4 +196,5 @@
 :root[data-theme="light"] .pine-library-list li[aria-current] { border-color:var(--accent); background:#fbf7ee; }
 :root[data-theme="light"] .pine-library-name small { color:var(--muted); }
 :root[data-theme="light"] .pine-library-note { color:var(--muted); }
+:root[data-theme="light"] .pine-template-groups small, :root[data-theme="light"] .pine-template-head small { color:var(--muted); }
 :root[data-theme="light"] .pine-library-source { border-color:var(--line); background:#f7f9fc; color:#1c1f24; }
