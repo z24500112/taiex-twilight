@@ -105,6 +105,8 @@ type Delivery struct {
 	Kinds []string `json:"-"`
 	// Only, when set, is the one Telegram or Discord channel it goes to.
 	Only int64 `json:"-"`
+	// OnlyBrowser, when set, is the one browser it goes to.
+	OnlyBrowser int64 `json:"-"`
 	// Task is the finished task it tells about (任務完成通知).
 	Task *TaskRef `json:"task,omitempty"`
 	// File makes the file a Telegram or Discord message brings; it is only
@@ -183,7 +185,7 @@ func Deliver(ctx context.Context, s *store.Store, sender *webpush.Sender, messen
 	if !browsers || sender == nil {
 		browserOnly = " AND false"
 	}
-	rows, err := s.DB.Query(ctx, `SELECT id,endpoint,p256dh,auth,label FROM notify_subscriptions WHERE user_id=$1 AND disabled_at IS NULL`+browserOnly+` ORDER BY id`, d.UserID)
+	rows, err := s.DB.Query(ctx, `SELECT id,endpoint,p256dh,auth,label FROM notify_subscriptions WHERE user_id=$1 AND disabled_at IS NULL AND stopped_at IS NULL AND ($2=0 OR id=$2)`+browserOnly+` ORDER BY id`, d.UserID, d.OnlyBrowser)
 	if err != nil {
 		return d, err
 	}

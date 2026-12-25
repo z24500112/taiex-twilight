@@ -10,7 +10,7 @@ test('member navigation places My Tasks in research and hides management entries
  const items = groups.flatMap(group => group.items)
  assert.equal(items.find(item => item.id === 'data').label, '我的任務')
  assert.equal(items.filter(item => item.id === 'data').length, 1)
- assert.equal(items.some(item => ['members', 'settings', 'margin-levels'].includes(item.id)), false)
+ assert.equal(items.some(item => ['members', 'notify-admin', 'settings', 'margin-levels'].includes(item.id)), false)
  assert.equal(groups.find(group => group.id === 'afterhours').items.at(-1).id, 'data')
 })
 
@@ -28,7 +28,7 @@ test('參數設定 is its own group above 管理與設定: Excel 分析規則 fo
  const admin = navigationForCapabilities({ manage_data: true, manage_members: true, manage_sources: true, manage_rules: true })
  assert.deepEqual(admin.map(group => group.label), ['盤中即時', '當沖', '盤後研究', '參數設定', '管理與設定'])
  assert.deepEqual(admin.find(group => group.id === 'parameters').items.map(item => item.label), ['Excel 分析規則', '融資比例設定'])
- assert.deepEqual(admin.find(group => group.id === 'management').items.map(item => item.label), ['資料中心', '會員管理', '設定'])
+ assert.deepEqual(admin.find(group => group.id === 'management').items.map(item => item.label), ['資料中心', '會員管理', '通知管理', '設定'])
  // 2026-12-15: Excel 分析規則 moved from 盤後研究 into 參數設定.
  assert.equal(admin.find(group => group.id === 'afterhours').items.some(item => item.id === 'rules'), false)
  // Without the rules capability the group keeps Excel 分析規則 alone.

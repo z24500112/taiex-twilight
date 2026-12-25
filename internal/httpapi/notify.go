@@ -251,7 +251,7 @@ func (s *Server) notifyKey(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) notifySubscriptions(w http.ResponseWriter, r *http.Request) {
 	items, err := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',id,'endpoint',endpoint,'label',label,'created_at',created_at,'updated_at',updated_at,
-		'last_success_at',last_success_at,'failures',failures,'last_error',last_error,'disabled_at',disabled_at) FROM notify_subscriptions WHERE user_id=$1 ORDER BY id`, user(r).ID)
+		'last_success_at',last_success_at,'failures',failures,'last_error',last_error,'disabled_at',COALESCE(stopped_at,disabled_at),'stopped',stopped_at IS NOT NULL) FROM notify_subscriptions WHERE user_id=$1 ORDER BY id`, user(r).ID)
 	if err != nil {
 		s.dbError(w, err)
 		return
@@ -298,10 +298,15 @@ func (s *Server) notifySubscribe(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var id int64
+	var stopped bool
 	// A browser another member registered before now belongs to whoever signed in on it last.
+	// One an administrator stopped stays stopped while it is the same member's.
 	if err = tx.QueryRow(ctx, `INSERT INTO notify_subscriptions(user_id,endpoint,p256dh,auth,label) VALUES($1,$2,$3,$4,$5)
 		ON CONFLICT (endpoint) DO UPDATE SET user_id=excluded.user_id,p256dh=excluded.p256dh,auth=excluded.auth,label=excluded.label,
-		updated_at=now(),failures=0,last_error='',disabled_at=NULL RETURNING id`, u.ID, in.Endpoint, in.P256dh, in.Auth, in.Label).Scan(&id); err != nil {
+		updated_at=now(),failures=0,last_error='',disabled_at=NULL,
+		stopped_at=CASE WHEN notify_subscriptions.user_id=excluded.user_id THEN notify_subscriptions.stopped_at END,
+		stopped_by=CASE WHEN notify_subscriptions.user_id=excluded.user_id THEN notify_subscriptions.stopped_by END
+		RETURNING id,stopped_at IS NOT NULL`, u.ID, in.Endpoint, in.P256dh, in.Auth, in.Label).Scan(&id, &stopped); err != nil {
 		s.dbError(w, err)
 		return
 	}
@@ -309,7 +314,7 @@ func (s *Server) notifySubscribe(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, err)
 		return
 	}
-	write(w, 201, map[string]any{"id": id})
+	write(w, 201, map[string]any{"id": id, "stopped": stopped})
 }
 
 func (s *Server) notifyUnsubscribe(w http.ResponseWriter, r *http.Request) {
@@ -329,7 +334,7 @@ func (s *Server) notifyUnsubscribe(w http.ResponseWriter, r *http.Request) {
 func (s *Server) notifyTest(w http.ResponseWriter, r *http.Request) {
 	ctx, u := r.Context(), user(r)
 	var devices int
-	if err := s.S.DB.QueryRow(ctx, `SELECT count(*) FROM notify_subscriptions WHERE user_id=$1 AND disabled_at IS NULL`, u.ID).Scan(&devices); err != nil {
+	if err := s.S.DB.QueryRow(ctx, `SELECT count(*) FROM notify_subscriptions WHERE user_id=$1 AND disabled_at IS NULL AND stopped_at IS NULL`, u.ID).Scan(&devices); err != nil {
 		s.dbError(w, err)
 		return
 	}
