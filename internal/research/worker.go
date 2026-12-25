@@ -8,6 +8,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"log"
 	"math"
+	"sort"
 	"time"
 	"twstock/internal/jobs"
 	"twstock/internal/store"
@@ -43,6 +44,9 @@ func (w Worker) Run(ctx context.Context) error {
 		return e
 	}
 	for ctx.Err() == nil {
+		if e = w.nextOfBatches(ctx); e != nil && ctx.Err() == nil {
+			log.Printf("backtest comparisons: %v", e)
+		}
 		var jid, rid int64
 		e = w.S.DB.QueryRow(ctx, `UPDATE jobs SET state='running',updated_at=now() WHERE id=(SELECT id FROM jobs WHERE kind='backtest' AND state IN ('queued','waiting') AND next_run<=now() ORDER BY id FOR UPDATE SKIP LOCKED LIMIT 1) RETURNING id,(params->>'run_id')::bigint`).Scan(&jid, &rid)
 		if e == nil {
@@ -243,11 +247,7 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 	// riskBars bars: the steps hand them its recent bars (history).
 	riskBars := 0
 	if p.ExitConditions {
-		for _, set := range d.ConditionSets() {
-			for _, rc := range set.positionConditions() {
-				riskBars = max(riskBars, conditionWindow(d, rc.Condition)+2)
-			}
-		}
+		riskBars = positionBars(d, d.ConditionSets())
 	}
 	history := map[string][]Bar{}
 	days, e := w.S.JSON(ctx, `SELECT jsonb_build_object('date',date) FROM (SELECT DISTINCT date FROM backtest_bars WHERE run_id=$1 AND kind='daily')d ORDER BY date`, rid)
@@ -305,7 +305,7 @@ func (w Worker) step(ctx context.Context, jid, rid int64) error {
 			inputs[symbol] = in
 		}
 		if riskBars > 0 {
-			for symbol := range p.Positions {
+			for symbol := range p.readsBack(inputs) {
 				if _, ok := history[symbol]; !ok {
 					if history[symbol], e = w.recentBars(ctx, rid, symbol, date, riskBars); e != nil {
 						return e
@@ -439,10 +439,48 @@ func (w Worker) complete(ctx context.Context, jid, rid int64, d Definition, p Po
 	return nil
 }
 
+// positionBars is how many bars the sets' position conditions read back, none
+// without one.
+func positionBars(d Definition, sets []ResolvedSet) int {
+	n := 0
+	for _, set := range sets {
+		for _, rc := range set.positionConditions() {
+			n = max(n, conditionWindow(d, rc.Condition)+2)
+		}
+	}
+	return n
+}
+
+// readsBack are the stocks whose position conditions the day may judge: those
+// held, and those it may buy, by an order of the day before or at a time of
+// the day, whose conditions its close already judges.
+func (p *Portfolio) readsBack(inputs map[string]Input) map[string]bool {
+	out := map[string]bool{}
+	for symbol := range p.Positions {
+		out[symbol] = true
+	}
+	for symbol, o := range p.Pending {
+		if !o.Sell {
+			out[symbol] = true
+		}
+	}
+	for symbol, in := range inputs {
+		for _, b := range in.Daily {
+			for _, r := range b.Timed {
+				if r.Kind == "entry" && r.Result != nil && r.Result.Result != nil && *r.Result.Result {
+					out[symbol] = true
+				}
+			}
+		}
+	}
+	return out
+}
+
 // recentBars are a stock's last n daily bars of the snapshot before date,
+// those from before the backtest's first day (kind before) among them,
 // oldest first.
 func (w Worker) recentBars(ctx context.Context, rid int64, symbol, date string, n int) ([]Bar, error) {
-	rows, err := w.S.JSON(ctx, `SELECT payload FROM (SELECT date,payload FROM backtest_bars WHERE run_id=$1 AND symbol=$2 AND kind='daily' AND date<$3::date ORDER BY date DESC LIMIT $4) x ORDER BY date`, rid, symbol, date, n)
+	rows, err := w.S.JSON(ctx, `SELECT jsonb_build_object('payload',payload) FROM (SELECT date,payload FROM backtest_bars WHERE run_id=$1 AND symbol=$2 AND kind IN ('daily','before') AND date<$3::date ORDER BY date DESC LIMIT $4) x ORDER BY date`, rid, symbol, date, n)
 	if err != nil {
 		return nil, err
 	}
@@ -527,11 +565,22 @@ func snapshotRows(ctx context.Context, s *store.Store, rid int64, d Definition, 
 		}
 	}
 	listing := newListings(version) && listedAt(inst.Listed, in.Daily)
+	// The position conditions of the first days read back past the start.
+	back := 0
+	if recentBars(version) {
+		back = positionBars(d, sets)
+	}
 	data := [][]any{}
 	add := func(kind string, bars []Bar, calculate bool) {
+		first := sort.Search(len(bars), func(i int) bool { return bars[i].Date >= start })
 		for i, b := range bars {
-			if b.Date < start || b.Date > end {
+			before := b.Date < start
+			if before && (kind != "daily" || i < first-back) || b.Date > end {
 				continue
+			}
+			row, calculate := kind, calculate && !before
+			if before {
+				row = "before"
 			}
 			if calculate {
 				en, ex := Evaluate(d.Entry, bars, i), Evaluate(d.Exit, bars, i)
@@ -607,7 +656,7 @@ func snapshotRows(ctx context.Context, s *store.Store, rid int64, d Definition, 
 				b.FieldInfo = nil
 			}
 			payload, _ := json.Marshal(b)
-			data = append(data, []any{rid, b.Symbol, kind, b.Date, b.Key, payload})
+			data = append(data, []any{rid, b.Symbol, row, b.Date, b.Key, payload})
 		}
 	}
 	add("daily", in.Daily, d.Type != "intraday")

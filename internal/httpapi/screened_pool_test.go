@@ -164,6 +164,8 @@ func TestScreenedPoolBacktest(t *testing.T) {
 		t.Fatal("the day's list", day, list)
 	}
 	t.Logf("%d days selected on, %d purchases, pool %v", len(page), bought, pool["average"])
+
+	comboBacktests(t, f, d, sid, rid, start, end)
 }
 
 // Publishing a linked strategy: a watchlist scope is fixed into the stocks

@@ -193,7 +193,8 @@ const jobOwnerInfo = `jsonb_build_object(
   WHEN 'screening' THEN (SELECT jsonb_build_object('date',r.date,'start',r.range_start,'end',r.range_end,
     'symbols',CASE WHEN jsonb_typeof(r.definition->'symbols')='array' THEN jsonb_array_length(r.definition->'symbols') END)
     FROM screening_runs r WHERE r.job_id=j.id ORDER BY r.id DESC LIMIT 1)
-  WHEN 'backtest' THEN (SELECT jsonb_build_object('strategy',st.name,'version',v.version,'start',b.start_date,'end',b.end_date)
+  WHEN 'backtest' THEN (SELECT jsonb_build_object('strategy',st.name,'version',v.version,'combo',v.definition->'combo'->>'name','start',b.start_date,'end',b.end_date,
+    'place',(SELECT i.place FROM backtest_batch_items i WHERE i.run_id=b.id),'of',(SELECT count(*) FROM backtest_batch_items i JOIN backtest_batch_items k ON k.batch_id=i.batch_id WHERE i.run_id=b.id))
     FROM backtests b JOIN strategy_versions v ON v.id=b.version_id JOIN strategies st ON st.id=v.strategy_id
     WHERE b.job_id=j.id ORDER BY b.id DESC LIMIT 1)
  END)`

@@ -17,7 +17,7 @@ const logical:Record<string,string>={'&&':'and','||':'or'}
 const order:Qualified['qual'][]=['const','input','simple','series']
 const comparison=new Set(['<','<=','>','>=','==','!=','===','!=='])
 const emptyBranch=(node:Node|undefined)=>!node||node.type==='Literal'&&node.value===null
-const missingOverloads:Record<string,{argument:string;expected:string}>={
+export const missingOverloads:Record<string,{argument:string;expected:string}>={
   na:{argument:'x',expected:'simple float'},
   nz:{argument:'source',expected:'simple int'},
   fixnan:{argument:'source',expected:'series float'},

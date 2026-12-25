@@ -105,6 +105,7 @@ const percent = v => (v > 0 ? '+' : '') + (v * 100).toLocaleString('zh-TW', {min
     } else await result.getByText('沒有未成交或診斷紀錄。').waitFor()
 
     // Two runs side by side: the comparison carries the benchmark.
+    await page.getByRole('button', exact('返回回測紀錄')).click()
     await page.getByRole('checkbox', {name: `比較回測${run.id}`}).check()
     const compare = page.locator('.backtest-compare')
     await compare.locator('tbody tr').first().waitFor()

@@ -3,6 +3,8 @@ package httpapi
 import (
 	"context"
 	"encoding/json"
+	"maps"
+	"slices"
 	"time"
 
 	"twstock/internal/realtime"
@@ -81,15 +83,18 @@ func pineShareRegisterStart(symbol string) string {
 // quarter of gross and later payouts are na; 2330's 2004-2009 payouts are
 // divided by the stock dividends of their own and later years.
 func pineNetDividends(items []pineEventPoint, factors map[string]float64) {
+	// By date: a product in the map's order differs in its last bit from one
+	// answer to the next, and a script that adds the values up with it.
+	dates := slices.Sorted(maps.Keys(factors))
 	for i := range items {
 		if items[i].Value == nil {
 			continue
 		}
 		exDate := time.UnixMilli(items[i].Time).In(realtime.Taipei).Format(time.DateOnly)
 		product := 1.0
-		for date, factor := range factors {
+		for _, date := range dates {
 			if date >= exDate {
-				product *= factor
+				product *= factors[date]
 			}
 		}
 		if product == 1 {

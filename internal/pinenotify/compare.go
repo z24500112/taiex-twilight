@@ -34,6 +34,9 @@ type Comparison struct {
 	// The rule's script as it is now on the run's stocks, instead of the one
 	// the run had: the engines are held against each other alone.
 	Current bool
+	// A script of one's own on the run's stocks, in place of the run's: the
+	// engines are held against each other alone.
+	Source string
 	// Another run whose stocks to use, a whole market for a script that ran on
 	// a few: the engines are held against each other alone.
 	StocksOf int64
@@ -65,7 +68,9 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 	if err != nil {
 		return false, err
 	}
-	if c.Current {
+	if c.Source != "" {
+		c.Current, c.Both, run.Source = true, true, c.Source
+	} else if c.Current {
 		c.Both = true
 		if err = c.S.DB.QueryRow(ctx, `SELECT source FROM pine_notify_rules WHERE id=$1`, run.RuleID).Scan(&run.Source); err != nil {
 			return false, err
@@ -154,8 +159,15 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 						if !same {
 							out.verdict = sameNow
 						}
+						// Of a script of one's own, what was the same.
+						if c.Source != "" {
+							out.detail = gave(mine.result)
+						}
 					} else {
-						out.verdict, out.detail = different, what
+						out.verdict, out.detail = different, what+onlyOne(mine.result, theirs.result)
+						if c.Source != "" {
+							out.detail += "\n  this:  " + gave(mine.result) + "\n  other: " + gave(theirs.result)
+						}
 						if strings.HasPrefix(mine.result.Error, "not supported yet") {
 							out.verdict, out.detail = unsupported, mine.result.Error
 						}
@@ -206,6 +218,31 @@ func (c Comparison) Run(ctx context.Context, runID int64) (ok bool, err error) {
 	return n == len(targets) && counts[sameKept]+counts[sameNow] == n, ctx.Err()
 }
 
+// onlyOne tells of a difference that is one engine giving up, as the JavaScript
+// engine does on a busy machine when a stock takes it longer than StockSeconds.
+// What it said may quote the script, so only the time is given.
+func onlyOne(mine, theirs pinescreen.Result) string {
+	who, ms := "this", mine.MS
+	switch {
+	case (mine.Error != "") == (theirs.Error != ""):
+		return ""
+	case theirs.Error != "":
+		who, ms = "the other", theirs.MS
+	}
+	return fmt.Sprintf(" (only %s engine failed, after %d s of at most %d)", who, ms/1000, StockSeconds)
+}
+
+// gave is what a script of one's own said: its error, or its last label.
+func gave(r pinescreen.Result) string {
+	if r.Error != "" {
+		return "error: " + r.Error
+	}
+	if len(r.Labels) == 0 {
+		return "no labels"
+	}
+	return fmt.Sprintf("%d labels: %s", len(r.Labels), strings.ReplaceAll(r.Labels[len(r.Labels)-1].Text, "\n", " / "))
+}
+
 // recorder keeps the whole result calculate() reads its texts from.
 type recorder struct {
 	*pinescreen.Host
@@ -215,10 +252,11 @@ type recorder struct {
 
 func (r *recorder) Run(ctx context.Context, job pinescreen.Job, read pinescreen.Reader) (pinescreen.Result, error) {
 	job.Now = r.now
+	started := time.Now()
 	result, err := r.Host.Run(ctx, job, read)
 	r.result = result
 	if err != nil {
-		r.result.Error = err.Error()
+		r.result.Error, r.result.MS = err.Error(), int(time.Since(started).Milliseconds())
 	}
 	return result, err
 }

@@ -24,8 +24,8 @@ type wholeSeriesTrade struct {
 // stock its recent ones, and steps a portfolio over the stocks' whole series
 // in memory with the engine's rules: the trades must agree, trade for trade.
 // d trades 1101 and 2330 unless it names its own stocks. It returns the
-// trades, the run and the fixture.
-func matchWholeSeries(t *testing.T, d research.Definition) ([]wholeSeriesTrade, int64, *recoveryFixture) {
+// trades, the run and the fixture. change is run on the seeded rows first.
+func matchWholeSeries(t *testing.T, d research.Definition, change ...string) ([]wholeSeriesTrade, int64, *recoveryFixture) {
 	t.Helper()
 	f := recoverySetup(t)
 	ctx := context.Background()
@@ -43,6 +43,9 @@ func matchWholeSeries(t *testing.T, d research.Definition) ([]wholeSeriesTrade, 
 		INSERT INTO market_bars(product,contract,resolution,session,trading_date,start_time,source_kind,payload)
 		SELECT 'TAIEX','','day','day',c.date,c.date+time '09:00',x.source,jsonb_build_object('close',round((20000+1500*sin(c.n/9.0))::numeric,2),'forming',false)
 		FROM (SELECT date,row_number() OVER (ORDER BY date) n FROM calendar WHERE is_open) c, (VALUES ('official'),('sampled')) x(source);`)
+	for _, q := range change {
+		f.sql(t, q)
+	}
 	d.Markets = []string{"twse"}
 	if len(d.Symbols) == 0 {
 		d.Symbols = []string{"1101", "2330"}
@@ -82,7 +85,9 @@ func matchWholeSeries(t *testing.T, d research.Definition) ([]wholeSeriesTrade, 
 	if state != "completed" {
 		var message string
 		f.app.S.DB.QueryRow(ctx, `SELECT message FROM jobs WHERE id=$1`, jid).Scan(&message)
-		t.Fatal(state, message)
+		var why string
+		f.app.S.DB.QueryRow(ctx, `SELECT COALESCE(string_agg(DISTINCT x->>'key'||' '||(x->>'symbol')||' '||(x->>'message'),'；'),'') FROM backtest_steps s,jsonb_array_elements(s.diagnostics) x WHERE run_id=$1`, rid).Scan(&why)
+		t.Fatal(state, message, why)
 	}
 	brief := func(trades []research.Trade) []wholeSeriesTrade {
 		out := []wholeSeriesTrade{}
@@ -173,6 +178,61 @@ func TestExitConditionsMatchTheWholeSeries(t *testing.T) {
 	t.Logf("%d trades %v", len(trades), reasons)
 }
 
+// The day after a purchase trades the same through the worker as over the whole
+// series (research-v21): a sale the day's close decided, an add, and a condition
+// that reads back past the purchase.
+func TestTheDayAfterAPurchaseMatchesTheWholeSeries(t *testing.T) {
+	low := research.Operand{Field: "low", Lag: 1, Window: 4, Aggregate: "min"}
+	for name, change := range map[string]func(*research.ConditionSet){
+		"sale": func(s *research.ConditionSet) {
+			stop := gteValue(research.Operand{Field: "position_drawdown"}, .5)
+			s.TakeProfit, s.StopLossIf = new(float64), &stop
+			*s.TakeProfit = .004
+		},
+		"add": func(s *research.ConditionSet) {
+			add, once := gteValue(research.Operand{Field: "position_return"}, .003), 1
+			s.AddIf, s.MaxAdds = &add, &once
+		},
+		"reads back": func(s *research.ConditionSet) {
+			s.StopLossIf = &research.Condition{Op: "gt", Left: research.Operand{Field: "close"}, Right: low}
+			s.TakeProfit = new(float64)
+			*s.TakeProfit = .5
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			set := swingSet()
+			change(&set)
+			d := research.DefaultDefinition()
+			d.HoldDays, d.MaxPositions, d.Allocation = 5, 2, .3
+			d.Sets = []research.ConditionSet{set}
+			// Bought at the day's low, one up at its close.
+			trades, _, f := matchWholeSeries(t, d, `UPDATE prices SET open=low`)
+			day := map[string]int{}
+			rows, err := f.app.S.DB.Query(context.Background(), `SELECT DISTINCT date::text FROM prices ORDER BY 1`)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for rows.Next() {
+				var s string
+				rows.Scan(&s)
+				day[s] = len(day)
+			}
+			bought, next := map[string]int{}, 0
+			for _, x := range trades {
+				if x.Side == "buy" && !x.Add {
+					bought[x.Symbol] = day[x.Key]
+				} else if day[x.Key] == bought[x.Symbol]+1 {
+					next++
+				}
+			}
+			if next == 0 {
+				t.Fatal("nothing traded the day after a purchase", trades)
+			}
+			t.Logf("%d trades, %d the day after a purchase", len(trades), next)
+		})
+	}
+}
+
 // Hold and add conditions (research-v16) trade the same through the worker
 // as over the whole series: held past 3 days while above the 5-day average
 // and the day before's close, added to while up 2%.
@@ -228,7 +288,6 @@ func TestDelistingMatchesTheWholeSeries(t *testing.T) {
 	}
 	t.Logf("%d trades; 6806 held at %v", len(trades), last)
 }
-
 
 // A market condition (research-v18) reads the TAIEX's official close and its
 // 20-day average, the same through the worker as over the whole series: every

@@ -16,6 +16,9 @@ import { StrategyPool, poolText } from './StrategyPool'
 import { StrategyBar, StrategySection, strategyTypes } from './StrategySummary'
 import { BehindList, useReadiness } from './DataReadiness'
 import { isReady, type Readiness } from '../readiness'
+import { StrategyModulesButton } from './StrategyModules'
+import { StrategyCombos } from './StrategyCombos'
+import { useModules } from '../modules'
 import './Strategies.css'
 
 /** The editor keeps every strategy as condition sets: one without sets has
@@ -85,16 +88,18 @@ function PreviewResult({ preview, d, fields }: { preview: Row; d: Row; fields: R
 
 const sectionIds = ['strategy-basics', 'strategy-pool', 'strategy-sets', 'strategy-money', 'strategy-preview', 'strategy-run'] as const
 
-export function Strategies({ notify, onRun }: { notify: (s: string) => void; onRun: (id: number) => void }) {
+export function Strategies({ notify, onRun, onBatch }: { notify: (s: string) => void; onRun: (id: number) => void; onBatch: (id: number) => void }) {
   const canManage = useManageData(), administrator = useIsAdministrator()
   const catalog = useResource('/rule-fields'), list = useResource('/strategies')
   const [id, setId] = useState<number | null>(null), [name, setName_] = useState('我的均線策略'), [d, setD] = useState<Row | null>(null)
   const [message, setMessage] = useState(''), [busy, setBusy] = useState(false), [preview, setPreview] = useState<Row | null>(null)
   const [symbol, setSymbol] = useState('2330'), [date, setDate] = useState(yesterday()), [start, setStart] = useState(yearsAgo()), [end, setEnd] = useState(yesterday())
   const [version, setVersion] = useState(0), [preflight, setPreflight] = useState<Row | null>(null), [behind, setBehind] = useState<Readiness | null>(null)
-  const [ready, readyDialog] = useReadiness()
+  const [ready, readyDialog] = useReadiness(), combining = !!useModules().modules?.combos
   const [closed, setClosed] = useState<Record<string, boolean>>({}), [saved, setSaved] = useState('')
   const versions = useResource(id ? `/strategies/${id}/versions` : null)
+  // The versions the member published: a combination's is made by its comparison and run again from there.
+  const published: Row[] = (versions.data?.items || []).filter((v: Row) => !v.definition?.combo)
   // A new strategy gets its id while it is being published: the list of versions is read again through its latest reader.
   const reloadVersions = useRef(versions.reload); reloadVersions.current = versions.reload
   // 僅自選股：the member's groups for the pool, and the stocks the chosen version was published with.
@@ -108,6 +113,8 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   }
   useEffect(() => { if (catalog.data?.defaults && !d) open(null, '我的均線策略', catalog.data.defaults) }, [catalog.data])
   useEffect(() => { const sid = Number(sessionStorage.getItem('open-strategy')); const found = list.data?.items?.find((s: Row) => s.id === sid); if (found) { open(found.id, found.name, found.draft); sessionStorage.removeItem('open-strategy') } }, [list.data])
+  // A comparison's report leads back to its strategy's 規則組合.
+  useEffect(() => { if (id && combining && sessionStorage.getItem('open-combos')) { sessionStorage.removeItem('open-combos'); jump('strategy-combos') } }, [id, combining])
   // A held position's fields (持有報酬率…) are for the take-profit and stop-loss conditions alone.
   const riskFields: Row[] = (catalog.data?.items || []).map((f: Row) => ({ ...f, disabled: f.screen_only || (d?.type === 'intraday' && f.intraday) || (!!d?.include_etf && f.stock_only) }))
   const fields: Row[] = riskFields.map(f => f.position ? { ...f, disabled: true } : f)
@@ -152,20 +159,21 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
   const dirty = snapshot(name, d) !== saved
   const isOpen = (key: string) => !closed[key]
   const toggle = (key: string) => setClosed(c => ({ ...c, [key]: !c[key] }))
-  const jump = (key: string) => { setClosed(c => ({ ...c, [key]: false })); requestAnimationFrame(() => document.getElementById(key)?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }
+  function jump(key: string) { setClosed(c => ({ ...c, [key]: false })); requestAnimationFrame(() => document.getElementById(key)?.scrollIntoView({ behavior: 'smooth', block: 'start' })) }
   const sets: Row[] = d.sets
   const steps: [string, string, string][] = [
     ['strategy-basics', '基本設定', nameProblem], ['strategy-pool', '股票池', poolProblem], ['strategy-sets', '進出場條件', setProblem],
     ['strategy-money', '排序與資金風控', ''], ['strategy-preview', '試算', ''], ['strategy-run', '發布與回測', ''],
+    ...(combining ? [['strategy-combos', '規則組合', ''] as [string, string, string]] : []),
   ]
   const sortField = fields.find(f => f.id === d.sort?.field)?.name || '固定值'
   return <div className="strategy-layout">
-    <aside className="strategy-list panel"><button className="primary" onClick={fresh}>＋建立策略</button>{list.data?.items?.map((s: Row) => <button key={s.id} className={s.id === id ? 'selected' : ''} onClick={() => open(s.id, s.name, s.draft)}>{s.name}{s.shared_at && <span className="shared-tag">已分享</span>}<small>{strategyTypes[s.draft.type]}{s.draft.sets?.length > 1 ? ` · ${s.draft.sets.length} 套` : ''}{s.draft.screen ? ' · 連動選股' : ''}</small></button>)}
+    <aside className="strategy-list panel"><button className="primary" onClick={fresh}>＋建立策略</button><StrategyModulesButton />{list.data?.items?.map((s: Row) => <button key={s.id} className={s.id === id ? 'selected' : ''} onClick={() => open(s.id, s.name, s.draft)}>{s.name}{s.shared_at && <span className="shared-tag">已分享</span>}<small>{strategyTypes[s.draft.type]}{s.draft.sets?.length > 1 ? ` · ${s.draft.sets.length} 套` : ''}{s.draft.screen ? ' · 連動選股' : ''}</small></button>)}
       <SharedButton kind="strategies" noun="策略" summary={sharedSummary} onCopied={async (copy, copied) => { setMessage(''); try { const all = await api<Row>('/strategies'); const s = all.items.find((x: Row) => x.id === copy); if (s) open(s.id, s.name, s.draft); list.reload(); setMessage(`已複製「${copied}」到你的策略`) } catch (e) { setMessage((e as Error).message) } }} /></aside>
     <section className="strategy-editor panel">
       <AdminOnly><div className="research-readonly">視覺化策略與既有 Excel 分析規則各自保存。條件中的百分比直接輸入百分比數值，例如 1 表示 1%。資金與費用欄位另有單位標示。</div></AdminOnly>
       <header className="strategy-head">
-        <div><h2>{name.trim() || '未命名策略'}</h2><p className="small-note">{id ? (dirty ? '草稿有尚未保存的修改' : '草稿已保存') : '新的策略，尚未保存'}{versions.data?.items?.length ? ` · 已發布 ${versions.data.items.length} 個版本` : ''}</p></div>
+        <div><h2>{name.trim() || '未命名策略'}</h2><p className="small-note">{id ? (dirty ? '草稿有尚未保存的修改' : '草稿已保存') : '新的策略，尚未保存'}{published.length ? ` · 已發布 ${published.length} 個版本` : ''}</p></div>
         {current && <OwnItemTools kind="strategies" item={current} noun="策略" deleteNote="刪除後無法復原。已發布版本跑過的回測結果會保留在「回測結果」頁。" onChanged={list.reload} onDeleted={deleted => { fresh(); list.reload(); setMessage(`已刪除策略「${deleted}」，已跑過的回測結果仍可在「回測結果」頁查看`) }} />}
       </header>
       <nav className="strategy-steps" aria-label="策略設定步驟">{steps.map(([key, label, p], i) => <button key={key} type="button" className={p ? 'has-problem' : ''} onClick={() => jump(key)}><span>{i + 1}</span>{label}</button>)}</nav>
@@ -227,13 +235,17 @@ export function Strategies({ notify, onRun }: { notify: (s: string) => void; onR
       <StrategySection n={6} id={sectionIds[5]} title="發布與回測" open={isOpen(sectionIds[5])} onToggle={() => toggle(sectionIds[5])}
         summary={version ? `版本已選定 · ${start}～${end}` : '回測前請先發布版本'}>
         <p className="small-note">回測使用已發布的版本：發布後內容就固定，之後修改草稿不會影響已發布的版本。</p>
-        <div className="strategy-fields"><label>版本<select value={version} onChange={e => { setVersion(Number(e.target.value)); setPreflight(null) }}><option value="0">請先發布或選擇版本</option>{versions.data?.items?.map((v: Row) => <option key={v.id} value={v.id}>版本 {v.version}</option>)}{version > 0 && !versions.data?.items?.some((v: Row) => v.id === version) && <option value={version}>剛發布版本 #{version}</option>}</select></label><label>開始<input type="date" value={start} max={end} onChange={e => { setStart(e.target.value); setPreflight(null) }} /></label><label>結束<input type="date" value={end} max={today()} onChange={e => { setEnd(e.target.value); setPreflight(null) }} /></label></div>
+        <div className="strategy-fields"><label>版本<select value={version} onChange={e => { setVersion(Number(e.target.value)); setPreflight(null) }}><option value="0">請先發布或選擇版本</option>{published.map(v => <option key={v.id} value={v.id}>版本 {v.version}</option>)}{version > 0 && !published.some((v: Row) => v.id === version) && <option value={version}>剛發布版本 #{version}</option>}</select></label><label>開始<input type="date" value={start} max={end} onChange={e => { setStart(e.target.value); setPreflight(null) }} /></label><label>結束<input type="date" value={end} max={today()} onChange={e => { setEnd(e.target.value); setPreflight(null) }} /></label></div>
         <div className="strategy-actions"><button disabled={!version || busy} onClick={check}>檢查資料與下載量</button><button className="primary" disabled={!version || busy || !preflight} onClick={run}>{preflight?.ready ? '開始回測' : (canManage ? '補資料並回測' : '使用現有資料回測')}</button></div>
         {pinned?.watched_on && <p className="small-note strategy-version-pool">此版本的股票池：{fmt(pinned.symbols?.length)} 檔，是 {pinned.watched_on} 發布時的自選股。</p>}
         {preflight && behind && !isReady(behind) && <div className="strategy-behind notice" role="status"><p>有些資料還沒更新</p><BehindList value={behind} /></div>}
         {preflight && <PreflightView value={preflight} />}
         {readyDialog}
       </StrategySection>
+
+      {combining && <StrategySection n={7} id="strategy-combos" title="規則組合" open={isOpen('strategy-combos')} onToggle={() => toggle('strategy-combos')} summary="把規則搭配成不同組合，並排比較回測結果">
+        <StrategyCombos id={id} d={d} sets={sets} dirty={dirty} fields={fields} riskFields={riskFields} start={start} end={end} onSpan={(from, to) => { setStart(from); setEnd(to); setPreflight(null) }} onOpenBatch={onBatch} />
+      </StrategySection>}
 
       <details className="strategy-glossary"><summary>全部條件欄位與資料定義</summary><div className="table-scroll"><table><thead><tr><th>欄位</th><th>單位／暖機</th><th>可用條件</th></tr></thead><tbody>{fields.map(f => <tr key={f.id}><td><GlossaryText text={f.name} /></td><td>{f.unit}／{f.warmup}根</td><td>{fieldAvailabilityText(f, administrator)}</td></tr>)}</tbody></table></div></details>
       <StrategyBar d={d} dirty={dirty} problem={problem} busy={busy} message={message} onSave={() => save()} onPublish={() => save(true)} />

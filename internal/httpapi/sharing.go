@@ -199,6 +199,7 @@ func (s *Server) copyStrategyTx(ctx context.Context, uid int64, name string, d r
 //     member's own template is linked again while it is unchanged, and
 //     copied as it was otherwise, so the draft selects the same stocks.
 func copyStrategy(ctx context.Context, tx pgx.Tx, uid int64, name string, d research.Definition, src strategySource) (int64, error) {
+	d.Combo = nil // The copy is an ordinary draft, not the combination it came from.
 	own := src.owner == uid
 	if !own {
 		d.WatchGroupIDs = nil

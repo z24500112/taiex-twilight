@@ -141,7 +141,7 @@ test('a delivery says what it is about', () => {
   assert.equal(from({ task: { kind: 'screening', run: 5, failed: true } }), '快速選股沒有完成')
   assert.equal(from({ task: { kind: 'later', run: 5 } }), '任務完成')
   // The choices the server takes (internal/notify/tasks.go).
-  assert.deepEqual(taskKinds.map(t => t.kind), ['screening', 'backtest', 'pine_notify', 'disposition'])
+  assert.deepEqual(taskKinds.map(t => t.kind), ['screening', 'backtest', 'pine_notify', 'disposition', 'reminder'])
   assert.deepEqual(taskWaits.map(w => w[0]), [0, 30, 60, 300])
 })
 

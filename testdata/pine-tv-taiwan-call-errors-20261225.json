@@ -1,0 +1,1150 @@
+{
+ "source": "TradingView Pine Editor, layout for compatibility checks, TWSE:8926 1D",
+ "captured": "2026-12-25",
+ "note": "What TradingView answers when the script is added to the chart: it runs, or the compiler error with its code and place (line:column).",
+ "cases": [
+  {
+   "name": "A1",
+   "source": "//@version=6\nindicator(\"A1\")\nimport TradingView/ta/14 as t\n[v0, v1, v2, v3] = t.donchian(5)\nplot(nz(v0) + 0)\n",
+   "tradingview": {
+    "error": "CE10239",
+    "at": "4:1"
+   }
+  },
+  {
+   "name": "A2",
+   "source": "//@version=6\nindicator(\"A2\")\nimport TradingView/ta/14 as t\n[v0, v1, v2, v3] = request.security(syminfo.tickerid, \"W\", t.donchian(5))\nplot(nz(v0) + 0)\n",
+   "tradingview": {
+    "error": "CE10239",
+    "at": "4:1"
+   }
+  },
+  {
+   "name": "A3",
+   "source": "//@version=6\nindicator(\"A3\")\nimport TradingView/ta/14 as t\n[v0, v1] = t.vStop(close, 5, 1.5)\nplot(nz(v0) + 0)\nplot(nz(v1) + 0)\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "6:9"
+   }
+  },
+  {
+   "name": "A3b",
+   "source": "//@version=6\nindicator(\"A3b\")\nx = nz(close > open)\nplot(x ? 1 : 0)\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "3:8"
+   }
+  },
+  {
+   "name": "A3c",
+   "source": "//@version=6\nindicator(\"A3c\")\nx = fixnan(close > open)\nplot(x ? 1 : 0)\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "3:12"
+   }
+  },
+  {
+   "name": "A3d",
+   "source": "//@version=6\nindicator(\"A3d\")\nx = na(close > open)\nplot(x ? 1 : 0)\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "3:8"
+   }
+  },
+  {
+   "name": "A4",
+   "source": "//@version=6\nindicator(\"A4\")\nimport TradingView/ta/14 as t\nf() =>\n    [v0, v1] = t.williamsFractal(3)\n    v0\nplot(nz(f()))\nplot(nz(f()[1]))\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "7:9"
+   }
+  },
+  {
+   "name": "A5",
+   "source": "//@version=6\nindicator(\"A5\")\nimport TradingView/ta/14 as t\nif bar_index % 3 > 0\n    [v0, v1, v2, v3] = t.donchian(5)\n    log.info(str.tostring(v0))\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10239",
+    "at": "5:5"
+   }
+  },
+  {
+   "name": "B1",
+   "source": "//@version=6\nstrategy(\"B1\")\nf() => strategy.position_size\nif bar_index % 6 == 0\n    strategy.entry(\"L\", strategy.long)\nif bar_index % 6 == 3\n    strategy.close(\"L\")\nplot(f())\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "B1b",
+   "source": "//@version=6\nstrategy(\"B1b\")\nf() => nz(strategy.position_avg_price[1])\nif bar_index % 6 == 0\n    strategy.entry(\"L\", strategy.long)\nif bar_index % 6 == 3\n    strategy.close(\"L\")\nplot(f())\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "B2",
+   "source": "//@version=6\nlibrary(\"B2\")\nexport f() => strategy.position_size\nplot(f())\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "B2b",
+   "source": "//@version=6\nlibrary(\"B2b\")\nexport f(bool a) =>\n    if a\n        strategy.entry(\"L\", strategy.long)\nplot(close)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "B3",
+   "source": "//@version=6\nlibrary(\"B3\", overlay = true, max_labels_count = 5)\nexport f(float x) => x\nplot(f(close))\n",
+   "tradingview": {
+    "error": "CE10120",
+    "at": "2:31"
+   }
+  },
+  {
+   "name": "B4",
+   "source": "//@version=6\nstrategy(\"B4\", timeframe = \"W\")\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10120",
+    "at": "2:16"
+   }
+  },
+  {
+   "name": "B6",
+   "source": "//@version=6\nindicator(\"B6\")\ni = bar_index % 3\nplot(5[i])\n",
+   "tradingview": {
+    "error": "CE10167",
+    "at": "4:6"
+   }
+  },
+  {
+   "name": "B6b",
+   "source": "//@version=6\nindicator(\"B6b\")\ni = bar_index % 3\nplot((close > open)[i] ? 1 : 0)\nplot((close + open)[i])\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "C1",
+   "source": "//@version=6\nindicator(\"C1\")\ni = bar_index % 3\nf(float x) => x[i]\nplot(f(3))\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "C2",
+   "source": "//@version=6\nindicator(\"C2\")\np = chart.point.now(close)\nplot(chart.point.copy(p).price)\nplot(p.copy().index)\nq = chart.point.new(time, bar_index, high)\nplot(chart.point.copy(q).time)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "C2b",
+   "source": "//@version=6\nindicator(\"C2b\")\nplot(chart.point.from_time(time[1], low).price[1])\nplot(low)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "C2c",
+   "source": "//@version=6\nindicator(\"C2c\")\nplot((chart.point.from_time(time[1], low).price)[1])\nplot(low)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "C3",
+   "source": "//@version=6\nindicator(\"C3\")\nmethod m(int x) => x * 2\nmethod n(float x) => x * 3\nplot((3).m())\nplot((5).n())\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "6:9"
+   }
+  },
+  {
+   "name": "C3c",
+   "source": "//@version=6\nindicator(\"C3c\")\nmethod m(int x) => x * 2\nmethod n(float x) => x * 3\na = 4\nplot(a.m() + a.n())\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "6:15"
+   }
+  },
+  {
+   "name": "C4",
+   "source": "//@version=6\nindicator(\"C4\")\nf(float high, float low) =>\n    close = high - low\n    close * 2\nplot(f(close, open))\nplot(close - open)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "C4b",
+   "source": "//@version=6\nindicator(\"C4b\")\ng(int volume) =>\n    time = volume + 1\n    time[1]\nplot(g(bar_index))\nplot(bar_index)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "C5",
+   "source": "//@version=6\nindicator(\"C5\")\nclose = 5.0\nhigh = open\nplot(close + high)\nplot(ta.tr)\nplot(open)\nplot(ta.sma(close, 3))\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "C6",
+   "source": "//@version=6\nindicator(\"C6\")\nplot(\"a,b,c\".split(\",\").size())\nplot(str.split(\"a,b,c\", \",\").size())\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "3:13"
+   }
+  },
+  {
+   "name": "C7",
+   "source": "//@version=6\nindicator(\"C7\")\ntype P\n    float x = 1.5\n    color c = color.new(#112233, 40)\np = P.new()\nplot(p.x, color = p.c)\n",
+   "tradingview": {
+    "error": "CE10133",
+    "at": "5:5"
+   }
+  },
+  {
+   "name": "C8",
+   "source": "//@version=6\nindicator(\"C8\")\nenum E\n    a\n    b\ntype P\n    E e = E.a\np = P.new()\nplot(p.e == E.a ? 1 : 0)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "C9",
+   "source": "//@version=6\nindicator(\"C9\")\nenum E\n    a\nx = E.zz\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10198",
+    "at": "5:5"
+   }
+  },
+  {
+   "name": "D1",
+   "source": "//@version=6\nindicator(\"D1\")\nimport TradingView/ta/14 as t\n[a, b, c] = t.donchian(5, 6)\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10115",
+    "at": "4:24"
+   }
+  },
+  {
+   "name": "D2",
+   "source": "//@version=6\nindicator(\"D2\")\nimport TradingView/ta/14 as t\n[a, b, c] = t.donchian(len = 5)\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10120",
+    "at": "4:24"
+   }
+  },
+  {
+   "name": "D3",
+   "source": "//@version=6\nindicator(\"D3\")\nimport TradingView/ta/14 as t\n[a, b, c] = t.donchian(\"a\")\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "4:24"
+   }
+  },
+  {
+   "name": "D3b",
+   "source": "//@version=6\nindicator(\"D3b\")\nimport TradingView/ta/14 as t\n[a, b, c] = t.donchian()\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10165",
+    "at": "4:14"
+   }
+  },
+  {
+   "name": "D5",
+   "source": "//@version=6\nindicator(\"D5\")\n[a, b] = ta.macd(close, 12, 26, 9)\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10239",
+    "at": "3:1"
+   }
+  },
+  {
+   "name": "D5b",
+   "source": "//@version=6\nindicator(\"D5b\")\n[a, b, c, d] = ta.bb(close, 5, 2)\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10239",
+    "at": "3:1"
+   }
+  },
+  {
+   "name": "D6",
+   "source": "//@version=6\nindicator(\"D6\")\nf() => [1, 2]\n[a, b, c] = f()\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10239",
+    "at": "4:1"
+   }
+  },
+  {
+   "name": "D7",
+   "source": "//@version=6\nindicator(\"D7\")\n[a, b] = close\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10172",
+    "at": "3:1"
+   }
+  },
+  {
+   "name": "D8",
+   "source": "//@version=6\nindicator(\"D8\")\nf() => [1, 2]\nx = f()\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10092",
+    "at": "4:1"
+   }
+  },
+  {
+   "name": "D9",
+   "source": "//@version=6\nindicator(\"D9\")\n[a, b] = [1, 2, 3]\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10156",
+    "at": "3:10"
+   }
+  },
+  {
+   "name": "D10",
+   "source": "//@version=6\nindicator(\"D10\")\n[a, b, c] = if close > open\n    [1, 2]\nelse\n    [3, 4]\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10239",
+    "at": "3:1"
+   }
+  },
+  {
+   "name": "D11",
+   "source": "//@version=6\nindicator(\"D11\")\n[a, b, c] = request.security(syminfo.tickerid, \"W\", [close, open])\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10239",
+    "at": "3:1"
+   }
+  },
+  {
+   "name": "D12",
+   "source": "//@version=6\nindicator(\"D12\")\n[a, b, c] = request.security_lower_tf(syminfo.tickerid, \"60\", [close, open])\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10239",
+    "at": "3:1"
+   }
+  },
+  {
+   "name": "D13",
+   "source": "//@version=6\nindicator(\"D13\")\nf() => [close, open]\nplot(f())\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "4:6"
+   }
+  },
+  {
+   "name": "D14",
+   "source": "//@version=6\nindicator(\"D14\")\n[a, b] = if close > open\n    [1, 2]\nelse\n    [3, 4, 5]\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10235",
+    "at": "3:10"
+   }
+  },
+  {
+   "name": "E1",
+   "source": "//@version=6\nindicator(\"E1\")\nplot(5[1])\n",
+   "tradingview": {
+    "error": "CE10167",
+    "at": "3:6"
+   }
+  },
+  {
+   "name": "E2",
+   "source": "//@version=6\nindicator(\"E2\")\nplot(true[1] ? 1 : 0)\n",
+   "tradingview": {
+    "error": "CE10167",
+    "at": "3:6"
+   }
+  },
+  {
+   "name": "E3",
+   "source": "//@version=6\nindicator(\"E3\")\nplot(math.pi[1])\n",
+   "tradingview": {
+    "error": "CE10167",
+    "at": "3:6"
+   }
+  },
+  {
+   "name": "E4",
+   "source": "//@version=6\nindicator(\"E4\")\nplot((5)[1])\n",
+   "tradingview": {
+    "error": "CE10167",
+    "at": "3:6"
+   }
+  },
+  {
+   "name": "E5",
+   "source": "//@version=6\nindicator(\"E5\")\nplot(syminfo.mintick[1])\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "E6",
+   "source": "//@version=6\nindicator(\"E6\")\nx = \"a\"[1]\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10167",
+    "at": "3:5"
+   }
+  },
+  {
+   "name": "E7",
+   "source": "//@version=6\nindicator(\"E7\")\nx = color.red[1]\nplot(close, color = x)\n",
+   "tradingview": {
+    "error": "CE10167",
+    "at": "3:5"
+   }
+  },
+  {
+   "name": "E8",
+   "source": "//@version=6\nindicator(\"E8\")\nx = 5\nplot(x[1])\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "E9",
+   "source": "//@version=6\nindicator(\"E9\")\nplot(na[1])\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "E10",
+   "source": "//@version=6\nindicator(\"E10\")\nplot((2 + 3)[1])\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "F1",
+   "source": "//@version=6\nindicator(\"F1\", foo = 1)\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10120",
+    "at": "2:17"
+   }
+  },
+  {
+   "name": "F2",
+   "source": "//@version=6\nstrategy(\"F2\", foo = 1)\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10120",
+    "at": "2:16"
+   }
+  },
+  {
+   "name": "F3",
+   "source": "//@version=6\nlibrary(\"F3\", foo = 1)\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10120",
+    "at": "2:15"
+   }
+  },
+  {
+   "name": "G1",
+   "source": "//@version=6\nindicator(\"G1\")\ns = \"a,b\"\nplot(s.split(\",\").size())\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "4:7"
+   }
+  },
+  {
+   "name": "G2",
+   "source": "//@version=6\nindicator(\"G2\")\nmethod m(string s) => str.length(s)\nplot(\"abc\".m())\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "G3",
+   "source": "//@version=6\nindicator(\"G3\")\nmethod m(float x) => x * 2\na = 4\nplot(a.m())\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "5:7"
+   }
+  },
+  {
+   "name": "H1",
+   "source": "//@version=6\nindicator(\"H1\")\ntype P\n    float x = close\nplot(P.new().x)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "H2",
+   "source": "//@version=6\nindicator(\"H2\")\ntype P\n    int x = 1 + 1\nplot(P.new().x)\n",
+   "tradingview": {
+    "error": "CE10134",
+    "at": "4:5"
+   }
+  },
+  {
+   "name": "H3",
+   "source": "//@version=6\nindicator(\"H3\")\ntype P\n    float x = -1.5\nplot(P.new().x)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "H4",
+   "source": "//@version=6\nindicator(\"H4\")\ntype P\n    float x = math.pi\nplot(P.new().x)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "H5",
+   "source": "//@version=6\nindicator(\"H5\")\ntype P\n    float x = bar_index\nplot(P.new().x)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "H6",
+   "source": "//@version=6\nindicator(\"H6\")\ntype Q\n    int a = 1\ntype P\n    Q q = Q.new()\nplot(P.new().q.a)\n",
+   "tradingview": {
+    "error": "CE10133",
+    "at": "6:5"
+   }
+  },
+  {
+   "name": "H8",
+   "source": "//@version=6\nindicator(\"H8\")\ntype P\n    string p = position.top_right\n    int d = dayofweek.monday\nplot(P.new().d)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "L1",
+   "source": "//@version=6\nindicator(\"L1\")\ntype T\n    float v\nt = T.new(1)\nplot(t.zz)\n",
+   "tradingview": {
+    "error": "CE10198",
+    "at": "6:6"
+   }
+  },
+  {
+   "name": "L2",
+   "source": "//@version=6\nindicator(\"L2\")\nplot(chart.point.now(close).zz)\n",
+   "tradingview": {
+    "error": "CE10198",
+    "at": "3:6"
+   }
+  },
+  {
+   "name": "N1",
+   "source": "//@version=6\nindicator(\"N1\")\nx = nz(\"a\")\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "3:8"
+   }
+  },
+  {
+   "name": "N2",
+   "source": "//@version=6\nindicator(\"N2\")\nx = nz(close > open, false)\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "3:8"
+   }
+  },
+  {
+   "name": "N3",
+   "source": "//@version=6\nindicator(\"N3\")\nx = na(\"a\")\nplot(x ? 1 : 0)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "a1",
+   "source": "//@version=6\nindicator(\"a1\")\nplot(chart.point.now(close).price[1])\nplot(close[1])\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "a2",
+   "source": "//@version=6\nindicator(\"a2\")\nx = chart.point.now(close).price[1]\nplot(x)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "a3",
+   "source": "//@version=6\nindicator(\"a3\")\ntype T\n    float v\nplot(T.new(close).v[1])\nx = T.new(close).v[1]\nplot(x)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "a4",
+   "source": "//@version=6\nindicator(\"a4\")\ntype T\n    float v\nf() => T.new(close)\nplot(f().v[1])\nplot(f().v)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "a5",
+   "source": "//@version=6\nindicator(\"a5\")\ntype T\n    float v\nt = T.new(close)\nplot(t.v[1])\n",
+   "tradingview": {
+    "error": "CE10290",
+    "at": "6:6"
+   }
+  },
+  {
+   "name": "a6",
+   "source": "//@version=6\nindicator(\"a6\")\nplot(chart.point.now(close).price[1] + 0)\nplot((chart.point.now(close).price)[1] + 0)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "a8",
+   "source": "//@version=6\nindicator(\"a8\")\ntype T\n    float v\na = array.from(T.new(close))\nplot(a.get(0).v[1])\nplot(a.first().v[1])\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "a9",
+   "source": "//@version=6\nindicator(\"a9\")\nf(float s) =>\n    chart.point.now(s).price[1]\nplot(f(close))\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "b1",
+   "source": "//@version=6\nstrategy(\"s\")\nf() => strategy.position_size\ng() =>\n    strategy.equity\nh() =>\n    x = strategy.equity\n    x\nk() =>\n    if close > open\n        strategy.equity\n    else\n        strategy.initial_capital\nif bar_index == 1\n    strategy.entry(\"L\", strategy.long)\nplot(f())\nplot(g())\nplot(h())\nplot(k())\nplot(f() + 1)\ny = f()\nplot(y)\nplot(close > open ? strategy.position_size : strategy.equity)\nz = switch\n    close > open => strategy.position_size\n    => strategy.equity\nplot(z)\nm() => [strategy.position_size, strategy.equity]\n[p, q] = m()\nplot(p)\nplot(q)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "b2",
+   "source": "//@version=6\nindicator(\"b2\")\nf1() => ta.tr\nf2() => barstate.islast\nf3() => syminfo.mintick\nf4() => ta.obv\nf5() => timenow\nf6() => time_close\nf7() => session.ismarket\nf8() => syminfo.shares_outstanding_total\nf9() => ta.vwap\nf10() => timeframe.multiplier\nplot(f1())\nplot(f2() ? 1 : 0)\nplot(f3())\nplot(f4())\nplot(f6())\nplot(f7() ? 1 : 0)\nplot(f9())\nplot(f10())\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "b3",
+   "source": "//@version=6\nstrategy(\"s\")\nd() => strategy.long\nif bar_index == 1\n    strategy.entry(\"L\", d())\nplot(strategy.position_size)\ne(int k) => k > 0 ? strategy.long : strategy.short\nif bar_index == 5\n    strategy.entry(\"S\", e(-1))\no() => strategy.opentrades\nplot(o())\nc() => strategy.closedtrades\nplot(c())\nw() => strategy.wintrades\nplot(w())\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "c1",
+   "source": "//@version=6\nindicator(\"c1\")\nf(float high, float low) =>\n    close = high - low\n    close * 2\nplot(f(close, open))\nplot(close - open)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "c4",
+   "source": "//@version=6\nindicator(\"c4\")\nif bar_index > 2\n    close = 5\n    log.info(str.tostring(close))\nplot(close)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "c5",
+   "source": "//@version=6\nindicator(\"c5\")\nf() =>\n    time = 1\n    volume = 2\n    bar_index = 3\n    hl2 = 4\n    time + volume + bar_index + hl2\nplot(f())\nplot(volume)\nplot(bar_index)\nplot(hl2)\nplot(time)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "c7",
+   "source": "//@version=6\nindicator(\"c7\")\nf() => close\nclose = 5.0\ng() => close\nplot(f())\nplot(g())\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10190",
+    "at": "4:1"
+   }
+  },
+  {
+   "name": "c8",
+   "source": "//@version=6\nindicator(\"c8\")\nf(float ta) => ta * 2\nplot(f(close))\nplot(ta.sma(close, 2))\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "p1",
+   "source": "//@version=6\nindicator(\"p1\")\ns = 0\nfor close = 0 to 3\n    s += close\nplot(s)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "p2",
+   "source": "//@version=6\nindicator(\"p2\")\nf() =>\n    s = 0\n    for close = 0 to 3\n        s += close\n    s\nplot(f())\nplot(close)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "p2b",
+   "source": "//@version=6\nindicator(\"p2b\")\nplot(close)\nf() =>\n    s = 0\n    for close = 0 to 3\n        s += close\n    s\nplot(f())\n",
+   "tradingview": {
+    "error": "CE10190",
+    "at": "6:9"
+   }
+  },
+  {
+   "name": "p3",
+   "source": "//@version=6\nindicator(\"p3\")\nplot(close)\nif bar_index > 2\n    close = 5\n    log.info(str.tostring(close))\n",
+   "tradingview": {
+    "error": "CE10190",
+    "at": "5:5"
+   }
+  },
+  {
+   "name": "p4",
+   "source": "//@version=6\nindicator(\"p4\")\nplot(close)\nf() =>\n    close = 1\n    close\nplot(f())\n",
+   "tradingview": {
+    "error": "CE10190",
+    "at": "5:5"
+   }
+  },
+  {
+   "name": "p6",
+   "source": "//@version=6\nindicator(\"p6\")\nf() =>\n    x = close\n    close = 1\n    x + close\nplot(f())\n",
+   "tradingview": {
+    "error": "CE10190",
+    "at": "5:5"
+   }
+  },
+  {
+   "name": "p7",
+   "source": "//@version=6\nindicator(\"p7\")\ns = 0.0\nif bar_index > 2\n    x = close\n    close = 5\n    s := x + close\nplot(s)\n",
+   "tradingview": {
+    "error": "CE10190",
+    "at": "6:5"
+   }
+  },
+  {
+   "name": "p8",
+   "source": "//@version=6\nindicator(\"p8\")\nif bar_index > 2\n    var close = 5\n    log.info(str.tostring(close))\nplot(close)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "p11",
+   "source": "//@version=6\nindicator(\"p11\")\ng() => [1, 2]\nf() =>\n    [close, b] = g()\n    close + b\nplot(f())\nplot(close)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "p12",
+   "source": "//@version=6\nindicator(\"p12\")\nf() =>\n    time = 1\n    time\nplot(f())\nplot(time(\"D\"))\nplot(time)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "p14",
+   "source": "//@version=6\nindicator(\"p14\")\nf() =>\n    close = 1\n    g = if close > 0\n        close = 7\n        close\n    g + close\nplot(f())\nplot(close)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "r2",
+   "source": "//@version=6\nindicator(\"r2\")\nline = line.new(bar_index, high, bar_index + 1, low)\nplot(line.get_y1(line))\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "r3",
+   "source": "//@version=6\nindicator(\"r3\")\ncolor = close > open ? color.red : color.blue\nplot(close, color = color)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "r4",
+   "source": "//@version=6\nindicator(\"r4\")\nf() =>\n    color = color.red\n    color\nplot(close, color = f())\nplot(open, color = color.blue)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "r5",
+   "source": "//@version=6\nindicator(\"r5\")\nplot = 5\nplot(plot)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "r6",
+   "source": "//@version=6\nindicator(\"r6\")\nf() =>\n    plot = 5\n    plot\nplot(f())\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "r9",
+   "source": "//@version=6\nindicator(\"r9\")\nmath = 3\nplot(math.max(1, 2) + math)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "r10",
+   "source": "//@version=6\nindicator(\"r10\")\nf() =>\n    str = \"a\"\n    str.length(str)\nplot(f())\nplot(str.length(\"abc\"))\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "r11",
+   "source": "//@version=6\nindicator(\"r11\")\nf() =>\n    year = 5\n    year\nplot(f())\nplot(year(time))\nplot(year)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "r12",
+   "source": "//@version=6\nindicator(\"r12\")\nfor time = 0 to 1\n    log.info(str.tostring(time))\nplot(time(\"D\"))\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "u1",
+   "source": "//@version=6\nindicator(\"u1\")\nimport TradingView/ta/14 as abc\n[a, b] = abc.vStop()\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10165",
+    "at": "4:13"
+   }
+  },
+  {
+   "name": "u2",
+   "source": "//@version=6\nindicator(\"u2\")\nimport TradingView/ta/14 as abc\nx = abc.donchian(5)\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10092",
+    "at": "4:1"
+   }
+  },
+  {
+   "name": "u3",
+   "source": "//@version=6\nindicator(\"u3\")\nf(x) => x\nplot(f(1, 2))\n",
+   "tradingview": {
+    "error": "CE10115",
+    "at": "4:8"
+   }
+  },
+  {
+   "name": "u4",
+   "source": "//@version=6\nindicator(\"u4\")\nf(x) => x\nplot(f(y = 2))\n",
+   "tradingview": {
+    "error": "CE10120",
+    "at": "4:8"
+   }
+  },
+  {
+   "name": "u5",
+   "source": "//@version=6\nindicator(\"u5\")\nf(x) => x\nplot(f())\n",
+   "tradingview": {
+    "error": "CE10165",
+    "at": "4:6"
+   }
+  },
+  {
+   "name": "u6",
+   "source": "//@version=6\nindicator(\"u6\")\nf(int x) => x\nplot(f(\"a\"))\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "4:8"
+   }
+  },
+  {
+   "name": "u7",
+   "source": "//@version=6\nindicator(\"u7\")\nf(int x) => x\nplot(f(1.5))\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "4:8"
+   }
+  },
+  {
+   "name": "u8",
+   "source": "//@version=6\nindicator(\"u8\")\nf(string s) => s\nx = f(close)\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "4:7"
+   }
+  },
+  {
+   "name": "u9",
+   "source": "//@version=6\nindicator(\"u9\")\nf(x) => x\nplot(f(1, x = 2))\n",
+   "tradingview": {
+    "error": "CE10115",
+    "at": "4:8"
+   }
+  },
+  {
+   "name": "u11",
+   "source": "//@version=6\nindicator(\"u11\")\nimport TradingView/ta/14 as abc\nplot(abc.donchian(5))\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "4:6"
+   }
+  },
+  {
+   "name": "u12",
+   "source": "//@version=6\nindicator(\"u12\")\nx = close.zz()\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "3:10"
+   }
+  },
+  {
+   "name": "u13",
+   "source": "//@version=6\nindicator(\"u13\")\na = array.from(1, 2)\nx = a.zz()\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "4:6"
+   }
+  },
+  {
+   "name": "u14",
+   "source": "//@version=6\nindicator(\"u14\")\nmethod m(int x) => x\nplot((close + 1).m())\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "4:17"
+   }
+  },
+  {
+   "name": "u15",
+   "source": "//@version=6\nindicator(\"u15\")\nmethod m(int x) => x\nf() => close\nplot(f().m())\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "5:9"
+   }
+  },
+  {
+   "name": "u16",
+   "source": "//@version=6\nindicator(\"u16\")\ntype T\n    int v\nt = T.new(1)\nx = t.zz()\nplot(close)\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "6:6"
+   }
+  },
+  {
+   "name": "v1",
+   "source": "//@version=6\nindicator(\"v1\")\nf() => 1\n[a, b] = f()\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10172",
+    "at": "4:1"
+   }
+  },
+  {
+   "name": "v2",
+   "source": "//@version=6\nindicator(\"v2\")\n[a, b] = ta.sma(close, 3)\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10172",
+    "at": "3:1"
+   }
+  },
+  {
+   "name": "v3",
+   "source": "//@version=6\nindicator(\"v3\")\n[a, b] = if close > open\n    1\nelse\n    2\nplot(a)\n",
+   "tradingview": {
+    "error": "CE10172",
+    "at": "3:1"
+   }
+  },
+  {
+   "name": "v4",
+   "source": "//@version=6\nindicator(\"v4\")\ny = 5.0\ntype P\n    float x = y\nplot(P.new().x)\n",
+   "tradingview": {
+    "error": "CE10132",
+    "at": "5:15"
+   }
+  },
+  {
+   "name": "v5",
+   "source": "//@version=6\nindicator(\"v5\")\ntype P\n    string s = \"a\" + \"b\"\nplot(1)\n",
+   "tradingview": {
+    "error": "CE10134",
+    "at": "4:5"
+   }
+  },
+  {
+   "name": "v6",
+   "source": "//@version=6\nindicator(\"v6\")\ntype P\n    float x = close[1]\nplot(1)\n",
+   "tradingview": {
+    "error": "CE10134",
+    "at": "4:5"
+   }
+  },
+  {
+   "name": "v7",
+   "source": "//@version=6\nindicator(\"v7\")\ntype P\n    float x = -close\nplot(1)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "v8",
+   "source": "//@version=6\nindicator(\"v8\")\ntype P\n    float x = (5)\nplot(P.new().x)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "v9",
+   "source": "//@version=6\nindicator(\"v9\")\ntype P\n    float x = true ? 1 : 2\nplot(1)\n",
+   "tradingview": {
+    "error": "CE10134",
+    "at": "4:5"
+   }
+  },
+  {
+   "name": "v10",
+   "source": "//@version=6\nindicator(\"v10\")\nf(int x = 1 + 1) => x\nplot(f())\n",
+   "tradingview": {
+    "error": "CE10134",
+    "at": "3:3"
+   }
+  },
+  {
+   "name": "v11",
+   "source": "//@version=6\nindicator(\"v11\")\nf(float x = close) => x\nplot(f())\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "v12",
+   "source": "//@version=6\nindicator(\"v12\")\nf(float x = math.max(1, 2)) => x\nplot(f())\n",
+   "tradingview": {
+    "error": "CE10133",
+    "at": "3:3"
+   }
+  },
+  {
+   "name": "v13",
+   "source": "//@version=6\nindicator(\"v13\")\nx = 1\nx := ta.macd(close, 12, 26, 9)\nplot(x)\n",
+   "tradingview": {
+    "error": "CE10173",
+    "at": "4:1"
+   }
+  },
+  {
+   "name": "v15",
+   "source": "//@version=6\nindicator(\"v15\")\nf() => [1, 2]\ng(x) => x\nplot(g(f()))\n",
+   "tradingview": {
+    "error": "CE10066",
+    "at": "5:6"
+   }
+  },
+  {
+   "name": "v16",
+   "source": "//@version=6\nindicator(\"v16\")\nx = shape.circle[1]\nplot(1)\n",
+   "tradingview": {
+    "error": "CE10167",
+    "at": "3:5"
+   }
+  },
+  {
+   "name": "w1",
+   "source": "//@version=6\nindicator(\"w1\")\nmethod half(float this) => this * 2\nint v = bar_index\nplot(v.half())\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "5:7"
+   }
+  },
+  {
+   "name": "w2",
+   "source": "//@version=6\nindicator(\"w2\")\nmethod half(float this) => this * 2\nplot((bar_index + 1).half())\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "4:21"
+   }
+  },
+  {
+   "name": "w4",
+   "source": "//@version=6\nindicator(\"w4\")\nstring s = \"a\"\nx = nz(s)\nplot(1)\n",
+   "tradingview": {
+    "error": "CE10123",
+    "at": "4:8"
+   }
+  },
+  {
+   "name": "w5",
+   "source": "//@version=6\nindicator(\"w5\")\ng(n) =>\n    for i = 0 to n\n        [time, i]\n[a, b] = g(2)\nplot(a)\nplot(b)\n",
+   "tradingview": {
+    "runs": true
+   }
+  },
+  {
+   "name": "w7",
+   "source": "//@version=6\nindicator(\"w7\")\nmethod f(float x) => x + 1\nplot((-1).f())\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "4:10"
+   }
+  },
+  {
+   "name": "w8",
+   "source": "//@version=6\nindicator(\"w8\")\nmethod f(float x) => x + 1\nmethod f(string x) => 2\nplot((1).f())\n",
+   "tradingview": {
+    "error": "CE10271",
+    "at": "5:9"
+   }
+  },
+  {
+   "name": "x1",
+   "source": "//@version=6\nindicator(\"x1\")\ntype T\n    float v\nvar t = T.new(0)\nt.v := close\nplot(t.v[1])\n",
+   "tradingview": {
+    "error": "CE10290",
+    "at": "7:6"
+   }
+  },
+  {
+   "name": "x2",
+   "source": "//@version=6\nindicator(\"x2\")\ntype T\n    float v\nt = T.new(close)\nif bar_index > 5\n    log.info(str.tostring(t.v[1]))\nplot(1)\n",
+   "tradingview": {
+    "error": "CE10290",
+    "at": "7:27"
+   }
+  },
+  {
+   "name": "x3",
+   "source": "//@version=6\nindicator(\"x3\")\ntype T\n    float v\nf(T t) => t.v[1]\nplot(f(T.new(close)))\n",
+   "tradingview": {
+    "error": "CE10290",
+    "at": "5:11"
+   }
+  },
+  {
+   "name": "x4",
+   "source": "//@version=6\nindicator(\"x4\")\ntype T\n    float v\nt = T.new(close)\nplot((t.v)[1])\n",
+   "tradingview": {
+    "error": "CE10290",
+    "at": "6:6"
+   }
+  },
+  {
+   "name": "x5",
+   "source": "//@version=6\nindicator(\"x5\")\np = chart.point.now(close)\nplot(p.price[1])\n",
+   "tradingview": {
+    "error": "CE10290",
+    "at": "4:6"
+   }
+  },
+  {
+   "name": "x6",
+   "source": "//@version=6\nindicator(\"x6\")\ntype T\n    float v\na = array.from(T.new(close))\nfor x in a\n    log.info(str.tostring(x.v[1]))\nplot(1)\n",
+   "tradingview": {
+    "error": "CE10290",
+    "at": "7:27"
+   }
+  }
+ ]
+}

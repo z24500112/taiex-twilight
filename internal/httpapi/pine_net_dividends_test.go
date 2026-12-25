@@ -67,3 +67,21 @@ func pineValueText(value *float64) any {
 	}
 	return *value
 }
+
+// The answer is the same to its last bit each time it is asked for
+// (2026-12-25: 1240's differed, so did a sum over them in the two engines).
+func TestPineNetDividendsAreTheSameEveryTime(t *testing.T) {
+	factors := map[string]float64{"2019-08-06": 1.03, "2020-08-27": 1.03, "2021-08-31": 1.05, "2022-08-23": 1.05, "2023-08-30": 1.02, "2024-08-28": 1.05, "2025-08-28": 1.07, "2026-09-02": 1.05}
+	first := uint64(0)
+	for i := range 200 {
+		items := []pineEventPoint{pineDividendPoint(t, "2019-08-06", 1.5)}
+		pineNetDividends(items, factors)
+		bits := math.Float64bits(*items[0].Value)
+		if i == 0 {
+			first = bits
+		}
+		if bits != first {
+			t.Fatalf("answer %d: %x, the first %x", i, bits, first)
+		}
+	}
+}

@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/csv"
 	"encoding/json"
 	"errors"
@@ -41,6 +42,7 @@ func (s *Server) strategies(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, "策略名稱需為1～100字")
 		return
 	}
+	body.Definition.Combo = nil
 	body.Definition.Normalize()
 	if e := body.Definition.Validate(); e != nil {
 		fail(w, 400, e.Error())
@@ -87,59 +89,14 @@ func (s *Server) strategyVersions(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, e)
 		return
 	}
-	d.Normalize()
-	if e = d.Validate(); e != nil {
-		fail(w, 400, e.Error())
-		return
-	}
-	if draft, e = json.Marshal(d); e != nil {
+	if msg, e := s.pinPool(r, tx, &d); e != nil {
 		s.dbError(w, e)
 		return
+	} else if msg != "" {
+		fail(w, 400, msg)
+		return
 	}
-	if d.Screen != nil {
-		// The version keeps the template as it is now, its watchlist scope
-		// fixed into symbols: later edits to the template leave it be.
-		if msg := s.pinScreen(r, tx, &d); msg != "" {
-			fail(w, 400, msg)
-			return
-		}
-		if draft, e = json.Marshal(d); e != nil {
-			s.dbError(w, e)
-			return
-		}
-	}
-	if d.WatchOnly {
-		// The version keeps the stocks watched now: its pool, like its
-		// conditions, no longer changes. Symbols typed with it narrow it.
-		if d.Symbols == nil {
-			d.Symbols = []string{}
-		}
-		var symbols []string
-		if e = tx.QueryRow(r.Context(), `SELECT COALESCE(array_agg(i.symbol ORDER BY i.symbol),'{}') FROM instruments i
-			WHERE i.kind IN ('stock','etf') AND ($3 OR i.kind<>'etf') AND i.market=ANY($4) AND (cardinality($5::text[])=0 OR i.symbol=ANY($5))
-			AND CASE WHEN $2::bigint[] IS NULL THEN EXISTS(SELECT 1 FROM watchlists w WHERE w.symbol=i.symbol AND w.user_id=$1)
-			ELSE EXISTS(SELECT 1 FROM watchlist_group_members m WHERE m.user_id=$1 AND m.symbol=i.symbol AND m.group_id=ANY($2)) END`,
-			user(r).ID, d.WatchGroupIDs, d.IncludeETF, d.Markets, d.Symbols).Scan(&symbols); e != nil {
-			s.dbError(w, e)
-			return
-		}
-		if len(symbols) == 0 {
-			fail(w, 400, "自選股裡沒有符合市場與股票代號設定的上市、上櫃股票，無法發布")
-			return
-		}
-		if len(symbols) > 3000 {
-			fail(w, 400, "自選股超過3000檔，請改選群組")
-			return
-		}
-		d.Symbols, d.WatchedOn = symbols, store.TaipeiNow().Format("2006-01-02")
-		if draft, e = json.Marshal(d); e != nil {
-			s.dbError(w, e)
-			return
-		}
-	}
-	var vid int64
-	var version int
-	e = tx.QueryRow(r.Context(), `INSERT INTO strategy_versions(strategy_id,version,definition) SELECT $1,COALESCE(max(version),0)+1,$2 FROM strategy_versions WHERE strategy_id=$1 RETURNING id,version`, sid, draft).Scan(&vid, &version)
+	vid, version, e := addVersion(r.Context(), tx, sid, d)
 	if e != nil {
 		s.dbError(w, e)
 		return
@@ -149,6 +106,57 @@ func (s *Server) strategyVersions(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	write(w, 201, map[string]any{"id": vid, "version": version})
+}
+
+// pinPool makes a draft ready to publish: its stock pool, from a 快速選股
+// template or the watchlist, as it is now. The message says why it cannot be.
+func (s *Server) pinPool(r *http.Request, tx pgx.Tx, d *research.Definition) (string, error) {
+	d.Combo = nil
+	d.Normalize()
+	if e := d.Validate(); e != nil {
+		return e.Error(), nil
+	}
+	if d.Screen != nil {
+		// The version keeps the template as it is now, its watchlist scope
+		// fixed into symbols: later edits to the template leave it be.
+		if msg := s.pinScreen(r, tx, d); msg != "" {
+			return msg, nil
+		}
+	}
+	if d.WatchOnly {
+		// The version keeps the stocks watched now: its pool, like its
+		// conditions, no longer changes. Symbols typed with it narrow it.
+		if d.Symbols == nil {
+			d.Symbols = []string{}
+		}
+		var symbols []string
+		if e := tx.QueryRow(r.Context(), `SELECT COALESCE(array_agg(i.symbol ORDER BY i.symbol),'{}') FROM instruments i
+			WHERE i.kind IN ('stock','etf') AND ($3 OR i.kind<>'etf') AND i.market=ANY($4) AND (cardinality($5::text[])=0 OR i.symbol=ANY($5))
+			AND CASE WHEN $2::bigint[] IS NULL THEN EXISTS(SELECT 1 FROM watchlists w WHERE w.symbol=i.symbol AND w.user_id=$1)
+			ELSE EXISTS(SELECT 1 FROM watchlist_group_members m WHERE m.user_id=$1 AND m.symbol=i.symbol AND m.group_id=ANY($2)) END`,
+			user(r).ID, d.WatchGroupIDs, d.IncludeETF, d.Markets, d.Symbols).Scan(&symbols); e != nil {
+			return "", e
+		}
+		if len(symbols) == 0 {
+			return "自選股裡沒有符合市場與股票代號設定的上市、上櫃股票，無法發布", nil
+		}
+		if len(symbols) > 3000 {
+			return "自選股超過3000檔，請改選群組", nil
+		}
+		d.Symbols, d.WatchedOn = symbols, store.TaipeiNow().Format("2006-01-02")
+	}
+	return "", nil
+}
+
+// addVersion publishes a definition as the strategy's next version. The
+// caller holds the strategy's row.
+func addVersion(ctx context.Context, tx pgx.Tx, strategy any, d research.Definition) (id int64, version int, err error) {
+	raw, err := json.Marshal(d)
+	if err != nil {
+		return 0, 0, err
+	}
+	err = tx.QueryRow(ctx, `INSERT INTO strategy_versions(strategy_id,version,definition) SELECT $1,COALESCE(max(version),0)+1,$2 FROM strategy_versions WHERE strategy_id=$1 RETURNING id,version`, strategy, raw).Scan(&id, &version)
+	return
 }
 func (s *Server) strategyPreview(w http.ResponseWriter, r *http.Request) {
 	var b struct {
@@ -306,14 +314,15 @@ func (s *Server) backtests(w http.ResponseWriter, r *http.Request) {
 	if r.Method == "GET" {
 		page := boundedInt(r.URL.Query().Get("page"), 1, 1, 100000)
 		size := 20
-		rows, e := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',b.id,'name',s.name,'strategy_deleted',s.deleted_at IS NOT NULL,'version',v.version,'type',v.definition->>'type','start',b.start_date,'end',b.end_date,'state',j.state,'message',j.message,'done',j.done,'total',j.total,'job_id',j.id,'created_at',b.created_at,'result',b.result,'fill',`+fillProgress("j")+`,
-			'shared_at',b.shared_at,'comments',(SELECT count(*) FROM backtest_comments c WHERE c.backtest_id=b.id),'unread',`+unreadComments+`) FROM backtests b JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id JOIN jobs j ON j.id=b.job_id WHERE b.user_id=$1 ORDER BY b.id DESC LIMIT $2 OFFSET $3`, user(r).ID, size, (page-1)*size)
+		rows, e := s.S.JSON(r.Context(), ownBacktests+` SELECT CASE WHEN m.batch IS NOT NULL THEN (SELECT `+batchRow+` FROM backtest_batches bt JOIN strategies s ON s.id=bt.strategy_id WHERE bt.id=m.batch)
+			ELSE (SELECT jsonb_build_object('id',b.id,'name',s.name,'strategy_deleted',s.deleted_at IS NOT NULL,'version',v.version,'combo',v.definition->'combo'->>'name','type',v.definition->>'type','start',b.start_date,'end',b.end_date,'state',j.state,'message',j.message,'done',j.done,'total',j.total,'job_id',j.id,'created_at',b.created_at,'result',b.result,'fill',`+fillProgress("j")+`,
+			'shared_at',b.shared_at,'comments',(SELECT count(*) FROM backtest_comments c WHERE c.backtest_id=b.id),'unread',`+unreadComments+`) FROM backtests b JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id JOIN jobs j ON j.id=b.job_id WHERE b.id=m.run) END FROM mine m ORDER BY m.began DESC LIMIT $2 OFFSET $3`, user(r).ID, size, (page-1)*size)
 		if e != nil {
 			s.dbError(w, e)
 			return
 		}
 		var total int
-		s.S.DB.QueryRow(r.Context(), `SELECT count(*) FROM backtests WHERE user_id=$1`, user(r).ID).Scan(&total)
+		s.S.DB.QueryRow(r.Context(), ownBacktests+` SELECT count(*) FROM mine`, user(r).ID).Scan(&total)
 		write(w, 200, map[string]any{"items": rows, "page": page, "total": total, "total_pages": max(1, (total+size-1)/size)})
 		return
 	}
@@ -344,19 +353,7 @@ func (s *Server) backtests(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer tx.Rollback(r.Context())
-	var rid, jid int64
-	e = tx.QueryRow(r.Context(), `INSERT INTO backtests(user_id,version_id,start_date,end_date,engine_version) VALUES($1,$2,$3,$4,$5) RETURNING id`, user(r).ID, b.VersionID, b.Start, b.End, research.EngineVersion).Scan(&rid)
-	if e != nil {
-		s.dbError(w, e)
-		return
-	}
-	params, _ := json.Marshal(map[string]any{"run_id": rid, "fill_missing": b.FillMissing, "start": b.Start, "end": b.End})
-	e = tx.QueryRow(r.Context(), `INSERT INTO jobs(kind,params,created_by,message) VALUES('backtest',$1,$2,'等待資料檢查與回測') RETURNING id`, params, user(r).ID).Scan(&jid)
-	if e != nil {
-		s.dbError(w, e)
-		return
-	}
-	_, e = tx.Exec(r.Context(), `UPDATE backtests SET job_id=$1 WHERE id=$2`, jid, rid)
+	rid, jid, e := research.QueueBacktest(r.Context(), tx, user(r).ID, b.VersionID, b.Start, b.End, b.FillMissing)
 	if e != nil {
 		s.dbError(w, e)
 		return
@@ -380,7 +377,8 @@ const backtestReadable = `($3 OR ` + backtestVisible + `)`
 func (s *Server) backtestResult(w http.ResponseWriter, r *http.Request) {
 	rid := r.PathValue("id")
 	rows, e := s.S.JSON(r.Context(), `SELECT (to_jsonb(b)-'checkpoint'-'snapshot'-'user_id')||jsonb_build_object('state',j.state,'message',j.message,'done',j.done,'total',j.total,'definition',v.definition,'name',s.name,'strategy_deleted',s.deleted_at IS NOT NULL,'version',v.version,'fill',`+fillProgress("j")+`,
-		'owner',u.username,'mine',b.user_id=$2,'comments',(SELECT count(*) FROM backtest_comments c WHERE c.backtest_id=b.id)) FROM backtests b JOIN jobs j ON j.id=b.job_id JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id JOIN users u ON u.id=b.user_id WHERE b.id=$1 AND `+backtestReadable, rid, user(r).ID, user(r).admin())
+		'owner',u.username,'mine',b.user_id=$2,'comments',(SELECT count(*) FROM backtest_comments c WHERE c.backtest_id=b.id),
+		'batch',(SELECT bt.id FROM backtest_batch_items i JOIN backtest_batches bt ON bt.id=i.batch_id WHERE i.run_id=b.id AND ($3 OR `+batchVisible+`))) FROM backtests b JOIN jobs j ON j.id=b.job_id JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id JOIN users u ON u.id=b.user_id WHERE b.id=$1 AND `+backtestReadable, rid, user(r).ID, user(r).admin())
 	if e != nil {
 		s.dbError(w, e)
 		return
@@ -407,6 +405,17 @@ func (s *Server) backtestResult(w http.ResponseWriter, r *http.Request) {
 	if section == "analysis" {
 		id, _ := strconv.ParseInt(rid, 10, 64)
 		analysis, err := research.AnalyzeBacktest(r.Context(), s.S, id)
+		if err != nil {
+			s.dbError(w, err)
+			return
+		}
+		write(w, 200, analysis)
+		return
+	}
+	// 條件分析: how each entry stood to the entry conditions.
+	if section == "conditions" {
+		id, _ := strconv.ParseInt(rid, 10, 64)
+		analysis, err := research.AnalyzeConditions(r.Context(), s.S, id)
 		if err != nil {
 			s.dbError(w, err)
 			return

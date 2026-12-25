@@ -5,9 +5,9 @@ type Node = {type:string; [key:string]:any}
 type Qualifier = 'const'|'input'|'simple'|'series'
 export type Qualified = {type:string; qual:Qualifier}
 export type Infer = (node:Node, env:{lookup:(name:string)=>Qualified|null|undefined})=>Qualified|undefined
-type Scope = Map<string,Qualified|null>
+export type Scope = Map<string,Qualified|null>
 type Parameter = {name:string; type?:string; qual?:Qualifier; optional:boolean}
-type Variant = {node:Node; name:string; params:Parameter[]}
+export type Variant = {node:Node; name:string; params:Parameter[]}
 type Result = Qualified | (Qualified|undefined)[] | undefined
 
 const rank:Record<Qualifier,number>={const:0,input:1,simple:2,series:3}
@@ -66,7 +66,9 @@ function supplied(variant:Variant,args:Node[]):Map<Parameter,Node>|undefined {
   if(variant.params.every(p=>p.optional||bound.has(p)))return bound
 }
 
-export function resolvePineOverloads(ast:Node,version:number,infer:Infer,builtinMethods:ReadonlySet<string>) {
+// The functions a script declares and the types its expressions have, for the
+// passes that read calls: the choice of an overload and pine-calls.ts.
+export function pineTypes(ast:Node,version:number,infer:Infer) {
   const byName=new Map<string,Variant[]>()
   const fields=new Map<string,Map<string,string>>()
   for(const node of ast.body){
@@ -80,40 +82,11 @@ export function resolvePineOverloads(ast:Node,version:number,infer:Infer,builtin
     list.push({node,name:key+'$overload'+(list.length+1),params})
     byName.set(key,list)
   }
-  // A single user method can also overload a built-in. Give its declaration a
-  // separate name so calls matching only the built-in still reach that method.
-  const groups=new Map([...byName].filter(([name,list])=>list.length>1||list[0].node.id.isMethod&&builtinMethods.has(name)))
-  if(!groups.size)return
   const selected=new WeakMap<Node,Variant>()
   const variants=new Map([...byName.values()].flat().map(v=>[v.node,v]))
   const declarations=new Map<Node,Scope>()
   const inferring=new Set<Variant>()
   const returnTypes=new Map<Variant,Map<string,Result>>()
-  const specializations=new Map<Variant,Map<string,Variant>>()
-
-  // Only untyped functions whose bodies reach an overloaded call need
-  // separate compiled bodies. Each written call still owns its Pine history.
-  const references=new Map<Variant,Set<string>>()
-  for(const variant of variants.values()){
-    if(version!==6||!variant.params.some(p=>!p.type))continue
-    const names=new Set<string>()
-    function collect(node:Node){
-      if(node.type==='CallExpression')names.add(node.callee.name??node.callee.property?.name)
-      for(const child of children(node))collect(child)
-    }
-    collect(variant.node.body)
-    references.set(variant,names)
-  }
-  const typedCalls=new Set(groups.keys())
-  for(let previous=-1;previous!==specializations.size;){
-    previous=specializations.size
-    for(const [variant,names] of references){
-      if(!specializations.has(variant)&&[...names].some(name=>typedCalls.has(name))){
-        specializations.set(variant,new Map())
-        typedCalls.add(variant.node.id.name)
-      }
-    }
-  }
 
   function callFrame(variant:Variant,args:Node[],caller:Scope){
     const bound=supplied(variant,args)
@@ -208,6 +181,8 @@ export function resolvePineOverloads(ast:Node,version:number,infer:Infer,builtin
       }
       if(version===6 && (receiver==='array'||receiver==='matrix') && !scope.has(receiver) && method?.startsWith('new_'))
         return {type:receiver+'<'+method.slice(4)+'>',qual:'series'}
+      if(version===6 && receiver==='map' && !scope.has(receiver) && method==='new' && node._stockMapTypes)
+        return {type:'map<'+node._stockMapTypes+'>',qual:'series'}
       // A drawing's constructor gives its type, so a user method sharing a
       // built-in drawing method's name (method get_price(Sample self, ...))
       // does not take a line receiver: line.get_price applies, as on
@@ -256,6 +231,53 @@ export function resolvePineOverloads(ast:Node,version:number,infer:Infer,builtin
       scope.set(node.id.name,declared.type?{type:declared.type,qual:declared.qual??type?.qual??'series'}:type??null)
     }else for(const [i,id] of (node.id.elements??[]).entries()){
       if(id?.type==='Identifier')scope.set(id.name,Array.isArray(result)?result[i]??null:null)
+    }
+  }
+
+  // The variables of a for...in loop are declared with the collection as their
+  // value: they are its elements, and before them the index.
+  function bindElements(node:Node,scope:Scope){
+    const {id,init}=node.init.declarations[0]
+    const [,kind,types]=/^(array|matrix|map)<(.+)>$/.exec(valueType(init,scope)?.type??'')??[]
+    const series=(type:string|undefined):Qualified|null=>type?{type,qual:'series'}:null
+    // A map gives its pairs, a matrix its rows.
+    const [key,value]=kind==='map'?types.split(',').map(t=>t.trim()):[kind&&'int',kind==='matrix'?`array<${types}>`:types]
+    if(id.type==='Identifier')scope.set(id.name,series(value))
+    else for(const [i,part] of id.elements.entries())if(part)scope.set(part.name,series(i===0?key:value))
+  }
+
+  return {byName,fields,selected,variants,declarations,callFrame,callArgs,valueType,bindVariable,bindElements}
+}
+
+export function resolvePineOverloads(ast:Node,version:number,infer:Infer,builtinMethods:ReadonlySet<string>) {
+  const {byName,selected,variants,declarations,callFrame,callArgs,valueType,bindVariable,bindElements}=pineTypes(ast,version,infer)
+  // A single user method can also overload a built-in. Give its declaration a
+  // separate name so calls matching only the built-in still reach that method.
+  const groups=new Map([...byName].filter(([name,list])=>list.length>1||list[0].node.id.isMethod&&builtinMethods.has(name)))
+  if(!groups.size)return
+  const specializations=new Map<Variant,Map<string,Variant>>()
+
+  // Only untyped functions whose bodies reach an overloaded call need
+  // separate compiled bodies. Each written call still owns its Pine history.
+  const references=new Map<Variant,Set<string>>()
+  for(const variant of variants.values()){
+    if(version!==6||!variant.params.some(p=>!p.type))continue
+    const names=new Set<string>()
+    function collect(node:Node){
+      if(node.type==='CallExpression')names.add(node.callee.name??node.callee.property?.name)
+      for(const child of children(node))collect(child)
+    }
+    collect(variant.node.body)
+    references.set(variant,names)
+  }
+  const typedCalls=new Set(groups.keys())
+  for(let previous=-1;previous!==specializations.size;){
+    previous=specializations.size
+    for(const [variant,names] of references){
+      if(!specializations.has(variant)&&[...names].some(name=>typedCalls.has(name))){
+        specializations.set(variant,new Map())
+        typedCalls.add(variant.node.id.name)
+      }
     }
   }
 
@@ -313,6 +335,12 @@ export function resolvePineOverloads(ast:Node,version:number,infer:Infer,builtin
       }
       case 'ForStatement':{
         const local=new Map(scope)
+        if(node.isForIn){
+          visit(node.init.declarations[0].init,scope,owner)
+          bindElements(node,local)
+          visit(node.body,local,owner)
+          return
+        }
         for(const statement of [node.init,node.test,node.update,node.body])visit(statement,local,owner)
         return
       }

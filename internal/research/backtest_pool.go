@@ -39,6 +39,9 @@ func (w Worker) screenPool(ctx context.Context, jid, rid int64, sd ScreenDefinit
 	if completed {
 		return true, nil
 	}
+	if shared, err := w.sharePool(ctx, rid); err != nil || shared {
+		return shared, err
+	}
 	dates, err := ScreenDates(ctx, w.S, start, end)
 	if err != nil {
 		return false, err

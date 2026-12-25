@@ -1,13 +1,17 @@
 package httpapi
 
 import (
+	"bytes"
 	"context"
+	"fmt"
 	"os"
 	"reflect"
 	"strings"
 	"testing"
 
+	"github.com/xuri/excelize/v2"
 	"twstock/internal/notify"
+	"twstock/internal/pinenotify"
 )
 
 // 任務完成通知: each finished 快速選股, 策略回測 and Pine 腳本通知 of a member is
@@ -94,6 +98,37 @@ func TestNotifyTasks(t *testing.T) {
 	}
 	evening := pine("completed", 0, 23256)
 	one("腳本通知完成：墓盤", "12/22 符合 709 檔（共 1,995 檔），1 檔計算失敗，用時 6 小時 28 分。", notify.TaskRef{Kind: "pine_notify", Run: evening, Rule: rule})
+	// Its file: none while no stock is listed, then the workbook of its mail.
+	file := func() *notify.Attachment {
+		t.Helper()
+		f.sql(t, `DELETE FROM notify_tasks WHERE kind='pine_notify' AND task_id=$1`, evening)
+		got := look()
+		if len(got) != 1 || got[0].File == nil {
+			t.Fatalf("%+v", got)
+		}
+		a, err := got[0].File(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return a
+	}
+	if a := file(); a != nil {
+		t.Fatal("a file of no stock", a.Name)
+	}
+	f.sql(t, `INSERT INTO pine_notify_results(run_id,symbol,name,market,status,labels,matched,notes,error) VALUES($1,'9991','示範甲','twse','ok','[{"text":"買進"}]',ARRAY['買進'],'{}','')`, evening)
+	a := file()
+	if a == nil || a.Name != "墓盤_2026-12-22.xlsx" || a.Type != pinenotify.WorkbookType {
+		t.Fatalf("%+v", a)
+	}
+	book, err := excelize.OpenReader(bytes.NewReader(a.Data))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer book.Close()
+	listed, err := book.GetRows(book.GetSheetList()[0])
+	if err != nil || !strings.Contains(fmt.Sprint(listed), "9991") {
+		t.Fatal(listed, err)
+	}
 	trial := pine("failed", 5, 40)
 	one("腳本通知沒有完成：墓盤（試算）", "執行中斷，原因與重試請看結果頁或「我的任務」，用時 40 秒。", notify.TaskRef{Kind: "pine_notify", Run: trial, Rule: rule, Failed: true})
 	pine("cancelled", 0, 600)
@@ -203,7 +238,7 @@ func TestNotifyTasks(t *testing.T) {
 	// 通知歷史 has them, unread, with where each leads.
 	status, out := otpHTTP(t, f.client, f.srv.URL, "GET", "/notify/deliveries", nil)
 	items, _ := out["items"].([]any)
-	if status != 200 || len(items) != 12 || out["today"] != 12. || out["unread"] != 12. {
+	if status != 200 || len(items) != 14 || out["today"] != 14. || out["unread"] != 14. {
 		t.Fatal(status, len(items), out["today"], out["unread"])
 	}
 	if task := items[0].(map[string]any)["task"].(map[string]any); task["kind"] != "pine_notify" || task["run"] != float64(tonight) || task["stage"] != "started" {

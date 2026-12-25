@@ -61,6 +61,7 @@ const exact = name => ({name, exact: true})
     await confirm.getByRole('button', exact('刪除')).click()
     await thread.locator('li').nth(3).waitFor({state: 'detached'})
 
+    await page.getByRole('button', exact('返回回測紀錄')).click()
     // Another member's: read-only, with the sharer, both sets and their hold and add conditions.
     await records.getByRole('tab', {name: /^他人分享/}).click()
     const peerRow = records.locator('tbody tr').filter({hasText: '驗收兩套回測'})

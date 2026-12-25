@@ -28,14 +28,20 @@ const unreadComments = `(CASE WHEN b.user_id=$1 OR EXISTS(SELECT 1 FROM backtest
 // maxComment is the longest comment, in characters.
 const maxComment = 2000
 
-// sharedBacktestList lists the backtests other active members share:
-// GET /shared/backtests.
+// sharedBacktestList lists the backtests other active members share, a shared
+// comparison as one row: GET /shared/backtests.
 func (s *Server) sharedBacktestList(w http.ResponseWriter, r *http.Request) {
-	items, err := s.S.JSON(r.Context(), `SELECT jsonb_build_object('id',b.id,'name',s.name,'version',v.version,'type',v.definition->>'type',
+	items, err := s.S.JSON(r.Context(), `WITH theirs AS (SELECT b.id,b.shared_at,(SELECT bt.id FROM backtest_batch_items i JOIN backtest_batches bt ON bt.id=i.batch_id
+			WHERE i.run_id=b.id AND `+batchShared+`) AS batch FROM backtests b JOIN users u ON u.id=b.user_id JOIN jobs j ON j.id=b.job_id
+			WHERE b.shared_at IS NOT NULL AND b.user_id<>$1 AND u.status='active'),
+		listed AS (SELECT batch,CASE WHEN batch IS NULL THEN id END AS run,max(shared_at) AS at,max(id) AS last FROM theirs GROUP BY 1,2)
+		SELECT CASE WHEN l.batch IS NOT NULL THEN (SELECT `+batchRow+`||jsonb_build_object('owner',u.username)
+			FROM backtest_batches bt JOIN strategies s ON s.id=bt.strategy_id JOIN users u ON u.id=bt.user_id WHERE bt.id=l.batch)
+		ELSE (SELECT jsonb_build_object('id',b.id,'name',s.name,'version',v.version,'combo',v.definition->'combo'->>'name','type',v.definition->>'type',
 		'start',b.start_date,'end',b.end_date,'owner',u.username,'shared_at',b.shared_at,'state',j.state,
 		'performance',b.result->'performance','comments',(SELECT count(*) FROM backtest_comments c WHERE c.backtest_id=b.id),'unread',`+unreadComments+`)
 		FROM backtests b JOIN users u ON u.id=b.user_id JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id JOIN jobs j ON j.id=b.job_id
-		WHERE b.shared_at IS NOT NULL AND b.user_id<>$1 AND u.status='active' ORDER BY b.shared_at DESC,b.id DESC LIMIT 500`, user(r).ID)
+		WHERE b.id=l.run) END FROM listed l ORDER BY l.at DESC,l.last DESC LIMIT 500`, user(r).ID)
 	if err != nil {
 		s.dbError(w, err)
 		return
@@ -69,9 +75,14 @@ func (s *Server) copyBacktestStrategy(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, "回測版本的內容無法讀取")
 		return
 	}
-	copyName := fmt.Sprintf("%s v%d（回測 #%d）", name, version, id)
+	// A combination goes by its own name: its version number tells the member nothing.
+	of := fmt.Sprintf("%s v%d", name, version)
+	if d.Combo != nil && d.Combo.Name != "" {
+		of = d.Combo.Name
+	}
+	copyName := fmt.Sprintf("%s（回測 #%d）", of, id)
 	if ownerID != uid {
-		copyName = fmt.Sprintf("%s v%d（回測 #%d，複製自 %s）", name, version, id, owner)
+		copyName = fmt.Sprintf("%s（回測 #%d，複製自 %s）", of, id, owner)
 	}
 	sid, err := s.copyStrategyTx(ctx, uid, copyName, d, strategySource{owner: ownerID, ownerName: owner, run: id})
 	if err != nil {

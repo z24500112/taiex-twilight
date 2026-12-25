@@ -1,0 +1,26 @@
+/* A report has the page: its bar in the place of the page's heading, under the
+   top bar as the page is read. */
+main:has(> .report-bar) > .page-heading { display: none; }
+.report-bar { position: sticky; top: 64px; z-index: 12; display: flex; align-items: center; gap: 8px 14px; min-width: 0; margin: -10px 0 14px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 0 0 10px 10px;
+  background: var(--tint-19-a96); backdrop-filter: blur(12px); box-shadow: 0 8px 18px -12px var(--shade-13-a73); }
+.report-back { flex: none; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-weight: 600; }
+.report-bar-title { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 14px; }
+.report-bar-title small { margin-left: 10px; font-size: 12px; color: var(--muted); }
+.report-bar-tools { flex: 0 1 auto; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.report-bar-tools button { flex: none; white-space: nowrap; }
+.report-bar-tools select { flex: 0 1 380px; min-width: 0; width: 100%; }
+/* With a combination to choose, its name goes before the report's. */
+.report-bar:has(select) .report-bar-title { flex: 0 1 auto; }
+.report-bar:has(select) .report-bar-title small { display: none; }
+.report-bar:has(select) .report-bar-tools { flex: 1 1 0; justify-content: flex-end; }
+/* What is led to stops under both bars. */
+.backtest-result, .backtest-details, .report-results-head, .backtest-compare { scroll-margin-top: 138px; }
+@media (max-width: 1200px) { .report-bar:has(select) .report-bar-title { display: none; } .report-bar-tools select { flex-basis: 560px; } }
+@media (max-width: 960px) { .report-bar-title small { display: none; } }
+@media (max-width: 680px) {
+  .report-bar { top: 53px; gap: 6px 8px; padding: 7px 8px; }
+  .report-back-to { display: none; }
+  .report-bar button { padding: 7px 10px; }
+  .report-bar .report-step { display: none; }
+  .backtest-result, .backtest-details, .report-results-head, .backtest-compare { scroll-margin-top: 118px; }
+}

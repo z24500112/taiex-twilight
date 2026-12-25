@@ -42,6 +42,38 @@ are isolated by the authenticated user. Foreign-owned identifiers return 404.
     earned and that lost most.
   - `open_positions`: at their last valid price, before a sale's costs.
   - `diagnostics`: counted by code, with the stocks they concern.
+* `GET /backtests/{id}/conditions`: 條件分析 (docs/strategy-modules.md), read from
+  the evidence saved with each purchase. `terms` (each comparison of the entry
+  conditions, once), `groups` (each set's whole entry, `root`, and the ANDs and
+  ORs in it, with their `parent`), `operands` (the numbers they read) and
+  `entries`: `trip` is the entry's place in the analysis' `round_trips`, or
+  `open` in its `open_positions`; `terms` and `groups` hold a letter for each
+  (`1` held, `0` did not, `?` data missing, `-` not judged); `values` the
+  operands' values on the signal's day.
+* 規則組合 (docs/strategy-modules.md): `GET/POST /strategy-rules`,
+  `PUT/DELETE /strategy-rules/{id}` (`{kind,name,rule}`; a changed rule is a new
+  version; 409 while a combination uses it). `GET/POST /strategies/{id}/combos`
+  (`{combos:[{name,enabled,rules:{entry,exit,stop,hold,add}}]}`, each a rule
+  version's id, 0 for none), `PUT/DELETE /strategy-combos/{id}`.
+  `POST /strategies/{id}/combo-check` and `/combo-backtests` take
+  `{combos,start,end,fill_missing}`; the second answers 202 `{id}` and 409 while
+  the strategy's last comparison runs. `DELETE /backtest-batches/{id}` stops one.
+* A comparison is one report: `GET /backtest-batches/{id}` answers its row
+  (`batch`, `name`, `type`, `start`, `end`, `total`, `done` whole, `ended`,
+  `completed`, `cancelled`, `best`, `shared_at`, `comments`, `unread`) with
+  `owner`, `mine`, `strategy`, the common `definition`, `thread` (the backtest its
+  comments are on), `shared_alone` and `items` (`place`, `name`, `combo`, `run`,
+  `state`, `performance`). `GET /backtests` and `GET /shared/backtests` list that row
+  in the place of its backtests, whose results carry the `batch` a reader may open.
+  `PUT /backtest-batches/{id}/sharing` `{shared}` shares all of them or stops; 409
+  before every combination has ended.
+* 個股提醒: `GET /position-reminders` (`items`, the `hits` told about, `unseen`;
+  `?count=1` for `unseen` alone), `POST` (`{symbol,entry_date,entry_price,note,
+  rule:{days,op,condition}}`, or `run_id` with `symbol` for a stock that backtest
+  still holds), `PUT/DELETE /position-reminders/{id}` (also `enabled`),
+  `POST /position-reminders/seen` (`{ids}` or `{all:true}`).
+* `GET/PUT /preferences/modules`: `{modules:{conditions,combos,reminders}}`, the optional modules
+  the member has on. PUT changes the ones named.
 * `GET/PUT /preferences/workbench`: user-specific validated layout JSON.
 * `GET /jobs/schedules`: scheduler metadata, last matching execution and estimated next eligible time.
 
@@ -682,3 +714,12 @@ Monthly revenue (月營收 and its 月增率／年增率) and the statements' fi
 - The preflight reports a field as missing only when none of the stocks has any of its data.
 
 Backtests and screenings of earlier versions keep their results: those versions still count evidence alone.
+
+### A held stock's conditions read the bars before its purchase (research-v21-recent-bars)
+
+The steps of a backtest read one day of the snapshot at a time and are handed the recent bars of a held stock when its set has a take-profit, stop-loss, hold or add condition (research-v14, v16). Two things were wrong with those bars until 2026-12-25:
+
+- The day after a purchase they were read from the snapshot and came back empty. The day before then had no volume, so an order for that day was turned down for the lack of it (`liquidity`, `cash_or_volume`): a sale the day of the purchase had decided went out a day late, an add was dropped. Of the eighteen combinations of the example strategy (five years) up to 86 sales a run were put off, and the total return was off by up to 12.9 points, either way.
+- On the day of the purchase itself, and in the first days of the range, the bars before were not there: a condition that reads back (`close < the lowest low of the last 10 days`) stopped the backtest as unknown.
+
+From research-v21 the bars are those of the snapshot, a stock the day may buy gets them too, and the snapshot keeps the bars the conditions read back from before the first day (`backtest_bars`, kind `before`). Finished backtests keep their results; one without such conditions trades the same as before. The first eighteen backtests replayed with the correction trade as an independent calculation over the whole series does (`TestTheDayAfterAPurchaseMatchesTheWholeSeries` keeps it so).

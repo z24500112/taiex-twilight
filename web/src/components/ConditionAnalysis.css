@@ -1,0 +1,53 @@
+/* 條件分析: a diverging scale, losses to gains as on Taiwan's market. */
+.condition-analysis { --band-0: #17876c; --band-1: #74cbb4; --band-2: #76818f; --band-3: #f2a3a8; --band-4: #d8434f; margin: 0 0 22px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+:root[data-theme="light"] .condition-analysis { --band-0: #0b6b56; --band-1: #4fb497; --band-2: #545f6e; --band-3: #ef8e96; --band-4: #ab1a2e; }
+.condition-analysis h3 { margin: 0 0 6px; font-size: 16px; }
+.condition-analysis > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
+.condition-analysis > header > div:first-child { flex: 1 1 320px; }
+.condition-settings { display: flex; flex-wrap: wrap; gap: 12px; }
+.condition-settings label { font-size: 12px; color: var(--muted); }
+.condition-settings label > span { display: flex; align-items: center; gap: 4px; margin-top: 4px; }
+.condition-settings input { width: 84px; }
+.condition-settings small { max-width: 150px; color: var(--red); }
+.condition-analysis .research-tabs { margin-bottom: 10px; }
+.condition-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+.condition-analysis i[class^="band-"] { display: inline-block; width: 10px; height: 10px; margin-right: 4px; border-radius: 2px; vertical-align: -1px; }
+.condition-analysis .band-0 { background: var(--band-0); }
+.condition-analysis .band-1 { background: var(--band-1); }
+.condition-analysis .band-2 { background: var(--band-2); }
+.condition-analysis .band-3 { background: var(--band-3); }
+.condition-analysis .band-4 { background: var(--band-4); }
+.condition-table { width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.condition-table th, .condition-table td { padding: 10px 8px; text-align: left; vertical-align: top; white-space: nowrap; }
+.condition-table td.condition-name { min-width: 240px; max-width: 420px; white-space: normal; overflow-wrap: anywhere; }
+.condition-name .link-button { text-align: left; white-space: normal; }
+.condition-name em { margin-right: 6px; font-style: normal; color: var(--accent); }
+.condition-table tr.reached td:nth-child(2) { box-shadow: inset 3px 0 var(--accent); }
+.condition-rate { font-size: 15px; }
+.condition-analysis .condition-note { color: var(--gold-74); }
+.condition-analysis .condition-mark { display: table; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; }
+.condition-analysis .condition-mark.reached { border-color: var(--accent); color: var(--accent); }
+.condition-bands { width: 220px; }
+.condition-bar { display: flex; gap: 2px; height: 16px; }
+.condition-bar button:disabled { opacity: 1; cursor: default; }
+.condition-bar button { flex: 1 1 0; min-width: 3px; height: 100%; padding: 0; border: 0; border-radius: 2px; cursor: pointer; }
+.condition-bar button:hover, .condition-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.condition-analysis .condition-bands small { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 5px; }
+.condition-bands small i[class^="band-"] { width: 7px; height: 7px; vertical-align: 0; }
+.condition-own { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+.condition-own > * { padding: 12px 14px; background: var(--n-26b); border-radius: 8px; }
+.condition-own p { margin: 0 0 10px; }
+.condition-own select, .condition-own button, .condition-own form > span { margin: 0 6px 6px 0; }
+.condition-own select { max-width: 100%; }
+.condition-own form input { width: 100px; }
+.backtest-focus { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; padding: 10px 14px; border: 1px solid var(--accent); border-radius: 8px; font-size: 13px; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .condition-analysis { padding: 12px; }
+  .condition-own { grid-template-columns: minmax(0, 1fr); }
+  .condition-table td.condition-name { min-width: 190px; }
+}
+.condition-own form { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; }
+.condition-own form h4, .condition-own form p { flex-basis: 100%; }
+.condition-table small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
+.condition-table .condition-bands small { display: flex; }
+.condition-table .condition-mark { display: table; }

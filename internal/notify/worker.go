@@ -167,6 +167,9 @@ func (w *Worker) watchTasks(ctx context.Context) {
 			if err := w.Dispositions(ctx, w.now(), deliver); err != nil && ctx.Err() == nil {
 				log.Printf("notify: 處置股推論: %v", err)
 			}
+			if err := w.Reminders(ctx, w.now(), deliver); err != nil && ctx.Err() == nil {
+				log.Printf("notify: 個股提醒: %v", err)
+			}
 		}
 		select {
 		case <-ctx.Done():

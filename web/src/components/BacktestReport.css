@@ -1,0 +1,23 @@
+/* 組合比較報告: its combinations beside each other, then the one picked. */
+.backtest-report > h3, .report-pick h3 { margin: 18px 0 6px; font-size: 15px; }
+.backtest-report .report-results { margin: 0 0 14px; padding: 0; border: 0; }
+.backtest-report tr[aria-current] td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.backtest-report .report-results .condition-mark { display: table; margin-top: 3px; }
+.report-rules { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; }
+.report-rules > summary { cursor: pointer; font-size: 13px; }
+.report-rules > summary span { margin-left: 10px; color: var(--muted); }
+.report-rules table { margin-top: 8px; }
+.report-kind th { padding-top: 12px; color: var(--muted); font-weight: 600; text-align: left; }
+.report-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.report-pick h3 { margin: 0; }
+.report-pick label { display: flex; flex: 1 1 260px; align-items: center; gap: 8px; min-width: 0; margin: 0; }
+.report-pick select { flex: 1; min-width: 0; max-width: 560px; }
+.backtest-report .backtest-result { padding: 16px 0 0; border: 0; background: none; box-shadow: none; }
+@media (max-width: 640px) {
+  .report-rules > summary span { display: block; margin: 4px 0 0; }
+  .report-pick label { flex-basis: 100%; }
+  /* The win rate and the return show beside the name before anything scrolls. */
+  .backtest-report .condition-table td.condition-name { min-width: 116px; max-width: 132px; font-size: 12px; }
+  .backtest-report .condition-table th, .backtest-report .condition-table td { padding: 9px 5px; }
+  .backtest-report .report-results .condition-mark { white-space: normal; border-radius: 8px; }
+}

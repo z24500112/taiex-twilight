@@ -2,6 +2,7 @@ package notify
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log"
 	"slices"
@@ -18,7 +19,10 @@ import (
 
 // TaskKinds are what a member can be told about, in the page's order: the
 // member's own tasks, and each evening's 處置股推論 (disposition.go).
-var TaskKinds = []string{"screening", "backtest", "pine_notify", KindDisposition}
+var TaskKinds = []string{"screening", "backtest", "pine_notify", KindDisposition, KindReminder}
+
+// KindReminder is 個股提醒 (reminders.go): a held stock to look at.
+const KindReminder = "reminder"
 
 // KindDisposition is the evening's 處置股推論.
 const KindDisposition = "disposition"
@@ -163,10 +167,15 @@ const endedSQL = `SELECT j.kind,j.id,COALESCE(r.id,b.id),0::bigint,COALESCE(r.us
  LEFT JOIN backtests b ON j.kind='backtest' AND b.job_id=j.id LEFT JOIN strategy_versions v ON v.id=b.version_id LEFT JOIN strategies s ON s.id=v.strategy_id
  WHERE j.kind IN ('screening','backtest') AND j.state IN ('completed','completed_with_errors','needs_input') AND j.updated_at>now()-$1::interval
   AND COALESCE(r.id,b.id) IS NOT NULL
+  AND NOT EXISTS(SELECT 1 FROM backtest_batch_items i WHERE i.run_id=b.id)
   AND NOT EXISTS(SELECT 1 FROM notify_tasks t WHERE t.kind=j.kind AND t.task_id=j.id AND t.outcome=CASE WHEN j.state='needs_input' THEN 'failed' ELSE 'done' END)
 UNION ALL SELECT 'pine_notify',p.id,p.id,p.rule_id,p.user_id,p.name||CASE WHEN p.sample>0 THEN '（試算）' ELSE '' END,p.state='failed',false,extract(epoch FROM p.completed_at-p.created_at)::float8,NULL::jsonb
  FROM pine_notify_runs p WHERE p.state IN ('completed','failed') AND p.completed_at>now()-$1::interval
   AND NOT EXISTS(SELECT 1 FROM notify_tasks t WHERE t.kind='pine_notify' AND t.task_id=p.id AND t.outcome=CASE WHEN p.state='failed' THEN 'failed' ELSE 'done' END)
+UNION ALL SELECT 'backtest_batch',b.id,b.id,b.strategy_id,b.user_id,s.name,false,EXISTS(SELECT 1 FROM backtest_batch_items i LEFT JOIN backtests r ON r.id=i.run_id LEFT JOIN jobs j ON j.id=r.job_id
+   WHERE i.batch_id=b.id AND j.state IS DISTINCT FROM 'completed'),extract(epoch FROM b.completed_at-b.created_at)::float8,NULL::jsonb
+ FROM backtest_batches b JOIN strategies s ON s.id=b.strategy_id WHERE b.completed_at>now()-$1::interval AND b.cancelled_at IS NULL
+  AND NOT EXISTS(SELECT 1 FROM notify_tasks t WHERE t.kind='backtest_batch' AND t.task_id=b.id AND t.outcome='done')
 ORDER BY 2 LIMIT 50`
 
 const startedSQL = `SELECT j.kind,j.id,COALESCE(r.id,b.id),0::bigint,COALESCE(r.user_id,b.user_id),
@@ -174,6 +183,7 @@ const startedSQL = `SELECT j.kind,j.id,COALESCE(r.id,b.id),0::bigint,COALESCE(r.
  FROM jobs j LEFT JOIN screening_runs r ON j.kind='screening' AND r.job_id=j.id
  LEFT JOIN backtests b ON j.kind='backtest' AND b.job_id=j.id LEFT JOIN strategy_versions v ON v.id=b.version_id LEFT JOIN strategies s ON s.id=v.strategy_id
  WHERE j.kind IN ('screening','backtest') AND j.state='running' AND COALESCE(r.id,b.id) IS NOT NULL
+  AND NOT EXISTS(SELECT 1 FROM backtest_batch_items i WHERE i.run_id=b.id AND i.place>1)
   AND NOT EXISTS(SELECT 1 FROM notify_tasks t WHERE t.kind=j.kind AND t.task_id=j.id AND t.outcome='started')
 UNION ALL SELECT 'pine_notify',p.id,p.id,p.rule_id,p.user_id,p.name||CASE WHEN p.sample>0 THEN '（試算）' ELSE '' END
  FROM pine_notify_runs p WHERE p.state='running'
@@ -270,7 +280,7 @@ func Tasks(ctx context.Context, s *store.Store, deliver func(context.Context, De
 			if err != nil {
 				return err
 			}
-			choice := choices[t.kind]
+			choice := choices[choiceOf(t.kind)]
 			if !choice.End || t.seconds < float64(choice.MinSeconds) {
 				continue
 			}
@@ -282,8 +292,13 @@ func Tasks(ctx context.Context, s *store.Store, deliver func(context.Context, De
 			continue
 		}
 		d := Delivery{Title: title, Body: body, Kinds: channels, Task: &TaskRef{Kind: t.kind, Run: t.run, Rule: t.rule, Failed: t.failed}}
-		if t.kind == "screening" && !t.failed {
-			d.File = func(ctx context.Context) (*Attachment, error) { return ScreeningFile(ctx, s, t.run) }
+		if !t.failed {
+			switch t.kind {
+			case "screening":
+				d.File = func(ctx context.Context) (*Attachment, error) { return ScreeningFile(ctx, s, t.run) }
+			case "pine_notify":
+				d.File = func(ctx context.Context) (*Attachment, error) { return PineFile(ctx, s, t.run) }
+			}
 		}
 		if err = tell(ctx, s, t, outcome, d, deliver); err != nil {
 			return err
@@ -319,7 +334,19 @@ func percent(v float64, sign bool) string {
 	return fmt.Sprintf(format, v*100)
 }
 
-var taskNames = map[string]string{"screening": "快速選股", "backtest": "策略回測", "pine_notify": "腳本通知"}
+// KindBacktestBatch is a comparison of a strategy's combinations of rules
+// (規則組合): told about once, when its last backtest has ended.
+const KindBacktestBatch = "backtest_batch"
+
+// choiceOf is the kind whose choice a task follows.
+func choiceOf(kind string) string {
+	if kind == KindBacktestBatch {
+		return "backtest"
+	}
+	return kind
+}
+
+var taskNames = map[string]string{"screening": "快速選股", "backtest": "策略回測", KindBacktestBatch: "組合回測", "pine_notify": "腳本通知"}
 
 func taskName(t ended) string {
 	if t.name == "" {
@@ -371,6 +398,8 @@ func taskText(ctx context.Context, s *store.Store, t ended) (title, body string,
 		if t.partial {
 			body += "，部分股票缺資料"
 		}
+	case KindBacktestBatch:
+		body, err = batchText(ctx, s, t.run)
 	default:
 		body, err = pineText(ctx, s, t.run)
 	}
@@ -378,7 +407,7 @@ func taskText(ctx context.Context, s *store.Store, t ended) (title, body string,
 		return "", "", err
 	}
 	body += took + "。"
-	if t.kind == "backtest" {
+	if choiceOf(t.kind) == "backtest" {
 		body += "回測研究，不是投資建議。"
 	}
 	return title, cut(body, 300), nil
@@ -448,6 +477,32 @@ func backtestText(ctx context.Context, s *store.Store, run int64) (string, error
 		parts = append(parts, "交易 "+grouped(float64(*trades))+" 筆")
 	}
 	return strings.Join(parts, "，"), nil
+}
+
+// batchText is how many combinations ended, and the one with the best win
+// rate and the one with the best return.
+func batchText(ctx context.Context, s *store.Store, batch int64) (string, error) {
+	var from, to string
+	var all, done int
+	if err := s.DB.QueryRow(ctx, `SELECT to_char(b.start_date,'YYYY/MM/DD'),to_char(b.end_date,'YYYY/MM/DD'),count(*),count(*) FILTER (WHERE j.state='completed')
+ FROM backtest_batches b JOIN backtest_batch_items i ON i.batch_id=b.id LEFT JOIN backtests r ON r.id=i.run_id LEFT JOIN jobs j ON j.id=r.job_id WHERE b.id=$1 GROUP BY b.id`, batch).Scan(&from, &to, &all, &done); err != nil {
+		return "", err
+	}
+	body := fmt.Sprintf("%s～%s，完成 %d／%d 個組合", from, to, done, all)
+	for _, best := range []struct{ field, label, also string }{{"win_rate", "勝率最高", " AND (r.result->'performance'->>'closed_trades')::float8>0"}, {"total_return", "總報酬最高", ""}} {
+		var name string
+		var value float64
+		err := s.DB.QueryRow(ctx, `SELECT i.name,(r.result->'performance'->>'`+best.field+`')::float8 FROM backtest_batch_items i JOIN backtests r ON r.id=i.run_id JOIN jobs j ON j.id=r.job_id
+ WHERE i.batch_id=$1 AND j.state='completed' AND r.result->'performance'->>'`+best.field+`' IS NOT NULL`+best.also+` ORDER BY 2 DESC,i.place LIMIT 1`, batch).Scan(&name, &value)
+		if errors.Is(err, pgx.ErrNoRows) {
+			continue
+		}
+		if err != nil {
+			return "", err
+		}
+		body += fmt.Sprintf("，%s：%s %s", best.label, name, percent(value, best.field == "total_return"))
+	}
+	return body, nil
 }
 
 func pineText(ctx context.Context, s *store.Store, run int64) (string, error) {

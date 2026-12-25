@@ -1,0 +1,30 @@
+.position-reminders { display: grid; gap: 18px; }
+.position-reminders .up { color: var(--red); }
+.position-reminders .down { color: var(--teal); }
+.position-reminders .panel-header { flex-wrap: wrap; gap: 8px; }
+/* The condition editor and the fields fold by the width of what they are in. */
+.reminder-form { container-type: inline-size; margin: 0 0 14px; padding: 14px; border: 1px solid var(--accent); border-radius: 8px; }
+.reminder-form h4 { margin: 0 0 8px; }
+.reminder-form .strategy-actions { margin-top: 10px; }
+.reminder-note { display: block; margin: 10px 0; }
+.reminder-note input { width: 100%; }
+.reminder-hits { margin: 0; padding: 0; list-style: none; max-height: 520px; overflow: auto; }
+.reminder-hits li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px; border-bottom: 1px solid var(--line); }
+.reminder-hits li:last-child { border-bottom: 0; }
+.reminder-hits li > div { flex: 1 1 260px; min-width: 0; }
+.reminder-hits li.unseen { box-shadow: inset 3px 0 var(--accent); }
+.reminder-hits p { margin: 0 0 4px; overflow-wrap: anywhere; }
+.reminder-hits p > span { margin-left: 10px; }
+.reminder-hits p.small-note > span { margin: 0; }
+.reminder-hits em { margin-left: 10px; font-size: 11px; font-style: normal; color: var(--accent); }
+.reminder-tools { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 12px; }
+.reminder-table { width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.reminder-table th, .reminder-table td { padding: 10px 8px; text-align: left; vertical-align: top; }
+.reminder-table small { display: block; margin-top: 3px; font-size: 11px; color: var(--muted); }
+.reminder-table small.up { color: var(--red); }
+.reminder-table small.down { color: var(--teal); }
+.reminder-rule { min-width: 200px; max-width: 360px; overflow-wrap: anywhere; }
+.reminder-state { white-space: nowrap; }
+.reminder-state.done { color: var(--accent); }
+.reminder-state.off { color: var(--muted); }
+.reminder-state.warn { white-space: normal; color: var(--gold-74); }

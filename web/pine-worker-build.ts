@@ -369,10 +369,10 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
         if(contents.split(linked).length!==2)throw Error('Revalidate the PineTS linked syntax-tree hook')
         if(!contents.includes('on=new Set(["abs","add_col","add_row","avg","binary_search",'))throw Error('Revalidate the PineTS built-in method registry')
         contents=contents.replace(linked,`stockPlotCount=globalThis.stockResolvePineBooleans(n,i,ti,Ut,Bc),o=DN(n,s),
-          dynamicRequests=(globalThis.stockResolvePineOverloads(n,i,ti,on),globalThis.stockValidateOrderTypes(n,i),stockValidatePineStrings(n,i),
+          dynamicRequests=(globalThis.stockValidatePineCalls(n,i,ti,Ut,Bc,on),globalThis.stockResolvePineOverloads(n,i,ti,on),globalThis.stockValidateOrderTypes(n,i),stockValidatePineStrings(n,i),
             globalThis.stockValidateStudyTimeframe(n,i),globalThis.stockValidateRequestScopes(n,i,Gt,ti,jc,undefined,
               (method,args)=>new N1(null)[method](...args))),
-          l=kN(n,{version:i})`)
+          l=(globalThis.stockResolvePineShadows(n,i,Ut),kN(n,{version:i}))`)
         // At the start of a call's argument list, TradingView reports the
         // entire dollar-prefixed token at its first character. Strings and
         // comments have already been consumed by the lexer at this point.
@@ -417,7 +417,7 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
         }
         const linkedFunction='e.callee=new he(s.functions.get(r)),!0'
         if(contents.split(linkedFunction).length!==2)throw Error('Revalidate the PineTS import call annotation')
-        contents=contents.replace(linkedFunction,'e.callee=new he(s.functions.get(r)),e._stockImportedFunction=true,!0')
+        contents=contents.replace(linkedFunction,'e._stockWritten=i+"."+r,e._stockDot=e.callee._stockDot,e.callee=Object.assign(new he(s.functions.get(r)),{_pos:e.callee.object._pos}),e._stockImportedFunction=true,!0')
         // The parser lowers simple if-expressions to ternaries, and the linker
         // drops library declarations. Retain both original scope distinctions.
         for(const [site,replacement] of [
@@ -433,6 +433,24 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
           ['if(r&&(r._line=i,e&&this.match(b.COMMA)))', 'if(r&&(r._line=i,r._stockStart=stockStart,e&&this.match(b.COMMA)))'],
           ['o(f,p,l?h:void 0);const d=new he(h);',
             'o(f,p,l?h:void 0);if(h==="calc_bars_count"||h==="timeframe_gaps"||h==="max_bars_back"||s==="max_bars_back")f._stockArgumentStart=this.startOf(p);const d=new he(h);'],
+          // Where pine-calls.ts reports a method, a tuple and the default of a field.
+          ['this.match(b.DOT)){this.advance(),this.skipNewlines();const i=this.peek();',
+            'this.match(b.DOT)){const stockDot=this.startOf(this.advance());this.skipNewlines();const i=this.peek();'],
+          ['this.advance(),e=new qa(e,new he(i.value),!1)}', 'this.advance(),e=Object.assign(new qa(e,new he(i.value),!1),{_stockDot:stockDot})}'],
+          ['const r=this.parseTypeExpression(),n=this.expectName().value;let s=null;this.match(b.OPERATOR,"=")&&(this.advance(),this.skipNewlines(),s=this.parseExpression()),i.push({type:r,name:n,defaultValue:s})',
+            'const stockField=this.peek(),r=this.parseTypeExpression(),n=this.expectName().value;let s=null;this.match(b.OPERATOR,"=")&&(this.advance(),this.skipNewlines(),s=this.parseExpression(),this.stockAssertFieldDefault(s,stockField)),i.push({type:r,name:n,defaultValue:s})'],
+          ['assertParamDefault(e,i){', `stockAssertFieldDefault(e,i){
+            if(this.stockVersion!==6)return;
+            this.assertParamDefault(e,i);
+            if(e?.type==="MemberExpression"&&e.computed)this.assertParamDefault({type:"BinaryExpression"},i);
+          }assertParamDefault(e,i){`],
+          ['for(;!this.match(b.RBRACKET);)this.skipNewlines(),r.push(new he(this.expect(b.IDENTIFIER).value)),this.match(b.COMMA)&&this.advance();this.expect(b.RBRACKET),e=new $c(r),i=!0',
+            'for(;!this.match(b.RBRACKET);){this.skipNewlines();const name=this.expect(b.IDENTIFIER);r.push(Object.assign(new he(name.value),{_pos:this.startOf(name)}));this.match(b.COMMA)&&this.advance()}this.expect(b.RBRACKET),e=new $c(r),i=!0'],
+          ['const r=this.expectName().value;e=new he(r)}if(this.match(b.KEYWORD,"in"))',
+            'const r=this.expectName();e=Object.assign(new he(r.value),{_pos:this.startOf(r)})}if(this.match(b.KEYWORD,"in"))'],
+          // The types of map.new<k, v>() type the pairs of a loop over the map.
+          ['e=this.parseCallExpression(e),l&&a.split(",")[1]==="string"', 'e=this.parseCallExpression(e),l&&(e._stockMapTypes=a),l&&a.split(",")[1]==="string"'],
+          ['new Mt(new $c(i),n)', 'new Mt(Object.assign(new $c(i),{_pos:this.startOf(e)}),n)'],
           ['o(u,c,l?.[r.length]),r.push(u)',
             `o(u,c,l?.[r.length]);
              if(s==="max_bars_back"||s==="indicator"&&r.length===6||s==="strategy"&&r.length===9||
@@ -454,7 +472,7 @@ function pineCtxToModel(ctx, instanceId, prepared, inputs, props, anchorTime, al
           ['s=a=>new dt(new gr("=",new he(r),a))',
             's=a=>{const assignment=new gr("=",new he(r),a);assignment._stockLoopResult=true;return new dt(assignment)}'],
           ['const a=new $N(e,this.prefixFor(e));',
-            'globalThis.stockResolvePineBooleans(n,r,ti,Ut,Bc,e.path);stockValidatePineStrings(n,r);globalThis.stockValidateRequestScopes(n,r,Gt,ti,jc,e.path);const a=new $N(e,this.prefixFor(e));'],
+            'globalThis.stockResolvePineBooleans(n,r,ti,Ut,Bc,e.path);stockValidatePineStrings(n,r);globalThis.stockValidateRequestScopes(n,r,Gt,ti,jc,e.path);globalThis.stockMarkPineLibrary(n);const a=new $N(e,this.prefixFor(e));'],
         ]){
           if(contents.split(site).length!==2)throw Error('Revalidate PineTS request scope annotations')
           contents=contents.replace(site,()=>replacement)
