@@ -82,7 +82,9 @@ export function Backtests({ initialID, initialBatch, reveal = false, onRevealed,
     window.addEventListener(commentsReadEvent, refresh)
     return () => window.removeEventListener(commentsReadEvent, refresh)
   }, [reloadList, reloadShared])
-  const setSelected = (run: number) => setShown({ run, batch: 0 }), openBatch = (id: number) => setShown({ run: 0, batch: id })
+  // What is picked in the list is shown under it: led to, once drawn.
+  const [led, setLed] = useState(false), shownOnce = () => { setLed(false); onRevealed?.() }
+  const setSelected = (run: number) => { setLed(true); setShown({ run, batch: 0 }) }, openBatch = (id: number) => { setLed(true); setShown({ run: 0, batch: id }) }
   useEffect(() => { if (initialID || initialBatch) setShown({ run: initialID || 0, batch: initialBatch || 0 }) }, [initialID, initialBatch])
   const toggleCompare = (id: number) => setCompare(compare.includes(id) ? compare.filter(v => v !== id) : compare.length < 4 ? [...compare, id] : compare)
   useEffect(() => {
@@ -128,9 +130,9 @@ export function Backtests({ initialID, initialBatch, reveal = false, onRevealed,
           <td className={tint(p.annual_return)}>{signed(p.annual_return)}</td><td className="down">{pct(p.max_drawdown)}</td><td>{fmt(p.sharpe, 2)}</td>
           <td>{pct(p.win_rate)}</td>{byCondition && <td>{perDayText(overall(r.analysis)?.perDay ?? null)}</td>}<td>{fmt(p.profit_factor, 2)}</td><td>{fmt(p.closed_trades)}</td><td>{p.complete ? '完整' : '未完成／資料阻塞'}</td></tr> })}</tbody>
     </table></div></section>}
-    {batch > 0 ? <BatchReport key={batch} id={batch} pick={selected} reveal={reveal && batch === initialBatch} onRevealed={onRevealed} onPick={run => setShown({ run, batch })} onShared={onShared} onStrategy={onStrategy}
+    {batch > 0 ? <BatchReport key={batch} id={batch} pick={selected} reveal={led || reveal && batch === initialBatch} onRevealed={shownOnce} onPick={run => setShown({ run, batch })} onShared={onShared} onStrategy={onStrategy}
       result={(run, led) => <BacktestResult key={run} id={run} within={{ compared: compare.includes(run), full: compare.length >= 4, onCompare: () => toggleCompare(run) }} reveal={led} openStock={openStock} onStrategy={onStrategy} onShared={onShared} />} />
-      : selected > 0 && <BacktestResult id={selected} reveal={reveal && selected === initialID} onRevealed={onRevealed} openStock={openStock} onStrategy={onStrategy} onShared={onShared} onBatch={id => setShown({ run: selected, batch: id })} />}
+      : selected > 0 && <BacktestResult id={selected} reveal={led || reveal && selected === initialID} onRevealed={shownOnce} openStock={openStock} onStrategy={onStrategy} onShared={onShared} onBatch={id => setShown({ run: selected, batch: id })} />}
   </>
 }
 

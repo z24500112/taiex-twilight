@@ -137,6 +137,10 @@ const exact = name => ({name, exact: true})
     assert.match(await list_.locator('tr[aria-current]').innerText(), /驗收兩套回測\s*組合比較報告 · 3 個組合/)
     for (const i of items) assert.equal(await list_.getByText('#' + i.run, {exact: false}).count(), 0, 'a combination has no row of its own')
     assert.match(await report.locator('.report-rules').innerText(), /各規則的平均表現/)
+    // Picked in the list, it is led to: its head is in view.
+    await page.evaluate(() => scrollTo(0, 0))
+    await list_.locator('tr[aria-current] .link-button').click()
+    await page.waitForFunction(() => { const r = document.querySelector('.backtest-report').getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 3 })
     // The columns sort, the best first.
     await report.getByRole('button', {name: /^總報酬/}).click()
     const totals = await report.locator('.report-results tbody tr').evaluateAll(rows => rows.map(r => parseFloat(r.cells[2].innerText)))
