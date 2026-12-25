@@ -137,6 +137,9 @@ test('a delivery says what it is about', () => {
   const from = d => deliverySource({ rule_id: null, rule_name: '', ...d })
   assert.equal(from({ rule_id: 3, rule_name: '急漲' }), '規則「急漲」')
   assert.equal(from({}), '測試通知')
+  assert.equal(from({ rule_name: '管理員測試通知' }), '管理員測試通知')
+  // A deleted rule leaves its name.
+  assert.equal(from({ rule_name: '急漲' }), '規則「急漲」')
   assert.equal(from({ task: { kind: 'backtest', run: 5 } }), '策略回測完成')
   assert.equal(from({ task: { kind: 'screening', run: 5, failed: true } }), '快速選股沒有完成')
   assert.equal(from({ task: { kind: 'later', run: 5 } }), '任務完成')

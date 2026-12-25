@@ -925,7 +925,7 @@ func insertChannel(ctx context.Context, s *store.Store, userID int64, kind, via,
 // loadChannels reads the member's enabled channels of the kinds, or only
 // the one channel when only is set.
 func loadChannels(ctx context.Context, s *store.Store, userID int64, kinds []string, only int64) ([]channel, error) {
-	rows, err := s.DB.Query(ctx, `SELECT id,kind,via,label,secret,target FROM notify_channels WHERE user_id=$1 AND disabled_at IS NULL AND kind=ANY($2) AND ($3=0 OR id=$3) ORDER BY id`,
+	rows, err := s.DB.Query(ctx, `SELECT id,kind,via,label,secret,target FROM notify_channels WHERE user_id=$1 AND disabled_at IS NULL AND stopped_at IS NULL AND kind=ANY($2) AND ($3=0 OR id=$3) ORDER BY id`,
 		userID, kinds, only)
 	if err != nil {
 		return nil, err

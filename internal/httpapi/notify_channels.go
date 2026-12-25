@@ -32,7 +32,7 @@ func (s *Server) messenger() *notify.Messenger {
 }
 
 const notifyChannelJSON = `jsonb_build_object('id',c.id,'kind',c.kind,'via',c.via,'label',c.label,'hint',c.hint,'created_at',c.created_at,
-	'last_success_at',c.last_success_at,'failures',c.failures,'last_error',c.last_error,'disabled_at',c.disabled_at)`
+	'last_success_at',c.last_success_at,'failures',c.failures,'last_error',c.last_error,'disabled_at',COALESCE(c.stopped_at,c.disabled_at),'stopped',c.stopped_at IS NOT NULL)`
 
 // channelFail answers a failed add or test: what Telegram, Discord or the
 // member's input got wrong as 400, a channel already there as 409.
@@ -204,13 +204,19 @@ func (s *Server) notifyChannelTest(w http.ResponseWriter, r *http.Request) {
 	ctx, u := r.Context(), user(r)
 	id := notifyID(r)
 	var kind, label string
-	err := s.S.DB.QueryRow(ctx, `UPDATE notify_channels SET disabled_at=NULL,failures=0 WHERE id=$1 AND user_id=$2 RETURNING kind,label`, id, u.ID).Scan(&kind, &label)
+	var stopped bool
+	err := s.S.DB.QueryRow(ctx, `UPDATE notify_channels SET disabled_at=CASE WHEN stopped_at IS NULL THEN NULL ELSE disabled_at END,
+		failures=CASE WHEN stopped_at IS NULL THEN 0 ELSE failures END WHERE id=$1 AND user_id=$2 RETURNING kind,label,stopped_at IS NOT NULL`, id, u.ID).Scan(&kind, &label, &stopped)
 	if errors.Is(err, pgx.ErrNoRows) {
 		fail(w, 404, "找不到這個通知管道")
 		return
 	}
 	if err != nil {
 		s.dbError(w, err)
+		return
+	}
+	if stopped {
+		fail(w, 409, "管理員已停用這個通知管道，要恢復請聯絡管理員")
 		return
 	}
 	now := time.Now().In(taipeiZone())
