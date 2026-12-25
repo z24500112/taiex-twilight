@@ -121,6 +121,11 @@ func Evaluate(c Condition, bars []Bar, i int) Explanation {
 		x.Right = float64(target)
 		x.Result = truth(count >= target)
 		return x
+	case PineText:
+		if c.Text == nil {
+			return c.Text.judge(nil)
+		}
+		return c.Text.judge(bars[i].Texts[c.Text.Script])
 	}
 	x.LeftInfo = operandInfo(bars, i, c.Left)
 	x.RightInfo = operandInfo(bars, i, c.Right)

@@ -2,34 +2,17 @@ package pinenotify
 
 import (
 	"regexp"
-	"strings"
 	"time"
 
 	"twstock/internal/pinescreen"
+	"twstock/internal/pinetext"
 )
 
 // Text is one text on a stock's last bar, as a run keeps it.
-type Text struct {
-	Text    string `json:"text"`
-	Tooltip string `json:"tooltip,omitempty"`
-}
+type Text = pinetext.Text
 
-// Lines are the lines of the texts on a stock's last bar: a label often
-// carries several phrases, one to a line. Each line is trimmed and listed
-// once, in the chart's order.
-func Lines(texts []Text) []string {
-	lines, seen := []string{}, map[string]bool{}
-	for _, text := range texts {
-		for _, line := range strings.Split(text.Text, "\n") {
-			line = strings.TrimSpace(line)
-			if line != "" && !seen[line] {
-				seen[line] = true
-				lines = append(lines, line)
-			}
-		}
-	}
-	return lines
-}
+// Lines are the lines of the texts on a stock's last bar.
+func Lines(texts []Text) []string { return pinetext.Lines(texts) }
 
 // Match is what a stock is listed for: the ticked phrases that a line of its
 // texts contains, in the order they were ticked. With all, any text lists
@@ -39,16 +22,7 @@ func Match(texts []Text, markers []string, all bool) []string {
 	if all {
 		return lines
 	}
-	matched := []string{}
-	for _, marker := range markers {
-		for _, line := range lines {
-			if marker != "" && strings.Contains(line, marker) {
-				matched = append(matched, marker)
-				break
-			}
-		}
-	}
-	return matched
+	return pinetext.Found(lines, markers)
 }
 
 var taipei = time.FixedZone("Asia/Taipei", 8*3600)

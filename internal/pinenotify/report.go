@@ -27,6 +27,9 @@ type Notes struct {
 	MS             int      `json:"ms,omitempty"`
 	// Engine is "rust" for a stock the Rust engine calculated.
 	Engine string `json:"engine,omitempty"`
+	// SharedAt is when the texts were calculated, where an earlier calculation
+	// of the same script on the same data was taken.
+	SharedAt *time.Time `json:"shared_at,omitempty"`
 }
 
 // Run is one calculation of a notification for a trading day.

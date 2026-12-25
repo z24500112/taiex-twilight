@@ -68,6 +68,9 @@ func (s *Server) screeners(w http.ResponseWriter, r *http.Request) {
 		fail(w, 400, e.Error())
 		return
 	}
+	if !s.validateScreenTexts(w, r, b.Definition, false) {
+		return
+	}
 	tx, e := s.S.DB.Begin(r.Context())
 	if e != nil {
 		s.dbError(w, e)
@@ -288,6 +291,16 @@ func (s *Server) screeningRun(w http.ResponseWriter, r *http.Request) {
 	if b.Definition.Pine != nil && (b.Recent != nil || b.Start != nil || b.End != nil) {
 		fail(w, 400, "Pine 選股器計算一個分析日期，請改用分析日期")
 		return
+	}
+	if len(b.Definition.TextScripts()) > 0 {
+		// Every day takes a whole calculation of the scripts.
+		if b.Recent != nil || b.Start != nil || b.End != nil || b.Scope == "range" {
+			fail(w, 400, "腳本文字條件一次計算一個分析日期，請改用分析日期")
+			return
+		}
+		if !s.validateScreenTexts(w, r, b.Definition, true) {
+			return
+		}
 	}
 	// A refinement of a live run reads the live quotes again, on its day only.
 	intraday := b.Intraday

@@ -58,5 +58,10 @@ func PlanAt(ctx context.Context, s *store.Store, now time.Time) (int, error) {
 // every stock's texts, which is much to keep for long.
 func Prune(ctx context.Context, s *store.Store) error {
 	_, err := s.DB.Exec(ctx, `DELETE FROM pine_notify_runs WHERE created_at < now() - interval '60 days' AND state NOT IN ('queued','running')`)
+	if err != nil {
+		return err
+	}
+	// What scripts share is of use for the days people still look at.
+	_, err = s.DB.Exec(ctx, `DELETE FROM pine_text_results WHERE at < now() - interval '30 days'`)
 	return err
 }
