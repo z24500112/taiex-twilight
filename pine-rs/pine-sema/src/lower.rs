@@ -345,14 +345,18 @@ pub struct Lowering {
     /// The same inside function bodies: hoisted ahead of the function's
     /// declaration (a placeholder statement of the script body, by the
     /// declaration's position).
-    pub(crate) function_hoists: HashMap<(u32, i32), Vec<Step>>,
-    pub(crate) function_hoist_slots: HashMap<(u32, i32), usize>,
+    pub(crate) function_hoists: HashMap<ast::Pos, Vec<Step>>,
+    pub(crate) function_hoist_slots: HashMap<ast::Pos, usize>,
     /// The declarations of the functions being lowered (innermost last).
-    pub(crate) function_positions: Vec<(u32, i32)>,
+    pub(crate) function_positions: Vec<ast::Pos>,
+    /// Which of the script's statements is being lowered, where they are of
+    /// several texts: it stands for its line in what goes by their order.
+    pub(crate) place: Option<u32>,
     /// The script calls no `indicator()` at its top level.
     no_indicator: bool,
     /// `strategy.account_currency` has been read.
     pub(crate) account_currency_read: bool,
+    exit_ids: HashMap<Pos, String>,
     /// The per-function counters of the bare output calls' ids
     /// (`plotshape#0`, `bgcolor#0`, ...; `getNextBareCallsiteId`).
     bare_ids: HashMap<String, u32>,
@@ -374,6 +378,8 @@ pub struct Lowering {
     pub(crate) no_records: bool,
     /// Lowering the condition of a `while`.
     pub(crate) loop_test: bool,
+    /// The variables that the loop of that condition writes.
+    pub(crate) loop_writes: HashSet<String>,
     /// Inside a loop body (not crossing an IIFE): `break`/`continue` allowed.
     pub(crate) in_loop: bool,
     /// Element types of the tuple literals of the tuple declaration being
@@ -436,11 +442,13 @@ pub struct Lowering {
     /// Lowering the arguments of `T.new(...)` in a function's own `return`
     /// (§4 T84).
     pub(crate) new_args_twice: bool,
+    /// Within the receiver of a method ([`Lowering::method_receiver`]).
+    pub(crate) in_receiver: bool,
 
     /// The `array.from` calls written `array.__from_int` (by position).
-    pub(crate) from_int: HashSet<(u32, i32)>,
+    pub(crate) from_int: HashSet<ast::Pos>,
     /// The int slots of the `request.security_lower_tf()` calls (by position).
-    pub(crate) int_intrabars: HashMap<(u32, i32), Vec<bool>>,
+    pub(crate) int_intrabars: HashMap<ast::Pos, Vec<bool>>,
     /// User-defined types (`udt.rs`).
     pub(crate) udts: crate::udt::Udts,
     /// The stateful built-in sites of the script body (`"_taN"`, `ta.rs`).
@@ -460,8 +468,6 @@ pub struct Lowering {
     /// The next call is run once, by a `var` initialiser: the drawings made in
     /// its arguments are thunks in it ([`Self::factory_thunk`]).
     pub(crate) in_thunk: bool,
-    /// The script names a drawing somewhere (`label`, `line`, ...).
-    pub(crate) drawings: bool,
     /// An argument that may fail (or be seen) is lowered but still stands in
     /// its call, which the JavaScript engine has already evaluated in a
     /// record of its own (`const pN = math.param($.call(f, …))`): the slice
@@ -486,6 +492,7 @@ impl Lowering {
             js_objects: HashSet::new(),
             destroyed_slots: HashSet::new(),
             new_args_twice: false,
+            in_receiver: false,
 
             from_int: HashSet::new(),
             int_intrabars: HashMap::new(),
@@ -497,7 +504,6 @@ impl Lowering {
             made: vec![HashMap::new()],
             bare_call: false,
             in_thunk: false,
-            drawings: false,
             loose: false,
             scopes: Vec::new(),
             scope_serial: 0,
@@ -519,8 +525,10 @@ impl Lowering {
             function_hoists: HashMap::new(),
             function_hoist_slots: HashMap::new(),
             function_positions: Vec::new(),
+            place: None,
             no_indicator: false,
             account_currency_read: false,
+            exit_ids: HashMap::new(),
             bare_ids: HashMap::new(),
             prelude: Vec::new(),
             origins: Vec::new(),
@@ -532,6 +540,7 @@ impl Lowering {
             redirected_records: None,
             no_records: false,
             loop_test: false,
+            loop_writes: HashSet::new(),
             in_loop: false,
             tuple_types: None,
             once_count: 0,
@@ -575,20 +584,12 @@ impl Lowering {
     fn program(&mut self, stmts: &[ast::Stmt]) -> Result<Program, CompileError> {
         self.no_indicator = !stmts.iter().any(|s| {
             matches!(&s.kind, AstStmt::Expr(e) if matches!(&e.kind,
-                ExprKind::Call { callee, .. } if matches!(callee_name(callee).as_deref(), Some("indicator" | "strategy"))))
+                ExprKind::Call { callee, .. } if matches!(callee_name(callee).as_deref(), Some("indicator" | "strategy" | "library"))))
         });
         strategy_first(stmts)?;
         self.static_arrays = crate::collections::static_arrays(stmts);
         self.js_objects = crate::udt::js_object_names(stmts);
         (self.from_int, self.int_intrabars) = crate::collections::from_int_sites(stmts);
-        crate::walk::expressions(stmts, &mut |e| {
-            if let ExprKind::Ident { name, .. } = &e.kind {
-                self.drawings |= matches!(
-                    name.as_str(),
-                    "line" | "label" | "box" | "polyline" | "linefill" | "table"
-                );
-            }
-        });
         crate::walk::statements(stmts, &mut |s| collect_assigned(s, &mut self.assigned));
         self.assigned_series = assigned_series(stmts);
         if let Some(name) = var_conflict(stmts, &mut Vec::new()) {
@@ -599,8 +600,17 @@ impl Lowering {
         }
         self.push_scope(Storage::Slot, "glb");
         let mut body = Body::default();
-        for stmt in stmts {
+        for (stmt, place) in stmts.iter().zip(1..) {
+            let from = body.stmts.len();
+            if self.front.linked {
+                self.place = Some(place);
+            }
             self.statement(stmt, &mut body)?;
+            if self.front.linked {
+                for s in &mut body.stmts[from..] {
+                    s.line = place;
+                }
+            }
         }
         self.scopes.pop();
         for (key, index) in std::mem::take(&mut self.function_hoist_slots) {
@@ -888,11 +898,12 @@ impl Lowering {
             AstStmt::Once(o) => self.once(o, stmt, body),
             AstStmt::Function(f) => {
                 self.function_declaration(f, stmt)?;
+                self.count_outputs(&f.body);
                 // Where the built-in variables of `ta` written as arguments
                 // in its body are hoisted to (§4 T113): filled when the body
                 // is lowered, at its first call.
                 if self.scopes.len() == 1 {
-                    let key = (f.name.pos.line, f.name.pos.column);
+                    let key = f.name.pos;
                     self.function_hoist_slots.insert(key, body.stmts.len());
                     body.stmts.push(Stmt {
                         prelude: Vec::new(),
@@ -1206,7 +1217,9 @@ impl Lowering {
             matches!(node.kind, ExprKind::Member { .. })
                 && self.namespace_value(node)
                 && callee_name(node).is_some_and(|n| {
-                    pine_std::environment::ty(&n).is_some() && !n.starts_with("session.")
+                    // So is `$.init(x, barstate.isnew, 1)` in a function (§4 T242).
+                    let state = n.starts_with("barstate.") && self.funcs.current.is_some();
+                    state || pine_std::environment::ty(&n).is_some() && !n.starts_with("session.")
                 })
         };
         if !literal || literal_offset(index, 5000).is_none() {
@@ -1634,6 +1647,12 @@ impl Lowering {
                     }
                     return self.indicator(args, e.pos);
                 }
+                Some("library") => {
+                    if !global {
+                        return Err(unsupported("library() in a block", e.pos));
+                    }
+                    return self.library(args, e.pos);
+                }
                 Some("strategy") => {
                     if !global {
                         return Err(unsupported("strategy() in a block", e.pos));
@@ -1907,6 +1926,30 @@ impl Lowering {
         Ok(())
     }
 
+    /// `library(title, overlay, dynamic_requests)`: a script like one with
+    /// `indicator(title)`; the settings the page reads know no library.
+    fn library(&mut self, args: &[ast::Arg], pos: Pos) -> Result<(), CompileError> {
+        self.new_declaration("library", pos)?;
+        let mut decl = Declaration::default();
+        let names = crate::front::declaration::LIBRARY;
+        for (i, arg) in args.iter().enumerate() {
+            let name = match &arg.name {
+                Some(n) => names.iter().find(|p| **p == n.text),
+                None => names.get(i),
+            };
+            let value = &arg.value.pinets_node().kind;
+            match (name, value) {
+                (Some(&"title"), ExprKind::String { value, .. }) => {
+                    decl.title = Some(value.clone());
+                }
+                (Some(&("overlay" | "dynamic_requests")), ExprKind::Bool(_)) => {}
+                _ => return Err(unsupported("library() of this form", arg.start)),
+            }
+        }
+        self.decl = Some(decl);
+        Ok(())
+    }
+
     /// The first of `indicator()` and `strategy()`, ahead of any plot.
     pub(crate) fn new_declaration(&self, kind: &str, pos: Pos) -> Result<(), CompileError> {
         if self.decl.is_some() {
@@ -1988,6 +2031,46 @@ impl Lowering {
         let id = format!("#{}", self.plots);
         self.plots += 1;
         id
+    }
+
+    /// The number `strategy.exit()` takes of the plots' (§4 T219): in a
+    /// function the one of where the function stands.
+    pub(crate) fn exit_id(&mut self, pos: Pos) -> String {
+        match self.exit_ids.get(&pos) {
+            Some(id) => id.clone(),
+            None => self.next_plot_id(),
+        }
+    }
+
+    /// The outputs written in a function have ids too, though nothing calls it
+    /// (one that is called is refused, §4 T243).
+    fn count_outputs(&mut self, body: &[ast::Stmt]) {
+        let mut calls = Vec::new();
+        crate::walk::expressions(body, &mut |e| {
+            if let ExprKind::Call { callee, .. } = &e.kind {
+                calls.extend(callee_name(callee).map(|name| (name, e.pos)));
+            }
+        });
+        for (name, pos) in calls {
+            if self.funcs.declared(&name) || self.hides(&name) {
+                continue;
+            }
+            match name.as_str() {
+                "plot" | "hline" | "fill" => {
+                    self.next_plot_id();
+                }
+                // The one output a function may have that is called.
+                "strategy.exit" => {
+                    let id = self.next_plot_id();
+                    self.exit_ids.insert(pos, id);
+                }
+                "plotshape" | "plotchar" | "plotarrow" | "plotbar" | "plotcandle" | "bgcolor"
+                | "barcolor" => {
+                    self.next_bare_id(&name);
+                }
+                _ => {}
+            }
+        }
     }
 
     /// The next `name#N` id of a bare output call (`plotshape#0`).
@@ -2186,8 +2269,8 @@ impl Lowering {
                         test.pos,
                     ));
                 }
-                let (mut a, ta) = self.expr(then, cx.lazy())?;
-                let (mut b, tb) = self.expr(otherwise, cx.lazy())?;
+                let (mut a, ta) = self.branch_value(then, cx)?;
+                let (mut b, tb) = self.branch_value(otherwise, cx)?;
                 let ty = ta.join(tb);
                 // A string `?:` writes a literal `na` branch as `""`
                 // (`pine-booleans.ts:670-676`, DESIGN.md §4 T4), as the type
@@ -2311,13 +2394,58 @@ impl Lowering {
         self.param_expr(e, cx)
     }
 
+    /// A branch of a `?:`: an `if` with statements or a `switch` may stand there,
+    /// evaluated in place (`c ? a : (() => { … })()`).
+    fn branch_value(&mut self, e: &ast::Expr, cx: Cx) -> Result<Lowered, CompileError> {
+        let statements = match &e.pinets_node().kind {
+            ExprKind::If(i) => needs_iife(i),
+            ExprKind::Switch(_) => true,
+            _ => false,
+        };
+        if !statements || self.in_param > 0 || self.funcs.return_expr || self.no_records {
+            return self.expr(e, cx.lazy());
+        }
+        let v = self.value(e, cx.lazy(), false)?;
+        match v.raw {
+            true => Err(unsupported(
+                "a built-in series given by a switch or if here",
+                e.pos,
+            )),
+            false => Ok((v.expr, v.ty)),
+        }
+    }
+
     /// Whether a function's own `return` is being lowered where the
     /// transformer walks it a second time (§4 T84): its lazy operands, but
     /// not those inside a hoisted record (`return math.max(c ? ta.wma(high,
     /// 5) : x, 1)` has `const p4 = math.param(c ? … : …)` ahead of it, walked
     /// once; R29).
     pub(crate) fn walked_twice(&self, cx: Cx) -> bool {
-        cx.lazy && self.funcs.return_expr && self.in_hoisted_param == 0
+        cx.lazy && self.funcs.return_expr && self.in_hoisted_param == 0 && !self.in_receiver
+    }
+
+    /// The arguments of `T.new(…)` or of a method, which stay where they are
+    /// written: in a function's own `return` they are walked twice (§4 T84),
+    /// but not in an argument hoisted ahead of it (`const p4 =
+    /// $.param(T.new($.get(close, 1)))`, T239).
+    pub(crate) fn in_a_return<T>(&mut self, f: impl FnOnce(&mut Self) -> T) -> T {
+        let walked = self.funcs.return_expr && self.in_hoisted_param == 0 && !self.in_receiver;
+        let saved = std::mem::replace(&mut self.new_args_twice, walked);
+        let out = f(self);
+        self.new_args_twice = saved;
+        out
+    }
+
+    /// `a.slice(k[1], 3)` of `a.slice(k[1], 3).get(0)`: walked once there.
+    pub(crate) fn method_receiver(
+        &mut self,
+        object: &ast::Expr,
+        cx: Cx,
+    ) -> Result<Lowered, CompileError> {
+        let saved = std::mem::replace(&mut self.in_receiver, true);
+        let receiver = self.expr(object, cx);
+        self.in_receiver = saved;
+        receiver
     }
 
     /// An expression inside a `param` record (see [`Lowering::in_param`]).
@@ -2591,7 +2719,8 @@ impl Lowering {
             // below the root of a lazy call's argument there: `return c ?
             // ta.barssince(high > high[3]) : 5` (R29).
             let lazily = self.in_param > 0 && self.walked_twice(cx);
-            if argument.is_none() && (self.new_args_twice || lazily) {
+            let twice = self.new_args_twice && self.in_hoisted_param == 0;
+            if argument.is_none() && (twice || lazily) {
                 let current = match self.lookup(name).cloned() {
                     Some(Binding::Slot { slot, ty, .. }) if self.is_parameter(slot) => Some((
                         Expr::Read {
@@ -2822,6 +2951,23 @@ impl Lowering {
                     return Ok((Expr::Read { slot, offset }, Ty::Bool));
                 }
             }
+            // `barstate.isfirst[1]` in a block, a loop or an IIFE of the
+            // script's body: the body records it on every bar, as `ta.nvi[1]`
+            // (`namespaceVariableHistory`).
+            if !plain_member && (self.scopes.len() > 1 || self.nesting > 0 || self.no_records) {
+                let (expr, ty) = self.expr(object, Cx::STATEMENT)?;
+                let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
+                let temp = self.new_temp();
+                self.main_hoists.push(Step::Record {
+                    slot,
+                    temp,
+                    expr,
+                    any: true,
+                });
+                let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
+                self.need_history(slot, need);
+                return Ok((Expr::RecordRead { slot, temp, offset }, ty));
+            }
         }
         // A literal is indexed as a JavaScript value (`true[1]`): a tagged
         // offset is a computed member the sandbox refuses.
@@ -2836,8 +2982,23 @@ impl Lowering {
         {
             if let Some(param) = argument {
                 // `$.param(5, 1, 'pN')`: a record of the literal.
-                let k = literal_offset(index, 5000)
-                    .ok_or_else(|| unsupported("a computed history offset on a literal", pos))?;
+                let Some(k) = literal_offset(index, 5000) else {
+                    // `$.param(flag, temp, 'pN')` behind the offset's check.
+                    if !matches!(param, ArgParam::Dollar | ArgParam::Math) || self.no_records {
+                        return Err(unsupported("a computed history offset on a literal", pos));
+                    }
+                    let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
+                    let (value, ty) = self.expr(object, cx)?;
+                    let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
+                    self.need_history(slot, need);
+                    let read = Expr::Record {
+                        slot,
+                        value: Box::new(value),
+                        offset,
+                        typed: param == ArgParam::Dollar,
+                    };
+                    return Ok((read, ty));
+                };
                 let (value, ty) = self.expr(object, cx)?;
                 return Ok((self.param_value(value, k, param), ty));
             }
@@ -2974,6 +3135,17 @@ impl Lowering {
     ) -> Result<(Offset, u32), CompileError> {
         if let Some(k) = literal_offset(index, limit) {
             return Ok((Offset::Const(k), k as u32));
+        }
+        // `close[i[0]]` of a JavaScript variable (a loop's): its record, where
+        // `i[0]` elsewhere is `undefined` (§4 T248).
+        if let ExprKind::Index { object, .. } = &index.pinets_node().kind {
+            let name = object.pinets_ident();
+            if name.is_some_and(|n| matches!(self.lookup(&n), Some(Binding::Local { .. }))) {
+                return Err(unsupported(
+                    "the history of a loop's variable as a history offset",
+                    index.pos,
+                ));
+            }
         }
         // A value read by a function of its own is that function here for some
         // of what has a history, not its number (DESIGN.md §4 T230).
@@ -3143,6 +3315,10 @@ impl Lowering {
                 let call = self.resolved_method_call(e, target, object, args, cx)?;
                 return self.single_value_call(call, property, pos);
             }
+            // One of a footprint or its rows (`footprints.rs`).
+            if let Some(lowered) = self.footprint_method(object, property, args, cx, pos)? {
+                return Ok(lowered);
+            }
             // A method of a drawing (`drawings.rs`).
             if let Some(lowered) = self.drawing_method(object, property, args, cx, pos)? {
                 return Ok(lowered);
@@ -3169,7 +3345,7 @@ impl Lowering {
         let mut name = ast::pinets_callee_name(callee, generic)
             .ok_or_else(|| unsupported("this call", pos))?;
         // `TypeInferencePass`: `array.from` of ints is an int array.
-        if name == "array.from" && self.from_int.contains(&(pos.line, pos.column)) {
+        if name == "array.from" && self.from_int.contains(&pos) {
             name = "array.__from_int".to_string();
         }
         if name == "plot" || name == "indicator" {
@@ -3334,7 +3510,23 @@ impl Lowering {
             }
             let kind = def.kind(i);
             let (v, ty) = if kind == Accepts::Pattern {
-                self.pattern_argument(def.name, &arg.value, cx)?
+                let (v, ty) = self.pattern_argument(def.name, &arg.value, cx)?;
+                // An object where the text of the format goes, or an array of
+                // the script's objects with one.
+                let object = |t: &Ty| {
+                    matches!(
+                        t,
+                        Ty::Udt(_) | Ty::Array(_) | Ty::Map(..) | Ty::Matrix(_) | Ty::Drawing(_)
+                    )
+                };
+                let printed = matches!(types.first(), Some(Ty::Array(pine_std::Elem::Udt(_))));
+                if object(&ty) || printed && ty != Ty::Na {
+                    return Err(unsupported(
+                        format!("{}() of objects with a format", def.name),
+                        arg.start,
+                    ));
+                }
+                (v, ty)
             } else {
                 self.ordered_argument(&arg.value, cx, ArgParam::of(def.name))?
             };
@@ -3625,6 +3817,14 @@ impl Lowering {
         cx: Cx,
     ) -> Result<Lowered, CompileError> {
         let pos = e.pos;
+        // One behind a named one goes to another place in JavaScript.
+        let named = args.iter().position(|a| a.name.is_some());
+        if let Some(a) = named.and_then(|n| args[n..].iter().find(|a| a.name.is_none())) {
+            return Err(unsupported(
+                format!("a positional argument of {name}() after a named one"),
+                a.start,
+            ));
+        }
         let front = Rc::clone(&self.front);
         let Some((index, site)) = front
             .analysis
@@ -3872,9 +4072,19 @@ pub(crate) fn literal_offset(index: &ast::Expr, limit: u32) -> Option<f64> {
 /// (a variable of such a name counts too).
 fn calendar_names(stmts: &[ast::Stmt]) -> bool {
     let mut found = false;
-    crate::walk::expressions(stmts, &mut |e| {
+    let mut look = |e: &ast::Expr| {
         if let ExprKind::Ident { name, .. } = &e.kind {
             found |= BuiltinSeries::from_name(name).is_some_and(BuiltinSeries::needs_calendar);
+        }
+    };
+    crate::walk::expressions(stmts, &mut look);
+    // `f(x = hour) =>`.
+    crate::walk::statements(stmts, &mut |s| {
+        if let AstStmt::Function(f) = &s.kind {
+            f.params
+                .iter()
+                .filter_map(|p| p.default.as_ref())
+                .for_each(&mut look);
         }
     });
     found

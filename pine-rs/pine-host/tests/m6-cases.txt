@@ -1,0 +1,7463 @@
+// 函數、型別、方法、列舉、常數、歷史與 var
+import U/L/1 as l
+plot(l.f(close, 2), "f")
+plot(l.count(), "c1")
+plot(l.count(), "c2")
+if bar_index % 2 == 0
+    log.info(str.tostring(l.count()))
+l.P p = l.P.new(close)
+p.v += 1
+plot(p.twice(), "tw")
+plot(l.twice(p), "tw2")
+plot(p.q, "q")
+var l.P keep = l.P.new(1, 5)
+keep.v += l.hist(close)
+plot(keep.v, "k")
+plot(keep.v[1], "kh")
+log.info("{0} {1}", l.E.a, str.tostring(l.g(l.E.b)))
+//=== library U/L/1
+//@version=6
+library("L")
+const int K = 3
+base = close * 2
+export f(float x, int n) => ta.sma(x, n) + K + base[1]
+export count() =>
+    var n = 0
+    n += 1
+    n
+export type P
+    float v
+    int q = 7
+    string s
+export method twice(P this) => this.v * 2 + this.q
+export hist(float src) => src - nz(src[2], src)
+export enum E
+    a = "Alpha"
+    b
+export g(E e) => switch e
+    E.a => 1
+    E.b => 2
+    => 3
+=====
+// 函式庫引用函式庫，別名各自
+import U/A/1
+import U/B/2 as bb
+plot(A.x(close) + bb.x(open))
+plot(bb.y())
+//=== library U/A/1
+//@version=6
+library("A")
+import U/B/2 as zz
+own(float v) => zz.x(v) * 2
+export x(float v) => own(v) + zz.y()
+//=== library U/B/2
+//@version=6
+library("B")
+var float total = 0
+total2 = 0.0
+export x(float v) => v + 1
+export y() => total + 5 + total2
+=====
+// 重複別名
+import U/A/1 as a
+import U/A/2 as a
+plot(close)
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => 1
+//=== library U/A/2
+//@version=6
+library("A")
+export f() => 1
+=====
+// 循環引用
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+import U/B/1 as b
+export f() => b.g()
+//=== library U/B/1
+//@version=6
+library("B")
+import U/A/1 as a
+export g() => a.f()
+=====
+// 自己引用自己
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+import U/A/1 as b
+export f() => 1
+=====
+// 找不到
+import U/None/1 as a
+plot(a.f())
+=====
+// 沒有原始碼
+import U/None/1 as a
+plot(a.f())
+//=== library U/None/1
+//=== null
+=====
+// 第二層沒有原始碼，有用到
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+import U/None/1 as b
+export f() => b.g()
+//=== library U/None/1
+//=== null
+=====
+// 第二層沒有原始碼，沒用到
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+import U/None/1 as b
+export f() => 1
+export g() => b.g()
+//=== library U/None/1
+//=== null
+=====
+// 第二層找不到（404）
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+import U/Nope/1 as b
+export f() => 1
+=====
+// 沒有匯出
+import U/A/1 as a
+plot(a.g())
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => g()
+g() => 2
+=====
+// 不是函式庫
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+indicator("A")
+f() => 1
+=====
+// 沒有版本
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+library("A")
+export f() => 1
+=====
+// 版本 4
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=4
+library("A")
+export f() => 1
+=====
+// 函式庫語法錯誤
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+export f( => 1
+=====
+// 函式庫字元錯誤
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => "abc
+=====
+// 主腳本字元錯誤
+import U/A/1 as a
+plot("abc)
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => 1
+=====
+// 主腳本語法錯誤
+import U/A/1 as a
+plot(a.f(
+x = = 3
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => 1
+=====
+// 匯入路徑錯誤
+import U/A as a
+plot(close)
+=====
+// 匯入路徑錯誤二
+import U/A/1 as a
+import U/B/x as b
+plot(close)
+=====
+// 函式庫型別錯誤
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+export f() =>
+    int x = 1.5
+    x
+=====
+// 保留名稱
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+export f(float catch) => catch
+=====
+// 負的重複次數
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => str.length(str.repeat("a", -1))
+=====
+// 除以零
+import U/A/1 as a
+plot(a.f(1))
+//=== library U/A/1
+//@version=6
+library("A")
+export f(int x) => x / 0
+=====
+// 匯出函式的請求用到參數
+import U/A/1 as a
+plot(a.f(close))
+//=== library U/A/1
+//@version=6
+library("A")
+export f(float x) => request.security(syminfo.tickerid, "60", x)
+=====
+// 匯出函式的請求不用參數
+import U/A/1 as a
+plot(a.f("60"))
+plot(a.g("60", 3))
+//=== library U/A/1
+//@version=6
+library("A")
+export f(string tf) => request.security(syminfo.tickerid, tf, close * 2)
+h(float v) =>
+    var s = 0.0
+    s += v
+    s
+export g(string tf, int n) =>
+    x = h(volume)
+    request.security(syminfo.tickerid, tf, x)
+=====
+// 函式庫不可動態請求
+import U/A/1 as a
+plot(a.f("60"))
+//=== library U/A/1
+//@version=6
+library("A", dynamic_requests = false)
+export f(string tf) => request.security(syminfo.tickerid, tf, close)
+=====
+// 主腳本不可動態，函式庫可
+indicator("t", dynamic_requests = false)
+import U/A/1 as a
+if bar_index > 2
+    log.info(str.tostring(a.f("60")))
+plot(a.f("60"))
+//=== library U/A/1
+//@version=6
+library("A")
+export f(string tf) => request.security(syminfo.tickerid, tf, close)
+=====
+// 執行時錯誤與呼叫框
+import U/A/1 as a
+b(int k) => a.f(k)
+plot(b(9))
+//=== library U/A/1
+//@version=6
+library("A")
+g(int k) =>
+    x = array.from(1, 2)
+    x.set(k, 3)
+    x.get(0)
+export f(int k) => g(k) + 1
+=====
+// 執行時錯誤：runtime.error
+import U/A/1 as a
+a.f(2)
+plot(close)
+//=== library U/A/1
+//@version=6
+library("A")
+export f(int k) =>
+    if bar_index > k
+        runtime.error("庫裡停了")
+=====
+// 歷史太遠
+import U/A/1 as a
+plot(a.f(-1))
+//=== library U/A/1
+//@version=6
+library("A")
+export f(int k) => close[k]
+=====
+// 畫圖
+import U/A/1 as a
+a.tag("x")
+var line l = a.ln()
+l.set_x2(bar_index)
+plot(label.all.size())
+//=== library U/A/1
+//@version=6
+library("A")
+export tag(string s) => label.new(bar_index, high, s)
+export ln() => line.new(bar_index, low, bar_index, high)
+=====
+// 請求的運算元是畫圖的匯出函式
+import U/A/1 as a
+x = request.security(syminfo.tickerid, "60", a.tag("x"))
+plot(close)
+//=== library U/A/1
+//@version=6
+library("A")
+export tag(string s) =>
+    label.new(bar_index, high, s)
+    close
+=====
+// 輸入在函式庫
+import U/A/1 as a
+int m = input.int(4, "主")
+plot(a.f() + m)
+//=== library U/A/1
+//@version=6
+library("A")
+int n = input.int(3, "庫的長度", minval = 1)
+export f() => ta.sma(close, n) + input.int(2, "另一個")
+=====
+// 別名和內建名稱相同
+import U/ta/1
+import U/math/3 as math
+plot(ta.sma(close, 3) + ta.mine(2) + math.max(1, 2) + math.up(3))
+//=== library U/ta/1
+//@version=6
+library("ta")
+export mine(int n) => ta.ema(close, n)
+//=== library U/math/3
+//@version=6
+library("math")
+export up(int n) => math.pow(n, 2)
+=====
+// 別名和變數相同
+import U/A/1 as a
+b = 3
+a = 5
+plot(a + a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => 1
+=====
+// 函式名稱和主腳本相同
+import U/A/1 as a
+f(int x) => x * 100
+g = 7
+plot(f(2) + a.f(2) + a.h())
+//=== library U/A/1
+//@version=6
+library("A")
+g = 11
+export f(int x) => x + g
+export h() => f(1)
+=====
+// 多載（跨函式庫的方法）
+import U/A/1 as a
+import U/B/1 as b
+a.T x = a.T.new(1)
+b.T y = b.T.new(2)
+plot(x.size() + y.size())
+plot(x.val() + y.val())
+//=== library U/A/1
+//@version=6
+library("A")
+export type T
+    int v
+export method val(T t) => t.v
+export method size(T t) => t.v + 100
+//=== library U/B/1
+//@version=6
+library("B")
+export type T
+    int v
+export method val(T t) => t.v * 10
+export method size(T t) => t.v + 200
+=====
+// 多載（匯出與沒有匯出）
+import U/A/1 as a
+plot(a.f(1) + a.f(1.5))
+//=== library U/A/1
+//@version=6
+library("A")
+f(int x) => 1000 + x
+export f(float x) => x
+=====
+// 多載匯出兩個
+import U/A/1 as a
+plot(a.f(1))
+plot(a.f(1.5))
+plot(a.f(close > 1))
+plot(a.w(3) + a.w(2.5))
+//=== library U/A/1
+//@version=6
+library("A")
+export f(int x) => 1000 + x
+export f(float x) => x
+export f(bool x) => x ? 1 : 0
+export w(x) => f(x) + 1
+=====
+// 路徑中有空白
+import U / A / 1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => 1
+=====
+// 路徑中有空白，型別錯誤在前
+import U / A / 1 as a
+int x = 1.5
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => 1
+=====
+// 設定來自單獨的腳本
+indicator("t", calc_bars_count = 5, precision = 3)
+import U/A/1 as a
+n = input.int(3, "n")
+plot(a.f(n) + bar_index)
+//=== library U/A/1
+//@version=6
+library("A")
+export f(int n) => n
+=====
+// 方法：當函式呼叫、具名、跨行、陣列上的方法、內建同名
+import U/M/1 as m
+array<float> a = array.from(1.0, 2, 3)
+plot(m.last2(a))
+plot(a.last2())
+plot(a.size())
+plot(m.size(a))
+m.Box b = m.Box.new(3)
+plot(b.get(2))
+plot(m.get(b, 4))
+plot(m.get(this = b, k = 5))
+plot(m.get(
+     b, 6))
+//=== library U/M/1
+//@version=6
+library("M")
+export method last2(array<float> a) => a.get(a.size() - 1) * 2
+export type Box
+    float v
+export method get(Box this, int k) => this.v * k + this.hidden()
+method hidden(Box this) => this.v / 10
+=====
+// 物件：na 的欄位、歷史、拷貝、陣列與映射
+import U/T/1 as t
+t.P n = na
+plot(n.v)
+t.P p = t.P.new(bar_index)
+plot(p[1].v)
+plot(p.v[1])
+var t.P q = t.P.new(0, "s")
+q.v += 1
+plot(q.v[1])
+r = q.copy()
+r.v += 100
+plot(r.v + q.v)
+array<t.P> list = array.new<t.P>()
+list.push(p)
+list.push(t.P.new(5))
+s = 0.0
+for x in list
+    s += x.v
+plot(s)
+map<string, t.P> mm = map.new<string, t.P>()
+mm.put("a", p)
+plot(mm.get("a").v)
+plot(p.inner.w)
+plot(t.P.new().v)
+log.info("{0}", p.name)
+log.info(str.tostring(p.mode))
+//=== library U/T/1
+//@version=6
+library("T")
+export enum Mode
+    on = "On"
+    off
+export type In
+    float w = 2.5
+export type P
+    float v
+    string name = "nm"
+    In inner
+    Mode mode = Mode.off
+    bool flag
+=====
+// 巢狀型別與建立
+import U/T/1 as t
+var t.Z z = t.make(3)
+z.add(close)
+z.add(open)
+plot(z.items.size())
+plot(z.items.last().v)
+plot(z.set.k)
+z.set.k += 1
+//=== library U/T/1
+//@version=6
+library("T")
+export type S
+    int k = 1
+export type I
+    float v
+export type Z
+    S set
+    array<I> items
+export make(int k) =>
+    Z.new(S.new(k), array.new<I>())
+export method add(Z this, float v) =>
+    if this.items.size() > this.set.k
+        this.items.shift()
+    this.items.push(I.new(v))
+=====
+// 列舉：比較、switch、輸入
+import U/E/1 as e
+e.Dir d = close > open ? e.Dir.up : e.Dir.down
+x = input.enum(e.Dir.up, "dir")
+plot(d == x ? 1 : 0)
+plot(switch d
+    e.Dir.up => 1
+    e.Dir.down => 2)
+plot(e.score(d))
+log.info(str.tostring(d))
+//=== library U/E/1
+//@version=6
+library("E")
+export enum Dir
+    up = "Up!"
+    down
+export score(Dir d) =>
+    switch d
+        Dir.up => 10
+        => 20
+=====
+// 庫的全域變數，元組三個
+import U/G/1 as g
+plot(g.b())
+//=== library U/G/1
+//@version=6
+library("G")
+[mid, up, dn] = ta.bb(close, 3, 2)
+int k = input.int(3, "k")
+string s = "a" + str.tostring(k)
+export b() => up - dn + mid + str.length(s)
+=====
+// ta 與歷史：各呼叫點各一份，迴圈、條件
+import U/A/1 as a
+plot(a.avg(close, 3))
+plot(a.avg(open, 4))
+s = 0.0
+for i = 1 to 3
+    s += nz(a.avg(close, i))
+plot(s)
+plot(bar_index % 2 == 0 ? a.acc(close) : a.acc(open))
+if close > open
+    log.info(str.tostring(a.acc(1)) + " " + str.tostring(a.prev()))
+//=== library U/A/1
+//@version=6
+library("A")
+export avg(float x, simple int n) => ta.sma(x, n) - ta.ema(x, 2)
+export acc(float x) =>
+    var float t = 0
+    t += x
+    nz(t[1]) + t
+export prev() => close[1] + bar_index[1] + ta.tr
+=====
+// 庫的函式當請求的運算元
+import U/A/1 as a
+plot(request.security(syminfo.tickerid, "60", a.acc(close)))
+plot(request.security("TWSE:2317", "1D", a.pair().v))
+[p, q] = request.security(syminfo.tickerid, "30", a.two(volume))
+plot(p)
+plot(q)
+o = request.security(syminfo.tickerid, "60", a.pair())
+plot(o.v)
+arr = request.security_lower_tf(syminfo.tickerid, "60", a.acc(1))
+plot(arr.size() > 0 ? arr.last() : na)
+//=== library U/A/1
+//@version=6
+library("A")
+export type V
+    float v
+export pair() => V.new(hl2)
+export acc(float x) =>
+    var float t = 0
+    t += x
+    t
+export two(float x) =>
+    s = acc(x)
+    [s, s / 2]
+=====
+// 庫裡的請求：在請求裡、在條件裡、迴圈、switch 結尾
+import U/R/1 as r
+plot(r.hi("60"))
+plot(request.security("TWSE:2317", "1D", r.hi("60")))
+if bar_index % 2 == 0
+    log.info(str.tostring(r.hi("30")))
+[a, b] = r.sw("60", bar_index > 5)
+plot(a)
+plot(b)
+plot(r.lower("60"))
+s = 0.0
+for tf in array.from("60", "30")
+    s += r.hi(tf)
+plot(s)
+//=== library U/R/1
+//@version=6
+library("R")
+calc(float x) =>
+    var c = 0.0
+    c += x
+    [c, x]
+export hi(string tf) => request.security(syminfo.tickerid, tf, ta.highest(high, 3))
+export sw(string tf, bool z) =>
+    [c, x] = calc(volume)
+    switch
+        z =>
+            [u, v] = request.security(syminfo.tickerid, tf, [c, x])
+            [u, v]
+        =>
+            w = request.security(syminfo.tickerid, tf, c)
+            [w, w]
+export lower(string tf) =>
+    v = request.security_lower_tf(syminfo.tickerid, tf, volume)
+    v.sum()
+=====
+// 兩個函式庫清理後同名
+import U-1/L/1 as a
+import U_1/L/1 as b
+import 9u/L/2 as c
+plot(a.f() + b.f() + c.f())
+//=== library U-1/L/1
+//@version=6
+library("L")
+x = 1
+export f() => x
+//=== library U_1/L/1
+//@version=6
+library("L")
+x = 20
+export f() => x
+//=== library 9u/L/2
+//@version=6
+library("L")
+x = 300
+export f() => x
+=====
+// 匯入寫在中間
+g = close * 2
+import U/L/1 as a
+plot(a.f() + g)
+import U/K/1 as k
+plot(k.f() + g)
+//=== library U/L/1
+//@version=6
+library("L")
+export f() => 1
+//=== library U/K/1
+//@version=6
+library("K")
+export f() => 2
+=====
+// 庫裡用 once、迴圈值、元組、while
+import U/L/1 as a
+once
+    log.info("主")
+plot(a.f(3))
+plot(a.g(4))
+//=== library U/L/1
+//@version=6
+library("L")
+export f(int n) =>
+    once
+        log.info("庫")
+    x = for i = 0 to n
+        if i > 2
+            break
+        i * 2
+    x
+export g(int n) =>
+    k = 0
+    while k < n
+        k += 1
+        k * 3
+=====
+// 庫裡的 strategy
+strategy("t", overlay = true)
+import U/S/1 as s
+s.go(bar_index % 4 == 1)
+plot(s.size())
+plot(strategy.position_size)
+//=== library U/S/1
+//@version=6
+library("S")
+export go(bool c) =>
+    if c
+        strategy.entry("L", strategy.long, qty = 2)
+    if not c and strategy.position_size > 0
+        strategy.close("L")
+export size() => strategy.position_size + nz(strategy.position_size[1])
+=====
+// 型別註記：series simple const 與具名引數、預設值
+import U/L/1 as a
+plot(a.f(x = close, n = 3))
+plot(a.f(n = 2))
+plot(a.f(open))
+plot(a.h(tf = "60"))
+//=== library U/L/1
+//@version=6
+library("L")
+export f(series float x = hl2, simple int n = 4) => ta.sma(x, n) + x[1]
+export h(simple string tf = timeframe.period, bool g = true) => g ? timeframe.in_seconds(tf) : 0
+=====
+// 顏色折疊跨庫
+import U/C/1 as c
+plot(close, color = c.mix(color.red, 33.7))
+plot(open, color = c.fixed())
+plot(high, color = c.own(20.4))
+//=== library U/C/1
+//@version=6
+library("C")
+color base = color.new(color.blue, 50.6)
+export mix(color a, float t) => color.new(a, t)
+export fixed() => base
+in(float t) => color.new(color.green, t)
+export own(float t) => in(20.4)
+=====
+// 主腳本以庫的函式寫函式與多載
+import U/L/1 as a
+f(int x) => a.f(x) + 1
+f(float x) => a.f(x) + 2
+g(x) => f(x) * 2
+plot(g(1) + g(1.5))
+method up(float x) => x + 100
+plot(close.up())
+//=== library U/L/1
+//@version=6
+library("L")
+export f(float x) => x * 10
+method up(float x) => x + 1
+export k(float x) => x.up()
+=====
+// 不可動態請求的庫，直接呼叫
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A", dynamic_requests = false)
+f2() => request.security(syminfo.tickerid, "60", close)
+export f() => 3
+export g() => f2()
+=====
+// 庫裡畫圖的請求
+import U/A/1 as a
+plot(a.f())
+//=== library U/A/1
+//@version=6
+library("A")
+t() =>
+    label.new(bar_index, 1)
+    close
+export f() => request.security(syminfo.tickerid, "60", t())
+=====
+// 變數與函式同名（_var）
+import U/A/1 as a
+plot(a.f(2) + a.g())
+//=== library U/A/1
+//@version=6
+library("A")
+h(int x) => x * 2
+h = 5
+export f(int h) => h + 1
+export g() => h(3) + h
+=====
+// 型別與變數同名
+import U/A/1 as a
+plot(a.g())
+//=== library U/A/1
+//@version=6
+library("A")
+type fib
+    float v = 3
+fib = fib.new()
+export g() => fib.v
+=====
+// 庫的函式沒用到但主腳本有同名方法
+import U/A/1 as a
+type Q
+    float v
+method go(Q this) => this.v
+q = Q.new(4)
+plot(q.go())
+//=== library U/A/1
+//@version=6
+library("A")
+export type R
+    float v
+export method go(R this) => this.v * 100
+=====
+// ?: 裡的 switch 與 if
+n = bar_index
+a = n > 5 ? "FH" : switch int(n / 3)
+    0 => "FQ"
+    1 => "FH"
+    => "TTM"
+log.info(a)
+b = n <= 3 ? 7.0 : switch
+    close > open =>
+        x = close * 2
+        x + ta.sma(close, 2)
+    => na
+plot(b)
+c = close <= open ? 4.0 : if n % 2 == 0
+    t = open
+    t + 1
+else
+    3.0
+plot(c)
+f(float v) =>
+    z = v <= 90 ? 3 : switch
+        v > 95 => 1
+        => 2
+    z
+plot(f(close))
+var k = 0.0
+k := n % 3 == 0 ? k : switch n % 3
+    1 => k + close
+    => k[1]
+plot(k)
+s = n > 4 ? "a" : switch n
+    1 => "b"
+    2 => "c"
+log.info(s)
+q = n > 4 ? true : switch n
+    1 => true
+    2 => false
+plot(q ? 1 : 0)
+=====
+// ?: 裡的 switch 有請求
+n = bar_index
+a = n > 5 ? 0.0 : switch int(n / 3)
+    0 => request.security(syminfo.tickerid, "60", close)
+    1 => ta.ema(close, 3)
+    => request.security(syminfo.tickerid, "W", ta.cum(1))
+plot(a)
+=====
+// 常值上用計算出來的位移（引數）
+enc(bool b) => b ? 1 : 0
+at2(series int n) => enc(barstate.isfirst[n]) + enc(barstate.islast[n]) * 10 + enc(barstate.isnew[n]) * 100
+plot(at2(2))
+plot(at2(bar_index % 3))
+plot(nz(syminfo.mintick[bar_index % 3], 7))
+plot(math.max((5)[bar_index % 2], 1))
+plot(enc((true)[bar_index % 4]))
+if bar_index > 2
+    log.info(str.tostring(enc(barstate.isfirst[bar_index])))
+s = 0.0
+for i = 0 to 2
+    s += nz(syminfo.mintick[i], 3) + enc(barstate.isnew[i])
+plot(s)
+=====
+// 位移太遠
+enc(bool b) => b ? 1 : 0
+f(int n) => enc(barstate.isfirst[n])
+plot(f(-1))
+=====
+// 點的欄位直接讀
+cp = chart.point.from_index(bar_index, close)
+plot(chart.point.copy(cp).price)
+plot(chart.point.copy(cp).time)
+plot(chart.point.new(time, bar_index, open).time)
+plot(chart.point.from_time(time, open).price * 2)
+plot(chart.point.now(high).index)
+chart.point n = na
+if bar_index > 100
+    log.info(str.tostring(chart.point.copy(n).price))
+=====
+// 區塊裡的請求：計算模式、常數
+if bar_index > 1
+    x = request.security(syminfo.tickerid, "W", runtime.calculation.mode)
+    log.info(x)
+[a, m] = request.security("TWSE:2317", "1W", [time, runtime.calculation.mode])
+plot(str.length(m))
+f(string tf) => request.security(syminfo.tickerid, tf, str.length(runtime.calculation.mode) + close)
+plot(f("60"))
+=====
+// 主動買賣方常數
+plot(aggressor_side == aggressor.buy ? 1 : 0)
+log.info(str.tostring(aggressor.buy) + str.tostring(aggressor.sell))
+x = aggressor.sell
+plot(na(x) ? 1 : 0)
+=====
+// 時間戳：不存在的時區
+plot(timestamp("Not/A_Zone", year, month, dayofmonth, 9, 0))
+=====
+// 時間戳：不存在的時區二
+z = bar_index > 3 ? "Nope" : "UTC"
+plot(timestamp(z, year, month, dayofmonth, 9, 0))
+=====
+// while 條件的請求
+n = 0
+while n < request.security(syminfo.tickerid, "W", close > open ? 3 : 1) and n < 5
+    n += 1
+plot(n)
+=====
+// while：&& 後面
+k = 0
+while k < 3 and request.security(syminfo.tickerid, "W", ta.sma(close, 2)) > 0
+    k += 1
+plot(k)
+=====
+// while：同一個請求在前面也有
+a = request.security(syminfo.tickerid, "W", close)
+k = 0
+while k < 3 and request.security(syminfo.tickerid, "W", close) > k
+    k += 1
+b = request.security(syminfo.tickerid, "W", close)
+plot(k + a + b)
+=====
+// while：迴圈裡還有請求
+k = 0
+s = 0.0
+while k < request.security(syminfo.tickerid, "D", math.round(close) % 4)
+    k += 1
+    s += request.security(syminfo.tickerid, "W", high)
+plot(k + s)
+=====
+// while：運算元要用到迴圈
+var z = 0
+k = 0
+while k < 3 and request.security(syminfo.tickerid, "W", close + z[1]) > 0
+    k += 1
+z := k
+plot(z)
+=====
+// while：不同的代號、週期變數、gaps
+s = bar_index % 2 == 0 ? "TWSE:2330" : "TWSE:2317"
+g = barmerge.gaps_on
+k = 0
+v = while k < 3 and nz(request.security(s, "D", close, g, barmerge.lookahead_on), 1) > 0
+    k += 1
+    k * 2
+plot(v)
+=====
+// while：別的請求要用到這個迴圈
+k = 0
+while k < 4 and k < request.security(syminfo.tickerid, "W", math.round(close) % 5)
+    k += 1
+q = request.security(syminfo.tickerid, "D", close + k)
+plot(q)
+r = request.security("TWSE:2317", "W", ta.cum(k))
+plot(r)
+=====
+// while：陣列
+k = 0
+a = array.new<float>()
+while k < 3 and request.security(syminfo.tickerid, "W", close) > 0
+    k += 1
+    a.push(request.security(syminfo.tickerid, "W", open + k))
+plot(a.sum())
+=====
+// while：不存在的代號
+k = 0
+while k < 3 and na(request.security("TWSE:NOPE", "W", close, ignore_invalid_symbol = true))
+    k += 1
+plot(k)
+=====
+// while：不存在的代號錯誤
+k = 0
+while k < 3 and na(request.security("TWSE:NOPE", "W", close))
+    k += 1
+plot(k)
+=====
+// 足跡：基本
+fp = request.footprint(100, 70, 300)
+plot(na(fp) ? 0 : 1)
+if not na(fp)
+    s = ""
+    for row in fp.rows()
+        s += str.tostring(row.down_price()) + "," + str.tostring(row.up_price()) + "," + str.tostring(row.buy_volume()) + "," + str.tostring(row.sell_volume()) + "," + str.tostring(row.total_volume()) + "," + str.tostring(row.delta()) + "," + str.tostring(row.has_buy_imbalance()) + "," + str.tostring(row.has_sell_imbalance()) + ";"
+    log.info(s)
+    log.info(str.tostring(fp.poc().down_price()) + " " + str.tostring(fp.vah().up_price()) + " " + str.tostring(fp.val().down_price()) + " " + str.tostring(footprint.delta(fp)) + " " + str.tostring(fp.buy_volume()) + " " + str.tostring(footprint.sell_volume(fp)) + " " + str.tostring(fp.total_volume()))
+=====
+// 足跡：一跳一列
+footprint fp = request.footprint(1)
+plot(na(fp) ? na : fp.rows().size())
+volume_row r = na(fp) ? na : fp.get_row_by_price(close)
+plot(na(r) ? -1 : r.delta())
+plot(na(r) ? -1 : volume_row.up_price(r))
+e = na(fp) ? na : fp.get_row_by_price(fp.poc().up_price())
+plot(na(e) ? na : e.delta())
+=====
+// 足跡：具名引數與 var
+fp = request.footprint(ticks_per_row = 20, imbalance_percent = 150, va_percent = 30)
+var float sum = 0
+if not na(fp)
+    sum += fp.vah().up_price() - fp.val().down_price()
+plot(sum)
+var footprint keep = na
+if not na(fp)
+    keep := fp
+plot(na(keep) ? na : keep.delta())
+plot(na(keep[1]) ? na : keep[1].delta())
+=====
+// 足跡：函式與方法
+f(footprint x, float p) =>
+    r = na(x) ? na : x.get_row_by_price(p)
+    na(r) ? 0.0 : r.total_volume()
+method size(footprint this) => na(this) ? 0 : array.size(this.rows())
+fp = request.footprint(50)
+plot(f(fp, close) + f(fp, open) * 2)
+plot(fp.size())
+=====
+// 足跡：兩次相同
+a = request.footprint(50, 70, 300)
+b = request.footprint(50)
+plot(na(a) or na(b) ? na : a.delta() - b.delta())
+=====
+// 足跡：兩次不同
+a = request.footprint(50)
+b = request.footprint(51)
+plot(na(a) or na(b) ? na : a.delta() - b.delta())
+=====
+// 足跡：負的引數
+a = request.footprint(-1)
+plot(na(a) ? 1 : 0)
+=====
+// 足跡：零與 na
+a = request.footprint(0)
+plot(na(a) ? 1 : 0)
+=====
+// 足跡：na 百分比
+a = request.footprint(30, na, na)
+plot(na(a) ? 1 : a.vah().up_price() - a.val().down_price())
+=====
+// 足跡：請求裡
+g() =>
+    footprint fp = request.footprint(30, 70, 300)
+    volume_row row = na(fp) ? na : fp.get_row_by_price(close)
+    [time, na(fp) ? na : fp.total_volume(), na(row) ? na : row.delta(), na(fp) ? na : fp.poc().down_price()]
+[t, v, d, p] = request.security("TWSE:2317", "1D", g())
+plot(t)
+plot(v)
+plot(d)
+plot(p)
+[t2, v2, d2, p2] = request.security(syminfo.tickerid, "W", g(), lookahead = barmerge.lookahead_on)
+plot(v2)
+=====
+// 足跡：請求裡一次
+g() =>
+    footprint fp = request.footprint(30, 70, 300)
+    volume_row row = na(fp) ? na : fp.get_row_by_price(close)
+    [time, na(fp) ? na : fp.total_volume(), na(row) ? na : row.delta(), na(fp) ? na : fp.poc().down_price()]
+[t, v, d, p] = request.security("TWSE:2317", "1D", g())
+plot(t)
+plot(v)
+plot(d)
+plot(p)
+=====
+// 足跡：陣列與迴圈
+fp = request.footprint(10, 70, 200)
+array<volume_row> rows = na(fp) ? array.new<volume_row>() : fp.rows()
+float most = 0
+int imb = 0
+for [i, r] in rows
+    most := math.max(most, r.total_volume())
+    if r.has_buy_imbalance() or r.has_sell_imbalance()
+        imb += i
+plot(most)
+plot(imb)
+plot(rows.size() > 0 ? rows.first().down_price() : na)
+plot(rows.size() > 0 ? rows.get(rows.size() - 1).up_price() : na)
+plot(rows.size() > 1 ? array.get(rows, 1).delta() : na)
+=====
+// 足跡：沒用到
+fp = request.footprint(10)
+plot(close)
+=====
+// 足跡：在區塊裡
+if bar_index > 3
+    fp = request.footprint(10)
+    if not na(fp)
+        label.new(bar_index, high, str.tostring(fp.delta()))
+=====
+// 足跡：非台灣的代號
+g() =>
+    fp = request.footprint(5, 70, 300)
+    s = 0.0
+    if not na(fp)
+        for r in fp.rows()
+            s += r.up_price() * r.delta() + (r.has_buy_imbalance() ? 1 : 0) + (r.has_sell_imbalance() ? 100 : 0)
+    p = na(fp) ? na : fp.get_row_by_price(close)
+    [s, na(p) ? na : p.down_price(), na(fp) ? na : fp.poc().up_price(), na(fp) ? na : fp.vah().up_price(), na(fp) ? na : fp.val().down_price()]
+[a, b, c, d, e] = request.security("NASDAQ:TEST", "1D", g())
+plot(a)
+plot(b)
+plot(c)
+plot(d)
+plot(e)
+=====
+// 足跡：讀不到
+g() =>
+    fp = request.footprint(5)
+    na(fp) ? 1 : 2
+plot(request.security("ECONOMICS:NOPE", "1D", g(), ignore_invalid_symbol = true))
+=====
+// 足跡：連續呼叫
+fp = request.footprint(5)
+if not na(fp)
+    log.info(str.tostring(fp.rows().first().delta()) + str.tostring(footprint.poc(fp).delta()) + str.tostring(volume_row.delta(fp.vah())))
+    log.info(str.tostring(footprint.rows(fp).size()))
+x = na(fp) ? na : fp.rows().get(0).up_price()
+plot(x[1])
+plot(ta.sma(nz(x), 3))
+=====
+// 足跡：型別的欄位
+type box2
+    footprint fp
+    float v
+b = box2.new(request.footprint(5), close)
+plot(na(b.fp) ? 1 : b.fp.delta())
+=====
+// 足跡：相等
+fp = request.footprint(5)
+plot(fp == fp[1] ? 1 : 0)
+=====
+// 足跡：陣列裝起來
+var a = array.new<footprint>()
+fp = request.footprint(5)
+if not na(fp)
+    a.push(fp)
+plot(a.size() > 1 ? a.get(a.size() - 2).delta() : na)
+s = 0.0
+for f in a
+    s += f.buy_volume()
+plot(s)
+=====
+// 足跡：switch 與 while
+fp = request.footprint(5)
+v = switch
+    na(fp) => 0.0
+    fp.delta() > 0 => fp.poc().up_price()
+    => fp.poc().down_price()
+plot(v)
+i = 0
+if not na(fp)
+    n = fp.rows().size()
+    while i < n
+        i += 1
+plot(i)
+=====
+// 足跡：平均K的圖
+g() =>
+    fp = request.footprint(5)
+    na(fp) ? na : fp.delta()
+plot(request.security(ticker.heikinashi(syminfo.tickerid), "1D", g()))
+=====
+// 足跡：非台灣，各種每列跳數
+g(int k, float va, float im) =>
+    fp = request.footprint(k, va, im)
+    s = ""
+    if not na(fp)
+        for r in fp.rows()
+            s += str.tostring(r.down_price()) + "/" + str.tostring(r.up_price()) + "/" + str.tostring(r.delta()) + (r.has_buy_imbalance() ? "B" : "") + (r.has_sell_imbalance() ? "S" : "")
+        s += "|" + str.tostring(fp.poc().up_price()) + "|" + str.tostring(fp.vah().up_price()) + "|" + str.tostring(fp.val().down_price()) + "|" + str.tostring(fp.get_row_by_price(fp.poc().down_price()).delta())
+    s
+log.info(request.security("NASDAQ:TEST", "60", g(3, 70, 200)))
+=====
+// 足跡：非台灣二
+g(int k, float va, float im) =>
+    fp = request.footprint(k, va, im)
+    s = ""
+    if not na(fp)
+        for r in fp.rows()
+            s += str.tostring(r.down_price()) + "/" + str.tostring(r.up_price()) + "/" + str.tostring(r.delta()) + (r.has_buy_imbalance() ? "B" : "") + (r.has_sell_imbalance() ? "S" : "")
+        s += "|" + str.tostring(fp.poc().up_price()) + "|" + str.tostring(fp.vah().up_price()) + "|" + str.tostring(fp.val().down_price()) + "|" + str.tostring(fp.get_row_by_price(fp.poc().down_price()).delta())
+    s
+log.info(request.security("NASDAQ:TEST", "1D", g(1, 150, 50)))
+=====
+// 足跡：非台灣三（太多列）
+g(int k, float va, float im) =>
+    fp = request.footprint(k, va, im)
+    na(fp) ? 0.0 : fp.poc().up_price() + fp.rows().size() * 1000
+plot(request.security("NASDAQ:TEST", "W", g(2, 0, 0)))
+=====
+// 足跡：非台灣四
+g(int k, float va, float im) =>
+    fp = request.footprint(k, va, im)
+    na(fp) ? 0.0 : fp.vah().up_price() * fp.val().up_price() + fp.rows().size() * 1000
+plot(request.security("NASDAQ:TEST", "30", g(7, 45.5, 120)))
+=====
+// 足跡：物件的歷史再取欄位
+fp = request.footprint(100, 70, 300)
+type T
+    footprint f
+t = T.new(fp)
+p = t[1]
+plot(na(p) ? na : na(p.f) ? 1 : p.f.delta())
+=====
+// 函式最後的 switch 與 barstate 的歷史 1
+indicator("t")
+calc() => [volume, close]
+f(string tf) =>
+    [p, c] = calc()
+    switch
+        tf == "x" => 1.0
+        =>
+            r = request.security(syminfo.tickerid, tf, p)
+            r
+plot(f("60"))
+=====
+// 函式最後的 switch 與 barstate 的歷史 2
+indicator("t")
+calc() => [volume, close]
+f(string tf) =>
+    [p, c] = calc()
+    r = request.security(syminfo.tickerid, tf, p)
+    r
+plot(f("60"))
+=====
+// 函式最後的 switch 與 barstate 的歷史 3
+indicator("t")
+calc() => [volume, close]
+f(string tf) =>
+    [p, c] = calc()
+    switch
+        tf == "x" => 1.0
+        => request.security(syminfo.tickerid, tf, p)
+plot(f("60"))
+=====
+// 函式最後的 switch 與 barstate 的歷史 4
+indicator("t")
+calc() => volume
+f(string tf) =>
+    p = calc()
+    switch
+        tf == "x" => 1.0
+        => request.security(syminfo.tickerid, tf, p)
+plot(f("60"))
+=====
+// 函式最後的 switch 與 barstate 的歷史 5
+indicator("t")
+calc() => [volume, close]
+f(string tf) =>
+    [p, c] = calc()
+    if tf == "x"
+        1.0
+    else
+        request.security(syminfo.tickerid, tf, p)
+plot(f("60"))
+=====
+// 函式最後的 switch 與 barstate 的歷史 6
+indicator("t")
+calc() => [volume, close]
+f(string tf) =>
+    [p, c] = calc()
+    x = switch
+        tf == "x" => 1.0
+        => request.security(syminfo.tickerid, tf, p)
+    x
+plot(f("60"))
+=====
+// 函式最後的 switch 與 barstate 的歷史 7
+indicator("t")
+calc() => [volume, close]
+f(string tf) =>
+    [p, c] = calc()
+    switch
+        tf == "x" => 1.0
+        => request.security(syminfo.tickerid, tf, p + 1)
+plot(f("60"))
+=====
+// 函式最後的 switch 與 barstate 的歷史 8
+indicator("t")
+b(bool x) => x ? 1 : 0
+if bar_index > 2
+    log.info("{0} {1} {2}", b(barstate.ishistory[1]), b(session.ismarket[1]), barstate.isfirst[1])
+    x = barstate.ishistory[1]
+    y = nz(barstate.isconfirmed[2] ? 1 : 0) + b(barstate.isnew[2])
+    log.info(str.tostring(x) + str.tostring(y))
+plot(close)
+=====
+// 函式最後的 switch 與 barstate 的歷史 9
+indicator("t")
+g(int k) =>
+    x = 0
+    if bar_index % 3 == 1
+        x := barstate.isfirst[1] ? 5 : 6
+    y = switch
+        bar_index > 2 => barstate.isnew[1] ? 1 : 2
+        => 3
+    x + y
+for i = 0 to 2
+    if bar_index > 1 and i > 0
+        log.info(str.tostring(barstate.isfirst[i]) + str.tostring(barstate.isfirst[2]))
+z = switch
+    bar_index > 3 => barstate.ishistory[3] ? 1 : 2
+    => session.isfirstbar[2] ? 3 : 4
+w = bar_index > 3 ? (barstate.isconfirmed[4] ? 1 : 0) : 5
+q = if bar_index > 2 and barstate.isfirst[3]
+    1
+else if barstate.isnew[1] and bar_index < 2
+    2
+else
+    3
+plot(g(1))
+plot(z)
+plot(w)
+plot(q)
+v = for i = 0 to 3
+    barstate.isfirst[i] ? i : -1
+plot(v)
+a = 0.0
+while a < 3 and not barstate.isfirst[1]
+    a += 1
+plot(a)
+=====
+// indicator(timeframe=) t1
+indicator("t", timeframe = "W", timeframe_gaps = false)
+var n = 0
+n += 1
+plot(close, "c")
+plot(n, "n", color = n % 2 == 0 ? color.red : na)
+plotshape(n % 2 == 0, "s", text = "x")
+plotcandle(open, high, low, close, "k")
+bgcolor(n == 3 ? color.red : na)
+hline(5)
+plotchar(n > 2, "ch", "z", offset = 1)
+log.info("{0} {1} {2} {3} {4}", timeframe.period, timeframe.main_period, bar_index, time, last_bar_index)
+p1 = plot(open)
+p2 = plot(high, offset = 2)
+fill(p1, p2)
+=====
+// indicator(timeframe=) t2
+indicator("t", timeframe = "60")
+var n = 0
+n += 1
+plot(close, "c")
+plot(n, "n", color = n % 2 == 0 ? color.red : na)
+plotshape(n % 2 == 0, "s", text = "x")
+plotcandle(open, high, low, close, "k")
+bgcolor(n == 3 ? color.red : na)
+hline(5)
+plotchar(n > 2, "ch", "z", offset = 1)
+log.info("{0} {1} {2} {3} {4}", timeframe.period, timeframe.main_period, bar_index, time, last_bar_index)
+p1 = plot(open)
+p2 = plot(high, offset = 2)
+fill(p1, p2)
+=====
+// indicator(timeframe=) t3
+indicator("t", timeframe = "D", timeframe_gaps = true, calc_bars_count = 20)
+var n = 0
+n += 1
+plot(close, "c")
+plot(n, "n", color = n % 2 == 0 ? color.red : na)
+plotshape(n % 2 == 0, "s", text = "x")
+plotcandle(open, high, low, close, "k")
+bgcolor(n == 3 ? color.red : na)
+hline(5)
+plotchar(n > 2, "ch", "z", offset = 1)
+log.info("{0} {1} {2} {3} {4}", timeframe.period, timeframe.main_period, bar_index, time, last_bar_index)
+p1 = plot(open)
+p2 = plot(high, offset = 2)
+fill(p1, p2)
+=====
+// indicator(timeframe=) t4
+indicator("t", timeframe = "3D", timeframe_gaps = true)
+var n = 0
+n += 1
+plotcandle(open, high, low, close, "k", show_last = 3, color = close > open ? color.red : color.blue)
+plotbar(open, high, low, close, "b")
+plot(request.security(syminfo.tickerid, "D", ta.cum(1)), "r")
+plot(request.security(syminfo.tickerid, timeframe.period, ta.cum(1)), "own")
+plot(request.security("TWSE:2330", "W", close), "w")
+plotarrow(close - open, "a", offset = -1)
+barcolor(close > open ? color.red : na)
+bgcolor(barstate.islast ? color.red : na, offset = 1)
+plot(barstate.isconfirmed ? 1 : 0, "conf", style = plot.style_columns, show_last = 5)
+plot(barstate.islastconfirmedhistory ? 1 : 0, "lc")
+alertcondition(n % 2 == 0, "al", "m")
+h = hline(80)
+h2 = hline(90)
+fill(h, h2)
+plot(time_close, "tc", trackprice = true)
+=====
+// indicator(timeframe=) t5
+strategy("t", timeframe = "W", timeframe_gaps = false, overlay = true)
+if close > open
+    strategy.entry("L", strategy.long)
+else
+    strategy.close_all()
+plot(strategy.position_size)
+plot(strategy.equity, offset = bar_index % 3)
+=====
+// indicator(timeframe=) t6
+indicator("t", timeframe = "", timeframe_gaps = false)
+plot(close)
+=====
+// indicator(timeframe=) t7
+indicator("t", timeframe = "1D")
+plot(close)
+runtime.error("x")
+=====
+// indicator(timeframe=) t8
+indicator("t", timeframe = "240")
+plot(close)
+plot(time)
+if bar_index == 5
+    runtime.error("x" + timeframe.period)
+=====
+// 兩層：先放變數
+import U/B/1 as b
+plot(b.w(close))
+//=== library U/A/1
+//@version=6
+library("A")
+export type Box
+    float v
+    int q = 7
+export make(float v) => Box.new(v)
+export method grow(Box this, float more) =>
+    this.v += more
+    this.q += 1
+    this
+//=== library U/B/1
+//@version=6
+library("B")
+import U/A/1 as in2
+export w(float x) =>
+    k = in2.make(x)
+    k.grow(1)
+    k.q
+=====
+// 兩層：不取欄位
+import U/B/1 as b
+plot(b.w(close).v)
+//=== library U/A/1
+//@version=6
+library("A")
+export type Box
+    float v
+    int q = 7
+export make(float v) => Box.new(v)
+export method grow(Box this, float more) =>
+    this.v += more
+    this.q += 1
+    this
+//=== library U/B/1
+//@version=6
+library("B")
+import U/A/1 as in2
+export w(float x) => in2.make(x).grow(1)
+=====
+// 足跡加一般請求
+fp = request.footprint(10)
+plot(na(fp) ? na : fp.delta())
+plot(request.security(syminfo.tickerid, "W", ta.sma(close, 2)))
+=====
+// 足跡加 while 請求
+fp = request.footprint(10)
+plot(na(fp) ? na : fp.delta())
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    k += 1
+plot(k)
+=====
+// 足跡加 while 請求（有狀態）
+fp = request.footprint(10)
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", ta.sma(close, 2))
+    k += 1
+plot(k)
+=====
+// 足跡加一般請求，函式裡
+f() =>
+    fp = request.footprint(10)
+    na(fp) ? na : fp.delta()
+plot(f())
+plot(request.security(syminfo.tickerid, "W", close > open ? 3 : 1))
+=====
+// 財報加 while 請求
+fp = request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+plot(fp)
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", ta.sma(close, 2))
+    k += 1
+plot(k)
+=====
+// 一般請求加 while 請求
+fp = request.security(syminfo.tickerid, "D", ta.sma(high, 2))
+z = ta.sma(high, 3)
+label.new(bar_index, high, "a")
+plot(fp)
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", ta.sma(close, 2))
+    k += 1
+plot(k)
+=====
+// 足跡加一般請求（無狀態）
+fp = request.footprint(10)
+plot(na(fp) ? na : fp.delta())
+plot(request.security(syminfo.tickerid, "W", close + 1))
+=====
+// 足跡加無狀態請求在區塊
+fp = request.footprint(10)
+plot(na(fp) ? na : fp.delta())
+if bar_index > 1
+    log.info(str.tostring(request.security(syminfo.tickerid, "W", close + 1)))
+=====
+// 足跡加 while 無狀態
+fp = request.footprint(10)
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", close + 1)
+    k += 1
+plot(k)
+=====
+// 足跡加 while 無狀態二
+fp = request.footprint(10)
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", close)
+    k += 1
+plot(k)
+=====
+// while 裡的比較
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", close == open ? 3 : 1) and k < request.security(syminfo.tickerid, "W", ta.sma(close == open ? 3 : 1, 2)) and k < request.security(syminfo.tickerid, "W", (close == open ? 3 : 1) + math.max(close != open ? 3 : 1, 2)) and k < math.max(close <= open ? 3 : 1, 2)
+    k += 1
+plot(k)
+=====
+// A
+fp = request.footprint(10)
+plot(na(fp) ? na : fp.delta())
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", close + 1)
+    k += 1
+plot(k)
+=====
+// B
+fp = request.footprint(10)
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    k += 1
+plot(k)
+=====
+// C
+fp = request.footprint(10)
+plot(na(fp) ? na : 1)
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    k += 1
+plot(k)
+=====
+// D
+label.new(bar_index, close)
+plot(close)
+z = ta.sma(close, 3)
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    k += 1
+plot(k + z)
+=====
+// E
+fp = request.footprint(10)
+plot(na(fp) ? na : fp.delta())
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", close > open)
+    k += 1
+plot(k)
+=====
+// F
+fp = request.footprint(10)
+plot(na(fp) ? na : fp.delta())
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", close > 1 ? 3 : 1)
+    k += 1
+plot(k)
+=====
+// G
+fp = request.footprint(10)
+plot(na(fp) ? na : fp.delta())
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", true ? close : open)
+    k += 1
+plot(k)
+=====
+// 原樣
+type Box3
+    float v
+    int q = 7
+read3(Box3 b) => na(b) ? -1.0 : b.v + b.q
+v1a(int n) => read3(Box3.new(close[1], 2)) + n
+plot(v1a(1))
+plot(v1a(bar_index % 2))
+=====
+// 函式庫
+import U/L/1 as a0
+v1a(int n) => a0.read3(a0.Box3.new(close[1], 2)) + n
+plot(v1a(1))
+//=== library U/L/1
+//@version=6
+library("L")
+export type Box3
+    float v
+    int q = 7
+export read3(Box3 b) => na(b) ? -1.0 : b.v + b.q
+=====
+// 函式庫：區域變數
+import U/L/1 as a0
+v1a(int n) =>
+    k = a0.Box3.new(close[1], 2)
+    a0.read3(k) + n
+plot(v1a(1))
+//=== library U/L/1
+//@version=6
+library("L")
+export type Box3
+    float v
+    int q = 7
+export read3(Box3 b) => na(b) ? -1.0 : b.v + b.q
+=====
+// 函式庫：全域
+import U/L/1 as a0
+plot(a0.read3(a0.Box3.new(close[1], 2)))
+k = a0.Box3.new(close[1], 2)
+plot(k.v)
+v1a(int n) => a0.make(close[1]).v + n
+plot(v1a(1))
+v1b(int n) => a0.id(close[1]) + n
+plot(v1b(1))
+//=== library U/L/1
+//@version=6
+library("L")
+export type Box3
+    float v
+    int q = 7
+export id(float x) => x
+export make(float x) => Box3.new(x)
+export read3(Box3 b) => na(b) ? -1.0 : b.v + b.q
+=====
+// 本機：new 的引數
+type Box3
+    float v
+    int q = 7
+v1a(int n) =>
+    k = Box3.new(close[1], 2)
+    k.v + n
+plot(v1a(1))
+rd(Box3 b) => b.v
+v1c(int n) => rd(Box3.new(close[1], 2))
+plot(v1c(1))
+v1d(int n) => rd(Box3.new(nz(close[1]), 2)) + n
+plot(v1d(1))
+=====
+// 回傳 rd(B.new(close[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(B.new(close[1]))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(B.new(close[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(B.new(close[1]))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(B.new(x[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(B.new(x[1]))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(B.new(x[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(B.new(x[1]))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(B.new(x[1] + 1))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(B.new(x[1] + 1))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(B.new(x[1] + 1))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(B.new(x[1] + 1))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(B.new(nz(x[1])))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(B.new(nz(x[1])))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(B.new(nz(x[1])))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(B.new(nz(x[1])))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(B.new(math.max(x[1], close[2])))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(B.new(math.max(x[1], close[2])))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(B.new(math.max(x[1], close[2])))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(B.new(math.max(x[1], close[2])))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(B.new(ta.sma(close, 2)[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(B.new(ta.sma(close, 2)[1]))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(B.new(ta.sma(close, 2)[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(B.new(ta.sma(close, 2)[1]))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(B.new(close[1])) + n
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(B.new(close[1])) + n
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(B.new(close[1])) + n
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(B.new(close[1])) + n
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 n > 0 ? rd(B.new(close[1])) : 0
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => n > 0 ? rd(B.new(close[1])) : 0
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 n > 0 ? rd(B.new(close[1])) : 0
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = n > 0 ? rd(B.new(close[1])) : 0
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 n > 0 ? rd(B.new(x[1])) : 0
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => n > 0 ? rd(B.new(x[1])) : 0
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 n > 0 ? rd(B.new(x[1])) : 0
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = n > 0 ? rd(B.new(x[1])) : 0
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 n > 0 and rd(B.new(x[1])) > 0 ? 1 : 0
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => n > 0 and rd(B.new(x[1])) > 0 ? 1 : 0
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 n > 0 and rd(B.new(x[1])) > 0 ? 1 : 0
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = n > 0 and rd(B.new(x[1])) > 0 ? 1 : 0
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 B.new(x[1]).v
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => B.new(x[1]).v
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 B.new(x[1]).v
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = B.new(x[1]).v
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 B.new(close[1]).get2()
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => B.new(close[1]).get2()
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 B.new(close[1]).get2()
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = B.new(close[1]).get2()
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 B.new(x[1]).add(close[1])
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => B.new(x[1]).add(close[1])
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 B.new(x[1]).add(close[1])
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = B.new(x[1]).add(close[1])
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(mk(x[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(mk(x[1]))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(mk(x[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(mk(x[1]))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(mk(id(x[1])))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(mk(id(x[1])))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(mk(id(x[1])))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(mk(id(x[1])))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 id(rd(B.new(x[1])))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => id(rd(B.new(x[1])))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 id(rd(B.new(x[1])))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = id(rd(B.new(x[1])))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 nz(rd(B.new(x[1])))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => nz(rd(B.new(x[1])))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 nz(rd(B.new(x[1])))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = nz(rd(B.new(x[1])))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 two(B.new(x[1]), B.new(close[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => two(B.new(x[1]), B.new(close[1]))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 two(B.new(x[1]), B.new(close[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = two(B.new(x[1]), B.new(close[1]))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 two(b = B.new(x[1]), a = B.new(close[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => two(b = B.new(x[1]), a = B.new(close[1]))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 two(b = B.new(x[1]), a = B.new(close[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = two(b = B.new(x[1]), a = B.new(close[1]))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(B.new(v = close[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(B.new(v = close[1]))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(B.new(v = close[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(B.new(v = close[1]))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(B.new(n > 0 ? close[1] : x[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(B.new(n > 0 ? close[1] : x[1]))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(B.new(n > 0 ? close[1] : x[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(B.new(n > 0 ? close[1] : x[1]))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 math.max(rd(B.new(x[1])), 0)
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => math.max(rd(B.new(x[1])), 0)
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 math.max(rd(B.new(x[1])), 0)
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = math.max(rd(B.new(x[1])), 0)
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 -rd(B.new(x[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => -rd(B.new(x[1]))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 -rd(B.new(x[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = -rd(B.new(x[1]))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 array.from(B.new(x[1]), B.new(close[1])).get(0).v
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => array.from(B.new(x[1]), B.new(close[1])).get(0).v
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 array.from(B.new(x[1])).last().get2()
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => array.from(B.new(x[1])).last().get2()
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 array.from(B.new(x[1])).last().get2()
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = array.from(B.new(x[1])).last().get2()
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(B.new(close[1], i = In.new(x[1])))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(B.new(close[1], i = In.new(x[1])))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(B.new(close[1], i = In.new(x[1])))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(B.new(close[1], i = In.new(x[1])))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 B.new(close[1], i = In.new(x[1])).i.w
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => B.new(close[1], i = In.new(x[1])).i.w
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 B.new(close[1], i = In.new(x[1])).i.w
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = B.new(close[1], i = In.new(x[1])).i.w
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(B.new(time[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(B.new(time[1]))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(B.new(time[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(B.new(time[1]))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 rd(B.new(bar_index[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => rd(B.new(bar_index[1]))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 rd(B.new(bar_index[1]))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = rd(B.new(bar_index[1]))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 str.length(str.tostring(rd(B.new(x[1]))))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => str.length(str.tostring(rd(B.new(x[1]))))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 str.length(str.tostring(rd(B.new(x[1]))))
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = str.length(str.tostring(rd(B.new(x[1]))))
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 ta.sma(rd(B.new(x[1])), 2)
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => ta.sma(rd(B.new(x[1])), 2)
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 物件 ta.sma(rd(B.new(x[1])), 2)
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    k = ta.sma(rd(B.new(x[1])), 2)
+    k
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 [rd(B.new(x[1])), B.new(x[1]).v]
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) => [rd(B.new(x[1])), B.new(x[1]).v]
+[z, zz] = w(close, 1)
+plot(z)
+plot(zz)
+=====
+// 回傳 switch n
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    switch n
+        1 => rd(B.new(x[1]))
+        => B.new(close[1]).v
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 回傳 if n > 0
+type In
+    float w = 3
+type B
+    float v
+    int q = 7
+    In i
+rd(B b) => b.v
+id(float x) => x
+mk(float x) => B.new(x)
+method get2(B this) => this.v
+method add(B this, float x) => this.v + x
+two(B a, B b) => nz(a.v) + nz(b.v) * 1000
+w(float x, int n) =>
+    if n > 0
+        rd(B.new(x[1]))
+    else
+        rd(B.new(close[1]))
+plot(w(close, 1))
+plot(w(open, bar_index % 2))
+=====
+// 元組裡取欄位，另有未宣告
+type Box0
+    float v
+    int q = 7
+make0(float v) => Box0.new(v)
+src = close + nz(close[1])
+[v0, v02] = request.security("TWSE:2317", "D", [make0(src).v, close])
+plot(v0 + v02)
+var Box0 v1 = Box0.new(volume)
+plot(nz(v1[1].v))
+=====
+// 只有元組
+type Box0
+    float v
+make0(float v) => Box0.new(v)
+src = close + nz(close[1])
+[v0, v02] = request.security("TWSE:2317", "D", [make0(src).v, close])
+plot(v0 + v02)
+=====
+// 只有 nz
+type Box0
+    float v
+var Box0 v1 = Box0.new(volume)
+plot(nz(v1[1].v))
+=====
+// 單值取欄位
+type Box0
+    float v
+make0(float v) => Box0.new(v)
+src = close + nz(close[1])
+plot(request.security("TWSE:2317", "D", make0(src).v))
+=====
+// 陣列字面
+type Box0
+    float v
+make0(float v) => Box0.new(v)
+src = close + nz(close[1])
+plot(array.from(make0(src).v, 1).sum())
+f() => [make0(src).v, 1]
+[a, b] = f()
+plot(a)
+=====
+// 元組裡各種取欄位
+type Box0
+    float v
+    int q = 7
+make0(float v) => Box0.new(v)
+o = make0(close)
+g(float x) =>
+    k = make0(x)
+    k.v
+[a, b, c] = request.security("TWSE:2317", "D", [make0(close).q, o.v, g(close)])
+plot(a)
+plot(b)
+plot(c)
+=====
+// 元組裡歷史取欄位
+type Box0
+    float v
+    int q = 7
+o = Box0.new(close)
+[a, b] = request.security("TWSE:2317", "D", [o[1].v, close])
+plot(a)
+=====
+// 函式裡的元組取欄位
+type Box0
+    float v
+    int q = 7
+make0(float v) => Box0.new(v)
+f(float x) =>
+    z = x * 2
+    [a, b] = request.security("TWSE:2317", "D", [make0(z).v, close])
+    a + b
+plot(f(close))
+=====
+// if 分支以欄位指派結尾
+type P
+    float v = 1
+p = P.new()
+w = if close > open
+    z = 3.0
+    p.v := z
+else
+    p.v := 2.0
+plot(w)
+plot(p.v)
+=====
+// switch 臂以欄位指派結尾
+type P
+    float v = 1
+p = P.new()
+w = switch
+    close > open =>
+        z = 3.0
+        p.v := z
+    => 2.0
+plot(w)
+=====
+// 計算根數 8 timeframe.period
+indicator("t", calc_bars_count = 8)
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+plot(bar_index)
+plot(a.f())
+plot(request.security(syminfo.tickerid, timeframe.period, a.f()))
+plot(request.security(syminfo.tickerid, timeframe.period, loc()))
+plot(request.security(syminfo.tickerid, timeframe.period, a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", timeframe.period, a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", timeframe.period, a.g("TWSE:2317", timeframe.period)))
+plot(request.security(syminfo.tickerid, timeframe.period, a.low("60")))
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 計算根數 8 "D"
+indicator("t", calc_bars_count = 8)
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+plot(bar_index)
+plot(a.f())
+plot(request.security(syminfo.tickerid, "D", a.f()))
+plot(request.security(syminfo.tickerid, "D", loc()))
+plot(request.security(syminfo.tickerid, "D", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "D", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "D", a.g("TWSE:2317", "D")))
+plot(request.security(syminfo.tickerid, "D", a.low("60")))
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 計算根數 8 "W"
+indicator("t", calc_bars_count = 8)
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+plot(bar_index)
+plot(a.f())
+plot(request.security(syminfo.tickerid, "W", a.f()))
+plot(request.security(syminfo.tickerid, "W", loc()))
+plot(request.security(syminfo.tickerid, "W", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "W", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "W", a.g("TWSE:2317", "W")))
+plot(request.security(syminfo.tickerid, "W", a.low("60")))
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 計算根數 8 "60"
+indicator("t", calc_bars_count = 8)
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+plot(bar_index)
+plot(a.f())
+plot(request.security(syminfo.tickerid, "60", a.f()))
+plot(request.security(syminfo.tickerid, "60", loc()))
+plot(request.security(syminfo.tickerid, "60", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "60", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "60", a.g("TWSE:2317", "60")))
+plot(request.security(syminfo.tickerid, "60", a.low("60")))
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 計算根數 3 timeframe.period
+indicator("t", calc_bars_count = 3)
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+plot(bar_index)
+plot(a.f())
+plot(request.security(syminfo.tickerid, timeframe.period, a.f()))
+plot(request.security(syminfo.tickerid, timeframe.period, loc()))
+plot(request.security(syminfo.tickerid, timeframe.period, a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", timeframe.period, a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", timeframe.period, a.g("TWSE:2317", timeframe.period)))
+plot(request.security(syminfo.tickerid, timeframe.period, a.low("60")))
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 計算根數 3 "D"
+indicator("t", calc_bars_count = 3)
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+plot(bar_index)
+plot(a.f())
+plot(request.security(syminfo.tickerid, "D", a.f()))
+plot(request.security(syminfo.tickerid, "D", loc()))
+plot(request.security(syminfo.tickerid, "D", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "D", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "D", a.g("TWSE:2317", "D")))
+plot(request.security(syminfo.tickerid, "D", a.low("60")))
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 計算根數 3 "W"
+indicator("t", calc_bars_count = 3)
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+plot(bar_index)
+plot(a.f())
+plot(request.security(syminfo.tickerid, "W", a.f()))
+plot(request.security(syminfo.tickerid, "W", loc()))
+plot(request.security(syminfo.tickerid, "W", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "W", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "W", a.g("TWSE:2317", "W")))
+plot(request.security(syminfo.tickerid, "W", a.low("60")))
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 計算根數 3 "60"
+indicator("t", calc_bars_count = 3)
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+plot(bar_index)
+plot(a.f())
+plot(request.security(syminfo.tickerid, "60", a.f()))
+plot(request.security(syminfo.tickerid, "60", loc()))
+plot(request.security(syminfo.tickerid, "60", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "60", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "60", a.g("TWSE:2317", "60")))
+plot(request.security(syminfo.tickerid, "60", a.low("60")))
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 計算根數 100 timeframe.period
+indicator("t", calc_bars_count = 100)
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+plot(bar_index)
+plot(a.f())
+plot(request.security(syminfo.tickerid, timeframe.period, a.f()))
+plot(request.security(syminfo.tickerid, timeframe.period, loc()))
+plot(request.security(syminfo.tickerid, timeframe.period, a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", timeframe.period, a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", timeframe.period, a.g("TWSE:2317", timeframe.period)))
+plot(request.security(syminfo.tickerid, timeframe.period, a.low("60")))
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 計算根數 100 "D"
+indicator("t", calc_bars_count = 100)
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+plot(bar_index)
+plot(a.f())
+plot(request.security(syminfo.tickerid, "D", a.f()))
+plot(request.security(syminfo.tickerid, "D", loc()))
+plot(request.security(syminfo.tickerid, "D", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "D", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "D", a.g("TWSE:2317", "D")))
+plot(request.security(syminfo.tickerid, "D", a.low("60")))
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 計算根數 100 "W"
+indicator("t", calc_bars_count = 100)
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+plot(bar_index)
+plot(a.f())
+plot(request.security(syminfo.tickerid, "W", a.f()))
+plot(request.security(syminfo.tickerid, "W", loc()))
+plot(request.security(syminfo.tickerid, "W", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "W", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "W", a.g("TWSE:2317", "W")))
+plot(request.security(syminfo.tickerid, "W", a.low("60")))
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 計算根數 100 "60"
+indicator("t", calc_bars_count = 100)
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+plot(bar_index)
+plot(a.f())
+plot(request.security(syminfo.tickerid, "60", a.f()))
+plot(request.security(syminfo.tickerid, "60", loc()))
+plot(request.security(syminfo.tickerid, "60", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "60", a.g(syminfo.tickerid, "D")))
+plot(request.security("TWSE:2317", "60", a.g("TWSE:2317", "60")))
+plot(request.security(syminfo.tickerid, "60", a.low("60")))
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 四十一次 函式
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, "W", close)
+x0 = a.h()
+x1 = a.h()
+x2 = a.h()
+x3 = a.h()
+x4 = a.h()
+x5 = a.h()
+x6 = a.h()
+x7 = a.h()
+x8 = a.h()
+x9 = a.h()
+x10 = a.h()
+x11 = a.h()
+x12 = a.h()
+x13 = a.h()
+x14 = a.h()
+x15 = a.h()
+x16 = a.h()
+x17 = a.h()
+x18 = a.h()
+x19 = a.h()
+x20 = a.h()
+x21 = a.h()
+x22 = a.h()
+x23 = a.h()
+x24 = a.h()
+x25 = a.h()
+x26 = a.h()
+x27 = a.h()
+x28 = a.h()
+x29 = a.h()
+x30 = a.h()
+x31 = a.h()
+x32 = a.h()
+x33 = a.h()
+x34 = a.h()
+x35 = a.h()
+x36 = a.h()
+x37 = a.h()
+x38 = a.h()
+x39 = a.h()
+x40 = a.h()
+plot(x0 + x40)
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 四十一次 方法
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, "W", close)
+x0 = close.m()
+x1 = close.m()
+x2 = close.m()
+x3 = close.m()
+x4 = close.m()
+x5 = close.m()
+x6 = close.m()
+x7 = close.m()
+x8 = close.m()
+x9 = close.m()
+x10 = close.m()
+x11 = close.m()
+x12 = close.m()
+x13 = close.m()
+x14 = close.m()
+x15 = close.m()
+x16 = close.m()
+x17 = close.m()
+x18 = close.m()
+x19 = close.m()
+x20 = close.m()
+x21 = close.m()
+x22 = close.m()
+x23 = close.m()
+x24 = close.m()
+x25 = close.m()
+x26 = close.m()
+x27 = close.m()
+x28 = close.m()
+x29 = close.m()
+x30 = close.m()
+x31 = close.m()
+x32 = close.m()
+x33 = close.m()
+x34 = close.m()
+x35 = close.m()
+x36 = close.m()
+x37 = close.m()
+x38 = close.m()
+x39 = close.m()
+x40 = close.m()
+plot(x0 + x40)
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 四十一次 本機
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, "W", close)
+x0 = loc()
+x1 = loc()
+x2 = loc()
+x3 = loc()
+x4 = loc()
+x5 = loc()
+x6 = loc()
+x7 = loc()
+x8 = loc()
+x9 = loc()
+x10 = loc()
+x11 = loc()
+x12 = loc()
+x13 = loc()
+x14 = loc()
+x15 = loc()
+x16 = loc()
+x17 = loc()
+x18 = loc()
+x19 = loc()
+x20 = loc()
+x21 = loc()
+x22 = loc()
+x23 = loc()
+x24 = loc()
+x25 = loc()
+x26 = loc()
+x27 = loc()
+x28 = loc()
+x29 = loc()
+x30 = loc()
+x31 = loc()
+x32 = loc()
+x33 = loc()
+x34 = loc()
+x35 = loc()
+x36 = loc()
+x37 = loc()
+x38 = loc()
+x39 = loc()
+x40 = loc()
+plot(x0 + x40)
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 四十一次 巢狀
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, "W", close)
+x0 = request.security(syminfo.tickerid, "D", a.h())
+x1 = request.security(syminfo.tickerid, "D", a.h())
+x2 = request.security(syminfo.tickerid, "D", a.h())
+x3 = request.security(syminfo.tickerid, "D", a.h())
+x4 = request.security(syminfo.tickerid, "D", a.h())
+x5 = request.security(syminfo.tickerid, "D", a.h())
+x6 = request.security(syminfo.tickerid, "D", a.h())
+x7 = request.security(syminfo.tickerid, "D", a.h())
+x8 = request.security(syminfo.tickerid, "D", a.h())
+x9 = request.security(syminfo.tickerid, "D", a.h())
+x10 = request.security(syminfo.tickerid, "D", a.h())
+x11 = request.security(syminfo.tickerid, "D", a.h())
+x12 = request.security(syminfo.tickerid, "D", a.h())
+x13 = request.security(syminfo.tickerid, "D", a.h())
+x14 = request.security(syminfo.tickerid, "D", a.h())
+x15 = request.security(syminfo.tickerid, "D", a.h())
+x16 = request.security(syminfo.tickerid, "D", a.h())
+x17 = request.security(syminfo.tickerid, "D", a.h())
+x18 = request.security(syminfo.tickerid, "D", a.h())
+x19 = request.security(syminfo.tickerid, "D", a.h())
+x20 = request.security(syminfo.tickerid, "D", a.h())
+x21 = request.security(syminfo.tickerid, "D", a.h())
+x22 = request.security(syminfo.tickerid, "D", a.h())
+x23 = request.security(syminfo.tickerid, "D", a.h())
+x24 = request.security(syminfo.tickerid, "D", a.h())
+x25 = request.security(syminfo.tickerid, "D", a.h())
+x26 = request.security(syminfo.tickerid, "D", a.h())
+x27 = request.security(syminfo.tickerid, "D", a.h())
+x28 = request.security(syminfo.tickerid, "D", a.h())
+x29 = request.security(syminfo.tickerid, "D", a.h())
+x30 = request.security(syminfo.tickerid, "D", a.h())
+x31 = request.security(syminfo.tickerid, "D", a.h())
+x32 = request.security(syminfo.tickerid, "D", a.h())
+x33 = request.security(syminfo.tickerid, "D", a.h())
+x34 = request.security(syminfo.tickerid, "D", a.h())
+x35 = request.security(syminfo.tickerid, "D", a.h())
+x36 = request.security(syminfo.tickerid, "D", a.h())
+x37 = request.security(syminfo.tickerid, "D", a.h())
+x38 = request.security(syminfo.tickerid, "D", a.h())
+x39 = request.security(syminfo.tickerid, "D", a.h())
+x40 = request.security(syminfo.tickerid, "D", a.h())
+plot(x0 + x40)
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 四十一次 加總
+import U/A/1 as a
+loc() => request.security(syminfo.tickerid, "W", close)
+x0 = a.h() + 1
+x1 = a.h() + 1
+x2 = a.h() + 1
+x3 = a.h() + 1
+x4 = a.h() + 1
+x5 = a.h() + 1
+x6 = a.h() + 1
+x7 = a.h() + 1
+x8 = a.h() + 1
+x9 = a.h() + 1
+x10 = a.h() + 1
+x11 = a.h() + 1
+x12 = a.h() + 1
+x13 = a.h() + 1
+x14 = a.h() + 1
+x15 = a.h() + 1
+x16 = a.h() + 1
+x17 = a.h() + 1
+x18 = a.h() + 1
+x19 = a.h() + 1
+x20 = a.h() + 1
+x21 = a.h() + 1
+x22 = a.h() + 1
+x23 = a.h() + 1
+x24 = a.h() + 1
+x25 = a.h() + 1
+x26 = a.h() + 1
+x27 = a.h() + 1
+x28 = a.h() + 1
+x29 = a.h() + 1
+x30 = a.h() + 1
+x31 = a.h() + 1
+x32 = a.h() + 1
+x33 = a.h() + 1
+x34 = a.h() + 1
+x35 = a.h() + 1
+x36 = a.h() + 1
+x37 = a.h() + 1
+x38 = a.h() + 1
+x39 = a.h() + 1
+x40 = a.h() + 1
+plot(x0 + x40)
+//=== library U/A/1
+//@version=6
+library("A")
+export f() => request.security(syminfo.tickerid, timeframe.period, ta.cum(1))
+export g(string s, string tf) => request.security(s, tf, bar_index)
+export h() => request.security(syminfo.tickerid, "W", close)
+export method m(float x) => x + request.security(syminfo.tickerid, "W", close)
+export low(string tf) => array.size(request.security_lower_tf(syminfo.tickerid, tf, bar_index))
+=====
+// 1 函式區域變數接 barstate 歷史
+f() =>
+    x = barstate.isfirst[1]
+    x
+plot(f() ? 1 : 0)
+g() =>
+    x = barstate.isnew[1]
+    x
+plot(g() ? 1 : 0)
+h() =>
+    x = barstate.isfirst[2]
+    y = x
+    y ? 1 : 0
+plot(h())
+=====
+// 2 預設值 dayofweek
+f(x = dayofweek) => x
+plot(f())
+=====
+// 2b 預設值 hour、minute、time、bar_index
+f(x = hour, y = minute, z = time, w = bar_index, v = last_bar_index) => x + y * 100 + z + w + v
+plot(f())
+=====
+// 4 函式名 close
+close(float v) => v * 3
+plot(close(2))
+plot(open)
+=====
+// 4f 函式名 close，別處用 close
+close(float v) => v * 3
+g(float x) => x + 1
+plot(g(close))
+=====
+// 5 沒呼叫的函式裡有 plot
+f() =>
+    plot(open)
+    1
+plot(close)
+=====
+// 6 字面整數上的方法
+method f(float x) => x
+plot(f(1))
+=====
+// 6b 字面整數上的方法，兩個引數
+method f(float x, int n) => x + n
+plot(f(1, 2))
+plot(f(1.5, 2))
+=====
+// a
+f() =>
+    x = barstate.isfirst[1]
+    x
+plot(f() ? 1 : 0)
+=====
+// b
+f() =>
+    x = barstate.isfirst[1]
+    x ? 1 : 0
+plot(f())
+=====
+// c
+f() =>
+    x = barstate.isnew[1]
+    x ? 1 : 0
+plot(f())
+=====
+// d
+f() =>
+    x = close[1]
+    y = barstate.isfirst[2]
+    y ? 1 : 0
+plot(f())
+=====
+// e 主體
+x = barstate.isfirst[1]
+plot(x ? 1 : 0)
+y = barstate.isnew[1]
+plot(y ? 1 : 0)
+plot(barstate.isfirst[1] ? 1 : 0)
+var z = barstate.isnew[1]
+plot(z ? 1 : 0)
+=====
+// f 區塊
+x = false
+if bar_index >= 0
+    x := barstate.isnew[1]
+    k = barstate.isfirst[1]
+    plotk = k ? 1 : 0
+    log.info(str.tostring(plotk))
+plot(x ? 1 : 0)
+=====
+// g 函式的 return 與引數
+f() => barstate.isnew[1]
+g(bool b) => b ? 1 : 0
+plot(f() ? 1 : 0)
+plot(g(barstate.isnew[1]))
+h() => g(barstate.isnew[1])
+plot(h())
+k() =>
+    var bool q = barstate.isnew[1]
+    q ? 1 : 0
+plot(k())
+m() =>
+    bool q = false
+    q := barstate.isnew[1]
+    q ? 1 : 0
+plot(m())
+n() =>
+    a = [barstate.isnew[1], 1]
+    1
+=====
+// h session
+f() =>
+    x = session.isfirstbar[1]
+    x ? 1 : 0
+plot(f())
+g() =>
+    x = session.ismarket[1]
+    x ? 1 : 0
+plot(g())
+=====
+// hour
+f(x = hour) => x
+plot(f())
+=====
+// minute
+f(x = minute) => x
+plot(f())
+=====
+// time
+f(x = time) => x
+plot(f())
+=====
+// bar_index
+f(x = bar_index) => x
+plot(f())
+plot(f(x = 3))
+=====
+// last_bar_index
+f(x = last_bar_index) => x
+plot(f())
+=====
+// time_close timenow year
+f(x = time_close, y = year, z = month, w = weekofyear, v = second, u = dayofmonth) => x + y + z + w + v + u
+plot(f())
+=====
+// close
+f(x = close) => x + x[1]
+plot(f())
+=====
+// hour 歷史與在區塊
+f(x = hour) => nz(x[1]) + x
+plot(f())
+g(x = dayofweek) =>
+    if x > 2
+        x
+    else
+        -x
+plot(g())
+h(int x = dayofweek, float y = hl2) =>
+    z = x * 10
+    z + y
+plot(h())
+plot(h(3))
+=====
+// last_bar_time time_tradingday ask bid timenow
+f(x = last_bar_time, y = time_tradingday) => x + nz(y)
+plot(f())
+g(x = ask) => na(x) ? 1 : 0
+plot(g())
+=====
+// 引數就是 hour
+f(x) => x
+plot(f(hour))
+g(int x) => x + 1
+plot(g(dayofweek))
+plot(nz(hour))
+plot(math.max(hour, 3))
+a = hour
+plot(a)
+=====
+// 函式裡傳 hour
+f(x) => x
+h() => f(hour)
+plot(h())
+k() =>
+    y = f(minute)
+    y + f(year)
+plot(k())
+=====
+// 引數 time_tradingday
+f(x) => x
+plot(nz(f(time_tradingday)))
+plot(nz(time_tradingday))
+=====
+// 惰性裡的引數
+f(x) => x
+plot(close > 0 ? f(hour) : 0)
+plot(close > 0 ? f(dayofweek) + f(time_tradingday) : 0)
+plot(close > 0 and f(hour) > 3 ? 1 : 0)
+plot(close > 0 ? nz(hour) : 0)
+plot(close > 0 ? hour : 0)
+plot(close > 0 ? math.max(minute, hour) : 0)
+=====
+// a 2
+f(x = hour) => x
+plot(f())
+=====
+// b 2
+f(x = hour) => x + 1
+plot(f())
+=====
+// c 2
+f(x = hour) => x
+y = f()
+plot(y)
+=====
+// d 2
+f(x = hour, y = 1) => x
+plot(f(y = 2))
+=====
+// e
+f(int x = hour) => x
+plot(f())
+=====
+// f
+f(x = time) => x
+plot(f())
+plot(hour)
+=====
+// g
+f(x = hour) => x
+plot(f())
+plot(hour)
+=====
+// 沒呼叫的函式裡有 hline
+f() =>
+    hline(3)
+    1
+plot(close)
+=====
+// 沒呼叫的函式裡有 plotshape 與 bgcolor
+f() =>
+    plotshape(close > open)
+    bgcolor(color.red)
+    1
+plot(close)
+plotshape(close < open)
+=====
+// 沒呼叫的函式在後
+plot(close)
+f() =>
+    plot(open)
+    1
+plot(high)
+=====
+// 沒呼叫的函式在區塊裡有 plot
+f() =>
+    if close > open
+        plot(open)
+    1
+plot(close)
+=====
+// 沒呼叫的函式最後一句是 plot
+f() => plot(open)
+plot(close)
+=====
+// 沒呼叫的函式裡 fill
+f() =>
+    a = plot(open)
+    b = plot(close)
+    fill(a, b)
+    1
+plot(close)
+=====
+// 沒呼叫的方法裡 plot 與兩個
+method f(float x) =>
+    plot(x)
+    plot(x + 1, "t")
+    1
+plot(close)
+plot(open, "o")
+=====
+// 計數：每種輸出
+f() =>
+    plot(open)
+    plotshape(true)
+    plotchar(true)
+    plotarrow(close)
+    plotbar(open, high, low, close)
+    plotcandle(open, high, low, close)
+    bgcolor(color.red)
+    barcolor(color.red)
+    hline(1)
+    alertcondition(true, "a", "b")
+    a = plot(1)
+    b = plot(2)
+    fill(a, b)
+    1
+plot(open)
+plotshape(true)
+plotchar(true)
+plotarrow(close)
+plotbar(open, high, low, close)
+plotcandle(open, high, low, close)
+bgcolor(color.red)
+barcolor(color.red)
+hline(1)
+alertcondition(true, "a", "b")
+a = plot(1)
+b = plot(2)
+fill(a, b)
+=====
+// e 2
+method f(float x) => x + 1
+plot((1.5).f())
+plot((-1).f())
+plot((1 + 1).f())
+=====
+// f 2
+method f(float x) => x + 1
+plot(1.0.f())
+=====
+// g 2
+method f(string x) => str.length(x)
+plot("ab".f())
+=====
+// h
+method f(bool x) => x ? 1 : 0
+plot(true.f())
+=====
+// i
+method f(float x) => x + 1
+plot((1e3).f())
+=====
+// k 多載
+method f(float x) => x + 1
+method f(string x) => 2
+plot((1).f())
+=====
+// l 顏色
+method f(color x) => color.r(x)
+plot(#ff0000.f())
+=====
+// 函式當值 1
+h() => 5
+x = h
+plot(na(x) ? 1 : 0)
+=====
+// 2
+h() => 5
+f(x) => na(x) ? 1 : 0
+plot(f(h))
+=====
+// 6
+h() => 5
+f() => h
+plot(na(f()) ? 1 : 0)
+=====
+// b 3
+f() => [nope + 1, 1]
+[x, y] = f()
+plot(y)
+=====
+// e 3
+h() => 5
+[x, y] = request.security(syminfo.tickerid, "D", [h + 1, close])
+plot(y)
+=====
+// f 3
+h() => 5
+f() => [nz(h), 1]
+[x, y] = f()
+plot(y)
+=====
+// simple float
+method half(simple float this, int div = 2) => this / div
+float v = close
+plot(v.half())
+=====
+// int 變數上的 simple int
+method half(simple int this, int div = 2) => this / div
+int v = bar_index
+plot(v.half())
+=====
+// float 用 simple int 直接
+method half(simple int this) => this * 2
+plot(close.half())
+plot((close + 1).half())
+=====
+// string 上的 int
+method half(simple int this) => 2
+string s = "a"
+plot(s.half())
+=====
+// simple float 收 int
+method half(simple float this) => this * 2
+int v = bar_index
+plot(v.half())
+=====
+// 1c i[0] 當值
+s = 0.0
+for i = 0 to 2
+    s += i[0]
+plot(s)
+=====
+// 1e while 變數
+s = 0.0
+i = 0
+while i < 3
+    s += nz(close[i[0]]) * i
+    i += 1
+plot(s)
+=====
+// 1f x[n[0]]
+n = bar_index % 3
+plot(nz(close[n[0]]))
+f(int k) => close[k[0]]
+plot(nz(f(1)))
+g(int k) =>
+    z = close[k[0]]
+    z
+plot(nz(g(1)))
+=====
+// 1g x[bar_index[0]]
+plot(nz(close[bar_index[0]]))
+plot(nz(close[bar_index[1]], 1))
+=====
+// 2b
+f(array<float> x, int k) => x.slice(0, k[1])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, 3).size())
+=====
+// 2d
+f(array<float> x, int k) =>
+    z = x.slice(0, k[close])
+    z.size()
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, 3))
+=====
+// 2g 全域變數
+n = 3
+m = bar_index % 3 + 1
+f(array<float> x) => x.slice(0, m[bar_index % 2])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c).size())
+=====
+// a 區塊裡
+s = 0.0
+for i = 0 to 2
+    if i > 0
+        s += nz(close[i[0] + 1])
+plot(s)
+=====
+// e 區塊內區域
+s = 0.0
+for i = 0 to 2
+    k = i * 2
+    s += nz(close[k[0]]) + nz(close[k[1]])
+plot(s)
+=====
+// 陣列方法各種引數
+f(array<float> x, int k, float v) => x.indexof(v[1])
+c = array.from(close, close[1])
+plot(f(c, bar_index, close))
+=====
+// get
+f(array<float> x, int k) => x.get(k[1])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// includes 與 ?:
+f(array<float> x, float v) => x.includes(v[1]) ? 1 : 0
+c = array.from(close, 3)
+plot(f(c, close))
+=====
+// 加法裡
+f(array<float> x, int k) => x.get(k[1]) + 1
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 內建函式的引數裡
+f(array<float> x, int k) => nz(x.get(k[1]))
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 命名空間函式
+f(array<float> x, int k) => array.get(x, k[1])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 矩陣方法
+f(matrix<float> x, int k) => x.get(k[1], 0)
+c = matrix.new<float>(3, 1, 1)
+c.set(1, 0, 5)
+c.set(2, 0, 7)
+plot(f(c, bar_index % 3))
+=====
+// 對照表方法
+f(map<int, float> x, int k) => x.get(k[1])
+c = map.new<int, float>()
+c.put(0, 5)
+c.put(1, 6)
+plot(f(c, bar_index % 2))
+=====
+// 不在最後一句
+f(array<float> x, int k) =>
+    a = x.get(k[1])
+    a
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 畫圖方法
+f(line l, int k) => l.set_x1(k[1])
+var l = line.new(0, 1, 2, 3)
+f(l, bar_index)
+=====
+// if 分支尾
+f(array<float> x, int k) =>
+    if close > open
+        x.get(k[1])
+    else
+        x.get(k[2])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// push 尾
+f(array<float> x, float k) => x.push(k[1])
+var c = array.new<float>()
+f(c, close)
+plot(c.sum())
+=====
+// 使用者方法
+method g(array<float> x, int k) => x.get(k)
+f(array<float> x, int k) => x.g(k[1])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 使用者函式
+g(array<float> x, int k) => x.get(k)
+f(array<float> x, int k) => g(x, k[1])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 惰性的方法
+f(array<float> x, int k) => close > open ? x.get(k[1]) : x.get(k[2])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 足跡方法
+f(footprint x, float p) => x.get_row_by_price(p[1])
+fp = request.footprint(5)
+r = na(fp) ? na : f(fp, close)
+plot(na(r) ? -1 : r.delta())
+=====
+// 標籤方法
+f(label l, float y) => l.set_y(y[1])
+var l = label.new(0, 1)
+f(l, close)
+plot(l.get_y())
+=====
+// 陣列方法各種引數 2
+f(array<float> x, int k, float v) => x.indexof(v[1])
+c = array.from(close, close[1])
+plot(f(c, bar_index, close))
+=====
+// get 2
+f(array<float> x, int k) => x.get(k[1])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// includes 與 ?: 2
+f(array<float> x, float v) => x.includes(v[1]) ? 1 : 0
+c = array.from(close, 3)
+plot(f(c, close))
+=====
+// 加法裡 2
+f(array<float> x, int k) => x.get(k[1]) + 1
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 內建函式的引數裡 2
+f(array<float> x, int k) => nz(x.get(k[1]))
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 命名空間函式 2
+f(array<float> x, int k) => array.get(x, k[1])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 矩陣方法 2
+f(matrix<float> x, int k) => x.get(k[1], 0)
+c = matrix.new<float>(3, 1, 1)
+c.set(1, 0, 5)
+c.set(2, 0, 7)
+plot(f(c, bar_index % 3))
+=====
+// 對照表方法 2
+f(map<int, float> x, int k) => x.get(k[1])
+c = map.new<int, float>()
+c.put(0, 5)
+c.put(1, 6)
+plot(f(c, bar_index % 2))
+=====
+// 不在最後一句 2
+f(array<float> x, int k) =>
+    a = x.get(k[1])
+    a
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 畫圖方法 2
+f(line l, int k) => l.set_x1(k[1])
+var l = line.new(0, 1, 2, 3)
+f(l, bar_index)
+=====
+// if 分支尾 2
+f(array<float> x, int k) =>
+    if close > open
+        x.get(k[1])
+    else
+        x.get(k[2])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// push 尾 2
+f(array<float> x, float k) => x.push(k[1])
+var c = array.new<float>()
+f(c, close)
+plot(c.sum())
+=====
+// 使用者方法 2
+method g(array<float> x, int k) => x.get(k)
+f(array<float> x, int k) => x.g(k[1])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 使用者函式 2
+g(array<float> x, int k) => x.get(k)
+f(array<float> x, int k) => g(x, k[1])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 惰性的方法 2
+f(array<float> x, int k) => close > open ? x.get(k[1]) : x.get(k[2])
+c = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(c, bar_index % 5))
+=====
+// 足跡方法 2
+f(footprint x, float p) => x.get_row_by_price(p[1])
+fp = request.footprint(5)
+r = na(fp) ? na : f(fp, close)
+plot(na(r) ? -1 : r.delta())
+=====
+// 標籤方法 2
+f(label l, float y) => l.set_y(y[1])
+var l = label.new(0, 1)
+f(l, close)
+plot(l.get_y())
+=====
+// B.new(nz(x[1] + 1)).v
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => B.new(nz(x[1] + 1)).v
+plot(w(close, bar_index, arr))
+=====
+// B.new(nz(x[1] + 1)).v 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = B.new(nz(x[1] + 1)).v
+    z
+plot(w(close, bar_index, arr))
+=====
+// B.new(nz(x[1] + 1)).v 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        B.new(nz(x[1] + 1)).v
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// B.new(nz(x[1])).v
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => B.new(nz(x[1])).v
+plot(w(close, bar_index, arr))
+=====
+// B.new(nz(x[1])).v 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = B.new(nz(x[1])).v
+    z
+plot(w(close, bar_index, arr))
+=====
+// B.new(nz(x[1])).v 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        B.new(nz(x[1])).v
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// B.new(g(x[1])).v
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => B.new(g(x[1])).v
+plot(w(close, bar_index, arr))
+=====
+// B.new(g(x[1])).v 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = B.new(g(x[1])).v
+    z
+plot(w(close, bar_index, arr))
+=====
+// B.new(g(x[1])).v 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        B.new(g(x[1])).v
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// B.new(math.max(x[1] + 1, x[2])).v
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => B.new(math.max(x[1] + 1, x[2])).v
+plot(w(close, bar_index, arr))
+=====
+// B.new(math.max(x[1] + 1, x[2])).v 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = B.new(math.max(x[1] + 1, x[2])).v
+    z
+plot(w(close, bar_index, arr))
+=====
+// B.new(math.max(x[1] + 1, x[2])).v 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        B.new(math.max(x[1] + 1, x[2])).v
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(nz(x[1] + 1))
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.indexof(nz(x[1] + 1))
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(nz(x[1] + 1)) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.indexof(nz(x[1] + 1))
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(nz(x[1] + 1)) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.indexof(nz(x[1] + 1))
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(g(x[1]))
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.indexof(g(x[1]))
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(g(x[1])) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.indexof(g(x[1]))
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(g(x[1])) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.indexof(g(x[1]))
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(ta.sma(x, 2)[1])
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.indexof(ta.sma(x, 2)[1])
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(ta.sma(x, 2)[1]) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.indexof(ta.sma(x, 2)[1])
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(ta.sma(x, 2)[1]) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.indexof(ta.sma(x, 2)[1])
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(x[1] + x[2])
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.indexof(x[1] + x[2])
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(x[1] + x[2]) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.indexof(x[1] + x[2])
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(x[1] + x[2]) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.indexof(x[1] + x[2])
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(math.max(x[1], x[2] + 1))
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.indexof(math.max(x[1], x[2] + 1))
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(math.max(x[1], x[2] + 1)) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.indexof(math.max(x[1], x[2] + 1))
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(math.max(x[1], x[2] + 1)) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.indexof(math.max(x[1], x[2] + 1))
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(x > 1 ? x[1] : x[2])
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.indexof(x > 1 ? x[1] : x[2])
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(x > 1 ? x[1] : x[2]) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.indexof(x > 1 ? x[1] : x[2])
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(x > 1 ? x[1] : x[2]) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.indexof(x > 1 ? x[1] : x[2])
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.get(int(x[1]) % 5)
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.get(int(x[1]) % 5)
+plot(w(close, bar_index, arr))
+=====
+// a.get(int(x[1]) % 5) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.get(int(x[1]) % 5)
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.get(int(x[1]) % 5) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.get(int(x[1]) % 5)
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.get(bar_index[1] % 5)
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.get(bar_index[1] % 5)
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.get(bar_index[1] % 5) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.get(bar_index[1] % 5)
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.get(math.min(bar_index[1], 3))
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.get(math.min(bar_index[1], 3))
+plot(w(close, bar_index, arr))
+=====
+// a.get(math.min(bar_index[1], 3)) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.get(math.min(bar_index[1], 3))
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.get(math.min(bar_index[1], 3)) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.get(math.min(bar_index[1], 3))
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// nz(a.get(k[1] % 5)) + a.get(k[1] % 5)
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => nz(a.get(k[1] % 5)) + a.get(k[1] % 5)
+plot(w(close, bar_index, arr))
+=====
+// nz(a.get(k[1] % 5)) + a.get(k[1] % 5) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = nz(a.get(k[1] % 5)) + a.get(k[1] % 5)
+    z
+plot(w(close, bar_index, arr))
+=====
+// nz(a.get(k[1] % 5)) + a.get(k[1] % 5) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        nz(a.get(k[1] % 5)) + a.get(k[1] % 5)
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.get(a.indexof(k[1]) + 1)
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.get(a.indexof(k[1]) + 1)
+plot(w(close, bar_index, arr))
+=====
+// a.get(a.indexof(k[1]) + 1) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.get(a.indexof(k[1]) + 1)
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.get(a.indexof(k[1]) + 1) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.get(a.indexof(k[1]) + 1)
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.slice(k[1] % 2, k[2] % 2 + 2).size()
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.slice(k[1] % 2, k[2] % 2 + 2).size()
+plot(w(close, bar_index, arr))
+=====
+// a.slice(k[1] % 2, k[2] % 2 + 2).size() 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.slice(k[1] % 2, k[2] % 2 + 2).size()
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.slice(k[1] % 2, k[2] % 2 + 2).size() 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.slice(k[1] % 2, k[2] % 2 + 2).size()
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.slice(k[1] % 2, 4).get(k[1] % 2)
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.slice(k[1] % 2, 4).get(k[1] % 2)
+plot(w(close, bar_index, arr))
+=====
+// a.slice(k[1] % 2, 4).get(k[1] % 2) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.slice(k[1] % 2, 4).get(k[1] % 2)
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.slice(k[1] % 2, 4).get(k[1] % 2) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.slice(k[1] % 2, 4).get(k[1] % 2)
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.get(k % 5) + a.first()
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.get(k % 5) + a.first()
+plot(w(close, bar_index, arr))
+=====
+// a.get(k % 5) + a.first() 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.get(k % 5) + a.first()
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.get(k % 5) + a.first() 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.get(k % 5) + a.first()
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// ta.sma(a.get(k[1] % 5), 2)
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => ta.sma(a.get(k[1] % 5), 2)
+plot(w(close, bar_index, arr))
+=====
+// ta.sma(a.get(k[1] % 5), 2) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = ta.sma(a.get(k[1] % 5), 2)
+    z
+plot(w(close, bar_index, arr))
+=====
+// ta.sma(a.get(k[1] % 5), 2) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        ta.sma(a.get(k[1] % 5), 2)
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// k > 2 and a.get(k[1] % 5) > 2 ? 1 : 0
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => k > 2 and a.get(k[1] % 5) > 2 ? 1 : 0
+plot(w(close, bar_index, arr))
+=====
+// k > 2 and a.get(k[1] % 5) > 2 ? 1 : 0 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = k > 2 and a.get(k[1] % 5) > 2 ? 1 : 0
+    z
+plot(w(close, bar_index, arr))
+=====
+// k > 2 and a.get(k[1] % 5) > 2 ? 1 : 0 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        k > 2 and a.get(k[1] % 5) > 2 ? 1 : 0
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.get(k[1] % 5) > 2 ? a.get(k[1] % 5) : 0
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.get(k[1] % 5) > 2 ? a.get(k[1] % 5) : 0
+plot(w(close, bar_index, arr))
+=====
+// a.get(k[1] % 5) > 2 ? a.get(k[1] % 5) : 0 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.get(k[1] % 5) > 2 ? a.get(k[1] % 5) : 0
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.get(k[1] % 5) > 2 ? a.get(k[1] % 5) : 0 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.get(k[1] % 5) > 2 ? a.get(k[1] % 5) : 0
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.get(k[k[1]] % 5)
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.get(k[k[1]] % 5)
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.get(k[k[1]] % 5) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.get(k[k[1]] % 5)
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.get(k[bar_index % 2] % 5)
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.get(k[bar_index % 2] % 5)
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.get(k[bar_index % 2] % 5) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.get(k[bar_index % 2] % 5)
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(close[k % 2])
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.indexof(close[k % 2])
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(close[k % 2]) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.indexof(close[k % 2])
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(time[1])
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.indexof(time[1])
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(time[1]) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.indexof(time[1])
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.indexof(time[1]) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.indexof(time[1])
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// a.copy().get(k[1] % 5)
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) => a.copy().get(k[1] % 5)
+plot(w(close, bar_index, arr))
+=====
+// a.copy().get(k[1] % 5) 2
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    z = a.copy().get(k[1] % 5)
+    z
+plot(w(close, bar_index, arr))
+=====
+// a.copy().get(k[1] % 5) 3
+type B
+    float v
+    int q = 7
+g(float x) => x * 2
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(float x, int k, array<float> a) =>
+    if x > 1
+        a.copy().get(k[1] % 5)
+    else
+        0
+plot(w(close, bar_index, arr))
+=====
+// 三層鏈
+f(array<float> a, int k) => a.slice(k[1] % 2, 4).slice(k[1] % 2, 3).get(k[1] % 2)
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(arr, bar_index))
+=====
+// 鏈在引數裡
+f(array<float> a, int k) => a.get(int(a.slice(k[1] % 2, 4).get(k[1] % 2)))
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(arr, bar_index))
+=====
+// 引數裡的方法
+f(array<float> a, int k) => a.indexof(a.get(k[1] % 5))
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(arr, bar_index))
+=====
+// 命名空間函式的接收者
+f(array<float> a, int k) => array.slice(a, k[1] % 2, 4).get(k[1] % 2)
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+plot(f(arr, bar_index))
+=====
+// 表格與框
+var t = table.new(position.top_right, 3, 3)
+f(int k) => t.cell(0, 0, str.tostring(k[1]))
+g(box b, float y) => b.set_top(y[1])
+var b = box.new(0, 1, 2, 3)
+g(b, close)
+plot(b.get_top())
+if bar_index == 3
+    f(bar_index)
+=====
+// 數字格式
+log.info(str.tostring(close, 3))
+=====
+// 布林格式
+log.info(str.tostring(close, true))
+=====
+// 陣列給數字格式
+a = array.from(1.5, 2.5)
+log.info(str.tostring(a, 2))
+=====
+// 陣列給 na
+a = array.from(1.5, 2.5)
+log.info(str.tostring(a, na))
+=====
+// 矩陣格式
+a = matrix.new<float>(1, 2, 3)
+log.info(str.tostring(a, "#.0"))
+=====
+// 物件陣列
+type T
+    float v = 1
+a = array.from(T.new())
+log.info(str.tostring(a))
+=====
+// 字串陣列加格式
+a = array.from("a", "b")
+log.info(str.tostring(a, "#"))
+log.info(str.tostring(array.from(true, false), "#"))
+log.info(str.tostring(array.from(color.red), "#"))
+=====
+// 物件格式
+type T
+    float v = 1
+log.info(str.tostring(T.new(), "#.0"))
+=====
+// null 沒用到
+import U/None/1 as a
+plot(close)
+//=== library U/None/1
+//=== null
+=====
+// null 有用到
+import U/None/1 as a
+plot(a.f())
+//=== library U/None/1
+//=== null
+=====
+// 沒呼叫：物件歷史
+type T
+    float v
+f(float x) => x > 1 ? T.new(x)[1] : T.new(3)
+plot(close)
+=====
+// 沒呼叫：動態
+f(float x) => barstate.isfirst[x]
+plot(close)
+=====
+// 沒呼叫：字串位移
+f(float x) => "abc"[x]
+plot(close)
+=====
+// 沒呼叫：new 後取欄位
+type T
+    float v
+f(float x) => T.new(x).v
+plot(close)
+=====
+// 沒呼叫：方法
+type T
+    float v
+method m(T t) => t.v
+f(float x) => T.new(x).m()
+g(T t) => t.m().v
+plot(close)
+=====
+// 沒呼叫：全域陣列
+type T
+    float v
+arr = array.from(T.new(1))
+f(int k) => arr.get(k).v
+plot(close)
+=====
+// 函式庫方法裡出錯：變數
+import U/L/1 as a
+b = a.make(close)
+plot(b.grow(1))
+//=== library U/L/1
+//@version=6
+library("L")
+export type B
+    float v
+export make(float v) => B.new(v)
+export method grow(B this, float m) => this.v + m[-1]
+=====
+// 函式庫方法裡出錯：鏈
+import U/L/1 as a
+plot(a.make(close).grow(1))
+//=== library U/L/1
+//@version=6
+library("L")
+export type B
+    float v
+export make(float v) => B.new(v)
+export method grow(B this, float m) => this.v + m[-1]
+=====
+// 本機方法：鏈
+type B
+    float v
+make(float v) => B.new(v)
+method grow(B this, float m) => this.v + m[-1]
+plot(make(close).grow(1))
+=====
+// 本機方法：變數
+type B
+    float v
+make(float v) => B.new(v)
+method grow(B this, float m) => this.v + m[-1]
+b = make(close)
+plot(b.grow(1))
+=====
+// 函式庫方法：函式形式
+import U/L/1 as a
+b = a.make(close)
+plot(a.grow(b, 1))
+//=== library U/L/1
+//@version=6
+library("L")
+export type B
+    float v
+export make(float v) => B.new(v)
+export method grow(B this, float m) => this.v + m[-1]
+=====
+// 函式庫方法鏈的欄位，var
+import U/L/1 as a
+var float q = a.make(close).grow(1).v
+plot(q)
+//=== library U/L/1
+//@version=6
+library("L")
+export type B
+    float v
+export make(float v) => B.new(v)
+export method grow(B this, float m) =>
+    this.v += m[-1]
+    this
+=====
+// 函式庫方法鏈在函式裡
+import U/L/1 as a
+f(float x) =>
+    z = a.make(x).grow(1)
+    z
+plot(f(close))
+//=== library U/L/1
+//@version=6
+library("L")
+export type B
+    float v
+export make(float v) => B.new(v)
+export method grow(B this, float m) => this.v + m[-1]
+=====
+// 沒呼叫的函式：n[1] := 1
+f(x) =>
+    var n = 0
+    n[1] := 1
+    n
+plot(close)
+=====
+// 呼叫的函式：n[close] := 1
+f(x) =>
+    var n = 0
+    n[close] := 1
+    n
+plot(f(close))
+=====
+// 主體
+var n = 0
+n[close] := 1
+plot(n)
+=====
+// 縮小版
+import U/Lib0/2 as zz0
+var float v3 = zz0.make0(hl2).grow0(1).q
+plot(v3)
+//=== library U/Lib0/2
+//@version=6
+library("Lib0")
+export type Box0
+    float v
+    int q = 7
+export make0(float v) => Box0.new(v)
+export method grow0(Box0 this, float more) =>
+    this.v += more[-1]
+    this
+=====
+// 縮小版，有迴圈
+import U/Lib0/2 as zz0
+var float v3 = zz0.make0(hl2).grow0(1).q
+plot(v3)
+for i = 1 to 3
+    log.info(str.tostring(zz0.count1()))
+//=== library U/Lib0/2
+//@version=6
+library("Lib0")
+export type Box0
+    float v
+    int q = 7
+export make0(float v) => Box0.new(v)
+export method grow0(Box0 this, float more) =>
+    this.v += more[-1]
+    this
+export count1() =>
+    var n = 0
+    n += 1
+    n
+=====
+// 變數
+import U/Lib0/2 as zz0
+Lib0x1 = zz0.make0(close)
+var float v3 = zz0.make0(hl2).grow0(1).q
+plot(v3)
+//=== library U/Lib0/2
+//@version=6
+library("Lib0")
+export type Box0
+    float v
+    int q = 7
+export make0(float v) => Box0.new(v)
+export method grow0(Box0 this, float more) =>
+    this.v += more[-1]
+    this
+=====
+// 三個
+import U/Lib0/2 as zz0
+Lib0x1 = zz0.make0(close)
+var v2 = array.new<zz0.Box0>()
+var float v3 = zz0.make0(hl2).grow0(1).q
+plot(v3)
+//=== library U/Lib0/2
+//@version=6
+library("Lib0")
+export type Box0
+    float v
+    int q = 7
+export make0(float v) => Box0.new(v)
+export method grow0(Box0 this, float more) =>
+    this.v += more[-1]
+    this
+=====
+// 函式庫方法裡出錯：變數 2
+// array
+import U/L/1 as a
+b = a.make(close)
+plot(b.grow(1))
+//=== library U/L/1
+//@version=6
+library("L")
+export type B
+    float v
+export make(float v) => B.new(v)
+export method grow(B this, float m) => this.v + m[-1]
+=====
+// 函式庫方法裡出錯：鏈 2
+// array
+import U/L/1 as a
+plot(a.make(close).grow(1))
+//=== library U/L/1
+//@version=6
+library("L")
+export type B
+    float v
+export make(float v) => B.new(v)
+export method grow(B this, float m) => this.v + m[-1]
+=====
+// 本機方法：鏈 2
+// array
+type B
+    float v
+make(float v) => B.new(v)
+method grow(B this, float m) => this.v + m[-1]
+plot(make(close).grow(1))
+=====
+// 本機方法：變數 2
+// array
+type B
+    float v
+make(float v) => B.new(v)
+method grow(B this, float m) => this.v + m[-1]
+b = make(close)
+plot(b.grow(1))
+=====
+// 函式庫方法：函式形式 2
+// array
+import U/L/1 as a
+b = a.make(close)
+plot(a.grow(b, 1))
+//=== library U/L/1
+//@version=6
+library("L")
+export type B
+    float v
+export make(float v) => B.new(v)
+export method grow(B this, float m) => this.v + m[-1]
+=====
+// 函式庫方法鏈的欄位，var 2
+// array
+import U/L/1 as a
+var float q = a.make(close).grow(1).v
+plot(q)
+//=== library U/L/1
+//@version=6
+library("L")
+export type B
+    float v
+export make(float v) => B.new(v)
+export method grow(B this, float m) =>
+    this.v += m[-1]
+    this
+=====
+// 函式庫方法鏈在函式裡 2
+// array
+import U/L/1 as a
+f(float x) =>
+    z = a.make(x).grow(1)
+    z
+plot(f(close))
+//=== library U/L/1
+//@version=6
+library("L")
+export type B
+    float v
+export make(float v) => B.new(v)
+export method grow(B this, float m) => this.v + m[-1]
+=====
+// 本機鏈取欄位
+// array
+type B
+    float v
+make(float v) => B.new(v)
+method grow(B this, float m) =>
+    this.v += m[-1]
+    this
+plot(make(close).grow(1).v)
+=====
+// 本機鏈取欄位 var
+// array
+type B
+    float v
+make(float v) => B.new(v)
+method grow(B this, float m) =>
+    this.v += m[-1]
+    this
+var float q = make(close).grow(1).v
+plot(q)
+=====
+// 本機鏈取欄位 宣告
+// array
+type B
+    float v
+make(float v) => B.new(v)
+method grow(B this, float m) =>
+    this.v += m[-1]
+    this
+q = make(close).grow(1).v
+plot(q)
+=====
+// 本機變數取欄位
+// array
+type B
+    float v
+make(float v) => B.new(v)
+method grow(B this, float m) =>
+    this.v += m[-1]
+    this
+b = make(close)
+q = b.grow(1).v
+plot(q)
+=====
+// 本機變數取欄位 運算
+// array
+type B
+    float v
+make(float v) => B.new(v)
+method grow(B this, float m) =>
+    this.v += m[-1]
+    this
+b = make(close)
+q = b.grow(1).v + 1
+plot(q)
+=====
+// 函式呼叫取欄位
+// array
+type B
+    float v
+make(float v) => B.new(nz(v[-1 + bar_index * 0]))
+q = make(close).v
+plot(q)
+=====
+// 三元裡
+// array
+type B
+    float v
+make(float v) => B.new(v)
+method grow(B this, float m) =>
+    this.v += m[-1]
+    this
+q = close > 0 ? make(close).grow(1).v : 0
+plot(q)
+=====
+// new 的鏈
+// array
+import U/L/1 as a
+plot(a.B.new(close).grow(1).v)
+//=== library U/L/1
+//@version=6
+library("L")
+export type B
+    float v
+export method grow(B this, float m) =>
+    this.v += m[-1]
+    this
+=====
+// 三層鏈，錯在第二個
+// array
+import U/L/1 as a
+plot(a.make(close).grow(1).bad(2).v)
+//=== library U/L/1
+//@version=6
+library("L")
+export type B
+    float v
+export make(float v) => B.new(v)
+export method grow(B this, float m) =>
+    this.v += m
+    this
+export method bad(B this, float m) =>
+    this.v += m[-1]
+    this
+=====
+// 函式庫裡的引數裡
+// array
+import U/L/1 as a
+f(float x) => x[-1]
+plot(a.id(f(close)))
+plot(f(a.id(close)))
+//=== library U/L/1
+//@version=6
+library("L")
+export id(float v) => v
+=====
+// 加法開頭
+// array
+import U/L/1 as a
+plot(a.bad(close) + 1)
+//=== library U/L/1
+//@version=6
+library("L")
+export bad(float v) =>
+    z = v[-1]
+    z
+=====
+// 列舉
+// array
+import U/L/1 as a
+plot(a.bad(a.E.x) + 1)
+//=== library U/L/1
+//@version=6
+library("L")
+export enum E
+    x
+export bad(E v) =>
+    z = close[v == E.x ? -1 : 0]
+    z
+=====
+// 兩個都錯
+a = request.security(syminfo.tickerid, "D", close, gaps = "x", lookahead = "y")
+plot(a)
+=====
+// 反過來寫
+a = request.security(syminfo.tickerid, "D", close, lookahead = "y", gaps = "x")
+plot(a)
+=====
+// 在函式
+g = "a"
+a = request.security(syminfo.tickerid, "D", close, lookahead = barmerge.gaps_on, gaps = barmerge.lookahead_on)
+plot(a)
+=====
+// 位置
+a = request.security(syminfo.tickerid, "D", close, barmerge.lookahead_on, barmerge.gaps_off)
+plot(a)
+=====
+// g float
+arr16 = array.from(1.5, 2)
+array.set(arr16, 0, color.red)
+array.push(arr16, color.red)
+plot(close)
+=====
+// j
+arr16 = array.new_float(2, 0)
+array.fill(arr16, color.red)
+array.insert(arr16, 0, color.red)
+plot(close)
+=====
+// o
+arr = array.from(1, 2)
+array.set(arr, 0, 1.5)
+log.info(str.tostring(arr))
+=====
+// p
+arr = array.from(1, 2)
+array.set(arr, 0, na)
+log.info(str.tostring(arr))
+=====
+// q
+arr = array.from(true, false)
+array.set(arr, 0, "a")
+log.info(str.tostring(arr))
+=====
+// r
+arr = array.from("b")
+array.set(arr, 0, 5)
+log.info(str.tostring(arr))
+=====
+// t
+arr = array.from(1, 2)
+array.set(arr, 0, close > open)
+log.info(str.tostring(arr))
+=====
+// u
+arr = array.from(color.red)
+array.set(arr, 0, "a")
+array.set(arr, 0, 5)
+log.info(str.tostring(arr))
+=====
+// ta
+plot(ta.sma(length = 3, close))
+=====
+// indicator
+indicator(overlay = true, "t")
+plot(close)
+=====
+// linefill
+l = line.new(0, 1, 2, 3)
+linefill.new(l, l2, color.red)
+plot(close)
+=====
+// 函式裡的 exit 在前，之後才呼叫
+strategy("t")
+w(string s, int d) =>
+    strategy.entry(s, d > 0 ? strategy.long : strategy.short, 1)
+    strategy.exit("x" + s, s, stop = low - 1)
+    d
+plot(close)
+if bar_index > 2
+    w("L", 1)
+plot(open)
+w("S", -2)
+plot(strategy.equity)
+=====
+// 兩種型別各一份
+strategy("t")
+w(s, d) =>
+    strategy.exit("x", "L", stop = low - d)
+    d
+strategy.entry("L", strategy.long)
+plot(w("L", 1))
+plot(w("L", 1.5))
+plot(strategy.equity)
+=====
+// 沒呼叫
+strategy("t")
+w() =>
+    strategy.exit("x", "L", stop = low)
+    1
+strategy.entry("L", strategy.long)
+strategy.exit("y", "L", stop = low)
+plot(strategy.equity)
+=====
+// not 數字：宣告
+x = not ta.valuewhen(close > open, close, 0)
+plot(x ? 1 : 0)
+=====
+// not close
+x = not close
+plot(x ? 1 : 0)
+=====
+// not na 數字
+x = not ta.barssince(close > open)
+plot(x ? 1 : 0)
+=====
+// not math
+x = not math.abs(close)
+plot(x ? 1 : 0)
+=====
+// 在函式’
+f() =>
+    not ta.valuewhen(close > open, close, 0)
+plot(f() ? 1 : 0)
+=====
+// 策略
+strategy("t")
+x = not ta.valuewhen(close > open, close, 0)
+plot(x ? 1 : 0)
+=====
+// 策略值
+strategy("t")
+x = not ta.valuewhen(close > open, strategy.equity, 0)
+plot(x ? 1 : 0)
+=====
+// 策略值 計數
+strategy("t")
+x = not ta.valuewhen(close > open, strategy.closedtrades, 0)
+plot(x ? 1 : 0)
+=====
+// 不是策略：未知型別
+f(x) => x
+x = not ta.valuewhen(close > open, f(close), 0)
+plot(x ? 1 : 0)
+=====
+// 欄位
+type T
+    float v = 1
+t = T.new()
+x = not ta.valuewhen(close > open, t.v, 0)
+plot(x ? 1 : 0)
+=====
+// 陣列
+a = array.from(1.0)
+x = not ta.valuewhen(close > open, a.get(0), 0)
+plot(x ? 1 : 0)
+=====
+// 其他 ta
+strategy("t")
+x = not ta.sma(strategy.equity, 2)
+plot(x ? 1 : 0)
+=====
+// 布林來源
+x = not ta.valuewhen(close > open, close > open, 0)
+plot(x ? 1 : 0)
+=====
+// 請求
+x = not ta.valuewhen(close > open, request.security(syminfo.tickerid, "D", close), 0)
+plot(x ? 1 : 0)
+=====
+// nz 未知
+a = array.from(1.0)
+x = not nz(a.get(0))
+plot(x ? 1 : 0)
+=====
+// fixnan 未知
+f(x) => x
+x = not fixnan(f(close))
+plot(x ? 1 : 0)
+=====
+// nz 未知在 if
+a = array.from(1.0)
+if nz(a.get(0))
+    log.info("x")
+plot(1)
+=====
+// nz 未知當布林
+f(x) => x
+bool b = nz(f(close))
+plot(b ? 1 : 0)
+=====
+// valuewhen 未知在 and
+a = array.from(1.0)
+x = close > open and ta.valuewhen(close > open, a.get(0), 0)
+plot(x ? 1 : 0)
+=====
+// nz 未知三元
+a = array.from(1.0)
+x = nz(a.get(0)) ? 1 : 2
+plot(x)
+=====
+// 敘述
+a = array.new<float>()
+a.push(foo + 1)
+plot(a.size())
+=====
+// 元組
+type T
+    float v
+method two(T t, float x) => [x, 1]
+t = T.new(1)
+[p, q] = t.two(foo + 1)
+plot(p)
+=====
+// 迴圈界限
+a = array.from(1.0, 2.0)
+for i = 0 to a.get(foo + 1)
+    log.info("x")
+plot(close)
+=====
+// risk
+strategy("t")
+strategy.risk.max_drawdown(type = strategy.cash, 5)
+strategy.entry(id = "L", strategy.long, 5)
+plot(strategy.equity)
+=====
+// a request in a loop, functions four deep, a drawing beside
+indicator("t")
+f0(float a, int n) => ta.sma(a, n)
+f1(float a, int n) => f0(a, n) + f0(a, n + 1)
+f2(float a, int n) =>
+    var float held = 0.0
+    held := f1(a, n) + f1(held, n + 1)
+    held
+f3(float a, int n) => f2(a, n) - f2(a, n + 2)
+float r = 0.0
+for i = 1 to 2
+    r += request.security(syminfo.tickerid, "D", f3(close, 2)) * i
+if barstate.islast
+    label.new(bar_index, high, str.tostring(r))
+plot(r)
+=====
+// the loop's variable reaches the operand through four functions
+indicator("t")
+f0(float a, int n) => a * n
+f1(float a, int n) => f0(a, n) + f0(a, 1)
+f2(float a, int n) => f1(a, 2) + f1(a, n)
+f3(float a, int n) =>
+    float x = f2(a, n)
+    float y = x > 0 ? x : na
+    y
+float r = 0.0
+for i = 1 to 2
+    r += request.security(syminfo.tickerid, "D", f3(close, i))
+if barstate.islast
+    label.new(bar_index, high, str.tostring(r))
+plot(r)
+=====
+// the same with an argument that the functions do not use for what they give
+indicator("t")
+f0(float a, int n) => a * 2
+f1(float a, int n) => f0(a, n) + f0(a, 1)
+f2(float a, int n) => f1(a, n)
+float r = 0.0
+for i = 1 to 2
+    r += request.security(syminfo.tickerid, "D", f2(close, i))
+if barstate.islast
+    label.new(bar_index, high, str.tostring(r))
+plot(r)
+=====
+// two loops: the argument of the inner is the one the message names
+indicator("t")
+f0(float a, float b) => a + b
+f1(float a, float b) => f0(b, a) * 2
+float r = 0.0
+for i = 1 to 2
+    float w = i * 2
+    for j = 1 to 2
+        r += request.security(syminfo.tickerid, "D", f1(close + w, open + j))
+if barstate.islast
+    line.new(bar_index - 1, r, bar_index, r)
+plot(r)
+=====
+// one function called with a loop's variable and without
+indicator("t")
+f0(float a, int n) => ta.sma(a, 2) + n
+f1(float a, int n) => f0(a, n)
+float q = request.security(syminfo.tickerid, "D", f1(close, 3))
+float r = 0.0
+for i = 1 to 2
+    r += request.security(syminfo.tickerid, "D", f1(close, 3)) + f1(open, i)
+plot(q + r)
+if barstate.islast
+    label.new(bar_index, high, str.tostring(r))
+=====
+// variables written from each other, read by an operand in a loop
+indicator("t")
+knot(float a) =>
+    var float x = 1.0
+    var float y = 2.0
+    var float z = 3.0
+    if a > x
+        x := y + z
+    if a > y
+        y := (x + z) / 2
+    z := (x + y) / 3
+    x + y + z
+float r = 0.0
+for i = 1 to 2
+    r += request.security(syminfo.tickerid, "D", knot(close)) * i
+plot(r)
+if barstate.islast
+    label.new(bar_index, high, str.tostring(r))
+=====
+// the same, one of them written with the loop's variable
+indicator("t")
+var float x = 1.0
+var float y = 2.0
+var float z = 3.0
+float r = 0.0
+for i = 1 to 2
+    x := y + z
+    y := (x + z) / 2 + i
+    z := (x + y) / 3
+    r += request.security(syminfo.tickerid, "D", z)
+plot(r)
+if barstate.islast
+    label.new(bar_index, high, str.tostring(r))
+=====
+// a loop around the call of the function that asks, two deep
+indicator("t")
+ask(float a, int n) => request.security(syminfo.tickerid, "D", a + n)
+two(float a, int n) => ask(a, n) + ask(a, 2)
+float r = 0.0
+for i = 1 to 2
+    r += two(close, i)
+plot(r)
+if barstate.islast
+    label.new(bar_index, high, str.tostring(r))
+=====
+// calc_bars_count of lower_tf through three functions: constant
+indicator("t")
+c0(int n) => n * 2
+c1(int n) => c0(n) + 1
+c2(int n) => c1(n) + c1(n + 1)
+a = request.security_lower_tf(syminfo.tickerid, "60", close, calc_bars_count = c2(20))
+plot(a.size())
+if barstate.islast
+    label.new(bar_index, high, str.tostring(a.size()))
+=====
+// changing
+indicator("t")
+c0(int n) => n * 2
+c1(int n) => c0(n) + 1
+c2(int n) => c1(n) + c1(bar_index)
+a = request.security_lower_tf(syminfo.tickerid, "60", close, calc_bars_count = c2(20))
+plot(a.size())
+if barstate.islast
+    label.new(bar_index, high, str.tostring(a.size()))
+=====
+// through the parameters of the function that asks
+indicator("t")
+c0(int n) => n * 2
+c1(int n) => c0(n) + 1
+ask(int n) => request.security_lower_tf(syminfo.tickerid, "60", close, calc_bars_count = c1(n))
+a = ask(20)
+b = ask(bar_index)
+plot(a.size() + b.size())
+if barstate.islast
+    label.new(bar_index, high, str.tostring(a.size()))
+=====
+// the slot of a tuple that a function gives
+indicator("t")
+two(int n) => [n + 1, bar_index]
+[k, m] = two(30)
+a = request.security_lower_tf(syminfo.tickerid, "60", close, calc_bars_count = k)
+plot(a.size())
+if barstate.islast
+    label.new(bar_index, high, str.tostring(m))
+=====
+// the slot of a tuple that changes with the bar
+indicator("t")
+two(int n) => [n + 1, bar_index]
+[k, m] = two(30)
+a = request.security_lower_tf(syminfo.tickerid, "60", close, calc_bars_count = m)
+plot(a.size())
+if barstate.islast
+    label.new(bar_index, high, str.tostring(k))
+=====
+// an exported function's parameter in a request
+indicator("t")
+import U/Lib/1 as l
+plot(l.ask(close, 3))
+//=== library U/Lib/1
+//@version=6
+library("Lib")
+f0(float a, int n) => a * n
+f1(float a, int n) => f0(a, n)
+export ask(float a, int n) => request.security(syminfo.tickerid, "D", f1(a, 2))
+=====
+// a library's function that asks for what no parameter reaches
+indicator("t")
+import U/Lib/1 as l
+plot(l.ask(close, 3))
+//=== library U/Lib/1
+//@version=6
+library("Lib")
+f0(float a, int n) => ta.sma(a, 2)
+f1(float a, int n) => f0(a, n)
+export ask(float a, int n) => request.security(syminfo.tickerid, "D", f1(close, 2)) + a * n
+=====
+// behind the function that asks
+indicator("t")
+import U/Lib/1 as l
+plot(l.ask(close, 3))
+//=== library U/Lib/1
+//@version=6
+library("Lib")
+f1(float a, int n) => request.security(syminfo.tickerid, "D", a * n)
+export ask(float a, int n) => f1(close, 2) + f1(a, 3)
+=====
+// the script's own loop around a library's function that asks
+indicator("t")
+import U/Lib/1 as l
+float r = 0.0
+for i = 1 to 2
+    r += l.ask(i)
+plot(r)
+if barstate.islast
+    label.new(bar_index, high, str.tostring(r))
+//=== library U/Lib/1
+//@version=6
+library("Lib")
+export ask(int n) =>
+    float v = request.security(syminfo.tickerid, "D", close)
+    v * n
+=====
+// a drawing three functions down, a function two requests share: without first
+indicator("t")
+shared(float a) => ta.sma(a, 3)
+d0(float a) =>
+    label l = label.new(bar_index, a, "x")
+    label.get_y(l)
+d1(float a) => shared(a) + d0(a)
+d2(float a) => d1(a) * 2
+p = request.security(syminfo.tickerid, "D", shared(close))
+q = request.security(syminfo.tickerid, "D", d2(close))
+plot(p + q)
+=====
+// with first
+indicator("t")
+shared(float a) => ta.sma(a, 3)
+d0(float a) =>
+    label l = label.new(bar_index, a, "x")
+    label.get_y(l)
+d1(float a) => shared(a) + d0(a)
+d2(float a) => d1(a) * 2
+q = request.security(syminfo.tickerid, "D", d2(close))
+p = request.security(syminfo.tickerid, "D", shared(close))
+plot(p + q)
+=====
+// the shared function has a variable that another writes; no drawing leads to it
+indicator("t")
+var float g = 0.0
+shared(float a) => a + g
+d0(float a) =>
+    line x = line.new(bar_index, a, bar_index + 1, a)
+    a
+p = request.security(syminfo.tickerid, "D", shared(close))
+q = request.security(syminfo.tickerid, "D", shared(open) + shared(close))
+g := d0(close)
+plot(p + q)
+=====
+// a value of a drawing beside a shared function
+indicator("t")
+g = close > open ? close : open
+shared(float a) => a + g
+d0(float a) =>
+    line x = line.new(bar_index, a, bar_index + 1, a)
+    a
+p = request.security(syminfo.tickerid, "D", shared(close))
+q = request.security(syminfo.tickerid, "D", shared(open) + d0(close))
+plot(p + q)
+=====
+// two drawings: which is named, with a request without any ahead
+indicator("t")
+a0(float a) =>
+    box b = box.new(bar_index, a, bar_index + 1, a - 1)
+    a
+b0(float a) =>
+    line x = line.new(bar_index, a, bar_index + 1, a)
+    a
+s(float a) => ta.ema(a, 3)
+p = request.security(syminfo.tickerid, "D", s(close))
+q = request.security(syminfo.tickerid, "D", s(close) + b0(close) + a0(close))
+plot(p + q)
+=====
+// a loop's variable and a drawing: which error comes first
+indicator("t")
+d0(float a) =>
+    line x = line.new(bar_index, a, bar_index + 1, a)
+    a
+d1(float a, int n) => d0(a) + n
+float r = 0.0
+for i = 1 to 2
+    r += request.security(syminfo.tickerid, "D", d1(close, i))
+plot(r)
+=====
+// a drawing through a library's function, a request without one ahead
+indicator("t")
+import U/Lib/1 as l
+p = request.security(syminfo.tickerid, "D", l.plain(close))
+q = request.security(syminfo.tickerid, "D", l.drawn(close))
+plot(p + q)
+//=== library U/Lib/1
+//@version=6
+library("Lib")
+export plain(float a) => ta.sma(a, 2)
+low_(float a) =>
+    label.new(bar_index, a, "x")
+    a
+mid(float a) => plain(a) + low_(a)
+export drawn(float a) => mid(a) * 2
+=====
+// dynamic_requests = false: the symbol through functions
+indicator("t", dynamic_requests = false)
+s0(string s) => s
+s1(string s) => s0(s)
+p = request.security(s1(syminfo.tickerid), "D", close)
+plot(p)
+if barstate.islast
+    label.new(bar_index, high, str.tostring(p))
+=====
+// a symbol that changes, through functions
+indicator("t", dynamic_requests = false)
+s0(string s) => bar_index % 2 == 0 ? s : "TWSE:2330"
+s1(string s) => s0(s)
+p = request.security(s1(syminfo.tickerid), "D", close)
+plot(p)
+if barstate.islast
+    label.new(bar_index, high, str.tostring(p))
+=====
+// methods in between
+indicator("t")
+type T
+    float v = 1
+method m0(T this, int n) => this.v * n
+method m1(T this, int n) => this.m0(n) + this.m0(2)
+T o = T.new(3)
+float r = 0.0
+for i = 1 to 2
+    r += request.security(syminfo.tickerid, "D", T.new(close).m1(i))
+plot(r + o.v)
+if barstate.islast
+    label.new(bar_index, high, str.tostring(r))
+=====
+// a switch and an if that give the value
+indicator("t")
+pick(float a, int n) =>
+    switch n
+        1 => a
+        2 => a * 2
+        => a + n
+outer(float a, int n) =>
+    if a > 0
+        pick(a, 1)
+    else
+        pick(a, n)
+float r = 0.0
+for i = 1 to 2
+    r += request.security(syminfo.tickerid, "D", outer(close, i))
+plot(r)
+if barstate.islast
+    label.new(bar_index, high, str.tostring(r))
+=====
+// which function is named: those that ask are checked ahead of those that lead there
+indicator("t", dynamic_requests = false)
+ask(a) => request.security(syminfo.tickerid, "D", close) + a
+lead(a) => a > 0 ? ask(a) : a
+other(a) =>
+    if a > 0
+        request.security(syminfo.tickerid, "D", open)
+    else
+        a
+plot(lead(close) + other(open))
+=====
+// the same with a loop's variable
+indicator("t")
+ask(a) => request.security(syminfo.tickerid, "D", a)
+lead(a) =>
+    float r = 0.0
+    for i = 1 to 2
+        r += ask(a + i)
+    r
+other(a) =>
+    float r = 0.0
+    for j = 1 to 2
+        r += request.security(syminfo.tickerid, "D", a * j)
+    r
+plot(lead(close) + other(open))
+=====
+// three deep, two of them wrong
+indicator("t", dynamic_requests = false)
+ask(a) => request.security(syminfo.tickerid, "D", close) + a
+mid(a) => ask(a) + 1
+top(a) =>
+    if a > 0
+        mid(a)
+    else
+        a
+last(a) => a > 0 ? ask(a) : a
+plot(top(close) + last(open))
+=====
+// while value: a loop that is a value: what the operand does not need is not run
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+    k += 1
+    k * 10
+plot(v)
+=====
+// while value: a loop that is a statement: all of it is run
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+    k += 1
+plot(k)
+=====
+// while value: a value in a function
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+f(int n) =>
+    if timeframe.isweekly
+        runtime.error("in f")
+    k = 0
+    v = while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+        k * 10
+    v
+plot(f(3))
+=====
+// while value: the end of a function
+indicator("t")
+f(int n) =>
+    k = 0
+    if timeframe.isweekly
+        runtime.error("in f")
+    while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+        k * 10
+plot(f(3))
+=====
+// while value: in a block's value
+indicator("t")
+k = 0
+if timeframe.isweekly
+    runtime.error("on the week")
+v = if close > 0
+    while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+        k * 10
+plot(v)
+=====
+// while value: assigned
+indicator("t")
+k = 0
+v = 0
+if timeframe.isweekly
+    runtime.error("on the week")
+v := while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+    k += 1
+    k * 10
+plot(v)
+=====
+// while value: a statement in a block, in a function
+indicator("t")
+f(int n) =>
+    k = 0
+    if timeframe.isweekly
+        runtime.error("in f")
+    if n > 0
+        while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+            k += 1
+    k
+plot(f(3))
+=====
+// while value: logs of the statements ahead
+indicator("t")
+log.info("{0}", timeframe.period)
+k = 0
+v = while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+    k += 1
+    k * 10
+plot(v)
+=====
+// while value: an array ahead that grows too large there
+indicator("t")
+var a = array.new<int>()
+a.push(bar_index)
+if timeframe.isweekly and bar_index > 2
+    b = a.get(50)
+k = 0
+v = while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+    k += 1
+    k * 10
+plot(v)
+=====
+// while value: var
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+var v = while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+    k += 1
+    k * 10
+plot(v)
+=====
+// while value: the value of a for in a declaration
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = for i = 1 to 2
+    k := 0
+    while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+        k * 10
+plot(v)
+=====
+// while value: a declaration in a block
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+if close > 0
+    v = while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+        k * 10
+    k := v
+plot(k)
+=====
+// while value: a declaration in a loop
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+s = 0
+for i = 1 to 2
+    k = 0
+    v = while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+        k * 10
+    s += v
+plot(s)
+=====
+// while value: the operand changes with the loop: once ahead of it where it is a value
+indicator("t")
+k = 0
+v = while k < 9 and k < request.security(syminfo.tickerid, "W", ta.cum(1) + k)
+    k += 1
+    k * 10
+plot(v)
+=====
+// while value: a symbol that the loop changes, a value
+indicator("t")
+k = 0
+v = while k < 5 and close * (k + 1) < request.security(k % 2 == 0 ? "TWSE:2330" : "TWSE:2317", "W", close) * 3
+    k += 1
+    k
+plot(v)
+=====
+// while value: a function of the script in the operand and beside it
+indicator("t")
+f(int n) =>
+    var c = 0
+    c += 1
+    c % n + 1
+k = 0
+v = while k < f(3) + 2 and k < request.security(syminfo.tickerid, "W", f(4))
+    k += 1
+    k * 10
+plot(v)
+=====
+// while value: a history ahead of the comparison
+indicator("t")
+k = 0
+v = while k < 5 and close[1] < request.security(syminfo.tickerid, "W", close[1]) + k
+    k += 1
+    k * 10
+plot(v)
+=====
+// while value: data
+indicator("t")
+k = 0
+v = while k < 5 and k < request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+    k += 1
+    k * 10
+plot(v)
+=====
+// while value: a value of an array of bars
+indicator("t")
+k = 0
+v = while k < 5 and k < array.size(request.security_lower_tf(syminfo.tickerid, "60", close))
+    k += 1
+    k * 10
+plot(v)
+=====
+// while value: two alike and one like it ahead
+indicator("t")
+a = request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+k = 0
+v = while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4) and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4) + 1
+    k += 1
+    k * 10
+plot(v + a)
+=====
+// while value: a loop that is a value in a request's operand
+indicator("t")
+f() =>
+    k = 0
+    v = while k < 3 and k < request.security(syminfo.tickerid, "M", ta.cum(1) % 4)
+        k += 1
+        k * 10
+    v
+plot(request.security(syminfo.tickerid, "W", f()))
+=====
+// while value: comparisons in the operand
+indicator("t")
+k = 0
+v = while k < 3 and request.security(syminfo.tickerid, "W", close > open or close[1] < open)
+    k += 1
+    k * 10
+plot(v)
+=====
+// while value: a tuple's declaration
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+[a, b] = while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+    k += 1
+    [k, k * 10]
+plot(a + b)
+=====
+// while value: a while that is a value in a while that is one
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+j = 0
+v = while j < 2
+    j += 1
+    k = 0
+    w = while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+        k * 10
+    w + j
+plot(v)
+=====
+// while within: tail of a for value
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = for i = 1 to 2
+    k := 0
+    while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+        k * 10
+plot(v)
+=====
+// while within: a statement in a for value
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = for i = 1 to 2
+    k := 0
+    while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+    k * 10
+plot(v)
+=====
+// while within: a statement in a while value
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+j = 0
+v = while j < 2
+    j += 1
+    k := 0
+    while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+    k * 10
+plot(v)
+=====
+// while within: an arm of a switch value
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = switch bar_index % 2
+    0 =>
+        while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+            k += 1
+            k * 10
+    => 5
+plot(v)
+=====
+// while within: a statement in an arm of a switch value
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = switch bar_index % 2
+    0 =>
+        while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+            k += 1
+        k * 10
+    => 5
+plot(v)
+=====
+// while within: a block in a for value
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = for i = 1 to 2
+    k := 0
+    if close > 0
+        while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+            k += 1
+    k * 10
+plot(v)
+=====
+// while within: a for value assigned, a statement within
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = 0
+v := for i = 1 to 2
+    k := 0
+    while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+    k * 10
+plot(v)
+=====
+// while within: assigned, a declaration within
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = 0
+v := for i = 1 to 2
+    k := 0
+    w = while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+        k * 10
+    w
+plot(v)
+=====
+// while within: var with a for value, a statement within
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+var v = for i = 1 to 2
+    k := 0
+    while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+    k * 10
+plot(v)
+=====
+// while within: an if value with statements in a declaration, a statement within
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = if close > 0
+    while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+    k * 10
+plot(v)
+=====
+// while within: for in, a statement within
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = for i in array.from(1, 2)
+    k := 0
+    while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += i
+    k * 10
+plot(v)
+=====
+// while within: in a function: the for value at its end, a while within
+indicator("t")
+f(int n) =>
+    k = 0
+    for i = 1 to 2
+        k := 0
+        while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+            k += 1
+        k * 10
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while within: in a function: a switch at its end
+indicator("t")
+f(int n) =>
+    k = 0
+    switch
+        n > 1 =>
+            while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+                k += 1
+            k * 10
+        => 3
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while within: what changes with the loop, in a for value
+indicator("t")
+k = 0
+v = for i = 1 to 3
+    k := 0
+    while k < 9 and k < request.security(syminfo.tickerid, "W", ta.cum(1) + bar_index % 3)
+        k += i
+    k * 10
+plot(v)
+=====
+// while within: an assigned switch, a statement in an arm
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = 0
+v := switch bar_index % 2
+    0 =>
+        while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+            k += 1
+        k * 10
+    => 5
+plot(v)
+=====
+// while within: an assigned if
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = 0
+v := if close > 0
+    while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+    k * 10
+plot(v)
+=====
+// while within: an if in a switch in a declaration
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = switch
+    close > 0 =>
+        w = if open > 0
+            while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+                k += 1
+            k * 10
+        w
+    => 5
+plot(v)
+=====
+// while within: data in a for value
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = for i = 1 to 2
+    k := 0
+    while k < 3 and k < request.financial(syminfo.tickerid, "TOTAL_REVENUE", "FQ")
+        k += 1
+    k * 10
+plot(v)
+=====
+// while within: a footprint, a value
+indicator("t")
+k = 0
+v = while k < 3 and not na(request.footprint(10))
+    k += 1
+    k
+plot(v)
+=====
+// while within: a function of the script that asks, called in the condition
+indicator("t")
+f(int n) => request.security(syminfo.tickerid, "W", ta.cum(1) % n)
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+v = while k < 3 and k < f(4)
+    k += 1
+    k * 10
+plot(v)
+=====
+// while within: the same, a statement
+indicator("t")
+f(int n) => request.security(syminfo.tickerid, "W", ta.cum(1) % n)
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+while k < 3 and k < f(4)
+    k += 1
+plot(k)
+=====
+// while returned: a function's end: a switch without a subject, a value while in an arm
+indicator("t")
+f(int n) =>
+    k = 0
+    switch
+        n > 1 =>
+            while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+                k += 1
+                k * 10
+        => 3
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while returned: with a subject
+indicator("t")
+f(int n) =>
+    k = 0
+    switch n
+        3 =>
+            while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+                k += 1
+            k * 10
+        => 3
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while returned: a switch as a statement
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+switch bar_index % 2
+    0 =>
+        while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+            k += 1
+    => k := 5
+plot(k)
+=====
+// while returned: a switch as a statement without a subject
+indicator("t")
+if timeframe.isweekly
+    runtime.error("on the week")
+k = 0
+switch
+    close > 0 =>
+        while k < 3 and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+            k += 1
+    => k := 5
+plot(k)
+=====
+// while returned: an if in a function's switch
+indicator("t")
+f(int n) =>
+    k = 0
+    switch
+        n > 1 =>
+            if n > 2
+                while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+                    k += 1
+            k * 10
+        => 3
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while returned: a for in a function's switch
+indicator("t")
+f(int n) =>
+    k = 0
+    switch
+        n > 1 =>
+            for i = 1 to 2
+                k := 0
+                while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+                    k += 1
+            k * 10
+        => 3
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while returned: a declaration in a function's switch
+indicator("t")
+f(int n) =>
+    k = 0
+    switch
+        n > 1 =>
+            w = while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+                k += 1
+                k * 10
+            w
+        => 3
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while returned: an if at a function's end
+indicator("t")
+f(int n) =>
+    k = 0
+    if n > 1
+        while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+            k += 1
+        k * 10
+    else
+        3
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while returned: a switch in an if at a function's end
+indicator("t")
+f(int n) =>
+    k = 0
+    if n > 1
+        switch
+            n > 2 =>
+                while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+                    k += 1
+                k * 10
+            => 4
+    else
+        3
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while returned: a declaration with a switch in a function's switch
+indicator("t")
+f(int n) =>
+    k = 0
+    switch
+        n > 1 =>
+            w = switch
+                n > 2 =>
+                    while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+                        k += 1
+                    k * 10
+                => 1
+            w
+        => 3
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while returned: a for's value in a function's switch
+indicator("t")
+f(int n) =>
+    k = 0
+    switch
+        n > 1 =>
+            w = for i = 1 to 2
+                k := 0
+                while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+                    k += 1
+                k * 10
+            w
+        => 3
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while returned: a declaration ahead of the switch at a function's end
+indicator("t")
+f(int n) =>
+    k = 0
+    w = while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+        k * 10
+    switch
+        n > 1 => w
+        => 3
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while returned: a declaration in an if at a function's end
+indicator("t")
+f(int n) =>
+    k = 0
+    if n > 1
+        w = while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+            k += 1
+            k * 10
+        w
+    else
+        3
+if timeframe.isweekly
+    runtime.error("on the week")
+plot(f(3))
+=====
+// while returned: a method's end
+indicator("t")
+type T
+    int n
+method go(T this) =>
+    k = 0
+    switch
+        this.n > 1 =>
+            while k < this.n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+                k += 1
+            k * 10
+        => 3
+if timeframe.isweekly
+    runtime.error("on the week")
+t = T.new(3)
+plot(t.go())
+=====
+// while returned: a function called in a value, whose loop is a statement
+indicator("t")
+f(int n) =>
+    k = 0
+    while k < n and k < request.security(syminfo.tickerid, "W", ta.cum(1) % 4)
+        k += 1
+    k
+if timeframe.isweekly
+    runtime.error("on the week")
+v = for i = 1 to 2
+    f(3) + i
+plot(v)
+=====
+// ahead of a tuple: tuple direct
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+plot(u + v)
+=====
+// ahead of a tuple: tuple for
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = for i = 0 to 1
+    q = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    [q, q + i]
+plot(u + v)
+=====
+// ahead of a tuple: tuple for inline
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = for i = 0 to 1
+    [request.security(syminfo.tickerid, "W", close > open ? 3 : 1), i]
+plot(u + v)
+=====
+// ahead of a tuple: tuple while
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+k = 0
+[v, u] = while k < 2
+    k += 1
+    q = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    [q, q + k]
+plot(u + v)
+=====
+// ahead of a tuple: tuple for in
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = for i in array.from(1, 2)
+    q = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    [q, q + i]
+plot(u + v)
+=====
+// ahead of a tuple: tuple if
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = if close > 0
+    q = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    [q, q + 1]
+else
+    [1, 2]
+plot(u + v)
+=====
+// ahead of a tuple: tuple switch
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = switch
+    close > 0 =>
+        q = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+        [q, q + 1]
+    => [1, 2]
+plot(u + v)
+=====
+// ahead of a tuple: tuple switch direct
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = switch
+    close > 0 => request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+    => [1, 2]
+plot(u + v)
+=====
+// ahead of a tuple: tuple if direct
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = if close > 0
+    request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+else
+    [1, 2]
+plot(u + v)
+=====
+// ahead of a tuple: tuple nested declaration
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = for i = 0 to 1
+    q = for j = 0 to 1
+        request.security(syminfo.tickerid, "W", close > open ? 3 : 1) + j
+    [q, q + i]
+plot(u + v)
+=====
+// ahead of a tuple: tuple nested block
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = for i = 0 to 1
+    q = 0.0
+    if close > 0
+        q := request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    [q, q + i]
+plot(u + v)
+=====
+// ahead of a tuple: tuple in tuple
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = for i = 0 to 1
+    [q, w] = request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+    [q, w + i]
+plot(u + v)
+=====
+// ahead of a tuple: value holding a tuple
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+v = for i = 0 to 1
+    [q, w] = request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+    q + w + i
+plot(v)
+=====
+// ahead of a tuple: block tuple
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+s = 0.0
+if close > 0
+    [q, w] = for i = 0 to 1
+        x = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+        [x, x + i]
+    s := q + w
+plot(s)
+=====
+// ahead of a tuple: block tuple direct
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+s = 0.0
+if close > 0
+    [q, w] = request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+    s := q + w
+plot(s)
+=====
+// ahead of a tuple: loop tuple
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+s = 0.0
+for k = 0 to 1
+    [q, w] = for i = 0 to 1
+        x = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+        [x, x + i]
+    s := q + w
+plot(s)
+=====
+// ahead of a tuple: function tuple
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+f() =>
+    [q, w] = for i = 0 to 1
+        x = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+        [x, x + i]
+    q + w
+plot(f())
+=====
+// ahead of a tuple: function tuple direct
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+f() =>
+    [q, w] = request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+    q + w
+plot(f())
+=====
+// ahead of a tuple: function tuple if
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+f() =>
+    [q, w] = if close > 0
+        request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+    else
+        [1, 2]
+    q + w
+plot(f())
+=====
+// ahead of a tuple: function returns
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+f() =>
+    x = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    [x, x + 1]
+[v, u] = f()
+plot(u + v)
+=====
+// ahead of a tuple: function returns in a for
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+f() =>
+    x = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    [x, x + 1]
+[v, u] = for i = 0 to 1
+    [p, o] = f()
+    [p, o + i]
+plot(u + v)
+=====
+// ahead of a tuple: function returns in an if
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+f() =>
+    x = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    [x, x + 1]
+[v, u] = if close > 0
+    f()
+else
+    [1, 2]
+plot(u + v)
+=====
+// ahead of a tuple: function returns switch
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+f() =>
+    switch
+        close > 0 =>
+            x = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+            [x, x + 1]
+        => [1, 2]
+[v, u] = f()
+plot(u + v)
+=====
+// ahead of a tuple: plain function in a for tuple
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+f() => request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+[v, u] = for i = 0 to 1
+    [f(), i]
+plot(u + v)
+=====
+// ahead of a tuple: plain function in a for tuple 2
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+f() =>
+    x = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    x
+[v, u] = for i = 0 to 1
+    z = f()
+    [z, i]
+plot(u + v)
+=====
+// ahead of a tuple: ternary tuple
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = close > 0 ? request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2]) : request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+plot(u + v)
+=====
+// ahead of a tuple: plain if
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+v = if close > 0
+    request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+else
+    1
+plot(v)
+=====
+// ahead of a tuple: assigned for
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+v = 0.0
+v := for i = 0 to 1
+    request.security(syminfo.tickerid, "W", close > open ? 3 : 1) + i
+plot(v)
+=====
+// ahead of a tuple: var for
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+var v = for i = 0 to 1
+    request.security(syminfo.tickerid, "W", close > open ? 3 : 1) + i
+plot(v)
+=====
+// ahead of a tuple: lower tf tuple
+indicator("t")
+var a = array.new<int>()
+a.push(1)
+if timeframe.isweekly or timeframe.isminutes
+    a.set(50, 1)
+[v, u] = for i = 0 to 1
+    q = request.security_lower_tf(syminfo.tickerid, "60", close > open ? 3 : 1)
+    [q.size(), i]
+plot(u + v)
+=====
+// ahead of a tuple: inside: tuple direct
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: tuple for
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = for i = 0 to 1
+        q = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+        [q, q + i]
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: tuple for inline
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = for i = 0 to 1
+        [request.security(syminfo.tickerid, "W", close > open ? 3 : 1), i]
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: tuple while
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    k = 0
+    [v, u] = while k < 2
+        k += 1
+        q = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+        [q, q + k]
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: tuple for in
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = for i in array.from(1, 2)
+        q = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+        [q, q + i]
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: tuple if
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = if close > 0
+        q = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+        [q, q + 1]
+    else
+        [1, 2]
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: tuple switch
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = switch
+        close > 0 =>
+            q = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+            [q, q + 1]
+        => [1, 2]
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: tuple switch direct
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = switch
+        close > 0 => request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+        => [1, 2]
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: tuple if direct
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = if close > 0
+        request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+    else
+        [1, 2]
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: tuple nested declaration
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = for i = 0 to 1
+        q = for j = 0 to 1
+            request.security(syminfo.tickerid, "W", close > open ? 3 : 1) + j
+        [q, q + i]
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: tuple nested block
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = for i = 0 to 1
+        q = 0.0
+        if close > 0
+            q := request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+        [q, q + i]
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: tuple in tuple
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = for i = 0 to 1
+        [q, w] = request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+        [q, w + i]
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: value holding a tuple
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    v = for i = 0 to 1
+        [q, w] = request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+        q + w + i
+    z = (v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: block tuple
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    s = 0.0
+    if close > 0
+        [q, w] = for i = 0 to 1
+            x = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+            [x, x + i]
+        s := q + w
+    z = (s)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: block tuple direct
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    s = 0.0
+    if close > 0
+        [q, w] = request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+        s := q + w
+    z = (s)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: loop tuple
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    s = 0.0
+    for k = 0 to 1
+        [q, w] = for i = 0 to 1
+            x = request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+            [x, x + i]
+        s := q + w
+    z = (s)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: ternary tuple
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = close > 0 ? request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2]) : request.security(syminfo.tickerid, "W", [close > open ? 3 : 1, 2])
+    z = (u + v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: plain if
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    v = if close > 0
+        request.security(syminfo.tickerid, "W", close > open ? 3 : 1)
+    else
+        1
+    z = (v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: assigned for
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    v = 0.0
+    v := for i = 0 to 1
+        request.security(syminfo.tickerid, "W", close > open ? 3 : 1) + i
+    z = (v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: var for
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    var v = for i = 0 to 1
+        request.security(syminfo.tickerid, "W", close > open ? 3 : 1) + i
+    z = (v)
+    z
+plot(g())
+=====
+// ahead of a tuple: inside: lower tf tuple
+indicator("t")
+g() =>
+    var a = array.new<int>()
+    a.push(1)
+    if timeframe.isweekly or timeframe.isminutes
+        a.set(50, 1)
+    [v, u] = for i = 0 to 1
+        q = request.security_lower_tf(syminfo.tickerid, "60", close > open ? 3 : 1)
+        [q.size(), i]
+    z = (u + v)
+    z
+plot(g())

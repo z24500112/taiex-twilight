@@ -27,6 +27,7 @@ mod cut;
 mod dead;
 mod drawings;
 mod fallible;
+mod footprints;
 pub mod front;
 mod func;
 mod irwalk;
@@ -117,33 +118,65 @@ pub fn detect_version(source: &str) -> Option<u64> {
         })
 }
 
-/// Compiles a script. `source` is the text the host sent.
-pub fn compile(source: &str) -> Result<Program, CompileError> {
-    compile_with(source, Options::default())
+/// Where the libraries a script imports come from: the host's answer to the
+/// `library` read of `user`, `name` and `version`, `None` for `null`.
+pub trait Library {
+    fn source(&self, user: &str, name: &str, version: u64) -> Result<Option<String>, String>;
 }
 
-/// [`compile`] with the requests compiled as `options` say.
-pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileError> {
-    let (source, tree) = parsed(source)?;
-    let front = match front::check(&tree.body) {
-        Ok(front) => Rc::new(front),
+/// No libraries: a script with an import is refused.
+pub struct NoLibraries;
+
+impl Library for NoLibraries {
+    fn source(&self, _: &str, _: &str, _: u64) -> Result<Option<String>, String> {
+        Err(format!("{UNSUPPORTED}libraries at 1:1"))
+    }
+}
+
+/// Compiles a script. `source` is the text the host sent.
+pub fn compile(source: &str) -> Result<Program, CompileError> {
+    compile_with(source, Options::default(), &NoLibraries)
+}
+
+/// [`compile`] with the requests compiled as `options` say and the libraries
+/// from `host`.
+pub fn compile_with(
+    source: &str,
+    options: Options,
+    host: &dyn Library,
+) -> Result<Program, CompileError> {
+    let sources = libraries(source, host)?;
+    let parsed = parsed(source);
+    if let Some(message) = sources.refused {
+        // What `prepare` says of the script alone is ahead of it.
+        return Err(match parsed {
+            Err(CompileError::Error(_)) => CompileError::Error(message),
+            Err(e) => e,
+            Ok((_, tree)) => match front::alone(&tree.body).map_err(refused) {
+                Ok(_) | Err(CompileError::Error(_)) => CompileError::Error(message),
+                Err(e) => e,
+            },
+        });
+    }
+    let (source, mut tree) = parsed?;
+    let own = own_settings(&tree.body)?;
+    let front = match front::check(&tree.body, &sources.texts) {
+        Ok((front, linked)) => {
+            tree.body = spelled(linked.unwrap_or(tree.body));
+            Rc::new(front)
+        }
         Err(fail) => return Err(refused(fail)),
     };
     // The sandbox's validation of the generated JavaScript.
     if let Some(message) = &front.undeclared {
-        return Err(rules_first(
-            &tree.body,
-            CompileError::Error(message.clone()),
-        ));
+        return Err(CompileError::Error(message.clone()));
     }
-    let mut lowered = lower_settled(&tree.body, frames_on(&source), &front)
-        .map_err(|e| rules_first(&tree.body, e))?;
+    let mut lowered = lower_settled(&tree.body, frames_on(&source), &front)?;
     #[cfg(debug_assertions)]
     {
         let differs = slices::history_differs(&lowered);
         assert!(differs.is_empty(), "history of {differs:?}");
     }
-    slices::check(&lowered)?;
     slices::unseen(&lowered)?;
     let marked = dead::marked(&lowered, u32::MAX);
     dead::remove_dead_code(&mut lowered, dead::Mode::Chart, &[], &[], &marked);
@@ -156,7 +189,11 @@ pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileEr
     }
     lowered.nested_heikin_ashi = front.nested_heikin_ashi;
     lowered.data = source.contains(pine_syntax::SEED) || slices::asks_for_data(&lowered);
-    let host = settings::declaration(&source, Some(&front.analysis));
+    let settings = match front.linked {
+        true => own.as_ref(),
+        false => Some(&front.analysis.settings),
+    };
+    let host = settings::declaration(&source, &front.analysis.sites, settings);
     lowered.decl = Declaration {
         title: lowered.decl.title,
         shorttitle: lowered.decl.shorttitle,
@@ -179,65 +216,172 @@ pub fn compile_with(source: &str, options: Options) -> Result<Program, CompileEr
 /// defaults and the inputs empty (the title and the overlay come from the
 /// text), an error of the generated program does not show. A script this
 /// engine does not support is refused as `compile` refuses it.
-pub fn prepare(source: &str) -> Result<Declaration, CompileError> {
+pub fn prepare(source: &str, host: &dyn Library) -> Result<Declaration, CompileError> {
     // `lowerPineSeeds` runs ahead of the transpilation: its error is the answer.
     pine_syntax::lower_seeds(&normalize_source(source)).map_err(CompileError::Error)?;
-    let (source, tree) = match parsed(source) {
+    let sources = libraries(source, host)?;
+    let (source, mut tree) = match parsed(source) {
         // `Ob` fails: not a type error, so the scans come back empty.
         Err(CompileError::Error(_)) => {
-            return Ok(settings::declaration(&normalize_source(source), None))
+            return Ok(settings::declaration(&normalize_source(source), &[], None))
         }
         other => other?,
     };
-    match front::check(&tree.body) {
-        Ok(front) => {
+    if sources.refused.is_some() {
+        return match front::alone(&tree.body) {
+            Ok(a) => Ok(settings::declaration(&source, &a.sites, Some(&a.settings))),
+            Err(front::Fail::Other(_)) => Ok(settings::declaration(&source, &[], None)),
+            Err(fail) => Err(refused(fail)),
+        };
+    }
+    let own = own_settings(&tree.body)?;
+    match front::check(&tree.body, &sources.texts) {
+        Ok((front, linked)) => {
+            tree.body = spelled(linked.unwrap_or(tree.body));
             let front = Rc::new(front);
             let lowered = match &front.undeclared {
                 Some(message) => Err(CompileError::Error(message.clone())),
-                None => lower_settled(&tree.body, frames_on(&source), &front)
-                    .and_then(|lowered| slices::check(&lowered)),
-            }
-            .map_err(|e| rules_first(&tree.body, e));
+                None => lower_settled(&tree.body, frames_on(&source), &front),
+            };
             match lowered {
-                Ok(()) | Err(CompileError::Error(_)) => {
-                    Ok(settings::declaration(&source, Some(&front.analysis)))
+                Ok(_) | Err(CompileError::Error(_)) => {
+                    let a = &front.analysis;
+                    let settings = match front.linked {
+                        true => own.as_ref(),
+                        false => Some(&a.settings),
+                    };
+                    Ok(settings::declaration(&source, &a.sites, settings))
                 }
                 Err(e) => Err(e),
             }
         }
-        Err(front::Fail::Other(_)) => Ok(settings::declaration(&source, None)),
+        Err(front::Fail::Other(_)) => Ok(settings::declaration(&source, &[], own.as_ref())),
         Err(fail) => Err(refused(fail)),
     }
 }
 
-/// An error of the generated program, in a script where the rules of requests
-/// (`pine-request-rules.ts`), which the JavaScript engine checks first, may
-/// find a drawing in a request's arguments (CE10057, [`slices::check`]).
-/// Which of the two it reports is not worked out: refused (R37).
-fn rules_first(body: &[ast::Stmt], error: CompileError) -> CompileError {
-    if !matches!(error, CompileError::Error(_)) {
-        return error;
+/// The variables that share the name of a function or a type under the names
+/// PineTS gives them (`x_var`): two names from here on.
+fn spelled(mut body: Vec<ast::Stmt>) -> Vec<ast::Stmt> {
+    walk::names_mut(&mut body, &mut |name, shared| {
+        if std::mem::take(shared) {
+            name.push_str("_var");
+        }
+    });
+    body
+}
+
+/// The settings of a script with imports, read without its libraries; `None`
+/// where the script alone fails a check, and for one without imports.
+fn own_settings(body: &[ast::Stmt]) -> Result<Option<front::inputs::Settings>, CompileError> {
+    if front::link::imports_of(body).is_empty() {
+        return Ok(None);
     }
-    let (mut request, mut draws) = (None, false);
-    walk::expressions(body, &mut |e| match &e.kind {
-        ast::ExprKind::Call { callee, .. } => {
-            let name = lower::callee_name(callee);
-            if name.is_some_and(|n| request::Kind::of(&n).is_some()) {
-                request = request.or(Some(e.pos));
+    match front::alone(body) {
+        Ok(a) => Ok(Some(a.settings)),
+        Err(e @ front::Fail::Unsupported(..)) => Err(refused(e)),
+        Err(_) => Ok(None),
+    }
+}
+
+/// The libraries of a script.
+#[derive(Default)]
+struct Libraries {
+    texts: front::link::Sources,
+    /// The script does not run: `resolveImports` fails where the run starts.
+    refused: Option<String>,
+}
+
+/// `resolveImports`: the sources of the libraries a script imports and of those
+/// they import, asked for in the order the JavaScript engine asks: the
+/// script's, then level by level what each of them needs. It looks at the
+/// tokens alone, ahead of any check, and its errors are the answer as they are.
+fn libraries(source: &str, host: &dyn Library) -> Result<Libraries, CompileError> {
+    let mut libraries = Libraries::default();
+    let text = normalize_source(source);
+    // `/^[ \t]*import[ \t]+[^\s/]+\/[^\s/]+\/\d+/m`, then the tokens.
+    let written = |line: &str| {
+        let line = line.trim_start_matches([' ', '\t']);
+        let Some(rest) = line.strip_prefix("import") else {
+            return false;
+        };
+        let path = rest.trim_start_matches([' ', '\t']);
+        let end = path.find(pine_vm::value::is_js_space);
+        let mut parts = path[..end.unwrap_or(path.len())].splitn(3, '/');
+        let mut part = || parts.next().unwrap_or("");
+        path.len() < rest.len()
+            && !part().is_empty()
+            && !part().is_empty()
+            && part().starts_with(|c: char| c.is_ascii_digit())
+    };
+    if detect_version(&text) != Some(6) || !text.contains("import") {
+        return Ok(libraries);
+    }
+    let text = pine_syntax::lower_seeds(&text).map_err(CompileError::Error)?;
+    let lines = || text.split(['\n', '\u{2028}', '\u{2029}']);
+    if !lines().any(written) {
+        // `/^import\s/m`: the host is not asked, and the run needs it.
+        let import = |l: &str| {
+            let rest = l.strip_prefix("import").unwrap_or("");
+            rest.starts_with(pine_vm::value::is_js_space)
+        };
+        if lines().any(import) {
+            libraries.refused = match pine_syntax::imports(&text) {
+                Err(e) => Some(e.text),
+                Ok(list) if list.is_empty() => None,
+                Ok(list) => {
+                    let paths: Vec<_> = list.iter().map(|i| format!("\"{}\"", i.path)).collect();
+                    Some(format!("The script imports {} but no import resolver is configured. Call pineTS.setImportResolver(...) with a resolver that returns the library sources.", paths.join(", ")))
+                }
+            };
+        }
+        return Ok(libraries);
+    }
+    let out = &mut libraries.texts;
+    // Not a type error, though the answer comes ahead of the logs.
+    let raw = |e: String| CompileError::TypeError(e);
+    let mut wanted = pine_syntax::imports(&text).map_err(|e| raw(e.text))?;
+    let mut failed = None;
+    let mut first = true;
+    while !wanted.is_empty() && failed.is_none() {
+        let mut next = Vec::new();
+        for i in std::mem::take(&mut wanted) {
+            if out.contains_key(&i.path) {
+                continue;
+            }
+            let answer = host.source(&i.user, &i.library, i.version);
+            let answer = match answer {
+                Ok(Some(text)) => pine_syntax::lower_seeds(&normalize_source(&text)).map(Some),
+                other => other,
+            };
+            let source = match answer {
+                Ok(None) if first => Err(format!(
+                    "Import \"{}\" could not be resolved: the import resolver returned no source",
+                    i.path
+                )),
+                Ok(Some(text)) => match pine_syntax::imports(&text) {
+                    Ok(list) => {
+                        next.extend(list);
+                        Ok(Some(text))
+                    }
+                    Err(e) => Err(format!("Library \"{}\": {}", i.path, e.text)),
+                },
+                other => other,
+            };
+            match source {
+                Ok(source) => drop(out.insert(i.path, source)),
+                Err(e) => {
+                    out.insert(i.path, None);
+                    failed = failed.or(Some(e));
+                }
             }
         }
-        ast::ExprKind::Ident { name, .. } => {
-            draws |= pine_std::catalogue::Drawing::from_name(name).is_some()
-        }
-        _ => {}
-    });
-    match request {
-        Some(pos) if draws => CompileError::Unsupported {
-            feature: "request.security() in a script with drawings and another error".into(),
-            line: pos.line,
-            column: pos.column,
-        },
-        _ => error,
+        wanted = next;
+        first = false;
+    }
+    match failed {
+        Some(e) => Err(raw(e)),
+        None => Ok(libraries),
     }
 }
 

@@ -11,6 +11,10 @@
 //
 //   node pine-rs/tools/type-fuzz.mjs [--rust-host <exe>] [--count 5000]
 //     [--seed 1] [--bars 8] [--only <regex>] [--out <dir>]
+//     [--generator gen-m6.mjs]
+//
+// --generator: 300 scripts of a generator instead of those of testdata/; with
+// gen-m6.mjs the libraries behind a script are damaged as well.
 import {mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
 import {createRequire} from 'node:module'
@@ -35,7 +39,15 @@ const run = (engine, source) => engine.run(source, bars, defaultMarket, {timeout
 
 // The scripts both engines understand.
 const base = []
-for (const file of readdirSync(testdata).filter(f => f.endsWith('.pine') && (!only || only.test(f))).sort()) {
+const generator = option('--generator')
+if (generator) {
+  const {generateScript} = await import('./' + generator)
+  for (let i = 0; i < 300; i++) {
+    const source = generateScript(random(seed * 100003 + i), i)
+    if (!(await run(pair.rust, source)).error?.startsWith(UNSUPPORTED)) base.push([`${generator} ${i}`, source])
+  }
+}
+for (const file of generator ? [] : readdirSync(testdata).filter(f => f.endsWith('.pine') && (!only || only.test(f))).sort()) {
   const source = readFileSync(path.join(testdata, file), 'utf8').replaceAll('\r\n', '\n').replaceAll('\r', '\n')
   if (versionOf(source) !== 6) continue
   const r = await run(pair.rust, source)
@@ -119,7 +131,7 @@ function mutate(source, r) {
   return tokens.join('')
 }
 
-const tally = {same: 0, sameError: 0, unsupported: 0, different: 0, notComparable: 0}
+const tally = {same: 0, sameError: 0, unsupported: 0, different: 0, again: 0, notComparable: 0}
 const reasons = new Map(), errors = new Map(), differences = []
 const started = Date.now()
 for (let i = 0; i < count; i++) {
@@ -139,7 +151,16 @@ for (let i = 0; i < count; i++) {
   // The JavaScript engine asked for an outside resource the harness has not
   // (libraries before anything else, even a syntax error).
   if (/測試行情未提供此外部資源/.test(js.error ?? '') && rust.error) { tally.unsupported++; continue }
-  const result = compareRuns(js, rust, bars)
+  let result = compareRuns(js, rust, bars)
+  // A damaged script may write into the JavaScript worker's own tables
+  // (`xloc.bar_time := …`), and the next ones read that. On the site a run has a
+  // worker of its own: what differs runs again in new ones, and that counts.
+  if (result.status === 'different') {
+    pair.close()
+    pair = engines(settings)
+    result = compareRuns(await run(pair.js, text), await run(pair.rust, text), bars)
+    if (result.status !== 'different') tally.again++
+  }
   if (result.status === 'unsupported') {
     tally.unsupported++
     const k = result.detail.replace(/ at \d+:\d+$/, '').replace(/"[^"]*"/g, '"…"')

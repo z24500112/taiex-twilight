@@ -188,7 +188,7 @@ fn what_stays_refused() {
         ),
         (
             "var t = table.new(position.top_right, 1, 1)\nf(x) =>\n    table.cell(t, 0, 0, \"a\")\n    x\nplot(request.security(\"X\", \"60\", f(close)))",
-            "not supported yet: request.security() of a value a drawing makes at 7:6",
+            "built-in \"table.cell\" cannot be used with any parameter of the \"security()\" function. (CE10057)",
         ),
         (
             // Evaluated on the chart, where its fields are taken for arguments.

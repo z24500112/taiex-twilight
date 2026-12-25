@@ -55,6 +55,8 @@ pub(crate) struct Declared {
     pub string_vars: HashMap<String, bool>,
     /// A method (`method m(T this, ...)`, the JavaScript function `$M_m`).
     pub method: bool,
+    /// The line of its statement, by which the statements are ordered.
+    pub line: u32,
 }
 
 impl Declared {
@@ -66,7 +68,7 @@ impl Declared {
 
 /// The key of one declaration of an overloaded name.
 fn overload_key(name: &str, at: Pos) -> String {
-    format!("{name}#{}:{}", at.line, at.column)
+    format!("{name}#{}:{}:{}", at.file, at.line, at.column)
 }
 
 /// One specialisation of a function.
@@ -192,6 +194,7 @@ struct Saved {
     return_expr: bool,
     unwrapped: bool,
     new_args_twice: bool,
+    in_receiver: bool,
     string_vars: HashMap<String, bool>,
     body_hoists: Vec<pine_vm::ir::Step>,
     body_nesting: u32,
@@ -207,6 +210,18 @@ impl Lowering {
         stmt: &ast::Stmt,
     ) -> Result<(), CompileError> {
         let pos = f.name.pos;
+        // `plot(…)` stays the output wherever it is one.
+        if f.name.text == "plot" {
+            return Err(unsupported("a function named \"plot\"", pos));
+        }
+        // A library that means the price gets the script's function.
+        if self.front.linked && crate::lower::PRICE_SERIES.contains(&f.name.text.as_str()) {
+            let name = &f.name.text;
+            return Err(unsupported(
+                format!("a function named \"{name}\" beside a library"),
+                pos,
+            ));
+        }
         if self.scopes.len() != 1 || self.funcs.current.is_some() {
             return Err(unsupported(
                 "a function declared inside a block",
@@ -215,9 +230,6 @@ impl Lowering {
         }
         if f.method && f.params.first().and_then(|p| p.ty.as_ref()).is_none() {
             return Err(unsupported("a method without a typed receiver", pos));
-        }
-        if f.exported {
-            return Err(unsupported("exported functions", pos));
         }
         if f.return_type.is_some() {
             return Err(unsupported("a declared return type", pos));
@@ -266,8 +278,8 @@ impl Lowering {
                     .ok_or_else(|| unsupported(format!("a parameter of type \"{t}\""), p.start))?;
             }
             if let Some(d) = &p.default {
-                if default_value(d).is_none() {
-                    return Err(unsupported("a default value that is not a literal", d.pos));
+                if default_value(d).is_none() && !self.default_builtin(d, &f.params) {
+                    return Err(unsupported("a default value of this form", d.pos));
                 }
             }
         }
@@ -283,9 +295,78 @@ impl Lowering {
                 globals: self.scopes[0].clone(),
                 string_vars: self.string_vars.clone(),
                 method: f.method,
+                line: self.place.unwrap_or(stmt.line),
             }),
         );
         Ok(())
+    }
+
+    /// A built-in variable as a parameter's default (`src = close`,
+    /// `tf = timeframe.period`): one that nothing of the script hides, the
+    /// other parameters included.
+    fn default_builtin(&self, e: &ast::Expr, params: &[ast::Param]) -> bool {
+        const NAMESPACES: &[&str] = &[
+            "adjustment",
+            "alert",
+            "barmerge",
+            "barstate",
+            "chart",
+            "color",
+            "currency",
+            "dayofweek",
+            "extend",
+            "font",
+            "format",
+            "hline",
+            "label",
+            "location",
+            "math",
+            "order",
+            "plot",
+            "position",
+            "scale",
+            "session",
+            "shape",
+            "size",
+            "syminfo",
+            "ta",
+            "text",
+            "timeframe",
+            "xloc",
+            "yloc",
+        ];
+        const NAMES: &[&str] = &[
+            "ask",
+            "bid",
+            "dayofmonth",
+            "dayofweek",
+            "hour",
+            "last_bar_index",
+            "last_bar_time",
+            "minute",
+            "month",
+            "second",
+            "time",
+            "time_close",
+            "time_tradingday",
+            "timenow",
+            "weekofyear",
+            "year",
+        ];
+        let free =
+            |name: &str| self.lookup(name).is_none() && params.iter().all(|p| p.name.text != name);
+        match &e.pinets_node().kind {
+            ExprKind::Ident { name, .. } => {
+                (NAMES.contains(&name.as_str()) || BuiltinSeries::from_name(name).is_some())
+                    && free(name)
+            }
+            ExprKind::Member { object, property } => {
+                let object = object.pinets_ident();
+                property != "all"
+                    && object.is_some_and(|o| NAMESPACES.contains(&o.as_str()) && free(&o))
+            }
+            _ => false,
+        }
     }
 
     /// The function a written call runs: the key of its declaration and the
@@ -357,6 +438,39 @@ impl Lowering {
     ) -> Result<Call, CompileError> {
         if args.iter().any(|a| a.name.is_some()) {
             return Err(unsupported("named arguments of a method call", e.pos));
+        }
+        // A receiver declared of another type is not looked up among the
+        // script's methods: `$.get(v, 0)?.m?.()`, undefined (§4 T247).
+        let declared = match &receiver.pinets_node().kind {
+            ExprKind::Ident { name, .. } => match self.lookup(name) {
+                Some(Binding::Slot { declared, .. }) => *declared,
+                _ => None,
+            },
+            ExprKind::Member { object, property } => self
+                .udt_of(object)
+                .and_then(|udt| self.udts.field(udt, property))
+                .map(|(_, ty)| ty),
+            _ => None,
+        };
+        let takes = self.funcs.declared.get(name).and_then(|d| {
+            let this = d.decl.params.first()?;
+            self.annotation_ty(this.ty.as_deref()?)
+        });
+        if let (Some(has), Some(takes)) = (declared, takes) {
+            let plain = |t: Ty| matches!(t, Ty::Int | Ty::Float | Ty::Bool | Ty::Str | Ty::Color);
+            let fits = has == takes || (has, takes) == (Ty::Int, Ty::Float);
+            if plain(has) && plain(takes) && !fits {
+                return Err(unsupported(
+                    format!("a method for {} of a {}", takes.name(), has.name()),
+                    e.pos,
+                ));
+            }
+        }
+        // `(1).m()` is written `1.m()`, which is no JavaScript.
+        if let ExprKind::Number { raw, .. } = &receiver.pinets_node().kind {
+            if raw.bytes().all(|b| b.is_ascii_digit()) {
+                return Err(unsupported("a method of a whole number written out", e.pos));
+            }
         }
         let mut all = Vec::with_capacity(args.len() + 1);
         all.push(ast::Arg {
@@ -438,8 +552,24 @@ impl Lowering {
         } else {
             (0..params.len()).collect()
         };
+        // With a named argument the code generator writes the ones left out into
+        // the call; else they are JavaScript's default parameters, evaluated
+        // where the function begins.
+        let written: Vec<Option<ast::Arg>> = params
+            .iter()
+            .zip(&bound)
+            .map(|(p, b)| match (&p.default, b) {
+                (Some(d), None) if !positional && default_value(d).is_none() => Some(ast::Arg {
+                    name: None,
+                    value: d.clone(),
+                    start: d.pos,
+                }),
+                _ => None,
+            })
+            .collect();
         for k in order {
-            let (param, arg) = (&params[k], &bound[k]);
+            let param = &params[k];
+            let arg = bound[k].or(written[k].as_ref());
             let (value, ty) = match arg {
                 Some(arg) => {
                     let before = self.loose;
@@ -476,7 +606,16 @@ impl Lowering {
                             e.pos,
                         )
                     })?;
-                    default_value(d).expect("checked at the declaration")
+                    match default_value(d) {
+                        Some(value) => value,
+                        None if is_getter(d) => {
+                            return Err(unsupported(
+                                "a default value that is a function of the engine",
+                                d.pos,
+                            ))
+                        }
+                        None => self.expr(d, cx.lazy())?,
+                    }
                 }
             };
             let ty = match param.ty.as_deref().and_then(|t| self.annotation_ty(t)) {
@@ -505,7 +644,10 @@ impl Lowering {
         let spec = self.specialize((name, instance), &declared, types, plan, e.pos)?;
         let call = self.funcs.calls;
         self.funcs.calls += 1;
-        let frame = self.frames_on.then(|| self.source_frame(e.pos.line));
+        // A call the linker has written has no place (`front/link.rs`), nor has a
+        // method of what it gives, which begins where that does.
+        let placed = !self.front.placeless.contains(&e.pos);
+        let frame = (self.frames_on && placed).then(|| self.source_frame(e.pos.line));
         Ok(Call {
             expr: Expr::CallUser {
                 func: spec.func,
@@ -609,8 +751,7 @@ impl Lowering {
         self.funcs.ta_states.push(0);
         self.funcs.active.push(name.to_string());
         let saved = self.enter_function(declared, func);
-        self.function_positions
-            .push((declared.decl.name.pos.line, declared.decl.name.pos.column));
+        self.function_positions.push(declared.decl.name.pos);
         let outer = std::mem::replace(&mut self.funcs.plan, plan);
         let caller = std::mem::replace(&mut self.funcs.instance, instance);
         let result = self.function_body(declared, &types, pos);
@@ -620,9 +761,9 @@ impl Lowering {
         let cx = self.leave_function(saved);
         self.funcs.active.pop();
         let (body, params, ty, tuple) = result?;
-        let decl = &declared.decl.name.pos;
+        let column = declared.decl.name.pos.column;
         self.funcs.lowered[func as usize] = Some(Function {
-            written: (decl.line, decl.column, instance),
+            written: (declared.line, column, instance),
             signature,
             name: name.split('#').next().unwrap_or(name).to_string(),
             slots: self.funcs.slots[func as usize].clone(),
@@ -669,24 +810,6 @@ impl Lowering {
                 self.udts.infos.len(),
                 self.requests.len(),
             );
-            // The rules of requests cover it too: a drawing in the arguments
-            // of one is CE10057 (`slices::check` sees the called ones).
-            if self.drawings {
-                let mut request = None;
-                crate::walk::expressions(&declared.decl.body, &mut |e| {
-                    if let ExprKind::Call { callee, .. } = &e.kind {
-                        if self.is_request(callee) {
-                            request = request.or(Some(e.pos));
-                        }
-                    }
-                });
-                if let Some(pos) = request {
-                    refused = Err(unsupported(
-                        "request.security() in a function nothing calls, beside drawings",
-                        pos,
-                    ));
-                }
-            }
             let types = declared
                 .decl
                 .params
@@ -706,6 +829,7 @@ impl Lowering {
                     column,
                 }) if feature == "the history of a history"
                     || feature == "the history of a conditional expression"
+                    || feature == "the history of a namespace value"
                     || feature.starts_with("the name ")
                     || feature.strip_suffix(".new()").is_some_and(|t| {
                         !matches!(
@@ -804,6 +928,7 @@ impl Lowering {
             return_expr: std::mem::replace(&mut self.funcs.return_expr, false),
             unwrapped: std::mem::replace(&mut self.funcs.unwrapped, false),
             new_args_twice: std::mem::replace(&mut self.new_args_twice, false),
+            in_receiver: std::mem::replace(&mut self.in_receiver, false),
             string_vars: std::mem::replace(&mut self.string_vars, declared.string_vars.clone()),
             body_hoists: std::mem::take(&mut self.body_hoists),
             body_nesting: self.body_nesting,
@@ -828,6 +953,7 @@ impl Lowering {
         self.funcs.return_expr = saved.return_expr;
         self.funcs.unwrapped = saved.unwrapped;
         self.new_args_twice = saved.new_args_twice;
+        self.in_receiver = saved.in_receiver;
         self.string_vars = saved.string_vars;
         self.body_hoists = saved.body_hoists;
         self.body_nesting = saved.body_nesting;
@@ -981,7 +1107,11 @@ impl Lowering {
     ) -> Result<(), CompileError> {
         match &stmt.kind {
             AstStmt::Expr(e) => {
-                let expr = match self.void_tail(e, stmt.line, tails, body)? {
+                // `return $.drawingOrNa(l)?.set_x1?.(…)`.
+                let saved = std::mem::replace(&mut self.funcs.return_expr, true);
+                let nothing = self.void_tail(e, stmt.line, tails, body);
+                self.funcs.return_expr = saved;
+                let expr = match nothing? {
                     Some(nothing) => nothing,
                     None => self.function_value(e, tails, false)?,
                 };
@@ -994,6 +1124,10 @@ impl Lowering {
                 self.return_slot(&name.text, name.pos, stmt.line, body, tails)
             }
             AstStmt::Assign(a) => {
+                if let Some(value) = self.field_set_value(a, stmt, body, tails)? {
+                    self.finish(StmtKind::Return(value), stmt.line, body);
+                    return Ok(());
+                }
                 self.statement(stmt, body)?;
                 let name = match &a.target.kind {
                     ExprKind::Ident { name, .. } => name.clone(),
@@ -1144,6 +1278,14 @@ impl Lowering {
                     self.sandbox_error(message);
                     return Err(unsupported("a bare object", root.pos));
                 }
+                // `return make(x).grow(1).q` stays as it is written: the script's
+                // methods are no members of its objects (§4 T233).
+                if let Some(call) = self.method_in_chain(object) {
+                    return Err(unsupported(
+                        "a field of what a method gives as a function's result",
+                        call,
+                    ));
+                }
                 if let Some(udt) = self.udt_of(object) {
                     let (field, ty) = self.udts.field(udt, property).ok_or_else(|| {
                         unsupported(format!("the field \"{property}\""), node.pos)
@@ -1205,6 +1347,21 @@ impl Lowering {
                         item.pos,
                     ));
                 }
+                // A function, a type or an enum itself is one there.
+                if let Some(item) = items.iter().find(|i| {
+                    i.pinets_ident().is_some_and(|n| {
+                        self.lookup(&n).is_none()
+                            // `spelled` has named a function that is no call so.
+                            && (self.funcs.declared(n.strip_suffix("_var").unwrap_or(&n))
+                                || self.udts.by_name.contains_key(&n)
+                                || self.udts.enums.contains_key(&n))
+                    })
+                }) {
+                    return Err(unsupported(
+                        "a function or a type itself in a tuple a function returns",
+                        item.pos,
+                    ));
+                }
                 let saved = std::mem::replace(&mut self.funcs.return_expr, true);
                 let lowered = self.expr(e, Cx::STATEMENT);
                 self.funcs.return_expr = saved;
@@ -1240,6 +1397,32 @@ impl Lowering {
                 tails.raw |= v.raw;
                 tails.types.push(v.ty);
                 Ok(v.expr)
+            }
+        }
+    }
+
+    /// Where a chain of members and calls calls a method of the script, or
+    /// `copy()`.
+    fn method_in_chain(&self, e: &ast::Expr) -> Option<ast::Pos> {
+        let mut at = e.pinets_node();
+        loop {
+            at = match &at.kind {
+                ExprKind::Member { object, .. } | ExprKind::Index { object, .. } => {
+                    object.pinets_node()
+                }
+                ExprKind::Call { callee, .. } => match &callee.pinets_node().kind {
+                    ExprKind::Member { property, .. }
+                        if self.funcs.is_method(property) || property == "copy" =>
+                    {
+                        return Some(at.pos)
+                    }
+                    ExprKind::Member { object, .. } => object.pinets_node(),
+                    ExprKind::Ident { name, .. } => {
+                        return self.funcs.is_method(name).then_some(at.pos)
+                    }
+                    _ => return None,
+                },
+                _ => return None,
             }
         }
     }
@@ -1499,6 +1682,13 @@ pub(crate) fn literal_zero(index: &ast::Expr) -> bool {
 }
 
 /// A literal default value: its constant and type.
+/// `color.red`, `math.pi`, `ta.tr`: where the generated JavaScript leaves such
+/// a name alone it is the function that reads the value (§4 T86).
+fn is_getter(e: &ast::Expr) -> bool {
+    matches!(&e.pinets_node().kind, ExprKind::Member { object, .. }
+        if matches!(object.pinets_ident().as_deref(), Some("color" | "math" | "ta")))
+}
+
 fn default_value(e: &ast::Expr) -> Option<(Expr, Ty)> {
     let e = e.pinets_node();
     Some(match &e.kind {

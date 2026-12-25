@@ -336,11 +336,6 @@ pub(crate) fn draws(name: &str) -> bool {
     }
 }
 
-/// Whether a built-in is about a drawing: its functions, `line(x)`.
-pub(crate) fn is_of_drawing(name: &str) -> bool {
-    Drawing::of(name).is_some() || Drawing::from_name(name).is_some() || name == "drawing.receiver"
-}
-
 /// The functions a `var` initialiser wraps in a thunk (`FACTORY_METHODS`).
 pub(crate) fn is_factory(name: &str) -> bool {
     matches!(
@@ -862,7 +857,8 @@ impl Lowering {
         }
         let receiver = self.checked_receiver(receiver, object, method, cx, pos)?;
         let name = format!("{}.{method}", kind.name());
-        let (names, mut values) = self.bound(&name, &function, args, cx, None, 1, pos)?;
+        let bound = self.in_a_return(|me| me.bound(&name, &function, args, cx, None, 1, pos));
+        let (names, mut values) = bound?;
         values.insert(0, receiver);
         let id = pine_draw::drawing::METHOD.to_string();
         let site = self.site(&name, id, names, pos.line);

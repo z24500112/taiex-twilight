@@ -139,6 +139,14 @@ fn type_check(name: &str, value: &Value, kind: ElemKind) -> std::result::Result<
     if ok {
         return Ok(());
     }
+    // `isNaN("a")`: an array of ints takes any text that is no number, and is
+    // one no more.
+    let text = matches!(value, Value::Str(_) | Value::Obj(_)) && value.to_number().is_nan();
+    if kind == ElemKind::Int && text {
+        return Err(RunError::new(format!(
+            "not supported yet: {name}() of a text in an array of ints"
+        )));
+    }
     Err(RunError::new(format!(
         "Cannot call '{name}' with argument 'value'='{}'. An argument of 'literal {}' type was used but a '{}' is expected.",
         js(value),

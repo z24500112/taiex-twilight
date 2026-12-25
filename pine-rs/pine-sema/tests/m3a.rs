@@ -13,7 +13,8 @@ fn compiled(body: &str, drop_calls: bool) -> Program {
         drop_calls,
         ..Options::default()
     };
-    compile_with(&source, options).unwrap_or_else(|e| panic!("{e}\n{source}"))
+    compile_with(&source, options, &pine_sema::NoLibraries)
+        .unwrap_or_else(|e| panic!("{e}\n{source}"))
 }
 
 /// The slice of the script's request `i`.

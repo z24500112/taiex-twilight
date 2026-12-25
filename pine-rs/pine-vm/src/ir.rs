@@ -111,6 +111,11 @@ pub struct RequestSite {
     /// The operand writes a collection: it runs on the chart's bars and in
     /// every slice too, as an ordinary part of the program.
     pub everywhere: bool,
+    /// In a function of a library: made within a request of the chart's own bars
+    /// it reads the chart's (`calc_bars_count` does not end it).
+    pub imported: bool,
+    /// Made in the condition of a `while`, at every test.
+    pub tested: bool,
     /// The operand is an object or a collection, or the request gives arrays:
     /// the call site of what it gives where it is not made (`request.unmade`,
     /// §M14; `request.intrabar`, §M15).
@@ -127,6 +132,8 @@ pub struct RequestSite {
     /// Where the call is written, and in which compiled body of a function
     /// (`name$typeN`). A function lowered for two signatures of argument
     /// types has two sites of one written call.
+    /// (`file`: 0 the script, else the library.)
+    pub file: u16,
     pub line: u32,
     pub column: i32,
     pub instance: u32,
@@ -163,8 +170,9 @@ pub enum RequestOption {
     Currency,
 }
 
-/// The requests of data that give one number a bar, from a dataset of dated
-/// values and without a script of their own (`pine-request/src/data.rs`).
+/// The requests of data: one number a bar, from a dataset of dated values and
+/// without a script of their own (`pine-request/src/data.rs`); and
+/// `request.footprint()`, an object of the bar.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum DataKind {
     Financial,
@@ -174,10 +182,11 @@ pub enum DataKind {
     Economic,
     CurrencyRate,
     Quandl,
+    Footprint,
 }
 
 impl DataKind {
-    pub const ALL: [DataKind; 7] = [
+    pub const ALL: [DataKind; 8] = [
         DataKind::Financial,
         DataKind::Dividends,
         DataKind::Earnings,
@@ -185,6 +194,7 @@ impl DataKind {
         DataKind::Economic,
         DataKind::CurrencyRate,
         DataKind::Quandl,
+        DataKind::Footprint,
     ];
 
     /// The member of `request`, which is also what the host is asked for.
@@ -197,6 +207,7 @@ impl DataKind {
             DataKind::Economic => "economic",
             DataKind::CurrencyRate => "currency_rate",
             DataKind::Quandl => "quandl",
+            DataKind::Footprint => "footprint",
         }
     }
 
@@ -229,6 +240,7 @@ impl DataKind {
             DataKind::Economic => &["country_code", "field", "gaps", "ignore_invalid_symbol"],
             DataKind::CurrencyRate => &["from", "to", "ignore_invalid_currency"],
             DataKind::Quandl => &["ticker", "gaps", "index", "ignore_invalid_symbol"],
+            DataKind::Footprint => &["ticks_per_row", "va_percent", "imbalance_percent"],
         }
     }
 }
@@ -354,8 +366,9 @@ pub struct Function {
     /// The states of the stateful built-in sites of the body, one set per
     /// call path (`$$.id + "_taN"`).
     pub ta_states: u32,
-    /// Where it is declared (line, column), and which of its compiled bodies
-    /// it is (`name$typeN`).
+    /// Where it is declared (line, column; in a script with libraries which of
+    /// the statements it is), and which of its compiled bodies it is
+    /// (`name$typeN`).
     pub written: (u32, i32, u32),
     /// The types of the arguments it is compiled for (`"int,float"`, and
     /// what else its code depends on).
@@ -595,6 +608,9 @@ pub enum StmtKind {
         guard: bool,
         /// The compound operator (`+=` is string-checked).
         op: Option<BinOp>,
+        /// Where the assignment is a value (`return obj.f = value`): the local
+        /// that takes it.
+        into: Option<LocalId>,
     },
     /// A JavaScript local's `let x = value` or `x = value`.
     SetLocal {
@@ -1090,6 +1106,7 @@ impl Program {
                     value,
                     guard,
                     op,
+                    ..
                 } => {
                     let t = &self.types[*udt as usize];
                     let _ = writeln!(

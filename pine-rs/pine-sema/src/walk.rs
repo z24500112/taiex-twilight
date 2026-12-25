@@ -3,7 +3,9 @@
 //! Walks over the syntax tree that also enter the statements nested in
 //! expressions (if-expressions, switches, loops used as values).
 
-use pine_syntax::ast::{Else, ElseExpr, Expr, ExprKind, Stmt, StmtKind};
+use pine_syntax::ast::{
+    Else, ElseExpr, Expr, ExprKind, ForIn, ForRange, ForTarget, IfStmt, Stmt, StmtKind,
+};
 
 /// Every statement, nested ones included, in source order.
 pub fn statements(stmts: &[Stmt], f: &mut impl FnMut(&Stmt)) {
@@ -179,4 +181,157 @@ fn shallow(e: &Expr) -> Vec<&Expr> {
         stack.extend(children.into_iter().rev());
     }
     out
+}
+
+/// Every name a variable is declared or read by, with whether the parser took it
+/// for one that a function or a type has too (`Name::pinets_var`).
+pub fn names_mut(stmts: &mut [Stmt], f: &mut impl FnMut(&mut String, &mut bool)) {
+    for s in stmts {
+        match &mut s.kind {
+            StmtKind::Expr(e) => names_in(e, f),
+            StmtKind::Assign(a) => {
+                names_in(&mut a.target, f);
+                names_in(&mut a.value, f);
+            }
+            StmtKind::VarDecl(d) => {
+                for d in &mut d.declarators {
+                    f(&mut d.name.text, &mut d.name.pinets_var);
+                    names_in(&mut d.init, f);
+                }
+            }
+            StmtKind::Tuple(t) => {
+                for n in &mut t.names {
+                    f(&mut n.text, &mut n.pinets_var);
+                }
+                names_in(&mut t.init, f);
+            }
+            StmtKind::Function(func) => {
+                for p in &mut func.params {
+                    f(&mut p.name.text, &mut p.name.pinets_var);
+                    if let Some(d) = &mut p.default {
+                        names_in(d, f);
+                    }
+                }
+                names_mut(&mut func.body, f);
+            }
+            StmtKind::Type(t) => {
+                for field in &mut t.fields {
+                    if let Some(d) = &mut field.default {
+                        names_in(d, f);
+                    }
+                }
+            }
+            StmtKind::Enum(_) | StmtKind::Import(_) | StmtKind::Break | StmtKind::Continue => {}
+            StmtKind::If(i) => names_in_if(i, f),
+            StmtKind::ForRange(l) => names_in_range(l, f),
+            StmtKind::ForIn(l) => names_in_each(l, f),
+            StmtKind::While(w) => {
+                names_in(&mut w.test, f);
+                names_mut(&mut w.body, f);
+            }
+            StmtKind::Once(o) => {
+                if let Some(t) = &mut o.test {
+                    names_in(t, f);
+                }
+                names_mut(&mut o.body, f);
+            }
+            StmtKind::Sequence(items) => names_mut(items, f),
+        }
+    }
+}
+
+fn names_in_if(i: &mut IfStmt, f: &mut impl FnMut(&mut String, &mut bool)) {
+    names_in(&mut i.test, f);
+    names_mut(&mut i.then, f);
+    match i.otherwise.as_deref_mut() {
+        Some(Else::If(inner)) => names_in_if(inner, f),
+        Some(Else::Block(b)) => names_mut(b, f),
+        None => {}
+    }
+}
+
+fn names_in_range(l: &mut ForRange, f: &mut impl FnMut(&mut String, &mut bool)) {
+    f(&mut l.var.text, &mut l.var.pinets_var);
+    names_in(&mut l.from, f);
+    names_in(&mut l.to, f);
+    if let Some(s) = &mut l.step {
+        names_in(s, f);
+    }
+    names_mut(&mut l.body, f);
+}
+
+fn names_in_each(l: &mut ForIn, f: &mut impl FnMut(&mut String, &mut bool)) {
+    match &mut l.target {
+        ForTarget::Name(n) => f(&mut n.text, &mut n.pinets_var),
+        ForTarget::Tuple(names) => {
+            for n in names {
+                f(&mut n.text, &mut n.pinets_var);
+            }
+        }
+    }
+    names_in(&mut l.iterable, f);
+    names_mut(&mut l.body, f);
+}
+
+fn names_in(e: &mut Expr, f: &mut impl FnMut(&mut String, &mut bool)) {
+    match &mut e.kind {
+        ExprKind::Ident { name, pinets_var } => f(name, pinets_var),
+        ExprKind::Number { .. }
+        | ExprKind::String { .. }
+        | ExprKind::Bool(_)
+        | ExprKind::Color { .. } => {}
+        ExprKind::Unary { operand, .. } => names_in(operand, f),
+        ExprKind::Binary { left, right, .. } => {
+            names_in(left, f);
+            names_in(right, f);
+        }
+        ExprKind::Ternary {
+            test,
+            then,
+            otherwise,
+        } => {
+            names_in(test, f);
+            names_in(then, f);
+            names_in(otherwise, f);
+        }
+        ExprKind::Member { object, .. } => names_in(object, f),
+        ExprKind::Index { object, index } => {
+            names_in(object, f);
+            names_in(index, f);
+        }
+        ExprKind::Call { callee, args, .. } => {
+            names_in(callee, f);
+            for a in args {
+                names_in(&mut a.value, f);
+            }
+        }
+        ExprKind::Generic { target, .. } => names_in(target, f),
+        ExprKind::Tuple(items) => items.iter_mut().for_each(|x| names_in(x, f)),
+        ExprKind::If(i) => {
+            names_in(&mut i.test, f);
+            names_mut(&mut i.then, f);
+            match &mut i.otherwise {
+                Some(ElseExpr::If(x)) => names_in(x, f),
+                Some(ElseExpr::Block(b)) => names_mut(b, f),
+                None => {}
+            }
+        }
+        ExprKind::Switch(sw) => {
+            if let Some(d) = &mut sw.discriminant {
+                names_in(d, f);
+            }
+            for c in &mut sw.cases {
+                if let Some(t) = &mut c.test {
+                    names_in(t, f);
+                }
+                names_mut(&mut c.body, f);
+            }
+        }
+        ExprKind::ForRange(l) => names_in_range(l, f),
+        ExprKind::ForIn(l) => names_in_each(l, f),
+        ExprKind::While(w) => {
+            names_in(&mut w.test, f);
+            names_mut(&mut w.body, f);
+        }
+    }
 }

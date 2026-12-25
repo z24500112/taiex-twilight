@@ -201,6 +201,9 @@ impl Lowering {
                         tails.types.push(v.ty);
                         v.expr
                     }
+                    AstStmt::Assign(a) if !matches!(a.target.kind, ExprKind::Ident { .. }) => self
+                        .field_set_value(a, stmt, body, tails)?
+                        .expect("a field"),
                     AstStmt::Assign(_) | AstStmt::VarDecl(_) => {
                         let name = match &stmt.kind {
                             AstStmt::Assign(a) => match &a.target.kind {
@@ -264,6 +267,10 @@ impl Lowering {
                         continue;
                     }
                     AstStmt::Assign(a) => {
+                        if let Some(value) = self.field_set_value(a, stmt, body, tails)? {
+                            self.finish(StmtKind::Return(value), stmt.line, body);
+                            continue;
+                        }
                         self.statement(stmt, body)?;
                         let name = match &a.target.kind {
                             ExprKind::Ident { name, .. } => name.clone(),
@@ -362,11 +369,21 @@ impl Lowering {
                     // `x = b = v`: the inner assignment's target is left
                     // as a bare JavaScript name.
                     Tail::Assign(_) => {
-                        self.undeclared(&a.target);
+                        if let Some(value) = self.field_set_value(a, stmt, body, tails)? {
+                            let Tail::Assign(slot) = tail else {
+                                unreachable!()
+                            };
+                            self.finish(StmtKind::Set { slot, value }, stmt.line, body);
+                            continue;
+                        }
+                        self.undeclared(&a.target)?;
                         self.statement(stmt, body)?;
                     }
                     Tail::Return | Tail::Discard => {
-                        let value = self.assignment_value(a, stmt.start)?;
+                        let value = match self.field_set_value(a, stmt, body, tails)? {
+                            Some(value) => value,
+                            None => self.assignment_value(a, stmt.start)?,
+                        };
                         self.finish(StmtKind::Return(value), stmt.line, body);
                     }
                     Tail::None | Tail::Function | Tail::LoopValue(_) | Tail::VarLoop(_) => {
@@ -389,9 +406,41 @@ impl Lowering {
     /// (`__result = s = …`, `x = b = …`): the inner target stays a bare name
     /// the sandbox does not know (`Undeclared identifier "s"`), unless it is
     /// a JavaScript local.
-    fn undeclared(&mut self, target: &ast::Expr) {
-        let name = target.pinets_ident().unwrap_or_default();
+    fn undeclared(&mut self, target: &ast::Expr) -> Result<(), CompileError> {
+        let Some(name) = target.pinets_ident() else {
+            return Err(unsupported(
+                "an assignment to a field as a value here",
+                target.pos,
+            ));
+        };
         self.sandbox_error(format!("Undeclared identifier \"{name}\""));
+        Ok(())
+    }
+
+    /// `obj.f = v` as a value: what goes into the field. `None`: the target is
+    /// a name.
+    pub(crate) fn field_set_value(
+        &mut self,
+        a: &ast::Assign,
+        stmt: &ast::Stmt,
+        body: &mut Body,
+        tails: &mut Tails,
+    ) -> Result<Option<Expr>, CompileError> {
+        if matches!(a.target.kind, ExprKind::Ident { .. }) {
+            return Ok(None);
+        }
+        let mut kind = self.assignment_kind(a, stmt.start)?;
+        let StmtKind::SetField {
+            udt, field, into, ..
+        } = &mut kind
+        else {
+            return Err(unsupported("this assignment as a value", stmt.start));
+        };
+        tails.types.push(self.udts.type_of(*udt, *field));
+        let local = self.new_local("");
+        *into = Some(local);
+        self.finish(kind, stmt.line, body);
+        Ok(Some(Expr::Local(local)))
     }
 
     /// An assignment used as a value: `$.set(...)` is `undefined`, a local's
@@ -606,7 +655,7 @@ impl Lowering {
                         kind: AstStmt::Assign(a),
                         ..
                     }] => {
-                        me.undeclared(&a.target);
+                        me.undeclared(&a.target)?;
                         Ok(Valued::plain((Expr::Const(Value::Undef), Ty::Unknown)))
                     }
                     _ => Err(unsupported(
@@ -1043,14 +1092,11 @@ impl Lowering {
         body: &mut Body,
     ) -> Result<(), CompileError> {
         if sw.cases.is_empty() {
-            return Err(unsupported("an empty switch", Pos { line, column: 1 }));
+            return Err(unsupported("an empty switch", Pos::new(line, 1)));
         }
         if let Some(i) = sw.cases.iter().position(|c| c.test.is_none()) {
             if i + 1 != sw.cases.len() || i == 0 {
-                return Err(unsupported(
-                    "this switch default arm",
-                    Pos { line, column: 1 },
-                ));
+                return Err(unsupported("this switch default arm", Pos::new(line, 1)));
             }
         }
         let mut records = Vec::new();
@@ -1279,6 +1325,10 @@ impl Lowering {
         })
     }
 
+    /// A request in the condition stays there and is made at every test. In a
+    /// value the transformer leaves as a function in place (`v = while …`, and any
+    /// loop within one), it is made ahead of the loop, once, like any other; but
+    /// not in the one a function returns (`switch` at its end).
     pub(crate) fn while_loop(
         &mut self,
         w: &ast::While,
@@ -1286,8 +1336,25 @@ impl Lowering {
         body: &mut LowerBody<'_>,
     ) -> Result<StmtKind, CompileError> {
         let saved = std::mem::replace(&mut self.no_records, true);
-        let outer = std::mem::replace(&mut self.loop_test, true);
+        let returned = self.funcs.return_expr || self.funcs.unwrapped;
+        let in_place = storage != Storage::Local || returned;
+        let outer = std::mem::replace(&mut self.loop_test, in_place);
+        let writes = std::mem::take(&mut self.loop_writes);
+        crate::walk::statements(&w.body, &mut |s| match &s.kind {
+            AstStmt::Assign(a) => {
+                if let ExprKind::Ident { name, .. } = &a.target.pinets_node().kind {
+                    self.loop_writes.insert(name.clone());
+                }
+            }
+            // Declared again by every pass.
+            AstStmt::VarDecl(d) => {
+                let names = d.declarators.iter().map(|x| x.name.text.clone());
+                self.loop_writes.extend(names);
+            }
+            _ => {}
+        });
         let test = self.condition(&w.test, Cx::WHILE);
+        self.loop_writes = writes;
         self.loop_test = outer;
         self.no_records = saved;
         let test = test?;
@@ -1391,7 +1458,7 @@ impl Lowering {
                                 me.finish(store(value), stmt.line, out);
                             }
                             other => {
-                                me.undeclared(&a.target);
+                                me.undeclared(&a.target)?;
                                 me.finish(other, stmt.line, out);
                             }
                         },
@@ -1522,12 +1589,6 @@ impl Lowering {
         stmt: &ast::Stmt,
         body: &mut Body,
     ) -> Result<(), CompileError> {
-        if !matches!(self.scope().storage, Storage::Slot | Storage::Shared) {
-            return Err(unsupported(
-                "a tuple declaration inside a switch, if or loop value",
-                t.open,
-            ));
-        }
         // Inside a switch statement (an IIFE) the destructured names stay
         // bare: the sandbox refuses them.
         if self.statement_arms > 0 {
@@ -1604,6 +1665,13 @@ impl Lowering {
         }
         // `[a, b] = f(x)`: the function returns `[[a, b]]`.
         let user = self.tuple_call(init)?;
+        if user.is_none() && self.scope().storage == Storage::Local {
+            // The bare series of a tuple written out would stay objects.
+            return Err(unsupported(
+                "a tuple declaration of this value inside a switch, if or loop value",
+                t.open,
+            ));
+        }
         let (v, literals) = if let Some(call) = user {
             let Some(types) = call.tuple else {
                 return Err(unsupported(
@@ -1635,6 +1703,57 @@ impl Lowering {
             ));
         }
         self.finish_tuple(t, stmt, body, v, literals)
+    }
+
+    /// Among the locals of an IIFE: `let [a, b] = $.toTuple(value, 2)[0]`, no
+    /// block and no variable of its own.
+    fn finish_local_tuple(
+        &mut self,
+        t: &ast::TupleDecl,
+        stmt: &ast::Stmt,
+        body: &mut Body,
+        v: Valued,
+        literals: Vec<Vec<Ty>>,
+    ) -> Result<(), CompileError> {
+        let whole = self.new_local("");
+        let value = Expr::ToTuple {
+            value: Box::new(v.expr),
+            arity: t.names.len(),
+            names: t.names.iter().map(|n| Rc::from(n.pinets_name())).collect(),
+        };
+        let set = StmtKind::SetLocal {
+            local: whole,
+            value,
+        };
+        self.finish(set, stmt.line, body);
+        for (k, n) in t.names.iter().enumerate() {
+            if n.text == "_" {
+                continue;
+            }
+            let types = literals.iter().map(|l| l[k]);
+            let ty = types.reduce(Ty::join).unwrap_or(Ty::Unknown);
+            let local = self.new_local(&n.text);
+            let value = Expr::TupleGet {
+                tuple: Box::new(Expr::Local(whole)),
+                index: k,
+            };
+            self.finish(StmtKind::SetLocal { local, value }, stmt.line, body);
+            let key = self.binding_key(&n.text);
+            let ty = self.widened(&key, ty);
+            self.learnt.insert(key.clone(), ty);
+            self.bind(
+                &n.text,
+                Binding::Local {
+                    local,
+                    ty,
+                    declared: None,
+                    key,
+                    counter: false,
+                    iife: true,
+                },
+            );
+        }
+        Ok(())
     }
 
     /// The call of a function or method of the script, as the value of a
@@ -1695,6 +1814,9 @@ impl Lowering {
                 "a tuple whose branches are not tuples of its size",
                 t.init.pos,
             ));
+        }
+        if self.scope().storage == Storage::Local {
+            return self.finish_local_tuple(t, stmt, body, v, literals);
         }
         // Like the names, a `for … in` body's is the enclosing block's.
         let owner = self

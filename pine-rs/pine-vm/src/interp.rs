@@ -12,8 +12,8 @@ use crate::bars::BarData;
 use crate::broker::finer::{self, FinerBars};
 use crate::broker::{Broker, Candle, Now};
 use crate::ir::{
-    Body, CallSite, Capture, Expr, ForInLoop, FuncId, Offset, Program, RequestOption, SlotId, Step,
-    StmtKind, TaArg, TaSource,
+    Body, CallSite, Capture, DataKind, Expr, ForInLoop, FuncId, Offset, Program, RequestOption,
+    SlotId, Step, StmtKind, TaArg, TaSource,
 };
 use crate::ir::{FieldKind, SlotKind, UdtInfo};
 use crate::object::{ElemKind, ObjRef, Object, UdtObject, POINT};
@@ -823,7 +823,13 @@ impl<'p> Vm<'p> {
                     value,
                     guard,
                     op,
-                } => self.set_field(object, *udt, *field, value, *guard, *op)?,
+                    into,
+                } => {
+                    let v = self.set_field(object, *udt, *field, value, *guard, *op)?;
+                    if let Some(local) = into {
+                        self.locals[*local as usize] = v;
+                    }
+                }
                 StmtKind::Destroy { slot } => self.store_mut(*slot).destroy(),
                 StmtKind::Expr(expr) => {
                     self.eval(expr)?;
@@ -1050,7 +1056,7 @@ impl<'p> Vm<'p> {
         value: &'p Expr,
         guard: bool,
         op: Option<BinOp>,
-    ) -> Result<(), RunError> {
+    ) -> Result<Value, RunError> {
         let target = self.eval(object)?;
         if guard {
             self.object_guard(&target, udt, field)?;
@@ -1080,12 +1086,12 @@ impl<'p> Vm<'p> {
         if let Value::Obj(o) = &target {
             if let Object::Udt(u) = &mut *o.borrow_mut() {
                 if let Some(i) = u.names.iter().position(|n| *n == name) {
-                    u.values[i] = v;
+                    u.values[i] = v.clone();
                     u.own[i] = true;
                 }
             }
         }
-        Ok(())
+        Ok(v)
     }
 
     /// `$.stockLoopStep(step)`.
@@ -1427,14 +1433,18 @@ impl<'p> Vm<'p> {
                 let Some(requests) = self.requests else {
                     return Err(RunError::new(NO_DATA));
                 };
-                Value::Num(requests.data(&DataCall {
+                let call = DataCall {
                     kind: *kind,
                     site: *site,
                     args: &values,
                     state: &self.state,
                     frame: self.frame,
                     frames: &self.frames,
-                })?)
+                };
+                match kind {
+                    DataKind::Footprint => requests.footprint(&call)?,
+                    _ => Value::Num(requests.data(&call)?),
+                }
             }
             Expr::Skipped {
                 site,

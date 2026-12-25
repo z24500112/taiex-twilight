@@ -190,6 +190,11 @@ pub struct Polyline {
 /// `time`, `index` and `price`.
 pub const POINT: u32 = 0;
 
+/// The types of what `request.footprint()` gives and of its rows
+/// (`pine-std/src/footprint.rs`), whose fields a script does not see.
+pub const FOOTPRINT: u32 = 1;
+pub const VOLUME_ROW: u32 = 2;
+
 /// A table (`Zu`, PineTS `TableObject`): its properties as given, the
 /// columns and rows truncated.
 #[derive(Debug, Clone)]

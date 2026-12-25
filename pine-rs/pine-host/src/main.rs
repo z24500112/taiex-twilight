@@ -40,12 +40,16 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use pine_draw::model::{build_model, context_plots, prepare_reply, raw_plots, screener_view};
 use pine_draw::Json;
-use pine_request::{Chart, Events, ProviderError, Range, RequestEnv, RequestProvider, SymbolInfo};
+use pine_request::{
+    Chart, Events, FootprintBar, FootprintRange, ProviderError, Range, RequestEnv, RequestProvider,
+    SymbolInfo,
+};
 use pine_vm::ir::Setting;
 use pine_vm::{Bar, BarData, SessionYear, Vm};
 use serde_json::Value as JsonValue;
 
 mod memory;
+mod study;
 mod wire;
 
 #[global_allocator]
@@ -94,7 +98,7 @@ fn run() {
             "--ir" => {
                 let path = args.next().expect("--ir <script.pine>");
                 let source = std::fs::read_to_string(&path).expect("script");
-                match pine_sema::compile_with(&source, options.compile) {
+                match pine_sema::compile_with(&source, options.compile, &pine_sema::NoLibraries) {
                     Ok(program) => {
                         print!("{}", program.dump());
                         println!("hoisted {}", program.hoisted_calls().join(" "));
@@ -227,6 +231,44 @@ impl Host<'_> {
             return Ok(message);
         }
     }
+
+    /// The bars of a ticker, of a session where the chart has one.
+    fn bars_of(
+        &self,
+        ticker: &str,
+        timeframe: &str,
+        range: &Range,
+        session: Option<&str>,
+    ) -> Result<Rc<BarData>, ProviderError> {
+        let mut wanted = Json::obj();
+        if let Some(from) = range.from {
+            wanted.push("from", from);
+        }
+        wanted.push("to", range.to);
+        if let Some(limit) = range.limit {
+            wanted.push("limit", f64::from(limit));
+        }
+        if let Some(session) = session {
+            wanted.push("session", session);
+        }
+        let answer = self.read("bars", vec![ticker.into(), timeframe.into(), wanted])?;
+        let started = Instant::now();
+        let bars = wire::bars(answer.get("value"))
+            .map(Rc::new)
+            .map_err(|what| ProviderError::new(format!("{}{what}", pine_sema::UNSUPPORTED)));
+        self.parsed.set(self.parsed.get() + started.elapsed());
+        bars
+    }
+}
+
+/// `read('library', [user, name, version])`.
+impl pine_sema::Library for Host<'_> {
+    fn source(&self, user: &str, name: &str, version: u64) -> Result<Option<String>, String> {
+        let args = vec![user.into(), name.into(), Json::Num(version as f64)];
+        let answer = self.read("library", args).map_err(|e| e.message)?;
+        let source = answer.get("value").and_then(JsonValue::as_str);
+        Ok(source.map(str::to_string))
+    }
 }
 
 impl RequestProvider for Host<'_> {
@@ -240,21 +282,7 @@ impl RequestProvider for Host<'_> {
         timeframe: &str,
         range: &Range,
     ) -> Result<Rc<BarData>, ProviderError> {
-        let mut wanted = Json::obj();
-        if let Some(from) = range.from {
-            wanted.push("from", from);
-        }
-        wanted.push("to", range.to);
-        if let Some(limit) = range.limit {
-            wanted.push("limit", f64::from(limit));
-        }
-        let answer = self.read("bars", vec![ticker.into(), timeframe.into(), wanted])?;
-        let started = Instant::now();
-        let bars = wire::bars(answer.get("value"))
-            .map(Rc::new)
-            .map_err(|what| ProviderError::new(format!("{}{what}", pine_sema::UNSUPPORTED)));
-        self.parsed.set(self.parsed.get() + started.elapsed());
-        bars
+        self.bars_of(ticker, timeframe, range, None)
     }
 
     fn calendar(&self, year: i64) -> Result<Rc<SessionYear>, ProviderError> {
@@ -275,6 +303,23 @@ impl RequestProvider for Host<'_> {
         let answer = self.read("seed", vec![source.into(), symbol.into()])?;
         wire::seed(answer.get("value"))
             .ok_or_else(|| ProviderError::new(format!("{}this data", pine_sema::UNSUPPORTED)))
+    }
+
+    fn footprints(
+        &self,
+        symbol: &str,
+        timeframe: &str,
+        range: &FootprintRange,
+    ) -> Result<Vec<FootprintBar>, ProviderError> {
+        let wanted = Json::obj()
+            .with("from", range.from)
+            .with("to", range.to)
+            .with("limit", range.limit as f64)
+            .with("ticksPerRow", range.ticks);
+        let answer = self.read("footprints", vec![symbol.into(), timeframe.into(), wanted])?;
+        wire::footprints(answer.get("value")).ok_or_else(|| {
+            ProviderError::new(format!("{}these footprints", pine_sema::UNSUPPORTED))
+        })
     }
 
     fn symbol(&self, ticker: &str) -> Result<Rc<SymbolInfo>, ProviderError> {
@@ -324,7 +369,7 @@ fn handle(message: &JsonValue, options: &Options, session: &mut Session, host: &
                 .and_then(JsonValue::as_str)
                 .unwrap_or("");
             let reply = Json::obj().with("kind", "reply").with("id", wire::id(&id));
-            let reply = match pine_sema::prepare(source) {
+            let reply = match pine_sema::prepare(source, host) {
                 Ok(decl) => reply.with("value", prepare_reply(&decl)),
                 Err(e) => reply.with("error", e.to_string()),
             };
@@ -347,7 +392,7 @@ fn handle(message: &JsonValue, options: &Options, session: &mut Session, host: &
                 keep_slices: true,
                 ..options.compile
             };
-            let reply = match pine_sema::compile_with(source, compile) {
+            let reply = match pine_sema::compile_with(source, compile, host) {
                 Ok(program) => reply.with(
                     "value",
                     Json::obj()
@@ -408,6 +453,48 @@ fn handle(message: &JsonValue, options: &Options, session: &mut Session, host: &
     }
 }
 
+/// `fetchStudyBars`: the bars of the timeframe a script declares, or the answer
+/// to the run where there are none.
+fn study_bars(
+    study: &study::Study,
+    market: &JsonValue,
+    last: &pine_vm::Bar,
+    host: &Host<'_>,
+) -> Result<Rc<BarData>, Json> {
+    let refused = |what: &str| error(&format!("{}{what}", pine_sema::UNSUPPORTED));
+    let text = |key: &str| market.get(key).and_then(JsonValue::as_str);
+    let ticker = text("symbol").unwrap_or("");
+    let style = market.get("chartStyle").is_some_and(|s| !s.is_null());
+    if style || ticker.starts_with("={") {
+        return Err(refused("indicator(timeframe=) on this chart"));
+    }
+    let (to, limit) = study::Study::range(last);
+    let range = Range {
+        from: None,
+        to,
+        limit: Some(limit),
+    };
+    match host.bars_of(ticker, &study.timeframe, &range, text("session")) {
+        Ok(b) if b.is_empty() => Err(refused("a run without bars")),
+        Ok(b) => Ok(b),
+        Err(e) if e.status == Some(404) => Err(error(&format!("Invalid symbol: {ticker}"))),
+        Err(e) => Err(error(&e.message)),
+    }
+}
+
+/// [`study_bars`] of a script that does not compile, for the answer alone.
+fn study_of_failed(source: &str, request: &JsonValue, host: &Host<'_>) -> Option<Json> {
+    if !source.contains("timeframe") {
+        return None;
+    }
+    let decl = pine_sema::prepare(source, host).ok()?;
+    let market = request.get("market")?;
+    let frame = market.get("timeframe").and_then(JsonValue::as_str);
+    let study = study::Study::of(&decl, frame.unwrap_or(""))?;
+    let bars = wire::bars(request.get("bars")).ok()?.bars;
+    study_bars(&study, market, bars.last()?, host).err()
+}
+
 fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: &Host<'_>) {
     host.waited.take();
     host.parsed.take();
@@ -437,11 +524,16 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         return host.send(&unsupported("deferred history"));
     }
     let started = Instant::now();
-    let program = match pine_sema::compile_with(source, options.compile) {
+    let program = match pine_sema::compile_with(source, options.compile, host) {
         Ok(p) => p,
         // Errors of the transpilation come after the run's first `logs`,
         // as the worker sends them; type errors and refusals alone.
         Err(e @ pine_sema::CompileError::Error(_)) => {
+            // The bars of a timeframe the script declares are read before that,
+            // where the script alone (without a library) is right.
+            if let Some(failed) = study_of_failed(source, &request, host) {
+                return host.send(&failed);
+            }
             host.send(&logs(&[]));
             return host.send(&error(&e.to_string()));
         }
@@ -463,19 +555,26 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         return host.send(&error(pine_std::ticker::NESTED_HEIKIN_ASHI));
     }
     let market = request.get("market").cloned().unwrap_or(JsonValue::Null);
-    let chart = market
+    let chart_frame = market
         .get("timeframe")
         .and_then(JsonValue::as_str)
         .unwrap_or("");
-    if let Some(Setting::Str(frame)) = program.decl.setting("timeframe") {
-        // `studyTimeframeSettings`: the script runs on another timeframe's
-        // bars (a `bars` read, M3), unless it names the chart's.
-        let name = |text: &str| pine_std::timeframe::parse(text).map(|t| t.name());
-        if !frame.is_empty() && name(frame) != name(chart) {
-            return host.send(&unsupported("indicator(timeframe=) of another timeframe"));
-        }
-    }
     let run_started = Instant::now();
+    let ticker = market
+        .get("symbol")
+        .and_then(JsonValue::as_str)
+        .unwrap_or("");
+    // The script runs on the bars of the timeframe it declares.
+    let study = study::Study::of(&program.decl, chart_frame);
+    let chart_bars = bars.clone();
+    let bars = match &study {
+        None => Rc::new(BarData::new(bars)),
+        Some(s) => match study_bars(s, &market, &chart_bars[chart_bars.len() - 1], host) {
+            Ok(b) => b,
+            Err(failed) => return host.send(&failed),
+        },
+    };
+    let chart = study.as_ref().map_or(chart_frame, |s| &s.timeframe);
     let info = Rc::new(wire::symbol(
         market.get("symbolInfo").unwrap_or(&JsonValue::Null),
     ));
@@ -487,11 +586,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
     let requests = RequestEnv::new(
         host,
         Chart {
-            ticker: market
-                .get("symbol")
-                .and_then(JsonValue::as_str)
-                .unwrap_or("")
-                .to_string(),
+            ticker: ticker.to_string(),
             timeframe: chart.to_string(),
             info: Rc::clone(&info),
             session: hours.map(str::to_string),
@@ -581,9 +676,11 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
     // The script runs again when a request turns out to need more bars than an
     // earlier one got (`discover` of `web/src/pine-worker.ts`).
     let (state, outcome, anchor) = loop {
-        let bars = window(bars.clone(), requests.chart_bars());
-        let anchor = bars.first().map(|b: &Bar| b.time);
-        let bars = BarData::new(bars);
+        let bars = window(&bars, requests.chart_bars());
+        let anchor = match &study {
+            None => bars.bars.first().map(|b: &Bar| b.time),
+            Some(_) => chart_bars.first().map(|b| b.time),
+        };
         let syminfo = info.quotation(chart, hours);
         if program.calendar {
             let zone = pine_vm::calendar::zone(syminfo.timezone.as_deref().unwrap_or("UTC"));
@@ -633,7 +730,11 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
     let model_started = Instant::now();
     // A plot moved past the last bar (`placeFuturePlots`): the years of the
     // calendar it needs are read as they are met, one that cannot be is empty.
-    let last = state.bars.bars.last().map_or(f64::NAN, |b| b.time);
+    let last = chart_bars.last().map_or(f64::NAN, |b| b.time);
+    let syminfo = pine_vm::SymInfo {
+        timeframe: Rc::from(chart_frame),
+        ..state.syminfo.clone()
+    };
     let next: RefCell<Vec<f64>> = RefCell::new(vec![last]);
     let more_years = Cell::new(false);
     let future = |distance: usize| {
@@ -641,7 +742,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         while next.len() <= distance {
             let time = next[next.len() - 1];
             let after = loop {
-                match pine_std::projection::next_open(&state.syminfo, &state.clock, time) {
+                match pine_std::projection::next_open(&syminfo, &state.clock, time) {
                     Ok(after) => break after,
                     Err(e) => {
                         let year = e.year.expect("a year to read");
@@ -655,10 +756,13 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         }
         next[distance]
     };
+    let aligned = study
+        .as_ref()
+        .map(|s| s.align(&state.plots, &chart_bars, &bars, chart_frame, &future));
     let built = build_model(
         instance_id,
         &program.decl,
-        &state.plots,
+        aligned.as_ref().unwrap_or(&state.plots),
         &state.drawings,
         &future,
         anchor,
@@ -728,14 +832,14 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
 
 /// `calculationWindow().bars` (`web/src/pine-declaration.ts:52-82`): the
 /// last `calc_bars_count` bars, all of them without a count.
-fn window(mut bars: Vec<Bar>, count: f64) -> Vec<Bar> {
+fn window(bars: &BarData, count: f64) -> BarData {
     if count == 0.0 {
-        return bars;
+        return bars.part(0, bars.len());
     }
     let count = count as usize;
-    let first = bars[bars.len().saturating_sub(count)].time;
-    let from = bars.partition_point(|b| b.time < first);
-    bars.split_off(from)
+    let first = bars.bars[bars.len().saturating_sub(count)].time;
+    let from = bars.bars.partition_point(|b| b.time < first);
+    bars.part(from, bars.len())
 }
 
 /// The name a frame variable is traced under: `$argument_k` (and the entry

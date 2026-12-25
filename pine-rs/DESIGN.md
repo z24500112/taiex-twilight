@@ -89,10 +89,10 @@ print its IR in a comparable shape (§3, phase 0).
 - Static mode only: all bars are historical and confirmed, each bar runs once.
   Realtime ticks, `varip` rollback, `updateTail`, `calc_on_every_tick` are
   noted where the design must leave room, and deferred.
-- M2 excludes `request.*` (M3), strategies, libraries (`import`), footprints.
-  A script that uses them is refused by the Rust front end with an
-  "unsupported" status so the host can fall back to the JavaScript engine
-  until the later milestones land.
+- M2 left out `request.*` (M3), drawings and data (M4), strategies (M5),
+  libraries, `indicator(timeframe=)` and footprints (M6). What is still left
+  out is refused with an "unsupported" status, and the host runs the script
+  on the JavaScript engine; §3 lists it by count.
 
 ---
 
@@ -107,7 +107,7 @@ For a v6 script the worker (`web/src/pine-worker.ts`) runs, in this order:
 | 1 | Text rewrite | `pine-seed.ts:51-71` (`lowerPineSeeds`, `pine-worker.ts:155`) | CR LF and CR become LF; `request.seed(...)` is rewritten into `request.security("__PINE_SEED__~…", "1D", …)`. Every later column refers to the rewritten text. |
 | 2 | Parse | PineTS `pineToJS/parser.ts` + parser patches | Already ported: `pine-syntax` (same tree, same errors). PineTS lowers while parsing: range loops, `once`, if-expressions (`ConditionalExpression` with `_stockIfBlock`/`needsIIFE`), loop values (`_stockLoopResult` temporaries). |
 | 3 | `resolvePineBooleans` | `pine-booleans.ts:36` via `pine-worker-build.ts:368-375` | v6 type checks (compile errors) **and runtime rewrites**: else-less bool if → `false`, string `na` branches → `""`, carry-if, bool switch default `false`, object-field guards, tint folding (§1.8, §4). Returns the plot count. |
-| 4 | Link libraries | PineTS `linker.ts` | (M2: no libraries.) |
+| 4 | Link libraries | PineTS `linker.ts` | §1.17: what the script uses of them becomes part of its body. |
 | 5 | `resolvePineOverloads` | `pine-overloads.ts` | Renames overloads `name$overloadN`, rewrites method calls into plain calls, clones untyped functions per call signature (§1.11). |
 | 6 | Validators | `pine-order-types.ts`, `pine-strings-build.ts` (`stockValidatePineStrings`), `pine-study-timeframe.ts`, `pine-request-rules.ts` | Compile errors only; `pine-request-rules.ts:229-240` also tags `x[n]` nodes with `_stockHistoryLimit` (§1.4). |
 | 7 | `analyzeInputs` | PineTS `inputs/analyzeInputs.ts` + `pine-declaration.ts` | Binds `indicator()` arguments in TradingView's positional order, folds `calc_bars_count`/`timeframe`/`timeframe_gaps`. |
@@ -1304,6 +1304,106 @@ label in one with their sizes added, an entry's price ahead of an exit's; sorted
 The report of the strategy (`HF`, the equity's curve) is the page's work and no part of the run. The notification service takes no
 strategies so far (`internal/pinenotify/rule.go`).
 
+### 1.17 Libraries (M6)
+
+PineTS's `pineToJS/linker.ts` and `scanImports`, with this site's checks around them
+(`web/pine-worker-build.ts`). In Rust: `pine-syntax/src/imports.rs`, `pine-sema/src/front/link.rs`; the
+reads in `pine-sema/src/lib.rs` (`libraries`), answered by `pine-host` (`library` read).
+
+#### 1.17.1 Where they come from
+
+1. `import user/Name/version [as alias]`, found by a scan of the tokens alone (`scanImports`), before the
+   script is parsed: `read('library', [user, name, version])` for each, in the order written, then for the
+   imports of each that has come, breadth first. A path is read once in a run, however often it is
+   imported. The site answers with the text, `null`, or 404 「找不到腳本或指定的函式庫版本」.
+2. A read that fails ends the run with the host's text; so does that of a library of a library, also of one
+   nothing uses. `null` ends it as well (`Import "U/None/1" could not be resolved: the import
+   resolver returned no source`), but of a library that a library imports only where it is used: `Library "U/A/1"
+   uses b.g() from "U/None/1", which could not be resolved`.
+3. The version is part of the path: two versions of a library are two libraries. Without `as` the alias is
+   the library's name. Two imports with one alias are an error (`Duplicate import alias "a"`), and so is a
+   library that comes to import itself (`Circular library import: U/A/1 -> U/B/1 -> U/A/1`).
+4. A library of version 5 is refused here (it is translated by other rules: the JavaScript engine takes it).
+
+#### 1.17.2 The order of the checks
+
+The script alone, without its libraries, first (`resolvePineBooleans`): what it says of a call `alias.f(…)`
+is nothing. Then, import by import and depth first, each library: its version, its syntax, that it is one
+(`library()`), the booleans, `str.repeat`, the rules of requests — every error with `Library "path": ` or
+`Failed to parse library "path": ` ahead. Then they are linked, and the overloads, the other checks and
+the inputs run on the whole. The settings (`prepare`) are those of the script *alone* (T232).
+
+#### 1.17.3 Linking
+
+- The names a library declares at its top level (functions, types, enums, variables) get the prefix
+  `user$Name$version$`; a character that no identifier has becomes `_`, and a prefix that is taken gets a
+  number. Methods keep their names: `method m()` of a library is found by its receiver's type as any
+  other; one that is not exported gets the prefix too, unless it is named like a built-in one.
+- From what the script uses, the declarations that those use are followed. Only these go into the script, in
+  the order of the libraries and in each in the order written, where the script's first `import`
+  stands. So a `var` of a library's top level that an exported function reads runs on every bar with the
+  script; a `plot()`, a `label.new()` or a `runtime.error()` there does not come along.
+- Functions, methods, types and enums can be exported; a constant cannot. What an exported function
+  may not do is checked in the library even when nothing calls it: the operand of a `request.security()` in it
+  may not read its parameters; its state, its requests, its drawings and its orders are otherwise those
+  of a function of the script, one per call path (§1.6).
+- A name that is not exported is an error of its own (`Could not find function or function reference "a.g":
+  library "U/A/1" does not export it`); a name of the
+  script that is like one of a library, like the alias or like the library is no conflict: the prefix
+  tells them apart. An alias hides a namespace of the same name (`import … as ta`).
+- `alias.f(…)` is a call without a place (`_loc`): T231.
+- A script that is itself a library (`library()` in the place of `indicator()`) runs: its exports are
+  ordinary functions, its settings are the defaults.
+
+#### 1.17.4 In Rust
+
+`Pos.file` tells the texts apart (0: the script). The checks run on one arena of nodes that holds all of the
+texts (`Tree::add`), so that a site number, a note or a type is of one node; the linker then renames twice by the
+same tables, in the arena and in the syntax tree the lowering reads. A script without a line that imports pays for a
+search of its text. After the linking nothing in the lowering, the dead code, the slices or the analysis of histories
+knows of libraries but for three places: a call without a place, a variable the generator renames, and
+`RequestSite::imported` (T235).
+
+### 1.18 `indicator(timeframe=)` (M6)
+
+`web/src/pine-study-timeframe.ts`; `pine-host/src/study.rs`.
+
+- The timeframe is a constant text (`timeframe 必須是 const string`), `timeframe_gaps` a constant bool, true
+  without one. With another timeframe than the chart's (by its canonical name: `1D` is `D`, the empty text the
+  chart's) the script runs on the bars of that one: `read('bars', [symbol, timeframe, {to, limit: 32000}])`,
+  `to` one millisecond before the last bar of the chart closes. That read precedes the errors of the
+  compilation where the script alone is right (a library that fails comes after it).
+- To the script the declared timeframe is the chart's: `timeframe.*`, `barstate.*`, `last_bar_index`, the
+  requests' "own bars" and `timeframe.main_period`.
+- Then every plot gets a point for each bar of the chart: the value of the last bar of the script that has
+  closed by the time the chart's bar closes. With gaps, and always where the declared timeframe is the shorter, it is
+  shown only on the chart's bar in which that bar closed. An `offset` of the plot's last point is the
+  plot's; `hline()` keeps its points, but those a `fill()` shows past the chart's last bar go behind it.
+- Drawings are not allowed (`indicator() 指定 timeframe 時不可呼叫 label.new()`). The logs keep the times of the bars
+  the script ran on.
+- `strategy(timeframe=)`, whatever the timeframe, is refused here; the JavaScript engine runs it.
+
+### 1.19 `request.footprint()` (M6)
+
+PineTS's `FootprintObject` and `VolumeRowObject` as `web/pine-worker-build.ts` changes them for prices of
+Taiwan; `pine-std/src/footprint.rs`, `pine-request/src/footprint.rs`, `pine-sema/src/footprints.rs`.
+
+- The first call of a run (the chart's, or one on a request's bars) reads the volumes of all its bars:
+  `read('footprints', [symbol, timeframe, {from, to, limit, ticksPerRow}])`; the answer has `{openTime,
+  levels: [{price, buyVolume, sellVolume}]}` for the bars that have any. A read that fails is no error: every bar is na.
+- A pass may ask for one kind of footprint only: the symbol, the timeframe and the three arguments together are
+  its key, on the chart and in all requests; another one ends the script (`The script executes too many
+  request.footprint() function calls.`). Below 0 an argument is an error, 0 or na ticks give na.
+- A level belongs to the row `floor(round(price / mintick) / ticks)`. For `TWSE`, `TWSE_DLY` and `TPEX` the
+  rows are those with a level, their edges worked out from `pricescale` and `minmove`, and an imbalance is
+  *more* than the factor; elsewhere every row between the bar's low and high is there, and the factor itself
+  counts. More than 2,000 rows are na.
+- The point of control is the largest row, the nearest to the middle of those alike; the value area grows
+  from it to the side with more volume, on a tie to the nearer, while it stays within the share + 0.01.
+- `footprint` and `volume_row` are types of objects whose fields a script cannot name. Their functions, called on na, end the
+  script or give `undefined`, depending on what the generator knows of the variable: left to the JavaScript engine when
+  it happens.
+
 ---
 
 ## 2. Proposed Rust architecture
@@ -2219,6 +2319,58 @@ skipped with a reason, and the skip count is reported per phase.
   operand of an argument's `and`/`or` 6, a name with two meanings 6, a global variable assigned in a function 6, a history
   record in a loop's header 4, locals that share their names beside another request 4, a negative `calc_bars_count` beside
   drawings 4; the others three times or less (a count of trades with a format 3).
+### M6: libraries and the rest
+
+- **Done (2026-12-25).** Libraries (§1.17), `indicator(timeframe=)` (§1.18), `request.footprint()` (§1.19), and what was left
+  one by one: the errors of a request that draws (CE10057, CE10061), a request in the condition of a `while`,
+  `switch` and `if` with statements behind a `?:`, `runtime.calculation.mode` in a request's tuple, a computed
+  offset on what is no variable in an argument (`f(barstate.isfirst[n])`), `chart.point.*(…).price`,
+  `aggressor.buy`, `timestamp()` before 1900 in every zone and in one that does not exist (RE10133), a tuple
+  declared in a `switch`, `if` or loop that is a value, an assignment to a field as a value, a built-in variable as
+  a default. Traps T231–T260 (§4.16).
+- Wrong before, right now: T233, T237–T240, T242–T260.
+- **The time to compile.** The checks of what a request asks for (`rules.rs`) follow its operand through variables and
+  functions; a script with a drawing now always goes through them (CE10057). Four things keep that from walking every way
+  there is, of which a script of 185 KB has enough for a minute and a half: `facts_needed` (what a value changes with is
+  asked only where a rule does: a request in a loop, one with `dynamic_requests = false`, in an exported function,
+  or with a `calc_bars_count` that must not change), `returned_facts` (what a function gives, by the facts of its
+  arguments; kept only when nothing it reached was still being read), `memo` and `known` (the same of a variable), as in
+  `pine-request-rules.ts`; and `undrawn`, which the JavaScript has not: the nodes a search for drawings went through
+  without finding one, which no later search has to look at. `tools/bench-compile.mjs` measures it on scripts of 200 KB.
+- Verification: `tools/gen-m6.mjs` (what a library exports × where it is used, one and two layers; every fourth script an earlier
+  generator's with its functions and types moved to libraries), `tools/grid-m6.mjs` (ten families),
+  `tools/gen-rules.mjs` (loops, functions in layers and drawings around requests),
+  `pine-host/tests/m6-cases.txt`. Results in `tools/README.md`.
+- Refused of these: a library of version 5; `f() => alias.x` of a getter and `f() => strategy.position_size` (T86: the
+  JavaScript engine gives the function that reads it, so `f() + 1` is a text); a method on the history of a field that
+  is a footprint (`t.r[1].up_price()`, T236); `strategy(timeframe=)`; a footprint in a request's operand; ticks and seconds
+  (`request.security_lower_tf(…, "1T", …)`: bars that open at one time, another rule for each step of the alignment); a request in
+  the condition of a `while` that is a statement whose arguments change from test to test, call the script's functions or read objects, one for
+  arrays or tuples; `f(x) => g(x).m().field` (T233).
+
+- **What is refused, by count** (2026-12-25, the first reason met in each script). Of the 1,237 scripts of version 6 in
+  `testdata/` 1,236 are taken (1,182 before) and one is not: `request.security_lower_tf(…, "1T", …)`, bars of trades.
+  Two more reasons show on other charts than the daily one: `session.islastbar` on minutes (T145), one script.
+
+  Of 3,200 generated scripts (200 of each of the sixteen generators, seed 777002) 141 (4.4 %) are refused, 9 of the 200 of
+  `gen-m6.mjs`:
+
+  | Reason | Scripts |
+  |---|---|
+  | assigning a built-in series a `switch`, `if` or loop gives (`x := if c ⏎ close …`: the variable holds the series itself) | 22 |
+  | a built-in series in an operator of a function's branch value (T74) | 14 |
+  | a drawing made in a `var` initialiser's block | 8 |
+  | a global variable assigned in a function | 7 |
+  | a history record in a loop's header | 5 |
+  | a value of an unknown type declared `string` | 5 |
+  | an `if` or `switch` with statements inside an expression, but for a branch of a `?:` | 5 |
+  | a call of what is no function here (`t.r[1].m()`, `label.all`'s elements) | 5 |
+  | four times: a function that returns a getter (T86); `str.tostring()` of an unknown value; locals that share their names beside another request | 12 |
+  | three times or less, 32 reasons | 58 |
+
+  All of these run in JavaScript with a value that is not what the script says (a series where a number is meant, the text of a
+  function, `undefined`), or need its exact order of hoisting: each is a trap to copy for a handful of scripts.
+
 ### Phase 9: market scale
 
 - The user's rules that use no `request.*` on every stock and date of a
@@ -2483,7 +2635,7 @@ snippets of each are in `pine-host/tests/phase8-cases.txt`.
 | T153 | **`plot()`'s arguments are bound at run time** like the markers' (T129): an else-less if-expression (`null`) as the series ends the binding, and the title written after it is lost. The options are the first call's, the title every call's: a title that changes starts another plot. `force_overlay` labels come after the others (`__labels_overlay__`). | `da.any`; probes |
 | T154 | **`once` with a condition** is `if (!done) { if (test) { done := true; … } }`: the condition is evaluated on every bar until it holds. | probe |
 | T155 | **A number as `str.tostring`'s format** has no characters to walk: the value is rounded to an integer (`str.tostring(1.6, 2)` is `"2"`), 0 and na give the plain text. | `ju`; type fuzzer |
-| T156 | **Imports come first**: the worker fetches the libraries before it parses the script, so not even a syntax error precedes them. Refused before any check. | type fuzzer |
+| T156 | **Imports come first**: the worker fetches the libraries before it parses the script, so not even a syntax error precedes them (§1.17.1). | type fuzzer |
 | T157 | **`indicator(calc_bars_count = n)`** runs the last n bars only: `bar_index` starts at 0 there, the model's `anchorTime` is the first of them. The setting itself is reported as an input. | `pine-declaration.ts:52-82`; probes |
 | T158 | **`math.random(min, max, seed)`** is Java's 48-bit generator, one per site and path, seeded by the first call, two draws a number, committed once a bar; without a seed `Math.random()` (refused at run time). It is an effect for dead code. `math.round_to_mintick` judges a half on the exact binary value against the tick's decimal text. | `lH`, `oH`, `fH`, `mH`; probes |
 | T159 | **`dividends.future_*`, `earnings.future_*`** look like constants of their namespaces but read the next event (an `events` read). Done in M4 (T206; `DESIGN-M3.md` §M16). | type fuzzer |
@@ -2585,6 +2737,41 @@ snippets are in `pine-host/tests/m5-cases.txt`.
 
 ---
 
+### 4.16 Libraries and the rest (found in M6)
+
+| # | Trap | How found |
+|---|---|---|
+| T231 | **A call through an alias has no place**: the linker makes the callee anew, so a runtime error inside `alias.f(…)` names the function's own line but not the call's, where one of the script's functions names both. `Front::placeless`. Nor has a method of what such a call gives, `alias.f(…).m(…)`, `alias.T.new(…).m(…)`. | probe |
+| T232 | **The settings are the script's alone**: `prepare` looks at the text without its libraries, so a `calc_bars_count`, a timeframe or an input that a library's name would decide is what the script says of itself; a library that does not compile leaves them as they are. The title is in the text. | `prepare` of every tool |
+| T233 | **A function that ends with a field of what a method gives** (`w(x) => make(x).grow(1).q`, `p.copy().q`, also at the end of a branch) keeps the chain as it is written: the methods of a script are no members of its objects, and the first bar that gets there stops with `make(...).grow is not a function`. In a variable, an argument or an operator it works. Refused. | gen-m6 seed 61001 script 240 |
+| T234 | **A request in the condition of a `while` has its operand in the call**, not in a temporary: the pass that clears a slice looks for `const pN = …` and does not find it, so everything ahead of the loop runs on the requested bars, a second `request.footprint()` too; nor is a closed operand taken out (`projectPineRequestCapture` meets it twice, by `arguments` and by `args`). `<`, `<=`, `>`, `>=` in it are JavaScript's own there, which makes a comparison an operand that keeps no state. So of a loop that is a statement, of `v := while …`, of the branches of an `if` and of the `switch` a function returns. In a value that the transformer leaves as a function in place (`v = while …`, a loop anywhere in `v = for …` or `v = switch …`) the request is made ahead of the loop, once, and its slice is cleared as any other. | gen-m6 seed 61001 script 289 |
+| T235 | **A request in a function of a library is marked** (`/\$\d+\$/` in the function's name): it counts in the limit of 40 by its call path, whatever its operand; and with `calc_bars_count`, made on the chart's own bars within a request, it reads the chart's whole history, where a function of the script gets its own window. A method of a library is not marked. | `pine-unused.ts`, probe |
+| T236 | **`t.r[1].up_price()`** of a field `r` that is a row (or a footprint) finds no method on the history of a field and gives `undefined`; with `x = t.r` first, `x[1].up_price()` works. Refused. | probe |
+| T237 | **A request at the end of a function's last `switch`** whose operand reads variables of the function: the `return` is a function in place, and what leads to the request inside it belongs to the slice. Rust gave na before. | corpus, `m6-cases.txt` |
+| T238 | **`barstate.*[k]` and `session.is*[k]` in a block of the script's body** are recorded by the body on every bar (as T188, T215), not when the block runs. Wrong in Rust before. | corpus |
+| T239 | **`T.new(x[1])` as an argument within a function's `return`** is evaluated once, ahead of the `return`, with its history: the double walk of T84 is only of what stays in the `return` itself. Rust read `x[0]` before. | gen-m6 seed 61002 script 89 |
+| T240 | **`p.v := z` as the last statement of an arm** is the arm's value. Before, Rust ended a `switch` with one, and gave an `if` with one an undeclared name. | corpus |
+| T241 | **A candle without a price is left out of the scene**, and with `show_last` it still counts as one. | corpus |
+| T242 | **`x = barstate.isnew[1]` in a function** is `$.init(x, barstate.isnew, 1)`, which ignores the offset of what is no array: the bar's own value. In a `:=`, a `var`, an argument, a `return` or the script's body it is the history. `session.is*` and `syminfo.*` do the same (their history is captured, but not read). Rust read the history before. | grid-m6 `values-barhistory-later` |
+| T243 | **The outputs in a function count though nothing calls it**: `f() => plot(open)` takes the id `#0`, and the script's first plot is `#1`; `plotshape#N` and its like alike. | grid-m6 `limits-itself-plotin` |
+| T244 | **An enum named like a built-in namespace** (`enum order`, `enum position`, `enum display`) is read from that namespace: `k == order.a` is false, `ta.a` an error of its own. A type named `ta`, `math`, `plot` or `Type`, or like a price, stops the script. Refused; a type named `order` or `session` works. | grid-m6 `names`, all 103 names of the context |
+| T245 | **A name alone in a tuple** (`[foo, 1]`, `[h, 1]` with a function `h`) is `$.let.foo`: `undefined`, no error, where anywhere else the sandbox stops the script. Refused. | grid-m6 `values-function-tuple` |
+| T246 | **`(1).m()` of a method of the script** is written `1.m()`: a syntax error of the generated program at a place in *its* text. `(1.5).m()` and `f(1)` work. Refused. | grid-m6 `limits-method-one` |
+| T247 | **A method of another type than its receiver is declared with is not called**: `method m(int x)` on a `float v` (a variable, a parameter or a field with a written type) stays `$.get(v, 0)?.m?.()`, `undefined`. Without a written type (`v = close * 2`) it is called, and an `int` goes to a method of `float`. Refused; Rust called it before. | type-fuzz of gen-m6 seed 63201 script 1070 |
+| T248 | **`close[i[0]]` of a loop's variable** (or any other JavaScript variable) as the whole offset is a record of its own (`$.param(i, 0, 'p1')`): `i`, where `i[0]` as a value is `undefined`; `close[i[1]]` is the one of the pass before. Refused; Rust read `close[0]` before. | type-fuzz of gen-m6 seed 63202 script 1183 |
+| T249 | **The arguments of a method in a function's `return` are walked twice** as those of `T.new(…)` (T84): in `f(a, k) => a.get(k[1])` the index is the current `k`, and `l.set_x1(k[1])` alike, where `z = a.get(k[1])` and `array.get(a, k[1])` read the history. Not in the receiver of another method (`a.slice(k[1], 4).get(0)`), nor at the end of a branch. Rust read the history before. | type-fuzz of gen-m6 seed 63202 script 1405 |
+| T250 | **`str.tostring(x, format)` with an object for the format**, or of an array of the script's objects with one: JavaScript prints `undefined0` and the objects as JSON; refused. | type-fuzz of gen-phase5 seed 63301 script 1079 |
+| T251 | **An array of ints takes a text** (`array.set(a, 0, "x")`, a colour): the check is `Number.isInteger(v) || isNaN(v)`, and `isNaN("x")` holds; an array of floats refuses it. Refused when it happens; Rust gave the error of the others before. | type-fuzz of gen-phase5 seed 63503 script 52 |
+| T252 | **A positional argument behind a named one** in a `request.*`, an `input.*` or a rule of `strategy.risk` goes to the place it has without the named ones (`input.int(title = "x", 5)` is 5; `undefined` in Rust before). Refused; Pine does not allow it. | type-fuzz of gen-m5 seed 63502 script 1974 |
+| T253 | **A name nobody declared, within the argument of a method in a declaration** (`q = a.get(foo + 1)`, `strategy.opentrades.profit(foo - 2)`), is `undefined`; the name alone, or the same call elsewhere, stops the script. Refused. | type-fuzz of gen-m5 seed 63306 |
+| T254 | **`plot()` of a collection or an object** has no number, but with `color = na` the points are blue (`#2962ff`), not na. Refused. | type-fuzz of the corpus seed 63653 |
+| T255 | **An undeclared name like `p10` or `temp_3`** is one the generated program has: no error, another value. Refused. | type-fuzz of gen-phase7 seed 63603 |
+| T256 | **A function nobody calls is checked by the sandbox all the same**: `f(x) => x > 1 ? E.a : E.b[1]` of an enum ends the script (`Undeclared identifier "E"`). Refused where the history of such a member stands. | type-fuzz of the corpus seed 63653 |
+| T257 | **`ta.valuewhen()`, `nz()` and `fixnan()` have the type of their source, or none**: of a source nobody can type (`a.get(0)`, `f(x) => x`) the checks know nothing and let `x and ta.valuewhen(c, a.get(0), 0)` or `not …` pass, where a table would say `series float`. Rust asked the table and ended such a script with a type error. | type-fuzz of gen-m5 seed 63902 script 72 |
+| T258 | **`ta.median()` of a window with `0` and `-0`** gives the one its sorted list has kept: a value that leaves takes away the first equal one, so it depends on every window before. Refused when it happens; Rust sorted anew and could give the other sign. | gen-phase6 seed 63105 scripts 132 and 172 |
+| T259 | **Which function a rule of the requests names**: those that ask are checked first, in the order written, then those that lead there as each pass over the functions finds them (`withRequests` is a `Set`), then the script's body. Of a script with two such errors Rust gave the one of the function written first. | gen-rules seed 64103 scripts 1522, 2058, 2473 |
+| T260 | **An operand is not taken out of the value of a tuple declaration that is a block** (`[a, b] = for …`, `switch`, `if` with statements): the generated program holds the request twice there, and `projectPineRequestCapture` gives up on two (R50 is of `[a, b] = request.security(…)` itself). So what stands ahead runs on the requested bars, and an error there ends the script: `a.set(50, 1)` in `if timeframe.isweekly`. Rust took a closed operand out and gave values. A request in a function that is called there is not concerned. | grid-m6 `ahead`, `while` |
+
 ## 5. Open questions
 
 1. **Loop time-outs.** The JavaScript limit is 500 ms of wall clock per loop
@@ -2624,8 +2811,7 @@ snippets are in `pine-host/tests/m5-cases.txt`.
    `choice` sub-format.
 9. **Compile-error parity.** Must every compile-error text match (it is
    stored and mailed), or only accept/reject? The design assumes full parity.
-10. **Libraries.** Do any of the user's rules `import` libraries? M2 excludes
-    them; if they do, the linker becomes part of M3.
+10. **Libraries.** Settled in M6 (§1.17).
 11. **Discovery passes and request rows** (§1.13): `requests[].rows` sums
     reads from discarded passes; the Rust host must reproduce the passes or
     the counting. To settle in M3.

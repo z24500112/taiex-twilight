@@ -17,6 +17,7 @@ pub mod core;
 pub mod datetime;
 mod eigen;
 pub mod environment;
+pub mod footprint;
 pub mod input;
 pub mod json;
 pub mod map;

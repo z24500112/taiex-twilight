@@ -26,6 +26,10 @@
 // broker's state after every bar (`broker`, `strategy` of engine-oracle.cjs; not
 // for `m5-forms*`, the forms of the calls) are pinned too.
 //
+// A file of libraries (`m6*`): behind a script come its libraries, each after a
+// line `//=== library user/name/version` (libraries.cjs). They are pinned with
+// the case (`libraries`), the script alone is its `source`.
+//
 // Both engines think it is the evening of the last day (`now`).
 import {readFileSync, writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
@@ -35,6 +39,7 @@ const {Oracle} = require('./engine-oracle.cjs')
 const {market, answers} = require('./market.cjs')
 const {events} = require('./events.cjs')
 const {toColumns} = require('./columns.cjs')
+const {splitLibraries} = require('./libraries.cjs')
 const {serverRuntimePath} = require('./server-runtime.cjs')
 
 const files = process.argv.slice(2).filter(a => a !== '--long'), ranges = process.argv.includes('--long')
@@ -56,7 +61,7 @@ const runtime = await serverRuntimePath()
 let pinned = {}
 const answer = (resource, args) => {
   // A window has bars of its own.
-  const window = args[2]?.limit !== undefined ? [args[2].limit, args[2].to] : ranges && args[2] ? [args[2].from ?? '', args[2].to] : []
+  const window = resource === 'footprints' ? [args[2].limit, args[2].to, args[2].ticksPerRow] : args[2]?.limit !== undefined ? [args[2].limit, args[2].to] : ranges && args[2] ? [args[2].from ?? '', args[2].to] : []
   const r = given(resource, args), key = [resource, ...args.slice(0, DATA.includes(resource) ? 4 : 2).filter(a => typeof a === 'string' || typeof a === 'number'), ...window].join(' ')
   pinned[key] = r.error ? r : {value: resource === 'bars' ? toColumns(r.value) : r.value}
   return r
@@ -64,17 +69,19 @@ const answer = (resource, args) => {
 for (const file of files) {
   pinned = {}
   // A worker of its own: it keeps the symbols and the calendar it has read.
-  const worker = () => new Oracle({engine: 'js', runtime, raw: true, strategy: strategies, now}), data = /^m(4b|5)/.test(path.basename(file))
+  const worker = () => new Oracle({engine: 'js', runtime, raw: true, strategy: strategies, now}), data = /^m(4b|5|6)/.test(path.basename(file))
   let js = worker()
   const cases = []
   for (const block of readFileSync(file, 'utf8').replaceAll('\r\n', '\n').split(/^=====\n/m)) {
     const name = /^\/\/ (.*)\n/.exec(block)?.[1] ?? ''
     const body = block.replace(/^\/\/ .*\n/, '')
-    const source = '//@version=6\n' + (/^(indicator|strategy)\(/m.test(body) ? '' : strategies ? 'strategy("t")\n' : 'indicator("t", overlay = true)\n') + body
+    const {source: alone, libraries} = splitLibraries(body)
+    const source = '//@version=6\n' + (/^(indicator|strategy|library)\(/m.test(alone) ? '' : strategies ? 'strategy("t")\n' : 'indicator("t", overlay = true)\n') + body
     const r = await js.run(source, bars, chart.at('1D'), {answer})
     const plots = (r.raw ?? []).filter(p => !p.key.startsWith('__')).map(p => [p.key, p.data.map(d => text(d[1])).join('|')])
-    cases.push({name, source, ...r.error ? {error: r.error} : {plots}, ...r.logs.length ? {logs: r.logs.map(l => l.level + ' ' + l.text)} : {},
-      .../^m[45]/.test(path.basename(file)) && r.model ? {drawings: DRAWN.flatMap(k => (r.model[k] ?? []).map(d => `${k} ${drawn(d)}`))} : r.model?.tables?.length ? {tables: r.model.tables.map(({id, ...t}) => t)} : {},
+    const main = splitLibraries(source).source
+    cases.push({name, source: main, ...libraries.size ? {libraries: Object.fromEntries(libraries)} : {}, ...r.error ? {error: r.error} : {plots}, ...r.logs.length ? {logs: r.logs.map(l => l.level + ' ' + l.text)} : {},
+      .../^m[456]/.test(path.basename(file)) && r.model ? {drawings: DRAWN.flatMap(k => (r.model[k] ?? []).map(d => `${k} ${drawn(d)}`))} : r.model?.tables?.length ? {tables: r.model.tables.map(({id, ...t}) => t)} : {},
       ...r.strategy ? {trades: (r.model.trades ?? []).map(drawn), ...path.basename(file).startsWith('m5-forms') ? {} : {broker: r.strategy.map(drawn)}} : {},
       ...data ? {data: r.reads.filter(([kind]) => DATA.includes(kind)).map(a => a.filter(x => x !== undefined).join(' '))} : {},
       reads: [...new Set(r.reads.filter(([kind]) => kind === 'bars').map(a => JSON.stringify(a)))].sort()})

@@ -27,6 +27,9 @@ pub trait Requests {
     /// The value of a request of company or economic data on the running bar.
     fn data(&self, call: &DataCall<'_>) -> Result<f64, RunError>;
 
+    /// The value of `request.footprint()` on the running bar.
+    fn footprint(&self, call: &DataCall<'_>) -> Result<Value, RunError>;
+
     /// `dividends.future_*`, `earnings.future_*`.
     fn forecast(&self, space: &str, field: &str) -> Result<f64, RunError>;
 

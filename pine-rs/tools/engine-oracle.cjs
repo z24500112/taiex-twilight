@@ -13,7 +13,9 @@
 // `answer` of the run (market.cjs: `answer(resource, args)` gives `{value}` or
 // `{error, status}`), or with the error the browser harness gives for data it
 // does not have. `result.reads` lists them. The Rust host gets bars as columns
-// (columns.cjs) unless `rows` is set.
+// (columns.cjs) unless `rows` is set. The libraries a script imports stand behind
+// it in its text (libraries.cjs): the engines get the script, their `library`
+// reads the rest.
 //
 // raw: the plots as the engine holds them before the model turns them into
 // chart points (DESIGN.md §3, L1 "raw context.plots"): for each key of
@@ -48,6 +50,7 @@
 const path = require('node:path')
 const {startJsEngine, startRustEngine, defaultPreview} = require('./node-engine.cjs')
 const {toColumns} = require('./columns.cjs')
+const {splitLibraries, answerLibrary} = require('./libraries.cjs')
 
 const root = path.resolve(__dirname, '..', '..')
 const defaultRuntime = path.join(root, 'web', 'dist', 'pine-runtime.js')
@@ -225,8 +228,9 @@ class Oracle {
     return job
   }
 
-  #run(source, bars, market, {timeout, instanceId, props, inputs, answer, requestLimit}) {
+  #run(text, bars, market, {timeout, instanceId, props, inputs, answer, requestLimit}) {
     if (this.#revive()) return Promise.resolve({error: this.dead, fatal: true})
+    const {source, libraries} = splitLibraries(text)
     return new Promise(resolve => {
       const result = {model: undefined, error: undefined, raw: undefined, logs: [], code: [], reads: [], ms: 0}
       const started = process.hrtime.bigint()
@@ -267,7 +271,8 @@ class Oracle {
             case 'fatal': result.error = m.message; result.fatal = true; finish(); break
             case 'read':
               result.reads.push([m.resource, ...m.args ?? []])
-              if (answer) this.#answer(m, answer(m.resource, m.args ?? []))
+              if (m.resource === 'library') this.#answer(m, answerLibrary(libraries, m.args))
+              else if (answer) this.#answer(m, answer(m.resource, m.args ?? []))
               else this.#refuseRead(m)
               break
             default: break
@@ -291,18 +296,20 @@ class Oracle {
     this.channel.post({kind: 'data', id: m.id, value: m.resource === 'bars' ? this.#bars(value) : value})
   }
 
-  /** Outside resources (calendars, events, libraries) are not provided. */
+  /** Outside resources (calendars, events) are not provided. */
   #refuseRead(m) {
     this.channel.post({kind: 'data', id: m.id,
       error: '測試行情未提供此外部資源 (' + [m.resource, ...(m.args ?? []).slice(0, 2).map(String)].join(' ') + ')'})
   }
 
   /** Sends `prepare`; resolves to the reply ({value} or {error}). */
-  prepare(source, {timeout = 60_000} = {}) {
+  prepare(text, {timeout = 60_000} = {}) {
+    const {source, libraries} = splitLibraries(text)
     const job = this.queue.then(() => this.#revive() ? {error: this.dead, fatal: true} : new Promise(resolve => {
       const timer = setTimeout(() => { this.pending = undefined; resolve({error: 'timeout'}) }, timeout)
       this.pending = {message: m => {
-        if (m.kind === 'read') this.#refuseRead(m)
+        if (m.kind === 'read' && m.resource === 'library') this.#answer(m, answerLibrary(libraries, m.args))
+        else if (m.kind === 'read') this.#refuseRead(m)
         else if (m.kind === 'reply' || m.kind === 'fatal' || m.kind === 'error') {
           clearTimeout(timer)
           this.pending = undefined

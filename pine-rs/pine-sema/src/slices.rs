@@ -40,15 +40,16 @@ use std::rc::Rc;
 
 use pine_syntax::ast::{self, ExprKind, Pos};
 use pine_vm::ir::{
-    Body, Capture, Expr, Function, Offset, Operand, Plan, Program, RequestOption, RequestPlace,
-    RequestSite, Setting, SliceKind, SlotId, Step, Stmt, StmtKind, TaSource, DYNAMIC_HISTORY,
+    Body, Capture, DataKind, Expr, Function, Offset, Operand, Plan, Program, RequestOption,
+    RequestPlace, RequestSite, Setting, SliceKind, SlotId, Step, Stmt, StmtKind, TaSource,
+    DYNAMIC_HISTORY,
 };
 use pine_vm::object::POINT;
 use pine_vm::{BuiltinSeries, Value};
 
 use crate::cut;
 use crate::dead::{self, Mode};
-use crate::drawings::{draws, is_of_drawing};
+use crate::drawings::draws;
 use crate::fallible::{is_output, Facts};
 use crate::irwalk::{self, Renumber};
 use crate::lower::unsupported;
@@ -78,48 +79,6 @@ impl Default for Options {
 /// The most call paths of one request a program is made for.
 const PATHS: usize = 400;
 
-/// Refuses what the JavaScript engine refuses with a message of its own:
-/// a drawing in the arguments of a request (`drawingCall`, CE10057), looked
-/// for in the whole script, dead code included.
-pub fn check(program: &Program) -> Result<(), CompileError> {
-    if program.requests.is_empty() {
-        return Ok(());
-    }
-    // The names of variables are told apart here (R37).
-    let reach = Reach::of(program, None);
-    let draws = |e: &Expr| match e {
-        Expr::Call { site, .. } | Expr::Method { site, .. } => {
-            is_of_drawing(&program.sites[*site as usize].name)
-        }
-        _ => false,
-    };
-    let mut texts: HashMap<u32, Vec<&Expr>> = HashMap::new();
-    expressions(program, &mut |e| {
-        if let Expr::Request {
-            site,
-            symbol,
-            timeframe,
-            ..
-        } = e
-        {
-            let texts = texts.entry(*site).or_default();
-            texts.extend([&**symbol, &**timeframe]);
-        }
-    });
-    for o in operands(program) {
-        let mut roots = o.roots();
-        roots.extend(texts.get(&o.operand.site).into_iter().flatten());
-        if reach.any(&roots, Scope::Wide, &draws) {
-            return Err(refused(
-                program,
-                o.operand.site,
-                "of a value a drawing makes",
-            ));
-        }
-    }
-    Ok(())
-}
-
 /// A marked function that nothing calls and that is not compiled reads
 /// variables whose statements stay for it (DESIGN.md §4 T174): refused where
 /// one may fail.
@@ -139,7 +98,7 @@ pub fn unseen(program: &Program) -> Result<(), CompileError> {
     }) {
         true => Err(unsupported(
             "a function nothing calls that reads what may fail",
-            Pos { line: 1, column: 1 },
+            Pos::new(1, 1),
         )),
         false => Ok(()),
     }
@@ -174,7 +133,7 @@ pub fn asks_for_data(program: &Program) -> bool {
     let mut found = false;
     expressions(program, &mut |e| {
         found |= match e {
-            Expr::Data { .. } => true,
+            Expr::Data { kind, .. } => *kind != DataKind::Footprint,
             // An account in another currency asks for rates.
             Expr::Call { site, args, .. } => {
                 let site = &program.sites[*site as usize];
@@ -211,10 +170,10 @@ fn expressions<'a>(program: &'a Program, f: &mut dyn FnMut(&'a Expr)) {
 fn refused(program: &Program, site: u32, what: &str) -> CompileError {
     unsupported(
         format!("request.security() {what}"),
-        Pos {
-            line: program.requests[site as usize].line,
-            column: program.requests[site as usize].column,
-        },
+        Pos::new(
+            program.requests[site as usize].line,
+            program.requests[site as usize].column,
+        ),
     )
 }
 
@@ -347,6 +306,16 @@ pub fn build(
     }
     number(program);
     let everywhere = everywhere(program, words)?;
+    if let Some(site) = everywhere
+        .iter()
+        .find(|s| program.requests[**s as usize].tested)
+    {
+        return Err(refused(
+            program,
+            *site,
+            "in the condition of a loop, evaluated on the chart",
+        ));
+    }
     // The chart: the operands go, except those that write a collection.
     let mut chart = program.clone();
     let runs = |site: u32| everywhere.contains(&site);
@@ -424,7 +393,7 @@ pub fn build(
 /// function is lowered once per signature of argument types, the JavaScript
 /// engine compiles it once.
 fn number(program: &mut Program) {
-    let key = |r: &RequestSite| (r.line, r.column, r.instance);
+    let key = |r: &RequestSite| (r.file, r.line, r.column, r.instance);
     let keys: Vec<_> = program.requests.iter().map(key).collect();
     for (r, k) in program.requests.iter_mut().zip(&keys) {
         r.id = keys.iter().position(|o| o == k).expect("its own") as u32;
@@ -818,7 +787,13 @@ impl Compiler<'_> {
             Some(time) => Cut::Alone(self.alone(time)),
             None => {
                 let (out, moved) = self.sliced(site, path)?;
-                match self.projected(&out, found, moved)? {
+                self.tested(&out, site)?;
+                let tested = self.program.requests[site as usize].tested;
+                let projected = match tested {
+                    true => None,
+                    false => self.projected(&out, found, moved)?,
+                };
+                match projected {
                     Some(projected) => Cut::Alone(self.alone(projected)),
                     None => Cut::Script {
                         nests: self.nests(&out, found)?,
@@ -830,6 +805,43 @@ impl Compiler<'_> {
         let cut = Rc::new(cut);
         self.cuts.borrow_mut().insert(key, Rc::clone(&cut));
         Ok(cut)
+    }
+
+    /// The operand of a request in the condition of a `while` stands ahead of
+    /// the loop: refused where its slice keeps that loop.
+    fn tested(&self, slice: &Program, site: u32) -> Result<(), CompileError> {
+        if !self.program.requests[site as usize].tested {
+            return Ok(());
+        }
+        let mut kept = false;
+        let mut within = |s: &Stmt| {
+            if let StmtKind::While { test, .. } = &s.kind {
+                irwalk::expr(test, &mut |e| {
+                    kept |=
+                        matches!(e, Expr::Request { site: s, .. } if self.id(*s) == self.id(site));
+                });
+            }
+        };
+        // Of the functions those that something calls.
+        let (mut called, mut next) = (HashSet::new(), vec![&slice.main]);
+        while let Some(body) = next.pop() {
+            statements(body, &mut within);
+            irwalk::body(body, &mut |e| {
+                if let Expr::CallUser { func, .. } = e {
+                    if called.insert(*func) {
+                        next.push(&slice.functions[*func as usize].body);
+                    }
+                }
+            });
+        }
+        match kept {
+            true => Err(refused(
+                self.program,
+                site,
+                "in the condition of a loop that it needs",
+            )),
+            false => Ok(()),
+        }
     }
 
     fn alone(&self, mut program: Program) -> Rc<Program> {
@@ -844,10 +856,15 @@ impl Compiler<'_> {
         let mut out = self.copy();
         let straight = cut::straighten(&mut out, site, path)?;
         let written: Vec<u32> = straight.copies.iter().map(|(f, _)| *f).collect();
-        let marked = dead::marked(&out, straight.line);
-        dead::remove_dead_code(&mut out, Mode::Slice, &self.twins(site), &written, &marked);
+        // An operand that no temporary holds is not found by what clears the
+        // slices (§4 T234): all that is ahead of the loop runs.
+        if !self.program.requests[site as usize].tested {
+            let marked = dead::marked(&out, straight.line);
+            dead::remove_dead_code(&mut out, Mode::Slice, &self.twins(site), &written, &marked);
+        }
         cut::separate(&mut out, &straight.copies);
-        Ok((out, straight.moved))
+        // Nor is an operand taken out that is there twice (§4 T260).
+        Ok((out, straight.moved && !straight.twice))
     }
 
     /// Whether the slice of a request makes the other requests in it.
@@ -1274,7 +1291,8 @@ impl Compiler<'_> {
     /// whose value and whose functions use only their own variables, the
     /// built-ins and the candles.
     ///
-    /// `moved`: the slice is more than the beginning of the script's body.
+    /// `moved`: the slice is more than the beginning of the script's body, and
+    /// has the operand once.
     fn projected(
         &self,
         slice: &Program,
@@ -2173,7 +2191,17 @@ impl<'a> Reach<'a> {
                     let controls = [&[&l.iterable][..], around].concat();
                     self.local(l.value, &[], &controls);
                 }
-                StmtKind::SetField { object, value, .. } => self.inside(object, value, around),
+                StmtKind::SetField {
+                    object,
+                    value,
+                    into,
+                    ..
+                } => {
+                    self.inside(object, value, around);
+                    if let Some(local) = into {
+                        self.local(*local, &[object, value], around);
+                    }
+                }
                 _ => {}
             }
             let depth = around.len();
@@ -2462,7 +2490,10 @@ fn targets<'a>(
             | StmtKind::InitVarThunk { slot, .. }
             | StmtKind::Set { slot, .. }
             | StmtKind::Destroy { slot } => slots.push(*slot),
-            StmtKind::SetLocal { local, .. } => locals.push(*local),
+            StmtKind::SetLocal { local, .. }
+            | StmtKind::SetField {
+                into: Some(local), ..
+            } => locals.push(*local),
             StmtKind::For(l) => locals.push(l.counter),
             StmtKind::ForIn(l) => locals.extend(l.index.iter().chain([&l.value])),
             _ => {}

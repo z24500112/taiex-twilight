@@ -17,6 +17,20 @@
 pub struct Pos {
     pub line: u32,
     pub column: i32,
+    /// The text it is in: 0 the script, then the libraries it imports. The
+    /// messages do not name it.
+    pub file: u16,
+}
+
+impl Pos {
+    /// A position in the script itself.
+    pub fn new(line: u32, column: i32) -> Pos {
+        Pos {
+            line,
+            column,
+            file: 0,
+        }
+    }
 }
 
 impl std::fmt::Display for Pos {
