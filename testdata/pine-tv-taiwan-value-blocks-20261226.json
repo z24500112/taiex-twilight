@@ -621,6 +621,16 @@
     4,
     2
    ]
+  },
+  {
+   "name": "chain-na",
+   "source": "//@version=6\nindicator(\"chain-na\", overlay=true)\nx = if bar_index % 3 == 0\n    close\nelse if bar_index % 3 == 1\n    q = close * 2\n    q\nvar int bad = 0\nvar int seen = 0\nif bar_index % 3 == 2\n    seen += 1\n    if not na(x)\n        bad += 1\ny = if bar_index % 4 == 0\n    close\nelse if bar_index % 4 == 1\n    open\nelse if bar_index % 4 == 2\n    q = close * 2\n    q\nvar int bad2 = 0\nif bar_index % 4 == 3 and nz(y, -1) != -1\n    bad2 += 1\nc = if bar_index % 3 == 0\n    color.red\nelse if bar_index % 3 == 1\n    q = color.blue\n    q\nvar int bad3 = 0\nif bar_index % 3 == 2 and not na(c)\n    bad3 += 1\nplot(seen > 0 ? 1 : 0)\nplot(bad)\nplot(bad2)\nplot(bad3)\n",
+   "last": [
+    1,
+    0,
+    0,
+    0
+   ]
   }
  ],
  "cases": [

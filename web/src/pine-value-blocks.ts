@@ -148,7 +148,7 @@ export function lowerPineValueBlocks(ast:Node) {
             const {_stockCarryIf:_,...kept}=declarator
             return [{...node,kind:'var',declarations:[{...kept,init:missing(init)}]},...written(init,to,missing(init),true)]
           }
-          if(isIf(init)&&!init.needsIIFE&&!some(init,n=>n!==init&&(n.type==='SwitchExpression'||n.type==='AssignmentExpression'||isLoop(n)))){complete(init);return [node]}
+          if(isIf(init)&&!init.needsIIFE&&!some(init,n=>n!==init&&(n.needsIIFE||n.type==='SwitchExpression'||n.type==='AssignmentExpression'||isLoop(n)))){complete(init);return [node]}
           return [{...node,declarations:[{...declarator,init:missing(init)}]},...written(init,to,isLoop(init)?undefined:null)]
         }
         const names:string[]=target.elements.map((name:Node|null)=>name?.name??fresh('part'))
