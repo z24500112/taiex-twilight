@@ -782,30 +782,9 @@ impl<'p> Vm<'p> {
                     self.store_mut(*slot).init(value);
                 }
                 StmtKind::InitVar { slot, value } => {
-                    let value = self.eval(value)?;
-                    self.store_mut(*slot).init_var(value);
-                }
-                StmtKind::InitVarThunk { slot, value } => {
-                    // `$.initVar(x, () => label.new(...))`: the drawing is
-                    // made on the first execution only.
                     if !self.store(*slot).created() {
                         let value = self.eval(value)?;
                         self.store_mut(*slot).init_var(value);
-                    }
-                }
-                StmtKind::InitVarLoop { slot, value } => {
-                    let store = self.store(*slot);
-                    if !store.created() || store.pending {
-                        let result = self.eval(value)?;
-                        let store = self.store_mut(*slot);
-                        match result {
-                            Value::Tuple(items) => store
-                                .resolve_pending(items.first().cloned().unwrap_or(Value::Undef)),
-                            _ => {
-                                store.init_var(Value::NA);
-                                store.pending = true;
-                            }
-                        }
                     }
                 }
                 StmtKind::Set { slot, value } => {
@@ -830,7 +809,6 @@ impl<'p> Vm<'p> {
                         self.locals[*local as usize] = v;
                     }
                 }
-                StmtKind::Destroy { slot } => self.store_mut(*slot).destroy(),
                 StmtKind::Expr(expr) => {
                     self.eval(expr)?;
                 }
@@ -852,6 +830,9 @@ impl<'p> Vm<'p> {
                 }
                 StmtKind::For(f) => {
                     let mut i = self.eval(&f.from)?;
+                    // The end may name the counter (`for i = 0 to i`).
+                    let counter = f.counter as usize;
+                    self.locals[counter] = i.clone();
                     let to = self.eval(&f.to)?;
                     let up = ops::native_compare(BinOp::Le, &i, &to);
                     let step = match &f.step {
@@ -873,7 +854,6 @@ impl<'p> Vm<'p> {
                             break;
                         }
                         self.check_loop(&deadline)?;
-                        self.locals[f.counter as usize] = i.clone();
                         match self.exec(&f.body)? {
                             Flow::Break => break,
                             Flow::Return(v) => return Ok(Flow::Return(v)),
@@ -889,6 +869,7 @@ impl<'p> Vm<'p> {
                             (None, true) => Value::Num(i.to_number() + 1.0),
                             (None, false) => Value::Num(i.to_number() - 1.0),
                         };
+                        self.locals[counter] = i.clone();
                     }
                     self.check_loop(&deadline)?;
                 }
@@ -1244,11 +1225,6 @@ impl<'p> Vm<'p> {
                 let b = self.eval(right)?;
                 Value::Bool(ops::native_compare(*op, &a, &b))
             }
-            Expr::StrictEq { left, right } => {
-                let a = self.eval(left)?;
-                let b = self.eval(right)?;
-                Value::Bool(a.strict_eq(&b))
-            }
             Expr::Logical { and, left, right } => {
                 let a = self.eval(left)?;
                 if a.truthy() != *and {
@@ -1289,10 +1265,6 @@ impl<'p> Vm<'p> {
                 }
                 value
             }
-            Expr::Block(body) => match self.exec(body)? {
-                Flow::Return(v) => v,
-                _ => Value::Undef,
-            },
             Expr::New { udt, args } => self.new_object(*udt, args)?,
             Expr::Field {
                 object,
@@ -1395,16 +1367,6 @@ impl<'p> Vm<'p> {
                 }
                 _ => Value::Undef,
             },
-            Expr::AssignLocal { local, value } => {
-                let v = self.eval(value)?;
-                self.locals[*local as usize] = v.clone();
-                v
-            }
-            Expr::SetSlot { slot, value } => {
-                let v = self.eval(value)?;
-                self.store_mut(*slot).set(v);
-                Value::Undef
-            }
             Expr::Ta {
                 f,
                 site,

@@ -12,7 +12,6 @@
 //!
 //! What stands ahead of it in each of those blocks runs as written.
 
-use std::cell::Cell;
 use std::collections::HashMap;
 use std::rc::Rc;
 
@@ -67,17 +66,12 @@ enum Left {
     Whole,
     /// Only the call: the expression evaluates it lazily.
     Only(Expr),
-    /// The statements of an IIFE that lead there.
-    Inside(Vec<Stmt>),
 }
 
 /// What [`straighten`] made of a program.
 pub struct Straight {
     /// Anything but the end of the script's body was left out.
     pub moved: bool,
-    /// The request stands in a value that is a block, of a tuple declaration
-    /// (`[a, b] = for …`): the generated program holds that twice.
-    pub twice: bool,
     /// The functions on the way: as written, and the copy that leads on.
     pub copies: Vec<(u32, u32)>,
     /// The line of the last statement left of the script's body.
@@ -114,14 +108,9 @@ pub fn straighten(
     let mut goal = Goal::Request(site);
     let mut next: Option<Turn> = None;
     let mut copies = Vec::with_capacity(path.len());
-    let twice = Cell::new(false);
     for (k, f) in functions.iter().enumerate().rev() {
         let mut copy: Function = program.functions[*f].clone();
-        let lead = Lead {
-            goal,
-            names: &program.local_names,
-            twice: &twice,
-        };
+        let lead = Lead { goal };
         lead.body(&mut copy.body)?;
         if let Some(turn) = &mut next {
             irwalk::renumber_body(&mut copy.body, turn);
@@ -142,11 +131,7 @@ pub fn straighten(
         next = Some(Turn(path[k], index));
     }
     let mut main = std::mem::take(&mut program.main);
-    let lead = Lead {
-        goal,
-        names: &program.local_names,
-        twice: &twice,
-    };
+    let lead = Lead { goal };
     let holds = |s: &&Stmt| lead.goal.within_stmt(s);
     let line = main.stmts.iter().find(holds).map_or(0, |s| s.line);
     let moved = lead.body(&mut main)?;
@@ -156,7 +141,6 @@ pub fn straighten(
     program.main = main;
     Ok(Straight {
         moved: moved || !path.is_empty(),
-        twice: twice.get(),
         copies,
         line,
     })
@@ -270,7 +254,7 @@ impl Renumber for Fresh<'_> {
             Expr::Temp(temp)
             | Expr::RecordRead { temp, .. }
             | Expr::Request { operand: temp, .. } => self.temp(temp),
-            Expr::Local(local) | Expr::AssignLocal { local, .. } => self.local(local),
+            Expr::Local(local) => self.local(local),
             _ => {}
         }
     }
@@ -286,11 +270,8 @@ impl Renumber for Slots {
     }
 }
 
-struct Lead<'a> {
+struct Lead {
     goal: Goal,
-    names: &'a [Rc<str>],
-    /// See [`Straight::twice`].
-    twice: &'a Cell<bool>,
 }
 
 fn nothing(prelude: Vec<Step>, line: u32) -> Stmt {
@@ -301,35 +282,24 @@ fn nothing(prelude: Vec<Step>, line: u32) -> Stmt {
     }
 }
 
-impl Lead<'_> {
-    /// `tuple`: the block that leads to the goal is a tuple declaration's value.
-    fn held_twice(&self, tuple: bool) {
-        if tuple && matches!(self.goal, Goal::Request(_)) {
-            self.twice.set(true);
-        }
-    }
-
+impl Lead {
     /// Cuts a body behind the goal. Gives whether more than its end went.
     fn body(&self, b: &mut Body) -> Result<bool, CompileError> {
-        let (stmts, moved) = self.list(std::mem::take(&mut b.stmts), false)?;
+        let (stmts, moved) = self.list(std::mem::take(&mut b.stmts))?;
         b.stmts = stmts;
         Ok(moved)
     }
 
     /// `straight`: the statements ahead of the one that holds the goal, and
-    /// what is left of that. In an IIFE those that return belong to another
-    /// branch.
-    fn list(&self, stmts: Vec<Stmt>, iife: bool) -> Result<(Vec<Stmt>, bool), CompileError> {
+    /// what is left of that.
+    fn list(&self, stmts: Vec<Stmt>) -> Result<(Vec<Stmt>, bool), CompileError> {
         let mut out: Vec<Stmt> = Vec::with_capacity(stmts.len());
         for s in stmts {
             if self.goal.within_stmt(&s) {
                 let moved = self.statement(s, &mut out)?;
                 return Ok((out, moved));
             }
-            match iife && returns(&s) {
-                true => out.push(nothing(s.prelude, s.line)),
-                false => out.push(s),
-            }
+            out.push(s);
         }
         unreachable!("a list without the goal")
     }
@@ -354,11 +324,6 @@ impl Lead<'_> {
             return Ok(match inside {
                 Left::Whole => tuple,
                 Left::Only(_) => true,
-                Left::Inside(stmts) => {
-                    self.held_twice(tuple);
-                    out.extend(stmts);
-                    true
-                }
             });
         }
         let only = |e: &Expr| {
@@ -382,19 +347,8 @@ impl Lead<'_> {
                 return Ok(true);
             }
             StmtKind::If {
-                test,
-                then,
-                otherwise,
+                then, otherwise, ..
             } => {
-                // The discriminant of a `switch`: nothing compares with it.
-                if let Expr::StrictEq { left, .. } = &test {
-                    if let (Expr::Local(d), Some(last)) = (&**left, out.last_mut()) {
-                        let set = |k: &StmtKind| matches!(k, StmtKind::SetLocal { local, .. } if local == d);
-                        if self.names[*d as usize].is_empty() && set(&last.kind) {
-                            *last = nothing(std::mem::take(&mut last.prelude), last.line);
-                        }
-                    }
-                }
                 let mut in_then = false;
                 irwalk::body(&then, &mut |e| in_then |= self.goal.is(e));
                 match (in_then, otherwise) {
@@ -444,12 +398,6 @@ impl Lead<'_> {
             }
             StmtKind::While { body, .. } => (Vec::new(), body, true),
             StmtKind::Return(ref e) => {
-                // `return (() => { switch … })()`: what leads there inside.
-                if let Left::Inside(stmts) = self.value(e)? {
-                    out.push(nothing(prelude, line));
-                    out.extend(stmts);
-                    return Ok(true);
-                }
                 let kind = only(e);
                 out.push(Stmt {
                     prelude,
@@ -477,12 +425,6 @@ impl Lead<'_> {
                         });
                         Ok(true)
                     }
-                    Left::Inside(stmts) => {
-                        self.held_twice(tuple);
-                        out.push(nothing(whole.prelude, line));
-                        out.extend(stmts);
-                        Ok(true)
-                    }
                 };
             }
         };
@@ -494,7 +436,7 @@ impl Lead<'_> {
                 line,
             });
         }
-        let (mut inner, _) = self.list(inner.stmts, false)?;
+        let (mut inner, _) = self.list(inner.stmts)?;
         if looped {
             without_jumps(&mut inner);
         }
@@ -563,10 +505,6 @@ impl Lead<'_> {
                 });
             }
             let next = match at {
-                Expr::Block(b) => {
-                    let (stmts, _) = self.list(b.stmts.clone(), true)?;
-                    return Ok(Left::Inside(stmts));
-                }
                 Expr::Cond {
                     test,
                     then,
@@ -588,29 +526,17 @@ impl Lead<'_> {
                 },
                 at => {
                     let mut part = None;
-                    irwalk::children(
-                        at,
-                        &mut |c| {
-                            if part.is_none() && self.goal.within(c) {
-                                part = Some(c);
-                            }
-                        },
-                        &mut |_| {},
-                    );
+                    irwalk::children(at, &mut |c| {
+                        if part.is_none() && self.goal.within(c) {
+                            part = Some(c);
+                        }
+                    });
                     part.expect("a part with the goal")
                 }
             };
             at = next;
         }
     }
-}
-
-/// Whether a statement returns from the IIFE it stands in.
-fn returns(s: &Stmt) -> bool {
-    matches!(s.kind, StmtKind::Return(_))
-        || irwalk::blocks(s)
-            .into_iter()
-            .any(|b| b.stmts.iter().any(returns))
 }
 
 /// `withoutJumps`: the `break`s and `continue`s of a loop whose body runs once.

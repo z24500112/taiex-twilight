@@ -46,6 +46,9 @@ pub(crate) struct Udts {
     pub infos: Vec<UdtInfo>,
     /// Per type, per field: the name and its static type.
     pub fields: Vec<Vec<(String, Ty)>>,
+    /// Per type, per field: a default that is no constant (`float x = close`),
+    /// as `T.new()` reads it.
+    pub defaults: Vec<Vec<Option<Expr>>>,
     /// Enums by name.
     pub enums: HashMap<String, EnumInfo>,
 }
@@ -84,6 +87,7 @@ impl Default for Udts {
             by_name: known.map(|(n, id)| (n.to_string(), id)).into(),
             infos: vec![point, closed("footprint"), closed("volume_row")],
             fields: vec![typed.collect(), Vec::new(), Vec::new()],
+            defaults: vec![Vec::new(); 3],
             enums: HashMap::new(),
         }
     }
@@ -110,12 +114,21 @@ impl Udts {
     }
 }
 
+/// What gives a collection's element, or another collection of them.
+const HELD: &[&str] = &[
+    "get", "first", "last", "pop", "shift", "remove", "max", "min", "slice", "concat", "copy",
+    "keys", "values", "row", "col",
+];
+
 impl Lowering {
     /// The element type a collection is made of (`array.new<T>()`).
     pub(crate) fn element_type(&self, name: &str) -> Option<pine_std::Elem> {
         match self.udts.by_name.get(name.trim()) {
             Some(&id) => Some(pine_std::Elem::Udt(id)),
-            None => pine_std::Elem::from_name(name.trim()),
+            None => match self.udts.enums.get(name.trim()) {
+                Some((id, _, _)) => Some(pine_std::Elem::Enum(*id)),
+                None => pine_std::Elem::from_name(name.trim()),
+            },
         }
     }
 
@@ -160,7 +173,7 @@ impl Lowering {
             return Some(Ty::Matrix(e));
         }
         if let Some((k, v)) = generic("map").and_then(|g| g.split_once(',')) {
-            if let (Some(k), Some(v)) = (pine_std::Elem::from_name(k.trim()), object(v)) {
+            if let (Some(k), Some(v)) = (self.element_type(k), self.element_type(v)) {
                 return Some(Ty::Map(k, v));
             }
         }
@@ -172,6 +185,7 @@ impl Lowering {
         &mut self,
         t: &ast::TypeDef,
         stmt: &ast::Stmt,
+        body: &mut pine_vm::ir::Body,
     ) -> Result<(), CompileError> {
         let pos = t.name.pos;
         if self.scopes.len() != 1 || self.funcs.current.is_some() {
@@ -194,24 +208,26 @@ impl Lowering {
         let mut names: Vec<Rc<str>> = Vec::new();
         let mut fields = Vec::new();
         let mut typed = Vec::new();
+        let mut defaults = Vec::new();
         for f in &t.fields {
             let fname = &f.name.text;
             if names.iter().any(|n| &**n == fname.as_str()) {
                 return Err(unsupported("a field declared twice", f.name.pos));
             }
-            let default =
-                match &f.default {
-                    None => None,
-                    Some(d) => Some(constant(d).or_else(|| self.enum_default(d)).ok_or_else(
-                        || unsupported("a field default that is not a constant", d.pos),
-                    )?),
-                };
+            let given = f.default.as_ref();
+            let default = given.and_then(|d| constant(d).or_else(|| self.enum_default(d)));
+            let read = match given.filter(|_| default.is_none()) {
+                Some(d) => Some((self.default_read(d, stmt, body)?, d.pos)),
+                None => None,
+            };
             let ty = match &f.ty {
                 Some(text) => self.annotation_ty(text).ok_or_else(|| {
                     unsupported(format!("a field of type \"{text}\""), f.name.pos)
                 })?,
-                None => match &default {
-                    Some((_, ty)) if *ty != Ty::Na => *ty,
+                None => match (&default, &read) {
+                    (Some((_, ty)), _) if *ty != Ty::Na => *ty,
+                    // `inferFieldType`: anything that is no literal.
+                    (_, Some(((_, Ty::Int | Ty::Float), _))) => Ty::Float,
                     _ => return Err(unsupported("a field without a type", f.name.pos)),
                 },
             };
@@ -228,6 +244,15 @@ impl Lowering {
                 varip: f.varip,
             });
             typed.push((fname.clone(), ty));
+            defaults.push(match read {
+                Some(((_, given), pos)) if !fits(ty, given) => {
+                    return Err(unsupported(
+                        format!("a {} default for a {} field", given.name(), ty.name()),
+                        pos,
+                    ))
+                }
+                read => read.map(|((e, _), _)| e),
+            });
         }
         let id = self.udts.infos.len() as u32;
         self.udts.infos.push(UdtInfo {
@@ -236,8 +261,42 @@ impl Lowering {
             fields,
         });
         self.udts.fields.push(typed);
+        self.udts.defaults.push(defaults);
         self.udts.by_name.insert(name.clone(), id);
         Ok(())
+    }
+
+    /// What a field without a value is given where the default is a built-in
+    /// value, and its type: the value at the type's declaration on that bar.
+    fn default_read(
+        &mut self,
+        d: &ast::Expr,
+        stmt: &ast::Stmt,
+        body: &mut pine_vm::ir::Body,
+    ) -> Result<(Expr, Ty), CompileError> {
+        let start = self.prelude.len();
+        let (value, ty) = self.expr(d, Cx::STATEMENT)?;
+        let plain = |e: &Expr| {
+            matches!(
+                e,
+                Expr::Const(_)
+                    | Expr::Named { .. }
+                    | Expr::Env(_)
+                    | Expr::BarState(_)
+                    | Expr::Series { .. }
+            )
+        };
+        let simple = match &value {
+            Expr::Unary { arg, .. } => plain(arg),
+            value => plain(value),
+        };
+        if simple && self.prelude.len() == start {
+            return Ok((value, ty));
+        }
+        let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Let);
+        self.finish(StmtKind::Init { slot, value }, stmt.line, body);
+        let offset = Offset::Const(0.0);
+        Ok((Expr::Read { slot, offset }, ty))
     }
 
     /// `enum E` at the top level: `$.let.glb1_E = $.init(..., {m: title})`
@@ -305,7 +364,10 @@ impl Lowering {
     /// `E.m`: the member's title, read from the enum's object
     /// (`$.get($.let.glb1_E, 0).m`).
     pub(crate) fn enum_member(&self, e: &ast::Expr) -> Option<Result<(Expr, Ty), CompileError>> {
-        let ExprKind::Member { object, property } = &e.kind else {
+        let ExprKind::Member {
+            object, property, ..
+        } = &e.kind
+        else {
             return None;
         };
         let ExprKind::Ident { name, .. } = &object.pinets_node().kind else {
@@ -345,7 +407,9 @@ impl Lowering {
                 ExprKind::Ident { .. } => self.udt_of(object),
                 _ => None,
             },
-            ExprKind::Member { object, property } => {
+            ExprKind::Member {
+                object, property, ..
+            } => {
                 let owner = self.udt_of(object)?;
                 match self.udts.field(owner, property)?.1 {
                     Ty::Udt(id) => Some(id),
@@ -369,7 +433,9 @@ impl Lowering {
                 let held = |e: &ast::Expr| match &e.pinets_node().kind {
                     ExprKind::Ident { name, .. } => Some(self.lookup(name)?.ty()),
                     // A collection in a field: `o.items.get(0)`.
-                    ExprKind::Member { object, property } => {
+                    ExprKind::Member {
+                        object, property, ..
+                    } => {
                         let owner = self.udt_of(object)?;
                         Some(self.udts.field(owner, property)?.1)
                     }
@@ -385,7 +451,10 @@ impl Lowering {
                     Ty::Map(_, pine_std::Elem::Udt(id)) => Some(id),
                     _ => None,
                 };
-                if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
+                if let ExprKind::Member {
+                    object, property, ..
+                } = &callee.pinets_node().kind
+                {
                     if ELEMENT.contains(&property.as_str()) {
                         if let Some(id) = elem_of(object) {
                             return Some(id);
@@ -441,22 +510,6 @@ impl Lowering {
             .field(udt, property)
             .ok_or_else(|| unsupported(format!("the field \"{property}\""), pos))?;
         let guard = self.guarded(object);
-        // Inside a `param` record's expression the history `q[1]` of
-        // `q[1].f` stays bare JavaScript (§4 T97).
-        if self.bare_fields
-            && chain_root(object).is_some_and(|r| matches!(r.kind, ExprKind::Index { .. }))
-        {
-            let object = self.bare_object(object)?;
-            return Ok((
-                Expr::Field {
-                    object: Box::new(object),
-                    udt,
-                    field,
-                    guard,
-                },
-                ty,
-            ));
-        }
         let (o, _) = self.expr(object, cx)?;
         Ok((
             Expr::Field {
@@ -482,7 +535,9 @@ impl Lowering {
             ExprKind::Ident { name, .. } => {
                 self.funcs.declared(name) || self.funcs.overloads.contains_key(name)
             }
-            ExprKind::Member { object, property } => {
+            ExprKind::Member {
+                object, property, ..
+            } => {
                 let made = property == "new"
                     && matches!(&object.pinets_node().kind, ExprKind::Ident { name, .. }
                         if self.lookup(name).is_none() && self.udts.by_name.contains_key(name));
@@ -494,39 +549,42 @@ impl Lowering {
                 let point = points
                     && callee_name(object).as_deref() == Some("chart.point")
                     && !self.hides("chart");
-                made || copied || point || self.funcs.is_method(property)
+                // `make().items.get(0)`, `make().items.copy()`.
+                // `array.from(…).get(0)`, `a.slice(0, 2).get(0)`.
+                let held = HELD.contains(&property.as_str())
+                    && (self.is_made(object)
+                        || self.is_collections(object)
+                        || matches!(object.pinets_node().kind, ExprKind::Call { .. })
+                            && self.gives_collection(object));
+                made || copied || point || held || self.funcs.is_method(property)
             }
             _ => false,
         }
     }
 
-    /// `f().q.v` as an argument itself is `na.param($.call(f, …).q)` and then
-    /// `na.param($.call(f, …).q.v)`: the call runs twice, `a.pop()` takes two
-    /// (§4 T198). Refused where that could be told.
-    pub(crate) fn runs_once(&self, argument: &ast::Expr) -> Result<(), CompileError> {
-        let node = argument.pinets_node();
-        let ExprKind::Member { object, .. } = &node.kind else {
-            return Ok(());
-        };
-        if !matches!(object.pinets_node().kind, ExprKind::Member { .. }) {
-            return Ok(());
-        }
-        let Some(ExprKind::Call { callee, .. }) = chain_root(object).map(|r| &r.kind) else {
-            return Ok(());
-        };
-        let pure = match &callee.pinets_node().kind {
-            ExprKind::Member { property, .. } => {
-                let reads = ["get", "first", "last", "max", "min", "new", "copy"];
-                reads.contains(&property.as_str()) && !self.funcs.is_method(property)
-            }
+    /// The namespace of the functions of arrays, maps or matrices.
+    fn is_collections(&self, e: &ast::Expr) -> bool {
+        matches!(&e.pinets_node().kind, ExprKind::Ident { name, .. }
+            if matches!(name.as_str(), "array" | "map" | "matrix") && !self.hides(name))
+    }
+
+    /// A built-in call that gives a collection or one of its elements, or the variable
+    /// that holds one.
+    fn gives_collection(&self, e: &ast::Expr) -> bool {
+        match &e.pinets_node().kind {
+            ExprKind::Ident { name, .. } => self
+                .lookup(name)
+                .is_some_and(|b| matches!(b.ty(), Ty::Array(_) | Ty::Map(..) | Ty::Matrix(_))),
+            ExprKind::Call { callee, .. } => match &callee.pinets_node().kind {
+                ExprKind::Member {
+                    object, property, ..
+                } => {
+                    self.is_collections(object)
+                        || HELD.contains(&property.as_str()) && self.gives_collection(object)
+                }
+                _ => false,
+            },
             _ => false,
-        };
-        match pure {
-            true => Ok(()),
-            false => Err(unsupported(
-                "a field of a field of a call as an argument",
-                node.pos,
-            )),
         }
     }
 
@@ -553,74 +611,6 @@ impl Lowering {
             guard,
         };
         Ok((read, ty))
-    }
-
-    /// An object the transformer leaves as bare JavaScript (§4 T97, T143):
-    /// `q[1]`, `a.get(0)`, `T.new(1)` (or a field of one) whose field is a
-    /// function's whole returned value; `q[1]` whose field is read inside a
-    /// `param` record or is assigned. The variables it names are undeclared
-    /// for the sandbox and a computed offset is a computed member; a
-    /// parameter is its series object, whose `[k]` is `undefined`.
-    pub(crate) fn bare_object(&mut self, e: &ast::Expr) -> Result<Expr, CompileError> {
-        if let Some(message) = self.bare_error(e)? {
-            self.sandbox_error(message);
-            return Ok(Expr::Const(Value::Undef));
-        }
-        if let ExprKind::Index { object, .. } = &e.pinets_node().kind {
-            if matches!(object.pinets_node().kind, ExprKind::Ident { .. }) {
-                return Ok(Expr::Const(Value::Undef));
-            }
-        }
-        Err(unsupported("an object left as bare JavaScript", e.pos))
-    }
-
-    /// What the sandbox says of a bare expression, in the order it walks.
-    pub(crate) fn bare_error(&self, e: &ast::Expr) -> Result<Option<String>, CompileError> {
-        let node = e.pinets_node();
-        match &node.kind {
-            ExprKind::Index { object, index } => {
-                if !matches!(index.pinets_node().kind, ExprKind::Number { .. }) {
-                    return Ok(Some("dynamic computed member access is not allowed".into()));
-                }
-                self.bare_error(object)
-            }
-            ExprKind::Member { object, .. } => self.bare_error(object),
-            ExprKind::Call { callee, args, .. } => {
-                if let Some(error) = self.bare_error(callee)? {
-                    return Ok(Some(error));
-                }
-                for a in args {
-                    if let Some(error) = self.bare_error(&a.value)? {
-                        return Ok(Some(error));
-                    }
-                }
-                Ok(None)
-            }
-            ExprKind::Ident { name, .. } => {
-                let stored = match self.lookup(name) {
-                    Some(Binding::Slot { slot, .. }) => !self.is_parameter(*slot),
-                    Some(Binding::Local { .. }) => false,
-                    None => {
-                        self.udts.by_name.contains_key(name) || self.udts.enums.contains_key(name)
-                    }
-                };
-                if !stored {
-                    return Ok(None);
-                }
-                if self.front.javascript.contains(name.as_str()) {
-                    return Err(unsupported(
-                        format!("\"{name}\", also a JavaScript name, in a bare object"),
-                        node.pos,
-                    ));
-                }
-                Ok(Some(format!("Undeclared identifier \"{name}\"")))
-            }
-            ExprKind::Number { .. }
-            | ExprKind::String { .. }
-            | ExprKind::Bool(_)
-            | ExprKind::Color { .. } => Ok(None),
-            _ => Err(unsupported("this expression in a bare object", node.pos)),
-        }
     }
 
     /// `obj.f[k]` (§4 T22): a `var` object's field is recorded every bar
@@ -773,7 +763,6 @@ impl Lowering {
         let fields = self.udts.fields[udt as usize].clone();
         let mut seen = vec![false; fields.len()];
         let mut lowered = Vec::with_capacity(args.len());
-        let once = std::mem::take(&mut self.in_thunk);
         let mut positional = true;
         for (i, a) in args.iter().enumerate() {
             let k = match &a.name {
@@ -801,18 +790,7 @@ impl Lowering {
                 return Err(unsupported("a field given twice", a.start));
             }
             seen[k] = true;
-            self.no_lost_local(std::slice::from_ref(a))?;
-            self.no_bare_series(&a.value)?;
-            let (v, ty) = self.in_a_return(|me| {
-                let made = match once {
-                    true => me.factory_thunk(&a.value)?,
-                    false => None,
-                };
-                match made {
-                    Some(made) => Ok(made),
-                    None => me.expr(&crate::reassoc::reassociate(&a.value), cx),
-                }
-            })?;
+            let (v, ty) = self.expr(&crate::reassoc::reassociate(&a.value), cx)?;
             if !fits(fields[k].1, ty) {
                 return Err(unsupported(
                     format!("a {} value for a {} field", ty.name(), fields[k].1.name()),
@@ -822,18 +800,8 @@ impl Lowering {
             lowered.push((k as u32, v));
         }
         let _ = pos;
-        if once {
-            // The other arguments on every bar, the drawings on the first in
-            // the order of the fields (`for(let o in r.__def__)`).
-            for (_, v) in &mut lowered {
-                let drawing = matches!(v, Expr::Call { site, .. }
-                    if crate::drawings::is_factory(&self.sites[*site as usize].name));
-                if !drawing && !matches!(v, Expr::Const(_) | Expr::Temp(_)) {
-                    let e = std::mem::replace(v, Expr::Const(Value::Undef));
-                    *v = Expr::Temp(self.temp(e, 0));
-                }
-            }
-            lowered.sort_by_key(|(k, _)| *k);
+        for (k, read) in self.udts.defaults[udt as usize].iter().enumerate() {
+            lowered.extend(read.clone().filter(|_| !seen[k]).map(|e| (k as u32, e)));
         }
         Ok((Expr::New { udt, args: lowered }, Ty::Udt(udt)))
     }
@@ -866,23 +834,8 @@ impl Lowering {
             }
         }
         let guard = self.guarded(object);
-        let o = if chain_root(object).is_some() {
-            self.bare_object(object)?
-        } else {
-            self.expr(object, Cx::STATEMENT)?.0
-        };
-        self.no_bare_series(&assign.value)?;
-        let rhs = self.value(
-            &crate::reassoc::reassociate(&assign.value),
-            Cx::STATEMENT,
-            false,
-        )?;
-        if rhs.raw {
-            return Err(unsupported(
-                "assigning a built-in series returned by a switch, if or loop",
-                assign.value.pos,
-            ));
-        }
+        let o = self.expr(object, Cx::STATEMENT)?.0;
+        let (value, vty) = self.expr(&crate::reassoc::reassociate(&assign.value), Cx::STATEMENT)?;
         let op = match assign.op {
             AssignOp::Reassign => None,
             AssignOp::Add => Some(BinOp::Add),
@@ -893,8 +846,8 @@ impl Lowering {
             AssignOp::Eq => return Err(unsupported("`=` on a field", pos)),
         };
         let ty = match op {
-            None => rhs.ty,
-            Some(bin) => crate::lower::arithmetic_type(bin, fty, rhs.ty),
+            None => vty,
+            Some(bin) => crate::lower::arithmetic_type(bin, fty, vty),
         };
         if !fits(fty, ty) {
             return Err(unsupported(
@@ -906,7 +859,7 @@ impl Lowering {
             object: o,
             udt,
             field,
-            value: rhs.expr,
+            value,
             guard,
             op,
             into: None,
@@ -928,6 +881,13 @@ pub(crate) fn chain_root(e: &ast::Expr) -> Option<&ast::Expr> {
         e = object.pinets_node();
     }
     matches!(e.kind, ExprKind::Index { .. } | ExprKind::Call { .. }).then_some(e)
+}
+
+/// `stockUnnamedField`: a field of what a call gives (`T.new(x).v`,
+/// `a.get(0).p.price`).
+pub(crate) fn unnamed_field(e: &ast::Expr) -> bool {
+    matches!(e.pinets_node().kind, ExprKind::Member { .. })
+        && chain_root(e).is_some_and(|r| matches!(r.kind, ExprKind::Call { .. }))
 }
 
 /// A constant field default: a literal (a negative number too), a colour
@@ -1005,14 +965,12 @@ pub(crate) fn js_object_names(stmts: &[ast::Stmt]) -> std::collections::HashSet<
         }
         match &e.pinets_node().kind {
             ExprKind::Call { callee, .. } => match &callee.pinets_node().kind {
-                ExprKind::Member { object, property }
-                    if property == "new" || property == "copy" =>
-                {
-                    match &object.pinets_node().kind {
-                        ExprKind::Ident { name, .. } if types.contains(name) => Some(name.clone()),
-                        _ => None,
-                    }
-                }
+                ExprKind::Member {
+                    object, property, ..
+                } if property == "new" || property == "copy" => match &object.pinets_node().kind {
+                    ExprKind::Ident { name, .. } if types.contains(name) => Some(name.clone()),
+                    _ => None,
+                },
                 ExprKind::Ident { name, .. } => {
                     let last = functions.get(name)?.as_ref()?;
                     wp(last, types, functions, depth + 1)

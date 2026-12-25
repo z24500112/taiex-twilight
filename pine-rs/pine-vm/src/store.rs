@@ -26,9 +26,6 @@ pub struct Store {
     /// ran at least once. Before that, `$.get($.let.x, n)` is `undefined`
     /// and `$.set` does nothing.
     created: bool,
-    /// `var x = <loop>` without a value yet (`stockLoopPending`,
-    /// `web/pine-execution-build.ts:614-636`).
-    pub pending: bool,
     /// `Series.beforeStart`: NaN, or `false` once a v6 boolean was stored by
     /// `$.init`/`$.initVar` (`PTS/Context.class.ts:695-744`).
     before_start: Value,
@@ -46,7 +43,6 @@ pub struct Store {
 #[derive(Debug, Clone)]
 pub struct Kept {
     created: bool,
-    pending: bool,
     value: Value,
 }
 
@@ -56,7 +52,6 @@ impl Store {
         let full = history == FULL_HISTORY;
         Store {
             created: false,
-            pending: false,
             before_start: Value::NA,
             len: 0,
             ring: vec![Value::Undef; if full { 1 } else { history as usize + 1 }],
@@ -134,28 +129,11 @@ impl Store {
         }
     }
 
-    /// `stockInitLoopResult` with a value: a pending slot takes the value
-    /// and the `beforeStart` of a fresh series holding it.
-    pub fn resolve_pending(&mut self, value: Value) {
-        if !self.created {
-            self.create(value);
-        } else {
-            self.before_start = if matches!(value, Value::Bool(_)) {
-                Value::Bool(false)
-            } else {
-                Value::NA
-            };
-            self.ring[self.head] = value;
-        }
-        self.pending = false;
-    }
-
     /// `$.set(slot, value)`: overwrites the current value of an existing
-    /// series (no rounding in v6); clears a pending loop initialiser.
+    /// series (no rounding in v6).
     pub fn set(&mut self, value: Value) {
         if self.created {
             self.ring[self.head] = value;
-            self.pending = false;
         }
     }
 
@@ -175,10 +153,9 @@ impl Store {
         }
     }
 
-    /// `$.var.x = undefined` (`var x = <if-expression with statements>`).
-    pub fn destroy(&mut self) {
+    /// No series at all, as before its declaration ran.
+    fn destroy(&mut self) {
         self.created = false;
-        self.pending = false;
         self.len = 0;
     }
 
@@ -186,7 +163,6 @@ impl Store {
     pub fn keep(&self) -> Kept {
         Kept {
             created: self.created,
-            pending: self.pending,
             value: self.ring[self.head].clone(),
         }
     }
@@ -196,7 +172,6 @@ impl Store {
     pub fn put_back(&mut self, kept: Option<&Kept>) {
         match kept {
             Some(kept) if kept.created => {
-                self.pending = kept.pending;
                 if !matches!(kept.value, Value::Undef) {
                     self.ring[self.head] = kept.value.clone();
                 }

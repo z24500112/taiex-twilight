@@ -200,8 +200,48 @@
    }
   },
   "bars TWSE:2330 2D": {
-   "error": "不支援的週期 2D",
-   "status": 422
+   "value": {
+    "count": 13,
+    "columns": {
+     "time": "AABosLq4eUIAAOh7X7l5QgAAaEcEunlCAABo3k27eUIAAOip8rt5QgAAaAzhvXlCAADo14W+eUIAAOhuz795QgAAaDp0wHlCAABo0b3BeUIAAOicYsJ5QgAAaGgHw3lCAABo/1DEeUI=",
+     "closeTime": "AAD+Pxy5eUIAAH4Lwbl5QgAAfqIKu3lCAAD+ba+7eUIAAH45VLx5QgAA/ptCvnlCAAD+Moy/eUIAAH7+MMB5QgAA/snVwHlCAAD+YB/CeUIAAH4sxMJ5QgAAfsMNxHlCAAD+jrLEeUI=",
+     "open": "AAAAAAAAWUDsUbgehYtYQM3MzMzMnFhAKVyPwvUIWUDXo3A9CqdYQJqZmZmZCVlAH4XrUbhOWUBI4XoUrvdYQFK4HoXr8VhAH4XrUbjuWEDXo3A9CudYQAAAAAAAUFhAmpmZmZlJWEA=",
+     "high": "SOF6FK4HWUAfhetRuN5YQBSuR+F6RFlAj8L1KFwPWUAAAAAAACBZQMP1KFyPcllASOF6FK5nWUDD9ShcjzJZQIXrUbgeJVlA4XoUrkchWUDNzMzMzPxYQJqZmZmZWVhAexSuR+GKWEA=",
+     "low": "16NwPQp3WECPwvUoXG9YQJqZmZmZmVhAw/UoXI+iWEAfhetRuI5YQBSuR+F69FhAj8L1KFzvWEAUrkfhetRYQDMzMzMzw1hAXI/C9SjMWECPwvUoXE9YQEjhehSu51dAMzMzMzMTWEA=",
+     "close": "PQrXo3CNWEAfhetRuJ5YQClcj8L1CFlAZmZmZmamWECkcD0K1wNZQFyPwvUoTFlA7FG4HoX7WEAUrkfhevRYQOxRuB6F61hAexSuR+HqWEDD9Shcj1JYQClcj8L1SFhAXI/C9SgsWEA=",
+     "volume": "AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh/AAAAAIDD10AAAAAAAAD4fwAAAAAAAPh/AAAAAAAA+H8AAAAAAAD4fwAAAABgGuhAAAAAAAAv1UAAAAAAYOzmQAAAAACAnOVAAAAAAAAA+H8="
+    }
+   }
+  },
+  "bars TWSE:2330 2W": {
+   "value": {
+    "count": 3,
+    "columns": {
+     "time": "AABosLq4eUIAAGgM4b15QgAAaNG9wXlC",
+     "closeTime": "AAB+OVS8eUIAAP7J1cB5QgAAflpXxXlC",
+     "open": "AAAAAAAAWUCamZmZmQlZQB+F61G47lhA",
+     "high": "FK5H4XpEWUDD9Shcj3JZQOF6FK5HIVlA",
+     "low": "j8L1KFxvWEAzMzMzM8NYQEjhehSu51dA",
+     "close": "pHA9CtcDWUDsUbgehetYQFyPwvUoLFhA",
+     "volume": "AAAAAAAA+H8AAAAAAAD4fwAAAAAAAPh/"
+    },
+    "forming": "AAAB"
+   }
+  },
+  "bars TWSE:2330 3M": {
+   "value": {
+    "count": 1,
+    "columns": {
+     "time": "AABosLq4eUI=",
+     "closeTime": "AAD+dJLReUI=",
+     "open": "AAAAAAAAWUA=",
+     "high": "w/UoXI9yWUA=",
+     "low": "SOF6FK7nV0A=",
+     "close": "XI/C9SgsWEA=",
+     "volume": "AAAAAAAA+H8="
+    },
+    "forming": "AQ=="
+   }
   },
   "bars TWSE:2330 1W": {
    "value": {
@@ -280,9 +320,20 @@
    "error": "找不到商品",
    "status": 404
   },
-  "bars TWSE:2330 2W": {
-   "error": "不支援的週期 2W",
-   "status": 422
+  "bars TWSE:2317 12M": {
+   "value": {
+    "count": 1,
+    "columns": {
+     "time": "AABosLq4eUI=",
+     "closeTime": "AAD+dJLReUI=",
+     "open": "exSuR+H6aEA=",
+     "high": "XI/C9ShkaUA=",
+     "low": "16NwPQp/Z0A=",
+     "close": "CtejcD3iZ0A=",
+     "volume": "AAAAAPiOIUE="
+    },
+    "forming": "AQ=="
+   }
   },
   "bars TWSE:9999 60": {
    "error": "找不到商品",
@@ -4172,9 +4223,24 @@
   {
    "name": "review: h08 multi days, weeks, months",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\na = request.security(syminfo.tickerid, \"2D\", close)\nb = request.security(syminfo.tickerid, \"2W\", ta.cum(1), lookahead = barmerge.lookahead_on)\nc = request.security(syminfo.tickerid, \"3M\", close, lookahead = barmerge.lookahead_on)\nplot(a)\nplot(b)\nplot(c)\n",
-   "error": "不支援的週期 2D",
+   "plots": [
+    [
+     "#0",
+     "99.93|99.93|99.82|99.82|99.68|99.67|99.67|97.29|97.29|97.14|97.14|96.69"
+    ],
+    [
+     "#1",
+     "2|2|2|2|2|3|3|3|3|3|3|3"
+    ],
+    [
+     "#2",
+     "96.69|96.69|96.69|96.69|96.69|96.69|96.69|96.69|96.69|96.69|96.69|96.69"
+    ]
+   ],
    "reads": [
-    "[\"bars\",\"TWSE:2330\",\"2D\",{\"to\":1770787500000}]"
+    "[\"bars\",\"TWSE:2330\",\"2D\",{\"to\":1770787500000}]",
+    "[\"bars\",\"TWSE:2330\",\"2W\",{\"to\":1770787500000}]",
+    "[\"bars\",\"TWSE:2330\",\"3M\",{\"to\":1770787500000}]"
    ]
   },
   {
@@ -4727,7 +4793,7 @@
     ],
     [
      "#1",
-     "-1|-1|-1|-1|-1|-1|-1|-1|-1|-1|-1|-1"
+     "-1|0|-1|-1|1|1|-1|-1|-1|-1|-1|-1"
     ]
    ],
    "reads": [
@@ -4922,17 +4988,42 @@
   {
    "name": "review: k06 two weeks and three months with lookahead",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\nb = request.security(syminfo.tickerid, \"2W\", ta.cum(1), lookahead = barmerge.lookahead_on)\nc = request.security(syminfo.tickerid, \"3M\", close, lookahead = barmerge.lookahead_on)\nplot(b)\nplot(c)\n",
-   "error": "不支援的週期 2W",
+   "plots": [
+    [
+     "#0",
+     "2|2|2|2|2|3|3|3|3|3|3|3"
+    ],
+    [
+     "#1",
+     "96.69|96.69|96.69|96.69|96.69|96.69|96.69|96.69|96.69|96.69|96.69|96.69"
+    ]
+   ],
    "reads": [
-    "[\"bars\",\"TWSE:2330\",\"2W\",{\"to\":1770787500000}]"
+    "[\"bars\",\"TWSE:2330\",\"2W\",{\"to\":1770787500000}]",
+    "[\"bars\",\"TWSE:2330\",\"3M\",{\"to\":1770787500000}]"
    ]
   },
   {
    "name": "review: k07 two weeks and three months without",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\nb = request.security(syminfo.tickerid, \"2W\", ta.cum(1))\nc = request.security(syminfo.tickerid, \"3M\", close)\nd = request.security(\"TWSE:2317\", \"12M\", close, lookahead = barmerge.lookahead_on)\nplot(b)\nplot(c)\nplot(d)\n",
-   "error": "不支援的週期 2W",
+   "plots": [
+    [
+     "#0",
+     "1|1|1|1|2|2|2|2|2|2|2|2"
+    ],
+    [
+     "#1",
+     "NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN"
+    ],
+    [
+     "#2",
+     "191.07|191.07|191.07|191.07|191.07|191.07|191.07|191.07|191.07|191.07|191.07|191.07"
+    ]
+   ],
    "reads": [
-    "[\"bars\",\"TWSE:2330\",\"2W\",{\"to\":1770787500000}]"
+    "[\"bars\",\"TWSE:2317\",\"12M\",{\"to\":1770787500000}]",
+    "[\"bars\",\"TWSE:2330\",\"2W\",{\"to\":1770787500000}]",
+    "[\"bars\",\"TWSE:2330\",\"3M\",{\"to\":1770787500000}]"
    ]
   },
   {

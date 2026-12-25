@@ -33,12 +33,14 @@ export function scopeTail(script) {
   let k = 0
   const forIn = pad => {
     const name = `zw${k}`, over = () => pick(['array.from(1, 2)', 'array.from(1.5, bar_index)', 'array.from(close, open, 3)']), second = chance(0.7), kept = chance(0.3)
+    // The second loop has a name of its own: in JavaScript two loops share the
+    // variable they both declare (DESIGN.md §4 T171).
     // Both a `var` or both plain: the traces name `$.var.x` and `$.let.x` alike.
-    const loop = () => out.push(`${pad}for ${pick([`zx${k}`, `[zi${k}, zx${k}]`])} in ${over()}`, ...kept
+    const loop = name => out.push(`${pad}for ${pick([`zx${k}`, `[zi${k}, zx${k}]`])} in ${over()}`, ...kept
       ? [`${pad}    var ${name} = ${number()}`, `${pad}    ${name} += zx${k}`] : [`${pad}    ${name} = ${number()} * zx${k}`, ...chance(0.3) ? [`${pad}    if ${test()}`, `${pad}        ${name} := ${name} + 1`] : []], `${pad}    zs${k} += nz(${name}${pick(['[1]', '[1]', '', '[2]'])})`)
     out.push(`${pad}zs${k} = 0.0`)
-    loop()
-    if (second) loop()
+    loop(name)
+    if (second) loop(`${name}b`)
     return `zs${k}`
   }
   for (let i = 1 + Math.floor(r() * 3); i > 0; i--) {

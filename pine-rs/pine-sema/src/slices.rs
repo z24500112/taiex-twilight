@@ -199,15 +199,6 @@ impl<'a> Found<'a> {
     }
 }
 
-/// The IIFEs in a statement's own expressions, not those within them.
-fn iifes(s: &Stmt) -> Vec<&Body> {
-    let mut out = Vec::new();
-    let mut find = |e| irwalk::expr_parts(e, &mut |_| {}, &mut |b| out.push(b));
-    irwalk::step_roots(&s.prelude, &mut find);
-    irwalk::own(s).into_iter().for_each(&mut find);
-    out
-}
-
 /// What decides whether the blocks of a statement run (`control`): of a loop
 /// its header, which reads the counter.
 fn conditions(s: &Stmt) -> Vec<&Expr> {
@@ -216,21 +207,6 @@ fn conditions(s: &Stmt) -> Vec<&Expr> {
         out.push(&l.read);
     }
     out
-}
-
-/// An arm of a `switch` over a value: the local that holds that value, and
-/// the statement for what is another one.
-fn compared(s: &Stmt) -> Option<(u32, Option<&Stmt>)> {
-    let StmtKind::If {
-        test: Expr::StrictEq { left, .. },
-        otherwise,
-        ..
-    } = &s.kind
-    else {
-        return None;
-    };
-    let Expr::Local(d) = **left else { return None };
-    Some((d, otherwise.as_ref().and_then(|o| o.stmts.first())))
 }
 
 fn operands(program: &Program) -> Vec<Found<'_>> {
@@ -255,24 +231,14 @@ fn operands(program: &Program) -> Vec<Found<'_>> {
             }
         }
 
-        fn body(&mut self, b: &'a Body, top: Option<usize>, iife: bool) {
+        fn body(&mut self, b: &'a Body, top: Option<usize>) {
             for (statement, s) in b.stmts.iter().enumerate() {
                 let top = top.unwrap_or(statement);
                 self.steps(&s.prelude, top, &[]);
-                for b in iifes(s) {
-                    self.body(b, Some(top), true);
-                }
                 let around = self.around.len();
                 self.around.extend(conditions(s));
-                // Every arm of a `switch` over a value counts for each
-                // (`control`); an `if` for its own branches only.
-                let mut rest = Some(s);
-                while let Some((d, o)) = rest.filter(|_| iife).and_then(compared) {
-                    rest = o.filter(|s| compared(s).is_some_and(|(e, _)| e == d));
-                    self.around.extend(rest.into_iter().flat_map(irwalk::own));
-                }
                 for b in irwalk::blocks(s) {
-                    self.body(b, Some(top), iife);
+                    self.body(b, Some(top));
                 }
                 self.around.truncate(around);
             }
@@ -283,10 +249,10 @@ fn operands(program: &Program) -> Vec<Found<'_>> {
         around: Vec::new(),
         out: Vec::new(),
     };
-    search.body(&program.main, None, false);
+    search.body(&program.main, None);
     for (i, f) in program.functions.iter().enumerate() {
         search.function = Some(i);
-        search.body(&f.body, None, false);
+        search.body(&f.body, None);
     }
     search.out
 }
@@ -495,7 +461,9 @@ pub fn words(body: &[ast::Stmt]) -> HashSet<String> {
     walk::expressions(body, &mut |e| match &e.kind {
         // A constant or a value of a namespace; the fields of objects and the
         // functions that are called are found where they stand.
-        ExprKind::Member { object, property } if !called.contains(&(e as *const ast::Expr)) => {
+        ExprKind::Member {
+            object, property, ..
+        } if !called.contains(&(e as *const ast::Expr)) => {
             if let ExprKind::Ident { name, .. } = &object.pinets_node().kind {
                 if NAMESPACES.contains(&name.as_str()) {
                     out.insert(property.clone());
@@ -516,7 +484,9 @@ pub fn words(body: &[ast::Stmt]) -> HashSet<String> {
                 }
                 // The names of a drawing's method are written too
                 // (`l.set_x1({x: 5})`), not those of a method of the script.
-                ExprKind::Member { object, property } => match &object.pinets_node().kind {
+                ExprKind::Member {
+                    object, property, ..
+                } => match &object.pinets_node().kind {
                     ExprKind::Ident { name, .. } if NAMESPACES.contains(&name.as_str()) => true,
                     _ => property != "new" && own(property).is_some(),
                 },
@@ -863,8 +833,7 @@ impl Compiler<'_> {
             dead::remove_dead_code(&mut out, Mode::Slice, &self.twins(site), &written, &marked);
         }
         cut::separate(&mut out, &straight.copies);
-        // Nor is an operand taken out that is there twice (§4 T260).
-        Ok((out, straight.moved && !straight.twice))
+        Ok((out, straight.moved))
     }
 
     /// Whether the slice of a request makes the other requests in it.
@@ -882,7 +851,14 @@ impl Compiler<'_> {
         }
         let mut roots = found.roots();
         roots.extend(&found.around);
-        let request = |e: &Expr| matches!(e, Expr::Request { .. } | Expr::Leftover);
+        // `var v = while … request …`: the loop sets the flag of the `if` it stands
+        // in, which does not make its own request one that the slice needs.
+        let tested = self.program.requests[site as usize].tested;
+        let request = |e: &Expr| match e {
+            Expr::Request { site: s, .. } => !tested || self.id(*s) != self.id(site),
+            Expr::Leftover => true,
+            _ => false,
+        };
         // The JavaScript engine follows names (R40).
         let nests = self.reach.any(&roots, Scope::Controls, &request);
         if nests != self.reach.any(&roots, Scope::Wide, &request) {
@@ -1261,7 +1237,7 @@ impl Compiler<'_> {
             loop {
                 let before = out.clone();
                 let facts = Facts::of(&before);
-                dead::drop_infallible(out, &|e| facts.fails(e) || writes(e));
+                dead::drop_infallible(out, &|e| facts.fails(e));
                 if !discard_results(out) {
                     break;
                 }
@@ -1414,11 +1390,11 @@ impl Compiler<'_> {
     }
 }
 
-/// The statements of a body, nested ones and those of IIFEs included.
+/// The statements of a body, nested ones included.
 fn statements<'a>(b: &'a Body, f: &mut dyn FnMut(&'a Stmt)) {
     for s in &b.stmts {
         f(s);
-        for b in irwalk::blocks(s).into_iter().chain(iifes(s)) {
+        for b in irwalk::blocks(s) {
             statements(b, f);
         }
     }
@@ -1429,10 +1405,7 @@ fn written(s: &Stmt) -> Option<SlotId> {
     match &s.kind {
         StmtKind::Init { slot, .. }
         | StmtKind::InitVar { slot, .. }
-        | StmtKind::InitVarLoop { slot, .. }
-        | StmtKind::InitVarThunk { slot, .. }
-        | StmtKind::Set { slot, .. }
-        | StmtKind::Destroy { slot } => Some(*slot),
+        | StmtKind::Set { slot, .. } => Some(*slot),
         _ => None,
     }
 }
@@ -1440,10 +1413,9 @@ fn written(s: &Stmt) -> Option<SlotId> {
 /// The slots an expression itself (not its parts) names.
 fn slots_of(e: &Expr, f: &mut dyn FnMut(SlotId)) {
     match e {
-        Expr::Read { slot, .. }
-        | Expr::RecordRead { slot, .. }
-        | Expr::Record { slot, .. }
-        | Expr::SetSlot { slot, .. } => f(*slot),
+        Expr::Read { slot, .. } | Expr::RecordRead { slot, .. } | Expr::Record { slot, .. } => {
+            f(*slot)
+        }
         Expr::Ta { args, .. } => {
             for a in args {
                 if let TaSource::Slot(slot) | TaSource::Record { slot, .. } = &a.source {
@@ -1511,12 +1483,7 @@ fn calls_closed(p: &Program, e: &Expr, tree: bool) -> bool {
             closed &= !tree
                 || !matches!(
                     s.kind,
-                    StmtKind::Init { .. }
-                        | StmtKind::InitVar { .. }
-                        | StmtKind::InitVarLoop { .. }
-                        | StmtKind::InitVarThunk { .. }
-                        | StmtKind::Set { .. }
-                        | StmtKind::Destroy { .. }
+                    StmtKind::Init { .. } | StmtKind::InitVar { .. } | StmtKind::Set { .. }
                 );
             for step in &s.prelude {
                 match step {
@@ -1618,7 +1585,7 @@ fn calls_numeric(p: &Program, e: &Expr) -> bool {
 
 /// `time` and its like where they are the whole element of a tuple a function
 /// returns, `[$.get(time, 0), …]`: the only place that names the object itself
-/// (T149). In an IIFE's tuple it is `time.__value` as elsewhere.
+/// (T149).
 fn returned_helpers(b: &Body, out: &mut HashSet<*const Expr>) {
     for s in &b.stmts {
         if let StmtKind::Return(Expr::Tuple(items)) = &s.kind {
@@ -1982,39 +1949,6 @@ impl Renumber for Own<'_> {
     }
 }
 
-/// Whether a part of an expression writes a variable: an IIFE's statements,
-/// a switch arm's returned assignment.
-fn writes(e: &Expr) -> bool {
-    fn body(b: &Body) -> bool {
-        b.stmts.iter().any(|s| {
-            matches!(
-                s.kind,
-                StmtKind::Init { .. }
-                    | StmtKind::InitVar { .. }
-                    | StmtKind::InitVarThunk { .. }
-                    | StmtKind::InitVarLoop { .. }
-                    | StmtKind::Set { .. }
-                    | StmtKind::Destroy { .. }
-            ) || s.prelude.iter().any(|p| match p {
-                Step::Temp { expr, .. } | Step::Record { expr, .. } | Step::Capture { expr } => {
-                    writes(expr)
-                }
-                Step::Operand(_) => true,
-            }) || irwalk::own(s).into_iter().any(writes)
-                || irwalk::blocks(s).into_iter().any(body)
-        })
-    }
-    let mut found = false;
-    irwalk::expr_parts(
-        e,
-        &mut |x| found = found || matches!(x, Expr::SetSlot { .. }),
-        &mut |_| {},
-    );
-    let mut blocks = Vec::new();
-    irwalk::expr_parts(e, &mut |_| {}, &mut |b| blocks.push(b));
-    found || blocks.into_iter().any(body)
-}
-
 // ---------------------------------------------------------------------
 // What an expression reaches.
 
@@ -2164,17 +2098,13 @@ impl<'a> Reach<'a> {
                 self.expr(e, around);
             }
             match &s.kind {
-                StmtKind::Init { slot, value }
-                | StmtKind::InitVar { slot, value }
-                | StmtKind::InitVarLoop { slot, value }
-                | StmtKind::InitVarThunk { slot, value } => {
+                StmtKind::Init { slot, value } | StmtKind::InitVar { slot, value } => {
                     self.slot(*slot, Some(value), around);
                     if self.declared {
                         self.name(plain(&program.slots[*slot as usize].name), &[value], around);
                     }
                 }
                 StmtKind::Set { slot, value } => self.slot(*slot, Some(value), around),
-                StmtKind::Destroy { slot } => self.slot(*slot, None, around),
                 StmtKind::SetLocal { local, value } => self.local(*local, &[value], around),
                 StmtKind::For(l) => {
                     let bounds: Vec<&Expr> = [&l.to].into_iter().chain(&l.step).collect();
@@ -2270,14 +2200,10 @@ impl<'a> Reach<'a> {
     /// The assignments within an expression.
     fn expr(&mut self, e: &'a Expr, around: &mut Vec<&'a Expr>) {
         let mut parts: Vec<&'a Expr> = Vec::new();
-        let mut blocks: Vec<&'a Body> = Vec::new();
-        irwalk::expr_parts(e, &mut |x| parts.push(x), &mut |b| blocks.push(b));
+        irwalk::expr(e, &mut |x| parts.push(x));
         for x in parts {
             match x {
-                Expr::Record { slot, value, .. } | Expr::SetSlot { slot, value } => {
-                    self.slot(*slot, Some(value), around)
-                }
-                Expr::AssignLocal { local, value } => self.local(*local, &[value], around),
+                Expr::Record { slot, value, .. } => self.slot(*slot, Some(value), around),
                 Expr::Call { site, args, .. } if self.writes(*site) => {
                     if let Some(receiver) = args.first() {
                         self.inside(receiver, e, around);
@@ -2296,9 +2222,6 @@ impl<'a> Reach<'a> {
                 _ => {}
             }
         }
-        for b in blocks {
-            self.body(b, around);
-        }
     }
 
     /// Whether something the expressions reach satisfies `test`.
@@ -2316,7 +2239,7 @@ impl<'a> Reach<'a> {
             names.extend(self.words.iter().copied());
         }
         while let Some(root) = work.pop() {
-            // A function or an IIFE may hold a loop.
+            // A function may hold a loop.
             let mut loops = false;
             let mut found = false;
             let mut read: Vec<SlotId> = Vec::new();
@@ -2324,9 +2247,7 @@ impl<'a> Reach<'a> {
             irwalk::expr(root, &mut |e| {
                 found = found || test(e);
                 match e {
-                    Expr::Read { slot, .. }
-                    | Expr::Record { slot, .. }
-                    | Expr::SetSlot { slot, .. } => read.push(*slot),
+                    Expr::Read { slot, .. } | Expr::Record { slot, .. } => read.push(*slot),
                     Expr::RecordRead { slot, temp, .. } => {
                         read.push(*slot);
                         if temps.insert(*temp) {
@@ -2338,7 +2259,7 @@ impl<'a> Reach<'a> {
                             work.extend(self.temps.get(temp).into_iter().flatten());
                         }
                     }
-                    Expr::Local(l) | Expr::AssignLocal { local: l, .. } => used.push(*l),
+                    Expr::Local(l) => used.push(*l),
                     Expr::Ta { site, args, .. } => {
                         names.push(member(&program.sites[*site as usize].name));
                         for a in args {
@@ -2359,10 +2280,6 @@ impl<'a> Reach<'a> {
                     }
                     Expr::New { udt, .. } | Expr::Field { udt, .. } => {
                         names.extend(program.types[*udt as usize].names.iter().map(|n| &**n));
-                    }
-                    Expr::Block(b) => {
-                        loops = true;
-                        targets(b, &mut read, &mut used, &mut names);
                     }
                     Expr::CallUser { func, .. } => {
                         loops = true;
@@ -2469,8 +2386,8 @@ fn member(name: &str) -> &str {
 }
 
 /// The variables the statements of a block write, nested ones included: the
-/// text names them (`$.set($.let.glb1_x, …)` in an IIFE). `tuples`: the names
-/// tuple declarations write.
+/// text names them (`$.set($.let.glb1_x, …)`). `tuples`: the names tuple
+/// declarations write.
 fn targets<'a>(
     b: &'a Body,
     slots: &mut Vec<SlotId>,
@@ -2485,11 +2402,7 @@ fn targets<'a>(
                     tuples.extend(names.iter().map(|n| &**n));
                 }
             }
-            StmtKind::InitVar { slot, .. }
-            | StmtKind::InitVarLoop { slot, .. }
-            | StmtKind::InitVarThunk { slot, .. }
-            | StmtKind::Set { slot, .. }
-            | StmtKind::Destroy { slot } => slots.push(*slot),
+            StmtKind::InitVar { slot, .. } | StmtKind::Set { slot, .. } => slots.push(*slot),
             StmtKind::SetLocal { local, .. }
             | StmtKind::SetField {
                 into: Some(local), ..

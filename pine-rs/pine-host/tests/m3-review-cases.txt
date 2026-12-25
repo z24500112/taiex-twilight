@@ -136,6 +136,7 @@ plot(open.far("15"))
 position = 0
 position := close > open ? position + 1 : position[1]
 var table t = table.new(position.top_right, 1, 1)
+t.cell(0, 0, "x")
 plot(position)
 =====
 // b21 a local named line beside line.new

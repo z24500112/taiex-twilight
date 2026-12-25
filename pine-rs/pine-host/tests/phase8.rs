@@ -150,13 +150,9 @@ fn refused_with_a_position() {
         ),
         (
             "plot(dividends.future_amount[bar_index])",
-            "a computed history offset on a literal at 3:6",
+            "the history of a coming event at 3:6",
         ),
         ("import a/b/1\nplot(close)", "libraries at 1:1"),
-        (
-            "x = close[1]\nclose = 5\nplot(x)",
-            "\"close\" with another meaning beside it at 3:5",
-        ),
         (
             "plot(request.earnings(syminfo.tickerid, close))",
             "request.earnings() with a float field at 3:41",

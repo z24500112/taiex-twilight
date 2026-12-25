@@ -8,6 +8,7 @@
 //! goes to the lowering as [`Front`].
 
 pub mod booleans;
+mod calls;
 mod context;
 pub mod declaration;
 pub mod inputs;
@@ -19,6 +20,7 @@ mod orders;
 pub mod overloads;
 mod rules;
 mod scopes;
+mod shadows;
 pub mod tree;
 pub mod types;
 
@@ -65,11 +67,12 @@ pub struct Front {
     /// The color site of a user call inside a function.
     pub sites: HashMap<Pos, u32>,
     /// The carry-if rewrite's declarations, by the name's position.
-    pub carry_if: HashMap<Pos, String>,
-    /// Switches that give `false` without a match, else-less if-expressions
-    /// that do, by where they start.
-    pub boolean_switches: HashSet<Pos>,
-    pub false_ifs: HashSet<Pos>,
+    pub carry_if: HashSet<Pos>,
+    /// The `if`s and the `switch`es that give a bool, `false` where no branch
+    /// runs, by where they start.
+    pub boolean_blocks: HashSet<Pos>,
+    /// Those that give a text: an empty one.
+    pub text_blocks: HashSet<Pos>,
     /// The `na` branches written `""`.
     pub empty_strings: HashSet<Pos>,
     /// The field accesses that check their object: where the chain starts
@@ -94,13 +97,12 @@ pub struct Front {
     pub undeclared: Option<String>,
     /// The writes to an iterated array nothing reads (`loops.rs`).
     pub pruned: HashSet<Pos>,
-    /// The names the generated JavaScript declares itself (functions,
-    /// parameters, counters, locals): the sandbox lets them pass anywhere.
-    pub javascript: HashSet<std::rc::Rc<str>>,
     /// Where the calls of a library's function by its alias are: written by the
     /// linker, they have no place of their own, and an error in the function
     /// does not name one.
     pub placeless: HashSet<Pos>,
+    /// Where the variables stand that share the name of a built-in one.
+    pub renamed: HashSet<Pos>,
     /// Statements of libraries are among the script's.
     pub linked: bool,
 }
@@ -133,11 +135,13 @@ const KNOWN_CALLS: &[&str] = &[
 pub fn alone(body: &[Stmt]) -> Result<inputs::Analysis, Fail> {
     let mut t = Tree::build(body);
     booleans::resolve(&mut t, 0)?;
+    calls::check(&mut t)?;
     overloads::resolve(&mut t)?;
     orders::check(&t)?;
     check_string_repeats(&t)?;
     check_study_timeframe(&t)?;
     rules::check(&t, None)?;
+    shadows::resolve(&mut t)?;
     inputs::analyze(&mut t)
 }
 
@@ -158,6 +162,7 @@ pub fn check(body: &[Stmt], sources: &link::Sources) -> Result<(Front, Option<Ve
             check_string_repeats(t)?;
             let dynamic = rules::check(t, Some(path))?.dynamic;
             for id in t[t.root].list.clone() {
+                t[id].library = true;
                 if t[id].k == K::FunctionDeclaration {
                     t[id].request_mode = Some(dynamic);
                 }
@@ -183,12 +188,10 @@ pub fn check(body: &[Stmt], sources: &link::Sources) -> Result<(Front, Option<Ve
     for (id, site) in &notes.sites {
         front.sites.insert(at(&t, *id), *site);
     }
-    for (id, ty) in &notes.carry_if {
-        front.carry_if.insert(at(&t, *id), ty.to_string());
-    }
     let positions = |ids: &HashSet<Id>| ids.iter().map(|id| at(&t, *id)).collect();
-    front.boolean_switches = positions(&notes.boolean_switches);
-    front.false_ifs = positions(&notes.false_ifs);
+    front.carry_if = positions(&notes.carry_if);
+    front.boolean_blocks = positions(&notes.boolean_blocks);
+    front.text_blocks = positions(&notes.text_blocks);
     front.empty_strings = positions(&notes.empty_strings);
     front.guards = notes
         .guards
@@ -198,6 +201,7 @@ pub fn check(body: &[Stmt], sources: &link::Sources) -> Result<(Front, Option<Ve
     for (id, merge) in &notes.merges {
         front.merges.insert(at(&t, *id), merge.clone());
     }
+    calls::check(&mut t)?;
     front.calls = overloads::resolve(&mut t)?;
     // `stockValidateOrderTypes`: the checks of `strategy.*`.
     orders::check(&t)?;
@@ -206,6 +210,7 @@ pub fn check(body: &[Stmt], sources: &link::Sources) -> Result<(Front, Option<Ve
     let found = rules::check(&t, None)?;
     front.nested_heikin_ashi = found.nested_heikin_ashi;
     front.snapshots = found.snapshots;
+    front.renamed = shadows::resolve(&mut t)?;
     if let Some((name, at)) = first_member(&t, &["request", "ticker"], KNOWN_CALLS) {
         return Err(Fail::Unsupported(name, at));
     }
@@ -230,9 +235,7 @@ pub fn check(body: &[Stmt], sources: &link::Sources) -> Result<(Front, Option<Ve
             ));
         }
     }
-    let (undeclared, javascript) = names::check(&t);
-    front.javascript = javascript;
-    match undeclared {
+    match names::check(&t) {
         names::Undeclared::None => {}
         names::Undeclared::Refused(message) => front.undeclared = Some(message),
         names::Undeclared::Unknown(name, at) => return Err(Fail::Unsupported(name, at)),

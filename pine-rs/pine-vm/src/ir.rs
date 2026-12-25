@@ -4,9 +4,9 @@
 //! evaluation schedule of the generated JavaScript explicit. Each statement
 //! has a prelude of hoisted steps (`const temp_N = ns.f(...)`, `const pN =
 //! $.param(...)`), run in order before the statement; calls inside lazy
-//! operands stay in the expression tree. Blocks of statements (`if`, loops)
-//! and the JavaScript IIFEs of switches, if-expressions with statements and
-//! loops used as values are statements and expressions of their own.
+//! operands stay in the expression tree. Blocks (`if`, loops) are statements;
+//! one with a value has been written out as such before it comes here
+//! (`pine-sema/src/blocks.rs`).
 
 use std::fmt::{self, Write as _};
 use std::rc::Rc;
@@ -19,8 +19,8 @@ use crate::value::Value;
 /// A series store: a variable's slot, a record, a tuple slot.
 pub type SlotId = u32;
 pub type TempId = u32;
-/// A JavaScript local (`let` in an IIFE, a loop counter, a switch
-/// discriminant, a loop's `__result`).
+/// A JavaScript local: a loop's counter or element, a value kept for the
+/// statement.
 pub type LocalId = u32;
 pub type SiteId = u32;
 /// A user function (one specialisation of a declaration, DESIGN.md §1.11.3).
@@ -569,25 +569,8 @@ pub enum StmtKind {
         slot: SlotId,
         value: Expr,
     },
-    /// `$.var.x = $.initVar($.var.x, value)`: the value is evaluated on
-    /// every execution, stored on the first.
+    /// `var x = value`: evaluated and stored on the first execution only.
     InitVar {
-        slot: SlotId,
-        value: Expr,
-    },
-    /// `$.var.x = $.stockInitializedLoop($.var.x) || $.stockInitLoopResult(
-    /// $.var.x, <loop>, varip)`: the loop runs until it yields a value. The
-    /// loop expression returns a one-element tuple holding the value, or
-    /// `undefined` when no iteration reached the tail.
-    InitVarLoop {
-        slot: SlotId,
-        value: Expr,
-    },
-    /// `$.var.x = $.initVar($.var.x, temp)` where `temp` is a factory
-    /// call wrapped in a thunk (`const temp = () => label.new(...)`,
-    /// PineTS `FACTORY_METHODS`): the value is evaluated on the first
-    /// execution only (DESIGN.md §4 T21).
-    InitVarThunk {
         slot: SlotId,
         value: Expr,
     },
@@ -617,10 +600,6 @@ pub enum StmtKind {
         local: LocalId,
         value: Expr,
     },
-    /// `$.var.x = undefined`.
-    Destroy {
-        slot: SlotId,
-    },
     /// An expression evaluated for its effect.
     Expr(Expr),
     If {
@@ -637,7 +616,7 @@ pub enum StmtKind {
     },
     Break,
     Continue,
-    /// `return value` of an IIFE.
+    /// `return value` of a function.
     Return(Expr),
 }
 
@@ -787,11 +766,6 @@ pub enum Expr {
         left: Box<Expr>,
         right: Box<Expr>,
     },
-    /// `a === b`: a switch arm against its discriminant.
-    StrictEq {
-        left: Box<Expr>,
-        right: Box<Expr>,
-    },
     /// `&&` / `||`: JavaScript values, the right operand lazy (§4 T6).
     Logical {
         and: bool,
@@ -811,9 +785,6 @@ pub enum Expr {
         site: SiteId,
         args: Vec<Expr>,
     },
-    /// An IIFE (`(() => {...})()`): the value of its `return`, `undefined`
-    /// when it falls off the end.
-    Block(Box<Body>),
     /// `T.new(...)` (`$.get($.const.T, 0)?.new?.(args)`): the supplied
     /// fields in the order written, the others by default.
     New {
@@ -866,17 +837,6 @@ pub enum Expr {
     TupleGet {
         tuple: Box<Expr>,
         index: usize,
-    },
-    /// `local = value` used as a value (a loop value's `__result = t = v`).
-    AssignLocal {
-        local: LocalId,
-        value: Box<Expr>,
-    },
-    /// `$.set(slot, value)` used as a value (a switch arm's `return
-    /// $.set(...)`): `undefined`.
-    SetSlot {
-        slot: SlotId,
-        value: Box<Expr>,
     },
     /// A stateful built-in (`ta.sma(p1, p2, "_ta0")`, `fixnan(p, "fixnan#0")`):
     /// the arguments are taken in order (records written), then `f` runs
@@ -1069,22 +1029,6 @@ impl Program {
                         ExprDump(value, self)
                     );
                 }
-                StmtKind::InitVarThunk { slot, value } => {
-                    let _ = writeln!(
-                        out,
-                        "{pad}{line}: initvar {} = () => {}",
-                        name(slot),
-                        ExprDump(value, self)
-                    );
-                }
-                StmtKind::InitVarLoop { slot, value } => {
-                    let _ = writeln!(
-                        out,
-                        "{pad}{line}: initvar-loop {} = {}",
-                        name(slot),
-                        ExprDump(value, self)
-                    );
-                }
                 StmtKind::Set { slot, value } => {
                     let _ = writeln!(
                         out,
@@ -1095,9 +1039,6 @@ impl Program {
                 }
                 StmtKind::SetLocal { local, value } => {
                     let _ = writeln!(out, "{pad}{line}: local{local} = {}", ExprDump(value, self));
-                }
-                StmtKind::Destroy { slot } => {
-                    let _ = writeln!(out, "{pad}{line}: destroy {}", name(slot));
                 }
                 StmtKind::SetField {
                     object,
@@ -1195,15 +1136,6 @@ impl Program {
                 }
             }
             match &stmt.kind {
-                StmtKind::Init { value, .. }
-                | StmtKind::InitVar { value, .. }
-                | StmtKind::InitVarLoop { value, .. }
-                | StmtKind::InitVarThunk { value, .. }
-                | StmtKind::Set { value, .. }
-                | StmtKind::SetLocal { value, .. }
-                | StmtKind::Expr(value)
-                | StmtKind::SetField { value, .. }
-                | StmtKind::Return(value) => self.hoisted_in_expr(value, out),
                 StmtKind::If {
                     then, otherwise, ..
                 } => {
@@ -1215,16 +1147,8 @@ impl Program {
                 StmtKind::For(f) => self.hoisted_in(&f.body, out),
                 StmtKind::ForIn(f) => self.hoisted_in(&f.body, out),
                 StmtKind::While { body, .. } => self.hoisted_in(body, out),
-                StmtKind::Destroy { .. } | StmtKind::Break | StmtKind::Continue => {}
+                _ => {}
             }
-        }
-    }
-
-    fn hoisted_in_expr(&self, e: &Expr, out: &mut Vec<String>) {
-        match e {
-            Expr::Block(body) => self.hoisted_in(body, out),
-            Expr::ToTuple { value, .. } => self.hoisted_in_expr(value, out),
-            _ => {}
         }
     }
 }
@@ -1302,9 +1226,6 @@ impl fmt::Display for ExprDump<'_> {
                 op.name(),
                 ExprDump(right, p)
             ),
-            Expr::StrictEq { left, right } => {
-                write!(f, "({} === {})", ExprDump(left, p), ExprDump(right, p))
-            }
             Expr::Logical { and, left, right } => write!(
                 f,
                 "({} {} {})",
@@ -1336,11 +1257,6 @@ impl fmt::Display for ExprDump<'_> {
                     write!(f, "{}", ExprDump(arg, p))?;
                 }
                 f.write_str(")")
-            }
-            Expr::Block(body) => {
-                let mut text = String::new();
-                p.dump_body(body, 3, &mut text);
-                write!(f, "(() => {{\n{text}    }})()")
             }
             Expr::New { udt, args } => {
                 write!(f, "{}.new(", p.types[*udt as usize].name)?;
@@ -1406,15 +1322,6 @@ impl fmt::Display for ExprDump<'_> {
                 write!(f, "toTuple({}, {arity})", ExprDump(value, p))
             }
             Expr::TupleGet { tuple, index } => write!(f, "{}[{index}]", ExprDump(tuple, p)),
-            Expr::AssignLocal { local, value } => {
-                write!(f, "(local{local} = {})", ExprDump(value, p))
-            }
-            Expr::SetSlot { slot, value } => write!(
-                f,
-                "set({}, {})",
-                p.slots[*slot as usize].name,
-                ExprDump(value, p)
-            ),
             Expr::Ta {
                 site,
                 state,

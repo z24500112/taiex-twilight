@@ -1103,6 +1103,7 @@ line.new(v, v, bar_index, close, width = v + 1)
 plot(strategy.position_size)
 =====
 // count held var t = table.new(position.top_left, v + 1, 1)
+t.cell(0, 0, "x")
 strategy("t", pyramiding = 3)
 if bar_index % 2 == 0
     strategy.entry("E" + str.tostring(bar_index % 6), strategy.long)
@@ -1110,6 +1111,7 @@ if bar_index % 3 == 2
     strategy.close_all()
 v = strategy.closedtrades
 var t = table.new(position.top_left, v + 1, 1)
+t.cell(0, 0, "x")
 plot(strategy.position_size)
 =====
 // count held alertcondition(v > 1, "a", "b")

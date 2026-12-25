@@ -542,16 +542,6 @@ pub fn declared_currency(state: &mut State, site: &CallSite, values: &[Value]) -
     }
 }
 
-/// `String(strategy.closedtrades)`; before the first bar of its history there is
-/// no object but a na, which a format prints its way.
-pub fn trades_text(_: &mut State, _: &CallSite, values: &[Value]) -> Result {
-    Ok(match values.first() {
-        Some(Value::Num(n)) if !n.is_nan() => Value::str(&pine_vm::value::number_to_string(*n)),
-        Some(v) => v.clone(),
-        None => Value::Undef,
-    })
-}
-
 fn converted(state: &State, values: &[Value], back: bool) -> Result {
     let e = number(values, 0);
     let value = match &state.strategy {
@@ -720,8 +710,8 @@ macro_rules! members {
             $(Member { name: concat!("closedtrades.", stringify!($c)), kind: Kind::OfTrade, f: $c,
                 ty: Ty::$cty, params: TRADE },)*
             $(Member { name: $name, kind: Kind::Call, f: $f, ty: Ty::$gives, params: $params },)*
-            Member { name: "opentrades", kind: Kind::Trades, f: opentrades, ty: Ty::Trades, params: &[] },
-            Member { name: "closedtrades", kind: Kind::Trades, f: closedtrades, ty: Ty::Trades, params: &[] },
+            Member { name: "opentrades", kind: Kind::Trades, f: opentrades, ty: Ty::Int, params: &[] },
+            Member { name: "closedtrades", kind: Kind::Trades, f: closedtrades, ty: Ty::Int, params: &[] },
             Member { name: "opentrades.capital_held", kind: Kind::Field, f: capital_held,
                 ty: Ty::Float, params: &[] },
             Member { name: "closedtrades.first_index", kind: Kind::Field, f: first_index,

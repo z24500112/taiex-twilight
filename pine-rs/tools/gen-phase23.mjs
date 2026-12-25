@@ -23,6 +23,7 @@
 
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {typedNa} from './typed-na.mjs'
 
 export function generateScript(r, index = 0, {maxDepth = 4} = {}) {
   const pick = list => list[Math.floor(r() * list.length)]
@@ -92,7 +93,11 @@ export function generateScript(r, index = 0, {maxDepth = 4} = {}) {
     }
     if (k < 0.82 && type !== 'string') return `(${recordExpr(type, d + 1)})[${pick(['1', '2', '0', 'bar_index % 3', '4'])}]`
     // The history of a literal (DESIGN.md §4 T58), rare.
-    if (k < 0.84 && type !== 'string') return `(${type === 'bool' ? pick(['true', 'false']) : pick(['5', '1.5', '-2'])})[${pick(['0', '1', '2'])}]`
+    if (k < 0.84 && type !== 'string') {
+      const literal = type === 'bool' ? pick(['true', 'false']) : pick(['5', '1.5', '-2'])
+      // The end of the script since M7 (CE10167).
+      return chance(0.04) ? `(${literal})[${pick(['0', '1', '2'])}]` : literal
+    }
     if (slots.length) return `${pick(slots).name}[${pick(['1', '2'])}]`
     return type === 'bool' ? `(close > open)[1]` : type === 'string' ? '"s"' : `close[1]`
   }
@@ -503,7 +508,7 @@ export function generateScript(r, index = 0, {maxDepth = 4} = {}) {
   for (let i = 0; i < count; i++) statement(0, true)
   // Plot every global (no dead code), at most 60.
   for (const v of globals.slice(0, 60)) lines.push(`plot(${v.name})`)
-  return lines.join('\n') + '\n'
+  return typedNa(lines.join('\n') + '\n', index)
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

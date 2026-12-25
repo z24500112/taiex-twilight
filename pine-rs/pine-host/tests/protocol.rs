@@ -63,7 +63,7 @@ fn prepare_and_unsupported_scripts() {
     let messages = converse(
         &(prepare.to_string()
             + "\n"
-            + &execute("//@version=6\nindicator(\"T\")\nx = request.security(\"X\", \"D\", [close, open])\n")),
+            + &execute("//@version=6\nindicator(\"T\")\nplot(ta.sma(request.security(\"X\", \"D\", [close, open]), 2))\n")),
         &[],
     );
     assert_eq!(messages[0]["kind"], "reply");
@@ -72,7 +72,7 @@ fn prepare_and_unsupported_scripts() {
     assert_eq!(messages[1]["kind"], "error");
     assert_eq!(
         messages[1]["message"],
-        "not supported yet: the tuple of a request outside a tuple declaration at 3:5"
+        "not supported yet: the tuple of a request outside a tuple declaration at 3:13"
     );
 }
 

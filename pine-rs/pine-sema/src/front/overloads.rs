@@ -41,24 +41,24 @@ pub struct Target {
 pub type Calls = HashMap<(Instance, Pos, String), Target>;
 
 #[derive(Clone)]
-struct Parameter {
-    name: Rc<str>,
-    ty: Option<String>,
-    qual: Option<Qual>,
-    optional: bool,
+pub(super) struct Parameter {
+    pub name: Rc<str>,
+    pub ty: Option<String>,
+    pub qual: Option<Qual>,
+    pub optional: bool,
     default: Option<Id>,
 }
 
 #[derive(Clone)]
-struct Variant {
-    node: Id,
+pub(super) struct Variant {
+    pub node: Id,
     name: String,
-    params: Vec<Parameter>,
-    is_method: bool,
+    pub params: Vec<Parameter>,
+    pub is_method: bool,
     decl: Pos,
 }
 
-type VariantId = usize;
+pub(super) type VariantId = usize;
 
 /// A single type or the types of a tuple.
 #[derive(Clone)]
@@ -69,14 +69,20 @@ enum Outcome {
 
 const NOTHING: Outcome = Outcome::One(None);
 
-struct Overloads<'t> {
-    t: &'t mut Tree,
-    scopes: Scopes<Option<Qualified>>,
-    variants: Vec<Variant>,
-    by_name: HashMap<String, Vec<VariantId>>,
+/// `pineTypes`: the functions a script declares and the types its expressions
+/// have, for the choice of an overload and for `calls.rs`.
+pub(super) struct Overloads<'t> {
+    pub t: &'t mut Tree,
+    pub scopes: Scopes<Option<Qualified>>,
+    pub variants: Vec<Variant>,
+    pub by_name: HashMap<String, Vec<VariantId>>,
     of_node: HashMap<Id, VariantId>,
     groups: HashSet<String>,
-    fields: HashMap<String, HashMap<String, String>>,
+    pub fields: HashMap<String, HashMap<String, String>>,
+    /// `sourced`: the type of a `ta.*` that follows its source is not taken from
+    /// the table, which types it a float.
+    certain: bool,
+    unsure: HashMap<Id, bool>,
     /// The variant a call was resolved to.
     selected: HashMap<Id, VariantId>,
     declarations: HashMap<VariantId, ScopeId>,
@@ -103,22 +109,7 @@ pub struct Resolution {
 
 /// `resolvePineOverloads`: `None` when no name is overloaded.
 pub fn resolve(t: &mut Tree) -> Result<Option<Resolution>, Fail> {
-    let mut o = Overloads {
-        t,
-        scopes: Scopes::new(),
-        variants: Vec::new(),
-        by_name: HashMap::new(),
-        of_node: HashMap::new(),
-        groups: HashSet::new(),
-        fields: HashMap::new(),
-        selected: HashMap::new(),
-        declarations: HashMap::new(),
-        inferring: HashSet::new(),
-        returns: HashMap::new(),
-        specializations: HashMap::new(),
-        calls: HashMap::new(),
-        instances: 0,
-    };
+    let mut o = Overloads::new(t, false);
     if !o.run()? {
         return Ok(None);
     }
@@ -140,8 +131,30 @@ pub fn resolve(t: &mut Tree) -> Result<Option<Resolution>, Fail> {
     }))
 }
 
-impl Overloads<'_> {
-    fn run(&mut self) -> Result<bool, Fail> {
+impl<'t> Overloads<'t> {
+    pub fn new(t: &'t mut Tree, certain: bool) -> Overloads<'t> {
+        Overloads {
+            t,
+            scopes: Scopes::new(),
+            variants: Vec::new(),
+            by_name: HashMap::new(),
+            of_node: HashMap::new(),
+            groups: HashSet::new(),
+            fields: HashMap::new(),
+            certain,
+            unsure: HashMap::new(),
+            selected: HashMap::new(),
+            declarations: HashMap::new(),
+            inferring: HashSet::new(),
+            returns: HashMap::new(),
+            specializations: HashMap::new(),
+            calls: HashMap::new(),
+            instances: 0,
+        }
+    }
+
+    /// The functions, methods and types, by name; the names in their order.
+    pub fn declared(&mut self) -> Vec<String> {
         let root = self.t.root;
         let mut names: Vec<String> = Vec::new();
         for id in self.t[root].list.clone() {
@@ -200,7 +213,20 @@ impl Overloads<'_> {
                 decl: n.at,
             });
         }
-        for name in &names {
+        names
+    }
+
+    /// The scope a function's body is read in, at the place of its declaration.
+    pub fn declare(&mut self, node: Id, scope: ScopeId) {
+        if let Some(v) = self.of_node.get(&node).copied() {
+            let declared = self.scopes.child(Some(scope));
+            self.declarations.insert(v, declared);
+        }
+    }
+
+    fn run(&mut self) -> Result<bool, Fail> {
+        let root = self.t.root;
+        for name in &self.declared() {
             let list = &self.by_name[name];
             if list.len() > 1 || self.variants[list[0]].is_method && is_builtin_method_name(name) {
                 self.groups.insert(name.clone());
@@ -310,7 +336,7 @@ impl Overloads<'_> {
     }
 
     /// `callFrame`: the function's scope and signature for these arguments.
-    fn call_frame(
+    pub fn call_frame(
         &mut self,
         v: VariantId,
         args: &[Id],
@@ -337,7 +363,7 @@ impl Overloads<'_> {
     }
 
     /// `callArgs`: a member call's receiver is its first argument.
-    fn call_args(&self, id: Id) -> Vec<Id> {
+    pub fn call_args(&self, id: Id) -> Vec<Id> {
         let n = &self.t[id];
         let callee = &self.t[n.a.expect("a callee")];
         let mut args = n.list.clone();
@@ -403,7 +429,7 @@ impl Overloads<'_> {
         }
     }
 
-    fn value_type(&mut self, id: Option<Id>, scope: ScopeId) -> Option<Qualified> {
+    pub fn value_type(&mut self, id: Option<Id>, scope: ScopeId) -> Option<Qualified> {
         match self.expression_type(id, scope) {
             Outcome::One(t) => t,
             Outcome::Tuple(_) => None,
@@ -436,6 +462,10 @@ impl Overloads<'_> {
             }
             K::BinaryExpression | K::UnaryExpression | K::ConditionalExpression => {
                 let (k, op, slots) = (n.k, n.name.clone(), [n.a, n.b, n.c]);
+                // The operands become names, the statements of a branch do not.
+                let rest: Vec<Id> = n.stmts.iter().chain(&n.stmts2).copied().collect();
+                let rest = rest.into_iter().chain(n.extra);
+                let sourced = self.certain && rest.fold(false, |s, x| self.sourced(x) || s);
                 let types: Vec<Option<Qualified>> = slots
                     .into_iter()
                     .flatten()
@@ -449,7 +479,7 @@ impl Overloads<'_> {
                         _ => None,
                     }
                 });
-                if let Some(ty) = ty {
+                if let Some(ty) = ty.filter(|_| !sourced) {
                     return one(if &*op == "/" && ty.is("int") {
                         q("float", ty.qual)
                     } else {
@@ -490,6 +520,9 @@ impl Overloads<'_> {
                 }
             }
             _ => {}
+        }
+        if self.sourced(id) {
+            return NOTHING;
         }
         let known = infer(self.t, id, &|name| match self.scopes.get(scope, name) {
             None => Lookup::Missing,
@@ -575,6 +608,11 @@ impl Overloads<'_> {
                 return series(format!("{receiver}<{element}>"));
             }
         }
+        if receiver == "map" && free && method == "new" {
+            if let Some(types) = &self.t[id].map_types {
+                return series(format!("map<{types}>"));
+            }
+        }
         if is_drawing(&receiver) && free && matches!(method.as_str(), "new" | "copy") {
             return series(receiver);
         }
@@ -626,7 +664,7 @@ impl Overloads<'_> {
         None
     }
 
-    fn bind_variable(&mut self, id: Id, scope: ScopeId) {
+    pub fn bind_variable(&mut self, id: Id, scope: ScopeId) {
         let n = &self.t[id];
         let (name, init) = (n.a.expect("a name"), n.b);
         let own = n.var_type.clone().or_else(|| self.t[name].var_type.clone());
@@ -658,6 +696,65 @@ impl Overloads<'_> {
                 }
             }
         }
+    }
+
+    /// `bindElements`: the variables of a `for … in` loop are the elements of
+    /// its collection, and before them the index; a map gives its pairs, a
+    /// matrix its rows.
+    pub fn bind_elements(&mut self, node: Id, scope: ScopeId) {
+        let init = self.t[node].a.expect("a header");
+        let d = self.t[init].list[0];
+        let (target, iterable) = (self.t[d].a.expect("a name"), self.t[d].b);
+        let ty = self.value_type(iterable, scope);
+        let text = ty.map(|t| t.ty.to_string()).unwrap_or_default();
+        let parts = text.split_once('<').and_then(|(kind, rest)| {
+            let types = rest.strip_suffix('>').filter(|t| !t.is_empty())?;
+            matches!(kind, "array" | "matrix" | "map").then_some((kind, types))
+        });
+        let (key, value) = match parts {
+            None => (None, None),
+            Some(("map", types)) => {
+                let mut types = types.split(',').map(|t| t.trim().to_string());
+                (types.next(), types.next())
+            }
+            Some(("matrix", types)) => (Some("int".into()), Some(format!("array<{types}>"))),
+            Some((_, types)) => (Some("int".into()), Some(types.to_string())),
+        };
+        let series = |ty: Option<String>| {
+            let ty = ty.filter(|t| !t.is_empty());
+            ty.map(|ty| Qualified::named(&ty, Qual::Series))
+        };
+        let (key, value) = (series(key), series(value));
+        if self.t[target].k == K::Identifier {
+            let name = self.t[target].name.clone();
+            self.scopes.set(scope, &name, value);
+            return;
+        }
+        for (i, part) in self.t[target].list.clone().into_iter().enumerate() {
+            let name = self.t[part].name.clone();
+            let ty = if i == 0 { &key } else { &value };
+            self.scopes.set(scope, &name, ty.clone());
+        }
+    }
+
+    /// Whether a value has the type of a source the table does not follow.
+    fn sourced(&mut self, id: Id) -> bool {
+        if !self.certain {
+            return false;
+        }
+        if let Some(known) = self.unsure.get(&id) {
+            return *known;
+        }
+        let n = &self.t[id];
+        let callee = n.a.filter(|_| n.k == K::CallExpression);
+        let own = callee.is_some_and(|c| match self.t.member_names(c) {
+            Some(("ta", name)) => !has_a_type(name),
+            _ => false,
+        });
+        let children = self.t.all_children(id);
+        let result = own || children.into_iter().any(|(_, c)| self.sourced(c));
+        self.unsure.insert(id, result);
+        result
     }
 
     // -----------------------------------------------------------------
@@ -800,6 +897,13 @@ impl Overloads<'_> {
             K::ForStatement => {
                 let local = self.scopes.child(Some(scope));
                 let n = &self.t[id];
+                if n.for_in {
+                    let (header, body) = (n.a.expect("a header"), n.d);
+                    let iterable = self.t[self.t[header].list[0]].b;
+                    self.visit(iterable, scope, owner, instance)?;
+                    self.bind_elements(id, local);
+                    return self.visit(body, local, owner, instance);
+                }
                 for part in [n.a, n.b, n.c, n.d] {
                     self.visit(part, local, owner, instance)?;
                 }
@@ -940,6 +1044,55 @@ impl Overloads<'_> {
         self.calls.insert(key, target);
         Ok(())
     }
+}
+
+/// The `ta.*` whose type is the same whatever they read.
+fn has_a_type(name: &str) -> bool {
+    matches!(
+        name,
+        "sma"
+            | "ema"
+            | "rma"
+            | "wma"
+            | "hma"
+            | "vwma"
+            | "swma"
+            | "alma"
+            | "rsi"
+            | "atr"
+            | "tr"
+            | "stdev"
+            | "variance"
+            | "dev"
+            | "cci"
+            | "cmo"
+            | "cog"
+            | "mfi"
+            | "linreg"
+            | "sar"
+            | "tsi"
+            | "wpr"
+            | "bbw"
+            | "kcw"
+            | "correlation"
+            | "percentrank"
+            | "obv"
+            | "accdist"
+            | "nvi"
+            | "pvi"
+            | "pvt"
+            | "wad"
+            | "wvad"
+            | "iii"
+            | "cross"
+            | "crossover"
+            | "crossunder"
+            | "rising"
+            | "falling"
+            | "barssince"
+            | "highestbars"
+            | "lowestbars"
+    )
 }
 
 fn is_drawing(ty: &str) -> bool {

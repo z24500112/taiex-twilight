@@ -30,6 +30,7 @@
 //   node pine-rs/tools/fuzz-m3.mjs --count 2000 --seed 1
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import {typedNa} from './typed-na.mjs'
 import {generateScript as phase4} from './gen-phase4.mjs'
 import {generateScript as phase6} from './gen-phase6.mjs'
 
@@ -248,7 +249,7 @@ export function generateScript(r, index = 0) {
   const shown = [...requested, ...counters.slice(0, 3), ...numbers.filter(n => chance(0.3))].slice(0, 40)
   for (const n of shown) out.push(`plot(${n})`)
   if (!shown.length) out.push('plot(close)')
-  return out.join('\n') + '\n'
+  return typedNa(out.join('\n') + '\n', index)
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

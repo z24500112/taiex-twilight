@@ -8,7 +8,7 @@
 
 use pine_draw::model::{build_model, screener_view};
 use pine_draw::Json;
-use pine_sema::{compile, CompileError};
+use pine_sema::compile;
 use pine_vm::{Bar, BarData, Value, Vm};
 
 fn bars(n: usize) -> Vec<Bar> {
@@ -129,14 +129,6 @@ fn labels(model: &Json) -> Vec<String> {
         .collect()
 }
 
-fn refused(body: &str) -> String {
-    match compile(&source(body)) {
-        Err(e @ CompileError::Unsupported { .. }) => e.to_string(),
-        Err(e) => panic!("not a refusal: {e}"),
-        Ok(_) => panic!("compiled"),
-    }
-}
-
 /// §4 T129: the binder (`sr`) checks positional arguments against the
 /// parameters' types: `text = na` ends the signature, so the `xloc` after
 /// it is ignored while the named colour applies; a na colour is `null`
@@ -203,24 +195,19 @@ fn labels_are_collected_above_the_limit_plus_five() {
     assert_eq!(s(get(max, "defval")), "3");
 }
 
-/// §4 T131: an unused `var lb = label.new(...)` is removed with its thunk
-/// (the label never exists), a non-`var` one stays (the call is an
-/// effect); a factory call nested in a `var` initialiser would be a thunk
-/// where it is written: refused.
+/// A `var`'s drawing is made once, whether the variable is read or not, and
+/// wherever it stands in what the variable starts with.
 #[test]
-fn unused_var_labels_are_never_made() {
+fn a_var_makes_its_drawing_once() {
     let r = run(
-        "var u = label.new(bar_index, close, \"u\")\na = label.new(bar_index, close, \"a\")\nplot(close)",
+        "mk() => label.new(bar_index, close, \"m\")\nvar u = label.new(bar_index, close, \"u\")\nvar v = mk()\nvar t = label.get_x(label.new(bar_index + 7, close, \"n\"))\nvar w = array.from(label.new(bar_index, close, \"w\"))\na = label.new(bar_index, close, \"a\")\nplot(close)\nplot(t)",
         6,
     );
-    let l = labels(&r.model);
-    assert_eq!(l.len(), 6);
-    assert!(l.iter().all(|x| x.split('|').nth(5) == Some("a")));
-    assert!(l[0].starts_with("screener:label:0#0|"));
-    assert!(
-        refused("var t = label.get_x(label.new(bar_index, close, \"n\"))\nplot(t)")
-            .contains("inside a var initialiser")
-    );
+    let texts: Vec<String> = labels(&r.model)
+        .iter()
+        .map(|x| x.split('|').nth(5).expect("a text").to_string())
+        .collect();
+    assert_eq!(texts.concat(), "umnwaaaaaa");
 }
 
 /// §4 T132: method calls on a label variable: `$.drawingOrNa(lb)?.get_x?.()`

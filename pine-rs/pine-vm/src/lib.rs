@@ -6,7 +6,7 @@
 //!
 //! Milestone M2, phases 0 to 6: declarations and assignments, expressions,
 //! `plot()`, series history and persistence (`x[n]`, records, `var`, the
-//! carry), control flow (`if`, `switch`, loops, the JavaScript IIFEs), user
+//! carry), control flow (`if`, loops), user
 //! functions (frames per call path, `interp.rs`), objects (arrays and
 //! user-defined types, `object.rs`), the states of the stateful built-ins
 //! per call path and site (phase 6, `ta.rs`). Milestone M3: what a run

@@ -47,15 +47,6 @@ pub fn nz(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
     })
 }
 
-/// `nz($.get(p1, 0), $.get(p2, 0))`: given values, as in what a function
-/// returns, where an `undefined` replacement is a missing one.
-pub fn nz_values(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
-    match args.get(1) {
-        Some(Value::Undef) => nz(state, site, &args[..1]),
-        _ => nz(state, site, args),
-    }
-}
-
 /// `int(x)`: `Math.trunc`; a non-number throws.
 pub fn int(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
     match first(args) {

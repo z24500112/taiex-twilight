@@ -35,6 +35,8 @@ pub struct Lexed {
     /// All comments, including those PineTS drops (inside brackets, or on
     /// lines joined to the previous one).
     pub comments: Vec<Comment>,
+    /// The source declares version 6.
+    pub version6: bool,
 }
 
 /// Lex `source` as PineTS does.
@@ -44,6 +46,7 @@ pub fn tokenize(source: &str) -> Result<Lexed, SyntaxError> {
     Ok(Lexed {
         tokens: lexer.tokens,
         comments: lexer.comments,
+        version6: lexer.version6,
     })
 }
 

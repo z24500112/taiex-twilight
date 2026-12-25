@@ -4,8 +4,8 @@
 //! `pine-rs/DESIGN-M3.md` §M1.1).
 //!
 //! The generated JavaScript hoists the call with its arguments ahead of the
-//! statement that holds it, in a function, a block, an IIFE or a lazy
-//! operand too, never lazily:
+//! statement that holds it, in a function, a block or a lazy operand too,
+//! never lazily:
 //!
 //! ```text
 //! const p1 = request.param(sym, undefined, 'p1');
@@ -375,11 +375,6 @@ impl Lowering {
                         None => true,
                     },
                     ExprKind::Index { .. } => false,
-                    ExprKind::If(_)
-                    | ExprKind::Switch(_)
-                    | ExprKind::ForRange(_)
-                    | ExprKind::ForIn(_)
-                    | ExprKind::While(_) => true,
                     _ => false,
                 };
             });
@@ -759,34 +754,11 @@ impl Lowering {
         let start = self.prelude.len();
         let ahead = self.redirected_records.as_ref().map_or(0, Vec::len);
         let node = e.pinets_node();
-        // A constant or a built-in variable written as the operand itself is
-        // hoisted without `request.param`: the call does not find its
-        // operand and the script stops (R28).
-        if let ExprKind::Member { .. } = &node.kind {
-            let name = callee_name(node).unwrap_or_default();
-            if crate::slices::is_getter(&name) {
-                return Err(unsupported(
-                    format!("request.security() of {name} itself"),
-                    node.pos,
-                ));
-            }
-        }
         let (value, types, tuple) = match &node.kind {
             ExprKind::Tuple(items) => {
                 let mut values = Vec::with_capacity(items.len());
                 let mut types = Vec::with_capacity(items.len());
                 for item in items {
-                    // `[make(src).v, close]`: a field of a call stays as it is
-                    // written there, and with it the script's variables.
-                    if let ExprKind::Member { object, .. } = &item.pinets_node().kind {
-                        let root = crate::udt::chain_root(object).map(|r| &r.kind);
-                        if matches!(root, Some(ExprKind::Call { .. })) {
-                            if let Some(message) = self.bare_error(object)? {
-                                self.sandbox_error(message);
-                                return Err(unsupported("a bare object", item.pos));
-                            }
-                        }
-                    }
                     let (v, ty) = self.expr(item, cx)?;
                     values.push(v);
                     types.push(ty);
@@ -1234,23 +1206,13 @@ impl Lowering {
     /// them: they are hoisted ahead of the statement.
     fn outside_request(&mut self) -> Outside {
         Outside {
-            return_expr: std::mem::replace(&mut self.funcs.return_expr, false),
-            new_args_twice: std::mem::replace(&mut self.new_args_twice, false),
-            in_receiver: std::mem::replace(&mut self.in_receiver, false),
-            in_offset: std::mem::replace(&mut self.in_offset, false),
             no_records: std::mem::replace(&mut self.no_records, false),
-            bare_records: std::mem::replace(&mut self.bare_records, false),
             tuple_types: self.tuple_types.take(),
         }
     }
 
     fn back_outside(&mut self, saved: Outside) {
-        self.funcs.return_expr = saved.return_expr;
-        self.new_args_twice = saved.new_args_twice;
-        self.in_receiver = saved.in_receiver;
-        self.in_offset = saved.in_offset;
         self.no_records = saved.no_records;
-        self.bare_records = saved.bare_records;
         self.tuple_types = saved.tuple_types;
     }
 }
@@ -1261,12 +1223,7 @@ fn is_object(ty: &Ty) -> bool {
 
 /// The lowering's state around a request.
 struct Outside {
-    return_expr: bool,
-    new_args_twice: bool,
-    in_receiver: bool,
-    in_offset: bool,
     no_records: bool,
-    bare_records: bool,
     tuple_types: Option<Vec<Vec<Ty>>>,
 }
 

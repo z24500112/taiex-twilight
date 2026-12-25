@@ -86,10 +86,11 @@ const NAMESPACE_COLLISION_NAMES: &[&str] = &[
 
 /// Parse the tokens of a script, or of a library (`file`, see [`Pos::file`]),
 /// within `limits`.
-pub fn parse_tokens(tokens: &[Token], limits: Limits, file: u16) -> R<Vec<Stmt>> {
+pub fn parse_tokens(tokens: &[Token], limits: Limits, file: u16, version6: bool) -> R<Vec<Stmt>> {
     let mut parser = Parser::new(tokens);
     parser.limits = limits;
     parser.file = file;
+    parser.version6 = version6;
     parser.parse()
 }
 
@@ -121,6 +122,8 @@ struct Parser<'t> {
     chain: u32,
     limits: Limits,
     file: u16,
+    /// The source declares version 6.
+    version6: bool,
 }
 
 impl<'t> Parser<'t> {
@@ -142,6 +145,7 @@ impl<'t> Parser<'t> {
             chain: 0,
             limits: Limits::default(),
             file: 0,
+            version6: false,
         }
     }
 
@@ -405,14 +409,33 @@ impl<'t> Parser<'t> {
                 at.column,
                 "",
             )),
-            ExprKind::Binary { .. } | ExprKind::Ternary { .. } | ExprKind::If(_) => Err(SyntaxError::at(
-                "The default value assigned to a parameter must be either a literal value (e.g., \"5\") or a built-in variable (e.g., \"close\").",
-                at.line,
-                at.column,
-                "",
-            )),
+            ExprKind::Binary { .. } | ExprKind::Ternary { .. } | ExprKind::If(_) => {
+                Err(self.not_a_default(start_token))
+            }
             _ => Ok(()),
         }
+    }
+
+    /// A field's default (v6): as a parameter's, and no history.
+    fn assert_field_default(&self, value: &Expr, start_token: &Token) -> R<()> {
+        if !self.version6 {
+            return Ok(());
+        }
+        self.assert_param_default(value, start_token)?;
+        match &value.pinets_node().kind {
+            ExprKind::Index { .. } => Err(self.not_a_default(start_token)),
+            _ => Ok(()),
+        }
+    }
+
+    fn not_a_default(&self, start_token: &Token) -> SyntaxError {
+        let at = self.start_of(start_token);
+        SyntaxError::at(
+            "The default value assigned to a parameter must be either a literal value (e.g., \"5\") or a built-in variable (e.g., \"close\").",
+            at.line,
+            at.column,
+            "",
+        )
     }
 
     /// Tuple size returned by a call to a user function, when known.
@@ -1002,6 +1025,7 @@ impl<'t> Parser<'t> {
                 self.skip_newlines(false);
                 continue;
             }
+            let field_start = self.peek();
             let ty = self.parse_type_expression()?;
             let field_name = self.expect_name()?;
             let field_name = self.name(field_name, false);
@@ -1009,7 +1033,9 @@ impl<'t> Parser<'t> {
             if self.at_operator("=") {
                 self.advance();
                 self.skip_newlines(false);
-                default = Some(self.parse_expression()?);
+                let value = self.parse_expression()?;
+                self.assert_field_default(&value, field_start)?;
+                default = Some(value);
             }
             fields.push(Field {
                 name: field_name,
@@ -2090,6 +2116,8 @@ impl<'t> Parser<'t> {
                 self.chain_step()?;
                 expr = self.parse_call_expression(expr, None)?;
             } else if self.at(K::Dot) {
+                let dot = self.peek();
+                let dot = self.start_of(dot);
                 self.advance();
                 // Method chaining across lines.
                 self.skip_newlines(false);
@@ -2105,6 +2133,7 @@ impl<'t> Parser<'t> {
                     kind: ExprKind::Member {
                         object: Box::new(expr),
                         property: prop.value.to_string(),
+                        dot,
                     },
                     pos,
                     group_start: None,

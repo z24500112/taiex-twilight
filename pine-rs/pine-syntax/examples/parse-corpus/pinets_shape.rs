@@ -727,7 +727,9 @@ impl Shaper {
                 let otherwise = self.expr(otherwise);
                 conditional(&test, then, otherwise)
             }
-            ExprKind::Member { object, property } => {
+            ExprKind::Member {
+                object, property, ..
+            } => {
                 let object = self.expr(object);
                 json!({"type": "MemberExpression", "object": object, "property": ident(property), "computed": false})
             }

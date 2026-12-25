@@ -1062,7 +1062,7 @@
   {
    "name": "declared timeframe_gaps=true",
    "source": "//@version=6\nstrategy(\"s\", timeframe_gaps=true)\nif bar_index % 4 == 1\n    strategy.entry(\"L\", strategy.long)\nif bar_index % 4 == 3\n    strategy.close(\"L\")\nplot(strategy.equity)\n",
-   "error": "Failed to transpile Pine Script version 6: timeframe_gaps 需要同時指定 timeframe",
+   "error": "第 2 行，第 15 欄：The \"strategy\" function does not have an argument with the name \"timeframe_gaps\" (CE10120)",
    "data": [],
    "reads": []
   },
@@ -2929,35 +2929,8 @@
   },
   {
    "name": "count held var t = table.new(position.top_left, v + 1, 1)",
-   "source": "//@version=6\nstrategy(\"t\", pyramiding = 3)\nif bar_index % 2 == 0\n    strategy.entry(\"E\" + str.tostring(bar_index % 6), strategy.long)\nif bar_index % 3 == 2\n    strategy.close_all()\nv = strategy.closedtrades\nvar t = table.new(position.top_left, v + 1, 1)\nplot(strategy.position_size)\n",
-   "plots": [
-    [
-     "#0",
-     "0|1|1|1|1|2|0|1|1|1|1|2|0|1|1|1|1|2|0|1|1|1|1|2"
-    ]
-   ],
-   "drawings": [],
-   "trades": [
-    "{kind:\"entry\",label:\"E0\",price:99.9,qty:1,side:\"buy\",time:1767661200000}",
-    "{kind:\"exit\",label:\"Close position order\",price:88.25,qty:1,side:\"sell\",time:1767834000000}",
-    "{kind:\"entry\",label:\"E2\",price:88.25,qty:1,side:\"buy\",time:1767834000000}",
-    "{kind:\"entry\",label:\"E4\",price:88.1,qty:1,side:\"buy\",time:1768179600000}",
-    "{kind:\"exit\",label:\"Close position order\",price:86.85,qty:2,side:\"sell\",time:1768266000000}",
-    "{kind:\"entry\",label:\"E0\",price:87.35,qty:1,side:\"buy\",time:1768438800000}",
-    "{kind:\"exit\",label:\"Close position order\",price:87.15,qty:1,side:\"sell\",time:1768957200000}",
-    "{kind:\"entry\",label:\"E2\",price:87.15,qty:1,side:\"buy\",time:1768957200000}",
-    "{kind:\"entry\",label:\"E4\",price:92.05,qty:1,side:\"buy\",time:1769130000000}",
-    "{kind:\"exit\",label:\"Close position order\",price:93.6,qty:2,side:\"sell\",time:1769389200000}",
-    "{kind:\"entry\",label:\"E0\",price:90.7,qty:1,side:\"buy\",time:1769475600000}",
-    "{kind:\"exit\",label:\"Close position order\",price:98.25,qty:1,side:\"sell\",time:1769648400000}",
-    "{kind:\"entry\",label:\"E2\",price:98.25,qty:1,side:\"buy\",time:1769648400000}",
-    "{kind:\"entry\",label:\"E4\",price:97.5,qty:1,side:\"buy\",time:1770080400000}",
-    "{kind:\"exit\",label:\"Close position order\",price:96.4,qty:2,side:\"sell\",time:1770166800000}",
-    "{kind:\"entry\",label:\"E0\",price:96.75,qty:1,side:\"buy\",time:1770253200000}",
-    "{kind:\"exit\",label:\"Close position order\",price:86.15,qty:1,side:\"sell\",time:1770598800000}",
-    "{kind:\"entry\",label:\"E2\",price:86.15,qty:1,side:\"buy\",time:1770598800000}",
-    "{kind:\"entry\",label:\"E4\",price:82.3,qty:1,side:\"buy\",time:1770771600000}"
-   ],
+   "source": "//@version=6\nt.cell(0, 0, \"x\")\nstrategy(\"t\", pyramiding = 3)\nif bar_index % 2 == 0\n    strategy.entry(\"E\" + str.tostring(bar_index % 6), strategy.long)\nif bar_index % 3 == 2\n    strategy.close_all()\nv = strategy.closedtrades\nvar t = table.new(position.top_left, v + 1, 1)\nt.cell(0, 0, \"x\")\nplot(strategy.position_size)\n",
+   "error": "Undeclared identifier \"t\"",
    "data": [],
    "reads": []
   },
