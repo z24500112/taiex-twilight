@@ -461,6 +461,33 @@
    "last": [
     6
    ]
+  },
+  {
+   "name": "unused-drawing",
+   "source": "//@version=6\nindicator(\"unused-drawing\", overlay=true)\ncount(l) => l + 1\nvar l = label.new(bar_index, high, \"x\")\nplot(label.all.size())\n",
+   "last": [
+    1
+   ]
+  },
+  {
+   "name": "nested-loops",
+   "source": "//@version=6\nindicator(\"nested-loops\", overlay=true)\nx = for i = 0 to 1\n    for j = 0 to 2\n        i * 10 + j\nf() =>\n    for i = 0 to 1\n        for j = 0 to 2\n            i * 10 + j\ny = if close > 0\n    for j = 0 to 2\n        j\nelse\n    7\nz = for i = 0 to 1\n    for j = 5 to 6\n        if j > 5\n            break\n        j\nplot(x)\nplot(f())\nplot(y)\nplot(z)\n",
+   "last": [
+    12,
+    12,
+    2,
+    5
+   ]
+  },
+  {
+   "name": "past-object-field",
+   "source": "//@version=6\nindicator(\"past-object-field\", overlay=true)\ntype T\n    float v\nt = T.new(close)\nb = bar_index > 0\nplot(na(t[1]) ? na : nz((t[1]).v) - close[1])\nplot(b ? math.max((t[1]).v, 0) - close[1] : 0)\nplot(b ? nz((t[1]).v + 1) - close[1] : 1)\nh() =>\n    o = T.new(close)\n    bar_index > 0 ? math.max((o[1]).v, 0) : 0\nplot(h() - close[1])\n",
+   "last": [
+    0,
+    0,
+    1,
+    0
+   ]
   }
  ],
  "cases": [

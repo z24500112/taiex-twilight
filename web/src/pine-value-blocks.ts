@@ -39,6 +39,14 @@ const missing=(node:Node)=>node._stockBooleanBlock?literal(false):na()
 const makesDrawing=(node:Node)=>node.type==='CallExpression'&&node.callee.type==='MemberExpression'&&!node.callee.computed&&
   drawings.has(node.callee.object?.name)&&node.callee.property.name==='new'
 const past=(node:Node)=>node.type==='MemberExpression'&&node.computed
+/** The same value, as an expression that the transpiler gives a series of its own. */
+const itself=(node:Node):Node=>({type:'ConditionalExpression',test:literal(true),consequent:node,alternate:na()})
+function pastField(node:Node):boolean {
+  if(node.type!=='MemberExpression'||node.computed)return false
+  let inside=node
+  while(inside.type==='MemberExpression'&&!inside.computed)inside=inside.object
+  return past(inside)
+}
 const dotted=(node:Node|undefined):string|undefined=>node?.type==='MemberExpression'&&!node.computed&&node.object.type==='Identifier'?node.object.name:undefined
 /** A script's variable of that name hides neither a namespace nor its functions. */
 const become=(node:Node,other:Node)=>{for(const key of Object.keys(node))if(!key.startsWith('_')&&key!=='parent')delete node[key];Object.assign(node,other)}
@@ -60,7 +68,6 @@ export function lowerPineValueBlocks(ast:Node) {
     return found
   }
   const chart=namesIn(ast)
-  const unused=(name:string)=>(uses.get(name)??0)<2
   /** A call that can do or read something which another bar changes. */
   const acts=(node:Node)=>makesDrawing(node)||node.type==='CallExpression'&&(node.callee.type==='Identifier'?functions.has(node.callee.name):
     node.callee.type==='MemberExpression'&&!node.callee.computed&&!['math','ta','str'].includes(node.callee.object.name)&&
@@ -109,6 +116,9 @@ export function lowerPineValueBlocks(ast:Node) {
         block(ended(node.type==='BlockStatement'?node.body:[node],give,empty))
       return [...before,inner(last)!]
     }
+    // A loop at the end of a branch or of another loop gives its own last value.
+    if(['ForStatement','WhileStatement','ForOfStatement'].includes(last.type))
+      return [...before,{...last,body:block(ended(last.body.body,give,empty))}]
     if(last.type!=='ExpressionStatement')return statements
     const {expression}=last
     if(isBlock(expression))return [...before,...written(expression,give,empty)]
@@ -136,7 +146,7 @@ export function lowerPineValueBlocks(ast:Node) {
         const names:string[]=target.elements.map((name:Node|null)=>name?.name??fresh('part'))
         return [...names.map(name=>declare(name,na())),...written(init,into(names),null)]
       }
-      if((node.kind==='var'||node.kind==='varip')&&target.type==='Identifier'&&(isBlock(init)||some(init,acts)&&!makesDrawing(init)||makesDrawing(init)&&unused(target.name)))
+      if((node.kind==='var'||node.kind==='varip')&&target.type==='Identifier'&&(isBlock(init)||some(init,acts)))
         return once(node,declarator)
     }
     if(node.type==='ExpressionStatement'){
@@ -223,13 +233,16 @@ export function lowerPineValueBlocks(ast:Node) {
 
   function call(node:Node,own:Set<string>|undefined) {
     const {callee}=node, args:Node[]=node.arguments, named=args.at(-1)?.type==='ObjectExpression'?args.at(-1)!.properties as Node[]:[]
+    // (object[1]).field as an argument: the transpiler loses the object's name there.
+    for(const [i,argument] of args.entries())
+      if(!['ObjectExpression','CallExpression'].includes(argument.type)&&!isBlock(argument)&&some(argument,pastField))args[i]=itself(argument)
     if(callee.type!=='MemberExpression'||callee.computed)return
     const owner=callee.object.type==='Identifier'?callee.object.name:undefined, name=callee.property.name
     if(callee.object.type==='Literal'&&typeof callee.object.value==='number')callee.object={type:'UnaryExpression',operator:'+',prefix:true,argument:callee.object}
     // In a function the past of a chart variable counts the calls, also as an argument itself.
     if(own&&owner&&namespaces.has(owner)&&owner!=='request')for(const [i,argument] of args.entries())
       if(past(argument)&&argument.object.type==='Identifier'&&chart.has(argument.object.name)&&!own.has(argument.object.name))
-        args[i]={...argument,object:{type:'ConditionalExpression',test:literal(true),consequent:argument.object,alternate:na()}}
+        args[i]={...argument,object:itself(argument.object)}
     if(owner==='request'&&(name==='security'||name==='security_lower_tf')){
       if(args[2]&&args[2].type!=='ObjectExpression')args[2]=accessor(args[2])
       for(const property of named)if((property.key.name??property.key.value)==='expression')property.value=accessor(property.value)
@@ -256,7 +269,7 @@ export function lowerPineValueBlocks(ast:Node) {
       const {object,property}=node, owner=dotted(object)
       // (x[1])[1] is the past of a value, which counts the turns of its block; the clock, the symbol and the timeframe are the same on every bar there is.
       if(object.type==='Identifier'&&object.name==='na')become(node,na())
-      else if(past(object))node.object={type:'ConditionalExpression',test:literal(true),consequent:object,alternate:na()}
+      else if(past(object))node.object=itself(object)
       else if(object.type==='Identifier'&&object.name==='timenow'||owner==='timeframe'||owner==='syminfo')
         become(node,{type:'ConditionalExpression',test:{type:'BinaryExpression',operator:'>=',left:id('bar_index'),right:property},consequent:object,alternate:na()})
       else if(own&&(owner==='barstate'||owner==='session'))
