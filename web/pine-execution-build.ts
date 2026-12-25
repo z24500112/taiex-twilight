@@ -218,6 +218,20 @@ export function adaptPineExecution(source:string) {
     }generateConditionalExpression(e){if(e.needsIIFE)`],
     ['function Ni(t,e){if(t.computed', 'function Ni(t,e){stockLowerHistoryOffset(t,e);if(t.computed'],
     ['function we(t,e,i){if(t.object', 'function we(t,e,i){stockLowerHistoryOffset(t,i);if(t.object'],
+    // The history of a field of a value that has no name: chart.point.now(close).price[1],
+    // T.new(close).v[1], points.get(0).price[1]. The field's value needs a series of its
+    // own, as the result of a call has.
+    ['if(t.computed&&t.object&&Ho.includes(t.object.type)&&!t._historyTransformed)',
+      'if(t.computed&&t.object&&(Ho.includes(t.object.type)||stockUnnamedField(t.object))&&!t._historyTransformed)'],
+    ['let c=Ho.includes(t.object.type);', 'let c=Ho.includes(t.object.type)||stockUnnamedField(t.object);'],
+    // A function that ends in a built-in value (f() => ta.tr, strategy.equity) returns the
+    // value, as an assignment of it does, not the accessor.
+    ['const i=e.getCurrentScopeType();if(t.argument){if(t.argument.type==="ArrayExpression")',
+      `const i=e.getCurrentScopeType();if(t.argument){
+        if(t.argument.type==="MemberExpression"&&!t.argument.computed&&t.argument.object.type==="Identifier"&&
+           Si.includes(t.argument.object.name)&&e.isContextBound(t.argument.object.name)||
+           t.argument.type==="MemberExpression"&&t.argument.computed&&stockUnnamedField(t.argument.object))we(t.argument,"",e);
+        if(t.argument.type==="ArrayExpression")`],
     ['stockFunctionParameter(frame,index,source){', `stockHistoryOffset(index,bound,location){
       const value=y.from(index).get(0),limit=y.from(bound).get(0);
       if(value<0||value>limit){
@@ -731,6 +745,11 @@ export function adaptPineExecution(source:string) {
     }
     // Tuple returns and several parameter paths do not revisit the index
     // once it becomes $.get(). Resolve it in the original lexical scope.
+    function stockUnnamedField(node){
+      if(node.type!=="MemberExpression"||node.computed)return false;
+      while(node.type==="MemberExpression"&&!node.computed)node=node.object;
+      return node.type==="CallExpression"&&node.callee?.object?.name!==be;
+    }
     function stockLowerHistoryOffset(member,scope){
       const guard=member.computed&&member.property;
       if(guard?.type!=="CallExpression"||guard.callee?.object?.name!=="$"||
