@@ -65,6 +65,7 @@ const siteToken = '7000001:' + 'Q'.repeat(35), ownToken = '7000002:' + 'Q'.repea
     await page.waitForFunction(() => !document.querySelector('[role="tablist"][aria-label="通知方式"] .badge')?.textContent.includes('讀取中'))
     // A second run on the same fixture starts from nothing.
     const clear = async () => {
+      await page.locator('.notify-channels li[data-channel]').or(page.locator('.notify-channels').getByText(/還沒有加入/)).first().waitFor()
       for (let n = await page.locator('li[data-channel]').count(); n > 0; n--) {
         await page.locator('li[data-channel]').first().getByRole('button', exact('移除')).click()
         await page.getByRole('dialog').getByRole('button', exact('移除')).click()
