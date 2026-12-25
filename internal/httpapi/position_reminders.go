@@ -33,7 +33,7 @@ func (s *Server) positionReminders(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	items, err := s.S.JSON(ctx, `SELECT jsonb_build_object('id',r.id,'symbol',r.symbol,'name',i.name,'entry_date',r.entry_date,'entry_price',r.entry_price,'run_id',r.run_id,'from_backtest',r.as_of IS NOT NULL,'as_of',r.as_of,
-		'run_name',(SELECT s.name||' 第 '||v.version||' 版' FROM backtests b JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id WHERE b.id=r.run_id),
+		'run_name',(SELECT s.name||COALESCE('：'||NULLIF(v.definition->'combo'->>'name',''),' 第 '||v.version||' 版') FROM backtests b JOIN strategy_versions v ON v.id=b.version_id JOIN strategies s ON s.id=v.strategy_id WHERE b.id=r.run_id),
 		'note',r.note,'rule',r.rule,'enabled',r.enabled,'last',r.last,'checked_through',r.checked_through,'created_at',r.created_at,
 		'hit',(SELECT jsonb_build_object('id',h.id,'date',h.date,'day',h.day,'seen_at',h.seen_at) FROM position_reminder_hits h WHERE h.reminder_id=r.id AND h.version=r.version))
 		FROM position_reminders r LEFT JOIN instruments i ON i.symbol=r.symbol WHERE r.user_id=$1 ORDER BY r.id DESC`, uid)

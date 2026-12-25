@@ -200,7 +200,7 @@ function App() {
   const [notifyHistory, setNotifyHistory] = useState(false)
   // A Pine 腳本通知 run opened from the task list, until the member leaves the page.
   const [pineRun, setPineRun] = useState<{ rule: number; run: number } | null>(null)
-  const [jobState, setJobState] = useState(''),[jobKind,setJobKind]=useState(''),[jobSearch,setJobSearch]=useState(''),[jobScope,setJobScope]=useState(''),[runID,setRunID]=useState<number|undefined>()
+  const [jobState, setJobState] = useState(''),[jobKind,setJobKind]=useState(''),[jobSearch,setJobSearch]=useState(''),[jobScope,setJobScope]=useState(''),[runID,setRunID]=useState<number|undefined>(),[batchID,setBatchID]=useState<number|undefined>()
   // Each result a notification opens starts its page anew.
   const [taskTurn, setTaskTurn] = useState(0)
   // What it was opened for, until its page has shown it.
@@ -226,15 +226,18 @@ function App() {
   const navs = visibleNavGroups.flatMap(group=>group.items.map(item=>[item.id,item.icon,item.label]))
   const activeJob = jobData.data?.active_job
   const navigate = (v: string) => { setNotifyStart('rules'); if(v!=='pine-notify')setPineRun(null); if(v!=='marketdata'){const q=new URLSearchParams(location.search);for(const k of ['market_id','market_date','market_interval','market_session'])q.delete(k);history.replaceState(null,'',location.pathname+'?'+q)}; if(v!=='notify'){const q=new URLSearchParams(location.search);if(q.has('notify_delivery')){q.delete('notify_delivery');history.replaceState(null,'',location.pathname+'?'+q)};setNotifyDelivery(0)}; if (v === 'members' && !canManageMembers || v === 'settings' && !auth.capabilities?.manage_sources || v === 'margin-levels' && !auth.capabilities?.manage_rules) return; setView(v); window.scrollTo({ top: 0 }) }
+  // 回測結果, at a backtest or at a comparison's report.
+  const openRun = (id: number) => { setBatchID(undefined); setRunID(id); navigate('backtests') }
+  const openBatch = (id: number) => { setRunID(undefined); setBatchID(id); navigate('backtests') }
   // A finished task's result (任務完成通知, 通知歷史): each page takes its run afresh.
   const openTask = (task: NotifyTask) => {
     setNotifyHistory(false); setSymbol(null); setTaskTurn(n => n + 1)
-    setOpenedTask(task.kind === 'screening' || task.kind === 'backtest' ? task : null)
+    setOpenedTask(task.kind === 'screening' || task.kind === 'backtest' || task.kind === 'backtest_batch' ? task : null)
     if (task.kind === 'screening') {
       const q = new URLSearchParams(location.search); if (task.run) q.set('screen_run', String(task.run)); else q.delete('screen_run'); q.delete('screen_date'); history.replaceState(null, '', location.pathname + '?' + q)
       navigate('screeners')
-    } else if (task.kind === 'backtest') { setRunID(task.run); navigate('backtests') }
-    else if (task.kind === 'backtest_batch') { sessionStorage.setItem('open-strategy', String(task.rule || 0)); sessionStorage.setItem('open-combos', '1'); navigate('strategies') }
+    } else if (task.kind === 'backtest') openRun(task.run)
+    else if (task.kind === 'backtest_batch') openBatch(task.run)
     else if (task.kind === 'disposition') navigate('disposition')
     else if (task.kind === 'reminder') navigate('reminders')
     else { navigate('pine-notify'); setPineRun({ rule: task.rule || 0, run: task.run }) }
@@ -254,16 +257,16 @@ function App() {
   {view === 'heatmap' && <HeatmapPage openStock={setSymbol}/>}
   {view === 'flow' && <React.Suspense fallback={<div className="loading-row" role="status">載入資金流向…</div>}><IndustryFlowPage openHeatmap={()=>navigate('heatmap')} openStock={(symbol,date)=>{setQualityDetail({symbol,date,tab:"analysis"});setSymbol(symbol)}}/></React.Suspense>}
   
-  {view === 'data' && canManageData && <AdminOnly><DataCenter openPineRun={(rule,run)=>{navigate('pine-notify');setPineRun({rule,run})}} openBacktest={id=>{setRunID(id);navigate('backtests')}} initialDate={actualSelection.date} openQualityStock={(symbol,date)=>{setQualityDetail({symbol,date});setSymbol(symbol)}} jobKind={jobKind} jobSearch={jobSearch} jobScope={jobScope} onJobScopeChange={v=>{setJobScope(v);setJobKind('');setJobPage(1)}} onJobKindChange={v=>{setJobKind(v);setJobPage(1)}} onJobSearchChange={v=>{setJobSearch(v);setJobPage(1)}} jobsData={jobData} jobPage={jobPage} jobPageSize={jobPageSize} jobState={jobState} onJobStateChange={value => { setJobState(value); setJobPage(1) }} onJobPageChange={setJobPage} onJobPageSizeChange={value => { setJobPageSize(value); setJobPage(1) }} notify={setToast}/></AdminOnly>}
+  {view === 'data' && canManageData && <AdminOnly><DataCenter openPineRun={(rule,run)=>{navigate('pine-notify');setPineRun({rule,run})}} openBacktest={openRun} initialDate={actualSelection.date} openQualityStock={(symbol,date)=>{setQualityDetail({symbol,date});setSymbol(symbol)}} jobKind={jobKind} jobSearch={jobSearch} jobScope={jobScope} onJobScopeChange={v=>{setJobScope(v);setJobKind('');setJobPage(1)}} onJobKindChange={v=>{setJobKind(v);setJobPage(1)}} onJobSearchChange={v=>{setJobSearch(v);setJobPage(1)}} jobsData={jobData} jobPage={jobPage} jobPageSize={jobPageSize} jobState={jobState} onJobStateChange={value => { setJobState(value); setJobPage(1) }} onJobPageChange={setJobPage} onJobPageSizeChange={value => { setJobPageSize(value); setJobPage(1) }} notify={setToast}/></AdminOnly>}
   
-  {view === 'data' && !canManageData && <MyTasks key={auth.id} onPineRun={(rule,run)=>{navigate('pine-notify');setPineRun({rule,run})}} jobsData={jobData} page={jobPage} pageSize={jobPageSize} state={jobState} kind={jobKind} search={jobSearch} onState={v=>{setJobState(v);setJobPage(1)}} onKind={v=>{setJobKind(v);setJobPage(1)}} onSearch={v=>{setJobSearch(v);setJobPage(1)}} onPage={setJobPage} onPageSize={v=>{setJobPageSize(v);setJobPage(1)}} onBacktest={id=>{setRunID(id);navigate('backtests')}}/>}
+  {view === 'data' && !canManageData && <MyTasks key={auth.id} onPineRun={(rule,run)=>{navigate('pine-notify');setPineRun({rule,run})}} jobsData={jobData} page={jobPage} pageSize={jobPageSize} state={jobState} kind={jobKind} search={jobSearch} onState={v=>{setJobState(v);setJobPage(1)}} onKind={v=>{setJobKind(v);setJobPage(1)}} onSearch={v=>{setJobSearch(v);setJobPage(1)}} onPage={setJobPage} onPageSize={v=>{setJobPageSize(v);setJobPage(1)}} onBacktest={openRun}/>}
   {view === 'research' && <Market selection={actualSelection} watchOnly={false} openStock={setSymbol} notify={setToast}/>}
   {view === 'screeners' && <Screeners key={taskTurn} task={openedTask} onTask={()=>setOpenedTask(null)} onMethods={()=>{navigate('notify');setNotifyStart('methods')}} notify={setToast} openStock={(symbol,date,hornLookback)=>{setQualityDetail({symbol,date,tab:"analysis",hornLookback});setSymbol(symbol)}} onStrategy={id=>{sessionStorage.setItem('open-strategy',String(id));navigate('strategies')}}/>}
   {view === 'pine-notify' && <React.Suspense fallback={<div className="loading-row" role="status">載入 Pine 腳本通知…</div>}><PineNotify key={pineRun?'run-'+pineRun.run:'rules'} openRun={pineRun} notify={setToast} openStock={(symbol,date)=>{setQualityDetail({symbol,date,tab:"analysis"});setSymbol(symbol)}}/></React.Suspense>}
   {view === 'notify' && <React.Suspense fallback={<div className="loading-row" role="status">載入通知設定…</div>}><Notifications key={notifyStart} start={notifyStart} notify={setToast} delivery={notifyDelivery} openTask={openTask} openStock={(symbol,date)=>{setQualityDetail({symbol,date,tab:"analysis"});setSymbol(symbol)}}/></React.Suspense>}
-  {view === 'strategies' && <Strategies key={taskTurn} notify={setToast} onRun={id=>{setRunID(id);navigate('backtests')}}/>}
-  {view === 'backtests' && <Backtests key={taskTurn} initialID={runID} reveal={openedTask?.kind==='backtest'} onRevealed={()=>setOpenedTask(null)} openStock={(symbol,date)=>{setQualityDetail({symbol,date,tab:"analysis"});setSymbol(symbol)}} onStrategy={id=>{sessionStorage.setItem('open-strategy',String(id));navigate('strategies')}}/>}
-  {view === 'reminders' && <PositionReminders openStock={symbol => { setQualityDetail(null); setSymbol(symbol) }} openRun={id => { setRunID(id); navigate('backtests') }}/>}
+  {view === 'strategies' && <Strategies key={taskTurn} notify={setToast} onRun={openRun} onBatch={openBatch}/>}
+  {view === 'backtests' && <Backtests key={taskTurn} initialID={runID} initialBatch={batchID} reveal={openedTask?.kind==='backtest'||openedTask?.kind==='backtest_batch'} onRevealed={()=>setOpenedTask(null)} openStock={(symbol,date)=>{setQualityDetail({symbol,date,tab:"analysis"});setSymbol(symbol)}} onStrategy={(id,combos)=>{sessionStorage.setItem('open-strategy',String(id));if(combos)sessionStorage.setItem('open-combos','1');navigate('strategies')}}/>}
+  {view === 'reminders' && <PositionReminders openStock={symbol => { setQualityDetail(null); setSymbol(symbol) }} openRun={openRun}/>}
   {view === 'rules' && <Rules data={rules} notify={setToast}/>}
   {view === 'members' && canManageMembers && <AdminOnly><MemberManagement/></AdminOnly>}
   {view === 'margin-levels' && auth.capabilities?.manage_rules && <AdminOnly><MarginRatioSettings notify={setToast}/></AdminOnly>}

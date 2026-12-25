@@ -29,7 +29,7 @@ export type TaskKind = 'screening'|'backtest'|'pine_notify'|'disposition'|'remin
 /** Where a task's result is: a run, a Pine 腳本通知's with its rule. `stage` is
  *  'started' for one that begins, and 'skipped' for a day a 選股範本 that runs
  *  by itself (`screener`) went without a run, when `run` is 0. A comparison of
- *  a strategy's 規則組合 is a 'backtest_batch', `rule` its strategy. */
+ *  a strategy's 規則組合 is a 'backtest_batch', `run` its report and `rule` its strategy. */
 export type NotifyTask = {kind:TaskKind|'backtest_batch';run:number;rule?:number;failed?:boolean;stage?:'started'|'skipped';screener?:number}
 export type TaskChoice = {start:boolean;end:boolean;channels:NotifyKind[];min_seconds:number;watch_only:boolean}
 export type TaskChoices = {tasks:Record<TaskKind,TaskChoice>}

@@ -6,6 +6,9 @@
 .backtest-result small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
 .backtest-result h4 { margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
 
+/* The list: what a cell says besides goes under it. */
+.backtest-records .research-table td small { display: block; margin-top: 3px; }
+
 .backtest-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; margin-bottom: 14px; }
 .backtest-head h2 { margin: 0 0 6px; font-size: 1.25rem; overflow-wrap: anywhere; }
 .backtest-head .small-note { margin: 6px 0 0; }

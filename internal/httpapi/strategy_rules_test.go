@@ -132,7 +132,10 @@ func comboBacktests(t *testing.T, f *recoveryFixture, d research.Definition, sid
 	if second["version"] != 1. || second["latest"] != 2. || second["name"] != "抱八天" || second["rule"].(map[string]any)["hold_days"] != 6. {
 		t.Fatal(second)
 	}
-	item := page["batches"].([]any)[0].(map[string]any)["items"].([]any)[1].(map[string]any)
+	if row := page["batches"].([]any)[0].(map[string]any); row["batch"] != float64(batch) || row["total"] != 3. || row["ended"] != 3. {
+		t.Fatal(row)
+	}
+	item := request("GET", fmt.Sprintf("/backtest-batches/%d", batch), nil, 200)["items"].([]any)[1].(map[string]any)
 	if item["name"] != "抱久" || item["state"] != "completed" || item["combo"].(map[string]any)["rules"].([]any)[1].(map[string]any)["name"] != "抱六天" || item["performance"] == nil {
 		t.Fatal(item)
 	}

@@ -1,21 +1,17 @@
 import { useEffect, useMemo, useState } from 'react'
-import { api, fmt, pct, post, type Row } from '../api'
+import { api, fmt, post, type Row } from '../api'
 import { useResource } from './DataHooks'
 import { ConditionEditor } from './ConditionEditor'
 import { useConfirm } from './ConfirmDialog'
 import { useReadiness } from './DataReadiness'
-import { jobStateText } from './JobFill'
 import { RiskField, riskConditions, setName } from './StrategySets'
-import { Distribution, overall, perDayText, savedSettings } from './ConditionAnalysis'
+import { batchBest, batchState, useStopBatch } from './BacktestReport'
 import { clean, conditionError, fresh, groupRoot, strategyIntradayError } from '../conditions'
-import { rateText, rowStats, targetMarks } from '../condition-analysis'
 import { chosenKey, comboName, expand, kindLabel, outdated, ruleKinds, ruleText, sameKey, splitSet,
   type Chosen, type Combo, type RuleBody, type RuleKind, type StrategyRule } from '../strategy-rules'
 import './StrategyCombos.css'
 
 type Data = { items: Combo[]; batches: Row[]; limit: number; batch_limit: number }
-const tint = (v: unknown) => v == null || Number(v) === 0 ? '' : Number(v) > 0 ? 'up' : 'down'
-const signed = (v: unknown) => v == null ? '—' : (Number(v) > 0 ? '+' : '') + pct(v)
 
 /** A rule being written: a new one, or a change of one. */
 type Draft = { id?: number; kind: RuleKind; name: string; rule: RuleBody }
@@ -129,46 +125,19 @@ function Expand({ rules, combos, room, busy, onAdd, onClose }: { rules: Strategy
   </section>
 }
 
-/** A comparison's backtests beside each other. */
-function Batch({ batch, onOpen, onStop }: { batch: Row; onOpen: (run: number) => void; onStop: () => void }) {
-  const items: Row[] = batch.items || [], [found, setFound] = useState<Record<number, Row>>({}), settings = useMemo(savedSettings, [batch.id])
-  const ended = items.filter(i => i.run && i.performance && ['completed', 'completed_with_errors', 'needs_input'].includes(i.state)).map(i => i.run as number)
-  useEffect(() => {
-    let live = true
-    for (const run of ended) if (!found[run]) api<Row>(`/backtests/${run}/analysis`).then(a => { if (live) setFound(f => ({ ...f, [run]: a })) }).catch(() => {})
-    return () => { live = false }
-  }, [ended.join(',')])
-  const lines = items.map(i => { const a = found[i.run], o = overall(a)
-    const stats = a && rowStats({ judge: () => '1' }, a.round_trips.map((_: Row, n: number) => ({ symbol: '', entry: '', set: 0, trip: n, open: -1, terms: '', groups: '', values: [] })), a.round_trips, settings)
-    return { i, o, stats } })
-  // Only whole backtests are ranked: one that stopped early is another span.
-  const marks = targetMarks(lines.map(x => ({ winRate: x.i.state === 'completed' ? x.stats?.winRate ?? null : null })), settings.target), goal = Number((settings.target * 100).toPrecision(8)) + '%'
-  return <div className="combo-batch"><p className="combo-batch-head"><b>{batch.start}～{batch.end}</b><span>{batch.completed ? (batch.cancelled ? '已停止' : '已完成') : batch.cancelled ? '停止中，執行中的回測跑完後結束' : `執行中：${items.filter(i => i.state === 'completed').length}／${items.length} 個組合`}</span>
-    {!batch.completed && !batch.cancelled && <button type="button" onClick={onStop}>停止後面的組合</button>}</p>
-    <div className="table-scroll condition-analysis"><table className="condition-table"><thead><tr><th>組合</th><th>狀態</th><th>已有結果</th><th>勝率</th><th>平均單日報酬</th><th>總報酬</th><th>最大回落</th><th>報酬分布</th></tr></thead>
-      <tbody>{lines.map(({ i, o, stats }, n) => <tr key={i.place} className={marks[n] === 'reached' ? 'reached' : ''}>
-        <td className="condition-name">{i.run ? <button type="button" className="link-button" onClick={() => onOpen(i.run)}>{i.name}</button> : i.name}
-          <small>{(i.combo?.rules || []).map((r: Row) => `${kindLabel(r.kind)}：${r.name}${r.version > 1 ? `（第 ${r.version} 版）` : ''}`).join(' · ')}</small></td>
-        <td>{i.run ? jobStateText({ state: i.state, message: i.message } as any) : batch.completed || batch.cancelled ? '沒有執行' : '等待前面的組合'}{i.state === 'running' && i.total > 0 && <small>{fmt(i.done)}／{fmt(i.total)}</small>}</td>
-        <td>{o ? <>{fmt(o.closed)} 筆<small>進場 {fmt(o.entries)}{o.open > 0 && ` · 庫存 ${fmt(o.open)}`}</small></> : '—'}</td>
-        <td><b className="condition-rate">{rateText(stats?.winRate ?? null, settings.target)}</b>{marks[n] === 'reached' ? <small className="condition-mark reached">達標 {goal}</small> : marks[n] === 'best' ? <small className="condition-mark">本榜最高，未達 {goal}</small> : null}</td>
-        <td className={tint(o?.perDay)}>{o?.closed ? perDayText(o.perDay) : '—'}</td><td className={tint(i.performance?.total_return)}>{signed(i.performance?.total_return)}</td>
-        <td className="down">{i.performance ? pct(i.performance.max_drawdown) : '—'}</td><td>{stats ? <Distribution stats={stats} /> : '—'}</td></tr>)}</tbody></table></div></div>
-}
-
 /** 規則組合: the member's rules, the strategy's combinations of them, and
- * their backtests beside each other. */
-export function StrategyCombos({ id, d, sets, dirty, fields, riskFields, start, end, onSpan, onOpenRun }: { id: number | null; d: Row; sets: Row[]; dirty: boolean; fields: Row[]; riskFields: Row[]
-  start: string; end: string; onSpan: (start: string, end: string) => void; onOpenRun: (run: number) => void }) {
+ * the reports of their comparisons, read on 回測結果. */
+export function StrategyCombos({ id, d, sets, dirty, fields, riskFields, start, end, onSpan, onOpenBatch }: { id: number | null; d: Row; sets: Row[]; dirty: boolean; fields: Row[]; riskFields: Row[]
+  start: string; end: string; onSpan: (start: string, end: string) => void; onOpenBatch: (id: number) => void }) {
   const library = useResource<{ items: StrategyRule[] }>('/strategy-rules')
   const [polling, setPolling] = useState(false), combos = useResource<Data>(id ? `/strategies/${id}/combos` : null, polling ? 8000 : 0)
   const [editing, setEditing] = useState<Draft | null>(null), [expanding, setExpanding] = useState(false), [active, setActive] = useState(0)
-  const [busy, setBusy] = useState(false), [message, setMessage] = useState(''), [error, setError] = useState(''), [shown, setShown] = useState(0)
+  const [busy, setBusy] = useState(false), [message, setMessage] = useState(''), [error, setError] = useState('')
   const [ask, dialog] = useConfirm(), [ready, readyDialog] = useReadiness()
   const rules = library.data?.items || [], items = combos.data?.items || [], batches = combos.data?.batches || [], on = items.filter(c => c.enabled)
   const open = batches.some(b => !b.completed)
   useEffect(() => setPolling(open), [open])
-  useEffect(() => { setEditing(null); setExpanding(false); setMessage(''); setError(''); setShown(0) }, [id])
+  useEffect(() => { setEditing(null); setExpanding(false); setMessage(''); setError('') }, [id])
   const reload = async () => { await Promise.all([library.reload(), combos.reload()]) }
   async function act(work: () => Promise<string | void>) {
     setBusy(true); setError(''); setMessage('')
@@ -202,13 +171,13 @@ export function StrategyCombos({ id, d, sets, dirty, fields, riskFields, start, 
       const to = answer === 'run' ? end : answer.day
       await post(`/strategies/${id}/combo-backtests`, { ...body, end: to })
       if (to !== end) onSpan(start, to)
-      setShown(0); setMessage(`已送出 ${on.length} 個組合，會一個接一個回測，全部完成後通知你。`)
+      setMessage(`已送出 ${on.length} 個組合，會一個接一個回測，全部完成後通知你。結果會放在同一份比較報告裡。`)
       await combos.reload()
     } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
   const limit = combos.data?.batch_limit || 20, first = rules.find(r => r.kind === 'entry'), last = rules.find(r => r.kind === 'exit')
   const why = !id ? '請先保存策略草稿，再建立組合。' : dirty ? '草稿有尚未保存的修改。組合會使用已保存的股票池、排序與資金設定，請先保存草稿。' : !on.length ? '請先建立並啟用至少一個組合。' : on.length > limit ? `一次最多回測 ${limit} 個組合，目前啟用 ${on.length} 個。` : open ? '上一批組合回測還沒結束。' : ''
-  const batch = batches[shown]
+  const [stop, stopDialog] = useStopBatch(() => { setMessage('已停止，後面的組合不會再執行。'); void combos.reload() })
   return <div className="strategy-combos">
     <p className="small-note">把進場、出場、停損、續抱、加碼存成可以重複使用的規則，再搭配成不同組合互相比較。每個組合各自跑一次完整的回測，資金互不影響；股票池、排序與資金設定都用這個策略的。</p>
     {(library.error || combos.error || error) && <p className="notice error" role="alert">{error || library.error || combos.error}</p>}
@@ -234,10 +203,10 @@ export function StrategyCombos({ id, d, sets, dirty, fields, riskFields, start, 
       <div className="strategy-fields combo-run"><label>開始日期<input type="date" value={start} onChange={e => onSpan(e.target.value, end)} /></label><label>結束日期<input type="date" value={end} onChange={e => onSpan(start, e.target.value)} /></label>
         <button type="button" className="primary" disabled={busy || !!why} onClick={() => void run()}>回測啟用的 {fmt(on.length)} 個組合</button></div>
       {why && <p className="small-note">{why}</p>}
-      {batches.length > 1 && <label className="combo-history">比較紀錄<select value={shown} onChange={e => setShown(Number(e.target.value))}>{batches.map((b, i) => <option key={b.id} value={i}>{b.start}～{b.end}（{b.items?.length || 0} 個組合）</option>)}</select></label>}
-      {batch && <Batch key={batch.id} batch={batch} onOpen={onOpenRun} onStop={() => void act(async () => { await api(`/backtest-batches/${batch.id}`, { method: 'DELETE' }); return '已停止，後面的組合不會再執行。' })} />}
-      <p className="small-note">勝率目標與報酬分布的門檻和「條件分析」用同一組設定。這是回測研究，不是個人化的投資建議，我也不是持牌的投資顧問。</p></>}
+      {batches.length > 0 && <><h4>比較報告</h4><ul className="combo-reports">{batches.map(b => <li key={b.batch}><div><b>{b.start}～{b.end}</b><span>{fmt(b.total)} 個組合 · {batchState(b)}</span>{b.best && <small>{batchBest(b)}</small>}</div>
+        <span className="rule-tools">{!b.completed && !b.cancelled && <button type="button" className="link-button" onClick={() => void stop(b.batch).catch(e => setError((e as Error).message))}>停止後面的組合</button>}
+          <button type="button" onClick={() => onOpenBatch(b.batch)}>開啟報告</button></span></li>)}</ul></>}</>}
     {!id && <p className="small-note">{why}</p>}
-    {dialog}{readyDialog}
+    {dialog}{stopDialog}{readyDialog}
   </div>
 }

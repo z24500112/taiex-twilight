@@ -1,6 +1,7 @@
 // 規則組合: rules taken out of a strategy and written by hand, combinations
 // of them on cards with their map, every pairing listed before any is made,
-// and a comparison backtested to its end. Against TestSitePreview (see
+// and a comparison backtested to its end: one report, with a result for each.
+// Against TestSitePreview (see
 // condition-analysis.cjs): node tests/browser/strategy-combos.cjs [screenshot dir]
 const {chromium} = require('playwright')
 const assert = require('node:assert/strict')
@@ -110,33 +111,61 @@ const exact = name => ({name, exact: true})
     await Promise.race([section.getByText(/已送出 3 個組合/).waitFor(), go.first().waitFor()])
     if (await go.count()) await go.first().click()
     await section.getByText(/已送出 3 個組合/).waitFor()
-    const batch = section.locator('.combo-batch')
-    await batch.locator('.combo-batch-head').getByText('已完成').waitFor({timeout: 80000})
-    await page.waitForFunction(() => [...document.querySelectorAll('.combo-batch tbody tr')].every(r => r.querySelector('.condition-bar') || /尚無已完成結果/.test(r.innerText)))
-    const items = (await combos()).batches[0].items
-    const shown = await batch.locator('tbody tr').evaluateAll(rows => rows.map(r => [r.cells[2].innerText.match(/[\d,]+/)[0].replace(',', ''), r.querySelector('.condition-rate').innerText]))
-    assert.equal(shown.length, 3)
-    items.forEach((x, i) => { assert.equal(x.state, 'completed'); assert.equal(Number(shown[i][0]), x.performance.closed_trades)
-      if (x.performance.closed_trades) assert.equal(Number(parseFloat(shown[i][1]).toFixed(2)), Number((x.performance.win_rate * 100).toFixed(2))) })
-    assert.equal(await batch.locator('.condition-mark').count() >= 1, true)
+    const reports = section.locator('.combo-reports li')
+    await reports.first().getByText('3 個組合 · 已完成').waitFor({timeout: 80000})
     await shot('combos-compared')
-
     // On a phone nothing pushes the page sideways.
     await page.setViewportSize({width: 390, height: 844})
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth) <= 0)
     await shot('combos-phone')
     await page.setViewportSize({width: 1440, height: 1000})
-    // A combination opens its backtest.
-    await batch.locator('.condition-name button').first().click()
-    await page.locator('.backtest-result').waitFor()
-    assert.match(await page.locator('.backtest-head').innerText(), /驗收兩套回測/)
-    // The run says which combination it is, in the list and with its rules.
-    assert.match(await page.locator('.research-table tr[aria-current]').innerText(), /組合：均線多頭/)
-    assert.match(await page.locator('.backtest-version').innerText(), /規則組合\s*均線多頭：進場「均線多頭－進場」第 1 版/)
-    // As the comparison's notification leads: the strategy, at its combinations.
-    await page.evaluate(id => { sessionStorage.setItem('open-strategy', id); sessionStorage.setItem('open-combos', '1') }, String(strategy.id))
-    await page.getByRole('button', exact('策略研究')).click()
-    await section.locator('.combo-batch').waitFor()
+
+    // One report on 回測結果, a row of the list, with a result for each.
+    const row = (await combos()).batches[0]
+    await reports.first().getByRole('button', exact('開啟報告')).click()
+    const report = page.locator('.backtest-report')
+    await report.waitFor()
+    await page.waitForFunction(() => [...document.querySelectorAll('.report-results tbody tr')].every(r => r.querySelector('.condition-bar') || /尚無已完成結果/.test(r.innerText)))
+    const {items} = await json(`${api}/backtest-batches/${row.batch}`)
+    const cell = r => [r.cells[5].innerText.match(/[\d,]+/)[0].replace(',', ''), r.querySelector('.condition-rate').innerText]
+    const shown = await report.locator('.report-results tbody tr').evaluateAll((rows, f) => rows.map(eval(f)), cell.toString())
+    assert.equal(shown.length, 3)
+    items.forEach((x, i) => { assert.equal(x.state, 'completed'); assert.equal(Number(shown[i][0]), x.performance.closed_trades)
+      if (x.performance.closed_trades) assert.equal(Number(parseFloat(shown[i][1]).toFixed(2)), Number((x.performance.win_rate * 100).toFixed(2))) })
+    assert.equal(await report.locator('.condition-mark').count() >= 1, true)
+    const list_ = page.locator('.backtest-records .research-table')
+    assert.match(await list_.locator('tr[aria-current]').innerText(), /驗收兩套回測\s*組合比較報告 · 3 個組合/)
+    for (const i of items) assert.equal(await list_.getByText('#' + i.run, {exact: false}).count(), 0, 'a combination has no row of its own')
+    assert.match(await report.locator('.report-rules').innerText(), /各規則的平均表現/)
+    // The columns sort, the best first.
+    await report.getByRole('button', {name: /^總報酬/}).click()
+    const totals = await report.locator('.report-results tbody tr').evaluateAll(rows => rows.map(r => parseFloat(r.cells[2].innerText)))
+    assert.deepEqual(totals, [...totals].sort((a, b) => b - a))
+    // A combination picked is shown in full, within the report.
+    const inner = report.locator('.backtest-result')
+    assert.equal(await inner.count(), 0)
+    await report.locator('.condition-name').getByRole('button', {name: /^均線多頭$/}).click()
+    await inner.waitFor()
+    assert.match(await inner.locator('.backtest-head h2').innerText(), /^均線多頭/)
+    assert.match(await inner.locator('.backtest-version').innerText(), /規則組合\s*均線多頭：進場「均線多頭－進場」第 1 版/)
+    assert.equal(await inner.locator('.backtest-share').count(), 0)
+    assert.match(await report.locator('.report-results tr[aria-current]').innerText(), /^均線多頭/)
+    await report.getByRole('button', exact('下一組')).click()
+    await page.waitForFunction(() => !/^均線多頭/.test(document.querySelector('.backtest-report .backtest-result .backtest-head h2')?.innerText || '均線多頭'))
+    // It can stand beside any other backtest.
+    await inner.getByRole('button', exact('加入版本比較')).click()
+    await page.locator('.backtest-compare tbody tr').waitFor()
+    // Shared as a whole.
+    await report.getByLabel('分享整份報告給全站會員').check()
+    await report.getByText(/已分享整份報告/).waitFor()
+    assert.equal((await Promise.all(items.map(i => json(`${api}/backtests/${i.run}`)))).every(r => r.shared_at), true)
+    await report.getByLabel('分享整份報告給全站會員').uncheck()
+    await report.getByText(/已取消分享/).waitFor()
+    // One of them opened from elsewhere is shown in its report.
+    assert.equal((await json(`${api}/backtests/${items[1].run}`)).batch, row.batch)
+    // And back to the combinations.
+    await report.getByRole('button', exact('修改規則組合')).click()
+    await section.locator('.combo-reports').waitFor()
     await page.waitForFunction(() => { const r = document.getElementById('strategy-combos').getBoundingClientRect(); return r.top < innerHeight / 2 && r.bottom > 0 })
     assert.equal(await page.evaluate(() => sessionStorage.getItem('open-combos')), null)
     assert.deepEqual(errors, [])

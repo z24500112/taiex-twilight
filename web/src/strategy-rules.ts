@@ -62,4 +62,21 @@ export function comboName(c:Chosen,rules:Pick<StrategyRule,'id'|'name'>[]):strin
   return name.length>40?name.slice(0,39)+'…':name
 }
 /** The rules a card no longer has at their latest versions. */
+/** A combination's result, with the rules it was made of. */
+export type ComboResult = {state:string;performance?:{total_return:number;win_rate:number|null;max_drawdown:number}|null;combo?:{rules?:{kind:RuleKind;name:string;version:number}[]}|null}
+export type RuleAverage = {key:string;name:string;count:number;won:number;total:number;win:number|null;drawdown:number}
+/** What each rule gave on average of the finished combinations that use it,
+ * the best first; of a kind they all have in common there is nothing to say. */
+export function ruleAverages(items:ComboResult[]):{kind:RuleKind;rules:RuleAverage[]}[]{
+  const ended=items.filter(i=>i.state==='completed'&&i.performance)
+  return ruleKinds.flatMap(({kind,none})=>{
+    const by=new Map<string,ComboResult[]>()
+    for(const i of ended){const r=i.combo?.rules?.find(r=>r.kind===kind),name=r?r.name+(r.version>1?`（第 ${r.version} 版）`:''):none||'—';by.set(name,[...by.get(name)||[],i])}
+    if(by.size<2)return []
+    const mean=(v:number[])=>v.reduce((a,b)=>a+b,0)/v.length
+    const rules=[...by].map(([name,of])=>{const wins=of.map(i=>i.performance!.win_rate).filter((v):v is number=>v!=null)
+      return {key:name,name,count:of.length,won:of.filter(i=>i.performance!.total_return>0).length,total:mean(of.map(i=>i.performance!.total_return)),win:wins.length?mean(wins):null,drawdown:mean(of.map(i=>i.performance!.max_drawdown))}})
+    return [{kind,rules:rules.sort((a,b)=>b.total-a.total)}]
+  })
+}
 export const outdated = (c:Combo) => ruleKinds.filter(({kind})=>c.rules[kind]&&c.rules[kind]!.version<c.rules[kind]!.latest).map(({kind})=>kind)

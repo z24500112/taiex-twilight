@@ -41,9 +41,11 @@
 .combo-node.active rect { stroke: var(--accent); stroke-width: 2; }
 .strategy-combos .combo-run { align-items: end; }
 .combo-expand > p { margin: 12px 0 8px; }
-.combo-history { display: block; margin: 8px 0; font-size: 13px; }
-.combo-batch-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 12px 0 8px; }
-.combo-batch .condition-analysis { padding: 0; border: 0; margin: 0 0 12px; }
+.combo-reports { margin: 0 0 12px; padding: 0; list-style: none; }
+.combo-reports li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.combo-reports li > div { min-width: 0; overflow-wrap: anywhere; }
+.combo-reports b { margin-right: 12px; }
+.combo-reports small { display: block; margin-top: 3px; color: var(--muted); }
 @media (max-width: 700px) {
   .rule-list li { grid-template-columns: auto minmax(0, 1fr); }
   .rule-tools { grid-column: 1 / -1; justify-content: flex-start; }

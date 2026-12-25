@@ -28,12 +28,30 @@ function poolText(v: Row): string {
   return markets || '—'
 }
 
+/** The settings a version's sets share: its pool, order, risk, money and costs. */
+export function VersionSettings({ v, fields }: { v: Row; fields: Row[] }) {
+  const risk = [v.type !== 'intraday' && `持有 ${fmt(v.hold_days)} 個交易日`, v.stop_loss ? `收盤確認停損 ${pct(v.stop_loss)}` : '不停損',
+    v.take_profit ? `收盤確認停利 ${pct(v.take_profit)}` : '不停利'].filter(Boolean).join(' · ')
+  return <>
+    <dl className="backtest-version-grid">
+      <div><dt>股票池</dt><dd>{poolText(v)}</dd></div>
+      <div><dt>同時入選時的排序</dt><dd>{v.sort ? operandText(v.sort, fields as any) : '—'} · {v.descending ? '由大到小' : '由小到大'}</dd></div>
+      <div><dt>共用風控</dt><dd>{risk}</dd></div>
+      <div><dt>資金</dt><dd>初始資金 {fmt(v.initial_cash)} 元 · 最多 {fmt(v.max_positions)} 檔 · 每檔 {pct(v.allocation)}
+        {v.type === 'intraday' && <> · {v.last_entry} 停止進場 · {v.flatten} 平倉</>}</dd></div>
+      <div><dt>交易成本</dt><dd>雙邊手續費率 {pct(v.commission)} · 最低 {fmt(v.minimum_fee)} 元 · 單邊滑價 {pct(v.slippage)} · 成交量參與上限 {pct(v.participation)}</dd></div>
+    </dl>
+    {v.screen?.definition?.condition && <p className="backtest-version-line"><span className="refine-tag">選股範本條件</span>{describe(groupRoot(v.screen.definition.condition), fields as any)}</p>}
+  </>
+}
+
 /**
  * 版本條件: the version a backtest ran — its pool, each set's conditions and
  * risk, the order and the money — and 「複製此版本到策略研究」, which saves it
- * as a new strategy draft of the member's and opens it.
+ * as a new strategy draft of the member's and opens it. Within a comparison's
+ * report, whose settings are above, it is the combination's rules.
  */
-export function BacktestVersion({ id, d, onStrategy }: { id: number; d: Row; onStrategy: (id: number) => void }) {
+export function BacktestVersion({ id, d, within, onStrategy }: { id: number; d: Row; within?: boolean; onStrategy: (id: number) => void }) {
   const catalog = useResource('/rule-fields')
   const fields: Row[] = catalog.data?.items || []
   const [busy, setBusy] = useState(false), [error, setError] = useState('')
@@ -45,21 +63,11 @@ export function BacktestVersion({ id, d, onStrategy }: { id: number; d: Row; onS
     try { const copied = await post(`/backtests/${id}/copy-strategy`); onStrategy(copied.id) }
     catch (e) { setError((e as Error).message); setBusy(false) }
   }
-  const risk = [v.type !== 'intraday' && `持有 ${fmt(v.hold_days)} 個交易日`, v.stop_loss ? `收盤確認停損 ${pct(v.stop_loss)}` : '不停損',
-    v.take_profit ? `收盤確認停利 ${pct(v.take_profit)}` : '不停利'].filter(Boolean).join(' · ')
   return <details className="backtest-version" open>
-    <summary><b>版本條件</b><span>版本 {d.version} · {types[v.type] || ''} · {sets.length} 套進出場條件</span></summary>
+    <summary><b>{within ? '這個組合的條件' : '版本條件'}</b><span>{within ? '進場、出場與風控規則' : `版本 ${d.version} · ${types[v.type] || ''} · ${sets.length} 套進出場條件`}</span></summary>
     <div className="backtest-version-body">
-      <dl className="backtest-version-grid">
-        <div><dt>股票池</dt><dd>{poolText(v)}</dd></div>
-        <div><dt>同時入選時的排序</dt><dd>{v.sort ? operandText(v.sort, fields as any) : '—'} · {v.descending ? '由大到小' : '由小到大'}</dd></div>
-        <div><dt>共用風控</dt><dd>{risk}</dd></div>
-        <div><dt>資金</dt><dd>初始資金 {fmt(v.initial_cash)} 元 · 最多 {fmt(v.max_positions)} 檔 · 每檔 {pct(v.allocation)}
-          {v.type === 'intraday' && <> · {v.last_entry} 停止進場 · {v.flatten} 平倉</>}</dd></div>
-        <div><dt>交易成本</dt><dd>雙邊手續費率 {pct(v.commission)} · 最低 {fmt(v.minimum_fee)} 元 · 單邊滑價 {pct(v.slippage)} · 成交量參與上限 {pct(v.participation)}</dd></div>
-      </dl>
+      {!within && <VersionSettings v={v} fields={fields} />}
       {v.combo && <p className="backtest-version-line"><span className="refine-tag">規則組合</span>{v.combo.name}：{(v.combo.rules || []).map((r: Row) => `${kindLabel(r.kind)}「${r.name}」第 ${r.version} 版`).join('、')}</p>}
-      {v.screen?.definition?.condition && <p className="backtest-version-line"><span className="refine-tag">選股範本條件</span>{text(v.screen.definition.condition)}</p>}
       {sets.map((s, i) => <section className="backtest-version-set" key={i} aria-label={setName(s, i)}>
         <h4>{sets.length > 1 || s.name ? setName(s, i) : '進出場條件'}<small>{riskText(s, v)}</small></h4>
         <p className="backtest-version-line"><span className="refine-tag added">進場</span>{text(s.entry)}</p>
@@ -68,7 +76,7 @@ export function BacktestVersion({ id, d, onStrategy }: { id: number; d: Row; onS
       </section>)}
       {/* Another member's private backtest, read by an administrator: only its owner or, once shared, members copy it. */}
       {(d.mine || d.shared_at) && <div className="backtest-version-actions">
-        <button type="button" className="primary" disabled={busy} onClick={() => void copy()}>{busy ? '建立中…' : '複製此版本到策略研究'}</button>
+        <button type="button" className="primary" disabled={busy} onClick={() => void copy()}>{busy ? '建立中…' : within ? '複製這個組合到策略研究' : '複製此版本到策略研究'}</button>
         <span className="small-note">{d.mine
           ? '建立一個新的策略草稿，內容和這個版本相同；原策略和它的草稿都不會被改動。'
           : `建立一個新的策略草稿；分享者的自選群組不會帶過來，連動的選股範本會複製一份到你的範本。`}</span>
@@ -78,22 +86,26 @@ export function BacktestVersion({ id, d, onStrategy }: { id: number; d: Row; onS
   </details>
 }
 
-/** The owner's switch: share the backtest with every member, or stop. */
-export function BacktestShare({ id, d, onChanged }: { id: number; d: Row; onChanged: () => void }) {
+/** The owner's switch: share the backtest at path, or a comparison's whole
+ * report, with every member, or stop. */
+export function BacktestShare({ path, d, report, onChanged }: { path: string; d: Row; report?: boolean; onChanged: () => void }) {
   const [shared, setShared] = useState(!!d.shared_at), [busy, setBusy] = useState(false), [message, setMessage] = useState('')
-  useEffect(() => setShared(!!d.shared_at), [id, d.shared_at])
-  useEffect(() => setMessage(''), [id])
+  useEffect(() => setShared(!!d.shared_at), [path, d.shared_at])
+  useEffect(() => setMessage(''), [path])
+  // Backtests of a comparison shared one by one, before they were a report.
+  const alone = report && !d.shared_at ? Number(d.shared_alone || 0) : 0, waiting = report && !d.completed
   async function share(next: boolean) {
     setShared(next); setBusy(true); setMessage('')
     try {
-      await post(`/backtests/${id}/sharing`, { shared: next }, 'PUT')
+      await post(`${path}/sharing`, { shared: next }, 'PUT')
       onChanged()
-      setMessage(next ? '已分享給全站會員：他們可以查看完整結果、複製這個版本，並在下方留言討論。' : '已取消分享，現在只有你看得到；既有留言保留，但不能再新增。')
+      setMessage(next ? report ? '已分享整份報告給全站會員：他們可以比較所有組合、查看每個組合的完整結果，並在下方留言討論。' : '已分享給全站會員：他們可以查看完整結果、複製這個版本，並在下方留言討論。' : '已取消分享，現在只有你看得到；既有留言保留，但不能再新增。')
     } catch (e) { setShared(!next); setMessage((e as Error).message) } finally { setBusy(false) }
   }
   return <div className="share-tools backtest-share" role="group" aria-label="回測分享">
-    <label className="share-switch"><input type="checkbox" checked={shared} disabled={busy} onChange={e => void share(e.target.checked)} />分享給全站會員</label>
-    <span className="share-state">{shared ? (d.shared_at ? `已分享（${sharedTime(d.shared_at)} 起）` : '已分享') : '未分享，只有你看得到'}</span>
+    <label className="share-switch"><input type="checkbox" checked={shared} disabled={busy || waiting && !shared} onChange={e => void share(e.target.checked)} />{report ? '分享整份報告給全站會員' : '分享給全站會員'}</label>
+    <span className="share-state">{shared ? (d.shared_at ? `已分享（${sharedTime(d.shared_at)} 起）` : '已分享') : waiting ? '全部組合完成後才能分享' : alone > 0 ? `目前只單獨分享了其中 ${alone} 個組合` : '未分享，只有你看得到'}</span>
+    {alone > 0 && !waiting && <button type="button" disabled={busy} onClick={() => void share(false)}>取消單獨分享</button>}
     {message && <p role="status" className="share-message">{message}</p>}
   </div>
 }
@@ -148,7 +160,7 @@ export function BacktestComments({ id, d }: { id: number; d: Row }) {
 }
 
 /** 他人分享: the backtests other members share, newest first. */
-export function SharedBacktestList({ list, selected, onSelect }: { list: ReturnType<typeof useResource<{ items: Row[] }>>; selected: number; onSelect: (id: number) => void }) {
+export function SharedBacktestList({ list, selected, batch, onSelect, onBatch }: { list: ReturnType<typeof useResource<{ items: Row[] }>>; selected: number; batch: number; onSelect: (id: number) => void; onBatch: (id: number) => void }) {
   const items = list.data?.items || []
   const signed = (v: unknown) => v == null ? '—' : (Number(v) > 0 ? '+' : '') + pct(v)
   const tint = (v: unknown) => v == null || Number(v) === 0 ? '' : Number(v) > 0 ? 'up' : 'down'
@@ -157,9 +169,10 @@ export function SharedBacktestList({ list, selected, onSelect }: { list: ReturnT
   if (!items.length) return <p className="panel-body shared-empty">目前沒有其他會員分享的回測。打開自己回測上方的「分享給全站會員」，大家就能一起看結果、留言討論。</p>
   return <div className="table-scroll"><table className="research-table shared-backtests">
     <thead><tr><th>策略／版本</th><th>分享者</th><th>期間</th><th className="num">總報酬</th><th className="num">勝率</th><th className="num">最大回落</th><th>留言</th></tr></thead>
-    <tbody>{items.map(r => { const p = r.performance || {}
-      return <tr key={r.id} aria-current={r.id === selected ? 'true' : undefined}>
-        <td><button className="link-button" onClick={() => onSelect(r.id)}>{r.name} · v{r.version}<small>#{r.id} · {types[r.type] || ''}</small></button></td>
+    <tbody>{items.map(r => { const p = (r.batch ? r.best?.performance : r.performance) || {}
+      return <tr key={r.batch ? 'b' + r.batch : r.id} aria-current={(r.batch ? r.batch === batch : !batch && r.id === selected) ? 'true' : undefined}>
+        <td>{r.batch ? <button className="link-button" onClick={() => onBatch(r.batch)}>{r.name}<small>組合比較報告 · {fmt(r.total)} 個組合 · {types[r.type] || ''}</small>{r.best && <small>右邊是總報酬最高的「{r.best.name}」</small>}</button>
+          : <button className="link-button" onClick={() => onSelect(r.id)}>{r.name}{r.combo ? '' : ` · v${r.version}`}<small>#{r.id}{r.combo ? ` · 組合：${r.combo}` : ''} · {types[r.type] || ''}</small></button>}</td>
         <td>{r.owner}<small>分享於 {sharedTime(r.shared_at)}</small></td>
         <td>{r.start}～{r.end}</td>
         <td className={'num ' + tint(p.total_return)}>{signed(p.total_return)}</td>

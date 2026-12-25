@@ -40,7 +40,7 @@ export function jobSubject(job: Row, datasetName: (id: string) => string): strin
   }
   if (job.kind === 'backtest') {
     if (!s) return ''
-    return [`${s.strategy}${s.version ? ' v' + s.version : ''}`, range(s.start, s.end)].filter(Boolean).join(' · ')
+    return [`${s.strategy}${s.combo ? `：${s.combo}` : s.version ? ' v' + s.version : ''}`, s.place ? `第 ${s.place}／${s.of} 個組合` : '', range(s.start, s.end)].filter(Boolean).join(' · ')
   }
   if (job.kind === 'pine_notify') return s ? `${s.name} · 交易日 ${dateText(s.date)}` : ''
   const datasets: string[] = Array.isArray(p.datasets) ? p.datasets : []

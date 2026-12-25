@@ -161,11 +161,7 @@ func (s *Server) strategyCombos(w http.ResponseWriter, r *http.Request) {
 		s.dbError(w, err)
 		return
 	}
-	batches, err := s.S.JSON(ctx, `SELECT jsonb_build_object('id',b.id,'start',b.start_date,'end',b.end_date,'created_at',b.created_at,'cancelled',b.cancelled_at IS NOT NULL,'completed',b.completed_at IS NOT NULL,
-		'items',(SELECT jsonb_agg(jsonb_build_object('place',i.place,'name',i.name,'version',v.version,'combo',v.definition->'combo','run',i.run_id,'state',j.state,'message',j.message,'done',j.done,'total',j.total,
-			'performance',r.result->'performance') ORDER BY i.place)
-			FROM backtest_batch_items i JOIN strategy_versions v ON v.id=i.version_id LEFT JOIN backtests r ON r.id=i.run_id LEFT JOIN jobs j ON j.id=r.job_id WHERE i.batch_id=b.id))
-		FROM backtest_batches b WHERE b.strategy_id=$1 ORDER BY b.id DESC LIMIT $2`, id, shownBatches)
+	batches, err := s.S.JSON(ctx, `SELECT `+batchRow+` FROM backtest_batches bt JOIN strategies s ON s.id=bt.strategy_id WHERE bt.strategy_id=$2 ORDER BY bt.id DESC LIMIT $3`, user(r).ID, id, shownBatches)
 	if err != nil {
 		s.dbError(w, err)
 		return

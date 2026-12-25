@@ -58,6 +58,15 @@ are isolated by the authenticated user. Foreign-owned identifiers return 404.
   `POST /strategies/{id}/combo-check` and `/combo-backtests` take
   `{combos,start,end,fill_missing}`; the second answers 202 `{id}` and 409 while
   the strategy's last comparison runs. `DELETE /backtest-batches/{id}` stops one.
+* A comparison is one report: `GET /backtest-batches/{id}` answers its row
+  (`batch`, `name`, `type`, `start`, `end`, `total`, `done` whole, `ended`,
+  `completed`, `cancelled`, `best`, `shared_at`, `comments`, `unread`) with
+  `owner`, `mine`, `strategy`, the common `definition`, `thread` (the backtest its
+  comments are on), `shared_alone` and `items` (`place`, `name`, `combo`, `run`,
+  `state`, `performance`). `GET /backtests` and `GET /shared/backtests` list that row
+  in the place of its backtests, whose results carry the `batch` a reader may open.
+  `PUT /backtest-batches/{id}/sharing` `{shared}` shares all of them or stops; 409
+  before every combination has ended.
 * 個股提醒: `GET /position-reminders` (`items`, the `hits` told about, `unseen`;
   `?count=1` for `unseen` alone), `POST` (`{symbol,entry_date,entry_price,note,
   rule:{days,op,condition}}`, or `run_id` with `symbol` for a stock that backtest
