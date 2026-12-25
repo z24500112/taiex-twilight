@@ -128,6 +128,12 @@ pub struct Node {
     /// `request.security_lower_tf()` that changes from bar to bar gets.
     #[allow(clippy::type_complexity)]
     pub count_error: Option<Rc<(String, Option<Pos>)>>,
+    /// `_stockRequestMode` of a function of a library: whether it has
+    /// `dynamic_requests`.
+    pub request_mode: Option<bool>,
+    /// `_stockImportedFunction`: a call of a library's function from outside,
+    /// which an overload that is not exported does not answer.
+    pub imported_call: bool,
     /// Where the Rust node it comes from starts (the key the lowering finds
     /// the notes with).
     pub at: Pos,
@@ -168,6 +174,8 @@ impl Node {
             for_in: false,
             chart_mode: false,
             count_error: None,
+            request_mode: None,
+            imported_call: false,
             at: Pos::default(),
         }
     }
@@ -414,10 +422,21 @@ impl Tree {
     }
 
     pub fn build(body: &[Stmt]) -> Tree {
+        let mut t = Tree {
+            nodes: Vec::new(),
+            root: 0,
+        };
+        t.root = t.add(body);
+        t
+    }
+
+    /// The nodes of another text (a library): its program.
+    pub fn add(&mut self, body: &[Stmt]) -> Id {
+        let nodes = std::mem::take(&mut self.nodes);
         let mut b = Builder {
             t: Tree {
-                nodes: Vec::new(),
-                root: 0,
+                nodes,
+                root: self.root,
             },
             loop_values: 0,
             onces: 0,
@@ -426,8 +445,9 @@ impl Tree {
         let body: Vec<Id> = body.iter().map(|s| b.stmt(s, true)).collect();
         let mut root = Node::new(K::Program);
         root.list = body;
-        b.t.root = b.t.push(root);
-        b.t
+        let root = b.t.push(root);
+        self.nodes = b.t.nodes;
+        root
     }
 }
 

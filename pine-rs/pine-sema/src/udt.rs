@@ -64,17 +64,37 @@ impl Default for Udts {
         };
         let types = [Ty::Int, Ty::Int, Ty::Float];
         let typed = names.iter().map(|n| n.to_string()).zip(types);
+        let known = [
+            ("chart.point", pine_vm::object::POINT),
+            ("footprint", pine_vm::object::FOOTPRINT),
+            ("volume_row", pine_vm::object::VOLUME_ROW),
+        ];
+        let point = UdtInfo {
+            name: Rc::from("chart.point"),
+            names: names.map(Rc::from).into(),
+            fields: vec![field.clone(), field.clone(), field],
+        };
+        // Without a field a script could name.
+        let closed = |name: &str| UdtInfo {
+            name: Rc::from(name),
+            names: Rc::from([]),
+            fields: Vec::new(),
+        };
         Udts {
-            by_name: HashMap::from([("chart.point".to_string(), pine_vm::object::POINT)]),
-            infos: vec![UdtInfo {
-                name: Rc::from("chart.point"),
-                names: names.map(Rc::from).into(),
-                fields: vec![field.clone(), field.clone(), field],
-            }],
-            fields: vec![typed.collect()],
+            by_name: known.map(|(n, id)| (n.to_string(), id)).into(),
+            infos: vec![point, closed("footprint"), closed("volume_row")],
+            fields: vec![typed.collect(), Vec::new(), Vec::new()],
             enums: HashMap::new(),
         }
     }
+}
+
+/// The types of `request.footprint()` and its rows (`footprints.rs`).
+pub(crate) fn is_footprint(udt: u32) -> bool {
+    matches!(
+        udt,
+        pine_vm::object::FOOTPRINT | pine_vm::object::VOLUME_ROW
+    )
 }
 
 impl Udts {
@@ -83,6 +103,10 @@ impl Udts {
             .iter()
             .position(|(n, _)| n == name)
             .map(|i| (i as u32, self.fields[udt as usize][i].1))
+    }
+
+    pub fn type_of(&self, udt: u32, field: u32) -> Ty {
+        self.fields[udt as usize][field as usize].1
     }
 }
 
@@ -153,11 +177,14 @@ impl Lowering {
         if self.scopes.len() != 1 || self.funcs.current.is_some() {
             return Err(unsupported("a type declared inside a block", stmt.start));
         }
-        if t.exported {
-            return Err(unsupported("exported types", pos));
-        }
         let name = &t.name.text;
         self.check_new_name(name, pos)?;
+        // The generated program looks for the built-in of that name, here or
+        // where the price is meant (§4 T244).
+        let taken = matches!(name.as_str(), "Type" | "math" | "plot" | "ta");
+        if taken || crate::lower::PRICE_SERIES.contains(&name.as_str()) {
+            return Err(unsupported(format!("a type named \"{name}\""), pos));
+        }
         if self.udts.by_name.contains_key(name)
             || self.funcs.declared(name)
             || self.funcs.overloads.contains_key(name)
@@ -225,11 +252,12 @@ impl Lowering {
         if self.scopes.len() != 1 || self.funcs.current.is_some() {
             return Err(unsupported("an enum declared inside a block", stmt.start));
         }
-        if e.exported {
-            return Err(unsupported("exported enums", pos));
-        }
         let name = &e.name.text;
         self.check_new_name(name, pos)?;
+        // `order.a` is read of the built-in namespace: na (§4 T244).
+        if crate::front::is_context_name(name) {
+            return Err(unsupported(format!("an enum named \"{name}\""), pos));
+        }
         if self.udts.enums.contains_key(name) || self.udts.by_name.contains_key(name) {
             return Err(unsupported(format!("redeclaring \"{name}\""), pos));
         }
@@ -459,7 +487,14 @@ impl Lowering {
                     && matches!(&object.pinets_node().kind, ExprKind::Ident { name, .. }
                         if self.lookup(name).is_none() && self.udts.by_name.contains_key(name));
                 let copied = property == "copy" && self.udt_of(object).is_some();
-                made || copied || self.funcs.is_method(property)
+                let points = matches!(
+                    property.as_str(),
+                    "new" | "copy" | "from_index" | "from_time" | "now"
+                );
+                let point = points
+                    && callee_name(object).as_deref() == Some("chart.point")
+                    && !self.hides("chart");
+                made || copied || point || self.funcs.is_method(property)
             }
             _ => false,
         }
@@ -704,7 +739,7 @@ impl Lowering {
         if let ExprKind::Ident { name, .. } = &object.pinets_node().kind {
             if self.lookup(name).is_none() {
                 if let Some(&udt) = self.udts.by_name.get(name) {
-                    if property != "new" {
+                    if property != "new" || is_footprint(udt) {
                         return Err(unsupported(format!("{name}.{property}()"), pos));
                     }
                     return self.new_call(udt, args, cx, pos).map(Some);
@@ -718,7 +753,7 @@ impl Lowering {
         if property != "copy" && self.funcs.is_method(property) {
             return Ok(None);
         }
-        if property != "copy" || !args.is_empty() {
+        if property != "copy" || !args.is_empty() || is_footprint(udt) {
             return Err(unsupported(
                 format!("the method {property}() of an object"),
                 pos,
@@ -768,18 +803,16 @@ impl Lowering {
             seen[k] = true;
             self.no_lost_local(std::slice::from_ref(a))?;
             self.no_bare_series(&a.value)?;
-            let twice = std::mem::replace(&mut self.new_args_twice, self.funcs.return_expr);
-            let lowered_arg = match once {
-                true => self.factory_thunk(&a.value),
-                false => Ok(None),
-            };
-            let lowered_arg = match lowered_arg {
-                Ok(Some(made)) => Ok(made),
-                Ok(None) => self.expr(&crate::reassoc::reassociate(&a.value), cx),
-                Err(e) => Err(e),
-            };
-            self.new_args_twice = twice;
-            let (v, ty) = lowered_arg?;
+            let (v, ty) = self.in_a_return(|me| {
+                let made = match once {
+                    true => me.factory_thunk(&a.value)?,
+                    false => None,
+                };
+                match made {
+                    Some(made) => Ok(made),
+                    None => me.expr(&crate::reassoc::reassociate(&a.value), cx),
+                }
+            })?;
             if !fits(fields[k].1, ty) {
                 return Err(unsupported(
                     format!("a {} value for a {} field", ty.name(), fields[k].1.name()),
@@ -876,6 +909,7 @@ impl Lowering {
             value: rhs.expr,
             guard,
             op,
+            into: None,
         })
     }
 }

@@ -416,6 +416,16 @@ impl Lowering {
         }
         self.no_lost_local(args)?;
         let bound = !name.starts_with("strategy.risk.") && m.ty != Ty::Float;
+        // One behind a named one goes to another place in JavaScript (T252), but
+        // for the orders.
+        let named = args.iter().position(|a| a.name.is_some());
+        let behind = named.and_then(|n| args[n..].iter().find(|a| a.name.is_none()));
+        if let Some(a) = behind.filter(|_| !bound) {
+            return Err(unsupported(
+                format!("a positional argument of {name}() after a named one"),
+                a.start,
+            ));
+        }
         let mut names: Vec<&'static str> = Vec::with_capacity(args.len());
         let mut values = Vec::with_capacity(args.len());
         let mut placed: Vec<(usize, &ast::Arg)> = Vec::with_capacity(args.len());
@@ -480,7 +490,7 @@ impl Lowering {
         }
         // `strategy.exit()` takes one of the plots' numbers.
         let id = match name {
-            "strategy.exit" => self.next_plot_id(),
+            "strategy.exit" => self.exit_id(pos),
             _ => String::new(),
         };
         let site = self.site(name, id, names, pos.line);

@@ -12,6 +12,7 @@
 //!
 //! What stands ahead of it in each of those blocks runs as written.
 
+use std::cell::Cell;
 use std::collections::HashMap;
 use std::rc::Rc;
 
@@ -74,6 +75,9 @@ enum Left {
 pub struct Straight {
     /// Anything but the end of the script's body was left out.
     pub moved: bool,
+    /// The request stands in a value that is a block, of a tuple declaration
+    /// (`[a, b] = for …`): the generated program holds that twice.
+    pub twice: bool,
     /// The functions on the way: as written, and the copy that leads on.
     pub copies: Vec<(u32, u32)>,
     /// The line of the last statement left of the script's body.
@@ -110,11 +114,13 @@ pub fn straighten(
     let mut goal = Goal::Request(site);
     let mut next: Option<Turn> = None;
     let mut copies = Vec::with_capacity(path.len());
+    let twice = Cell::new(false);
     for (k, f) in functions.iter().enumerate().rev() {
         let mut copy: Function = program.functions[*f].clone();
         let lead = Lead {
             goal,
             names: &program.local_names,
+            twice: &twice,
         };
         lead.body(&mut copy.body)?;
         if let Some(turn) = &mut next {
@@ -139,6 +145,7 @@ pub fn straighten(
     let lead = Lead {
         goal,
         names: &program.local_names,
+        twice: &twice,
     };
     let holds = |s: &&Stmt| lead.goal.within_stmt(s);
     let line = main.stmts.iter().find(holds).map_or(0, |s| s.line);
@@ -149,6 +156,7 @@ pub fn straighten(
     program.main = main;
     Ok(Straight {
         moved: moved || !path.is_empty(),
+        twice: twice.get(),
         copies,
         line,
     })
@@ -243,7 +251,10 @@ impl Renumber for Fresh<'_> {
         for s in &mut b.stmts {
             s.prelude.iter_mut().for_each(|s| self.step(s));
             match &mut s.kind {
-                StmtKind::SetLocal { local, .. } => self.local(local),
+                StmtKind::SetLocal { local, .. }
+                | StmtKind::SetField {
+                    into: Some(local), ..
+                } => self.local(local),
                 StmtKind::For(l) => self.local(&mut l.counter),
                 StmtKind::ForIn(l) => {
                     self.local(&mut l.value);
@@ -278,6 +289,8 @@ impl Renumber for Slots {
 struct Lead<'a> {
     goal: Goal,
     names: &'a [Rc<str>],
+    /// See [`Straight::twice`].
+    twice: &'a Cell<bool>,
 }
 
 fn nothing(prelude: Vec<Step>, line: u32) -> Stmt {
@@ -289,6 +302,13 @@ fn nothing(prelude: Vec<Step>, line: u32) -> Stmt {
 }
 
 impl Lead<'_> {
+    /// `tuple`: the block that leads to the goal is a tuple declaration's value.
+    fn held_twice(&self, tuple: bool) {
+        if tuple && matches!(self.goal, Goal::Request(_)) {
+            self.twice.set(true);
+        }
+    }
+
     /// Cuts a body behind the goal. Gives whether more than its end went.
     fn body(&self, b: &mut Body) -> Result<bool, CompileError> {
         let (stmts, moved) = self.list(std::mem::take(&mut b.stmts), false)?;
@@ -335,6 +355,7 @@ impl Lead<'_> {
                 Left::Whole => tuple,
                 Left::Only(_) => true,
                 Left::Inside(stmts) => {
+                    self.held_twice(tuple);
                     out.extend(stmts);
                     true
                 }
@@ -423,6 +444,12 @@ impl Lead<'_> {
             }
             StmtKind::While { body, .. } => (Vec::new(), body, true),
             StmtKind::Return(ref e) => {
+                // `return (() => { switch … })()`: what leads there inside.
+                if let Left::Inside(stmts) = self.value(e)? {
+                    out.push(nothing(prelude, line));
+                    out.extend(stmts);
+                    return Ok(true);
+                }
                 let kind = only(e);
                 out.push(Stmt {
                     prelude,
@@ -451,6 +478,7 @@ impl Lead<'_> {
                         Ok(true)
                     }
                     Left::Inside(stmts) => {
+                        self.held_twice(tuple);
                         out.push(nothing(whole.prelude, line));
                         out.extend(stmts);
                         Ok(true)
@@ -518,7 +546,7 @@ impl Lead<'_> {
             }
             Step::Capture { .. } => Err(unsupported(
                 "a request made for another one here",
-                Pos { line: 0, column: 0 },
+                Pos::new(0, 0),
             )),
         }
     }

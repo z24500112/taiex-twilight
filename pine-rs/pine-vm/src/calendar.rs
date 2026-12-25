@@ -120,7 +120,36 @@ pub fn named(name: &str) -> Zone {
     let is = |z: &Alike| z.names.split(',').any(|n| n.eq_ignore_ascii_case(name));
     match zones().iter().position(is) {
         Some(i) => Zone::Named(i as u16),
+        None if nowhere(name) => Zone::Invalid,
         None => Zone::Unknown,
+    }
+}
+
+/// A name that no version of the zone database has: `Intl` knows the zones of
+/// `zones.txt`, a few older names in the regions below and three letters.
+fn nowhere(name: &str) -> bool {
+    const REGIONS: &[&str] = &[
+        "Africa",
+        "America",
+        "Antarctica",
+        "Arctic",
+        "Asia",
+        "Atlantic",
+        "Australia",
+        "Brazil",
+        "Canada",
+        "Chile",
+        "Etc",
+        "Europe",
+        "Indian",
+        "Mexico",
+        "Pacific",
+        "SystemV",
+        "US",
+    ];
+    match name.split_once('/') {
+        Some((region, _)) => !REGIONS.iter().any(|r| r.eq_ignore_ascii_case(region)),
+        None => name.len() != 3 && name.bytes().all(|b| b.is_ascii_alphabetic()),
     }
 }
 

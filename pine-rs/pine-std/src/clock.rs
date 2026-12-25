@@ -237,6 +237,11 @@ pub fn timestamp(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     let standard = match zone {
         Zone::Fixed(o) => o,
         Zone::Taipei => 28_800_000.0,
+        // What holds in winter and in summer 2050, for good as in 2039.
+        Zone::Named(_) => {
+            let at = |time| calendar::offset(zone, time).expect("a time of the table");
+            at(2_177_452_800_000.0_f64).min(at(2_193_091_200_000.0))
+        }
         _ => return Err(unsupported(site, "at this time")),
     };
     Ok(Value::Num(stamp - standard))

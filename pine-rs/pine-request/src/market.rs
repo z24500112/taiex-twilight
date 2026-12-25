@@ -8,6 +8,8 @@ use std::collections::HashMap;
 use std::rc::Rc;
 use std::time::Duration;
 
+use crate::footprint::{FootprintBar, FootprintRange};
+
 use pine_vm::{BarData, SessionYear, SymInfo, Value};
 
 use crate::data::Events;
@@ -40,6 +42,17 @@ pub trait RequestProvider {
 
     /// The days of a series of `request.seed()`, and when each was known.
     fn seed(&self, source: &str, symbol: &str) -> Result<(BarData, Vec<f64>), ProviderError>;
+
+    /// The volume at each price of the bars of a range, for
+    /// `request.footprint()`: of those that have one.
+    fn footprints(
+        &self,
+        _symbol: &str,
+        _timeframe: &str,
+        _range: &FootprintRange,
+    ) -> Result<Vec<FootprintBar>, ProviderError> {
+        Err(ProviderError::new("no footprints"))
+    }
 
     /// How long the reads took so far.
     fn spent(&self) -> Duration {

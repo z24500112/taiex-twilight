@@ -678,6 +678,9 @@ impl Overloads<'_> {
             .iter()
             .copied()
         {
+            if self.t[call].imported_call && !self.t[self.variants[v].node].exported {
+                continue;
+            }
             let Some(bound) = self.supplied(v, &args) else {
                 continue;
             };

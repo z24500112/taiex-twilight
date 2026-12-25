@@ -56,14 +56,19 @@ impl Site {
     }
 }
 
+/// The first declaration's settings as the settings scan reads them (`OC`,
+/// `m2`), and whether it is a `strategy()`.
+#[derive(Debug, Default, Clone)]
+pub struct Settings {
+    pub list: Vec<(String, Given)>,
+    pub strategy: bool,
+}
+
 /// What the analysis leaves.
 #[derive(Debug, Default)]
 pub struct Analysis {
     pub sites: Vec<Site>,
-    /// The first declaration's settings as the settings scan reads them
-    /// (`OC`, `m2`), and whether it is a `strategy()`.
-    pub settings: Vec<(String, Given)>,
-    pub strategy: bool,
+    pub settings: Settings,
     /// What each argument of the first declaration folds to.
     pub declared: Vec<(String, Option<Folded>)>,
 }
@@ -227,11 +232,9 @@ pub fn analyze(t: &mut Tree) -> Result<Analysis, Fail> {
     }
     let sites = std::mem::take(&mut a.sites);
     let declared = a.declared.take().unwrap_or_default();
-    let (settings, strategy) = settings(t);
     Ok(Analysis {
         sites,
-        settings,
-        strategy,
+        settings: settings(t),
         declared,
     })
 }
@@ -1239,7 +1242,7 @@ fn compatible(ty: &Qualified, expected: &str) -> bool {
 
 /// `Ate`: the settings of the first `indicator()`/`strategy()` written as a
 /// statement or a declaration's first value.
-fn settings(t: &Tree) -> (Vec<(String, Given)>, bool) {
+fn settings(t: &Tree) -> Settings {
     fn find(t: &Tree, id: Id) -> Option<Id> {
         let n = &t[id];
         let call = match n.k {
@@ -1257,7 +1260,7 @@ fn settings(t: &Tree) -> (Vec<(String, Given)>, bool) {
         t.all_children(id).into_iter().find_map(|(_, c)| find(t, c))
     }
     let Some(call) = find(t, t.root) else {
-        return (Vec::new(), false);
+        return Settings::default();
     };
     let strategy = t.ident_name(t[call].a) == Some("strategy");
     let mut out: Vec<(String, Given)> = Vec::new();
@@ -1271,7 +1274,10 @@ fn settings(t: &Tree) -> (Vec<(String, Given)>, bool) {
             }
         }
     }
-    (out, strategy)
+    Settings {
+        list: out,
+        strategy,
+    }
 }
 
 /// `m2`: a literal's value, a name's or a member's last name, a negative

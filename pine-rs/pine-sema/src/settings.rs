@@ -7,7 +7,7 @@
 use pine_vm::ir::{Declaration, InputMeta, Setting};
 use pine_vm::value::{is_js_space, js_trim};
 
-use crate::front::inputs::{text, Analysis, Given, Site};
+use crate::front::inputs::{text, Given, Settings, Site};
 use crate::front::tree::Lit;
 use crate::front::types::{color_rgb, hex_color, ConstType};
 
@@ -33,24 +33,22 @@ fn literal(l: &Lit) -> Setting {
     }
 }
 
-/// `inputs`, `props` and `meta` of a script the front end accepts
-/// (`analysis`), or of one it refuses after its type checks.
-pub fn declaration(source: &str, analysis: Option<&Analysis>) -> Declaration {
+/// `inputs`, `props` and `meta` of a script: the inputs of one the front end
+/// accepts (`sites`; none for one it refuses after its type checks), and the
+/// declaration's settings, where the script alone passes the checks.
+pub fn declaration(source: &str, sites: &[Site], settings: Option<&Settings>) -> Declaration {
     let mut decl = Declaration {
         written_title: written_title(source),
         written_overlay: written_overlay(source),
         visible_range: visible_range(source),
         ..Declaration::default()
     };
-    let Some(a) = analysis else { return decl };
-    decl.strategy = a.strategy;
-    decl.settings = a
-        .settings
-        .iter()
-        .map(|(k, v)| (k.clone(), setting(v)))
-        .collect();
-    decl.inputs = a
-        .sites
+    if let Some(s) = settings {
+        decl.strategy = s.strategy;
+        let settings = s.list.iter().map(|(k, v)| (k.clone(), setting(v)));
+        decl.settings = settings.collect();
+    }
+    decl.inputs = sites
         .iter()
         .enumerate()
         .filter_map(|(i, s)| input(s, i))

@@ -29,7 +29,8 @@ fn kinds(body: &str, i: usize) -> Vec<SliceKind> {
         keep_slices: true,
         ..Options::default()
     };
-    let program = compile_with(&source(body), options).unwrap_or_else(|e| panic!("{e}\n{body}"));
+    let program = compile_with(&source(body), options, &pine_sema::NoLibraries)
+        .unwrap_or_else(|e| panic!("{e}\n{body}"));
     program.requests[i].slices.iter().map(|(k, _)| *k).collect()
 }
 

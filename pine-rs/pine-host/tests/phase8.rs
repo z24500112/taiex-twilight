@@ -145,14 +145,14 @@ fn refused_with_a_position() {
     };
     for (body, message) in [
         (
-            "plot(request.footprint(100, 70).delta())",
-            "request.footprint() at 3:6",
+            "fp = request.footprint(100, 70)\ng = fp.copy()\nplot(g.delta())",
+            "the method copy() of an object at 4:5",
         ),
         (
             "plot(dividends.future_amount[bar_index])",
             "a computed history offset on a literal at 3:6",
         ),
-        ("import a/b/1\nplot(close)", "libraries at 3:1"),
+        ("import a/b/1\nplot(close)", "libraries at 1:1"),
         (
             "x = close[1]\nclose = 5\nplot(x)",
             "\"close\" with another meaning beside it at 3:5",

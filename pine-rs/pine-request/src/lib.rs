@@ -19,6 +19,7 @@
 mod align;
 mod convert;
 mod data;
+mod footprint;
 mod market;
 mod periods;
 mod place;
@@ -40,6 +41,7 @@ use pine_vm::{
 };
 
 pub use data::{Event, Events};
+pub use footprint::{FootprintBar, FootprintRange};
 pub use market::{ProviderError, Range, RequestProvider, SymbolInfo};
 use place::{Column, Place, Values, Within};
 use windows::{Whose, Windows, MOST};
@@ -160,6 +162,8 @@ pub struct RequestEnv<'a> {
     years: RefCell<Vec<i64>>,
     /// The datasets of `request.financial()` and its like.
     data: data::Store,
+    /// The one `request.footprint()` of the pass: whose rows, and how.
+    footprint: RefCell<Option<String>>,
     /// A request that another one makes counts in the limit.
     inner_counts: Cell<bool>,
     /// The time and the exchange's calendar, shared by every run.
@@ -187,6 +191,8 @@ pub struct Caller<'e> {
     merge: OnceCell<Option<data::Merge>>,
     /// The requests of data it has made, by their site.
     data: RefCell<Vec<Vec<data::Asked>>>,
+    /// What `request.footprint()` read and made for its bars.
+    footprints: RefCell<Option<footprint::Bars>>,
     /// Where its requests find bars before they are read.
     source: Option<Rc<Source>>,
     /// What the requests of its own bars get instead.
@@ -395,6 +401,7 @@ impl<'a> RequestEnv<'a> {
             objects: RefCell::default(),
             years: RefCell::default(),
             data: Default::default(),
+            footprint: RefCell::default(),
             inner_counts: Cell::default(),
             levels: Default::default(),
         }
@@ -428,6 +435,7 @@ impl<'a> RequestEnv<'a> {
             limit: Some(self.chart.declared).filter(|n| *n > 0.0),
             merge: OnceCell::new(),
             data: RefCell::default(),
+            footprints: RefCell::default(),
             source: None,
             own: OnceCell::new(),
             sites: RefCell::default(),
@@ -474,6 +482,7 @@ impl<'a> RequestEnv<'a> {
     pub fn again(&self) -> Result<bool, RunError> {
         self.quota.borrow_mut().clear();
         self.inner_counts.set(false);
+        self.footprint.take();
         let years = self.years.take();
         let wider = self.windows.again()?;
         let mut again = self.read_pending() || wider;
@@ -838,7 +847,7 @@ impl Caller<'_> {
             window: None,
         };
         let lower = call.site.intrabars.is_some();
-        asked.window = self.window(&asked, depth, lower)?;
+        asked.window = self.window(&asked, depth, call.site)?;
         if lower {
             let length = |tf: &str| timeframe::runtime(tf).and_then(periods::seconds);
             let (requested, own) = (length(asked.timeframe), length(&self.timeframe));
@@ -1172,17 +1181,29 @@ impl Caller<'_> {
         &self,
         asked: &Asked<'_>,
         depth: Option<f64>,
-        lower: bool,
+        site: &RequestSite,
     ) -> Result<Option<f64>, RunError> {
+        let lower = site.intrabars.is_some();
         let own = self.own_ticker(&asked.ticker)
             && timeframe::runtime(asked.timeframe) == timeframe::runtime(&self.timeframe);
         let whose = match (own, self.nested()) {
             (false, _) => Whose::Shared,
             (true, false) => Whose::Chart,
+            // One in a function of a library reads the chart's own there too.
+            (true, true) if site.imported => match !lower && self.on_chart() {
+                true => Whose::Chart,
+                false => Whose::Shared,
+            },
             (true, true) => Whose::Own,
         };
         let windows = &self.env.windows;
         windows.depth(&asked.ticker.text, asked.timeframe, depth, lower, whose)
+    }
+
+    /// Whether the caller's bars are of the chart's ticker and timeframe.
+    fn on_chart(&self) -> bool {
+        self.ticker.text == self.env.chart.ticker
+            && timeframe::runtime(&self.timeframe) == timeframe::runtime(&self.env.chart.timeframe)
     }
 
     /// The caller's ticker as it is written; `…;standard` is the plain one's.
@@ -1397,6 +1418,7 @@ impl Caller<'_> {
             limit: run.limit,
             merge: OnceCell::new(),
             data: RefCell::default(),
+            footprints: RefCell::default(),
             source: run.source.clone(),
             own: OnceCell::new(),
             sites: RefCell::default(),
@@ -1526,7 +1548,9 @@ impl Requests for Caller<'_> {
                 timeframe: &entry.timeframe,
                 window: None,
             };
-            let limited = self.window(&asked, depth_of(call.depth), false)?.is_some();
+            let limited = self
+                .window(&asked, depth_of(call.depth), call.site)?
+                .is_some();
             if limited && entry.place.outside_window(self, call.state)? {
                 return Ok(Value::NA);
             }
@@ -1543,6 +1567,10 @@ impl Requests for Caller<'_> {
 
     fn data(&self, call: &DataCall<'_>) -> Result<f64, RunError> {
         self.data_value(call)
+    }
+
+    fn footprint(&self, call: &DataCall<'_>) -> Result<Value, RunError> {
+        self.footprint_of(call)
     }
 
     fn forecast(&self, space: &str, field: &str) -> Result<f64, RunError> {

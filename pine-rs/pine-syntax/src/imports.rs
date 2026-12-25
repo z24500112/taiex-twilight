@@ -7,6 +7,37 @@ use crate::ast::Import;
 use crate::error::SyntaxError;
 use crate::token::{Token, TokenKind};
 
+/// The import statements of a script, from its tokens alone (PineTS
+/// `scanImports`): what the engine looks at to fetch the libraries, before
+/// anything is parsed. An error of the lexer is its answer.
+pub fn imports(source: &str) -> Result<Vec<Import>, SyntaxError> {
+    let tokens = crate::lexer::tokenize(source)?.tokens;
+    let mut found = Vec::new();
+    let mut depth = 0i64;
+    for (i, t) in tokens.iter().enumerate() {
+        match t.kind {
+            TokenKind::Indent => depth += 1,
+            TokenKind::Dedent => depth -= 1,
+            _ => {}
+        }
+        if depth != 0 || !t.is_value(TokenKind::Keyword, "import") {
+            continue;
+        }
+        let starts = i == 0
+            || matches!(
+                tokens[i - 1].kind,
+                TokenKind::Newline | TokenKind::Dedent | TokenKind::Comment
+            );
+        let named = tokens
+            .get(i + 1)
+            .is_some_and(|t| matches!(t.kind, TokenKind::Identifier | TokenKind::Number));
+        if starts && named {
+            found.push(read_import_statement(&tokens, i)?.0);
+        }
+    }
+    Ok(found)
+}
+
 fn ends_import(kind: TokenKind) -> bool {
     matches!(
         kind,

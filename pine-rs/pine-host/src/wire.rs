@@ -5,7 +5,8 @@
 //! `null` (the server turns it into NaN, `pine-screen-host.ts`).
 
 use pine_draw::Json;
-use pine_request::{Event, Events};
+use pine_request::{Event, Events, FootprintBar};
+use pine_std::footprint::Level;
 use pine_vm::{Bar, BarData, SessionDay, SessionYear, Spans};
 use serde_json::Value;
 
@@ -88,6 +89,26 @@ pub fn events(v: Option<&Value>) -> Option<Events> {
             .filter_map(|(k, v)| Some((k.clone(), number(Some(v))?)))
             .collect(),
     })
+}
+
+/// The bars of a `request.footprint()` (`FootprintBar`).
+pub fn footprints(v: Option<&Value>) -> Option<Vec<FootprintBar>> {
+    let level = |l: &Value| {
+        let get = |key: &str| number(l.get(key)).unwrap_or(f64::NAN);
+        Level {
+            price: get("price"),
+            buy: get("buyVolume"),
+            sell: get("sellVolume"),
+        }
+    };
+    let bar = |b: &Value| {
+        let levels = b.get("levels").and_then(Value::as_array);
+        Some(FootprintBar {
+            open_time: number(b.get("openTime"))?,
+            levels: levels.into_iter().flatten().map(level).collect(),
+        })
+    };
+    v?.as_array()?.iter().map(bar).collect()
 }
 
 /// The days of a `request.seed()` (`PineSeedBar`), and when each was known.

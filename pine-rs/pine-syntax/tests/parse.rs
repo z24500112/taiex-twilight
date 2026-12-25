@@ -52,7 +52,7 @@ fn declarations() {
     };
     assert_eq!(d.mode, DeclMode::Plain);
     assert_eq!(d.declarators[0].name.text, "x");
-    assert_eq!(d.declarators[0].name.pos, Pos { line: 2, column: 1 });
+    assert_eq!(d.declarators[0].name.pos, Pos::new(2, 1));
     assert_eq!(d.declarators[0].ty, None);
 
     let StmtKind::VarDecl(d) = only("var float level = na") else {
@@ -112,7 +112,7 @@ fn tuples_and_assignments() {
     };
     let names: Vec<&str> = t.names.iter().map(|n| n.text.as_str()).collect();
     assert_eq!(names, ["a", "b", "_"]);
-    assert_eq!(t.open, Pos { line: 2, column: 1 });
+    assert_eq!(t.open, Pos::new(2, 1));
 
     let StmtKind::Assign(a) = only("x := x + 1") else {
         panic!()
@@ -210,7 +210,7 @@ fn types_enums_imports_exports() {
     };
     assert_eq!(e.members[0].title.as_deref(), Some("Long"));
     assert_eq!(e.members[1].title, None);
-    assert_eq!(e.members[1].name.pos, Pos { line: 4, column: 5 });
+    assert_eq!(e.members[1].name.pos, Pos::new(4, 5));
 
     let StmtKind::Import(i) = only("import TradingView/ta/7 as tvta") else {
         panic!()
@@ -242,7 +242,7 @@ fn control_flow() {
     else {
         panic!()
     };
-    assert_eq!(i.start, Pos { line: 2, column: 1 });
+    assert_eq!(i.start, Pos::new(2, 1));
     let Some(Else::If(elif)) = i.otherwise.as_deref() else {
         panic!()
     };
@@ -288,7 +288,7 @@ fn control_flow() {
 #[test]
 fn value_blocks() {
     let e = expr_of("q = if close > open\n    1\nelse if close < open\n    -1\nelse\n    0");
-    assert_eq!(e.pos, Pos { line: 2, column: 5 });
+    assert_eq!(e.pos, Pos::new(2, 5));
     let ExprKind::If(ie) = &e.kind else { panic!() };
     let Some(ElseExpr::If(nested)) = &ie.otherwise else {
         panic!()
@@ -382,13 +382,7 @@ fn expressions() {
         panic!()
     };
     assert_eq!(inner[2].name.as_ref().unwrap().text, "text");
-    assert_eq!(
-        inner[3].name.as_ref().unwrap().pos,
-        Pos {
-            line: 2,
-            column: 40
-        }
-    );
+    assert_eq!(inner[3].name.as_ref().unwrap().pos, Pos::new(2, 40));
     assert_eq!(args.len(), 1);
 
     // generic calls
@@ -431,7 +425,7 @@ fn expressions() {
     let ExprKind::Binary { left, .. } = &e.kind else {
         panic!()
     };
-    assert_eq!(left.group_start, Some(Pos { line: 2, column: 5 }));
+    assert_eq!(left.group_start, Some(Pos::new(2, 5)));
 }
 
 #[test]
@@ -448,7 +442,7 @@ fn literals() {
     assert!(
         matches!(&e.kind, ExprKind::String { value, multiline: false } if value == "it's \"q\"\n")
     );
-    assert_eq!(e.pos, Pos { line: 2, column: 5 });
+    assert_eq!(e.pos, Pos::new(2, 5));
 
     // Color literals keep their spelling; v6 normalizes the value.
     let e = expr_of("c = #ff0000");
@@ -477,13 +471,7 @@ fn positions_count_utf16_units() {
     let ExprKind::Binary { right, .. } = &e.kind else {
         panic!()
     };
-    assert_eq!(
-        right.pos,
-        Pos {
-            line: 2,
-            column: 13
-        }
-    );
+    assert_eq!(right.pos, Pos::new(2, 13));
 }
 
 #[test]

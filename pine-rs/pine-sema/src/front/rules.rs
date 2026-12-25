@@ -9,8 +9,9 @@
 //! `request.security_lower_tf()` that is a collection or a variable that
 //! changes, a `calc_bars_count` that is negative or that changes; with
 //! `dynamic_requests = false` a call that not every bar makes, a symbol or
-//! another argument that changes. A drawing in the arguments of a request
-//! (CE10057) is left to `crate::slices::check`.
+//! another argument that changes; an operand that is a parameter of a
+//! library's exported function; a drawing in the arguments of a request
+//! (CE10057, CE10061).
 
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
@@ -69,6 +70,9 @@ struct Scope {
 struct Function {
     name: Rc<str>,
     method: bool,
+    exported: bool,
+    /// `_stockRequestMode`: a library's, and whether its requests are dynamic.
+    imported: Option<bool>,
     params: Vec<BindId>,
     body: Option<Id>,
     sites: Vec<(Id, ScopeId)>,
@@ -80,6 +84,8 @@ struct Function {
 struct Fact {
     series: bool,
     loops: Vec<(Id, Rc<str>)>,
+    /// The parameters of an exported function.
+    exported: Vec<Rc<str>>,
 }
 
 impl Fact {
@@ -90,6 +96,11 @@ impl Fact {
             match self.loops.iter_mut().find(|(k, _)| *k == l) {
                 Some(entry) => entry.1 = name,
                 None => self.loops.push((l, name)),
+            }
+        }
+        for name in other.exported {
+            if !self.exported.contains(&name) {
+                self.exported.push(name);
             }
         }
     }
@@ -139,6 +150,17 @@ struct Rules<'t> {
     /// The plain declarations `x = polyline.all` of each scope: the value and
     /// the variable.
     polyline_lists: Vec<(ScopeId, Id, BindId)>,
+    /// The tree is of a library, checked alone.
+    library: bool,
+    /// What [`Rules::drawing_call`] found to lead to no drawing.
+    undrawn: RefCell<HashSet<Id>>,
+    /// `factsNeeded`: whether any check of the requests asks what a value
+    /// changes with. Reading that of a long script takes long.
+    facts_needed: bool,
+    /// `returnedFacts`: what a call gives, by the function, the slot of its
+    /// value and the facts of its arguments.
+    #[allow(clippy::type_complexity)]
+    returned_facts: HashMap<(usize, Option<usize>, Vec<Fact>), Fact>,
 }
 
 /// What the rules found out for the lowering.
@@ -148,6 +170,8 @@ pub struct Found {
     pub nested_heikin_ashi: bool,
     /// See [`super::Front::snapshots`].
     pub snapshots: HashMap<Pos, Rc<str>>,
+    /// `dynamic_requests`.
+    pub dynamic: bool,
 }
 
 /// The parameters of `request.security()` and `request.security_lower_tf()`.
@@ -171,7 +195,8 @@ const INTRABARS: &[&str] = &[
     "calc_bars_count",
 ];
 
-pub fn check(t: &Tree) -> Result<Found, Fail> {
+/// `library`: the path of the library the tree is of.
+pub fn check(t: &Tree, library: Option<&str>) -> Result<Found, Fail> {
     let mut r = Rules {
         t,
         scopes: vec![Scope {
@@ -201,16 +226,27 @@ pub fn check(t: &Tree) -> Result<Found, Fail> {
         nested_heikin_ashi: false,
         fixed_requests: false,
         polyline_lists: Vec::new(),
+        library: library.is_some(),
+        undrawn: RefCell::default(),
+        facts_needed: true,
+        returned_facts: HashMap::new(),
     };
     for id in &t[t.root].list {
         r.scan(Some(*id), 0)?;
     }
     let snapshots = r.share_snapshots();
     r.finish()?;
-    r.requests()?;
+    r.requests(library.is_some())
+        .map_err(|e| match (e, library) {
+            (Fail::Type(e) | Fail::Other(e), Some(path)) => {
+                Fail::Other(format!("Library \"{path}\": {e}"))
+            }
+            (e, _) => e,
+        })?;
     Ok(Found {
         nested_heikin_ashi: r.nested_heikin_ashi,
         snapshots,
+        dynamic: !r.fixed_requests,
     })
 }
 
@@ -534,6 +570,8 @@ impl Rules<'_> {
         self.functions.push(Function {
             name: name.name.clone(),
             method: name.is_method,
+            exported: n.exported,
+            imported: n.request_mode,
             params: Vec::new(),
             body: n.b,
             sites: Vec::new(),
@@ -991,21 +1029,25 @@ impl Rules<'_> {
 
     /// What a request asks for may not change with a loop around the call,
     /// in the function it is in or around the calls of that function.
-    fn requests(&mut self) -> Result<(), Fail> {
+    fn requests(&mut self, library: bool) -> Result<(), Fail> {
         let mut with: Vec<bool> = self
             .functions
             .iter()
             .map(|f| f.sites.iter().any(|(id, _)| self.is_request(*id)))
             .collect();
-        loop {
-            let leads = |f: &Function| {
+        // `withRequests`: those that ask, then those that lead there as each
+        // pass over the functions finds them; the checks go in that order.
+        let mut asking: Vec<usize> = (0..with.len()).filter(|i| with[*i]).collect();
+        let mut found = usize::MAX;
+        while found != asking.len() {
+            found = asking.len();
+            for (i, f) in self.functions.iter().enumerate() {
                 let mut called = f.sites.iter().filter_map(|(id, _)| self.called(*id));
-                called.any(|g| with[g])
-            };
-            let Some(i) = (0..with.len()).find(|i| !with[*i] && leads(&self.functions[*i])) else {
-                break;
-            };
-            with[i] = true;
+                if !with[i] && called.any(|g| with[g]) {
+                    with[i] = true;
+                    asking.push(i);
+                }
+            }
         }
         let relevant = |id: Id| self.is_request(id) || self.called(id).is_some_and(|g| with[g]);
         let sites = |sites: &[(Id, ScopeId)]| -> Vec<(Id, ScopeId)> {
@@ -1024,26 +1066,57 @@ impl Rules<'_> {
                     .request(s.0)
                     .is_some_and(|(name, _)| name == "request.security_lower_tf")
         };
-        let heikin_ashi = self.may_nest_heikin_ashi();
+        let heikin_ashi = !library && self.may_nest_heikin_ashi();
         let mut sites = global.iter().chain(own.iter().flatten());
-        if !heikin_ashi && !self.fixed_requests && !sites.any(checked) {
+        let strict = asking.iter().any(|f| {
+            let f = &self.functions[*f];
+            f.exported || !self.dynamic(Some(f))
+        });
+        if !heikin_ashi
+            && !self.fixed_requests
+            && !strict
+            && !self.mentions_drawing()
+            && !sites.any(checked)
+        {
             return Ok(());
         }
+        let asks = |s: &(Id, ScopeId)| {
+            !self.scopes[s.1].loops.is_empty() || self.t[s.0].count_error.is_some()
+        };
+        let mut sites = global.iter().chain(own.iter().flatten());
+        let facts_needed = self.fixed_requests || strict || sites.any(asks);
+        self.facts_needed = facts_needed;
         let mut seen = HashSet::new();
         let mut walk = Walk {
             own: &own,
             seen: &mut seen,
             called: Vec::new(),
         };
-        for (f, _) in with.iter().enumerate().filter(|(_, w)| **w) {
-            let frame = self.parameters(f, None, &Frame::default());
+        for f in asking {
+            let mut frame = self.parameters(f, None, &mut Frame::default());
+            if self.functions[f].exported {
+                for p in &self.functions[f].params {
+                    let name = self.bindings[*p].name.clone();
+                    let fact = frame.parameters.get_mut(p).expect("a parameter");
+                    fact.and(Fact {
+                        exported: vec![name],
+                        ..Fact::default()
+                    });
+                }
+            }
             self.check_function(f, frame, &[], &mut walk)?;
         }
         let frame = Frame {
             fixed: heikin_ashi.then(Fixed::new),
             ..Frame::default()
         };
-        self.check_sites(&global, frame, &[], &mut walk)
+        self.check_sites(&global, frame, &[], &mut walk, None)
+    }
+
+    /// Whether the requests of the script's body or of a function may be
+    /// dynamic: a library's functions keep what it declares.
+    fn dynamic(&self, f: Option<&Function>) -> bool {
+        f.and_then(|f| f.imported).unwrap_or(!self.fixed_requests)
     }
 
     /// Whether the text could make a ticker of Heikin Ashi within settings: with
@@ -1248,7 +1321,7 @@ impl Rules<'_> {
         }
         walk.called.push(f);
         let sites = &walk.own[f];
-        let result = self.check_sites(sites, frame, loops, walk);
+        let result = self.check_sites(sites, frame, loops, walk, Some(f));
         walk.called.pop();
         result
     }
@@ -1259,25 +1332,29 @@ impl Rules<'_> {
         mut frame: Frame,
         outer: &[Id],
         walk: &mut Walk<'_>,
+        function: Option<usize>,
     ) -> Result<(), Fail> {
+        let function = function.map(|f| &self.functions[f]);
+        let dynamic = self.dynamic(function);
+        let exported = function.is_some_and(|f| f.exported);
         for (id, scope) in sites {
             let mut loops = outer.to_vec();
             loops.extend(&self.scopes[*scope].loops);
-            if self.fixed_requests && self.scopes[*scope].local {
+            let given = exported && self.is_request(*id);
+            if !dynamic && (given || self.scopes[*scope].local) {
                 let name = match (self.request(*id), self.called(*id)) {
                     (Some((name, _)), _) => name.to_string(),
                     (None, f) => self.functions[f.expect("a function with a request")]
                         .name
                         .to_string(),
                 };
-                self.beside_drawings(*id, "a request that not every bar makes")?;
                 return Err(Fail::Other(format!(
                     "{name}() 的局部呼叫需要 dynamic_requests=true"
                 )));
             }
             let Some((method, parameters)) = self.request(*id) else {
                 let f = self.called(*id).expect("a function with a request");
-                let mut inner = self.parameters(f, Some(*id), &frame);
+                let mut inner = self.parameters(f, Some(*id), &mut frame);
                 if !self.retained(*scope, &frame) {
                     inner.fixed = None;
                 }
@@ -1301,26 +1378,22 @@ impl Rules<'_> {
             if let Some(error) = &self.t[*id].count_error {
                 let count = argument(self.t, *id, parameters, "calc_bars_count");
                 if self.read(count, &mut frame, None).series {
-                    self.beside_drawings(*id, "a calc_bars_count that changes")?;
                     return type_error(error.0.clone(), error.1);
                 }
             }
             if let Some(count) = self.negative_count(*id, *scope) {
-                self.beside_drawings(*id, "a negative calc_bars_count")?;
                 return type_error(
                     format!("The \"{method}()\" function cannot have a negative \"calc_bars_count\" value. Use a positive value in the function call. (CE10039)"),
                     self.t[count].argument_start,
                 );
             }
             for (argument, value) in self.arguments(*id, parameters) {
-                if argument != "expression" && !self.fixed_requests {
+                if argument != "expression" && dynamic {
                     continue;
                 }
                 let fact = self.read(Some(value), &mut frame, None);
                 if argument != "expression" {
                     if fact.series {
-                        let what = format!("{method}() with a {argument} that changes");
-                        self.beside_drawings(*id, &what)?;
                         return Err(Fail::Other(format!(
                             "{method}() 的 {argument} 在 dynamic_requests=false 時必須是 simple 或更弱的型別"
                         )));
@@ -1328,18 +1401,39 @@ impl Rules<'_> {
                     continue;
                 }
                 if let Some((_, name)) = fact.loops.iter().find(|(l, _)| loops.contains(l)) {
-                    let what = format!("{method}() of a value that changes with a loop");
-                    self.beside_drawings(*id, &what)?;
                     return Err(Fail::Other(format!(
                         "{method}() 的 expression 不能依賴迴圈變數 {name}"
                     )));
                 }
-                if method != "request.security" {
-                    if let Err(e) = self.check_intrabars(value) {
-                        self.beside_drawings(*id, &format!("this expression of {method}()"))?;
-                        return Err(e);
-                    }
+                if let Some(name) = fact.exported.first() {
+                    return Err(Fail::Other(format!(
+                        "{method}() 的 expression 不能依賴匯出函式參數 {name}"
+                    )));
                 }
+                if method == "request.security_lower_tf" {
+                    self.check_intrabars(value)?;
+                }
+            }
+            if !prices {
+                continue;
+            }
+            for (_, value) in self.arguments(*id, parameters) {
+                let mut seen = HashSet::new();
+                let Some((name, imported)) = self.drawing_call(Some(value), &mut seen) else {
+                    // All that it leads to was looked at.
+                    self.undrawn.borrow_mut().extend(seen);
+                    continue;
+                };
+                if imported {
+                    return type_error(
+                        format!("\"expression\" argument of {method} function should have no side effects (CE10061)"),
+                        None,
+                    );
+                }
+                return type_error(
+                    format!("built-in \"{name}\" cannot be used with any parameter of the \"security()\" function. (CE10057)"),
+                    None,
+                );
             }
         }
         Ok(())
@@ -1369,28 +1463,63 @@ impl Rules<'_> {
         (value < 0.0).then_some(count)
     }
 
-    /// An error of a request in a script with drawings: which of several comes
-    /// first is not worked out.
-    fn beside_drawings(&self, id: Id, what: &str) -> Result<(), Fail> {
-        match self.mentions_drawing() {
-            true => Err(Fail::Unsupported(
-                format!("{what} in a script with drawings"),
-                self.t.start_pos(id).unwrap_or_default(),
-            )),
-            false => Ok(()),
-        }
-    }
-
+    /// Whether anything could be a call of [`Rules::drawing_call`].
     fn mentions_drawing(&self) -> bool {
         super::nodes(self.t).into_iter().any(|id| {
             let n = &self.t[id];
-            n.k == K::Identifier && is_drawing(&n.name)
+            let word = |ty: &str| {
+                let mut words = ty.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'));
+                words.any(is_drawing)
+            };
+            n.k == K::Identifier && is_drawing(&n.name) || n.var_type.as_deref().is_some_and(word)
         })
     }
 
+    /// `drawingCall`: the first function of a drawing an expression leads to,
+    /// and whether through a library's function.
+    fn drawing_call(&self, id: Option<Id>, seen: &mut HashSet<Id>) -> Option<(String, bool)> {
+        let new = |id: &Id| !self.undrawn.borrow().contains(id) && seen.insert(*id);
+        let id = id.filter(new)?;
+        let t = self.t;
+        let n = &t[id];
+        if n.k == K::Identifier {
+            let binding = &self.bindings[*self.references.get(&id)?];
+            let values = binding.initial.iter().chain(&binding.writes);
+            return values
+                .copied()
+                .find_map(|v| self.drawing_call(Some(v), seen));
+        }
+        if n.k == K::CallExpression {
+            let callee = &t[n.a.expect("a callee")];
+            let object = callee.a.filter(|_| callee.k == K::MemberExpression);
+            let namespace = object.and_then(|o| {
+                let name = t
+                    .ident_name(Some(o))
+                    .filter(|name| is_drawing(name) && !self.references.contains_key(&o));
+                match name {
+                    Some(name) => Some(Rc::from(name)),
+                    None => self.declared_type(Some(o), &mut HashSet::new()),
+                }
+            });
+            if let Some(namespace) = namespace.filter(|n| is_drawing(n)) {
+                if let (false, Some(member)) = (callee.computed, t.ident_name(callee.b)) {
+                    return Some((format!("{namespace}.{member}"), false));
+                }
+            }
+            if let Some(f) = self.called(id) {
+                let f = &self.functions[f];
+                if let Some((name, imported)) = self.drawing_call(f.body, seen) {
+                    return Some((name, imported || f.imported.is_some() || self.library));
+                }
+            }
+        }
+        let children = t.children(id).into_iter();
+        let mut children = children.filter(|(key, _)| n.computed || *key != "property");
+        children.find_map(|(_, c)| self.drawing_call(Some(c), seen))
+    }
+
     /// `readParameters`.
-    fn parameters(&mut self, f: usize, call: Option<Id>, parent: &Frame) -> Frame {
-        let mut parent = parent.clone();
+    fn parameters(&mut self, f: usize, call: Option<Id>, parent: &mut Frame) -> Frame {
         let params = self.functions[f].params.clone();
         let names: Vec<Rc<str>> = params
             .iter()
@@ -1413,7 +1542,7 @@ impl Rules<'_> {
                 }
             });
             let value = given.or(self.bindings[*p].initial);
-            let mut fact = self.read(value, &mut parent, None);
+            let mut fact = self.read(value, parent, None);
             let binding = &self.bindings[*p];
             let annotation = binding.annotation.as_deref().unwrap_or("");
             let varies = binding.series || collection_annotation(annotation);
@@ -1435,7 +1564,7 @@ impl Rules<'_> {
 
     /// `read`: what an expression's value (its slot `index`) changes with.
     fn read(&mut self, id: Option<Id>, frame: &mut Frame, index: Option<usize>) -> Fact {
-        let Some(id) = id else {
+        let Some(id) = id.filter(|_| self.facts_needed) else {
             return Fact::default();
         };
         let t = self.t;
@@ -1453,7 +1582,7 @@ impl Rules<'_> {
                 if let Some(known) = infer(t, id, &|_| Lookup::Missing) {
                     return Fact {
                         series: known.qual == Qual::Series,
-                        loops: Vec::new(),
+                        ..Fact::default()
                     };
                 }
                 let none = HashMap::new();
@@ -1513,7 +1642,7 @@ impl Rules<'_> {
         let Some(b) = self.references.get(&id).copied() else {
             return Fact {
                 series: self.is_series(id),
-                loops: Vec::new(),
+                ..Fact::default()
             };
         };
         if self.bindings[b].parameter {
@@ -1542,6 +1671,7 @@ impl Rules<'_> {
         out.and(Fact {
             series: !binding.loops.is_empty() || binding.series || !binding.writes.is_empty(),
             loops: own.collect(),
+            exported: Vec::new(),
         });
         // What reaches a variable still being read is read again later.
         if self.low >= depth {
@@ -1561,10 +1691,22 @@ impl Rules<'_> {
         let n = &t[id];
         if let Some(f) = self.called(id).filter(|f| !self.returning.contains(f)) {
             let mut inner = self.parameters(f, Some(id), frame);
+            let params = self.functions[f].params.iter();
+            let facts = params.map(|p| inner.parameters[p].clone()).collect();
+            let key = (f, index, facts);
+            if let Some(known) = self.returned_facts.get(&key) {
+                return known.clone();
+            }
+            let depth = self.resolving.len();
+            let outer = std::mem::replace(&mut self.low, usize::MAX);
             self.returning.push(f);
             let body = self.returned(self.functions[f].body);
             let out = self.read(body, &mut inner, index);
             self.returning.pop();
+            if self.low >= depth {
+                self.returned_facts.insert(key, out.clone());
+            }
+            self.low = self.low.min(outer);
             return out;
         }
         let name = self.name_of(n.a);
@@ -1572,7 +1714,7 @@ impl Rules<'_> {
         if name == "input" || name.starts_with("input.") {
             return Fact {
                 series: name == "input.source",
-                loops: Vec::new(),
+                ..Fact::default()
             };
         }
         let callee = &t[n.a.expect("a callee")];
