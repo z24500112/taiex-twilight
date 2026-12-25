@@ -49,6 +49,11 @@ type Worker struct {
 	Quick Runner
 	// The sha256 of the Rust engine its runners have, if any.
 	Rust string
+	// Engines names the engines a stock is calculated in now, for the texts
+	// scripts share; without it nothing is shared.
+	Engines func(ctx context.Context) string
+	// The stocks of screenings being calculated.
+	texts sync.WaitGroup
 	// The Batch runners free for a stock.
 	pool     chan Runner
 	poolOnce sync.Once
@@ -80,6 +85,10 @@ func (w *Worker) Run(ctx context.Context) error {
 	if _, err = w.S.DB.Exec(ctx, `UPDATE pine_notify_runs SET state='queued',lease_until=NULL WHERE state='running'`); err != nil {
 		return err
 	}
+	if _, err = w.S.DB.Exec(ctx, `UPDATE screening_texts SET state='queued' WHERE state='running'`); err != nil {
+		return err
+	}
+	defer w.texts.Wait()
 	var wg sync.WaitGroup
 	loop := func(pause time.Duration, step func(context.Context) (bool, error)) {
 		wg.Add(1)
@@ -115,6 +124,7 @@ func (w *Worker) Run(ctx context.Context) error {
 	}
 	loop(time.Second, mailed(w.QuickStep))
 	loop(2*time.Second, mailed(w.BatchStep))
+	loop(time.Second, w.ScreeningsStep)
 	pruned := time.Time{}
 	loop(20*time.Second, func(ctx context.Context) (bool, error) {
 		if err := w.Beat(ctx); err != nil {
@@ -146,8 +156,10 @@ func (w *Worker) Beat(ctx context.Context) error {
 // QuickStep reads the texts of one script that waits for it, or else
 // calculates one trial. It reports whether there was anything to do.
 func (w *Worker) QuickStep(ctx context.Context) (bool, error) {
-	if worked, err := w.analyze(ctx); worked || err != nil {
-		return worked, err
+	for _, read := range []func(context.Context) (bool, error){w.analyze, w.ScreeningScriptStep} {
+		if worked, err := read(ctx); worked || err != nil {
+			return worked, err
+		}
 	}
 	if w.Quick == nil {
 		return w.claim(ctx, true, nil)
@@ -179,28 +191,36 @@ func (w *Worker) analyze(ctx context.Context) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	var found pinescreen.Analysis
+	found, state, err := w.drawable(ctx, owner, source)
+	if err != nil {
+		return false, err
+	}
+	// A script edited meanwhile keeps waiting, for its new text.
+	_, err = w.S.DB.Exec(ctx, `UPDATE pine_notify_rules SET analysis=$2,analysis_state=$3 WHERE id=$1 AND source=$4 AND analysis_state='pending'`, id, found, state, source)
+	return true, err
+}
+
+// drawable are the texts a script can draw, or why they cannot be read, and
+// the state that makes.
+func (w *Worker) drawable(ctx context.Context, owner int64, source string) (found pinescreen.Analysis, state string, err error) {
 	if w.Quick == nil {
 		found.Error = "這個版本沒有安裝 Pine 執行環境"
 	} else if read, err := w.Read(ctx, owner); err != nil {
 		found.Error = err.Error()
 	} else if found, err = w.Quick.Analyze(ctx, source, read); err != nil {
 		if ctx.Err() != nil {
-			return false, ctx.Err()
+			return found, "", ctx.Err()
 		}
-		log.Printf("pine notify analysis %d: %v", id, err)
+		log.Printf("pine notify analysis: %v", err)
 		found = pinescreen.Analysis{Error: "剖析環境異常，請稍後再試"}
 	}
 	if found.Candidates == nil {
 		found.Candidates = []pinescreen.Candidate{}
 	}
-	state := "done"
 	if found.Error != "" {
-		state = "failed"
+		return found, "failed", nil
 	}
-	// A script edited meanwhile keeps waiting, for its new text.
-	_, err = w.S.DB.Exec(ctx, `UPDATE pine_notify_rules SET analysis=$2,analysis_state=$3 WHERE id=$1 AND source=$4 AND analysis_state='pending'`, id, found, state, source)
-	return true, err
+	return found, "done", nil
 }
 
 func (w *Worker) claim(ctx context.Context, trial bool, own []Runner) (bool, error) {
@@ -322,7 +342,7 @@ feed:
 			if calculation.Err() != nil {
 				return
 			}
-			result := calculate(calculation, runner, run, target, read)
+			result := w.calculate(calculation, runner, run, target, read)
 			if calculation.Err() != nil {
 				return
 			}

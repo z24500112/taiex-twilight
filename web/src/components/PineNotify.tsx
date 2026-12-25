@@ -1,9 +1,10 @@
-import {useCallback,useEffect,useMemo,useRef,useState} from 'react'
+import {useCallback,useEffect,useRef,useState} from 'react'
 import {api,dateText,fmt,post,timeText,type Row} from '../api'
-import {barChoices,draftError,draftOf,draftProblem,kindNames,mailState,newDraft,phraseRows,runActive,runKind,runState,sameDraft,toggleMarker,universeError,
+import {barChoices,draftError,draftOf,draftProblem,mailState,newDraft,runActive,runKind,runState,sameDraft,toggleMarker,universeError,
   type NotifyDraft,type NotifyRule,type NotifyRun,type SeenPhrase} from '../pine-notify'
 import {useResource} from './DataHooks'
 import PineCodeEditor from './PineCodeEditor'
+import {PhrasePicker} from './PhrasePicker'
 import {useConfirm} from './ConfirmDialog'
 import {UniversePicker} from './UniversePicker'
 // The Pine editor's styles live with the workspace that first used it.
@@ -34,7 +35,6 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
   const [busy,setBusy]=useState(false),[error,setError]=useState('')
   const [counted,setCounted]=useState<Counted|null>(null)
   const [ask,confirmDialog]=useConfirm()
-  const [filter,setFilter]=useState(''),[keyword,setKeyword]=useState('')
   const [scripts,setScripts]=useState<Row[]|null>(null),[scriptID,setScriptID]=useState(0)
   const current=useRef<number|null>(null)
   current.current=selected
@@ -62,7 +62,7 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
     })
   },[])
   const open=useCallback(async (id:number) => {
-    setSelected(id);setError('');setDetail(null);setSeen([]);setRuns([]);setFilter('');setKeyword('');setCounted(null)
+    setSelected(id);setError('');setDetail(null);setSeen([]);setRuns([]);setCounted(null)
     if (!id) {setRule(null);setDraft(newDraft());return}
     try {
       const next=await api<NotifyRule>('/pine-notify/rules/'+id)
@@ -115,10 +115,6 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
   },[scopeKey])
   useEffect(()=>{api<{items:Row[]}>('/pine-scripts').then(found=>setScripts(found.items)).catch(()=>setScripts([]))},[])
 
-  const rows=useMemo(()=>phraseRows(analysisCurrent?rule!.analysis:null,seen,draft.markers),[analysisCurrent,rule,seen,draft.markers])
-  const shownRows=filter.trim()?rows.filter(row=>row.text.includes(filter.trim())):rows
-  // Lines the last run drew that no ticked phrase covers: worth a look.
-  const unlisted=seen.filter(phrase=>!draft.markers.some(marker=>phrase.text.includes(marker))).slice(0,60)
 
   async function act(work:()=>Promise<void>) {
     setBusy(true);setError('')
@@ -155,7 +151,6 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
     setDraft(old=>({...old,source:script.source,script_id:script.id,name:old.name==='新的通知'?script.name:old.name}))
   })
   const mark=(text:string,on:boolean) => setDraft(old=>({...old,markers:toggleMarker(old.markers,text,on)}))
-  const addKeyword=() => {if(keyword.trim()){mark(keyword,true);setKeyword('')}}
 
   if (!list.data) return <p className={list.error?'notice error':'loading-row'} role="status">{list.error||'載入 Pine 腳本通知…'}</p>
   if (foreign) {
@@ -233,22 +228,8 @@ export default function PineNotify({notify,openStock,openRun}:{notify:(text:stri
         <label data-field="markers" className="checkbox"><input type="checkbox" checked={draft.notify_all} onChange={e=>setDraft({...draft,notify_all:e.target.checked})}/>不篩選：最新一根 K 棒上有任何文字就通知</label>
         {!draft.notify_all&&<>
           <p className="small-note">比對方式：K 線上的文字有一行「包含」勾選的片語，該股票就列入通知。已勾選 {draft.markers.length}／{limits.markers} 個。</p>
-          {rows.length>12&&<div className="form-actions"><input aria-label="篩選片語" placeholder="篩選片語" value={filter} onChange={e=>setFilter(e.target.value)}/>
-            <button onClick={()=>setDraft({...draft,markers:[...new Set([...draft.markers,...shownRows.map(row=>row.text)])].slice(0,limits.markers)})}>全選{filter.trim()?'篩選結果':''}</button>
-            <button onClick={()=>setDraft({...draft,markers:draft.markers.filter(marker=>!shownRows.some(row=>row.text===marker))})}>全不選{filter.trim()?'篩選結果':''}</button></div>}
-          <div className="notify-phrases" role="group" aria-label="要通知的標記文字">
-            {shownRows.map(row=><label key={row.text} className={'notify-phrase'+(row.checked?' checked':'')}>
-              <input type="checkbox" checked={row.checked} onChange={e=>mark(row.text,e.target.checked)}/>
-              <span className="notify-phrase-text">{row.text}</span>
-              <small>{row.from==='custom'?'自訂':row.kinds.map(kind=>kindNames[kind]??kind).join('／')+(row.lines.length?' · 第 '+row.lines.slice(0,3).join('、')+(row.lines.length>3?'…':'')+' 行':'')}
-                {row.dynamic&&' · 旁邊有數值'}{row.stocks!==undefined&&` · 上次 ${row.stocks} 檔`}</small>
-            </label>)}
-            {!shownRows.length&&<p className="small-note">{rows.length?'沒有符合篩選的片語':'還沒有可勾選的片語'}</p>}
-          </div>
-          <div className="form-actions"><input aria-label="自訂關鍵字" placeholder="自訂關鍵字" maxLength={100} value={keyword} onChange={e=>setKeyword(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();addKeyword()}}}/>
-            <button disabled={!keyword.trim()} onClick={addKeyword}>加入關鍵字</button></div>
-          {unlisted.length>0&&<details className="notify-seen"><summary>上次執行實際出現、但不含任何已勾選片語的文字（{unlisted.length}）</summary>
-            <ul>{unlisted.map(phrase=><li key={phrase.text}><button title="把這一行加入要通知的文字" onClick={()=>mark(phrase.text,true)}>＋</button>{phrase.text}<small> · {phrase.stocks} 檔</small></li>)}</ul></details>}
+          <PhrasePicker analysis={analysisCurrent?rule!.analysis:null} seen={seen} seenLabel="上次執行" value={draft.markers}
+            onChange={markers=>setDraft(old=>({...old,markers}))} max={limits.markers} label="要通知的標記文字" verb="要通知的文字"/>
         </>}
 
         <h3>股票範圍</h3>

@@ -1,10 +1,12 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, lazy, Suspense, useContext, useEffect, useRef, useState } from 'react'
 import { useIsAdministrator } from './AuthContext'
 import { fieldAvailabilityText } from '../conditions'
 import type { Row } from '../api'
 import { Term } from './Glossary'
 import { FieldPicker, constantChoice } from './FieldPicker'
-import { intradayTimes,comparison,groups,fresh,keyed,changeGroup,describe,conditionError,conditionAt,dropProblem,moveCondition,neighbourPlace,type Operand,type Condition,type ConditionPath,type ConditionPlace } from '../conditions'
+import { intradayTimes,comparison,groups,fresh,freshText,scriptTextOp,keyed,changeGroup,describe,conditionError,conditionAt,dropProblem,moveCondition,neighbourPlace,type Operand,type Condition,type ConditionPath,type ConditionPlace } from '../conditions'
+// A condition on a Pine script's texts, with the script's own parts: loaded where one is.
+const ScriptTextEditor=lazy(()=>import('./ScriptTextEditor'))
 // A 盤中價 field's time: 最新, a fixed time or any minute 09:01–13:30.
 function IntradayTime({value,onChange}:{value:Operand;onChange:(v:Operand)=>void}){
  const fixed=value.at==='latest'||intradayTimes.includes(value.at||''),[custom,setCustom]=useState(!fixed)
@@ -30,10 +32,12 @@ type DragControl={
  focused:()=>void
 }
 const DragContext=createContext<DragControl|null>(null)
+// Whether this editor's conditions may read a Pine script (快速選股).
+const ScriptContext=createContext(false)
 const samePath=(a:ConditionPath,b:ConditionPath)=>a.length===b.length&&a.every((v,i)=>v===b[i])
 const isList=(c?:Condition)=>c?.op==='and'||c?.op==='or'
 
-export function ConditionEditor({value,onChange,fields}:{value:Condition;onChange:(c:Condition)=>void;fields:Row[]}){
+export function ConditionEditor({value,onChange,fields,scripts=false}:{value:Condition;onChange:(c:Condition)=>void;fields:Row[];scripts?:boolean}){
  const root=useRef<HTMLDivElement>(null),latest=useRef({value,onChange})
  latest.current={value,onChange}
  const [drag,setDrag]=useState<Drag|null>(null),[focus,setFocus]=useState<string|null>(null),[moved,setMoved]=useState('')
@@ -116,17 +120,18 @@ export function ConditionEditor({value,onChange,fields}:{value:Condition;onChang
    const place=neighbourPlace(latest.current.value,path,direction),node=conditionAt(latest.current.value,path)
    if(place&&node)move(path,place,describe(node,fields as any))
   }}
- return <DragContext.Provider value={control}><div ref={root} className="condition-editor">
+ return <DragContext.Provider value={control}><ScriptContext.Provider value={scripts}><div ref={root} className="condition-editor">
   <ConditionNode value={value} onChange={onChange} fields={fields} depth={0} path={[]}/>
   {drag&&<div className={'condition-ghost'+(drag.place?'':' blocked')} style={{left:drag.x+14,top:drag.y+16}} aria-hidden="true">{drag.label}</div>}
   <span className="condition-moved" aria-live="polite">{moved}</span>
- </div></DragContext.Provider>
+ </div></ScriptContext.Provider></DragContext.Provider>
 }
 function ConditionNode({value:stored,onChange,fields,depth,path}:{value:Condition;onChange:(c:Condition)=>void;fields:Row[];depth:number;path:ConditionPath}){
  // A manually edited shortcut becomes a regular condition; preserve sibling shortcuts.
  const {shortcut: _shortcut,...value}=stored
  const [collapsed,setCollapsed]=useState(false),group=!!groups[value.op],children=value.children||[],error=conditionError(value,fields as any,depth),unit=fields.find(f=>f.id===value.left?.field)?.unit
  const replace=(i:number,c:Condition)=>onChange({...value,children:children.map((x,j)=>i===j?c:x)})
+ const scripts=useContext(ScriptContext),script=value.op===scriptTextOp
  const control=useContext(DragContext)!,handle=useRef<HTMLButtonElement>(null),id=path.join('.')
  const drag=control.drag,dragged=!!drag&&samePath(drag.from,path)
  // The line where the dragged block would land among this group's conditions.
@@ -140,7 +145,7 @@ function ConditionNode({value:stored,onChange,fields,depth,path}:{value:Conditio
    if(depth>0&&e.pointerType==='mouse'&&!(e.target as HTMLElement).closest('button,select,input,label,a,summary')){e.preventDefault();control.begin(path,e,label())}
   }}>{depth>0&&<button type="button" ref={handle} className="condition-drag" aria-label="移動此條件：按住拖曳，或按上下鍵" title="按住拖曳到其他位置或群組；也可以按上下鍵移動"
    onPointerDown={e=>control.begin(path,e,label())}
-   onKeyDown={e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();control.step(path,e.key==='ArrowUp'?-1:1)}}}><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="1.5"/><circle cx="9" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="9" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="9" cy="13" r="1.5"/></g></svg></button>}{group?<><button type="button" aria-expanded={!collapsed} onClick={()=>setCollapsed(!collapsed)}>{collapsed?'展開':'收合'}</button><select aria-label="群組關係" value={value.op} onChange={e=>onChange(changeGroup(value,e.target.value))}>{Object.entries(groups).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></>:<b>比較條件</b>}<button type="button" className="condition-wrap" disabled={depth>=8} onClick={()=>onChange(changeGroup(value,group?'not':'and'))}>{group?'套用 NOT':'包成群組'}</button>{['consecutive','count'].includes(value.op)&&<><label>最近幾根<input type="number" min="1" max="1250" value={value.window||5} onChange={e=>onChange({...value,window:Number(e.target.value)})}/></label>{value.op==='count'&&<label>至少成立<input type="number" min="0" max={value.window||5} value={value.count??3} onChange={e=>onChange({...value,count:Number(e.target.value)})}/></label>}</>}</div>
- {collapsed?<p className="condition-summary">{describe(value,fields as any)}</p>:group?<div className="condition-children">{children.map((c,i)=><div key={c._key||i} className="condition-child">{landing===i&&line}<ConditionNode value={c} onChange={next=>replace(i,next)} fields={fields} depth={depth+1} path={[...path,i]}/><button className="condition-remove" onClick={()=>onChange({...value,children:children.filter((_,j)=>i!==j)})}>移除此條件</button></div>)}{landing===children.length&&line}{['and','or'].includes(value.op)&&<div className="condition-actions"><button disabled={depth>=8||children.length>=20} onClick={()=>onChange({...value,children:[...children,fresh()]})}>＋新增條件</button><button disabled={depth>=7||children.length>=20} onClick={()=>onChange({...value,children:[...children,keyed({op:'and',children:[fresh()]})]})}>＋新增群組</button></div>}</div>:<div className="condition-row"><OperandEditor value={value.left||{field:'close'}} onChange={left=>onChange({...value,left})} fields={fields}/><label className="condition-comparison">比較方式<select aria-label="比較方式" value={value.op} onChange={e=>onChange({...value,op:e.target.value})}>{Object.entries(comparison).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label><div><OperandEditor value={value.right||{value:0}} onChange={right=>onChange({...value,right})} fields={fields} unit={unit}/>{value.op==='between'&&<label>至（上限{unit==='小數比例'?' %':''}）<input type="number" step="any" value={value.upper==null?'':value.upper*(unit==='小數比例'?100:1)} onChange={e=>onChange({...value,upper:e.target.value===''?undefined:Number(e.target.value)/(unit==='小數比例'?100:1)})}/></label>}</div></div>}
+   onKeyDown={e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();control.step(path,e.key==='ArrowUp'?-1:1)}}}><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="3" r="1.5"/><circle cx="9" cy="3" r="1.5"/><circle cx="3" cy="8" r="1.5"/><circle cx="9" cy="8" r="1.5"/><circle cx="3" cy="13" r="1.5"/><circle cx="9" cy="13" r="1.5"/></g></svg></button>}{group?<><button type="button" aria-expanded={!collapsed} onClick={()=>setCollapsed(!collapsed)}>{collapsed?'展開':'收合'}</button><select aria-label="群組關係" value={value.op} onChange={e=>onChange(changeGroup(value,e.target.value))}>{Object.entries(groups).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></>:<b>{script?'Pine 腳本文字':'比較條件'}</b>}<button type="button" className="condition-wrap" disabled={depth>=8} onClick={()=>onChange(changeGroup(value,group?'not':'and'))}>{group?'套用 NOT':'包成群組'}</button>{['consecutive','count'].includes(value.op)&&<><label>最近幾根<input type="number" min="1" max="1250" value={value.window||5} onChange={e=>onChange({...value,window:Number(e.target.value)})}/></label>{value.op==='count'&&<label>至少成立<input type="number" min="0" max={value.window||5} value={value.count??3} onChange={e=>onChange({...value,count:Number(e.target.value)})}/></label>}</>}</div>
+ {collapsed?<p className="condition-summary">{describe(value,fields as any)}</p>:group?<div className="condition-children">{children.map((c,i)=><div key={c._key||i} className="condition-child">{landing===i&&line}<ConditionNode value={c} onChange={next=>replace(i,next)} fields={fields} depth={depth+1} path={[...path,i]}/><button className="condition-remove" onClick={()=>onChange({...value,children:children.filter((_,j)=>i!==j)})}>移除此條件</button></div>)}{landing===children.length&&line}{['and','or'].includes(value.op)&&<div className="condition-actions"><button disabled={depth>=8||children.length>=20} onClick={()=>onChange({...value,children:[...children,fresh()]})}>＋新增條件</button>{scripts&&<button disabled={depth>=8||children.length>=20} onClick={()=>onChange({...value,children:[...children,freshText()]})}>＋Pine 腳本文字</button>}<button disabled={depth>=7||children.length>=20} onClick={()=>onChange({...value,children:[...children,keyed({op:'and',children:[fresh()]})]})}>＋新增群組</button></div>}</div>:script?<Suspense fallback={<p className="loading-row" role="status">載入腳本文字條件…</p>}><ScriptTextEditor value={value.text} onChange={text=>onChange({...value,text})}/></Suspense>:<div className="condition-row"><OperandEditor value={value.left||{field:'close'}} onChange={left=>onChange({...value,left})} fields={fields}/><label className="condition-comparison">比較方式<select aria-label="比較方式" value={value.op} onChange={e=>onChange({...value,op:e.target.value})}>{Object.entries(comparison).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label><div><OperandEditor value={value.right||{value:0}} onChange={right=>onChange({...value,right})} fields={fields} unit={unit}/>{value.op==='between'&&<label>至（上限{unit==='小數比例'?' %':''}）<input type="number" step="any" value={value.upper==null?'':value.upper*(unit==='小數比例'?100:1)} onChange={e=>onChange({...value,upper:e.target.value===''?undefined:Number(e.target.value)/(unit==='小數比例'?100:1)})}/></label>}</div></div>}
  {error&&<p className="condition-error" role="status">{error}</p>}</section>
 }

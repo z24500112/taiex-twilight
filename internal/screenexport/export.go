@@ -26,6 +26,10 @@ type Column struct {
 	Label   string            `json:"label"`
 	Unit    string            `json:"unit,omitempty"`
 	Operand *research.Operand `json:"operand,omitempty"`
+	// Of a 腳本文字 condition: its script, and whether the column has every
+	// line the script wrote or the phrases found in them.
+	script string
+	lines  bool
 }
 
 // Table is an export as JSON.
@@ -62,7 +66,15 @@ func Columns(d research.ScreenDefinition) []Column {
 		if field.DisplayUnit != "" {
 			label += "（" + field.DisplayUnit + "）"
 		}
-		cols = append(cols, Column{fmt.Sprintf("condition_%d", i+1), "條件數值 · " + label, field.Unit, &o})
+		cols = append(cols, Column{Key: fmt.Sprintf("condition_%d", i+1), Label: "條件數值 · " + label, Unit: field.Unit, Operand: &o})
+	}
+	for i, script := range d.TextScripts() {
+		name := ""
+		if script.Name != "" {
+			name = " · " + script.Name
+		}
+		cols = append(cols, Column{Key: fmt.Sprintf("text_found_%d", i+1), Label: "符合的腳本文字" + name, script: script.Script},
+			Column{Key: fmt.Sprintf("text_lines_%d", i+1), Label: "K 線上的腳本文字" + name, script: script.Script, lines: true})
 	}
 	return append(cols, Column{Key: "missing", Label: "缺漏原因"})
 }
@@ -141,6 +153,11 @@ func resultRows(rows pgx.Rows, columns []Column, operandKeys map[string]string) 
 					item[col.Key] = research.Value([]research.Bar{{Values: legacy}}, 0, *col.Operand)
 				}
 			}
+			for _, col := range columns {
+				if col.script != "" {
+					item[col.Key] = scriptLines(base["texts"], col)
+				}
+			}
 			for _, entry := range operands {
 				key, _ := json.Marshal(entry.Operand)
 				if column, ok := operandKeys[string(key)]; ok {
@@ -155,6 +172,20 @@ func resultRows(rows pgx.Rows, columns []Column, operandKeys map[string]string) 
 			yield(nil, err)
 		}
 	}
+}
+
+// scriptLines are what a script wrote on a row's stock, for its column.
+func scriptLines(texts any, col Column) any {
+	list, _ := texts.([]any)
+	for _, entry := range list {
+		if text, _ := entry.(map[string]any); text["script"] == col.script {
+			if col.lines {
+				return text["lines"]
+			}
+			return text["found"]
+		}
+	}
+	return nil
 }
 
 // WriteJSON writes the columns and the rows, ratios as decimals.

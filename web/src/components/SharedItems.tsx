@@ -16,12 +16,14 @@ const stamp = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', year: 
 export const sharedTime = (value?: string | null) => value ? stamp.format(new Date(value)) : ''
 
 /** The member's own saved 範本 or 策略: share it with every member, or delete it. */
-export function OwnItemTools({ kind, item, noun, deleteNote, onChanged, onDeleted }: {
+export function OwnItemTools({ kind, item, noun, deleteNote, shareNote, onChanged, onDeleted }: {
   kind: SharedKind
   item: Row
   /** 範本 or 策略 */
   noun: string
   deleteNote: ReactNode
+  /** What sharing gives away beyond the item itself: said and agreed to first. */
+  shareNote?: ReactNode
   onChanged: () => void
   onDeleted: (name: string) => void
 }) {
@@ -31,6 +33,7 @@ export function OwnItemTools({ kind, item, noun, deleteNote, onChanged, onDelete
   useEffect(() => setShared(!!item.shared_at), [item.id, item.shared_at])
   useEffect(() => setMessage(''), [item.id])
   async function share(next: boolean) {
+    if (next && shareNote && !await ask({ title: `分享「${item.name}」？`, message: shareNote, confirm: '分享給全站會員' })) return
     setShared(next); setBusy(true); setMessage('')
     try {
       await post(`/${kind}/${item.id}/sharing`, { shared: next }, 'PUT')

@@ -17,6 +17,7 @@ import (
 	"twstock/internal/industryflow"
 	"twstock/internal/jobs"
 	"twstock/internal/notify"
+	"twstock/internal/pinenotify"
 	"twstock/internal/research"
 	"twstock/internal/store"
 )
@@ -41,6 +42,20 @@ func TestSitePreview(t *testing.T) {
 	workerDone := make(chan error, 1)
 	go func() { workerDone <- (research.ScreenWorker{S: f.app.S}).Run(workerContext) }()
 	defer func() { cancelWorker(); <-workerDone }()
+	// The scripts of 腳本文字 conditions, by a stand-in for the Pine host
+	// (web/tests/browser/screening-scripts.cjs).
+	scripts := &pinenotify.Worker{S: f.app.S, Read: f.app.PineScreenReader(), Engines: func(context.Context) string { return "preview" }}
+	texts := &textRunner{slow: 700 * time.Millisecond, stale: map[string]bool{"1102": true}, fails: map[string]bool{"2603": true}, texts: map[string]string{
+		"2330": "【綜合】進多｜▲首次級距\n帶量主攻", "2317": "帶量主攻", "1101": "過熱", "3008": "底部翻多 25.0\n帶量主攻", "6488": "爆量停利"}}
+	scripts.Batch, scripts.Quick = []pinenotify.Runner{texts}, texts
+	go func() {
+		for workerContext.Err() == nil {
+			_ = scripts.Beat(workerContext)
+			_, _ = scripts.ScreeningScriptStep(workerContext)
+			_, _ = scripts.ScreeningsStep(workerContext)
+			time.Sleep(500 * time.Millisecond)
+		}
+	}()
 	f.app.WebDir = dir
 	f.app.AdditionalOrigins = append(f.app.AdditionalOrigins, "http://127.0.0.1:8081", "http://localhost:8081")
 	// Telegram and Discord stand in on a local server (web/tests/browser/

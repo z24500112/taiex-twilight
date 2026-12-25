@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { fmt, labels, post, type Row } from '../api'
-import { applyShortcuts, clean, describe, fresh, keyed, conditionError, type Condition } from '../conditions'
+import { applyShortcuts, clean, describe, fresh, freshText, keyed, conditionError, textRules, type Condition } from '../conditions'
 import { QuickApplyDialog, appliedShortcutNames } from './QuickApplyDialog'
 import { publicText } from '../display'
 import { capitalTierNames } from './Capital'
@@ -71,7 +71,7 @@ export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
     }
   }, [trigger])
 
-  const problem = conditionError(added, fields as any)
+  const problem = conditionError(added, fields as any) || (whole && (textRules(added).length || textRules(definition.condition).length) ? '腳本文字條件一次計算一個分析日期，請改選目前查看的那一天' : '')
   const submit = async () => {
     setBusy(true); setError('')
     try {
@@ -118,7 +118,8 @@ export function ScreeningRefineDialog({ source, fields, onClose, onStarted }: {
         {empty ? <div className="refine-empty">
           <p>尚未新增條件。可用上方的「快速套用」，或自行新增比較條件。</p>
           <button type="button" disabled={busy} onClick={() => setAdded({ ...added, children: [fresh()] })}>＋新增條件</button>
-        </div> : <ConditionEditor value={added} onChange={setAdded} fields={fields} />}
+          {!whole && <button type="button" disabled={busy} onClick={() => setAdded({ ...added, children: [freshText()] })}>＋Pine 腳本文字</button>}
+        </div> : <ConditionEditor value={added} onChange={setAdded} fields={fields} scripts={!whole} />}
         {!problem && <p className="condition-summary">{describe(added, fields as any)}</p>}
       </section>
       {error && <p className="notice error" role="alert">{error}</p>}

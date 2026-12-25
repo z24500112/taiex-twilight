@@ -127,7 +127,10 @@ func (d ScreenDefinition) Validate() error {
 		return d.Pine.Validate()
 	}
 	n := 0
-	if e := validateCondition(d.Condition, 0, &n); e != nil {
+	if e := validateConditionOf(d.Condition, 0, &n, true); e != nil {
+		return e
+	}
+	if e := d.validateTexts(); e != nil {
 		return e
 	}
 	if e := noPositionFields(d.Condition); e != nil {
@@ -396,6 +399,7 @@ func screenEvaluate(d ScreenDefinition, input Input, date string, intraday bool)
 		}
 	}
 	values = input.Daily[i].Values
+	input.Daily[i].Texts = input.Texts
 	bars, k := input.Daily, i
 	if intraday {
 		bars, k = intradayView(input.Daily, date, input.Intraday[date], input.IntradayInfo[date])
@@ -411,7 +415,7 @@ func screenEvaluate(d ScreenDefinition, input Input, date string, intraday bool)
 	}
 	var visit func(Explanation)
 	visit = func(x Explanation) {
-		if x.Reason != "" {
+		if x.Reason != "" && x.Reason != notCalculated {
 			missing = append(missing, x.Reason)
 		}
 		for _, c := range x.Children {
@@ -467,6 +471,16 @@ func screenEvaluate(d ScreenDefinition, input Input, date string, intraday bool)
 		version = EngineVersion
 	}
 	result := map[string]any{"paid_capital": input.Instrument.PaidCapital, "capital_date": input.Instrument.CapitalDate, "capital_tier": input.Instrument.CapitalTier, "symbol": input.Instrument.Symbol, "name": input.Instrument.Name, "market": input.Instrument.Market, "kind": input.Instrument.Kind, "date": date, "status": status, "close": values["close"], "change_rate": values["change_rate"], "volume_lots": values["volume_lots"], "amount": values["amount"], "values": values, "operands": operands, "explanation": exp, "missing": missing, "sort_value": sortValue, "revisions": revisions, "sources": summarizeSources(input.Sources), "evaluated_at": time.Now(), "engine_version": version}
+	if scripts := d.TextScripts(); len(scripts) > 0 {
+		// A stock the other conditions leave open waits for its scripts; one
+		// without the day's price has no candle of the day to write on.
+		if status == "unknown" && applicable && !input.Daily[i].Gap {
+			if waits := input.lacks(scripts); len(waits) > 0 {
+				result["waits"] = waits
+			}
+		}
+		result["texts"] = input.textResults(d.Condition, scripts)
+	}
 	if intraday {
 		if k < len(bars) && bars[k].Date != date {
 			result["daily_from"] = bars[k].Date
