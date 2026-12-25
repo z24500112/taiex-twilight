@@ -500,6 +500,21 @@ function stockIndicatorReadout(model, series, value, surface, format) {
           '  prepare(scene, coords, theme, ref) {\n    this.tips = [];\n    this.stockCovers = scene.stockCovers = [];\n    const out = /* @__PURE__ */ new Map();\n    if (ref.width')
         replaceTable('    ctx.rect(0, 0, dataW, pane.bounds.height);\n    ctx.clip();\n    renderTradeMarkers(',
           '    ctx.rect(0, 0, dataW, pane.bounds.height);\n    ctx.clip();\n    for (const cover of scene.stockCovers ?? []) if (cover.solid && cover.pane === pane.id) {\n      ctx.beginPath();\n      ctx.rect(0, 0, dataW, pane.bounds.height);\n      ctx.rect(cover.x, cover.y, cover.w, cover.h);\n      ctx.clip("evenodd");\n    }\n    renderTradeMarkers(')
+        // So does the dotted line of the last price.
+        replaceTable('      ctx.beginPath();\n      ctx.moveTo(0, yy);\n      ctx.lineTo(dataW, yy);\n      ctx.stroke();\n      setDash2(ctx, "solid");',
+          `      ctx.save();
+      for (const cover of scene.stockCovers ?? []) if (cover.solid && cover.pane === pricePane.id) {
+        ctx.beginPath();
+        ctx.rect(0, pricePane.bounds.top, dataW, pricePane.bounds.height);
+        ctx.rect(cover.x, pricePane.bounds.top + cover.y, cover.w, cover.h);
+        ctx.clip("evenodd");
+      }
+      ctx.beginPath();
+      ctx.moveTo(0, yy);
+      ctx.lineTo(dataW, yy);
+      ctx.stroke();
+      ctx.restore();
+      setDash2(ctx, "solid");`)
         // The price scale leaves the tables' place free (src/pine-table-room.ts), and
         // the member can put them away.
         code='import {labelReach,scaleBesideTables} from "/src/pine-table-room.ts";\n'+code
