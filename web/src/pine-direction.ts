@@ -1,3 +1,7 @@
+// Pine's comparison of two floats: closer than this, they are equal. Differences
+// of prices need it: 59.2 - 58.9 and 58.4 - 58.1 are not the same double.
+const more = (a: number, b: number) => a - b > 1e-10
+
 type WilderState = { count: number; sum: number; compensation: number; value: number }
 
 function wilder(previous: WilderState | undefined, sample: number, length: number): WilderState {
@@ -33,8 +37,8 @@ export function pineDmi(previous: DmiState | undefined, high: number, low: numbe
   const down = (previous?.low ?? NaN) - low
   const missing = Number.isNaN(up) || Number.isNaN(down)
   const range = wilder(previous?.range, trueRange(high, low, previousClose), length)
-  const rising = wilder(previous?.rising, missing ? NaN : up > down && up > 0 ? up : 0, length)
-  const falling = wilder(previous?.falling, missing ? NaN : down > up && down > 0 ? down : 0, length)
+  const rising = wilder(previous?.rising, missing ? NaN : more(up, down) && more(up, 0) ? up : 0, length)
+  const falling = wilder(previous?.falling, missing ? NaN : more(down, up) && more(down, 0) ? down : 0, length)
   const plus = range.value === 0 ? previous?.plus ?? NaN : 100 * rising.value / range.value
   const minus = range.value === 0 ? previous?.minus ?? NaN : 100 * falling.value / range.value
   const total = plus + minus
