@@ -1,0 +1,21 @@
+//@version=6
+strategy("布林加 RSI 雙重確認策略", overlay = true, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, initial_capital = 1000000, commission_type = strategy.commission.percent, commission_value = 0.2925)
+// 手續費與證交稅合計約 0.585%，買賣各算一半。只做多，不放空。
+length = input.int(20, "布林期數", minval = 1)
+multiplier = input.float(2.0, "標準差倍數", minval = 0.1, step = 0.1)
+rsiLength = input.int(14, "RSI 期數", minval = 1)
+oversold = input.int(35, "RSI 低檔", minval = 1, maxval = 50)
+stopPercent = input.float(8.0, "停損（%）", minval = 0.5, step = 0.5)
+[middle, upper, lower] = ta.bb(close, length, multiplier)
+rsi = ta.rsi(close, rsiLength)
+// 最近五根碰過下軌，而且 RSI 由低檔回升，兩個條件都成立才買。
+touched = ta.barssince(low <= lower) <= 5
+if touched and ta.crossover(rsi, oversold)
+    strategy.entry("買進", strategy.long)
+if strategy.position_size > 0
+    strategy.exit("停損", "買進", stop = strategy.position_avg_price * (1 - stopPercent / 100), comment = "停損")
+if ta.crossover(close, upper)
+    strategy.close("買進", comment = "碰到上軌")
+plot(middle, "中軌", color.orange)
+plot(upper, "上軌", color.red)
+plot(lower, "下軌", color.green)

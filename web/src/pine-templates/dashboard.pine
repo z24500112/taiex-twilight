@@ -1,0 +1,43 @@
+//@version=6
+indicator("多空儀表板", overlay = true)
+corner = input.string("右上", "表格位置", options = ["右上", "右下", "左上", "左下"])
+ma5 = ta.sma(close, 5)
+ma20 = ta.sma(close, 20)
+ma60 = ta.sma(close, 60)
+rsv = ta.stoch(close, high, low, 9)
+var float k = 50
+var float d = 50
+if not na(rsv)
+    k := (k * 2 + rsv) / 3
+    d := (d * 2 + k) / 3
+rsi = ta.rsi(close, 14)
+[dif, signal, histogram] = ta.macd(close, 12, 26, 9)
+volumeAverage = ta.sma(volume, 20)
+// 每一項給 1（偏多）、0（中性）或 -1（偏空）。
+arranged = ma5 > ma20 and ma20 > ma60 ? 1 : ma5 < ma20 and ma20 < ma60 ? -1 : 0
+place = close > ma20 ? 1 : close < ma20 ? -1 : 0
+season = ma60 > ma60[5] ? 1 : ma60 < ma60[5] ? -1 : 0
+kd = k > d ? 1 : k < d ? -1 : 0
+strength = rsi >= 55 ? 1 : rsi <= 45 ? -1 : 0
+trend = dif > signal ? 1 : dif < signal ? -1 : 0
+money = volume > volumeAverage * 1.2 ? (close > close[1] ? 1 : close < close[1] ? -1 : 0) : 0
+total = arranged + place + season + kd + strength + trend + money
+plot(ma20, "月線", color.new(color.fuchsia, 30))
+plot(ma60, "季線", color.new(color.orange, 30))
+plot(total, "總分", display = display.data_window)
+var table board = table.new(corner == "右上" ? position.top_right : corner == "右下" ? position.bottom_right : corner == "左上" ? position.top_left : position.bottom_left, 3, 9, border_width = 1, border_color = color.new(color.gray, 70))
+word(int score) => score > 0 ? "偏多" : score < 0 ? "偏空" : "中性"
+shade(int score) => score > 0 ? color.new(color.red, 20) : score < 0 ? color.new(color.green, 20) : color.new(color.gray, 40)
+row(int line, string name, string value, int score) =>
+    table.cell(board, 0, line, name, text_color = color.white, bgcolor = color.new(color.navy, 30), text_halign = text.align_left)
+    table.cell(board, 1, line, value, text_color = color.white, bgcolor = color.new(color.navy, 50))
+    table.cell(board, 2, line, word(score), text_color = color.white, bgcolor = shade(score))
+if barstate.islast
+    row(0, "均線排列", arranged > 0 ? "多頭" : arranged < 0 ? "空頭" : "糾結", arranged)
+    row(1, "股價和月線", str.tostring((close / ma20 - 1) * 100, "0.0") + "%", place)
+    row(2, "季線方向", season > 0 ? "上揚" : season < 0 ? "下彎" : "走平", season)
+    row(3, "KD", str.tostring(k, "0") + "／" + str.tostring(d, "0"), kd)
+    row(4, "RSI", str.tostring(rsi, "0"), strength)
+    row(5, "MACD", str.tostring(histogram, "0.00"), trend)
+    row(6, "成交量", volumeAverage > 0 ? str.tostring(volume / volumeAverage, "0.0") + " 倍" : "沒有資料", money)
+    row(7, "總分", str.tostring(total) + "／7", total >= 3 ? 1 : total <= -3 ? -1 : 0)

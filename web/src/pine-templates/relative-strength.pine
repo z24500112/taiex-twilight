@@ -1,0 +1,13 @@
+//@version=6
+indicator("和大盤比強弱", format = format.percent, precision = 2)
+market = input.symbol("TWSE:TAIEX", "比較對象")
+length = input.int(60, "比較幾根", minval = 1)
+index = request.security(market, timeframe.period, close)
+// 同一段時間內，股票的漲跌幅減去大盤的漲跌幅。
+stockChange = (close / close[length] - 1) * 100
+indexChange = (index / index[length] - 1) * 100
+difference = stockChange - indexChange
+plot(difference, "領先大盤", difference >= 0 ? color.new(color.red, 30) : color.new(color.green, 30), style = plot.style_columns)
+plot(stockChange, "股票漲跌幅", color.orange)
+plot(indexChange, "大盤漲跌幅", color.gray)
+hline(0, "零軸", color.gray)

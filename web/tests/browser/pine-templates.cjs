@@ -33,7 +33,7 @@ const faults = eval(text.slice(text.indexOf('const faults = ') + 15, text.indexO
     await dialog.waitFor()
     assert.equal(await dialog.getByRole('tab', exact('指標範本')).getAttribute('aria-selected'), 'true')
     const total = await items.count()
-    assert.equal(total, 38)
+    assert.equal(total, 55)
     assert.match(await items.first().innerText(), /新手推薦/, 'the ones to start with come first')
     for (const [width, height] of widths) {
       await page.setViewportSize({width, height}); await page.waitForTimeout(150)
@@ -43,7 +43,7 @@ const faults = eval(text.slice(text.indexOf('const faults = ') + 15, text.indexO
     await page.setViewportSize({width: 1440, height: 900})
     // A group, and a word in it.
     await dialog.getByRole('group', exact('範本分類')).getByRole('button', {name: /^策略回測/}).click()
-    assert.equal(await items.count(), 5)
+    assert.equal(await items.count(), 6)
     await dialog.getByRole('group', exact('範本分類')).getByRole('button', {name: /^全部/}).click()
     await dialog.getByLabel('搜尋範本').fill('KD')
     assert.ok((await items.allInnerTexts()).some(t => t.startsWith('KD 指標')))
@@ -57,7 +57,7 @@ const faults = eval(text.slice(text.indexOf('const faults = ') + 15, text.indexO
     await dialog.getByRole('button', exact('檢視 MACD 的原始碼')).click()
     // One click each; the second beside the first.
     const studies = workspace.locator('.pine-studies > div')
-    for (const [i, name] of ['均線組合', 'KD 指標', '均線交叉策略'].entries()) {
+    for (const [i, name] of ['均線組合', '多空儀表板', 'KD 指標', '支撐壓力區間', '成交量分布', '均線交叉策略'].entries()) {
       if (i) await openTemplates()
       await dialog.getByRole('button', exact(`套用 ${name} 到圖表`)).click()
       await dialog.waitFor({state: 'detached'})
@@ -73,7 +73,7 @@ const faults = eval(text.slice(text.indexOf('const faults = ') + 15, text.indexO
     await dialog.waitFor({state: 'detached'})
     assert.equal(await workspace.getByLabel('腳本名稱').inputValue(), '布林通道')
     await workspace.locator('.pine-chart-actions').getByRole('button', exact('我的腳本庫')).click()
-    await dialog.getByRole('button', exact('套用 布林通道 到圖表')).waitFor()
+    await dialog.getByRole('button', exact('套用 布林通道 到圖表')).first().waitFor()
     assert.equal(await dialog.getByRole('tab', exact('我的腳本')).getAttribute('aria-selected'), 'true')
     await shot('own-scripts')
     assert.deepEqual(wrong, [])

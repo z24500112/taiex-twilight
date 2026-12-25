@@ -1,0 +1,24 @@
+//@version=6
+indicator("自選均線算法", overlay = true)
+kind = input.string("指數", "算法", options = ["簡單", "指數", "加權", "成交量加權", "赫爾", "平滑"])
+fastLength = input.int(20, "短均線", minval = 2)
+slowLength = input.int(60, "長均線", minval = 2)
+average(float source, simple int length) =>
+    a = ta.sma(source, length)
+    b = ta.ema(source, length)
+    c = ta.wma(source, length)
+    d = ta.vwma(source, length)
+    e = ta.hma(source, length)
+    f = ta.rma(source, length)
+    switch kind
+        "簡單" => a
+        "指數" => b
+        "加權" => c
+        "成交量加權" => d
+        "赫爾" => e
+        => f
+fast = average(close, fastLength)
+slow = average(close, slowLength)
+// 線往上是紅色，往下是綠色。
+plot(fast, "短均線", fast >= fast[1] ? color.red : color.green, 2)
+plot(slow, "長均線", slow >= slow[1] ? color.new(color.red, 40) : color.new(color.green, 40), 3)

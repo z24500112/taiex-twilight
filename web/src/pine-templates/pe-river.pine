@@ -1,0 +1,21 @@
+//@version=6
+indicator("本益比河流圖", overlay = true, max_bars_back = 3000)
+length = input.int(1000, "用過去幾根日 K 算本益比區間", minval = 60, maxval = 3000)
+eps = request.financial(syminfo.tickerid, "EARNINGS_PER_SHARE_BASIC", "TTM", ignore_invalid_symbol = true)
+pe = eps > 0 ? close / eps : na
+count = math.min(length, bar_index + 1)
+// 過去這段時間，本益比由低到高的五個位置，再乘回目前的每股盈餘。
+p1 = plot(eps * ta.percentile_linear_interpolation(pe, count, 10), "便宜", color.green)
+p2 = plot(eps * ta.percentile_linear_interpolation(pe, count, 30), "偏低", color.lime)
+p3 = plot(eps * ta.percentile_linear_interpolation(pe, count, 50), "中間", color.yellow, 2)
+p4 = plot(eps * ta.percentile_linear_interpolation(pe, count, 70), "偏高", color.orange)
+p5 = plot(eps * ta.percentile_linear_interpolation(pe, count, 90), "昂貴", color.red)
+fill(p1, p2, color.new(color.green, 85))
+fill(p2, p3, color.new(color.lime, 88))
+fill(p3, p4, color.new(color.orange, 88))
+fill(p4, p5, color.new(color.red, 85))
+var label note = na
+if barstate.islast
+    label.delete(note)
+    words = na(eps) ? "沒有每股盈餘資料" : eps <= 0 ? "近四季虧損，本益比不適用" : "目前本益比 " + str.tostring(pe, "0.0") + " 倍\n近四季每股盈餘 " + str.tostring(eps, "0.00") + " 元"
+    note := label.new(bar_index, high, words, style = label.style_label_down, color = color.new(color.navy, 20), textcolor = color.white)

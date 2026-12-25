@@ -1,0 +1,13 @@
+//@version=6
+indicator("恐慌低點", format = format.percent, precision = 2)
+length = input.int(22, "看幾根的最高收盤價", minval = 1)
+bandLength = input.int(20, "平均期數", minval = 2)
+multiplier = input.float(2.0, "標準差倍數", minval = 0.1, step = 0.1)
+// 今天的最低價，離最近的最高收盤價有多遠。
+highest = ta.highest(close, length)
+fear = (highest - low) / highest * 100
+limit = ta.sma(fear, bandLength) + ta.stdev(fear, bandLength) * multiplier
+panic = fear >= limit
+plot(fear, "恐慌程度", panic ? color.orange : color.new(color.gray, 40), style = plot.style_columns)
+plot(limit, "異常門檻", color.blue)
+alertcondition(panic[1] and not panic, "恐慌退去", "恐慌程度由異常回到正常")

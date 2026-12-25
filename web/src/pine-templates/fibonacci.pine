@@ -1,0 +1,30 @@
+//@version=6
+indicator("自動黃金分割", overlay = true, max_bars_back = 1000)
+lookback = input.int(120, "看最近幾根", minval = 10, maxval = 1000)
+var lines = array.new<line>()
+var notes = array.new<label>()
+if barstate.islast
+    while lines.size() > 0
+        line.delete(lines.pop())
+    while notes.size() > 0
+        label.delete(notes.pop())
+    n = math.min(lookback, bar_index + 1)
+    top = high
+    bottom = low
+    topPlace = 0
+    bottomPlace = 0
+    for i = 0 to n - 1
+        if high[i] > top
+            top := high[i]
+            topPlace := i
+        if low[i] < bottom
+            bottom := low[i]
+            bottomPlace := i
+    // 高點在後面是上漲後的回檔，低點在後面是下跌後的反彈。
+    rising = topPlace <= bottomPlace
+    left = bar_index - math.max(topPlace, bottomPlace)
+    for ratio in array.from(0.0, 0.236, 0.382, 0.5, 0.618, 0.786, 1.0)
+        price = rising ? top - (top - bottom) * ratio : bottom + (top - bottom) * ratio
+        shade = ratio == 0.5 or ratio == 0.382 or ratio == 0.618 ? color.orange : color.gray
+        lines.push(line.new(left, price, bar_index, price, color = shade, width = shade == color.orange ? 2 : 1))
+        notes.push(label.new(bar_index, price, str.tostring(ratio, "0.000") + "（" + str.tostring(price, format.mintick) + "）", style = label.style_label_right, color = color.new(shade, 30), textcolor = color.white, size = size.small))

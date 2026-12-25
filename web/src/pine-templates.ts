@@ -1,8 +1,8 @@
 // Ready indicators for members who do not write Pine (user, 2026-12-25: 「我想讓不
 // 懂的人可以直接套用」). The scripts in pine-templates/ are the site's own, written
-// from the published formulas; none is another author's. Each one was run on
+// from the published formulas and ideas; none is another author's code. Each one was run on
 // TradingView (TWSE:8926, 1D, 2026-12-25) and compared with the site's values.
-export type PineTemplateGroup='trend'|'momentum'|'volatility'|'volume'|'price'|'strategy'
+export type PineTemplateGroup='overview'|'trend'|'momentum'|'volatility'|'volume'|'price'|'strategy'
 export type PineTemplate={
   id:string; name:string; group:PineTemplateGroup
   /** overlay: over the candles; pane: a pane of its own; strategy: a backtest. */
@@ -13,12 +13,27 @@ export type PineTemplate={
 }
 
 export const pineTemplateGroups:{id:PineTemplateGroup;label:string}[]=[
-  {id:'trend',label:'均線趨勢'},{id:'momentum',label:'動能震盪'},{id:'volatility',label:'波動通道'},
+  {id:'overview',label:'綜合判讀'},{id:'trend',label:'均線趨勢'},{id:'momentum',label:'動能震盪'},{id:'volatility',label:'波動通道'},
   {id:'volume',label:'成交量'},{id:'price',label:'價位型態'},{id:'strategy',label:'策略回測'},
 ]
 export const pineTemplatePlaces={overlay:'疊在 K 線上',pane:'另開一格',strategy:'附回測結果'} as const
 
 export const pineTemplates:PineTemplate[]=[
+  {id:'dashboard',name:'多空儀表板',group:'overview',place:'overlay',starter:true,
+    what:'把均線、月線、季線、KD、RSI、MACD、成交量七項的結果，整理成圖表角落的一張小表。',
+    how:'每一項直接寫偏多、偏空或中性，最下面是加總，範圍從 -7 到 7。分數高代表多數指標偏多，但指標都是看過去的價格，不能保證接下來會漲。'},
+  {id:'pe-river',name:'本益比河流圖',group:'overview',place:'overlay',starter:true,
+    what:'用近四季每股盈餘，乘上這檔股票過去約四年的本益比區間，畫成由便宜到昂貴的五條線。',
+    how:'股價靠近綠線，代表和自己過去比算便宜；靠近紅線算貴。虧損的公司不適用。景氣循環股在獲利最好時本益比反而低，要特別小心。請看日線。'},
+  {id:'eps',name:'每股盈餘',group:'overview',place:'pane',
+    what:'把每一季的每股盈餘畫成柱狀圖，橘線是近四季的合計。',
+    how:'橘線一路往上代表獲利成長。季報公布後才會更新。'},
+  {id:'relative-strength',name:'和大盤比強弱',group:'overview',place:'pane',starter:true,
+    what:'比較最近 60 根，這檔股票的漲跌幅比加權指數多還是少。',
+    how:'紅柱代表表現比大盤好，綠柱代表比大盤差。大盤下跌時還能維持紅柱，通常是比較強的股票。'},
+  {id:'seasonality',name:'各月份漲跌統計',group:'overview',place:'overlay',
+    what:'統計這檔股票過去每年 1 月到 12 月的平均漲跌幅和上漲次數，整理成表格。',
+    how:'可以看出旺季和淡季。資料年數越少，參考價值越低。請在日線、週線或月線使用。'},
   {id:'ma-set',name:'均線組合',group:'trend',place:'overlay',starter:true,
     what:'把最近 5、10、20、60、120、240 根的平均收盤價畫成六條線，看目前股價比大家的平均成本高還是低。',
     how:'股價在均線上面代表偏強，在下面代表偏弱。短天期的線在上、長天期的線在下，叫多頭排列；反過來叫空頭排列。'},
@@ -46,6 +61,12 @@ export const pineTemplates:PineTemplate[]=[
   {id:'regression',name:'線性迴歸通道',group:'trend',place:'overlay',
     what:'用最近 100 根收盤價求出一條最貼近的直線，再往上、往下各畫一條平行線。',
     how:'中線的斜率就是這段時間的方向。股價碰到上緣或下緣，代表偏離這段趨勢較多。'},
+  {id:'trailing-stop',name:'移動停損線',group:'trend',place:'overlay',starter:true,
+    what:'依照股價的波動幅度畫停損線，股價上漲時停損線跟著往上，不會退回來。',
+    how:'持有股票時，收盤跌破紅線就是這個方法的出場點。倍數調小，停損會比較緊，也比較容易被洗出去。'},
+  {id:'ma-types',name:'自選均線算法',group:'trend',place:'overlay',
+    what:'兩條均線可以改用六種算法：簡單、指數、加權、成交量加權、赫爾、平滑。線往上是紅色，往下是綠色。',
+    how:'赫爾和加權反應快，平滑最慢。先挑一種習慣的長期使用，比一直換更有幫助。'},
   {id:'kd',name:'KD 指標',group:'momentum',place:'pane',starter:true,
     what:'看目前收盤價落在最近 9 根高低點之間的哪個位置，算法和台股看盤軟體相同。',
     how:'80 以上叫超買，20 以下叫超賣。K 值由下往上穿過 D 值叫黃金交叉。很強或很弱的股票會一直停在超買或超賣區，這種情況叫鈍化。'},
@@ -70,6 +91,12 @@ export const pineTemplates:PineTemplate[]=[
   {id:'divergence',name:'RSI 背離',group:'momentum',place:'pane',
     what:'自動找出股價創新低、RSI 卻沒有創新低的底背離，以及相反的頂背離，並畫線標示。',
     how:'底背離代表下跌力道減弱，頂背離代表上漲力道減弱。要等轉折確定才能畫出來，所以標示會晚 5 根左右。'},
+  {id:'panic',name:'恐慌低點',group:'momentum',place:'pane',
+    what:'計算今天的最低價離最近的最高收盤價有多遠，跌得特別急的時候會變成橘色。',
+    how:'橘色代表市場正在恐慌賣出，常出現在波段低點附近，但空頭行情中會連續出現，不要只憑它進場。'},
+  {id:'wave-trend',name:'波浪動能',group:'momentum',place:'pane',
+    what:'看股價偏離平均的程度，用快、慢兩條線表示，在高檔和低檔交叉時會標示圓點。',
+    how:'在 -60 以下出現紅點代表跌深後開始轉強，在 60 以上出現綠點代表漲多後開始轉弱。'},
   {id:'bollinger',name:'布林通道',group:'volatility',place:'overlay',starter:true,
     what:'中間是 20 日均線，上下兩條線會隨股價的波動大小變寬或變窄。',
     how:'股價大部分時間會在通道裡。通道變窄代表波動變小，之後常會有較大的行情；沿著上軌走代表很強勢。'},
@@ -85,6 +112,9 @@ export const pineTemplates:PineTemplate[]=[
   {id:'atr',name:'平均真實波幅（ATR）',group:'volatility',place:'pane',
     what:'這檔股票平常一天大約會波動多少，預設換算成股價的百分比。',
     how:'數值越大，波動越大。常用來決定停損要放多遠，不能判斷漲跌方向。'},
+  {id:'squeeze-momentum',name:'壓縮動能',group:'volatility',place:'pane',starter:true,
+    what:'同時看兩件事：股價是不是正在盤整壓縮，以及目前的動能往上還是往下。',
+    how:'零軸上的橘點代表正在壓縮，變回灰點代表壓縮結束、行情可能展開；柱子是紅色代表動能往上，綠色代表往下。'},
   {id:'volume',name:'成交量與均量',group:'volume',place:'pane',starter:true,
     what:'成交量柱狀圖加上 5 日與 20 日均量，成交量達到均量 2 倍時標成橘色。',
     how:'上漲時量增、下跌時量縮，通常比較健康。橘色的爆量日代表很多人在這個價位交易，要特別留意。'},
@@ -100,6 +130,9 @@ export const pineTemplates:PineTemplate[]=[
   {id:'cmf',name:'蔡金資金流量（CMF）',group:'volume',place:'pane',
     what:'收盤靠近當天最高點算買進力道，靠近最低點算賣出力道，再用成交量加權。',
     how:'紅色代表最近 20 根資金偏流入，綠色代表偏流出。'},
+  {id:'volume-profile',name:'成交量分布',group:'volume',place:'overlay',starter:true,
+    what:'統計最近 120 根在每個價位成交了多少，疊在圖的右邊，並標出最多人成交的價位。',
+    how:'量大的價位代表很多人的成本在那裡，常成為支撐或壓力。紅色在目前股價下面，綠色在上面，橘色是成交最多的一格。'},
   {id:'pivots',name:'轉折高低點與支撐壓力',group:'price',place:'overlay',starter:true,
     what:'自動找出最近的波段高點與低點，標上價格並往右畫成虛線。',
     how:'綠色虛線是之前的高點，常成為壓力；紅色虛線是之前的低點，常成為支撐。要等轉折確定，所以會晚 10 根左右才出現。'},
@@ -118,6 +151,21 @@ export const pineTemplates:PineTemplate[]=[
   {id:'higher-ma',name:'大週期均線',group:'price',place:'overlay',
     what:'在日線圖上直接看週線的均線，不用切換週期。只用已經走完的週，線不會事後改變。',
     how:'先看大週期的方向，再看小週期的進出，比較不會逆勢。週期可以改成月線。'},
+  {id:'sr-zones',name:'支撐壓力區間',group:'price',place:'overlay',starter:true,
+    what:'找出最近一年股價反覆轉折的價位，畫成橫向的區塊，並寫出碰過幾次。',
+    how:'碰過越多次，越多人注意。紅色區塊在股價下面是支撐，綠色在上面是壓力，灰色代表股價正在區塊裡。'},
+  {id:'structure',name:'趨勢結構（突破前高前低）',group:'price',place:'overlay',
+    what:'收盤價突破前一個轉折高點，或跌破前一個轉折低點時，畫線並標示。',
+    how:'虛線是原本的趨勢繼續，粗實線的「轉多」「轉空」代表方向改變。'},
+  {id:'trendlines',name:'自動趨勢線',group:'price',place:'overlay',
+    what:'連接最近兩個越來越低的高點畫出下降壓力線，連接兩個越來越高的低點畫出上升支撐線。',
+    how:'股價突破綠線代表下跌趨勢可能結束，跌破紅線代表上漲趨勢可能結束。沒有符合的轉折就不會畫。'},
+  {id:'fibonacci',name:'自動黃金分割',group:'price',place:'overlay',
+    what:'找出最近 120 根的最高點和最低點，畫出 0.382、0.5、0.618 等回檔或反彈的價位。',
+    how:'漲一段之後拉回，常有人觀察 0.382 到 0.618 之間會不會止跌。橘色是最多人看的三條。'},
+  {id:'fair-gap',name:'急漲急跌留下的空隙',group:'price',place:'overlay',
+    what:'連續三根 K 線走得太快，第一根和第三根沒有重疊的價格區間，會塗上顏色。',
+    how:'紅色是急漲留下的，常被當成拉回時的支撐；綠色是急跌留下的，常被當成反彈時的壓力。價格走完整個區間後會消失。'},
   {id:'strategy-ma',name:'均線交叉策略',group:'strategy',place:'strategy',starter:true,
     what:'月線往上穿過季線就買進，往下穿過就賣出，看過去照做的結果。',
     how:'圖上會標出買賣點，下方有總損益、勝率和每一筆交易。盤整時容易一直小賠，趨勢明顯時才會賺。'},
@@ -133,4 +181,7 @@ export const pineTemplates:PineTemplate[]=[
   {id:'strategy-supertrend',name:'超級趨勢策略',group:'strategy',place:'strategy',
     what:'超級趨勢轉多時買進，轉空時賣出。',
     how:'可以和「超級趨勢」範本一起看。調整倍數，會明顯改變交易次數。'},
+  {id:'strategy-bb-rsi',name:'布林加 RSI 雙重確認策略',group:'strategy',place:'strategy',
+    what:'股價先碰到布林下軌，RSI 再由低檔回升，兩個條件都成立才買進；突破上軌賣出，另設 8% 停損。',
+    how:'兩個條件一起看，交易次數比較少，也比較不會在下跌途中太早買進。'},
 ]

@@ -1,0 +1,57 @@
+//@version=6
+indicator("支撐壓力區間", overlay = true, max_boxes_count = 50, max_labels_count = 50)
+side = input.int(8, "轉折左右各看幾根", minval = 1)
+lookback = input.int(250, "看最近幾根的轉折", minval = 50)
+thickness = input.float(5.0, "區間厚度（佔高低差 %）", minval = 0.5, step = 0.5)
+maximum = input.int(5, "最多畫幾個區間", minval = 1, maxval = 15)
+minimum = input.int(2, "至少碰過幾次", minval = 1)
+var prices = array.new<float>()
+var places = array.new<int>()
+top = ta.pivothigh(high, side, side)
+bottom = ta.pivotlow(low, side, side)
+if not na(top)
+    prices.push(top)
+    places.push(bar_index - side)
+if not na(bottom)
+    prices.push(bottom)
+    places.push(bar_index - side)
+while places.size() > 0 and bar_index - places.first() > lookback
+    places.shift()
+    prices.shift()
+var zones = array.new<box>()
+var notes = array.new<label>()
+if barstate.islast and prices.size() > 1
+    while zones.size() > 0
+        box.delete(zones.pop())
+    while notes.size() > 0
+        label.delete(notes.pop())
+    height = (prices.max() - prices.min()) * thickness / 100
+    used = array.new<bool>(prices.size(), false)
+    // 每次找出碰過最多次的一段價位，畫完再找下一段。
+    for n = 1 to maximum
+        best = 0
+        floor1 = 0.0
+        roof1 = 0.0
+        for i = 0 to prices.size() - 1
+            if not used.get(i)
+                base = prices.get(i)
+                reach = base
+                touches = 0
+                for j = 0 to prices.size() - 1
+                    price = prices.get(j)
+                    if not used.get(j) and price >= base and price <= base + height
+                        touches += 1
+                        reach := math.max(reach, price)
+                if touches > best
+                    best := touches
+                    floor1 := base
+                    roof1 := reach
+        if best < minimum
+            break
+        for j = 0 to prices.size() - 1
+            if prices.get(j) >= floor1 and prices.get(j) <= roof1
+                used.set(j, true)
+        shade = close > roof1 ? color.red : close < floor1 ? color.green : color.gray
+        edge = math.max(height * 0.1, syminfo.mintick)
+        zones.push(box.new(bar_index - math.min(lookback, bar_index), roof1 + edge, bar_index, floor1 - edge, border_color = color.new(shade, 60), bgcolor = color.new(shade, 82)))
+        notes.push(label.new(bar_index, math.avg(floor1, roof1), (close > roof1 ? "支撐" : close < floor1 ? "壓力" : "目前區間") + "，碰過 " + str.tostring(best) + " 次", style = label.style_label_right, color = color.new(shade, 20), textcolor = color.white, size = size.small))

@@ -1,0 +1,29 @@
+//@version=6
+indicator("各月份漲跌統計", overlay = true)
+corner = input.string("右上", "表格位置", options = ["右上", "右下", "左上", "左下"])
+// 每個月最後的收盤價和上個月相比，依月份分開統計。
+var sums = array.new<float>(12, 0.0)
+var wins = array.new<int>(12, 0)
+var counts = array.new<int>(12, 0)
+var float previous = na
+if timeframe.change("M")
+    if not na(previous) and not na(close[1])
+        position = month(time[1], syminfo.timezone) - 1
+        change = (close[1] / previous - 1) * 100
+        sums.set(position, sums.get(position) + change)
+        counts.set(position, counts.get(position) + 1)
+        if change > 0
+            wins.set(position, wins.get(position) + 1)
+    previous := close[1]
+var table board = table.new(corner == "右上" ? position.top_right : corner == "右下" ? position.bottom_right : corner == "左上" ? position.top_left : position.bottom_left, 3, 13, border_width = 1, border_color = color.new(color.gray, 70))
+if barstate.islast
+    table.cell(board, 0, 0, "月份", text_color = color.white, bgcolor = color.new(color.navy, 20))
+    table.cell(board, 1, 0, "平均漲跌", text_color = color.white, bgcolor = color.new(color.navy, 20))
+    table.cell(board, 2, 0, "上漲次數", text_color = color.white, bgcolor = color.new(color.navy, 20))
+    for i = 0 to 11
+        n = counts.get(i)
+        average = n > 0 ? sums.get(i) / n : 0.0
+        current = i == month(time, syminfo.timezone) - 1
+        table.cell(board, 0, i + 1, str.tostring(i + 1) + " 月" + (current ? "（本月）" : ""), text_color = color.white, bgcolor = color.new(current ? color.orange : color.navy, 50))
+        table.cell(board, 1, i + 1, n > 0 ? str.tostring(average, "0.0") + "%" : "－", text_color = color.white, bgcolor = n == 0 ? color.new(color.gray, 60) : average >= 0 ? color.new(color.red, 40) : color.new(color.green, 40))
+        table.cell(board, 2, i + 1, str.tostring(wins.get(i)) + "／" + str.tostring(n), text_color = color.white, bgcolor = color.new(color.navy, 60))

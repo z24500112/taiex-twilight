@@ -1,0 +1,24 @@
+//@version=6
+indicator("移動停損線", overlay = true)
+length = input.int(22, "看幾根的高低點", minval = 1)
+multiplier = input.float(3.0, "平均波幅的倍數", minval = 0.1, step = 0.1)
+distance = ta.atr(length) * multiplier
+longStop = ta.highest(high, length) - distance
+shortStop = ta.lowest(low, length) + distance
+// 停損線只往有利的方向移動，不會退回來。
+var float lower = na
+var float upper = na
+var int direction = 1
+lastLower = nz(lower[1], longStop)
+lastUpper = nz(upper[1], shortStop)
+lower := close[1] > lastLower ? math.max(longStop, lastLower) : longStop
+upper := close[1] < lastUpper ? math.min(shortStop, lastUpper) : shortStop
+direction := close > lastUpper ? 1 : close < lastLower ? -1 : direction
+turnUp = direction == 1 and direction[1] == -1
+turnDown = direction == -1 and direction[1] == 1
+plot(direction == 1 ? lower : na, "多單停損", color.red, 2, plot.style_linebr)
+plot(direction == -1 ? upper : na, "空單停損", color.green, 2, plot.style_linebr)
+plotshape(turnUp, "轉多", shape.triangleup, location.belowbar, color.red, size = size.small)
+plotshape(turnDown, "跌破停損", shape.triangledown, location.abovebar, color.green, size = size.small)
+alertcondition(turnDown, "跌破停損", "收盤價跌破移動停損線")
+alertcondition(turnUp, "轉多", "收盤價站回停損線之上")

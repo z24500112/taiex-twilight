@@ -35,6 +35,8 @@ const bars=Array.from({length:320},(_,i)=>{
   return {time:open+i*day,closeTime:open+i*day+4.5*3600_000,open:from,close:to,high:Math.max(from,to)+Math.round(random()*15)/10,
     low:Math.min(from,to)-Math.round(random()*15)/10,volume:Math.round(1e6*(.5+random()))}
 })
+// Earnings a share, published every 91 days.
+const quarters={unit:'TWD/share',items:Array.from({length:8},(_,i)=>({time:open+(i-4)*91*day,value:2+i*.25}))}
 const symbol={ticker:'2330',tickerid:'TWSE:2330',prefix:'TWSE',type:'stock',mintick:0.1,pricescale:10,minmove:1,timezone:'Asia/Taipei',currency:'TWD',session:'0900-1330'}
 
 function run(text) {
@@ -51,7 +53,7 @@ function run(text) {
       if(m.kind==='model')model=m.value
       if(m.kind==='done')finish(()=>resolve(model))
       if(m.kind==='read'){
-        const value=m.resource==='symbol'?symbol:m.resource==='calendar'?bars.map(b=>({date:new Date(b.time+8*3600_000).toISOString().slice(0,10),open:true}))
+        const value=m.resource==='events'?quarters:m.resource==='symbol'?symbol:m.resource==='calendar'?bars.map(b=>({date:new Date(b.time+8*3600_000).toISOString().slice(0,10),open:true}))
           .filter(d=>d.date.startsWith(String(m.args[0]))):bars
         worker.postMessage({kind:'data',id:m.id,value})
       }
@@ -66,7 +68,7 @@ test('every template runs and draws something',async()=>{
     try{
       const model=await run(source(t.id))
       const numbers=model.series.some(s=>s.points.some(p=>typeof p.value==='number'&&Number.isFinite(p.value)))
-      const drawn=JSON.stringify(model).match(/"(?:lines|boxes|labels)":\[\{/)
+      const drawn=/"(?:lines|boxes|labels|tables)":\[\{/.test(JSON.stringify(model))
       if(!numbers&&!drawn)wrong.push([t.id,'nothing drawn'])
     }catch(error){wrong.push([t.id,error.message])}
   }
