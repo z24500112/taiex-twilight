@@ -8,11 +8,20 @@ export const validIntradayTime=(at?:string)=>at==='latest'||(!!at&&/^(09:(0[1-9]
 export function strategyIntradayError(c:Condition|undefined,fields:{id?:string;intraday?:boolean}[]):string{if(!c)return '';for(const o of [c.left,c.right])if(o?.field&&fields.find(f=>f.id===o.field)?.intraday&&(o.at==='latest'||(o.at||'')>'13:25'))return '策略的盤中價須選 09:01～13:25 的時間點，在下一分鐘成交';for(const x of c.children||[]){const e=strategyIntradayError(x,fields);if(e)return e}return ''}
 // Whether a condition reads a 盤中價 field anywhere.
 export function usesIntraday(c:Condition|undefined,fields:{id?:string;intraday?:boolean}[]):boolean{if(!c)return false;return [c.left,c.right].some(o=>!!o?.field&&!!fields.find(f=>f.id===o.field)?.intraday)||(c.children||[]).some(x=>usesIntraday(x,fields))}
-export type Condition={op:string;children?:Condition[];left?:Operand;right?:Operand;upper?:number;window?:number;count?:number;_key?:string;shortcut?:'boll_horn'}
+// What a member's Pine script writes on the day's candle, looked through for
+// phrases (快速選股 only): the script by the hash the server keeps it under.
+export type TextRule={script:string;name:string;match:'any'|'all'|'none'|'drawn';phrases:string[]}
+export const scriptTextOp='pine_text'
+export const textMatches:Record<TextRule['match'],string>={any:'出現任一個',all:'全部都出現',none:'都沒有出現',drawn:'有任何文字'}
+export type Condition={op:string;text?:TextRule;children?:Condition[];left?:Operand;right?:Operand;upper?:number;window?:number;count?:number;_key?:string;shortcut?:'boll_horn'}
 export const comparison:Record<string,string>={gt:'大於',gte:'大於等於',lt:'小於',lte:'小於等於',eq:'等於',neq:'不等於',between:'介於',cross_up:'向上交叉',cross_down:'向下交叉'}
 export const groups:Record<string,string>={and:'全部符合 AND',or:'任一符合 OR',not:'不符合 NOT',consecutive:'連續成立',count:'期間成立次數'}
 let serial=0
 export const fresh=():Condition=>({_key:`condition-${++serial}`,op:'gt',left:{field:'close'},right:{field:'sma',period:20}})
+export const freshText=():Condition=>({_key:`condition-${++serial}`,op:scriptTextOp,text:{script:'',name:'',match:'any',phrases:[]}})
+/** The conditions that read a script, anywhere in the tree. */
+export function textRules(c:Condition|undefined):TextRule[]{return !c?[]:[...(c.op===scriptTextOp&&c.text?[c.text]:[]),...(c.children||[]).flatMap(textRules)]}
+export const describeText=(t:TextRule|undefined):string=>`腳本「${t?.name||'未選擇'}」的文字${textMatches[t?.match||'any']}${t?.match==='drawn'?'':`：${t?.phrases.join('、')||'—'}`}`
 export function keyed(c:Condition):Condition{return {...c,_key:c._key||`condition-${++serial}`,children:c.children?.map(keyed)}}
 export function groupRoot(c:Condition):Condition{return keyed(c.op==='and'||c.op==='or'?c:{op:'and',children:[c]})}
 export const hornFields=['boll_bull_horn','boll_bear_horn'] as const
@@ -181,11 +190,13 @@ export function changeGroup(c:Condition,op:string):Condition{
 }
 type Field={id:string;name:string;unit:string;disabled?:boolean;intraday?:boolean}
 export function operandText(o:Operand,fields:Field[],unit?:string):string{if(!o.field)return typeof o.value==='number'&&unit==='小數比例'?`${Number((o.value*100).toPrecision(12))}%`:typeof o.value==='number'&&unit==='名'?`第 ${o.value} 名`:typeof o.value==='boolean'?(o.value?'是':'否'):String(o.value??'—');let v=fields.find(f=>f.id===o.field)?.name||o.field;if(o.at)v+=`（${intradayTimeText(o.at)}）`;if(o.period)v+=`(${o.period})`;if(o.lag)v=`前${o.lag}期 ${v}`;if(o.aggregate)v=`最近${o.window||1}根${({sum:'合計',mean:'平均',min:'最低',max:'最高'} as Record<string,string>)[o.aggregate]} ${v}`;return v}
-export function describe(c:Condition,fields:Field[]):string{if(groups[c.op])return `${groups[c.op]}${c.window?`(${c.window}根)`:''}（${(c.children||[]).map(x=>describe(x,fields)).join(c.op==='or'?' 或 ':' 且 ')}）`;const unit=fields.find(f=>f.id===c.left?.field)?.unit;return `${operandText(c.left||{},fields)} ${comparison[c.op]} ${operandText(c.right||{},fields,unit)}${c.op==='between'?`～${operandText({value:c.upper},fields,unit)}`:''}`}
+export function describe(c:Condition,fields:Field[]):string{if(c.op===scriptTextOp)return describeText(c.text);if(groups[c.op])return `${groups[c.op]}${c.window?`(${c.window}根)`:''}（${(c.children||[]).map(x=>describe(x,fields)).join(c.op==='or'?' 或 ':' 且 ')}）`;const unit=fields.find(f=>f.id===c.left?.field)?.unit;return `${operandText(c.left||{},fields)} ${comparison[c.op]} ${operandText(c.right||{},fields,unit)}${c.op==='between'?`～${operandText({value:c.upper},fields,unit)}`:''}`}
 export function conditionError(c:Condition,fields:Field[],depth=0):string{
  if(depth===0){let nodes=0;const visit=(x:Condition)=>{nodes++;x.children?.forEach(visit)};visit(c);if(nodes>100)return '條件最多 100 節點'}
  if(depth>8)return '條件最多 8 層'
- if(groups[c.op]){if(!c.children?.length)return '請新增至少一條條件';if(c.children.length>20)return '群組最多 20 項';if(['count','consecutive'].includes(c.op)&&(!c.window||c.window<1||c.window>1250|| (c.op==='count'&&((c.count??0)<0||(c.count??0)>c.window))))return '請檢查期間與成立次數';return c.children.map(x=>conditionError(x,fields,depth+1)).find(Boolean)||''}
+ if(depth===0&&new Set(textRules(c).map(t=>t.script).filter(Boolean)).size>3)return '一次選股最多使用 3 份不同的腳本'
+ if(c.op===scriptTextOp)return !c.text?.script?'請選擇 Pine 腳本':c.text.match!=='drawn'&&!c.text.phrases.length?'請至少勾選一個要找的文字，或改成「有任何文字」':''
+ if(groups[c.op]){if(!c.children?.length)return '請新增至少一條條件';if(c.children.length>20)return '群組最多 20 項';if(['count','consecutive'].includes(c.op)&&textRules(c).length)return '腳本文字只計算分析日當天，不能放進連續成立或期間成立次數';if(['count','consecutive'].includes(c.op)&&(!c.window||c.window<1||c.window>1250|| (c.op==='count'&&((c.count??0)<0||(c.count??0)>c.window))))return '請檢查期間與成立次數';return c.children.map(x=>conditionError(x,fields,depth+1)).find(Boolean)||''}
  const type=(o?:Operand)=>o?.field?(fields.find(f=>f.id===o.field)?.unit==='布林值'?'boolean':fields.find(f=>f.id===o.field)?.unit==='分類'?'string':'number'):typeof o?.value
  for(const o of [c.left,c.right]){if(!o||(!o.field&&o.value===undefined))return '請填寫比較值';if(o.field&&!fields.some(f=>f.id===o.field))return '未知欄位';if(fields.find(f=>f.id===o.field)?.disabled)return '此欄位不適用目前股票範圍';if(o.aggregate&&(!o.window||o.window<1))return '請填寫運算根數';if(o.field&&fields.find(f=>f.id===o.field)?.intraday){if(!validIntradayTime(o.at))return '盤中價的時間點須為「最新」或 09:01～13:30';if(o.lag||o.aggregate)return '盤中價只取當天到該時間的值，不能往前取值或做期間統計';if(c.op==='cross_up'||c.op==='cross_down')return '盤中價不能做交叉判斷'}}
  if(type(c.left)!==type(c.right))return '兩側資料型別不相容'

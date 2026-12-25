@@ -1,0 +1,14 @@
+/* The phrases a Pine script writes, to tick (PhrasePicker.tsx). */
+.notify-phrases{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:12px 0;max-height:440px;overflow:auto;padding:2px}
+.notify-phrase{display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px 8px;align-items:start;margin:0;padding:8px 10px;border:1px solid var(--n-34b);border-radius:6px;background:var(--n-22b);cursor:pointer}
+.notify-phrase.checked{border-color:var(--gold-50);background:var(--gray-26)}
+.notify-phrase input{width:18px;margin:2px 0 0}
+.notify-phrase-text{font-size:13px;overflow-wrap:anywhere}
+.notify-phrase small{grid-column:2;font-size:11px;color:var(--muted);line-height:1.5}
+.notify-seen{margin:12px 0}
+.notify-seen summary{cursor:pointer;font-size:12px;color:var(--n-80b)}
+.notify-seen ul,.notify-seen-list{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;max-height:320px;overflow:auto}
+.notify-seen li,.notify-seen-list li{display:flex;align-items:baseline;gap:8px;font-size:12px;overflow-wrap:anywhere}
+.notify-seen li button,.notify-seen-list li button{padding:0 7px;min-height:22px;line-height:20px;flex:0 0 auto}
+.notify-seen small,.notify-seen-list small{color:var(--muted);white-space:nowrap}
+@media(max-width:800px){.notify-phrases{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}

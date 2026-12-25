@@ -156,7 +156,7 @@ func (w *Worker) Beat(ctx context.Context) error {
 // QuickStep reads the texts of one script that waits for it, or else
 // calculates one trial. It reports whether there was anything to do.
 func (w *Worker) QuickStep(ctx context.Context) (bool, error) {
-	for _, read := range []func(context.Context) (bool, error){w.analyze, w.analyzeScreening} {
+	for _, read := range []func(context.Context) (bool, error){w.analyze, w.ScreeningScriptStep} {
 		if worked, err := read(ctx); worked || err != nil {
 			return worked, err
 		}

@@ -11,6 +11,7 @@ import {useResource} from './DataHooks'
 import {useManageData} from './Membership'
 import {useReadiness} from './DataReadiness'
 import {ConditionEditor,OperandEditor} from './ConditionEditor'
+import { ScriptLines } from './Strategies'
 import { ScreeningDetailDialog, type ScreeningSelection } from './ScreeningDetailDialog'
 import { ScreeningRefineDialog, splitRefinement, type RefineSource } from './ScreeningRefineDialog'
 import { ScreeningWatchDialog, type ScreeningWatchSource } from './ScreeningWatchDialog'
@@ -22,7 +23,7 @@ import './Screeners.css'
 import { EChart } from './EChart'
 import { tone } from '../theme-colors'
 import {GroupChoices} from './WatchGroups'
-import {applyShortcuts,hornFields,groupRoot,clean,describe,operandText,conditionError,foreignTrustShortcuts,usesIntraday,type Condition} from '../conditions'
+import {applyShortcuts,hornFields,groupRoot,clean,describe,operandText,conditionError,foreignTrustShortcuts,usesIntraday,textRules,type Condition} from '../conditions'
 import { QuickApplyDialog, appliedShortcutNames } from './QuickApplyDialog'
 import { OwnItemTools, SharedButton } from './SharedItems'
 function editable(d:Row){return {horn_lookback:60,...d,condition:groupRoot(d.condition)}}
@@ -210,10 +211,11 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
    <p>條件：{x.condition?describe(groupRoot(x.condition),fields as any)||'無':'無'}</p>
  </>}
  const leaves=(c?:Condition):number=>!c?0:c.children?.length?c.children.reduce((n,x)=>n+leaves(x),0):c.op&&!['and','or','not'].includes(c.op)?1:0
- const conditionCount=leaves(d.condition)
+ const conditionCount=leaves(d.condition),usesScripts=textRules(d.condition).length>0
  const dateText=dateMode==='intraday'?'今天盤中（即時報價）':dateMode==='latest'?'最新正式資料日':dateMode==='single'?(date||'未選日期'):dateMode==='recent'?`最近 ${recentDays} 個交易日`:(start&&end?`${start}～${end}`:'未選區間')
  const scopeText=d.watch_only?(groupIds?`自選群組 ${groupIds.length} 個`:'全部自選股'):d.markets.map((m:string)=>labels[m]||m).join('、')||'未選市場'
- const runReason=dateError||error||(!d.markets.length?'請至少選擇一個市場':'')
+ const scriptError=usesScripts&&(dateMode==='range'||dateMode==='recent')?'腳本文字條件一次計算一個分析日期，請選「最新正式資料日」或「指定日期」':usesScripts&&dateMode==='intraday'?'腳本文字條件看的是收盤後的日 K，不能用在今天盤中':''
+ const runReason=dateError||scriptError||error||(!d.markets.length?'請至少選擇一個市場':'')
  const state=progress.data?.state as string|undefined
  const running=!!state&&!['completed','completed_with_errors'].includes(state)
  const statusCounts:[string,string][]=[['matched','符合'],['unmatched','未符合'],['unknown','未知'],['','全部']]
@@ -223,7 +225,7 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
    <label className="screener-name">範本名稱<input value={name} maxLength={100} onChange={e=>setName(e.target.value)}/></label>
    <div className="screener-save"><button disabled={busy||!!error} onClick={()=>save()}>保存範本</button><button disabled={busy||!!error} onClick={()=>save(true)}>另存新範本</button></div>
  </div>
- {current&&<OwnItemTools kind="screeners" item={current} noun="範本" deleteNote="刪除後無法復原。用這個範本跑過的選股紀錄會保留。" onChanged={templates.reload} onDeleted={deleted=>{fresh();templates.reload();setMessage(`已刪除選股範本「${deleted}」`)}}/>}
+ {current&&<OwnItemTools kind="screeners" item={current} noun="範本" deleteNote="刪除後無法復原。用這個範本跑過的選股紀錄會保留。" shareNote={textRules(current.definition?.condition).length?`這個範本用到 Pine 腳本「${[...new Set(textRules(current.definition.condition).map(t=>t.name))].join('、')}」。複製範本的會員可以用它選股，看得到它會顯示的文字，但看不到原始碼。`:undefined} onChanged={templates.reload} onDeleted={deleted=>{fresh();templates.reload();setMessage(`已刪除選股範本「${deleted}」`)}}/>}
  <AdminOnly><p className="research-readonly">正式日線選股 · 使用已匯入資料。缺少公告證據的財報、營收及未完成資料列為未知。</p></AdminOnly>
  <ScreenerStep n={1} title="日期" note={dateText}>
    <div className="strategy-fields screener-date-fields">
@@ -270,7 +272,7 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
      </label>}
    </div>
    <AdminOnly><details className="screener-field-notes"><summary>欄位單位說明</summary><p className="small-note">大戶比例輸入百分比，週增減輸入百分點；五期均量百分比 150% 代表當根量為含當根均5的 1.5 倍；成交量均5／均20以張輸入。原「前20根均量」條件不含當根。大戶週資料依統計日對齊，未驗證歷史發布時間，僅供研究選股；前 N 期及期間運算依日 K 根數。</p></details></AdminOnly>
-   <ConditionEditor value={d.condition} onChange={condition=>setD({...d,_prefilled:false,condition})} fields={fields}/>
+   <ConditionEditor value={d.condition} onChange={condition=>setD({...d,_prefilled:false,condition})} fields={fields} scripts/>
    <p className="condition-summary">{describe(d.condition,fields as any)}</p>
  </ScreenerStep>
  <ScreenerStep n={4} title="結果排序" note={(d.sort_capital?'股本':operandText(d.sort||{},fields as any))+(d.descending?' · 由大到小':' · 由小到大')}>
@@ -364,6 +366,7 @@ export function Screeners({openStock,notify,onStrategy,onMethods,task,onTask}:{o
        {r.operands?r.operands.map((v:Row,i:number)=><div key={i}>{operandText(v.operand,fields as any)}：{display(v.value,v.unit)}
          {(v.info?.stat_date||v.info?.algorithm==='chart-volume-inclusive-v1'||v.info?.rounding==='daily_lots')&&<small className="condition-evidence">{fieldEvidenceText(v.info,administrator)}</small>}
        </div>):[...used].map(k=><div key={k}>{fields.find(f=>f.id===k)?.name||k}：{display(r.values?.[k],fields.find(f=>f.id===k)?.unit)}</div>)}
+       {r.texts?.map((t:Row)=><div key={t.script} className="screening-texts"><span>腳本「{t.name}」：</span>{t.status==='ok'?<ScriptLines value={t}/>:<span className="unavailable">沒有結果</span>}</div>)}
        {!!r.missing?.length&&<small className="unavailable">{publicText(r.missing.join('；'))}</small>}</td>
      <td className="screening-open"><button type="button" aria-haspopup="dialog"
        onClick={e=>setDetail({symbol:r.symbol,name:r.name,date:r.date,trigger:e.currentTarget})}>逐條判斷</button></td>

@@ -18,14 +18,17 @@ import (
 // textRunner stands in for a Pine host: it reads the stock, and writes what
 // the test says on its candle.
 type textRunner struct {
-	mu    sync.Mutex
-	runs  []string
+	mu   sync.Mutex
+	runs []string
+	// slow is how long a stock takes, for the site preview.
+	slow  time.Duration
 	texts map[string]string
 	stale map[string]bool
 	fails map[string]bool
 }
 
 func (r *textRunner) Run(ctx context.Context, job pinescreen.Job, read pinescreen.Reader) (pinescreen.Result, error) {
+	time.Sleep(r.slow)
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.runs = append(r.runs, job.Symbol)
@@ -50,7 +53,8 @@ func (r *textRunner) Analyze(_ context.Context, source string, _ pinescreen.Read
 	if strings.Contains(source, "壞掉") {
 		return pinescreen.Analysis{Error: "第 2 行：語法錯誤"}, nil
 	}
-	return pinescreen.Analysis{Title: "示範腳本", Sinks: 1, Candidates: []pinescreen.Candidate{{Text: "帶量主攻", Kinds: []string{"label"}, Lines: []int{4}}}}, nil
+	return pinescreen.Analysis{Title: "示範腳本", Sinks: 1, Dynamic: true, Candidates: []pinescreen.Candidate{{Text: "帶量主攻", Kinds: []string{"label"}, Lines: []int{4}},
+		{Text: "過熱", Kinds: []string{"label"}, Lines: []int{6}}, {Text: "底部翻多", Kinds: []string{"shape"}, Lines: []int{8}, Dynamic: true}}}, nil
 }
 
 func (r *textRunner) Runtime() string { return "fixture" }
@@ -101,7 +105,7 @@ func TestScreeningTexts(t *testing.T) {
 	}
 	step := func(job, run int64) string {
 		t.Helper()
-		f.sql(t, `UPDATE jobs SET state='running' WHERE id=$1 AND state IN ('queued','waiting')`, job)
+		f.sql(t, `UPDATE jobs SET state='running' WHERE id=$1 AND state='queued'`, job)
 		if err := (research.ScreenWorker{S: f.app.S}).Step(ctx, job, run); err != nil {
 			t.Fatal(err)
 		}
@@ -193,7 +197,7 @@ func TestScreeningTexts(t *testing.T) {
 	// Ten stocks fail the price; the other thirty wait for the script, and the
 	// job does not hold the screening worker meanwhile.
 	id, job := run(group("and", above(10), text(script, "any", "帶量", "爆量")), nil)
-	if state := step(job, id); state != "waiting" {
+	if state := step(job, id); state != "queued" {
 		t.Fatal(state)
 	}
 	if n, left := f.count(t, `SELECT count(*) FROM screening_results WHERE run_id=$1 AND status='unmatched'`, id), f.count(t, `SELECT count(*) FROM screening_texts WHERE run_id=$1 AND state='queued'`, id); n != 10 || left != 30 {

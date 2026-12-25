@@ -106,8 +106,9 @@ func (w *Worker) screeningText(ctx context.Context, runner Runner, one screening
 	return err
 }
 
-// analyzeScreening reads the texts of a script chosen for a condition.
-func (w *Worker) analyzeScreening(ctx context.Context) (bool, error) {
+// ScreeningScriptStep reads what a script chosen for a condition can write. It
+// reports whether one waited.
+func (w *Worker) ScreeningScriptStep(ctx context.Context) (bool, error) {
 	var script, source string
 	var owner int64
 	err := w.S.DB.QueryRow(ctx, `SELECT script,source,COALESCE(created_by,0) FROM pine_text_scripts WHERE analysis_state='pending' ORDER BY created_at LIMIT 1`).Scan(&script, &source, &owner)

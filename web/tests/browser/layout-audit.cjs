@@ -69,6 +69,17 @@ const scenes = [
   ...['即時看盤', '熱力圖', '指數／期貨', '隔日當沖名單', '盤後總覽', '市場篩選', '處置股', '個股研究', '自選股', '快速選股', 'Pine 腳本通知', '通知設定', '策略研究', 'Excel 分析規則', '回測結果', '資料中心', '會員管理', '融資比例設定', '設定']
     .map(label => ({name: label, open: page => openPage(page, label)})),
   {name: '快速選股-Pine 選股器', open: async page => { await openPage(page, '快速選股'); await tab(page, 'Pine 選股器') }},
+  {name: '快速選股-Pine 腳本文字', open: async page => {
+    await openPage(page, '快速選股')
+    const editor = page.locator('.screener-editor')
+    await editor.getByRole('button', exact('＋Pine 腳本文字')).click()
+    await editor.getByRole('button', exact('貼上腳本原始碼')).click()
+    await editor.getByLabel('Pine Script 原始碼').fill('//@version=6\nindicator("版面檢查", overlay=true)\nplot(close)')
+    await settle(page)
+    await editor.getByRole('button', exact('使用這份腳本')).click()
+    await editor.getByRole('group', {name: '要找的腳本文字'}).getByLabel(/帶量主攻/).check()
+    await settle(page)
+  }},
   {name: '市場篩選-欄位設定', open: async page => {
     await openPage(page, '市場篩選'); await tab(page, '欄位設定')
     await page.getByRole('dialog', {name: '表格欄位'}).waitFor()

@@ -63,7 +63,7 @@ func (w ScreenWorker) stepTexts(ctx context.Context, jid, rid int64, d ScreenDef
 	if !alive {
 		message = fmt.Sprintf("等待腳本計算服務啟動，還有 %d 檔", stocks)
 	}
-	_, err = w.S.DB.Exec(ctx, `UPDATE jobs SET state='waiting',next_run=now()+$3::interval,message=$2,updated_at=now() WHERE id=$1 AND state='running'`, jid, message, textsPause)
+	_, err = w.S.DB.Exec(ctx, `UPDATE jobs SET state='queued',next_run=now()+$3::interval,message=$2,updated_at=now() WHERE id=$1 AND state='running'`, jid, message, textsPause)
 	return false, err
 }
 
