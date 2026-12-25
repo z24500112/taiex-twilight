@@ -56,6 +56,20 @@ plot(ta.sma(close, 20))`
       await shot('room-' + ['bottom-right', 'top-left'][i])
     }
     assert.equal(await workspace.locator('.pine-error').count(), 0)
+    // The canvas covers whole pixels of the screen, so its words are sharp, at every zoom and width.
+    const state = await page.context().storageState()
+    for (const zoom of [1, 1.25, 1.5]) {
+      const sharp = await (await browser.newContext({viewport: {width: 1440, height: 900}, deviceScaleFactor: zoom, storageState: state})).newPage()
+      await sharp.goto(base + '/?symbol=2330&mode=daily')
+      await sharp.locator('.stock-header-actions').getByRole('button', exact('進階分析')).click()
+      await sharp.locator('.pine-canvas canvas').first().waitFor({timeout: 60000})
+      for (const [width, height] of [[1440, 900], [1050, 900], [1280, 777], [768, 1000]]) {
+        await sharp.setViewportSize({width, height}); await sharp.waitForTimeout(250)
+        const off = await sharp.locator('.pine-canvas').evaluate(e => { const r = e.getBoundingClientRect(); return [r.top, r.left, r.width, r.height].map(v => { const p = v * devicePixelRatio; return Math.abs(p - Math.round(p)) }) })
+        if (off.some(v => v > .05)) wrong.push(`${zoom} ${width}: ${off.map(v => v.toFixed(2))}`)
+      }
+      await sharp.context().close()
+    }
     assert.deepEqual(wrong, [])
     console.log('ok')
   } catch (e) { await shot('room-failed'); console.error(wrong); throw e }

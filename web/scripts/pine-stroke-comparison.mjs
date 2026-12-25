@@ -6,8 +6,8 @@ export function strokeDifferences(captured,reference,strokes) {
     const key=s.family+' '+s.width+' '+s.style
     const actual=captured?.samples?.[key],expected=reference?.samples?.[key]
     if(!actual||!expected){differences.push({key,field:'missing'});continue}
-    const compare=(field,value,target)=>{
-      if(!Number.isFinite(value)||!Number.isFinite(target)||Math.abs(value-target)>1)
+    const compare=(field,value,target,tolerance=1)=>{
+      if(!Number.isFinite(value)||!Number.isFinite(target)||Math.abs(value-target)>tolerance)
         differences.push({key,field,actual:value,expected:target})
     }
     compare('thickness',actual.thickness,expected.thickness)
@@ -20,7 +20,11 @@ export function strokeDifferences(captured,reference,strokes) {
       continue
     }
     if(!(actual.cycles>=2)){differences.push({key,field:'cycles',actual:actual.cycles});continue}
-    for(const field of ['on','off','period'])compare(field,actual[field],expected[field])
+    // A dash's two ends fall anywhere between pixels, so a run and its gap each count one more
+    // or one less than in the reference; the length of the pattern does not.
+    for(const field of ['on','off'])compare(field,actual[field],expected[field],2)
+    compare('period',actual.period,expected.period)
+    compare('pattern',actual.on+actual.off,actual.period)
     const shift=r=>s.family==='plot'?r.right-r.lastInk:r.firstInk-r.left
     compare('anchor',shift(actual),shift(expected))
   }

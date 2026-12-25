@@ -484,9 +484,18 @@ function stockIndicatorReadout(model, series, value, surface, format) {
         // under the candles until the member brings the script to the front.
         // The borders between such cells belong to the table too.
         replaceTable('  if (t9.bgColor) {\n    ctx.fillStyle = t9.bgColor;',
-          '  const stockSolid = Boolean(t9.bgColor) || layout.boxes.every((box) => box.cell.bgColor);\n  args.stockCover?.(x, y, layout.w + 2 * fw, layout.h + 2 * fw, stockSolid);\n  if (stockSolid) {\n    ctx.fillStyle = args.theme.background;\n    ctx.fillRect(x0, y0, layout.w, layout.h);\n  }\n  if (t9.bgColor) {\n    ctx.fillStyle = t9.bgColor;')
-        replaceTable('    if (cell.bgColor) {\n      ctx.fillStyle = cell.bgColor;',
-          '    if (cell.bgColor) {\n      ctx.fillStyle = args.theme.background;\n      ctx.fillRect(rx, ry, rw, rh);\n      ctx.fillStyle = cell.bgColor;')
+          '  const stockSolid = Boolean(t9.bgColor) || layout.boxes.every((box) => box.cell.bgColor);\n  args.stockCover?.(x, y, layout.w + 2 * fw, layout.h + 2 * fw, stockSolid);\n  if (stockSolid) {\n    ctx.fillStyle = args.theme.background;\n    stockFillCell(ctx, x0, y0, layout.w, layout.h);\n  }\n  if (t9.bgColor) {\n    ctx.fillStyle = t9.bgColor;')
+        // A cell's edges are pixels of the screen: neither its colour nor the seam to
+        // the next cell is mixed with what is behind.
+        replaceTable('    if (cell.bgColor) {\n      ctx.fillStyle = cell.bgColor;\n      ctx.fillRect(rx, ry, rw, rh);',
+          '    if (cell.bgColor) {\n      ctx.fillStyle = args.theme.background;\n      stockFillCell(ctx, rx, ry, rw, rh);\n      ctx.fillStyle = cell.bgColor;\n      stockFillCell(ctx, rx, ry, rw, rh);')
+        replaceTable('function paintTable(ctx, t9, args, tips) {',`function stockFillCell(ctx, x, y, w, h) {
+  const m = ctx.getTransform();
+  const left = Math.round(x * m.a + m.e), right = Math.round((x + w) * m.a + m.e);
+  const top = Math.round(y * m.d + m.f), bottom = Math.round((y + h) * m.d + m.f);
+  ctx.fillRect((left - m.e) / m.a, (top - m.f) / m.d, (right - left) / m.a, (bottom - top) / m.d);
+}
+function paintTable(ctx, t9, args, tips) {`)
         replaceTable('    const add = (paneId, beforeZ, entry) => {\n      const key = `${paneId}|${beforeZ}`;\n      const bucket = buckets.get(key);\n      if (bucket) bucket.entries.push(entry);',
           '    const stockTables = [];\n    const add = (paneId, beforeZ, entry) => {\n      if (entry.tables.length) {\n        stockTables.push([paneId, { ...entry, tablesOnly: true }]);\n        if (drawingSetEmpty(entry.set)) return;\n        entry = { ...entry, tables: [] };\n      }\n      stockAdd(paneId, beforeZ, entry);\n    };\n    const stockAdd = (paneId, beforeZ, entry) => {\n      const key = `${paneId}|${beforeZ}`;\n      const bucket = buckets.get(key);\n      if (bucket) bucket.entries.push(entry);')
         replaceTable('    for (const [key, { paneId, beforeZ, entries }] of buckets) {',

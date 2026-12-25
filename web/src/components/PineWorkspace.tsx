@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { registerLocale, Vela, type IndicatorHandle, type ScriptRun } from '@luxalgo/vela'
 import zhHant from '@luxalgo/vela/locales/zh-Hant'
 import { applyTheme, createTheme, ensureUIHost } from '@luxalgo/vela/ui'
@@ -101,6 +101,22 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const [error, setError] = useState('')
   const [handles, setHandles] = useState<IndicatorHandle[]>([])
   const [runs, setRuns] = useState<Record<string, ScriptRun>>({})
+  // A canvas that begins or ends between two pixels of the screen is drawn blurred,
+  // with every word on it: at a zoom of 150 % half of all heights do.
+  useLayoutEffect(() => {
+    const frame = chartFrame.current!, host = chartHost.current!
+    const fit = () => {
+      const {top, right, bottom, left} = frame.getBoundingClientRect(), pixels = window.devicePixelRatio || 1
+      const after = (edge: number) => Math.ceil(edge * pixels - .05) / pixels - edge, before = (edge: number) => edge - Math.floor(edge * pixels + .05) / pixels
+      host.style.inset = [after(top), before(right), before(bottom), after(left)].map(v => Math.max(0, v) + 'px').join(' ')
+    }
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(frame)
+    observer.observe(frame.parentElement!)
+    window.addEventListener('resize', fit)
+    return () => { observer.disconnect(); window.removeEventListener('resize', fit) }
+  }, [])
   // The tables of the scripts: whether there are any, and whether they are put away.
   const [hasTables, setHasTables] = useState(false)
   const [showTables, setShowTables] = useState(true)
