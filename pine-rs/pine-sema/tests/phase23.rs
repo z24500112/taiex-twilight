@@ -5,7 +5,7 @@
 //! (`pine-rs/tools/dump-transpiled.mjs <script> 6 --raw`, the bars of
 //! DESIGN.md §0.3).
 
-use pine_sema::{compile, CompileError};
+use pine_sema::compile;
 use pine_vm::{Bar, BarData, Value, Vm};
 
 fn bars(n: usize) -> Vec<Bar> {
@@ -126,20 +126,18 @@ fn switches_carry_if_and_once() {
     check(&plots[3], &[5.0, 0.0, 0.0, 0.0]);
 }
 
+/// Without an `else` it is na where the condition is false, `false` for a bool:
+/// a declaration, an assignment, one expression.
 #[test]
 fn if_expression_defaults() {
-    // Declaration form: no `else` assigns `false`; `:=` form: an IIFE
-    // returning `false`; one expression: `null`, unbound when plotted.
     let plots = run(
-        "x = if close > open\n    y = close * 3\n    y + 1\nb = 0.0\nb := if close > open\n    t = 1\n    t\nz = if close > open\n    1\nplot(x)\nplot(b)\nplot(z)",
+        "x = if close > open\n    y = close * 3\n    y + 1\nb = 0.0\nb := if close > open\n    t = 1\n    t\nz = if close > open\n    1\nc = if close > open\n    t = 1\n    t > 0\nplot(x + 1)\nplot(b + 1)\nplot(z + 1)\nplot(c ? 1 : 0)",
         4,
     );
-    assert!(matches!(plots[0][0], Value::Bool(false)));
-    assert_eq!(plots[0][2].as_num(), Some(313.0));
-    assert!(matches!(plots[1][0], Value::Bool(false)));
-    assert_eq!(plots[1][2].as_num(), Some(1.0));
-    assert!(matches!(plots[2][0], Value::Undef));
-    assert_eq!(plots[2][2].as_num(), Some(1.0));
+    check(&plots[0], &[NAN, NAN, 314.0, NAN]);
+    check(&plots[1], &[NAN, NAN, 2.0, NAN]);
+    check(&plots[2], &[NAN, NAN, 2.0, NAN]);
+    check(&plots[3], &[0.0, 0.0, 1.0, 0.0]);
 }
 
 #[test]
@@ -171,16 +169,17 @@ fn history_offsets_out_of_range_are_runtime_errors() {
     );
 }
 
+/// An assignment at the end of a block is its value.
 #[test]
-fn the_sandbox_refuses_assignments_used_as_values() {
-    let source =
-        "//@version=6\nindicator(\"T\")\ns = 0.0\nlv = for i = 0 to 3\n    s += i\nplot(lv)\n";
-    assert_eq!(
-        compile(source).unwrap_err(),
-        CompileError::Error("Undeclared identifier \"s\"".into())
+fn assignments_used_as_values() {
+    let plots = run(
+        "s = 0.0\nlv = for i = 0 to 3\n    s += i\nv = 0\nx = if close > open\n    v := 1\nelse\n    v := 2\ny = switch bar_index % 2\n    0 => v += 10\n    => 5\nplot(lv)\nplot(x)\nplot(y)\nplot(v)",
+        4,
     );
-    // `prepare` does not compile the program.
-    assert!(pine_sema::prepare(source, &pine_sema::NoLibraries).is_ok());
+    check(&plots[0], &[6.0; 4]);
+    check(&plots[1], &[2.0, 2.0, 1.0, 2.0]);
+    check(&plots[2], &[12.0, 5.0, 11.0, 5.0]);
+    check(&plots[3], &[12.0, 2.0, 11.0, 2.0]);
 }
 
 #[test]
@@ -205,15 +204,14 @@ fn stores_are_sized_by_the_history_reads() {
 #[test]
 fn carry_if_needs_a_type_the_checker_knows() {
     // `v0` is untyped for the JavaScript type checker (`na * low`), so `x`
-    // stays an else-less if-expression (`null` when false) while `y` gets
+    // stays an else-less if-expression (na when false) while `y` gets
     // the carry-if rewrite (DESIGN.md §4 T71).
     let plots = run(
         "v0 = na * low\nx = if close > open\n    v0 + 1\ny = if close > open\n    close + 1\nplot(x)\nplot(x[1])\nplot(y)\nplot(y[1])",
         4,
     );
-    assert!(matches!(plots[0][0], Value::Undef));
-    assert!(plots[0][2].as_num().unwrap().is_nan());
-    assert!(matches!(plots[1][2], Value::Undef));
+    check(&plots[0], &[NAN; 4]);
+    check(&plots[1], &[NAN; 4]);
     check(&plots[2], &[NAN, NAN, 105.0, 105.0]);
     check(&plots[3], &[NAN, NAN, NAN, 105.0]);
 }
@@ -230,17 +228,16 @@ fn dead_code_raises_no_errors() {
     assert!(error("s = close\ny = s[-1]\nplot(close)", 2).starts_with("RE10008 · Error on bar 0"));
 }
 
+/// The values of a block nobody reads go, as any other; what else its branches do
+/// stays.
 #[test]
-fn an_unused_iife_value_is_kept_whole() {
-    // pine-unused.ts does not look into an IIFE: the unused switch still
-    // concatenates (probe: the JavaScript engine fails on bar 12).
-    assert_eq!(
-        error(
-            "var s = \"abcdefghij\"\ns := s + s\nx = switch bar_index % 2\n    0 => s + s\n    => 1\nplot(close)",
-            14
-        ),
-        "Error on bar 12: String is too long 81920, max allowed length is 40960."
+fn an_unused_block_leaves_what_it_does() {
+    let plots = run(
+        "var s = \"abcdefghij\"\ns := s + s\nn = 0\nx = switch bar_index % 2\n    0 => s + s\n    =>\n        n := 5\n        s + \"a\"\nplot(n)",
+        13,
     );
+    assert_eq!(plots[0].len(), 13);
+    check(&plots[0][..4], &[0.0, 5.0, 0.0, 5.0]);
 }
 
 #[test]
@@ -255,59 +252,25 @@ fn an_else_if_record_takes_its_hoisted_steps_along() {
 }
 
 #[test]
-fn a_kept_initialiser_keeps_the_assignments_of_its_variable() {
-    // `$.init($.let.x, <IIFE>)` is kept (the IIFE) and reads `$.let.x`, so
-    // the unused `x := s + s` stays and fails (probe: bar 11).
-    assert_eq!(
-        error(
-            "var s = \"abcdefghij\"\ns := s + s\nx = switch bar_index % 2\n    0 => \"a\"\n    => \"b\"\nx := s + s\nplot(close)",
-            14
-        ),
-        "Error on bar 11: String is too long 81920, max allowed length is 40960."
+fn time_with_a_computed_offset_in_an_argument() {
+    let plots = run(
+        "k = bar_index\nx = math.max(time[k % 2], 1)\ny = nz(-time_close[k % 2])\nz = (2 * time[k % 2])[1]\nplot(x == time[k % 2] ? 1 : 0)\nplot(y == -time_close[k % 2] ? 1 : 0)\nw = 2 * time[k % 2]\nplot(z == w[1] ? 1 : 0)",
+        5,
     );
+    check(&plots[0], &[1.0; 5]);
+    check(&plots[1], &[1.0; 5]);
+    check(&plots[2], &[0.0, 1.0, 1.0, 1.0, 1.0]);
 }
 
 #[test]
-fn time_with_a_computed_offset_inside_a_param_record_names_bare_variables() {
-    // DESIGN.md §4 T72 (fuzzer, script 1173 of seed 22): inside the
-    // expression of a `$.param`/`math.param` record (a call's argument below
-    // its root, a history record), `time[i]` and `time_close[i]` keep the
-    // Pine variables of a computed offset as bare names, which the sandbox
-    // does not know; `close[i]`, loop counters and the argument itself are
-    // fine.
-    let failing = [
-        "v1 = close\nx = (2 * time[math.abs(v1) % 6])[1]\nplot(x)",
-        "k = bar_index\nx = math.max(time[k % 6] + 1, 1)\nplot(x)",
-        "k = bar_index\nx = nz(-time_close[k])\nplot(x)",
-    ];
-    for body in failing {
-        let source = format!("//@version=6\nindicator(\"T\")\n{body}\n");
-        let err = compile(&source).unwrap_err().to_string();
-        assert!(err.starts_with("Undeclared identifier \""), "{body}: {err}");
-    }
-    for body in [
-        "x = (2 * time[bar_index % 6])[1]\nplot(x)",
-        "k = bar_index\nx = (2 * close[k % 6])[1]\nplot(x)",
-        "k = bar_index\nx = math.max(time[k % 6], 1)\nplot(x)",
-        "x = 0.0\nfor i = 0 to 1\n    x += nz(time[i % 6] + 1)\nplot(x)",
-    ] {
-        let source = format!("//@version=6\nindicator(\"T\")\n{body}\n");
-        assert!(compile(&source).is_ok(), "{body}");
-    }
-}
-
-#[test]
-fn an_iife_counter_in_an_offset_inside_a_record_is_itself() {
-    // DESIGN.md §4 T60 (fuzzer, script 1536 of seed 22): `$.get($.let.j, 0)`
-    // (undefined, offset 0) only outside `param` records; inside a record's
-    // expression or a call's argument the counter is itself.
+fn a_counter_in_the_offset_of_a_history() {
     let plots = run(
         "v4 = close * 1.0\ns = 0.0\nfor i = 0 to 2\n    s += (v4[i] * 2)[1]\nlv = for j = 0 to 2\n    (v4[j] * 2)[1]\nlw = for j = 0 to 2\n    v4[j] * 2\nplot(s)\nplot(lv)\nplot(lw)",
         6,
     );
     check(&plots[0], &[NAN, NAN, NAN, 588.0, 606.0, 624.0]);
     check(&plots[1], &[NAN, NAN, NAN, 196.0, 202.0, 208.0]);
-    check(&plots[2], &[196.0, 202.0, 208.0, 204.0, 210.0, 206.0]);
+    check(&plots[2], &[NAN, NAN, 196.0, 202.0, 208.0, 204.0]);
 }
 
 #[test]
@@ -333,4 +296,35 @@ fn the_plot_budget_follows_the_checker_s_colour_qualifiers() {
         ""
     ))
     .is_err());
+}
+
+/// Blocks with a value (`blocks.rs`): what TradingView gives.
+#[test]
+fn blocks_with_a_value() {
+    let plots = run(
+        "a = for i = 0 to 5\n    t = i * 2\n    if t > 6\n        break\n    t\nb = for i = 0 to 5\n    if i % 2 == 1\n        continue\n    i\nc = for i = 0 to 3\n    if i < 2\n        i\nd = for i = 0 to 2\n    for j = 0 to 3\n        if j > i\n            break\n        i * 10 + j\nvar e = for i = 3 to 9\n    i\nvar n = 0\nvar f = for i = 0 to 4\n    n += 1\n    if i > 1\n        i\ng = switch\n    bar_index > 1 =>\n        var k = 0\n        k += 1\n        k\nplot(a)\nplot(b)\nplot(c)\nplot(d)\nplot(e)\nplot(f)\nplot(n)\nplot(g)",
+        4,
+    );
+    check(&plots[0], &[6.0; 4]);
+    check(&plots[1], &[4.0; 4]);
+    check(&plots[2], &[NAN; 4]);
+    check(&plots[3], &[22.0; 4]);
+    check(&plots[4], &[3.0; 4]);
+    check(&plots[5], &[NAN; 4]);
+    check(&plots[6], &[1.0; 4]);
+    check(&plots[7], &[NAN, NAN, 1.0, 2.0]);
+}
+
+/// The conditions of a `switch` one after the other, its discriminant once; the
+/// past of an `if` without an `else` that is read keeps the last value.
+#[test]
+fn conditions_and_carried_values() {
+    let plots = run(
+        "f(x) =>\n    var n = 0\n    n += 1\n    n * x\na = switch\n    bar_index % 2 == 0 => 0\n    f(1) > 0 => f(1)\n    => -1\nb = switch f(10)\n    10 => 1\n    20 => 2\n    => 3\nc = if bar_index % 2 == 1\n    q = bar_index\n    q * 2\nd = nz(c[1], -1)\nplot(a)\nplot(b)\nplot(c)\nplot(d)",
+        5,
+    );
+    check(&plots[0], &[0.0, 1.0, 0.0, 2.0, 0.0]);
+    check(&plots[1], &[1.0, 2.0, 3.0, 3.0, 3.0]);
+    check(&plots[2], &[NAN, 2.0, 2.0, 6.0, 6.0]);
+    check(&plots[3], &[-1.0, -1.0, 2.0, 2.0, 6.0]);
 }

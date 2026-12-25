@@ -116,8 +116,8 @@ fn later_features_are_refused_with_a_position() {
     for (body, feature) in [
         ("if close > open\n    plot(1)", "plot() in a block at 4:5"),
         (
-            "x = strategy.closedtrades\nplot(ta.sma(x, 3))",
-            "ta.sma() of a trades value at 4:13",
+            "x = strategy.nothere\nplot(ta.sma(x, 3))",
+            "\"strategy.nothere\" at 3:5",
         ),
     ] {
         let err = compile(&format!("//@version=6\nindicator(\"T\")\n{body}\n")).unwrap_err();

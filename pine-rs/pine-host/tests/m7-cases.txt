@@ -1,0 +1,4266 @@
+// var 函式畫圖
+indicator("t", overlay=true)
+mk() => label.new(bar_index, high, "x")
+var l = mk()
+plot(label.all.size())
+plot(l.get_y())
+=====
+// var 函式累加
+indicator("t")
+f() =>
+    var n = 0
+    n += 1
+    n
+var a = f()
+b = f()
+plot(a)
+plot(b)
+=====
+// var 陣列副作用
+indicator("t")
+q = array.new<float>()
+var xs = array.new<float>()
+g(float v) =>
+    xs.push(v)
+    xs.size()
+var a = g(close)
+plot(a)
+plot(xs.size())
+=====
+// var if 敘述
+indicator("t")
+var x = if close > 0
+    a = close
+    a * 2
+else
+    0.0
+plot(x)
+=====
+// var switch
+indicator("t")
+var x = switch
+    close > 0 =>
+        a = close
+        a * 2
+    => 0.0
+plot(x)
+=====
+// var for
+indicator("t")
+var x = for i = 0 to 3
+    a = close
+    a * i
+plot(x)
+=====
+// f(a and b[1])
+indicator("t")
+f(bool x) => x ? 1 : 0
+b = close > open
+plot(f(b and b[1]))
+plot(f(close > low and b[1]))
+c = b and b[1]
+plot(c ? 1 : 0)
+=====
+// [na, x] 函式回傳
+indicator("t")
+f() => [na, close]
+[a, b] = f()
+plot(nz(a, 5))
+plot(b)
+=====
+// 迴圈計數器遮蔽
+indicator("t")
+i = 7
+s = 0
+for i = 0 to 3
+    s += i
+plot(s)
+plot(i)
+=====
+// for in 遮蔽
+indicator("t")
+x = 7.0
+q = array.from(1.0, 2.0)
+s = 0.0
+for v in q
+    x = v * 2
+    s += x
+plot(s)
+plot(x)
+=====
+// x = x + 1 遮蔽
+indicator("t")
+x = close
+s = 0.0
+if close > 0
+    x = x + 1
+    s := x
+plot(s)
+plot(x)
+=====
+// na(x) 在 for 標頭
+indicator("t")
+x = close[2]
+s = 0
+for i = 0 to (na(x) ? 1 : 3)
+    s += 1
+plot(s)
+=====
+// time[n] 引數
+indicator("t")
+n = 1
+plot(math.max(time[n], 0))
+plot(nz(time[n]))
+=====
+// close[ta.obv] 類
+indicator("t")
+plot(close[timeframe.multiplier])
+=====
+// (x[1])[1]
+indicator("t")
+x = close * 2
+plot((x[1])[1])
+plot((close[1])[1])
+y = (x[1])[1]
+plot(y)
+=====
+// math.pi[1]
+indicator("t")
+x = math.pi[1]
+plot(x)
+plot(math.pi[1])
+=====
+// f(c=color.red)
+indicator("t")
+f(x, color c = color.red) => c == color.red ? x : -x
+plot(f(close))
+plot(f(x = close))
+=====
+// var x = a.get(0) 之後清空
+q = array.from(1.0)
+var x = q.get(0)
+if bar_index == 2
+    q.clear()
+var xs = array.from(5.0)
+var y = xs.get(0)
+if bar_index == 2
+    xs.clear()
+plot(x)
+plot(y)
+=====
+// 區塊裡 var 呼叫函式
+f() =>
+    var n = 0
+    n += 1
+    n
+s = 0
+if bar_index % 2 == 0
+    var a = f()
+    s := a
+plot(s)
+=====
+// 函式裡 var 呼叫函式
+mk() => line.new(bar_index, low, bar_index, high)
+g() =>
+    var l = mk()
+    l.get_y1()
+plot(g())
+plot(line.all.size())
+=====
+// 函式引數 not b[1]
+f(bool x) => x ? 1 : 0
+b = close > open
+plot(f(not b[1]))
+plot(f(b[1]))
+plot(f(b[1] or b))
+plot(f((close > open)[1] or b))
+=====
+// 方法引數 and
+method m(float x, bool c) => c ? x : 0
+b = close > open
+plot(close.m(b and b[1]))
+=====
+// ta 引數 and
+b = close > open
+plot(ta.barssince(b and b[1]))
+plot(nz(ta.valuewhen(b and not b[1], close, 0)))
+=====
+// plot 引數 and
+b = close > open
+plotshape(b and b[1])
+bgcolor(b and b[1] ? color.red : na)
+=====
+// 函式回傳 [x[1], y]
+f(x) => [x[1], x]
+[a, b] = f(close)
+plot(a)
+plot(b)
+=====
+// 函式回傳 [close[1], close]
+f() => [close[1], close]
+[a, b] = f()
+plot(a)
+plot(b)
+=====
+// 函式回傳分支元組
+f(x) =>
+    if x > open
+        [x[1], x]
+    else
+        [open[1], x * 2]
+[a, b] = f(close)
+plot(a)
+plot(b)
+=====
+// 函式回傳 switch 元組
+f(x) =>
+    switch
+        x > open => [x[1], x]
+        => [open[1], x * 2]
+[a, b] = f(close)
+plot(a)
+plot(b)
+=====
+// if 值元組 x[1]
+[a, b] = if close > open
+    [close[1], close]
+else
+    [open[1], close * 2]
+plot(a)
+plot(b)
+=====
+// 預設參數 math.pi
+f(x, float k = math.pi) => x * k
+plot(f(1))
+plot(f(x = 1))
+=====
+// 預設參數 內建序列
+f(x, float k = close) => x * k
+plot(f(1))
+plot(f(x = 1))
+=====
+// 三元 color
+c = close > open ? color.red : color.green
+f(color k) => k == color.red ? 1 : 0
+plot(f(c))
+plot(f(color.red))
+g() => color.red
+plot(g() == color.red ? 1 : 0)
+=====
+// while 標頭 na(x)
+x = close[2]
+s = 0
+while (na(x) ? s < 1 : s < 3)
+    s += 1
+plot(s)
+=====
+// for 標頭 函式
+f(x) => nz(x)
+s = 0
+for i = 0 to f(bar_index)
+    s += 1
+plot(s)
+=====
+// for 標頭 nz(x[1])
+x = bar_index
+s = 0
+for i = 0 to nz(x[1], 5)
+    s += 1
+plot(s)
+=====
+// for 標頭 math.min
+s = 0
+for i = 0 to math.min(bar_index, 3)
+    s += 1
+plot(s)
+=====
+// for by
+s = 0
+for i = 10 to 0 by 3
+    s += i
+plot(s)
+=====
+// 巢狀三元 na
+x = close > open ? close > high[1] ? 1 : na : 2
+plot(x)
+=====
+// str.format 歷史
+b = close > open
+s = b and b[1] ? "a" : "b"
+plot(str.length(str.tostring(close[1]) + s))
+=====
+// 巢狀迴圈同名
+s = 0
+for i = 0 to 2
+    for i = 0 to 1
+        s += i
+    s += i * 10
+plot(s)
+=====
+// for in 名稱遮蔽
+v = 5.0
+q = array.from(1.0, 2.0)
+s = 0.0
+for v in q
+    s += v
+for [i, v] in q
+    s += i * v
+plot(s)
+plot(v)
+=====
+// 函式參數 迴圈遮蔽
+f(i) =>
+    s = 0
+    for i = 0 to 2
+        s += i
+    s + i
+plot(f(bar_index))
+=====
+// 分支 if 內宣告 後面歷史
+s = 0.0
+if close > open
+    x = close
+    s := nz(x[1])
+plot(s)
+=====
+// for 內區域變數歷史
+s = 0.0
+for i = 0 to 1
+    x = close + i
+    s += nz(x[1])
+plot(s)
+=====
+// for in 內區域變數歷史
+s = 0.0
+q = array.from(1.0, 2.0)
+for v in q
+    x = close + v
+    s += nz(x[1])
+plot(s)
+=====
+// for in 內 var
+s = 0.0
+q = array.from(1.0, 2.0)
+for v in q
+    var n = 0
+    n += 1
+    s := n
+plot(s)
+=====
+// for in 內 兩圈同名
+s = 0.0
+q = array.from(1.0, 2.0)
+for v in q
+    x = v
+    s += x
+for v in q
+    x = v * 10
+    s += x
+plot(s)
+=====
+// var 沒用到的標籤
+var l = label.new(bar_index, high, "x")
+plot(label.all.size())
+=====
+// 沒用到的標籤
+l = label.new(bar_index, high, "x")
+plot(label.all.size())
+=====
+// switch 敘述 分支同名 歷史
+s = 0.0
+switch bar_index % 2
+    0 =>
+        x = close
+        s := nz(x[1])
+    1 =>
+        x = close * 2
+        s := nz(x[1])
+plot(s)
+=====
+// switch 敘述 分支同名 var
+s = 0.0
+switch bar_index % 2
+    0 =>
+        var x = 0
+        x += 1
+        s := x
+    1 =>
+        var x = 100
+        x += 1
+        s := x
+plot(s)
+=====
+// switch 敘述 元組
+s = 0.0
+f() => [close, open]
+switch bar_index % 2
+    0 =>
+        [a, b] = f()
+        s := a - b
+    1 =>
+        s := 0
+plot(s)
+=====
+// label.delete(label.new()[1])
+label.delete(label.new(bar_index, high, "x")[1])
+plot(label.all.size())
+plot(label.all.size() > 0 ? label.all.last().get_x() : -1)
+=====
+// (l[1]).delete()
+l = label.new(bar_index, high, "x")
+(l[1]).delete()
+plot(label.all.size())
+=====
+// l[1].delete()
+l = label.new(bar_index, high, "x")
+l[1].delete()
+plot(label.all.size())
+=====
+// 區塊裡 label.delete(label.new()[1])
+if bar_index % 2 == 0
+    label.delete(label.new(bar_index, high, "x")[1])
+plot(label.all.size())
+=====
+// 具名引數的方法
+method m(float x, float y = 1, float z = 2) => x + y * 10 + z * 100
+plot(close.m(z = 3))
+plot(close.m(y = 3))
+plot(close.m(2, z = 1))
+=====
+// arr[1].get(0)
+a = array.from(close)
+plot(nz(bar_index > 0 ? (a[1]).get(0) : 0))
+plot(bar_index > 0 ? a[1].get(0) : 0)
+plot(bar_index > 0 ? array.get(a[1], 0) : 0)
+=====
+// 欄位的欄位當引數
+type B
+    float v
+type A
+    B b
+mk(x) => A.new(B.new(x))
+plot(mk(close).b.v)
+plot(math.max(mk(close).b.v, 0))
+plot(nz(mk(close).b.v))
+=====
+// f(na)
+f(x) => nz(x, 5)
+plot(f(na))
+g(float x) => na(x) ? 1 : 0
+plot(g(na))
+=====
+// 函式裡 ta 取值引數
+f() => ta.sma(ta.tr, 2)
+plot(f())
+g(n) => ta.ema(ta.tr(true), n) + nz(ta.obv)
+plot(g(3))
+=====
+// 函式名 = 變數名
+f(x) => x * 2
+g() =>
+    f = f(close)
+    f + 1
+plot(g())
+=====
+// 計數器的歷史
+s = 0.0
+for i = 0 to 2
+    s += nz(i[1])
+plot(s)
+=====
+// 迴圈標頭 陣列歷史
+a = array.from(1.0, 2.0)
+s = 0
+for i = 0 to (bar_index > 0 ? a[1].size() - 1 : 0)
+    s += 1
+plot(s)
+=====
+// ta 引數 [i]
+i = bar_index % 2
+plot(ta.sma(close[i], 2))
+f(n) => ta.highest(close[n], 2)
+plot(f(1))
+=====
+// 迴圈裡 ta
+s = 0.0
+for i = 1 to 2
+    s += nz(ta.sma(close[i], 2))
+plot(s)
+=====
+// 布林歷史 not x[1]
+b = close > open
+c = not b[1]
+plot(c ? 1 : 0)
+plot(b != b[1] ? 1 : 0)
+plot(b == b[1] ? 1 : 0)
+=====
+// if 當引數值
+x = if close > open
+    if close > high[1]
+        1
+    else
+        2
+else if close < low[1]
+    3
+plot(x)
+=====
+// switch 巢狀
+x = switch
+    close > open =>
+        switch bar_index % 2
+            0 => 10
+            => 20
+    => 30
+plot(x)
+=====
+// for 值 if 尾
+x = for i = 0 to 3
+    if i % 2 == 0
+        i * 10
+    else
+        i
+plot(x)
+=====
+// while 值 break
+i = 0
+x = while true
+    i += 1
+    if i > 3
+        break
+    i * 2
+plot(x)
+=====
+// 函式 尾迴圈
+f() =>
+    s = 0
+    for i = 0 to 3
+        s += i
+plot(f())
+=====
+// 函式 尾迴圈 if
+f() =>
+    for i = 0 to 3
+        if i > 1
+            i * 5
+plot(f())
+=====
+// for 標頭 ta
+s = 0
+for i = 0 to nz(ta.barssince(close > open), 2)
+    s += 1
+plot(s)
+=====
+// for 標頭 ta 結尾每圈
+s = 0.0
+for i = 0 to ta.highest(bar_index, 2)
+    s += close
+plot(s)
+=====
+// while 標頭 ta
+s = 0
+while s < nz(ta.sma(bar_index, 2), 1)
+    s += 1
+plot(s)
+=====
+// for 標頭 線
+l = line.new(bar_index, low, bar_index + 3, high)
+s = 0
+for i = line.get_x1(l) to l.get_x2()
+    s += 1
+plot(s)
+=====
+// for 標頭 運算歷史
+s = 0
+for i = 0 to nz((bar_index + 1)[1], 2)
+    s += 1
+plot(s)
+=====
+// for 標頭 欄位歷史
+type T
+    int n
+t = T.new(bar_index)
+s = 0
+for i = 0 to (na(t[1]) ? 1 : (t[1]).n)
+    s += 1
+plot(s)
+=====
+// while 標頭 欄位
+type T
+    int n
+t = T.new(bar_index)
+s = 0
+while s < t.n
+    s += 1
+plot(s)
+=====
+// for 標頭 字串歷史
+s = 0
+x = close > open ? "ab" : "abc"
+for i = 1 to str.length(nz(x[1], "a"))
+    s += 1
+plot(s)
+=====
+// for 標頭 陣列方法
+a = array.from(1.0, 2.0, 3.0)
+s = 0
+for i = 0 to a.size() - 1
+    s += 1
+    if i == 0
+        a.push(4)
+plot(s)
+=====
+// for 標頭 input
+s = 0
+for i = 1 to input.int(3, "n")
+    s += 1
+plot(s)
+=====
+// for 標頭 switch 函式
+f(x) =>
+    switch x
+        0 => 1
+        => 3
+s = 0
+for i = 1 to f(bar_index % 2)
+    s += 1
+plot(s)
+=====
+// for 標頭 strategy 以外的 math.max(ta)
+s = 0
+for i = 1 to math.max(1, int(nz(ta.change(close)) * 10))
+    s += 1
+plot(s)
+=====
+// strategy.opentrades 混用
+strategy("t")
+if bar_index == 1
+    strategy.entry("a", strategy.long)
+if bar_index == 3
+    strategy.close("a")
+k = close > 0 ? strategy.opentrades : 1
+plot(k)
+plot(strategy.opentrades == 1 ? 1 : 0)
+s = switch strategy.opentrades
+    0 => 10
+    1 => 20
+    => 30
+plot(s)
+n = strategy.opentrades
+t = switch n
+    0 => 10
+    => 20
+plot(t)
+plot(str.length(str.tostring(strategy.opentrades)))
+f(x) => x + 1
+plot(f(strategy.opentrades))
+plot(nz(strategy.opentrades[1], -1))
+plot(math.max(strategy.opentrades, 0))
+=====
+// 方法鏈
+type T
+    array<float> v
+type Q
+    array<T> many
+mk() => Q.new(array.from(T.new(array.from(1.0))))
+mk().many.get(0).v.push(1)
+q = mk()
+q.many.get(0).v.push(2)
+q.many.first().v.set(0, 5)
+plot(q.many.get(0).v.size())
+plot(q.many.get(0).v.get(0))
+=====
+// 標籤陣列 first
+var array<label> d = array.new_label()
+if bar_index % 2 == 0
+    d.unshift(label.new(bar_index, high, "x"))
+d.first().set_color(color.red)
+d.get(0).set_x(3)
+plot(d.first().get_x())
+plot(d.size())
+=====
+// 泛型函式 陣列引數
+type T
+    float a
+itself(x) => x
+sum_of(array<float> xs) => xs.sum()
+plot(sum_of(array.from(1.0, 2.0)))
+plot(sum_of(itself(array.from(1.0, 2.0))))
+plot(sum_of(request.security_lower_tf(syminfo.tickerid, "60", close)))
+plot(sum_of(request.security_lower_tf(syminfo.tickerid, "60", itself(close))))
+=====
+// 迴圈值結尾 switch
+v = 0
+x = for i = 0 to 3
+    v := i
+    switch i % 2
+        1 =>
+            v := v + 10
+            v
+        => v
+plot(x)
+y = for i = 0 to 3
+    switch i % 2
+        1 => v := i
+        => v := i * 2
+plot(y)
+=====
+// 函式結尾 switch 指派
+f() =>
+    v = 0
+    switch bar_index % 2
+        1 => v := 5
+        => v := 7
+plot(f())
+=====
+// if 值 結尾指派
+v = 0
+x = if close > open
+    v := 1
+else
+    v := 2
+plot(x)
+plot(v)
+=====
+// 函式結尾 if 只有指派
+f() =>
+    v = 0
+    if close > open
+        v := 1
+plot(f())
+=====
+// 函式結尾 陣列方法
+a = array.new<float>()
+f() =>
+    a.push(close)
+f()
+plot(a.size())
+g() =>
+    a.pop()
+plot(g())
+plot(a.size())
+=====
+// 函式結尾 line.set
+l = line.new(bar_index, low, bar_index, high)
+f() =>
+    l.set_y1(5)
+f()
+plot(l.get_y1())
+=====
+// 無 else 的 if 值
+x = if close > open
+    5.0
+plot(x)
+plot(x + 1)
+plot(nz(x, 7))
+plot(na(x) ? 1 : 0)
+plot(math.max(x, 1))
+plot(x * 2)
+plot(x > 3 ? 1 : 0)
+plot(ta.sma(x, 2))
+plot(math.abs(x))
+=====
+// 無 else 的 if 值 帶敘述
+x = if close > open
+    a = 4.0
+    a + 1
+plot(x)
+plot(x + 1)
+plot(nz(x, 7))
+plot(na(x) ? 1 : 0)
+plot(math.max(x, 1))
+plot(x > 3 ? 1 : 0)
+plot(ta.sma(x, 2))
+=====
+// 無 else 的 if 值 歷史
+x = if close > open
+    5.0
+plot(x)
+plot(x[1])
+plot(na(x) ? 1 : 0)
+=====
+// 無 else 的 if 值 字串
+x = if close > open
+    "up"
+plot(x == "up" ? 1 : 0)
+plot(na(x) ? 1 : 0)
+label.new(bar_index, close, x)
+=====
+// 無 else 的 switch
+x = switch
+    close > open => 5.0
+plot(x)
+plot(x + 1)
+plot(nz(x, 7))
+=====
+// 無 else 的 switch 帶比較值
+x = switch bar_index % 3
+    0 => 5.0
+    1 => 6.0
+plot(x)
+plot(x + 1)
+plot(x[1])
+=====
+// 指派 無 else 的 if
+x = 1.0
+x := if close > open
+    5.0
+plot(x)
+plot(x + 1)
+=====
+// 函式 無 else 的 if
+f() =>
+    if close > open
+        5.0
+plot(f())
+plot(f() + 1)
+=====
+// 函式 內部 無 else 的 if 值
+f() =>
+    x = if close > open
+        5.0
+    x + 1
+plot(f())
+=====
+// 元組 無 else
+f() => [close, open]
+[a, b] = if close > open
+    f()
+plot(a)
+plot(a + 1)
+plot(nz(b, 3))
+=====
+// 字串 na
+string s = na
+plot(na(s) ? 1 : 0)
+plot(str.length(s))
+plot(s == "" ? 1 : 0)
+plot(str.length(s + "ab"))
+=====
+// int 除法 小數
+plot(5 / 2)
+plot(int(5 / 2))
+=====
+// 布林運算 na
+x = close[1]
+plot(x > 0 ? 1 : 0)
+plot(not (x > 0) ? 1 : 0)
+plot(x == x ? 1 : 0)
+plot(x != x ? 1 : 0)
+plot(x > 0 and close > 0 ? 1 : 0)
+=====
+// ta.change(bool)
+b = close > open
+c = ta.change(b)
+plot(c ? 1 : 0)
+plot(ta.change(b) ? 1 : 0)
+if ta.change(b)
+    label.new(bar_index, high, "x")
+plot(label.all.size())
+plot(ta.change(b) and close > 0 ? 1 : 0)
+plot(not ta.change(b) ? 1 : 0)
+=====
+// box 具名設定
+b = box.new(0, 10, 1, 5)
+b.set_left(left = 2)
+b.set_right(right = 7)
+box.set_xloc(b, left = 3, right = 6, xloc = xloc.bar_index)
+b.set_lefttop(left = 4, top = 20)
+b.set_rightbottom(right = 5, bottom = 3)
+plot(b.get_left())
+plot(b.get_right())
+plot(b.get_top())
+plot(b.get_bottom())
+=====
+// strategy max_labels_count
+strategy("t", max_labels_count = 3)
+label.new(bar_index, high, "x")
+plot(label.all.size())
+=====
+// indicator max_labels_count
+indicator("t", max_labels_count = 3)
+label.new(bar_index, high, "x")
+plot(label.all.size())
+=====
+// 具名引數 區域變數
+for i = 0 to 1
+    t = "a"
+    label.new(bar_index, high, text = t)
+x = switch
+    close > 0 =>
+        q = "zz"
+        l = label.new(bar_index, high, text = q)
+        str.length(l.get_text())
+    => 0
+plot(x)
+=====
+// T.new 具名 區域變數
+type T
+    float v
+x = if close > 0
+    q = close * 2
+    o = T.new(v = q)
+    o.v
+else
+    0
+plot(x)
+=====
+// for 計數器 具名引數
+x = 0.0
+for i = 0 to 2
+    a = array.new<float>(size = i, initial_value = 1)
+    x += a.size()
+plot(x)
+=====
+// map 迭代
+m = map.new<string, float>()
+m.put("a", 1)
+m.put("b", 2)
+s = 0.0
+for [k, v] in m
+    s += v
+plot(s)
+for k in m.keys()
+    s += str.length(k)
+plot(s)
+=====
+// matrix 迭代
+m = matrix.new<float>(2, 2, 1)
+s = 0.0
+for r in m
+    s += r.sum()
+for [i, r] in m
+    s += i * r.sum()
+plot(s)
+=====
+// varip
+varip n = 0
+n += 1
+plot(n)
+=====
+// 函式內 varip 與 var
+f() =>
+    varip n = 0
+    var k = 10
+    n += 1
+    k += 1
+    n + k
+plot(f())
+=====
+// 區塊內函式不同呼叫點
+f(x) =>
+    var s = 0.0
+    s += x
+    s
+a = f(1)
+b = f(2)
+c = 0.0
+if bar_index % 2 == 0
+    c := f(3)
+plot(a)
+plot(b)
+plot(c)
+=====
+// 迴圈內同一呼叫點
+f(x) =>
+    var s = 0.0
+    s += x
+    s
+c = 0.0
+for i = 1 to 3
+    c := f(i)
+plot(c)
+=====
+// 迴圈內 ta 同一呼叫點
+c = 0.0
+for i = 1 to 3
+    c += nz(ta.ema(close * i, 3))
+plot(c)
+=====
+// 歷史 在函式參數
+f(x) => x[1] + x[2]
+plot(f(close))
+plot(f(close * 2))
+plot(f(ta.sma(close, 2)))
+=====
+// 條件呼叫的歷史
+f(x) => x[1]
+y = bar_index % 2 == 0 ? f(close) : 0
+plot(y)
+=====
+// 負零與比較
+plot(close - close == 0 ? 1 : 0)
+plot(0.1 + 0.2 == 0.3 ? 1 : 0)
+=====
+// 具名引數 次序
+l = label.new(y = high, x = bar_index, text = "a")
+l.set_xy(y = 5, x = 3)
+plot(l.get_x())
+plot(l.get_y())
+label.set_xy(l, y = 6, x = 4)
+plot(l.get_x())
+n = line.new(y1 = low, x1 = bar_index, x2 = bar_index + 1, y2 = high)
+n.set_xy1(y = 9, x = bar_index - 1)
+plot(n.get_y1())
+plot(n.get_x1())
+=====
+// 字串函式 具名
+plot(str.length(str.replace(source = "abc", target = "b", replacement = "xyz")))
+plot(str.length(str.substring(source = "abcdef", begin_pos = 1, end_pos = 3)))
+plot(str.contains(source = "abc", str = "b") ? 1 : 0)
+=====
+// math 具名
+plot(math.round(number = close, precision = 1))
+plot(math.pow(base = 2, exponent = 3))
+plot(nz(source = close[1], replacement = 5))
+=====
+// ta 具名
+plot(ta.sma(source = close, length = 2))
+plot(ta.ema(length = 2, source = close))
+plot(ta.highest(length = 2))
+plot(ta.crossover(source1 = close, source2 = open) ? 1 : 0)
+=====
+// array 具名
+a = array.new_float(size = 2, initial_value = 3)
+array.push(id = a, value = 4)
+plot(array.get(id = a, index = 2))
+plot(a.get(index = 0))
+a.set(value = 9, index = 1)
+plot(a.sum())
+=====
+// color 具名
+c = color.new(color = color.red, transp = 50)
+plot(color.t(c))
+d = color.rgb(red = 1, green = 2, blue = 3, transp = 4)
+plot(color.r(d) + color.g(d) * 10 + color.b(d) * 100)
+=====
+// request 具名
+x = request.security(symbol = syminfo.tickerid, timeframe = "W", expression = close, gaps = barmerge.gaps_off)
+plot(x)
+=====
+// input 具名
+n = input.int(defval = 3, title = "n", minval = 1)
+s = input.source(defval = close, title = "s")
+b = input.bool(title = "b", defval = true)
+plot(b ? ta.sma(s, n) : na)
+=====
+// timestamp 具名
+plot(timestamp(year = 2026, month = 1, day = 2, hour = 3, minute = 4))
+plot(timestamp(timezone = "UTC", year = 2026, month = 1, day = 2))
+plot(dayofmonth(time = time, timezone = "UTC"))
+=====
+// 函式 具名 混用
+f(a, b = 2, c = 3) => a + b * 10 + c * 100
+plot(f(1))
+plot(f(1, c = 5))
+plot(f(c = 5, a = 1))
+plot(f(b = 7, a = 1, c = 9))
+=====
+// T.new 混用
+type T
+    float a = 1
+    float b = 2
+    float c = 3
+plot(T.new(5).a + T.new(5, c = 9).c * 10 + T.new(c = 7, a = 4).b * 100)
+=====
+// 選擇性引數 na
+plot(ta.valuewhen(close > open, close, 0))
+plot(ta.pivothigh(1, 1))
+plot(ta.pivothigh(high, 1, 1))
+plot(ta.barssince(close > open))
+plot(ta.vwma(close, 2))
+plot(ta.stdev(close, 3, false))
+plot(ta.stoch(close, high, low, 3))
+=====
+// 極值 具名各種
+plot(ta.highest(length = 2))
+plot(ta.lowest(length = 2))
+plot(ta.highest(2))
+plot(ta.highest(high, 2))
+plot(ta.highest(source = close, length = 2))
+plot(ta.highest(high, length = 2))
+plot(ta.pivothigh(leftbars = 1, rightbars = 1))
+plot(ta.pivotlow(1, rightbars = 1))
+plot(ta.pivotlow(low, 1, rightbars = 1))
+plot(ta.highestbars(length = 3))
+=====
+// 巢狀函式 型別
+f(x, y) => x > y ? x : y
+g(x) => f(x, x[1])
+plot(g(close))
+plot(g(bar_index))
+=====
+// 函式 多載
+m(int x) => x * 2
+m(float x) => x * 3
+m(string x) => str.length(x)
+plot(m(2))
+plot(m(2.5))
+plot(m("abcd"))
+=====
+// 方法 多載
+type T
+    float v
+method p(T t) => t.v
+method p(float t) => t * 10
+method p(array<float> t) => t.sum()
+plot(T.new(3).p())
+plot(close.p())
+plot(array.from(1.0, 2.0).p())
+=====
+// 方法 覆蓋內建
+method avg2(array<float> a, float k) => a.avg() * k
+a = array.from(1.0, 3.0)
+plot(a.avg2(2))
+=====
+// 遞延陣列
+type P
+    float x
+    float y
+var ps = array.new<P>()
+ps.push(P.new(bar_index, close))
+if ps.size() > 3
+    ps.shift()
+s = 0.0
+for p in ps
+    s += p.x
+for [i, p] in ps
+    p.y := i
+plot(s)
+plot(ps.last().y)
+=====
+// 物件 var 累計
+type C
+    int n = 0
+    float s = 0
+var c = C.new()
+c.n += 1
+c.s += close
+plot(c.n)
+plot(c.s / c.n)
+=====
+// 物件內物件
+type A
+    float v
+type B
+    A a
+    array<A> l
+b = B.new(A.new(close), array.new<A>())
+b.l.push(A.new(open))
+b.l.push(b.a)
+b.a.v := 5
+plot(b.l.get(1).v)
+plot(b.l.get(0).v)
+=====
+// 物件 na
+type A
+    float v
+A a = na
+if bar_index > 2
+    a := A.new(close)
+plot(na(a) ? 0 : a.v)
+=====
+// 物件回傳
+type A
+    float v
+    string s
+mk(x) =>
+    a = A.new(x, "k")
+    a.v += 1
+    a
+b = mk(close)
+plot(b.v)
+plot(mk(open).v)
+plot(str.length(mk(open).s))
+=====
+// copy
+type A
+    float v
+a = A.new(1)
+b = a.copy()
+b.v := 2
+c = a
+c.v := 3
+plot(a.v)
+plot(b.v)
+=====
+// 陣列函式
+a = array.from(3, 1, 2)
+a.sort()
+plot(a.get(0))
+plot(a.max())
+plot(a.indexof(2))
+a.reverse()
+plot(a.first())
+plot(a.stdev())
+plot(a.percentile_linear_interpolation(50))
+b = a.copy()
+b.concat(a)
+plot(b.size())
+plot(b.slice(1, 3).sum())
+plot(a.includes(3) ? 1 : 0)
+=====
+// 字串
+s = "a,b,c"
+p = str.split(s, ",")
+plot(p.size())
+plot(str.pos(s, "b"))
+plot(str.length(str.upper(s) + str.tostring(1.5)))
+plot(str.tonumber("12.5"))
+plot(str.startswith(s, "a") ? 1 : 0)
+=====
+// input 列舉
+enum M
+    a = "A"
+    b = "B"
+m = input.enum(M.b, "m")
+plot(m == M.b ? 1 : 0)
+plot(str.length(str.tostring(m)))
+x = switch m
+    M.a => 1
+    M.b => 2
+plot(x)
+=====
+// 請求 運算元各種
+f() =>
+    if close > open
+        close * 2
+    else
+        open
+plot(request.security(syminfo.tickerid, "W", f()))
+g(x) =>
+    var s = 0.0
+    s += x
+    s
+plot(request.security(syminfo.tickerid, "W", g(close)))
+b = close > open
+plot(request.security(syminfo.tickerid, "W", b and b[1]) ? 1 : 0)
+plot(request.security(syminfo.tickerid, "W", (close + 1)[1]))
+plot(request.security(syminfo.tickerid, "W", close[1], lookahead = barmerge.lookahead_on))
+=====
+// 請求 var 變數
+var s = 0.0
+s += close
+plot(request.security(syminfo.tickerid, "W", s))
+x = if close > open
+    q = 5
+    q + 1
+else
+    2
+plot(request.security(syminfo.tickerid, "W", x))
+=====
+// 請求 switch 變數
+x = switch
+    close > open => 1
+    => 2
+plot(request.security(syminfo.tickerid, "W", x))
+y = 0
+y := switch
+    close > open => 1
+    => 2
+plot(request.security(syminfo.tickerid, "W", y))
+z = 0
+for i = 0 to 2
+    z += i
+plot(request.security(syminfo.tickerid, "W", z + close))
+=====
+// 請求 for 值
+x = for i = 0 to 2
+    i * close
+plot(request.security(syminfo.tickerid, "W", x))
+=====
+// 請求 元組 結尾 var
+var n = 0
+n += 1
+[a, b, c] = request.security(syminfo.tickerid, "W", [close, n, ta.sma(close, 2)])
+plot(a)
+plot(b)
+plot(c)
+=====
+// 請求 函式回傳元組
+f() =>
+    v = ta.sma(close, 2)
+    [v, v[1]]
+[a, b] = request.security(syminfo.tickerid, "W", f())
+plot(a)
+plot(b)
+=====
+// 請求 在函式裡
+r(tf, x) => request.security(syminfo.tickerid, tf, x)
+plot(r("W", close))
+plot(r("W", ta.ema(close, 2)))
+h(tf) =>
+    c = close * 2
+    request.security(syminfo.tickerid, tf, c)
+plot(h("W"))
+=====
+// 請求 在 if 裡
+x = 0.0
+if bar_index > 2
+    x := request.security(syminfo.tickerid, "W", close)
+plot(x)
+=====
+// 請求 物件欄位
+type T
+    float v
+t = T.new(close)
+plot(request.security(syminfo.tickerid, "W", t.v))
+o = request.security(syminfo.tickerid, "W", T.new(close * 2))
+plot(o.v)
+=====
+// 請求 var 初始
+var x = request.security(syminfo.tickerid, "W", close)
+plot(x)
+=====
+// 請求 lower_tf
+a = request.security_lower_tf(syminfo.tickerid, "60", close)
+plot(a.size())
+plot(a.size() > 0 ? a.last() : na)
+[h, l] = request.security_lower_tf(syminfo.tickerid, "60", [high, low])
+plot(h.max() - l.min())
+=====
+// 請求 歷史
+x = request.security(syminfo.tickerid, "W", close)
+plot(x[1])
+plot(ta.sma(x, 2))
+plot(request.security(syminfo.tickerid, "W", close)[1])
+=====
+// 請求 na 比較
+x = request.security("TWSE:9999", "D", close, ignore_invalid_symbol = true)
+plot(na(x) ? 1 : 0)
+=====
+// 請求 迴圈裡
+s = 0.0
+for i = 1 to 2
+    s += request.security(syminfo.tickerid, i == 1 ? "W" : "D", close)
+plot(s)
+=====
+// 請求 陣列
+a = request.security(syminfo.tickerid, "W", array.from(close, open))
+plot(na(a) ? 0 : a.get(1))
+=====
+// 請求 內建取值
+plot(request.security(syminfo.tickerid, "W", ta.tr))
+plot(request.security(syminfo.tickerid, "W", ta.obv))
+plot(request.security(syminfo.tickerid, "W", hl2))
+plot(request.security(syminfo.tickerid, "W", bar_index))
+plot(request.security(syminfo.tickerid, "W", time))
+plot(request.security(syminfo.tickerid, "W", syminfo.mintick))
+plot(request.security(syminfo.tickerid, "W", timeframe.period) == "W" ? 1 : 0)
+plot(request.security(syminfo.tickerid, "W", barstate.isconfirmed) ? 1 : 0)
+=====
+// 迴圈值裡解構
+f(i) => [i, i * 2]
+x = for i = 0 to 2
+    [a, b] = f(i)
+    a + b
+plot(x)
+y = switch
+    close > open =>
+        [a, b] = f(3)
+        a + b
+    => 0
+plot(y)
+=====
+// if 值裡解構
+f(i) => [i, i * 2]
+x = if close > open
+    [a, b] = f(3)
+    a + b
+else
+    [a, b] = f(4)
+    a - b
+plot(x)
+=====
+// 解構 底線
+[_, u, _] = ta.bb(close, 3, 2)
+plot(u)
+[m, _, l] = ta.bb(close, 3, 2)
+plot(m)
+plot(l)
+=====
+// 迴圈值裡 if
+x = for i = 0 to 5
+    t = i * 2
+    if t > 6
+        break
+    t
+plot(x)
+=====
+// 迴圈值裡 continue
+x = for i = 0 to 5
+    if i % 2 == 1
+        continue
+    i
+plot(x)
+=====
+// while 值
+k = 0
+x = while k < 3
+    k += 1
+    t = k * close
+    t
+plot(x)
+=====
+// for in 值
+a = array.from(1.0, 5.0, 3.0)
+x = for v in a
+    if v > 4
+        break
+    v
+plot(x)
+m = for [i, v] in a
+    i * v
+plot(m)
+=====
+// 函式結尾巢狀 if
+f(x) =>
+    if x > 0
+        if x > 5
+            "big"
+        else
+            "small"
+    else
+        "neg"
+plot(str.length(f(bar_index)))
+=====
+// 函式結尾 if 布林
+f(x) =>
+    if x > 2
+        true
+plot(f(bar_index) ? 1 : 0)
+plot(na(f(bar_index)) ? 1 : 0)
+=====
+// 區塊 var 與歷史
+var float last = na
+if close > open
+    last := close
+plot(last)
+plot(last[1])
+plot(nz(last - last[1]))
+=====
+// 字串 += 迴圈
+s = ""
+for i = 0 to 3
+    s += str.tostring(i)
+plot(str.length(s))
+=====
+// 複合指派
+x = 10.0
+x -= 3
+x *= 2
+x /= 4
+x %= 2
+plot(x)
+i = 7
+i += 1
+plot(i / 2)
+=====
+// 序列布林
+a = close > open
+b = a[1]
+c = a and b
+d = a or b
+e = a != b
+plot(c ? 1 : 0)
+plot(d ? 1 : 0)
+plot(e ? 1 : 0)
+plot(a[1] and a[2] ? 1 : 0)
+=====
+// 三元 巢狀 運算
+x = close > open ? high > high[1] ? 1 : 2 : low < low[1] ? 3 : 4
+plot(x)
+=====
+// 函式多層 歷史
+f(x) => x - x[1]
+g(x) => f(x) - f(x)[1]
+plot(g(close))
+plot(f(f(close)))
+=====
+// 函式多層 ta
+f(x, n) => ta.ema(x, n)
+g(x) => f(f(x, 2), 2)
+plot(g(close))
+macd() =>
+    m = ta.ema(close, 2) - ta.ema(close, 4)
+    s = ta.ema(m, 2)
+    [m, s, m - s]
+[a, b, c] = macd()
+plot(a)
+plot(c)
+=====
+// 巢狀 security 函式
+f(tf) =>
+    [o, c] = request.security(syminfo.tickerid, tf, [open, close])
+    c > o ? 1 : -1
+plot(f("W"))
+=====
+// 型別轉換
+plot(int(3.7))
+plot(float(3))
+plot(bool(1) ? 1 : 0)
+plot(int(close / 10) % 3)
+x = float(na)
+plot(na(x) ? 1 : 0)
+int y = na
+plot(nz(y, 3))
+=====
+// color 序列
+c = close > open ? color.new(color.red, 50) : color.new(color.blue, 0)
+plot(close, color = c)
+plot(color.t(c))
+plot(color.r(c))
+=====
+// 時間
+plot(hour(time))
+plot(dayofweek(time))
+plot(year)
+plot(time("W") == time ? 1 : 0)
+plot(timeframe.in_seconds())
+plot(str.length(str.format_time(time, "yyyy-MM-dd")))
+=====
+// ta 各種
+plot(ta.rsi(close, 3))
+plot(ta.atr(3))
+plot(ta.cci(close, 3))
+plot(ta.mom(close, 1))
+plot(ta.roc(close, 1))
+plot(ta.wma(close, 3))
+plot(ta.hma(close, 3))
+plot(ta.linreg(close, 3, 0))
+plot(ta.median(close, 3))
+plot(ta.cum(volume))
+plot(ta.dev(close, 3))
+plot(ta.vwap(hlc3))
+=====
+// 區塊 var 與外層同名
+x = 1.0
+if close > open
+    var x = 5.0
+    x += 1
+    label.new(bar_index, x, "a")
+plot(x)
+plot(label.all.size() > 0 ? label.all.last().get_y() : 0)
+=====
+// 計數器歷史
+s = 0.0
+t = 0.0
+for i = 0 to 2
+    s += nz(i[1])
+    t += i[1]
+plot(s)
+plot(t)
+=====
+// 函式 條件呼叫 全域歷史
+g = close * 2
+f() => nz(g[1])
+h() => math.max(g[1], 0)
+k() => ta.sma(g[1], 1)
+even = bar_index % 2 == 0
+plot(even ? f() : 0)
+plot(even ? h() : 0)
+plot(even ? k() : 0)
+=====
+// 函式 條件呼叫 內建歷史
+f() => nz(close[1])
+h() => math.max(close[1], 0)
+b() => nz(bar_index[1])
+even = bar_index % 2 == 0
+plot(even ? f() : 0)
+plot(even ? h() : 0)
+plot(even ? b() : 0)
+=====
+// 函式外 (x[1])[1] 條件
+x = close
+y = 0.0
+if bar_index % 2 == 0
+    y := nz((x[1])[1])
+plot(y)
+=====
+// for in 元素歷史
+a = array.from(1.0, 2.0)
+s = 0.0
+for v in a
+    s += nz(v[1])
+plot(s)
+=====
+// label.get_y()
+label = label.new(bar_index, high, "x")
+plot(label.get_y())
+=====
+// label.get_y(5)
+label = label.new(bar_index, high, "x")
+plot(label.get_y(5))
+=====
+// array.get(0)
+array = array.from(close, open)
+plot(array.get(0))
+=====
+// array.size(5)
+plot(array.size(5))
+=====
+// array.get(5, 0)
+plot(array.get(5, 0))
+=====
+// label.get_y(id=…)
+l = label.new(bar_index, high, "x")
+plot(label.get_y(id = l))
+label.delete(close)
+=====
+// map.get(close, 1)
+plot(map.get(close, 1))
+=====
+// table.cell(close)
+table.cell(close, 0, 0, "x")
+=====
+// array.concat(id1 = …)
+a = array.from(1)
+b = array.from(2)
+c = array.concat(id1 = a, id2 = b)
+plot(c.size())
+=====
+// f 回傳 na
+f() => na
+plot(f())
+=====
+// f 多行回傳 na
+f(x) =>
+    y = x
+    na
+plot(f(1))
+=====
+// f 未呼叫 無型別
+f(x) => na
+plot(close)
+=====
+// f 未呼叫 有型別
+f(int x) => na
+plot(close)
+=====
+// f 未呼叫 無參數
+f() => [na, 1]
+plot(close)
+=====
+// if na
+f() =>
+    if close > open
+        na
+plot(f())
+=====
+// if na else
+f() =>
+    if close > open
+        na
+    else
+        1
+plot(f())
+=====
+// switch 元組 na
+[a, b] = switch
+    close > open => [na, 1]
+    => [na, 2]
+plot(b)
+=====
+// switch 元組 部分 na
+[a, b] = switch
+    close > open => [na, 1]
+    => [3, 2]
+plot(a)
+=====
+// request 元組 na
+[a, b] = request.security(syminfo.tickerid, "D", [close, na])
+plot(a)
+=====
+// if 元組 na
+[a, b] = if close > open
+    [na, 1]
+else
+    [na, 2]
+plot(b)
+=====
+// 方法 回傳 na
+method m(float x) => na
+plot(close.m())
+=====
+// [float(na), close]
+f() => [float(na), close]
+[a, b] = f()
+plot(nz(a, 5))
+=====
+// x = na
+x = na
+plot(close)
+=====
+// var x = na
+var x = na
+plot(close)
+=====
+// 函式裡 y = na
+f() =>
+    y = na
+    1
+plot(f())
+=====
+// 函式裡 var y = na
+f() =>
+    var y = na
+    1
+plot(f())
+=====
+// x = if na
+x = if close > open
+    na
+plot(close)
+=====
+// x = if na else 1
+x = if close > open
+    na
+else
+    1
+plot(x)
+=====
+// x = switch na
+x = switch
+    close > open => na
+    => na
+plot(close)
+=====
+// x = c ? na : na
+x = close > open ? na : na
+plot(nz(x, 3))
+=====
+// x = nz(na)
+x = nz(na)
+plot(x)
+=====
+// float x = na
+float x = na
+plot(nz(x, 2))
+=====
+// 區塊裡 x = na
+if close > open
+    x = na
+plot(close)
+=====
+// i[1]
+s = 0.0
+for i = 0 to 2
+    s += nz(i[1])
+plot(s)
+=====
+// for in v[1]
+s = 0.0
+for v in array.from(1, 2)
+    s += v[1]
+plot(s)
+=====
+// for [i, v] i[0]
+s = 0.0
+for [i, v] in array.from(1, 2)
+    s += i[0]
+plot(s)
+=====
+// for 內同名變數 歷史
+s = 0.0
+for i = 0 to 2
+    j = i
+    s += nz(j[1])
+plot(s)
+=====
+// f 結尾 switch 全 na
+f() =>
+    switch
+        close > open => na
+        => na
+plot(f())
+=====
+// f 結尾 if 元組同格 na
+f() =>
+    if close > open
+        [na, 1]
+    else
+        [na, 2]
+[a, b] = f()
+plot(b)
+=====
+// f 結尾 if 元組不同格 na
+f() =>
+    if close > open
+        [na, 1]
+    else
+        [2, na]
+[a, b] = f()
+plot(b)
+=====
+// f 結尾 if else if
+f() =>
+    if close > open
+        1
+    else if close < open
+        true
+plot(f() == 1 ? 1 : 0)
+=====
+// 無 else 的 bool if
+x = if close > open
+    a = 1
+    a > 0
+plot(x ? 1 : 0)
+label.new(bar_index, 1, str.tostring(x))
+=====
+// f 無 else bool
+f() =>
+    if close > open
+        a = 1
+        a > 0
+plot(f() ? 1 : 0)
+=====
+// 內層迴圈零圈
+x = for i = 0 to 2
+    for j = 3 to i + 1 by 1
+        i * 10 + j
+plot(x)
+y = for i = 0 to 2
+    if i == 1
+        for j = 0 to 1
+            i * 10 + j
+plot(y)
+=====
+// 內層迴圈 break
+x = for i = 0 to 2
+    for j = 0 to 5
+        if j > i
+            break
+        i * 10 + j
+plot(x)
+f() =>
+    for i = 0 to 2
+        for j = 0 to 5
+            if j > i
+                break
+            i * 10 + j
+plot(f())
+=====
+// 分支結尾迴圈
+x = if close > open
+    for j = 0 to 3
+        j
+else
+    k = 0
+    while k < 5
+        k += 2
+        k
+plot(x)
+=====
+// (t[1]).v 引數
+type T
+    float v
+t = T.new(close)
+plot(na(t[1]) ? 0 : nz((t[1]).v))
+plot(na(t[1]) ? 0 : math.max((t[1]).v + 1, 0) * 2)
+plot(na(t[1]) ? 0 : ta.sma((t[1]).v, 1))
+=====
+// 函式最後是 var 或區塊宣告
+a = array.new<float>()
+c(x) =>
+    a.push(x)
+    a.size()
+f() =>
+    var r = c(close)
+g() =>
+    x = switch
+        close > open => 1
+        => 2
+h() =>
+    x = 0
+    x := if close > open
+        q = 5
+        q
+    else
+        6
+k() =>
+    if close > open
+        var r = c(1)
+    else
+        y = switch bar_index % 2
+            0 => 7
+            => 8
+plot(f())
+plot(g())
+plot(h())
+plot(k())
+=====
+// 原
+srcFlat = bar_index < 5 ? 100.0 : hlc3
+track = array.new<float>(0)
+f_5(x, len) =>
+    h_7 = array.size(track)
+f_8(x) =>
+    h_10 = close
+    (ta.crossover(close, ta.sma(close, 3)) ? ta.roc(hl2, 2) : (timeframe.isintraday ? open : -(h_10)))
+v_16 = srcFlat
+v_16 := math.max(f_5(srcFlat[0], bar_index), ta.ema(f_8(-(v_16)), 2))
+plot(v_16)
+plot(f_8(1))
+plot(ta.ema(f_8(1), 2))
+=====
+// 簡
+f_8(x) =>
+    h_10 = close
+    (ta.crossover(close, ta.sma(close, 3)) ? ta.roc(hl2, 2) : -h_10)
+plot(f_8(1))
+=====
+// 簡2
+f_8(x) => ta.crossover(close, ta.sma(close, 3)) ? ta.roc(hl2, 2) : 5
+plot(f_8(1))
+y = ta.crossover(close, ta.sma(close, 3)) ? ta.roc(hl2, 2) : 5
+plot(y)
+=====
+// f_5
+track = array.new<float>(0)
+f_5(x, len) =>
+    h_7 = array.size(track)
+plot(f_5(1, 2))
+plot(math.max(f_5(1, 2), 1))
+x = math.max(f_5(1, bar_index), ta.ema(close, 2))
+plot(x)
+=====
+// f_5b
+f_5(x, len) =>
+    h_7 = 3
+x = math.max(f_5(1, bar_index), ta.ema(close, 2))
+plot(x)
+f_8(x) =>
+    h = close
+    ta.crossover(close, open) ? ta.roc(hl2, 2) : -h
+v = close
+v := math.max(f_5(1, bar_index), ta.ema(f_8(-v), 2))
+plot(v)
+=====
+// 二元 惰性 x[1]
+f(x) => 1 + (bar_index > 2 ? nz(x[1]) : 0)
+plot(f(close))
+=====
+// 二元 惰性 math.max(x[1])
+f(x) => 1 + (bar_index > 2 ? math.max(x[1], 0) : 0)
+plot(f(close))
+=====
+// 二元 惰性 close[1]
+f() => 1 + (bar_index > 2 ? math.max(close[1], 0) : 0)
+plot(f())
+=====
+// 邏輯 惰性 ta
+f(x) => bar_index > 2 and ta.change(x) > 0
+plot(f(close) ? 1 : 0)
+=====
+// 三元 惰性 ta.change
+f(x) => bar_index > 2 ? ta.change(x) : 0
+plot(f(close))
+=====
+// 三元 惰性 ta.change 全域
+plot(bar_index > 2 ? ta.change(close) : 0)
+=====
+// 三元 惰性 ta.sma
+f(x) => bar_index > 2 ? ta.sma(x, 2) : 0
+plot(f(close))
+=====
+// 三元 惰性 ta.wma ta.rsi
+f(x) => bar_index > 2 ? ta.wma(x, 2) : 0
+plot(f(close))
+g(x) => bar_index > 2 ? ta.rsi(x, 2) : 0
+plot(g(close))
+=====
+// 元組 惰性
+f(x) => [bar_index > 2 ? ta.change(x) : 0, bar_index > 2 ? nz(x[1]) : 0]
+[a, b] = f(close)
+plot(a)
+plot(b)
+=====
+// 三元 惰性 crossover
+f(x, y) => bar_index > 2 ? ta.crossover(x, y) : false
+plot(f(close, open) ? 1 : 0)
+g(x, y) => bar_index > 2 and ta.crossover(x, y)
+plot(g(close, open) ? 1 : 0)
+=====
+// 變數再回傳
+f(x) =>
+    v = bar_index > 2 ? ta.change(x) : 0
+    v
+plot(f(close))
+=====
+// 加減
+f(x) => x - (bar_index % 2 == 0 ? nz(x[1], x) : x)
+plot(f(close))
+y = close - (bar_index % 2 == 0 ? nz(close[1], close) : close)
+plot(y)
+=====
+// 元組
+f(x) => [bar_index % 2 == 0 ? nz(x[1]) : 0, x]
+[a, b] = f(close)
+plot(a)
+plot(bar_index % 2 == 0 ? nz(close[1]) : 0)
+=====
+// 邏輯
+f(x) => bar_index % 2 == 0 and math.max(x[1], 0) > x
+plot(f(close) ? 1 : 0)
+plot(bar_index % 2 == 0 and close[1] > close ? 1 : 0)
+=====
+// 原：switch 裡的迴圈有 break
+c2 = switch bar_index % 2
+    0 =>
+        for i = 0 to 3
+            if i == 1
+                break
+            i
+plot(c2)
+=====
+// 直接迴圈
+x = for i = 0 to 3
+    if i == 1
+        break
+    i
+plot(x)
+=====
+// if 裡
+x = if close > open
+    for i = 0 to 3
+        if i == 2
+            break
+        i
+else
+    -1
+plot(x)
+=====
+// 迴圈裡的迴圈
+x = for j = 0 to 1
+    for i = 0 to 3
+        if i == 2
+            break
+        i + j
+plot(x)
+=====
+// switch 有預設
+x = switch bar_index % 2
+    0 =>
+        for i = 0 to 3
+            if i == 2
+                break
+            i
+    => -1
+plot(x)
+=====
+// bar_index 直接
+c2 = switch bar_index
+    0 =>
+        for i = 0 to 3
+            if i == 2
+                break
+            i
+plot(c2)
+=====
+// bar_index 沒 break
+c2 = switch bar_index
+    0 =>
+        for i = 0 to 3
+            i
+plot(c2)
+=====
+// bar_index continue
+c2 = switch bar_index
+    0 =>
+        for i = 0 to 3
+            if i == 2
+                continue
+            i
+plot(c2)
+=====
+// w5
+g(n) =>
+    for i = 0 to n
+        [time, i]
+[a, b] = g(2)
+plot(a)
+plot(b)
+=====
+// 直接
+[a, b] = for i = 0 to 2
+    [close + i, i]
+plot(a)
+plot(b)
+=====
+// while
+g(n) =>
+    i = 0
+    while i < n
+        i += 1
+        [close * i, i]
+[a, b] = g(2)
+plot(a)
+plot(b)
+=====
+// 前面有敘述
+g(n) =>
+    x = 1
+    for i = 0 to n
+        x += i
+        [close * x, i]
+[a, b] = g(2)
+plot(a)
+plot(b)
+=====
+// 分支裡的迴圈
+g(n) =>
+    if close > open
+        for i = 0 to n
+            [close, i]
+    else
+        [open, 9]
+[a, b] = g(2)
+plot(a)
+plot(b)
+=====
+// 迴圈結尾是 if
+g(n) =>
+    for i = 0 to n
+        if i > 1
+            [close, i]
+        else
+            [open, i]
+[a, b] = g(2)
+plot(a)
+plot(b)
+=====
+// for in
+g() =>
+    for [i, x] in array.from(5, 6)
+        [x, i]
+[a, b] = g()
+plot(a)
+plot(b)
+=====
+// break
+g(n) =>
+    for i = 0 to n
+        if i == 2
+            break
+        [close, i]
+[a, b] = g(4)
+plot(a)
+plot(b)
+=====
+// switch 結尾
+g(n) =>
+    for i = 0 to n
+        switch i % 2
+            0 => [close, i]
+            => [open, i]
+[a, b] = g(3)
+plot(a)
+plot(b)
+=====
+// 迴圈裡的迴圈
+g(n) =>
+    for i = 0 to n
+        for j = 0 to 1
+            [i, j]
+[a, b] = g(3)
+plot(a)
+plot(b)
+=====
+// 沒有 else
+g(n) =>
+    for i = 0 to n
+        if i < 2
+            [close, i]
+[a, b] = g(3)
+plot(a)
+plot(b)
+=====
+// 有歷史與函式
+f(x) => x + nz(x[1])
+g(n) =>
+    for i = 0 to n
+        v = f(close) * i
+        [v, v[1]]
+[a, b] = g(3)
+plot(a)
+plot(b)
+=====
+// 請求裡
+g(n) =>
+    for i = 0 to n
+        [close * i, i]
+[a, b] = request.security(syminfo.tickerid, "W", g(3))
+plot(a)
+plot(b)
+=====
+// 文字
+g(n) =>
+    for i = 0 to n
+        ["a" + str.tostring(i), close > open, color.red]
+[a, b, c] = g(3)
+plot(str.length(a))
+plot(b ? 1 : 0)
+plot(close, color = c)
+=====
+// 沒跑任何一圈
+g(n) =>
+    for i = 0 to n by 1
+        if i < 0
+            continue
+        [close, i]
+[a, b] = g(0)
+plot(a)
+h() =>
+    i = 5
+    while i < 3
+        i += 1
+        [close, i]
+[c, d] = h()
+plot(c)
+plot(na(d) ? 1 : 0)
+=====
+// 直接沒有 else
+[a, b] = for i = 0 to 3
+    if i < 2
+        [close, i]
+plot(a)
+plot(b)
+=====
+// 直接 switch 沒有預設
+[a, b] = for i = 0 to 3
+    switch
+        i < 2 => [close, i]
+plot(a)
+plot(b)
+=====
+// 函式 switch 沒有預設
+g(n) =>
+    for i = 0 to n
+        switch
+            i < 2 => [close, i]
+[a, b] = g(3)
+plot(a)
+plot(b)
+=====
+// 函式 if 裡的迴圈沒有 else
+g(n) =>
+    if close > open
+        for i = 0 to n
+            if i < 2
+                [close, i]
+[a, b] = g(3)
+plot(a)
+plot(b)
+=====
+// 函式結尾的分支呼叫回傳元組的函式
+g(x) => [high * x, 3]
+f(k) =>
+    switch k % 3
+        0 => g(1)
+        1 => g(2)
+[a, b] = f(bar_index)
+plot(a)
+plot(b)
+=====
+// 三元的元組呼叫
+g(x) => [high * x, 3]
+f(k) => k % 2 == 0 ? g(1) : g(2)
+[a, b] = f(bar_index)
+plot(a)
+plot(b)
+=====
+// 迴圈的元組呼叫
+g(x) => [high * x, 3]
+f(k) =>
+    for i = 0 to 2
+        g(i)
+[a, b] = f(bar_index)
+plot(a)
+plot(b)
+=====
+// 內建元組
+f(k) =>
+    switch k % 2
+        0 => ta.macd(close, 2, 3, 2)
+        => ta.bb(close, 2, 2)
+[a, b, c] = f(bar_index)
+plot(a)
+plot(b)
+plot(c)
+=====
+// 請求的元組
+f(k) =>
+    switch k
+        0 => request.security(syminfo.tickerid, "W", [close, open])
+        => [high, low]
+[a, b] = f(1)
+plot(a)
+plot(b)
+=====
+// else if 的布林
+bool x = false
+x := if bar_index % 3 == 0
+    close > open
+else if bar_index % 3 == 1
+    close > open - 5
+plot(x ? 1 : 0)
+=====
+// 方法的元組
+type T
+    float v = 1
+method m(T t, int k) => [t.v + k, k]
+f(T t, k) =>
+    switch k % 2
+        0 => t.m(1)
+        => t.m(2)
+[a, b] = f(T.new(close), bar_index)
+plot(a)
+plot(b)
+=====
+// 有運算的元組分支
+g(x) => [high * x, 3]
+f(k) =>
+    switch k % 3
+        0 => g(1)
+        1 => [close + 1, k]
+        => [na, 0]
+[a, b] = f(bar_index)
+plot(a)
+plot(b)
+=====
+// 方法引數
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(int k, array<float> a) => a.get(k[1] % 5) + a.get(k % 5)
+plot(bar_index > 0 ? w(bar_index, arr) : 0)
+plot(w(bar_index, arr))
+=====
+// 函式引數
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(int k, array<float> a) => array.get(a, k[1] % 5) + 0
+plot(w(bar_index, arr))
+=====
+// math
+w(k) => math.max(k[1], 0) + 1
+plot(w(close))
+=====
+// nz
+w(k) => nz(k[1], 0) + 1
+plot(w(close))
+=====
+// 自己的函式
+g(x) => x * 2
+w(k) => g(k[1]) + 1
+plot(w(close))
+=====
+// ta
+w(k) => ta.sma(k[1], 2) + 1
+plot(w(close))
+=====
+// 比較
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(int k, array<float> a) => a.get(k[1] % 5) > 2
+plot(w(bar_index, arr) ? 1 : 0)
+=====
+// 文字
+w(k) => str.tostring(k[1]) + "a"
+plot(str.length(w(close)))
+=====
+// 沒有運算
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(int k, array<float> a) => a.get(k[1] % 5)
+plot(w(bar_index, arr))
+=====
+// 元組
+arr = array.from(1.0, 2.0, 3.0, 4.0, 5.0)
+w(int k, array<float> a) => [a.get(k[1] % 5), a.get(k % 5)]
+[p, q] = w(bar_index, arr)
+plot(p)
+plot(q)
+=====
+// 物件方法
+type T
+    float v
+method get(T t, float x) => t.v + nz(x)
+w(T t, float x) => t.get(x[1]) + 1
+plot(w(T.new(close), high))
+=====
+// 元素
+w(array<float> a, k) => a.sum() + k[1]
+plot(w(array.from(1.0, 2.0), close))
+=====
+// 三元 na 元組
+f(a) => [a, 1]
+[p, q] = close > open ? f(close) : na
+plot(p)
+=====
+// 巢狀三元元組
+f(x) => [x, x + 1]
+g(x) => ta.macd(x, 2, 3, 2)
+[a, b, c] = close > open ? g(close) : ta.kc(open, 2, 1.5)
+plot(a + b + c)
+[d, e] = bar_index > 3 ? f(1) : bar_index > 1 ? f(2) : f(close[1])
+plot(d + e)
+[h, i, j] = ta.kc(open, 2, 1.5)
+plot(h)
+=====
+// join2
+a = if close > open
+    array.from(3, 1)
+else
+    array.from(5, 1)
+plot(str.length(a.join("|")))
+=====
+// join3
+a = if close > open
+    k = 4
+    array.from(k, 1)
+else
+    array.from(5, 1)
+plot(str.length(a.join("|")))
+=====
+// join4
+a = array.from(3, 1)
+plot(str.length(a.join("|")))
+=====
+// 表格出錯行號
+var t = table.new(position.top_right, 2, 2)
+if barstate.islast
+    t.cell(5, 0, "x")
+plot(1)
+=====
+// 方法
+var t = table.new(position.top_right, 2, 2)
+t.cell(5, 0, "x")
+plot(1)
+=====
+// 函式
+var t = table.new(position.top_right, 2, 2)
+table.cell(t, 5, 0, "x")
+plot(1)
+=====
+// 不是 var
+t = table.new(position.top_right, 2, 2)
+t.cell(5, 0, "x")
+plot(1)
+=====
+// 函式裡
+f(table t) =>
+    t.cell(5, 0, "x")
+    1
+var t = table.new(position.top_right, 2, 2)
+plot(f(t))
+=====
+// 其他設定
+var t = table.new(position.top_right, 2, 2)
+table.cell_set_text(t, 5, 0, "x")
+plot(1)
+=====
+// 列
+var t = table.new(position.top_right, 2, 2)
+t.cell(0, 5, "x")
+plot(1)
+=====
+// 合併
+var t = table.new(position.top_right, 2, 2)
+t.merge_cells(0, 0, 5, 5)
+plot(1)
+=====
+// 清除
+var t = table.new(position.top_right, 2, 2)
+t.clear(0, 0, 5, 5)
+plot(1)
+=====
+// 原
+n = bar_index
+var k = 0.0
+k := n % 3 == 0 ? k : switch n % 3
+    1 => k + close
+    => k[1]
+plot(k)
+=====
+// log
+n = bar_index
+a = n > 5 ? "FH" : switch int(n / 3)
+    0 => "FQ"
+    1 => "FH"
+    => "TTM"
+plot(str.length(a))
+s = n > 4 ? "a" : switch n
+    1 => "b"
+    2 => "c"
+log.info(na(s) ? "-" : s)
+plot(na(s) ? -1 : str.length(s))
+q = n > 4 ? true : switch n
+    1 => true
+    2 => false
+plot(q ? 1 : 0)
+=====
+// log s
+n = bar_index
+s = switch n
+    1 => "b"
+    2 => "c"
+log.info(s)
+plot(na(s) ? -1 : str.length(s))
+=====
+// 文字三元 na
+s = bar_index > 1 ? "x" : na
+plot(na(s) ? -1 : str.length(s))
+log.info(s)
+=====
+// 陣列元素欄位
+type B
+    float v
+plot(array.from(B.new(close), B.new(open)).get(0).v)
+=====
+// 函式結尾陣列元素欄位
+type B
+    float v
+f(x) => array.from(B.new(x), B.new(open)).get(0).v
+plot(f(close))
+=====
+// 函式變數
+type B
+    float v
+f(x) =>
+    a = array.from(B.new(x), B.new(open)).get(0).v
+    a
+plot(f(close))
+=====
+// 有歷史
+type B
+    float v
+f(x) => array.from(B.new(x[1]), B.new(open)).get(0).v
+plot(f(close))
+=====
+// 1
+type B
+    float v
+b = array.from(B.new(close), B.new(open)).get(0)
+plot(b.v)
+=====
+// 2
+type B
+    float v
+plot(array.get(array.from(B.new(close), B.new(open)), 0).v)
+=====
+// 3
+type B
+    float v
+mk() => array.from(B.new(close), B.new(open))
+plot(mk().get(0).v)
+=====
+// 4
+type B
+    float v
+a = array.from(B.new(close), B.new(open))
+plot(a.copy().get(0).v)
+plot(a.get(0).v)
+=====
+// 5
+type B
+    float v
+plot(array.from(B.new(close), B.new(open)).first().v)
+=====
+// 6
+type B
+    float v
+a = array.new<B>(2, B.new(close))
+plot(a.slice(0, 1).get(0).v)
+plot(array.new<B>(2, B.new(close)).last().v)
+=====
+// 7
+type B
+    float v
+m = map.new<string, B>()
+m.put("a", B.new(close))
+plot(m.values().get(0).v)
+plot(m.get("a").v)
+=====
+// 8 na 元素
+type B
+    float v
+a = array.new<B>(2)
+plot(a.copy().get(0).v)
+=====
+// 9 欄位的欄位
+type I
+    float w = 2
+type B
+    float v
+    I i
+a = array.from(B.new(close, I.new(open)))
+plot(a.copy().get(0).i.w)
+plot(array.from(B.new(high, I.new(low))).get(0).i.w)
+=====
+// 10 歷史
+type B
+    float v
+f(x) => array.from(B.new(x), B.new(open)).get(0).v
+g = f(close)
+plot(g[1])
+plot(array.from(B.new(close), B.new(open)).get(1).v + 1)
+plot(nz(array.from(B.new(close), B.new(open)).get(1).v))
+=====
+// 11 方法
+type B
+    float v
+method up(B b) => B.new(b.v + 1)
+a = array.from(B.new(close))
+plot(a.copy().get(0).up().v)
+plot(a.get(0).up().v)
+=====
+// 12 矩陣
+type B
+    float v
+m = matrix.new<B>(2, 2, B.new(close))
+plot(m.row(0).get(0).v)
+plot(m.copy().get(0, 1).v)
+=====
+// 13 指派
+type B
+    float v
+a = array.from(B.new(close))
+a.copy().get(0).v := 5
+plot(a.get(0).v)
+=====
+// 14 標籤
+a = array.from(label.new(bar_index, high, "a"))
+plot(a.copy().get(0).get_y())
+plot(array.from(label.new(bar_index, low, "b")).get(0).get_y())
+=====
+// 有用到
+var t = table.new(position.top_right, 1, 1)
+t.cell(0, 0, "x")
+plot(table.all.size())
+=====
+// 引數每根變
+var t = table.new(position.top_right, bar_index + 1, 1)
+t.cell(0, 0, "x")
+plot(bar_index)
+=====
+// 引數呼叫函式
+var n = array.new<int>()
+c() =>
+    n.push(1)
+    n.size()
+var t = table.new(position.top_right, c(), 1)
+t.cell(0, 0, "x")
+plot(n.size())
+=====
+// 區塊裡
+if bar_index == 2
+    var t = table.new(position.top_right, 1, 1)
+    t.cell(0, 0, "x")
+plot(table.all.size())
+=====
+// 函式裡
+f(x) =>
+    var t = table.new(position.top_right, 1, 1)
+    t.cell(0, 0, str.tostring(x))
+    x
+plot(f(close) + f(open))
+plot(table.all.size())
+=====
+// na 再指派
+var table t = na
+if barstate.islast
+    t := table.new(position.top_right, 1, 1)
+    t.cell(0, 0, "x")
+plot(table.all.size())
+=====
+// varip
+varip t = table.new(position.top_right, 1, 1)
+t.cell(0, 0, "x")
+plot(table.all.size())
+=====
+// 刪掉
+var a = table.new(position.top_right, 1, 1)
+if barstate.islast
+    a.delete()
+plot(table.all.size())
+=====
+// 全域歷史 單獨結尾
+v1 = close
+v1 += 1
+f() => v1[1]
+x = 0.0
+if bar_index % 2 == 0
+    x := f()
+plot(x)
+=====
+// 全域歷史 加法結尾
+v1 = close
+v1 += 1
+f() => v1[1] + 0
+x = 0.0
+if bar_index % 2 == 0
+    x := f()
+plot(x)
+=====
+// 全域歷史 存變數
+v1 = close
+v1 += 1
+f() =>
+    y = v1[1]
+    y
+x = 0.0
+if bar_index % 2 == 0
+    x := f()
+plot(x)
+=====
+// 沒改過的全域
+v1 = close
+f() => v1[1]
+x = 0.0
+if bar_index % 2 == 0
+    x := f()
+plot(x)
+=====
+// close[1]
+f() => close[1]
+x = 0.0
+if bar_index % 2 == 0
+    x := f()
+plot(x)
+=====
+// 分支結尾
+v1 = close
+f(c) =>
+    if c
+        v1[1]
+    else
+        0.0
+x = 0.0
+if bar_index % 2 == 0
+    x := f(true)
+plot(x)
+=====
+// 三元裡呼叫
+v1 = close
+f() => v1[1]
+plot(bar_index % 2 == 0 ? f() : 0)
+=====
+// 元組
+v1 = close
+f() => [v1[1], v1]
+a = 0.0
+if bar_index % 2 == 0
+    [p, q] = f()
+    a := p
+plot(a)
+=====
+// 1 變數
+bool v2 = close > open
+v2 := if high < 0
+    close > open
+else if low < 0
+    v2
+plot(v2 ? 1 : 0)
+log.info(str.tostring(v2))
+=====
+// 2 比較
+bool v2 = close > open
+v2 := if high < 0
+    close > open
+else if low < 0
+    close < open
+plot(v2 ? 1 : 0)
+log.info(str.tostring(v2))
+=====
+// 3 另一個變數
+b = close > open
+bool v2 = close > open
+v2 := if high < 0
+    close > open
+else if low < 0
+    b
+log.info(str.tostring(v2))
+=====
+// 4 常值
+bool v2 = close > open
+v2 := if high < 0
+    true
+else if low < 0
+    false
+log.info(str.tostring(v2))
+=====
+// 5 宣告
+v2 = if high < 0
+    close > open
+else if low < 0
+    true
+log.info(str.tostring(v2))
+=====
+// 6 條件是 v2 的三元
+v2 = close > open
+v2 := if high < 0
+    close > open
+else if (v2 ? low < 0 : v2)
+    close < open
+log.info(str.tostring(v2))
+=====
+// 7 條件是三元
+v2 = close > open
+v2 := if high < 0
+    close > open
+else if (v2 ? low < 0 : false)
+    close < open
+log.info(str.tostring(v2))
+=====
+// 8 括號
+v2 = close > open
+v2 := if high < 0
+    close > open
+else if (low < 0)
+    close < open
+log.info(str.tostring(v2))
+=====
+// 9 v2 未宣告型別
+v2 = na(close)
+v2 := if high < 0
+    close > open
+else if low < 0
+    v2
+log.info(str.tostring(v2))
+=====
+// 10 等於 false
+v2 = if high < 0
+    close > open
+else if low < 0
+    true
+log.info(v2 == false ? "是" : "不是")
+=====
+// 11 函式
+f() =>
+    if high < 0
+        close > open
+    else if low < 0
+        true
+log.info(str.tostring(f()))
+=====
+// 12 只有 if
+v2 = if high < 0
+    close > open
+log.info(str.tostring(v2))
+=====
+// 13 switch
+v2 = switch
+    high < 0 => close > open
+    low < 0 => true
+log.info(str.tostring(v2))
+=====
+// 14 敘述分支
+v2 = if high < 0
+    q = close > open
+    q
+else if low < 0
+    true
+log.info(str.tostring(v2))
+=====
+// 15 三層
+v2 = if high < 0
+    true
+else if low < 0
+    true
+else if close < 0
+    false
+log.info(str.tostring(v2))
+=====
+// 16 var
+var v2 = if high < 0
+    true
+else if low < 0
+    true
+log.info(str.tostring(v2))
+=====
+// 17 有歷史
+v2 = if high < 0
+    true
+else if low < 0
+    true
+log.info(str.tostring(v2) + str.tostring(v2[1]))
+=====
+// 18 函式 常值
+f() =>
+    if high < 0
+        true
+    else if low < 0
+        true
+log.info(str.tostring(f()))
+=====
+// 19 函式 巢狀
+f() =>
+    if high > 0
+        if low < 0
+            true
+    else
+        true
+log.info(str.tostring(f()))
+=====
+// 20 函式 單一
+f() =>
+    if high < 0
+        true
+log.info(str.tostring(f()))
+=====
+// 21 函式 switch
+f() =>
+    switch
+        high < 0 => true
+log.info(str.tostring(f()))
+=====
+// 22 巢狀 if 值
+x = if high > 0
+    if low < 0
+        true
+else
+    true
+log.info(str.tostring(x))
+=====
+// 23 三元裡
+x = high < 0 ? true : na
+log.info(str.tostring(x))
+=====
+// 1
+v3 = "1.5"
+v3 := switch bar_index
+    0 => (true ? "abc" : "é")
+log.info(v3)
+log.info(str.tostring(na(v3)))
+=====
+// 2
+v3 = "1.5"
+v3 := switch bar_index
+    0 => "abc"
+log.info(v3)
+=====
+// 3
+v3 = switch bar_index
+    0 => "abc"
+log.info(v3)
+=====
+// 4
+v3 = "1.5"
+v3 := if bar_index == 0
+    "abc"
+log.info(v3)
+=====
+// 5
+v3 = if bar_index == 0
+    "abc"
+log.info(v3)
+=====
+// 6
+string v3 = na
+log.info(v3)
+=====
+// 7
+v3 = "a"
+v3 := na
+log.info(v3)
+=====
+// 8
+v3 = "a"
+if bar_index > 0
+    v3 := na
+log.info(v3)
+=====
+// 9
+v3 = bar_index == 0 ? "a" : na
+log.info(v3)
+=====
+// 10
+v3 = "x"
+v3 := bar_index == 0 ? "a" : na
+log.info(v3)
+=====
+// 11
+v3 = "x"
+v3 := if bar_index == 0
+    "a"
+else
+    na
+log.info(v3)
+=====
+// 1 第一個分支單一、第二個有敘述與歷史
+x = if bar_index % 3 == 0
+    close
+else if bar_index % 3 == 1
+    q = close * 2
+    nz(q[1]) + q
+else
+    0
+plot(x)
+=====
+// 2 var
+x = if bar_index % 3 == 0
+    close
+else if bar_index % 3 == 1
+    var n = 0
+    n += 1
+    n
+else
+    0
+plot(x)
+=====
+// 3 沒有 else
+x = if bar_index % 3 == 0
+    close
+else if bar_index % 3 == 1
+    q = close * 2
+    q
+plot(x)
+=====
+// 4 布林沒有 else
+x = if high < 0
+    true
+else if low < 0
+    q = close > open
+    q
+plot(x ? 1 : 0)
+log.info(str.tostring(x))
+=====
+// 5 文字沒有 else
+x = if high < 0
+    "a"
+else if low < 0
+    q = "b"
+    q
+log.info("[" + x + "]")
+=====
+// 6 := 
+x = 0.0
+x := if bar_index % 3 == 0
+    close
+else if bar_index % 3 == 1
+    q = close * 2
+    nz(q[1]) + q
+else
+    0
+plot(x)
+=====
+// 7 函式
+f() =>
+    if bar_index % 3 == 0
+        close
+    else if bar_index % 3 == 1
+        q = close * 2
+        nz(q[1]) + q
+    else
+        0
+plot(f())
+=====
+// 8 迴圈
+x = if bar_index % 3 == 0
+    close
+else if bar_index % 3 == 1
+    for i = 0 to 3
+        if i == 2
+            break
+        i
+else
+    0
+plot(x)
+=====
+// 9 else 有敘述
+x = if bar_index % 2 == 0
+    close
+else
+    var n = 0
+    n += 1
+    q = close * 2
+    nz(q[1]) + n
+plot(x)
+=====
+// 3 沒有 else
+x = if bar_index % 3 == 0
+    close
+else if bar_index % 3 == 1
+    q = close * 2
+    q
+plot(x)
+plot(nz(x, -1))
+plot(na(x) ? 1 : 0)
+=====
+// 3b 前面有敘述、後面單一
+x = if bar_index % 3 == 0
+    q = close * 2
+    q
+else if bar_index % 3 == 1
+    close
+plot(x)
+plot(nz(x, -1))
+=====
+// 3c 指派
+x = 0.0
+x := if bar_index % 3 == 0
+    close
+else if bar_index % 3 == 1
+    q = close * 2
+    q
+plot(x)
+plot(nz(x, -1))
+=====
+// 3d var
+var x = if bar_index % 3 == 1
+    close
+else if bar_index % 3 == 2
+    q = close * 2
+    q
+plot(x)
+plot(nz(x, -1))
+=====
+// 3e 三層
+x = if bar_index % 4 == 0
+    close
+else if bar_index % 4 == 1
+    open
+else if bar_index % 4 == 2
+    q = close * 2
+    q
+plot(x)
+plot(nz(x, -1))
+=====
+// 3f 顏色
+c = if bar_index % 3 == 0
+    color.red
+else if bar_index % 3 == 1
+    q = color.blue
+    q
+plot(close, color = c)
+plot(na(c) ? 1 : 0)
+=====
+// 同名方法 1 型別不合的引數
+method get(array<float> prices, string which) =>
+    which == "last" ? array.last(prices) : array.first(prices)
+prices = array.from(open, close)
+plot(prices.get(0))
+plot(prices.get("last"))
+=====
+// 同名方法 2 個數不合
+method push(array<float> a, float x, float y) =>
+    a.push(x)
+    a.push(y)
+a = array.new<float>()
+a.push(close)
+a.push(open, high)
+plot(a.size())
+=====
+// 同名方法 3 同樣的引數
+method size(array<float> a) => 99
+a = array.from(open, close)
+plot(a.size())
+=====
+// 同名方法 4 別的型別
+type R
+    float v
+method get(R r, int i) => r.v + i
+a = array.from(open, close)
+plot(a.get(0))
+=====
+// 同名方法 5 欄位
+type R
+    array<float> v
+method get(array<float> a, string s) => 7
+r = R.new(array.from(open, close))
+plot(r.v.get(0))
+plot(r.v.get("x"))
+=====
+// 同名方法 6 函式裡的參數
+method get(array<float> a, string s) => 7
+f(array<float> a) => a.get(0) + a.get("x")
+plot(f(array.from(open, close)))
+=====
+// 同名方法 7 對照表
+method get(map<string, float> m, int i) => 7
+m = map.new<string, float>()
+m.put("a", close)
+plot(m.get("a"))
+plot(m.get(1))
+=====
+// 同名方法 8 物件陣列
+type R
+    float v
+method last(array<R> a, int i) => a.get(i).v
+a = array.from(R.new(close), R.new(open))
+plot(a.last().v)
+plot(a.last(0))
+=====
+// 同名方法 9 方法裡呼叫內建
+method push(array<float> a, float x, float y) =>
+    a.push(x)
+    a.push(y)
+    a.size()
+a = array.new<float>()
+a.push(close)
+plot(a.push(open, high))
+=====
+// 同名方法 10 畫圖陣列
+method push(array<box> a, box b, int most) =>
+    a.push(b)
+    if a.size() > most
+        a.shift().delete()
+var xs = array.new<box>()
+xs.push(box.new(bar_index, high, bar_index + 1, low), 2)
+plot(xs.size())
+plot(box.all.size())
+=====
+// 同名方法 11 物件陣列
+type R
+    float v
+method push(array<R> a, R r, int most) =>
+    a.push(r)
+    if a.size() > most
+        a.shift()
+var xs = array.new<R>()
+xs.push(R.new(close), 2)
+plot(xs.size())
+plot(xs.first().v)
+=====
+// 同名方法 12 具名
+method get(array<float> a, string which) => 7
+a = array.from(open, close)
+plot(a.get(index = 0))
+plot(a.get(which = "x"))
+=====
+// 同名方法 13 欄位
+type R
+    array<float> v
+method push(array<float> a, float x, float y) =>
+    a.push(x)
+    a.push(y)
+r = R.new(array.new<float>())
+r.v.push(close)
+r.v.push(open, high)
+plot(r.v.size())
+=====
+// 同名方法 14 參數
+method last(array<float> a, int back) => a.get(a.size() - 1 - back)
+f(array<float> a) => a.last(1) + a.last()
+plot(f(array.from(open, close)))
+=====
+// 同名方法 15 沒寫型別的參數
+method last(array<float> a, int back) => a.get(a.size() - 1 - back)
+f(a) => a.last(1) + a.last()
+plot(f(array.from(open, close)))
+=====
+// 同名方法 16 對照表
+method get(map<string, float> m, string k, float other) => na(m.get(k)) ? other : m.get(k)
+m = map.new<string, float>()
+m.put("a", close)
+plot(m.get("a", 1))
+plot(m.get("b", 1))
+=====
+// 同名方法 17 矩陣
+method get(matrix<float> m, int i) => m.get(i, i) * 10
+m = matrix.new<float>(2, 2, close)
+plot(m.get(1))
+plot(m.get(0, 1))
+=====
+// 同名方法 18 選填參數
+method get(array<float> a, int i, float other = 5) => 9
+a = array.from(open, close)
+plot(a.get(0))
+=====
+// 同名方法 19 選填參數二
+method get(array<float> a, string s, float other = 5) => 9
+a = array.from(open, close)
+plot(a.get(0))
+plot(a.get("x"))
+=====
+// 同名方法 20 整數引數給小數參數
+method indexof(array<float> a, float x, bool last) => last ? 1 : 2
+a = array.from(open, close)
+plot(a.indexof(close))
+plot(a.indexof(close, true))
+=====
+// 同名方法 21 多載
+method set(array<float> a, string k, float v) => 1
+method set(array<float> a, float v) => 2
+a = array.from(open, close)
+a.set(0, 5)
+plot(a.get(0) + a.set("x", 1) + a.set(3.0))
+=====
+// 函式庫 bool 沒有 else
+indicator("t")
+import U/Lib0/9 as lib
+b = lib.f(bar_index)
+c = lib.g(bar_index)
+plot(b ? 1 : b == false ? 0 : 2)
+plot(str.length(str.tostring(b)))
+plot(c)
+plot(lib.h(close))
+//=== library U/Lib0/9
+//@version=6
+library("Lib0")
+export f(int x) =>
+    if x % 2 == 0
+        x > 2
+export g(int x) =>
+    y = if x > 2
+        z = x * 2
+        z + 1
+    y
+export h(float x) =>
+    var s = 0.0
+    v = switch
+        x > 81.5 =>
+            s += 1
+            s
+        => -1
+    v
+=====
+// TradingView A3b CE10123@3:8
+indicator("A3b")
+x = nz(close > open)
+plot(x ? 1 : 0)
+=====
+// TradingView A3c CE10123@3:12
+indicator("A3c")
+x = fixnan(close > open)
+plot(x ? 1 : 0)
+=====
+// TradingView A3d CE10123@3:8
+indicator("A3d")
+x = na(close > open)
+plot(x ? 1 : 0)
+=====
+// TradingView B1 runs
+strategy("B1")
+f() => strategy.position_size
+if bar_index % 6 == 0
+    strategy.entry("L", strategy.long)
+if bar_index % 6 == 3
+    strategy.close("L")
+plot(f())
+=====
+// TradingView B1b runs
+strategy("B1b")
+f() => nz(strategy.position_avg_price[1])
+if bar_index % 6 == 0
+    strategy.entry("L", strategy.long)
+if bar_index % 6 == 3
+    strategy.close("L")
+plot(f())
+=====
+// TradingView B2 runs
+library("B2")
+export f() => strategy.position_size
+plot(f())
+=====
+// TradingView B2b runs
+library("B2b")
+export f(bool a) =>
+    if a
+        strategy.entry("L", strategy.long)
+plot(close)
+=====
+// TradingView B3 CE10120@2:31
+library("B3", overlay = true, max_labels_count = 5)
+export f(float x) => x
+plot(f(close))
+=====
+// TradingView B4 CE10120@2:16
+strategy("B4", timeframe = "W")
+plot(close)
+=====
+// TradingView B6 CE10167@4:6
+indicator("B6")
+i = bar_index % 3
+plot(5[i])
+=====
+// TradingView B6b runs
+indicator("B6b")
+i = bar_index % 3
+plot((close > open)[i] ? 1 : 0)
+plot((close + open)[i])
+=====
+// TradingView C1 runs
+indicator("C1")
+i = bar_index % 3
+f(float x) => x[i]
+plot(f(3))
+=====
+// TradingView C2 runs
+indicator("C2")
+p = chart.point.now(close)
+plot(chart.point.copy(p).price)
+plot(p.copy().index)
+q = chart.point.new(time, bar_index, high)
+plot(chart.point.copy(q).time)
+=====
+// TradingView C2b runs
+indicator("C2b")
+plot(chart.point.from_time(time[1], low).price[1])
+plot(low)
+=====
+// TradingView C2c runs
+indicator("C2c")
+plot((chart.point.from_time(time[1], low).price)[1])
+plot(low)
+=====
+// TradingView C3 CE10271@6:9
+indicator("C3")
+method m(int x) => x * 2
+method n(float x) => x * 3
+plot((3).m())
+plot((5).n())
+=====
+// TradingView C3c CE10271@6:15
+indicator("C3c")
+method m(int x) => x * 2
+method n(float x) => x * 3
+a = 4
+plot(a.m() + a.n())
+=====
+// TradingView C4 runs
+indicator("C4")
+f(float high, float low) =>
+    close = high - low
+    close * 2
+plot(f(close, open))
+plot(close - open)
+=====
+// TradingView C4b runs
+indicator("C4b")
+g(int volume) =>
+    time = volume + 1
+    time[1]
+plot(g(bar_index))
+plot(bar_index)
+=====
+// TradingView C5 runs
+indicator("C5")
+close = 5.0
+high = open
+plot(close + high)
+plot(ta.tr)
+plot(open)
+plot(ta.sma(close, 3))
+=====
+// TradingView C6 CE10271@3:13
+indicator("C6")
+plot("a,b,c".split(",").size())
+plot(str.split("a,b,c", ",").size())
+=====
+// TradingView C7 CE10133@5:5
+indicator("C7")
+type P
+    float x = 1.5
+    color c = color.new(#112233, 40)
+p = P.new()
+plot(p.x, color = p.c)
+=====
+// TradingView C8 runs
+indicator("C8")
+enum E
+    a
+    b
+type P
+    E e = E.a
+p = P.new()
+plot(p.e == E.a ? 1 : 0)
+=====
+// TradingView C9 CE10198@5:5
+indicator("C9")
+enum E
+    a
+x = E.zz
+plot(close)
+=====
+// TradingView D5 CE10239@3:1
+indicator("D5")
+[a, b] = ta.macd(close, 12, 26, 9)
+plot(a)
+=====
+// TradingView D5b CE10239@3:1
+indicator("D5b")
+[a, b, c, d] = ta.bb(close, 5, 2)
+plot(a)
+=====
+// TradingView D6 CE10239@4:1
+indicator("D6")
+f() => [1, 2]
+[a, b, c] = f()
+plot(a)
+=====
+// TradingView D7 CE10172@3:1
+indicator("D7")
+[a, b] = close
+plot(a)
+=====
+// TradingView D8 CE10092@4:1
+indicator("D8")
+f() => [1, 2]
+x = f()
+plot(close)
+=====
+// TradingView D9 CE10156@3:10
+indicator("D9")
+[a, b] = [1, 2, 3]
+plot(a)
+=====
+// TradingView D10 CE10239@3:1
+indicator("D10")
+[a, b, c] = if close > open
+    [1, 2]
+else
+    [3, 4]
+plot(a)
+=====
+// TradingView D11 CE10239@3:1
+indicator("D11")
+[a, b, c] = request.security(syminfo.tickerid, "W", [close, open])
+plot(a)
+=====
+// TradingView D12 CE10239@3:1
+indicator("D12")
+[a, b, c] = request.security_lower_tf(syminfo.tickerid, "60", [close, open])
+plot(close)
+=====
+// TradingView D13 CE10123@4:6
+indicator("D13")
+f() => [close, open]
+plot(f())
+=====
+// TradingView D14 CE10235@3:10
+indicator("D14")
+[a, b] = if close > open
+    [1, 2]
+else
+    [3, 4, 5]
+plot(a)
+=====
+// TradingView E1 CE10167@3:6
+indicator("E1")
+plot(5[1])
+=====
+// TradingView E2 CE10167@3:6
+indicator("E2")
+plot(true[1] ? 1 : 0)
+=====
+// TradingView E3 CE10167@3:6
+indicator("E3")
+plot(math.pi[1])
+=====
+// TradingView E4 CE10167@3:6
+indicator("E4")
+plot((5)[1])
+=====
+// TradingView E5 runs
+indicator("E5")
+plot(syminfo.mintick[1])
+=====
+// TradingView E6 CE10167@3:5
+indicator("E6")
+x = "a"[1]
+plot(close)
+=====
+// TradingView E7 CE10167@3:5
+indicator("E7")
+x = color.red[1]
+plot(close, color = x)
+=====
+// TradingView E8 runs
+indicator("E8")
+x = 5
+plot(x[1])
+=====
+// TradingView E9 runs
+indicator("E9")
+plot(na[1])
+=====
+// TradingView E10 runs
+indicator("E10")
+plot((2 + 3)[1])
+=====
+// TradingView F1 CE10120@2:17
+indicator("F1", foo = 1)
+plot(close)
+=====
+// TradingView F2 CE10120@2:16
+strategy("F2", foo = 1)
+plot(close)
+=====
+// TradingView F3 CE10120@2:15
+library("F3", foo = 1)
+plot(close)
+=====
+// TradingView G1 CE10271@4:7
+indicator("G1")
+s = "a,b"
+plot(s.split(",").size())
+=====
+// TradingView G2 runs
+indicator("G2")
+method m(string s) => str.length(s)
+plot("abc".m())
+=====
+// TradingView G3 CE10271@5:7
+indicator("G3")
+method m(float x) => x * 2
+a = 4
+plot(a.m())
+=====
+// TradingView H1 runs
+indicator("H1")
+type P
+    float x = close
+plot(P.new().x)
+=====
+// TradingView H2 CE10134@4:5
+indicator("H2")
+type P
+    int x = 1 + 1
+plot(P.new().x)
+=====
+// TradingView H3 runs
+indicator("H3")
+type P
+    float x = -1.5
+plot(P.new().x)
+=====
+// TradingView H4 runs
+indicator("H4")
+type P
+    float x = math.pi
+plot(P.new().x)
+=====
+// TradingView H5 runs
+indicator("H5")
+type P
+    float x = bar_index
+plot(P.new().x)
+=====
+// TradingView H6 CE10133@6:5
+indicator("H6")
+type Q
+    int a = 1
+type P
+    Q q = Q.new()
+plot(P.new().q.a)
+=====
+// TradingView H8 runs
+indicator("H8")
+type P
+    string p = position.top_right
+    int d = dayofweek.monday
+plot(P.new().d)
+=====
+// TradingView L1 CE10198@6:6
+indicator("L1")
+type T
+    float v
+t = T.new(1)
+plot(t.zz)
+=====
+// TradingView L2 CE10198@3:6
+indicator("L2")
+plot(chart.point.now(close).zz)
+=====
+// TradingView N1 CE10123@3:8
+indicator("N1")
+x = nz("a")
+plot(close)
+=====
+// TradingView N2 CE10123@3:8
+indicator("N2")
+x = nz(close > open, false)
+plot(close)
+=====
+// TradingView N3 runs
+indicator("N3")
+x = na("a")
+plot(x ? 1 : 0)
+=====
+// TradingView a1 runs
+indicator("a1")
+plot(chart.point.now(close).price[1])
+plot(close[1])
+=====
+// TradingView a2 runs
+indicator("a2")
+x = chart.point.now(close).price[1]
+plot(x)
+=====
+// TradingView a3 runs
+indicator("a3")
+type T
+    float v
+plot(T.new(close).v[1])
+x = T.new(close).v[1]
+plot(x)
+=====
+// TradingView a4 runs
+indicator("a4")
+type T
+    float v
+f() => T.new(close)
+plot(f().v[1])
+plot(f().v)
+=====
+// TradingView a5 CE10290@6:6
+indicator("a5")
+type T
+    float v
+t = T.new(close)
+plot(t.v[1])
+=====
+// TradingView a6 runs
+indicator("a6")
+plot(chart.point.now(close).price[1] + 0)
+plot((chart.point.now(close).price)[1] + 0)
+=====
+// TradingView a8 runs
+indicator("a8")
+type T
+    float v
+a = array.from(T.new(close))
+plot(a.get(0).v[1])
+plot(a.first().v[1])
+=====
+// TradingView a9 runs
+indicator("a9")
+f(float s) =>
+    chart.point.now(s).price[1]
+plot(f(close))
+=====
+// TradingView b1 runs
+strategy("s")
+f() => strategy.position_size
+g() =>
+    strategy.equity
+h() =>
+    x = strategy.equity
+    x
+k() =>
+    if close > open
+        strategy.equity
+    else
+        strategy.initial_capital
+if bar_index == 1
+    strategy.entry("L", strategy.long)
+plot(f())
+plot(g())
+plot(h())
+plot(k())
+plot(f() + 1)
+y = f()
+plot(y)
+plot(close > open ? strategy.position_size : strategy.equity)
+z = switch
+    close > open => strategy.position_size
+    => strategy.equity
+plot(z)
+m() => [strategy.position_size, strategy.equity]
+[p, q] = m()
+plot(p)
+plot(q)
+=====
+// TradingView b2 runs
+indicator("b2")
+f1() => ta.tr
+f2() => barstate.islast
+f3() => syminfo.mintick
+f4() => ta.obv
+f5() => timenow
+f6() => time_close
+f7() => session.ismarket
+f8() => syminfo.shares_outstanding_total
+f9() => ta.vwap
+f10() => timeframe.multiplier
+plot(f1())
+plot(f2() ? 1 : 0)
+plot(f3())
+plot(f4())
+plot(f6())
+plot(f7() ? 1 : 0)
+plot(f9())
+plot(f10())
+=====
+// TradingView b3 runs
+strategy("s")
+d() => strategy.long
+if bar_index == 1
+    strategy.entry("L", d())
+plot(strategy.position_size)
+e(int k) => k > 0 ? strategy.long : strategy.short
+if bar_index == 5
+    strategy.entry("S", e(-1))
+o() => strategy.opentrades
+plot(o())
+c() => strategy.closedtrades
+plot(c())
+w() => strategy.wintrades
+plot(w())
+=====
+// TradingView c1 runs
+indicator("c1")
+f(float high, float low) =>
+    close = high - low
+    close * 2
+plot(f(close, open))
+plot(close - open)
+=====
+// TradingView c4 runs
+indicator("c4")
+if bar_index > 2
+    close = 5
+    log.info(str.tostring(close))
+plot(close)
+=====
+// TradingView c5 runs
+indicator("c5")
+f() =>
+    time = 1
+    volume = 2
+    bar_index = 3
+    hl2 = 4
+    time + volume + bar_index + hl2
+plot(f())
+plot(volume)
+plot(bar_index)
+plot(hl2)
+plot(time)
+=====
+// TradingView c7 CE10190@4:1
+indicator("c7")
+f() => close
+close = 5.0
+g() => close
+plot(f())
+plot(g())
+plot(close)
+=====
+// TradingView c8 runs
+indicator("c8")
+f(float ta) => ta * 2
+plot(f(close))
+plot(ta.sma(close, 2))
+=====
+// TradingView p1 runs
+indicator("p1")
+s = 0
+for close = 0 to 3
+    s += close
+plot(s)
+=====
+// TradingView p2 runs
+indicator("p2")
+f() =>
+    s = 0
+    for close = 0 to 3
+        s += close
+    s
+plot(f())
+plot(close)
+=====
+// TradingView p2b CE10190@6:9
+indicator("p2b")
+plot(close)
+f() =>
+    s = 0
+    for close = 0 to 3
+        s += close
+    s
+plot(f())
+=====
+// TradingView p3 CE10190@5:5
+indicator("p3")
+plot(close)
+if bar_index > 2
+    close = 5
+    log.info(str.tostring(close))
+=====
+// TradingView p4 CE10190@5:5
+indicator("p4")
+plot(close)
+f() =>
+    close = 1
+    close
+plot(f())
+=====
+// TradingView p6 CE10190@5:5
+indicator("p6")
+f() =>
+    x = close
+    close = 1
+    x + close
+plot(f())
+=====
+// TradingView p7 CE10190@6:5
+indicator("p7")
+s = 0.0
+if bar_index > 2
+    x = close
+    close = 5
+    s := x + close
+plot(s)
+=====
+// TradingView p8 runs
+indicator("p8")
+if bar_index > 2
+    var close = 5
+    log.info(str.tostring(close))
+plot(close)
+=====
+// TradingView p11 runs
+indicator("p11")
+g() => [1, 2]
+f() =>
+    [close, b] = g()
+    close + b
+plot(f())
+plot(close)
+=====
+// TradingView p12 runs
+indicator("p12")
+f() =>
+    time = 1
+    time
+plot(f())
+plot(time("D"))
+plot(time)
+=====
+// TradingView p14 runs
+indicator("p14")
+f() =>
+    close = 1
+    g = if close > 0
+        close = 7
+        close
+    g + close
+plot(f())
+plot(close)
+=====
+// TradingView r2 runs
+indicator("r2")
+line = line.new(bar_index, high, bar_index + 1, low)
+plot(line.get_y1(line))
+=====
+// TradingView r3 runs
+indicator("r3")
+color = close > open ? color.red : color.blue
+plot(close, color = color)
+=====
+// TradingView r4 runs
+indicator("r4")
+f() =>
+    color = color.red
+    color
+plot(close, color = f())
+plot(open, color = color.blue)
+=====
+// TradingView r5 runs
+indicator("r5")
+plot = 5
+plot(plot)
+=====
+// TradingView r6 runs
+indicator("r6")
+f() =>
+    plot = 5
+    plot
+plot(f())
+=====
+// TradingView r9 runs
+indicator("r9")
+math = 3
+plot(math.max(1, 2) + math)
+=====
+// TradingView r10 runs
+indicator("r10")
+f() =>
+    str = "a"
+    str.length(str)
+plot(f())
+plot(str.length("abc"))
+=====
+// TradingView r11 runs
+indicator("r11")
+f() =>
+    year = 5
+    year
+plot(f())
+plot(year(time))
+plot(year)
+=====
+// TradingView r12 runs
+indicator("r12")
+for time = 0 to 1
+    log.info(str.tostring(time))
+plot(time("D"))
+=====
+// TradingView u3 CE10115@4:8
+indicator("u3")
+f(x) => x
+plot(f(1, 2))
+=====
+// TradingView u4 CE10120@4:8
+indicator("u4")
+f(x) => x
+plot(f(y = 2))
+=====
+// TradingView u5 CE10165@4:6
+indicator("u5")
+f(x) => x
+plot(f())
+=====
+// TradingView u6 CE10123@4:8
+indicator("u6")
+f(int x) => x
+plot(f("a"))
+=====
+// TradingView u7 CE10123@4:8
+indicator("u7")
+f(int x) => x
+plot(f(1.5))
+=====
+// TradingView u8 CE10123@4:7
+indicator("u8")
+f(string s) => s
+x = f(close)
+plot(close)
+=====
+// TradingView u9 CE10115@4:8
+indicator("u9")
+f(x) => x
+plot(f(1, x = 2))
+=====
+// TradingView u12 CE10271@3:10
+indicator("u12")
+x = close.zz()
+plot(close)
+=====
+// TradingView u13 CE10271@4:6
+indicator("u13")
+a = array.from(1, 2)
+x = a.zz()
+plot(close)
+=====
+// TradingView u14 CE10271@4:17
+indicator("u14")
+method m(int x) => x
+plot((close + 1).m())
+=====
+// TradingView u15 CE10271@5:9
+indicator("u15")
+method m(int x) => x
+f() => close
+plot(f().m())
+=====
+// TradingView u16 CE10271@6:6
+indicator("u16")
+type T
+    int v
+t = T.new(1)
+x = t.zz()
+plot(close)
+=====
+// TradingView v1 CE10172@4:1
+indicator("v1")
+f() => 1
+[a, b] = f()
+plot(a)
+=====
+// TradingView v2 CE10172@3:1
+indicator("v2")
+[a, b] = ta.sma(close, 3)
+plot(a)
+=====
+// TradingView v3 CE10172@3:1
+indicator("v3")
+[a, b] = if close > open
+    1
+else
+    2
+plot(a)
+=====
+// TradingView v4 CE10132@5:15
+indicator("v4")
+y = 5.0
+type P
+    float x = y
+plot(P.new().x)
+=====
+// TradingView v5 CE10134@4:5
+indicator("v5")
+type P
+    string s = "a" + "b"
+plot(1)
+=====
+// TradingView v6 CE10134@4:5
+indicator("v6")
+type P
+    float x = close[1]
+plot(1)
+=====
+// TradingView v7 runs
+indicator("v7")
+type P
+    float x = -close
+plot(1)
+=====
+// TradingView v8 runs
+indicator("v8")
+type P
+    float x = (5)
+plot(P.new().x)
+=====
+// TradingView v9 CE10134@4:5
+indicator("v9")
+type P
+    float x = true ? 1 : 2
+plot(1)
+=====
+// TradingView v10 CE10134@3:3
+indicator("v10")
+f(int x = 1 + 1) => x
+plot(f())
+=====
+// TradingView v11 runs
+indicator("v11")
+f(float x = close) => x
+plot(f())
+=====
+// TradingView v12 CE10133@3:3
+indicator("v12")
+f(float x = math.max(1, 2)) => x
+plot(f())
+=====
+// TradingView v13 CE10173@4:1
+indicator("v13")
+x = 1
+x := ta.macd(close, 12, 26, 9)
+plot(x)
+=====
+// TradingView v15 CE10066@5:6
+indicator("v15")
+f() => [1, 2]
+g(x) => x
+plot(g(f()))
+=====
+// TradingView v16 CE10167@3:5
+indicator("v16")
+x = shape.circle[1]
+plot(1)
+=====
+// TradingView w1 CE10271@5:7
+indicator("w1")
+method half(float this) => this * 2
+int v = bar_index
+plot(v.half())
+=====
+// TradingView w2 CE10271@4:21
+indicator("w2")
+method half(float this) => this * 2
+plot((bar_index + 1).half())
+=====
+// TradingView w4 CE10123@4:8
+indicator("w4")
+string s = "a"
+x = nz(s)
+plot(1)
+=====
+// TradingView w5 runs
+indicator("w5")
+g(n) =>
+    for i = 0 to n
+        [time, i]
+[a, b] = g(2)
+plot(a)
+plot(b)
+=====
+// TradingView w7 CE10271@4:10
+indicator("w7")
+method f(float x) => x + 1
+plot((-1).f())
+=====
+// TradingView w8 CE10271@5:9
+indicator("w8")
+method f(float x) => x + 1
+method f(string x) => 2
+plot((1).f())
+=====
+// TradingView x1 CE10290@7:6
+indicator("x1")
+type T
+    float v
+var t = T.new(0)
+t.v := close
+plot(t.v[1])
+=====
+// TradingView x2 CE10290@7:27
+indicator("x2")
+type T
+    float v
+t = T.new(close)
+if bar_index > 5
+    log.info(str.tostring(t.v[1]))
+plot(1)
+=====
+// TradingView x3 CE10290@5:11
+indicator("x3")
+type T
+    float v
+f(T t) => t.v[1]
+plot(f(T.new(close)))
+=====
+// TradingView x4 CE10290@6:6
+indicator("x4")
+type T
+    float v
+t = T.new(close)
+plot((t.v)[1])
+=====
+// TradingView x5 CE10290@4:6
+indicator("x5")
+p = chart.point.now(close)
+plot(p.price[1])
+=====
+// TradingView x6 CE10290@7:27
+indicator("x6")
+type T
+    float v
+a = array.from(T.new(close))
+for x in a
+    log.info(str.tostring(x.v[1]))
+plot(1)
+=====
+// review: a matrix added to itself
+m = matrix.new<float>(2, 2, close)
+m.set(0, 1, open)
+plot(m.sum(m).get(0, 1))
+plot(matrix.sum(m, m).get(1, 1))
+=====
+// review: a matrix less itself, times itself and beside itself
+m = matrix.new<float>(2, 2, close)
+plot(m.diff(m).get(0, 0))
+plot(m.mult(m).get(0, 0))
+plot(m.kron(m).get(3, 3))
+m.concat(m)
+plot(m.rows())
+=====
+// review: an array beside itself
+a = array.from(close, open, high)
+plot(a.covariance(a))
+a.concat(a)
+plot(a.size())
+=====
+// review: a map of itself
+m = map.new<int, float>()
+m.put(1, close)
+m.put_all(m)
+plot(m.size())
+=====
+// review: a tuple of one call at the end of two blocks
+f(c) =>
+    if c
+        t = close * 2
+        [t, open]
+    else
+        [high, low]
+[a, b] = f(close > open)
+plot(a)
+plot(b)
+plot(a[1] - b[1])

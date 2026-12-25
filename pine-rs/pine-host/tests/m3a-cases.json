@@ -768,11 +768,11 @@
    "plots": [
     [
      "#0",
-     "5|5|5|5|NaN|NaN|5|5|5|5|NaN|5"
+     "5|5|5|5|NaN|0|5|5|5|5|1|5"
     ],
     [
      "#1",
-     "5|5|5|5|NaN|199.35000000000002|5|5|5|5|196.75|5"
+     "5|5|5|5|NaN|199.115|5|5|5|5|196.78500000000003|5"
     ]
    ],
    "reads": []
@@ -799,19 +799,8 @@
   {
    "name": "R30 the history of a literal as the operand is the literal",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\nplot(request.security(syminfo.tickerid, \"60\", (1.5)[1]))\nplot(request.security(syminfo.tickerid, \"60\", syminfo.mintick[1]))\n",
-   "plots": [
-    [
-     "#0",
-     "1.5|1.5|1.5|1.5|1.5|1.5|1.5|1.5|1.5|1.5|1.5|1.5"
-    ],
-    [
-     "#1",
-     "1|1|1|1|1|1|1|1|1|1|1|1"
-    ]
-   ],
-   "reads": [
-    "[\"bars\",\"TWSE:2330\",\"60\",{\"from\":1766797200000,\"to\":1770787500000}]"
-   ]
+   "error": "第 3 行，第 47 欄：The history-referencing operator can not be used on literals or built-in constants. (CE10167)",
+   "reads": []
   },
   {
    "name": "M8.5.3 calls that cannot fail, and values they share with the operand",
@@ -1021,7 +1010,16 @@
   {
    "name": "R40 a variable an IIFE assigns leads to all it is assigned: the operand runs in every context",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\nsz(x) =>\n    q = array.new_float(0)\n    q.push(x)\n    q.size()\ng(x) =>\n    x + (bar_index > 60 ? close[-1 + bar_index * 0] : 0)\nv = 0.0\nv := sz(close)\ny = for i = 0 to 1\n    v := i\n    i + 1\nr1 = request.security(syminfo.tickerid, \"D\", y + g(close))\nr2 = request.security(syminfo.tickerid, \"15\", ta.ema(close, 2))\nplot(r1)\nplot(r2)\n",
-   "error": "RE10007 · Error on bar 61: Invalid number of bars back specified in the history-referencing operator. It accepts a value between 0 and 10000.（第 8 行） at g():8 at #main():14",
+   "plots": [
+    [
+     "#0",
+     "101.93|101.89|101.82|101.2|101.68|101.67|100.46|99.29|97.79|99.14|99.08|98.69"
+    ],
+    [
+     "#1",
+     "100.03487495131182|99.91308552685987|99.8126765318111|99.24843663483341|99.61803961661005|99.58322129792687|98.5341724123507|97.39442679267842|95.96045202589796|97.17864002257365|97.15706673670178|96.74573947775143"
+    ]
+   ],
    "reads": [
     "[\"bars\",\"TWSE:2330\",\"15\",{\"from\":1766797200000,\"to\":1770787500000}]"
    ]

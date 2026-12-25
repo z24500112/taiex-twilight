@@ -75,7 +75,7 @@ pub fn parse_library(source: &str, file: u16) -> Result<ast::Program, SyntaxErro
 
 fn parse_file(source: &str, limits: Limits, file: u16) -> Result<ast::Program, SyntaxError> {
     let lexed = lexer::tokenize(source)?;
-    let body = parser::parse_tokens(&lexed.tokens, limits, file)?;
+    let body = parser::parse_tokens(&lexed.tokens, limits, file, lexed.version6)?;
     Ok(ast::Program {
         body,
         comments: lexed.comments,

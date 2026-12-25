@@ -70,15 +70,6 @@ fn run_error(body: &str, n: usize) -> String {
     vm.run().expect_err("an error").message
 }
 
-/// The JavaScript engine's own error.
-fn compile_error(body: &str) -> String {
-    match compile(&source(body)) {
-        Err(e) if !e.is_unsupported() => e.to_string(),
-        Err(e) => panic!("{e}"),
-        Ok(_) => panic!("compiled"),
-    }
-}
-
 fn refused(body: &str) -> String {
     match compile(&source(body)) {
         Err(e @ CompileError::Unsupported { .. }) => e.to_string(),
@@ -179,11 +170,11 @@ fn tint_of_a_simple_colour_is_not_folded() {
 /// T86: a function returning a bare constant getter returns the getter
 /// function itself (refused); IIFEs and operators call it.
 #[test]
-fn returned_getter_is_refused() {
-    assert!(refused("f(p) => color.teal\nplot(close, color = f(1))").contains("constant getter"));
-    assert!(refused("f(p) => math.pi\nplot(f(1))").contains("constant getter"));
-    let p = run("f(p) => math.pi * 2\nplot(f(1), \"b\")", 1);
-    assert_eq!(values(&p[0]), ["6.283185307179586"]);
+fn returned_getters() {
+    let p = run("f(p) => math.pi\nplot(f(1), \"a\")\ng(p) => math.pi * 2\nplot(g(1), \"b\")\nh(p) => color.teal\nplot(close, \"c\", color = h(1))", 1);
+    assert_eq!(values(&p[0]), ["3.141592653589793"]);
+    assert_eq!(values(&p[1]), ["6.283185307179586"]);
+    assert_eq!(colours(&p[2]), ["#089981FF"]);
 }
 
 /// T87: errors raised with a source line get the frames of the user calls
@@ -274,7 +265,7 @@ fn array_errors() {
 #[test]
 fn user_types() {
     let p = run(
-        "type Q\n    float y = 2.0\ntype P\n    float x = 1.5\n    int n\n    Q q\n    string s\n    bool b\n    color c = color.red\nvar p = P.new(close)\np.n := nz(p.n) + 1\np.s += \"a\"\np.q := Q.new()\np.q.y += 1\nv = p.q.y\nq = P.new(open, 2, s = \"z\")\nr = q.copy()\nr.x := 5\nr.n += 3\nw = r.x + r.n + q.x + p.x[1] + (bar_index > 1 ? q.x[1] : 0)\ns = close > open ? p : q\nP u = na\nplot(p.n + v, \"t\")\nplot(w, \"w\")\nplot(s.x, \"s\")\nplot(p.s + str.tostring(p.b) + q.s, \"ps\")\nplot(close, \"c\", color = p.c)\nplot(na(u) ? 1 : 0, \"u\")\nplot(p == s ? 1 : 0, \"e\")",
+        "type Q\n    float y = 2.0\ntype P\n    float x = 1.5\n    int n\n    Q q\n    string s\n    bool b\n    color c = color.red\nvar p = P.new(close)\np.n := nz(p.n) + 1\np.s += \"a\"\np.q := Q.new()\np.q.y += 1\nv = p.q.y\nq = P.new(open, 2, s = \"z\")\nr = q.copy()\nr.x := 5\nr.n += 3\npx = p.x\nw = r.x + r.n + q.x + px[1] + (bar_index > 1 ? (q[1]).x : 0)\ns = close > open ? p : q\nP u = na\nplot(p.n + v, \"t\")\nplot(w, \"w\")\nplot(s.x, \"s\")\nplot(p.s + str.tostring(p.b) + q.s, \"ps\")\nplot(close, \"c\", color = p.c)\nplot(na(u) ? 1 : 0, \"u\")\nplot(p == s ? 1 : 0, \"e\")",
         4,
     );
     assert_eq!(values(&p[0]), ["4", "5", "6", "7"]);
@@ -285,16 +276,14 @@ fn user_types() {
     assert_eq!(values(&p[6]), ["0", "0", "1", "0"]);
     assert_eq!(
         run_error(
-            "type P\n    float x = 1.5\nq = P.new(open)\nplot(q.x[1], \"h\")",
+            "type P\n    float x = 1.5\nq = P.new(open)\nh = (q[1]).x\nplot(h, \"h\")",
             2
         ),
         "Error on bar 0: Cannot access the 'P.x' field of an undefined object. The object is 'na'."
     );
-    // `nz(q[1].x)`: the history inside a `param` record stays a bare name.
-    assert_eq!(
-        compile_error("type P\n    float x = 1.5\nq = P.new(open)\nplot(nz(q[1].x))"),
-        "Undeclared identifier \"q\""
-    );
+    let nested =
+        "type P\n    float x = 1.5\nq = P.new(open)\nplot(na(q[1]) ? 0 : nz((q[1]).x), \"n\")";
+    assert_eq!(values(&run(nested, 3)[0]), ["0", "100", "101"]);
 }
 
 /// T9: enum members are their titles (`str.tostring`, `==`, switch).
@@ -320,29 +309,29 @@ fn array_arguments_capture_nothing() {
     assert!(program.functions[0].captures.is_empty());
 }
 
-/// T75 extends to the namespace calls of phase 5: `str.tostring(c and
-/// b[0])` passes the series object's member (`undefined`, printed
-/// "undefined", fuzzer): refused.
+/// A history as an operand of an argument's `and`/`or`.
 #[test]
-fn logical_history_operand_in_string_calls_is_refused() {
-    assert!(
-        refused("b = close > open\nplot(str.tostring(barstate.ishistory and b[0]))")
-            .contains("`and`/`or`")
+fn a_history_in_the_and_of_an_argument() {
+    let p = run(
+        "b = close > open\nplot(str.length(str.tostring(barstate.ishistory and b[1])), \"a\")\nplot(ta.barssince(b[1] or b), \"b\")",
+        6,
     );
+    assert_eq!(values(&p[0]), ["5", "5", "5", "4", "5", "4"]);
+    assert_eq!(values(&p[1]), ["NaN", "NaN", "0", "0", "0", "0"]);
 }
 
-/// T97 with T26: `o.f[k]` of a global per-bar object inside a function is
+/// T97 with T26: `(o[k]).f` of a global per-bar object inside a function is
 /// the field of the copy of `o` captured at entry (`$argument_let.glb1_o`;
 /// fuzzer: the L2 trace had that frame variable).
 #[test]
 fn field_history_in_a_function_captures_the_object() {
     let program = compile(&source(
-        "type T\n    float x = 1.5\no = T.new(close)\nf(p) =>\n    p + (bar_index > 2 ? o.x[1] : 0)\nplot(f(close))",
+        "type T\n    float x = 1.5\no = T.new(close)\nf(p) =>\n    p + (bar_index > 2 ? (o[1]).x : 0)\nplot(f(close))",
     ))
     .unwrap_or_else(|e| panic!("{e}"));
     assert_eq!(program.functions[0].captures.len(), 1);
     let p = run(
-        "type T\n    float x = 1.5\no = T.new(close)\nf(p) =>\n    p + (bar_index > 2 ? o.x[1] : 0)\nplot(f(close))",
+        "type T\n    float x = 1.5\no = T.new(close)\nf(p) =>\n    p + (bar_index > 2 ? (o[1]).x : 0)\nplot(f(close))",
         5,
     );
     assert_eq!(values(&p[0]), ["98", "101", "104", "206", "207"]);
@@ -531,18 +520,16 @@ fn arrays_of_objects() {
     }
 }
 
-/// T84: a function's own `switch` (`return (() => {…})()`) is walked twice
-/// like its own return expression: a parameter's history in a lazy operand
-/// of an arm is a record of its current value, taken when evaluated.
+/// The history of a parameter in the `switch` a function ends in.
 #[test]
-fn switch_tail_is_walked_twice() {
+fn a_history_in_the_last_switch_of_a_function() {
     let p = run(
         "f(p) =>\n    switch bar_index % 2\n        0 => bar_index > 1 ? nz(p[1]) : -1\n        => p\nplot(f(bar_index * 10), \"a\")",
         8,
     );
     assert_eq!(
         values(&p[0]),
-        ["-1", "10", "0", "30", "20", "50", "40", "70"]
+        ["-1", "10", "10", "30", "30", "50", "50", "70"]
     );
 }
 
@@ -728,10 +715,6 @@ fn functions_returning_objects() {
         3,
     );
     assert_eq!(values(&p[0]), ["398", "410", "422"]);
-    assert!(refused(
-        "type T\n    float a = 1\nmake(x) =>\n    t = T.new(x)\n    t\nvar o = make(close)\nh = o.a[1]\nplot(nz(h), \"s\")"
-    )
-    .contains("does not type"));
     // Maps and matrices since phase 8 (§4 T166).
     let p = run(
         "m() => map.new<string, float>()\nx = m()\nx.put(\"a\", close)\nplot(x.size() + x.get(\"a\"), \"s\")",
@@ -902,22 +885,13 @@ fn for_in_over_fields() {
     assert_eq!(values(&p[0]), ["98", "300", "612"]);
 }
 
-/// T83: a switch statement written directly in an arm of a function's
-/// top-level switch keeps its names too (no sandbox error), as the
-/// function's top-level switch does; at the script's top level it does not.
+/// Statements that are a `switch` whose arms end in a history.
 #[test]
-fn nested_switch_records_in_functions() {
+fn a_history_ends_the_arm_of_a_switch_statement() {
     let nested = "v0 = open\nf() =>\n    switch bar_index % 2\n        0 =>\n            switch bar_index % 3\n                0 =>\n                    close[2]\n                =>\n                    (12 - v0)[2]\n            1\n        =>\n            2\n    1\nplot(f(), \"s\")";
-    let p = run(nested, 3);
-    assert_eq!(values(&p[0]), ["1", "1", "1"]);
+    assert_eq!(values(&run(nested, 3)[0]), ["1", "1", "1"]);
     let top = "v0 = open\nswitch bar_index % 2\n    0 =>\n        switch bar_index % 3\n            0 =>\n                close[2]\n            =>\n                (12 - v0)[2]\n        1\n    =>\n        2\nplot(1, \"s\")";
-    match compile(&source(top)) {
-        Err(e) => assert!(
-            e.to_string().contains("Undeclared identifier \"v0\""),
-            "{e}"
-        ),
-        Ok(_) => panic!("compiled"),
-    }
+    assert_eq!(values(&run(top, 3)[0]), ["1", "1", "1"]);
 }
 
 /// T66: the history of a `var` set to `undefined` every bar, as an
@@ -975,79 +949,34 @@ fn printing_assigned_fields() {
     );
 }
 
-/// T84: in the arguments of `T.new(...)` in a function's own `return`, the
-/// history of a parameter or a price series is `$.get($.get(x, 0), k)`:
-/// the current value; a global's (captured) and a local's keep theirs.
+/// The histories in the arguments of a function's last `T.new(...)`.
 #[test]
-fn returned_new_reads_current_values() {
+fn histories_in_a_returned_new() {
     let p = run(
         "g = close * 2\ntype T\n    float a\n    float b\n    float c\n    float d\nmk(x) =>\n    y = x + 1\n    T.new(a = x[1], b = close[1], c = g[1], d = y[1])\no = mk(open)\nplot(o.a, \"a\")\nplot(o.b, \"b\")\nplot(o.c, \"c\")\nplot(o.d, \"d\")",
         3,
     );
-    assert_eq!(values(&p[0]), ["100", "101", "102"]);
-    assert_eq!(values(&p[1]), ["98", "101", "104"]);
+    assert_eq!(values(&p[0]), ["NaN", "100", "101"]);
+    assert_eq!(values(&p[1]), ["NaN", "98", "101"]);
     assert_eq!(values(&p[2]), ["NaN", "196", "202"]);
     assert_eq!(values(&p[3]), ["NaN", "101", "102"]);
 }
 
-/// T72: `time[i]` with a computed offset in a `param` record's expression
-/// is the sandbox's `Undeclared identifier`, but not in a `?:` branch there.
+/// The argument of a collection's method reads a history and a loop's counter.
 #[test]
-fn time_history_in_a_lazy_argument_operand() {
-    let ok = "v1 = 7\nv0 = close\nf(a, b, c) => 1\nx = f(1, 2, v0 != 2.5 ? time[math.abs(v1) % 6] : 1)\nplot(x, \"s\")";
-    assert_eq!(values(&run(ok, 2)[0]), ["1", "1"]);
-    let bad = "v1 = 7\nf(a, b, c) => 1\nx = f(1, 2, time[math.abs(v1) % 6] + 1)\nplot(x, \"s\")";
-    match compile(&source(bad)) {
-        Err(e) => assert!(
-            e.to_string().contains("Undeclared identifier \"v1\""),
-            "{e}"
-        ),
-        Ok(_) => panic!("compiled"),
-    }
-}
-
-/// T84: a global passed as is to a call in a lazy operand of a function's
-/// own `return` is captured (`$.param($stock_history_0, $.get(undefined,
-/// 0))`), not inside a hoisted record's expression (`color.param(c ?
-/// g(1, a) : x)` keeps `a`).
-#[test]
-fn global_capture_in_returned_lazy_operands() {
-    let captures = |body: &str| {
-        let program = compile(&source(body)).unwrap_or_else(|e| panic!("{e}"));
-        program
-            .functions
-            .iter()
-            .map(|f| f.captures.len())
-            .sum::<usize>()
-    };
-    assert_eq!(
-        captures("v0 = close * 2\nf(x) => x + 1\nh(p) => p > 1 ? f(v0) : 0\nplot(h(close), \"s\")"),
-        1
-    );
-    assert_eq!(
-        captures("var a = array.from(1.5, 2.5)\ng(x, y) => #FF0000\nf(p) => color.from_gradient(0.1, 10, open, #00FF00, (p ? g(1, a) : #FF0000))\nplot(close, \"s\", color = f(close > 0))"),
-        0
-    );
-}
-
-/// T60: a collection method's argument that reads a history, inline in a
-/// loop or switch value, names the IIFE's locals as `$.get($.let.t, 0)`:
-/// `undefined` (`indexof(NaN)` is -1); in a statement loop they are read.
-#[test]
-fn iife_locals_in_history_reading_method_arguments() {
+fn a_history_in_the_argument_of_a_method() {
     let p = run(
         "arr6 = array.from(0, 1, 2, 3)\nv1 = 7\ns = 0.0\nfor i = 0 to 3\n    s += arr6.indexof(i % (10 * v1[1]))\na = for i13 = 0 to 2\n    arr6.indexof(i13 % (10 * v1[1]))\nb = for i13 = 0 to 2\n    arr6.indexof(i13)\nplot(s, \"s\")\nplot(a, \"a\")\nplot(b, \"b\")",
         2,
     );
     assert_eq!(values(&p[0]), ["-4", "6"]);
-    assert_eq!(values(&p[1]), ["-1", "-1"]);
+    assert_eq!(values(&p[1]), ["-1", "2"]);
     assert_eq!(values(&p[2]), ["2", "2"]);
 }
 
-/// T83: a switch statement inside an IIFE (a loop value, a tuple-valued
-/// `if`) keeps its names too; in a declaration-form `if` value it does not.
+/// The same in a loop's value and in a value of `if`.
 #[test]
-fn switch_records_inside_iifes() {
+fn a_switch_statement_in_a_value() {
     let record = "    switch bar_index % 3\n        0 =>\n            close[2]\n        =>\n            (12 - v0)[2]\n";
     let tuple = format!("v0 = open\n[a, b] = if bar_index > 0\n{record}    [1, 2]\nelse\n    [2, 3]\nplot(a + b, \"s\")");
     assert_eq!(values(&run(&tuple, 2)[0]), ["5", "3"]);
@@ -1055,13 +984,7 @@ fn switch_records_inside_iifes() {
     assert_eq!(values(&run(&loop_value, 2)[0]), ["1", "1"]);
     let declaration =
         format!("v0 = open\nx = if bar_index > 0\n{record}    1\nelse\n    2\nplot(x, \"s\")");
-    match compile(&source(&declaration)) {
-        Err(e) => assert!(
-            e.to_string().contains("Undeclared identifier \"v0\""),
-            "{e}"
-        ),
-        Ok(_) => panic!("compiled"),
-    }
+    assert_eq!(values(&run(&declaration, 2)[0]), ["2", "1"]);
 }
 
 /// The `str.param`/`color.param` records of a namespace call run in the
@@ -1078,7 +1001,7 @@ fn plain_records_keep_the_arguments_order() {
 
 /// §4 T112: `stockValidatePineStrings` walks the whole tree after the type
 /// checks: a negative literal `repeat` (positional or named) in a function
-/// that is never called, a method, or a field default is CE10039 (phase-5
+/// that is never called or a method is CE10039 (phase-5
 /// fuzzer `seed 55` script 18).
 #[test]
 fn negative_repeat_anywhere_in_the_tree() {
@@ -1087,7 +1010,6 @@ fn negative_repeat_anywhere_in_the_tree() {
         "f(x) => str.repeat(\"a\", -1, \" \")\nplot(close)",
         "type T\n    string s\nmk(x) => T.new(str.repeat(\"a\", -1, \" \"))\nplot(close)",
         "f() => str.repeat(\"a\", repeat = -2)\nplot(close)",
-        "type T\n    string s = str.repeat(\"a\", -3)\nplot(close)",
         "x = close > 0 ? \"\" : str.repeat(\"a\", -(1))\nplot(close)",
     ] {
         match compile(&source(body)) {

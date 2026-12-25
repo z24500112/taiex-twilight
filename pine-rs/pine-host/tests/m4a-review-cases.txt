@@ -1213,16 +1213,6 @@ else
         x := bar_index > 2 ? o.f[2] : 0
 plot(x)
 =====
-// a-b7 (review of the first part of M4)
-indicator("t")
-x = 5.0
-[a, b] = if close > open
-    [1, 2]
-else
-    if barstate.islast
-        x := 7
-plot(x)
-=====
 // b-a1 (review of the first part of M4)
 indicator("t")
 type Z

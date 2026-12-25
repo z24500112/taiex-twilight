@@ -108,6 +108,14 @@ pub struct Node {
     pub start: Option<Pos>,
     pub group: Option<Pos>,
     pub argument_start: Option<Pos>,
+    /// `_stockDot`: the `.` of a member, or of the call a linked name stands for.
+    pub dot: Option<Pos>,
+    /// `_stockWritten`: `alias.name` as the script wrote a linked call.
+    pub written: Option<Rc<str>>,
+    /// `_stockLibrary`: a declaration of an imported library.
+    pub library: bool,
+    /// `_stockMapTypes`: the types of `map.new<k, v>()`.
+    pub map_types: Option<Rc<str>>,
     pub color_literal: bool,
     pub color_spelling: Option<Rc<str>>,
     /// `_sequence`.
@@ -163,6 +171,10 @@ impl Node {
             start: None,
             group: None,
             argument_start: None,
+            dot: None,
+            written: None,
+            library: false,
+            map_types: None,
             color_literal: false,
             color_spelling: None,
             sequence: false,
@@ -541,9 +553,15 @@ impl Builder {
                 let elements: Vec<Id> = t
                     .names
                     .iter()
-                    .map(|n| self.t.ident(&n.pinets_name()))
+                    .map(|n| {
+                        let id = self.t.ident(&n.pinets_name());
+                        self.t[id].at = n.pos;
+                        self.t[id].pos = Some(n.pos);
+                        id
+                    })
                     .collect();
                 let pattern = self.list_of(K::ArrayPattern, elements);
+                self.t[pattern].pos = Some(t.open);
                 let init = self.expr(&t.init);
                 let d = self.declarator(pattern, init, None);
                 self.declaration(vec![d], "const")
@@ -615,9 +633,20 @@ impl Builder {
                 b
             }
         };
+        if matches!(s.kind, StmtKind::VarDecl(_)) {
+            self.t[id].at = s.start;
+        }
         if recorded && !matches!(s.kind, StmtKind::Import(_) | StmtKind::Sequence(_)) {
             self.t[id].start = Some(s.start);
         }
+        id
+    }
+
+    /// The counter of a loop, a name of a `for … in`.
+    fn target(&mut self, n: &ast::Name) -> Id {
+        let id = self.t.ident(&n.text);
+        self.t[id].pos = Some(n.pos);
+        self.t[id].at = n.pos;
         id
     }
 
@@ -691,6 +720,7 @@ impl Builder {
         let id = self.node(K::IfStatement, Some(test), Some(consequent));
         self.t[id].c = alternate;
         self.t[id].start = Some(i.start);
+        self.t[id].at = i.start;
         id
     }
 
@@ -698,8 +728,7 @@ impl Builder {
     /// i = from, [__for_read$N = to,] __for_up = i <= to[, __for_step$N =
     /// step]; …)`, the counter and a plain bound shared between the parts.
     fn for_range(&mut self, f: &ast::ForRange) -> Id {
-        let var = self.t.ident(&f.var.text);
-        self.t[var].at = f.var.pos;
+        let var = self.target(&f.var);
         let from = self.expr(&f.from);
         let to = self.expr(&f.to);
         let step = f.step.as_ref().map(|s| self.expr(s));
@@ -747,9 +776,9 @@ impl Builder {
 
     fn for_in(&mut self, f: &ast::ForIn) -> Id {
         let target = match &f.target {
-            ast::ForTarget::Name(n) => self.t.ident(&n.text),
+            ast::ForTarget::Name(n) => self.target(n),
             ast::ForTarget::Tuple(names) => {
-                let elements = names.iter().map(|n| self.t.ident(&n.text)).collect();
+                let elements = names.iter().map(|n| self.target(n)).collect();
                 self.list_of(K::ArrayPattern, elements)
             }
         };
@@ -1067,6 +1096,9 @@ impl Builder {
         }
         let id = self.node(K::CallExpression, Some(callee_id), None);
         self.t[id].list = positional;
+        if is_map_new {
+            self.t[id].map_types = generic.map(|g| Rc::from(g.top_level()));
+        }
         id
     }
 
@@ -1141,10 +1173,16 @@ impl Builder {
                 let otherwise = self.expr(otherwise);
                 self.conditional(test, then, otherwise)
             }
-            ExprKind::Member { object, property } => {
+            ExprKind::Member {
+                object,
+                property,
+                dot,
+            } => {
                 let object = self.expr(object);
                 let property = self.t.ident(property);
-                self.node(K::MemberExpression, Some(object), Some(property))
+                let id = self.node(K::MemberExpression, Some(object), Some(property));
+                self.t[id].dot = Some(*dot);
+                id
             }
             ExprKind::Index { object, index } => {
                 let object = self.expr(object);

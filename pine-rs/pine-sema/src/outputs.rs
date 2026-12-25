@@ -21,7 +21,6 @@ use pine_vm::ir::{Expr, StmtKind};
 use pine_vm::object::POINT;
 use pine_vm::{BuiltinFn, Value};
 
-use crate::drawings::is_factory;
 use crate::lower::{callee_name, unsupported, ArgParam, Cx, Lowered, Lowering};
 use crate::order::node_id;
 use crate::reassoc::reassociate;
@@ -776,65 +775,6 @@ impl Lowering {
         Ok(Some((call, ty)))
     }
 
-    /// `var lb = label.new(...)` / `label.copy(...)`: the call wrapped in a
-    /// thunk, its arguments hoisted (every bar) as temporaries (§4 T21).
-    pub(crate) fn factory_thunk(
-        &mut self,
-        init: &ast::Expr,
-    ) -> Result<Option<Lowered>, CompileError> {
-        let node = init.pinets_node();
-        let ExprKind::Call { callee, args, .. } = &node.kind else {
-            if factory_inside(init, false) {
-                return Err(unsupported(
-                    "a drawing made inside a var initialiser",
-                    init.pos,
-                ));
-            }
-            return Ok(None);
-        };
-        let name = callee_name(callee).unwrap_or_default();
-        let space = name.split('.').next().unwrap_or("");
-        let own = !is_factory(&name) || self.hides(space);
-        // `T.new(line.new(…), 1)`, `linefill.new(line.new(…), l)`: thunks that
-        // `$.initVar` and the drawing itself call.
-        let direct = |e: &ast::Expr| {
-            let ExprKind::Call { callee, args, .. } = &e.pinets_node().kind else {
-                return false;
-            };
-            callee_name(callee).is_some_and(|n| is_factory(&n))
-                && !args.iter().any(|a| factory_inside(&a.value, false))
-        };
-        let object = space != name
-            && self.lookup(space).is_none()
-            && self.udts.by_name.contains_key(space)
-            && name == format!("{space}.new");
-        let deep = |a: &ast::Arg| factory_inside(&a.value, false) && !direct(&a.value);
-        let nested = match (own, name.as_str()) {
-            (true, _) if object => args.iter().any(deep),
-            (false, "linefill.new") => args.iter().any(deep),
-            (true, _) => factory_inside(init, false),
-            (false, _) => args.iter().any(|a| factory_inside(&a.value, false)),
-        };
-        if own && object && !nested && factory_inside(init, false) {
-            let udt = self.udts.by_name[space];
-            self.in_thunk = true;
-            let made = self.new_call(udt, args, Cx::STATEMENT, init.pos);
-            self.in_thunk = false;
-            return made.map(Some);
-        }
-        if nested {
-            return Err(unsupported(
-                "a drawing made inside a var initialiser",
-                init.pos,
-            ));
-        }
-        match (own, name.as_str()) {
-            (true, _) => Ok(None),
-            (false, "table.new") => self.table_thunk(init, args).map(Some),
-            (false, _) => self.drawing_thunk(init, &name, args).map(Some),
-        }
-    }
-
     /// A drawing's call without a value where the last expression of a body is
     /// its value: the call as a statement, then what it returns
     /// (`undefined`, which a function's call turns into na). `None`: `e` is
@@ -867,7 +807,10 @@ impl Lowering {
         let ExprKind::Call { callee, args, .. } = &e.kind else {
             return Ok(false);
         };
-        if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
+        if let ExprKind::Member {
+            object, property, ..
+        } = &callee.pinets_node().kind
+        {
             if let Some((call, _)) =
                 self.drawing_method(object, property, args, Cx::STATEMENT, e.pos)?
             {
@@ -892,53 +835,4 @@ impl Lowering {
         }
         Ok(false)
     }
-}
-
-/// Whether a drawing is made (`label.new`, `line.copy`, …) in `e` outside the
-/// lazy operands (`?:` branches, the right side of `and`/`or`): in a `var`
-/// initialiser the transformer would wrap it in a thunk where it is.
-fn factory_inside(e: &ast::Expr, lazy: bool) -> bool {
-    let e = e.pinets_node();
-    match &e.kind {
-        ExprKind::Call { callee, args, .. } => {
-            let own = !lazy && callee_name(callee).is_some_and(|n| is_factory(&n));
-            own || args.iter().any(|a| factory_inside(&a.value, lazy))
-        }
-        ExprKind::Ternary {
-            test,
-            then,
-            otherwise,
-        } => {
-            factory_inside(test, lazy)
-                || factory_inside(then, true)
-                || factory_inside(otherwise, true)
-        }
-        ExprKind::Binary { op, left, right } => {
-            let logical = matches!(op, ast::BinaryOp::And | ast::BinaryOp::Or);
-            factory_inside(left, lazy) || factory_inside(right, lazy || logical)
-        }
-        ExprKind::Unary { operand, .. } => factory_inside(operand, lazy),
-        ExprKind::Index { object, index } => {
-            factory_inside(object, lazy) || factory_inside(index, lazy)
-        }
-        ExprKind::Member { object, .. } => factory_inside(object, lazy),
-        // IIFEs and anything else: be safe.
-        ExprKind::If(_)
-        | ExprKind::Switch(_)
-        | ExprKind::ForRange(_)
-        | ExprKind::While(_)
-        | ExprKind::ForIn(_) => contains_factory(e),
-        _ => false,
-    }
-}
-
-/// Whether a drawing is made anywhere in `e`.
-fn contains_factory(e: &ast::Expr) -> bool {
-    let mut found = false;
-    crate::walk::expression(e, &mut |x| {
-        if let ExprKind::Call { callee, .. } = &x.kind {
-            found |= callee_name(callee).is_some_and(|n| is_factory(&n));
-        }
-    });
-    found
 }

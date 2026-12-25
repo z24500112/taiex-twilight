@@ -21,6 +21,7 @@ use pine_syntax::ast;
 use pine_vm::ir::{Declaration, Setting};
 use pine_vm::Program;
 
+mod blocks;
 mod collections;
 mod control;
 mod cut;
@@ -162,7 +163,7 @@ pub fn compile_with(
     let own = own_settings(&tree.body)?;
     let front = match front::check(&tree.body, &sources.texts) {
         Ok((front, linked)) => {
-            tree.body = spelled(linked.unwrap_or(tree.body));
+            tree.body = blocks::lower(spelled(linked.unwrap_or(tree.body), &front), &front);
             Rc::new(front)
         }
         Err(fail) => return Err(refused(fail)),
@@ -237,7 +238,7 @@ pub fn prepare(source: &str, host: &dyn Library) -> Result<Declaration, CompileE
     let own = own_settings(&tree.body)?;
     match front::check(&tree.body, &sources.texts) {
         Ok((front, linked)) => {
-            tree.body = spelled(linked.unwrap_or(tree.body));
+            tree.body = blocks::lower(spelled(linked.unwrap_or(tree.body), &front), &front);
             let front = Rc::new(front);
             let lowered = match &front.undeclared {
                 Some(message) => Err(CompileError::Error(message.clone())),
@@ -262,12 +263,19 @@ pub fn prepare(source: &str, host: &dyn Library) -> Result<Declaration, CompileE
 
 /// The variables that share the name of a function or a type under the names
 /// PineTS gives them (`x_var`): two names from here on.
-fn spelled(mut body: Vec<ast::Stmt>) -> Vec<ast::Stmt> {
-    walk::names_mut(&mut body, &mut |name, shared| {
-        if std::mem::take(shared) {
-            name.push_str("_var");
+fn spelled(mut body: Vec<ast::Stmt>, front: &front::Front) -> Vec<ast::Stmt> {
+    struct Spelled<'f>(&'f front::Front);
+    impl walk::Edit for Spelled<'_> {
+        fn name(&mut self, name: &mut String, shared: &mut bool, at: ast::Pos) {
+            if std::mem::take(shared) {
+                name.push_str("_var");
+            }
+            if self.0.renamed.contains(&at) {
+                name.push_str("$own");
+            }
         }
-    });
+    }
+    walk::edit(&mut body, &mut Spelled(front));
     body
 }
 
@@ -485,9 +493,7 @@ fn syntax_error(e: &pine_syntax::SyntaxError) -> CompileError {
 }
 
 /// Lowers the script; variable types widen with their assignments, so it
-/// lowers again until they settle. An error of the sandbox the lowering met
-/// is the script's error even if the rest of it is not supported: the
-/// sandbox stops at its first.
+/// lowers again until they settle.
 fn lower_settled(
     body: &[ast::Stmt],
     frames: bool,
@@ -495,13 +501,10 @@ fn lower_settled(
 ) -> Result<Program, CompileError> {
     let mut known: HashMap<String, pine_std::Ty> = HashMap::new();
     for _ in 0..8 {
-        let (result, learnt, sandbox) =
+        let (result, learnt) =
             lower::Lowering::new(known.clone(), frames, Rc::clone(front)).run(body);
         if result.is_err() || learnt == known {
-            return match sandbox {
-                Some(message) => Err(CompileError::Error(message)),
-                None => result,
-            };
+            return result;
         }
         known = learnt;
     }

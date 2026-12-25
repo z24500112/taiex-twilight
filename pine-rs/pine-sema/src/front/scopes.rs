@@ -39,12 +39,17 @@ impl<V: Clone> Scopes<V> {
     }
 
     pub fn get(&self, scope: ScopeId, name: &str) -> Option<&V> {
+        self.stamped(scope, name).map(|(_, v)| v)
+    }
+
+    /// The value of a name and the time it was set, which tells it from any other.
+    pub fn stamped(&self, scope: ScopeId, name: &str) -> Option<(u32, &V)> {
         let (mut scope, mut before) = (scope, u32::MAX);
         loop {
             let s = &self.scopes[scope];
             if let Some(values) = s.names.get(name) {
-                if let Some((_, v)) = values.iter().rev().find(|(at, _)| *at <= before) {
-                    return Some(v);
+                if let Some((at, v)) = values.iter().rev().find(|(at, _)| *at <= before) {
+                    return Some((*at, v));
                 }
             }
             let (parent, at) = s.parent?;

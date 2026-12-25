@@ -554,7 +554,7 @@
    "plots": [
     [
      "#0",
-     "-0|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN"
+     "NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN"
     ]
    ],
    "drawings": [],
@@ -578,15 +578,15 @@
    "plots": [
     [
      "#0",
-     "undefined|1|1|1|1|1|1|1|1|1|1|1"
+     "101.93|1|1|1|1|1|1|1|1|1|1|1"
     ],
     [
      "#1",
-     "undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined"
+     "101.93|101.93|101.93|101.93|101.93|101.93|101.93|101.93|101.93|101.93|101.93|101.93"
     ],
     [
      "#2",
-     "NaN|-1|-1|-1|-1|-1|-1|-1|-1|-1|-1|-1"
+     "-101.93|-1|-1|-1|-1|-1|-1|-1|-1|-1|-1|-1"
     ]
    ],
    "drawings": [],
@@ -598,15 +598,15 @@
    "plots": [
     [
      "#0",
-     "NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN"
+     "3|3|3|3|3|3|3|3|3|3|3|3"
     ],
     [
      "#1",
-     "5|5|5|5|5|5|5|5|5|5|5|5"
+     "3|3|3|3|3|3|3|3|3|3|3|3"
     ],
     [
      "#2",
-     "-0|-0|-0|-0|-0|-0|-0|-0|-0|-0|-0|-0"
+     "-3|-3|-3|-3|-3|-3|-3|-3|-3|-3|-3|-3"
     ]
    ],
    "drawings": [],
@@ -618,7 +618,7 @@
    "plots": [
     [
      "#0",
-     "0|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN"
+     "NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN"
     ]
    ],
    "drawings": [],
@@ -648,7 +648,7 @@
    "plots": [
     [
      "#0",
-     "1|2|2|2|2|2|2|2|2|2|2|2"
+     "NaN|2|2|2|2|2|2|2|2|2|2|2"
     ]
    ],
    "drawings": [],
@@ -660,15 +660,15 @@
    "plots": [
     [
      "#0",
-     "0|1|1|1|1|1|1|1|1|1|1|1"
+     "NaN|1|1|1|1|1|1|1|1|1|1|1"
     ],
     [
      "#1",
-     "1|2|2|2|2|2|2|2|2|2|2|2"
+     "NaN|2|2|2|2|2|2|2|2|2|2|2"
     ],
     [
      "#2",
-     "-0|-1|-1|-1|-1|-1|-1|-1|-1|-1|-1|-1"
+     "NaN|-1|-1|-1|-1|-1|-1|-1|-1|-1|-1|-1"
     ],
     [
      "#3",
@@ -708,7 +708,7 @@
    "plots": [
     [
      "#0",
-     "0|1|1|1|1|1|1|1|1|1|1|1"
+     "NaN|1|1|1|1|1|1|1|1|1|1|1"
     ]
    ],
    "drawings": [],
@@ -720,7 +720,7 @@
    "plots": [
     [
      "#0",
-     "2|4|4|4|4|4|4|4|4|4|4|4"
+     "NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN"
     ]
    ],
    "drawings": [],
@@ -732,7 +732,7 @@
    "plots": [
     [
      "#0",
-     "0|1|1|1|1|1|1|1|1|1|1|1"
+     "NaN|1|1|1|1|1|1|1|1|1|1|1"
     ]
    ],
    "drawings": [],
@@ -3836,85 +3836,7 @@
   {
    "name": "g2 types everywhere (drawings)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\ntype T\n    line l = na\n    box b\n    array<line> ls\n    chart.point p\n    polyline pl\n    linefill f\n    label lb\n    table t\n    map<string, box> m\nvar T t = T.new(ls = array.new<line>(), m = map.new<string, box>())\nt.l := line.new(bar_index, close, bar_index, open)\nt.ls.push(t.l)\nif t.ls.size() > 3\n    t.ls.shift().delete()\nt.b := box.new(bar_index, 1, bar_index + 1, 0)\nt.m.put(str.tostring(bar_index % 3), t.b)\nt.p := chart.point.now(close)\nt.pl := polyline.new(array.from(t.p, t.p.copy()))\nt.lb := label.new(t.p, \"x\")\nt.lb.set_text(\"y\")\nt.t := table.new(position.top_left, 1, 1)\nt.f := linefill.new(t.l, t.l[1])\nu = t.copy()\nu.l.set_x1(7)\nplot(t.l.get_x1())\nplot(t.m.get(\"0\").get_left())\nplot(t.ls.size())\nplot(t.ls.get(0).get_x1())\nplot(t.p.price)\nt.p.price := 3\nplot(u.p.price)\nplot(na(t.f) ? 1 : 0)\nplot(t.b.get_top())\n",
-   "plots": [
-    [
-     "#0",
-     "7|7|7|7|7|7|7|7|7|7|7|7"
-    ],
-    [
-     "#1",
-     "0|0|0|3|3|3|6|6|6|9|9|9"
-    ],
-    [
-     "#2",
-     "1|2|3|3|3|3|3|3|3|3|3|3"
-    ],
-    [
-     "#3",
-     "7|7|7|7|7|7|7|7|7|7|7|7"
-    ],
-    [
-     "#4",
-     "99.93|99.89|99.82|99.2|99.68|99.67|98.46|97.29|95.79|97.14|97.08|96.69"
-    ],
-    [
-     "#5",
-     "3|3|3|3|3|3|3|3|3|3|3|3"
-    ],
-    [
-     "#6",
-     "0|0|0|0|0|0|0|0|0|0|0|0"
-    ],
-    [
-     "#7",
-     "1|1|1|1|1|1|1|1|1|1|1|1"
-    ]
-   ],
-   "drawings": [
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",text:\"y\",textAlign:\"center\",textColor:\"#ffffff\",x:0,xloc:\"bar_index\",y:99.93,yloc:\"price\"}",
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",text:\"y\",textAlign:\"center\",textColor:\"#ffffff\",x:1,xloc:\"bar_index\",y:99.89,yloc:\"price\"}",
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",text:\"y\",textAlign:\"center\",textColor:\"#ffffff\",x:2,xloc:\"bar_index\",y:99.82,yloc:\"price\"}",
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",text:\"y\",textAlign:\"center\",textColor:\"#ffffff\",x:3,xloc:\"bar_index\",y:99.2,yloc:\"price\"}",
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",text:\"y\",textAlign:\"center\",textColor:\"#ffffff\",x:4,xloc:\"bar_index\",y:99.68,yloc:\"price\"}",
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",text:\"y\",textAlign:\"center\",textColor:\"#ffffff\",x:5,xloc:\"bar_index\",y:99.67,yloc:\"price\"}",
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",text:\"y\",textAlign:\"center\",textColor:\"#ffffff\",x:6,xloc:\"bar_index\",y:98.46,yloc:\"price\"}",
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",text:\"y\",textAlign:\"center\",textColor:\"#ffffff\",x:7,xloc:\"bar_index\",y:97.29,yloc:\"price\"}",
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",text:\"y\",textAlign:\"center\",textColor:\"#ffffff\",x:8,xloc:\"bar_index\",y:95.79,yloc:\"price\"}",
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",text:\"y\",textAlign:\"center\",textColor:\"#ffffff\",x:9,xloc:\"bar_index\",y:97.14,yloc:\"price\"}",
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",text:\"y\",textAlign:\"center\",textColor:\"#ffffff\",x:10,xloc:\"bar_index\",y:97.08,yloc:\"price\"}",
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",text:\"y\",textAlign:\"center\",textColor:\"#ffffff\",x:11,xloc:\"bar_index\",y:96.69,yloc:\"price\"}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:7,x2:9,xloc:\"bar_index\",y1:97.14,y2:95.86}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:7,x2:10,xloc:\"bar_index\",y1:97.08,y2:97.15}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:7,x2:11,xloc:\"bar_index\",y1:96.69,y2:97.12}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:0,overlay:false,right:1,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:1,overlay:false,right:2,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:2,overlay:false,right:3,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:3,overlay:false,right:4,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:4,overlay:false,right:5,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:5,overlay:false,right:6,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:6,overlay:false,right:7,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:7,overlay:false,right:8,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:8,overlay:false,right:9,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:9,overlay:false,right:10,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:10,overlay:false,right:11,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:11,overlay:false,right:12,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "linefills {overlay:false}",
-    "linefills {overlay:false}",
-    "linefills {overlay:false}",
-    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:99.93,x:0,xloc:\"bar_index\"},{price:99.93,x:0,xloc:\"bar_index\"}]}",
-    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:99.89,x:1,xloc:\"bar_index\"},{price:99.89,x:1,xloc:\"bar_index\"}]}",
-    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:99.82,x:2,xloc:\"bar_index\"},{price:99.82,x:2,xloc:\"bar_index\"}]}",
-    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:99.2,x:3,xloc:\"bar_index\"},{price:99.2,x:3,xloc:\"bar_index\"}]}",
-    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:99.68,x:4,xloc:\"bar_index\"},{price:99.68,x:4,xloc:\"bar_index\"}]}",
-    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:99.67,x:5,xloc:\"bar_index\"},{price:99.67,x:5,xloc:\"bar_index\"}]}",
-    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:98.46,x:6,xloc:\"bar_index\"},{price:98.46,x:6,xloc:\"bar_index\"}]}",
-    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:97.29,x:7,xloc:\"bar_index\"},{price:97.29,x:7,xloc:\"bar_index\"}]}",
-    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:95.79,x:8,xloc:\"bar_index\"},{price:95.79,x:8,xloc:\"bar_index\"}]}",
-    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:97.14,x:9,xloc:\"bar_index\"},{price:97.14,x:9,xloc:\"bar_index\"}]}",
-    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:97.08,x:10,xloc:\"bar_index\"},{price:97.08,x:10,xloc:\"bar_index\"}]}",
-    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:96.69,x:11,xloc:\"bar_index\"},{price:96.69,x:11,xloc:\"bar_index\"}]}",
-    "tables {borderWidth:0,cells:[[null]],columns:1,frameWidth:0,merges:[],overlay:false,position:\"top_left\",rows:1}"
-   ],
+   "error": "第 25 行，第 26 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
@@ -4011,7 +3933,7 @@
     ],
     [
      "#1",
-     "undefined|199.78|undefined|undefined|199.36|undefined|undefined|undefined|undefined|194.28|undefined|undefined"
+     "NaN|199.78|NaN|NaN|199.36|NaN|NaN|NaN|NaN|194.28|NaN|NaN"
     ],
     [
      "#2",
@@ -4023,7 +3945,7 @@
     ],
     [
      "#4",
-     "2|6|7|9|13|14|16|18|19|23|25|26"
+     "2|5|5|6|9|9|10|11|11|14|15|15"
     ],
     [
      "#5",
@@ -4035,28 +3957,17 @@
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:0,y2:0}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:1,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:1,y2:2}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:1,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:1,y2:1}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:2,x2:2,xloc:\"bar_index\",y1:1,y2:2}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:1,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:0,y2:0}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:4,x2:4,xloc:\"bar_index\",y1:1,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:4,x2:4,xloc:\"bar_index\",y1:1,y2:2}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:4,x2:4,xloc:\"bar_index\",y1:1,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:1,y2:1}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:5,x2:5,xloc:\"bar_index\",y1:1,y2:2}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:6,x2:6,xloc:\"bar_index\",y1:1,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:0,y2:0}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:7,x2:7,xloc:\"bar_index\",y1:1,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:1,y2:1}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:8,x2:8,xloc:\"bar_index\",y1:1,y2:2}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:9,x2:9,xloc:\"bar_index\",y1:1,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:9,x2:9,xloc:\"bar_index\",y1:1,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:9,x2:9,xloc:\"bar_index\",y1:1,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:0,y2:0}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:10,x2:10,xloc:\"bar_index\",y1:1,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:1,y2:1}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:11,x2:11,xloc:\"bar_index\",y1:1,y2:2}",
     "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:0,overlay:false,right:0,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
     "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:1,overlay:false,right:1,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
     "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:0,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:2,overlay:false,right:2,textColor:\"#ffffff\",textSize:\"auto\",top:1,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
@@ -4117,7 +4028,7 @@
    "plots": [
     [
      "#0",
-     "3|3|3|3|3|3|3|3|3|3|3|3"
+     "5|5|5|5|5|5|5|5|5|5|5|5"
     ],
     [
      "#1",
@@ -4137,15 +4048,19 @@
     ],
     [
      "#5",
-     "0|0|0|0|0|0|0|0|0|0|0|0"
+     "1|1|1|1|1|1|1|1|1|1|1|1"
     ]
    ],
    "drawings": [
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:11,xloc:\"bar_index\",y1:99.93,y2:99.93}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:99.93,y2:99.93}",
+    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:99.93,y2:99.93}",
+    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:1,y2:1}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:5,xloc:\"bar_index\",y1:5,y2:5}",
     "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:99.93,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:0,overlay:false,right:0,text:\"99.93\",textColor:\"#ffffff\",textSize:\"auto\",top:99.93,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
-    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:99.93,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:0,overlay:false,right:0,text:\"99.93\",textColor:\"#ffffff\",textSize:\"auto\",top:99.93,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}"
+    "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:99.93,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:0,overlay:false,right:0,text:\"99.93\",textColor:\"#ffffff\",textSize:\"auto\",top:99.93,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
+    "linefills {overlay:false}",
+    "polylines {arrowLeft:false,arrowRight:false,closed:false,curved:false,lineColor:\"#2962ff\",lineStyle:\"solid\",lineWidth:1,overlay:false,points:[{price:1,x:0,xloc:\"bar_index\"},{price:2,x:0,xloc:\"bar_index\"}]}"
    ],
    "reads": []
   },
@@ -4155,15 +4070,16 @@
    "plots": [
     [
      "#0",
-     "3|6|9|12|15|18|21|24|27|30|33|36"
+     "4|7|10|13|16|19|22|25|28|31|34|37"
     ],
     [
      "#1",
-     "0|0|0|0|0|0|0|0|0|0|0|0"
+     "1|1|1|1|1|1|1|1|1|1|1|1"
     ]
    ],
    "drawings": [
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:1,y2:1}",
+    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:2,x2:2,xloc:\"bar_index\",y1:2,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:3,y2:3}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:4,x2:4,xloc:\"bar_index\",y1:4,y2:4}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:1,y2:1}",
@@ -5796,7 +5712,7 @@
    "plots": [
     [
      "#0",
-     "false|6|false|false|6|false|false|false|false|6|false|false"
+     "NaN|6|NaN|NaN|6|NaN|NaN|NaN|NaN|6|NaN|NaN"
     ]
    ],
    "drawings": [],
@@ -5808,7 +5724,7 @@
    "plots": [
     [
      "#0",
-     "NaN|9|NaN|NaN|9|NaN|NaN|NaN|NaN|9|NaN|NaN"
+     "2|9|2|2|9|2|2|2|2|9|2|2"
     ],
     [
      "#1",
@@ -5868,7 +5784,7 @@
     ],
     [
      "#2",
-     "false|10|false|false|10|false|false|false|false|10|false|false"
+     "NaN|10|NaN|NaN|10|NaN|NaN|NaN|NaN|10|NaN|NaN"
     ]
    ],
    "drawings": [],
@@ -5884,7 +5800,7 @@
     ],
     [
      "#1",
-     "false|99.87|false|false|99.25|false|false|false|false|95.86|false|false"
+     "NaN|99.87|NaN|NaN|99.25|NaN|NaN|NaN|NaN|95.86|NaN|NaN"
     ],
     [
      "#2",
@@ -5940,7 +5856,7 @@
    "plots": [
     [
      "#0",
-     "0|NaN|0|0|1388.2633333333333|0|0|0|0|1387.8666666666668|0|0"
+     "0|NaN|0|0|1205.1100000000001|0|0|0|0|1491.4316666666668|0|0"
     ]
    ],
    "drawings": [],
@@ -5968,7 +5884,7 @@
     ],
     [
      "#1",
-     "100.93|199.76|100.82|198.98000000000002|100.68|199.4|99.46|195.77|96.79|193|98.08|193.81"
+     "NaN|199.76|NaN|198.98000000000002|NaN|199.4|NaN|195.77|NaN|193|NaN|193.81"
     ]
    ],
    "drawings": [],
@@ -5980,7 +5896,7 @@
    "plots": [
     [
      "#0",
-     "0|1|0|0|7.6299999999999955|0|0|0|0|18.695000000000007|0|0"
+     "0|1|0|0|5.6299999999999955|0|0|0|0|14.695000000000007|0|0"
     ],
     [
      "#1",
@@ -6061,7 +5977,29 @@
   {
    "name": "n1 d (histories)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\nstateAt(series int n) => barstate.isfirst[n]\nplot(stateAt(1) ? 1 : 0)\nplot(stateAt(bar_index % 3) ? 1 : 0)\nf(series int n) => (barstate.isconfirmed[n] ? 1 : 0) + (barstate.ishistory[n] ? 1 : 0) + (barstate.isrealtime[n] ? 1 : 0) + (barstate.isnew[n] ? 1 : 0) + (barstate.islastconfirmedhistory[n] ? 1 : 0) + (barstate.islast[n] ? 1 : 0)\nplot(f(1))\nplot(f(3))\nplot(barstate.isfirst[bar_index % 2] ? 1 : 0)\n",
-   "error": "dynamic computed member access is not allowed",
+   "plots": [
+    [
+     "#0",
+     "0|1|0|0|0|0|0|0|0|0|0|0"
+    ],
+    [
+     "#1",
+     "1|1|1|0|0|0|0|0|0|0|0|0"
+    ],
+    [
+     "#2",
+     "0|3|3|3|3|3|3|3|3|3|3|3"
+    ],
+    [
+     "#3",
+     "0|0|0|3|3|3|3|3|3|3|3|3"
+    ],
+    [
+     "#4",
+     "1|1|0|0|0|0|0|0|0|0|0|0"
+    ]
+   ],
+   "drawings": [],
    "reads": []
   },
   {
@@ -6107,29 +6045,7 @@
   {
    "name": "n1 g (histories)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\ntype T\n    float a = 1\n    array<float> b\nt = T.new(close, array.from(open))\nplot(bar_index > 0 ? t[1].a : 0)\nplot(bar_index > 0 ? (t[1]).a : 0)\nplot(bar_index > 0 ? (t[1]).b.get(0) : 0)\nplot(bar_index > 0 ? t[1].b.get(0) : 0)\nplot(bar_index > 0 ? (t.a)[1] : 0)\n",
-   "plots": [
-    [
-     "#0",
-     "0|99.93|99.89|99.82|99.2|99.68|99.67|98.46|97.29|95.79|97.14|97.08"
-    ],
-    [
-     "#1",
-     "0|99.93|99.89|99.82|99.2|99.68|99.67|98.46|97.29|95.79|97.14|97.08"
-    ],
-    [
-     "#2",
-     "0|100.07|99.87|99.95|99.78|99.25|99.73|99.61|98.48|97.25|95.86|97.15"
-    ],
-    [
-     "#3",
-     "0|100.07|99.87|99.95|99.78|99.25|99.73|99.61|98.48|97.25|95.86|97.15"
-    ],
-    [
-     "#4",
-     "0|99.93|99.89|99.82|99.2|99.68|99.67|98.46|97.29|95.79|97.14|97.08"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 11 行，第 22 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
@@ -6626,7 +6542,13 @@
   {
    "name": "p2 pt5 (drawings)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\np = chart.point.now(close)\nplot(p[1].price)\n",
-   "error": "Undeclared identifier \"p\"",
+   "plots": [
+    [
+     "#0",
+     "undefined|99.93|99.89|99.82|99.2|99.68|99.67|98.46|97.29|95.79|97.14|97.08"
+    ]
+   ],
+   "drawings": [],
    "reads": []
   },
   {
@@ -6924,7 +6846,7 @@
   },
   {
    "name": "p3 c7 (drawings)",
-   "source": "//@version=6\nindicator(\"t\", overlay = true)\nf() => line.new(bar_index, close, bar_index, open)\ng() =>\n    b = box.new(bar_index, close, bar_index, open)\n    [b, line.new(1, 2, 3, 4)]\nh(line l) =>\n    l.set_x1(l.get_x1() + 1)\n    l\n[bb, ll] = g()\nk = h(ll)\nz = f()\nz.set_y2(0)\nlog.info(\"{0} {1} {2} {3}\", bb.get_top(), ll.get_x1(), k.get_x1(), z.get_y2())\nq = f()[1]\nlog.info(\"{0}\", q.get_x1())\nf()[1].delete()\nline.new(1, 2, 3, 4)[1].delete()\n",
+   "source": "//@version=6\nindicator(\"t\", overlay = true)\nf() => line.new(bar_index, close, bar_index, open)\ng() =>\n    b = box.new(bar_index, close, bar_index, open)\n    [b, line.new(1, 2, 3, 4)]\nh(line l) =>\n    l.set_x1(l.get_x1() + 1)\n    l\n[bb, ll] = g()\nk = h(ll)\nz = f()\nz.set_y2(0)\nlog.info(\"{0} {1} {2} {3}\", bb.get_top(), ll.get_x1(), k.get_x1(), z.get_y2())\nq = f()[1]\nlog.info(\"{0}\", q.get_x1())\n",
    "plots": [],
    "logs": [
     "log [2026-01-26T09:00:00.000+08:00] 99.93 2 2 0",
@@ -6988,7 +6910,6 @@
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:10,x2:10,xloc:\"bar_index\",y1:97.08,y2:97.15}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:2,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:11,x2:11,xloc:\"bar_index\",y1:96.69,y2:0}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:11,x2:11,xloc:\"bar_index\",y1:96.69,y2:97.12}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:11,x2:11,xloc:\"bar_index\",y1:96.69,y2:97.12}",
     "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:100.07,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:0,overlay:false,right:0,textColor:\"#ffffff\",textSize:\"auto\",top:99.93,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
     "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:99.87,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:1,overlay:false,right:1,textColor:\"#ffffff\",textSize:\"auto\",top:99.89,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
@@ -7154,7 +7075,7 @@
   },
   {
    "name": "p4 t3 (drawings)",
-   "source": "//@version=6\nindicator(\"t\", overlay = true)\na = label.new(bar_index, close)[1]\nlabel.new(bar_index, close)[1].delete()\nlabel.delete(label.new(bar_index, close, \"z\")[1])\nplot(na(a) ? 1 : 0)\nplot(array.size(label.all))\n",
+   "source": "//@version=6\nindicator(\"t\", overlay = true)\na = label.new(bar_index, close)[1]\nlabel.delete(label.new(bar_index, close, \"z\")[1])\nplot(na(a) ? 1 : 0)\nplot(array.size(label.all))\n",
    "plots": [
     [
      "#0",
@@ -10045,13 +9966,6 @@
    "reads": []
   },
   {
-   "name": "p6 r1 (drawings)",
-   "source": "//@version=6\nindicator(\"t\", overlay = true)\nls = array.new<line>()\nls.push(line.new(1, 2, 3, 4))\narray.get(ls, 0)[1].delete()\n",
-   "plots": [],
-   "drawings": [],
-   "reads": []
-  },
-  {
    "name": "p6 r2 (drawings)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\nls = array.new<line>()\nls.push(line.new(1, 2, 3, 4))\nls.get(0)[1].delete()\n",
    "plots": [],
@@ -10062,23 +9976,10 @@
   },
   {
    "name": "p6 r3 (drawings)",
-   "source": "//@version=6\nindicator(\"t\", overlay = true)\nl = line.new(1, 2, 3, 4)\nl.copy()[1].delete()\nl[1].delete()\nl[bar_index].set_x1(5)\nline.copy(l)[1].set_x1(3)\n",
+   "source": "//@version=6\nindicator(\"t\", overlay = true)\nl = line.new(1, 2, 3, 4)\nl[1].delete()\nl[bar_index].set_x1(5)\n",
    "plots": [],
    "drawings": [
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:3,xloc:\"bar_index\",y1:2,y2:4}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:2,y2:4}"
+    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:3,xloc:\"bar_index\",y1:2,y2:4}"
    ],
    "reads": []
   },
@@ -10143,7 +10044,7 @@
   },
   {
    "name": "p6 r7 (drawings)",
-   "source": "//@version=6\nindicator(\"t\", overlay = true)\nt = 0\nl = line.new(1, 2, 3, 4)\nfor i = 0 to 2\n    k = line.new(i, i, i, i)\n    k.set_x1(9)\n    k.delete()\n    if i == 1\n        l := k\nfor i = 0 to 2\n    line.new(i, i, i, i)[1].delete()\nq = switch\n    close > open => line.new(1, 2, 3, 4)\n    => line.new(5, 6, 7, 8)\nq.delete()\nw = for i = 0 to 1\n    line.new(i, i, i, i)\nw.delete()\nwhile line.all.size() > 3\n    line.all.first().delete()\n",
+   "source": "//@version=6\nindicator(\"t\", overlay = true)\nt = 0\nl = line.new(1, 2, 3, 4)\nfor i = 0 to 2\n    k = line.new(i, i, i, i)\n    k.set_x1(9)\n    k.delete()\n    if i == 1\n        l := k\nfor i = 0 to 2\n    line.new(i, i, i, i).delete()\nq = switch\n    close > open => line.new(1, 2, 3, 4)\n    => line.new(5, 6, 7, 8)\nq.delete()\nw = for i = 0 to 1\n    line.new(i, i, i, i)\nw.delete()\nwhile line.all.size() > 3\n    line.all.first().delete()\n",
    "plots": [],
    "drawings": [
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:0,y2:0}",
@@ -11075,7 +10976,7 @@
    "plots": [
     [
      "#0",
-     "510.65000000000003|0|1005.5|0|16.5|0|310.88|0|978.5|0|16.5|0"
+     "510.65000000000003|0|1005.5|0|NaN|0|310.88|0|978.5|0|NaN|0"
     ]
    ],
    "drawings": [],
@@ -11143,16 +11044,16 @@
     ]
    ],
    "logs": [
-    "log [2026-01-28T09:00:00.000+08:00] null",
-    "log [2026-01-29T09:00:00.000+08:00] anull",
+    "log [2026-01-28T09:00:00.000+08:00] ",
+    "log [2026-01-29T09:00:00.000+08:00] a",
     "log [2026-01-30T09:00:00.000+08:00] abc",
-    "log [2026-02-03T09:00:00.000+08:00] null",
-    "log [2026-02-04T09:00:00.000+08:00] anull",
-    "log [2026-02-05T09:00:00.000+08:00] null",
-    "log [2026-02-06T09:00:00.000+08:00] null",
+    "log [2026-02-03T09:00:00.000+08:00] ",
+    "log [2026-02-04T09:00:00.000+08:00] a",
+    "log [2026-02-05T09:00:00.000+08:00] ",
+    "log [2026-02-06T09:00:00.000+08:00] ",
     "log [2026-02-09T09:00:00.000+08:00] aabc",
-    "log [2026-02-10T09:00:00.000+08:00] null",
-    "log [2026-02-11T09:00:00.000+08:00] null"
+    "log [2026-02-10T09:00:00.000+08:00] ",
+    "log [2026-02-11T09:00:00.000+08:00] "
    ],
    "drawings": [],
    "reads": []
@@ -11227,7 +11128,7 @@
    "plots": [
     [
      "#0",
-     "510.65000000000003|4|1005.5|4|16.5|4|310.88|4|978.5|4|16.5|4"
+     "510.65000000000003|4|1005.5|4|NaN|4|310.88|4|978.5|4|NaN|4"
     ]
    ],
    "drawings": [],
@@ -11239,7 +11140,7 @@
    "plots": [
     [
      "#0",
-     "false|false|102.07|101.82|200.95|101.78|101.67|101.73|101.61|196.79000000000002|99.25|97.86"
+     "NaN|NaN|102.07|101.82|200.95|101.78|101.67|101.73|101.61|196.79000000000002|99.25|97.86"
     ]
    ],
    "drawings": [],
@@ -11251,7 +11152,7 @@
    "plots": [
     [
      "#0",
-     "false|false|100.95|100.2|100.25|100.73|99.46|99.48|98.25|98.14|98.15|98.12"
+     "NaN|NaN|100.95|100.2|100.25|100.73|99.46|99.48|98.25|98.14|98.15|98.12"
     ]
    ],
    "drawings": [],
@@ -11263,7 +11164,7 @@
    "plots": [
     [
      "#0",
-     "false|false|8|8|8|8|8|8|8|8|8|8"
+     "NaN|NaN|8|8|8|8|8|8|8|8|8|8"
     ]
    ],
    "drawings": [],
@@ -11351,7 +11252,7 @@
    "plots": [
     [
      "#0",
-     "510.65000000000003|4|1005.5|4|16.5|4|310.88|4|978.5|4|16.5|4"
+     "510.65000000000003|4|1005.5|4|NaN|4|310.88|4|978.5|4|NaN|4"
     ]
    ],
    "drawings": [],
@@ -11411,7 +11312,7 @@
    "plots": [
     [
      "#0",
-     "undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined"
+     "NaN|100.93|102.79|100.82|102.46|100.68|102.52|99.46|100.74|96.79|99.4|98.08"
     ]
    ],
    "drawings": [],
@@ -13543,7 +13444,13 @@
   {
    "name": "w4 iife local na (collections in fields)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\ntype I\n    array<float> v\nu = array.from(I.new())\nt = switch\n    close > 0 =>\n        x = u.get(0)\n        x.v.push(3)\n        x.v.size()\n    => 0\nplot(t)\n",
-   "error": "Cannot read properties of undefined (reading 'push')",
+   "plots": [
+    [
+     "#0",
+     "undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined|undefined"
+    ]
+   ],
+   "drawings": [],
    "reads": []
   },
   {
@@ -14282,18 +14189,7 @@
     ]
    ],
    "drawings": [
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:1,xloc:\"bar_index\",y1:1,y2:3}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:2,xloc:\"bar_index\",y1:1,y2:3}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:2,x2:3,xloc:\"bar_index\",y1:1,y2:3}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:4,xloc:\"bar_index\",y1:1,y2:3}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:4,x2:5,xloc:\"bar_index\",y1:1,y2:3}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:5,x2:6,xloc:\"bar_index\",y1:1,y2:3}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:6,x2:7,xloc:\"bar_index\",y1:1,y2:3}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:7,x2:8,xloc:\"bar_index\",y1:1,y2:3}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:8,x2:9,xloc:\"bar_index\",y1:1,y2:3}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:9,x2:10,xloc:\"bar_index\",y1:1,y2:3}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:10,x2:11,xloc:\"bar_index\",y1:1,y2:3}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:11,x2:12,xloc:\"bar_index\",y1:1,y2:3}"
+    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:1,xloc:\"bar_index\",y1:1,y2:3}"
    ],
    "reads": []
   },
@@ -14335,22 +14231,11 @@
     ],
     [
      "#1",
-     "1|2|3|4|5|6|7|8|9|10|11|12"
+     "1|1|1|1|1|1|1|1|1|1|1|1"
     ]
    ],
    "drawings": [
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:2,x2:2,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:4,x2:4,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:5,x2:5,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:6,x2:6,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:7,x2:7,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:8,x2:8,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:9,x2:9,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:10,x2:10,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:11,x2:11,xloc:\"bar_index\",y1:7,y2:8}"
+    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:7,y2:8}"
    ],
    "reads": []
   },
@@ -14364,22 +14249,11 @@
     ],
     [
      "#1",
-     "1|2|3|4|5|6|7|8|9|10|11|12"
+     "1|1|1|1|1|1|1|1|1|1|1|1"
     ]
    ],
    "drawings": [
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:2,x2:2,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:4,x2:4,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:5,x2:5,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:6,x2:6,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:7,x2:7,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:8,x2:8,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:9,x2:9,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:10,x2:10,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:11,x2:11,xloc:\"bar_index\",y1:7,y2:8}"
+    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:7,y2:8}"
    ],
    "reads": []
   },
@@ -14482,7 +14356,17 @@
   {
    "name": "y1 a (loops assigned, past fields)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\ntype Q\n    array<float> v\n    matrix<float> x\nvar s = 0.0\nq = Q.new()\nif bar_index > 0\n    s += nz(q[1].x.rows(), 5)\n    s += nz(q[1].v.size(), 5)\n    s += q[1].v.size()\n    s += math.max(q[1].v.size(), 2)\n    s += na(q[1].v) ? 1 : 2\nplot(s)\nplot(bar_index > 0 ? nz(q[1].v.size(), 5) : 2)\n",
-   "error": "Undeclared identifier \"q\"",
+   "plots": [
+    [
+     "#0",
+     "0|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN"
+    ],
+    [
+     "#1",
+     "2|5|5|5|5|5|5|5|5|5|5|5"
+    ]
+   ],
+   "drawings": [],
    "reads": []
   },
   {
@@ -14590,25 +14474,37 @@
   {
    "name": "y2 na (loops assigned, past fields)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\ntype Q\n    array<float> v\n    matrix<float> x\n    float z\n    label l\nvar s = 0.0\nq = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)\na = array.new<float>()\nif bar_index > 0\n    s += na(q[1].v) ? 1 : 2\nplot(s)\n",
-   "error": "Undeclared identifier \"q\"",
+   "plots": [
+    [
+     "#0",
+     "0|2|4|6|8|10|12|14|16|18|20|22"
+    ]
+   ],
+   "drawings": [],
    "reads": []
   },
   {
    "name": "y2 na-top (loops assigned, past fields)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\ntype Q\n    array<float> v\n    matrix<float> x\n    float z\n    label l\nvar s = 0.0\nq = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)\na = array.new<float>()\nif bar_index < 0\n    s := 1\ns2 = na(q[1].v) ? 1 : 2\nplot(s2)\n",
-   "error": "Undeclared identifier \"q\"",
+   "error": "Error on bar 0: Cannot access the 'Q.v' field of an undefined object. The object is 'na'.",
    "reads": []
   },
   {
    "name": "y2 nzfield (loops assigned, past fields)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\ntype Q\n    array<float> v\n    matrix<float> x\n    float z\n    label l\nvar s = 0.0\nq = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)\na = array.new<float>()\nif bar_index > 0\n    s += nz(q[1].z)\nplot(s)\n",
-   "error": "Undeclared identifier \"q\"",
+   "plots": [
+    [
+     "#0",
+     "0|99.93|199.82|299.64|398.84|498.52|598.1899999999999|696.65|793.9399999999999|889.7299999999999|986.8699999999999|1083.9499999999998"
+    ]
+   ],
+   "drawings": [],
    "reads": []
   },
   {
    "name": "y2 nzfield-top (loops assigned, past fields)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\ntype Q\n    array<float> v\n    matrix<float> x\n    float z\n    label l\nvar s = 0.0\nq = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)\na = array.new<float>()\nif bar_index < 0\n    s := 1\ns2 = nz(q[1].z)\nplot(s2)\n",
-   "error": "Undeclared identifier \"q\"",
+   "error": "Error on bar 0: Cannot access the 'Q.z' field of an undefined object. The object is 'na'.",
    "reads": []
   },
   {
@@ -14632,13 +14528,19 @@
   {
    "name": "y2 maxfieldop (loops assigned, past fields)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\ntype Q\n    array<float> v\n    matrix<float> x\n    float z\n    label l\nvar s = 0.0\nq = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)\na = array.new<float>()\nif bar_index > 0\n    s += math.max(q[1].z + 1, 2)\nplot(s)\n",
-   "error": "Undeclared identifier \"q\"",
+   "plots": [
+    [
+     "#0",
+     "0|100.93|201.82|302.64|402.84|503.52|604.1899999999999|703.65|801.9399999999999|898.7299999999999|996.8699999999999|1094.9499999999998"
+    ]
+   ],
+   "drawings": [],
    "reads": []
   },
   {
    "name": "y2 maxfieldop-top (loops assigned, past fields)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\ntype Q\n    array<float> v\n    matrix<float> x\n    float z\n    label l\nvar s = 0.0\nq = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)\na = array.new<float>()\nif bar_index < 0\n    s := 1\ns2 = math.max(q[1].z + 1, 2)\nplot(s2)\n",
-   "error": "Undeclared identifier \"q\"",
+   "error": "Error on bar 0: Cannot access the 'Q.z' field of an undefined object. The object is 'na'.",
    "reads": []
   },
   {
@@ -14843,13 +14745,19 @@
   {
    "name": "y2 not (loops assigned, past fields)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\ntype Q\n    array<float> v\n    matrix<float> x\n    float z\n    label l\nvar s = 0.0\nq = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)\na = array.new<float>()\nif bar_index > 0\n    s += (not na(q[1].v) and q[1].v.size() > 0) ? 1 : 2\nplot(s)\n",
-   "error": "Undeclared identifier \"q\"",
+   "plots": [
+    [
+     "#0",
+     "0|1|2|3|4|5|6|7|8|9|10|11"
+    ]
+   ],
+   "drawings": [],
    "reads": []
   },
   {
    "name": "y2 not-top (loops assigned, past fields)",
    "source": "//@version=6\nindicator(\"t\", overlay = true)\ntype Q\n    array<float> v\n    matrix<float> x\n    float z\n    label l\nvar s = 0.0\nq = Q.new(array.from(1.0, 2), matrix.new<float>(2, 2, 1), close)\na = array.new<float>()\nif bar_index < 0\n    s := 1\ns2 = (not na(q[1].v) and q[1].v.size() > 0) ? 1 : 2\nplot(s2)\n",
-   "error": "Undeclared identifier \"q\"",
+   "error": "Error on bar 0: Cannot access the 'Q.v' field of an undefined object. The object is 'na'.",
    "reads": []
   },
   {
@@ -14948,7 +14856,7 @@
    "plots": [
     [
      "#0",
-     "99.93|99.89|99.82|99.2|99.68|99.67|98.46|97.29|95.79|97.14|97.08|96.69"
+     "NaN|NaN|99.93|99.89|99.82|99.2|99.68|99.67|98.46|97.29|95.79|97.14"
     ]
    ],
    "drawings": [],
@@ -14984,7 +14892,7 @@
    "plots": [
     [
      "#0",
-     "100.93|100.89|100.82|100.2|100.68|100.67|99.46|98.29|96.79|98.14|98.08|97.69"
+     "NaN|NaN|100.93|100.89|100.82|100.2|100.68|100.67|99.46|98.29|96.79|98.14"
     ]
    ],
    "drawings": [],
@@ -14996,7 +14904,7 @@
    "plots": [
     [
      "#0",
-     "199.86|199.78|199.64|198.4|199.36|199.34|196.92|194.58|191.58|194.28|194.16|193.38"
+     "NaN|NaN|199.86|199.78|199.64|198.4|199.36|199.34|196.92|194.58|191.58|194.28"
     ]
    ],
    "drawings": [],
@@ -15008,7 +14916,7 @@
    "plots": [
     [
      "#0",
-     "200.86|200.78|200.64|199.4|200.36|200.34|197.92|195.58|192.58|195.28|195.16|194.38"
+     "NaN|NaN|200.86|200.78|200.64|199.4|200.36|200.34|197.92|195.58|192.58|195.28"
     ]
    ],
    "drawings": [],
@@ -15044,7 +14952,7 @@
    "plots": [
     [
      "#0",
-     "399.72|399.64|399.28|398.03999999999996|398.72|398.70000000000005|393.84|391.5|383.16|385.86|388.32|387.53999999999996"
+     "NaN|NaN|399.5|399.41999999999996|399|397.76|396.28|396.26|388.5|386.16|385.74|388.44"
     ]
    ],
    "drawings": [],
@@ -15056,7 +14964,7 @@
    "plots": [
     [
      "#0",
-     "399.72|399.64|399.28|398.03999999999996|398.72|398.70000000000005|393.84|391.5|383.16|385.86|388.32|387.53999999999996"
+     "NaN|NaN|399.5|399.41999999999996|399|397.76|396.28|396.26|388.5|386.16|385.74|388.44"
     ]
    ],
    "drawings": [],
@@ -15092,7 +15000,7 @@
    "plots": [
     [
      "#0",
-     "NaN|400.68|400.335|399.65999999999997|399.79|399.71000000000004|395.59999999999997|393.82|385.95500000000004|385.97|388.675|388.92999999999995"
+     "NaN|400.72|400.335|400.28|399.79|399.72|395.59999999999997|394.98999999999995|385.95500000000004|384.62000000000006|388.675|389.32"
     ]
    ],
    "drawings": [],
@@ -15171,7 +15079,7 @@
    "plots": [
     [
      "#0",
-     "NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN"
+     "NaN|NaN|NaN|99.93|99.89|99.82|99.2|99.68|99.67|98.46|97.29|95.79"
     ]
    ],
    "drawings": [],
@@ -15377,7 +15285,7 @@
    "plots": [
     [
      "#0",
-     "10102|20205|30307|40409|50512|60614|70716|80818|90920|101023|111125|121227"
+     "10103|20205|30306|40407|50509|60610|70711|80812|90913|101015|111116|121217"
     ]
    ],
    "drawings": [
@@ -15393,32 +15301,22 @@
     "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",textAlign:\"center\",textColor:\"#ffffff\",x:9,xloc:\"bar_index\",y:1,yloc:\"price\"}",
     "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",textAlign:\"center\",textColor:\"#ffffff\",x:10,xloc:\"bar_index\",y:1,yloc:\"price\"}",
     "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",textAlign:\"center\",textColor:\"#ffffff\",x:11,xloc:\"bar_index\",y:1,yloc:\"price\"}",
+    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:1,y2:2}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:7,y2:8}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:0,x2:0,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:7,y2:8}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:7,y2:8}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:1,x2:1,xloc:\"bar_index\",y1:3,y2:4}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:2,x2:2,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:2,x2:2,xloc:\"bar_index\",y1:7,y2:8}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:3,x2:3,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:4,x2:4,xloc:\"bar_index\",y1:7,y2:8}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:4,x2:4,xloc:\"bar_index\",y1:7,y2:8}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:4,x2:4,xloc:\"bar_index\",y1:3,y2:4}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:5,x2:5,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:5,x2:5,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:6,x2:6,xloc:\"bar_index\",y1:7,y2:8}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:6,x2:6,xloc:\"bar_index\",y1:7,y2:8}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:7,x2:7,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:7,x2:7,xloc:\"bar_index\",y1:7,y2:8}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:8,x2:8,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:8,x2:8,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:9,x2:9,xloc:\"bar_index\",y1:7,y2:8}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:9,x2:9,xloc:\"bar_index\",y1:7,y2:8}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:9,x2:9,xloc:\"bar_index\",y1:3,y2:4}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:10,x2:10,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:10,x2:10,xloc:\"bar_index\",y1:7,y2:8}",
-    "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:11,x2:11,xloc:\"bar_index\",y1:7,y2:8}",
     "lines {arrowLeft:false,arrowRight:false,extend:\"none\",invisible:false,overlay:false,style:\"solid\",width:1,x1:11,x2:11,xloc:\"bar_index\",y1:7,y2:8}",
     "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:1,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:0,overlay:false,right:1,textColor:\"#ffffff\",textSize:\"auto\",top:2,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",
     "boxes {bgColor:\"#2962ff\",bold:false,borderColor:\"#2962ff\",borderStyle:\"solid\",borderWidth:1,bottom:1,extend:\"none\",fontFamily:\"default\",hAlign:\"center\",italic:false,left:1,overlay:false,right:2,textColor:\"#ffffff\",textSize:\"auto\",top:2,vAlign:\"center\",wrap:false,xloc:\"bar_index\"}",

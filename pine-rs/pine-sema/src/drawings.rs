@@ -304,8 +304,7 @@ fn point_function(name: &str) -> Option<Function> {
     })
 }
 
-/// A method that also gets its source line (`md`), with which it finds no
-/// names among its arguments any more: what it stores is their object.
+/// The setters of a box that say where in the source they are called.
 fn gets_frame(method: &str) -> bool {
     matches!(
         method,
@@ -334,22 +333,6 @@ pub(crate) fn draws(name: &str) -> bool {
         Some(_) => matches!(method, "new" | "copy" | "delete") || method.starts_with("set_"),
         None => false,
     }
-}
-
-/// The functions a `var` initialiser wraps in a thunk (`FACTORY_METHODS`).
-pub(crate) fn is_factory(name: &str) -> bool {
-    matches!(
-        name,
-        "label.new"
-            | "label.copy"
-            | "line.new"
-            | "line.copy"
-            | "box.new"
-            | "box.copy"
-            | "linefill.new"
-            | "polyline.new"
-            | "table.new"
-    )
 }
 
 /// The drawing of a type.
@@ -402,9 +385,6 @@ impl Lowering {
                 None => return Ok(None),
             },
         };
-        if cx.header {
-            return Err(unsupported(format!("{name}() in a loop header"), e.pos));
-        }
         let passing = hoisted.then_some(ArgParam::Plain);
         let (names, values) = self.bound(name, &function, args, cx, passing, 0, e.pos)?;
         let site = self.site(name, String::new(), names, e.pos.line);
@@ -418,39 +398,6 @@ impl Lowering {
             true => (Expr::Temp(self.temp(call, node_id(e))), ty),
             false => (call, ty),
         }))
-    }
-
-    /// `var l = line.new(…)`: the call for the thunk, its arguments hoisted.
-    pub(crate) fn drawing_thunk(
-        &mut self,
-        init: &ast::Expr,
-        name: &str,
-        args: &[ast::Arg],
-    ) -> Result<Lowered, CompileError> {
-        let (space, method) = name.split_once('.').expect("a factory");
-        let kind = Drawing::from_name(space).expect("a factory");
-        let function = function(kind, method).expect("a factory");
-        let passing = Some(ArgParam::Plain);
-        self.in_thunk = name == "linefill.new";
-        let bound = self.bound(name, &function, args, Cx::STATEMENT, passing, 0, init.pos);
-        self.in_thunk = false;
-        let (names, values) = bound?;
-        let values = values
-            .into_iter()
-            .map(|v| match v {
-                Expr::Const(_) | Expr::Temp(_) => v,
-                // `linefill.new(line.new(…), …)`: called when it is.
-                Expr::Call { site, .. } if is_factory(&self.sites[site as usize].name) => v,
-                v => Expr::Temp(self.temp(v, node_id(init))),
-            })
-            .collect();
-        let site = self.site(name, String::new(), names, init.pos.line);
-        let call = Expr::Call {
-            f: function.f,
-            site,
-            args: values,
-        };
-        Ok((call, Ty::Drawing(kind)))
     }
 
     /// The arguments of a call: of a constructor bound at run time as written,
@@ -471,21 +418,11 @@ impl Lowering {
     ) -> Result<(Vec<&'static str>, Vec<Expr>), CompileError> {
         let method = name.rsplit('.').next().unwrap_or("");
         let named = args.iter().position(|a| a.name.is_some());
-        if function.names != Names::Placed {
-            self.no_lost_local(args)?;
-        }
         if let Some(first) = named {
             if let Some(a) = args[first..].iter().find(|a| a.name.is_none()) {
                 return Err(unsupported(
                     format!("a positional argument of {name}() after a named one"),
                     a.start,
-                ));
-            }
-            // The functions of `box` get their source line too.
-            if gets_frame(method) && (skip > 0 || name.starts_with("box.")) {
-                return Err(unsupported(
-                    format!("named arguments of {name}() of this form"),
-                    args[first].start,
                 ));
             }
         }
@@ -547,11 +484,6 @@ impl Lowering {
                 None => self.bound_value(&a.value, cx, passing)?,
             };
             let (param, kind) = params[places[i]];
-            // A place on the chart is the number of the object, not a width.
-            let ty = match function.names {
-                Names::AtRunTime if crate::strategy::PLACES.contains(&param) => ty.counted(),
-                _ => ty,
-            };
             if !kind.takes(ty, &a.value) {
                 return Err(unsupported(
                     format!("{name}({param}=) of a {} value", ty.name()),
@@ -584,7 +516,7 @@ impl Lowering {
         if values.windows(2).any(|w| w[0].0 > w[1].0) {
             // Evaluated as written, then taken by name.
             let seen = values.iter().filter(|(_, v)| self.keeps_place(v)).count();
-            if seen > 1 && (passing.is_none() || cx.lazy) {
+            if seen > 1 && cx.lazy {
                 return Err(unsupported(
                     format!("named arguments of {name}() in this order"),
                     pos,
@@ -614,14 +546,6 @@ impl Lowering {
         cx: Cx,
         passing: Option<ArgParam>,
     ) -> Result<Lowered, CompileError> {
-        if self.in_thunk {
-            self.in_thunk = false;
-            let made = self.factory_thunk(value);
-            self.in_thunk = true;
-            if let Some(made) = made? {
-                return Ok(made);
-            }
-        }
         let written = crate::reassoc::reassociate(value);
         match passing {
             Some(passing) => {
@@ -629,10 +553,7 @@ impl Lowering {
                 let (v, ty) = self.ordered_argument(&written, cx, passing)?;
                 Ok((self.placed(v, value, cx, before), ty))
             }
-            None => {
-                self.no_bare_series(value)?;
-                self.expr(&written, cx)
-            }
+            None => self.expr(&written, cx),
         }
     }
 
@@ -676,10 +597,14 @@ impl Lowering {
             ExprKind::Member {
                 object: owner,
                 property: field,
+                ..
             } => drawing(self.udts.field(self.udt_of(owner)?, field)?.1),
             ExprKind::Index { object, .. } => self.drawing_of(object),
             ExprKind::Call { callee, args, .. } => {
-                if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
+                if let ExprKind::Member {
+                    object, property, ..
+                } = &callee.pinets_node().kind
+                {
                     if let Some(kind) = self.element_of(object, property) {
                         return Some(kind);
                     }
@@ -713,12 +638,12 @@ impl Lowering {
         };
         let ty = match &xs.pinets_node().kind {
             ExprKind::Ident { name, .. } => self.lookup(name)?.ty(),
-            ExprKind::Member { object, property } => {
-                match callee_name(xs).and_then(|n| self.all_of(&n)) {
-                    Some(kind) => Ty::Array(Elem::Drawing(kind)),
-                    None => self.udts.field(self.udt_of(object)?, property)?.1,
-                }
-            }
+            ExprKind::Member {
+                object, property, ..
+            } => match callee_name(xs).and_then(|n| self.all_of(&n)) {
+                Some(kind) => Ty::Array(Elem::Drawing(kind)),
+                None => self.udts.field(self.udt_of(object)?, property)?.1,
+            },
             _ => return None,
         };
         let element = |m: &str| matches!(m, "get" | "first" | "last" | "pop" | "shift" | "remove");
@@ -772,7 +697,17 @@ impl Lowering {
         let Some(kind) = self.drawing_of(object) else {
             return Ok(None);
         };
-        let receiver = self.drawing_receiver(object, cx)?;
+        // `line.new(…)[1].delete()`: a syntax error on TradingView, the drawing just made
+        // in JavaScript (§4 T181).
+        if let ExprKind::Index { object: made, .. } = &object.pinets_node().kind {
+            if let ExprKind::Call { callee, .. } = &made.pinets_node().kind {
+                let space = space_of(callee).filter(|s| !self.hides(s) && !space_is_all(callee));
+                if space.is_some() {
+                    return Err(unsupported("the history of this drawing here", pos));
+                }
+            }
+        }
+        let receiver = self.expr(object, cx)?.0;
         self.method_of(receiver, kind, object, method, args, cx, pos)
             .map(Some)
     }
@@ -807,30 +742,6 @@ impl Lowering {
         }
     }
 
-    /// The receiver of a method. The history of a hoisted call
-    /// (`line.new(…)[1].delete()`) is `$.get(temp, 1)` of the drawing itself:
-    /// the one just made.
-    fn drawing_receiver(&mut self, x: &ast::Expr, cx: Cx) -> Result<Expr, CompileError> {
-        if let ExprKind::Index { object, index } = &x.pinets_node().kind {
-            if let ExprKind::Call { callee, .. } = &object.pinets_node().kind {
-                let hoisted = !matches!(callee.pinets_node().kind, ExprKind::Ident { .. })
-                    && space_of(callee).is_some_and(|s| !self.hides(&s))
-                    && !space_is_all(callee);
-                if hoisted {
-                    if cx.lazy || !matches!(index.pinets_node().kind, ExprKind::Number { .. }) {
-                        return Err(unsupported("the history of this drawing here", x.pos));
-                    }
-                    return Ok(self.expr(object, cx)?.0);
-                }
-            }
-        }
-        // `q[1].l.get_x()` is one even in a `param` (§4 T97 is of fields).
-        let bare = std::mem::replace(&mut self.bare_fields, false);
-        let receiver = self.expr(x, cx);
-        self.bare_fields = bare;
-        Ok(receiver?.0)
-    }
-
     /// The call of a method on a receiver lowered already.
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn method_of(
@@ -852,13 +763,9 @@ impl Lowering {
         let Some(function) = function(kind, method).filter(|_| method != "new") else {
             return refused(format!("{method}() on a {}", kind.name()));
         };
-        if cx.header {
-            return refused(format!("{method}() in a loop header"));
-        }
         let receiver = self.checked_receiver(receiver, object, method, cx, pos)?;
         let name = format!("{}.{method}", kind.name());
-        let bound = self.in_a_return(|me| me.bound(&name, &function, args, cx, None, 1, pos));
-        let (names, mut values) = bound?;
+        let (names, mut values) = self.bound(&name, &function, args, cx, None, 1, pos)?;
         values.insert(0, receiver);
         let id = pine_draw::drawing::METHOD.to_string();
         let site = self.site(&name, id, names, pos.line);
@@ -876,7 +783,10 @@ impl Lowering {
         let ExprKind::Call { callee, .. } = &e.pinets_node().kind else {
             return false;
         };
-        let ExprKind::Member { object, property } = &callee.pinets_node().kind else {
+        let ExprKind::Member {
+            object, property, ..
+        } = &callee.pinets_node().kind
+        else {
             return false;
         };
         let space = match &object.pinets_node().kind {

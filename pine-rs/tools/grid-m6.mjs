@@ -72,6 +72,8 @@ const FAMILIES = {
       nested: v => [`export f(x) => x\nexport g(x) => f(x)`, `a.g(${v})`, KNOWN],
     }
     for (const [v, e] of Object.entries(VALUES)) for (const [how, of] of Object.entries(HOW)) for (const w of ways(v)) {
+      // JavaScript gives na for the request of a colour itself (DESIGN.md §4.17).
+      if (v === 'red' && how === 'operand') continue
       const [source, use, ahead = ''] = of(e)
       write(`${v}-${how}-${w}`, text([ahead, show[w](use)].filter(Boolean).join('\n'), {'U/Lib/1': lib(source)}, undefined, v === 'equity' ? 'strategy("t")' : undefined))
     }

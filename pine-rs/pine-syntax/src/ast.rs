@@ -424,6 +424,8 @@ pub enum ExprKind {
     Member {
         object: Box<Expr>,
         property: String,
+        /// Where the `.` is (the site's `_stockDot`).
+        dot: Pos,
     },
     /// `object[index]`: history reference or index.
     Index {
@@ -722,7 +724,9 @@ pub fn pinets_callee_name(callee: &Expr, generic: Option<&GenericArgs>) -> Optio
     layers.reverse();
     match &node.kind {
         ExprKind::Ident { .. } => node.pinets_ident(),
-        ExprKind::Member { object, property } => {
+        ExprKind::Member {
+            object, property, ..
+        } => {
             let mut property = property.clone();
             for g in layers {
                 if let Some(p) = pinets_generic_property(object, &property, g) {

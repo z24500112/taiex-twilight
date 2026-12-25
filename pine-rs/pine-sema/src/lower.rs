@@ -7,14 +7,10 @@
 //! [`CompileError::Unsupported`], so the host can leave the script to the
 //! JavaScript engine.
 //!
-//! Storage follows the generated JavaScript (DESIGN.md §1.3): a declaration
-//! at the top level or in a statement block (`if`, `for`, `while`, `once`,
-//! the arms of a `switch` statement without discriminant) is a series slot;
-//! one inside an IIFE (the arms of a switch used as a value, an
-//! if-expression with statements outside a declaration, a loop used as a
-//! value) is a JavaScript `let` without history; the arms of a `switch`
-//! statement with a discriminant are an IIFE whose declarations are slots of
-//! the enclosing block, shared by name.
+//! Every declaration is a series slot, at the top level and in any block
+//! (DESIGN.md §1.3); a parameter and a loop's counter or element are locals.
+//! Blocks with a value have been written out as statements before
+//! (`blocks.rs`, DESIGN.md §1.10.1).
 
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
@@ -191,26 +187,21 @@ pub(crate) struct Cx {
     /// A `while` condition: `<`, `<=`, `>`, `>=` are the native JavaScript
     /// operators, in the arguments of its calls too (§4 T3).
     pub native: bool,
-    /// The header of a loop: evaluated on every turn, nothing hoisted.
-    pub header: bool,
 }
 
 impl Cx {
     pub const STATEMENT: Cx = Cx {
         lazy: false,
         native: false,
-        header: false,
     };
     /// The bounds and the step of a `for`.
     pub const BOUND: Cx = Cx {
         lazy: true,
         native: false,
-        header: true,
     };
     pub const WHILE: Cx = Cx {
         lazy: true,
         native: true,
-        header: true,
     };
 
     pub fn lazy(self) -> Cx {
@@ -218,35 +209,12 @@ impl Cx {
     }
 }
 
-/// Where the declarations of a scope are stored.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(crate) enum Storage {
-    /// Series slots of their own (`$.let.if2_x`).
-    Slot,
-    /// The arms of a `switch` statement with a discriminant: slots of the
-    /// enclosing block, by name (`$.let.glb1_t` from any arm).
-    ArmSlot,
-    /// The body of a `for … in` statement: slots of the enclosing block, by
-    /// name (the transformer opens no scope for it, §4 T171).
-    Shared,
-    /// JavaScript `let`s (inside an IIFE).
-    Local,
-    /// Not supported (blocks nested in a switch statement's arms).
-    Refuse,
-}
-
 #[derive(Clone)]
 pub(crate) struct Scope {
-    pub storage: Storage,
     pub names: HashMap<String, Binding>,
-    /// The slots declared by the arms of switch statements in this storage
-    /// scope, by name.
-    pub arm_slots: HashMap<String, u32>,
     pub serial: u32,
     /// PineTS's scope prefix (`glb`, `if`, `for`, ...), for slot names.
     pub prefix: &'static str,
-    /// The slot of the `__result` an assigned loop value registered here.
-    pub loop_result: Option<u32>,
 }
 
 #[derive(Clone, Debug)]
@@ -266,9 +234,6 @@ pub(crate) enum Binding {
         key: String,
         /// A loop counter (not assignable).
         counter: bool,
-        /// Declared inside an IIFE (a switch or if value, a loop value):
-        /// named in a history offset it is `$.get($.let.x, 0)`, `undefined`.
-        iife: bool,
     },
 }
 
@@ -282,28 +247,6 @@ impl Binding {
 
 /// A lowered expression and its static type.
 pub(crate) type Lowered = (Expr, Ty);
-
-/// A value in a statement position (an initialiser, an assignment, an
-/// IIFE's `return`): it may be a JavaScript IIFE, and in a `return` a bare
-/// built-in series stays the series object itself (`return close`).
-pub(crate) struct Valued {
-    pub expr: Expr,
-    pub ty: Ty,
-    /// The value may be a raw built-in `Series` object (only `$.init` and
-    /// `$.initVar` turn it into its value; anywhere else the JavaScript
-    /// engine stores or computes with the object itself).
-    pub raw: bool,
-}
-
-impl Valued {
-    pub fn plain((expr, ty): Lowered) -> Valued {
-        Valued {
-            expr,
-            ty,
-            raw: false,
-        }
-    }
-}
 
 pub struct Lowering {
     /// What the checks found out about the script (`front`).
@@ -321,12 +264,6 @@ pub struct Lowering {
     pub(crate) temps: u32,
     pub(crate) locals: u32,
     pub(crate) local_names: Vec<Rc<str>>,
-    /// The JavaScript locals that hold a price series itself (`let a = close`),
-    /// and which; `None`: one that may hold a number as well (`c ? close : 5`,
-    /// or assigned later). Read, they are the current value.
-    pub(crate) series_locals: HashMap<u32, Option<BuiltinSeries>>,
-    /// The names that `:=` may give a price series as it is.
-    pub(crate) assigned_series: HashSet<String>,
     pub(crate) parameter_names: Vec<(u32, Rc<str>)>,
     plots: usize,
     /// Built-in variables of `ta` written as arguments inside blocks of the
@@ -338,8 +275,8 @@ pub struct Lowering {
     pub(crate) body_hoists: Vec<Step>,
     pub(crate) body_nesting: u32,
     /// How many [`Lowering::nested`] statements the current one is in: the
-    /// `if` of an `else if` and an IIFE's statements open no scope, and yet
-    /// what they hoist to the script body goes ahead of the whole statement
+    /// `if` of an `else if` opens no scope, and yet what it hoists to the
+    /// script body goes ahead of the whole statement
     /// (R39).
     pub(crate) nesting: u32,
     /// The same inside function bodies: hoisted ahead of the function's
@@ -380,7 +317,7 @@ pub struct Lowering {
     pub(crate) loop_test: bool,
     /// The variables that the loop of that condition writes.
     pub(crate) loop_writes: HashSet<String>,
-    /// Inside a loop body (not crossing an IIFE): `break`/`continue` allowed.
+    /// Inside a loop body: `break`/`continue` allowed.
     pub(crate) in_loop: bool,
     /// Element types of the tuple literals of the tuple declaration being
     /// lowered (`Some` while one is).
@@ -389,43 +326,6 @@ pub struct Lowering {
     pub(crate) once_count: u32,
     /// Tuple declaration temporaries so far (`glb1_temp_N`).
     pub(crate) tuple_temps: u32,
-    /// The first error of the sandbox that validates the generated
-    /// JavaScript (`Undeclared identifier "x"`, `dynamic computed member
-    /// access is not allowed`): raised when the script is compiled, after
-    /// the constant checks, not by `prepare`.
-    pub(crate) sandbox: Option<String>,
-    /// Inside the arms of switch statements with a discriminant.
-    pub(crate) statement_arms: u32,
-    /// Inside an if/switch/while condition.
-    pub(crate) in_test: u32,
-    /// Lowering the offset of a history read that is not an argument: an
-    /// IIFE's local named there is `$.get($.let.x, 0)` (`undefined`).
-    pub(crate) in_offset: bool,
-    /// Inside the expression of a `$.param`/`math.param` record (a call's
-    /// argument below its root, a history record `(e)[n]`), where the
-    /// transformer leaves names unwrapped in a nested history offset
-    /// (§4 T60, T72).
-    pub(crate) in_param: u32,
-    /// The same where the fields of a history stay bare too: not under an
-    /// argument that is a `?:` as a whole (§4 T97).
-    pub(crate) bare_fields: bool,
-    /// Inside the expression of a hoisted (not lazy) `param` record: the
-    /// user calls in its lazy operands are not walked twice (§4 T84).
-    pub(crate) in_hoisted_param: u32,
-    /// Lowering the arms of a switch statement whose discarded values keep
-    /// the names of a history record bare (§4 T83).
-    pub(crate) bare_records: bool,
-    /// The switch statements (by address) whose arms keep their names
-    /// (§4 T83: nested directly in a function's top-level switch).
-    pub(crate) exempt_switches: HashSet<usize>,
-    /// Lowering the arms of a switch statement with a discriminant at a
-    /// function's top level (or directly in an arm of one): their returned
-    /// values are transformed twice, like the function's own `return`
-    /// (§4 T84, T126).
-    pub(crate) discard_twice: bool,
-    /// In a switch's arm: the `if` ending it returns from its branches,
-    /// each `else if` in a block of its own.
-    pub(crate) arm_tail: bool,
     /// User functions (`func.rs`): the declarations by name, their
     /// specialisations, the lowered functions and the one being lowered.
     pub(crate) funcs: crate::func::Functions,
@@ -437,14 +337,6 @@ pub struct Lowering {
     pub(crate) static_arrays: HashMap<String, &'static str>,
     /// The names the transformer marks as objects (`udt.rs`).
     pub(crate) js_objects: HashSet<String>,
-    /// The `var` slots set to `undefined` every bar (§4 T66).
-    pub(crate) destroyed_slots: HashSet<u32>,
-    /// Lowering the arguments of `T.new(...)` in a function's own `return`
-    /// (§4 T84).
-    pub(crate) new_args_twice: bool,
-    /// Within the receiver of a method ([`Lowering::method_receiver`]).
-    pub(crate) in_receiver: bool,
-
     /// The `array.from` calls written `array.__from_int` (by position).
     pub(crate) from_int: HashSet<ast::Pos>,
     /// The int slots of the `request.security_lower_tf()` calls (by position).
@@ -465,9 +357,6 @@ pub struct Lowering {
     pub(crate) made: Vec<HashMap<String, crate::request::Made>>,
     /// The next call is a statement of its own.
     bare_call: bool,
-    /// The next call is run once, by a `var` initialiser: the drawings made in
-    /// its arguments are thunks in it ([`Self::factory_thunk`]).
-    pub(crate) in_thunk: bool,
     /// An argument that may fail (or be seen) is lowered but still stands in
     /// its call, which the JavaScript engine has already evaluated in a
     /// record of its own (`const pN = math.param($.call(f, …))`): the slice
@@ -490,9 +379,6 @@ impl Lowering {
             frames_on,
             static_arrays: HashMap::new(),
             js_objects: HashSet::new(),
-            destroyed_slots: HashSet::new(),
-            new_args_twice: false,
-            in_receiver: false,
 
             from_int: HashSet::new(),
             int_intrabars: HashMap::new(),
@@ -503,7 +389,6 @@ impl Lowering {
             in_operands: 0,
             made: vec![HashMap::new()],
             bare_call: false,
-            in_thunk: false,
             loose: false,
             scopes: Vec::new(),
             scope_serial: 0,
@@ -514,8 +399,6 @@ impl Lowering {
             temps: 0,
             locals: 0,
             local_names: Vec::new(),
-            series_locals: HashMap::new(),
-            assigned_series: HashSet::new(),
             parameter_names: Vec::new(),
             plots: 0,
             main_hoists: Vec::new(),
@@ -545,17 +428,6 @@ impl Lowering {
             tuple_types: None,
             once_count: 0,
             tuple_temps: 0,
-            sandbox: None,
-            in_offset: false,
-            in_param: 0,
-            bare_fields: false,
-            in_hoisted_param: 0,
-            bare_records: false,
-            exempt_switches: HashSet::new(),
-            discard_twice: false,
-            arm_tail: false,
-            statement_arms: 0,
-            in_test: 0,
             funcs: crate::func::Functions::default(),
         }
     }
@@ -565,20 +437,9 @@ impl Lowering {
     pub fn run(
         mut self,
         stmts: &[ast::Stmt],
-    ) -> (
-        Result<Program, CompileError>,
-        HashMap<String, Ty>,
-        Option<String>,
-    ) {
+    ) -> (Result<Program, CompileError>, HashMap<String, Ty>) {
         let result = self.program(stmts);
-        (result, self.learnt, self.sandbox)
-    }
-
-    /// Records a sandbox error (the first one wins).
-    pub(crate) fn sandbox_error(&mut self, message: impl Into<String>) {
-        if self.sandbox.is_none() {
-            self.sandbox = Some(message.into());
-        }
+        (result, self.learnt)
     }
 
     fn program(&mut self, stmts: &[ast::Stmt]) -> Result<Program, CompileError> {
@@ -591,14 +452,7 @@ impl Lowering {
         self.js_objects = crate::udt::js_object_names(stmts);
         (self.from_int, self.int_intrabars) = crate::collections::from_int_sites(stmts);
         crate::walk::statements(stmts, &mut |s| collect_assigned(s, &mut self.assigned));
-        self.assigned_series = assigned_series(stmts);
-        if let Some(name) = var_conflict(stmts, &mut Vec::new()) {
-            return Err(unsupported(
-                format!("a var named like \"{}\" of the block around it", name.text),
-                name.pos,
-            ));
-        }
-        self.push_scope(Storage::Slot, "glb");
+        self.push_scope("glb");
         let mut body = Body::default();
         for (stmt, place) in stmts.iter().zip(1..) {
             let from = body.stmts.len();
@@ -618,9 +472,7 @@ impl Lowering {
                 body.stmts[index].prelude = steps;
             }
         }
-        if self.sandbox.is_none() {
-            self.probe_uncalled()?;
-        }
+        self.probe_uncalled()?;
         // Without `indicator()` the script runs, but no model comes out
         // (`declarationExecuted`; the host reports '腳本沒有輸出').
         let declared = self.decl.is_some();
@@ -659,38 +511,13 @@ impl Lowering {
     // -----------------------------------------------------------------
     // Scopes, slots, locals.
 
-    pub(crate) fn push_scope(&mut self, storage: Storage, prefix: &'static str) {
+    pub(crate) fn push_scope(&mut self, prefix: &'static str) {
         self.scope_serial += 1;
         self.scopes.push(Scope {
-            storage,
             names: HashMap::new(),
-            arm_slots: HashMap::new(),
             serial: self.scope_serial,
             prefix,
-            loop_result: None,
         });
-    }
-
-    /// The current scope's `__result` (§4 T144).
-    pub(crate) fn loop_result_slot(&mut self) -> u32 {
-        if let Some(slot) = self.scope().loop_result {
-            return slot;
-        }
-        let name = format!("{}{}___result", self.scope().prefix, self.scope().serial);
-        let slot = self.new_slot(name, SlotKind::Let);
-        self.scopes.last_mut().expect("a scope").loop_result = Some(slot);
-        slot
-    }
-
-    /// The storage of a block nested in the current scope.
-    pub(crate) fn nested_storage(&self) -> Storage {
-        // Blocks nested in a switch statement's arm get slots of their own
-        // (`$.let.if2_t`), like any statement block.
-        match self.scope().storage {
-            Storage::Slot | Storage::ArmSlot | Storage::Shared => Storage::Slot,
-            Storage::Local => Storage::Local,
-            Storage::Refuse => Storage::Refuse,
-        }
     }
 
     pub(crate) fn scope(&self) -> &Scope {
@@ -766,73 +593,48 @@ impl Lowering {
             .insert(name.to_string(), binding);
     }
 
-    /// A new name in the current scope: not a built-in, not declared in this
-    /// scope yet.
-    pub(crate) fn check_new_name(&self, name: &str, pos: Pos) -> Result<(), CompileError> {
+    /// The name of a loop's counter or element, in a scope of its own.
+    pub(crate) fn check_loop_name(&self, name: &str, pos: Pos) -> Result<(), CompileError> {
         if is_reserved(name) {
             return Err(unsupported(
                 format!("declaring the built-in name \"{name}\""),
                 pos,
             ));
         }
+        Ok(())
+    }
+
+    /// A new name in the current scope: not a built-in, not declared in this
+    /// scope yet.
+    pub(crate) fn check_new_name(&self, name: &str, pos: Pos) -> Result<(), CompileError> {
+        self.check_loop_name(name, pos)?;
         if self.scope().names.contains_key(name) {
             return Err(unsupported(format!("redeclaring \"{name}\""), pos));
         }
         Ok(())
     }
 
-    /// The slot a declaration in the current scope uses: its own, or, in a
-    /// switch statement's arm, the enclosing block's slot of that name.
+    /// Gives a variable the type of what it was assigned.
+    fn retype(&mut self, name: &str, to: Ty) {
+        let binding = self
+            .scopes
+            .iter_mut()
+            .rev()
+            .find_map(|s| s.names.get_mut(name));
+        if let Some(Binding::Slot { ty, .. } | Binding::Local { ty, .. }) = binding {
+            *ty = to;
+        }
+    }
+
+    /// The slot of a declaration in the current scope.
     pub(crate) fn declaration_slot(
         &mut self,
         name: &ast::Name,
         kind: SlotKind,
     ) -> Result<u32, CompileError> {
-        match self.scope().storage {
-            Storage::Slot => {
-                // A `for … in` body or a switch's arm ahead of it has made
-                // the slot of this name.
-                let key = format!("{}:{}", kind == SlotKind::Var, name.text);
-                if let Some(&slot) = self.scope().arm_slots.get(&key) {
-                    return Ok(slot);
-                }
-                let s = self.scope();
-                let slot_name = format!("{}{}_{}", s.prefix, s.serial, name.pinets_name());
-                Ok(self.new_slot(slot_name, kind))
-            }
-            Storage::ArmSlot | Storage::Shared => {
-                // A name of a `for … in` body stays declared after it.
-                if self.scope().storage == Storage::Shared && self.lookup(&name.text).is_some() {
-                    return Err(unsupported(
-                        format!("a for…in body redeclaring \"{}\"", name.text),
-                        name.pos,
-                    ));
-                }
-                // The storage scope: the nearest enclosing slot scope.
-                let index = self
-                    .scopes
-                    .iter()
-                    .rposition(|s| s.storage == Storage::Slot)
-                    .expect("a slot scope");
-                if self.scopes[index].names.contains_key(&name.text) {
-                    return Err(unsupported(
-                        format!("a switch arm redeclaring \"{}\"", name.text),
-                        name.pos,
-                    ));
-                }
-                // `$.let.x` and `$.var.x` are different containers.
-                let key = format!("{}:{}", kind == SlotKind::Var, name.text);
-                if let Some(&slot) = self.scopes[index].arm_slots.get(&key) {
-                    return Ok(slot);
-                }
-                let s = &self.scopes[index];
-                let slot_name = format!("{}{}_{}", s.prefix, s.serial, name.pinets_name());
-                let slot = self.new_slot(slot_name, kind);
-                self.scopes[index].arm_slots.insert(key, slot);
-                Ok(slot)
-            }
-            Storage::Local | Storage::Refuse => unreachable!("not a slot scope"),
-        }
+        let s = self.scope();
+        let slot_name = format!("{}{}_{}", s.prefix, s.serial, name.pinets_name());
+        Ok(self.new_slot(slot_name, kind))
     }
 
     // -----------------------------------------------------------------
@@ -913,7 +715,7 @@ impl Lowering {
                 }
                 Ok(())
             }
-            AstStmt::Type(t) => self.type_declaration(t, stmt),
+            AstStmt::Type(t) => self.type_declaration(t, stmt, body),
             AstStmt::Enum(e) => self.enum_declaration(e, stmt, body),
             AstStmt::ForIn(f) => {
                 let kind = self.for_in_statement(f)?;
@@ -931,7 +733,7 @@ impl Lowering {
             std::mem::take(&mut self.prelude)
         };
         // A script-body statement takes the built-in variables of `ta`
-        // hoisted out of its blocks, IIFEs and lazy operands (§4 T113).
+        // hoisted out of its blocks and lazy operands (§4 T113).
         if self.scopes.len() == 1 && self.nesting == 0 && self.funcs.current.is_none() {
             prelude.append(&mut self.main_hoists);
         }
@@ -1011,12 +813,6 @@ impl Lowering {
                 pinets_var: false,
             };
         }
-        if mentions(&init, name) {
-            return Err(unsupported(
-                format!("a declaration of \"{name}\" reading an outer \"{name}\""),
-                d.name.pos,
-            ));
-        }
         // Declared `string`, or undeclared with a string (or colour) literal.
         let string = match &d.ty {
             Some(t) => is_string_type(t),
@@ -1025,29 +821,7 @@ impl Lowering {
                 ExprKind::String { .. } | ExprKind::Color { .. }
             ),
         };
-        // The code generator records it, except for a declaration it
-        // writes as an `if` statement (an if-expression with statements,
-        // the carry-if rewrite).
-        let iife_if = matches!(&init.pinets_node().kind, ExprKind::If(x) if needs_iife(x));
-        if !iife_if && self.carry_if(d, &init, declared).is_none() {
-            self.string_vars.insert(name.clone(), string);
-        }
-        let storage = self.scope().storage;
-        if storage == Storage::Refuse {
-            return Err(unsupported(
-                "a declaration in a block of a switch statement's arm",
-                d.name.pos,
-            ));
-        }
-        if storage == Storage::Local {
-            if d.mode != DeclMode::Plain {
-                return Err(unsupported(
-                    format!("{} inside a switch, if or loop value", d.mode.pinets_kind()),
-                    d.name.pos,
-                ));
-            }
-            return self.local_declaration(d, declared, string, &init, line, body);
-        }
+        self.string_vars.insert(name.clone(), string);
         let key = self.binding_key(name);
         match d.mode {
             DeclMode::Plain => {
@@ -1058,100 +832,19 @@ impl Lowering {
                     self.finish(StmtKind::Init { slot, value }, line, body);
                     return self.declare_slot(name, slot, ty, declared, key, d.name.pos);
                 }
-                if let Some(ty) = self.carry_if(d, &init, declared) {
-                    // `var x = na` (`false` for a bool) and `if c ⏎ x := v`.
-                    let slot = self.declaration_slot(&d.name, SlotKind::Var)?;
-                    let fallback = if ty == Ty::Bool {
-                        Value::Bool(false)
-                    } else {
-                        Value::NA
-                    };
-                    self.finish(
-                        StmtKind::InitVar {
-                            slot,
-                            value: Expr::Const(fallback),
-                        },
-                        line,
-                        body,
-                    );
-                    let ExprKind::If(ifx) = &init.pinets_node().kind else {
-                        unreachable!()
-                    };
-                    let ty = self.widened(&key, ty);
-                    self.learnt.insert(key.clone(), ty);
-                    self.carry_if_statement(ifx, slot, line, body)?;
-                    self.bind(
-                        name,
-                        Binding::Slot {
-                            slot,
-                            ty,
-                            declared,
-                            key,
-                        },
-                    );
-                    return Ok(());
-                }
                 let slot = self.declaration_slot(&d.name, SlotKind::Let)?;
-                let ty = if let ExprKind::If(ifx) = &init.pinets_node().kind {
-                    if needs_iife(ifx) {
-                        // `x = NaN; if (c) {…; x = v} else {…}` (§1.10).
-                        self.finish(
-                            StmtKind::Init {
-                                slot,
-                                value: Expr::Const(Value::NA),
-                            },
-                            line,
-                            body,
-                        );
-                        self.if_assign(ifx, init.pos, slot, line, body)?
-                    } else {
-                        self.init_value(&init, slot, string, line, body)?
-                    }
-                } else {
-                    self.init_value(&init, slot, string, line, body)?
-                };
+                let ty = self.init_value(&init, slot, string, line, body)?;
                 self.declare_slot(name, slot, ty, declared, key, d.name.pos)
             }
             DeclMode::Var | DeclMode::Varip => {
                 let slot = self.declaration_slot(&d.name, SlotKind::Var)?;
                 self.slots[slot as usize].varip |= d.mode == DeclMode::Varip;
-                // `var lb = label.new(...)`: a thunk run once (§4 T21).
-                if let Some((value, ty)) = self.factory_thunk(&init)? {
-                    self.finish(StmtKind::InitVarThunk { slot, value }, line, body);
-                    return self.declare_slot(name, slot, ty, declared, key, d.name.pos);
-                }
-                let node = init.pinets_node();
-                let ty = match &node.kind {
-                    ExprKind::If(ifx) if needs_iife(ifx) => {
-                        // `$.var.x = undefined` then assignments that do
-                        // nothing (the slot is not a series).
-                        self.destroyed_slots.insert(slot);
-                        self.finish(StmtKind::Destroy { slot }, line, body);
-                        self.if_assign(ifx, init.pos, slot, line, body)?
-                    }
-                    ExprKind::ForRange(_) | ExprKind::While(_) | ExprKind::ForIn(_) => {
-                        let v = self.loop_value(node, crate::control::LoopUse::Var)?;
-                        self.finish(
-                            StmtKind::InitVarLoop {
-                                slot,
-                                value: v.expr,
-                            },
-                            line,
-                            body,
-                        );
-                        v.ty
-                    }
-                    _ => {
-                        let (value, ty) = if string && is_na(&init) {
-                            (Expr::Const(Value::str("")), Ty::Na)
-                        } else {
-                            let v = self.value(&init, Cx::STATEMENT, false)?;
-                            (v.expr, v.ty)
-                        };
-                        self.finish(StmtKind::InitVar { slot, value }, line, body);
-                        ty
-                    }
+                let (value, ty) = if string && is_na(&init) {
+                    (Expr::Const(Value::str("")), Ty::Na)
+                } else {
+                    self.expr(&init, Cx::STATEMENT)?
                 };
+                self.finish(StmtKind::InitVar { slot, value }, line, body);
                 self.declare_slot(name, slot, ty, declared, key, d.name.pos)
             }
         }
@@ -1168,64 +861,11 @@ impl Lowering {
     ) -> Result<Ty, CompileError> {
         let (value, ty) = if string && is_na(init) {
             (Expr::Const(Value::str("")), Ty::Na)
-        } else if let Some(literal) = self.indexed_literal(init)? {
-            literal
         } else {
-            let v = self.value(init, Cx::STATEMENT, false)?;
-            // `$.init` turns a raw series into its value.
-            (v.expr, v.ty)
+            self.expr(init, Cx::STATEMENT)?
         };
         self.finish(StmtKind::Init { slot, value }, line, body);
         Ok(ty)
-    }
-
-    /// A declaration's value `(literal)[k]` with a literal `k` is written
-    /// `$.init(x, literal, k)`: the literal itself (`init` ignores `k` for a
-    /// non-array).
-    fn indexed_literal(&mut self, init: &ast::Expr) -> Result<Option<Lowered>, CompileError> {
-        let ExprKind::Index { object, index } = &init.pinets_node().kind else {
-            return Ok(None);
-        };
-        // In a function the capture of a session's flag is made but `$.init`
-        // still takes the flag itself.
-        let flag = callee_name(object.pinets_node())
-            .filter(|n| n.starts_with("session.is") && self.funcs.current.is_some())
-            .filter(|_| self.namespace_value(object.pinets_node()));
-        if let Some(name) = flag {
-            if literal_offset(index, 5000).is_none() {
-                return Err(unsupported(
-                    "a computed history offset on a literal",
-                    index.pos,
-                ));
-            }
-            if !crate::func::literal_zero(index) {
-                let env = self.environment(&name);
-                self.capture(Capture::Flag(env));
-            }
-            return Ok(Some(self.expr(object, Cx::STATEMENT)?));
-        }
-        let literal = matches!(
-            object.pinets_node().kind,
-            ExprKind::Number { .. }
-                | ExprKind::Bool(_)
-                | ExprKind::String { .. }
-                | ExprKind::Color { .. }
-                | ExprKind::Index { .. }
-        ) || {
-            // `$.init(x, syminfo.mintick, 1)`; a flag is a record.
-            let node = object.pinets_node();
-            matches!(node.kind, ExprKind::Member { .. })
-                && self.namespace_value(node)
-                && callee_name(node).is_some_and(|n| {
-                    // So is `$.init(x, barstate.isnew, 1)` in a function (§4 T242).
-                    let state = n.starts_with("barstate.") && self.funcs.current.is_some();
-                    state || pine_std::environment::ty(&n).is_some() && !n.starts_with("session.")
-                })
-        };
-        if !literal || literal_offset(index, 5000).is_none() {
-            return Ok(None);
-        }
-        Ok(Some(self.expr(object, Cx::STATEMENT)?))
     }
 
     fn declare_slot(
@@ -1262,86 +902,6 @@ impl Lowering {
             },
         );
         Ok(())
-    }
-
-    /// `let x = value` inside an IIFE.
-    fn local_declaration(
-        &mut self,
-        d: &ast::Declarator,
-        declared: Option<Ty>,
-        string: bool,
-        init: &ast::Expr,
-        line: u32,
-        body: &mut Body,
-    ) -> Result<(), CompileError> {
-        let node = init.pinets_node();
-        let name = &d.name.text;
-        let mut held = match self.raw_branches(node) {
-            true if self.assigned.contains(name) => Some(None),
-            true => Some(self.held_series(node)),
-            false => self.assigned_series.contains(name).then_some(None),
-        };
-        let block = matches!(
-            node.kind,
-            ExprKind::If(_) | ExprKind::Switch(_) | ExprKind::ForRange(_) | ExprKind::While(_)
-        );
-        let (value, ty) = if string && is_na(init) {
-            (Expr::Const(Value::str("")), Ty::Na)
-        } else if block {
-            let v = self.value(init, Cx::STATEMENT, false)?;
-            if v.raw {
-                held = Some(None);
-            }
-            (v.expr, v.ty)
-        } else {
-            self.expr(init, Cx::STATEMENT)?
-        };
-        let local = self.new_local(&d.name.text);
-        if let Some(series) = held {
-            self.series_locals.insert(local, series);
-        }
-        self.finish(StmtKind::SetLocal { local, value }, line, body);
-        let key = self.binding_key(&d.name.text);
-        if let Some(declared) = declared {
-            if !assignable(declared, ty) {
-                return Err(unsupported(
-                    format!("a {} value declared {}", ty.name(), declared.name()),
-                    d.name.pos,
-                ));
-            }
-        }
-        let ty = declared.map_or(ty, |d| kept(d, ty));
-        let ty = self.widened(&key, ty);
-        self.learnt.insert(key.clone(), ty);
-        self.bind(
-            &d.name.text,
-            Binding::Local {
-                local,
-                ty,
-                declared,
-                key,
-                counter: false,
-                iife: true,
-            },
-        );
-        Ok(())
-    }
-
-    /// The carry-if rewrite (§4 T5, `web/src/pine-booleans.ts:570-631`): a
-    /// plain declaration whose value is an else-less if-expression of single
-    /// expressions, of type int, float or bool, with some `x[k]` (literal
-    /// `k > 0`) after it. Returns the binding's type when it applies.
-    fn carry_if(&self, d: &ast::Declarator, init: &ast::Expr, declared: Option<Ty>) -> Option<Ty> {
-        let js = match self.front.carry_if.get(&d.name.pos)?.as_str() {
-            "int" => Ty::Int,
-            "bool" => Ty::Bool,
-            _ => Ty::Float,
-        };
-        let ExprKind::If(ifx) = &init.pinets_node().kind else {
-            return None;
-        };
-        let value = single_value(&ifx.then)?;
-        Some(declared.or_else(|| self.static_type(value)).unwrap_or(js))
     }
 
     /// A literal `na` branch the type checker writes `""` (§4 T4, T45).
@@ -1483,17 +1043,11 @@ impl Lowering {
         pos: Pos,
     ) -> Result<StmtKind, CompileError> {
         let ExprKind::Ident { name, .. } = &assign.target.kind else {
-            if let ExprKind::Member { object, property } = &assign.target.pinets_node().kind {
+            if let ExprKind::Member {
+                object, property, ..
+            } = &assign.target.pinets_node().kind
+            {
                 return self.field_assignment(assign, object, property);
-            }
-            // `q[1] := v`: bare JavaScript too (§4 T143; not `+=`, and
-            // `q[0] := v` assigns `q`).
-            let current = matches!(&assign.target.pinets_node().kind,
-                ExprKind::Index { index, .. } if crate::func::literal_zero(index));
-            if assign.op == AssignOp::Reassign && !current {
-                if let Some(message) = self.bare_error(&assign.target)? {
-                    self.sandbox_error(message);
-                }
             }
             return Err(unsupported(
                 "assigning to a field or element",
@@ -1522,32 +1076,11 @@ impl Lowering {
         }
         let value = reassociate(&assign.value);
         let string = self.string_vars.get(name).copied().unwrap_or(false);
-        let looped = matches!(
-            value.pinets_node().kind,
-            ExprKind::ForRange(_) | ExprKind::While(_) | ExprKind::ForIn(_)
-        );
-        if looped && self.scope().storage == Storage::Shared {
-            return Err(unsupported(
-                "assigning the value of a loop in a for…in body",
-                assign.value.pos,
-            ));
-        }
         let rhs = if assign.op == AssignOp::Reassign && string && is_na(&value) {
-            Valued::plain((Expr::Const(Value::str("")), Ty::Na))
-        } else if looped && self.scope().storage == Storage::Slot {
-            self.loop_value(value.pinets_node(), crate::control::LoopUse::Assigned)?
+            (Expr::Const(Value::str("")), Ty::Na)
         } else {
-            self.value(&value, Cx::STATEMENT, false)?
+            self.expr(&value, Cx::STATEMENT)?
         };
-        if rhs.raw {
-            return Err(unsupported(
-                "assigning a built-in series returned by a switch, if or loop",
-                assign.value.pos,
-            ));
-        }
-        if assign.op != AssignOp::Reassign || matches!(binding, Binding::Slot { .. }) {
-            self.no_bare_series(&value)?;
-        }
         let (current, current_ty, declared) = match &binding {
             Binding::Slot {
                 slot, ty, declared, ..
@@ -1569,19 +1102,11 @@ impl Lowering {
                 if *counter {
                     return Err(unsupported("assigning a loop counter", assign.target.pos));
                 }
-                // `x += close` is a string of the object; the other operators
-                // take its number.
-                if assign.op == AssignOp::Add && self.raw_branches(&value) {
-                    return Err(unsupported(
-                        "assigning a built-in series to a local",
-                        assign.value.pos,
-                    ));
-                }
                 (Expr::Local(*local), *ty, *declared)
             }
         };
         let (value, ty) = match assign.op {
-            AssignOp::Reassign => (rhs.expr, rhs.ty),
+            AssignOp::Reassign => (rhs.0, rhs.1),
             op => {
                 let bin = match op {
                     AssignOp::Add => BinOp::Add,
@@ -1592,13 +1117,13 @@ impl Lowering {
                     AssignOp::Mod => BinOp::Rem,
                     _ => unreachable!(),
                 };
-                object_operand(current_ty, rhs.ty, pos)?;
-                let ty = arithmetic_type(bin, current_ty, rhs.ty);
+                object_operand(current_ty, rhs.1, pos)?;
+                let ty = arithmetic_type(bin, current_ty, rhs.1);
                 (
                     Expr::Binary {
                         op: bin,
                         left: Box::new(current),
-                        right: Box::new(rhs.expr),
+                        right: Box::new(rhs.0),
                     },
                     ty,
                 )
@@ -1624,7 +1149,12 @@ impl Lowering {
             None => ty,
         };
         let before = self.learnt.get(&key).copied().unwrap_or(current_ty);
-        self.learnt.insert(key, before.join(ty));
+        let learnt = before.join(ty);
+        // `x = na`, then what a branch gives: the rest of the script sees its type.
+        if current_ty == Ty::Na && declared.is_none() && learnt != Ty::Na {
+            self.retype(name, learnt);
+        }
+        self.learnt.insert(key, learnt);
         Ok(match binding {
             Binding::Slot { slot, .. } => StmtKind::Set { slot, value },
             Binding::Local { local, .. } => StmtKind::SetLocal { local, value },
@@ -1677,14 +1207,6 @@ impl Lowering {
         }
         let node = e.pinets_node();
         match &node.kind {
-            ExprKind::Switch(sw) if sw.discriminant.is_none() => {
-                return self.switch_statement_chain(sw, line, body);
-            }
-            ExprKind::Switch(sw) => {
-                let v = self.switch_value(sw, node.pos, true)?;
-                self.finish(StmtKind::Expr(v.expr), line, body);
-                return Ok(());
-            }
             ExprKind::If(_) | ExprKind::ForRange(_) | ExprKind::While(_) | ExprKind::ForIn(_) => {
                 return Err(unsupported("this statement form", e.pos));
             }
@@ -1803,7 +1325,6 @@ impl Lowering {
             found |= match e {
                 Expr::CallUser { .. }
                 | Expr::Method { .. }
-                | Expr::Block(_)
                 | Expr::New { .. }
                 | Expr::CopyObject(_)
                 | Expr::Data { .. }
@@ -2084,115 +1605,6 @@ impl Lowering {
     // -----------------------------------------------------------------
     // Expressions.
 
-    /// A value in a statement position: an if-expression, a switch or a loop
-    /// may be an IIFE here. `tail`: the value an IIFE returns, where a bare
-    /// built-in series is the series object itself.
-    pub(crate) fn value(
-        &mut self,
-        e: &ast::Expr,
-        cx: Cx,
-        tail: bool,
-    ) -> Result<Valued, CompileError> {
-        let node = e.pinets_node();
-        if (tail || cx.lazy) && self.tuple_types.is_some() {
-            if let Some((expr, types)) = self.returned_tuple_call(node, cx)? {
-                self.tuple_types.as_mut().expect("a tuple").push(types);
-                return Ok(Valued::plain((expr, Ty::Unknown)));
-            }
-        }
-        match &node.kind {
-            ExprKind::If(ifx) => self.if_value(ifx, node.pos, cx, tail),
-            ExprKind::Switch(sw) => self.switch_value(sw, node.pos, false),
-            ExprKind::ForRange(_) | ExprKind::While(_) | ExprKind::ForIn(_) => {
-                self.loop_value(node, crate::control::LoopUse::Value)
-            }
-            ExprKind::Ident { name, .. }
-                if tail && !self.funcs.unwrapped && self.lookup(name).is_none() =>
-            {
-                match BuiltinSeries::from_name(name) {
-                    // `$.get(time.__value, 0)`: a number, as elsewhere.
-                    Some(series) if series.is_helper() => {
-                        Ok(Valued::plain(self.identifier(name, node.pos)?))
-                    }
-                    Some(series) => Ok(Valued {
-                        expr: Expr::Series {
-                            series,
-                            offset: Offset::Const(0.0),
-                        },
-                        ty: if series.is_int() { Ty::Int } else { Ty::Float },
-                        raw: true,
-                    }),
-                    None => Ok(Valued::plain(self.expr(&reassociate(e), cx)?)),
-                }
-            }
-            _ => {
-                let raw = tail && self.raw_branches(node);
-                let (expr, ty) = self.expr(&reassociate(e), cx)?;
-                Ok(Valued { expr, ty, raw })
-            }
-        }
-    }
-
-    /// Whether a value written where the generated JavaScript leaves names
-    /// unwrapped (an IIFE's `return`, a `let` initialiser) may be a bare
-    /// built-in series: itself, or a branch of a `?:`. `time` and its like are
-    /// read there (`$.get(time.__value, 0)`).
-    pub(crate) fn raw_branches(&self, e: &ast::Expr) -> bool {
-        if self.funcs.unwrapped {
-            return false;
-        }
-        match &e.pinets_node().kind {
-            ExprKind::Ident { name, .. } if self.lookup(name).is_some() => {
-                self.held_by(name).is_some()
-            }
-            ExprKind::Ident { name, .. } if self.lookup(name).is_none() => {
-                BuiltinSeries::from_name(name).is_some_and(|s| !s.is_helper())
-            }
-            ExprKind::Ternary {
-                then, otherwise, ..
-            } => self.raw_branches(then) | self.raw_branches(otherwise),
-            _ => false,
-        }
-    }
-
-    /// What a JavaScript local holds: a price series ([`Self::series_locals`]).
-    pub(crate) fn held_by(&self, name: &str) -> Option<Option<BuiltinSeries>> {
-        match self.lookup(name)? {
-            Binding::Local { local, .. } => self.series_locals.get(local).copied(),
-            Binding::Slot { .. } => None,
-        }
-    }
-
-    /// The series a bare name stands for.
-    fn held_series(&self, e: &ast::Expr) -> Option<BuiltinSeries> {
-        let ExprKind::Ident { name, .. } = &e.pinets_node().kind else {
-            return None;
-        };
-        match self.held_by(name) {
-            Some(series) => series,
-            None => BuiltinSeries::from_name(name),
-        }
-    }
-
-    /// Refuses a local that holds a price series where the generated text has
-    /// its bare name (`o := a`, `xs.push(a)`, `switch a`): what is stored or
-    /// compared there is the series object.
-    pub(crate) fn no_bare_series(&self, e: &ast::Expr) -> Result<(), CompileError> {
-        match &e.pinets_node().kind {
-            ExprKind::Ident { name, .. } if self.held_by(name).is_some() => Err(unsupported(
-                format!("\"{name}\", a built-in series in a local, as it is"),
-                e.pos,
-            )),
-            ExprKind::Ternary {
-                then, otherwise, ..
-            } => {
-                self.no_bare_series(then)?;
-                self.no_bare_series(otherwise)
-            }
-            _ => Ok(()),
-        }
-    }
-
     /// An expression, with its static type.
     pub(crate) fn expr(&mut self, e: &ast::Expr, cx: Cx) -> Result<Lowered, CompileError> {
         let e = e.pinets_node();
@@ -2237,8 +1649,8 @@ impl Lowering {
                             return Err(unsupported("an operator on a display value", e.pos));
                         }
                         let out = match ty {
-                            Ty::Int | Ty::Trades | Ty::TradesOrInt => Ty::Int,
-                            Ty::TradesOrFloat | Ty::Float | Ty::Na | Ty::Bool => Ty::Float,
+                            Ty::Int => Ty::Int,
+                            Ty::Float | Ty::Na | Ty::Bool => Ty::Float,
                             _ => Ty::Unknown,
                         };
                         let op = if *op == UnaryOp::Neg {
@@ -2269,8 +1681,8 @@ impl Lowering {
                         test.pos,
                     ));
                 }
-                let (mut a, ta) = self.branch_value(then, cx)?;
-                let (mut b, tb) = self.branch_value(otherwise, cx)?;
+                let (mut a, ta) = self.expr(then, cx.lazy())?;
+                let (mut b, tb) = self.expr(otherwise, cx.lazy())?;
                 let ty = ta.join(tb);
                 // A string `?:` writes a literal `na` branch as `""`
                 // (`pine-booleans.ts:670-676`, DESIGN.md §4 T4), as the type
@@ -2292,10 +1704,6 @@ impl Lowering {
             }
             ExprKind::Call { callee, args, .. } => self.call(e, callee, args, cx)?,
             ExprKind::Index { object, index } => self.index(object, index, e.pos, cx, None)?,
-            ExprKind::If(ifx) if !needs_iife(ifx) => {
-                let v = self.if_value(ifx, e.pos, cx, false)?;
-                (v.expr, v.ty)
-            }
             ExprKind::If(_) | ExprKind::Switch(_) => {
                 return Err(unsupported(
                     "an if/switch with statements inside an expression",
@@ -2313,12 +1721,9 @@ impl Lowering {
                 let mut values = Vec::with_capacity(items.len());
                 let mut tys = Vec::with_capacity(items.len());
                 for item in items {
-                    let v = self.value(item, cx, true)?;
-                    if matches!(v.expr, Expr::Block(_)) {
-                        return Err(unsupported("an if/switch inside a tuple", item.pos));
-                    }
-                    values.push(v.expr);
-                    tys.push(v.ty);
+                    let (value, ty) = self.expr(&reassociate(item), cx)?;
+                    values.push(value);
+                    tys.push(ty);
                 }
                 if let Some(types) = self.tuple_types.as_mut() {
                     *types.last_mut().expect("pushed") = tys;
@@ -2342,7 +1747,6 @@ impl Lowering {
         param: ArgParam,
     ) -> Result<Lowered, CompileError> {
         let node = e.pinets_node();
-        self.runs_once(node)?;
         if let ExprKind::Member { .. } = node.kind {
             if let Some(hoisted) = self.getter(node) {
                 return Ok(hoisted);
@@ -2360,106 +1764,14 @@ impl Lowering {
             }
         }
         if let ExprKind::Index { object, index } = &node.kind {
-            // The argument itself: `$.param(x, offset)`.
-            let saved = std::mem::replace(&mut self.in_param, 0);
-            let saved_bare = std::mem::replace(&mut self.bare_fields, false);
-            let result = self.index(object, index, node.pos, cx, Some(param));
-            self.in_param = saved;
-            self.bare_fields = saved_bare;
-            return result;
+            return self.index(object, index, node.pos, cx, Some(param));
         }
         // `$.param(bar_index, undefined, $$.id + 'pN')` in a function reads
-        // the entry capture (same value; §4 T26), except where a function's
-        // `return` was walked twice (`$.get(bar_index, 0)`, §4 T84), where a
-        // global passed as is is captured instead.
-        let twice = self.walked_twice(cx);
-        if param == ArgParam::Dollar && !twice && crate::func::is_bar_index(self, node) {
+        // the entry capture (same value; §4 T26).
+        if param == ArgParam::Dollar && crate::func::is_bar_index(self, node) {
             self.capture(Capture::BarIndex);
         }
-        // Not inside a hoisted record's expression (`color.param(c ? f(g)
-        // : x)` keeps the global: phase-5 fuzzer `seed 201`).
-        // Not inside a hoisted record's expression (`color.param(c ? g(a)
-        // : x)` keeps `a`, `seed 201`), while the inline records of a lazy
-        // call do capture (`c ? color.rgb(300, f(a)) : x`, phase-6 fuzzer
-        // `seed 6` script 61).
-        if param == ArgParam::Dollar && twice {
-            if let ExprKind::Ident { name, .. } = &node.kind {
-                if let Some(Binding::Slot { slot, .. }) = self.lookup(name).cloned() {
-                    if self.captured_global(slot) {
-                        self.capture(Capture::Global(slot));
-                    }
-                }
-            }
-        }
-        self.param_expr(e, cx)
-    }
-
-    /// A branch of a `?:`: an `if` with statements or a `switch` may stand there,
-    /// evaluated in place (`c ? a : (() => { … })()`).
-    fn branch_value(&mut self, e: &ast::Expr, cx: Cx) -> Result<Lowered, CompileError> {
-        let statements = match &e.pinets_node().kind {
-            ExprKind::If(i) => needs_iife(i),
-            ExprKind::Switch(_) => true,
-            _ => false,
-        };
-        if !statements || self.in_param > 0 || self.funcs.return_expr || self.no_records {
-            return self.expr(e, cx.lazy());
-        }
-        let v = self.value(e, cx.lazy(), false)?;
-        match v.raw {
-            true => Err(unsupported(
-                "a built-in series given by a switch or if here",
-                e.pos,
-            )),
-            false => Ok((v.expr, v.ty)),
-        }
-    }
-
-    /// Whether a function's own `return` is being lowered where the
-    /// transformer walks it a second time (§4 T84): its lazy operands, but
-    /// not those inside a hoisted record (`return math.max(c ? ta.wma(high,
-    /// 5) : x, 1)` has `const p4 = math.param(c ? … : …)` ahead of it, walked
-    /// once; R29).
-    pub(crate) fn walked_twice(&self, cx: Cx) -> bool {
-        cx.lazy && self.funcs.return_expr && self.in_hoisted_param == 0 && !self.in_receiver
-    }
-
-    /// The arguments of `T.new(…)` or of a method, which stay where they are
-    /// written: in a function's own `return` they are walked twice (§4 T84),
-    /// but not in an argument hoisted ahead of it (`const p4 =
-    /// $.param(T.new($.get(close, 1)))`, T239).
-    pub(crate) fn in_a_return<T>(&mut self, f: impl FnOnce(&mut Self) -> T) -> T {
-        let walked = self.funcs.return_expr && self.in_hoisted_param == 0 && !self.in_receiver;
-        let saved = std::mem::replace(&mut self.new_args_twice, walked);
-        let out = f(self);
-        self.new_args_twice = saved;
-        out
-    }
-
-    /// `a.slice(k[1], 3)` of `a.slice(k[1], 3).get(0)`: walked once there.
-    pub(crate) fn method_receiver(
-        &mut self,
-        object: &ast::Expr,
-        cx: Cx,
-    ) -> Result<Lowered, CompileError> {
-        let saved = std::mem::replace(&mut self.in_receiver, true);
-        let receiver = self.expr(object, cx);
-        self.in_receiver = saved;
-        receiver
-    }
-
-    /// An expression inside a `param` record (see [`Lowering::in_param`]).
-    pub(crate) fn param_expr(&mut self, e: &ast::Expr, cx: Cx) -> Result<Lowered, CompileError> {
-        self.in_param += 1;
-        let bare = !matches!(e.pinets_node().kind, ExprKind::Ternary { .. });
-        let saved_bare = std::mem::replace(&mut self.bare_fields, bare);
-        let hoisted = u32::from(!cx.lazy);
-        self.in_hoisted_param += hoisted;
-        let result = self.expr(e, cx);
-        self.bare_fields = saved_bare;
-        self.in_hoisted_param -= hoisted;
-        self.in_param -= 1;
-        result
+        self.expr(e, cx)
     }
 
     /// A constant getter as a hoisted call (`const temp_N = math.e()`).
@@ -2493,12 +1805,6 @@ impl Lowering {
                     },
                     *ty,
                 ),
-                // In a returned `switch` names are what they are.
-                Binding::Local { iife: true, ty, .. }
-                    if self.in_offset && !self.funcs.unwrapped =>
-                {
-                    (Expr::Const(Value::Undef), *ty)
-                }
                 Binding::Local { local, ty, .. } => (Expr::Local(*local), *ty),
             });
         }
@@ -2512,7 +1818,7 @@ impl Lowering {
                 ty,
             ));
         }
-        // `timenow` of `$.pine`: a number.
+        // `timenow`: a number.
         if name == pine_std::environment::NOW {
             return Ok((Expr::Env(self.environment(name)), Ty::Int));
         }
@@ -2521,7 +1827,10 @@ impl Lowering {
 
     fn member(&mut self, e: &ast::Expr, cx: Cx) -> Result<Lowered, CompileError> {
         // A field of an object, an enum member (M2 phase 5, `udt.rs`).
-        if let ExprKind::Member { object, property } = &e.kind {
+        if let ExprKind::Member {
+            object, property, ..
+        } = &e.kind
+        {
             if let Some(udt) = self.udt_of(object) {
                 return self.field_read(object, property, udt, cx, e.pos);
             }
@@ -2657,20 +1966,6 @@ impl Lowering {
         Ok((call.expr, call.ty))
     }
 
-    /// A namespace's value whose history is a plain value's. In the script
-    /// body `barstate.isfirst[1]` and the session's flags are records of
-    /// the flag instead (`$.param(flag, undefined, 'p', true)`).
-    pub(crate) fn plain_value(&self, e: &ast::Expr) -> bool {
-        let node = e.pinets_node();
-        let flag = || {
-            callee_name(node)
-                .is_some_and(|n| n.starts_with("barstate.") || n.starts_with("session.is"))
-        };
-        matches!(node.kind, ExprKind::Member { .. })
-            && self.namespace_value(node)
-            && (self.funcs.current.is_some() || !flag())
-    }
-
     /// A built-in value that is no series: `barstate.*`, `syminfo.*`,
     /// `timeframe.*`, a constant.
     fn namespace_value(&self, node: &ast::Expr) -> bool {
@@ -2698,7 +1993,10 @@ impl Lowering {
         (self.env.len() - 1) as u32
     }
 
-    /// `x[n]` (DESIGN.md §1.4, §1.5 rule 5, §4 T7, T18, T19, T20).
+    /// `x[n]` (DESIGN.md §1.4, §1.5 rule 5, §4 T18, T19, T20). `argument`: it is one
+    /// itself, of a call that takes its arguments so. A function's own history of
+    /// `bar_index` and of the chart's variables is not what a drawing's or a
+    /// request's argument reads (§4 T26).
     fn index(
         &mut self,
         object: &ast::Expr,
@@ -2707,124 +2005,23 @@ impl Lowering {
         cx: Cx,
         argument: Option<ArgParam>,
     ) -> Result<Lowered, CompileError> {
+        let own = matches!(argument, None | Some(ArgParam::Dollar));
         let node = object.pinets_node();
         let line = pos.line;
         if let ExprKind::Ident { name, .. } = &node.kind {
             if name == "na" {
-                return Err(unsupported("na[...]", pos));
-            }
-            // §4 T84: in the arguments of `T.new(...)` in a function's own
-            // `return`, `x[k]` of a parameter or a price series is
-            // `$.get($.get(x, 0), k)`: the current value (probe). So it is
-            // below the root of a lazy call's argument there: `return c ?
-            // ta.barssince(high > high[3]) : 5` (R29).
-            let lazily = self.in_param > 0 && self.walked_twice(cx);
-            let twice = self.new_args_twice && self.in_hoisted_param == 0;
-            if argument.is_none() && (twice || lazily) {
-                let current = match self.lookup(name).cloned() {
-                    Some(Binding::Slot { slot, ty, .. }) if self.is_parameter(slot) => Some((
-                        Expr::Read {
-                            slot,
-                            offset: Offset::Const(0.0),
-                        },
-                        ty,
-                    )),
-                    Some(_) => None,
-                    // `time` is `$.get(time.__value, k)`: its real history
-                    // (phase-6 fuzzer `seed 6` script 801, §4 T84).
-                    None if is_helper(name) => None,
-                    None if PRICE_SERIES.contains(&name.as_str()) => BuiltinSeries::from_name(name)
-                        .map(|series| {
-                            (
-                                Expr::Series {
-                                    series,
-                                    offset: Offset::Const(0.0),
-                                },
-                                if series.is_int() { Ty::Int } else { Ty::Float },
-                            )
-                        }),
-                    None => {
-                        return Err(unsupported(
-                            format!("the history of \"{name}\" in a function's return"),
-                            pos,
-                        ))
-                    }
-                };
-                if let Some(read) = current {
-                    if literal_offset(index, 10000).is_none() {
-                        return Err(unsupported(
-                            "a computed history offset in a function's return",
-                            pos,
-                        ));
-                    }
-                    return Ok(read);
-                }
-            }
-            // §4 T84: in a function's twice-walked `return`, a lazy
-            // argument `x[k]` of a JavaScript name (a parameter, a built-in
-            // series) is `param($.get(x, 0), k)`: a record of its value.
-            if let (Some(param), true) = (argument, self.walked_twice(cx)) {
-                let source = match self.lookup(name).cloned() {
-                    Some(Binding::Slot { slot, ty, .. }) if self.is_parameter(slot) => Some((
-                        Expr::Read {
-                            slot,
-                            offset: Offset::Const(0.0),
-                        },
-                        ty,
-                    )),
-                    None => BuiltinSeries::from_name(name).map(|series| {
-                        (
-                            Expr::Series {
-                                series,
-                                offset: Offset::Const(0.0),
-                            },
-                            if series.is_int() { Ty::Int } else { Ty::Float },
-                        )
-                    }),
-                    _ => None,
-                };
-                if let Some((value, ty)) = source {
-                    let k = literal_offset(index, 5000).ok_or_else(|| {
-                        unsupported("a computed history offset in a function's return", pos)
-                    })?;
-                    if self.no_records {
-                        return Err(unsupported("a history record in a loop header", pos));
-                    }
-                    if is_helper(name) && self.lookup(name).is_none() {
-                        return Err(unsupported(
-                            "the history of time in a function's return",
-                            pos,
-                        ));
-                    }
-                    return Ok((self.param_value(value, k, param), ty));
-                }
+                return Ok((Expr::Const(Value::NA), Ty::Na));
             }
             if let Some(binding) = self.lookup(name).cloned() {
-                // §4 T66: a `var` the transformer sets to `undefined` every
-                // bar is no series: `$.param(undefined, k)` records the
-                // value (NaN on the first bar, `undefined` after).
-                if let (Binding::Slot { slot, ty, .. }, Some(param)) = (&binding, argument) {
-                    if self.destroyed_slots.contains(slot) {
-                        let k = literal_offset(index, 5000).ok_or_else(|| {
-                            unsupported("a computed history offset of this variable", pos)
-                        })?;
-                        // `Series.from(undefined)` is empty: NaN (`plot.param`,
-                        // `math.param`, probe).
-                        if param != ArgParam::Dollar {
-                            return Ok((Expr::Const(Value::NA), *ty));
-                        }
-                        return Ok((self.param_value(Expr::Const(Value::Undef), k, param), *ty));
-                    }
-                }
                 return match binding {
                     Binding::Slot { slot, ty, .. } => {
-                        let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
+                        let (offset, need) = self.offset(index, 5000, line, cx)?;
                         // Inside a function, `$.get`/`$.param` of a global
                         // with a history offset reads the copy captured at
                         // entry (§4 T26; not `math.param`, `na.param`).
-                        let slot = if self.captured_global(slot)
+                        let slot = if own
+                            && self.captured_global(slot)
                             && !crate::func::literal_zero(index)
-                            && matches!(argument, None | Some(ArgParam::Dollar))
                         {
                             self.capture(Capture::Global(slot)).expect("in a function")
                         } else {
@@ -2834,68 +2031,22 @@ impl Lowering {
                         Ok((Expr::Read { slot, offset }, ty))
                     }
                     Binding::Local { local, ty, .. } => {
-                        let k = literal_offset(index, 5000).ok_or_else(|| {
-                            unsupported("a history offset on a local that is not a literal", pos)
-                        })?;
-                        if let Some(param) = argument {
-                            if self.no_records {
-                                return Err(unsupported("a history record in a loop header", pos));
-                            }
-                            // `$.param(a, 1)` of a series is a view of it.
-                            match self.series_locals.get(&local) {
-                                None => {}
-                                Some(Some(series))
-                                    if param != ArgParam::Request && !self.walked_twice(cx) =>
-                                {
-                                    let offset = Offset::Const(k);
-                                    let series = *series;
-                                    return Ok((Expr::Series { series, offset }, ty));
-                                }
-                                Some(_) => {
-                                    return Err(unsupported(
-                                        "the history of a built-in series in a local",
-                                        pos,
-                                    ))
-                                }
-                            }
-                            Ok((self.param_value(Expr::Local(local), k, param), ty))
-                        } else {
-                            // `$.get($.let.i, n)` or `i[n]` on a JavaScript
-                            // number: `undefined` (§4 T7).
-                            Ok((Expr::Const(Value::Undef), ty))
-                        }
+                        // A loop's counter or element.
+                        let value = Expr::Local(local);
+                        Ok((self.recorded(value, index, line, cx)?, ty))
                     }
                 };
             }
             if let Some(series) = BuiltinSeries::from_name(name) {
-                // `time[i]`/`time_close[i]` inside a `param` record's
-                // expression: the computed offset keeps the Pine variables
-                // it names as bare JavaScript names, which the sandbox does
-                // not know (§4 T72; `close[i]` is fine, so are loop
-                // counters and parameters).
-                // Not in a lazy operand there (a `?:` branch: phase-5 fuzzer
-                // `seed 183`).
-                if self.in_param > 0
-                    && !cx.lazy
-                    && series.is_helper()
-                    && literal_offset(index, 10000).is_none()
-                {
-                    if let Some(bare) = self.first_slot_name(index) {
-                        self.sandbox_error(format!("Undeclared identifier \"{bare}\""));
-                    }
-                }
                 let limit = if PRICE_SERIES.contains(&name.as_str()) {
                     10000
                 } else {
                     5000
                 };
-                let (offset, need) = self.offset_of(index, limit, line, cx, argument)?;
+                let (offset, need) = self.offset(index, limit, line, cx)?;
                 let ty = if series.is_int() { Ty::Int } else { Ty::Float };
                 // `bar_index[n]` in a function: the entry capture (§4 T26).
-                if series == BuiltinSeries::BarIndex
-                    && !crate::func::literal_zero(index)
-                    && matches!(argument, None | Some(ArgParam::Dollar))
-                {
+                if own && series == BuiltinSeries::BarIndex && !crate::func::literal_zero(index) {
                     if let Some(slot) = self.capture(Capture::BarIndex) {
                         self.need_history(slot, need);
                         return Ok((Expr::Read { slot, offset }, ty));
@@ -2903,13 +2054,24 @@ impl Lowering {
                 }
                 return Ok((Expr::Series { series, offset }, ty));
             }
-            return Err(unsupported(format!("the name \"{name}\""), node.pos));
+            // `timenow[1]`.
+            let (expr, ty) = self.identifier(name, node.pos)?;
+            let (slot, temp) = self.body_record(expr, name, pos)?;
+            let (offset, need) = self.offset(index, 5000, line, cx)?;
+            self.need_history(slot, need);
+            return Ok((Expr::RecordRead { slot, temp, offset }, ty));
         }
-        let mut plain_member = false;
-        if let ExprKind::Member {
-            object: owner,
-            property,
-        } = &node.kind
+        // The field of a call's result (`T.new(x).v[1]`) has a history as the
+        // result itself has.
+        let unnamed = crate::udt::unnamed_field(node);
+        if let (
+            ExprKind::Member {
+                object: owner,
+                property,
+                ..
+            },
+            false,
+        ) = (&node.kind, unnamed)
         {
             if let Some(read) = self.field_history(owner, property, index, cx, pos)? {
                 return Ok(read);
@@ -2922,120 +2084,60 @@ impl Lowering {
                 // `ta.nvi[1]`: `$.param(ta.nvi("_ta0"), undefined, 'p1', true)`
                 // where a getter that is an argument itself goes.
                 let (slot, temp, ty) = self.ta_getter_record(def, pos)?;
-                let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
+                let (offset, need) = self.offset(index, 5000, line, cx)?;
                 self.need_history(slot, need);
                 return Ok((Expr::RecordRead { slot, temp, offset }, ty));
             }
             if let Some((slot, temp, ty)) = self.strategy_record(node, pos)? {
-                let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
+                let (offset, need) = self.offset(index, 5000, line, cx)?;
                 self.need_history(slot, need);
                 return Ok((Expr::RecordRead { slot, temp, offset }, ty));
             }
             if !self.namespace_value(node) {
                 return Err(unsupported("the history of a namespace value", pos));
             }
-            plain_member = self.plain_value(node);
-            // `session.ismarket[1]` in a function: the flag is captured at
-            // entry (`stockScopeFunctionHistory`), read at any offset.
-            let flag = callee_name(node).filter(|n| n.starts_with("session.is"));
-            if let (Some(name), None | Some(ArgParam::Dollar), true) =
-                (flag, argument, self.funcs.current.is_some())
-            {
-                if crate::func::literal_zero(index) {
-                    return self.expr(object, cx);
-                }
-                let env = self.environment(&name);
-                if let Some(slot) = self.capture(Capture::Flag(env)) {
-                    let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
-                    self.need_history(slot, need);
-                    return Ok((Expr::Read { slot, offset }, Ty::Bool));
-                }
+            // Its number, whatever the offset, in JavaScript (§4 T206).
+            let name = callee_name(node).unwrap_or_default();
+            if pine_std::environment::is_forecast(&name) {
+                return Err(unsupported("the history of a coming event", pos));
             }
-            // `barstate.isfirst[1]` in a block, a loop or an IIFE of the
-            // script's body: the body records it on every bar, as `ta.nvi[1]`
-            // (`namespaceVariableHistory`).
-            if !plain_member && (self.scopes.len() > 1 || self.nesting > 0 || self.no_records) {
-                let (expr, ty) = self.expr(object, Cx::STATEMENT)?;
-                let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
-                let temp = self.new_temp();
-                self.main_hoists.push(Step::Record {
-                    slot,
-                    temp,
-                    expr,
-                    any: true,
-                });
-                let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
-                self.need_history(slot, need);
-                return Ok((Expr::RecordRead { slot, temp, offset }, ty));
-            }
+            // `barstate.isfirst[1]`, `syminfo.mintick[1]`: the script's body
+            // records the value on every bar, as `ta.nvi[1]`.
+            let (expr, ty) = self.expr(object, Cx::STATEMENT)?;
+            let (slot, temp) = self.body_record(expr, &name, pos)?;
+            let (offset, need) = self.offset(index, 5000, line, cx)?;
+            self.need_history(slot, need);
+            return Ok((Expr::RecordRead { slot, temp, offset }, ty));
         }
-        // A literal is indexed as a JavaScript value (`true[1]`): a tagged
-        // offset is a computed member the sandbox refuses.
-        if plain_member
-            || matches!(
-                node.kind,
-                ExprKind::Number { .. }
-                    | ExprKind::Bool(_)
-                    | ExprKind::String { .. }
-                    | ExprKind::Color { .. }
-            )
-        {
-            if let Some(param) = argument {
-                // `$.param(5, 1, 'pN')`: a record of the literal.
-                let Some(k) = literal_offset(index, 5000) else {
-                    // `$.param(flag, temp, 'pN')` behind the offset's check.
-                    if !matches!(param, ArgParam::Dollar | ArgParam::Math) || self.no_records {
-                        return Err(unsupported("a computed history offset on a literal", pos));
-                    }
-                    let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
-                    let (value, ty) = self.expr(object, cx)?;
-                    let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
-                    self.need_history(slot, need);
-                    let read = Expr::Record {
-                        slot,
-                        value: Box::new(value),
-                        offset,
-                        typed: param == ArgParam::Dollar,
-                    };
-                    return Ok((read, ty));
-                };
-                let (value, ty) = self.expr(object, cx)?;
-                return Ok((self.param_value(value, k, param), ty));
-            }
-            if literal_offset(index, 5000).is_none() {
-                self.sandbox_error("dynamic computed member access is not allowed");
-                let (_, ty) = self.expr(object, cx)?;
-                return Ok((Expr::Const(Value::Undef), ty));
-            }
-            let (value, ty) = self.expr(object, cx)?;
-            // `"abc"[1]` is a character.
-            if !matches!(ty, Ty::Int | Ty::Float | Ty::Bool) {
-                return Err(unsupported("the history of a string", pos));
-            }
-            return Ok((self.instead(value, Value::Undef), ty));
-        }
-        // `(x[a])[b]`: a JavaScript member of `$.get(x, a)` whose generated
-        // form depends on where it is written (a bare `x` in a parameter or
-        // a condition, `undefined` members, TypeErrors): only the direct value
-        // of a plain declaration is supported (`indexed_literal`).
-        if let ExprKind::Index { .. } = node.kind {
-            return Err(unsupported("the history of a history", pos));
-        }
+        // A literal's, up to version 5.
         if matches!(
             node.kind,
-            ExprKind::Ternary { .. } | ExprKind::If(_) | ExprKind::Switch(_)
+            ExprKind::Number { .. }
+                | ExprKind::Bool(_)
+                | ExprKind::String { .. }
+                | ExprKind::Color { .. }
         ) {
+            let (value, ty) = self.expr(object, cx)?;
+            return Ok((self.recorded(value, index, line, cx)?, ty));
+        }
+        if matches!(node.kind, ExprKind::If(_) | ExprKind::Switch(_)) {
             return Err(unsupported("the history of a conditional expression", pos));
         }
-        // `(expr)[n]`: an eager record of the expression.
+        // `(expr)[n]` in the header of a loop stays there: `$.get($.param(expr,
+        // undefined, 'p4', true), n)`, written again by every test.
         if self.no_records {
-            return Err(unsupported("a history record in a loop header", pos));
+            let (value, ty) = self.expr(object, cx)?;
+            if !ty.is_numeric() && ty != Ty::Bool {
+                return Err(unsupported("a history record in a loop header", pos));
+            }
+            return Ok((self.recorded(value, index, line, cx)?, ty));
         }
+        // An eager record of the expression.
         let start = self.prelude.len();
         // Its getters are hoisted as an argument's are.
         let (_, getters) = argument_order(object, cx.lazy);
-        let (value, ty) = self.with_getters(getters, |me| me.param_expr(object, cx))?;
-        if matches!(value, Expr::Block(_) | Expr::Tuple(_)) || ty == Ty::Unknown {
+        let (value, ty) = self.with_getters(getters, |me| me.expr(object, cx))?;
+        if matches!(value, Expr::Tuple(_)) || ty == Ty::Unknown {
             return Err(unsupported("the history of this expression", pos));
         }
         // A record taken ahead of the whole `if` takes the steps its
@@ -3046,81 +2148,28 @@ impl Lowering {
             self.origins.truncate(start);
         }
         let (slot, temp) = self.record(value, true);
-        let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
+        let (offset, need) = self.offset(index, 5000, line, cx)?;
         self.need_history(slot, need);
         Ok((Expr::RecordRead { slot, temp, offset }, ty))
     }
 
-    /// The first variable slot an expression names.
-    pub(crate) fn first_slot_name(&self, e: &ast::Expr) -> Option<String> {
-        let mut found = None;
-        crate::walk::expression(e, &mut |x| {
-            if found.is_none() {
-                if let ExprKind::Ident { name, .. } = &x.kind {
-                    if let Some(Binding::Slot { slot, .. }) = self.lookup(name) {
-                        if !self.is_parameter(*slot) {
-                            found = x.pinets_ident();
-                        }
-                    }
-                }
-            }
-        });
-        found
-    }
-
-    /// The `param` of a value that is not a series, `k` back.
-    fn param_value(&mut self, value: Expr, k: f64, param: ArgParam) -> Expr {
-        match param {
-            ArgParam::Plain if k == 0.0 => value,
-            ArgParam::Request => value,
-            ArgParam::Plain => self.instead(value, Value::NA),
-            ArgParam::Dollar | ArgParam::Math => {
-                let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
-                self.need_history(slot, k as u32);
-                Expr::Record {
-                    slot,
-                    value: Box::new(value),
-                    offset: Offset::Const(k),
-                    typed: param == ArgParam::Dollar,
-                }
-            }
-        }
-    }
-
-    /// A value in the place of another that is not used: one of the host's data
-    /// is read all the same (`dividends.future_amount[1]`).
-    fn instead(&self, value: Expr, result: Value) -> Expr {
-        let name = match value {
-            Expr::Env(i) => self.environment_name(i),
-            _ => "",
-        };
-        if !pine_std::environment::is_forecast(name) {
-            return Expr::Const(result);
-        }
-        Expr::Cond {
-            test: Box::new(value),
-            then: Box::new(Expr::Const(result.clone())),
-            otherwise: Box::new(Expr::Const(result)),
-        }
-    }
-
-    /// [`Self::offset`] of a read that is an argument (`Some`) or not.
-    fn offset_of(
+    /// The history of a value that is no series, recorded where it is read.
+    fn recorded(
         &mut self,
+        value: Expr,
         index: &ast::Expr,
-        limit: u32,
         line: u32,
         cx: Cx,
-        argument: Option<ArgParam>,
-    ) -> Result<(Offset, u32), CompileError> {
-        // Not inside a lazy operand, where the local is itself (probe).
-        let saved = std::mem::replace(
-            &mut self.in_offset,
-            argument.is_none() && !cx.lazy && self.in_param == 0,
-        );
-        let result = self.offset(index, limit, line, cx);
-        self.in_offset = saved;
-        result
+    ) -> Result<Expr, CompileError> {
+        let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
+        let (offset, need) = self.offset(index, 5000, line, cx)?;
+        self.need_history(slot, need);
+        Ok(Expr::Record {
+            slot,
+            value: Box::new(value),
+            offset,
+            typed: true,
+        })
     }
 
     /// A history offset and the history it needs: a literal within the
@@ -3136,30 +2185,8 @@ impl Lowering {
         if let Some(k) = literal_offset(index, limit) {
             return Ok((Offset::Const(k), k as u32));
         }
-        // `close[i[0]]` of a JavaScript variable (a loop's): its record, where
-        // `i[0]` elsewhere is `undefined` (§4 T248).
-        if let ExprKind::Index { object, .. } = &index.pinets_node().kind {
-            let name = object.pinets_ident();
-            if name.is_some_and(|n| matches!(self.lookup(&n), Some(Binding::Local { .. }))) {
-                return Err(unsupported(
-                    "the history of a loop's variable as a history offset",
-                    index.pos,
-                ));
-            }
-        }
-        // A value read by a function of its own is that function here for some
-        // of what has a history, not its number (DESIGN.md §4 T230).
-        let node = index.pinets_node();
-        if matches!(node.kind, ExprKind::Member { .. })
-            && callee_name(node).is_some_and(|n| crate::slices::is_getter(&n))
-        {
-            return Err(unsupported(
-                "a built-in value itself as a history offset",
-                index.pos,
-            ));
-        }
         let (value, ty) = self.expr(&reassociate(index), cx)?;
-        if !ty.counted().is_numeric() {
+        if !ty.is_numeric() {
             return Err(unsupported(
                 format!("a {} history offset", ty.name()),
                 index.pos,
@@ -3309,7 +2336,10 @@ impl Lowering {
         if let Some(lowered) = self.strategy_call(e, callee, args, cx)? {
             return Ok(lowered);
         }
-        if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
+        if let ExprKind::Member {
+            object, property, ..
+        } = &callee.pinets_node().kind
+        {
             // An overloaded or specialised method.
             if let Some(target) = self.resolved_method(e, property) {
                 let call = self.resolved_method_call(e, target, object, args, cx)?;
@@ -3393,7 +2423,11 @@ impl Lowering {
         let mut array_type = None;
         if name == "array.new" || name == "matrix.new" {
             let elem = match generic.and_then(|g| self.element_type(&g.top_level())) {
-                Some(elem @ (pine_std::Elem::Udt(_) | pine_std::Elem::Drawing(_))) => elem,
+                Some(
+                    elem @ (pine_std::Elem::Udt(_)
+                    | pine_std::Elem::Drawing(_)
+                    | pine_std::Elem::Enum(_)),
+                ) => elem,
                 _ => return Err(unsupported(format!("{name}() of this type"), pos)),
             };
             array_type = Some(if name == "array.new" {
@@ -3493,21 +2527,6 @@ impl Lowering {
         let outer = self.loose;
         for (i, arg) in args.iter().enumerate() {
             let before = self.loose;
-            // §4 T75: also the namespace calls of phase 5 (`str.tostring(b
-            // and x[0])` prints "undefined", fuzzer).
-            if (ArgParam::of(def.name) == ArgParam::Dollar
-                || def.name.starts_with("str.")
-                || def.name.starts_with("color.")
-                || def.name.starts_with("array.")
-                || def.name.starts_with("map.")
-                || def.name.starts_with("matrix."))
-                && crate::func::logical_history_operand(&arg.value)
-            {
-                return Err(unsupported(
-                    "a history reference as an operand of an argument's `and`/`or`",
-                    arg.start,
-                ));
-            }
             let kind = def.kind(i);
             let (v, ty) = if kind == Accepts::Pattern {
                 let (v, ty) = self.pattern_argument(def.name, &arg.value, cx)?;
@@ -3531,21 +2550,6 @@ impl Lowering {
                 self.ordered_argument(&arg.value, cx, ArgParam::of(def.name))?
             };
             let v = self.placed(v, &arg.value, cx, before);
-            let direct = matches!(arg.value.pinets_node().kind, ExprKind::Member { .. });
-            let ty = crate::strategy::passed(ty, &arg.value);
-            let printed = ty == Ty::Trades;
-            let ty = match ty {
-                _ if !ty.is_trades() => ty,
-                Ty::Trades if crate::strategy::prints(def.name, i) => Ty::Str,
-                _ if !crate::strategy::takes_trades(def.name, args, direct) => Ty::Unknown,
-                _ if direct => Ty::Int,
-                _ => ty,
-            };
-            // `String(object)`, whatever the format.
-            let v = match printed && ty == Ty::Str {
-                true => self.trades_text(v, pos),
-                false => v,
-            };
             // So does one that may fail before a later argument's request.
             let v = if !cx.lazy
                 && def.schedule == Schedule::Hoisted
@@ -3559,7 +2563,7 @@ impl Lowering {
             } else {
                 v
             };
-            let ok = crate::collections::accepts(kind, ty.counted())
+            let ok = crate::collections::accepts(kind, ty)
                 && (kind != Accepts::Element
                     || crate::collections::element_fits(types.first().copied(), ty));
             if !ok {
@@ -3619,13 +2623,7 @@ impl Lowering {
         } else {
             values
         };
-        // The arguments of a call a function returns are read once more
-        // (§4 T84): values, not series.
-        let read = self.funcs.return_expr && self.in_param == 0 && !cx.lazy;
-        let f: BuiltinFn = match def.name {
-            "nz" if read => pine_std::core::nz_values,
-            _ => def.f,
-        };
+        let f: BuiltinFn = def.f;
         let call = Expr::Call {
             f,
             site,
@@ -3684,29 +2682,12 @@ fn main_ticker(pos: ast::Pos) -> ast::Arg {
     let member = ExprKind::Member {
         object: Box::new(written(object, pos).value),
         property: "tickerid".into(),
+        dot: pos,
     };
     written(member, pos)
 }
 
 impl Lowering {
-    /// Named arguments that reach the function as an object: a local of an IIFE
-    /// written as one is `{text: $.let.q}`, a slot there is none of, and the
-    /// function gets `undefined` (§4 T178). Refused.
-    pub(crate) fn no_lost_local(&self, args: &[ast::Arg]) -> Result<(), CompileError> {
-        for a in args {
-            let (Some(name), Some(value)) = (&a.name, a.value.pinets_ident()) else {
-                continue;
-            };
-            if matches!(self.lookup(&value), Some(Binding::Local { iife: true, .. })) {
-                return Err(unsupported(
-                    format!("\"{value}\", a local, as the named argument {}=", name.text),
-                    a.start,
-                ));
-            }
-        }
-        Ok(())
-    }
-
     /// Named arguments moved to their parameters (`namedParamsFor`), which
     /// must follow each other without a gap. `None`: there is none.
     fn positional_arguments(
@@ -3718,16 +2699,6 @@ impl Lowering {
             return Ok(None);
         };
         let refused = || unsupported(format!("named arguments of {}()", def.name), first.start);
-        // The functions whose arguments the code generator does not move.
-        let object = is_clock(def.name)
-            || matches!(
-                def.name.split('.').next().unwrap_or(""),
-                "timestamp" | "alert" | "max_bars_back" | "array" | "matrix" | "map"
-            )
-            || pine_vm::calendar::DateField::from_name(def.name).is_some();
-        if object && !def.name.contains(".new") {
-            self.no_lost_local(args)?;
-        }
         // `time(p1, {session: …})`: in the order written, bound at run time.
         if is_clock(def.name) {
             let named = args.iter().filter_map(|a| a.name.as_ref());
@@ -3856,9 +2827,6 @@ impl Lowering {
             }
             return Err(unsupported(format!("{name}() here"), pos));
         };
-        if cx.header {
-            return Err(unsupported(format!("{name}() in a loop header"), pos));
-        }
         let function = name.strip_prefix("input.").unwrap_or("");
         let order = crate::front::inputs::positional(function);
         let mut names: Vec<&'static str> = Vec::new();
@@ -4086,123 +3054,15 @@ fn calendar_names(stmts: &[ast::Stmt]) -> bool {
                 .filter_map(|p| p.default.as_ref())
                 .for_each(&mut look);
         }
+        // `type T ⏎ int d = month`.
+        if let AstStmt::Type(t) = &s.kind {
+            t.fields
+                .iter()
+                .filter_map(|f| f.default.as_ref())
+                .for_each(&mut look);
+        }
     });
     found
-}
-
-/// A `var` (or `varip`) of a block whose name a block around it declares
-/// without `var`, before or after: the generated JavaScript's `var` belongs
-/// to the whole function and meets the other's `let` (`Identifier 'v' has
-/// already been declared (7:4)`, a position of the generated text; R34).
-fn var_conflict<'a>(
-    stmts: &'a [ast::Stmt],
-    around: &mut Vec<HashSet<&'a str>>,
-) -> Option<&'a ast::Name> {
-    let mut own = HashSet::new();
-    let flat = crate::func::flatten(stmts);
-    for s in &flat {
-        match &s.kind {
-            AstStmt::VarDecl(d) => {
-                for d in &d.declarators {
-                    if d.mode == DeclMode::Plain {
-                        own.insert(d.name.text.as_str());
-                    } else if around.iter().any(|b| b.contains(d.name.text.as_str())) {
-                        return Some(&d.name);
-                    }
-                }
-            }
-            AstStmt::Tuple(t) => own.extend(t.names.iter().map(|n| n.text.as_str())),
-            _ => {}
-        }
-    }
-    around.push(own);
-    let mut found = None;
-    for s in flat {
-        let blocks: Vec<&'a [ast::Stmt]> = match &s.kind {
-            // A function's `var`s are its own.
-            AstStmt::Function(f) => {
-                found = found.or(var_conflict(&f.body, &mut Vec::new()));
-                Vec::new()
-            }
-            // Without a discriminant a switch is a chain of `if`s.
-            AstStmt::Expr(e) => match &e.pinets_node().kind {
-                ExprKind::Switch(sw) if sw.discriminant.is_none() => {
-                    sw.cases.iter().map(|c| c.body.as_slice()).collect()
-                }
-                _ => Vec::new(),
-            },
-            _ => crate::walk::child_blocks(s),
-        };
-        for b in blocks {
-            found = found.or_else(|| var_conflict(b, around));
-        }
-    }
-    around.pop();
-    found
-}
-
-/// The names that `:=` gives a price series (`b := close`, `b := c ? a : 1`
-/// where `a = open`), told by their names alone.
-fn assigned_series(stmts: &[ast::Stmt]) -> HashSet<String> {
-    fn names<'a>(e: &'a ast::Expr, out: &mut Vec<&'a str>) {
-        match &e.pinets_node().kind {
-            ExprKind::Ident { name, .. } => out.push(name),
-            ExprKind::Ternary {
-                then, otherwise, ..
-            } => {
-                names(then, out);
-                names(otherwise, out);
-            }
-            _ => {}
-        }
-    }
-    let mut given: Vec<(String, Vec<String>, bool)> = Vec::new();
-    crate::walk::statements(stmts, &mut |s| {
-        let mut add = |name: &str, value: &ast::Expr, assigned: bool| {
-            let mut from = Vec::new();
-            names(value, &mut from);
-            if !from.is_empty() {
-                let from = from.into_iter().map(str::to_string).collect();
-                given.push((name.to_string(), from, assigned));
-            }
-        };
-        match &s.kind {
-            AstStmt::VarDecl(d) => {
-                for x in &d.declarators {
-                    add(&x.name.text, &x.init, false);
-                }
-            }
-            AstStmt::Assign(a) => {
-                if let ExprKind::Ident { name, .. } = &a.target.pinets_node().kind {
-                    add(name, &a.value, true);
-                }
-            }
-            _ => {}
-        }
-    });
-    let is_series = |n: &str| BuiltinSeries::from_name(n).is_some_and(|series| !series.is_helper());
-    let mut held: HashSet<&str> = HashSet::new();
-    loop {
-        let before = held.len();
-        for (name, from, _) in &given {
-            if from
-                .iter()
-                .any(|n| is_series(n) || held.contains(n.as_str()))
-            {
-                held.insert(name);
-            }
-        }
-        if held.len() == before {
-            break;
-        }
-    }
-    let assigned = given.iter().filter(|(_, from, assigned)| {
-        *assigned
-            && from
-                .iter()
-                .any(|n| is_series(n) || held.contains(n.as_str()))
-    });
-    assigned.map(|(name, _, _)| name.clone()).collect()
 }
 
 fn collect_assigned(stmt: &ast::Stmt, out: &mut HashSet<String>) {
@@ -4213,24 +3073,6 @@ fn collect_assigned(stmt: &ast::Stmt, out: &mut HashSet<String>) {
     }
 }
 
-/// Whether an expression reads a variable `name` (`label.new(...)` reads no
-/// variable `label`, [`Lowering::hides`]).
-fn mentions(e: &ast::Expr, name: &str) -> bool {
-    let namespace = crate::front::names::RENAMED.binary_search(&name).is_ok();
-    let (mut alone, mut spaces) = (Vec::new(), Vec::new());
-    crate::walk::expression(e, &mut |x| match &x.kind {
-        ExprKind::Ident { name: n, .. } if n == name => alone.push(node_id(x)),
-        ExprKind::Member { object: o, .. } | ExprKind::Call { callee: o, .. } if namespace => {
-            let o = o.pinets_node();
-            if matches!(&o.kind, ExprKind::Ident { .. }) {
-                spaces.push(node_id(o));
-            }
-        }
-        _ => {}
-    });
-    alone.iter().any(|id| !spaces.contains(id))
-}
-
 /// A call anywhere in an expression.
 pub(crate) fn has_call(e: &ast::Expr) -> bool {
     let mut found = false;
@@ -4238,40 +3080,6 @@ pub(crate) fn has_call(e: &ast::Expr) -> bool {
         found |= matches!(x.kind, ExprKind::Call { .. });
     });
     found
-}
-
-/// PineTS's `needsIIFE` (the parser): a branch of more than one statement,
-/// or one holding an `if`, a loop or a block.
-pub(crate) fn needs_iife(ifx: &ast::IfExpr) -> bool {
-    let otherwise: &[ast::Stmt] = match &ifx.otherwise {
-        Some(ast::ElseExpr::Block(stmts)) => stmts,
-        _ => &[],
-    };
-    let compound = |stmts: &[ast::Stmt]| {
-        stmts.iter().any(|s| {
-            matches!(
-                s.kind,
-                AstStmt::If(_)
-                    | AstStmt::ForRange(_)
-                    | AstStmt::ForIn(_)
-                    | AstStmt::While(_)
-                    | AstStmt::Sequence(_)
-            )
-        })
-    };
-    ifx.then.len() > 1 || otherwise.len() > 1 || compound(&ifx.then) || compound(otherwise)
-}
-
-/// `getBlockValue` of a one-statement branch: its expression (`None` for an
-/// empty branch; refused by the caller for anything else).
-pub(crate) fn single_value(stmts: &[ast::Stmt]) -> Option<&ast::Expr> {
-    match stmts {
-        [ast::Stmt {
-            kind: AstStmt::Expr(e),
-            ..
-        }] => Some(e),
-        _ => None,
-    }
 }
 
 /// `isStringType` of the code generator: `/(^|\s)string$/`.
@@ -4324,7 +3132,6 @@ fn object_operand(a: Ty, b: Ty, at: Pos) -> Result<(), CompileError> {
 
 /// The result type of an arithmetic operator.
 pub(crate) fn arithmetic_type(op: BinOp, a: Ty, b: Ty) -> Ty {
-    let (a, b) = (a.counted(), b.counted());
     if a.is_numeric() && b.is_numeric() {
         let both_int = a == Ty::Int && b == Ty::Int;
         return match op {
@@ -4382,7 +3189,7 @@ fn loosely(declared: Ty, value: Ty) -> bool {
 /// `int`, `ta.change(cond)`'s number in a `bool`, §4 T37).
 pub(crate) fn assignable(declared: Ty, value: Ty) -> bool {
     match declared {
-        Ty::Int | Ty::Float => value.counted().is_numeric() || value == Ty::Bool,
+        Ty::Int | Ty::Float => value.is_numeric() || value == Ty::Bool,
         Ty::Bool => matches!(value, Ty::Bool | Ty::Int | Ty::Float),
         Ty::Str => matches!(value, Ty::Str | Ty::Na),
         Ty::Color => matches!(value, Ty::Color | Ty::Na),
@@ -4404,7 +3211,6 @@ pub(crate) fn assignable(declared: Ty, value: Ty) -> bool {
 pub(crate) fn kept(declared: Ty, value: Ty) -> Ty {
     match (declared, value) {
         (Ty::Int | Ty::Float, Ty::Bool) => value,
-        (Ty::Int | Ty::Float, _) if value.is_trades() => value,
         (Ty::Array(_), Ty::Array(_)) => declared.join(value),
         _ => declared,
     }

@@ -2190,7 +2190,7 @@
    "plots": [
     [
      "#0",
-     "99.93|99.89|99.82|99.2|99.68|99.67|98.46|97.29|95.79|97.14|97.08|96.69"
+     "NaN|NaN|NaN|NaN|99.93|99.89|99.82|99.2|99.68|99.67|98.46|97.29"
     ],
     [
      "#1",
@@ -2206,7 +2206,7 @@
    "plots": [
     [
      "#0",
-     "99.93|99.89|99.82|99.2|99.68|99.67|98.46|97.29|95.79|97.14|97.08|96.69"
+     "NaN|NaN|NaN|NaN|99.93|99.89|99.82|99.2|99.68|99.67|98.46|97.29"
     ],
     [
      "#1",
@@ -3071,85 +3071,37 @@
   {
    "name": "a-b1 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\nx = 5.0\nif barstate.islast\n    x /= bar_index > 2 ? o.f[2] : 0\nplot(x)\n",
-   "plots": [
-    [
-     "#0",
-     "5|5|5|5|5|5|5|5|5|5|5|-5"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 8 行，第 26 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "a-b2 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\nx = 5.0\nif true\n    if barstate.islast\n        x := o.f[2]\nplot(x)\n",
-   "plots": [
-    [
-     "#0",
-     "5|5|5|5|5|5|5|5|5|5|5|-1"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 9 行，第 14 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "a-b3 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\nx = 5.0\nif barstate.islast\n    x := (o.f)[2]\nplot(x)\n",
-   "plots": [
-    [
-     "#0",
-     "5|5|5|5|5|5|5|5|5|5|5|-1"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 8 行，第 10 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "a-b4 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\nx = 5.0\nif barstate.islast\n    x := bar_index > 2 ? o.f[2] : 0\nplot(x)\n",
-   "plots": [
-    [
-     "#0",
-     "5|5|5|5|5|5|5|5|5|5|5|9"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 9 行，第 26 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "a-b5 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\nx = 5.0\n[a, b] = if close > open\n    [1, 2]\nelse\n    if barstate.islast\n        x := bar_index > 2 ? o.f[2] : 0\n    [3, 4]\nplot(x)\n",
-   "plots": [
-    [
-     "#0",
-     "5|5|5|5|5|5|5|5|5|5|5|-1"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 11 行，第 30 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "a-b6 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\nx = 5.0\n[a, b] = if close > open\n    [1, 2]\nelse\n    if barstate.islast\n        x := bar_index > 2 ? o.f[2] : 0\nplot(x)\n",
-   "plots": [
-    [
-     "#0",
-     "5|5|5|5|5|5|5|5|5|5|5|-1"
-    ]
-   ],
-   "drawings": [],
-   "reads": []
-  },
-  {
-   "name": "a-b7 (review of the first part of M4)",
-   "source": "//@version=6\nindicator(\"t\")\nx = 5.0\n[a, b] = if close > open\n    [1, 2]\nelse\n    if barstate.islast\n        x := 7\nplot(x)\n",
-   "plots": [
-    [
-     "#0",
-     "5|5|5|5|5|5|5|5|5|5|5|7"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 11 行，第 30 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
@@ -3305,25 +3257,13 @@
   {
    "name": "b-c1 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\nx = 5.0\nif close > open\n    x := o.f[1]\nplot(x)\n",
-   "plots": [
-    [
-     "#0",
-     "5|0|5|5|3|5|5|5|5|8|5|5"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 9 行，第 10 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "b-c2 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\nx = o.f[1]\nplot(x)\n",
-   "plots": [
-    [
-     "#0",
-     "NaN|0|1|2|3|4|5|6|7|8|9|10"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 7 行，第 5 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
@@ -3341,31 +3281,19 @@
   {
    "name": "b-c4 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\ng() => o.f[2]\nx = 5.0\nif close > open\n    x := g()\nplot(x)\n",
-   "plots": [
-    [
-     "#0",
-     "5|NaN|5|5|1|5|5|5|5|4|5|5"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 7 行，第 8 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "b-c5 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\no = T.new(bar_index)\nx = close > open ? o.f[2] : 0\nplot(x)\n",
-   "error": "Error on bar 1: Cannot access the 'T.f' field of an undefined object. The object is 'na'.",
+   "error": "第 6 行，第 20 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "b-c7 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\no = T.new(bar_index)\nx = 5\nif close > open\n    if o.f > o.f[1]\n        x := 1\nplot(x)\n",
-   "plots": [
-    [
-     "#0",
-     "5|1|5|5|1|5|5|5|5|1|5|5"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 8 行，第 14 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
@@ -3476,270 +3404,127 @@
   {
    "name": "d-g1 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\ng(x) =>\n    y = 0\n    if x > open\n        y := o.f[2]\n    y\nplot(g(close))\n",
-   "plots": [
-    [
-     "#0",
-     "0|NaN|0|0|2|0|0|0|0|7|0|0"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 10 行，第 14 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "d-g2 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\ng(x) =>\n    var o = T.new()\n    o.f := bar_index\n    y = 0\n    if x > open\n        y := o.f[2]\n    y\nplot(g(close))\n",
-   "plots": [
-    [
-     "#0",
-     "0|NaN|0|0|2|0|0|0|0|7|0|0"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 10 行，第 14 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "d-g3 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\ny = 0\nfor i = 0 to 2\n    if close > open\n        y += nz(o.f[1])\nplot(y)\n",
-   "plots": [
-    [
-     "#0",
-     "0|0|0|0|9|0|0|0|0|24|0|0"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 10 行，第 17 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "d-g4 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\ny = 0\nif close > open\n    o.f := bar_index\n    y := o.f[1]\n    o.f := 7\nplot(y)\n",
-   "plots": [
-    [
-     "#0",
-     "0|-1|0|0|7|0|0|0|0|7|0|0"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 9 行，第 10 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "d-g5 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\ny = close > open ? o.f[1] : -5\nplot(y)\n",
-   "plots": [
-    [
-     "#0",
-     "-5|0|-5|-5|3|-5|-5|-5|-5|8|-5|-5"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 7 行，第 20 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "d-g6 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\ny = if close > open\n    o.f[1]\nelse if close > high[1]\n    o.f[2]\nplot(y)\n",
-   "plots": [
-    [
-     "#0",
-     "undefined|0|undefined|undefined|3|undefined|undefined|undefined|undefined|8|undefined|undefined"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 8 行，第 5 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "d-g7 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nif close > open\n    var o = T.new()\n    o.f := bar_index\n    plot2 = o.f[1]\n    label.new(bar_index, plot2)\nplot(1)\n",
-   "plots": [
-    [
-     "#0",
-     "1|1|1|1|1|1|1|1|1|1|1|1"
-    ]
-   ],
-   "drawings": [
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",textAlign:\"center\",textColor:\"#ffffff\",x:4,xloc:\"bar_index\",y:1,yloc:\"price\"}",
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",textAlign:\"center\",textColor:\"#ffffff\",x:9,xloc:\"bar_index\",y:4,yloc:\"price\"}"
-   ],
+   "error": "第 8 行，第 13 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "d-g8 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar T o = na\nif na(o) and bar_index > 3\n    o := T.new(5)\ny = 0\nif close > open\n    y := o.f[1]\nplot(y)\n",
-   "error": "Error on bar 0: Cannot access the 'T.f' field of an undefined object. The object is 'na'.",
+   "error": "第 10 行，第 10 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "d-g9 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\ny = switch\n    close > open => o.f[1]\n    => 3\nplot(y)\n",
-   "plots": [
-    [
-     "#0",
-     "3|0|3|3|3|3|3|3|3|8|3|3"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 8 行，第 21 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "e-h1 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nif close > open\n    var o = T.new()\n    o.f := bar_index\n    if high > high[1]\n        label.new(bar_index, o.f[1])\nplot(1)\n",
-   "plots": [
-    [
-     "#0",
-     "1|1|1|1|1|1|1|1|1|1|1|1"
-    ]
-   ],
-   "drawings": [
-    "labels {bold:false,color:\"#2962ff\",fontFamily:\"default\",italic:false,noFill:false,overlay:false,size:\"normal\",style:\"label_down\",textAlign:\"center\",textColor:\"#ffffff\",x:9,xloc:\"bar_index\",y:4,yloc:\"price\"}"
-   ],
+   "error": "第 9 行，第 30 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "e-h3 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\ny = 0\nif close > open\n    y := 1\nelse if o.f[1] > 3\n    y := o.f[2]\nplot(y)\n",
-   "plots": [
-    [
-     "#0",
-     "0|1|0|0|1|3|4|5|6|1|8|9"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 10 行，第 9 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "e-h4 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\ny = 0\nif close > open\n    z = o.f[1]\n    if z > 2\n        w = o.f[2] + z\n        y := w\nplot(y)\n",
-   "plots": [
-    [
-     "#0",
-     "0|0|0|0|5|0|0|0|0|15|0|0"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 9 行，第 9 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "e-h5 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\ng(x) =>\n    var o = T.new()\n    if x > open\n        var p = T.new(4)\n        p.f := bar_index\n        if x > open + 1\n            o.f := p.f[1]\n    o.f\nplot(g(close))\n",
-   "plots": [
-    [
-     "#0",
-     "-1|-1|-1|-1|-1|-1|-1|-1|-1|NaN|NaN|NaN"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 11 行，第 20 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "e-h7 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\ny = 0\nwhile y < 4\n    if close > open\n        y += nz(o.f[1]) + 1\n    else\n        y += 1\nplot(y)\n",
-   "plots": [
-    [
-     "#0",
-     "4|4|4|4|4|4|4|4|4|9|4|4"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 10 行，第 17 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "f-q1 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\ng(tf) =>\n    y = 0.0\n    if close > open\n        y := request.security(syminfo.tickerid, tf, o.f[2] + close)\n    y\nplot(g(\"1W\"))\n",
-   "plots": [
-    [
-     "#0",
-     "0|100|0|0|100.68|0|0|0|0|97.79|0|0"
-    ]
-   ],
-   "drawings": [],
-   "reads": [
-    "[\"bars\",\"TWSE:2330\",\"1W\",{\"to\":1770787500000}]"
-   ]
+   "error": "第 10 行，第 53 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
+   "reads": []
   },
   {
    "name": "f-q2 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\nvar o = T.new()\no.f := bar_index\ny = 0\nif close > open\n    y := o.f[2]\nplot(request.security(syminfo.tickerid, \"1W\", y))\n",
-   "plots": [
-    [
-     "#0",
-     "0|0|0|0|0|0|0|0|0|0|0|0"
-    ]
-   ],
-   "drawings": [],
-   "reads": [
-    "[\"bars\",\"TWSE:2330\",\"1W\",{\"to\":1770787500000}]"
-   ]
+   "error": "第 9 行，第 10 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
+   "reads": []
   },
   {
    "name": "f-q3 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\ng(x) =>\n    var o = T.new()\n    o.f := bar_index\n    y = 0\n    if x > open\n        y := o.f[2]\n    y\nplot(request.security(syminfo.tickerid, \"1W\", g(close)))\nplot(g(open))\n",
-   "plots": [
-    [
-     "#0",
-     "0|0|0|0|0|0|0|0|0|0|0|0"
-    ],
-    [
-     "#1",
-     "0|0|0|0|0|0|0|0|0|0|0|0"
-    ]
-   ],
-   "drawings": [],
-   "reads": [
-    "[\"bars\",\"TWSE:2330\",\"1W\",{\"to\":1770787500000}]"
-   ]
+   "error": "第 10 行，第 14 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
+   "reads": []
   },
   {
    "name": "f-q4 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    int f = -1\n    float v = 2.0\nvar o = T.new()\no.f := bar_index\no.v := close\ng(x) =>\n    y = 0.0\n    for i = 0 to 2\n        if x > open\n            y += nz(o.v[1]) + nz(o.f[3])\n    y\nh(x) =>\n    z = 0.0\n    if x > high[1]\n        z := g(x) + nz(o.v[2])\n    z\nplot(h(high))\nplot(g(close))\n",
-   "plots": [
-    [
-     "#0",
-     "0|0|0|99.89|397.42|0|0|0|0|408.33000000000004|399.21000000000004|0"
-    ],
-    [
-     "#1",
-     "0|299.79|0|0|300.6|0|0|0|0|305.37|0|0"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 13 行，第 21 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "f-q5 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float v = 2.0\nvar o = T.new()\nvar T p = T.new(3)\nif close > open\n    o.v := close\n    if high > high[1]\n        p.v := o.v[1]\n    else\n        p.v := nz(p.v[1]) + 1\nplot(o.v)\nplot(p.v)\n",
-   "plots": [
-    [
-     "#0",
-     "2|99.89|99.89|99.89|99.68|99.68|99.68|99.68|99.68|97.14|97.14|97.14"
-    ],
-    [
-     "#1",
-     "3|4|4|4|99.89|99.89|99.89|99.89|99.89|99.68|99.68|99.68"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 10 行，第 16 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "f-q6 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float v = 2.0\nvar o = T.new()\no.v := close\ng(x) =>\n    if x > open\n        o.v\n    else\n        q = o.v[1]\n        q + 1\nplot(g(close))\n",
-   "plots": [
-    [
-     "#0",
-     "NaN|99.89|100.89|100.82|99.68|100.68|100.67|99.46|98.29|97.14|98.14|98.08"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 11 行，第 13 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   },
   {
    "name": "f-q8 (review of the first part of M4)",
    "source": "//@version=6\nindicator(\"t\")\ntype T\n    float v = 2.0\nvar o = T.new()\no.v := close\ny = switch bar_index % 3\n    0 => \n        a = o.v[1]\n        a * 2\n    1 => o.v[2]\n    => 0\nplot(y)\n",
-   "plots": [
-    [
-     "#0",
-     "NaN|NaN|0|199.64|99.82|0|199.34|99.67|0|191.58|95.79|0"
-    ]
-   ],
-   "drawings": [],
+   "error": "第 9 行，第 13 欄：Cannot use the history-referencing operator on fields of user-defined types. Reference the history of the object first by enclosing it in parentheses, and then request the field, e.g. \"(object[1]).field\" instead of \"object.field[1]\". (CE10290)",
    "reads": []
   }
  ]

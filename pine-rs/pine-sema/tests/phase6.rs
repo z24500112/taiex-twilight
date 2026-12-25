@@ -56,14 +56,6 @@ fn run_error(body: &str, n: usize) -> String {
     vm.run().expect_err("an error").message
 }
 
-fn refused(body: &str) -> String {
-    match compile(&source(body)) {
-        Err(e @ CompileError::Unsupported { .. }) => e.to_string(),
-        Err(e) => panic!("not a refusal: {e}"),
-        Ok(_) => panic!("compiled"),
-    }
-}
-
 /// The first set: windows (double-double sums, the compensated variance),
 /// the EMA seed, RSI, a WMA, a site evaluated three times a bar in a loop
 /// (the last call wins, §4 T31), `ta.change(bool)` as a number (T37), a view
@@ -169,14 +161,10 @@ fn momentum_length_errors() {
 
 /// §4 T113, T115: refusals.
 #[test]
-fn refused_forms() {
+fn a_getter_within_an_argument() {
     // As an argument inside a function it is hoisted since phase 7
     // (`phase7.rs`), inside an argument's expression since M4 (T188).
     assert!(compile(&source("plot(ta.sma(ta.wad * 2, 3))")).is_ok());
-    assert_eq!(
-        refused("f() => strategy.equity\nplot(f())"),
-        "not supported yet: a function returning a constant getter (the getter function itself) at 3:8"
-    );
 }
 
 /// §4 T116: `c := color.new(c, t)` still sees `c` constant and folds its
@@ -208,24 +196,6 @@ fn constant_checks_in_for_in_bodies() {
     }
 }
 
-/// §4 T119: a global passed as is to a user call in the inline record of
-/// a lazy call, in a function's own `return`, is captured at entry.
-#[test]
-fn capture_in_a_lazy_inline_record() {
-    let program = compile(&source(
-        "var arr = array.new<float>(0)\nf(p) => p.size()\ng(x) => (barstate.isconfirmed ? color.rgb(300, f(arr), 0, 0) : color.black)\nc = g(1)\nplot(close, color = c)",
-    ))
-    .unwrap();
-    let g = program.functions.iter().find(|f| f.name == "g").expect("g");
-    assert!(
-        g.captures
-            .iter()
-            .any(|(_, c)| matches!(c, pine_vm::ir::Capture::Global(_))),
-        "{:?}",
-        g.captures
-    );
-}
-
 /// `math.sum`: a whole length uses the window of the site's values, a
 /// fractional one walks the source's history.
 #[test]
@@ -238,53 +208,24 @@ fn math_sum_windows_and_walks() {
     assert_eq!(p[1], ["NaN", "199", "205", "206"]);
 }
 
-/// §4 T126: the arms of a switch statement with a discriminant directly in
-/// a function's body (or directly in an arm of one) return their values
-/// through a twice-walked `return`: a global passed as is in a lazy operand
-/// there is captured at entry; not in an `if` block, a loop or a switch
-/// value (probes; phase-6 fuzzer `seed 63` script 154).
-#[test]
-fn switch_statement_arms_are_walked_twice() {
-    let program = compile(&source(
-        "v0 = close * 2\nv1 = close * 3\nv2 = close * 4\nf(p) =>\n    switch bar_index % 3\n        1 =>\n            (p > 1 ? 1 : nz(v0))\n    p\ng(p) =>\n    switch bar_index % 2\n        1 =>\n            switch bar_index % 3\n                1 =>\n                    (p > 1 ? 1 : nz(v1))\n            2\n    p\nh(p) =>\n    if p > 0\n        switch bar_index % 3\n            1 =>\n                (p > 1 ? 1 : nz(v2))\n    p\nk(p) =>\n    x = switch bar_index % 3\n        1 => (p > 1 ? 1 : nz(v0))\n        => 0\n    p\nplot(f(close) + g(close) + h(close) + k(close))",
-    ))
-    .unwrap();
-    let captured = |name: &str| {
-        program
-            .functions
-            .iter()
-            .find(|f| f.name == name)
-            .expect("function")
-            .captures
-            .len()
-    };
-    assert_eq!(captured("f"), 1);
-    assert_eq!(captured("g"), 1);
-    assert_eq!(captured("h"), 0);
-    assert_eq!(captured("k"), 0);
-}
-
 /// §4 T114: a computed offset is `$.stockHistoryOffset(...)` hoisted apart
-/// and passed as is (na: the series itself); the history of a literal is a
-/// record of it (`ta.param(1.5, 1)`).
+/// and passed as is (na: the series itself).
 #[test]
-fn computed_offsets_and_literal_history() {
+fn computed_offsets() {
     let p = run(
-        "x = close * 2\nplot(ta.sma(x[bar_index % 3], 2), \"a\")\nplot(ta.sma((1.5)[1], 2), \"b\")\nplot(ta.sma(x[bar_index % 2 == 0 ? na : 1], 2), \"c\")",
+        "x = close * 2\nplot(ta.sma(x[bar_index % 3], 2), \"a\")\nplot(ta.sma(x[bar_index % 2 == 0 ? na : 1], 2), \"c\")",
         6,
     );
     assert_eq!(p[0], ["NaN", "196", "196", "200", "204", "204"]);
-    assert_eq!(p[1], ["NaN", "NaN", "1.5", "1.5", "1.5", "1.5"]);
-    assert_eq!(p[2], ["NaN", "196", "202", "208", "209", "210"]);
+    assert_eq!(p[1], ["NaN", "196", "202", "208", "209", "210"]);
 }
 
 /// A tuple built-in's arguments are re-associated (§4 T1; phase-6 fuzzer
 /// `seed 6` script 313); `time[k]` among the arguments of a function's
 /// returned `T.new(...)` is `$.get(time.__value, k)`, its real history
-/// (§4 T84, `seed 6` script 801); a function returning a built-in variable
-/// of `ta` returns the getter itself: refused (T86, `seed 6` script 639).
+/// (§4 T84, `seed 6` script 801).
 #[test]
-fn tuples_reassociate_and_returned_getters() {
+fn tuples_reassociate() {
     let p = run(
         "x = close * 0 + 0.1\n[m, s, h] = ta.bb(x + (0.2 + 0.3), 1, 0)\nplot(m, \"m\")\ntype T\n    float f\nmk(x) => T.new(time[1])\no = mk(1)\nplot(o.f, \"t\")",
         3,
@@ -298,28 +239,18 @@ fn tuples_reassociate_and_returned_getters() {
         ]
     );
     assert_eq!(p[1], ["NaN", "1767574800000", "1767661200000"]);
-    assert_eq!(
-        refused("f(x) => ta.vwap\nplot(f(1))"),
-        "not supported yet: a function returning a constant getter (the getter function itself) at 3:9"
-    );
 }
 
-/// A built-in value itself is a function where some histories take their offset
-/// (§4 T230).
+/// A built-in value itself as an offset.
 #[test]
-fn a_getter_is_no_offset() {
-    for source in [
-        "plot(ta.obv[ta.tr])",
-        "plot((close > open)[math.pi] ? 1 : 0)",
-        "f() => close[ta.tr]\nplot(f())",
-        "plot(close[(ta.obv)])",
-    ] {
-        let e = refused(source);
-        assert!(
-            e.starts_with("not supported yet: a built-in value itself as a history offset"),
-            "{source}: {e}"
-        );
-    }
+fn a_built_in_value_as_an_offset() {
+    let p = run(
+        "plot(close[math.pi] - close[3], \"a\")\nf() => close[math.e]\nplot(f() - close[2], \"b\")\nplot((close > open)[math.pi] == (close > open)[3] ? 1 : 0, \"c\")",
+        5,
+    );
+    assert_eq!(p[0], ["NaN", "NaN", "NaN", "0", "0"]);
+    assert_eq!(p[1], ["NaN", "NaN", "0", "0", "0"]);
+    assert_eq!(p[2], ["1", "1", "1", "1", "1"]);
 }
 
 /// `ta.rci` (`jG`): Spearman's rank correlation over the window of the

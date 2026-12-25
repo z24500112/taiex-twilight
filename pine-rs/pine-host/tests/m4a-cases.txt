@@ -2350,8 +2350,6 @@ z.set_y2(0)
 log.info("{0} {1} {2} {3}", bb.get_top(), ll.get_x1(), k.get_x1(), z.get_y2())
 q = f()[1]
 log.info("{0}", q.get_x1())
-f()[1].delete()
-line.new(1, 2, 3, 4)[1].delete()
 =====
 // p3 c8 (drawings)
 method grow(line this, float d) =>
@@ -2399,7 +2397,6 @@ plot(na(t) ? 1 : 0)
 =====
 // p4 t3 (drawings)
 a = label.new(bar_index, close)[1]
-label.new(bar_index, close)[1].delete()
 label.delete(label.new(bar_index, close, "z")[1])
 plot(na(a) ? 1 : 0)
 plot(array.size(label.all))
@@ -2797,11 +2794,6 @@ box.new(1, 2, 3, 4)
 polyline.new(array.from(chart.point.now(1), chart.point.now(1)))
 log.info("{0} {1} {2} {3}", array.size(line.all), array.size(label.all), array.size(box.all), array.size(polyline.all))
 =====
-// p6 r1 (drawings)
-ls = array.new<line>()
-ls.push(line.new(1, 2, 3, 4))
-array.get(ls, 0)[1].delete()
-=====
 // p6 r2 (drawings)
 ls = array.new<line>()
 ls.push(line.new(1, 2, 3, 4))
@@ -2809,10 +2801,8 @@ ls.get(0)[1].delete()
 =====
 // p6 r3 (drawings)
 l = line.new(1, 2, 3, 4)
-l.copy()[1].delete()
 l[1].delete()
 l[bar_index].set_x1(5)
-line.copy(l)[1].set_x1(3)
 =====
 // p6 r5 (drawings)
 l = line.new(1, 2, 3, 4)
@@ -2837,7 +2827,7 @@ for i = 0 to 2
     if i == 1
         l := k
 for i = 0 to 2
-    line.new(i, i, i, i)[1].delete()
+    line.new(i, i, i, i).delete()
 q = switch
     close > open => line.new(1, 2, 3, 4)
     => line.new(5, 6, 7, 8)

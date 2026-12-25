@@ -374,7 +374,10 @@ fn expressions() {
     let ExprKind::Call { callee, args, .. } = &e.kind else {
         panic!()
     };
-    let ExprKind::Member { object, property } = &callee.kind else {
+    let ExprKind::Member {
+        object, property, ..
+    } = &callee.kind
+    else {
         panic!()
     };
     assert_eq!(property, "set_x");

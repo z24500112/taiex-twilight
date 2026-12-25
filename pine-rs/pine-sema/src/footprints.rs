@@ -95,7 +95,10 @@ impl Lowering {
         if self.data_kind(callee) == Some(DataKind::Footprint) {
             return Some(FOOTPRINT);
         }
-        let ExprKind::Member { object, property } = &callee.pinets_node().kind else {
+        let ExprKind::Member {
+            object, property, ..
+        } = &callee.pinets_node().kind
+        else {
             return None;
         };
         let given = |udt: u32, name: &str| match member(udt, name)? {
@@ -110,7 +113,10 @@ impl Lowering {
         let elements = matches!(property.as_str(), "get" | "first" | "last");
         if elements && args.len() < 2 {
             if let ExprKind::Call { callee, args, .. } = &object.pinets_node().kind {
-                if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
+                if let ExprKind::Member {
+                    object, property, ..
+                } = &callee.pinets_node().kind
+                {
                     let rows = property == "rows"
                         && (self.footprint_type(object) == Some(FOOTPRINT)
                             || args.len() == 1
@@ -135,9 +141,6 @@ impl Lowering {
         let full = format!("{}.{name}", space(udt));
         let gives = member(udt, name).ok_or_else(|| unsupported(format!("{full}()"), pos))?;
         let refused = |what: &str| Err(unsupported(format!("{full}() {what}"), pos));
-        if cx.header {
-            return refused("here");
-        }
         let (receiver, ty) = self.expr(object, cx)?;
         if ty != Ty::Udt(udt) {
             return refused("of this value");
@@ -145,7 +148,7 @@ impl Lowering {
         let mut values = vec![receiver];
         match (name, args) {
             ("get_row_by_price", [price]) if price.name.is_none() => {
-                let (price, ty) = self.in_a_return(|me| me.expr(&price.value, cx))?;
+                let (price, ty) = self.expr(&price.value, cx)?;
                 if !ty.is_numeric() {
                     return refused("with this price");
                 }

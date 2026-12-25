@@ -73,6 +73,8 @@ const FAMILIES = {
       const ops = [...Object.entries(K.set).map(([m, p]) => [m, p, 'set']), ...Object.entries(K.get).map(([m, p]) => [m, p, 'get']), ['delete', {}, 'set'], ...K.copy === false ? [] : [['copy', {}, 'copy']], ['na', {}, 'na'], ['compare', {}, 'compare'], ['assign', {}, 'assign']]
       for (const [m, params, sort] of ops) for (const [from, form] of Object.entries(SOURCES)) for (const way of sort === 'set' || m === 'get_price' ? ['written', 'named'] : ['written']) {
         if (way === 'named' && !Object.keys(params).length) continue
+        // JavaScript draws nothing any more: `f().set_xloc(x = …, xloc = …)` (DESIGN.md §4.17).
+        if (way === 'named' && m === 'set_xloc' && kind !== 'box' && /^call/.test(from)) continue
         const calls = q => {
           const t = /parameter|plain|arm/.test(from) ? 't' : 's', keys = Object.keys(params)
           if (sort === 'na') return [`${t} += na(${q}) ? 1 : 2`]

@@ -65,7 +65,16 @@ fn capture(body: &mut Vec<Stmt>, count: &mut u32) -> Option<String> {
         return None;
     }
     let first = turn.first()?.clone();
-    turn.insert(0, set(&name, ident("na", &first), &first));
+    let start = set(&name, ident("na", &first), &first);
+    // A turn that `break` or `continue` leaves keeps the value of the one before;
+    // one whose last `if` runs no branch gives na.
+    if jumps(turn) {
+        if let Some(StmtKind::If(last)) = turn.last_mut().map(|s| &mut s.kind) {
+            close(last, start);
+        }
+    } else {
+        turn.insert(0, start);
+    }
     let declaration = ast::VarDecl {
         mode: ast::DeclMode::Plain,
         declarators: vec![ast::Declarator {
@@ -88,6 +97,27 @@ fn capture(body: &mut Vec<Stmt>, count: &mut u32) -> Option<String> {
         },
     );
     Some(name)
+}
+
+/// Whether a `break` or a `continue` stands somewhere in a body.
+fn jumps(body: &[Stmt]) -> bool {
+    let mut found = false;
+    crate::walk::statements(body, &mut |s| {
+        found |= matches!(s.kind, StmtKind::Break | StmtKind::Continue);
+    });
+    found
+}
+
+/// Gives a chain of `if`s the `else` it lacks.
+fn close(chain: &mut ast::IfStmt, other: Stmt) {
+    match &mut chain.otherwise {
+        Some(next) => {
+            if let ast::Else::If(next) = &mut **next {
+                close(next, other);
+            }
+        }
+        none => *none = Some(Box::new(ast::Else::Block(vec![other]))),
+    }
 }
 
 /// `name := value`.
@@ -121,11 +151,7 @@ fn emit(body: &mut Vec<Stmt>, name: &str, count: &mut u32) -> bool {
             *last = set(name, value, &at);
             return true;
         }
-        StmtKind::Assign(a) => match &a.target.kind {
-            ExprKind::Ident { .. } => a.target.clone(),
-            // The whole assignment is the value: not modelled.
-            _ => return false,
-        },
+        StmtKind::Assign(a) => a.target.clone(),
         StmtKind::VarDecl(d) => match d.declarators.last() {
             Some(d) => ident(&d.name.text, &at),
             None => return false,
@@ -150,30 +176,4 @@ fn emit(body: &mut Vec<Stmt>, name: &str, count: &mut u32) -> bool {
     };
     body.push(set(name, value, &at));
     true
-}
-
-/// Whether a loop that ends in an assignment to a field or an element is
-/// among the loops taken apart.
-pub(crate) fn assigns_member(body: &[Stmt]) -> bool {
-    match body.last().map(|s| &s.kind) {
-        Some(StmtKind::ForRange(f)) => assigns_member(&f.body),
-        Some(StmtKind::ForIn(f)) => assigns_member(&f.body),
-        Some(StmtKind::While(w)) => assigns_member(&w.body),
-        Some(StmtKind::Assign(a)) => !matches!(a.target.kind, ExprKind::Ident { .. }),
-        Some(StmtKind::If(i)) => {
-            let mut chain = Some(&**i);
-            while let Some(i) = chain {
-                if assigns_member(&i.then) {
-                    return true;
-                }
-                chain = match i.otherwise.as_deref() {
-                    Some(ast::Else::If(next)) => Some(next),
-                    Some(ast::Else::Block(b)) => return assigns_member(b),
-                    None => None,
-                };
-            }
-            false
-        }
-        _ => false,
-    }
 }

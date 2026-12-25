@@ -33,12 +33,12 @@ use std::rc::Rc;
 
 use pine_std::Ty;
 use pine_syntax::ast::{self, ExprKind, Pos, StmtKind as AstStmt, UnaryOp};
-use pine_vm::ir::{Body, Capture, Expr, Function, Offset, SlotKind, StmtKind};
+use pine_vm::ir::{Body, Capture, Expr, Function, SlotKind, StmtKind};
 use pine_vm::{BuiltinSeries, Value};
 
 use crate::control::{Tail, Tails};
 use crate::front::Plan;
-use crate::lower::{assignable, is_na, kept, unsupported, Binding, Cx, Lowering, Scope, Storage};
+use crate::lower::{assignable, is_na, kept, unsupported, Binding, Cx, Lowering, Scope};
 use crate::order::node_id;
 use crate::reassoc::reassociate;
 use crate::CompileError;
@@ -116,18 +116,9 @@ pub(crate) struct Functions {
     pub calls: u32,
     /// PineTS's `fn` scope count (`fn1_x`): one per declaration.
     declarations: u32,
-    /// `__loopValue_N` slots so far.
-    pub loop_values: u32,
     /// The plan of constant tints the running body was called with
     /// (`stockColorPlan`).
     pub plan: Option<Plan>,
-    /// Lowering a function's own `return` expression or a returned tuple,
-    /// which the transformer walks twice (§4 T84).
-    pub return_expr: bool,
-    /// In the `switch` a function returns: the transformer unwraps every name
-    /// there, in its arms' statements too (`return $.get(close, 0)`, `let q =
-    /// $.get(close, 0)`); no bare series.
-    pub unwrapped: bool,
     /// [`Program::unseen`](pine_vm::Program).
     pub unseen: Vec<u32>,
 }
@@ -184,17 +175,6 @@ struct Saved {
     loop_test: bool,
     in_loop: bool,
     tuple_types: Option<Vec<Vec<Ty>>>,
-    statement_arms: u32,
-    in_test: u32,
-    in_offset: bool,
-    in_param: u32,
-    bare_fields: bool,
-    in_hoisted_param: u32,
-    bare_records: bool,
-    return_expr: bool,
-    unwrapped: bool,
-    new_args_twice: bool,
-    in_receiver: bool,
     string_vars: HashMap<String, bool>,
     body_hoists: Vec<pine_vm::ir::Step>,
     body_nesting: u32,
@@ -360,7 +340,9 @@ impl Lowering {
                 (NAMES.contains(&name.as_str()) || BuiltinSeries::from_name(name).is_some())
                     && free(name)
             }
-            ExprKind::Member { object, property } => {
+            ExprKind::Member {
+                object, property, ..
+            } => {
                 let object = object.pinets_ident();
                 property != "all"
                     && object.is_some_and(|o| NAMESPACES.contains(&o.as_str()) && free(&o))
@@ -436,9 +418,6 @@ impl Lowering {
         args: &[ast::Arg],
         cx: Cx,
     ) -> Result<Call, CompileError> {
-        if args.iter().any(|a| a.name.is_some()) {
-            return Err(unsupported("named arguments of a method call", e.pos));
-        }
         // A receiver declared of another type is not looked up among the
         // script's methods: `$.get(v, 0)?.m?.()`, undefined (§4 T247).
         let declared = match &receiver.pinets_node().kind {
@@ -446,7 +425,9 @@ impl Lowering {
                 Some(Binding::Slot { declared, .. }) => *declared,
                 _ => None,
             },
-            ExprKind::Member { object, property } => self
+            ExprKind::Member {
+                object, property, ..
+            } => self
                 .udt_of(object)
                 .and_then(|udt| self.udts.field(udt, property))
                 .map(|(_, ty)| ty),
@@ -464,12 +445,6 @@ impl Lowering {
                     format!("a method for {} of a {}", takes.name(), has.name()),
                     e.pos,
                 ));
-            }
-        }
-        // `(1).m()` is written `1.m()`, which is no JavaScript.
-        if let ExprKind::Number { raw, .. } = &receiver.pinets_node().kind {
-            if raw.bytes().all(|b| b.is_ascii_digit()) {
-                return Err(unsupported("a method of a whole number written out", e.pos));
             }
         }
         let mut all = Vec::with_capacity(args.len() + 1);
@@ -574,11 +549,8 @@ impl Lowering {
                 Some(arg) => {
                     let before = self.loose;
                     let value = reassociate(&arg.value);
-                    let (v, ty) = if logical_root(&value) {
-                        self.logical_argument(&value, cx)?
-                    } else {
-                        self.ordered_argument(&value, cx, crate::lower::ArgParam::Dollar)?
-                    };
+                    let (v, ty) =
+                        self.ordered_argument(&value, cx, crate::lower::ArgParam::Dollar)?;
                     if ty == Ty::Unknown {
                         return Err(unsupported(
                             format!("an argument of {name}() of an unknown type"),
@@ -592,11 +564,6 @@ impl Lowering {
                         v => Expr::Temp(self.temp(v, node_id(&arg.value))),
                     };
                     self.loose = before;
-                    let getter = matches!(arg.value.pinets_node().kind, ExprKind::Member { .. });
-                    let ty = match getter {
-                        true => ty.counted(),
-                        false => crate::strategy::passed(ty, &arg.value),
-                    };
                     (v, ty)
                 }
                 None => {
@@ -608,12 +575,6 @@ impl Lowering {
                     })?;
                     match default_value(d) {
                         Some(value) => value,
-                        None if is_getter(d) => {
-                            return Err(unsupported(
-                                "a default value that is a function of the engine",
-                                d.pos,
-                            ))
-                        }
                         None => self.expr(d, cx.lazy())?,
                     }
                 }
@@ -658,57 +619,6 @@ impl Lowering {
             ty: spec.ty,
             tuple: spec.tuple,
         })
-    }
-
-    /// An argument whose root is `and`/`or` (§4 T75, probe): the history
-    /// references that are direct operands of its logical operators stay
-    /// JavaScript members of the series object (`$.let.glb1_b[1] &&
-    /// true`), `undefined`; a computed offset there is a member the sandbox
-    /// refuses. Anything below another operator is transformed as usual.
-    fn logical_argument(&mut self, e: &ast::Expr, cx: Cx) -> Result<(Expr, Ty), CompileError> {
-        let node = e.pinets_node();
-        match &node.kind {
-            ExprKind::Binary {
-                op: op @ (ast::BinaryOp::And | ast::BinaryOp::Or),
-                left,
-                right,
-            } => {
-                let (l, tl) = self.logical_argument(left, cx)?;
-                let (r, tr) = self.logical_argument(right, cx.lazy())?;
-                if tl != Ty::Bool || tr != Ty::Bool {
-                    return Err(unsupported(
-                        "`and`/`or` on a value that is not a bool",
-                        node.pos,
-                    ));
-                }
-                Ok((
-                    Expr::Logical {
-                        and: *op == ast::BinaryOp::And,
-                        left: Box::new(l),
-                        right: Box::new(r),
-                    },
-                    Ty::Bool,
-                ))
-            }
-            ExprKind::Index { object, index } => {
-                let object = object.pinets_node();
-                match &object.kind {
-                    ExprKind::Ident { name, .. } => match self.lookup(name).cloned() {
-                        Some(b) => {
-                            let ty = b.ty();
-                            Ok((self.raw_member(Some(&b), index), ty))
-                        }
-                        None => Err(unsupported(format!("the name \"{name}\""), node.pos)),
-                    },
-                    ExprKind::Bool(_) => Ok((self.raw_member(None, index), Ty::Bool)),
-                    _ => Err(unsupported(
-                        "the history of an expression as an operand of an argument's `and`/`or`",
-                        node.pos,
-                    )),
-                }
-            }
-            _ => self.param_expr(e, cx),
-        }
     }
 
     /// `withPineColorPlan`: how a call's constant arguments fold the tints
@@ -778,15 +688,10 @@ impl Lowering {
         Ok(spec)
     }
 
-    /// The sandbox validates the functions nothing calls too: their bodies
-    /// are lowered once the program is made, for the errors it would find
-    /// (§4 T143). Whatever is not supported in them is never run, except the
-    /// histories where the transformer may leave a name bare, which the
-    /// sandbox refuses too: `(x[1])[2]`, `(c ? x : y)[1]` (R31), and names
-    /// nothing declares (`T.new()` of no type). The script is refused for
-    /// those.
-    ///
-    /// A marked function stays: what it reads runs.
+    /// The functions nothing calls: their bodies are lowered once the program is
+    /// made, for the names nothing declares, which end the script there too
+    /// (`T.new()` of no type). Whatever else is not supported in them is never
+    /// run. A marked function stays: what it reads runs (DESIGN.md §4 T174).
     pub(crate) fn probe_uncalled(&mut self) -> Result<(), CompileError> {
         let mut refused = Ok(());
         let mut uncalled: Vec<(String, Rc<Declared>)> = self
@@ -827,9 +732,7 @@ impl Lowering {
                     feature,
                     line,
                     column,
-                }) if feature == "the history of a history"
-                    || feature == "the history of a conditional expression"
-                    || feature == "the history of a namespace value"
+                }) if feature == "the history of a namespace value"
                     || feature.starts_with("the name ")
                     || feature.strip_suffix(".new()").is_some_and(|t| {
                         !matches!(
@@ -862,7 +765,6 @@ impl Lowering {
                 self.temps = kept.2;
                 self.locals = kept.3;
                 self.local_names.truncate(kept.3 as usize);
-                self.series_locals.retain(|local, _| *local < kept.3);
                 self.parameter_names
                     .retain(|(slot, _)| (*slot as usize) < self.slots.len());
                 self.funcs.calls = kept.4;
@@ -874,12 +776,6 @@ impl Lowering {
                 self.requests.truncate(kept.8);
                 debug_assert_eq!(self.udts.infos.len(), kept.7);
             }
-            if self.sandbox.is_some() {
-                break;
-            }
-        }
-        if self.sandbox.is_some() {
-            return Ok(());
         }
         refused
     }
@@ -918,17 +814,6 @@ impl Lowering {
             loop_test: std::mem::replace(&mut self.loop_test, false),
             in_loop: std::mem::replace(&mut self.in_loop, false),
             tuple_types: self.tuple_types.take(),
-            statement_arms: std::mem::replace(&mut self.statement_arms, 0),
-            in_test: std::mem::replace(&mut self.in_test, 0),
-            in_offset: std::mem::replace(&mut self.in_offset, false),
-            in_param: std::mem::replace(&mut self.in_param, 0),
-            bare_fields: std::mem::replace(&mut self.bare_fields, false),
-            in_hoisted_param: std::mem::replace(&mut self.in_hoisted_param, 0),
-            bare_records: std::mem::replace(&mut self.bare_records, false),
-            return_expr: std::mem::replace(&mut self.funcs.return_expr, false),
-            unwrapped: std::mem::replace(&mut self.funcs.unwrapped, false),
-            new_args_twice: std::mem::replace(&mut self.new_args_twice, false),
-            in_receiver: std::mem::replace(&mut self.in_receiver, false),
             string_vars: std::mem::replace(&mut self.string_vars, declared.string_vars.clone()),
             body_hoists: std::mem::take(&mut self.body_hoists),
             body_nesting: self.body_nesting,
@@ -943,17 +828,6 @@ impl Lowering {
         self.loop_test = saved.loop_test;
         self.in_loop = saved.in_loop;
         self.tuple_types = saved.tuple_types;
-        self.statement_arms = saved.statement_arms;
-        self.in_test = saved.in_test;
-        self.in_offset = saved.in_offset;
-        self.in_param = saved.in_param;
-        self.bare_fields = saved.bare_fields;
-        self.in_hoisted_param = saved.in_hoisted_param;
-        self.bare_records = saved.bare_records;
-        self.funcs.return_expr = saved.return_expr;
-        self.funcs.unwrapped = saved.unwrapped;
-        self.new_args_twice = saved.new_args_twice;
-        self.in_receiver = saved.in_receiver;
         self.string_vars = saved.string_vars;
         self.body_hoists = saved.body_hoists;
         self.body_nesting = saved.body_nesting;
@@ -973,7 +847,7 @@ impl Lowering {
         let decl = &declared.decl;
         self.nested(|me| {
             me.body_nesting = me.nesting;
-            me.push_scope(Storage::Slot, "fn");
+            me.push_scope("fn");
             let mut params = Vec::with_capacity(decl.params.len());
             for (k, (p, ty)) in decl.params.iter().zip(types).enumerate() {
                 let slot = me.new_slot(format!("$argument_{k}"), SlotKind::Let);
@@ -1061,12 +935,6 @@ impl Lowering {
         let result = self.function_tail_in(stmt, body, &mut tails);
         let literals = std::mem::replace(&mut self.tuple_types, saved).unwrap_or_default();
         result?;
-        if tails.raw {
-            return Err(unsupported(
-                "a function returning a built-in series object",
-                pos,
-            ));
-        }
         let falls_off = falls_off(std::slice::from_ref(stmt));
         if !literals.is_empty() {
             let arity = literals[0].len();
@@ -1105,326 +973,76 @@ impl Lowering {
         body: &mut Body,
         tails: &mut Tails,
     ) -> Result<(), CompileError> {
-        match &stmt.kind {
-            AstStmt::Expr(e) => {
-                // `return $.drawingOrNa(l)?.set_x1?.(…)`.
-                let saved = std::mem::replace(&mut self.funcs.return_expr, true);
-                let nothing = self.void_tail(e, stmt.line, tails, body);
-                self.funcs.return_expr = saved;
-                let expr = match nothing? {
-                    Some(nothing) => nothing,
-                    None => self.function_value(e, tails, false)?,
-                };
-                self.finish(StmtKind::Return(expr), stmt.line, body);
-                Ok(())
+        if let AstStmt::Expr(e) = &stmt.kind {
+            // A built-in variable of `ta` is a call with a state per path
+            // (`ta.nvi($$.id + '_ta0')`), a branch's the script's one (`ta.nvi()`).
+            let node = e.pinets_node();
+            let ta = crate::lower::callee_name(node)
+                .and_then(|n| pine_std::ta::function(&n))
+                .filter(|_| self.returned_getter(node));
+            if let Some(def) = ta {
+                let (value, ty) = self.ta_getter_with(def, node.pos, true)?;
+                tails.types.push(ty);
+                self.finish(StmtKind::Return(value), stmt.line, body);
+                return Ok(());
             }
-            AstStmt::VarDecl(d) if d.declarators.len() == 1 => {
-                self.statement(stmt, body)?;
-                let name = &d.declarators[0].name;
-                self.return_slot(&name.text, name.pos, stmt.line, body, tails)
-            }
-            AstStmt::Assign(a) => {
-                if let Some(value) = self.field_set_value(a, stmt, body, tails)? {
-                    self.finish(StmtKind::Return(value), stmt.line, body);
-                    return Ok(());
-                }
-                self.statement(stmt, body)?;
-                let name = match &a.target.kind {
-                    ExprKind::Ident { name, .. } => name.clone(),
-                    _ => String::new(),
-                };
-                self.return_slot(&name, a.target.pos, stmt.line, body, tails)
-            }
-            AstStmt::If(s) => self.if_statement_tail(s, stmt.line, body, tails),
-            AstStmt::ForRange(_) | AstStmt::While(_) | AstStmt::ForIn(_) => {
-                self.loop_tail(stmt, body, tails)
-            }
-            _ => Err(unsupported(
-                "this statement as the last of a function",
-                stmt.start,
-            )),
         }
+        self.tail_statements(std::slice::from_ref(stmt), Tail::Function, tails, body)
     }
 
-    /// A loop ending a function (probe, §4 T76): `$$.let.fnN___loopValue_k
-    /// = NaN` before it, set to NaN at the start of every iteration and to
-    /// the body's last value at its end; the function returns it (NaN
-    /// after zero iterations or a `break` before the end).
-    fn loop_tail(
-        &mut self,
-        stmt: &ast::Stmt,
-        body: &mut Body,
-        tails: &mut Tails,
-    ) -> Result<(), CompileError> {
-        let stmts = match &stmt.kind {
-            AstStmt::ForRange(f) => &f.body,
-            AstStmt::While(w) => &w.body,
-            AstStmt::ForIn(f) => &f.body,
-            _ => unreachable!(),
-        };
-        if matches!(
-            stmts.last().map(|s| &s.kind),
-            Some(AstStmt::Break | AstStmt::Continue)
-        ) {
-            return Err(unsupported(
-                "this statement ending a loop of a function",
-                stmt.start,
-            ));
+    fn returned_getter(&self, node: &ast::Expr) -> bool {
+        if !matches!(node.kind, ExprKind::Member { .. }) {
+            return false;
         }
-        let name = format!(
-            "{}{}___loopValue_{}",
-            self.scope().prefix,
-            self.scope().serial,
-            self.funcs.loop_values
-        );
-        self.funcs.loop_values += 1;
-        let lv = self.new_slot(name, SlotKind::Let);
-        self.finish(
-            StmtKind::Init {
-                slot: lv,
-                value: Expr::Const(Value::NA),
-            },
-            stmt.line,
-            body,
-        );
-        let storage = self.nested_storage();
-        let line = stmt.line;
-        let mut lower = |me: &mut Lowering, stmts: &[ast::Stmt], out: &mut Body| {
-            me.finish(
-                StmtKind::Set {
-                    slot: lv,
-                    value: Expr::Const(Value::NA),
-                },
-                line,
-                out,
-            );
-            me.tail_statements(stmts, Tail::LoopValue(lv), tails, out)
-        };
-        let kind = match &stmt.kind {
-            AstStmt::ForRange(f) => self.for_loop(f, storage, &mut lower)?,
-            AstStmt::While(w) => self.while_loop(w, storage, &mut lower)?,
-            AstStmt::ForIn(f) => self.for_in(f, storage, &mut lower)?,
-            _ => unreachable!(),
-        };
-        self.finish(kind, stmt.line, body);
-        tails.types.push(Ty::Na);
-        self.finish(
-            StmtKind::Return(Expr::Read {
-                slot: lv,
-                offset: Offset::Const(0.0),
-            }),
-            stmt.line,
-            body,
-        );
-        Ok(())
+        crate::lower::callee_name(node).is_some_and(|n| {
+            pine_std::math_constant(&n).is_some()
+                || pine_std::color_constant(&n).is_some()
+                || pine_std::ta::function(&n).is_some_and(|d| d.getter.is_some())
+                || crate::strategy::is_member(&n)
+        })
     }
 
-    /// `return $.get(slot, 0)`.
-    pub(crate) fn return_slot(
-        &mut self,
-        name: &str,
-        pos: Pos,
-        line: u32,
-        body: &mut Body,
-        tails: &mut Tails,
-    ) -> Result<(), CompileError> {
-        let Some(Binding::Slot { slot, ty, .. }) = self.lookup(name).cloned() else {
-            return Err(unsupported(format!("returning \"{name}\""), pos));
-        };
-        tails.types.push(ty);
-        self.finish(
-            StmtKind::Return(Expr::Read {
-                slot,
-                offset: Offset::Const(0.0),
-            }),
-            line,
-            body,
-        );
-        Ok(())
-    }
-
-    /// The value a function returns: `[[a, b]]` for a tuple literal, the
-    /// IIFE of a switch, any other expression's value (a bare built-in
-    /// series is read: `$.get(close, 0)`).
+    /// The value a function returns: `[[a, b]]` for a tuple literal, any other
+    /// expression's value.
     pub(crate) fn function_value(
         &mut self,
         e: &ast::Expr,
         tails: &mut Tails,
-        nested: bool,
     ) -> Result<Expr, CompileError> {
         let node = e.pinets_node();
-        // A bare constant getter as the returned value (`f() => color.red`,
-        // `math.pi`, also a branch's) is left uncalled: the function returns
-        // the getter function itself (§4 T86, probe).
-        if let ExprKind::Member { .. } = &node.kind {
-            // `f() => ta.vwap` too (phase-6 fuzzer `seed 6` script 639).
-            if crate::lower::callee_name(node).is_some_and(|n| {
-                pine_std::math_constant(&n).is_some()
-                    || pine_std::color_constant(&n).is_some()
-                    || pine_std::ta::function(&n).is_some_and(|d| d.getter.is_some())
-                    || crate::strategy::is_member(&n)
+        if let ExprKind::Tuple(items) = &node.kind {
+            // A function, a type or an enum itself is no value.
+            if let Some(item) = items.iter().find(|i| {
+                i.pinets_ident().is_some_and(|n| {
+                    self.lookup(&n).is_none()
+                        // `spelled` has named a function that is no call so.
+                        && (self.funcs.declared(n.strip_suffix("_var").unwrap_or(&n))
+                            || self.udts.by_name.contains_key(&n)
+                            || self.udts.enums.contains_key(&n))
+                })
             }) {
                 return Err(unsupported(
-                    "a function returning a constant getter (the getter function itself)",
-                    node.pos,
+                    "a function or a type itself in a tuple a function returns",
+                    item.pos,
                 ));
             }
         }
-        // A field of a history or of a call's result is returned as bare
-        // JavaScript (§4 T143).
-        if let ExprKind::Member { object, property } = &node.kind {
-            if let Some(root) = crate::udt::chain_root(object) {
-                if let Some(message) = self.bare_error(object)? {
-                    self.sandbox_error(message);
-                    return Err(unsupported("a bare object", root.pos));
-                }
-                // `return make(x).grow(1).q` stays as it is written: the script's
-                // methods are no members of its objects (§4 T233).
-                if let Some(call) = self.method_in_chain(object) {
-                    return Err(unsupported(
-                        "a field of what a method gives as a function's result",
-                        call,
-                    ));
-                }
-                if let Some(udt) = self.udt_of(object) {
-                    let (field, ty) = self.udts.field(udt, property).ok_or_else(|| {
-                        unsupported(format!("the field \"{property}\""), node.pos)
-                    })?;
-                    let guard = self.guarded(object);
-                    let object = self.bare_object(object)?;
-                    tails.types.push(ty);
-                    return Ok(Expr::Field {
-                        object: Box::new(object),
-                        udt,
-                        field,
-                        guard,
-                    });
-                }
-            }
-        }
-        if let ExprKind::Index { object, index } = &node.kind {
-            if let Some(expr) = self.returned_history(object, index, node.pos, tails, nested)? {
-                return Ok(expr);
-            }
-        }
-        // A branch's `return` leaves the built-in series inside operators
-        // as series objects (§4 T74, as a switch statement's discriminant,
-        // T65): only the operators that convert them to their value are
-        // accepted; a bare one is read (`return $.get(close, 0)`), and the
-        // arguments of a call are written as anywhere else.
-        if nested
-            && !matches!(
-                node.kind,
-                ExprKind::Switch(_)
-                    | ExprKind::Ident { .. }
-                    | ExprKind::Tuple(_)
-                    | ExprKind::Call { .. }
-            )
-            && !self.raw_operand(node)
-        {
-            return Err(unsupported(
-                "a built-in series inside an operator of a function's branch value",
-                node.pos,
-            ));
-        }
-        let saved = std::mem::replace(&mut self.funcs.return_expr, !nested);
-        let tuple = self.returned_tuple_call(node, Cx::STATEMENT);
-        self.funcs.return_expr = saved;
-        if let Some((expr, types)) = tuple? {
-            if let Some(list) = self.tuple_types.as_mut() {
-                list.push(types);
-            }
-            tails.types.push(Ty::Unknown);
-            return Ok(expr);
-        }
-        match &node.kind {
-            ExprKind::Tuple(items) => {
-                // `na` in a returned tuple literal is written `$.get(na, 0)`:
-                // the `na` helper object itself (§4 T77, probe).
-                if let Some(item) = items.iter().find(|i| is_na(i)) {
-                    return Err(unsupported(
-                        "na as an element of a tuple a function returns",
-                        item.pos,
-                    ));
-                }
-                // A function, a type or an enum itself is one there.
-                if let Some(item) = items.iter().find(|i| {
-                    i.pinets_ident().is_some_and(|n| {
-                        self.lookup(&n).is_none()
-                            // `spelled` has named a function that is no call so.
-                            && (self.funcs.declared(n.strip_suffix("_var").unwrap_or(&n))
-                                || self.udts.by_name.contains_key(&n)
-                                || self.udts.enums.contains_key(&n))
-                    })
-                }) {
-                    return Err(unsupported(
-                        "a function or a type itself in a tuple a function returns",
-                        item.pos,
-                    ));
-                }
-                let saved = std::mem::replace(&mut self.funcs.return_expr, true);
-                let lowered = self.expr(e, Cx::STATEMENT);
-                self.funcs.return_expr = saved;
-                let (expr, _) = lowered?;
-                tails.types.push(Ty::Unknown);
-                Ok(Expr::Tuple(vec![expr]))
-            }
-            ExprKind::Switch(sw) => {
-                // The function's own `switch` is its `return (() => {…})()`:
-                // all of it is walked twice, the arms' blocks too (§4 T84,
-                // probe); not a branch's.
-                let saved = std::mem::replace(&mut self.funcs.return_expr, !nested);
-                let unwrapped = std::mem::replace(&mut self.funcs.unwrapped, true);
-                let v = self.switch_value(sw, node.pos, false);
-                self.funcs.return_expr = saved;
-                self.funcs.unwrapped = unwrapped;
-                let v = v?;
-                tails.raw |= v.raw;
-                tails.types.push(v.ty);
-                Ok(v.expr)
-            }
-            ExprKind::ForRange(_) | ExprKind::ForIn(_) | ExprKind::While(_) => Err(unsupported(
-                "a loop as the last statement of a function",
-                node.pos,
-            )),
-            _ => {
-                // The function's own `return` (not a branch's) is walked
-                // twice by the transformer (§4 T84).
-                let saved = std::mem::replace(&mut self.funcs.return_expr, !nested);
-                let v = self.value(e, Cx::STATEMENT, false);
-                self.funcs.return_expr = saved;
-                let v = v?;
-                tails.raw |= v.raw;
-                tails.types.push(v.ty);
-                Ok(v.expr)
-            }
-        }
+        let (value, ty) = self.function_result(e)?;
+        tails.types.push(ty);
+        Ok(match node.kind {
+            ExprKind::Tuple(_) => Expr::Tuple(vec![value]),
+            _ => value,
+        })
     }
 
-    /// Where a chain of members and calls calls a method of the script, or
-    /// `copy()`.
-    fn method_in_chain(&self, e: &ast::Expr) -> Option<ast::Pos> {
-        let mut at = e.pinets_node();
-        loop {
-            at = match &at.kind {
-                ExprKind::Member { object, .. } | ExprKind::Index { object, .. } => {
-                    object.pinets_node()
-                }
-                ExprKind::Call { callee, .. } => match &callee.pinets_node().kind {
-                    ExprKind::Member { property, .. }
-                        if self.funcs.is_method(property) || property == "copy" =>
-                    {
-                        return Some(at.pos)
-                    }
-                    ExprKind::Member { object, .. } => object.pinets_node(),
-                    ExprKind::Ident { name, .. } => {
-                        return self.funcs.is_method(name).then_some(at.pos)
-                    }
-                    _ => return None,
-                },
-                _ => return None,
+    fn function_result(&mut self, e: &ast::Expr) -> Result<(Expr, Ty), CompileError> {
+        if self.tuple_types.is_some() {
+            if let Some((expr, types)) = self.returned_tuple_call(e.pinets_node(), Cx::STATEMENT)? {
+                self.tuple_types.as_mut().expect("a tuple").push(types);
+                return Ok((expr, Ty::Unknown));
             }
         }
+        self.expr(&reassociate(e), Cx::STATEMENT)
     }
 
     /// `f(x) => ta.kc(x, 3, 2)`, `g(x) => f(x)`: a call of a built-in that
@@ -1517,115 +1135,6 @@ impl Lowering {
         }
     }
 
-    /// A function's value written `x[k]` (§4 T74, probes):
-    /// - as the function's own last statement, the history of a variable
-    ///   (global or local, not a parameter) is a record of its current
-    ///   value on this path read `k` back (`const p1 = $.param($.get(x, 0));
-    ///   return $.get(p1, k)`), without the entry capture;
-    /// - as the value of a branch of the last `if` statement, the reference
-    ///   stays a JavaScript member (`return $.get(x, 0)[k]`, `return
-    ///   close[k]`, `return p[k]`): `undefined` (NaN once returned) for a
-    ///   literal offset, a computed member the sandbox refuses otherwise.
-    pub(crate) fn returned_history(
-        &mut self,
-        object: &ast::Expr,
-        index: &ast::Expr,
-        pos: Pos,
-        tails: &mut Tails,
-        nested: bool,
-    ) -> Result<Option<Expr>, CompileError> {
-        let ExprKind::Ident { name, .. } = &object.pinets_node().kind else {
-            if nested {
-                return Err(unsupported(
-                    "the history of an expression as a function's branch value",
-                    pos,
-                ));
-            }
-            return Ok(None);
-        };
-        let binding = self.lookup(name).cloned();
-        if nested {
-            let ty = match &binding {
-                Some(b) => b.ty(),
-                None => match BuiltinSeries::from_name(name) {
-                    Some(s) if s.is_int() => Ty::Int,
-                    Some(_) => Ty::Float,
-                    None => return Err(unsupported(format!("the name \"{name}\""), pos)),
-                },
-            };
-            if matches!(ty, Ty::Str | Ty::Color | Ty::Unknown) {
-                return Err(unsupported(
-                    "the history of this value as a function's branch value",
-                    pos,
-                ));
-            }
-            let member = self.raw_member(binding.as_ref(), index);
-            tails.types.push(ty);
-            return Ok(Some(member));
-        }
-        let Some(Binding::Slot { slot, ty, .. }) = binding else {
-            return Ok(None);
-        };
-        if self.is_parameter(slot) {
-            return Ok(None);
-        }
-        let (offset, need) = self.offset(index, 5000, pos.line, Cx::STATEMENT)?;
-        let current = Expr::Read {
-            slot,
-            offset: Offset::Const(0.0),
-        };
-        let (record, temp) = self.record(current, true);
-        self.need_history(record, need);
-        tails.types.push(ty);
-        Ok(Some(Expr::RecordRead {
-            slot: record,
-            temp,
-            offset,
-        }))
-    }
-
-    /// `x[k]` left a JavaScript member (§4 T74, T75): of a slot's value or
-    /// of a JavaScript local, `undefined` (a TypeError when that is
-    /// `undefined` itself: `TupleGet`), the slot being read; of a series
-    /// object (a parameter, a built-in), `undefined`. A computed offset is a
-    /// member the sandbox refuses.
-    fn raw_member(&mut self, binding: Option<&Binding>, index: &ast::Expr) -> Expr {
-        let k = match crate::lower::literal_offset(index, 5000) {
-            Some(k) => k,
-            None => {
-                self.sandbox_error("dynamic computed member access is not allowed");
-                0.0
-            }
-        };
-        let value = match binding {
-            Some(Binding::Slot { slot, .. }) if !self.is_parameter(*slot) => Expr::Read {
-                slot: *slot,
-                offset: Offset::Const(0.0),
-            },
-            Some(Binding::Local { local, .. }) => Expr::Local(*local),
-            _ => return Expr::Const(Value::Undef),
-        };
-        Expr::TupleGet {
-            tuple: Box::new(value),
-            index: k as usize,
-        }
-    }
-
-    /// An `if` statement ending a function: each branch returns its value.
-    fn if_statement_tail(
-        &mut self,
-        s: &ast::IfStmt,
-        line: u32,
-        body: &mut Body,
-        tails: &mut Tails,
-    ) -> Result<(), CompileError> {
-        let mut records = Vec::new();
-        let kind = self.if_chain(s, Tail::Function, tails, &mut records, true)?;
-        self.push_records(records);
-        self.finish(kind, line, body);
-        Ok(())
-    }
-
     // -----------------------------------------------------------------
     // Captures.
 
@@ -1682,13 +1191,6 @@ pub(crate) fn literal_zero(index: &ast::Expr) -> bool {
 }
 
 /// A literal default value: its constant and type.
-/// `color.red`, `math.pi`, `ta.tr`: where the generated JavaScript leaves such
-/// a name alone it is the function that reads the value (§4 T86).
-fn is_getter(e: &ast::Expr) -> bool {
-    matches!(&e.pinets_node().kind, ExprKind::Member { object, .. }
-        if matches!(object.pinets_ident().as_deref(), Some("color" | "math" | "ta")))
-}
-
 fn default_value(e: &ast::Expr) -> Option<(Expr, Ty)> {
     let e = e.pinets_node();
     Some(match &e.kind {
@@ -1765,33 +1267,4 @@ pub(crate) fn is_bar_index(me: &Lowering, e: &ast::Expr) -> bool {
     matches!(&e.pinets_node().kind, ExprKind::Ident { name, .. }
         if name == "bar_index" && me.lookup(name).is_none()
             && BuiltinSeries::from_name(name) == Some(BuiltinSeries::BarIndex))
-}
-
-/// An argument whose root is `and`/`or`.
-pub(crate) fn logical_root(e: &ast::Expr) -> bool {
-    matches!(
-        e.pinets_node().kind,
-        ExprKind::Binary {
-            op: ast::BinaryOp::And | ast::BinaryOp::Or,
-            ..
-        }
-    )
-}
-
-/// A history reference that is a direct operand of the `and`/`or` operators
-/// at the root of an argument (§4 T75).
-pub(crate) fn logical_history_operand(e: &ast::Expr) -> bool {
-    match &e.pinets_node().kind {
-        ExprKind::Binary {
-            op: ast::BinaryOp::And | ast::BinaryOp::Or,
-            left,
-            right,
-        } => {
-            logical_history_operand(left) || logical_history_operand(right) || {
-                let direct = |x: &ast::Expr| matches!(x.pinets_node().kind, ExprKind::Index { .. });
-                direct(left) || direct(right)
-            }
-        }
-        _ => false,
-    }
 }

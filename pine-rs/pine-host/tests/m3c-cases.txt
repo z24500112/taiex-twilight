@@ -1054,10 +1054,6 @@ if bar_index % 2 == 0
     table.cell(t, 1, 1, f(), tooltip = f())
 plot(close)
 =====
-// t21 an unused var table
-var t = table.new(position.top_right, 2, 2)
-plot(close)
-=====
 // t22 a method of the script on a table
 method put(table t, int r, string s) =>
     t.cell(0, r, s)

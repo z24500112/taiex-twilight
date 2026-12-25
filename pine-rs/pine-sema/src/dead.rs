@@ -10,10 +10,8 @@
 //! time-out). Values are unchanged: only live units feed the outputs.
 //!
 //! As in the JavaScript analysis:
-//! - effects here are `plot()`, `$.stockHistoryOffset` (a checked history
-//!   offset) and IIFEs (calls of an arrow function);
-//! - an IIFE is not looked into: it stays whole, and every slot or local it
-//!   reads anywhere is read by its statement;
+//! - effects here are `plot()` and `$.stockHistoryOffset` (a checked history
+//!   offset);
 //! - `break`/`continue` are live when their loop is (they do not make it
 //!   live), and then make their enclosing `if`s live;
 //! - hoisted temporaries are units of their own (read by their statement);
@@ -270,10 +268,7 @@ fn assigns(b: &Body, slots: &[bool]) -> bool {
     b.stmts.iter().any(|s| match &s.kind {
         StmtKind::Init { slot, .. }
         | StmtKind::InitVar { slot, .. }
-        | StmtKind::InitVarLoop { slot, .. }
-        | StmtKind::InitVarThunk { slot, .. }
-        | StmtKind::Set { slot, .. }
-        | StmtKind::Destroy { slot } => is(slots, *slot),
+        | StmtKind::Set { slot, .. } => is(slots, *slot),
         _ => crate::irwalk::blocks(s)
             .into_iter()
             .any(|b| assigns(b, slots)),
@@ -357,10 +352,7 @@ impl Analysis<'_> {
             // `$.init($.let.x, v)`, `$.initVar($.var.x, v)` and
             // `$.stockInitializedLoop($.var.x)` read the slot itself: a live
             // one keeps every assignment of it (`$.set` does not read it).
-            StmtKind::Init { slot, value }
-            | StmtKind::InitVar { slot, value }
-            | StmtKind::InitVarThunk { slot, value }
-            | StmtKind::InitVarLoop { slot, value } => {
+            StmtKind::Init { slot, value } | StmtKind::InitVar { slot, value } => {
                 mark(&mut self.live.slots, *slot, &mut self.live.changed);
                 self.reads(value)
             }
@@ -381,7 +373,7 @@ impl Analysis<'_> {
                 }
             }
             StmtKind::ForIn(f) => self.reads(&f.iterable),
-            StmtKind::Destroy { .. } | StmtKind::Break | StmtKind::Continue => {}
+            StmtKind::Break | StmtKind::Continue => {}
         }
     }
 
@@ -413,23 +405,13 @@ impl Analysis<'_> {
         match &stmt.kind {
             StmtKind::Init { slot, value }
             | StmtKind::InitVar { slot, value }
-            | StmtKind::InitVarLoop { slot, value }
             | StmtKind::Set { slot, value } => is(&live.slots, *slot) || self.has_effect(value),
             StmtKind::SetLocal { local, value } => {
                 is(&live.locals, *local) || self.has_effect(value)
             }
-            StmtKind::Destroy { slot } => is(&live.slots, *slot),
-            // The thunk (`() => label.new(...)`) is a pure function
-            // expression: an unused `var lb = label.new(...)` goes, and the
-            // label is never made (§1.11.4, §4 T50).
-            // `T.new(() => label.new(...))` is a call all the same.
-            StmtKind::InitVarThunk { slot, value } => {
-                is(&live.slots, *slot) || matches!(value, Expr::New { .. })
-            }
             // An assignment to a member is an effect (`hasEffects`).
             StmtKind::SetField { .. } => true,
             StmtKind::Expr(e) => self.has_effect(e),
-            // Inside IIFEs only, which are kept whole.
             StmtKind::Return(_) => true,
             StmtKind::Break | StmtKind::Continue => in_live_loop,
             StmtKind::If {
@@ -541,7 +523,7 @@ impl Analysis<'_> {
             return true;
         }
         let mut found = false;
-        visit(e, &mut |x| {
+        crate::irwalk::expr(e, &mut |x| {
             if let Expr::Call { site, .. } = x {
                 if (self.is_plain)(*site) {
                     found = true;
@@ -564,7 +546,7 @@ impl Analysis<'_> {
             return fails(e);
         }
         let mut found = false;
-        visit(e, &mut |x| match x {
+        crate::irwalk::expr(e, &mut |x| match x {
             Expr::Call { site, .. } if self.site_effect(*site) => found = true,
             // `?.get?.()` is no known pure call; a receiver call is pure for
             // the queries.
@@ -578,7 +560,7 @@ impl Analysis<'_> {
             // `[...$.iter(a)][0]`, `[...$.entries(a)][0] ?? []`: a spread is no
             // expression `hasEffects` knows.
             Expr::First { .. } => found = true,
-            Expr::Block(_) | Expr::CallUser { .. } => found = true,
+            Expr::CallUser { .. } => found = true,
             // `const temp = $.stockHistoryOffset(...)` of a `ta.param`.
             Expr::Ta { site, args, .. } => {
                 if self.site_effect(*site)
@@ -602,84 +584,36 @@ impl Analysis<'_> {
         found
     }
 
-    /// Marks what an expression reads, every statement of an IIFE in it
-    /// included (`referenceKeys` walks the whole expression).
+    /// Marks what an expression reads (`referenceKeys` walks the whole of it).
     fn reads(&mut self, e: &Expr) {
-        let mut blocks: Vec<&Body> = Vec::new();
-        {
-            let Live {
-                slots,
-                locals,
-                temps,
-                functions,
-                changed,
-            } = &mut self.live;
-            visit(e, &mut |x| match x {
-                Expr::Read { slot, .. }
-                | Expr::Record { slot, .. }
-                | Expr::SetSlot { slot, .. } => mark(slots, *slot, changed),
-                Expr::RecordRead { slot, temp, .. } => {
-                    mark(slots, *slot, changed);
-                    mark(temps, *temp, changed);
-                }
-                Expr::Local(l) | Expr::AssignLocal { local: l, .. } => mark(locals, *l, changed),
-                Expr::Temp(t) => mark(temps, *t, changed),
-                // The request reads its operand's record.
-                Expr::Request { operand, .. } => mark(temps, *operand, changed),
-                Expr::CallUser { func, .. } => mark(functions, *func, changed),
-                // `ta.param($.let.x)`: the series itself.
-                Expr::Ta { args, .. } => {
-                    for a in args {
-                        if let TaSource::Slot(slot) | TaSource::Record { slot, .. } = &a.source {
-                            mark(slots, *slot, changed);
-                        }
+        let Live {
+            slots,
+            locals,
+            temps,
+            functions,
+            changed,
+        } = &mut self.live;
+        crate::irwalk::expr(e, &mut |x| match x {
+            Expr::Read { slot, .. } | Expr::Record { slot, .. } => mark(slots, *slot, changed),
+            Expr::RecordRead { slot, temp, .. } => {
+                mark(slots, *slot, changed);
+                mark(temps, *temp, changed);
+            }
+            Expr::Local(l) => mark(locals, *l, changed),
+            Expr::Temp(t) => mark(temps, *t, changed),
+            // The request reads its operand's record.
+            Expr::Request { operand, .. } => mark(temps, *operand, changed),
+            Expr::CallUser { func, .. } => mark(functions, *func, changed),
+            // `ta.param($.let.x)`: the series itself.
+            Expr::Ta { args, .. } => {
+                for a in args {
+                    if let TaSource::Slot(slot) | TaSource::Record { slot, .. } = &a.source {
+                        mark(slots, *slot, changed);
                     }
                 }
-                Expr::Block(body) => blocks.push(&**body),
-                _ => {}
-            });
-        }
-        for body in blocks {
-            self.all_reads(body);
-        }
-    }
-
-    /// Every read of every statement of an IIFE's body.
-    fn all_reads(&mut self, body: &Body) {
-        for stmt in &body.stmts {
-            // The operand of a request too: its guard does not hide it.
-            let mut hoisted = Vec::new();
-            crate::irwalk::step_roots(&stmt.prelude, &mut |e| hoisted.push(e));
-            for e in hoisted {
-                self.reads(e);
             }
-            self.own_reads(stmt);
-            // `referenceKeys` sees the targets of `$.set` too: a variable
-            // assigned inside a kept IIFE stays (M2 phase 4, fuzzer).
-            match &stmt.kind {
-                StmtKind::Set { slot, .. } | StmtKind::Destroy { slot } => {
-                    mark(&mut self.live.slots, *slot, &mut self.live.changed)
-                }
-                StmtKind::SetLocal { local, .. } => {
-                    mark(&mut self.live.locals, *local, &mut self.live.changed)
-                }
-                _ => {}
-            }
-            match &stmt.kind {
-                StmtKind::If {
-                    then, otherwise, ..
-                } => {
-                    self.all_reads(then);
-                    if let Some(o) = otherwise {
-                        self.all_reads(o);
-                    }
-                }
-                StmtKind::For(f) => self.all_reads(&f.body),
-                StmtKind::ForIn(f) => self.all_reads(&f.body),
-                StmtKind::While { body, .. } => self.all_reads(body),
-                _ => {}
-            }
-        }
+            _ => {}
+        });
     }
 
     /// The steps that stay.
@@ -739,8 +673,8 @@ impl Analysis<'_> {
         out
     }
 
-    /// Deletes the dead statements (not inside IIFEs). A loop that stays is
-    /// live, so its `break`s stay.
+    /// Deletes the dead statements. A loop that stays is live, so its
+    /// `break`s stay.
     fn prune(&self, body: &mut Body, in_live_loop: bool) {
         body.stmts.retain(|s| self.keeps(s, in_live_loop));
         for stmt in &mut body.stmts {
@@ -807,111 +741,5 @@ impl Part<'_> {
                 offset: o.clone(),
             },
         }
-    }
-}
-
-/// Every sub-expression, offsets included, not entering IIFE bodies.
-fn visit<'a>(e: &'a Expr, f: &mut dyn FnMut(&'a Expr)) {
-    f(e);
-    let offset = |o: &'a Offset, f: &mut dyn FnMut(&'a Expr)| {
-        if let Offset::Checked { value, .. } = o {
-            visit(value, f);
-        }
-    };
-    match e {
-        Expr::Read { offset: o, .. }
-        | Expr::Series { offset: o, .. }
-        | Expr::RecordRead { offset: o, .. } => offset(o, f),
-        Expr::Record {
-            value, offset: o, ..
-        } => {
-            visit(value, f);
-            offset(o, f);
-        }
-        Expr::Unary { arg, .. } => visit(arg, f),
-        Expr::Binary { left, right, .. }
-        | Expr::Native { left, right, .. }
-        | Expr::StrictEq { left, right }
-        | Expr::Logical { left, right, .. } => {
-            visit(left, f);
-            visit(right, f);
-        }
-        Expr::Cond {
-            test,
-            then,
-            otherwise,
-        } => {
-            visit(test, f);
-            visit(then, f);
-            visit(otherwise, f);
-        }
-        Expr::Call { args, .. }
-        | Expr::Data { args, .. }
-        | Expr::Tuple(args)
-        | Expr::CallUser { args, .. } => {
-            for a in args {
-                visit(a, f);
-            }
-        }
-        Expr::Method { receiver, args, .. } => {
-            visit(receiver, f);
-            for a in args {
-                visit(a, f);
-            }
-        }
-        Expr::ToTuple { value, .. }
-        | Expr::TupleGet { tuple: value, .. }
-        | Expr::AssignLocal { value, .. }
-        | Expr::SetSlot { value, .. } => visit(value, f),
-        Expr::New { args, .. } => {
-            for (_, a) in args {
-                visit(a, f);
-            }
-        }
-        Expr::Field { object, .. }
-        | Expr::CopyObject(object)
-        | Expr::First {
-            iterable: object, ..
-        } => visit(object, f),
-        Expr::Request {
-            symbol,
-            timeframe,
-            options,
-            ..
-        } => {
-            visit(symbol, f);
-            visit(timeframe, f);
-            for (_, e) in options {
-                visit(e, f);
-            }
-        }
-        Expr::Skipped {
-            symbol,
-            timeframe,
-            value,
-            ..
-        } => {
-            visit(symbol, f);
-            visit(timeframe, f);
-            visit(value, f);
-        }
-        Expr::Ta { args, .. } => {
-            for a in args {
-                if let Some(o) = &a.dynamic {
-                    offset(o, f);
-                }
-                if let TaSource::Record { value, .. } | TaSource::Value(value) = &a.source {
-                    visit(value, f);
-                }
-            }
-        }
-        Expr::Const(_)
-        | Expr::Named { .. }
-        | Expr::Temp(_)
-        | Expr::Local(_)
-        | Expr::BarState(_)
-        | Expr::Leftover
-        | Expr::Env(_)
-        | Expr::Block(_) => {}
     }
 }

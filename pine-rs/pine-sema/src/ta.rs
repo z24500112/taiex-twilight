@@ -16,11 +16,8 @@
 //! `ta.param`s); its state is per call path and site (the running frame's
 //! state `state`). A variable, a parameter or a price series is passed as
 //! the series itself (`ta.param($.let.glb1_x, 1)`, no entry capture inside
-//! functions); anything else is a record of its value. In the lazy
-//! operands of a function's own `return` (walked twice, §4 T84) a
-//! parameter or a price series is `ta.param($.get(x, 0), k)`: a record of
-//! its current value. `fixnan(x)` takes a `$.param` argument and is
-//! evaluated in place (`fixnan(p24, "fixnan#0")`).
+//! functions); anything else is a record of its value. `fixnan(x)` takes a
+//! `$.param` argument and is evaluated in place (`fixnan(p24, "fixnan#0")`).
 
 use pine_std::ta::{Kind, Returns, Shape, TaDef};
 use pine_std::Ty;
@@ -66,7 +63,7 @@ impl crate::lower::Lowering {
     }
 
     /// A built-in variable written as an argument itself: hoisted. The
-    /// transformer hoists it out of every block, IIFE and function body to
+    /// transformer hoists it out of every block and function body to
     /// the script body's statement that encloses it (probe: `f(x) =>
     /// ta.sma(ta.accdist, 2)` has `const temp = ta.accdist("_ta3")` before
     /// `function f`), so a stateful one runs there on every bar: refused
@@ -114,42 +111,46 @@ impl crate::lower::Lowering {
         def: &'static TaDef,
         pos: ast::Pos,
     ) -> Result<(u32, u32, Ty), CompileError> {
-        let at = match self.funcs.current {
-            Some(_) => match self.function_positions.last() {
-                Some(at) => Some(*at),
-                None => {
-                    return Err(unsupported(
-                        format!("the history of {} inside a function", def.name),
-                        pos,
-                    ))
-                }
-            },
-            None => None,
-        };
         // Its state and its record are the script body's.
         let current = self.funcs.current.take();
         let (expr, ty) = self.ta_getter_main(def, pos);
-        let outside = at.is_some() || self.scopes.len() > 1 || self.nesting > 0;
-        let made = match outside {
-            true => {
-                let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
-                let temp = self.new_temp();
-                let step = Step::Record {
-                    slot,
-                    temp,
-                    expr,
-                    any: true,
-                };
-                match at {
-                    Some(at) => self.function_hoists.entry(at).or_default().push(step),
-                    None => self.main_hoists.push(step),
-                }
-                (slot, temp)
-            }
-            false => self.record(expr, true),
-        };
         self.funcs.current = current;
-        Ok((made.0, made.1, ty))
+        let (slot, temp) = self.body_record(expr, def.name, pos)?;
+        Ok((slot, temp, ty))
+    }
+
+    /// The record of a built-in value that the script's body takes on every bar,
+    /// wherever its history is read.
+    pub(crate) fn body_record(
+        &mut self,
+        expr: Expr,
+        name: &str,
+        pos: ast::Pos,
+    ) -> Result<(u32, u32), CompileError> {
+        if self.funcs.current.is_none() && self.scopes.len() == 1 && self.nesting == 0 {
+            return Ok(self.record(expr, true));
+        }
+        let current = self.funcs.current.take();
+        let slot = self.new_slot(format!("p{}", self.slots.len()), SlotKind::Record);
+        let temp = self.new_temp();
+        self.funcs.current = current;
+        let step = Step::Record {
+            slot,
+            temp,
+            expr,
+            any: true,
+        };
+        match (current, self.function_positions.last()) {
+            (None, _) => self.main_hoists.push(step),
+            (Some(_), Some(at)) => self.function_hoists.entry(*at).or_default().push(step),
+            (Some(_), None) => {
+                return Err(unsupported(
+                    format!("the history of {name} inside a function"),
+                    pos,
+                ))
+            }
+        }
+        Ok((slot, temp))
     }
 
     /// A keyed built-in variable whose state is the script body's (hoisted
@@ -262,9 +263,6 @@ impl crate::lower::Lowering {
         {
             return Err(unsupported(format!("{name}() with parentheses"), pos));
         }
-        if cx.header {
-            return Err(unsupported(format!("{name}() in a loop header"), pos));
-        }
         // Bind the arguments to the parameters: positional ones first, the
         // named ones moved to their parameter.
         let mut bound: Vec<Option<&ast::Arg>> = vec![None; def.params.len()];
@@ -298,19 +296,25 @@ impl crate::lower::Lowering {
                 }
             }
         }
-        // `ta.highest(length)`: the chart's high (low) series.
+        // `ta.highest(length)`, `ta.pivothigh(left, right)`: the chart's high
+        // (low) series, the arguments one place further.
+        let source = def.params[0];
+        let left_out = |of: usize| {
+            args.len() < of
+                && args.iter().all(|a| match &a.name {
+                    None => true,
+                    Some(n) => n.text != source,
+                })
+        };
         let implicit = match def.shape {
-            Shape::Extreme(series) if args.len() == 1 && args[0].name.is_none() => {
-                bound = vec![None, Some(&args[0])];
-                Some(series)
-            }
-            // `ta.pivothigh(left, right)`: the chart's high (low).
-            Shape::Pivot(series) if args.len() == 2 && args.iter().all(|a| a.name.is_none()) => {
-                bound = vec![None, Some(&args[0]), Some(&args[1])];
-                Some(series)
-            }
+            Shape::Extreme(series) if left_out(2) => Some(series),
+            Shape::Pivot(series) if left_out(3) => Some(series),
             _ => None,
         };
+        if implicit.is_some() {
+            let given = positional;
+            bound[..=given].rotate_right(1);
+        }
         let count = bound.iter().rposition(Option::is_some).map_or(0, |i| i + 1);
         if bound[..count]
             .iter()
@@ -339,12 +343,6 @@ impl crate::lower::Lowering {
                     Ty::Float,
                 ),
                 (Some(a), _) => {
-                    if crate::func::logical_history_operand(&a.value) {
-                        return Err(unsupported(
-                            "a history reference as an operand of an argument's `and`/`or`",
-                            a.start,
-                        ));
-                    }
                     let full = def.history.contains(&i);
                     if def.shape == Shape::Fixnan {
                         self.fixnan_argument(&a.value, cx)?
@@ -353,14 +351,6 @@ impl crate::lower::Lowering {
                     }
                 }
                 (None, None) => unreachable!("checked above"),
-            };
-            // The number of an object is read by the functions that take the
-            // source's value as it is, not where a length or a count is meant
-            // (DESIGN.md §4 T216).
-            let source = !matches!(def.kinds[i], Kind::Number);
-            let ty = match source && crate::strategy::ta_takes_trades(name) {
-                true => ty.counted(),
-                false => ty,
             };
             let accepted = match def.kinds[i] {
                 Kind::Series | Kind::Number => ty.is_numeric(),
@@ -473,8 +463,7 @@ impl crate::lower::Lowering {
                         dynamic: None,
                         need: 0,
                     },
-                    // The number of the object.
-                    if ty == Ty::Trades { Ty::Int } else { ty },
+                    ty,
                 ));
             }
             if let Some(def) = crate::lower::callee_name(node)
@@ -516,15 +505,12 @@ impl crate::lower::Lowering {
             },
             _ => None,
         };
-        // §4 T84: in the lazy operands of a function's own `return`, a
-        // parameter or a price series is a record of its current value.
-        let twice = self.walked_twice(cx);
         if let Some((name, k, computed)) = named {
             let dynamic = match computed {
                 None => None,
                 Some((index, limit)) => {
                     let local = matches!(self.lookup(&name), Some(Binding::Local { .. }));
-                    if twice || local || self.no_records {
+                    if local || self.no_records {
                         return Err(unsupported(
                             "a computed history offset in a ta argument",
                             index.pos,
@@ -545,19 +531,6 @@ impl crate::lower::Lowering {
             };
             match self.lookup(&name).cloned() {
                 Some(Binding::Slot { slot, ty, .. }) => {
-                    if self.destroyed_slots.contains(&slot) {
-                        return Err(unsupported(
-                            "a ta argument of a variable that is never created",
-                            a.pos,
-                        ));
-                    }
-                    if twice && self.is_parameter(slot) {
-                        let value = Expr::Read {
-                            slot,
-                            offset: Offset::Const(0.0),
-                        };
-                        return Ok((self.ta_record(value, k, full), ty));
-                    }
                     let need = need(k);
                     self.need_history(slot, need);
                     return Ok((
@@ -571,37 +544,11 @@ impl crate::lower::Lowering {
                     ));
                 }
                 Some(Binding::Local { local, ty, .. }) => {
-                    match self.series_locals.get(&local) {
-                        None => {}
-                        Some(Some(series)) if !twice => {
-                            let source = TaSource::Series(*series);
-                            let argument = TaArg {
-                                source,
-                                offset: k,
-                                dynamic,
-                                need: 0,
-                            };
-                            return Ok((argument, ty));
-                        }
-                        Some(_) => {
-                            return Err(unsupported(
-                                "a ta argument of a built-in series in a local",
-                                a.pos,
-                            ))
-                        }
-                    }
                     return Ok((self.ta_record(Expr::Local(local), k, full), ty));
                 }
                 None => {
                     if let Some(series) = BuiltinSeries::from_name(&name) {
                         let ty = if series.is_int() { Ty::Int } else { Ty::Float };
-                        if twice {
-                            let value = Expr::Series {
-                                series,
-                                offset: Offset::Const(0.0),
-                            };
-                            return Ok((self.ta_record(value, k, full), ty));
-                        }
                         return Ok((
                             TaArg {
                                 source: TaSource::Series(series),
@@ -619,14 +566,6 @@ impl crate::lower::Lowering {
         // `(1.5)[k]`, `(true)[k]`: `ta.param(1.5, k)`, a record of the literal
         // (§4 T58, T114; phase-6 fuzzer `seed 6` script 43).
         if let ExprKind::Index { object, index } = &node.kind {
-            // `ta.param(syminfo.mintick, 1)`: the same record of a value.
-            if self.plain_value(object) {
-                let Some(k) = literal_offset(index, 5000) else {
-                    return Err(unsupported("a computed history offset on a literal", a.pos));
-                };
-                let (value, ty) = self.expr(object, cx)?;
-                return Ok((self.ta_record(value, k, full), ty));
-            }
             let literal = match &object.pinets_node().kind {
                 ExprKind::Number { value, .. } => Some((Value::Num(*value), Ty::Float)),
                 ExprKind::Bool(b) => Some((Value::Bool(*b), Ty::Bool)),
@@ -643,10 +582,9 @@ impl crate::lower::Lowering {
                 return Ok((self.ta_record(Expr::Const(value), k, full), ty));
             }
         }
-        self.runs_once(a)?;
         let (_, getters) = argument_order(a, cx.lazy);
-        let (value, ty) = self.with_getters(getters, |me| me.param_expr(a, cx))?;
-        if matches!(value, Expr::Block(_) | Expr::Tuple(_)) {
+        let (value, ty) = self.with_getters(getters, |me| me.expr(a, cx))?;
+        if matches!(value, Expr::Tuple(_)) {
             return Err(unsupported("this ta argument", a.pos));
         }
         // An argument calling a user function keeps its place before a

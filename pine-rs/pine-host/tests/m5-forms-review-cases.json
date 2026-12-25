@@ -1679,18 +1679,17 @@
    "plots": [
     [
      "#1",
-     "10000|10000|10000|10000|10000|10000|10000|10000|10000|10000|10000|10000|9992.5|9992.5|9992.5|9992.5|9992.5|10145|10145|10145|10145|10137.5|10137.5|10137.5"
+     "10000|10000|10000|10000|10000|10000|10000|10000|10000|10000|10000|10000|9992.5|9992.5|9992.5|9992.5|9992.5|10145|10145|10145|10145|10145|10145|10145"
     ],
     [
      "#2",
-     "0|0|0|0|0|0|0|0|0|0|0|0|2|2|2|2|2|0|0|0|0|2|2|2"
+     "0|0|0|0|0|0|0|0|0|0|0|0|2|2|2|2|2|0|0|0|0|0|0|0"
     ]
    ],
    "drawings": [],
    "trades": [
     "{kind:\"entry\",label:\"多強\",price:93.6,qty:32,side:\"buy\",time:1769389200000}",
-    "{kind:\"exit\",label:\"停利\",price:98.6,qty:32,side:\"sell\",time:1770080400000}",
-    "{kind:\"entry\",label:\"空弱\",price:86.15,qty:34,side:\"sell\",time:1770598800000}"
+    "{kind:\"exit\",label:\"停利\",price:98.6,qty:32,side:\"sell\",time:1770080400000}"
    ],
    "data": [],
    "reads": []
@@ -4158,7 +4157,7 @@
    "plots": [
     [
      "#0",
-     "undefined|0|undefined|undefined|0|undefined|0|undefined|undefined|0|undefined|1|1|undefined|undefined|undefined|undefined|undefined|1|undefined|undefined|undefined|undefined|1"
+     "NaN|0|NaN|NaN|0|NaN|0|NaN|NaN|0|NaN|1|1|NaN|NaN|NaN|NaN|NaN|1|NaN|NaN|NaN|NaN|1"
     ]
    ],
    "drawings": [],
@@ -4202,7 +4201,7 @@
    "plots": [
     [
      "#0",
-     "NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN"
+     "3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3"
     ]
    ],
    "drawings": [],
@@ -5364,7 +5363,7 @@
    "plots": [
     [
      "#0",
-     "undefined|1000001.6|undefined|undefined|999980.4|undefined|999975.9|undefined|undefined|999977.5|undefined|999997.7999999999|999998.7999999999|undefined|undefined|undefined|undefined|undefined|1000001.1|undefined|undefined|undefined|undefined|999958.7"
+     "NaN|1000001.6|NaN|NaN|999980.4|NaN|999975.9|NaN|NaN|999977.5|NaN|999997.7999999999|999998.7999999999|NaN|NaN|NaN|NaN|NaN|1000001.1|NaN|NaN|NaN|NaN|999958.7"
     ]
    ],
    "drawings": [],
@@ -5408,7 +5407,7 @@
    "plots": [
     [
      "#0",
-     "NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN|NaN"
+     "3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3|3"
     ]
    ],
    "drawings": [],

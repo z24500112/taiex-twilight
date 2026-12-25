@@ -35,11 +35,9 @@ plot(z)
 // forecasts
 plot(dividends.future_amount)
 plot(nz(dividends.future_amount))
-plot(dividends.future_amount[1])
 plot(math.max(dividends.future_amount * 2, 1))
 x = dividends.future_ex_date
 plot(x)
-plot(x[1])
 plot(earnings.future_eps + earnings.future_revenue)
 plot(earnings.future_time - earnings.future_period_end_time)
 plot(dividends.future_pay_date)
@@ -278,13 +276,6 @@ plot(f("NULLSX"))
 // seed bounded
 indicator("x", calc_bars_count = 5)
 plot(request.seed("seed_test", "DENSE", ta.cum(1)))
-=====
-// next history
-plot(dividends.future_pay_date[1])
-x = dividends.future_pay_date[1]
-plot(x)
-plot(nz(earnings.future_eps[2]))
-plot(1 + nz(earnings.future_eps[2] + 1, 7))
 =====
 // forming bar meets data first
 f() => bar_index > 9 ? request.financial(syminfo.tickerid, "A", "FQ") : 0

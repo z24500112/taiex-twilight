@@ -2760,13 +2760,13 @@ fn mfi(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     let p = u - h;
     let f = a.up.step(
         idx,
-        &Value::Num(d * if p <= 0.0 { 0.0 } else { u }),
+        &Value::Num(d * if p <= 1e-10 { 0.0 } else { u }),
         i,
         false,
     );
     let g = a.down.step(
         idx,
-        &Value::Num(d * if p >= 0.0 { 0.0 } else { u }),
+        &Value::Num(d * if p >= -1e-10 { 0.0 } else { u }),
         i,
         false,
     );
@@ -2907,6 +2907,13 @@ fn stepped<T: Copy + 'static>(
     Ok(u)
 }
 
+/// Pine's comparison of two floats: closer than this they are equal. The
+/// differences of prices need it (`web/src/pine-direction.ts`): 59.2 - 58.9 and
+/// 58.4 - 58.1 are not the same double.
+fn more(a: f64, b: f64) -> bool {
+    a - b > 1e-10
+}
+
 /// `ta.dmi` (`KW` over `Zf`, `web/src/pine-direction.ts`, §4 T39).
 fn dmi(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     let i = len(call, 0);
@@ -2928,7 +2935,7 @@ fn dmi(call: &mut TaCall<'_>) -> Result<Value, RunError> {
             t.map(|t| t.rising),
             if l {
                 f64::NAN
-            } else if a > o && a > 0.0 {
+            } else if more(a, o) && more(a, 0.0) {
                 a
             } else {
                 0.0
@@ -2939,7 +2946,7 @@ fn dmi(call: &mut TaCall<'_>) -> Result<Value, RunError> {
             t.map(|t| t.falling),
             if l {
                 f64::NAN
-            } else if o > a && o > 0.0 {
+            } else if more(o, a) && more(o, 0.0) {
                 o
             } else {
                 0.0
