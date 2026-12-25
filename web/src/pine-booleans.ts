@@ -484,6 +484,12 @@ export function resolvePineBooleans(ast:Node,version:number,infer:Infer,locate:L
     }
   }
 
+  /** What a block gives where no branch runs: false for a bool of version 6, an empty text. */
+  function markEmpty(node:Node,type:Qualified|undefined) {
+    if(type?.type==='bool'&&version>=6)node._stockEmpty=false
+    if(type?.type==='string')node._stockEmpty=''
+  }
+
   /** The type of an if without an else is that of its one branch. */
   function onlyBranch(node:Node,result:Qualified|undefined) {
     if(!result||result.type==='na'||result.type==='void')return
@@ -673,17 +679,17 @@ export function resolvePineBooleans(ast:Node,version:number,infer:Infer,locate:L
           const b=node.alternateExpr?visit(node.alternateExpr,scope,position,undefined,true):
             visitBlock(node.alternateStmts??[],new Map(scope),position,true)
           const type=node._stockIfBlock?node.alternateExpr||node.alternateStmts?.length?unifyReturns(node,[a,b],position):onlyBranch(node,a):undefined
-          if(version>=6&&type?.type==='bool')node._stockBooleanBlock=true
+          markEmpty(node,type)
           return type
         }
         const a=visit(node.consequent,scope,position,undefined,true)
         const b=visit(node.alternate,scope,position,undefined,true)
         if(version>=6&&node._stockIfBlock&&emptyBranch(node.alternate)&&typeOf(node.consequent,scope)?.type==='bool'){
           node.alternate={type:'Literal',value:false,_stockMissing:true}
-          node._stockBooleanBlock=true
         }
         if(node._stockIfBlock&&!emptyBranch(node.alternate)&&(a?.type==='void'||b?.type==='void'))unifyReturns(node,[a,b],position)
         const result=typeOf(node,scope)
+        if(node._stockIfBlock)markEmpty(node,result??typeOf(node.consequent,scope))
         if(result?.type==='string'){
           for(const branch of ['consequent','alternate']){
             const value=node[branch]
@@ -705,7 +711,7 @@ export function resolvePineBooleans(ast:Node,version:number,infer:Infer,locate:L
         if(version===6&&needsValue&&typeOf(node.discriminant,scope)?.qual==='series'&&results.some(value=>isDisplay(value?.type)))
           fail('const built-in variable can not be used as return value in if statement in case its condition is not constant. (CE10139)',position)
         const type=needsValue?unifyReturns(node,results,position)??typeOf(node,scope):typeOf(node,scope)
-        if(version>=6&&type?.type==='bool')node._stockBooleanBlock=true
+        markEmpty(node,type)
         return type
       }
       case 'IfStatement':{
@@ -715,7 +721,7 @@ export function resolvePineBooleans(ast:Node,version:number,infer:Infer,locate:L
         const a=visit(node.consequent,scope,position,undefined,returns)
         const b=visit(node.alternate,scope,position,undefined,returns)
         const type=returns?node.alternate?unifyReturns(node,[a,b],position):onlyBranch(node,a):undefined
-        if(version>=6&&type?.type==='bool')node._stockBooleanBlock=true
+        markEmpty(node,type)
         return type
       }
       case 'WhileStatement':condition(node.test,scope,'while');break

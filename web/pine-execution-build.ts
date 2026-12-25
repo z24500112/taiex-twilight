@@ -455,7 +455,7 @@ export function adaptPineExecution(source:string) {
         !stockTableBounds(this.context,o,u,h,"table.clear",frame))return;
       for(let p=c;p<=h;p++)for(let f=l;f<=u;f++)o.clearCell(f,p)`],
     ['writeNaForMissingDefault(e){if(e.cases.some(n=>!n.test))return;',
-      'writeNaForMissingDefault(e){if(e.cases.some(n=>!n.test))return;if(e._stockBooleanBlock){this.write(this.indentStr.repeat(this.indent));this.write("return false;\\n");return}'],
+      'writeNaForMissingDefault(e){if(e.cases.some(n=>!n.test))return;if(e._stockEmpty===false){this.write(this.indentStr.repeat(this.indent));this.write("return false;\\n");return}'],
     // On series with history storage these defaultless branches write only
     // when selected. Use the normal var storage and conditional assignment.
     ['const n=e.declarations[r];if(n.id?.type==="Identifier"&&n.id.name==="_"?', `const n=e.declarations[r];

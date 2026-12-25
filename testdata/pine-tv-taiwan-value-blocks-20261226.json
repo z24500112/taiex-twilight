@@ -543,6 +543,84 @@
    "last": [
     0
    ]
+  },
+  {
+   "name": "false-else-if",
+   "source": "//@version=6\nindicator(\"false-else-if\", overlay=true)\nx = if high < 0\n    true\nelse if low < 0\n    true\ny = false\ny := if high < 0\n    true\nelse if low < 0\n    true\nelse if close < 0\n    true\nvar z = if high < 0\n    true\nelse if low < 0\n    true\nf() =>\n    if high < 0\n        true\n    else if low < 0\n        true\nt(bool b) => str.tostring(b) == \"false\" ? 1 : 0\nplot(t(x))\nplot(t(y))\nplot(t(z))\nplot(t(f()))\nn = if high < 0\n    1.0\nelse if low < 0\n    2.0\nplot(na(n) ? 1 : 0)\ns = if high < 0\n    \"a\"\nelse if low < 0\n    \"b\"\nplot(str.length(s))\n",
+   "last": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "false-nested",
+   "source": "//@version=6\nindicator(\"false-nested\", overlay=true)\nf() =>\n    if high < 0\n        true\ng() =>\n    if high > 0\n        if low < 0\n            true\n    else\n        true\nh(bool b) =>\n    if high > 0\n        if low < 0\n            b\nt(bool b) => str.tostring(b) == \"false\" ? 1 : 0\nplot(t(f()))\nplot(t(g()))\nplot(t(h(close > 0)))\n",
+   "last": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "empty-text",
+   "source": "//@version=6\nindicator(\"empty-text\", overlay=true)\nt = switch bar_index\n    0 => \"abc\"\nu = if high < 0\n    \"abc\"\nv = \"\"\nv := if high < 0\n    \"abc\"\nelse if low < 0\n    \"de\"\nf() =>\n    if high < 0\n        \"abc\"\ng(string s) => str.length(\"[\" + s + \"]\") * 100 + (na(s) ? 10 : 0) + (s == \"\" ? 1 : 0)\nplot(g(t))\nplot(g(u))\nplot(g(v))\nplot(g(f()))\nplot(str.length(str.format(\"{0}\", t)))\nplot(str.length(str.tostring(t)))\nstring w = na\nplot(g(w))\nw := na\nplot(g(w))\nvar z = switch\n    high < 0 => \"abc\"\nplot(g(z))\nx = high > 0 ? na : \"abc\"\nplot(g(x))\n",
+   "last": [
+    211,
+    211,
+    211,
+    211,
+    0,
+    0,
+    211,
+    211,
+    211,
+    211
+   ]
+  },
+  {
+   "name": "empty-text-5",
+   "source": "//@version=5\nindicator(\"empty-text-5\", overlay=true)\nt = switch bar_index\n    0 => \"abc\"\nu = if high < 0\n    \"abc\"\ng(string s) => str.length(\"[\" + s + \"]\") * 100 + (na(s) ? 10 : 0) + (s == \"\" ? 1 : 0)\nplot(g(t))\nplot(g(u))\nplot(str.length(str.tostring(t)))\nstring w = na\nplot(g(w))\nb = if high < 0\n    true\nplot(na(b) ? 1 : 0)\nplot(str.length(str.tostring(b)))\n",
+   "last": [
+    211,
+    211,
+    0,
+    211,
+    1,
+    3
+   ]
+  },
+  {
+   "name": "states-past",
+   "source": "//@version=6\nindicator(\"states-past\", overlay=true)\nf() =>\n    if bar_index > 2\n        barstate.isconfirmed[1] ? 1 : 0\n    else\n        3\nr = f()\nvar float v3 = na\nvar float v4 = na\nif bar_index == 3\n    v3 := r\nif bar_index == 4\n    v4 := r\nplot(v3)\nplot(v4)\nplot(r)\ng() => barstate.isfirst[1] ? 1 : 0\nvar int c = 0\nif bar_index == 1\n    c := g()\nplot(c)\n",
+   "last": [
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "field-value",
+   "source": "//@version=6\nindicator(\"field-value\", overlay=true)\ntype P\n    float v\np = P.new(1.0)\nw = if bar_index % 2 == 0\n    z = 3.0\n    p.v := z\nelse\n    p.v := 2.0\nplot(w)\nplot(w[1])\nf(P q) =>\n    if bar_index % 2 == 0\n        q.v := 5.0\n    else\n        q.v := 6.0\nplot(f(p))\ny = switch bar_index % 2\n    0 => p.v := 7.0\n    1 => p.v := 8.0\nplot(y)\n",
+   "last": [
+    2,
+    3,
+    6,
+    8
+   ]
+  },
+  {
+   "name": "round-is-int",
+   "source": "//@version=6\nindicator(\"round-is-int\", overlay=true)\nn = 3\nswitch bar_index % 3\n    0 => n := math.round(57.6)\n    1 => n := math.round(57.6)\n    2 => n := math.round(57.6)\na = array.from(n, 1)\nm = 3\nif close > 0\n    m := math.round(57.6)\nb = array.from(m, 1)\nplot(str.length(a.join(\"|\")))\nplot(str.length(b.join(\"|\")))\nplot(str.length(str.tostring(n)))\n",
+   "last": [
+    4,
+    4,
+    2
+   ]
   }
  ],
  "cases": [
