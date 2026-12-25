@@ -8,6 +8,7 @@ import { sharedTime } from './SharedItems'
 import { Distribution, overall, perDayText, savedSettings } from './ConditionAnalysis'
 import { rateText, rowStats, targetMarks } from '../condition-analysis'
 import { kindLabel, ruleAverages } from '../strategy-rules'
+import { ReportBar } from './ReportBar'
 import './ConditionAnalysis.css'
 import './BacktestReport.css'
 
@@ -88,25 +89,23 @@ function Rules({ items }: { items: Row[] }) {
     <p className="small-note">每個規則只出現在少數幾組，平均容易被單一組合拉高或拉低；請和上面的個別結果一起看。</p></details>
 }
 
-export function BatchReport({ id, pick, reveal, onRevealed, onPick, onShared, onStrategy, result }: {
-  id: number; pick: number; reveal: boolean; onRevealed?: () => void; onPick: (run: number) => void; onShared: () => void; onStrategy: (id: number, combos: boolean) => void
+export function BatchReport({ id, pick, compared, onBack, onPick, onShared, onStrategy, result }: {
+  id: number; pick: number; compared: ReactNode; onBack: () => void; onPick: (run: number) => void; onShared: () => void; onStrategy: (id: number, combos: boolean) => void
   /** The combination's backtest in full; led to when it was just picked. */
   result: (run: number, led: boolean) => ReactNode }) {
   const [running, setRunning] = useState(false), report = useResource<Row>(`/backtest-batches/${id}`, running ? 8000 : 0), catalog = useResource('/rule-fields')
-  const d = report.data, items: Row[] = d?.items || [], [led, setLed] = useState(false)
+  const d = report.data, items: Row[] = d?.items || []
   useEffect(() => setRunning(!!d && !d.completed), [d?.completed])
   const [stop, dialog] = useStopBatch(() => void report.reload())
-  const section = useRef<HTMLElement>(null), drawn = !!d
-  useEffect(() => {
-    if (!reveal || pick || !drawn) return
-    const frame = requestAnimationFrame(() => { section.current?.scrollIntoView({ block: 'start' }); onRevealed?.() })
-    return () => cancelAnimationFrame(frame)
-  }, [reveal, drawn])
-  if (report.error && !d) return <p className="notice error" role="alert">{report.error}</p>
-  if (!d) return <section className="panel"><p className="panel-body" role="status">載入組合比較報告…</p></section>
+  const table = useRef<HTMLHeadingElement>(null)
+  if (report.error && !d) return <><ReportBar title="組合比較報告" onBack={onBack} /><p className="notice error" role="alert">{report.error}</p></>
+  if (!d) return <><ReportBar title="組合比較報告" onBack={onBack} /><section className="panel"><p className="panel-body" role="status">載入組合比較報告…</p></section></>
   const runs = items.filter(i => i.run), at = runs.findIndex(i => i.run === pick)
-  const go = (run: number) => { setLed(true); onPick(run) }
-  return <section ref={section} className="panel backtest-result backtest-report" aria-label={`組合比較報告 #${id}`}>
+  const step = (by: number, label: string) => <button type="button" className="report-step" disabled={at < 0 || !runs[at + by]} onClick={() => onPick(runs[at + by].run)}>{label}</button>
+  const choose = <select aria-label="查看組合" value={pick || 0} onChange={e => onPick(Number(e.target.value))}><option value={0} disabled>請選擇組合</option>{runs.map(i => <option key={i.run} value={i.run}>{i.name}</option>)}</select>
+  return <><ReportBar title={d.name} sub={`${fmt(d.total)} 個組合 · ${d.start}～${d.end}`} onBack={onBack}>{(pick > 0 || compared) && <>
+      {pick > 0 && <>{step(-1, '上一組')}{choose}{step(1, '下一組')}<button type="button" onClick={() => table.current?.scrollIntoView({ block: 'start' })}>比較表</button></>}{compared}</>}</ReportBar>
+    <section className="panel backtest-result backtest-report" aria-label={`組合比較報告 #${id}`}>
     <header className="backtest-head"><div>
       <h2>{d.name}{d.strategy_deleted && <small className="quiet-label">（策略已刪除）</small>}</h2>
       <p className="backtest-meta"><span className="refine-tag">組合比較報告</span><span>{types[d.type] || ''}</span><span>{d.start}～{d.end}</span><span>{fmt(d.total)} 個組合</span>
@@ -119,16 +118,14 @@ export function BatchReport({ id, pick, reveal, onRevealed, onPick, onShared, on
     {d.mine && <BacktestShare path={`/backtest-batches/${id}`} d={d} report onChanged={() => { void report.reload(); onShared() }} />}
     <details className="backtest-version"><summary><b>共用設定</b><span>股票池、排序、資金與成本，每個組合都相同</span></summary>
       <div className="backtest-version-body"><VersionSettings v={d.definition || {}} fields={catalog.data?.items || []} /></div></details>
-    <h3>組合比較</h3>
+    <h3 ref={table} className="report-results-head">組合比較</h3>
     <p className="small-note">點組合名稱，下方會顯示它的完整回測結果；點欄位標題可以排序。</p>
-    <Results report={d} picked={pick} onPick={go} />
+    <Results report={d} picked={pick} onPick={onPick} />
     <Rules items={items} />
-    {runs.length > 0 && <div className="report-pick"><h3>組合明細</h3>
-      <label>查看<select value={pick || 0} onChange={e => go(Number(e.target.value))}><option value={0} disabled>請選擇組合</option>{runs.map(i => <option key={i.run} value={i.run}>{i.name}</option>)}</select></label>
-      <button type="button" disabled={at <= 0} onClick={() => go(runs[at - 1].run)}>上一組</button><button type="button" disabled={at < 0 || at >= runs.length - 1} onClick={() => go(runs[at + 1].run)}>下一組</button></div>}
-    {pick > 0 && result(pick, led)}
+    {runs.length > 0 && <div className="report-pick"><h3>組合明細</h3>{pick ? <p className="small-note">用上方固定列可以切換組合，或跳回比較表。</p> : <label>查看{choose}</label>}</div>}
+    {pick > 0 && result(pick, true)}
     {d.thread && <BacktestComments id={d.thread} d={d} />}
     <p className="small-note">勝率目標與報酬分布的門檻和「條件分析」用同一組設定。這是回測研究，不是個人化的投資建議，我也不是持牌的投資顧問。</p>
     {dialog}
-  </section>
+  </section></>
 }

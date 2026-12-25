@@ -160,7 +160,7 @@ export function BacktestComments({ id, d }: { id: number; d: Row }) {
 }
 
 /** 他人分享: the backtests other members share, newest first. */
-export function SharedBacktestList({ list, selected, batch, onSelect, onBatch }: { list: ReturnType<typeof useResource<{ items: Row[] }>>; selected: number; batch: number; onSelect: (id: number) => void; onBatch: (id: number) => void }) {
+export function SharedBacktestList({ list, onSelect, onBatch }: { list: ReturnType<typeof useResource<{ items: Row[] }>>; onSelect: (id: number) => void; onBatch: (id: number) => void }) {
   const items = list.data?.items || []
   const signed = (v: unknown) => v == null ? '—' : (Number(v) > 0 ? '+' : '') + pct(v)
   const tint = (v: unknown) => v == null || Number(v) === 0 ? '' : Number(v) > 0 ? 'up' : 'down'
@@ -170,9 +170,9 @@ export function SharedBacktestList({ list, selected, batch, onSelect, onBatch }:
   return <div className="table-scroll"><table className="research-table shared-backtests">
     <thead><tr><th>策略／版本</th><th>分享者</th><th>期間</th><th className="num">總報酬</th><th className="num">勝率</th><th className="num">最大回落</th><th>留言</th></tr></thead>
     <tbody>{items.map(r => { const p = (r.batch ? r.best?.performance : r.performance) || {}
-      return <tr key={r.batch ? 'b' + r.batch : r.id} aria-current={(r.batch ? r.batch === batch : !batch && r.id === selected) ? 'true' : undefined}>
-        <td>{r.batch ? <button className="link-button" onClick={() => onBatch(r.batch)}>{r.name}<small>組合比較報告 · {fmt(r.total)} 個組合 · {types[r.type] || ''}</small>{r.best && <small>右邊是總報酬最高的「{r.best.name}」</small>}</button>
-          : <button className="link-button" onClick={() => onSelect(r.id)}>{r.name}{r.combo ? '' : ` · v${r.version}`}<small>#{r.id}{r.combo ? ` · 組合：${r.combo}` : ''} · {types[r.type] || ''}</small></button>}</td>
+      return <tr key={r.batch ? 'b' + r.batch : r.id}>
+        <td>{r.batch ? <button className="link-button" data-report={'b' + r.batch} onClick={() => onBatch(r.batch)}>{r.name}<small>組合比較報告 · {fmt(r.total)} 個組合 · {types[r.type] || ''}</small>{r.best && <small>右邊是總報酬最高的「{r.best.name}」</small>}</button>
+          : <button className="link-button" data-report={r.id} onClick={() => onSelect(r.id)}>{r.name}{r.combo ? '' : ` · v${r.version}`}<small>#{r.id}{r.combo ? ` · 組合：${r.combo}` : ''} · {types[r.type] || ''}</small></button>}</td>
         <td>{r.owner}<small>分享於 {sharedTime(r.shared_at)}</small></td>
         <td>{r.start}～{r.end}</td>
         <td className={'num ' + tint(p.total_return)}>{signed(p.total_return)}</td>

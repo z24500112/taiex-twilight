@@ -37,7 +37,7 @@ const exact = name => ({name, exact: true})
     await root.getByRole('button', exact('＋登記股票')).click()
     assert.match(await form.locator('[role=alert]').innerText(), /請輸入股票代號/)
     await form.getByLabel('股票代號').fill('2330')
-    const open = (await json(api + '/backtests?page=1')).items.find(r => r.name === '驗收兩套回測')
+    const open = (await json(api + '/backtests?page=1')).items.find(r => r.name === '驗收兩套回測' && !r.batch)
     const analysis = await json(`${api}/backtests/${open.id}/analysis`), days = analysis.series.map(p => p.date), from = days[days.length - 6]
     await form.getByLabel('進場日').fill(from); await form.getByLabel('進場價').fill('100'); await form.getByLabel('進場後第幾個交易日').fill('9')
     await form.getByLabel('備註（選填）').fill('看量縮')
@@ -67,7 +67,7 @@ const exact = name => ({name, exact: true})
 
     // From a backtest's open positions.
     await page.getByRole('button', exact('回測結果')).click()
-    await page.locator('.research-table').getByRole('button', {name: /^驗收兩套回測/}).click()
+    await page.locator('.research-table').getByRole('button', {name: /^驗收兩套回測 · v/}).click()
     await page.getByRole('tab', {name: /期末持倉/}).click()
     const held = analysis.open_positions[0]
     await page.locator('.backtest-details').getByRole('button', exact('提醒我')).first().click()

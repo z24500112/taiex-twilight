@@ -34,8 +34,8 @@ const exact = name => ({name, exact: true})
     await page.waitForFunction(() => !document.querySelector('.strategy-modules input').disabled)
     if (await turn.isChecked()) { await turn.click(); await page.waitForFunction(() => !document.querySelector('.strategy-modules input').checked) }
     await page.reload(); asked.length = 0
-    await open(/驗收兩套回測/)
-    const run = (await json(api + '/backtests?page=1')).items.find(r => r.name === '驗收兩套回測')
+    await open(/驗收兩套回測 · v/)
+    const run = (await json(api + '/backtests?page=1')).items.find(r => r.name === '驗收兩套回測' && !r.batch)
     const [a, d] = await Promise.all([json(`${api}/backtests/${run.id}/analysis`), json(`${api}/backtests/${run.id}/conditions`)])
 
     // Off: the page as before.
@@ -45,14 +45,17 @@ const exact = name => ({name, exact: true})
     assert.deepEqual(asked, [])
 
     // On, from the list's button; it stays on after a reload.
+    await page.getByRole('button', exact('返回回測紀錄')).click()
     await page.getByRole('button', exact('功能模組')).click()
     await page.getByRole('switch', {name: /條件分析/}).click()
-    const section = page.locator('.condition-analysis')
-    await section.locator('tbody tr').first().waitFor()
+    await page.waitForFunction(() => document.querySelector('.strategy-modules input').checked && !document.querySelector('.strategy-modules input').disabled)
     await page.keyboard.press('Escape')
     assert.equal(await page.locator('.strategy-modules-popup').count(), 0)
+    const section = page.locator('.condition-analysis')
+    await open(/驗收兩套回測 · v/)
+    await section.locator('tbody tr').first().waitFor()
     await page.reload()
-    await open(/驗收兩套回測/)
+    await open(/驗收兩套回測 · v/)
     await section.locator('tbody tr').first().waitFor()
 
     // Each row as counted from the entries.
@@ -118,13 +121,14 @@ const exact = name => ({name, exact: true})
     await page.evaluate(() => { document.documentElement.dataset.theme = 'light' })
     if (out) await section.screenshot({path: path.join(out, 'condition-section-light.png')})
     // They come back with the backtest, and go together.
-    await page.reload(); await open(/驗收兩套回測/)
+    await page.reload(); await open(/驗收兩套回測 · v/)
     await section.locator('tbody tr').first().waitFor()
     assert.equal((await table()).length, d.terms.length + 1)
     await section.getByRole('button', exact('移除')).click()
     assert.equal(await section.getByRole('tab', {name: /條件組合/}).innerText(), `條件組合（${d.groups.length}）`)
 
     // The comparison has the figure too.
+    await page.getByRole('button', exact('返回回測紀錄')).click()
     await page.getByRole('checkbox', exact(`比較回測${run.id}`)).check()
     await page.locator('.backtest-compare').getByText('／天').waitFor()
 

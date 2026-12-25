@@ -12,6 +12,7 @@ import { describe, groupRoot } from '../conditions'
 import { BacktestComments, BacktestShare, BacktestVersion, CommentCount, SharedBacktestList, commentsReadEvent } from './BacktestSharing'
 import { sharedTime } from './SharedItems'
 import { BatchReport, batchBest, batchState } from './BacktestReport'
+import { ReportBar, useReportPage } from './ReportBar'
 import { useModules } from '../modules'
 import { StrategyModulesButton } from './StrategyModules'
 import { ReminderForm } from './PositionReminders'
@@ -60,16 +61,17 @@ function Metric({ label, note, value, sub, kind = '' }: { label: string; note: s
 }
 
 /**
- * 回測結果: the member's backtests, any four compared side by side, and the
- * chosen one in full — its performance against the market, the equity and
+ * 回測結果: the member's backtests with any four compared side by side, and, in
+ * the list's place, the one opened in full — its performance against the market, the equity and
  * its drawdown, the months, each round trip, the positions left open and
  * why orders were not filled. A comparison of combinations is one row and
  * one report, its backtests within it (BacktestReport.tsx).
  */
-export function Backtests({ initialID, initialBatch, reveal = false, onRevealed, openStock, onStrategy }: { initialID?: number; initialBatch?: number; reveal?: boolean; onRevealed?: () => void; openStock: (symbol: string, date: string) => void; onStrategy: (id: number, combos?: boolean) => void }) {
+export function Backtests({ initialID, initialBatch, openStock, onStrategy }: { initialID?: number; initialBatch?: number; openStock: (symbol: string, date: string) => void; onStrategy: (id: number, combos?: boolean) => void }) {
   // The backtest shown, and the comparison's report it is within.
   const [page, setPage] = useState(1), [{ run: selected, batch }, setShown] = useState({ run: initialID || 0, batch: initialBatch || 0 }), [compare, setCompare] = useState<number[]>([]), [comparisonRows, setComparisonRows] = useState<Row[]>([])
-  const list = useResource(`/backtests?page=${page}`, 8000), byCondition = !!useModules().modules?.conditions
+  const open = batch > 0 || selected > 0, leave = useReportPage(batch ? 'b' + batch : selected ? String(selected) : '', () => setShown({ run: 0, batch: 0 }))
+  const list = useResource(`/backtests?page=${page}`, open ? 0 : 8000), byCondition = !!useModules().modules?.conditions
   // 我的回測 or 他人分享: what other members share, with their comments.
   const [tab, setTab] = useState<'mine' | 'shared'>('mine')
   const shared = useResource<{ items: Row[] }>('/shared/backtests', 60000)
@@ -82,9 +84,7 @@ export function Backtests({ initialID, initialBatch, reveal = false, onRevealed,
     window.addEventListener(commentsReadEvent, refresh)
     return () => window.removeEventListener(commentsReadEvent, refresh)
   }, [reloadList, reloadShared])
-  // What is picked in the list is shown under it: led to, once drawn.
-  const [led, setLed] = useState(false), shownOnce = () => { setLed(false); onRevealed?.() }
-  const setSelected = (run: number) => { setLed(true); setShown({ run, batch: 0 }) }, openBatch = (id: number) => { setLed(true); setShown({ run: 0, batch: id }) }
+  const setSelected = (run: number) => setShown({ run, batch: 0 }), openBatch = (id: number) => setShown({ run: 0, batch: id })
   useEffect(() => { if (initialID || initialBatch) setShown({ run: initialID || 0, batch: initialBatch || 0 }) }, [initialID, initialBatch])
   const toggleCompare = (id: number) => setCompare(compare.includes(id) ? compare.filter(v => v !== id) : compare.length < 4 ? [...compare, id] : compare)
   useEffect(() => {
@@ -96,6 +96,10 @@ export function Backtests({ initialID, initialBatch, reveal = false, onRevealed,
     return () => { active = false }
   }, [compare.join(',')])
   const onShared = () => { void list.reload(); void shared.reload() }
+  const compared = compare.length > 0 && <button type="button" onClick={() => leave('.backtest-compare')}>版本比較（{compare.length}）</button>
+  if (batch > 0) return <BatchReport key={batch} id={batch} pick={selected} compared={compared} onBack={() => leave()} onPick={run => setShown({ run, batch })} onShared={onShared} onStrategy={onStrategy}
+    result={(run, led) => <BacktestResult key={run} id={run} within={{ compared: compare.includes(run), full: compare.length >= 4, onCompare: () => toggleCompare(run) }} reveal={led} openStock={openStock} onStrategy={onStrategy} onShared={onShared} />} />
+  if (selected > 0) return <BacktestResult id={selected} compared={compared} onBack={() => leave()} openStock={openStock} onStrategy={onStrategy} onShared={onShared} onBatch={id => setShown({ run: selected, batch: id })} />
   return <>
     <section className="panel backtest-records"><div className="panel-header"><h2>回測紀錄</h2>
       <div className="backtest-list-tabs" role="tablist" aria-label="回測紀錄範圍">
@@ -104,18 +108,18 @@ export function Backtests({ initialID, initialBatch, reveal = false, onRevealed,
           他人分享{shared.data ? `（${shared.data.items.length}）` : ''}{sharedUnread > 0 && <b className="comment-unread">{sharedUnread}</b>}</button>
       </div>
       <span>{tab === 'mine' ? '勾選最多4筆比較' : '其他會員打開分享的回測'}</span><StrategyModulesButton /></div>
-      {tab === 'shared' ? <SharedBacktestList list={shared} selected={selected} batch={batch} onSelect={setSelected} onBatch={openBatch} /> : <>
+      {tab === 'shared' ? <SharedBacktestList list={shared} onSelect={setSelected} onBatch={openBatch} /> : <>
       <div className="table-scroll"><table className="research-table"><thead><tr><th>比較</th><th>策略／版本</th><th>類型／期間</th><th>狀態</th><th>進度</th><th>分享／留言</th></tr></thead>
-        <tbody>{list.data?.items?.map((r: Row) => r.batch ? <tr key={'b' + r.batch} aria-current={r.batch === batch ? 'true' : undefined}>
+        <tbody>{list.data?.items?.map((r: Row) => r.batch ? <tr key={'b' + r.batch}>
           <td><span className="quiet-label" title="打開報告，就能比較裡面的所有組合">—</span></td>
-          <td><button className="link-button" onClick={() => openBatch(r.batch)}>{r.name}<small>組合比較報告 · {fmt(r.total)} 個組合{r.strategy_deleted ? ' · 策略已刪除' : ''}</small></button></td>
+          <td><button className="link-button" data-report={'b' + r.batch} onClick={() => openBatch(r.batch)}>{r.name}<small>組合比較報告 · {fmt(r.total)} 個組合{r.strategy_deleted ? ' · 策略已刪除' : ''}</small></button></td>
           <td>{types[r.type]}<small>{r.start}～{r.end}</small></td>
           <td>{batchState(r)}<small>{batchBest(r)}</small></td><td>{fmt(r.ended)}／{fmt(r.total)} 組</td>
           <td>{r.shared_at ? <span className="backtest-shared-tag">已分享</span> : <span className="quiet-label">未分享</span>}<small><CommentCount comments={r.comments} unread={r.unread} /></small></td></tr>
-        : <tr key={r.id} aria-current={!batch && r.id === selected ? 'true' : undefined}>
+        : <tr key={r.id}>
           <td><input aria-label={`比較回測${r.id}`} type="checkbox" checked={compare.includes(r.id)} disabled={compare.length >= 4 && !compare.includes(r.id)}
             onChange={e => setCompare(e.target.checked ? [...compare, r.id] : compare.filter(v => v !== r.id))} /></td>
-          <td><button className="link-button" onClick={() => setSelected(r.id)}>{r.name} · v{r.version}<small>#{r.id}{r.combo ? ` · 組合：${r.combo}` : ''}{r.strategy_deleted ? ' · 策略已刪除' : ''}</small></button></td>
+          <td><button className="link-button" data-report={r.id} onClick={() => setSelected(r.id)}>{r.name} · v{r.version}<small>#{r.id}{r.combo ? ` · 組合：${r.combo}` : ''}{r.strategy_deleted ? ' · 策略已刪除' : ''}</small></button></td>
           <td>{types[r.type]}<small>{r.start}～{r.end}</small></td>
           <td>{jobStateText(r)}<small>{publicText(r.message)}</small>{waitingOnFills(r) && <FillProgress fill={r.fill} compact />}</td><td>{r.done}／{r.total}</td>
           <td>{r.shared_at ? <span className="backtest-shared-tag">已分享</span> : <span className="quiet-label">未分享</span>}<small><CommentCount comments={r.comments} unread={r.unread} /></small></td></tr>)}</tbody></table></div>
@@ -130,15 +134,12 @@ export function Backtests({ initialID, initialBatch, reveal = false, onRevealed,
           <td className={tint(p.annual_return)}>{signed(p.annual_return)}</td><td className="down">{pct(p.max_drawdown)}</td><td>{fmt(p.sharpe, 2)}</td>
           <td>{pct(p.win_rate)}</td>{byCondition && <td>{perDayText(overall(r.analysis)?.perDay ?? null)}</td>}<td>{fmt(p.profit_factor, 2)}</td><td>{fmt(p.closed_trades)}</td><td>{p.complete ? '完整' : '未完成／資料阻塞'}</td></tr> })}</tbody>
     </table></div></section>}
-    {batch > 0 ? <BatchReport key={batch} id={batch} pick={selected} reveal={led || reveal && batch === initialBatch} onRevealed={shownOnce} onPick={run => setShown({ run, batch })} onShared={onShared} onStrategy={onStrategy}
-      result={(run, led) => <BacktestResult key={run} id={run} within={{ compared: compare.includes(run), full: compare.length >= 4, onCompare: () => toggleCompare(run) }} reveal={led} openStock={openStock} onStrategy={onStrategy} onShared={onShared} />} />
-      : selected > 0 && <BacktestResult id={selected} reveal={led || reveal && selected === initialID} onRevealed={shownOnce} openStock={openStock} onStrategy={onStrategy} onShared={onShared} onBatch={id => setShown({ run: selected, batch: id })} />}
   </>
 }
 
 /** within: in a comparison's report, which has the settings, the sharing and
  * the comments; onBatch: a backtest of one is shown there. */
-function BacktestResult({ id, reveal, within, onRevealed, openStock, onStrategy, onShared, onBatch }: { id: number; reveal: boolean; within?: { compared: boolean; full: boolean; onCompare: () => void }; onRevealed?: () => void; openStock: (symbol: string, date: string) => void; onStrategy: (id: number) => void; onShared: () => void; onBatch?: (id: number) => void }) {
+function BacktestResult({ id, reveal, within, compared, onBack, openStock, onStrategy, onShared, onBatch }: { id: number; reveal?: boolean; within?: { compared: boolean; full: boolean; onCompare: () => void }; compared?: ReactNode; onBack?: () => void; openStock: (symbol: string, date: string) => void; onStrategy: (id: number) => void; onShared: () => void; onBatch?: (id: number) => void }) {
   const canManage = useManageData()
   const detail = useResource(`/backtests/${id}`, 8000)
   const done = ['completed', 'completed_with_errors'].includes(detail.data?.state)
@@ -153,24 +154,25 @@ function BacktestResult({ id, reveal, within, onRevealed, openStock, onStrategy,
     for (const t of [...(a?.round_trips || []), ...(a?.open_positions || [])]) if (t.name) out[t.symbol] = t.name
     return out
   }, [a])
-  // A notification leads to the result, under the list (user, 2026-12-23): in
-  // view once its analysis has given the page its height.
+  // A combination picked in its report is led to, once its analysis has given
+  // the page its height.
   const section = useRef<HTMLElement>(null)
   const drawn = !!d && (!d.result || !!analysis.data || !!analysis.error)
   useEffect(() => {
     if (!reveal || !drawn) return
-    const frame = requestAnimationFrame(() => { section.current?.scrollIntoView({ block: 'start' }); onRevealed?.() })
+    const frame = requestAnimationFrame(() => section.current?.scrollIntoView({ block: 'start' }))
     return () => cancelAnimationFrame(frame)
   }, [reveal, drawn])
   const inBatch = !within && Number(d?.batch) || 0
   useEffect(() => { if (inBatch) onBatch?.(inBatch) }, [inBatch])
-  if (detail.error) return <p className="notice error">{detail.error}</p>
-  if (!d || inBatch) return <section className="panel"><p className="panel-body" role="status">載入回測…</p></section>
+  const bar = (title: string, sub = '') => onBack && <ReportBar title={title} sub={sub} onBack={onBack}>{compared}</ReportBar>
+  if (detail.error) return <>{bar(`回測 #${id}`)}<p className="notice error">{detail.error}</p></>
+  if (!d || inBatch) return <>{bar(`回測 #${id}`)}<section className="panel"><p className="panel-body" role="status">載入回測…</p></section></>
   const taiex = a?.benchmarks?.find((b: Row) => b.symbol === 'TAIEX'), tpex = a?.benchmarks?.find((b: Row) => b.symbol === 'TPEx')
   const stats: Row = a?.trades || {}, dd: Row = a?.drawdown || {}
   const unrealized = (a?.open_positions || []).reduce((sum: number, p: Row) => sum + p.profit, 0)
   const pf = d.preflight
-  return <section ref={section} className="panel backtest-result" aria-label={`回測 #${id}`}>
+  return <>{bar(d.definition?.combo?.name || `${d.name} · 版本${d.version}`, `#${id} · ${d.start_date?.slice(0, 10)}～${d.end_date?.slice(0, 10)}`)}<section ref={section} className="panel backtest-result" aria-label={`回測 #${id}`}>
     <header className="backtest-head">
       <div>
         <h2>{d.definition?.combo?.name || `${d.name} · 版本${d.version}`}{d.strategy_deleted && <small className="quiet-label">（策略已刪除）</small>}</h2>
@@ -233,7 +235,7 @@ function BacktestResult({ id, reveal, within, onRevealed, openStock, onStrategy,
     {byCondition && a && d.result && <ConditionAnalysis key={id} id={id} a={a} onFocus={setFocus} />}
     {d.result && <Details id={id} a={a} names={names} openStock={openStock} focus={focus} onFocus={setFocus} more={byCondition} />}
     {!within && <BacktestComments id={id} d={d} />}
-  </section>
+  </section></>
 }
 
 /** A screened pool's selection: the template, how many stocks it selected
