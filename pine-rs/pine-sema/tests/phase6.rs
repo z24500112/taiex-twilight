@@ -174,8 +174,8 @@ fn refused_forms() {
     // (`phase7.rs`), inside an argument's expression since M4 (T188).
     assert!(compile(&source("plot(ta.sma(ta.wad * 2, 3))")).is_ok());
     assert_eq!(
-        refused("strategy.entry(\"a\", strategy.long)"),
-        "not supported yet: strategy.entry() at 3:1"
+        refused("f() => strategy.equity\nplot(f())"),
+        "not supported yet: a function returning a constant getter (the getter function itself) at 3:8"
     );
 }
 
@@ -302,6 +302,24 @@ fn tuples_reassociate_and_returned_getters() {
         refused("f(x) => ta.vwap\nplot(f(1))"),
         "not supported yet: a function returning a constant getter (the getter function itself) at 3:9"
     );
+}
+
+/// A built-in value itself is a function where some histories take their offset
+/// (§4 T230).
+#[test]
+fn a_getter_is_no_offset() {
+    for source in [
+        "plot(ta.obv[ta.tr])",
+        "plot((close > open)[math.pi] ? 1 : 0)",
+        "f() => close[ta.tr]\nplot(f())",
+        "plot(close[(ta.obv)])",
+    ] {
+        let e = refused(source);
+        assert!(
+            e.starts_with("not supported yet: a built-in value itself as a history offset"),
+            "{source}: {e}"
+        );
+    }
 }
 
 /// `ta.rci` (`jG`): Spearman's rank correlation over the window of the

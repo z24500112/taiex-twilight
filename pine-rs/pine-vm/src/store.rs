@@ -42,6 +42,14 @@ pub struct Store {
     full: bool,
 }
 
+/// A store's current value, to be put back.
+#[derive(Debug, Clone)]
+pub struct Kept {
+    created: bool,
+    pending: bool,
+    value: Value,
+}
+
 impl Store {
     /// A store whose reads use offsets up to `history`.
     pub fn new(history: u32) -> Store {
@@ -172,6 +180,29 @@ impl Store {
         self.created = false;
         self.pending = false;
         self.len = 0;
+    }
+
+    /// What [`Store::put_back`] needs (`_snapshotVarState`).
+    pub fn keep(&self) -> Kept {
+        Kept {
+            created: self.created,
+            pending: self.pending,
+            value: self.ring[self.head].clone(),
+        }
+    }
+
+    /// `_restoreVarState`: the last value again; a series that was not there
+    /// is gone.
+    pub fn put_back(&mut self, kept: Option<&Kept>) {
+        match kept {
+            Some(kept) if kept.created => {
+                self.pending = kept.pending;
+                if !matches!(kept.value, Value::Undef) {
+                    self.ring[self.head] = kept.value.clone();
+                }
+            }
+            _ => self.destroy(),
+        }
     }
 
     /// The value `offset` bars back (`Series.get`): an offset at or beyond

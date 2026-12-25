@@ -11,12 +11,16 @@
 //
 //   node pine-rs/tools/fuzz-m3.mjs [--count 2000] [--seed 1] [--start 0] [--generator gen-m3a.mjs]
 //        [--charts 1D:30,60:60] [--rust-host <exe>] [--runtime server|plain|<file>] [--out <dir>] [--recycle 300]
-//        [--only <index>] [--rows] [--limit 40|64] [--dir <directory> | <script.pine>...]
+//        [--orders] [--turn] [--only <index>] [--rows] [--limit 40|64] [--dir <directory> | <script.pine>...]
 //
 // --charts: the timeframes and bar counts each script runs on. Scripts named
 // on the command line run instead of generated ones. --rows sends the bars as
 // objects instead of columns. --limit: how many different requests a run may
-// make (`requestLimit`, a choice of the Pine page).
+// make (`requestLimit`, a choice of the Pine page). --orders: the charts are
+// those of ORDERS below, stocks and a future with limit days, gaps, wild days
+// and days without a trade; each generated script takes two of them in turn, each
+// one of a grid all eight, or two with --turn. The broker's state after every bar
+// is always compared (`strategy` of engine-oracle.cjs).
 import {mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs'
 import path from 'node:path'
 import {createRequire} from 'node:module'
@@ -33,7 +37,7 @@ const count = +option('--count', 2000), seed = +option('--seed', 1), start = +op
 const rustHost = path.resolve(option('--rust-host', defaultRustHost))
 const runtime = await runtimeOption(option('--runtime', 'server'))
 const out = option('--out'), recycle = +option('--recycle', 300), only = option('--only')
-const rows = flag('--rows'), verbose = flag('--show'), requestLimit = +option('--limit', 40)
+const orders = flag('--orders'), turn = flag('--turn'), rows = flag('--rows'), verbose = flag('--show'), requestLimit = +option('--limit', 40)
 const charts = option('--charts', '1D:30,60:50').split(',').map(c => { const [tf, n] = c.split(':'); return {tf, count: +n} })
 const generator = option('--generator', 'gen-m3a.mjs')
 const dir = option('--dir')
@@ -48,17 +52,30 @@ const others = {
   'TWSE:2317': market({...span, symbol: 'TWSE:2317', price: 200, noise: 23, suspended: ['2026-01-08', '2026-02-02']}),
   'TPEX:6488': market({...span, symbol: 'TPEX:6488', price: 500, noise: 37}),
 }
-const answer = answers(chart, others, events())
-const sets = charts.map(c => ({name: `${c.tf}:${c.count}`, bars: chart.chart(c.tf, c.count), market: chart.at(c.tf)}))
+const data = events()
+const setsOf = (chart, charts, name = '') => {
+  const answer = answers(chart, others, data)
+  return charts.map(c => ({name: `${name}${c.tf}:${c.count}`, bars: chart.chart(c.tf, c.count), market: chart.at(c.tf), answer}))
+}
+const ORDERS = [
+  {name: 'stock ', noise: 5, price: 100, tick: 0.5, info: {mintick: 0.5, minmove: 5, pricescale: 10}},
+  {name: 'cheap ', noise: 71, price: 23, tick: 0.05, missing: 0.02, info: {mintick: 0.05, minmove: 5, pricescale: 100, mincontract: 1000}},
+  {name: 'dollar ', noise: 13, price: 60, tick: 0.01, info: {mintick: 0.01, minmove: 1, pricescale: 100, currency: 'USD', country: 'US', mincontract: 0.01}},
+  {name: 'future ', noise: 29, price: 900, tick: 1, info: {type: 'futures', pointvalue: 50}},
+]
+const sets = !orders ? setsOf(chart, charts)
+  : ORDERS.flatMap(({name, ...o}, i) => setsOf(market({...span, suspended: ['2026-01-14', '2026-01-23'], days: true, ...o}), [{tf: '1D', count: 50}, {tf: ['60', '30', '60', '10'][i], count: 90}], name))
+/** The charts of a script: with --orders two in turn, a daily and a shorter one. */
+const setsFor = i => !orders || files.length && !turn ? sets : [sets[i % 4 * 2], sets[Math.floor(i / 4 + i + 1) % 4 * 2 + 1]]
 
 // Both engines think it is the evening of the last day.
 const now = Date.parse('2026-02-11T18:00:00+08:00')
 
 const LOOP_TOO_LONG = 'Loop is too long (> 500 ms)'
 const start_engines = () => ({
-  js: new Oracle({engine: 'js', runtime, raw: true, screen: true, now}),
-  rust: new Oracle({engine: 'rust', rustHost, raw: true, timing: true, screen: true, rows, now}),
-  kept: new Oracle({engine: 'rust', rustHost, rustArgs: ['--keep-calls'], raw: true, screen: true, rows, now}),
+  js: new Oracle({engine: 'js', runtime, raw: true, screen: true, strategy: true, now}),
+  rust: new Oracle({engine: 'rust', rustHost, raw: true, timing: true, screen: true, strategy: true, rows, now}),
+  kept: new Oracle({engine: 'rust', rustHost, rustArgs: ['--keep-calls'], raw: true, screen: true, strategy: true, rows, now}),
 })
 const close = e => { e.js.close(); e.rust.close(); e.kept.close() }
 
@@ -97,9 +114,9 @@ const indexes = files.length ? files.map((_, i) => i) : only !== undefined ? [+o
 for (const i of indexes) {
   const source = files.length ? readFileSync(files[i], 'utf8') : generateScript(random(seed * 100003 + i), i)
   if (only !== undefined) console.log(source)
-  for (const set of sets) {
+  for (const set of setsFor(i)) {
     if (runs++ && runs % recycle === 0) { close(engines); engines = start_engines() }
-    const options = {answer, timeout: 180_000, requestLimit}
+    const options = {answer: set.answer, timeout: 180_000, requestLimit}
     let js = await engines.js.run(source, set.bars, set.market, options)
     // A worker that ran out of memory after many runs: once more, all anew.
     if (/Pine 引擎意外結束/.test(js.error ?? '')) {
@@ -109,7 +126,7 @@ for (const i of indexes) {
     }
     // The worker keeps the datasets and the calendar it has read, and with them
     // runs a script fewer times: the next one gets another.
-    if (js.reads.some(([resource]) => resource === 'calendar' || DATA.includes(resource))) { engines.js.close(); engines.js = new Oracle({engine: 'js', runtime, raw: true, screen: true, now}) }
+    if (js.reads.some(([resource]) => resource === 'calendar' || DATA.includes(resource))) { engines.js.close(); engines.js = new Oracle({engine: 'js', runtime, raw: true, screen: true, strategy: true, now}) }
     const [rust, kept] = await Promise.all([engines.rust, engines.kept].map(e => e.run(source, set.bars, set.market, options)))
     const t = tally[set.name]
     t.scripts++; t.jsMs += js.ms; t.rustMs += rust.ms; t.rustRunUs += rust.timing?.run ?? 0
@@ -117,6 +134,8 @@ for (const i of indexes) {
       differences.push({index: files.length ? files[i] : i, chart: set.name, kind, detail})
       if (out) writeFileSync(path.join(out, `${kind}-${files.length ? path.basename(files[i]) : i}-${set.name.replace(':', '_')}.pine`), source + '\n// ' + JSON.stringify(detail) + '\n')
     }
+    // One that still computes would answer the next script.
+    if (rust.timeout || kept.timeout) { close(engines); engines = start_engines() }
     // Half a second is another number of steps in each engine; a loop that
     // never ends is the same error.
     if (js.error === LOOP_TOO_LONG && rust.error !== LOOP_TOO_LONG || js.timeout) { t.notComparable++; continue }

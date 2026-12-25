@@ -351,6 +351,8 @@ pub struct Lowering {
     pub(crate) function_positions: Vec<(u32, i32)>,
     /// The script calls no `indicator()` at its top level.
     no_indicator: bool,
+    /// `strategy.account_currency` has been read.
+    pub(crate) account_currency_read: bool,
     /// The per-function counters of the bare output calls' ids
     /// (`plotshape#0`, `bgcolor#0`, ...; `getNextBareCallsiteId`).
     bare_ids: HashMap<String, u32>,
@@ -518,6 +520,7 @@ impl Lowering {
             function_hoist_slots: HashMap::new(),
             function_positions: Vec::new(),
             no_indicator: false,
+            account_currency_read: false,
             bare_ids: HashMap::new(),
             prelude: Vec::new(),
             origins: Vec::new(),
@@ -572,8 +575,9 @@ impl Lowering {
     fn program(&mut self, stmts: &[ast::Stmt]) -> Result<Program, CompileError> {
         self.no_indicator = !stmts.iter().any(|s| {
             matches!(&s.kind, AstStmt::Expr(e) if matches!(&e.kind,
-                ExprKind::Call { callee, .. } if callee_name(callee).as_deref() == Some("indicator")))
+                ExprKind::Call { callee, .. } if matches!(callee_name(callee).as_deref(), Some("indicator" | "strategy"))))
         });
+        strategy_first(stmts)?;
         self.static_arrays = crate::collections::static_arrays(stmts);
         self.js_objects = crate::udt::js_object_names(stmts);
         (self.from_int, self.int_intrabars) = crate::collections::from_int_sites(stmts);
@@ -707,6 +711,7 @@ impl Lowering {
             history: 0,
             func,
             index,
+            varip: false,
         });
         id
     }
@@ -1098,6 +1103,7 @@ impl Lowering {
             }
             DeclMode::Var | DeclMode::Varip => {
                 let slot = self.declaration_slot(&d.name, SlotKind::Var)?;
+                self.slots[slot as usize].varip |= d.mode == DeclMode::Varip;
                 // `var lb = label.new(...)`: a thunk run once (§4 T21).
                 if let Some((value, ty)) = self.factory_thunk(&init)? {
                     self.finish(StmtKind::InitVarThunk { slot, value }, line, body);
@@ -1628,6 +1634,12 @@ impl Lowering {
                     }
                     return self.indicator(args, e.pos);
                 }
+                Some("strategy") => {
+                    if !global {
+                        return Err(unsupported("strategy() in a block", e.pos));
+                    }
+                    return self.strategy_statement(args, e.pos, line, body);
+                }
                 Some("plot") => {
                     if !global {
                         return Err(unsupported("plot() in a block", e.pos));
@@ -1784,7 +1796,8 @@ impl Lowering {
                 Expr::Env(i) => pine_std::environment::is_forecast(self.environment_name(*i)),
                 Expr::Call { site, .. } => {
                     let name = &*self.sites[*site as usize].name;
-                    !(name.starts_with("math.")
+                    !(crate::strategy::only_reads(name)
+                        || name.starts_with("math.")
                         || name.starts_with("color.")
                         || matches!(name, "na" | "nz" | "int" | "float" | "bool"))
                 }
@@ -1852,12 +1865,7 @@ impl Lowering {
     /// (`context.indicator`; the rest is read from the text, `settings.rs`).
     /// Only arguments that fold to a constant are supported.
     fn indicator(&mut self, args: &[ast::Arg], pos: Pos) -> Result<(), CompileError> {
-        if self.decl.is_some() {
-            return Err(unsupported("a second indicator()", pos));
-        }
-        if self.plots > 0 {
-            return Err(unsupported("plot() before indicator()", pos));
-        }
+        self.new_declaration("indicator", pos)?;
         let mut decl = Declaration::default();
         let front = Rc::clone(&self.front);
         for (name, value) in &front.analysis.declared {
@@ -1897,6 +1905,21 @@ impl Lowering {
         }
         self.decl = Some(decl);
         Ok(())
+    }
+
+    /// The first of `indicator()` and `strategy()`, ahead of any plot.
+    pub(crate) fn new_declaration(&self, kind: &str, pos: Pos) -> Result<(), CompileError> {
+        if self.decl.is_some() {
+            return Err(unsupported(format!("a second {kind}()"), pos));
+        }
+        if self.plots > 0 {
+            return Err(unsupported(format!("plot() before {kind}()"), pos));
+        }
+        Ok(())
+    }
+
+    pub(crate) fn set_declaration(&mut self, decl: Declaration) {
+        self.decl = Some(decl);
     }
 
     /// `plot(series, title, color, linewidth)`: a hoisted `plot.any` call
@@ -2131,8 +2154,8 @@ impl Lowering {
                             return Err(unsupported("an operator on a display value", e.pos));
                         }
                         let out = match ty {
-                            Ty::Int => Ty::Int,
-                            Ty::Float | Ty::Na | Ty::Bool => Ty::Float,
+                            Ty::Int | Ty::Trades | Ty::TradesOrInt => Ty::Int,
+                            Ty::TradesOrFloat | Ty::Float | Ty::Na | Ty::Bool => Ty::Float,
                             _ => Ty::Unknown,
                         };
                         let op = if *op == UnaryOp::Neg {
@@ -2239,6 +2262,9 @@ impl Lowering {
         self.runs_once(node)?;
         if let ExprKind::Member { .. } = node.kind {
             if let Some(hoisted) = self.getter(node) {
+                return Ok(hoisted);
+            }
+            if let Some(hoisted) = self.strategy_argument(node) {
                 return Ok(hoisted);
             }
             // A built-in variable of `ta` written as an argument itself:
@@ -2401,6 +2427,9 @@ impl Lowering {
         }
         if let Some(all) = self.all_drawings(&name, e.pos) {
             return Ok(all);
+        }
+        if let Some(value) = self.strategy_value(e, &name)? {
+            return Ok(value);
         }
         // The drawing and output constants (`outputs.rs`); the display
         // symbols only as a `display` argument.
@@ -2768,6 +2797,11 @@ impl Lowering {
                 self.need_history(slot, need);
                 return Ok((Expr::RecordRead { slot, temp, offset }, ty));
             }
+            if let Some((slot, temp, ty)) = self.strategy_record(node, pos)? {
+                let (offset, need) = self.offset_of(index, 5000, line, cx, argument)?;
+                self.need_history(slot, need);
+                return Ok((Expr::RecordRead { slot, temp, offset }, ty));
+            }
             if !self.namespace_value(node) {
                 return Err(unsupported("the history of a namespace value", pos));
             }
@@ -2941,8 +2975,19 @@ impl Lowering {
         if let Some(k) = literal_offset(index, limit) {
             return Ok((Offset::Const(k), k as u32));
         }
+        // A value read by a function of its own is that function here for some
+        // of what has a history, not its number (DESIGN.md §4 T230).
+        let node = index.pinets_node();
+        if matches!(node.kind, ExprKind::Member { .. })
+            && callee_name(node).is_some_and(|n| crate::slices::is_getter(&n))
+        {
+            return Err(unsupported(
+                "a built-in value itself as a history offset",
+                index.pos,
+            ));
+        }
         let (value, ty) = self.expr(&reassociate(index), cx)?;
-        if !ty.is_numeric() {
+        if !ty.counted().is_numeric() {
             return Err(unsupported(
                 format!("a {} history offset", ty.name()),
                 index.pos,
@@ -3089,6 +3134,9 @@ impl Lowering {
         let bare = std::mem::take(&mut self.bare_call);
         // `id.method(...)` on an array (M2 phase 5, `collections.rs`),
         // `T.new(...)`, `obj.copy()` (`udt.rs`).
+        if let Some(lowered) = self.strategy_call(e, callee, args, cx)? {
+            return Ok(lowered);
+        }
         if let ExprKind::Member { object, property } = &callee.pinets_node().kind {
             // An overloaded or specialised method.
             if let Some(target) = self.resolved_method(e, property) {
@@ -3291,6 +3339,21 @@ impl Lowering {
                 self.ordered_argument(&arg.value, cx, ArgParam::of(def.name))?
             };
             let v = self.placed(v, &arg.value, cx, before);
+            let direct = matches!(arg.value.pinets_node().kind, ExprKind::Member { .. });
+            let ty = crate::strategy::passed(ty, &arg.value);
+            let printed = ty == Ty::Trades;
+            let ty = match ty {
+                _ if !ty.is_trades() => ty,
+                Ty::Trades if crate::strategy::prints(def.name, i) => Ty::Str,
+                _ if !crate::strategy::takes_trades(def.name, args, direct) => Ty::Unknown,
+                _ if direct => Ty::Int,
+                _ => ty,
+            };
+            // `String(object)`, whatever the format.
+            let v = match printed && ty == Ty::Str {
+                true => self.trades_text(v, pos),
+                false => v,
+            };
             // So does one that may fail before a later argument's request.
             let v = if !cx.lazy
                 && def.schedule == Schedule::Hoisted
@@ -3304,7 +3367,7 @@ impl Lowering {
             } else {
                 v
             };
-            let ok = crate::collections::accepts(kind, ty)
+            let ok = crate::collections::accepts(kind, ty.counted())
                 && (kind != Accepts::Element
                     || crate::collections::element_fits(types.first().copied(), ty));
             if !ok {
@@ -3383,6 +3446,27 @@ impl Lowering {
         } else {
             Ok((call, ty))
         }
+    }
+}
+
+/// Refuses a script that reads `strategy.*` in a statement ahead of
+/// `strategy()`: on the first bar there is no account yet.
+fn strategy_first(stmts: &[ast::Stmt]) -> Result<(), CompileError> {
+    let declares = |s: &ast::Stmt| {
+        matches!(&s.kind, AstStmt::Expr(e) if matches!(&e.kind,
+            ExprKind::Call { callee, .. } if callee_name(callee).as_deref() == Some("strategy")))
+    };
+    let Some(at) = stmts.iter().position(declares) else {
+        return Ok(());
+    };
+    let mut found = None;
+    crate::walk::expressions(&stmts[..at], &mut |e| {
+        let named = matches!(&e.kind, ExprKind::Ident { name, .. } if name == "strategy");
+        found = found.or(named.then_some(e.pos));
+    });
+    match found {
+        Some(pos) => Err(unsupported("strategy.* ahead of strategy()", pos)),
+        None => Ok(()),
     }
 }
 
@@ -4030,6 +4114,7 @@ fn object_operand(a: Ty, b: Ty, at: Pos) -> Result<(), CompileError> {
 
 /// The result type of an arithmetic operator.
 pub(crate) fn arithmetic_type(op: BinOp, a: Ty, b: Ty) -> Ty {
+    let (a, b) = (a.counted(), b.counted());
     if a.is_numeric() && b.is_numeric() {
         let both_int = a == Ty::Int && b == Ty::Int;
         return match op {
@@ -4087,7 +4172,7 @@ fn loosely(declared: Ty, value: Ty) -> bool {
 /// `int`, `ta.change(cond)`'s number in a `bool`, §4 T37).
 pub(crate) fn assignable(declared: Ty, value: Ty) -> bool {
     match declared {
-        Ty::Int | Ty::Float => value.is_numeric() || value == Ty::Bool,
+        Ty::Int | Ty::Float => value.counted().is_numeric() || value == Ty::Bool,
         Ty::Bool => matches!(value, Ty::Bool | Ty::Int | Ty::Float),
         Ty::Str => matches!(value, Ty::Str | Ty::Na),
         Ty::Color => matches!(value, Ty::Color | Ty::Na),
@@ -4108,7 +4193,8 @@ pub(crate) fn assignable(declared: Ty, value: Ty) -> bool {
 /// `int` stays a bool (§4 T165), which most of what takes a number refuses.
 pub(crate) fn kept(declared: Ty, value: Ty) -> Ty {
     match (declared, value) {
-        (Ty::Int | Ty::Float, Ty::Bool) => Ty::Bool,
+        (Ty::Int | Ty::Float, Ty::Bool) => value,
+        (Ty::Int | Ty::Float, _) if value.is_trades() => value,
         (Ty::Array(_), Ty::Array(_)) => declared.join(value),
         _ => declared,
     }

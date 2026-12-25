@@ -462,6 +462,11 @@ impl Lowering {
                         v => Expr::Temp(self.temp(v, node_id(&arg.value))),
                     };
                     self.loose = before;
+                    let getter = matches!(arg.value.pinets_node().kind, ExprKind::Member { .. });
+                    let ty = match getter {
+                        true => ty.counted(),
+                        false => crate::strategy::passed(ty, &arg.value),
+                    };
                     (v, ty)
                 }
                 None => {
@@ -1123,6 +1128,7 @@ impl Lowering {
                 pine_std::math_constant(&n).is_some()
                     || pine_std::color_constant(&n).is_some()
                     || pine_std::ta::function(&n).is_some_and(|d| d.getter.is_some())
+                    || crate::strategy::is_member(&n)
             }) {
                 return Err(unsupported(
                     "a function returning a constant getter (the getter function itself)",

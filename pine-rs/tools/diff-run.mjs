@@ -266,6 +266,10 @@ export function compareRuns(js, rust, bars) {
   if (raw) return {status: 'different', detail: {kind: 'raw', ...raw}}
   const logs = logDiff(js, rust)
   if (logs) return logs
+  if (js.strategy || rust.strategy) {
+    const broker = deepDiff(js.strategy ?? null, rust.strategy ?? null, 'strategy')
+    if (broker) return {status: 'different', detail: {kind: 'broker', ...broker}}
+  }
   const model = deepDiff(wire(alignDrawings(js.model, rust.model)), wire(rust.model), 'model')
   if (model) return {status: 'different', detail: {kind: 'model', ...model}}
   if (js.screener !== undefined || rust.screener !== undefined) {
@@ -308,9 +312,9 @@ export function comparePrepare(js, rust) {
 // ---------------------------------------------------------------------------
 // Engines.
 
-export function engines({rustHost = defaultRustHost, runtime, rustArgs, raw = true, timing = true, trace = false, screen = true, now} = {}) {
-  const js = new Oracle({engine: 'js', runtime, raw, trace, screen, now})
-  const rust = new Oracle({engine: 'rust', rustHost, rustArgs, raw, timing, trace, screen, now})
+export function engines({rustHost = defaultRustHost, runtime, rustArgs, raw = true, timing = true, trace = false, screen = true, strategy = false, now} = {}) {
+  const js = new Oracle({engine: 'js', runtime, raw, trace, screen, strategy, now})
+  const rust = new Oracle({engine: 'rust', rustHost, rustArgs, raw, timing, trace, screen, strategy, now})
   return {js, rust, close() { js.close(); rust.close() }}
 }
 

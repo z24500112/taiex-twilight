@@ -1348,9 +1348,7 @@ impl<T: Clone + Default + CallIdx> Shared<T> {
     }
 
     /// `VS(t, key, init)`: `true` while the site uses its own state.
-    fn begin(&mut self, idx: usize) -> bool {
-        // A static run has one tick per bar.
-        let tick = idx as i64;
+    fn begin(&mut self, idx: usize, tick: i64) -> bool {
         if idx as i64 > self.last_idx {
             if self.last_idx >= 0 {
                 self.prev = self.current.clone();
@@ -1372,7 +1370,7 @@ fn cross_pair(call: &mut TaCall<'_>, distinct: bool) -> (Value, Value, Value, Va
     let a = n.current();
     let idx = call.idx;
     let mut state = take_state(call.state, Shared::<CrossPair>::new);
-    let own = state.begin(idx);
+    let own = state.begin(idx, call.tick);
     let (mut l, mut c) = (Value::NA, Value::NA);
     if own {
         if state.prev.call_idx >= 0 {
@@ -1811,7 +1809,7 @@ fn trend(call: &mut TaCall<'_>, up: bool) -> Result<Value, RunError> {
     let idx = call.idx;
     let moved = |l: &Value, c: &Value| if up { gt(l, c) } else { lt(l, c) };
     let mut state = take_state(call.state, Shared::<Trend>::new);
-    let own = state.begin(idx);
+    let own = state.begin(idx, call.tick);
     let o = if own {
         let l = r.current();
         let c = state.prev.value.clone();
@@ -3973,10 +3971,15 @@ impl Percentile {
     }
 
     /// `step(idx, value, length, series, tick)`: the window when full.
-    fn step(&mut self, e: usize, r: &Value, n: f64, i: Option<&TaSeries<'_>>) -> bool {
+    fn step(
+        &mut self,
+        (e, tick): (usize, i64),
+        r: &Value,
+        n: f64,
+        i: Option<&TaSeries<'_>>,
+    ) -> bool {
         let a = number(r);
         self.carry.push(e, &Value::Num(a), n, i);
-        let tick = e as i64;
         if self.carry.new_bar {
             self.undo.clear();
         } else if self.last_tick != Some(tick) {
@@ -4029,7 +4032,7 @@ fn percentile(call: &mut TaCall<'_>, linear: bool) -> Result<Value, RunError> {
     let value = call.value(0);
     let source = call.args.first();
     let mut p = take_state(call.state, Percentile::new);
-    let full = p.step(idx, &value, a, source);
+    let full = p.step((idx, call.tick), &value, a, source);
     let result = if !full || (idx as f64) < a - 1.0 {
         Value::NA
     } else {

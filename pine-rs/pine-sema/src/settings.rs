@@ -43,6 +43,7 @@ pub fn declaration(source: &str, analysis: Option<&Analysis>) -> Declaration {
         ..Declaration::default()
     };
     let Some(a) = analysis else { return decl };
+    decl.strategy = a.strategy;
     decl.settings = a
         .settings
         .iter()

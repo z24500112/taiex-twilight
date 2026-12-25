@@ -115,7 +115,10 @@ fn constant_checks() {
 fn later_features_are_refused_with_a_position() {
     for (body, feature) in [
         ("if close > open\n    plot(1)", "plot() in a block at 4:5"),
-        ("strategy.entry(1, 2)", "strategy.entry() at 3:1"),
+        (
+            "x = strategy.closedtrades\nplot(ta.sma(x, 3))",
+            "ta.sma() of a trades value at 4:13",
+        ),
     ] {
         let err = compile(&format!("//@version=6\nindicator(\"T\")\n{body}\n")).unwrap_err();
         assert!(err.is_unsupported(), "{body}: {err}");

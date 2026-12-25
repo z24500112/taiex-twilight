@@ -14,6 +14,7 @@ pub mod inputs;
 mod loops;
 pub mod methods;
 pub mod names;
+mod orders;
 pub mod overloads;
 mod rules;
 mod scopes;
@@ -161,9 +162,7 @@ pub fn check(body: &[Stmt]) -> Result<Front, Fail> {
     }
     front.calls = overloads::resolve(&mut t)?;
     // `stockValidateOrderTypes`: the checks of `strategy.*`.
-    if let Some((name, at)) = first_member(&t, &["strategy"], &[]) {
-        return Err(Fail::Unsupported(name, at));
-    }
+    orders::check(&t)?;
     check_string_repeats(&t)?;
     check_study_timeframe(&t)?;
     let found = rules::check(&t)?;

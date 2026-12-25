@@ -43,7 +43,7 @@ fn setting(decl: &Declaration, key: &str, kind: &str, defval: Json) -> Json {
             Setting::Str(s) => !s.is_empty(),
             _ => true,
         }),
-        "int" => Json::Num(match given {
+        "int" | "float" => Json::Num(match given {
             Setting::Num(n) => *n,
             Setting::Bool(b) => f64::from(u8::from(*b)),
             Setting::Str(s) => {
@@ -109,7 +109,7 @@ pub fn props(decl: &Declaration) -> Vec<Prop> {
         max: None,
         options: Some(options),
     };
-    vec![
+    let mut props = vec![
         boolean("overlay", "疊加於主圖", false),
         string(
             "format",
@@ -127,8 +127,57 @@ pub fn props(decl: &Declaration) -> Vec<Prop> {
         int("max_polylines_count", "多段線上限", 50.0, 1.0, 100.0),
         boolean("dynamic_requests", "動態資料請求", true),
         boolean("behind_chart", "繪於主圖之後", true),
-    ]
+    ];
+    if !decl.strategy {
+        return props;
+    }
+    let from_zero = |key, title, defval| Prop {
+        max: None,
+        ..int(key, title, defval, 0.0, 0.0)
+    };
+    let float = |key, title, defval: f64, min: Option<f64>, max: Option<f64>| Prop {
+        key,
+        title,
+        kind: "float",
+        defval: setting(decl, key, "float", Json::Num(defval)),
+        min,
+        max,
+        options: None,
+    };
+    let zero = Some(0.0);
+    let sizes = &["fixed", "cash_per_order", "percent_of_equity"];
+    let fees = &["percent", "cash_per_contract", "cash_per_order"];
+    props.extend([
+        from_zero("pyramiding", "金字塔加碼次數", 0.0),
+        boolean("calc_on_order_fills", "成交後重新計算", false),
+        boolean("calc_on_every_tick", "每次價格變動重新計算", false),
+        from_zero("backtest_fill_limits_assumption", "限價單驗證跳動點", 0.0),
+        string("default_qty_type", "訂單大小類型", "fixed", sizes),
+        float("default_qty_value", "訂單大小", 1.0, zero, None),
+        float("initial_capital", "初始資金", 1e6, zero, None),
+        string("currency", "基準貨幣", "USD", CURRENCIES),
+        from_zero("slippage", "滑價", 0.0),
+        string("commission_type", "手續費類型", "percent", fees),
+        float("commission_value", "手續費", 0.0, zero, None),
+        boolean("process_orders_on_close", "於 K 棒收盤時成交", false),
+        string("close_entries_rule", "平倉規則", "FIFO", &["FIFO", "ANY"]),
+        float("margin_long", "多單保證金", 100.0, zero, Some(100.0)),
+        float("margin_short", "空單保證金", 100.0, zero, Some(100.0)),
+        float("risk_free_rate", "無風險利率", 2.0, None, None),
+        boolean("use_bar_magnifier", "使用 K 棒放大鏡", false),
+        boolean("fill_orders_on_standard_ohlc", "以標準 OHLC 成交", false),
+    ]);
+    props
 }
+
+/// The account's currencies a strategy may choose.
+const CURRENCIES: &[&str] = &[
+    "AED", "ARS", "AUD", "BDT", "BHD", "BRL", "BTC", "CAD", "CHF", "CLP", "CNY", "COP", "CZK",
+    "DKK", "EGP", "ETH", "EUR", "GBP", "HKD", "HUF", "IDR", "ILS", "INR", "ISK", "JPY", "KES",
+    "KRW", "KWD", "LKR", "MAD", "MXN", "MYR", "NGN", "NOK", "NONE", "NZD", "PEN", "PHP", "PKR",
+    "PLN", "QAR", "RON", "RSD", "RUB", "SAR", "SEK", "SGD", "THB", "TND", "TRY", "TWD", "USD",
+    "USDT", "VES", "VND", "ZAR",
+];
 
 pub struct Prop {
     pub key: &'static str,

@@ -321,6 +321,8 @@ pub struct UdtField {
     pub kind: FieldKind,
     /// The default (a constant), `None` without one.
     pub default: Option<Value>,
+    /// Declared `varip`: a calculation on a fill leaves it as it is.
+    pub varip: bool,
 }
 
 /// How `T.new` completes a field (`Type.new`): a string field's na is
@@ -399,6 +401,8 @@ pub struct SlotInfo {
     pub func: Option<FuncId>,
     /// The slot's index in that function's frame.
     pub index: u32,
+    /// Declared `varip`: a calculation on a fill leaves it as it is.
+    pub varip: bool,
 }
 
 /// A written call of a built-in: what the generated JavaScript passes
@@ -473,6 +477,8 @@ pub struct Declaration {
     pub inputs: Vec<InputMeta>,
     /// `chart.left_visible_bar_time` and the like in the text.
     pub visible_range: bool,
+    /// It is a `strategy()`.
+    pub strategy: bool,
 }
 
 impl Declaration {

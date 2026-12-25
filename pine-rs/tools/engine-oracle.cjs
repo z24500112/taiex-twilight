@@ -25,6 +25,11 @@
 //
 // dump: the transpiled JavaScript of each run (DESIGN.md §0.3), JS only.
 //
+// strategy: the broker of a strategy() script after every bar of the chart
+// ({kind: '__strategy', bars}, before `model`; result.strategy): the account,
+// the pending orders, the open trades, the ledger, the trades the bar closed;
+// null on a bar without one. The Rust host prints the same with --strategy.
+//
 // screen: after `done`, the host's questions of web/src/pine-screen-host.ts
 // (`screener`, then `context` with select ['plots']); their answers are
 // result.screener and result.context (M2 phase 7).
@@ -52,7 +57,7 @@ const OUT_OF_MEMORY = 'not supported yet: a script that needs this much memory'
 // returns a factory whose result is the script's async arrow `$ => {...}`;
 // the arrow is wrapped to remember its argument. Kept minimal: the bundle
 // sees the same Function (prototype, instanceof) it always does.
-function oraclePrelude({dump, raw, trace, now}) {
+function oraclePrelude({dump, raw, trace, strategy, now}) {
   return `{
 ${now === undefined ? '' : `const NativeDate = Date;
 globalThis.Date = class Date extends NativeDate {
@@ -62,6 +67,7 @@ globalThis.Date = class Date extends NativeDate {
 const NativeFunction = Function;
 let lastContext;
 let traceBars = [];
+let strategyBars = [];
 const traced = name => /^glb1_/.test(name) && !/^glb1_temp_|___once_/.test(name);
 const snapshot = context => {
   const bar = [];
@@ -88,6 +94,40 @@ const snapshot = context => {
   }
   traceBars.push(bar);
 };
+// The broker's state at the end of each bar (behind the orders at its close),
+// as pine-vm/src/broker/trace.rs writes it.
+const number = id => +String(id).replace(/^trade_/, '');
+const brokerState = (s, idx) => [
+  [s.position_size, s.position_avg_price, s.position_entry_name, s.equity, s.netprofit, s.grossprofit, s.grossloss, s.openprofit,
+    s.max_drawdown, s.max_runup, s.equity_peak, s.equity_trough, s.max_drawdown_percent_value, s.max_runup_percent_value,
+    s.wintrades, s.losstrades, s.eventrades, s.wintrades_total_profit, s.losstrades_total_loss,
+    s.max_contracts_held_all, s.max_contracts_held_long, s.max_contracts_held_short, s.closedtrades.length],
+  s.pending_orders.map(o => [o.id, o.direction, o.qty, o.type, o.limit, o.stop, o.bar, o.category ?? '', o.from_entry, o.profit, o.loss,
+    o.trail_price, o.trail_points, o.trail_offset, o._base_qty, o._stopTriggered === true]),
+  s.opentrades.map(t => [number(t.id), t.entry_id, t.entry_comment, t.entry_price, t.entry_bar_index, t.entry_time, t.size, t.commission,
+    t.max_drawdown, t.max_runup]),
+  (s._ledger_entries ?? []).map(e => [e.entry_id, e.entry_price, e.qty, e.commission, e._fav, e._adv]),
+  s.closedtrades.filter(t => t.exit_bar_index === idx).map(t => [number(t.id), t.entry_id, t.entry_comment, t.entry_price, t.entry_bar_index,
+    t.entry_time, t.size, t.commission, t._entry_commission, t.max_drawdown, t.max_runup, t._pineDrawdownPercent, t._pineRunupPercent,
+    t.exit_price, t.exit_bar_index, t.exit_time, t.exit_id, t.exit_comment, t.profit]),
+];
+const watchBroker = context => {
+  strategyBars = [];
+  // syncToPlot of the first drawing helper ends every bar of the loop; a
+  // calculation on a fill is taken back with one too (rollbackDrawings).
+  const helper = context._drawingHelpers?.[0];
+  if (!helper || typeof helper.syncToPlot !== 'function') return;
+  const sync = helper.syncToPlot, back = context.rollbackDrawings;
+  let takenBack = false;
+  context.rollbackDrawings = function (...args) {
+    takenBack = true;
+    try { return Reflect.apply(back, this, args); } finally { takenBack = false; }
+  };
+  helper.syncToPlot = function (...args) {
+    if (!takenBack) strategyBars.push(context.strategy ? brokerState(context.strategy, context.idx) : null);
+    return Reflect.apply(sync, this, args);
+  };
+};
 const isProgram = code => typeof code === 'string' && code.startsWith('var _r');
 const wrapFactory = factory => function (...args) {
   const program = Reflect.apply(factory, this, args);
@@ -98,6 +138,7 @@ const wrapFactory = factory => function (...args) {
       // The script starts again when a year of the calendar was read (T194).
       lastContext = context;
       traceBars = [];
+      if (${strategy ? 'true' : 'false'}) watchBroker(context);
     }
     const result = Reflect.apply(program, this, inner);
     if (${trace ? 'true' : 'false'} && context === lastContext) return Promise.resolve(result).then(value => { snapshot(context); return value });
@@ -123,6 +164,7 @@ self.postMessage = message => {
     catch (error) { post({kind: '__raw', plots: null, error: String(error)}) }
   }
   if (${trace ? 'true' : 'false'} && message && message.kind === 'model') post({kind: '__trace', bars: traceBars});
+  if (${strategy ? 'true' : 'false'} && message && message.kind === 'model') post({kind: '__strategy', bars: strategyBars});
   if (message && ['model', 'error', 'done'].includes(message.kind)) { lastContext = undefined; traceBars = [] }
   return post(message);
 };
@@ -137,7 +179,7 @@ class Oracle {
    * host's own microseconds per stage (result.timing); console: show the
    * worker's console output.
    */
-  constructor({engine = 'js', runtime = defaultRuntime, rustHost, rustArgs = [], dump = false, raw = false, timing = false, trace = false, console = false, screen = false, rows = false, now} = {}) {
+  constructor({engine = 'js', runtime = defaultRuntime, rustHost, rustArgs = [], dump = false, raw = false, timing = false, trace = false, console = false, screen = false, rows = false, strategy = false, now} = {}) {
     this.engine = engine
     this.screen = screen
     this.rows = rows
@@ -146,7 +188,7 @@ class Oracle {
     this.queue = Promise.resolve()
     this.pending = undefined
     this.closed = false
-    const settings = {runtime: path.resolve(runtime), rustHost, rustArgs: [...raw ? ['--raw-plots'] : [], ...timing ? ['--timing'] : [], ...trace ? ['--trace'] : [], ...rustArgs], console}
+    const settings = {runtime: path.resolve(runtime), rustHost, rustArgs: [...raw ? ['--raw-plots'] : [], ...timing ? ['--timing'] : [], ...trace ? ['--trace'] : [], ...strategy ? ['--strategy'] : [], ...rustArgs], console}
     this.start = () => {
       this.dead = undefined
       const deliver = m => {
@@ -162,7 +204,7 @@ class Oracle {
       }
       const channel = this.channel = engine === 'rust'
         ? startRustEngine(settings, undefined, deliver, fail)
-        : startJsEngine(settings, oraclePrelude({dump, raw, trace, now}), deliver, fail)
+        : startJsEngine(settings, oraclePrelude({dump, raw, trace, strategy, now}), deliver, fail)
     }
     this.start()
   }
@@ -201,6 +243,7 @@ class Oracle {
             case '__code': result.code.push(m.code); break
             case '__raw': result.raw = m.plots; break
             case '__trace': result.trace = m.bars; break
+            case '__strategy': result.strategy = m.bars; break
             case '__timing': result.timing = m; break
             case 'model': result.model = m.value; break
             // The Pine Logs, in the order they were published (M2 phase 8).

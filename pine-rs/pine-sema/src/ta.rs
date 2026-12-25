@@ -354,6 +354,14 @@ impl crate::lower::Lowering {
                 }
                 (None, None) => unreachable!("checked above"),
             };
+            // The number of an object is read by the functions that take the
+            // source's value as it is, not where a length or a count is meant
+            // (DESIGN.md §4 T216).
+            let source = !matches!(def.kinds[i], Kind::Number);
+            let ty = match source && crate::strategy::ta_takes_trades(name) {
+                true => ty.counted(),
+                false => ty,
+            };
             let accepted = match def.kinds[i] {
                 Kind::Series | Kind::Number => ty.is_numeric(),
                 Kind::SeriesOrBool => ty.is_numeric() || ty == Ty::Bool,
@@ -457,6 +465,18 @@ impl crate::lower::Lowering {
         let node = a.pinets_node();
         // `ta.sma(ta.obv, 3)`: `const temp = ta.obv("_ta0")`, passed as is.
         if let ExprKind::Member { .. } = &node.kind {
+            if let Some((value, ty)) = self.strategy_argument(node) {
+                return Ok((
+                    TaArg {
+                        source: TaSource::Value(Box::new(value)),
+                        offset: 0.0,
+                        dynamic: None,
+                        need: 0,
+                    },
+                    // The number of the object.
+                    if ty == Ty::Trades { Ty::Int } else { ty },
+                ));
+            }
             if let Some(def) = crate::lower::callee_name(node)
                 .and_then(|n| pine_std::ta::function(&n))
                 .filter(|d| d.getter.is_some())

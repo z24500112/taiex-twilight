@@ -175,6 +175,20 @@ pub fn asks_for_data(program: &Program) -> bool {
     expressions(program, &mut |e| {
         found |= match e {
             Expr::Data { .. } => true,
+            // An account in another currency asks for rates.
+            Expr::Call { site, args, .. } => {
+                let site = &program.sites[*site as usize];
+                let currency = site
+                    .params
+                    .iter()
+                    .zip(args)
+                    .find(|(p, _)| **p == "currency");
+                let none = |e: &Expr| {
+                    matches!(e, Expr::Const(Value::Str(s)) | Expr::Named { value: Value::Str(s), .. }
+                        if s.as_str() == "NONE")
+                };
+                &*site.name == "strategy" && currency.is_some_and(|(_, e)| !none(e))
+            }
             Expr::Env(i) => pine_std::environment::is_forecast(&program.env[*i as usize]),
             Expr::Request { options, .. } => {
                 let currency = |(o, _): &(RequestOption, _)| *o == RequestOption::Currency;
@@ -1519,6 +1533,7 @@ pub(crate) fn is_getter(name: &str) -> bool {
     pine_std::math_constant(name).is_some()
         || pine_std::color_constant(name).is_some()
         || pine_std::ta::function(name).is_some_and(|d| d.getter.is_some())
+        || crate::strategy::is_getter(name)
 }
 
 /// `numeric` of `projectTimeTupleRequest`: only arithmetic, `math.*`,

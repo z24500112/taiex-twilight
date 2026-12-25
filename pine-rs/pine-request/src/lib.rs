@@ -36,7 +36,7 @@ use pine_vm::interp::MAIN;
 use pine_vm::ir::{Intrabars, Plan, PriceColumn, Program, RequestSite};
 use pine_vm::{
     BarData, Captured, Clock, DataCall, Flags, Requests, RunError, SecurityCall, SessionYear,
-    State, Value, Vm,
+    State, SymInfo, Value, Vm,
 };
 
 pub use data::{Event, Events};
@@ -1404,7 +1404,7 @@ impl Caller<'_> {
             elapsed: Cell::default(),
         };
         let mut vm = Vm::new(program, Rc::clone(&run.bars)).with_requests(&inner);
-        vm.state.syminfo = syminfo;
+        vm.state.syminfo = inner.quoted_as(syminfo);
         vm.state.env = values;
         vm.state.clock = env.clock();
         vm.capture(width)
@@ -1498,6 +1498,16 @@ impl Caller<'_> {
     }
 }
 
+impl Caller<'_> {
+    /// The symbol's quotation, with what its ticker says.
+    pub fn quoted_as(&self, syminfo: SymInfo) -> SymInfo {
+        SymInfo {
+            taiwan: self.ticker.taiwan.is_some(),
+            ..syminfo
+        }
+    }
+}
+
 impl Requests for Caller<'_> {
     fn security(&self, call: &SecurityCall<'_>) -> Result<Value, RunError> {
         if let Some(intrabars) = &call.site.intrabars {
@@ -1551,6 +1561,27 @@ impl Requests for Caller<'_> {
         let days = self.env.provider.calendar(year);
         self.elapsed.set(self.elapsed.get() + started.elapsed());
         days.map(Some).map_err(|e| RunError::new(e.message))
+    }
+
+    fn account_rate(&self, from: &str, to: &str, state: &State) -> Result<f64, RunError> {
+        self.rate_of_account(from, to, state)
+    }
+
+    fn finer(&self, timeframe: &str, state: &State) -> Option<Rc<BarData>> {
+        let (first, last) = (state.bars.bars.first()?, state.bars.bars.last()?);
+        if self.depth > 0 {
+            return None;
+        }
+        let range = Range {
+            from: Some(first.time),
+            to: last.close_time,
+            limit: None,
+        };
+        let read = self
+            .env
+            .provider
+            .bars(&self.env.chart.ticker, timeframe, &range);
+        read.ok()
     }
 
     fn elapsed(&self) -> Duration {

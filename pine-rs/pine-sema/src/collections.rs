@@ -1406,6 +1406,10 @@ fn for_in_types(ty: Ty, f: &ast::ForIn, pos: Pos) -> Result<(Ty, Ty), CompileErr
 
 /// Whether a value of type `ty` may be passed where `kind` is expected.
 pub(crate) fn accepts(kind: Accepts, ty: Ty) -> bool {
+    // An object where a number is meant ([`crate::strategy::takes_trades`]).
+    if ty.is_trades() {
+        return false;
+    }
     match kind {
         Accepts::Numeric => ty.is_numeric(),
         Accepts::NotBool => !matches!(ty, Ty::Bool | Ty::Unknown),
@@ -1581,7 +1585,7 @@ pub(crate) fn returns(def: &FunctionDef, types: &[Ty]) -> Ty {
         Returns::Int => Ty::Int,
         Returns::Float => Ty::Float,
         Returns::Numeric => {
-            if types.iter().all(|t| *t == Ty::Int) {
+            if types.iter().all(|t| t.counted() == Ty::Int) {
                 Ty::Int
             } else {
                 Ty::Float

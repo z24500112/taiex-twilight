@@ -65,6 +65,7 @@ fn is_getter(e: &Expr) -> bool {
         pine_std::math_constant(&name).is_some()
             || pine_std::color_constant(&name).is_some()
             || pine_std::ta::function(&name).is_some_and(|d| d.getter.is_some())
+            || crate::strategy::is_getter(&name)
     })
 }
 

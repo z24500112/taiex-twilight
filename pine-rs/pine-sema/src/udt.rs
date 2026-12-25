@@ -60,6 +60,7 @@ impl Default for Udts {
         let field = UdtField {
             kind: FieldKind::Other,
             default: None,
+            varip: false,
         };
         let types = [Ty::Int, Ty::Int, Ty::Float];
         let typed = names.iter().map(|n| n.to_string()).zip(types);
@@ -197,6 +198,7 @@ impl Lowering {
             fields.push(UdtField {
                 kind,
                 default: default.map(|(v, _)| v),
+                varip: f.varip,
             });
             typed.push((fname.clone(), ty));
         }

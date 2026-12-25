@@ -223,6 +223,24 @@ impl Lowering {
                         arg.start,
                     ));
                 }
+                // An account's currency written there is the declared one
+                // (DESIGN.md §4 T218); so is a JavaScript variable that has it.
+                if kind == DataKind::CurrencyRate && ty == Ty::Str {
+                    if let Some(read) = self.declared_currency(&arg.value) {
+                        return Ok(match in_place {
+                            true => read,
+                            false => Expr::Temp(self.temp(read, node_id(&arg.value))),
+                        });
+                    }
+                    if matches!(value, Expr::Local(_)) && self.account_currency_read {
+                        return Err(unsupported(
+                            format!(
+                                "{name}() of a block's variable next to strategy.account_currency"
+                            ),
+                            arg.start,
+                        ));
+                    }
+                }
                 Ok(match value {
                     Expr::Const(_) | Expr::Temp(_) | Expr::Env(_) => value,
                     value if in_place => value,
