@@ -484,7 +484,7 @@ function stockIndicatorReadout(model, series, value, surface, format) {
         // under the candles until the member brings the script to the front.
         // The borders between such cells belong to the table too.
         replaceTable('  if (t9.bgColor) {\n    ctx.fillStyle = t9.bgColor;',
-          '  if (t9.bgColor || layout.boxes.every((box) => box.cell.bgColor)) {\n    ctx.fillStyle = args.theme.background;\n    ctx.fillRect(x0, y0, layout.w, layout.h);\n    args.stockCover?.(x, y, layout.w + 2 * fw, layout.h + 2 * fw);\n  }\n  if (t9.bgColor) {\n    ctx.fillStyle = t9.bgColor;')
+          '  const stockSolid = Boolean(t9.bgColor) || layout.boxes.every((box) => box.cell.bgColor);\n  args.stockCover?.(x, y, layout.w + 2 * fw, layout.h + 2 * fw, stockSolid);\n  if (stockSolid) {\n    ctx.fillStyle = args.theme.background;\n    ctx.fillRect(x0, y0, layout.w, layout.h);\n  }\n  if (t9.bgColor) {\n    ctx.fillStyle = t9.bgColor;')
         replaceTable('    if (cell.bgColor) {\n      ctx.fillStyle = cell.bgColor;',
           '    if (cell.bgColor) {\n      ctx.fillStyle = args.theme.background;\n      ctx.fillRect(rx, ry, rw, rh);\n      ctx.fillStyle = cell.bgColor;')
         replaceTable('    const add = (paneId, beforeZ, entry) => {\n      const key = `${paneId}|${beforeZ}`;\n      const bucket = buckets.get(key);\n      if (bucket) bucket.entries.push(entry);',
@@ -495,11 +495,59 @@ function stockIndicatorReadout(model, series, value, surface, format) {
         // The strategy's trades are painted later, on the axes' canvas: they leave out
         // the places of such tables.
         replaceTable('    paneTips.push(...this.drawScene.labelTipRegions());\n    for (const t9 of e.tables) paintTable(ctx, t9, { paneHeight: pane.bounds.height, plotWidth: dataW, theme }, paneTips);',
-          '    if (!e.tablesOnly) paneTips.push(...this.drawScene.labelTipRegions());\n    const stockCover = (x, y, w, h) => this.stockCovers.push({ pane: pane.id, x, y, w, h });\n    for (const t9 of e.tables) paintTable(ctx, t9, { paneHeight: pane.bounds.height, plotWidth: dataW, theme, stockCover }, paneTips);')
+          '    if (!e.tablesOnly) paneTips.push(...this.drawScene.labelTipRegions());\n    const stockCover = (x, y, w, h, solid) => this.stockCovers.push({ pane: pane.id, x, y, w, h, solid });\n    for (const t9 of e.tables) paintTable(ctx, t9, { paneHeight: pane.bounds.height, plotWidth: dataW, theme, stockCover }, paneTips);')
         replaceTable('  prepare(scene, coords, theme, ref) {\n    this.tips = [];\n    const out = /* @__PURE__ */ new Map();\n    if (ref.width',
           '  prepare(scene, coords, theme, ref) {\n    this.tips = [];\n    this.stockCovers = scene.stockCovers = [];\n    const out = /* @__PURE__ */ new Map();\n    if (ref.width')
         replaceTable('    ctx.rect(0, 0, dataW, pane.bounds.height);\n    ctx.clip();\n    renderTradeMarkers(',
-          '    ctx.rect(0, 0, dataW, pane.bounds.height);\n    ctx.clip();\n    for (const cover of scene.stockCovers ?? []) if (cover.pane === pane.id) {\n      ctx.beginPath();\n      ctx.rect(0, 0, dataW, pane.bounds.height);\n      ctx.rect(cover.x, cover.y, cover.w, cover.h);\n      ctx.clip("evenodd");\n    }\n    renderTradeMarkers(')
+          '    ctx.rect(0, 0, dataW, pane.bounds.height);\n    ctx.clip();\n    for (const cover of scene.stockCovers ?? []) if (cover.solid && cover.pane === pane.id) {\n      ctx.beginPath();\n      ctx.rect(0, 0, dataW, pane.bounds.height);\n      ctx.rect(cover.x, cover.y, cover.w, cover.h);\n      ctx.clip("evenodd");\n    }\n    renderTradeMarkers(')
+        // The price scale leaves the tables' place free (src/pine-table-room.ts), and
+        // the member can put them away.
+        code='import {labelReach,scaleBesideTables} from "/src/pine-table-room.ts";\n'+code
+        replaceTable('        const tables = (m.tables ?? []).filter((t9) => !t9.overlay);','        const tables = scene.stockTablesHidden ? [] : (m.tables ?? []).filter((t9) => !t9.overlay);')
+        replaceTable('          const tables = (m.tables ?? []).filter((t9) => t9.overlay === true);','          const tables = scene.stockTablesHidden ? [] : (m.tables ?? []).filter((t9) => t9.overlay === true);')
+        replaceTable('this.features = ["logScale", ','this.features = ["stockTables", "logScale", ')
+        replaceTable('      case "marks":\n        this.scene.marks = mergeMarksState(this.scene.marks, value);',
+          '      case "stockTables":\n        this.scene.stockTablesHidden = value === false;\n        break;\n      case "marks":\n        this.scene.marks = mergeMarksState(this.scene.marks, value);')
+        replaceTable('      if (!animating || !pane.initialized) {\n        pane.scale = { ...pane.scaleTarget };',
+          '      if (pane === pricePane && this.scene.stockCovers?.length) pane.scaleTarget = stockTableRoom(this, pane, i0, i1);\n      if (!animating || !pane.initialized) {\n        pane.scale = { ...pane.scaleTarget };')
+        replaceTable('    this.backdropRenderer.render(this.scene, this.coords, this.theme, gridAlpha);',
+          `    const stockCovers = this.scene.stockCovers.map((c) => [c.pane, Math.round(c.x), Math.round(c.y), Math.round(c.w), Math.round(c.h)].join()).join(";");
+    if (stockCovers !== this.stockCoverKey) {
+      this.stockCoverKey = stockCovers;
+      this.scheduler?.invalidate(4);
+    }
+    const stockHasTables = [...this.scene.indicators.values()].some((m) => (m.tables ?? []).some(tableHasContent));
+    if (stockHasTables !== this.stockHasTables) {
+      this.stockHasTables = stockHasTables;
+      this.dataCanvas.dispatchEvent(new CustomEvent("pine-tables", { bubbles: true, detail: stockHasTables }));
+    }
+    this.backdropRenderer.render(this.scene, this.coords, this.theme, gridAlpha);`)
+        replaceTable('function expandScaleByPixels(scale, heightPx, abovePx, belowPx) {',`function stockTableRoom(renderer, pane, first, last) {
+  const { scene, coords, bars } = renderer, standing = [];
+  // The arrows and words of a strategy's trades.
+  const trades = scene.tradeMarkers.visible && [...scene.indicators.values()].some((m) => m.trades?.length) ? 46 : 2;
+  const half = coords.bodySpacing() / 2;
+  for (let i = first; i <= last; i += 1) {
+    const bar = bars[i], x = coords.logicalToX(i);
+    if (bar) standing.push({ left: x - half, right: x + half, high: bar.high, low: bar.low, above: trades, below: trades });
+  }
+  for (const m of scene.indicatorsForPane(pane.id)) {
+    if (m.ownScale === true) continue;
+    const shift = scene.offsetOf(m.id);
+    for (const label of m.labels ?? []) {
+      if (label.yloc === "top" || label.yloc === "bottom") continue;
+      const place = label.xloc === "bar_time" ? coords.timeToLogical(label.x) : label.x + shift;
+      if (!(place >= first - 60 && place <= last + 60)) continue;
+      const bar = label.yloc === "price" ? { high: label.y, low: label.y } : bars[Math.round(place)];
+      if (!bar || !Number.isFinite(bar.high)) continue;
+      const x = coords.logicalToX(place), reach = labelReach(label, fontSizePx(label.size));
+      const price = label.yloc === "belowbar" ? bar.low : bar.high;
+      standing.push({ left: x - reach.half, right: x + reach.half, high: price, low: price, above: reach.above, below: reach.below });
+    }
+  }
+  return scaleBesideTables(pane.scaleTarget, pane.bounds.height, scene.stockCovers.filter((c) => c.pane === pane.id), standing);
+}
+function expandScaleByPixels(scale, heightPx, abovePx, belowPx) {`)
         // Borders occupy the space between cells. A merged cell owns its internal gaps.
         replaceTable('  const spanning = [];\n  for (const box of boxes)',`  const gap = t9.borderWidth > 0 ? t9.borderWidth : 0;
   const spanning = [];

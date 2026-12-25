@@ -101,6 +101,16 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
   const [error, setError] = useState('')
   const [handles, setHandles] = useState<IndicatorHandle[]>([])
   const [runs, setRuns] = useState<Record<string, ScriptRun>>({})
+  // The tables of the scripts: whether there are any, and whether they are put away.
+  const [hasTables, setHasTables] = useState(false)
+  const [showTables, setShowTables] = useState(true)
+  useEffect(() => {
+    const host = chartHost.current
+    const note = (e: Event) => setHasTables((e as CustomEvent<boolean>).detail)
+    host?.addEventListener('pine-tables', note)
+    return () => host?.removeEventListener('pine-tables', note)
+  }, [])
+  useEffect(() => { chart.current?.renderer.set('stockTables', showTables) }, [showTables, hasTables])
   const [target, setTarget] = useState('')
   const [running, setRunning] = useState(false)
   const [logs, setLogs] = useState<Record<string, PineLog[]>>({})
@@ -296,6 +306,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
             <button aria-expanded={replayOpen} aria-controls="pine-replay" onClick={() => setReplayOpen(!replayOpen)}>回放</button>
             <button aria-expanded={treeOpen} aria-controls="pine-object-tree" onClick={() => objectTree.current?.toggle()}>物件樹</button>
             <button aria-expanded={readoutOpen} aria-controls="pine-data-window" onClick={() => readout.current?.toggle()}>資料視窗</button>
+            {hasTables && <button aria-pressed={!showTables} title="腳本畫在圖上的表格" onClick={() => setShowTables(!showTables)}>{showTables ? '隱藏表格' : '顯示表格'}</button>}
             <button aria-pressed={fullscreen} onClick={() => document.fullscreenElement ? void document.exitFullscreen()
               : void chartFrame.current?.closest('.pine-market')?.requestFullscreen()}>{fullscreen ? '結束全螢幕' : '全螢幕'}</button>
             <button aria-haspopup="dialog" onClick={() => setLibraryOpen('templates')}>指標範本</button>
