@@ -10,7 +10,7 @@ use std::time::Duration;
 
 use pine_draw::context::{variables, Run, Snapshot};
 use pine_draw::model::{
-    build_model, context_plots, prepare_reply, raw_plots, screener_view, Dialog,
+    build_model, context_plots, prepare_reply, raw_plots, screener_view, Dialog, ModelOutput,
 };
 use pine_draw::Json;
 use pine_request::{
@@ -18,12 +18,13 @@ use pine_request::{
     SymbolInfo,
 };
 use pine_vm::instant::Instant;
-use pine_vm::ir::{Plan, Setting};
+use pine_vm::ir::Setting;
 use pine_vm::plots::PlotStore;
-use pine_vm::{Bar, BarData, Given, Program, SessionYear, Stage, Value, Vm};
+use pine_vm::{Bar, BarData, Given, Program, SessionYear, State, Value, Vm};
 use serde_json::Value as JsonValue;
 
 mod closes;
+mod going;
 pub mod memory;
 mod study;
 mod wire;
@@ -38,6 +39,11 @@ pub trait Port {
 
     /// What time it is, in milliseconds since 1970, where the message does not say.
     fn now(&self) -> f64;
+
+    /// The next message, for a run that goes on; `None`: there are no more.
+    fn next(&self) -> Option<JsonValue> {
+        None
+    }
 
     /// How long it waited for answers so far, and how long it took to parse them.
     fn times(&self) -> (Duration, Duration);
@@ -56,6 +62,9 @@ pub struct Options {
     /// Tells ahead of a run what it will read, as far as its first bar shows
     /// (`{kind: 'prefetch', reads}`), for a host that can read at once.
     pub prefetch: bool,
+    /// A run waits for the next message where its chart may go on (`bars`), and goes on
+    /// with it ([`going`]).
+    pub goes_on: bool,
     pub compile: pine_sema::Options,
 }
 
@@ -72,6 +81,21 @@ pub fn answered(message: JsonValue) -> Result<JsonValue, ProviderError> {
             .and_then(JsonValue::as_u64)
             .and_then(|s| u16::try_from(s).ok()),
     })
+}
+
+/// A range as a read says it.
+fn wanted(range: &Range) -> Json {
+    let mut wanted = Json::obj();
+    if let Some(from) = range.from {
+        wanted.push("from", from);
+    }
+    if range.to.is_finite() {
+        wanted.push("to", range.to);
+    }
+    if let Some(limit) = range.limit {
+        wanted.push("limit", f64::from(limit));
+    }
+    wanted
 }
 
 /// The answers to a run's questions, through the port.
@@ -123,14 +147,7 @@ impl Host<'_> {
         range: &Range,
         session: Option<&str>,
     ) -> Result<Rc<BarData>, ProviderError> {
-        let mut wanted = Json::obj();
-        if let Some(from) = range.from {
-            wanted.push("from", from);
-        }
-        wanted.push("to", range.to);
-        if let Some(limit) = range.limit {
-            wanted.push("limit", f64::from(limit));
-        }
+        let mut wanted = wanted(range);
         if let Some(session) = session {
             wanted.push("session", session);
         }
@@ -311,13 +328,20 @@ impl Session {
             parsed: Cell::default(),
             asked: None,
         };
-        handle(
-            message,
-            &self.options,
-            &mut self.answers,
-            &mut self.known,
-            &host,
-        );
+        let mut answer = |message: &JsonValue| {
+            handle(
+                message,
+                &self.options,
+                &mut self.answers,
+                &mut self.known,
+                &host,
+            )
+        };
+        // A run that went on ends with the message that is not its own.
+        let mut next = answer(message);
+        while let Some(message) = next {
+            next = answer(&message);
+        }
     }
 }
 
@@ -420,7 +444,7 @@ fn handle(
     session: &mut Answers,
     known: &mut Option<Compiled>,
     host: &Host<'_>,
-) {
+) -> Option<JsonValue> {
     let kind = message
         .get("kind")
         .and_then(JsonValue::as_str)
@@ -442,9 +466,12 @@ fn handle(
         "execute" => {
             // `screenerPlots.clear(); screenerAlerts.clear()`.
             *session = Answers::default();
-            let failed = execute(message, options, session, known, host);
-            // The bars and the values of the run are gone by now.
-            host.send(&failed.unwrap_or_else(done))
+            match execute(message, options, session, known, host) {
+                // The bars and the values of the run are gone by now.
+                End::Failed(e) => host.send(&e),
+                End::Done => host.send(&done()),
+                End::Next(message) => return message,
+            }
         }
         // The compiled program, for the schedule check (DESIGN.md §3, L3).
         "__ir" => {
@@ -504,7 +531,8 @@ fn handle(
             if options.whole_context {
                 let snapshot = session.snapshot.as_ref();
                 let value = snapshot.map_or(Json::Null, |s| s.json(select.as_deref()));
-                return host.send(&reply.with("value", value));
+                host.send(&reply.with("value", value));
+                return None;
             }
             let select = select.unwrap_or_default();
             let reply = match &session.plots {
@@ -524,6 +552,22 @@ fn handle(
             "{}the {other} message",
             pine_sema::UNSUPPORTED
         ))),
+    }
+    None
+}
+
+/// How a run ends.
+enum End {
+    /// With an answer of its own.
+    Failed(Json),
+    Done,
+    /// It went on, until this message: the next one's.
+    Next(Option<JsonValue>),
+}
+
+impl From<Json> for End {
+    fn from(answer: Json) -> End {
+        End::Failed(answer)
     }
 }
 
@@ -631,7 +675,7 @@ fn execute(
     session: &mut Answers,
     known: &mut Option<Compiled>,
     host: &Host<'_>,
-) -> Option<Json> {
+) -> End {
     let before = host.port.times();
     let source = message
         .get("source")
@@ -648,14 +692,13 @@ fn execute(
     let live = match request.get("mode").and_then(JsonValue::as_str) {
         Some("static") => false,
         Some("live") if options.whole_context => true,
-        _ => return Some(unsupported("live mode")),
+        _ => return unsupported("live mode").into(),
     };
-    let again = live && request.get("again") == Some(&JsonValue::Bool(true));
     let Some(dialog) = dialog(&request) else {
-        return Some(unsupported("a setting of this form"));
+        return unsupported("a setting of this form").into();
     };
     if request.get("historyState").and_then(JsonValue::as_str) == Some("backfill") {
-        return Some(unsupported("deferred history"));
+        return unsupported("deferred history").into();
     }
     let started = Instant::now();
     // The page's dialog changes the inputs, and the program is to stay.
@@ -668,18 +711,18 @@ fn execute(
             // The bars of a timeframe the script declares are read before that,
             // where the script alone (without a library) is right.
             if let Some(failed) = study_of_failed(source, &request, host) {
-                return Some(failed);
+                return failed.into();
             }
             host.send(&logs(&[]));
-            return Some(error(&e.to_string()));
+            return error(&e.to_string()).into();
         }
-        Err(e) => return Some(error(&e.to_string())),
+        Err(e) => return error(&e.to_string()).into(),
     };
     let compiled = started.elapsed();
     let program = &*program;
     let declared = match calculated_bars(program, &dialog) {
         Ok(count) => count,
-        Err(e) => return Some(error(&e)),
+        Err(e) => return error(&e).into(),
     };
     // The requests are compiled for the script's own.
     let written = program.decl.setting("dynamic_requests") != Some(&Setting::Bool(false));
@@ -687,7 +730,7 @@ fn execute(
     let asked = settings.iter().find(|(k, _)| k == "dynamic_requests");
     let other = asked.is_some_and(|(_, v)| v.truthy() != written);
     if other && !program.requests.is_empty() {
-        return Some(unsupported("dynamic_requests as the dialog has it"));
+        return unsupported("dynamic_requests as the dialog has it").into();
     }
     let mut given = Given {
         settings,
@@ -706,18 +749,18 @@ fn execute(
     let bars = match wire::bars(derived.as_ref().or(request.get("bars"))) {
         // The server's charts end with the last finished bar.
         Ok(b) if b.is_forming() && !options.whole_context => {
-            return Some(unsupported("forming bars"))
+            return unsupported("forming bars").into()
         }
         Ok(b) => b,
-        Err(what) => return Some(unsupported(&what)),
+        Err(what) => return unsupported(&what).into(),
     };
     let chart_read = read_started.elapsed();
     if bars.bars.is_empty() {
-        return Some(unsupported("a run without bars"));
+        return unsupported("a run without bars").into();
     }
     if program.nested_heikin_ashi {
         host.send(&logs(&[]));
-        return Some(error(pine_std::ticker::NESTED_HEIKIN_ASHI));
+        return error(pine_std::ticker::NESTED_HEIKIN_ASHI).into();
     }
     let market = request.get("market").cloned().unwrap_or(JsonValue::Null);
     let chart_frame = market
@@ -729,23 +772,17 @@ fn execute(
     // The script runs on the bars of the timeframe it declares.
     let study = match study::Study::of(&program.decl, chart_frame, &dialog) {
         Ok(study) => study,
-        Err(e) => return Some(error(&e)),
+        Err(e) => return error(&e).into(),
     };
     if live && study.is_some() {
-        return Some(unsupported(
-            "a timeframe of its own on a chart that goes on",
-        ));
-    }
-    let again = again && bars.is_forming();
-    if again && (program.decl.strategy || starts_again(program)) {
-        return Some(unsupported("this script on a bar that is updated"));
+        return unsupported("a timeframe of its own on a chart that goes on").into();
     }
     let chart_bars = bars.bars.clone();
     let bars = match &study {
         None => Rc::new(bars),
         Some(s) => match study_bars(s, &market, &chart_bars[chart_bars.len() - 1], host) {
             Ok(b) => b,
-            Err(failed) => return Some(failed),
+            Err(failed) => return failed.into(),
         },
     };
     let chart = study.as_ref().map_or(chart_frame, |s| &s.timeframe);
@@ -761,7 +798,7 @@ fn execute(
             let base = base.split(';').next().unwrap_or(base);
             match pine_std::ticker::of_price_chart(&format!("{base};heikinashi")) {
                 Ok(own) => info.with("tickerid", pine_vm::Value::str(&own)),
-                Err(e) => return Some(error(&e.message)),
+                Err(e) => return error(&e.message).into(),
             }
         }
     };
@@ -788,7 +825,7 @@ fn execute(
     };
     let requests = RequestEnv::new(host, on.clone());
     if !program.requests.is_empty() && hours == Some("extended") {
-        return Some(unsupported("request.security() on an extended session"));
+        return unsupported("request.security() on an extended session").into();
     }
     // What the chart shows (`visibleRange`).
     let shown = request.get("visibleRange");
@@ -796,7 +833,7 @@ fn execute(
     let visible = edge("left").zip(edge("right"));
     let env = match requests.environment(program, &own, chart, None, visible, ticker) {
         Ok(env) => env,
-        Err(what) => return Some(unsupported(&what)),
+        Err(what) => return unsupported(&what).into(),
     };
     // The L2 trace: every global variable that exists, after each bar
     // (then the frames, below).
@@ -874,14 +911,13 @@ fn execute(
             let Ok(caller) = tried.chart(Rc::clone(&bars)) else {
                 break;
             };
-            let mut vm = Vm::new(program, bars).with_requests(&caller);
-            vm.state.syminfo = caller.quoted_as(info.quotation(chart, hours));
+            let syminfo = caller.quoted_as(info.quotation(chart, hours));
+            let mut vm = Vm::new(program, bars).with_requests(Rc::new(caller));
+            vm.state.syminfo = syminfo;
             vm.state.env = env.clone();
             vm.state.given = Rc::clone(&given);
             vm.state.clock = tried.clock();
-            if live {
-                vm.state.stage = Stage::History;
-            }
+            vm.state.live = live;
             vm.try_ends();
             if !tried.tried() {
                 break;
@@ -903,10 +939,35 @@ fn execute(
             );
         }
     }
+    // What the engine cannot go on with ends here, and the page starts over with what comes.
+    let goes_on = options.goes_on
+        && options.whole_context
+        && study.is_none()
+        && !program.decl.strategy
+        && !bars.has_spans();
+    if goes_on {
+        let going = going::Going {
+            view: View {
+                instance_id,
+                program,
+                dialog: &dialog,
+                host,
+                frame: chart_frame,
+            },
+            requests: &requests,
+            info: &info,
+            hours,
+            env: &env,
+            given: &given,
+            live,
+            prefetch: options.prefetch,
+        };
+        return going.run(bars.part(0, bars.len()));
+    }
     // The script runs again when a request turns out to need more bars than an
     // earlier one got (`discover` of `web/src/pine-worker.ts`).
     let mut passes: Vec<f64> = Vec::new();
-    let (mut state, outcome, anchor, variables) = loop {
+    let (mut state, outcome, anchor, variables, caller) = loop {
         let pass = Instant::now();
         let bars = window(&bars, requests.chart_bars());
         let anchor = match &study {
@@ -917,34 +978,23 @@ fn execute(
         if program.calendar {
             let zone = pine_vm::calendar::zone(syminfo.timezone.as_deref().unwrap_or("UTC"));
             if !bars.set_zone(zone) {
-                return Some(unsupported("the calendar of this time zone"));
+                return unsupported("the calendar of this time zone").into();
             }
         }
         let bars = Rc::new(bars);
         let caller = match requests.chart(Rc::clone(&bars)) {
-            Ok(caller) => caller,
-            Err(e) => return Some(error(&e.message)),
+            Ok(caller) => Rc::new(caller),
+            Err(e) => return error(&e.message).into(),
         };
-        let mut vm = Vm::new(program, bars).with_requests(&caller);
+        let mut vm = Vm::new(program, bars).with_requests(Rc::clone(&caller) as _);
         vm.state.syminfo = caller.quoted_as(syminfo);
         vm.state.env = env.clone();
         vm.state.given = Rc::clone(&given);
         vm.state.clock = requests.clock();
-        if live {
-            vm.state.stage = Stage::History;
-        }
-        let outcome = match again {
-            true => vm.run_updated(&mut after_bar).and_then(|()| {
-                let known = !requests.asked_new();
-                let what = "not supported yet: barstate.isnew of a request that is updated";
-                known
-                    .then_some(())
-                    .ok_or_else(|| pine_vm::RunError::new(what))
-            }),
-            false => vm.run_with(&mut after_bar),
-        };
+        vm.state.live = live;
+        let outcome = vm.run_with(&mut after_bar);
         let refused = |e: &pine_vm::RunError| e.message.starts_with(pine_sema::UNSUPPORTED);
-        let again = requests.again();
+        let again = requests.again(&caller);
         passes.push(pass.elapsed().as_micros() as f64);
         let outcome = match (outcome, again) {
             // What a pass gave counts for nothing, unless this engine stopped
@@ -962,7 +1012,7 @@ fn execute(
             true => variables(&vm, &program.slots),
             false => Json::Null,
         };
-        break (vm.into_state(), outcome, anchor, variables);
+        break (vm.into_state(), outcome, anchor, variables, caller);
     };
     let plots = Rc::new(std::mem::take(&mut state.plots));
     let ran = run_started.elapsed();
@@ -974,11 +1024,7 @@ fn execute(
         (true, Ok(())) => requests.warnings(),
         _ => Vec::new(),
     };
-    // The run of an update tells of what is new.
-    let warnings: Vec<Json> = match again {
-        true => Vec::new(),
-        false => warnings.iter().map(warning).collect(),
-    };
+    let warnings: Vec<Json> = warnings.iter().map(warning).collect();
     let alerts = state.alerts.fired.iter();
     let alerts = alerts.filter(|_| options.whole_context && outcome.is_ok());
     let mut told: Vec<Json> = alerts
@@ -1011,60 +1057,33 @@ fn execute(
         }));
     }
     if let Err(e) = outcome {
-        return Some(error(&e.message));
+        return error(&e.message).into();
     }
     if !program.declared {
         // No `indicator()`: no model (`declarationExecuted`), only `done`;
         // the host reports '腳本沒有輸出'.
         session.screener = Some(screener_view(&[], &state.alerts));
         session.plots = Some(Rc::clone(&plots));
-        return None;
+        return End::Done;
     }
     let model_started = Instant::now();
-    // A plot moved past the last bar (`placeFuturePlots`): the years of the
-    // calendar it needs are read as they are met, one that cannot be is empty.
-    let last = chart_bars.last().map_or(f64::NAN, |b| b.time);
-    let syminfo = pine_vm::SymInfo {
-        timeframe: Rc::from(chart_frame),
-        ..state.syminfo.clone()
-    };
-    let next: RefCell<Vec<f64>> = RefCell::new(vec![last]);
-    let more_years = Cell::new(false);
-    let future = |distance: usize| {
-        let mut next = next.borrow_mut();
-        while next.len() <= distance {
-            let time = next[next.len() - 1];
-            let after = loop {
-                match pine_std::projection::next_open(&syminfo, &state.clock, time) {
-                    Ok(after) => break after,
-                    Err(e) => {
-                        let year = e.year.expect("a year to read");
-                        let days = host.calendar(year).unwrap_or_default();
-                        more_years.set(true);
-                        state.clock.years.borrow_mut().insert(year, days);
-                    }
-                }
-            };
-            next.push(after);
-        }
-        next[distance]
-    };
-    let aligned = study
-        .as_ref()
-        .map(|s| s.align(&plots, &chart_bars, &bars, chart_frame, &future));
-    let built = build_model(
+    let view = View {
         instance_id,
-        &program.decl,
-        aligned.as_ref().unwrap_or(&plots),
-        &state.drawings,
-        &future,
-        anchor,
-        (&dialog, &state.input_activity),
-    );
+        program,
+        dialog: &dialog,
+        host,
+        frame: chart_frame,
+    };
+    let last = chart_bars.last().map_or(f64::NAN, |b| b.time);
+    let align = |future: &dyn Fn(usize) -> f64| {
+        let study = study.as_ref()?;
+        Some(study.align(&plots, &chart_bars, &bars, chart_frame, future))
+    };
+    let (built, more_years) = view.model(&state, &plots, anchor, last, align);
     // The JavaScript engine runs the script again for these years.
-    if more_years.get() {
-        if let Err(e) = requests.objects_kept() {
-            return Some(error(&e.message));
+    if more_years {
+        if let Err(e) = caller.objects_kept() {
+            return error(&e.message).into();
         }
     }
     let mut model = built.model;
@@ -1126,20 +1145,69 @@ fn execute(
                 .with("model", modelled.as_micros() as f64),
         );
     }
-    None
+    End::Done
 }
 
-/// Whether a request's own run would be run on its last bar again, and not come to what
-/// it came to: one that makes requests itself, whose bars go on then too, or has a
-/// `varip`.
-fn starts_again(program: &Program) -> bool {
-    let own = |p: &Program| !p.requests.is_empty() || p.slots.iter().any(|s| s.varip);
-    let whole = |p: &Program| own(p) || p.forming.as_deref().is_some_and(own);
-    program.requests.iter().any(|r| match &r.plan {
-        Plan::Run(p) => whole(p),
-        Plan::Paths(paths) => paths.iter().any(|(_, p)| whole(p)),
-        _ => false,
-    })
+/// What the model of a run is made with.
+struct View<'a> {
+    instance_id: &'a str,
+    program: &'a Program,
+    dialog: &'a Dialog,
+    host: &'a Host<'a>,
+    /// The chart's timeframe.
+    frame: &'a str,
+}
+
+impl View<'_> {
+    /// The model, and whether it needed years of the calendar that were not read.
+    /// `last`: the chart's last bar.
+    fn model(
+        &self,
+        state: &State,
+        plots: &PlotStore,
+        anchor: Option<f64>,
+        last: f64,
+        align: impl FnOnce(&dyn Fn(usize) -> f64) -> Option<PlotStore>,
+    ) -> (ModelOutput, bool) {
+        // A plot moved past the last bar (`placeFuturePlots`): the years of the
+        // calendar it needs are read as they are met, one that cannot be is empty.
+        let syminfo = pine_vm::SymInfo {
+            timeframe: Rc::from(self.frame),
+            ..state.syminfo.clone()
+        };
+        let next: RefCell<Vec<f64>> = RefCell::new(vec![last]);
+        let more_years = Cell::new(false);
+        let future = |distance: usize| {
+            let mut next = next.borrow_mut();
+            while next.len() <= distance {
+                let time = next[next.len() - 1];
+                let after = loop {
+                    match pine_std::projection::next_open(&syminfo, &state.clock, time) {
+                        Ok(after) => break after,
+                        Err(e) => {
+                            let year = e.year.expect("a year to read");
+                            let days = self.host.calendar(year).unwrap_or_default();
+                            more_years.set(true);
+                            state.clock.years.borrow_mut().insert(year, days);
+                        }
+                    }
+                };
+                next.push(after);
+            }
+            next[distance]
+        };
+        let aligned = align(&future);
+        let built = build_model(
+            self.instance_id,
+            &self.program.decl,
+            aligned.as_ref().unwrap_or(plots),
+            &state.drawings,
+            &future,
+            anchor,
+            (self.dialog, &state.input_activity),
+        );
+        (built, more_years.get())
+    }
 }
 
 /// `calculationWindow().bars` (`web/src/pine-declaration.ts:52-82`): the

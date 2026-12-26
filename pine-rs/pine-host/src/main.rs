@@ -68,6 +68,7 @@ fn run() {
             "--trace" => options.trace = true,
             "--strategy" => options.strategy = true,
             "--whole-context" => options.whole_context = true,
+            "--goes-on" => options.goes_on = true,
             "--keep-calls" => options.compile.drop_calls = false,
             "--memory-limit" => {
                 let megabytes = args.next().and_then(|n| n.parse().ok());
@@ -103,8 +104,7 @@ fn run() {
     };
     let mut session = Session::new(options);
     loop {
-        let waiting = host.waiting.borrow_mut().pop_front();
-        let Some(message) = waiting.or_else(|| host.receive()) else {
+        let Some(message) = host.next() else {
             break;
         };
         session.handle(&message, &host);
@@ -200,6 +200,12 @@ impl Port for Pipes<'_> {
             }
             return answered(message);
         }
+    }
+
+    fn next(&self) -> Option<JsonValue> {
+        self.flush();
+        let waiting = self.waiting.borrow_mut().pop_front();
+        waiting.or_else(|| self.receive())
     }
 
     fn now(&self) -> f64 {

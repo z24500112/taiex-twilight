@@ -25,9 +25,10 @@ pub struct DrawingStore {
     /// The number of live drawings (`_labels.filter(r => !r._deleted)`),
     /// kept as they are made and deleted.
     pub live_count: usize,
-    /// The older fills `linefill.new()` gave again in this calculation: as new
-    /// ones for [`Drawings::roll_back`].
-    pub renewed: Vec<ObjRef>,
+    /// The bar each was made on (`_createdAtBar`), in the order of the list.
+    made: Vec<usize>,
+    /// The running bar.
+    now: usize,
 }
 
 impl Default for DrawingStore {
@@ -37,7 +38,8 @@ impl Default for DrawingStore {
             next_id: 0,
             max: 50.0,
             live_count: 0,
-            renewed: Vec::new(),
+            made: Vec::new(),
+            now: 0,
         }
     }
 }
@@ -66,7 +68,13 @@ impl DrawingStore {
     /// Adds a drawing without a look at the limit.
     pub fn push(&mut self, drawing: ObjRef) {
         self.list.push(drawing);
+        self.made.push(self.now);
         self.live_count += 1;
+    }
+
+    /// An older one is given in the place of a new one.
+    pub fn renew(&mut self, at: usize) {
+        self.made[at] = self.now;
     }
 
     /// Deletes the oldest live drawings: `for (…) { if (i >= n) break; … }`.
@@ -93,17 +101,29 @@ impl DrawingStore {
     /// `syncToPlot`: drops the deleted ones.
     pub fn sync(&mut self) {
         if self.live_count != self.list.len() {
-            self.list.retain(|d| !is_deleted(d));
+            self.keep_if(|_| true);
         }
     }
 
-    /// `rollbackFromBar`: those made since there were `n` go, and the deleted.
-    fn cut(&mut self, n: usize) {
-        self.list.truncate(n);
-        let renewed = std::mem::take(&mut self.renewed);
-        let is = |d: &ObjRef| renewed.iter().any(|r| std::rc::Rc::ptr_eq(r, d));
-        self.list.retain(|d| !is_deleted(d) && !is(d));
+    /// `rollbackFromBar`: those made on the running bar go, and the deleted.
+    fn cut(&mut self) {
+        let now = self.now;
+        self.keep_if(|made| made < now);
         self.live_count = self.list.len();
+    }
+
+    /// Keeps the live ones made on such bars.
+    fn keep_if(&mut self, on: impl Fn(usize) -> bool) {
+        let mut to = 0;
+        for from in 0..self.list.len() {
+            if on(self.made[from]) && !is_deleted(&self.list[from]) {
+                self.list.swap(to, from);
+                self.made[to] = self.made[from];
+                to += 1;
+            }
+        }
+        self.list.truncate(to);
+        self.made.truncate(to);
     }
 
     /// The live ones (`label.all`, the model's last data point).
@@ -132,11 +152,11 @@ pub struct Drawings {
     budget: Option<Budget>,
 }
 
-/// The drawings as they were ahead of a calculation that is made again.
+/// The polylines at the close of a bar (`stockRememberPolylines`).
 #[derive(Debug)]
 pub struct Before {
-    counts: [usize; 4],
     polylines: Vec<ObjRef>,
+    made: Vec<usize>,
     budget: Option<Budget>,
 }
 
@@ -191,24 +211,35 @@ impl Drawings {
 
     /// What [`Drawings::roll_back`] needs of the drawings as they are at the close of
     /// the bar before.
-    pub fn keep(&mut self) -> Before {
-        self.linefills.renewed.clear();
-        let list = [&self.labels, &self.lines, &self.boxes, &self.linefills];
+    pub fn keep(&self) -> Before {
         Before {
-            counts: list.map(|s| s.list.len()),
             polylines: self.polylines.list.clone(),
+            made: self.polylines.made.clone(),
             budget: self.budget,
         }
     }
 
-    /// `rollbackDrawings`, ahead of [`Drawings::sync`]: the drawings a calculation made
-    /// go; a table stays. The polylines are those of the close of the bar before again,
-    /// the ones that went since too.
+    /// The bar the script runs on.
+    pub fn begin(&mut self, bar: usize) {
+        for store in [
+            &mut self.labels,
+            &mut self.lines,
+            &mut self.boxes,
+            &mut self.linefills,
+            &mut self.polylines,
+        ] {
+            store.now = bar;
+        }
+    }
+
+    /// `rollbackDrawings`: the drawings the calculations on the running bar made go; a
+    /// table stays. The polylines are those of the close of the bar before again, the
+    /// ones that went since too.
     pub fn roll_back(&mut self, before: &Before) {
-        self.labels.cut(before.counts[0]);
-        self.lines.cut(before.counts[1]);
-        self.boxes.cut(before.counts[2]);
-        self.linefills.cut(before.counts[3]);
+        self.labels.cut();
+        self.lines.cut();
+        self.boxes.cut();
+        self.linefills.cut();
         self.tables.sync();
         for made in &self.polylines.list {
             made.borrow_mut().delete();
@@ -217,6 +248,7 @@ impl Drawings {
             kept.borrow_mut().mark(false);
         }
         self.polylines.list.clone_from(&before.polylines);
+        self.polylines.made.clone_from(&before.made);
         self.polylines.live_count = before.polylines.len();
         self.budget = before.budget;
     }

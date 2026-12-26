@@ -115,6 +115,7 @@ impl Caller<'_> {
             limit: bars.len(),
             ticks,
         };
+        self.env.stays.set(true);
         let symbol = self.ticker.text.split(';').next().unwrap_or("");
         let read = self
             .env

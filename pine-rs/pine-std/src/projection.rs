@@ -334,8 +334,9 @@ fn project_from(state: &State, edge: Edge, args: &Args, forecasts: bool) -> Resu
     };
     let year = |t: f64| calendar::civil(((t + offset) / DAY).floor()).0;
     let last = bars.last().map_or(f64::NAN, |b| b.time);
-    let forecast = (forecasts && taiwan && session.is_none())
-        .then(|| calendar::days(year(f64::max(state.clock.now, last)) + 1.0, 1.0, 1.0) as i64);
+    let forecast = (forecasts && taiwan && session.is_none()).then(|| {
+        calendar::days(year(f64::max(state.clock.now.get(), last)) + 1.0, 1.0, 1.0) as i64
+    });
     let grid = Grid {
         state,
         offset,

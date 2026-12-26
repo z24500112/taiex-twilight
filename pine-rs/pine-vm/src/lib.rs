@@ -32,8 +32,7 @@ pub mod value;
 pub use bars::{Bar, BarData, BarState, BuiltinSeries, Spans};
 pub use given::Given;
 pub use interp::{
-    BuiltinFn, Clock, EnvValue, Failure, RunError, SessionDay, SessionYear, Stage, State, SymInfo,
-    Vm,
+    BuiltinFn, Clock, EnvValue, Failure, RunError, SessionDay, SessionYear, State, SymInfo, Vm,
 };
 pub use ir::Program;
 pub use request::{Captured, DataCall, Flags, Requests, SecurityCall};

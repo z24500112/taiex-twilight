@@ -1796,18 +1796,10 @@ The VM stops the run at the first runtime error (the JavaScript engine
 throws out of the bar loop); outputs already produced are discarded by the
 host, which reports only the error.
 
-### 2.11 Room left for realtime (deferred)
+### 2.11 Room left for realtime
 
-Static mode runs each bar once. What realtime would add, and where the
-design leaves room for it:
-
-| Realtime behaviour (JavaScript engine) | Where | Design hook |
-|---|---|---|
-| Re-running the last bar on each tick: restore every `var`/`let`/record to the pre-bar snapshot, except `varip` slots and `varip` UDT fields | `PineTS._snapshotVarState`/`_restoreVarState` (`PineTS.class.ts:1019-1106`), `pine-execution-build.ts:644-683`, `pine-collections-build.ts:62-74` | stores keep "last committed" and "current" separately (the built-in states already do); `SlotKind::Varip` is kept distinct from `Var` |
-| Drawings created on a discarded tick are rolled back | `rollbackDrawings` | drawing ids carry their creation bar |
-| `barstate.isnew`, `isrealtime`, `isconfirmed` per tick; `fixnan`/`timeframe.change` commit on confirmed ticks | `Barstate.ts`, `pine-realtime-build.ts` | `BarContext { confirmed, live, tick }` passed to built-ins |
-| Same-bar recomputation of built-in states | §1.7 bar protocol | already the static rule (recompute from the committed part) |
-| `calc_on_every_tick`, strategies on ticks, `request.*` updates | `pine-realtime-build.ts:76-331` | out of scope |
+Taken up in §2.14. A strategy on ticks (`calc_on_every_tick`, the orders of a bar that is still
+forming; `pine-realtime-build.ts`) is still the JavaScript engine's.
 
 ### 2.12 Speed (M8)
 
@@ -1916,10 +1908,10 @@ page, with texts in the module's memory and no library in between (`pine-wasm/sr
 
 **The stock page (B1).** `web/src/pine-rust-worker.ts` stands in for `pine-worker.ts` in the same
 sandboxed frame; the page (`pine-engine.ts`) gives it the module as a blob ahead of the first
-message. A static chart's scripts go to it; a live chart and bar replay go to the JavaScript engine,
-and so does whatever this engine says it does not do (`not supported yet: …`), traps included: ahead
-of any result, with the inputs and the bars as they are by then. The worker turns `update`, `bars`
-and `range` into another `execute`; it stays, with the program, for the script's next run.
+message. What this engine says it does not do (`not supported yet: …`), traps included, goes to the
+JavaScript engine: ahead of any result, with the inputs and the bars as they are by then. The worker
+turns `update` and `range` into another `execute`; it stays, with the program, for the script's next
+run. Of a chart that goes on: §2.14.
 
 What the page needs beyond the server (`Options::whole_context`; `--whole-context` of `pine-host`,
 pinned in `pine-host/tests/page-cases.txt`):
@@ -1949,33 +1941,67 @@ pinned in `pine-host/tests/page-cases.txt`):
   where it is asked for, and the requests of a dataset have the widest window from the start
   (`RequestEnv::expect`). A window the script does not come to makes it run again without them.
 
-### 2.14 A chart that goes on (B2, the first step)
+### 2.14 A chart that goes on (B2)
 
-`mode: 'live'`: the bars so far, whose last one may still be forming. What the page is told is what the
-JavaScript engine tells with these bars (`openLiveStream` of `web/pine-realtime-build.ts`,
-`installBarState` of `web/src/pine-requests.ts`), and then `done`, which that one does not say; the page
-goes on with the JavaScript engine when a bar changes (`relay` of `web/src/pine-engine.ts`).
+A live chart (`mode: 'live'`), whose last bar comes again and again, and bar replay (`static`), which
+shows one more. What the page is told is what the JavaScript engine tells: of a live one with
+`openLiveStream` and `stockApplyChartUpdate` of `web/pine-realtime-build.ts`, the bar states of
+`web/src/pine-requests.ts`; of a replayed one with `continuePineStatic` of `web/pine-worker-build.ts`.
 
-- **`Stage`** (`State::stage`): `Once`, a run over history, where a bar still forming is realtime;
-  `History`, the bars a chart that goes on begins with, none of them realtime, `barstate.isconfirmed` as
-  ever; `Update`, one of these once more. Only the chart's own run has the last two.
-- **A strategy** does not run on a bar that is still forming (its orders are filled there), unless
-  `calc_on_every_tick`; `process_orders_on_close` waits for the end of the bar.
-- **`again`** (`request.again`, `Vm::run_updated`): the chart gives its last bar once more when it opens.
-  A finished one changes nothing. One still forming is an update to the JavaScript engine, by the same
-  prices, and the script runs on it again as realtime: the variables go back to what the bar before
-  left, but a `varip` (of an object the fields that are none go back), the plots and the drawings too,
-  the polylines to those at the close of the bar before; a request of longer bars has the one that is
-  still forming. The answer's logs are those of both runs; its alerts and warnings only the new ones.
-  Left to the JavaScript engine: a strategy; a request whose run makes requests, has a `varip` or asks
-  for `barstate.isnew`, which its own last bar would answer otherwise.
-- **The order**: the model, then the warnings, then the alerts. The warnings of the context are none.
-- **What goes back with the variables** (`web/pine-rollback-build.ts`; the JavaScript engine had left it
-  as the run before gave it until 12-26): the records of arguments, which are the history of an
-  expression (`ta.sma(close, 3)[1]`, `(close + open)[1]`, also in a request); the states of `ta.*`
-  (`Kept::copy`), for a call that ran before and does not on the update; and which value a request with
-  `barmerge.gaps_on` gave last (`Requests::keep_given`). A seeded `math.random()` goes on: no capture of
-  TradingView says that it starts again. A calculation on a fill leaves all of these as they are.
+**The run stays** (`Options::goes_on`; `--goes-on` of `pine-host`; `pine-session/src/going.rs`). Behind its
+answer the run waits for the next message (`Port::next`; in the browser the call is suspended, as in a
+read), with the machine and those of its requests as they are. `{kind: 'bars', bars}` has the bars
+from the last one it knows on; `context` is answered from the machine; any other message ends the run
+and is the next one's. `done` says whether it can go on (`goesOn`).
+
+- **A bar once more** (`Vm::go_on`). Ahead of the last bar the machine keeps what the bar before left
+  (`Vm::keep`), and `put_back` before each run of it: the variables, but no `varip` (of an object the
+  fields that are none go back); the records of arguments, which are the history of an expression
+  (`ta.sma(close, 3)[1]`, also in a request); the states of `ta.*`; the plots; the drawings made on it,
+  by the bar each was made on; which value a request with `barmerge.gaps_on` gave last. What closes a
+  bar (`carry`) waits until the next one comes. Changes of an older drawing stay, and a seeded
+  `math.random()` goes on: no capture of TradingView says otherwise.
+- **What has a value of every bar is not copied**: the history of a window (`Trail`, `pine-vm/src/ta.rs`)
+  keeps its length, and is cut to it. With 48,000 minutes behind a request an update had taken 390 ms
+  of copies; it takes 20.
+- **`State::live`, `update`, `version`**: `barstate.isrealtime` on the chart is a bar that came as an update,
+  and in a request one that was asked for while it formed; `isnew` its first run. A request of longer
+  bars has the one that is still forming once the run has gone on and the bar is realtime
+  (`State::developing`).
+- **Requests** (`Values::Going`, `Caller::gone_on`): each goes on where the script asks for it, with the
+  bars from its own last one on: `{from}` on a live chart, `{from, to}` in replay, `to` the chart's end,
+  read once for each dataset; one on the caller's bars with these. In replay a requested bar that
+  went on behind the chart's end is run again at the next step where the script makes requests on
+  it (`Going::now`): these had come no further. What nobody has read, or a wider window: all starts
+  over, as history. A bar to come may ask for no request that is new (`Vm::meet`).
+- **`last_bar_index[1]`** is what that bar saw (`BarData::ends`), `timenow` that of each message.
+- **A bar that was over and is another now** starts everything over; the logs of a live chart stay.
+- **Told**: of a live chart the logs that are new, the model, the warnings, the alerts; of a replayed one the
+  alerts, the warnings, the logs of the new bars in the place of all, the model. An alert once per
+  bar close comes with the run that closes the bar.
+
+**What does not go on**, and has `goesOn: false`: a strategy; a declared timeframe; a chart of prices
+(Renko and its like); a request with a currency, of such a chart or of Pine Seeds; footprints.
+
+**The page** (`web/src/pine-engine.ts`): `relay` sends a live chart's updates to the engine as they come,
+and leaves a script that does not go on to the JavaScript engine at the first bar that changes, which
+calculates it behind the chart and takes its place when it has caught up; so too where the engine
+fails on an update (the last 20 are kept for that). `channel` (`follow`) sends a replayed chart's new
+bars where those before are the same, else all of them; a strategy goes to the JavaScript engine.
+
+**Where the JavaScript engine is wrong** (found by comparing every update; a script of a few lines
+for each in `tools/going-js-errors.txt`, for `tools/going.mjs`):
+
+- a request in a request does not go on with the chart's own bars: these are given to the first alone
+  that asks for them in an update (`dirty` of `makeLiveProvider`), and to the next as nothing new;
+- `request.security_lower_tf()` of a price as it is has its window read again on every update: with
+  `calc_bars_count = 5` the bar has the last five and no more, whatever came since;
+- in replay, a script that was run twice for its data keeps a request of the chart's own symbol (with
+  a setting of its ticker) as it was at the start; and a request in a request is read up to the
+  chart's end, though the bar around it may go on behind that.
+
+The release check (`web/tests/browser/pine-browser-engine.cjs`) lets no name pass: it asks the
+JavaScript engine again in a way that leaves the error out, and it has to say then what this one says.
 
 ---
 

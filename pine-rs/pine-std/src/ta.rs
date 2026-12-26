@@ -24,7 +24,7 @@ use pine_num::js::{math_max, math_min, number_to_string};
 use pine_num::numbers::pine_sum_residual;
 use pine_vm::object::{ElemKind, PineArray};
 use pine_vm::ops::{self, BinOp};
-use pine_vm::ta::{TaCall, TaFn, TaSeries};
+use pine_vm::ta::{Lasting, TaCall, TaFn, TaSeries, Trail};
 use pine_vm::{BuiltinSeries, RunError, Value};
 
 use crate::Ty;
@@ -388,6 +388,64 @@ fn window_variance(values: &[f64], sum: f64, biased: bool) -> f64 {
 }
 
 // ---------------------------------------------------------------------------
+// The states with a value of every bar in them, and those without.
+
+/// The parts that have one.
+macro_rules! lasting {
+    ($($state:ident: $($part:ident)+;)+) => {
+        $(impl Lasting for $state {
+            fn take_over(&mut self, gone: &mut $state) {
+                $(self.$part.take_over(&mut gone.$part);)+
+            }
+        })+
+    };
+}
+
+lasting! {
+    Window: h bars;
+    Carry: h;
+    ValueWhen: values;
+    Wma: carry;
+    Dev: carry mean;
+    Alma: carry;
+    Linreg: carry;
+    Stoch: high low;
+    Cci: carry mean;
+    Mfi: up down;
+    Percentrank: carry;
+    Correlation: x y xy xx yy;
+    Cog: carry sum;
+    ModeWindow: w;
+    Percentile: carry;
+    Cmo: up down;
+}
+
+impl Lasting for Hma {
+    fn take_over(&mut self, gone: &mut Hma) {
+        for (own, gone) in [
+            (&mut self.wma1, &mut gone.wma1),
+            (&mut self.wma2, &mut gone.wma2),
+        ] {
+            if let (Some(own), Some(gone)) = (own, gone) {
+                own.take_over(gone);
+            }
+        }
+    }
+}
+
+macro_rules! short {
+    ($($state:ident)+) => { $(impl Lasting for $state {})+ };
+}
+
+short! {
+    Average Count Rsi Fixnan CarryRing Macd Keltner Sar Tsi Vwap Rci Pivots
+}
+
+impl<T: Clone> Lasting for Shared<T> {}
+
+impl<T> Lasting for Stepped<T> {}
+
+// ---------------------------------------------------------------------------
 // The history of a window (`td`): values, NaN prefix counts and
 // double-double prefix sums from the first push (never rebased, §4 T32).
 // The bundle compacts old values away; every read stays within what it
@@ -395,24 +453,36 @@ fn window_variance(values: &[f64], sum: f64, biased: bool) -> f64 {
 
 #[derive(Debug, Clone)]
 struct Hist {
-    v: Vec<f64>,
-    nan: Vec<i32>,
-    ph: Vec<f64>,
-    pl: Vec<f64>,
-    qh: Vec<f64>,
-    ql: Vec<f64>,
+    v: Trail<f64>,
+    nan: Trail<i32>,
+    ph: Trail<f64>,
+    pl: Trail<f64>,
+    qh: Trail<f64>,
+    ql: Trail<f64>,
     level: u8,
+}
+
+impl Lasting for Hist {
+    fn take_over(&mut self, gone: &mut Hist) {
+        self.v.take_over(&mut gone.v);
+        self.nan.take_over(&mut gone.nan);
+        self.ph.take_over(&mut gone.ph);
+        self.pl.take_over(&mut gone.pl);
+        self.qh.take_over(&mut gone.qh);
+        self.ql.take_over(&mut gone.ql);
+    }
 }
 
 impl Hist {
     fn new(level: u8) -> Hist {
+        let sums = |of: u8| Trail::from(if level >= of { vec![0.0] } else { Vec::new() });
         Hist {
-            v: Vec::new(),
-            nan: vec![0],
-            ph: if level >= 1 { vec![0.0] } else { Vec::new() },
-            pl: if level >= 1 { vec![0.0] } else { Vec::new() },
-            qh: if level >= 2 { vec![0.0] } else { Vec::new() },
-            ql: if level >= 2 { vec![0.0] } else { Vec::new() },
+            v: Trail::from(Vec::new()),
+            nan: Trail::from(vec![0]),
+            ph: sums(1),
+            pl: sums(1),
+            qh: sums(2),
+            ql: sums(2),
             level,
         }
     }
@@ -429,7 +499,8 @@ impl Hist {
         let r = self.v.len();
         self.v.push(e);
         let n = e.is_nan();
-        self.nan.push(self.nan[r] + i32::from(n));
+        let nans = self.nan[r] + i32::from(n);
+        self.nan.push(nans);
         let i = if n { 0.0 } else { e };
         if self.level >= 1 {
             let s = self.ph[r];
@@ -548,7 +619,7 @@ enum WindowKind {
 struct Window {
     h: Hist,
     /// The bar of each value (`extremes`).
-    bars: Vec<f64>,
+    bars: Trail<f64>,
     last_idx: i64,
     saved_end: usize,
     kind: WindowKind,
@@ -560,7 +631,7 @@ impl Window {
     fn new(kind: WindowKind) -> Window {
         Window {
             h: Hist::new(1),
-            bars: Vec::new(),
+            bars: Trail::from(Vec::new()),
             last_idx: -1,
             saved_end: 0,
             kind,
@@ -1266,7 +1337,10 @@ fn pivot_point_levels(call: &mut TaCall<'_>) -> Result<Value, RunError> {
 }
 
 /// Takes a site's state out (to use it beside the arguments).
-fn take_state<T: Clone + 'static>(state: &mut pine_vm::ta::TaState, make: impl FnOnce() -> T) -> T {
+fn take_state<T: Clone + Lasting + 'static>(
+    state: &mut pine_vm::ta::TaState,
+    make: impl FnOnce() -> T,
+) -> T {
     state
         .take()
         .and_then(|b| b.into_any().downcast::<T>().ok())
@@ -1554,7 +1628,7 @@ fn dev(call: &mut TaCall<'_>) -> Result<Value, RunError> {
 #[derive(Clone)]
 struct ValueWhen {
     last_idx: i64,
-    values: Vec<Value>,
+    values: Trail<Value>,
     pending: bool,
     pending_value: Value,
 }
@@ -1568,7 +1642,7 @@ fn valuewhen(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     let c = call.value(2);
     let a = call.state(|| ValueWhen {
         last_idx: -1,
-        values: Vec::new(),
+        values: Trail::from(Vec::new()),
         pending: false,
         pending_value: Value::Undef,
     });

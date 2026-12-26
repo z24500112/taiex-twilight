@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! What the stock page hears of a script (`--whole-context`), against what the
+//! What the stock page hears of a script (`--whole-context --goes-on`), against what the
 //! JavaScript engine tells it (`pine-rs/tools/pin-page.mjs`, `page-cases.txt`).
 
 use std::io::{BufRead, BufReader, Write};
@@ -75,6 +75,7 @@ fn told(message: &Value) -> Value {
     let mut message = message.clone();
     let fields = message.as_object_mut().expect("an object");
     fields.remove("reusable");
+    fields.remove("goesOn");
     if let Some(Value::Object(value)) = fields.get_mut("value") {
         renumber(value);
         if let Some(Value::Object(variables)) = value.get("variables") {
@@ -100,7 +101,7 @@ fn numbers(value: &mut Value) {
 fn the_page_hears_the_same() {
     let pinned: Value = serde_json::from_str(include_str!("page-cases.json")).expect("the cases");
     let mut child = Command::new(env!("CARGO_BIN_EXE_pine-host"))
-        .arg("--whole-context")
+        .args(["--whole-context", "--goes-on"])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()
@@ -117,7 +118,9 @@ fn the_page_hears_the_same() {
                 let message: Value = serde_json::from_str(&line).expect("a message");
                 if message["kind"] == "read" {
                     let question = json!([message["resource"], message["args"]]).to_string();
-                    let known = pinned["reads"].as_object().expect("reads").iter();
+                    let world = step["world"].as_u64().expect("a world") as usize;
+                    let reads = pinned["reads"][world].as_object();
+                    let known = reads.expect("reads").iter();
                     let same = |k: &str| {
                         let mut a: Value = serde_json::from_str(k).expect("a question");
                         let mut b: Value = serde_json::from_str(&question).expect("a question");
@@ -126,10 +129,10 @@ fn the_page_hears_the_same() {
                         a == b
                     };
                     let mut found = known.clone().filter(|(k, _)| same(k)).map(|(_, v)| v);
-                    let mut answer = found
-                        .next()
-                        .cloned()
-                        .unwrap_or(json!({"error": format!("not pinned: {question}")}));
+                    let mut answer = found.next().cloned().unwrap_or_else(|| {
+                        failures.push(format!("{} asks for {question}", case["name"]));
+                        json!({"error": "not pinned"})
+                    });
                     answer["kind"] = json!("data");
                     answer["id"] = message["id"].clone();
                     writeln!(input, "{answer}").expect("it listens");
@@ -181,22 +184,24 @@ fn an_updated_bar_has_the_history_of_expressions() {
         .collect();
     let source = "//@version=6\nindicator(\"t\")\nplot(ta.sma(close, 2)[1])\nplot((close + 1)[1])\nplot(ta.sma(close, 2))\n";
     let market = json!({"symbol": "X", "timeframe": "1D", "symbolInfo": {"tickerid": "X"}});
-    let request = json!({"mode": "live", "again": true, "bars": bars, "market": market,
+    let request = json!({"mode": "live", "bars": bars, "market": market,
         "historyState": "complete"});
     let message =
         json!({"kind": "execute", "source": source, "instanceId": "x", "request": request});
     let mut child = Command::new(env!("CARGO_BIN_EXE_pine-host"))
-        .arg("--whole-context")
+        .args(["--whole-context", "--goes-on"])
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()
         .expect("pine-host");
     let mut input = child.stdin.take().expect("its input");
     writeln!(input, "{message}").expect("it listens");
+    writeln!(input, "{}", json!({"kind": "bars", "bars": [bars[5]]})).expect("it listens");
     let lines = BufReader::new(child.stdout.take().expect("its output")).lines();
     let model = lines
         .map(|line| serde_json::from_str::<Value>(&line.expect("a line")).expect("a message"))
-        .find(|m| m["kind"] == "model" || m["kind"] == "error")
+        .filter(|m| m["kind"] == "model" || m["kind"] == "error")
+        .nth(1)
         .expect("an answer");
     let last = |i: usize| model["value"]["series"][i]["points"][5]["value"].as_f64();
     assert_eq!(

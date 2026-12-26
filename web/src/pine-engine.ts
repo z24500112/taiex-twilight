@@ -67,6 +67,19 @@ function workerSource() {
  *  a browser that has what it needs, or the JavaScript one (pine-worker.ts). */
 export type PineEngineKind = 'rust'|'js'
 type RustFiles = {worker:Blob;module:Blob}
+type Bars = ExecutionRequest['bars']
+/** Every bar as it is now: the chart changes some in place. */
+const barsAsTheyAre = (bars:Bars) => {
+  const values = new Float64Array(bars.length*barFields.length)
+  bars.forEach((bar,i) => barFields.forEach((field,k) => {values[i*barFields.length+k] = Number((bar as unknown as Record<string,unknown>)[field] ?? NaN)}))
+  return values
+}
+/** Whether `bars` are those and more behind them. */
+function goOnFrom(before:Float64Array,bars:Bars) {
+  if (bars.length*barFields.length <= before.length || !before.length) return false
+  const now = barsAsTheyAre(bars.slice(0,before.length/barFields.length))
+  return before.every((value,i) => Object.is(value,now[i]))
+}
 const rustPatience = 5_000
 let rustFiles: RustFiles|undefined, rustAbsent = false, loadingRust: Promise<void>|undefined
 /** Its worker and module. A site that does not deliver them is not asked
@@ -91,7 +104,7 @@ const engineNow = ():PineEngineKind => rustFiles && wantsRust() ? 'rust' : 'js'
 /** One opaque frame and terminable worker per compilation/execution. No account credentials
  * cross the bridge. Data callbacks, including nested library imports, run in the host.
  * What the Rust engine cannot run goes to the JavaScript engine, as it is by then. */
-function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>void, engine:PineEngineKind, onRefused?:()=>void, limit=executionLimit) {
+function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>void, engine:PineEngineKind, refusal:{takesOver:()=>boolean;onRefused:()=>void}, limit=executionLimit) {
   let iframe!:HTMLIFrameElement, wire!:MessageChannel
   let alive = true, connected = false
   const queue: EventData[] = []
@@ -99,6 +112,14 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   // What the JavaScript engine is asked for in the place of the Rust one: the
   // run, with what later messages changed of it, and the open questions.
   let shown:EventData|undefined, running = false, memory = 0
+  // The bars of the run, on a chart that does not go on by itself (bar replay); whether
+  // the engine can go on from them (`anew`: it ended with an error); those that came
+  // while it calculated.
+  let ran:Float64Array|undefined, goesOn:boolean|'anew' = false, next:EventData|undefined
+  // The run ahead of the bars under way, and these: the JavaScript engine begins with that
+  // run where it takes over, and goes on with them as it would have. What it says of the
+  // first the page has heard: `behind` it come the bars.
+  let step:{run:EventData;bars:EventData}|undefined, behind:EventData|undefined
   const asked = new Map<number,EventData>()
   // The limit counts the script's own work. While the worker waits for the
   // host to answer a data request (candles, symbols, events, libraries) the
@@ -132,26 +153,38 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   }
   function useJavaScript() {
     if (!alive || engine === 'js') return
+    if (refusal.takesOver()) return stop()
     close(); settleTimer(); reads = 0
     engine = 'js'
-    queue.splice(0,queue.length,...(shown?[shown]:[]),...asked.values())
-    shown = undefined
+    behind = step?.bars
+    queue.splice(0,queue.length,...(step?[step.run]:shown?[shown]:[]),...asked.values())
+    shown = next = step = undefined
     arm(); open()
-    onRefused?.()
+    refusal.onRefused()
   }
-  /** Keeps what the run has become; false: the JavaScript engine is to go on with it. */
+  /** What the Rust engine is told of a message, with what the run has become kept for the
+   *  JavaScript engine; `undefined`: this one is to go on with it. */
   function follow(msg:EventData) {
-    if (msg.kind === 'execute') shown = msg
-    else if (shown && ['update','bars','range'].includes(msg.kind)) {
-      const request = {...shown.request}
+    if (msg.kind === 'execute') shown = {...msg,request:{...msg.request,bars:msg.request.bars.slice()}}
+    else if (shown && ['update','bars','range'].includes(msg.kind) && !msg.tail) {
+      const run = shown, request = {...shown.request}
       if (msg.kind === 'update') {request.inputs = {...request.inputs,...msg.inputs}; request.props = {...request.props,...msg.props}}
-      if (msg.kind === 'bars') {request.bars = msg.bars; if (msg.reason === 'complete') request.historyState = 'complete'}
+      if (msg.kind === 'bars') {request.bars = msg.bars.slice(); if (msg.reason === 'complete') request.historyState = 'complete'}
       if (msg.kind === 'range') request.visibleRange = msg.range
       shown = {...shown,request}
-      // Bar replay goes on from the calculation before.
-      return msg.kind !== 'bars' || msg.reason === 'complete'
+      if (msg.kind === 'bars' && msg.reason !== 'complete') {
+        // Bar replay goes on from the calculation before, where it has only more bars. Its
+        // start and its end calculate afresh (`stockReset` of web/pine-vela-build.ts).
+        const afresh = msg.reason === 'stockReset'
+        if (!afresh) step = {run,bars:msg}
+        if (!goesOn && !afresh) return
+        const more = goesOn === true && !afresh && goOnFrom(ran!,msg.bars), from = msg.bars[ran!.length/barFields.length-1]?.time
+        ran = barsAsTheyAre(msg.bars)
+        return more ? {kind:'bars',tail:true,bars:msg.bars.filter((bar:Bars[number]) => bar.time >= from)} : shown
+      }
     }
-    return true
+    if (shown && ['execute','update','bars'].includes(msg.kind) && shown.request.mode === 'static') ran = barsAsTheyAre(shown.request.bars)
+    return msg
   }
   function send(msg:EventData) {
     if (!alive) return
@@ -160,8 +193,19 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
       if (msg.id?.wire !== wire) return
       msg = {...msg,id:msg.id.read}
     }
+    if (behind && msg.kind === 'bars') {behind = msg; return}
+    if (engine === 'rust') {
+      // It hears of them when it is done with those before.
+      if (msg.kind === 'bars' && !msg.tail && msg.reason !== 'complete' && running) {
+        next = next?.reason === 'stockReset' ? {...msg,reason:next.reason} : msg
+        return
+      }
+      if (msg.kind === 'execute' || msg.kind === 'update') next = undefined
+      const told = follow(msg)
+      if (!told) return useJavaScript()
+      msg = told
+    }
     if (['execute','update','bars','range'].includes(msg.kind)) running = true
-    if (engine === 'rust' && !follow(msg)) return useJavaScript()
     if (connected) wire.port1.postMessage(msg)
     else queue.push(msg)
     if (msg.kind === 'data') {reads = Math.max(0, reads-1); run()}
@@ -180,6 +224,10 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
     if (message.memory) memory = message.memory
     if (engine === 'rust' && (message.kind === 'fatal' || message.kind === 'error' && String(message.message).startsWith(UNSUPPORTED) ||
       message.kind === 'reply' && String(message.error??'').startsWith(UNSUPPORTED))) return useJavaScript()
+    if (behind && !['connected','read','reply','fatal'].includes(message.kind)) {
+      if (message.kind === 'done' || message.kind === 'error') {const bars = behind; behind = undefined; settleTimer(); arm(); send(bars)}
+      return
+    }
     if (message.kind === 'connected') {
       connected = true
       for (const request of queue.splice(0)) send(request)
@@ -189,9 +237,13 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
       resolve?.(message.value,message.error)
     } else {
       if (['model','error','done','deferred'].includes(message.kind)) settleTimer()
-      if (['error','done','deferred'].includes(message.kind)) running = false
+      if (['error','done','deferred'].includes(message.kind)) {
+        running = false; step = undefined
+        goesOn = message.kind === 'error' ? 'anew' : message.goesOn === true
+      }
       if (message.kind === 'read') {reads++; pause(); message = {...message,id:{wire,read:message.id}}}
       onEvent(message)
+      if (next && !running && alive) {const msg = next; next = undefined; arm(); send(msg)}
     }
   }
   function open() {
@@ -216,15 +268,18 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   /** Whether it may take another run: the Rust engine, with nothing under way. */
   function quiet() {
     if (!alive || engine !== 'rust' || running || reads || pending.size) return false
-    settleTimer(); shown = undefined
+    settleTimer(); shown = ran = undefined
     return true
   }
-  return {send,call,arm,stop,quiet,memory:()=>memory,engine:()=>engine}
+  return {send,call,arm,stop,quiet,memory:()=>memory,engine:()=>engine,alive:()=>alive}
 }
 
-const sameBar = (a:unknown,b:unknown) => JSON.stringify(a) === JSON.stringify(b)
 // How long the chart waits for the last of the updates a script is given behind it.
 const handOver = 3_000
+// The updates kept for an engine that takes over from one that went on with them.
+const keptUpdates = 20
+/** An update with all the bars there were by then. */
+const whole = ({tail:_,...update}:EventData) => update
 
 export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLookup, lookupSymbol?:(symbol:string)=>Promise<SymbolInfo>,
   footprints?:FootprintSource, seeds?:SeedLookup, seriesLookup?:ExecutionRequest['fetchSeries'], calendar?:(year:number)=>Promise<SessionDate[]>,
@@ -235,6 +290,10 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     logInstance?:()=>string; tapLogs?:(logs:PineLog[],replace:boolean)=>void
     /** The Rust engine left the script to the other one. */
     onRefused?:()=>void
+    /** It cannot go on: whether another takes over behind what it showed. */
+    takesOver?:()=>boolean
+    /** It has come to the end of a calculation, and goes on from there. */
+    onEnd?:(goesOn:boolean)=>void
     /** Takes the logs in the page's place. */
     holdLogs?:(logs:PineLog[],replace:boolean)=>void
     limit?:number}
@@ -261,7 +320,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
           for(const level of message.value.priceLines??[])level.pineLevel=true
           handlers.onModel(message.value)
           break
-        case 'done': handlers.onDone?.(); break
+        case 'done': clients.get(endpoint)!.onEnd?.(message.goesOn===true); handlers.onDone?.(); break
         case 'warning': handlers.onWarning?.(message.value); break
         case 'alert': handlers.onAlert?.(message.value); break
         case 'logs': {
@@ -291,7 +350,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
           break
         }
       }
-    },error=>{workers.delete(endpoint); clients.get(endpoint)!.handlers.onError?.(error)},engine,()=>clients.get(endpoint)!.onRefused?.(),client.limit)
+    },error=>{workers.delete(endpoint); clients.get(endpoint)!.handlers.onError?.(error)},engine,{takesOver:()=>clients.get(endpoint)!.takesOver?.()===true,onRefused:()=>clients.get(endpoint)!.onRefused?.()},client.limit)
     clients.set(endpoint,client)
     workers.add(endpoint)
     return endpoint
@@ -312,18 +371,20 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     while (idle.length>idleLimit || idle.length>1 && used()>idleMemory) {const [oldest]=idle.splice(0,1);clearTimeout(oldest.timer);close(oldest.endpoint)}
   }
   /** A script on a chart that goes on from bar to bar. The Rust engine shows what the
-   *  bars so far come to, and with every new setting again. It does not go on with
-   *  them yet: with the first bar that changes, the JavaScript engine calculates the
-   *  same behind it, and takes its place when it has caught up with the chart. */
-  function relay(client:Client, source:string, barsNow:()=>ExecutionRequest['bars']): Endpoint {
+   *  bars so far come to, with every new setting again, and goes on with them. What it
+   *  does not go on with (a strategy; `goesOn` of its answer) it leaves at the first bar
+   *  that changes: the JavaScript engine calculates the same behind it, and takes its
+   *  place when it has caught up with the chart. */
+  function relay(client:Client, source:string, barsNow:()=>Bars): Endpoint {
     const {handlers} = client
-    // The calculation the chart shows, with its bars as they were then, and what
-    // these have become since. `told`: how many of these updates the chart shows.
-    let run!:EventData, since:EventData[] = [], told = 0
-    // The Rust engine has shown it; it ended with an error; it left the script to the
-    // other engine, which goes on with it as ever.
-    let shown = false, over = false, refused = false, model:KeptModel|undefined
-    // The calculations it has not come to the end of: only the last one counts.
+    // The calculation the chart shows, with its bars as they were then, and what these
+    // have become since. `told`: how many of these updates the chart shows.
+    let run!:EventData, since:EventData[] = [], told = 0, last = ''
+    // The Rust engine has shown it, and goes on with it; it ended with an error; it left
+    // the script to the other engine, which goes on with it as ever.
+    let shown = false, goes = false, over = false, refused = false, model:KeptModel|undefined
+    // The calculations and updates it has not come to the end of: of the calculations
+    // only the last one counts.
     let under = 0
     let front:Endpoint = start(), back:Endpoint|undefined, timer:ReturnType<typeof setTimeout>|undefined
     // The models the one behind has given: its first is what the chart shows.
@@ -334,13 +395,21 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     function start() {
       return spawn({...client,handlers:{...handlers,
         onModel(next) {model = next; handlers.onModel(next)},
-        onDone() {
-          if (--under > 0) return
-          shown = true
-          if (repeated && model) handlers.onModel(model)
-          goOn()
-        },
-        onError(error) {over = --under <= 0; handlers.onError?.(error)},
+        onDone:undefined,
+        onError(error) {if (--under <= 0 || shown) over = true; handlers.onError?.(error)},
+      },onEnd(goesOn) {
+        under--
+        if (shown) {told++; forget(); return}
+        if (under > 0) return
+        shown = true; goes = goesOn
+        if (repeated && model) handlers.onModel(model)
+        for (const update of since) goOn(update)
+      },takesOver() {
+        // The chart shows what it came to so far.
+        if (!shown || !goes) return false
+        goes = false
+        takeOver()
+        return true
       },onRefused() {
         refused = true
         drop()
@@ -348,29 +417,31 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       }},'rust',source)
     }
     function drop() {clearTimeout(timer); if (back) close(back); back = undefined}
+    /** Only the last updates are kept, for an engine that takes over. */
+    function forget() {
+      while (goes && told > 0 && since.length > keptUpdates) {
+        run = {...run,request:{...run.request,bars:since.shift()!.bars}}
+        told--
+      }
+    }
     function restart(changes:Partial<ExecutionRequest>) {
       run = {...run,request:{...run.request,...changes,bars:barsNow().slice()}}
-      since = []; told = 0; shown = over = repeated = false; model = undefined
+      since = []; told = 0; shown = goes = over = repeated = false; model = undefined
       drop()
-      if (front.engine() === 'js') {close(front); under = 0; front = start()}
+      if (front.engine() === 'js' || !front.alive()) {close(front); under = 0; front = start()}
       begin()
     }
     /** Calculates it; one that waits for the chart's history comes to no end. */
     function begin() {
+      last = JSON.stringify(run.request.bars.at(-1))
       if (run.request.historyState !== 'backfill') under++
       front.arm(); front.send(run)
     }
-    /** What the updates come to, once the bars before them are on the chart. */
-    function goOn() {
-      if (!since.length || !shown || over || back) return
-      if (since.length > 1 || told || !since[0].same) return takeOver()
-      // The last bar as it was, but as an update of it (`barstate.isrealtime`).
-      const asked = since
-      void front.call<boolean>({kind:'again'}).then(known=>{
-        if (since !== asked || refused || over) return
-        if (known) told = 1
-        if (!known || since.length > 1) takeOver()
-      },()=>{})
+    /** What an update comes to, once the bars before it are on the chart. */
+    function goOn(update:EventData) {
+      if (!goes) return takeOver()
+      under++
+      front.arm(); front.send({kind:'bars',tail:true,bars:update.tail})
     }
     function takeOver() {
       if (back) return
@@ -393,7 +464,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         onModel(next) {
           latest = next
           // The updates come behind the history, when all its data is there.
-          if (!models++) for (const update of since) back!.send(update)
+          if (!models++) for (const update of since) back!.send(whole(update))
           clearTimeout(timer)
           // Its alerts come behind the model.
           timer = setTimeout(hand,models > since.length ? 0 : handOver)
@@ -415,24 +486,28 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       else if (message.kind === 'bars') {
         if (message.reason === 'complete' || run.request.historyState === 'backfill') return restart({historyState:'complete'})
         if (front.engine() === 'js') {front.arm(); front.send(message); return}
-        const bars = barsNow().slice(), last = bars.at(-1)
-        const before = (since.at(-1) ?? run.request).bars as typeof bars
-        const same = message.reason !== 'secondary' && bars.length === before.length && sameBar(last,before.at(-1))
+        if (over) return
+        const bars = barsNow().slice(), before = (since.at(-1) ?? run.request).bars as Bars, bar = JSON.stringify(bars.at(-1))
+        const same = bars.length === before.length && bar === last
+        last = bar
         // The chart gives its last bar once more when it opens, and tells of the script's
         // run with the model that comes of it.
-        if (same && !(last as {forming?:boolean}|undefined)?.forming) {
-          if (over || back) return
+        if (same && !(bars.at(-1) as {forming?:boolean}|undefined)?.forming) {
+          if (back) return
           if (shown && model) handlers.onModel(model)
           else repeated = true
           return
         }
-        const update = {...message,bars,same}
+        // An engine that goes on hears of the bars from the last one it has.
+        const from = before.at(-1)?.time ?? -Infinity
+        const update = {...message,bars,tail:bars.filter(b => b.time >= from)}
+        if (!update.tail.length) return
         since.push(update)
-        if (!back) goOn()
-        else if (models) back.send(update)
+        if (back) {if (models) back.send(whole(update))}
+        else if (shown) goOn(update)
       }
     }
-    const relayed:Endpoint = {send,call:message=>front.call(message),arm(){},quiet:()=>false,memory:()=>front.memory(),engine:()=>front.engine(),
+    const relayed:Endpoint = {send,call:message=>front.call(message),arm(){},quiet:()=>false,memory:()=>front.memory(),engine:()=>front.engine(),alive:()=>front.alive(),
       stop() {drop(); give(front,source)}}
     return relayed
   }
@@ -471,8 +546,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     terminate() {disposed=true; keptResults.length=0; for (const {timer} of idle.splice(0)) clearTimeout(timer); for (const worker of workers) close(worker)}
   }
 
-  // Bar replay goes on from bar to bar, which the Rust engine does not do yet
-  // (channel's follow); neither does it on a live chart (relay).
+  // Bar replay goes on from bar to bar (channel's follow), and so does a live chart (relay).
   function engineOf(request:ExecutionRequest): PineEngineKind {return request.mode==='static'?engineNow():'js'}
 
   // The script's result on this chart, as calculated before: the chart, its

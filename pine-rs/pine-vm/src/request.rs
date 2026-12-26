@@ -16,10 +16,10 @@ use crate::value::Value;
 use crate::BarData;
 
 /// The requests of a run, shared by all its contexts.
-pub trait Requests {
+pub trait Requests<'p> {
     /// The value of a `request.security()` or `request.security_lower_tf()` call
     /// on the running bar.
-    fn security(&self, call: &SecurityCall<'_>) -> Result<Value, RunError>;
+    fn security(&self, call: &SecurityCall<'_, 'p>) -> Result<Value, RunError>;
 
     /// The days of a year of the exchange's calendar; `None`: not in this pass.
     fn calendar(&self, year: i64) -> Result<Option<Rc<SessionYear>>, RunError>;
@@ -29,6 +29,10 @@ pub trait Requests {
     fn keep_given(&self) {}
 
     fn take_back(&self) {}
+
+    /// The run goes on, on these bars: what was requested for it does too, where it is
+    /// asked for.
+    fn updated(&self, _bars: &Rc<BarData>) {}
 
     /// The value of a request of company or economic data on the running bar.
     fn data(&self, call: &DataCall<'_>) -> Result<f64, RunError>;
@@ -53,10 +57,10 @@ pub trait Requests {
 }
 
 /// One execution of a call.
-pub struct SecurityCall<'a> {
+pub struct SecurityCall<'a, 'p> {
     /// The site's index in its program, and the site.
     pub index: u32,
-    pub site: &'a RequestSite,
+    pub site: &'p RequestSite,
     pub symbol: &'a Value,
     pub timeframe: &'a Value,
     /// The `calc_bars_count` argument.
@@ -146,7 +150,7 @@ impl Flags {
     }
 }
 
-impl SecurityCall<'_> {
+impl SecurityCall<'_, '_> {
     /// The written calls that lead to the site, from the script's body.
     pub fn path(&self) -> Vec<u32> {
         path(self.frames, self.frame)
@@ -322,6 +326,21 @@ impl Captured {
             }
         }
         Ok(())
+    }
+
+    /// Takes back what bar `idx` and those after it gave: they are run again.
+    pub fn cut(&mut self, idx: usize) {
+        self.len = self.len.min(idx);
+        for column in &mut self.columns {
+            match column {
+                Column::Num(v) => v.truncate(self.len),
+                Column::Bool(v) => v.truncate(self.len),
+                Column::Any(v) => v.truncate(self.len),
+            }
+        }
+        if self.first >= idx {
+            self.first = usize::MAX;
+        }
     }
 
     /// What the values are made of now, the parts of their objects too: another

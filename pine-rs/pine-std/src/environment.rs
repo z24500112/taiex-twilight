@@ -96,8 +96,7 @@ pub fn is_forecast(name: &str) -> bool {
     forecast(name).is_some()
 }
 
-/// `timenow`: one instant for the whole run (`Date.now()` as the host's
-/// message came).
+/// `timenow`: one instant for the whole run, of the run's clock.
 pub const NOW: &str = "timenow";
 
 /// Whether the value reads the bars' calendar.
@@ -147,8 +146,6 @@ pub struct Market<'a> {
     pub session: Option<&'a str>,
     /// `stockChartTheme === 'light'`.
     pub light: bool,
-    /// `Date.now()`.
-    pub now: f64,
     /// The times of the first and the last bar the chart shows, where the host says.
     pub visible: Option<(f64, f64)>,
     /// The kind of the chart's bars, as its ticker says; empty for candles.
@@ -172,7 +169,7 @@ pub fn resolve(name: &str, market: &Market) -> Result<EnvValue, String> {
         return Ok(EnvValue::Visible { right, time });
     }
     match space {
-        NOW => constant(Value::Num(market.now)),
+        NOW => Ok(EnvValue::Now),
         "syminfo" => constant(match field {
             "session" => Value::str(market.session.unwrap_or("regular")),
             "main_tickerid" => market.main_tickerid.clone(),

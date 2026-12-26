@@ -214,15 +214,24 @@ pub fn fill_new(state: &mut State, _: &CallSite, args: &[Value]) -> Result {
     };
     let shade = arg(args, 2);
     let fills = &mut state.drawings.linefills;
-    for fill in &fills.list {
-        if let Object::Linefill(f) = &mut *fill.borrow_mut() {
-            let of = |a: &ObjRef, b: &ObjRef| Rc::ptr_eq(&f.line1, a) && Rc::ptr_eq(&f.line2, b);
-            if !f.deleted && (of(&line1, &line2) || of(&line2, &line1)) {
-                f.color = shade;
-                fills.renewed.push(Rc::clone(fill));
-                return Ok(Value::Obj(Rc::clone(fill)));
+    let known = fills
+        .list
+        .iter()
+        .position(|fill| match &mut *fill.borrow_mut() {
+            Object::Linefill(f) => {
+                let of =
+                    |a: &ObjRef, b: &ObjRef| Rc::ptr_eq(&f.line1, a) && Rc::ptr_eq(&f.line2, b);
+                let is = !f.deleted && (of(&line1, &line2) || of(&line2, &line1));
+                if is {
+                    f.color = shade.clone();
+                }
+                is
             }
-        }
+            _ => false,
+        });
+    if let Some(at) = known {
+        fills.renew(at);
+        return Ok(Value::Obj(Rc::clone(&fills.list[at])));
     }
     let fill = object(Object::Linefill(Box::new(Linefill {
         id: fills.id(),

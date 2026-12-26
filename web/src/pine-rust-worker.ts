@@ -20,7 +20,8 @@ const base64 = (bytes:Uint8Array) => {
 const columns = (bars:unknown) => Array.isArray(bars) ? columnsOf(bars as EngineBar[],base64) : bars
 
 // The page answers reads in any order. What the engine will read as far as its
-// first bar shows is asked for at once, ahead of the run (`prefetch`).
+// first bar shows is asked for at once, ahead of the run (`prefetch`), and so is
+// what its requests read of the bars that come.
 const reads = new Map<number,(answer:Message)=>void>()
 const ahead = new Map<string,Promise<string>>()
 let asked = 0
@@ -31,13 +32,10 @@ const ask = (resource:string,args:unknown[]) => new Promise<string>(resolve => {
 })
 
 let engine: PineModule|undefined, compiled: WebAssembly.Module|undefined
-// What a run says that may come to nothing (`again`).
-let held: Message[]|undefined
 const start = () => pineModule(compiled!,{
   send(text) {
     const message = decodeText(text)
     if (message.kind !== 'prefetch') {
-      if (held) {held.push(message); return}
       // What it takes: the page keeps some workers for the next run.
       respond(message.kind === 'done' || message.kind === 'reply' ? {...message,memory:engine?.memory} : message)
       return
@@ -58,11 +56,19 @@ const start = () => pineModule(compiled!,{
 // The run on the chart: what a later message changes of it. One that waits for
 // the chart's history is not calculated before that is complete.
 let shown: {source:string;instanceId:string;request:ExecutionRequest & Record<string,unknown>}|undefined
-const execute = async (more?:{again:boolean}) => {
+const execute = async () => {
   const {source,instanceId,request} = shown!
   if (request.historyState === 'backfill') return
   ahead.clear()
-  await engine!.message(encodeText({kind:'execute',source,instanceId,request:{...request,...more,bars:columns(request.bars)}}))
+  await engine!.message(encodeText({kind:'execute',source,instanceId,request:{...request,bars:columns(request.bars)}}))
+}
+/** The bars from the last one the run has on: it goes on with them. */
+const goOn = (tail:EngineBar[]) => {
+  const {request} = shown!, from = tail[0].time!
+  // What was asked for ahead of the update before, and not read then.
+  ahead.clear()
+  request.bars = [...request.bars.filter(bar => bar.time < from),...tail as unknown as ExecutionRequest['bars']]
+  return engine!.message(encodeText({kind:'bars',bars:columns(tail)}))
 }
 
 async function dispatch(m:Message) {
@@ -77,20 +83,11 @@ async function dispatch(m:Message) {
         Object.assign(shown!.request.inputs ??= {},m.inputs); Object.assign(shown!.request.props ??= {},m.props)
         await execute(); break
       case 'bars':
+        if (m.tail) {await goOn(m.bars); break}
         shown!.request.bars = m.bars
         if (m.reason === 'complete') shown!.request.historyState = 'complete'
         await execute(); break
       case 'range': shown!.request.visibleRange = m.range; await execute(); break
-      // The chart's last bar, which is still forming, as an update of it: whether the
-      // engine can say what that comes to.
-      case 'again': {
-        const said: Message[] = held = []
-        try { await execute({again:true}) } finally { held = undefined }
-        const known = said.at(-1)?.kind === 'done'
-        if (known || !String(said.at(-1)?.message).startsWith(UNSUPPORTED)) for (const message of said) if (message.kind !== 'done') respond(message)
-        respond({kind:'reply',id:m.id,value:known,memory:engine?.memory})
-        break
-      }
       default: await engine!.message(encodeText(m))
     }
   } catch (error) {

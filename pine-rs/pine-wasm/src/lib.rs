@@ -10,6 +10,8 @@
 //! - `read(text, length, answer_length) -> answer`: the engine asks for a resource
 //!   (`{kind: 'read', …}`) and waits: the page puts the `data` message in memory it
 //!   [`reserve`]s, and its length where `answer_length` points;
+//! - `next(message_length) -> message`: a run that goes on with its chart waits for the
+//!   next message, given as the answer of a read is;
 //! - `clock()`: milliseconds that never go back (`performance.now()`), `date()`:
 //!   `Date.now()`;
 //! - `pow(x, y)`: `Math.pow`;
@@ -35,6 +37,7 @@ static ALLOCATOR: memory::Limited = memory::Limited;
 extern "C" {
     fn send(text: *const u8, length: usize);
     fn read(text: *const u8, length: usize, answer_length: *mut usize) -> *mut u8;
+    fn next(length: *mut usize) -> *mut u8;
     fn date() -> f64;
     fn panicked(text: *const u8, length: usize);
 }
@@ -46,6 +49,7 @@ const TRACE: u32 = 4;
 const STRATEGY: u32 = 8;
 const KEEP_CALLS: u32 = 16;
 const PREFETCH: u32 = 32;
+const GOES_ON: u32 = 64;
 
 struct Engine {
     session: Session,
@@ -95,6 +99,21 @@ impl Port for Page {
         answered(message.map_err(unreadable)?)
     }
 
+    fn next(&self) -> Option<JsonValue> {
+        loop {
+            let mut length = 0;
+            // SAFETY: as in `read`.
+            let text = unsafe {
+                let text = next(&mut length);
+                taken(text, length)
+            };
+            match serde_json::from_slice(&text) {
+                Ok(message) => return Some(message),
+                Err(e) => self.send(&error(&format!("pine-wasm: unreadable message: {e}"))),
+            }
+        }
+    }
+
     fn now(&self) -> f64 {
         // SAFETY: it gives a plain number.
         unsafe { date() }
@@ -136,6 +155,7 @@ pub extern "C" fn start(flags: u32) {
         strategy: has(STRATEGY),
         whole_context: true,
         prefetch: has(PREFETCH),
+        goes_on: has(GOES_ON),
         compile: pine_sema::Options {
             drop_calls: !has(KEEP_CALLS),
             ..Default::default()
@@ -148,7 +168,7 @@ pub extern "C" fn start(flags: u32) {
     ENGINE.with(|e| *e.borrow_mut() = Some(engine));
 }
 
-/// Answers a message; returns when the answer is sent.
+/// Answers a message; returns when the answer is sent, and a run that goes on has ended.
 ///
 /// # Safety
 /// `text` comes from [`reserve`] with this very length.

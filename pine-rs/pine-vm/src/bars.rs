@@ -193,6 +193,9 @@ pub struct BarData {
     /// leaves them out of the chart's.
     forming: usize,
     spans: Option<Spans>,
+    /// Of bars that went on: from which one on the run saw these to be the last, its
+    /// index and its time. A bar is not run again for those that come later.
+    ends: Vec<(usize, f64, f64)>,
 }
 
 impl BarData {
@@ -219,6 +222,7 @@ impl BarData {
             calendar: OnceCell::new(),
             forming: 0,
             spans: None,
+            ends: Vec::new(),
         }
     }
 
@@ -247,6 +251,11 @@ impl BarData {
         self.spans.as_ref().map_or(0.0, |s| s.places[idx])
     }
 
+    /// Whether they are the bars of a price chart.
+    pub fn has_spans(&self) -> bool {
+        self.spans.is_some()
+    }
+
     /// Whether the last bar is still forming.
     pub fn is_forming(&self) -> bool {
         self.forming > 0
@@ -255,6 +264,54 @@ impl BarData {
     /// Whether bar `idx` is still forming.
     pub fn forming(&self, idx: usize) -> bool {
         idx + self.forming >= self.bars.len()
+    }
+
+    /// How these go on in `next`, the bars there are now from the last one of these on
+    /// (earlier ones do not count): `None`, there is nothing new; else whether the last one
+    /// is replaced (`_updateMarketData`).
+    pub fn change(&self, next: &BarData) -> Option<bool> {
+        let last = self.bars.last()?;
+        let from = next.bars.partition_point(|b| b.time < last.time);
+        let same = |a: f64, b: f64| a.to_bits() == b.to_bits() || a.is_nan() && b.is_nan();
+        let first = next.bars.get(from)?;
+        if first.time != last.time {
+            return Some(false);
+        }
+        let fields = |x: &Bar| [x.open, x.high, x.low, x.close, x.volume, x.close_time];
+        let kept = !self.is_forming()
+            && !next.forming(from)
+            && fields(last)
+                .into_iter()
+                .zip(fields(first))
+                .all(|(a, b)| same(a, b));
+        match kept {
+            false => Some(true),
+            true => (from + 1 < next.bars.len()).then_some(false),
+        }
+    }
+
+    /// These with what [`BarData::change`] tells of, the last one `replaced` or not.
+    pub fn followed_by(&self, next: &BarData, replaced: bool) -> BarData {
+        let last = self.bars.last().map_or(f64::NEG_INFINITY, |b| b.time);
+        let news = &next.bars[next.bars.partition_point(|b| b.time < last)..];
+        let old = self.bars.partition_point(|b| b.time < last);
+        let mut bars = Vec::with_capacity(old + 1 + news.len());
+        bars.extend_from_slice(&self.bars[..old]);
+        if news.first().is_none_or(|b| b.time != last) {
+            bars.extend_from_slice(&self.bars[old..]);
+        }
+        // The first that the run comes to again.
+        let first = if replaced { old } else { self.bars.len() };
+        bars.extend_from_slice(news);
+        let mut out = BarData::new(bars).with_forming(next.forming.min(news.len()));
+        let mut ends = self.ends.clone();
+        if ends.is_empty() {
+            ends.push((0, self.last_index(), last));
+        }
+        ends.retain(|e| e.0 < first);
+        ends.push((first, out.last_index(), out.last_time()));
+        out.ends = ends;
+        out
     }
 
     /// Other prices on the same bars.
@@ -332,6 +389,18 @@ impl BarData {
         self.bars.is_empty()
     }
 
+    fn last_index(&self) -> f64 {
+        self.bars.len() as f64 - 1.0
+    }
+
+    fn last_time(&self) -> f64 {
+        self.bars.last().map_or(f64::NAN, |b| b.time)
+    }
+
+    fn end(&self, idx: usize) -> Option<&(usize, f64, f64)> {
+        self.ends.iter().rev().find(|e| e.0 <= idx)
+    }
+
     /// A series' value on bar `idx`.
     pub fn series(&self, series: BuiltinSeries, idx: usize) -> f64 {
         let bar = &self.bars[idx];
@@ -348,8 +417,8 @@ impl BarData {
             BuiltinSeries::Time => bar.time,
             BuiltinSeries::TimeClose => bar.close_time,
             BuiltinSeries::BarIndex => idx as f64,
-            BuiltinSeries::LastBarIndex => self.bars.len() as f64 - 1.0,
-            BuiltinSeries::LastBarTime => self.bars.last().map_or(f64::NAN, |b| b.time),
+            BuiltinSeries::LastBarIndex => self.end(idx).map_or(self.last_index(), |e| e.1),
+            BuiltinSeries::LastBarTime => self.end(idx).map_or(self.last_time(), |e| e.2),
             BuiltinSeries::Date(field) => self
                 .day(idx)
                 .and_then(|c| c.0)
@@ -373,5 +442,53 @@ impl BarData {
             BarState::IsHistory | BarState::IsConfirmed => !self.forming(idx),
             BarState::IsRealtime => self.forming(idx),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn bars(list: &[(f64, f64)], forming: usize) -> BarData {
+        let bar = |(time, close): &(f64, f64)| Bar {
+            time: *time,
+            close_time: time + 1.0,
+            open: 1.0,
+            high: 9.0,
+            low: 1.0,
+            close: *close,
+            volume: f64::NAN,
+        };
+        BarData::new(list.iter().map(bar).collect()).with_forming(forming)
+    }
+
+    #[test]
+    fn what_is_new_of_the_bars() {
+        let over = bars(&[(1.0, 2.0), (2.0, 3.0)], 0);
+        assert_eq!(over.change(&bars(&[(2.0, 3.0)], 0)), None);
+        assert_eq!(over.change(&bars(&[(2.0, 4.0)], 0)), Some(true));
+        assert_eq!(
+            over.change(&bars(&[(2.0, 3.0), (3.0, 5.0)], 1)),
+            Some(false)
+        );
+        assert_eq!(over.change(&bars(&[(3.0, 5.0)], 1)), Some(false));
+        assert_eq!(over.change(&bars(&[], 0)), None);
+        // One that is still forming is run again, whatever it is.
+        let forming = bars(&[(1.0, 2.0), (2.0, 3.0)], 1);
+        assert_eq!(forming.change(&bars(&[(2.0, 3.0)], 1)), Some(true));
+    }
+
+    #[test]
+    fn a_bar_saw_the_last_one_of_its_time() {
+        let end = |bars: &BarData, idx| bars.series(BuiltinSeries::LastBarIndex, idx);
+        let first = bars(&[(1.0, 2.0), (2.0, 3.0)], 1);
+        let moved = first.followed_by(&bars(&[(2.0, 4.0)], 1), true);
+        assert_eq!([end(&moved, 0), end(&moved, 1)], [1.0, 1.0]);
+        let next = moved.followed_by(&bars(&[(2.0, 4.0), (3.0, 5.0)], 0), true);
+        assert_eq!([0, 1, 2].map(|i| end(&next, i)), [1.0, 2.0, 2.0]);
+        let one_more = next.followed_by(&bars(&[(3.0, 5.0), (4.0, 6.0)], 0), false);
+        assert_eq!([1, 2, 3].map(|i| end(&one_more, i)), [2.0, 2.0, 3.0]);
+        assert_eq!(one_more.series(BuiltinSeries::LastBarTime, 2), 3.0);
+        assert_eq!(one_more.len(), 4);
     }
 }
