@@ -24,6 +24,12 @@ pub trait Requests {
     /// The days of a year of the exchange's calendar; `None`: not in this pass.
     fn calendar(&self, year: i64) -> Result<Option<Rc<SessionYear>>, RunError>;
 
+    /// Which values the requests of the chart gave last, for [`Requests::take_back`]: the
+    /// bar about to run is still forming and is updated.
+    fn keep_given(&self) {}
+
+    fn take_back(&self) {}
+
     /// The value of a request of company or economic data on the running bar.
     fn data(&self, call: &DataCall<'_>) -> Result<f64, RunError>;
 

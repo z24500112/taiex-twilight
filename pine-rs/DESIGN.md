@@ -1970,10 +1970,12 @@ goes on with the JavaScript engine when a bar changes (`relay` of `web/src/pine-
   Left to the JavaScript engine: a strategy; a request whose run makes requests, has a `varip` or asks
   for `barstate.isnew`, which its own last bar would answer otherwise.
 - **The order**: the model, then the warnings, then the alerts. The warnings of the context are none.
-- **Known to differ**: on an updated bar the JavaScript engine has for the history of an expression
-  (`ta.sma(close, 3)[1]`, `(close + open)[1]`, also in a request) what the run before gave on the same
-  bar: it does not take the records of arguments back (`_restoreVarState`). Here it is the bar before,
-  as on TradingView's history; pinned in `pine-host/tests/page.rs`.
+- **What goes back with the variables** (`web/pine-rollback-build.ts`; the JavaScript engine had left it
+  as the run before gave it until 12-26): the records of arguments, which are the history of an
+  expression (`ta.sma(close, 3)[1]`, `(close + open)[1]`, also in a request); the states of `ta.*`
+  (`Kept::copy`), for a call that ran before and does not on the update; and which value a request with
+  `barmerge.gaps_on` gave last (`Requests::keep_given`). A seeded `math.random()` goes on: no capture of
+  TradingView says that it starts again. A calculation on a fill leaves all of these as they are.
 
 ---
 

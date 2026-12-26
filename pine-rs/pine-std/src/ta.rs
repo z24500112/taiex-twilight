@@ -17,6 +17,9 @@
 //! true for NaN.
 #![allow(clippy::neg_cmp_op_on_partial_ord)]
 
+use std::cell::Cell;
+use std::rc::Rc;
+
 use pine_num::js::{math_max, math_min, number_to_string};
 use pine_num::numbers::pine_sum_residual;
 use pine_vm::object::{ElemKind, PineArray};
@@ -817,7 +820,7 @@ fn sma(call: &mut TaCall<'_>) -> Result<Value, RunError> {
 }
 
 /// The committed and tentative parts of `ta.ema` / `ta.rma` (`QW`, `zG`).
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct Average {
     last_idx: i64,
     prev: Option<f64>,
@@ -933,6 +936,7 @@ fn rma(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     Ok(Value::Num(h))
 }
 
+#[derive(Clone)]
 struct Wma {
     carry: Carry,
     saved_seen: f64,
@@ -954,7 +958,7 @@ fn wma(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     let mut state = call
         .state
         .take()
-        .and_then(|b| b.downcast::<Wma>().ok())
+        .and_then(|b| b.into_any().downcast::<Wma>().ok())
         .map(|b| *b)
         .unwrap_or_else(|| Wma {
             carry: Carry::new(2, true),
@@ -1065,18 +1069,13 @@ fn random(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     }
     const MULTIPLIER: u64 = 0x5_DEEC_E66D;
     const MASK: u64 = (1 << 48) - 1;
-    let idx = call.idx;
     let scrambled = ((seed.trunc() as i128 as u64) ^ MULTIPLIER) & MASK;
-    // The bar, the state before it and after its draws.
-    let state = call.state(|| (idx, scrambled, scrambled));
-    if state.0 != idx {
-        state.1 = state.2;
-        state.0 = idx;
-    }
+    // It goes on where a bar is updated, too: its copies are one.
+    let state = call.state(|| Rc::new(Cell::new(scrambled)));
     let next = |s: u64| s.wrapping_mul(MULTIPLIER).wrapping_add(0xB) & MASK;
-    let first = next(state.2);
+    let first = next(state.get());
     let second = next(first);
-    state.2 = second;
+    state.set(second);
     let drawn = ((first >> 22) * (1 << 27) + (second >> 21)) as f64 / (1u64 << 53) as f64;
     Ok(Value::Num(min + (max - min) * drawn))
 }
@@ -1089,6 +1088,7 @@ struct Period {
     close: f64,
 }
 
+#[derive(Clone)]
 struct Pivots {
     last: Option<usize>,
     before: (Option<Period>, Option<[f64; 11]>),
@@ -1266,10 +1266,10 @@ fn pivot_point_levels(call: &mut TaCall<'_>) -> Result<Value, RunError> {
 }
 
 /// Takes a site's state out (to use it beside the arguments).
-fn take_state<T: 'static>(state: &mut pine_vm::ta::TaState, make: impl FnOnce() -> T) -> T {
+fn take_state<T: Clone + 'static>(state: &mut pine_vm::ta::TaState, make: impl FnOnce() -> T) -> T {
     state
         .take()
-        .and_then(|b| b.downcast::<T>().ok())
+        .and_then(|b| b.into_any().downcast::<T>().ok())
         .map(|b| *b)
         .unwrap_or_else(make)
 }
@@ -1278,6 +1278,7 @@ fn take_state<T: 'static>(state: &mut pine_vm::ta::TaState, make: impl FnOnce() 
 // built-ins; a second call on the same bar (and tick) switches the site to
 // walking the source series for good (§4 T31).
 
+#[derive(Clone)]
 struct Shared<T: Clone> {
     last_idx: i64,
     shared: bool,
@@ -1514,6 +1515,7 @@ fn moment(call: &mut TaCall<'_>) -> Result<f64, RunError> {
     Ok(window_variance(&values, w.sum, biased))
 }
 
+#[derive(Clone)]
 struct Dev {
     carry: Carry,
     mean: Window,
@@ -1549,6 +1551,7 @@ fn dev(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     Ok(Value::Num(result))
 }
 
+#[derive(Clone)]
 struct ValueWhen {
     last_idx: i64,
     values: Vec<Value>,
@@ -1602,6 +1605,7 @@ fn valuewhen(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     })
 }
 
+#[derive(Clone)]
 struct Count {
     last_idx: i64,
     prev: f64,
@@ -1651,6 +1655,7 @@ fn cum(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     Ok(Value::Num(i.current))
 }
 
+#[derive(Clone)]
 struct Rsi {
     last_idx: i64,
     prev_value: Option<f64>,
@@ -1857,6 +1862,7 @@ fn falling(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     trend(call, false)
 }
 
+#[derive(Clone)]
 struct Fixnan {
     bar: i64,
     previous: Value,
@@ -2067,6 +2073,7 @@ fn swma(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     Ok(Value::Num(result))
 }
 
+#[derive(Clone)]
 struct Hma {
     wma1: Option<Wma>,
     wma2: Option<Wma>,
@@ -2137,6 +2144,7 @@ fn hma(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     Ok(Value::Num(result))
 }
 
+#[derive(Clone)]
 struct Alma {
     carry: Carry,
     key: String,
@@ -2358,6 +2366,7 @@ impl Slots {
     }
 }
 
+#[derive(Clone)]
 struct Linreg {
     slots: Slots,
     carry: Carry,
@@ -2454,6 +2463,7 @@ fn tuple(values: &[f64]) -> Value {
     Value::tuple(vec![inner])
 }
 
+#[derive(Clone)]
 struct Macd {
     fast: Average,
     slow: Average,
@@ -2566,6 +2576,7 @@ fn seeded(a: &Seeded, v: &mut Seeded, k: f64, e: f64) -> f64 {
     d
 }
 
+#[derive(Clone)]
 struct Keltner {
     last_idx: i64,
     basis: Seeded,
@@ -2629,6 +2640,7 @@ fn kcw(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     }))
 }
 
+#[derive(Clone)]
 struct Stoch {
     last_idx: i64,
     prev: f64,
@@ -2678,6 +2690,7 @@ fn stoch(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     Ok(keep(c, r))
 }
 
+#[derive(Clone)]
 struct Cci {
     carry: Carry,
     mean: Window,
@@ -2732,6 +2745,7 @@ fn cci(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     Ok(Value::Num(result))
 }
 
+#[derive(Clone)]
 struct Mfi {
     prev: CarryRing,
     up: Window,
@@ -2881,6 +2895,7 @@ struct Direction {
 
 /// Each bar's state and the one before (a second call on the same bar
 /// starts again from `previous`).
+#[derive(Clone)]
 struct Stepped<T> {
     index: usize,
     previous: Option<T>,
@@ -2892,7 +2907,9 @@ fn stepped<T: Copy + 'static>(
     idx: usize,
     f: impl FnOnce(Option<T>) -> Result<T, RunError>,
 ) -> Result<T, RunError> {
-    let last = state.as_ref().and_then(|s| s.downcast_ref::<Stepped<T>>());
+    let last = state
+        .as_ref()
+        .and_then(|s| (**s).as_any().downcast_ref::<Stepped<T>>());
     let c = match last {
         Some(l) if l.index == idx => l.previous,
         Some(l) => Some(l.current),
@@ -3086,6 +3103,7 @@ fn supertrend(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     Ok(tuple(&[u.line, u.direction]))
 }
 
+#[derive(Clone)]
 struct Sar {
     last_idx: i64,
     prev: (f64, f64, f64, bool, f64),
@@ -3332,6 +3350,7 @@ fn median(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     }))
 }
 
+#[derive(Clone)]
 struct Percentrank {
     carry: Carry,
 }
@@ -3372,6 +3391,7 @@ fn percentrank(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     Ok(Value::Num(result))
 }
 
+#[derive(Clone)]
 struct Correlation {
     x: Window,
     y: Window,
@@ -3427,6 +3447,7 @@ fn correlation(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     Ok(Value::Num(cov / (vx * vy).sqrt()))
 }
 
+#[derive(Clone)]
 struct Cog {
     carry: Carry,
     sum: Window,
@@ -3500,6 +3521,7 @@ fn wpr(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     }))
 }
 
+#[derive(Clone)]
 struct Tsi {
     last_idx: i64,
     prev: TsiPart,
@@ -3827,6 +3849,7 @@ impl Synced {
     }
 }
 
+#[derive(Clone)]
 struct ModeWindow {
     w: Window,
     counts: Synced,
@@ -3879,6 +3902,7 @@ enum Undo {
 
 /// `xm`: the sorted window of a percentile site (the carried, backfilled
 /// history), with repeated calls in one execution accumulating (§4 T31).
+#[derive(Clone)]
 struct Percentile {
     arr: Vec<f64>,
     nan: usize,
@@ -4083,6 +4107,7 @@ fn percentile_nearest(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     percentile(call, false)
 }
 
+#[derive(Clone)]
 struct Cmo {
     prev: CarryRing,
     up: Window,
@@ -4312,6 +4337,7 @@ struct VwapPart {
     session: Option<(f64, f64, f64)>,
 }
 
+#[derive(Clone)]
 struct Vwap {
     last_idx: i64,
     prev: VwapPart,
@@ -4475,6 +4501,7 @@ impl BarRing {
 }
 
 /// `_x`: the ring of `ta.rci` with its values sorted (slot by slot).
+#[derive(Clone)]
 struct Rci {
     length: f64,
     ring: BarRing,
@@ -4609,7 +4636,11 @@ fn rci(call: &mut TaCall<'_>) -> Result<Value, RunError> {
     let l = call.idx;
     let c = call.value(0);
     let source = call.args.first();
-    let mut o = match call.state.take().and_then(|b| b.downcast::<Rci>().ok()) {
+    let mut o = match call
+        .state
+        .take()
+        .and_then(|b| b.into_any().downcast::<Rci>().ok())
+    {
         Some(o) if o.length == i => *o,
         _ => Rci::new(i, l, source)?,
     };

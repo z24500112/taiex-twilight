@@ -24,7 +24,34 @@ use crate::value::Value;
 
 /// A call site's state in its frame (`context.taState[key]`): made by the
 /// built-in on its first call.
-pub type TaState = Option<Box<dyn Any>>;
+pub type TaState = Option<Box<dyn Kept>>;
+
+/// What a built-in keeps from bar to bar. A copy is what a bar that is updated begins
+/// with again.
+pub trait Kept: Any {
+    fn copy(&self) -> Box<dyn Kept>;
+    fn as_any(&self) -> &dyn Any;
+    fn as_any_mut(&mut self) -> &mut dyn Any;
+    fn into_any(self: Box<Self>) -> Box<dyn Any>;
+}
+
+impl<T: Any + Clone> Kept for T {
+    fn copy(&self) -> Box<dyn Kept> {
+        Box::new(self.clone())
+    }
+
+    fn as_any(&self) -> &dyn Any {
+        self
+    }
+
+    fn as_any_mut(&mut self) -> &mut dyn Any {
+        self
+    }
+
+    fn into_any(self: Box<Self>) -> Box<dyn Any> {
+        self
+    }
+}
 
 /// A stateful built-in.
 pub type TaFn = fn(&mut TaCall<'_>) -> Result<Value, RunError>;
@@ -137,13 +164,17 @@ impl TaCall<'_> {
     }
 
     /// The site's state, made by `make` on the first call.
-    pub fn state<T: 'static>(&mut self, make: impl FnOnce() -> T) -> &mut T {
-        if self.state.as_ref().is_none_or(|s| !s.is::<T>()) {
+    pub fn state<T: Clone + 'static>(&mut self, make: impl FnOnce() -> T) -> &mut T {
+        if self
+            .state
+            .as_ref()
+            .is_none_or(|s| !(**s).as_any().is::<T>())
+        {
             *self.state = Some(Box::new(make()));
         }
         self.state
             .as_mut()
-            .and_then(|s| s.downcast_mut::<T>())
+            .and_then(|s| (**s).as_any_mut().downcast_mut::<T>())
             .expect("the state was just made")
     }
 }
