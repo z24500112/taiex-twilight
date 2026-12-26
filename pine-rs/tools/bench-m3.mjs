@@ -204,7 +204,8 @@ for (const length of list('--days', '0').map(Number)) for (const frame of deep ?
     // One run ahead: the code, the caches and the answers are warm.
     const all = []
     for (let i = 0; i <= runs; i++) {
-      const run = await engine.run(source, chart, m.at('1D'), {answer, timeout: 600_000})
+      // Another text every time: the Rust host keeps the program of the last one.
+      const run = await engine.run(`${source}// ${i}\n`, chart, m.at('1D'), {answer, timeout: 600_000})
       if (run.error) throw Error(`${name}: ${run.error}`)
       if (i) all.push(run)
       if (i) continue

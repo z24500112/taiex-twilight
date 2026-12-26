@@ -18,10 +18,27 @@ pub struct Limited;
 
 static USED: AtomicUsize = AtomicUsize::new(0);
 static LIMIT: AtomicUsize = AtomicUsize::new(2048 << 20);
+/// The bytes in use at which the run is stopped: the limit, and what was in use
+/// when it began and is not its own.
+static MOST: AtomicUsize = AtomicUsize::new(2048 << 20);
 
 /// Sets the limit, in megabytes.
 pub fn limit(megabytes: usize) {
     LIMIT.store(megabytes.saturating_mul(1 << 20), Ordering::Relaxed);
+    begin(used());
+}
+
+/// The bytes in use.
+pub fn used() -> usize {
+    USED.load(Ordering::Relaxed)
+}
+
+/// A run begins; `own`: what of the bytes in use it would have in a process of its
+/// own too. It may then use as many more as there.
+pub fn begin(own: usize) {
+    let before = used().saturating_sub(own);
+    let most = LIMIT.load(Ordering::Relaxed).saturating_add(before);
+    MOST.store(most, Ordering::Relaxed);
 }
 
 /// Counts `size` more bytes. One thread allocates (the first only waits for
@@ -29,7 +46,7 @@ pub fn limit(megabytes: usize) {
 /// every allocation would pay.
 fn grow(size: usize) {
     let used = USED.load(Ordering::Relaxed).saturating_add(size);
-    if used > LIMIT.load(Ordering::Relaxed) {
+    if used > MOST.load(Ordering::Relaxed) {
         stop();
     }
     USED.store(used, Ordering::Relaxed);

@@ -92,3 +92,41 @@ fn compile_errors_have_the_engine_text() {
         "Failed to transpile Pine Script version 6: Division by zero"
     );
 }
+
+/// `execute` of a script with a library, and the answer to its `library` read.
+fn execute_with_library(id: u64, library: &str) -> String {
+    let answer = serde_json::json!({"kind": "data", "id": id, "value": library}).to_string();
+    execute("//@version=6\nindicator(\"T\")\nimport U/Lib/1 as a\nplot(a.f(close), \"S\")\n")
+        + &answer
+        + "\n"
+}
+
+/// One process for stock after stock: the script is compiled once, a run starts
+/// anew, and the text of a library is compared.
+#[test]
+fn one_process_for_many_stocks() {
+    let counter = "//@version=6\nindicator(\"T\")\nvar n = 0\nvar q = array.new<float>()\nn += 1\nq.push(close)\nplot(n * 100 + q.size(), \"S\")\n";
+    let library =
+        |by: u32| format!("//@version=6\nlibrary(\"Lib\")\nexport f(float x) => x * {by}\n");
+    let input = [
+        execute(counter),
+        execute(counter),
+        execute_with_library(1, &library(2)),
+        execute_with_library(2, &library(2)),
+        execute_with_library(3, &library(3)),
+        execute(counter),
+    ]
+    .concat();
+    let messages = converse(&input, &["--timing"]);
+    let of = |kind: &str| -> Vec<&serde_json::Value> {
+        messages.iter().filter(|m| m["kind"] == kind).collect()
+    };
+    assert!(of("error").is_empty(), "{:?}", of("error"));
+    let last = |m: &serde_json::Value| m["value"]["series"][0]["points"][1]["value"].clone();
+    let values: Vec<_> = of("model").into_iter().map(last).collect();
+    assert_eq!(values, [202.0, 202.0, 204.0, 204.0, 306.0, 202.0]);
+    assert_eq!(of("read").len(), 3, "a library is asked for on every run");
+    let done = of("done");
+    assert_eq!(done.len(), 6);
+    assert!(done.iter().all(|d| d["reusable"] == true));
+}

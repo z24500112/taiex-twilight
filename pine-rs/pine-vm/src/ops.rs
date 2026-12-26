@@ -119,17 +119,7 @@ pub fn pine_compare(op: BinOp, a: &Value, b: &Value) -> bool {
         }
     }
     if let (Value::Num(x), Value::Num(y)) = (&left, &right) {
-        // Both are numbers and neither is NaN here.
-        let near = (x - y).abs() <= 1e-10;
-        return match op {
-            BinOp::Eq => near,
-            BinOp::Ne => (x - y).abs() > 1e-10,
-            BinOp::Gt => !near && x > y,
-            BinOp::Lt => !near && x < y,
-            BinOp::Ge => near || x > y,
-            BinOp::Le => near || x < y,
-            _ => unreachable!(),
-        };
+        return compare_numbers(op, *x, *y);
     }
     match op {
         BinOp::Eq => left.strict_eq(&right),
@@ -156,6 +146,53 @@ pub fn native_compare(op: BinOp, a: &Value, b: &Value) -> bool {
     }
 }
 
+/// What a comparison says of two values, `None` of an operator that is none.
+#[inline]
+pub fn holds(op: BinOp, a: &Value, b: &Value) -> Option<bool> {
+    match op {
+        BinOp::Eq | BinOp::Ne | BinOp::Lt | BinOp::Le | BinOp::Gt | BinOp::Ge => {
+            Some(match (a, b) {
+                (Value::Num(x), Value::Num(y)) => compare_numbers(op, *x, *y),
+                _ => pine_compare(op, a, b),
+            })
+        }
+        _ => None,
+    }
+}
+
+/// [`binary`] of two numbers.
+#[inline]
+pub fn numbers(op: BinOp, x: f64, y: f64) -> Value {
+    Value::Num(match op {
+        BinOp::Add => x + y,
+        BinOp::Sub => x - y,
+        BinOp::Mul => pine_num::pine_multiply(x, y),
+        BinOp::MulRaw => x * y,
+        BinOp::Div => x / y,
+        BinOp::Rem => x % y,
+        _ => return Value::Bool(compare_numbers(op, x, y)),
+    })
+}
+
+/// [`pine_compare`] of two numbers: NaN is no more or less than anything, nor
+/// unequal to it.
+#[inline]
+fn compare_numbers(op: BinOp, x: f64, y: f64) -> bool {
+    if x.is_nan() || y.is_nan() {
+        return false;
+    }
+    let near = (x - y).abs() <= 1e-10;
+    match op {
+        BinOp::Eq => near,
+        BinOp::Ne => (x - y).abs() > 1e-10,
+        BinOp::Gt => !near && x > y,
+        BinOp::Lt => !near && x < y,
+        BinOp::Ge => near || x > y,
+        BinOp::Le => near || x < y,
+        _ => unreachable!("not a relational operator: {op:?}"),
+    }
+}
+
 /// A binary operator on two evaluated operands. `Add` is the raw `+`; the
 /// string length check is the interpreter's (it needs the bar).
 pub fn binary(op: BinOp, a: &Value, b: &Value) -> Value {
@@ -178,6 +215,48 @@ pub fn unary(op: UnOp, a: &Value) -> Value {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The way of two numbers is the way of two values.
+    #[test]
+    fn numbers_as_values() {
+        const OPS: [BinOp; 12] = [
+            BinOp::Add,
+            BinOp::Sub,
+            BinOp::Mul,
+            BinOp::MulRaw,
+            BinOp::Div,
+            BinOp::Rem,
+            BinOp::Eq,
+            BinOp::Ne,
+            BinOp::Lt,
+            BinOp::Le,
+            BinOp::Gt,
+            BinOp::Ge,
+        ];
+        let inf = f64::INFINITY;
+        let of = [
+            0.0,
+            -0.0,
+            1.0,
+            -3.5,
+            1e-10,
+            1.0 + 1e-10,
+            0.1 + 0.2,
+            0.3,
+            1e200,
+            inf,
+            -inf,
+            f64::NAN,
+        ];
+        for op in OPS {
+            for x in of {
+                for y in of {
+                    let same = numbers(op, x, y).same_value(&binary(op, &n(x), &n(y)));
+                    assert!(same, "{x} {} {y}", op.name());
+                }
+            }
+        }
+    }
 
     fn n(x: f64) -> Value {
         Value::Num(x)

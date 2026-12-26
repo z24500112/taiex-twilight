@@ -8,7 +8,7 @@
 //! `m5-cases.txt`, `m5-forms-cases.txt` and `m5-forms-review-cases.txt` (strategies),
 //! `m6-cases.txt` (libraries, `indicator(timeframe=)`, footprints),
 //! `m7-cases.txt` (blocks with a value, first values, the past, the compiler's errors
-//! that TradingView has too) and
+//! that TradingView has too), `m8-cases.txt` (calls that take the value of another) and
 //! `m3-tv-cases.txt` (checked on TradingView) give what the JavaScript engine
 //! gave for them (`*.json`, written by `tools/pin-m3.mjs`), with the same
 //! reads, each made once, over the host's protocol; and again with every call
@@ -261,6 +261,8 @@ const REVIEW_STRATEGIES: &str = include_str!("m5-forms-review-cases.json");
 const LIBRARIES: &str = include_str!("m6-cases.json");
 /// Blocks with a value, first values, the past, the compiler's errors (M7).
 const BLOCKS: &str = include_str!("m7-cases.json");
+/// Calls that take the value of another or go where nothing needs them (M8).
+const CALLS: &str = include_str!("m8-cases.json");
 const TRADINGVIEW: &str = include_str!("m3-tv-cases.json");
 
 fn replay(cases: &str, args: &[&str]) {
@@ -380,6 +382,14 @@ fn and_with_libraries() {
 #[test]
 fn and_as_tradingview_has_it() {
     replay(BLOCKS, &[]);
+}
+
+/// M8: two calls in a slice that do the same or may not, `ta.*` whose values nothing
+/// needs, with every length.
+#[test]
+fn and_of_calls_that_do_the_same() {
+    replay(CALLS, &[]);
+    replay(CALLS, &["--keep-calls"]);
 }
 
 #[test]

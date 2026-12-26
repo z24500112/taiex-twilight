@@ -74,7 +74,7 @@ impl TaSeries<'_> {
                 if *offset == 0.0 {
                     store.get(r)
                 } else {
-                    store.get_with(r, &Value::NA)
+                    store.get_with(r, false)
                 }
             }
             TaSeries::Value(v) => {
@@ -88,8 +88,13 @@ impl TaSeries<'_> {
     }
 
     /// `L.from(x).get(0)`.
+    #[inline]
     pub fn current(&self) -> Value {
-        self.get(0.0)
+        match self {
+            TaSeries::Store { store, offset } if *offset == 0.0 => store.now(),
+            TaSeries::Value(v) => v.clone(),
+            _ => self.get(0.0),
+        }
     }
 }
 

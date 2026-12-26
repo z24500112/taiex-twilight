@@ -8,10 +8,11 @@
 //! run (`Series.data` grows by one element a bar through the carry,
 //! `PTS/PineTS.class.ts:1387-1410`). A read `x[k]` only ever needs the
 //! newest `k + 1` values and the number of values so far (an offset at or
-//! beyond it reads `beforeStart`), so a store keeps a ring of
-//! `history + 1` values and the count. `history` is the largest offset any
+//! beyond it reads `beforeStart`), so a store keeps the current value and a
+//! ring of the `history` before it. `history` is the largest offset any
 //! read of the slot uses: a literal, or 5000 for a dynamic offset
-//! (`$.stockHistoryOffset` refuses anything larger, §4 T18).
+//! (`$.stockHistoryOffset` refuses anything larger, §4 T18). Most have none:
+//! for them a bar's end changes nothing.
 
 use crate::value::Value;
 
@@ -22,21 +23,20 @@ pub const FULL_HISTORY: u32 = u32::MAX;
 
 #[derive(Debug, Clone)]
 pub struct Store {
+    /// The current value (`series.get(0)`).
+    current: Value,
+    /// The values before it, at most `history`: the newest ahead of `head`,
+    /// where the next one goes once there are as many as that.
+    past: Vec<Value>,
+    head: u32,
+    history: u32,
     /// The JavaScript slot exists (`$.let.x` is a `Series`): its declaration
     /// ran at least once. Before that, `$.get($.let.x, n)` is `undefined`
     /// and `$.set` does nothing.
     created: bool,
-    /// `Series.beforeStart`: NaN, or `false` once a v6 boolean was stored by
+    /// `Series.beforeStart` is `false`, not NaN: a v6 boolean was stored by
     /// `$.init`/`$.initVar` (`PTS/Context.class.ts:695-744`).
-    before_start: Value,
-    /// Values since creation (`Series.data.length`).
-    len: u64,
-    ring: Vec<Value>,
-    /// The ring index of the current value.
-    head: usize,
-    /// Every value is kept ([`FULL_HISTORY`]): the ring grows by one value
-    /// a bar.
-    full: bool,
+    before_false: bool,
 }
 
 /// A store's current value, to be put back.
@@ -49,77 +49,67 @@ pub struct Kept {
 impl Store {
     /// A store whose reads use offsets up to `history`.
     pub fn new(history: u32) -> Store {
-        let full = history == FULL_HISTORY;
         Store {
-            created: false,
-            before_start: Value::NA,
-            len: 0,
-            ring: vec![Value::Undef; if full { 1 } else { history as usize + 1 }],
+            current: Value::Undef,
+            past: Vec::new(),
             head: 0,
-            full,
+            history,
+            created: false,
+            before_false: false,
         }
     }
 
+    #[inline]
     pub fn created(&self) -> bool {
         self.created
     }
 
-    pub fn len(&self) -> u64 {
-        self.len
+    /// Whether the end of a bar changes it.
+    pub fn has_past(&self) -> bool {
+        self.history > 0
     }
 
-    pub fn is_empty(&self) -> bool {
-        self.len == 0
-    }
-
-    /// The current value (`series.get(0)`).
+    /// The current value (`series.get(0)`); `undefined` where there is no series.
+    #[inline]
     pub fn current(&self) -> &Value {
-        &self.ring[self.head]
+        &self.current
     }
 
+    #[cold]
     fn create(&mut self, value: Value) {
-        if self.full {
-            self.ring.truncate(1);
-        }
-        self.created = true;
-        self.len = 1;
+        self.past.clear();
         self.head = 0;
-        self.before_start = if matches!(value, Value::Bool(_)) {
-            Value::Bool(false)
-        } else {
-            Value::NA
-        };
-        self.ring[0] = value;
+        self.created = true;
+        self.before_false = matches!(value, Value::Bool(_));
+        self.current = value;
     }
 
     /// `$.init(slot, value)`: the first execution creates the series, later
     /// ones overwrite the current value; a boolean makes `beforeStart`
-    /// `false` for good.
-    pub fn init(&mut self, value: Value) {
+    /// `false` for good. Gives the value that is replaced.
+    #[inline]
+    pub fn init(&mut self, value: Value) -> Value {
         if !self.created {
             self.create(value);
-            return;
+            return Value::Undef;
         }
-        if matches!(value, Value::Bool(_)) {
-            self.before_start = Value::Bool(false);
-        }
-        self.ring[self.head] = value;
+        self.before_false |= matches!(value, Value::Bool(_));
+        std::mem::replace(&mut self.current, value)
     }
 
     /// `$.stockFunctionParameter(frame, k, source)`
     /// (`web/pine-execution-build.ts:140-145`): `$.init` of the source's
     /// current value, and a `beforeStart` of `false` copied from a source
     /// series that has one.
+    #[inline]
     pub fn bind(&mut self, value: Value, source_before_false: bool) {
         self.init(value);
-        if source_before_false {
-            self.before_start = Value::Bool(false);
-        }
+        self.before_false |= source_before_false;
     }
 
     /// `beforeStart === false` (a series a v6 boolean initialised).
     pub fn before_start_is_false(&self) -> bool {
-        matches!(self.before_start, Value::Bool(false))
+        self.before_false
     }
 
     /// `$.initVar(slot, value)`: only the first execution stores.
@@ -131,39 +121,36 @@ impl Store {
 
     /// `$.set(slot, value)`: overwrites the current value of an existing
     /// series (no rounding in v6).
+    #[inline]
     pub fn set(&mut self, value: Value) {
         if self.created {
-            self.ring[self.head] = value;
+            self.current = value;
         }
     }
 
     /// A scalar `$.param(value, n, 'pN')`: the first call pushes, later
     /// calls overwrite the last element (`PTS/Context.class.ts:825-850`).
+    #[inline]
     pub fn record(&mut self, value: Value) {
         if !self.created {
-            if self.full {
-                self.ring.truncate(1);
-            }
-            self.created = true;
-            self.len = 1;
+            self.past.clear();
             self.head = 0;
-            self.ring[0] = value;
-        } else {
-            self.ring[self.head] = value;
+            self.created = true;
         }
+        self.current = value;
     }
 
     /// No series at all, as before its declaration ran.
     fn destroy(&mut self) {
         self.created = false;
-        self.len = 0;
+        self.current = Value::Undef;
     }
 
     /// What [`Store::put_back`] needs (`_snapshotVarState`).
     pub fn keep(&self) -> Kept {
         Kept {
             created: self.created,
-            value: self.ring[self.head].clone(),
+            value: self.current.clone(),
         }
     }
 
@@ -173,63 +160,79 @@ impl Store {
         match kept {
             Some(kept) if kept.created => {
                 if !matches!(kept.value, Value::Undef) {
-                    self.ring[self.head] = kept.value.clone();
+                    self.current = kept.value.clone();
                 }
             }
             _ => self.destroy(),
         }
     }
 
+    /// The value of now, as a script reads it: `undefined` without a series, which
+    /// is what it holds then.
+    #[inline]
+    pub fn now(&self) -> Value {
+        self.current.clone()
+    }
+
     /// The value `offset` bars back (`Series.get`): an offset at or beyond
-    /// the values so far reads `before_start`, a negative one NaN. `offset`
-    /// is already an integer.
-    pub fn get_with(&self, offset: f64, before_start: &Value) -> Value {
+    /// the values so far reads `beforeStart` (`false` or NaN), a negative one
+    /// NaN. `offset` is already an integer.
+    #[inline]
+    pub fn get_with(&self, offset: f64, before_false: bool) -> Value {
+        if offset == 0.0 {
+            return self.now();
+        }
+        self.back(offset, before_false)
+    }
+
+    fn back(&self, offset: f64, before_false: bool) -> Value {
         if !self.created {
             return Value::Undef;
         }
         if offset < 0.0 {
             return Value::NA;
         }
-        if offset >= self.len as f64 {
-            return before_start.clone();
+        if offset > self.past.len() as f64 {
+            debug_assert!(
+                self.past.len() < self.history as usize,
+                "history analysis: offset {offset} beyond the {} kept",
+                self.history
+            );
+            return match before_false {
+                true => Value::Bool(false),
+                false => Value::NA,
+            };
         }
-        let k = offset as usize;
-        if self.full {
-            return self.ring[self.head - k].clone();
-        }
-        debug_assert!(
-            k < self.ring.len(),
-            "history analysis: offset {k} beyond the ring"
-        );
-        if k >= self.ring.len() {
-            return Value::NA;
-        }
-        let cap = self.ring.len();
-        self.ring[(self.head + cap - k) % cap].clone()
+        let (k, head) = (offset as usize, self.head as usize);
+        let i = if k > head {
+            self.past.len() + head - k
+        } else {
+            head - k
+        };
+        self.past[i].clone()
     }
 
+    #[inline]
     pub fn get(&self, offset: f64) -> Value {
-        self.get_with(offset, &self.before_start)
+        self.get_with(offset, self.before_false)
     }
 
     /// The carry at the end of a bar: a new element holding the current
-    /// value.
+    /// value. Only of a store that [has a past](Store::has_past).
+    #[inline]
     pub fn carry(&mut self) {
         if !self.created {
             return;
         }
-        self.len += 1;
-        if self.full {
-            let current = self.ring[self.head].clone();
-            self.ring.push(current);
+        let value = self.current.clone();
+        if self.past.len() < self.history as usize {
+            self.past.push(value);
+        } else {
+            self.past[self.head as usize] = value;
             self.head += 1;
-            return;
-        }
-        let cap = self.ring.len();
-        if cap > 1 {
-            let next = (self.head + 1) % cap;
-            self.ring[next] = self.ring[self.head].clone();
-            self.head = next;
+            if self.head == self.history {
+                self.head = 0;
+            }
         }
     }
 }
@@ -258,7 +261,26 @@ mod tests {
         assert_eq!(num(s.get(1.0)), 3.0);
         assert_eq!(num(s.get(2.0)), 2.0);
         assert!(num(s.get(-1.0)).is_nan());
-        assert_eq!(s.len(), 4);
+    }
+
+    /// As many values back as the ring keeps, whatever came before, and all of
+    /// them where it keeps every one.
+    #[test]
+    fn rings_of_every_size() {
+        for history in [1, 2, 3, 7, FULL_HISTORY] {
+            let mut s = Store::new(history);
+            for bar in 0..40 {
+                s.init(Value::Num(f64::from(bar)));
+                for k in 0..=history.min(30) {
+                    let back = num(s.get(f64::from(k)));
+                    match bar >= k as i32 {
+                        true => assert_eq!(back, f64::from(bar - k as i32)),
+                        false => assert!(back.is_nan()),
+                    }
+                }
+                s.carry();
+            }
+        }
     }
 
     #[test]

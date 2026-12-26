@@ -53,7 +53,7 @@ fn text(v: &Value) -> String {
 fn run_error(body: &str, n: usize) -> String {
     let program = compile(&source(body)).unwrap_or_else(|e| panic!("{e}"));
     let mut vm = Vm::new(&program, BarData::new(bars(n)));
-    vm.run().expect_err("an error").message
+    vm.run().expect_err("an error").message.clone()
 }
 
 /// The first set: windows (double-double sums, the compensated variance),

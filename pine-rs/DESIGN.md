@@ -1513,11 +1513,11 @@ catalogue in `pine-std`. Built-in implementations do not depend on sema.
 pub enum Value {
     Num(f64),          // int and float alike; na is Num(NaN)
     Bool(bool),
-    Str(JsStr),        // Rc<[u16]>-backed, UTF-16 semantics (length, substring, limits)
+    Str(JsStr),        // one pointer to the text and its UTF-16 length
     Undef,             // JavaScript undefined (a few escapes, §4 T7)
     Null,              // JavaScript null (resolved drawing arguments)
     Obj(ObjRef),       // Rc<RefCell<Object>>: UDT, array, map, matrix, label, line, …
-    Tuple(Rc<[Value]>),// a function's [[a, b]] / a request tuple
+    Tuple(Tuple),      // a function's [[a, b]] / a request tuple, one pointer
 }
 ```
 
@@ -1704,7 +1704,7 @@ place (`nz(i[1])`, `math.abs(i[1])`, `Expr::Record`) and hoisted ones
 `beforeStart` is computed at each read from the value just written
 (`typedSeries`). The built-in series read the host's bars directly.
 Typed rings (`F64Ring`, `BoolRing`) and the lazy carry of §2.5 are left
-for when profiling asks for them.
+for when profiling asks for them. Since M8 the layout is that of §2.12.1.
 
 ### 2.7 Built-in call sites and their state
 
@@ -1806,6 +1806,96 @@ design leaves room for it:
 | `barstate.isnew`, `isrealtime`, `isconfirmed` per tick; `fixnan`/`timeframe.change` commit on confirmed ticks | `Barstate.ts`, `pine-realtime-build.ts` | `BarContext { confirmed, live, tick }` passed to built-ins |
 | Same-bar recomputation of built-in states | §1.7 bar protocol | already the static rule (recompute from the committed part) |
 | `calc_on_every_tick`, strategies on ticks, `request.*` updates | `pine-realtime-build.ts:76-331` | out of scope |
+
+### 2.12 Speed (M8)
+
+The aim: the notification service runs one script on some 2,000 stocks, and a large rule took
+16.4 s a stock, most of it in the slices of its requests on 48,000 one-minute bars. Nothing here
+changes a value, an error text or the order of the reads: the executable of `62f2ad37`
+(`b6541db2cacc`) and this one are compared in `tools/README.md`.
+
+#### 2.12.1 Values, errors, stores
+
+- `Value` is two words and so is `Result<Value, RunError>` (a compile-time assertion): it
+  travels in registers. A text, a tuple and an error are one pointer each (`JsStr`, `Tuple`,
+  `RunError(Box<Failure>)`).
+- `Store`: the current value lies in the store, the `history` values before it in a ring that
+  grows to its size. It is `undefined` where there is no series, so a read of now asks nothing
+  else. Only stores with a past are carried at a bar's end (`Vm::carried`): a store without one is
+  read at 0 alone, and there the carry changed nothing.
+- The stores of the script and of every frame lie in one vector, those of a frame side by side
+  (`Frame`, `Place`); so do the states of `ta.*`. The callee of a call path is found in a table by
+  the number of the call (`Calls`), not by a hash.
+
+#### 2.12.2 The interpreter
+
+- The few arguments of a built-in lie on the machine's stack, those of a user function and of a
+  wide call on one of the VM's own (`few_args`, `push_args`: after an error it is as before).
+- `eval` handles the smallest expressions on the spot; what is common is in `eval_more`, each of
+  the rest in a function of its own, so that a step down the tree takes little stack.
+  `truth` gives a condition as a `bool`.
+- Two numbers go through `ops::numbers`; a test compares it with the way of two values for every
+  operator and every kind of number.
+- A field of an object of the very type is read by its place (the names are the same pointer);
+  the size and an element of an array that is no slice are read in place, all else by the built-in.
+- An input whose arguments are constants is asked once a run. A tuple nothing holds any more leaves
+  its memory to the next.
+- A loop's time limit (T57) is looked at with the clock as last read: when a loop begins, at every
+  sixty-fourth turn of whatever loop, and behind every loop. A loop that took longer and ends is
+  stopped as before; one that is left by a `return` may go on for up to 63 turns more than it did.
+
+#### 2.12.3 Calls that do the same (`pine-sema/src/same.rs`)
+
+Rules call the same average or the same state in several places, and a slice runs all of them on
+every bar. A later call takes the value of an earlier one (`Program::same`, `Vm::values`) where it
+is proved that both do the same on every bar. A call path is a state of its own (§1.6), and what a
+function gives follows from its state, its arguments, the outer variables it reads and the bar; so
+two paths of one function that are called once on every bar from the first, each time with the same
+arguments and outer variables, have the same state and give the same.
+
+The proof numbers the values (`Walk`): it follows the slice as it runs on a bar, into every function
+called on each, and gives an expression a number made of its operation and the numbers of its parts.
+A variable has the number of its last value; one written in a block gets a new number behind it.
+What is not proved is called as before:
+
+| Not merged | Why |
+|---|---|
+| in a branch, a loop, the right side of `and`/`or`, a branch of `?:`, the start of a `var`, behind a `return` in a block | not once on every bar |
+| an argument, an outer variable or a result that may be an object (`Objects`) | its content may change between the calls; a result would be shared |
+| a function that makes a request or asks for data, logs, reads an input or the strategy, draws random numbers, reads what all paths share (`ta.obv`) | more than its arguments decides, or something else sees it |
+
+An error of the earlier call ends the run before the later one is reached, so its text and place are
+the same. The later call has no frame; when it takes the value, the VM asserts that it is of this very
+bar. Only slices are treated so: the chart's run is short, and its frames are in the L2 trace.
+`--keep-calls` turns it off, so every comparison of the two ways (`fuzz-m3.mjs`) checks it.
+
+#### 2.12.4 Calls that cannot fail (`fallible.rs`, DESIGN-M3 §M8.5.3)
+
+A call kept for its errors alone goes where it is proved to have none. Added: `ta.percentrank`, the
+two `ta.percentile_*`, `mode`, `rci`, `cog`, `cmo`, `tsi`, `hma`, `alma`, `dmi`, `sar`, `pivothigh`,
+`pivotlow`, `valuewhen`, `supertrend`, for lengths known to be whole numbers from 1 to 5000, other
+numbers known, and the factor of `supertrend` above 0. Those that fail at all do so for other lengths
+and factors only; with any other the call stays.
+
+#### 2.12.5 Small expressions as one node (`pine-sema/src/short.rs`)
+
+The last step of the compiler writes a variable, a variable or a price a literal number of bars back,
+and an operation on two variables, prices or numbers as one node (`Expr::Now`, `Back`, `Price`,
+`Two`). No analysis comes behind it; `Options::short` leaves it out where a program is looked at
+(`--ir`, `__ir`, `pine_sema::readable`).
+
+#### 2.12.6 One process for many stocks
+
+The host keeps the program it compiled last. The next `execute` with the same text takes it, once the
+libraries, which are asked for as always, are the same too; what is compiled depends on nothing else
+(the settings of a run are refused, the options are those of the process: whoever adds settings adds
+them to what is compared). A program holds no object a run could change (`holds_no_object`), and
+everything of a run is made anew.
+
+`done` says whether the process may take another stock: `"reusable": true`, unless more than 512 MB
+are still in use. After an error, a time-out or the end of the process its host starts another, as
+before. The memory limit counts from what was in use when the run began, but for the program
+(`memory::begin`), as in a process of its own. `tools/reuse.mjs` compares the two ways.
 
 ---
 
@@ -2446,6 +2536,17 @@ skipped with a reason, and the skip count is reported per phase.
   before against that of now found four such (`README.md`).
 - Known differences between the engines: §4.17.
 
+### M8: speed
+
+- **Done (2026-12-26).** What was done and why it is safe: §2.12. In the order it was measured on a large rule
+  of a member (170 daily bars, 48,000 one-minute bars, by the coordinator): arguments without a `Vec`, small errors and
+  values, the stores and the ways of numbers, calls that do the same, calls that cannot fail, one process for
+  many stocks, small expressions as one node.
+- Verification: `pine-host/tests/m8-cases.txt`, `tools/grid-m8.mjs`, `tools/reuse.mjs`, the executable of before against
+  this one. Results in `tools/README.md`.
+- Left: one run for several requests on the same bars (DESIGN-M3 §M8.5.2); the bars from the website's host as columns
+  (`tools/columns.cjs`, which the host takes already).
+
 ### Phase 9: market scale
 
 - The user's rules that use no `request.*` on every stock and date of a
@@ -2868,7 +2969,8 @@ Rare forms the JavaScript engine is left with. Rust follows Pine's rule unless i
 | T273 | `c ? a : switch …`, `c ? a : if …` (CE10150 on TradingView) | A function called in place: no `var`, no past in it | As anywhere else |
 | T274 | `request.splits(…) - (request.earnings(…) - 1)` as an argument: which data set is asked for first (since M4) | The one in parentheses | As written; the values are the same |
 | T275 | `if strategy.closedtrades` (an int as a condition; not v6, TradingView refuses it) | Always holds | Holds above zero |
-| T276 | `b -= (5 - time[math.abs(n) % 6])[1]` two `switch` deep, `b` from a tuple of a function that gives the global `n` | `Undeclared identifier "n"` | Right |
+| T276 | An operation on `time[k]` with a computed `k`, as an argument: `nz(w[1], 5 - time[v % 6])`; `b -= (5 - time[math.abs(n) % 6])[1]` two `switch` deep, `b` from a tuple of a function that gives the global `n` | `Undeclared identifier "v"` (`time[v % 6]` alone and `5 - close[v % 6]` are right) | Right |
+| T277 | `ta.cog(x, n)` with a length between 0 and 1 | -1 | na |
 
 Rarities both engines take alike and not as Pine: of a parameter named `timenow`, `timenow[1]` is its value of now; what
 stands ahead of a loop with a request in its condition runs on the requested bars, with its `runtime.error()`s (T234);
@@ -2891,6 +2993,8 @@ and `mm_color` of `grid-m3`, `methods` of `grid-m4a`); each says so where it doe
    endless loop appending to a string reaches the 40960 limit in JavaScript
    (ropes) long before 500 ms; the Rust `JsStr` copies on every `+` and keeps
    its UTF-16 length so that the same loop also reaches the limit first.
+   Since M8 the clock is read when a loop begins, at every sixty-fourth turn and
+   behind the loop (§2.12.2).
 2. **The wall clock.** `timenow` and `pine-clock.ts`'s forecast read
    `Date.now()`. (`barstate.isconfirmed` does not in a static run: it is
    `!forming`, and the server removes forming bars, §1.2.) The host should

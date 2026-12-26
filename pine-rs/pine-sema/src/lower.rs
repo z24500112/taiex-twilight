@@ -500,11 +500,13 @@ impl Lowering {
             unseen: std::mem::take(&mut self.funcs.unseen),
             types: std::mem::take(&mut self.udts.infos),
             ta_states: self.ta_states,
+            main_calls: Default::default(),
             requests: std::mem::take(&mut self.requests),
             forming: None,
             nested_heikin_ashi: false,
             data: false,
             fixed_requests: false,
+            same: Vec::new(),
         })
     }
 

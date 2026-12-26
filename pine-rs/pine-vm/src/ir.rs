@@ -63,6 +63,8 @@ pub struct Program {
     /// Number of written user-function calls (`_fnN`): a call path is the
     /// caller's path and the call's number.
     pub calls: u32,
+    /// Those written in the script's body.
+    pub main_calls: Calls,
     /// The global variables that marked functions which could not be compiled,
     /// and that nothing calls, may read ([`Function::marked`]).
     pub unseen: Vec<SlotId>,
@@ -88,6 +90,44 @@ pub struct Program {
     /// `dynamic_requests = false`: a request's symbol and timeframe are those
     /// the chart gives it, wherever it is made (§M15).
     pub fixed_requests: bool,
+    /// Of a slice: the calls that do on every bar what an earlier one did
+    /// (`pine-sema/src/same.rs`).
+    pub same: Vec<SameCall>,
+}
+
+/// The numbers of the calls written in a body, from the lowest to behind the
+/// highest: a table of them needs no more places.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Calls {
+    pub first: u32,
+    pub end: u32,
+}
+
+impl Calls {
+    pub fn count(self) -> usize {
+        (self.end - self.first) as usize
+    }
+
+    pub fn add(&mut self, call: u32) {
+        *self = match self.count() {
+            0 => Calls {
+                first: call,
+                end: call + 1,
+            },
+            _ => Calls {
+                first: self.first.min(call),
+                end: self.end.max(call + 1),
+            },
+        };
+    }
+}
+
+/// A call path, as the numbers of its calls from the script's body on, that takes
+/// the value the call of `first` gave on the same bar.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SameCall {
+    pub path: Rc<[u32]>,
+    pub first: Rc<[u32]>,
 }
 
 /// One written `request.security()` call.
@@ -366,6 +406,8 @@ pub struct Function {
     /// The states of the stateful built-in sites of the body, one set per
     /// call path (`$$.id + "_taN"`).
     pub ta_states: u32,
+    /// The calls of user functions written in the body.
+    pub calls: Calls,
     /// Where it is declared (line, column; in a script with libraries which of
     /// the statements it is), and which of its compiled bodies it is
     /// (`name$typeN`).
@@ -883,6 +925,26 @@ pub enum Expr {
         /// One for each of its parameters, `undefined` for one left out.
         args: Vec<Expr>,
     },
+    /// The value a variable has now: `Read` at 0. This one and the three below are
+    /// made last (`pine-sema/src/short.rs`), of the commonest expressions, for the
+    /// VM to take in one step; nothing else sees them.
+    Now(Place),
+    /// `Read` a literal number of bars back.
+    Back {
+        place: Place,
+        back: u32,
+    },
+    /// `Series` a literal number of bars back.
+    Price {
+        series: BuiltinSeries,
+        back: u32,
+    },
+    /// `Binary` of two of the smallest.
+    Two {
+        op: BinOp,
+        left: Leaf,
+        right: Leaf,
+    },
     /// [`Expr::Request`] on the bars of another request, which does not need it: no
     /// request is made, the call gives its operand's value where that runs,
     /// else na. On a bar still forming the JavaScript engine refuses one it
@@ -893,6 +955,34 @@ pub enum Expr {
         timeframe: Box<Expr>,
         value: Box<Expr>,
     },
+}
+
+/// Where a slot's store is: the script's own, or of the running frame.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Place {
+    pub index: u32,
+    pub framed: bool,
+}
+
+impl Place {
+    pub fn of(slot: SlotId, info: &SlotInfo) -> Place {
+        Place {
+            index: if info.func.is_none() {
+                slot
+            } else {
+                info.index
+            },
+            framed: info.func.is_some(),
+        }
+    }
+}
+
+/// An operand of [`Expr::Two`].
+#[derive(Debug, Clone, Copy)]
+pub enum Leaf {
+    Now(Place),
+    Num(f64),
+    Price(BuiltinSeries, u32),
 }
 
 impl Program {
@@ -931,6 +1021,9 @@ impl Program {
         }
         let _ = writeln!(out, "main");
         self.dump_body(&self.main, 1, &mut out);
+        for s in &self.same {
+            let _ = writeln!(out, "call {:?} is {:?}", s.path, s.first);
+        }
         for (i, r) in self.requests.iter().enumerate() {
             let _ = writeln!(
                 out,
@@ -1210,6 +1303,10 @@ impl fmt::Display for ExprDump<'_> {
             ),
             Expr::BarState(s) => write!(f, "barstate.{}", s.name()),
             Expr::Leftover => f.write_str("undefined"),
+            // Only of a program that is not dumped ([`Expr::Now`]).
+            Expr::Now(_) | Expr::Back { .. } | Expr::Price { .. } | Expr::Two { .. } => {
+                write!(f, "{:?}", self.0)
+            }
             Expr::Env(i) => write!(f, "env{i}"),
             Expr::Unary { op, arg } => write!(f, "{}({})", op.name(), ExprDump(arg, p)),
             Expr::Binary { op, left, right } => write!(

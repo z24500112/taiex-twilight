@@ -4,7 +4,7 @@
 //! B; `pine-rs/DESIGN-M3.md` §M13). What they give is compared with the
 //! JavaScript engine in `pine-host/tests/m3a.rs` (`m3b-cases.txt`).
 
-use pine_sema::{compile, compile_with, Options};
+use pine_sema::{compile_with, readable as compile, Options};
 use pine_vm::ir::{Expr, Plan, Program, SliceKind, Step};
 
 fn source(body: &str) -> String {

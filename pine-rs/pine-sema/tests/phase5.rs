@@ -5,7 +5,7 @@
 //! bars (`pine-rs/tools/dump-transpiled.mjs <script> 4 --raw`, the bars of
 //! DESIGN.md §0.3). Each test names the trap of DESIGN.md §4 it pins.
 
-use pine_sema::{compile, CompileError};
+use pine_sema::{compile, readable, CompileError};
 use pine_vm::{Bar, BarData, Value, Vm};
 
 fn bars(n: usize) -> Vec<Bar> {
@@ -67,7 +67,7 @@ fn colours(plot: &[(String, String)]) -> Vec<&str> {
 fn run_error(body: &str, n: usize) -> String {
     let program = compile(&source(body)).unwrap_or_else(|e| panic!("{e}"));
     let mut vm = Vm::new(&program, BarData::new(bars(n)));
-    vm.run().expect_err("an error").message
+    vm.run().expect_err("an error").message.clone()
 }
 
 fn refused(body: &str) -> String {
@@ -302,7 +302,7 @@ fn enums() {
 /// trace had a `$argument_bar_index` the JavaScript engine has not).
 #[test]
 fn array_arguments_capture_nothing() {
-    let program = compile(&source(
+    let program = readable(&source(
         "var arr = array.new<float>(0)\nf(p) =>\n    arr.push(bar_index)\n    a = array.from(p, bar_index, 1e-7)\n    a.size()\nplot(f(close))",
     ))
     .unwrap_or_else(|e| panic!("{e}"));
@@ -325,7 +325,7 @@ fn a_history_in_the_and_of_an_argument() {
 /// fuzzer: the L2 trace had that frame variable).
 #[test]
 fn field_history_in_a_function_captures_the_object() {
-    let program = compile(&source(
+    let program = readable(&source(
         "type T\n    float x = 1.5\no = T.new(close)\nf(p) =>\n    p + (bar_index > 2 ? (o[1]).x : 0)\nplot(f(close))",
     ))
     .unwrap_or_else(|e| panic!("{e}"));
@@ -384,7 +384,7 @@ fn maps() {
 /// (here none: `?.get?.()`).
 #[test]
 fn arrays_as_arguments() {
-    let program = compile(&source(
+    let program = readable(&source(
         "f(array<float> a) =>\n    a.push(close)\n    a.size()\ng(b) =>\n    b.get(0) + array.get(b, 0)\nvar arr = array.new<float>(1, 5.0)\nn = f(arr)\nm = g(arr)\nplot(n + m, \"n\")",
     ))
     .unwrap_or_else(|e| panic!("{e}"));
@@ -442,7 +442,7 @@ fn array_statistics() {
 /// of a na `z` goes, with its error); a field assignment is an effect.
 #[test]
 fn dead_code_of_objects() {
-    let program = compile(&source(
+    let program = readable(&source(
         "type P\n    float x = 1.5\nP z = na\nq = P.new(close)\nunused1 = P.new(close * 2)\nunused2 = q.copy()\nunused3 = bar_index > 3 ? z.x : 0.0\nunused5 = z.x\nplot(close, \"c\")",
     ))
     .unwrap_or_else(|e| panic!("{e}"));

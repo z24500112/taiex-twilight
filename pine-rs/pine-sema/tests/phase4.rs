@@ -5,7 +5,7 @@
 //! (`pine-rs/tools/dump-transpiled.mjs <script> 6 --raw`, the bars of
 //! DESIGN.md §0.3). Each test names the trap of DESIGN.md §4 it pins.
 
-use pine_sema::{compile, CompileError};
+use pine_sema::{compile, readable, CompileError};
 use pine_vm::{Bar, BarData, Value, Vm};
 
 fn bars(n: usize) -> Vec<Bar> {
@@ -164,7 +164,7 @@ fn tuples_returned_from_branches() {
 /// alone (the variable it assigns is removed).
 #[test]
 fn dead_code_in_function_bodies() {
-    let program = compile(&source(
+    let program = readable(&source(
         "f(x) =>\n    var n = 0\n    n += 1\n    d = x * 2\n    x + 1\n\
          g(x) =>\n    var m = 1\n    m += math.min(m[5], 10 - bar_index[bar_index % 4])\n    x\n\
          plot(f(close) + g(open))",
@@ -209,7 +209,7 @@ fn a_dead_statement_keeps_its_offset_check() {
     );
     let program = compile(&source).unwrap();
     let mut vm = Vm::new(&program, BarData::new(bars(6)));
-    let err = vm.run().unwrap_err().message;
+    let err = vm.run().unwrap_err().message.clone();
     assert!(err.starts_with("RE10008 · Error on bar 0: "), "{err}");
 }
 
@@ -251,7 +251,7 @@ fn history_in_a_function_s_last_expression() {
 /// unknown call: the unused loop stays.
 #[test]
 fn plain_calls_in_for_headers() {
-    let program = compile(&source(
+    let program = readable(&source(
         "x = close * 1.0\nfor i = 0 to int(x) % 2\n    t = 1\nfor i = 0 to math.abs(x) % 2\n    t = 1\nplot(close)",
     ))
     .unwrap();

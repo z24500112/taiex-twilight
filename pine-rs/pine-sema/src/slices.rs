@@ -53,6 +53,7 @@ use crate::drawings::draws;
 use crate::fallible::{is_output, Facts};
 use crate::irwalk::{self, Renumber};
 use crate::lower::unsupported;
+use crate::same;
 use crate::walk;
 use crate::CompileError;
 
@@ -60,11 +61,15 @@ use crate::CompileError;
 #[derive(Debug, Clone, Copy)]
 pub struct Options {
     /// Leave out of a slice the calls that can neither fail nor be seen
-    /// (§M8.5.3); off to compare.
+    /// (§M8.5.3), and let one that does what another did take its value
+    /// (`same.rs`); off to compare.
     pub drop_calls: bool,
     /// Keep what the JavaScript engine compiles for each request too, to
     /// compare it with that (`RequestSite::slices`).
     pub keep_slices: bool,
+    /// Small expressions as one node each (`short.rs`); off to look at the
+    /// program.
+    pub short: bool,
 }
 
 impl Default for Options {
@@ -72,6 +77,7 @@ impl Default for Options {
         Options {
             drop_calls: true,
             keep_slices: false,
+            short: true,
         }
     }
 }
@@ -1220,6 +1226,7 @@ impl Compiler<'_> {
                 }
             }
         }
+        out.same.clear();
         let sites = std::mem::take(&mut out.sites);
         let mut mute = Mute(&sites);
         bodies(out, &mut |b| irwalk::renumber_body(b, &mut mute));
@@ -1244,6 +1251,10 @@ impl Compiler<'_> {
             }
         }
         compact(out);
+        out.same = match self.options.drop_calls {
+            true => same::calls(out, &self.program.requests),
+            false => Vec::new(),
+        };
     }
 
     /// A program that captures a value, with the functions it calls.
@@ -2748,6 +2759,7 @@ fn compact(p: &mut Program) {
             p.slots[*slot as usize].index = index as u32;
         }
     }
+    irwalk::note_calls(p);
 }
 
 /// The slots whose history the reads of the whole program size otherwise

@@ -45,7 +45,7 @@ use pine_request::{
     SymbolInfo,
 };
 use pine_vm::ir::Setting;
-use pine_vm::{Bar, BarData, SessionYear, Vm};
+use pine_vm::{Bar, BarData, Program, SessionYear, Vm};
 use serde_json::Value as JsonValue;
 
 mod memory;
@@ -98,6 +98,7 @@ fn run() {
             "--ir" => {
                 let path = args.next().expect("--ir <script.pine>");
                 let source = std::fs::read_to_string(&path).expect("script");
+                options.compile.short = false;
                 match pine_sema::compile_with(&source, options.compile, &pine_sema::NoLibraries) {
                     Ok(program) => {
                         print!("{}", program.dump());
@@ -123,12 +124,13 @@ fn run() {
         parsed: Cell::default(),
     };
     let mut session = Session::default();
+    let mut known = None;
     loop {
         let waiting = host.waiting.borrow_mut().pop_front();
         let Some(message) = waiting.or_else(|| host.receive()) else {
             break;
         };
-        handle(&message, &options, &mut session, &host);
+        handle(&message, &options, &mut session, &mut known, &host);
         host.flush();
     }
 }
@@ -356,7 +358,102 @@ struct Session {
     plots: Option<Json>,
 }
 
-fn handle(message: &JsonValue, options: &Options, session: &mut Session, host: &Host<'_>) {
+/// A library a script imports, and its text (`None`: the host has none).
+type Text = ((String, String, u64), Option<String>);
+
+/// The script compiled last, for the next stock it runs on: a program is the same
+/// for all of them, and nothing of a run stays in it.
+struct Compiled {
+    source: String,
+    /// The libraries, as the host was asked for them.
+    libraries: Vec<Text>,
+    program: Rc<Program>,
+    bytes: usize,
+}
+
+/// The libraries of one run, each asked for once.
+struct Libraries<'a, 'h> {
+    host: &'a Host<'h>,
+    texts: RefCell<Vec<Text>>,
+}
+
+impl pine_sema::Library for Libraries<'_, '_> {
+    fn source(&self, user: &str, name: &str, version: u64) -> Result<Option<String>, String> {
+        let key = (user.to_string(), name.to_string(), version);
+        if let Some((_, text)) = self.texts.borrow().iter().find(|(k, _)| *k == key) {
+            return Ok(text.clone());
+        }
+        let text = pine_sema::Library::source(self.host, user, name, version)?;
+        self.texts.borrow_mut().push((key, text.clone()));
+        Ok(text)
+    }
+}
+
+impl Compiled {
+    /// Whether the libraries are what they were; they are asked for in the order a
+    /// compilation asks.
+    fn same_libraries(&self, now: &Libraries<'_, '_>) -> bool {
+        self.libraries.iter().all(|((user, name, version), text)| {
+            pine_sema::Library::source(now, user, name, *version).as_ref() == Ok(text)
+        })
+    }
+}
+
+/// The program of a script: that of the run before where it is the same script.
+fn compiled(
+    source: &str,
+    options: &Options,
+    known: &mut Option<Compiled>,
+    host: &Host<'_>,
+) -> Result<Rc<Program>, pine_sema::CompileError> {
+    let libraries = Libraries {
+        host,
+        texts: RefCell::default(),
+    };
+    if let Some(k) = known.as_ref().filter(|k| k.source == source) {
+        memory::begin(k.bytes);
+        if k.same_libraries(&libraries) {
+            return Ok(Rc::clone(&k.program));
+        }
+    }
+    *known = None;
+    memory::begin(0);
+    let before = memory::used();
+    let program = Rc::new(pine_sema::compile_with(
+        source,
+        options.compile,
+        &libraries,
+    )?);
+    if pine_sema::holds_no_object(&program) {
+        *known = Some(Compiled {
+            source: source.to_string(),
+            libraries: libraries.texts.take(),
+            program: Rc::clone(&program),
+            bytes: memory::used().saturating_sub(before),
+        });
+    }
+    Ok(program)
+}
+
+/// More than this in use between two runs (objects that hold each other are never
+/// freed), and the next stock is better off in a new process.
+const MOST_LEFT: usize = 512 << 20;
+
+/// `{kind: 'done'}`, and whether the process may take another stock: it keeps the
+/// compiled script, and nothing of a run is left but memory.
+fn done() -> Json {
+    Json::obj()
+        .with("kind", "done")
+        .with("reusable", memory::used() < MOST_LEFT)
+}
+
+fn handle(
+    message: &JsonValue,
+    options: &Options,
+    session: &mut Session,
+    known: &mut Option<Compiled>,
+    host: &Host<'_>,
+) {
     let kind = message
         .get("kind")
         .and_then(JsonValue::as_str)
@@ -378,7 +475,9 @@ fn handle(message: &JsonValue, options: &Options, session: &mut Session, host: &
         "execute" => {
             // `screenerPlots.clear(); screenerAlerts.clear()`.
             *session = Session::default();
-            execute(message, options, session, host)
+            let failed = execute(message, options, session, known, host);
+            // The bars and the values of the run are gone by now.
+            host.send(&failed.unwrap_or_else(done))
         }
         // The compiled program, for the schedule check (DESIGN.md §3, L3).
         "__ir" => {
@@ -390,6 +489,7 @@ fn handle(message: &JsonValue, options: &Options, session: &mut Session, host: &
             // What the JavaScript engine compiles for the requests too.
             let compile = pine_sema::Options {
                 keep_slices: true,
+                short: false,
                 ..options.compile
             };
             let reply = match pine_sema::compile_with(source, compile, host) {
@@ -495,7 +595,15 @@ fn study_of_failed(source: &str, request: &JsonValue, host: &Host<'_>) -> Option
     study_bars(&study, market, bars.last()?, host).err()
 }
 
-fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: &Host<'_>) {
+/// Runs a script on a stock and says what it gives, but for the end: the error it ends
+/// with, `None` when it is done.
+fn execute(
+    message: &JsonValue,
+    options: &Options,
+    session: &mut Session,
+    known: &mut Option<Compiled>,
+    host: &Host<'_>,
+) -> Option<Json> {
     host.waited.take();
     host.parsed.take();
     let source = message
@@ -509,7 +617,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
     let request = message.get("request").cloned().unwrap_or(JsonValue::Null);
     let unsupported = |what: &str| error(&format!("{}{what}", pine_sema::UNSUPPORTED));
     if request.get("mode").and_then(JsonValue::as_str) != Some("static") {
-        return host.send(&unsupported("live mode"));
+        return Some(unsupported("live mode"));
     }
     for key in ["props", "inputs"] {
         if request
@@ -517,14 +625,14 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
             .and_then(JsonValue::as_object)
             .is_some_and(|o| !o.is_empty())
         {
-            return host.send(&unsupported(&format!("request.{key}")));
+            return Some(unsupported(&format!("request.{key}")));
         }
     }
     if request.get("historyState").and_then(JsonValue::as_str) == Some("backfill") {
-        return host.send(&unsupported("deferred history"));
+        return Some(unsupported("deferred history"));
     }
     let started = Instant::now();
-    let program = match pine_sema::compile_with(source, options.compile, host) {
+    let program = match compiled(source, options, known, host) {
         Ok(p) => p,
         // Errors of the transpilation come after the run's first `logs`,
         // as the worker sends them; type errors and refusals alone.
@@ -532,27 +640,28 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
             // The bars of a timeframe the script declares are read before that,
             // where the script alone (without a library) is right.
             if let Some(failed) = study_of_failed(source, &request, host) {
-                return host.send(&failed);
+                return Some(failed);
             }
             host.send(&logs(&[]));
-            return host.send(&error(&e.to_string()));
+            return Some(error(&e.to_string()));
         }
-        Err(e) => return host.send(&error(&e.to_string())),
+        Err(e) => return Some(error(&e.to_string())),
     };
     let compiled = started.elapsed();
+    let program = &*program;
     let read_started = Instant::now();
     let bars = match wire::bars(request.get("bars")) {
-        Ok(b) if b.is_forming() => return host.send(&unsupported("forming bars")),
+        Ok(b) if b.is_forming() => return Some(unsupported("forming bars")),
         Ok(b) => b.bars,
-        Err(what) => return host.send(&unsupported(&what)),
+        Err(what) => return Some(unsupported(&what)),
     };
     let chart_read = read_started.elapsed();
     if bars.is_empty() {
-        return host.send(&unsupported("a run without bars"));
+        return Some(unsupported("a run without bars"));
     }
     if program.nested_heikin_ashi {
         host.send(&logs(&[]));
-        return host.send(&error(pine_std::ticker::NESTED_HEIKIN_ASHI));
+        return Some(error(pine_std::ticker::NESTED_HEIKIN_ASHI));
     }
     let market = request.get("market").cloned().unwrap_or(JsonValue::Null);
     let chart_frame = market
@@ -571,7 +680,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         None => Rc::new(BarData::new(bars)),
         Some(s) => match study_bars(s, &market, &chart_bars[chart_bars.len() - 1], host) {
             Ok(b) => b,
-            Err(failed) => return host.send(&failed),
+            Err(failed) => return Some(failed),
         },
     };
     let chart = study.as_ref().map_or(chart_frame, |s| &s.timeframe);
@@ -607,11 +716,11 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         },
     );
     if !program.requests.is_empty() && hours == Some("extended") {
-        return host.send(&unsupported("request.security() on an extended session"));
+        return Some(unsupported("request.security() on an extended session"));
     }
-    let env = match requests.environment(&program, &info, chart, None) {
+    let env = match requests.environment(program, &info, chart, None) {
         Ok(env) => env,
-        Err(what) => return host.send(&unsupported(&what)),
+        Err(what) => return Some(unsupported(&what)),
     };
     // The L2 trace: every global variable that exists, after each bar
     // (then the frames, below).
@@ -655,7 +764,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         for frame in vm.frames() {
             let mut found = false;
             let function = &program.functions[frame.func as usize];
-            for (store, slot) in frame.stores.iter().zip(&function.slots) {
+            for (store, slot) in vm.frame_stores(frame).iter().zip(&function.slots) {
                 let info = &program.slots[*slot as usize];
                 let Some(name) = traced_frame_name(&info.name) else {
                     continue;
@@ -685,15 +794,15 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
         if program.calendar {
             let zone = pine_vm::calendar::zone(syminfo.timezone.as_deref().unwrap_or("UTC"));
             if !bars.set_zone(zone) {
-                return host.send(&unsupported("the calendar of this time zone"));
+                return Some(unsupported("the calendar of this time zone"));
             }
         }
         let bars = Rc::new(bars);
         let caller = match requests.chart(Rc::clone(&bars)) {
             Ok(caller) => caller,
-            Err(e) => return host.send(&error(&e.message)),
+            Err(e) => return Some(error(&e.message)),
         };
-        let mut vm = Vm::new(&program, bars).with_requests(&caller);
+        let mut vm = Vm::new(program, bars).with_requests(&caller);
         vm.state.syminfo = caller.quoted_as(syminfo);
         vm.state.env = env.clone();
         vm.state.clock = requests.clock();
@@ -718,14 +827,14 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
     let [secondary, inner, deepest] = requests.secondary_times();
     host.send(&logs(&state.logs));
     if let Err(e) = outcome {
-        return host.send(&error(&e.message));
+        return Some(error(&e.message));
     }
     if !program.declared {
         // No `indicator()`: no model (`declarationExecuted`), only `done`;
         // the host reports '腳本沒有輸出'.
         session.screener = Some(screener_view(&[], &state.alerts));
         session.plots = Some(context_plots(&state.plots));
-        return host.send(&Json::obj().with("kind", "done"));
+        return None;
     }
     let model_started = Instant::now();
     // A plot moved past the last bar (`placeFuturePlots`): the years of the
@@ -771,7 +880,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
     // The JavaScript engine runs the script again for these years.
     if more_years.get() {
         if let Err(e) = requests.objects_kept() {
-            return host.send(&error(&e.message));
+            return Some(error(&e.message));
         }
     }
     let mut model = built.model;
@@ -827,7 +936,7 @@ fn execute(message: &JsonValue, options: &Options, session: &mut Session, host: 
                 .with("model", modelled.as_micros() as f64),
         );
     }
-    host.send(&Json::obj().with("kind", "done"));
+    None
 }
 
 /// `calculationWindow().bars` (`web/src/pine-declaration.ts:52-82`): the
