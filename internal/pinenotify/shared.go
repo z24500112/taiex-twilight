@@ -1,12 +1,14 @@
 package pinenotify
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
 	"log"
 	"regexp"
+	"strings"
 	"sync"
 	"time"
 
@@ -54,9 +56,27 @@ type dataRead struct {
 	Sum  string `json:"sum"`
 }
 
-func answerSum(status int, body []byte) string {
+// AnswerSum tells one answer to a read from another. A page of minute candles
+// also says what time it is and how far the repair of missing minutes is:
+// neither is of the candles, whose own changes count.
+func AnswerSum(path string, status int, body []byte) string {
 	h := sha256.New()
 	h.Write([]byte{byte(status >> 8), byte(status)})
+	if strings.HasPrefix(path, "/realtime/candles/") {
+		// Go writes an object's keys in order: items, recovery, sample_note, server_time.
+		from := bytes.LastIndex(body, []byte(`,"recovery":`))
+		to := bytes.LastIndex(body, []byte(`,"sample_note":`))
+		if from >= 0 && to > from {
+			h.Write(body[:from])
+			body = body[to:]
+		}
+		if from = bytes.LastIndex(body, []byte(`,"server_time":"`)); from >= 0 {
+			if n := bytes.IndexByte(body[from+len(`,"server_time":"`):], '"'); n >= 0 {
+				h.Write(body[:from])
+				body = body[from+len(`,"server_time":"`)+n+1:]
+			}
+		}
+	}
 	h.Write(body)
 	return hex.EncodeToString(h.Sum(nil))
 }
@@ -74,7 +94,7 @@ func (r *recorded) reader(read pinescreen.Reader) pinescreen.Reader {
 	r.sums = map[string]string{}
 	return func(ctx context.Context, path string) (int, []byte) {
 		status, body := read(ctx, path)
-		sum := answerSum(status, body)
+		sum := AnswerSum(path, status, body)
 		r.mu.Lock()
 		defer r.mu.Unlock()
 		if before, ok := r.sums[path]; ok {
@@ -131,7 +151,7 @@ func (w *Worker) kept(ctx context.Context, key sharedKey, engine string, read pi
 		return out, false
 	}
 	for _, r := range reads {
-		if status, body := read(ctx, r.Path); ctx.Err() != nil || answerSum(status, body) != r.Sum {
+		if status, body := read(ctx, r.Path); ctx.Err() != nil || AnswerSum(r.Path, status, body) != r.Sum {
 			return out, false
 		}
 	}

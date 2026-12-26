@@ -32,8 +32,14 @@ func (r *textRunner) Run(ctx context.Context, job pinescreen.Job, read pinescree
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	r.runs = append(r.runs, job.Symbol)
-	if status, body := read(ctx, "/instruments/"+job.Symbol); status != 200 {
-		return pinescreen.Result{Error: string(body)}, nil
+	// What a script with minute candles is calculated from: every answer has
+	// to be the same to the next who asks.
+	for _, path := range []string{"/instruments/" + job.Symbol + "?date=" + job.Date, "/prices/" + job.Symbol + "?history=all&end=" + job.Date + "&volume_basis=twse_non_block",
+		"/pine-adjustments/TWSE%3A" + job.Symbol + "?mode=default&from=2026-12-14&end=" + job.Date, "/realtime/candles/" + job.Symbol + "?date=" + job.Date + "&interval=1&include_closing_auction=false",
+		"/realtime/candles/" + job.Symbol + "?date=" + job.Date + "&interval=5&include_closing_auction=false", "/realtime/candles/" + job.Symbol + "/date?date=2026-09-24&afterhours=false"} {
+		if status, body := read(ctx, path); status != 200 {
+			return pinescreen.Result{Error: path + "：" + string(body)}, nil
+		}
 	}
 	if r.fails[job.Symbol] {
 		return pinescreen.Result{Error: "第 3 行：除以零"}, nil
