@@ -5,6 +5,7 @@ import type { PineEventPoint } from './pine-events'
 import type { WatchPineSeries } from './pine-feed'
 import { scriptInputs, styleInputs, withStyleSettings } from './pine-style-settings'
 import { withLegendPricescale } from './pine-legend-args'
+import { canSuspend, UNSUPPORTED } from './pine-wasm'
 
 export type LibraryLookup = (author:string,name:string,version:number)=>Promise<string|null>
 export type PineEventSample = PineEventPoint
@@ -33,6 +34,9 @@ type KeptOwner = {parked:boolean; adopt:(handlers:ExecutionHandlers,instanceId:s
 // The last results of three scripts, for a quarter of an hour: requested
 // data the chart's bars do not show (a later import) is read again after it.
 const keptResultLimit = 3, keptResultTtl = 15*60_000, keptLogLimit = 10_000
+// The Rust engine's workers that keep the script they compiled for its next run.
+// A module's memory never shrinks, and a large script takes over 100 MB.
+const idleLimit = 3, idleTtl = 60_000, idleMemory = 150*1024*1024
 const barFields = ['time','open','high','low','close','volume','closeTime','forming'] as const
 /** Two FNV-1a hashes of every bar, with the count and the edges. */
 function barsKey(bars:ExecutionRequest['bars']) {
@@ -57,17 +61,43 @@ function workerSource() {
   return runtime
 }
 
+/** The engine that calculates a script: the Rust one (pine-rust-worker.ts), in
+ *  a browser that has what it needs, or the JavaScript one (pine-worker.ts). */
+export type PineEngineKind = 'rust'|'js'
+type RustFiles = {worker:Blob;module:Blob}
+const rustPatience = 5_000
+let rustFiles: RustFiles|undefined, rustAbsent = false, loadingRust: Promise<void>|undefined
+/** Its worker and module. A site that does not deliver them is not asked
+ *  again; after a failed read the next script asks. */
+function loadRust() {
+  if (rustFiles || rustAbsent || !wantsRust()) return Promise.resolve()
+  const load = async (path:string,type:string) => {
+    const r = await fetch(path,{credentials:'omit'})
+    if (r.status >= 500) throw Error('無法取得 Pine 執行引擎')
+    return r.ok && r.headers.get('content-type')?.includes(type) ? r.blob() : undefined
+  }
+  return loadingRust ??= Promise.all([load('/pine-rust-worker.js','javascript'),load('/pine-engine.wasm','wasm')])
+    .then(([worker,module]) => {if (worker && module) rustFiles = {worker,module}; else rustAbsent = true},() => {})
+    .finally(() => {loadingRust = undefined})
+}
+/** Whether this browser can run it, and the member has not turned it off. */
+function wantsRust() {
+  try { return canSuspend() && localStorage.getItem('pine-engine') !== 'js' } catch { return canSuspend() }
+}
+const engineNow = ():PineEngineKind => rustFiles && wantsRust() ? 'rust' : 'js'
+
 /** One opaque frame and terminable worker per compilation/execution. No account credentials
- * cross the bridge. Data callbacks, including nested library imports, run in the host. */
-function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>void) {
-  const iframe = document.createElement('iframe')
-  iframe.hidden = true
-  iframe.setAttribute('sandbox','allow-scripts')
-  iframe.title = 'Pine 執行環境'
-  const wire = new MessageChannel()
+ * cross the bridge. Data callbacks, including nested library imports, run in the host.
+ * What the Rust engine cannot run goes to the JavaScript engine, as it is by then. */
+function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>void, engine:PineEngineKind) {
+  let iframe!:HTMLIFrameElement, wire!:MessageChannel
   let alive = true, connected = false
   const queue: EventData[] = []
   const pending = new Map<number,(value:any,error?:string)=>void>()
+  // What the JavaScript engine is asked for in the place of the Rust one: the
+  // run, with what later messages changed of it, and the open questions.
+  let shown:EventData|undefined, running = false, memory = 0
+  const asked = new Map<number,EventData>()
   // The limit counts the script's own work. While the worker waits for the
   // host to answer a data request (candles, symbols, events, libraries) the
   // clock stops, as TradingView does not count loading its data against a
@@ -89,14 +119,46 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   function stop(message='Pine 執行已停止') {
     if (!alive) return
     alive = false; settleTimer()
-    wire.port1.postMessage({kind:'dispose'})
-    wire.port1.close(); wire.port2.close(); iframe.remove()
+    close()
     for (const settle of pending.values()) settle(null,message)
     pending.clear(); queue.length = 0
   }
   function fail(error:Error) {if (alive) {stop(error.message);onFailure(error)}}
+  function close() {
+    wire.port1.postMessage({kind:'dispose'})
+    wire.port1.close(); wire.port2.close(); iframe.remove()
+  }
+  function useJavaScript() {
+    if (!alive || engine === 'js') return
+    close(); settleTimer(); reads = 0
+    engine = 'js'
+    queue.splice(0,queue.length,...(shown?[shown]:[]),...asked.values())
+    shown = undefined
+    arm(); open()
+  }
+  /** Keeps what the run has become; false: the JavaScript engine is to go on with it. */
+  function follow(msg:EventData) {
+    if (msg.kind === 'execute') shown = msg
+    else if (shown && ['update','bars','range'].includes(msg.kind)) {
+      const request = {...shown.request}
+      if (msg.kind === 'update') {request.inputs = {...request.inputs,...msg.inputs}; request.props = {...request.props,...msg.props}}
+      if (msg.kind === 'bars') {request.bars = msg.bars; if (msg.reason === 'complete') request.historyState = 'complete'}
+      if (msg.kind === 'range') request.visibleRange = msg.range
+      shown = {...shown,request}
+      // Bar replay goes on from the calculation before.
+      return msg.kind !== 'bars' || msg.reason === 'complete'
+    }
+    return true
+  }
   function send(msg:EventData) {
     if (!alive) return
+    // The answer to a read the engine before asked for.
+    if (msg.kind === 'data') {
+      if (msg.id?.wire !== wire) return
+      msg = {...msg,id:msg.id.read}
+    }
+    if (['execute','update','bars','range'].includes(msg.kind)) running = true
+    if (engine === 'rust' && !follow(msg)) return useJavaScript()
     if (connected) wire.port1.postMessage(msg)
     else queue.push(msg)
     if (msg.kind === 'data') {reads = Math.max(0, reads-1); run()}
@@ -105,12 +167,16 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
     if (!alive) return Promise.reject<T>(Error('Pine 執行已停止'))
     const id = ++sequence
     return new Promise<T>((resolve,reject)=>{
-      pending.set(id,(value,error)=>error?reject(Error(error)):resolve(value))
+      pending.set(id,(value,error)=>{asked.delete(id);if(error)reject(Error(error));else resolve(value)})
+      asked.set(id,{...msg,id})
       send({...msg,id})
     })
   }
-  wire.port1.onmessage = ({data:message}) => {
+  function receive(message:EventData) {
     if (!alive) return
+    if (message.memory) memory = message.memory
+    if (engine === 'rust' && (message.kind === 'fatal' || message.kind === 'error' && String(message.message).startsWith(UNSUPPORTED) ||
+      message.kind === 'reply' && String(message.error??'').startsWith(UNSUPPORTED))) return useJavaScript()
     if (message.kind === 'connected') {
       connected = true
       for (const request of queue.splice(0)) send(request)
@@ -120,33 +186,64 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
       resolve?.(message.value,message.error)
     } else {
       if (['model','error','done','deferred'].includes(message.kind)) settleTimer()
-      if (message.kind === 'read') {reads++; pause()}
+      if (['error','done','deferred'].includes(message.kind)) running = false
+      if (message.kind === 'read') {reads++; pause(); message = {...message,id:{wire,read:message.id}}}
       onEvent(message)
     }
   }
-  iframe.onload = () => {
-    void workerSource().then(blob=>{
-      if (alive) iframe.contentWindow?.postMessage(blob,'*',[wire.port2])
-    }).catch(fail)
+  function open() {
+    const frame = iframe = document.createElement('iframe'), own = wire = new MessageChannel()
+    connected = false
+    frame.hidden = true
+    frame.setAttribute('sandbox','allow-scripts')
+    frame.title = 'Pine 執行環境'
+    own.port1.onmessage = ({data:message}) => {if (own === wire) receive(message)}
+    const start = (source:Blob) => {if (alive && own === wire) frame.contentWindow?.postMessage(source,'*',[own.port2])}
+    frame.onload = () => {
+      if (engine === 'js') {void workerSource().then(start).catch(fail); return}
+      queue.unshift({kind:'module',bytes:rustFiles!.module})
+      start(rustFiles!.worker)
+    }
+    frame.onerror=()=>fail(Error('無法載入 Pine 隔離環境'))
+    frame.src = '/pine-sandbox.html'
+    document.body.appendChild(frame)
   }
-  iframe.onerror=()=>fail(Error('無法載入 Pine 隔離環境'))
   arm()
-  iframe.src = '/pine-sandbox.html'
-  document.body.appendChild(iframe)
-  return {send,call,arm,stop}
+  open()
+  /** Whether it may take another run: the Rust engine, with nothing under way. */
+  function quiet() {
+    if (!alive || engine !== 'rust' || running || reads || pending.size) return false
+    settleTimer(); shown = undefined
+    return true
+  }
+  return {send,call,arm,stop,quiet,memory:()=>memory}
 }
 
 export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLookup, lookupSymbol?:(symbol:string)=>Promise<SymbolInfo>,
   footprints?:FootprintSource, seeds?:SeedLookup, seriesLookup?:ExecutionRequest['fetchSeries'], calendar?:(year:number)=>Promise<SessionDate[]>,
   getRequestLimit?:()=>PineRequestLimit, watchSeries?:WatchPineSeries, onLogs?:PineLogListener,
   getTheme?:()=>'dark'|'light'): ScriptingEngine & {terminate():void} {
-  const workers = new Set<ReturnType<typeof channel>>()
+  type Endpoint = ReturnType<typeof channel>
+  type Client = {handlers:ExecutionHandlers; fetchSeries?:ExecutionRequest['fetchSeries']; forecastAsOf?:()=>number
+    logInstance?:()=>string; tapLogs?:(logs:PineLog[],replace:boolean)=>void}
+  const workers = new Set<Endpoint>(), clients = new WeakMap<Endpoint,Client>()
+  // The Rust engine's workers of the scripts just stopped, with the program each
+  // has compiled: for the next stock, timeframe or application of the script.
+  const idle:{endpoint:Endpoint;source:string;timer:ReturnType<typeof setTimeout>}[] = []
   const keptResults:KeptResult[] = []
   let disposed = false
-  function spawn(handlers:ExecutionHandlers, fetchSeries?:ExecutionRequest['fetchSeries'], forecastAsOf?:()=>number, logInstance:string|(()=>string)='',
-    tapLogs?:(logs:PineLog[],replace:boolean)=>void) {
+  // Its files are there by the time a script is applied.
+  void loadRust()
+  function spawn(client:Client, engine:PineEngineKind, source:string) {
     if (disposed) throw Error('進階分析已關閉')
-    const endpoint = channel(message=>{
+    const kept = engine==='rust' ? idle.findIndex(entry=>entry.source===source) : -1
+    if (kept>=0) {
+      const [{endpoint,timer}] = idle.splice(kept,1)
+      clearTimeout(timer); clients.set(endpoint,client); endpoint.arm()
+      return endpoint
+    }
+    const endpoint:Endpoint = channel(message=>{
+      const {handlers,fetchSeries,forecastAsOf,logInstance,tapLogs} = clients.get(endpoint)!
       switch (message.kind) {
         case 'model':
           for(const level of message.value.priceLines??[])level.pineLevel=true
@@ -159,7 +256,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
           const logs = message.value as PineLog[]
           for(const {level,text} of logs)console[level](text)
           tapLogs?.(logs,message.replace===true)
-          onLogs?.(logs,message.replace===true,typeof logInstance==='function'?logInstance():logInstance)
+          onLogs?.(logs,message.replace===true,logInstance?.()??'')
           break
         }
         case 'error': handlers.onError?.(Error(message.message)); break
@@ -180,11 +277,22 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
           break
         }
       }
-    },error=>{workers.delete(endpoint); handlers.onError?.(error)})
+    },error=>{workers.delete(endpoint); clients.get(endpoint)!.handlers.onError?.(error)},engine)
+    clients.set(endpoint,client)
     workers.add(endpoint)
     return endpoint
   }
-  function close(worker:ReturnType<typeof channel>) {workers.delete(worker);worker.stop()}
+  function close(worker:Endpoint) {workers.delete(worker);worker.stop()}
+  /** Done with a worker: another run of the script may have it. */
+  function give(worker:Endpoint,source:string) {
+    if (disposed || !worker.quiet()) return close(worker)
+    clients.set(worker,{handlers:{onModel(){}}})
+    const drop = () => {const at=idle.findIndex(entry=>entry.endpoint===worker);if(at>=0){idle.splice(at,1);close(worker)}}
+    idle.push({endpoint:worker,source,timer:setTimeout(drop,idleTtl)})
+    // The last one stays whatever it takes: its program is the longest to compile.
+    const used = () => idle.reduce((sum,entry)=>sum+entry.endpoint.memory(),0)
+    while (idle.length>idleLimit || idle.length>1 && used()>idleMemory) {const [oldest]=idle.splice(0,1);clearTimeout(oldest.timer);close(oldest.endpoint)}
+  }
   return {
     language:'pine', capabilities:{streaming:true,visibleRange:true,inputs:true,props:true},
     async prepare(source,instanceId) {
@@ -195,7 +303,9 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         const version = detectVersion(source)
         if (version !== 6) throw Error('這份圖表腳本是 Pine v'+version+'。目前支援 Pine Script v6。')
       }
-      const worker = spawn({onModel(){}})
+      // On a slow line the script does not wait for it: the next one has it.
+      await Promise.race([loadRust(),new Promise(resolve=>setTimeout(resolve,rustPatience))])
+      const worker = spawn({handlers:{onModel(){}}},engineNow(),source)
       try {
         const prepared = await worker.call<PreparedScript>({kind:'prepare',source,instanceId})
         // Vela populates every property before applying a study. Selecting the
@@ -207,7 +317,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
           currency.defval=scriptCurrency
         }
         return {...prepared,token:{source,instanceId}}
-      } finally {close(worker)}
+      } finally {give(worker,source)}
     },
     execute(request,handlers): ExecutionSession {
       const {source} = request.prepared.token as {source:string,instanceId:string}
@@ -215,8 +325,12 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         ? keptResult(resultKey(source,request,request.inputs,request.props),barsKey(request.getBars?.()??request.bars)) : undefined
       return hit?replayKept(request,handlers,hit):calculate(request,handlers)
     },
-    terminate() {disposed=true; keptResults.length=0; for (const worker of workers) close(worker)}
+    terminate() {disposed=true; keptResults.length=0; for (const {timer} of idle.splice(0)) clearTimeout(timer); for (const worker of workers) close(worker)}
   }
+
+  // A live chart and bar replay go on from bar to bar, which the Rust engine
+  // does not do yet.
+  function engineOf(request:ExecutionRequest): PineEngineKind {return request.mode==='static'?engineNow():'js'}
 
   // The script's result on this chart, as calculated before: the chart, its
   // bars, the source, its inputs and properties and the request limit all
@@ -224,7 +338,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
   function resultKey(source:string,request:ExecutionRequest,inputs:ExecutionRequest['inputs'],props:ExecutionRequest['props']) {
     const {market}=request
     return JSON.stringify([source,scriptInputs(inputs)??{},props??{},market.symbol,market.timeframe,
-      market.chartStyle??null,market.session??null,getRequestLimit?.()??null,getTheme?.()??'dark'])
+      market.chartStyle??null,market.session??null,getRequestLimit?.()??null,getTheme?.()??'dark',engineOf(request)])
   }
   function keptResult(key:string,bars:string) {
     const now=Date.now()
@@ -312,7 +426,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         return overrides
       }
       const notifyBars = (reason?: PineBarChangeReason) => {
-        if (reason==='backfill')return
+        if (reason==='backfill'||released)return
         worker.arm()
         worker.send({kind:'bars',bars:getBars?.()??request.bars,reason})
       }
@@ -351,8 +465,9 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
           warnings=[]
           if(!parked)target.onDone?.()
         }}
-      const worker = spawn(styled,tracked?.fetch??seriesLookup??fetchSeries,()=>{readsClock=true;return initialCalculation},()=>logInstance,
-        (batch,replace)=>{logs=replace?batch.slice():logs.concat(batch)})
+      const worker = spawn({handlers:styled,fetchSeries:tracked?.fetch??seriesLookup??fetchSeries,
+        forecastAsOf:()=>{readsClock=true;return initialCalculation},logInstance:()=>logInstance,
+        tapLogs:(batch,replace)=>{logs=replace?batch.slice():logs.concat(batch)}},engineOf(request),source)
       // The stock page opens a chart by its local code (e.g. 2330). Pine
       // identifies that same chart by the exchange ID returned by the feed.
       const {market}=execution
@@ -363,24 +478,29 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       const session:ExecutionSession={
         stop:()=>{
           onLogs?.([],true,logInstance)
-          // Its result is kept: park the worker for the next application.
+          // Its result is kept: park the worker for the next application. The
+          // Rust engine has only the program to keep, for any run of the script.
+          if(worker.quiet()){released=true;tracked?.stop();give(worker,source);return}
           if(keptResults.some(entry=>entry.owner===owner)&&!released){parked=true;return}
           released=true;tracked?.stop();close(worker)
         },
         getContext:(select?:ContextSelect)=>{
+          // Its worker may have another run by now.
+          if(released)return Promise.reject<EngineContextSnapshot|null>(Error('Pine 執行已停止'))
           const answers=contexts,key=JSON.stringify(select??null)
           const answer=worker.call<EngineContextSnapshot|null>({kind:'context',select})
           answer.then(value=>{answers.set(key,structuredClone(value))},()=>{})
           return answer
         },
         update:(inputs,props)=>{
+          if(released)return
           styles=styleInputs(inputs);currentInputs=inputs;currentProps=props
           const own=JSON.stringify(scriptInputs(inputs)??{}), declared=JSON.stringify(props??{})
           if(own===ownInputs&&declared===ownProps){if(lastModel)target.onModel(dress(lastModel));return}
           ownInputs=own;ownProps=declared
           initialCalculation=Date.now();worker.arm();worker.send({kind:'update',inputs:scriptInputs(inputs),props:scriptProps(props)})
         },
-        setVisibleRange:range=>{if (prepared.reactsToViewport) {worker.arm();worker.send({kind:'range',range})}},
+        setVisibleRange:range=>{if (prepared.reactsToViewport&&!released) {worker.arm();worker.send({kind:'range',range})}},
         notifyBars,
       }
       return session

@@ -240,6 +240,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("PUT /api/v1/admin/margin-ratio-levels", s.admin(s.marginLevelsSave))
 	mux.HandleFunc("GET /api/v1/admin/pine-engine", s.admin(s.pineEngineGet))
 	mux.HandleFunc("PUT /api/v1/admin/pine-engine", s.admin(s.pineEngineSave))
+	mux.HandleFunc("GET /api/v1/admin/pine-chart-engine", s.admin(s.pineChartEngineGet))
+	mux.HandleFunc("PUT /api/v1/admin/pine-chart-engine", s.admin(s.pineChartEngineSave))
 	mux.HandleFunc("PUT /api/v1/admin/mail-settings", s.admin(s.mailSettingsSave))
 	mux.HandleFunc("POST /api/v1/admin/mail-settings/test", s.admin(s.mailSettingsTest))
 	mux.HandleFunc("POST /api/v1/auth/reset-password", s.resetPassword)
@@ -424,6 +426,11 @@ func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 	}
 	if r.Method != "GET" && r.Method != "HEAD" {
 		fail(w, 405, "不支援此操作")
+		return
+	}
+	if chartEngineFiles[r.URL.Path] && s.chartEngineOff(r.Context()) {
+		w.Header().Set("Cache-Control", "no-store")
+		http.NotFound(w, r)
 		return
 	}
 	path := filepath.Join(s.WebDir, filepath.FromSlash(strings.TrimPrefix(filepath.Clean("/"+r.URL.Path), "/")))

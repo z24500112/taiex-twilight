@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { relative, resolve } from 'node:path'
 import type { Plugin } from 'vite'
 import { assertPineRelease, coverageCSV, parityDirectory, parityKinds, taiwanPineReleaseScope } from './scripts/pine-coverage.mjs'
+import { assertBrowserEngine } from './scripts/pine-browser-engine.mjs'
 
 const webRoot = fileURLToPath(new URL('.', import.meta.url))
 const reportNames = [...parityKinds.map(kind=>['pine-'+kind+'-parity.json',kind]),['pine-drawing-limits.json','drawing-limits'],
@@ -810,6 +811,9 @@ export function pineSourceOffer(): Plugin {
         if (workspace?.type !== 'chunk') throw Error('缺少個股 Pine 圖表元件')
         const rendererHash = createHash('sha256').update(workspace.code).digest('hex')
         if (release) assertPineRelease(hash,rendererHash)
+        const engine = bundle['pine-engine.wasm'], worker = bundle['pine-rust-worker.js']
+        if (release && engine?.type === 'asset' && worker?.type === 'asset')
+          assertBrowserEngine({engine:engine.source,worker:worker.source,runtime:runtime.source},new URL('pine-browser-engine.json',parityDirectory))
         this.emitFile({ type: 'asset', fileName: 'pine-compatibility.txt', source: notes() })
         this.emitFile({ type: 'asset', fileName: 'pine-coverage.csv', source: coverageCSV(hash,{...scope,rendererHash}) })
         this.emitFile({ type: 'asset', fileName: 'pine-source.tgz', source: clientSources() })

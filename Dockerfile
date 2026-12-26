@@ -116,6 +116,7 @@ COPY reports/pine-taiwan-regular-minutes.json /reports/
 COPY testdata/pine-tv-taiwan-minute-reconciliation-20261202* testdata/pine-site-taiwan-minute-reconciliation-20261202* /testdata/
 COPY testdata/pine-official-taiwan-block-day-20261202.json.gz testdata/pine-site-taiwan-exchange-block-days-*.json.gz /testdata/
 COPY reports/pine-taiwan-minute-evidence.json /reports/
+COPY reports/pine-browser-engine.json /reports/
 COPY testdata/pine-tv-taiwan-script-names-20261202* testdata/pine-site-taiwan-script-name*-20261202*.json.gz /testdata/
 COPY reports/pine-taiwan-script-names.json /reports/
 COPY testdata/pine-tv-taiwan-table-cells-20261202* testdata/pine-site-taiwan-table-cells-20261202* /testdata/

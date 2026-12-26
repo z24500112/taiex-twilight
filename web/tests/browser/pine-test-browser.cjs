@@ -3,18 +3,30 @@ const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const { createServer } = require('node:http')
 const { readFile } = require('node:fs/promises')
-const { existsSync } = require('node:fs')
+const { appendFileSync, existsSync } = require('node:fs')
 const { createHash } = require('node:crypto')
 const path = require('node:path')
 
+// PINE_ENGINE=rust: the build's Rust engine (pine-rust-worker.js, pine-engine.wasm)
+// runs the scripts, in the place of the JavaScript one and against the same
+// recordings; what it says it cannot run goes to the JavaScript engine, as on the
+// stock page, and is counted; PINE_ENGINE_LOG names a file for the counts of many
+// replays (scripts/pine-replay-all.mjs).
+const rust = process.env.PINE_ENGINE === 'rust'
+
 async function withPineBrowser(dist, run) {
   const runtime = await readFile(path.join(dist, 'pine-runtime.js'))
+  const [rustWorker, module] = rust ? await Promise.all(['pine-rust-worker.js', 'pine-engine.wasm'].map(f => readFile(path.join(dist, f)))) : []
   const frame = await readFile(path.join(dist, 'pine-sandbox.html'))
   const server = createServer((req, res) => {
     if (req.url === '/pine-sandbox.html') {
       res.setHeader('Content-Type', 'text/html'); res.end(frame)
     } else if (req.url === '/pine-runtime.js') {
       res.setHeader('Content-Type', 'application/javascript'); res.end(runtime)
+    } else if (rust && req.url === '/pine-rust-worker.js') {
+      res.setHeader('Content-Type', 'application/javascript'); res.end(rustWorker)
+    } else if (rust && req.url === '/pine-engine.wasm') {
+      res.setHeader('Content-Type', 'application/wasm'); res.end(module)
     } else if (req.url === '/') {
       res.setHeader('Content-Type', 'text/html')
       res.setHeader('Content-Security-Policy', "default-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'")
@@ -43,7 +55,16 @@ async function withPineBrowser(dist, run) {
       }
     }
     await page.evaluate(async () => { window.pineWorkerSource = await (await fetch('/pine-runtime.js')).blob() })
+    if (rust) await page.evaluate(async () => {
+      const [source, module] = await Promise.all(['/pine-rust-worker.js', '/pine-engine.wasm'].map(async f => (await fetch(f)).blob()))
+      window.pineRust = {source, module, runs:0, refused:{}}
+    })
     await run(page, createHash('sha256').update(runtime).digest('hex'))
+    if (rust) {
+      const {runs, refused} = await page.evaluate(() => window.pineRust)
+      process.stderr.write('PINE_ENGINE=rust ' + JSON.stringify({runs, refused}) + '\n')
+      if (process.env.PINE_ENGINE_LOG) appendFileSync(process.env.PINE_ENGINE_LOG, JSON.stringify({script:path.basename(process.argv[1]), args:process.argv.slice(2).map(a => path.basename(a)), runs, refused}) + '\n')
+    }
   } finally {
     if (browser) await browser.close()
     await new Promise(resolve => server.close(resolve))
@@ -139,8 +160,10 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
       'Clocked replays need a delivery time on each sequential frame')
   }
   const clockPrelude=replayStartAt===undefined?undefined:replayClock
-  return page.evaluate(({source, bars, market, trades, plotTitles, feeds, events, mode, props, updates, captureDrawings,capturePolylines,
+  const execute = engine => page.evaluate(({engine, source, bars, market, trades, plotTitles, feeds, events, mode, props, updates, captureDrawings,capturePolylines,
     captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange,captureAlerts,timeoutMs}) => new Promise(resolve => {
+    const rustEngine = engine === 'rust' ? window.pineRust : undefined
+    if (rustEngine) rustEngine.runs++
     const iframe = document.createElement('iframe')
     iframe.sandbox = 'allow-scripts'
     iframe.src = '/pine-sandbox.html'
@@ -177,6 +200,14 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
     }
     const timeout = setTimeout(() => finish('timeout'), timeoutMs)
     channel.port1.onmessage = ({data:m}) => {
+      const said = m.kind === 'error' ? m.message : m.kind === 'reply' ? m.error : undefined
+      if (rustEngine && !settled && typeof said === 'string' && said.startsWith('not supported yet: ')) {
+        const why = said.slice(19).replace(/ at \d+:\d+$/, '')
+        rustEngine.refused[why] = (rustEngine.refused[why] ?? 0) + 1
+        settled = true; clearTimeout(timeout); send({kind:'dispose'}); channel.port1.close(); iframe.remove()
+        resolve('refused'); return
+      }
+      if (m.kind === 'connected' && rustEngine) send({kind:'module',bytes:rustEngine.module})
       if (m.kind === 'connected') send({kind:'prepare',source,id:1,instanceId:'corpus'})
       else if (m.kind === 'reply' && m.id === 1) {
         if (m.error) return finish(missing?'fixture-data':'diagnostic',m.error)
@@ -339,10 +370,13 @@ function executeChart(page, source, bars, market, trades = false, plotTitles = [
         else finish('model','',m.value.trades??[])
       } else if (m.kind === 'fatal' || m.kind === 'error') finish(missing?'fixture-data':'diagnostic',m.message)
     }
-    const worker=clockPrelude?new Blob([clockPrelude,window.pineWorkerSource],{type:'application/javascript'}):window.pineWorkerSource
+    const workerSource=rustEngine?.source ?? window.pineWorkerSource
+    const worker=clockPrelude?new Blob([clockPrelude,workerSource],{type:'application/javascript'}):workerSource
     iframe.onload = () => iframe.contentWindow.postMessage(worker, '*', [channel.port2])
     document.body.append(iframe)
-  }),{source,bars,market,trades,plotTitles,feeds,events,mode,props,updates,captureDrawings,capturePolylines,captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange,captureAlerts,timeoutMs})
+  }),{engine,source,bars,market,trades,plotTitles,feeds,events,mode,props,updates,captureDrawings,capturePolylines,captureTables,captureSeries,captureSeriesTitles,plotStyles,priceLevels,captureRendering,captureColors,captureInputs,captureReads,captureFrames,captureDrawingFrames,captureLogs,fullDiagnostic,queuedUpdates,replayStartAt,clockPrelude,requestLimit,libraries,calendars,initialInputs,inputUpdates,hostData,plotRange,captureAlerts,timeoutMs})
+  if (!rust) return execute('js')
+  return execute('rust').then(result => result === 'refused' ? execute('js') : result)
 }
 
 // Replays can run from the workspace or the downloadable client source.

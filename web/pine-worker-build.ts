@@ -1154,6 +1154,15 @@ export async function markersAddonBundle() {
   return result.outputFiles[0].contents
 }
 
+/** The stock page's worker with the Rust engine (src/pine-rust-worker.ts). Its
+ *  module, pine-engine.wasm, is built by pine-rs/tools/build-wasm.mjs: the file
+ *  PINE_ENGINE_WASM names. A site without it calculates with the engine above. */
+export async function rustWorkerBundle() {
+  const result = await build({entryPoints:[join(root,'src/pine-rust-worker.ts')], bundle:true,
+    format:'iife', platform:'browser', target:'es2022', minify:true, write:false, legalComments:'inline'})
+  return result.outputFiles[0].contents
+}
+
 /** Both servers deliver a self-contained worker. Its opaque origin cannot import chunks. */
 export function pineWorkerAssets(): Plugin {
   const files = new Map<string, string | Uint8Array>()
@@ -1161,6 +1170,10 @@ export function pineWorkerAssets(): Plugin {
   const prepare = async () => {
     files.set('pine-sandbox.html', frame)
     files.set('pine-runtime.js', await workerBundle())
+    if (process.env.PINE_ENGINE_WASM) {
+      files.set('pine-rust-worker.js', await rustWorkerBundle())
+      files.set('pine-engine.wasm', await readFile(process.env.PINE_ENGINE_WASM))
+    }
     files.set('pine-screen-host.cjs', await screenHostBundle())
     files.set('pine-markers-addon.js', await markersAddonBundle())
     for (const [name, pkg] of Object.entries(licenses))
@@ -1188,7 +1201,7 @@ export function pineWorkerAssets(): Plugin {
       server.middlewares.use(async (req,res,next) => {
         const path = req.url?.split('?')[0].slice(1) ?? ''
         if (!files.has(path)) return next()
-        res.setHeader('Content-Type',path.endsWith('.js')?'application/javascript':path.endsWith('.html')?'text/html':'text/plain')
+        res.setHeader('Content-Type',path.endsWith('.js')?'application/javascript':path.endsWith('.html')?'text/html':path.endsWith('.wasm')?'application/wasm':'text/plain')
         res.end(files.get(path))
       })
       server.watcher.on('change', async path => {

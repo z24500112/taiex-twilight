@@ -1,0 +1,43 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {mkdtempSync,rmSync,writeFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {assertBrowserEngine,browserEngineProblem} from '../scripts/pine-browser-engine.mjs'
+
+const hash = text => createHash('sha256').update(text).digest('hex')
+const files = {engine:'wasm',worker:'worker',runtime:'runtime'}
+const hashes = Object.fromEntries(Object.entries(files).map(([k,v]) => [k,hash(v)]))
+const run = (name,scripts,more={}) => ({name,scripts,corpus_sha256:hash(name),same:scripts,both_failed:0,fell_back:[],clock:[],different:[],...more})
+const names = ['1D, inputs changed and changed back','1D, last bar forming','60, last bar forming']
+const report = (more={},...rest) => ({engine_sha256:hashes.engine,worker_sha256:hashes.worker,runtime_sha256:hashes.runtime,chrome:'159',
+  runs:[run(names[0],1292,more),...(rest.length?rest:[run(names[1],1292),run(names[2],1292)])]})
+
+test('a release takes the Rust engine only as it was compared',() => {
+  const good = report({same:1275,both_failed:20,clock:['a','b'],fell_back:['c'],
+    different:[...Array(14)].map((_,i) => ({script:'v'+i,kind:'extra-variable'})).concat({script:'w',kind:'loop-limit'})})
+  assert.equal(browserEngineProblem(good,hashes),undefined)
+  for (const name of ['engine','worker','runtime'])
+    assert.match(browserEngineProblem(good,{...hashes,[name]:hash('another')}),new RegExp(name+'_sha256'))
+  assert.match(browserEngineProblem(report({},run(names[1],1292)),hashes),/缺少「60/)
+  assert.match(browserEngineProblem(report({scripts:900,same:900}),hashes),/只有 900/)
+  assert.match(browserEngineProblem(report({same:1291}),hashes),/對不起來/)
+  assert.match(browserEngineProblem(report({both_failed:600}),hashes),/都失敗/)
+  assert.match(browserEngineProblem(report({same:1291,different:[{script:'x.pine',kind:'unexpected'}]}),hashes),/x\.pine/)
+  assert.match(browserEngineProblem(report({same:1242,different:Array(50).fill({script:'x',kind:'extra-variable'})}),hashes),/太多/)
+  assert.match(browserEngineProblem(report({same:1272,clock:Array(20).fill('t')}),hashes),/讀取時刻/)
+  assert.match(browserEngineProblem(report({fell_back:Array(40).fill('y')}),hashes),/改用原本的引擎/)
+  assert.match(browserEngineProblem(report({corpus_sha256:''}),hashes),/不完整/)
+})
+
+test('without a report there is no release',() => {
+  const folder = mkdtempSync(join(tmpdir(),'pine-engine-'))
+  try {
+    const path = join(folder,'report.json')
+    assert.throws(() => assertBrowserEngine(files,path),/沒有對照報告/)
+    writeFileSync(path,JSON.stringify(report()))
+    assertBrowserEngine(files,path)
+    assert.throws(() => assertBrowserEngine({...files,engine:'changed'},path),/engine_sha256/)
+  } finally { rmSync(folder,{recursive:true}) }
+})

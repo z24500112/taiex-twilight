@@ -7,6 +7,7 @@ import PineCodeEditor from './PineCodeEditor'
 import { StrategyTester } from './PineStrategyTester'
 import { diagnosticLine } from '../pine-highlight'
 import { api, today } from '../api'
+import { shareReads } from '../pine-shared-read'
 import { createPineEngine, type PineLog, type PineRequestLimit } from '../pine-engine'
 import { createPineFeed } from '../pine-feed'
 import { indexSymbolInfo } from '../pine-index-symbols'
@@ -165,7 +166,7 @@ export default function PineWorkspace({ symbol, date, initialTimeframe, live = f
 
   useEffect(() => {
     const scope = new AbortController()
-    const feed = createPineFeed(date, api, scope.signal, issue => setError(issue.message), () => {
+    const feed = createPineFeed(date, shareReads(api), scope.signal, issue => setError(issue.message), () => {
       // Vela treats a supplied data window as a market reload. An empty window
       // re-reads the feed and re-executes all studies with their current inputs.
       void chart.current?.setMarket({data:[]}).catch(issue => { if (!scope.signal.aborted) setError(issue.message) })

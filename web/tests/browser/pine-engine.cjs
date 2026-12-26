@@ -1,5 +1,5 @@
-// 腳本通知引擎 (user, 2026-12-24) against TestSitePreview: an administrator
-// chooses the engine in 設定; the choice is kept, and a refusal says so.
+// 腳本通知引擎 (user, 2026-12-24) and 進階分析引擎 (2026-12-26) against
+// TestSitePreview: an administrator chooses the engine in 設定; the choice is kept, and a refusal says so.
 // Serve the fixture first: SITE_PREVIEW=1 PREVIEW_WEB_DIR=<vite build>
 // go test -run '^TestSitePreview$' ./internal/httpapi (127.0.0.1:8081), then
 // node tests/browser/pine-engine.cjs [screenshot dir]
@@ -16,7 +16,8 @@ const out = process.argv[2] || ''
   const page = await (await browser.newContext({viewport: {width: 1440, height: 1000}})).newPage()
   const errors = []
   page.on('pageerror', e => errors.push(e.message))
-  const panel = page.locator('section.pine-engine')
+  const card = title => page.locator('section.pine-engine', {has: page.getByRole('heading', {name: title, exact: true})})
+  const panel = card('腳本通知引擎'), chart = card('進階分析引擎')
   const shot = async name => { if (out) { fs.mkdirSync(out, {recursive: true}); await panel.screenshot({path: path.join(out, name + '.png')}) } }
   const kept = () => page.evaluate(async () => (await (await fetch('/api/v1/admin/pine-engine')).json()).engine)
   const choose = name => panel.getByRole('radio', {name}).check()
@@ -32,7 +33,7 @@ const out = process.argv[2] || ''
     await page.locator('.topbar').waitFor()
     await go('管理與設定', '設定')
     await panel.waitFor()
-    await page.waitForFunction(() => document.querySelector('.pine-engine input:checked')?.value === 'javascript')
+    await page.waitForFunction(() => document.querySelector('input[name="/admin/pine-engine"]:checked')?.value === 'javascript')
     assert.equal(await save.isDisabled(), true) // nothing to save
     await panel.getByText('目前使用').waitFor()
     await shot('first')
@@ -63,6 +64,26 @@ const out = process.argv[2] || ''
     await page.setViewportSize({width: 390, height: 800})
     assert.equal(await panel.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true, 'wider than a phone')
     await shot('phone')
+
+    // The stock page's own choice: Rust until it is changed, and the files a
+    // page needs for it are there only then.
+    const files = () => page.evaluate(async () => (await Promise.all(['/pine-engine.wasm', '/pine-rust-worker.js'].map(f => fetch(f)))).map(r => r.status))
+    assert.match(await chart.locator('label.selected').innerText(), /Rust 引擎\s*目前使用/)
+    const served = await files()
+    assert.equal(await chart.getByText('沒有附上 Rust 引擎').count(), served[0] === 200 ? 0 : 1)
+    await page.setViewportSize({width: 1440, height: 1000})
+    if (out) await chart.screenshot({path: path.join(out, 'chart.png')})
+    await chart.getByRole('radio', {name: /^原本的引擎/}).check()
+    await chart.getByRole('button', {name: '儲存設定'}).click()
+    await page.getByText('進階分析引擎已儲存，重新整理網頁後生效').waitFor()
+    assert.deepEqual(await files(), [404, 404])
+    await chart.getByRole('radio', {name: /^Rust 引擎/}).check()
+    await chart.getByRole('button', {name: '儲存設定'}).click()
+    await page.waitForFunction(async () => (await (await fetch('/api/v1/admin/pine-chart-engine')).json()).engine === 'rust')
+    assert.deepEqual(await files(), served)
+    await page.setViewportSize({width: 390, height: 800})
+    assert.equal(await chart.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true, 'wider than a phone')
+    if (out) await chart.screenshot({path: path.join(out, 'chart-phone.png')})
     assert.deepEqual(errors, [])
     console.log('pine-engine: ok')
   } finally { await browser.close() }

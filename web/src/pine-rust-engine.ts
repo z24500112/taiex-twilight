@@ -4,43 +4,13 @@
 // …", and the caller calculates that stock with the JavaScript engine.
 import {spawn} from 'node:child_process'
 import {EventEmitter} from 'node:events'
+import {columnsOf, decodeText, encodeText, type EngineBar} from './pine-wire.ts'
 
-// JSON has no NaN, infinity or negative zero: they travel as {"$num":"NaN"}.
-// An undefined element of an array, which JSON turns into null, is
-// {"$undef":true}.
-function toWire(this: unknown, _key: string, value: unknown) {
-  if (value === undefined) return Array.isArray(this) ? {$undef:true} : value
-  return typeof value !== 'number' || (Number.isFinite(value) && !Object.is(value,-0)) ? value
-    : {$num:Object.is(value,-0) ? '-0' : String(value)}
-}
-const marker = (value: any, key: string) => value !== null && typeof value === 'object' && !Array.isArray(value) &&
-  Object.keys(value).length === 1 && Object.hasOwn(value,key)
-function fromWire(_key: string, value: any) {
-  if (marker(value,'$num') && typeof value.$num === 'string') return Number(value.$num)
-  // A reviver returning undefined would leave a hole; the array puts it back.
-  if (Array.isArray(value)) for (let i = 0; i < value.length; i++) if (marker(value[i],'$undef') && value[i].$undef === true) value[i] = undefined
-  return value
-}
-export const encodeLine = (message: object) => JSON.stringify(message,toWire)+'\n'
-export const decodeLine = (line: string) => JSON.parse(line,fromWire)
-
-const barFields = ['time','closeTime','open','high','low','close','volume'] as const
-type EngineBar = {[K in typeof barFields[number]]?: number|null} & {forming?: boolean; syntheticIndex?: number|null}
-/** Bars as the engine reads them fastest (pine-rs/pine-host/src/wire.rs): a
- *  column of 64-bit floats for each field, in base64, a missing number as NaN.
- *  A price chart's bars have more to say, and go as they are. */
-export function barColumns(bars: readonly EngineBar[]): object {
-  const count = bars.length, columns = barFields.map(() => new Float64Array(count))
-  let forming: Uint8Array | undefined
-  for (let i = 0; i < count; i++) {
-    const bar = bars[i]
-    if (bar.syntheticIndex != null || bar.time == null || bar.closeTime == null) return bars
-    for (let k = 0; k < barFields.length; k++) columns[k][i] = bar[barFields[k]] ?? NaN
-    if (bar.forming) (forming ??= new Uint8Array(count))[i] = 1
-  }
-  const text = (array: Float64Array | Uint8Array) => Buffer.from(array.buffer,array.byteOffset,array.byteLength).toString('base64')
-  return {count,columns:Object.fromEntries(barFields.map((field,k) => [field,text(columns[k])])),...(forming ? {forming:text(forming)} : {})}
-}
+export const encodeLine = (message: object) => encodeText(message)+'\n'
+export const decodeLine = decodeText
+/** Bars as the engine reads them fastest (pine-wire.ts). */
+export const barColumns = (bars: readonly EngineBar[]) =>
+  columnsOf(bars,bytes => Buffer.from(bytes.buffer,bytes.byteOffset,bytes.byteLength).toString('base64'))
 
 /** The longest line of the engine's output read (below V8's string limit). */
 const maxLine = 400*1024*1024
