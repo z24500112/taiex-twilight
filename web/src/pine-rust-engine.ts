@@ -35,9 +35,15 @@ export type EngineWorker = {
   terminate(): unknown
 }
 
-/** Starts the engine for one stock. It gets no environment: a member's
- *  script is what it runs. */
-export function rustEngine(exe: string, args: string[] = []): EngineWorker {
+/** The engine's process. One whose `done` said `reusable` may take another
+ *  stock: it keeps the script it has compiled, and nothing else. */
+export type RustProcess = EngineWorker & {
+  /** Forgets the listeners of the stock before; false once it has ended. */
+  again(): boolean
+}
+
+/** Starts the engine. It gets no environment: a member's script is what it runs. */
+export function rustEngine(exe: string, args: string[] = []): RustProcess {
   const events = new EventEmitter()
   const child = spawn(exe,args,{stdio:['pipe','pipe','inherit'],windowsHide:true,env:{}})
   let closed = false
@@ -68,5 +74,29 @@ export function rustEngine(exe: string, args: string[] = []): EngineWorker {
     on: (event: string, listener: (value: any) => void) => events.on(event,listener),
     postMessage: message => { if (!closed && child.stdin.writable) child.stdin.write(encodeLine(message)) },
     terminate: () => { closed = true; child.kill() },
+    again: () => { events.removeAllListeners(); events.on('error',() => {}); return !closed },
+  }
+}
+
+/** The engine's process between one stock and the next: kept while it may be
+ *  used again, for `most` stocks. */
+export function rustEngines(exe: string, args: string[] = [], most = 100) {
+  let idle: {engine: RustProcess; used: number} | undefined
+  const uses = new WeakMap<RustProcess,number>()
+  return {
+    take(): RustProcess {
+      const kept = idle
+      idle = undefined
+      if (kept?.engine.again()) { uses.set(kept.engine,kept.used); return kept.engine }
+      const engine = rustEngine(exe,args)
+      uses.set(engine,0)
+      return engine
+    },
+    /** `clean`: the stock before is done, its questions are answered and the engine said it is reusable. */
+    give(engine: RustProcess, clean: boolean) {
+      const used = (uses.get(engine) ?? most)+1
+      if (!clean || used >= most || idle || !engine.again()) { engine.terminate(); return }
+      idle = {engine,used}
+    },
   }
 }
