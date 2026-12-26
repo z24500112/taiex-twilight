@@ -88,7 +88,7 @@ for (const block of readFileSync(file, 'utf8').split(/^=====\n/m)) {
     const [left, right] = (options.view ?? '').split(',').map(Number), visibleRange = options.view && {left: bars[left].time, right: bars.at(right).time}
     const mode = options.live ? 'live' : 'static', request = {mode, market: {...own.at(frame), chartStyle: options.style ?? 'candles'}, inputs, props, visibleRange, requestLimit: 40, chartTheme: 'dark', historyState: 'complete'}
     const last = options.live && 'model'
-    const heard = await step({kind: 'execute', source, instanceId: 'x', request: {...request, bars}}, {kind: 'execute', source, instanceId: 'x', request: {...request, now, bars: toColumns(bars)}}, last)
+    const heard = await step({kind: 'execute', source, instanceId: 'x', request: {...request, bars}}, {kind: 'execute', source, instanceId: 'x', request: {...request, ...options.replay && {replay: true}, now, bars: toColumns(bars)}}, last)
     if (heard.at(-1).kind === 'done') for (const select of contexts) await step({kind: 'context', id: 2, ...select && {select}})
     // The Rust engine hears of the bars from the last one it has. It does not go on
     // with a strategy.

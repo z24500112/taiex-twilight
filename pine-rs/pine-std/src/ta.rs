@@ -448,22 +448,30 @@ impl<T> Lasting for Stepped<T> {}
 // ---------------------------------------------------------------------------
 // The history of a window (`td`): values, NaN prefix counts and
 // double-double prefix sums from the first push (never rebased, §4 T32).
-// The bundle compacts old values away; every read stays within what it
-// keeps, so this keeps everything.
+// The oldest values are left out as the bundle leaves them out
+// (`compact`): 5,000 stay at least, and twice the longest window. A place
+// is counted from the first one there is.
 
 #[derive(Debug, Clone)]
 struct Hist {
     v: Trail<f64>,
+    /// Nothing of a window (`counts`), whose values are all finite.
     nan: Trail<i32>,
+    counts: bool,
     ph: Trail<f64>,
     pl: Trail<f64>,
     qh: Trail<f64>,
     ql: Trail<f64>,
     level: u8,
+    /// How many stay at least.
+    keep: f64,
+    /// The size of the bundle's buffer, which says when it leaves some out.
+    room: usize,
 }
 
 impl Lasting for Hist {
     fn take_over(&mut self, gone: &mut Hist) {
+        (self.keep, self.room) = (gone.keep, gone.room);
         self.v.take_over(&mut gone.v);
         self.nan.take_over(&mut gone.nan);
         self.ph.take_over(&mut gone.ph);
@@ -479,12 +487,54 @@ impl Hist {
         Hist {
             v: Trail::from(Vec::new()),
             nan: Trail::from(vec![0]),
+            counts: true,
             ph: sums(1),
             pl: sums(1),
             qh: sums(2),
             ql: sums(2),
             level,
+            keep: 5000.0,
+            room: 64,
         }
+    }
+
+    /// `keepFor`: a window of so many is asked for.
+    fn keep_for(&mut self, length: f64) {
+        if 2.0 * length > self.keep {
+            self.keep = 2.0 * length;
+        }
+    }
+
+    /// `compact`, ahead of a new bar's value.
+    fn compact(&mut self) {
+        let old = self.size() as f64 - self.keep;
+        if !(old > 0.0) || (self.size() as f64) < self.room as f64 * 0.75 {
+            return;
+        }
+        let old = old as usize;
+        self.v.leave_out(old);
+        if self.counts {
+            self.nan.leave_out(old);
+        }
+        if self.level >= 1 {
+            self.ph.leave_out(old);
+            self.pl.leave_out(old);
+        }
+        if self.level >= 2 {
+            self.qh.leave_out(old);
+            self.ql.leave_out(old);
+        }
+    }
+
+    /// How many there have been.
+    fn count(&self) -> usize {
+        self.v.base() + self.v.len()
+    }
+
+    /// The value of a place counted from the very first one.
+    fn of(&self, place: usize) -> f64 {
+        let place = place.checked_sub(self.v.base());
+        place.and_then(|i| self.v.get(i)).map_or(f64::NAN, |v| *v)
     }
 
     fn size(&self) -> usize {
@@ -497,10 +547,15 @@ impl Hist {
 
     fn push(&mut self, e: f64) {
         let r = self.v.len();
+        if r >= self.room {
+            self.room *= 2;
+        }
         self.v.push(e);
         let n = e.is_nan();
-        let nans = self.nan[r] + i32::from(n);
-        self.nan.push(nans);
+        if self.counts {
+            let nans = self.nan[r] + i32::from(n);
+            self.nan.push(nans);
+        }
         let i = if n { 0.0 } else { e };
         if self.level >= 1 {
             let s = self.ph[r];
@@ -512,7 +567,7 @@ impl Hist {
             self.pl.push(l - (c - a));
         }
         if self.level >= 2 {
-            let s = r as f64;
+            let s = (self.count() - 1) as f64;
             let a = s * i;
             let o = two_prod_lo(s, i, a);
             let l = self.qh[r];
@@ -527,7 +582,9 @@ impl Hist {
 
     fn truncate(&mut self, end: usize) {
         self.v.truncate(end);
-        self.nan.truncate(end + 1);
+        if self.counts {
+            self.nan.truncate(end + 1);
+        }
         if self.level >= 1 {
             self.ph.truncate(end + 1);
             self.pl.truncate(end + 1);
@@ -586,7 +643,7 @@ impl Hist {
     fn wsum(&self, e: f64) -> f64 {
         let (r, n) = self.diff(&self.qh, &self.ql, e);
         let (i, s) = self.diff(&self.ph, &self.pl, e);
-        let a = self.end() as f64 - e - 1.0;
+        let a = self.count() as f64 - e - 1.0;
         let o = a * i;
         let l = two_prod_lo(a, i, o) + a * s;
         let c = -o;
@@ -629,8 +686,11 @@ struct Window {
 
 impl Window {
     fn new(kind: WindowKind) -> Window {
+        // Of extremes nobody asks for a sum.
+        let mut h = Hist::new(u8::from(kind == WindowKind::Values));
+        (h.nan, h.counts) = (Trail::from(Vec::new()), false);
         Window {
-            h: Hist::new(1),
+            h,
             bars: Trail::from(Vec::new()),
             last_idx: -1,
             saved_end: 0,
@@ -647,7 +707,15 @@ impl Window {
         if !(n >= 1.0) {
             return false;
         }
+        self.h.keep_for(n);
         if idx as i64 != self.last_idx {
+            let before = self.h.v.base();
+            if self.last_idx >= 0 {
+                self.h.compact();
+            }
+            if self.kind == WindowKind::Extremes {
+                self.bars.leave_out(self.h.v.base() - before);
+            }
             self.saved_end = self.h.end();
             self.last_idx = idx as i64;
         } else {
@@ -675,7 +743,9 @@ impl Window {
             n
         };
         self.length = u;
-        self.sum = self.h.sum(u);
+        if self.kind == WindowKind::Values {
+            self.sum = self.h.sum(u);
+        }
         true
     }
 
@@ -768,6 +838,7 @@ impl Carry {
 
     fn visit(&mut self, e: usize, r: f64, n: Option<&TaSeries<'_>>) {
         let ef = e as f64;
+        self.h.keep_for(r + 1.0);
         if e as i64 != self.last_idx {
             self.new_bar = true;
             let keep = max2(5000.0, 2.0 * (r + 1.0));
@@ -781,6 +852,7 @@ impl Carry {
                     }
                 }
             } else {
+                self.h.compact();
                 let s = min2(ef - self.last_idx as f64 - 1.0, keep);
                 if self.h.size() > 0 {
                     let mut a = 0.0;
@@ -3889,11 +3961,12 @@ impl Synced {
 
     /// `sync(history, r)`: the newest `r` values.
     fn sync(&mut self, h: &Hist, r: usize) {
-        let i = h.end();
-        let s = i.saturating_sub(r);
+        // Places from the very first value on.
+        let i = h.count();
+        let s = i.saturating_sub(r).max(h.v.base());
         if s >= self.hi || i <= self.lo {
             while self.lo < self.hi {
-                let v = h.v[self.lo];
+                let v = h.of(self.lo);
                 self.lo += 1;
                 self.remove(v);
             }
@@ -3902,22 +3975,22 @@ impl Synced {
         }
         while self.hi > i {
             self.hi -= 1;
-            let v = h.v[self.hi];
+            let v = h.of(self.hi);
             self.remove(v);
         }
         while self.lo < s {
-            let v = h.v[self.lo];
+            let v = h.of(self.lo);
             self.lo += 1;
             self.remove(v);
         }
         while self.hi < i {
-            let v = h.v[self.hi];
+            let v = h.of(self.hi);
             self.hi += 1;
             self.add(v);
         }
         while self.lo > s {
             self.lo -= 1;
-            let v = h.v[self.lo];
+            let v = h.of(self.lo);
             self.add(v);
         }
     }
@@ -4093,6 +4166,10 @@ impl Percentile {
         self.carry.push(e, &Value::Num(a), n, i);
         if self.carry.new_bar {
             self.undo.clear();
+            if self.head > 1024 && self.head * 2 > self.held.len() {
+                self.held.drain(..self.head);
+                self.head = 0;
+            }
         } else if self.last_tick != Some(tick) {
             self.rollback();
         }
@@ -4808,5 +4885,62 @@ mod tests {
     #[test]
     fn no_more_than_eight_arguments() {
         assert!(DEFS.iter().all(|d| d.params.len() <= 8));
+    }
+
+    /// What a history leaves out no window reads, and every sum over one stays the same to
+    /// the last bit, also of a bar that is updated.
+    #[test]
+    fn a_history_leaves_old_values_out() {
+        let value = |i: usize| match i % 97 {
+            0 => f64::NAN,
+            _ => ((i * 7919) % 10_007) as f64 / 37.0,
+        };
+        for longest in [1.0, 300.0, 4_999.0] {
+            let (mut all, mut some) = (Hist::new(2), Hist::new(2));
+            let mut counts = [Synced::default(), Synced::default()];
+            let mut most = 0;
+            for i in 0..30_000 {
+                some.keep_for(longest);
+                some.compact();
+                counts.iter_mut().for_each(Synced::commit);
+                // Its first value, taken back, then its last.
+                for v in [f64::from(i as u32), value(i)] {
+                    let mut again = some.clone();
+                    let before = (all.end(), some.end());
+                    all.push(v);
+                    some.push(v);
+                    if v.to_bits() != value(i).to_bits() {
+                        all.truncate(before.0);
+                        again.take_over(&mut some);
+                        some = again;
+                        assert_eq!(some.end(), before.1);
+                    }
+                }
+                most = most.max(some.size());
+                if i as f64 >= longest && i % 13 == 0 {
+                    for n in [1.0, longest] {
+                        let of = |h: &Hist| {
+                            let sums = [h.sum(n), h.wsum(n), h.nas(n), h.at(n - 1.0)];
+                            sums.map(f64::to_bits)
+                        };
+                        assert_eq!(of(&all), of(&some), "{n} at {i}");
+                    }
+                }
+                let r = longest as usize;
+                counts[0].sync(&all, r);
+                counts[1].sync(&some, r);
+                if i % 1_000 == 999 {
+                    let [a, b] = &counts;
+                    assert_eq!(a.counts.mode().to_bits(), b.counts.mode().to_bits());
+                    assert!(all
+                        .view(longest)
+                        .iter()
+                        .map(|v| v.to_bits())
+                        .eq(some.view(longest).iter().map(|v| v.to_bits())));
+                }
+            }
+            assert_eq!(all.end(), 30_000);
+            assert!(most <= 12_289, "{longest}: {most}");
+        }
     }
 }

@@ -24,9 +24,14 @@ pub struct Contents<'p> {
 #[derive(Debug)]
 enum Inside {
     Items(Vec<Value>),
+    /// Of a slice: the array its elements are in, and how many it has.
+    View(Value, usize),
     Entries(Vec<Option<(Value, Value)>>),
     Rows(Vec<Vec<Value>>),
-    Fields { values: Vec<Value>, own: Vec<bool> },
+    Fields {
+        values: Vec<Value>,
+        own: Vec<bool>,
+    },
 }
 
 impl<'p> Contents<'p> {
@@ -60,13 +65,10 @@ impl<'p> Contents<'p> {
             return Ok(());
         }
         let inside = match &*object.borrow() {
-            // Its elements are another array's, and so is what is put back.
-            Object::Array(a) if a.is_view() => {
-                return Err(RunError::new(
-                    "not supported yet: a slice in a var with calc_on_order_fills = true",
-                ))
-            }
-            Object::Array(a) => Inside::Items(a.items.clone()),
+            Object::Array(a) => match a.parent() {
+                Some(parent) => Inside::View(Value::Obj(parent), a.len()),
+                None => Inside::Items(a.items.clone()),
+            },
             Object::Map(m) => Inside::Entries(m.entries.clone()),
             Object::Matrix(m) => Inside::Rows(m.rows.clone()),
             // A point is no object of the script's types, nor is a footprint.
@@ -80,6 +82,7 @@ impl<'p> Contents<'p> {
         };
         let parts: Vec<Value> = match &inside {
             Inside::Items(items) => items.clone(),
+            Inside::View(parent, _) => vec![parent.clone()],
             Inside::Entries(entries) => entries.iter().flatten().map(|e| e.1.clone()).collect(),
             Inside::Rows(rows) => rows.concat(),
             Inside::Fields { values, .. } => values.clone(),
@@ -101,6 +104,7 @@ impl<'p> Contents<'p> {
         for (object, inside) in &self.seen {
             match (&mut *object.borrow_mut(), inside) {
                 (Object::Array(a), Inside::Items(items)) => a.items.clone_from(items),
+                (Object::Array(a), Inside::View(_, len)) => a.set_view_len(*len),
                 (Object::Map(m), Inside::Entries(entries)) => m.entries.clone_from(entries),
                 (Object::Matrix(m), Inside::Rows(rows)) => m.rows.clone_from(rows),
                 (Object::Udt(o), Inside::Fields { values, own }) => {

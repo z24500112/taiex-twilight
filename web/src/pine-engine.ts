@@ -17,7 +17,9 @@ export type PineLog = {level:'log'|'warn'|'error';text:string}
 /** A script's new Pine Logs: `replace` when they start a new calculation of
  *  that script (instance), which TradingView's Pine Logs then show alone. */
 export type PineLogListener = (logs:PineLog[], replace:boolean, instance:string)=>void
-export type PineBarChangeReason = Parameters<ExecutionSession['notifyBars']>[0] | 'secondary'
+/** `stockReplay`, `stockReset`: bar replay has begun or moved its start, and has ended
+ *  (web/pine-vela-replay-build.ts). Both calculate afresh. */
+export type PineBarChangeReason = Parameters<ExecutionSession['notifyBars']>[0] | 'secondary' | 'stockReplay' | 'stockReset'
 type EventData = {kind:string; [key:string]:any}
 // The script's own calculation time. A multi-timeframe script on a stock with
 // minute candles from March 2026 (about 50,000 one-minute bars, the history
@@ -25,6 +27,8 @@ type EventData = {kind:string; [key:string]:any}
 const executionLimit = 120_000
 // Behind a result the chart shows already, of a script that comes to an end.
 const patientLimit = 3*executionLimit
+/** Vela's request, of a session that starts while the chart is replayed (web/pine-vela-replay-build.ts). */
+type ReplayedRequest = ExecutionRequest & {stockReplay?:boolean}
 type KeptModel = Parameters<ExecutionHandlers['onModel']>[0]
 type KeptWarning = Parameters<NonNullable<ExecutionHandlers['onWarning']>>[0]
 type KeptResult = {key:string; bars:string; model:KeptModel; warnings:KeptWarning[]; logs:PineLog[]
@@ -68,6 +72,10 @@ function workerSource() {
 export type PineEngineKind = 'rust'|'js'
 type RustFiles = {worker:Blob;module:Blob}
 type Bars = ExecutionRequest['bars']
+/** The messages an engine calculates for. */
+const calculates = (msg:EventData) => ['execute','update','bars','range'].includes(msg.kind)
+/** The bars as they are now, the last one a copy: the chart changes that one in place. */
+const barsOf = (bars:Bars):Bars => bars.map((bar,i) => i === bars.length-1 ? {...bar} : bar)
 /** Every bar as it is now: the chart changes some in place. */
 const barsAsTheyAre = (bars:Bars) => {
   const values = new Float64Array(bars.length*barFields.length)
@@ -109,17 +117,23 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   let alive = true, connected = false
   const queue: EventData[] = []
   const pending = new Map<number,(value:any,error?:string)=>void>()
-  // What the JavaScript engine is asked for in the place of the Rust one: the
-  // run, with what later messages changed of it, and the open questions.
-  let shown:EventData|undefined, running = false, memory = 0
-  // The bars of the run, on a chart that does not go on by itself (bar replay); whether
-  // the engine can go on from them (`anew`: it ended with an error); those that came
-  // while it calculated.
-  let ran:Float64Array|undefined, goesOn:boolean|'anew' = false, next:EventData|undefined
-  // The run ahead of the bars under way, and these: the JavaScript engine begins with that
-  // run where it takes over, and goes on with them as it would have. What it says of the
-  // first the page has heard: `behind` it come the bars.
-  let step:{run:EventData;bars:EventData}|undefined, behind:EventData|undefined
+  // The Rust engine is given one calculation at a time. `run`: the last one, a message
+  // `execute` with all of its settings and bars; `busy`: it has not come to its end;
+  // `before`: the one it goes on from. `wanted`: what the messages since have made of it,
+  // and whether that is to be calculated from the first bar on (`anew`).
+  let run:EventData|undefined, before:EventData|undefined, busy = false, memory = 0
+  let wanted:{run:EventData;anew:boolean}|undefined
+  // The bars of the run, on a chart that does not go on by itself (bar replay), and
+  // whether the engine can go on from them (`anew`: it ended with an error).
+  let ran:Float64Array|undefined, goesOn:boolean|'anew' = false
+  // What is asked about the chart ahead of the calculation that is wanted.
+  const held:EventData[] = []
+  // The JavaScript engine in its place begins with the run ahead of the bars under way
+  // and goes on with them as it would have. What it says of the first the page has heard:
+  // `behind` it come the bars.
+  let behind:EventData|undefined
+  // It takes messages while it calculates: `mixed`, which of them a result is of nobody knows.
+  let running = false, mixed = false, last:Bars|undefined
   const asked = new Map<number,EventData>()
   // The limit counts the script's own work. While the worker waits for the
   // host to answer a data request (candles, symbols, events, libraries) the
@@ -127,7 +141,7 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   // script: a multi-timeframe script reads its minute candles one request
   // after another, and the first run on a page fetches them over the network.
   let sequence = 0, timer:ReturnType<typeof setTimeout>|undefined, budget:number|undefined, started = 0, reads = 0
-  function run() {
+  function tick() {
     if (budget === undefined || reads || timer) return
     started = Date.now()
     timer = setTimeout(()=>fail(Error('Pine 執行逾時，已停止該腳本')),budget)
@@ -137,7 +151,7 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
     clearTimeout(timer); timer = undefined
     budget = Math.max(0, budget-(Date.now()-started))
   }
-  function arm() {if (budget === undefined) {budget = limit; run()}}
+  function arm() {if (budget === undefined) {budget = limit; tick()}}
   function settleTimer() {clearTimeout(timer);timer=undefined;budget=undefined}
   function stop(message='Pine 執行已停止') {
     if (!alive) return
@@ -154,61 +168,87 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   function useJavaScript() {
     if (!alive || engine === 'js') return
     if (refusal.takesOver()) return stop()
-    close(); settleTimer(); reads = 0
+    close(); connected = false; settleTimer(); reads = 0
     engine = 'js'
-    behind = step?.bars
-    queue.splice(0,queue.length,...(step?[step.run]:shown?[shown]:[]),...asked.values())
-    shown = next = step = undefined
+    const first = wanted?.anew ? wanted.run : before ?? run, now = (wanted ?? {run}).run
+    behind = first && first !== now ? {kind:'bars',bars:now!.request.bars} : undefined
+    run = before = wanted = undefined; busy = false; held.length = 0
+    queue.length = 0
+    if (first) calculate(first)
+    queue.push(...asked.values())
     arm(); open()
     refusal.onRefused()
   }
-  /** What the Rust engine is told of a message, with what the run has become kept for the
-   *  JavaScript engine; `undefined`: this one is to go on with it. */
-  function follow(msg:EventData) {
-    if (msg.kind === 'execute') shown = {...msg,request:{...msg.request,bars:msg.request.bars.slice()}}
-    else if (shown && ['update','bars','range'].includes(msg.kind) && !msg.tail) {
-      const run = shown, request = {...shown.request}
-      if (msg.kind === 'update') {request.inputs = {...request.inputs,...msg.inputs}; request.props = {...request.props,...msg.props}}
-      if (msg.kind === 'bars') {request.bars = msg.bars.slice(); if (msg.reason === 'complete') request.historyState = 'complete'}
-      if (msg.kind === 'range') request.visibleRange = msg.range
-      shown = {...shown,request}
-      if (msg.kind === 'bars' && msg.reason !== 'complete') {
-        // Bar replay goes on from the calculation before, where it has only more bars. Its
-        // start and its end calculate afresh (`stockReset` of web/pine-vela-build.ts).
-        const afresh = msg.reason === 'stockReset'
-        if (!afresh) step = {run,bars:msg}
-        if (!goesOn && !afresh) return
-        const more = goesOn === true && !afresh && goOnFrom(ran!,msg.bars), from = msg.bars[ran!.length/barFields.length-1]?.time
-        ran = barsAsTheyAre(msg.bars)
-        return more ? {kind:'bars',tail:true,bars:msg.bars.filter((bar:Bars[number]) => bar.time >= from)} : shown
-      }
+  function post(msg:EventData) {
+    if (connected) wire.port1.postMessage(msg)
+    else queue.push(msg)
+  }
+  /** Gives the JavaScript engine what it calculates for. */
+  function calculate(msg:EventData) {
+    if (running) mixed = true
+    running = true
+    // New settings have all of the limit, whatever is under way took of it.
+    if (msg.kind !== 'bars') settleTimer()
+    arm()
+    last = msg.kind === 'execute' ? msg.request.bars : msg.kind === 'bars' ? msg.bars : last
+    post(msg)
+  }
+  /** What the run becomes with a message. */
+  function want(msg:EventData) {
+    if (msg.kind === 'execute') {wanted = {run:{...msg,request:{...msg.request,bars:barsOf(msg.request.bars)}},anew:true}; return}
+    const from = wanted?.run ?? run
+    if (!from) return
+    const request = {...from.request}
+    let anew = wanted?.anew === true || msg.kind !== 'bars'
+    if (msg.kind === 'update') {request.inputs = {...request.inputs,...msg.inputs}; request.props = {...request.props,...msg.props}}
+    else if (msg.kind === 'range') request.visibleRange = msg.range
+    else {
+      request.bars = barsOf(msg.bars)
+      if (msg.reason === 'complete') request.historyState = 'complete'
+      if (msg.replay !== undefined) request.replay = msg.replay
+      anew ||= msg.reason === 'complete' || msg.reason === 'stockReset' || request.historyState === 'backfill'
     }
-    if (shown && ['execute','update','bars'].includes(msg.kind) && shown.request.mode === 'static') ran = barsAsTheyAre(shown.request.bars)
-    return msg
+    wanted = {run:{...from,request},anew}
+  }
+  /** Has the Rust engine calculate what is wanted, once it is done with the run before. */
+  function goOn() {
+    if (busy || !wanted) return
+    let next = wanted.run, told = next
+    before = undefined
+    if (!wanted.anew) {
+      // Bar replay goes on from the calculation before, where it has only more bars; an
+      // engine that does not go on leaves the script to the JavaScript one. A chart nobody
+      // replays is not kept to go on from, for the memory that takes: from here on it is.
+      if (!goesOn && run!.request.replay) return useJavaScript()
+      const bars:Bars = next.request.bars
+      if (goesOn === true && goOnFrom(ran!,bars)) {
+        const from = bars[ran!.length/barFields.length-1].time
+        told = {kind:'bars',tail:true,bars:bars.filter(bar => bar.time >= from)}
+      } else if (!next.request.replay) told = next = {...next,request:{...next.request,replay:true}}
+      before = run
+    }
+    run = next; wanted = undefined
+    ran = next.request.mode === 'static' ? barsAsTheyAre(next.request.bars) : undefined
+    busy = true; arm(); post(told)
+    for (const msg of held.splice(0)) post(msg)
   }
   function send(msg:EventData) {
     if (!alive) return
     // The answer to a read the engine before asked for.
     if (msg.kind === 'data') {
       if (msg.id?.wire !== wire) return
-      msg = {...msg,id:msg.id.read}
-    }
-    if (behind && msg.kind === 'bars') {behind = msg; return}
-    if (engine === 'rust') {
-      // It hears of them when it is done with those before.
-      if (msg.kind === 'bars' && !msg.tail && msg.reason !== 'complete' && running) {
-        next = next?.reason === 'stockReset' ? {...msg,reason:next.reason} : msg
-        return
-      }
-      if (msg.kind === 'execute' || msg.kind === 'update') next = undefined
-      const told = follow(msg)
-      if (!told) return useJavaScript()
-      msg = told
-    }
-    if (['execute','update','bars','range'].includes(msg.kind)) running = true
-    if (connected) wire.port1.postMessage(msg)
-    else queue.push(msg)
-    if (msg.kind === 'data') {reads = Math.max(0, reads-1); run()}
+      post({...msg,id:msg.id.read})
+      reads = Math.max(0, reads-1); tick()
+    } else if (engine === 'js') {
+      if (behind && msg.kind === 'bars') behind = behind.reason && behind.reason !== 'secondary' && msg.reason !== 'complete' ? {...msg,reason:behind.reason} : msg
+      else if (calculates(msg)) calculate(msg)
+      else post(msg)
+    } else if (msg.tail) {
+      // The next bars of a live chart, which waits for the end of those before (relay).
+      busy = true; arm(); post(msg)
+    } else if (calculates(msg)) {want(msg); goOn()}
+    else if (wanted) held.push(msg)
+    else post(msg)
   }
   function call<T>(msg:EventData) {
     if (!alive) return Promise.reject<T>(Error('Pine 執行已停止'))
@@ -225,30 +265,36 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
     if (engine === 'rust' && (message.kind === 'fatal' || message.kind === 'error' && String(message.message).startsWith(UNSUPPORTED) ||
       message.kind === 'reply' && String(message.error??'').startsWith(UNSUPPORTED))) return useJavaScript()
     if (behind && !['connected','read','reply','fatal'].includes(message.kind)) {
-      if (message.kind === 'done' || message.kind === 'error') {const bars = behind; behind = undefined; settleTimer(); arm(); send(bars)}
+      if (message.kind === 'done' || message.kind === 'error') {const bars = behind; behind = undefined; running = false; settleTimer(); arm(); send(bars)}
       return
     }
     if (message.kind === 'connected') {
       connected = true
-      for (const request of queue.splice(0)) send(request)
+      for (const msg of queue.splice(0)) post(msg)
     } else if (message.kind === 'fatal') fail(Error(message.message))
     else if (message.kind === 'reply') {
       const resolve = pending.get(message.id); pending.delete(message.id)
       resolve?.(message.value,message.error)
     } else {
-      if (['model','error','done','deferred'].includes(message.kind)) settleTimer()
-      if (['error','done','deferred'].includes(message.kind)) {
-        running = false; step = undefined
+      const ends = ['error','done','deferred'].includes(message.kind)
+      if (engine === 'js') {
+        if (ends || message.kind === 'model') settleTimer()
+        if (ends) running = false
+      } else if (ends) {
+        settleTimer(); busy = false; before = undefined
         goesOn = message.kind === 'error' ? 'anew' : message.goesOn === true
       }
       if (message.kind === 'read') {reads++; pause(); message = {...message,id:{wire,read:message.id}}}
-      onEvent(message)
-      if (next && !running && alive) {const msg = next; next = undefined; arm(); send(msg)}
+      // What a run comes to that another has taken the place of is not shown: its bars or
+      // its settings are no longer the chart's. A live chart still raised its alerts.
+      const gone = engine === 'rust' && wanted?.anew === true && message.kind !== 'read' &&
+        (message.kind !== 'alert' || run?.request.mode !== 'live')
+      if (!gone) onEvent(message)
+      if (ends && alive && engine === 'rust') goOn()
     }
   }
   function open() {
     const frame = iframe = document.createElement('iframe'), own = wire = new MessageChannel()
-    connected = false
     frame.hidden = true
     frame.setAttribute('sandbox','allow-scripts')
     frame.title = 'Pine 執行環境'
@@ -267,11 +313,15 @@ function channel(onEvent:(message:EventData)=>void, onFailure:(error:Error)=>voi
   open()
   /** Whether it may take another run: the Rust engine, with nothing under way. */
   function quiet() {
-    if (!alive || engine !== 'rust' || running || reads || pending.size) return false
-    settleTimer(); shown = ran = undefined
+    if (!alive || engine !== 'rust' || busy || wanted || reads || pending.size) return false
+    settleTimer(); run = before = ran = undefined; goesOn = false
     return true
   }
-  return {send,call,arm,stop,quiet,memory:()=>memory,engine:()=>engine,alive:()=>alive}
+  /** The bars of what it has shown last, unless more has come since. */
+  function shownBars():Bars|undefined {
+    return engine === 'js' ? running || mixed || behind ? undefined : last : busy || wanted ? undefined : run?.request.bars
+  }
+  return {send,call,arm,stop,quiet,shownBars,memory:()=>memory,engine:()=>engine,alive:()=>alive}
 }
 
 // How long the chart waits for the last of the updates a script is given behind it.
@@ -279,7 +329,7 @@ const handOver = 3_000
 // The updates kept for an engine that takes over from one that went on with them.
 const keptUpdates = 20
 /** An update with all the bars there were by then. */
-const whole = ({tail:_,...update}:EventData) => update
+const whole = ({tail:_,from:__,...update}:EventData) => update
 
 export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLookup, lookupSymbol?:(symbol:string)=>Promise<SymbolInfo>,
   footprints?:FootprintSource, seeds?:SeedLookup, seriesLookup?:ExecutionRequest['fetchSeries'], calendar?:(year:number)=>Promise<SessionDate[]>,
@@ -371,21 +421,20 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     while (idle.length>idleLimit || idle.length>1 && used()>idleMemory) {const [oldest]=idle.splice(0,1);clearTimeout(oldest.timer);close(oldest.endpoint)}
   }
   /** A script on a chart that goes on from bar to bar. The Rust engine shows what the
-   *  bars so far come to, with every new setting again, and goes on with them. What it
+   *  bars so far come to, with every new setting again, and goes on with them, one update
+   *  at a time: of those that come while it calculates, the last one of each bar. What it
    *  does not go on with (a strategy; `goesOn` of its answer) it leaves at the first bar
    *  that changes: the JavaScript engine calculates the same behind it, and takes its
    *  place when it has caught up with the chart. */
   function relay(client:Client, source:string, barsNow:()=>Bars): Endpoint {
     const {handlers} = client
     // The calculation the chart shows, with its bars as they were then, and what these
-    // have become since. `told`: how many of these updates the chart shows.
-    let run!:EventData, since:EventData[] = [], told = 0, last = ''
+    // have become since: the first `sent` of these updates it was given, and the first
+    // `told` the chart shows.
+    let run!:EventData, since:EventData[] = [], sent = 0, told = 0, last = ''
     // The Rust engine has shown it, and goes on with it; it ended with an error; it left
     // the script to the other engine, which goes on with it as ever.
     let shown = false, goes = false, over = false, refused = false, model:KeptModel|undefined
-    // The calculations and updates it has not come to the end of: of the calculations
-    // only the last one counts.
-    let under = 0
     let front:Endpoint = start(), back:Endpoint|undefined, timer:ReturnType<typeof setTimeout>|undefined
     // The models the one behind has given: its first is what the chart shows.
     let models = 0
@@ -396,14 +445,12 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       return spawn({...client,handlers:{...handlers,
         onModel(next) {model = next; handlers.onModel(next)},
         onDone:undefined,
-        onError(error) {if (--under <= 0 || shown) over = true; handlers.onError?.(error)},
+        onError(error) {over = true; handlers.onError?.(error)},
       },onEnd(goesOn) {
-        under--
-        if (shown) {told++; forget(); return}
-        if (under > 0) return
+        if (shown) {told++; forget(); goOn(); return}
         shown = true; goes = goesOn
         if (repeated && model) handlers.onModel(model)
-        for (const update of since) goOn(update)
+        goOn()
       },takesOver() {
         // The chart shows what it came to so far.
         if (!shown || !goes) return false
@@ -413,7 +460,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       },onRefused() {
         refused = true
         drop()
-        for (const update of since.splice(0)) front.send(update)
+        for (const update of since.splice(0)) front.send(whole(update))
       }},'rust',source)
     }
     function drop() {clearTimeout(timer); if (back) close(back); back = undefined}
@@ -421,27 +468,25 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     function forget() {
       while (goes && told > 0 && since.length > keptUpdates) {
         run = {...run,request:{...run.request,bars:since.shift()!.bars}}
-        told--
+        sent--; told--
       }
     }
     function restart(changes:Partial<ExecutionRequest>) {
-      run = {...run,request:{...run.request,...changes,bars:barsNow().slice()}}
-      since = []; told = 0; shown = goes = over = repeated = false; model = undefined
+      run = {...run,request:{...run.request,...changes,bars:barsOf(barsNow())}}
+      since = []; sent = told = 0; shown = goes = over = repeated = false; model = undefined
       drop()
-      if (front.engine() === 'js' || !front.alive()) {close(front); under = 0; front = start()}
+      if (front.engine() === 'js' || !front.alive()) {close(front); front = start()}
       begin()
     }
-    /** Calculates it; one that waits for the chart's history comes to no end. */
     function begin() {
       last = JSON.stringify(run.request.bars.at(-1))
-      if (run.request.historyState !== 'backfill') under++
       front.arm(); front.send(run)
     }
-    /** What an update comes to, once the bars before it are on the chart. */
-    function goOn(update:EventData) {
+    /** Gives it the next update, once the bars before are on the chart. */
+    function goOn() {
+      if (!shown || over || back || sent > told || sent === since.length) return
       if (!goes) return takeOver()
-      under++
-      front.arm(); front.send({kind:'bars',tail:true,bars:update.tail})
+      front.send({kind:'bars',tail:true,bars:since[sent++].tail})
     }
     function takeOver() {
       if (back) return
@@ -477,7 +522,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
     }
     function send(message:EventData) {
       if (message.kind === 'execute') {
-        run = {...message,request:{...message.request,bars:message.request.bars.slice()}}
+        run = {...message,request:{...message.request,bars:barsOf(message.request.bars)}}
         begin()
       } else if (refused) {front.arm(); front.send(message)}
       else if (message.kind === 'update')
@@ -487,7 +532,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         if (message.reason === 'complete' || run.request.historyState === 'backfill') return restart({historyState:'complete'})
         if (front.engine() === 'js') {front.arm(); front.send(message); return}
         if (over) return
-        const bars = barsNow().slice(), before = (since.at(-1) ?? run.request).bars as Bars, bar = JSON.stringify(bars.at(-1))
+        const bars = barsOf(barsNow()), before = (since.at(-1) ?? run.request).bars as Bars, bar = JSON.stringify(bars.at(-1))
         const same = bars.length === before.length && bar === last
         last = bar
         // The chart gives its last bar once more when it opens, and tells of the script's
@@ -500,14 +545,19 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         }
         // An engine that goes on hears of the bars from the last one it has.
         const from = before.at(-1)?.time ?? -Infinity
-        const update = {...message,bars,tail:bars.filter(b => b.time >= from)}
+        const update = {...message,bars,from,tail:bars.filter(b => b.time >= from)}
         if (!update.tail.length) return
-        since.push(update)
-        if (back) {if (models) back.send(whole(update))}
-        else if (shown) goOn(update)
+        // The one that waits for its turn comes to nothing the chart would show for long:
+        // but where a new bar has opened, the one before ends as it stood.
+        const waiting = !back && sent < since.length ? since.at(-1) : undefined
+        if (waiting && bars.at(-1)!.time === from) since[since.length-1] = {...update,reason:waiting.reason && message.reason,
+          from:waiting.from,tail:bars.filter(b => b.time >= waiting.from)}
+        else since.push(update)
+        if (!back) goOn()
+        else if (models) back.send(whole(update))
       }
     }
-    const relayed:Endpoint = {send,call:message=>front.call(message),arm(){},quiet:()=>false,memory:()=>front.memory(),engine:()=>front.engine(),alive:()=>front.alive(),
+    const relayed:Endpoint = {send,call:message=>front.call(message),arm(){},quiet:()=>false,shownBars:()=>undefined,memory:()=>front.memory(),engine:()=>front.engine(),alive:()=>front.alive(),
       stop() {drop(); give(front,source)}}
     return relayed
   }
@@ -576,7 +626,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
   // reads change, or when a context it never answered is asked for.
   function replayKept(request:ExecutionRequest,handlers:ExecutionHandlers,kept:KeptResult): ExecutionSession {
     const {instanceId} = request.prepared.token as {source:string,instanceId:string}
-    let real:ExecutionSession|undefined, adopted=false, stopped=false
+    let real:ExecutionSession|undefined, adopted=false, stopped=false, stockReplay=(request as ReplayedRequest).stockReplay
     let inputs=request.inputs, props=request.props, range=request.visibleRange, styles=styleInputs(inputs)
     const ownInputs=JSON.stringify(scriptInputs(inputs)??{}), ownProps=JSON.stringify(props??{})
     const dress=(model:KeptModel)=>withLegendPricescale(withStyleSettings(structuredClone(model),styles,request.market.timeframe),
@@ -589,7 +639,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         if(range!==request.visibleRange&&range)real.setVisibleRange(range)
         return real
       }
-      return real=calculate({...request,inputs,props,visibleRange:range},handlers)
+      return real=calculate({...request,inputs,props,visibleRange:range,stockReplay} as ReplayedRequest,handlers)
     }
     queueMicrotask(()=>{
       if(real||stopped)return
@@ -620,6 +670,8 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       notifyBars:reason=>{
         if(real)return real.notifyBars(reason)
         if(reason==='backfill'||barsKey(request.getBars?.()??request.bars)===kept.bars)return
+        if((reason as PineBarChangeReason)==='stockReplay')stockReplay=true
+        if((reason as PineBarChangeReason)==='stockReset')stockReplay=false
         // A new calculation reads the bars it starts with; an adopted one has
         // to hear about them.
         const session=takeOver()
@@ -631,7 +683,7 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
   function calculate(request:ExecutionRequest,handlers:ExecutionHandlers): ExecutionSession {
       const {source,instanceId} = request.prepared.token as {source:string,instanceId:string}
       let initialCalculation=Date.now()
-      const {getBars,fetchSeries,prepared,...execution} = request
+      const {getBars,fetchSeries,prepared,stockReplay,...execution} = request as ReplayedRequest
       // With no override, the worker takes precision and account currency
       // from the original declaration and the chart's instrument metadata.
       const precisionProperty=prepared.props?.find(prop=>prop.key==='precision')
@@ -645,7 +697,8 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       const notifyBars = (reason?: PineBarChangeReason) => {
         if (reason==='backfill'||released)return
         worker.arm()
-        worker.send({kind:'bars',bars:getBars?.()??request.bars,reason})
+        const replay = reason==='stockReplay' || (reason==='stockReset' ? false : undefined)
+        worker.send({kind:'bars',bars:getBars?.()??request.bars,...replay===undefined ? {reason} : {reason:'stockReset',replay}})
       }
       const tracked = request.mode==='live'?watchSeries?.(request.market,()=>notifyBars('secondary')):undefined
       // The Style and Visibility settings apply to the model the script yields;
@@ -676,8 +729,10 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
         onAlert(alert){if(!parked)target.onAlert?.(alert)},
         onError(error){if(!parked)target.onError?.(error)},
         onDone(){
-          if(request.mode==='static'&&lastModel&&!readsClock)keepResult({key:resultKey(source,request,currentInputs,currentProps),
-            bars:barsKey(getBars?.()??request.bars),model:structuredClone(lastModel),warnings:structuredClone(warnings),
+          // Of the bars it was calculated on: more may have come since.
+          const bars=worker.shownBars()
+          if(request.mode==='static'&&bars&&lastModel&&!readsClock)keepResult({key:resultKey(source,request,currentInputs,currentProps),
+            bars:barsKey(bars),model:structuredClone(lastModel),warnings:structuredClone(warnings),
             logs:logs.slice(-keptLogLimit),contexts,at:Date.now(),owner})
           warnings=[]
           if(!parked)target.onDone?.()
@@ -692,7 +747,10 @@ export function createPineEngine(resolveLibrary:LibraryLookup, events?:EventLook
       const info=market.symbolInfo
       const chartMarket=info?.ticker===market.symbol && typeof info.tickerid==='string' && /^(?:TWSE|TPEX):/.test(info.tickerid)
         ? {...market,symbol:info.tickerid} : market
-      worker.send({kind:'execute',source,instanceId,request:{...execution,inputs:scriptInputs(execution.inputs),market:chartMarket,props:scriptProps(execution.props),requestLimit:getRequestLimit?.(),chartTheme:getTheme?.()??'dark'}})
+      // The bars of a chart that is replayed go on, and those of a live one, where the script
+      // reads what the chart shows of them.
+      const grows=request.mode==='static'&&(stockReplay===true||(market as {live?:boolean}).live===true)
+      worker.send({kind:'execute',source,instanceId,request:{...execution,inputs:scriptInputs(execution.inputs),market:chartMarket,props:scriptProps(execution.props),requestLimit:getRequestLimit?.(),chartTheme:getTheme?.()??'dark',...grows&&{replay:true}}})
       const session:ExecutionSession={
         stop:()=>{
           onLogs?.([],true,logInstance)

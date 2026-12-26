@@ -76,18 +76,46 @@ impl<A: Lasting, B: Lasting> Lasting for (A, B) {
 }
 
 /// A list with a value of every bar: it only grows, but for those of the bar that is
-/// updated. A copy has its length alone, and no items until it takes them over from the
-/// list it was made of.
+/// updated, and may leave out its oldest ones. A copy has only where it ended, and no
+/// items until it takes them over from the list it was made of.
 #[derive(Debug)]
 pub struct Trail<T> {
     items: Vec<T>,
-    /// Of a copy: how many there were.
+    /// How many are left out ahead of the items.
+    base: usize,
+    /// Of a copy: how many there were, those left out too.
     cut: Option<usize>,
+}
+
+impl<T> Trail<T> {
+    /// How many are left out.
+    pub fn base(&self) -> usize {
+        self.base
+    }
+
+    /// The next one. The room for more grows by a quarter: many such lists stay as long as
+    /// the chart does.
+    pub fn push(&mut self, item: T) {
+        if self.items.len() == self.items.capacity() {
+            self.items.reserve_exact((self.items.len() / 4).max(64));
+        }
+        self.items.push(item);
+    }
+
+    /// Leaves out the oldest `count` that there are.
+    pub fn leave_out(&mut self, count: usize) {
+        self.items.drain(..count);
+        self.base += count;
+    }
 }
 
 impl<T> From<Vec<T>> for Trail<T> {
     fn from(items: Vec<T>) -> Trail<T> {
-        Trail { items, cut: None }
+        Trail {
+            items,
+            base: 0,
+            cut: None,
+        }
     }
 }
 
@@ -95,7 +123,8 @@ impl<T> Clone for Trail<T> {
     fn clone(&self) -> Trail<T> {
         Trail {
             items: Vec::new(),
-            cut: Some(self.cut.unwrap_or(self.items.len())),
+            base: 0,
+            cut: Some(self.cut.unwrap_or(self.base + self.items.len())),
         }
     }
 }
@@ -120,7 +149,8 @@ impl<T> Lasting for Trail<T> {
     fn take_over(&mut self, gone: &mut Trail<T>) {
         if let Some(cut) = self.cut.take() {
             self.items = std::mem::take(&mut gone.items);
-            self.items.truncate(cut);
+            self.base = gone.base;
+            self.items.truncate(cut.saturating_sub(self.base));
         }
     }
 }
@@ -269,5 +299,12 @@ mod tests {
             now = again;
         }
         assert_eq!(*now, vec![1, 2, 4]);
+        // What was left out since stays so.
+        let kept = now.clone();
+        now.push(5);
+        now.leave_out(1);
+        let mut again = kept.clone();
+        Lasting::take_over(&mut again, &mut now);
+        assert_eq!((again.base(), &**again), (1, &[2, 4][..]));
     }
 }

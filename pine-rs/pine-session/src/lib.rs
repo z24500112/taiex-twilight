@@ -62,8 +62,8 @@ pub struct Options {
     /// Tells ahead of a run what it will read, as far as its first bar shows
     /// (`{kind: 'prefetch', reads}`), for a host that can read at once.
     pub prefetch: bool,
-    /// A run waits for the next message where its chart may go on (`bars`), and goes on
-    /// with it ([`going`]).
+    /// A run waits for the next message where its chart goes on (`bars`), a live one and one
+    /// that is replayed (`request.replay`), and goes on with it ([`going`]).
     pub goes_on: bool,
     pub compile: pine_sema::Options,
 }
@@ -354,6 +354,8 @@ struct Compiled {
     source: String,
     /// It runs with any values of the inputs, not only the script's own.
     any_input: bool,
+    /// It goes on with bars to come.
+    goes_on: bool,
     /// The libraries, as the host was asked for them.
     libraries: Vec<Text>,
     program: Rc<Program>,
@@ -394,7 +396,7 @@ fn compiled(
     options: &Options,
     known: &mut Option<Compiled>,
     host: &Host<'_>,
-    any_input: bool,
+    (any_input, goes_on): (bool, bool),
 ) -> Result<Rc<Program>, pine_sema::CompileError> {
     let libraries = Libraries {
         host,
@@ -402,7 +404,8 @@ fn compiled(
     };
     if let Some(k) = known.as_ref().filter(|k| k.source == source) {
         memory::begin(k.bytes);
-        if k.same_libraries(&libraries) && (k.any_input || !any_input) {
+        let fits = (k.any_input || !any_input) && (k.goes_on || !goes_on);
+        if k.same_libraries(&libraries) && fits {
             return Ok(Rc::clone(&k.program));
         }
     }
@@ -411,6 +414,7 @@ fn compiled(
     let before = memory::used();
     let compile = pine_sema::Options {
         any_input,
+        goes_on,
         ..options.compile
     };
     let program = Rc::new(pine_sema::compile_with(source, compile, &libraries)?);
@@ -418,6 +422,7 @@ fn compiled(
         *known = Some(Compiled {
             source: source.to_string(),
             any_input,
+            goes_on: goes_on || pine_sema::goes_on_alike(&program),
             libraries: libraries.texts.take(),
             program: Rc::clone(&program),
             bytes: memory::used().saturating_sub(before),
@@ -703,7 +708,10 @@ fn execute(
     let started = Instant::now();
     // The page's dialog changes the inputs, and the program is to stay.
     let any_input = options.whole_context || !dialog.inputs.is_empty();
-    let program = match compiled(source, options, known, host, any_input) {
+    // A chart of the past goes on only in replay: the machines that stay take memory.
+    let replay = request.get("replay") == Some(&JsonValue::Bool(true));
+    let goes_on = options.goes_on && options.whole_context && (live || replay);
+    let program = match compiled(source, options, known, host, (any_input, goes_on)) {
         Ok(p) => p,
         // Errors of the transpilation come after the run's first `logs`,
         // as the worker sends them; type errors and refusals alone.
@@ -940,12 +948,7 @@ fn execute(
         }
     }
     // What the engine cannot go on with ends here, and the page starts over with what comes.
-    let goes_on = options.goes_on
-        && options.whole_context
-        && study.is_none()
-        && !program.decl.strategy
-        && !bars.has_spans();
-    if goes_on {
+    if goes_on && study.is_none() && !program.decl.strategy && !bars.has_spans() {
         let going = going::Going {
             view: View {
                 instance_id,

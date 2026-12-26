@@ -2,7 +2,6 @@
 // pine-worker.ts: the same messages with the page (pine-engine.ts), which gives
 // it the module first. What the engine cannot run it says ("not supported yet:
 // …") ahead of any result, and the page starts the JavaScript engine instead.
-import type {ExecutionRequest} from '@luxalgo/vela/plugin'
 import {pineModule,UNSUPPORTED,type PineModule} from './pine-wasm'
 import {columnsOf,decodeText,encodeText,type EngineBar} from './pine-wire'
 
@@ -53,41 +52,20 @@ const start = () => pineModule(compiled!,{
   },
 })
 
-// The run on the chart: what a later message changes of it. One that waits for
-// the chart's history is not calculated before that is complete.
-let shown: {source:string;instanceId:string;request:ExecutionRequest & Record<string,unknown>}|undefined
-const execute = async () => {
-  const {source,instanceId,request} = shown!
-  if (request.historyState === 'backfill') return
-  ahead.clear()
-  await engine!.message(encodeText({kind:'execute',source,instanceId,request:{...request,bars:columns(request.bars)}}))
-}
-/** The bars from the last one the run has on: it goes on with them. */
-const goOn = (tail:EngineBar[]) => {
-  const {request} = shown!, from = tail[0].time!
-  // What was asked for ahead of the update before, and not read then.
-  ahead.clear()
-  request.bars = [...request.bars.filter(bar => bar.time < from),...tail as unknown as ExecutionRequest['bars']]
-  return engine!.message(encodeText({kind:'bars',bars:columns(tail)}))
-}
-
 async function dispatch(m:Message) {
   try {
     switch (m.kind) {
       case 'module': compiled = await WebAssembly.compile(await (m.bytes as Blob).arrayBuffer()); engine = start(); break
       case 'execute':
-        shown = {source:m.source,instanceId:m.instanceId,request:m.request}
-        if (m.request.historyState === 'backfill') respond({kind:'deferred'})
-        await execute(); break
-      case 'update':
-        Object.assign(shown!.request.inputs ??= {},m.inputs); Object.assign(shown!.request.props ??= {},m.props)
-        await execute(); break
+        // One that waits for the chart's history is not calculated before that is complete.
+        if (m.request.historyState === 'backfill') {respond({kind:'deferred'}); break}
+        ahead.clear()
+        await engine!.message(encodeText({...m,request:{...m.request,bars:columns(m.request.bars)}})); break
+      // The run goes on: the bars from the last one it has.
       case 'bars':
-        if (m.tail) {await goOn(m.bars); break}
-        shown!.request.bars = m.bars
-        if (m.reason === 'complete') shown!.request.historyState = 'complete'
-        await execute(); break
-      case 'range': shown!.request.visibleRange = m.range; await execute(); break
+        // What was asked for ahead of the update before, and not read then.
+        ahead.clear()
+        await engine!.message(encodeText({kind:'bars',bars:columns(m.bars)})); break
       default: await engine!.message(encodeText(m))
     }
   } catch (error) {

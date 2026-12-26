@@ -90,7 +90,9 @@ async function calculate(engine:'js'|'rust',job:Job): Promise<Outcome> {
         }
         return step.error === undefined
       }
-      const ran = await record('run',() => {session = pine.execute({prepared,market,bars,getBars:() => chart,inputs,props,mode:live ? 'live' : 'static',historyState:'complete'} as ExecutionRequest,handlers)})
+      const ran = await record('run',() => {session = pine.execute({prepared,market,bars,getBars:() => chart,inputs,props,mode:live ? 'live' : 'static',historyState:'complete',
+        // As the chart asks for a session that starts in replay (pine-vela-replay-build.ts).
+        stockReplay:!live && updates !== undefined} as ExecutionRequest,handlers)})
       const left = () => {if (withoutModule > before && out.left.at(-1) !== name) out.left.push(name)}
       left()
       for (const [i,next] of (ran && updates || []).entries()) if (!await record('update '+(i+1),() => {chart = next; world = worlds[i+1] ?? 0; session.notifyBars()})) break

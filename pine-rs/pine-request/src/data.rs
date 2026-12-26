@@ -442,7 +442,7 @@ fn text_or(value: &Value, other: &str) -> String {
 }
 
 impl Store {
-    /// Another calculation asks for its data anew; what was read stays.
+    /// Another pass, or another calculation, asks for its data anew; what was read stays.
     pub(crate) fn start_over(&self) {
         self.seen.borrow_mut().clear();
     }
@@ -500,7 +500,6 @@ impl RequestEnv<'_> {
             self.load(dataset);
             read = true;
         }
-        self.data.seen.borrow_mut().clear();
         read
     }
 

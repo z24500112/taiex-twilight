@@ -213,6 +213,9 @@ pub struct Facts<'p> {
     program: &'p Program,
     /// An input may be any value of its default's kind.
     any_input: bool,
+    /// The bars may come to have one that is forming, where a request that is not
+    /// made is met all the same ([`Expr::Skipped`]).
+    forming: bool,
     slots: Vec<Abs>,
     locals: Vec<Abs>,
     temps: HashMap<u32, Abs>,
@@ -223,10 +226,11 @@ pub struct Facts<'p> {
 }
 
 impl<'p> Facts<'p> {
-    pub fn of(program: &'p Program, any_input: bool) -> Facts<'p> {
+    pub fn of(program: &'p Program, any_input: bool, forming: bool) -> Facts<'p> {
         let mut facts = Facts {
             program,
             any_input,
+            forming,
             slots: vec![Abs::none(); program.slots.len()],
             locals: vec![Abs::none(); program.locals as usize],
             temps: HashMap::new(),
@@ -704,6 +708,7 @@ impl<'p> Facts<'p> {
             Expr::Env(i) => pine_std::environment::is_forecast(&self.program.env[*i as usize]),
             // Not of a value that is no collection.
             Expr::First { entries, .. } => !entries,
+            Expr::Skipped { .. } => self.forming,
             _ => false,
         }
     }

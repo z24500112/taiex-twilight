@@ -114,7 +114,7 @@ async function run(engine, source, libraries) {
     // The Rust engine hears of the bars from the last one it has.
     const bars = engine.rust ? toColumns(i ? step.chart.filter(b => b.time >= known) : step.chart) : step.chart.map(b => ({...b}))
     const message = i ? {kind: 'bars', bars, reason: step.reason, now: step.now}
-      : {kind: 'execute', source, instanceId: 'x', request: {mode: live ? 'live' : 'static', bars, market: {...step.own.at(tf), chartStyle: 'candles'}, ...dialog(reply.value), requestLimit: 40, chartTheme: 'dark', historyState: 'complete', now: step.now}}
+      : {kind: 'execute', source, instanceId: 'x', request: {mode: live ? 'live' : 'static', ...!live && {replay: true}, bars, market: {...step.own.at(tf), chartStyle: 'candles'}, ...dialog(reply.value), requestLimit: 40, chartTheme: 'dark', historyState: 'complete', now: step.now}}
     // Of a live chart the JavaScript engine says no `done`.
     const heard = await engine.say(message, m => m.kind === 'error' || m.kind === (live && !engine.rust ? 'model' : 'done'), step, libraries, engine.rust ? 0 : 4)
     const [context] = await engine.say({kind: 'context', id: 2}, m => m.kind === 'reply', step, libraries), of = kind => heard.filter(m => m.kind === kind).map(({kind, ...m}) => m)

@@ -1943,8 +1943,9 @@ pinned in `pine-host/tests/page-cases.txt`):
 
 ### 2.14 A chart that goes on (B2)
 
-A live chart (`mode: 'live'`), whose last bar comes again and again, and bar replay (`static`), which
-shows one more. What the page is told is what the JavaScript engine tells: of a live one with
+A live chart (`mode: 'live'`), whose last bar comes again and again, and bar replay (`static`, with
+`replay: true`), which shows one more. Any other chart ends with its answer: the machines that stay take
+memory, and the chart is calculated anew when its replay begins. What the page is told is what the JavaScript engine tells: of a live one with
 `openLiveStream` and `stockApplyChartUpdate` of `web/pine-realtime-build.ts`, the bar states of
 `web/src/pine-requests.ts`; of a replayed one with `continuePineStatic` of `web/pine-worker-build.ts`.
 
@@ -1964,6 +1965,14 @@ and is the next one's. `done` says whether it can go on (`goesOn`).
 - **What has a value of every bar is not copied**: the history of a window (`Trail`, `pine-vm/src/ta.rs`)
   keeps its length, and is cut to it. With 48,000 minutes behind a request an update had taken 390 ms
   of copies; it takes 20.
+- **Of a window only what can still be read stays** (`Hist::compact`, the bundle's `keepFor` and
+  `compact`): 5,000 values, or twice the longest window. The sums from the first value on are not made
+  anew, so every result keeps its last bit. Six requests of 48,000 minutes with 16 windows each keep
+  34 MB and not 206.
+- **A program of its own** (`pine_sema::Options::goes_on`): a slice keeps the requests that it leaves out
+  ([`Expr::Skipped`]), which a bar to come may be the first to reach (R46), and of the rest what it needs,
+  as any slice. A script without such a request has one program for all charts (`goes_on_alike`).
+- **A slice in a `var`** goes back with its array: how many of its elements it has (`Inside::View`).
 - **`State::live`, `update`, `version`**: `barstate.isrealtime` on the chart is a bar that came as an update,
   and in a request one that was asked for while it formed; `isnew` its first run. A request of longer
   bars has the one that is still forming once the run has gone on and the bar is realtime
@@ -1973,7 +1982,8 @@ and is the next one's. `done` says whether it can go on (`goesOn`).
   read once for each dataset; one on the caller's bars with these. In replay a requested bar that
   went on behind the chart's end is run again at the next step where the script makes requests on
   it (`Going::now`): these had come no further. What nobody has read, or a wider window: all starts
-  over, as history. A bar to come may ask for no request that is new (`Vm::meet`).
+  over, as history. A bar to come may ask for no request that is new (`Vm::meet`), nor for data
+  (`request.financial()` and its like) that no bar before asked for, from wherever it asks (`Data::seen`).
 - **`last_bar_index[1]`** is what that bar saw (`BarData::ends`), `timenow` that of each message.
 - **A bar that was over and is another now** starts everything over; the logs of a live chart stay.
 - **Told**: of a live chart the logs that are new, the model, the warnings, the alerts; of a replayed one the
@@ -1983,11 +1993,20 @@ and is the next one's. `done` says whether it can go on (`goesOn`).
 **What does not go on**, and has `goesOn: false`: a strategy; a declared timeframe; a chart of prices
 (Renko and its like); a request with a currency, of such a chart or of Pine Seeds; footprints.
 
-**The page** (`web/src/pine-engine.ts`): `relay` sends a live chart's updates to the engine as they come,
-and leaves a script that does not go on to the JavaScript engine at the first bar that changes, which
-calculates it behind the chart and takes its place when it has caught up; so too where the engine
-fails on an update (the last 20 are kept for that). `channel` (`follow`) sends a replayed chart's new
-bars where those before are the same, else all of them; a strategy goes to the JavaScript engine.
+**The page** (`web/src/pine-engine.ts`). `channel` gives the engine one calculation at a time, each with all
+of the limit of time. What comes meanwhile it makes one of (`wanted`): only more bars, and the run goes
+on with them; new settings, or other bars, and it calculates anew, and what it was at is not shown.
+A replayed chart's new bars go to the engine where those before are the same, else all of them; a
+strategy goes to the JavaScript engine, with the run before and the bars it lacks. A worker takes
+another chart when nothing is under way or waits.
+`relay` sends a live chart's updates one at a time: of those that wait, the last one of each bar, so
+that no bar is left out nor how it ended. It leaves a script that does not go on to the JavaScript
+engine at the first bar that changes, which calculates it behind the chart and takes its place when
+it has caught up; so too where the engine fails on an update (the last 20 are kept for that).
+
+**A live chart is static while it is replayed** (`web/pine-vela-replay-build.ts`), in both engines: a live
+session has the week or month a request asks for as it stands today, and showed Friday's close on
+the Monday of a replay. Behind the replay it is live again, with the bars that came meanwhile.
 
 **Where the JavaScript engine is wrong** (found by comparing every update; a script of a few lines
 for each in `tools/going-js-errors.txt`, for `tools/going.mjs`):

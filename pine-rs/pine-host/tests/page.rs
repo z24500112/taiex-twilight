@@ -212,3 +212,88 @@ fn an_updated_bar_has_the_history_of_expressions() {
     drop(input);
     child.wait().expect("an end");
 }
+
+/// A calculation that may go on keeps the state of every request, of its windows the bars
+/// they can still read. A chart of the past goes on in replay alone, and keeps nothing
+/// until then.
+#[test]
+fn what_it_goes_on_from_stays_small() {
+    const DAYS: usize = 100;
+    const MINUTES: usize = 240;
+    let day = |i: usize| 1_700_006_400_000.0 + i as f64 * 86_400_000.0;
+    let bar = |open: f64, length: f64, close: f64| {
+        json!({"time": open, "closeTime": open + length, "open": close, "high": close + 1.0,
+            "low": close - 1.0, "close": close, "volume": 1.0})
+    };
+    let price = |i: usize| 100.0 + ((i * 7919) % 1000) as f64 / 10.0;
+    let mut chart: Vec<Value> = (0..DAYS)
+        .map(|i| {
+            bar(
+                day(i),
+                MINUTES as f64 * 60_000.0,
+                price((i + 1) * MINUTES - 1),
+            )
+        })
+        .collect();
+    chart[DAYS - 1]["forming"] = json!(true);
+    let minutes: Vec<Value> = (0..DAYS * MINUTES)
+        .map(|i| {
+            let open = day(i / MINUTES) + (i % MINUTES) as f64 * 60_000.0;
+            bar(open, 60_000.0, price(i))
+        })
+        .collect();
+    let windows: Vec<String> = (5..13)
+        .map(|n| format!("ta.sma(close, {n}) + ta.highest(high, {n})"))
+        .collect();
+    let mut source = format!(
+        "//@version=6\nindicator(\"t\")\nf(k) =>\n    {} + k\n",
+        windows.join(" + ")
+    );
+    for i in 0..8 {
+        source += &format!("plot(request.security(syminfo.tickerid, \"1\", f({i})))\n");
+    }
+    let market = json!({"symbol": "X", "timeframe": "1D", "symbolInfo": {"tickerid": "X"}});
+    for (settings, goes_on) in [
+        (json!({"mode": "live"}), true),
+        (json!({"mode": "static", "replay": true}), true),
+        (json!({"mode": "static"}), false),
+    ] {
+        let mut request = settings.clone();
+        request["bars"] = json!(chart);
+        request["market"] = market.clone();
+        request["historyState"] = json!("complete");
+        let mut child = Command::new(env!("CARGO_BIN_EXE_pine-host"))
+            .args(["--whole-context", "--goes-on", "--memory-limit", "80"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .expect("pine-host");
+        let mut input = child.stdin.take().expect("its input");
+        let mut lines = BufReader::new(child.stdout.take().expect("its output")).lines();
+        let execute =
+            json!({"kind": "execute", "source": source, "instanceId": "x", "request": request});
+        writeln!(input, "{execute}").expect("it listens");
+        let end = loop {
+            let line = lines.next().expect("an answer").expect("a line");
+            let message: Value = serde_json::from_str(&line).expect("a message");
+            match message["kind"].as_str() {
+                Some("read") => {
+                    let answer = match message["resource"].as_str() {
+                        Some("bars") => json!({"value": minutes}),
+                        _ => json!({"value": {"tickerid": "X"}}),
+                    };
+                    let mut answer = answer;
+                    answer["kind"] = json!("data");
+                    answer["id"] = message["id"].clone();
+                    writeln!(input, "{answer}").expect("it listens");
+                }
+                Some("done" | "error") => break message,
+                _ => {}
+            }
+        };
+        assert_eq!(end["kind"], "done", "{settings}: {end}");
+        assert_eq!(end["goesOn"] == true, goes_on, "{settings}: {end}");
+        drop(input);
+        child.wait().expect("an end");
+    }
+}

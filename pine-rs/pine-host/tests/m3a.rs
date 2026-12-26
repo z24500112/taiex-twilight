@@ -463,23 +463,6 @@ fn too_much_memory_ends_the_process() {
     assert_eq!(host.child.wait().expect("an end").code(), Some(3));
 }
 
-/// What a run of a strategy leaves to the JavaScript engine: only the values
-/// tell.
-#[test]
-fn refused_on_the_way() {
-    let pinned: Value = serde_json::from_str(STRATEGIES).expect("cases");
-    let mut host = Host::start(&[]);
-    let body = "var a = array.new<float>(4, 1)\nvar b = a.slice(0, 2)\nplot(b.sum())";
-    let source = format!(
-        "//@version=6\nstrategy(\"t\", calc_on_order_fills = true)\nstrategy.entry(\"R\", bar_index % 2 == 0 ? strategy.long : strategy.short)\n{body}\n"
-    );
-    let run = host.run(&pinned, &json!({"source": source}));
-    let message = "not supported yet: a slice in a var with calc_on_order_fills = true";
-    assert_eq!(run.error.as_deref(), Some(message));
-    drop(host.input);
-    host.child.wait().expect("an end");
-}
-
 /// What is left to the JavaScript engine.
 #[test]
 fn refused_so_far() {

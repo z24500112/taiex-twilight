@@ -559,6 +559,10 @@ impl<'a> RequestEnv<'a> {
         if again {
             self.data.passes.set(self.data.passes.get() + 1);
         }
+        // A run that goes on asks later for what it has asked for so far.
+        if again || !self.going.get() {
+            self.data.start_over();
+        }
         match again || spared || !years.is_empty() {
             true => caller.objects_kept().map(|()| again),
             false => Ok(false),
@@ -607,6 +611,7 @@ impl<'a> RequestEnv<'a> {
         self.footprint.take();
         self.years.take();
         self.read_pending();
+        self.data.start_over();
         let wider = self.windows.again().unwrap_or(false);
         if wider {
             self.datasets.borrow_mut().clear();
@@ -1594,9 +1599,8 @@ impl<'e> Caller<'e> {
     /// A run of a program on requested bars.
     fn set_up(&self, program: &'e Program, run: &Run<'_>) -> Result<Vm<'e>, RunError> {
         let env = self.env;
-        // Bars that go on may come to have one that is forming.
         let program = match &program.forming {
-            Some(whole) if run.bars.is_forming() || env.going.get() => whole,
+            Some(whole) if run.bars.is_forming() => whole,
             _ => program,
         };
         let session = run.ticker.settings.session.as_deref();
