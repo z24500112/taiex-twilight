@@ -16,6 +16,7 @@ mod again;
 pub mod bars;
 pub mod broker;
 pub mod calendar;
+pub mod given;
 pub mod instant;
 pub mod interp;
 pub mod ir;
@@ -29,6 +30,7 @@ pub mod ta;
 pub mod value;
 
 pub use bars::{Bar, BarData, BarState, BuiltinSeries, Spans};
+pub use given::Given;
 pub use interp::{
     BuiltinFn, Clock, EnvValue, Failure, RunError, SessionDay, SessionYear, State, SymInfo, Vm,
 };

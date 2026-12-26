@@ -190,7 +190,7 @@ pub fn compile_with(
         let differs = slices::history_differs(&lowered);
         assert!(differs.is_empty(), "history of {differs:?}");
     }
-    slices::unseen(&lowered)?;
+    slices::unseen(&lowered, options.any_input)?;
     let marked = dead::marked(&lowered, u32::MAX);
     dead::remove_dead_code(&mut lowered, dead::Mode::Chart, &[], &[], &marked);
     // `requirePinePlotLimit` (`web/src/pine-plot-budget.ts`).
@@ -212,6 +212,7 @@ pub fn compile_with(
         shorttitle: lowered.decl.shorttitle,
         overlay: lowered.decl.overlay,
         format: lowered.decl.format,
+        precision: lowered.decl.precision,
         max_drawings: lowered.decl.max_drawings,
         ..host
     };

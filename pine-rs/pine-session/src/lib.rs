@@ -8,7 +8,10 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::time::Duration;
 
-use pine_draw::model::{build_model, context_plots, prepare_reply, raw_plots, screener_view};
+use pine_draw::context::{variables, Run, Snapshot};
+use pine_draw::model::{
+    build_model, context_plots, prepare_reply, raw_plots, screener_view, Dialog,
+};
 use pine_draw::Json;
 use pine_request::{
     Chart, Events, FootprintBar, FootprintRange, ProviderError, Range, RequestEnv, RequestProvider,
@@ -16,9 +19,11 @@ use pine_request::{
 };
 use pine_vm::instant::Instant;
 use pine_vm::ir::Setting;
-use pine_vm::{Bar, BarData, Program, SessionYear, Vm};
+use pine_vm::plots::PlotStore;
+use pine_vm::{Bar, BarData, Given, Program, SessionYear, Value, Vm};
 use serde_json::Value as JsonValue;
 
+mod closes;
 pub mod memory;
 mod study;
 mod wire;
@@ -45,6 +50,12 @@ pub struct Options {
     pub timing: bool,
     pub trace: bool,
     pub strategy: bool,
+    /// Answers `context` with all the page may ask for (the server reads the plots
+    /// alone), and says what a run warns of.
+    pub whole_context: bool,
+    /// Tells ahead of a run what it will read, as far as its first bar shows
+    /// (`{kind: 'prefetch', reads}`), for a host that can read at once.
+    pub prefetch: bool,
     pub compile: pine_sema::Options,
 }
 
@@ -68,6 +79,15 @@ struct Host<'a> {
     port: &'a dyn Port,
     /// The time it took to turn answers into bars.
     parsed: Cell<Duration>,
+    asked: Option<Asked>,
+}
+
+/// A host that only notes what it is asked for: bars it answers with one made up, so
+/// that what the script asks for on these shows too, and the chart's symbol under other
+/// names; there is none of the rest.
+struct Asked {
+    reads: RefCell<Vec<Json>>,
+    info: Rc<SymbolInfo>,
 }
 
 impl Host<'_> {
@@ -76,6 +96,22 @@ impl Host<'_> {
     }
 
     fn read(&self, resource: &str, args: Vec<Json>) -> Result<JsonValue, ProviderError> {
+        if let Some(asked) = &self.asked {
+            // Trades are downloaded for a script that comes to ask for them, a symbol
+            // there is not has no details, and which currency another symbol is
+            // traded in is not known yet.
+            let rate = args.first() == Some(&Json::from("currency_rate"));
+            if !matches!(resource, "footprints" | "symbol") && !rate {
+                let read = Json::obj()
+                    .with("resource", resource)
+                    .with("args", Json::Arr(args));
+                asked.reads.borrow_mut().push(read);
+            }
+            return Err(ProviderError {
+                message: "not read yet".into(),
+                status: Some(404),
+            });
+        }
         self.port.read(resource, args)
     }
 
@@ -98,7 +134,19 @@ impl Host<'_> {
         if let Some(session) = session {
             wanted.push("session", session);
         }
-        let answer = self.read("bars", vec![ticker.into(), timeframe.into(), wanted])?;
+        let answer = self.read("bars", vec![ticker.into(), timeframe.into(), wanted]);
+        if self.asked.is_some() {
+            return Ok(Rc::new(BarData::new(vec![Bar {
+                time: range.from.unwrap_or(range.to - 86_400_000.0),
+                close_time: range.to,
+                open: 1.0,
+                high: 1.0,
+                low: 1.0,
+                close: 1.0,
+                volume: 1.0,
+            }])));
+        }
+        let answer = answer?;
         let started = Instant::now();
         let bars = wire::bars(answer.get("value"))
             .map(Rc::new)
@@ -171,8 +219,20 @@ impl RequestProvider for Host<'_> {
     }
 
     fn symbol(&self, ticker: &str) -> Result<Rc<SymbolInfo>, ProviderError> {
-        let answer = self.read("symbol", vec![ticker.into()])?;
-        match answer.get("value") {
+        let answer = self.read("symbol", vec![ticker.into()]);
+        if let Some(asked) = &self.asked {
+            // The chart's symbol under this one's name: the script asks for more data
+            // of the symbol it is run on.
+            let (prefix, name) = ticker.split_once(':').unwrap_or(("", ticker));
+            let own = [("tickerid", ticker), ("prefix", prefix), ("ticker", name)];
+            let info = own
+                .iter()
+                .fold((*asked.info).clone(), |info, (field, text)| {
+                    info.with(field, Value::str(text))
+                });
+            return Ok(Rc::new(info));
+        }
+        match answer?.get("value") {
             Some(info @ JsonValue::Object(_)) => Ok(Rc::new(wire::symbol(info))),
             _ => Err(ProviderError::new("no details")),
         }
@@ -192,6 +252,29 @@ fn logs(entries: &[(&'static str, String)]) -> Json {
         .with("replace", true)
 }
 
+/// `mapAlert`.
+fn told(a: &pine_vm::outputs::Alert) -> Json {
+    let mut out = Json::obj()
+        .with("id", a.id.as_str())
+        .with("message", a.message.as_str());
+    if let Some(title) = &a.title {
+        out.push("title", Json::from(title));
+    }
+    out.push("time", a.time);
+    out.push("barIndex", a.bar as f64);
+    if let Some(freq) = &a.freq {
+        out.push("freq", freq.as_str());
+    }
+    out
+}
+
+fn warning(w: &pine_request::Warning) -> Json {
+    Json::obj()
+        .with("message", w.message.as_str())
+        .with("method", w.method)
+        .with("bar", w.bar as f64)
+}
+
 pub fn error(message: &str) -> Json {
     Json::obj().with("kind", "error").with("message", message)
 }
@@ -201,7 +284,8 @@ pub fn error(message: &str) -> Json {
 #[derive(Default)]
 struct Answers {
     screener: Option<Json>,
-    plots: Option<Json>,
+    plots: Option<Rc<PlotStore>>,
+    snapshot: Option<Snapshot>,
 }
 
 /// A session: the engine for one message after the other.
@@ -225,6 +309,7 @@ impl Session {
         let host = Host {
             port,
             parsed: Cell::default(),
+            asked: None,
         };
         handle(
             message,
@@ -243,6 +328,8 @@ type Text = ((String, String, u64), Option<String>);
 /// for all of them, and nothing of a run stays in it.
 struct Compiled {
     source: String,
+    /// It runs with any values of the inputs, not only the script's own.
+    any_input: bool,
     /// The libraries, as the host was asked for them.
     libraries: Vec<Text>,
     program: Rc<Program>,
@@ -283,6 +370,7 @@ fn compiled(
     options: &Options,
     known: &mut Option<Compiled>,
     host: &Host<'_>,
+    any_input: bool,
 ) -> Result<Rc<Program>, pine_sema::CompileError> {
     let libraries = Libraries {
         host,
@@ -290,21 +378,22 @@ fn compiled(
     };
     if let Some(k) = known.as_ref().filter(|k| k.source == source) {
         memory::begin(k.bytes);
-        if k.same_libraries(&libraries) {
+        if k.same_libraries(&libraries) && (k.any_input || !any_input) {
             return Ok(Rc::clone(&k.program));
         }
     }
     *known = None;
     memory::begin(0);
     let before = memory::used();
-    let program = Rc::new(pine_sema::compile_with(
-        source,
-        options.compile,
-        &libraries,
-    )?);
+    let compile = pine_sema::Options {
+        any_input,
+        ..options.compile
+    };
+    let program = Rc::new(pine_sema::compile_with(source, compile, &libraries)?);
     if pine_sema::holds_no_object(&program) {
         *known = Some(Compiled {
             source: source.to_string(),
+            any_input,
             libraries: libraries.texts.take(),
             program: Rc::clone(&program),
             bytes: memory::used().saturating_sub(before),
@@ -408,19 +497,26 @@ fn handle(
         // The context snapshot, for `select: ['plots']` (what the server
         // reads); `null` before a run.
         "context" => {
-            let select: Vec<&str> = message
-                .get("select")
-                .and_then(JsonValue::as_array)
-                .map(|a| a.iter().filter_map(JsonValue::as_str).collect())
-                .unwrap_or_default();
+            let select = message.get("select").and_then(JsonValue::as_array);
+            let select: Option<Vec<&str>> =
+                select.map(|a| a.iter().filter_map(JsonValue::as_str).collect());
             let reply = Json::obj().with("kind", "reply").with("id", wire::id(&id));
+            if options.whole_context {
+                let snapshot = session.snapshot.as_ref();
+                let value = snapshot.map_or(Json::Null, |s| s.json(select.as_deref()));
+                return host.send(&reply.with("value", value));
+            }
+            let select = select.unwrap_or_default();
             let reply = match &session.plots {
                 None => reply.with("value", Json::Null),
                 Some(_) if select.iter().any(|s| *s != "plots") => reply.with(
                     "error",
                     format!("{}context {}", pine_sema::UNSUPPORTED, select.join(",")),
                 ),
-                Some(plots) => reply.with("value", Json::obj().with("plots", plots.clone())),
+                Some(plots) => {
+                    let plots = context_plots(plots);
+                    reply.with("value", Json::obj().with("plots", plots))
+                }
             };
             host.send(&reply)
         }
@@ -428,6 +524,15 @@ fn handle(
             "{}the {other} message",
             pine_sema::UNSUPPORTED
         ))),
+    }
+}
+
+/// `chartTickerOf`: the chart's ticker, with the kind of its candles.
+fn chart_ticker(market: &JsonValue) -> String {
+    let text = |key: &str| market.get(key).and_then(JsonValue::as_str).unwrap_or("");
+    match text("chartStyle") {
+        style @ "heikinashi" => format!("{};{style}", text("symbol")),
+        _ => text("symbol").to_string(),
     }
 }
 
@@ -441,9 +546,8 @@ fn study_bars(
 ) -> Result<Rc<BarData>, Json> {
     let refused = |what: &str| error(&format!("{}{what}", pine_sema::UNSUPPORTED));
     let text = |key: &str| market.get(key).and_then(JsonValue::as_str);
-    let ticker = text("symbol").unwrap_or("");
-    let style = market.get("chartStyle").is_some_and(|s| !s.is_null());
-    if style || ticker.starts_with("={") {
+    let ticker = &chart_ticker(market);
+    if ticker.starts_with("={") {
         return Err(refused("indicator(timeframe=) on this chart"));
     }
     let (to, limit) = study::Study::range(last);
@@ -468,9 +572,55 @@ fn study_of_failed(source: &str, request: &JsonValue, host: &Host<'_>) -> Option
     let decl = pine_sema::prepare(source, host).ok()?;
     let market = request.get("market")?;
     let frame = market.get("timeframe").and_then(JsonValue::as_str);
-    let study = study::Study::of(&decl, frame.unwrap_or(""))?;
+    let dialog = dialog(request)?;
+    let study = study::Study::of(&decl, frame.unwrap_or(""), &dialog).ok()??;
     let bars = wire::bars(request.get("bars")).ok()?.bars;
     study_bars(&study, market, bars.last()?, host).err()
+}
+
+/// The values of the settings dialog a run is asked for with. `None`: one that is
+/// no plain value.
+fn dialog(request: &JsonValue) -> Option<Dialog> {
+    let values = |key: &str| -> Option<Vec<(String, pine_vm::Value)>> {
+        let values = request.get(key).and_then(JsonValue::as_object);
+        let value = |(k, v): (&String, &JsonValue)| Some((k.clone(), wire::value(v)?));
+        values.into_iter().flatten().map(value).collect()
+    };
+    let mut props = values("props")?;
+    // `restoreStrategyProperties`: the spellings of earlier workspaces.
+    for (key, value) in &mut props {
+        let pine_vm::Value::Str(text) = &value else {
+            continue;
+        };
+        let now = match (key.as_str(), text.as_str()) {
+            ("default_qty_type", "strategy.fixed") => "fixed",
+            ("default_qty_type", "cash" | "strategy.cash") => "cash_per_order",
+            ("default_qty_type", "strategy.percent_of_equity") => "percent_of_equity",
+            ("commission_type", "commission.percent") => "percent",
+            ("commission_type", "commission.cash_per_contract") => "cash_per_contract",
+            ("commission_type", "commission.cash_per_order") => "cash_per_order",
+            _ => continue,
+        };
+        *value = pine_vm::Value::str(now);
+    }
+    Some(Dialog {
+        inputs: values("inputs")?,
+        props,
+    })
+}
+
+/// `requireCalculatedBars` of the dialog's count, else the declared one.
+fn calculated_bars(program: &Program, dialog: &Dialog) -> Result<f64, String> {
+    match study::setting(&program.decl, dialog, "calc_bars_count") {
+        None => Ok(match program.decl.setting("calc_bars_count") {
+            Some(Setting::Num(n)) if *n > 0.0 => *n,
+            _ => 0.0,
+        }),
+        Some(pine_vm::Value::Num(n)) if n.fract() == 0.0 && (0.0..=2f64.powi(53)).contains(n) => {
+            Ok(*n)
+        }
+        Some(_) => Err("calc_bars_count 必須是大於或等於 0 的整數".into()),
+    }
 }
 
 /// Runs a script on a stock and says what it gives, but for the end: the error it ends
@@ -496,20 +646,16 @@ fn execute(
     if request.get("mode").and_then(JsonValue::as_str) != Some("static") {
         return Some(unsupported("live mode"));
     }
-    for key in ["props", "inputs"] {
-        if request
-            .get(key)
-            .and_then(JsonValue::as_object)
-            .is_some_and(|o| !o.is_empty())
-        {
-            return Some(unsupported(&format!("request.{key}")));
-        }
-    }
+    let Some(dialog) = dialog(&request) else {
+        return Some(unsupported("a setting of this form"));
+    };
     if request.get("historyState").and_then(JsonValue::as_str) == Some("backfill") {
         return Some(unsupported("deferred history"));
     }
     let started = Instant::now();
-    let program = match compiled(source, options, known, host) {
+    // The page's dialog changes the inputs, and the program is to stay.
+    let any_input = options.whole_context || !dialog.inputs.is_empty();
+    let program = match compiled(source, options, known, host, any_input) {
         Ok(p) => p,
         // Errors of the transpilation come after the run's first `logs`,
         // as the worker sends them; type errors and refusals alone.
@@ -526,14 +672,42 @@ fn execute(
     };
     let compiled = started.elapsed();
     let program = &*program;
+    let declared = match calculated_bars(program, &dialog) {
+        Ok(count) => count,
+        Err(e) => return Some(error(&e)),
+    };
+    // The requests are compiled for the script's own.
+    let written = program.decl.setting("dynamic_requests") != Some(&Setting::Bool(false));
+    let settings = dialog.settings(&program.decl);
+    let asked = settings.iter().find(|(k, _)| k == "dynamic_requests");
+    let other = asked.is_some_and(|(_, v)| v.truthy() != written);
+    if other && !program.requests.is_empty() {
+        return Some(unsupported("dynamic_requests as the dialog has it"));
+    }
+    let mut given = Given {
+        settings,
+        ..Given::default()
+    };
+    given.set_inputs(&program.decl.inputs, &dialog.inputs);
+    let given = Rc::new(given);
     let read_started = Instant::now();
-    let bars = match wire::bars(request.get("bars")) {
-        Ok(b) if b.is_forming() => return Some(unsupported("forming bars")),
-        Ok(b) => b.bars,
+    let derived = request
+        .get("bars")
+        .zip(request.get("market"))
+        .and_then(|(bars, market)| {
+            let info = market.get("symbolInfo")?;
+            closes::derived(bars, market.get("timeframe")?.as_str()?, info)
+        });
+    let bars = match wire::bars(derived.as_ref().or(request.get("bars"))) {
+        // The server's charts end with the last finished bar.
+        Ok(b) if b.is_forming() && !options.whole_context => {
+            return Some(unsupported("forming bars"))
+        }
+        Ok(b) => b,
         Err(what) => return Some(unsupported(&what)),
     };
     let chart_read = read_started.elapsed();
-    if bars.is_empty() {
+    if bars.bars.is_empty() {
         return Some(unsupported("a run without bars"));
     }
     if program.nested_heikin_ashi {
@@ -546,15 +720,15 @@ fn execute(
         .and_then(JsonValue::as_str)
         .unwrap_or("");
     let run_started = Instant::now();
-    let ticker = market
-        .get("symbol")
-        .and_then(JsonValue::as_str)
-        .unwrap_or("");
+    let ticker = &*chart_ticker(&market);
     // The script runs on the bars of the timeframe it declares.
-    let study = study::Study::of(&program.decl, chart_frame);
-    let chart_bars = bars.clone();
+    let study = match study::Study::of(&program.decl, chart_frame, &dialog) {
+        Ok(study) => study,
+        Err(e) => return Some(error(&e)),
+    };
+    let chart_bars = bars.bars.clone();
     let bars = match &study {
-        None => Rc::new(BarData::new(bars)),
+        None => Rc::new(bars),
         Some(s) => match study_bars(s, &market, &chart_bars[chart_bars.len() - 1], host) {
             Ok(b) => b,
             Err(failed) => return Some(failed),
@@ -565,34 +739,48 @@ fn execute(
         market.get("symbolInfo").unwrap_or(&JsonValue::Null),
     ));
     let hours = market.get("session").and_then(JsonValue::as_str);
-    let declared = match program.decl.setting("calc_bars_count") {
-        Some(Setting::Num(n)) if *n > 0.0 => *n,
-        _ => 0.0,
+    // The tickers a script makes of its own chart's have the chart's candles.
+    let own = match ticker.ends_with(";heikinashi") {
+        false => (*info).clone(),
+        true => {
+            let base = info.text("tickerid").unwrap_or(ticker);
+            let base = base.split(';').next().unwrap_or(base);
+            match pine_std::ticker::of_price_chart(&format!("{base};heikinashi")) {
+                Ok(own) => info.with("tickerid", pine_vm::Value::str(&own)),
+                Err(e) => return Some(error(&e.message)),
+            }
+        }
     };
-    let requests = RequestEnv::new(
-        host,
-        Chart {
-            ticker: ticker.to_string(),
-            timeframe: chart.to_string(),
-            info: Rc::clone(&info),
-            session: hours.map(str::to_string),
-            light: request.get("chartTheme").and_then(JsonValue::as_str) == Some("light"),
-            // `request.requestLimit === 64 ? 64 : 40`.
-            limit: match request.get("requestLimit").and_then(JsonValue::as_u64) {
-                Some(64) => 64,
-                _ => 40,
-            },
-            declared,
-            fixed: program.fixed_requests,
-            data: program.data,
-            // One instant for the whole run: the host's, else this one.
-            now: wire::number(request.get("now")).unwrap_or_else(|| host.port.now()),
+    let on = Chart {
+        ticker: ticker.to_string(),
+        tickerid: own
+            .get("tickerid")
+            .unwrap_or_else(|| pine_vm::Value::str(ticker)),
+        timeframe: chart.to_string(),
+        info: Rc::clone(&info),
+        session: hours.map(str::to_string),
+        light: request.get("chartTheme").and_then(JsonValue::as_str) == Some("light"),
+        // `request.requestLimit === 64 ? 64 : 40`.
+        limit: match request.get("requestLimit").and_then(JsonValue::as_u64) {
+            Some(64) => 64,
+            _ => 40,
         },
-    );
+        declared,
+        given: Rc::clone(&given),
+        fixed: program.fixed_requests,
+        data: program.data,
+        // One instant for the whole run: the host's, else this one.
+        now: wire::number(request.get("now")).unwrap_or_else(|| host.port.now()),
+    };
+    let requests = RequestEnv::new(host, on.clone());
     if !program.requests.is_empty() && hours == Some("extended") {
         return Some(unsupported("request.security() on an extended session"));
     }
-    let env = match requests.environment(program, &info, chart, None) {
+    // What the chart shows (`visibleRange`).
+    let shown = request.get("visibleRange");
+    let edge = |side: &str| wire::number(shown?.get(side));
+    let visible = edge("left").zip(edge("right"));
+    let env = match requests.environment(program, &own, chart, None, visible, ticker) {
         Ok(env) => env,
         Err(what) => return Some(unsupported(&what)),
     };
@@ -656,9 +844,41 @@ fn execute(
         }
         trace.borrow_mut().push(Json::Arr(entries));
     };
+    if options.prefetch && (!program.requests.is_empty() || program.data) {
+        let probe = Host {
+            port: host.port,
+            parsed: Cell::default(),
+            asked: Some(Asked {
+                reads: RefCell::default(),
+                info: Rc::clone(&info),
+            }),
+        };
+        let requests = RequestEnv::new(&probe, on).probing();
+        let bars = Rc::new(window(&bars, requests.chart_bars()));
+        if let Ok(caller) = requests.chart(Rc::clone(&bars)) {
+            let mut vm = Vm::new(program, bars).with_requests(&caller);
+            vm.state.syminfo = caller.quoted_as(info.quotation(chart, hours));
+            vm.state.env = env.clone();
+            vm.state.given = Rc::clone(&given);
+            vm.state.clock = requests.clock();
+            vm.try_first();
+            // The data a pass meets is read behind it.
+            let _ = requests.again();
+        }
+        drop(requests);
+        let asked = probe.asked.map(|a| a.reads.into_inner());
+        let reads = asked.unwrap_or_default();
+        if !reads.is_empty() {
+            host.send(
+                &Json::obj()
+                    .with("kind", "prefetch")
+                    .with("reads", Json::Arr(reads)),
+            );
+        }
+    }
     // The script runs again when a request turns out to need more bars than an
     // earlier one got (`discover` of `web/src/pine-worker.ts`).
-    let (state, outcome, anchor) = loop {
+    let (mut state, outcome, anchor, variables) = loop {
         let bars = window(&bars, requests.chart_bars());
         let anchor = match &study {
             None => bars.bars.first().map(|b: &Bar| b.time),
@@ -679,6 +899,7 @@ fn execute(
         let mut vm = Vm::new(program, bars).with_requests(&caller);
         vm.state.syminfo = caller.quoted_as(syminfo);
         vm.state.env = env.clone();
+        vm.state.given = Rc::clone(&given);
         vm.state.clock = requests.clock();
         let outcome = vm.run_with(&mut after_bar);
         let refused = |e: &pine_vm::RunError| e.message.starts_with(pine_sema::UNSUPPORTED);
@@ -694,14 +915,47 @@ fn execute(
             }
             (outcome, Ok(false)) => outcome,
         };
-        break (vm.into_state(), outcome, anchor);
+        let variables = match options.whole_context {
+            true => variables(&vm, &program.slots),
+            false => Json::Null,
+        };
+        break (vm.into_state(), outcome, anchor, variables);
     };
+    let plots = Rc::new(std::mem::take(&mut state.plots));
     let ran = run_started.elapsed();
     let (waited, parsed) = host.port.times();
     let waited = waited.saturating_sub(before.0);
     let parsed = parsed.saturating_sub(before.1) + host.parsed.get();
     let [secondary, inner, deepest] = requests.secondary_times();
+    let warnings = match (options.whole_context, &outcome) {
+        (true, Ok(())) => requests.warnings(),
+        _ => Vec::new(),
+    };
+    let warnings: Vec<Json> = warnings.iter().map(warning).collect();
+    for alert in state
+        .alerts
+        .fired
+        .iter()
+        .filter(|_| options.whole_context && outcome.is_ok())
+    {
+        host.send(&Json::obj().with("kind", "alert").with("value", told(alert)));
+    }
+    for w in &warnings {
+        host.send(&Json::obj().with("kind", "warning").with("value", w.clone()));
+    }
     host.send(&logs(&state.logs));
+    if options.whole_context && outcome.is_ok() {
+        session.snapshot = Some(Snapshot::of(Run {
+            declared: program.declared,
+            decl: &program.decl,
+            dialog: &dialog,
+            bars: &state.bars.bars,
+            plots: Rc::clone(&plots),
+            variables,
+            strategy: state.strategy.as_deref(),
+            warnings,
+        }));
+    }
     if let Err(e) = outcome {
         return Some(error(&e.message));
     }
@@ -709,7 +963,7 @@ fn execute(
         // No `indicator()`: no model (`declarationExecuted`), only `done`;
         // the host reports '腳本沒有輸出'.
         session.screener = Some(screener_view(&[], &state.alerts));
-        session.plots = Some(context_plots(&state.plots));
+        session.plots = Some(Rc::clone(&plots));
         return None;
     }
     let model_started = Instant::now();
@@ -743,15 +997,15 @@ fn execute(
     };
     let aligned = study
         .as_ref()
-        .map(|s| s.align(&state.plots, &chart_bars, &bars, chart_frame, &future));
+        .map(|s| s.align(&plots, &chart_bars, &bars, chart_frame, &future));
     let built = build_model(
         instance_id,
         &program.decl,
-        aligned.as_ref().unwrap_or(&state.plots),
+        aligned.as_ref().unwrap_or(&plots),
         &state.drawings,
         &future,
         anchor,
-        &state.input_activity,
+        (&dialog, &state.input_activity),
     );
     // The JavaScript engine runs the script again for these years.
     if more_years.get() {
@@ -768,13 +1022,13 @@ fn execute(
         model.push("trades", Json::Arr(trades));
     }
     session.screener = Some(screener_view(&built.screener_plots, &state.alerts));
-    session.plots = Some(context_plots(&state.plots));
+    session.plots = Some(Rc::clone(&plots));
     let modelled = model_started.elapsed();
     if options.raw_plots {
         host.send(
             &Json::obj()
                 .with("kind", "__raw")
-                .with("plots", raw_plots(&state.plots)),
+                .with("plots", raw_plots(&plots)),
         );
     }
     if options.strategy {

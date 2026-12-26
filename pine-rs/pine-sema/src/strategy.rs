@@ -99,6 +99,7 @@ impl Lowering {
                     let value = value.as_ref().and_then(|v| v.boolean());
                     decl.overlay = Some(value.ok_or_else(bad)?);
                 }
+                "precision" => decl.precision = value.as_ref().and_then(|v| v.number()),
                 // `max_labels_count` and its like count for nothing: the
                 // drawings ask `context.indicator` alone (DESIGN.md §4 T217).
                 name if STRATEGY.contains(&name) => {}

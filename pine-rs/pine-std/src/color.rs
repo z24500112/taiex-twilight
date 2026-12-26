@@ -7,6 +7,7 @@
 
 use pine_num::js::{math_round, to_int32};
 use pine_vm::ir::CallSite;
+use pine_vm::value::is_js_space;
 use pine_vm::{RunError, State, Value};
 
 type Result = std::result::Result<Value, RunError>;
@@ -75,6 +76,10 @@ pub fn tint(shade: Value, transp: &Value) -> Value {
     if let Some(hex) = named(text) {
         return Value::str(&format!("#{}{alpha}", &hex[1..]));
     }
+    if let Some([r, g, b, _]) = css(text, true) {
+        let [r, g, b] = [r, g, b].map(|c| format!("{:02x}", c as u64));
+        return Value::str(&format!("#{r}{g}{b}{alpha}"));
+    }
     Value::str(&format!(
         "rgba({text}, {})",
         pine_vm::value::number_to_string((100.0 - r) / 100.0)
@@ -121,6 +126,42 @@ fn named(name: &str) -> Option<&'static str> {
     })
 }
 
+/// The first `rgb(r, g, b)` or `rgba(r, g, b, a)` in a text, as the colour picker of
+/// the settings dialog writes a colour. `spaced`: with spaces ahead of the commas too
+/// (`color.new()`).
+fn css(text: &str, spaced: bool) -> Option<[f64; 4]> {
+    let read = |text: &str| -> Option<[f64; 4]> {
+        let text = text.strip_prefix("rgb")?;
+        let mut text = text.strip_prefix('a').unwrap_or(text).strip_prefix('(')?;
+        let space = |text: &'_ str| text.len() - text.trim_start_matches(is_js_space).len();
+        let mut parts = [0.0, 0.0, 0.0, 1.0];
+        for i in 0..4 {
+            text = &text[space(text)..];
+            let own = |b: u8| b.is_ascii_digit() || i == 3 && b == b'.';
+            let length = text.bytes().take_while(|b| own(*b)).count();
+            if length == 0 {
+                return None;
+            }
+            // `parseFloat`: up to a second point.
+            let number = &text[..length];
+            let second = number
+                .match_indices('.')
+                .nth(1)
+                .map_or(length, |(at, _)| at);
+            parts[i] = number[..second].parse().ok()?;
+            text = &text[length..];
+            let after = &text[space(text)..];
+            if i >= 2 && after.starts_with(')') {
+                return Some(parts);
+            }
+            text = if spaced { after } else { text }.strip_prefix(',')?;
+        }
+        None
+    };
+    text.match_indices("rgb")
+        .find_map(|(at, _)| read(&text[at..]))
+}
+
 /// `parseInt(hex, 16)` of two hexadecimal digits.
 fn hex_byte(s: &str) -> f64 {
     u8::from_str_radix(s, 16).map_or(f64::NAN, f64::from)
@@ -138,7 +179,10 @@ fn components(v: &Value) -> Option<[f64; 4]> {
     let text = s.as_str().trim();
     let text = text.strip_prefix("color.").unwrap_or(text);
     let text = named(text).unwrap_or(text);
-    let hex = text.strip_prefix('#')?;
+    let Some(hex) = text.strip_prefix('#') else {
+        let [r, g, b, a] = css(text, false)?;
+        return Some([r, g, b, math_round(a * 255.0) / 255.0]);
+    };
     if !hex.is_ascii() {
         return None;
     }
@@ -268,6 +312,23 @@ pub fn t(_: &mut State, _: &CallSite, args: &[Value]) -> Result {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn colours_of_the_picker() {
+        let own = Value::str("rgba(23, 150, 240, 0.55)");
+        let read = |v: &Value| components(v).map(|c| c.map(|x| (x * 1000.0).round()));
+        assert_eq!(read(&own), Some([23000.0, 150000.0, 240000.0, 549.0]));
+        assert_eq!(
+            read(&Value::str("rgb(1,2,3)")),
+            Some([1000.0, 2000.0, 3000.0, 1000.0])
+        );
+        // Spaces ahead of a comma: for `color.new()` alone.
+        assert_eq!(read(&Value::str("rgb(1 ,2,3)")), None);
+        assert_eq!(read(&Value::str("rgba(1,2)")), None);
+        assert_eq!(css("rgb(1 , 2 , 3)", true), Some([1.0, 2.0, 3.0, 1.0]));
+        let tinted = tint(own, &Value::Num(50.0));
+        assert_eq!(tinted.to_js_string().as_str(), "#1796f080");
+    }
 
     #[test]
     fn tints() {

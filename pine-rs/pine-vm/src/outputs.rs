@@ -6,6 +6,7 @@
 //! `alertcondition()` the Pine Screener reads (`stockAlertCondition`,
 //! `web/src/pine-worker.ts`).
 
+use crate::given::Given;
 use crate::ir::Declaration;
 use crate::object::{ObjRef, Object};
 use crate::value::Value;
@@ -145,10 +146,24 @@ struct Budget {
 const ALLOWANCE: f64 = 5.0;
 
 impl Drawings {
-    /// The limits of `indicator()`.
-    pub fn limit(&mut self, declaration: &Declaration) {
-        let [labels, lines, boxes, polylines] =
-            declaration.max_drawings.map(|count| count.unwrap_or(50.0));
+    /// The limits of `indicator()`, or of its dialog; a strategy's count for nothing
+    /// (DESIGN.md §4 T217).
+    pub fn limit(&mut self, declaration: &Declaration, given: &Given) {
+        let [labels, lines, boxes, polylines] = [
+            "max_labels_count",
+            "max_lines_count",
+            "max_boxes_count",
+            "max_polylines_count",
+        ]
+        .map(|name| match given.setting(name) {
+            Some(Value::Num(count)) if !declaration.strategy => Some(*count),
+            _ => None,
+        });
+        let of = |given: Option<f64>, kind: usize| {
+            given.or(declaration.max_drawings[kind]).unwrap_or(50.0)
+        };
+        let (labels, lines) = (of(labels, 0), of(lines, 1));
+        let (boxes, polylines) = (of(boxes, 2), of(polylines, 3));
         self.labels.max = labels;
         self.lines.max = lines;
         self.boxes.max = boxes;
@@ -274,6 +289,17 @@ pub struct ScreenerAlert {
     pub previous: Option<bool>,
 }
 
+/// `context.alerts`.
+#[derive(Debug, Clone)]
+pub struct Alert {
+    pub id: String,
+    pub message: String,
+    pub title: Option<Value>,
+    pub freq: Option<String>,
+    pub time: f64,
+    pub bar: usize,
+}
+
 /// `screenerAlerts`, a `Map` by id in insertion order, and the counter of
 /// the `alertcondition_k` ids, reset on every bar (`_acCounter` per exec
 /// tick).
@@ -281,6 +307,8 @@ pub struct ScreenerAlert {
 pub struct AlertStore {
     pub alerts: Vec<ScreenerAlert>,
     pub counter: u32,
+    /// What `alert()` and `alertcondition()` told, on bars still forming.
+    pub fired: Vec<Alert>,
 }
 
 impl AlertStore {

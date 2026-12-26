@@ -12,7 +12,10 @@
 //   node pine-rs/tools/probe-headless.cjs --out <dir> [--preview web/dist/pine-preview]
 //        [--kinds probe,logs[,realtime]] [--only <topic regex>] [--against reports]
 //        [--engine js|rust] [--rust-host <exe>] [--transcript <dir>] [--transcript-gzip]
-//        [--jobs 1] [--compare-only]
+//        [--jobs 1] [--compare-only] [--browser]
+//
+// --browser runs the scripts as they are, in Chrome; with --engine rust by the
+// build's Rust engine (PINE_ENGINE of web/tests/browser/pine-test-browser.cjs).
 //
 // --compare-only compares the reports already in --out. Writes
 // <out>/summary.json and prints one line a probe and the totals.
@@ -71,9 +74,10 @@ function replay(probe) {
     const started = process.hrtime.bigint()
     // Each run of the probe (a capture, a diagnostic variant) is <report name>-<n>.ndjson.
     const transcriptName = ['--transcript-name', probe.report.replace(/\.json$/, '')]
-    const child = spawn(process.execPath, ['--experimental-strip-types', '--disable-warning=ExperimentalWarning', path.join(__dirname, 'headless.cjs'),
-      ...engineFlags, ...(option('--transcript') ? transcriptName : []),
-      probe.script, preview, probe.input, path.join(out, probe.report)], {cwd: root, stdio: ['ignore', 'pipe', 'pipe']})
+    const headless = flag('--browser') ? [] : [path.join(__dirname, 'headless.cjs'), ...engineFlags, ...(option('--transcript') ? transcriptName : [])]
+    const child = spawn(process.execPath, ['--experimental-strip-types', '--disable-warning=ExperimentalWarning', ...headless,
+      probe.script, preview, probe.input, path.join(out, probe.report)], {cwd: root, stdio: ['ignore', 'pipe', 'pipe'],
+      env: {...process.env, ...(flag('--browser') && {PINE_ENGINE: option('--engine', 'js')})}})
     let output = ''
     child.stdout.on('data', chunk => { output += chunk })
     child.stderr.on('data', chunk => { output += chunk })
@@ -83,6 +87,9 @@ function replay(probe) {
       const lines = output.trim().split('\n')
       probe.error = lines.find(line => /^\w*Error\b/.test(line.trim()))?.trim()
       probe.output = lines.slice(-6).join('\n')
+      // How many charts the Rust engine ran, and what it left to the other.
+      const ran = /^PINE_ENGINE=rust (.*)$/m.exec(output)
+      if (ran) probe.rust = JSON.parse(ran[1])
       done()
     })
   })
@@ -145,7 +152,7 @@ async function main() {
   }
   const seconds = (Date.now() - started) / 1000
   const rows = probes.map(probe => ({kind: probe.kind, topic: probe.topic, input: probe.input, report: probe.report,
-    seconds: probe.seconds, exit: probe.exit, ...(probe.exit ? {error: probe.error ?? probe.output} : {}), ...compare(probe)}))
+    seconds: probe.seconds, exit: probe.exit, ...(probe.rust && {rust: probe.rust}), ...(probe.exit ? {error: probe.error ?? probe.output} : {}), ...compare(probe)}))
   for (const row of rows) {
     const h = row.headless ?? {}, c = row.committed ?? {}
     const counts = !row.headless ? row.error ?? ''
@@ -158,6 +165,12 @@ async function main() {
   const summary = {runtime_sha256: hash, engine: option('--engine', 'js'), probes: rows.length, identical, seconds: Math.round(seconds * 10) / 10,
     rows}
   writeFileSync(path.join(out, 'summary.json'), JSON.stringify(summary, null, 1) + '\n')
+  const ran = rows.filter(row => row.rust)
+  if (ran.length) {
+    const refused = {}
+    for (const row of ran) for (const [why, n] of Object.entries(row.rust.refused)) refused[why] = (refused[why] ?? 0) + n
+    process.stdout.write(`Rust 引擎跑了 ${ran.reduce((n, row) => n + row.rust.runs, 0)} 張圖，退回：${JSON.stringify(refused)}\n`)
+  }
   process.stdout.write(`${rows.length} 個探測，${identical} 個與已提交的報告相同；共 ${seconds.toFixed(1)} 秒\n`)
   process.exitCode = rows.some(row => row.exit !== undefined && row.exit !== 0) ? 1 : 0
 }

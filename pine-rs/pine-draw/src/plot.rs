@@ -762,7 +762,7 @@ pub fn fill_gradient(
 
 /// `alertcondition(condition, title, message)`: `stockAlertCondition(
 /// "alertcondition_k", title || "", condition, bar)`, `k` counting the
-/// calls of the bar.
+/// calls of the bar; it tells of one that holds on a bar still forming.
 pub fn alertcondition(
     state: &mut State,
     site: &CallSite,
@@ -790,6 +790,20 @@ pub fn alertcondition(
     let id = format!("alertcondition_{}", state.alerts.counter);
     state.alerts.counter += 1;
     let bar = state.idx;
+    let text = |v: &Value| match v.truthy() {
+        true => v.to_js_string().as_str().to_string(),
+        false => String::new(),
+    };
+    let told = a[0].truthy()
+        && state.bars.forming(bar)
+        && !state
+            .alerts
+            .fired
+            .iter()
+            .any(|f| f.id == id && f.bar == bar);
+    if told {
+        state.fire(id.clone(), text(&a[2]), Some(title.clone()), None);
+    }
     state.alerts.record(id, title, &a[0], bar);
     Ok(Value::Undef)
 }

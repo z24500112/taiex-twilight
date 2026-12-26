@@ -7,7 +7,7 @@
 //!
 //! ```text
 //! pine-host [--raw-plots] [--timing] [--trace] [--strategy] [--keep-calls]
-//!           [--memory-limit <MB>]        the protocol on stdin/stdout
+//!           [--whole-context] [--memory-limit <MB>]   the protocol on stdin/stdout
 //! pine-host --ir <script.pine>           print the compiled program
 //! ```
 //!
@@ -16,7 +16,8 @@
 //! `data` with that id; messages that arrive in between wait their turn.
 //! `--keep-calls` runs in every request the helper calls that cannot fail
 //! too, as the JavaScript engine does (`pine-sema/src/fallible.rs`), to
-//! compare; `--memory-limit` see `memory.rs`.
+//! compare; `--memory-limit` see `memory.rs`. `--whole-context` answers `context`
+//! as the stock page's worker does, not with the plots alone.
 //!
 //! `--raw-plots` adds `{kind:'__raw', plots}` (context.plots before the
 //! model) ahead of each `model`, `--timing` adds `{kind:'__timing', ...}`
@@ -66,6 +67,7 @@ fn run() {
             "--timing" => options.timing = true,
             "--trace" => options.trace = true,
             "--strategy" => options.strategy = true,
+            "--whole-context" => options.whole_context = true,
             "--keep-calls" => options.compile.drop_calls = false,
             "--memory-limit" => {
                 let megabytes = args.next().and_then(|n| n.parse().ok());

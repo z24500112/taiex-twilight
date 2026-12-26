@@ -937,6 +937,17 @@ fn select(ranges: &[Bounds], time: f64, width: f64, direction: i64) -> Option<Bo
     })
 }
 
+/// `bindSessionClose`: whether a bar reaches the close of the day's session.
+pub fn closes_session(hours: &str, bar: &pine_vm::Bar) -> bool {
+    let day = Timeframe {
+        unit: "D",
+        multiplier: 1,
+    };
+    let schedule = Schedule::of(hours, stamp_zone("Asia/Taipei"), "1234567");
+    let bounds = schedule.and_then(|s| explicit_session(bar.time, day, &s, 0.0));
+    bounds.is_some_and(|b| bar.close_time >= b.end)
+}
+
 /// `projectExplicitSession`.
 fn explicit_session(time: f64, frame: Timeframe, hours: &Schedule, back: f64) -> Option<Bounds> {
     if !time.is_finite() {

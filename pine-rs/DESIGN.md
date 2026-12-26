@@ -1899,7 +1899,7 @@ are still in use. After an error, a time-out or the end of the process its host 
 before. The memory limit counts from what was in use when the run began, but for the program
 (`memory::begin`), as in a process of its own. `tools/reuse.mjs` compares the two ways.
 
-### 2.13 In the browser (B0)
+### 2.13 In the browser (B0, B1)
 
 `pine-session` is the engine as a session of messages; what is around it is a `Port` (`send`, `read`,
 the time). `pine-host` is the session behind two pipes, `pine-wasm` the same behind functions of the
@@ -1913,6 +1913,37 @@ page, with texts in the module's memory and no library in between (`pine-wasm/sr
 - A trap (`out_of_memory`, a panic, the browser's stack: some 200 to 500 calls of functions in one
   another) ends the instance; the page makes another of the same module.
 - A module has no limit of time: the page ends its worker.
+
+**The stock page (B1).** `web/src/pine-rust-worker.ts` stands in for `pine-worker.ts` in the same
+sandboxed frame; the page (`pine-engine.ts`) gives it the module as a blob ahead of the first
+message. A static chart's scripts go to it; a live chart and bar replay go to the JavaScript engine,
+and so does whatever this engine says it does not do (`not supported yet: …`), traps included: ahead
+of any result, with the inputs and the bars as they are by then. The worker turns `update`, `bars`
+and `range` into another `execute`; it stays, with the program, for the script's next run.
+
+What the page needs beyond the server (`Options::whole_context`; `--whole-context` of `pine-host`,
+pinned in `pine-host/tests/page-cases.txt`):
+
+- **The dialog.** `request.inputs` and `request.props` are values of a run (`pine_vm::Given`), not of
+  the program: an input's is looked for under its site (`in_N`), its variable, its title; one of
+  `input()` and `input.source()` may name a series of the bar. A setting the dialog would refuse is
+  as declared. `calc_bars_count`, `timeframe` and `timeframe_gaps` are inputs of the site's own
+  (`@pine/…`). The program is compiled for any input (`pine_sema::Options::any_input`): what proves a
+  helper's call harmless (§2.12) may then use only the kinds of the inputs' values.
+- **`context`** (`pine-draw/src/context.rs`): the variables, a strategy's account and trades
+  (`broker/report.rs`), the plots, the declaration, the warnings. `Math.pow` of the yearly growth is
+  the page's. Known to differ, and read by nothing on the page: the numbers in the names of the
+  variables of blocks and tuples and of renamed ones (`if4_x`, `temp_1`, `x_$0`), the plots and
+  polylines the JavaScript engine puts among the variables whole, and which unused variables are
+  there at all.
+- **The last bar still forming**: `barstate.*`, `alert()` and `alertcondition()` tell on it; warnings
+  (`ignore_invalid_symbol`, footprints that cannot be read) are the chart's own runs' alone.
+- **`chart.left_visible_bar_time`** and its like, `session.islastbar` on minutes (the close of the
+  exchange's hours decides), a Heikin Ashi chart (`syminfo.tickerid` carries its candles; `chart.is_*`
+  is the main chart's in every context).
+- **`prefetch`** (`Options::prefetch`): ahead of a run the first bar is tried with a host that has one
+  made-up bar for every request, those on its bars included, and notes what is asked for; the worker
+  asks the page for all of it at once. What only later bars ask for is read as it is met.
 
 ---
 

@@ -9,6 +9,7 @@
 //! and `label.new` labels (M2 phase 7).
 
 use std::collections::{HashMap, HashSet};
+use std::rc::Rc;
 
 use pine_vm::ir::{Declaration, InputMeta, Setting};
 use pine_vm::object::{Cell, Label, ObjRef, Object, Table};
@@ -17,7 +18,7 @@ use pine_vm::plots::{PlotEntry, PlotKind, PlotPoint, PlotStore};
 use pine_vm::value::{is_js_space, js_trim};
 use pine_vm::Value;
 
-use crate::json::Json;
+use crate::json::{Json, Point};
 use crate::plot::DEFAULT_COLOR;
 
 /// A title as the host shows it: `Indicator` without one, `Study` for a
@@ -77,6 +78,38 @@ fn setting_text(value: &Setting) -> String {
             .collect::<Vec<_>>()
             .join(","),
     }
+}
+
+/// The values of the settings dialog as the host gave them, by key.
+#[derive(Debug, Default, Clone)]
+pub struct Dialog {
+    pub inputs: Vec<(String, Value)>,
+    pub props: Vec<(String, Value)>,
+}
+
+impl Dialog {
+    fn prop(&self, key: &str) -> Option<&Value> {
+        let found = self.props.iter().find(|(k, _)| k == key);
+        found.map(|(_, v)| v)
+    }
+
+    /// What the settings are in the place of the declaration's (`ind.prop[name] =
+    /// value`): one the dialog does not list, or of a value it refuses, is as it was
+    /// declared.
+    pub fn settings(&self, decl: &Declaration) -> Vec<(String, Value)> {
+        let listed = props(decl);
+        let taken =
+            |(key, value): &&(String, Value)| listed.iter().any(|p| p.key == key && p.takes(value));
+        self.props.iter().filter(taken).cloned().collect()
+    }
+}
+
+/// `{...defaults, ...given}`.
+fn with_given(mut values: Json, given: &[(String, Value)]) -> Json {
+    for (key, value) in given {
+        values.set(key, Json::from(value));
+    }
+    values
 }
 
 /// The settings the dialog lists (`propsFor` with the site's Chinese
@@ -190,6 +223,21 @@ pub struct Prop {
 }
 
 impl Prop {
+    /// `lT` of the bundle.
+    fn takes(&self, value: &Value) -> bool {
+        match (self.kind, value) {
+            ("bool", Value::Bool(_)) => true,
+            ("int" | "float", Value::Num(n)) => {
+                n.is_finite()
+                    && (self.kind == "float" || n.fract() == 0.0)
+                    && self.min.is_none_or(|min| *n >= min)
+                    && self.max.is_none_or(|max| *n <= max)
+            }
+            ("string", Value::Str(s)) => self.options.is_none_or(|list| list.contains(&s.as_str())),
+            _ => false,
+        }
+    }
+
     fn json(&self) -> Json {
         let mut j = Json::obj()
             .with("key", self.key)
@@ -523,31 +571,11 @@ fn slot_time(times: &[f64], i: i64, interval: f64) -> f64 {
     }
 }
 
-/// A point of a series in the model.
-#[derive(Clone)]
-struct Point {
-    time: f64,
-    value: Json,
-    color: Option<String>,
-}
-
-impl Point {
-    fn json(&self) -> Json {
-        let p = Json::obj()
-            .with("time", self.time)
-            .with("value", self.value.clone());
-        match &self.color {
-            Some(c) => p.with("color", c.as_str()),
-            None => p,
-        }
-    }
-}
-
 /// `stockPinePlotNumber`: a number below 1e100 in magnitude, else null.
-fn plot_number(v: &Value) -> Json {
+fn plot_number(v: &Value) -> Option<f64> {
     match v {
-        Value::Num(n) if n.abs() < 1e100 => Json::Num(*n),
-        _ => Json::Null,
+        Value::Num(n) if n.abs() < 1e100 => Some(*n),
+        _ => None,
     }
 }
 
@@ -557,15 +585,28 @@ fn plot_number(v: &Value) -> Json {
 fn to_points(plot: &Plot) -> Vec<Point> {
     let markers = matches!(plot.style(), Some("shape" | "char")) || plot.has_char();
     let any_visible = plot.data.iter().any(|p| mv(p.options.get("color")));
+    let invisible: Option<Rc<str>> = any_visible.then(|| Rc::from(INVISIBLE_COLOR));
+    // Most points have the colour of the one before.
+    let mut last: Option<(&Value, Option<Rc<str>>)> = None;
     plot.data
         .iter()
         .map(|p| {
             let value = match (&p.value, markers) {
-                (Value::Bool(b), true) => Json::Num(if *b { 1.0 } else { 0.0 }),
+                (Value::Bool(b), true) => Some(if *b { 1.0 } else { 0.0 }),
                 (v, _) => plot_number(v),
             };
-            let color = or(p.options.get("color"))
-                .or_else(|| any_visible.then(|| INVISIBLE_COLOR.to_string()));
+            let color = match (p.options.get("color"), &last) {
+                (Some(Value::Str(own)), Some((Value::Str(before), color)))
+                    if own.as_str() == before.as_str() =>
+                {
+                    color.clone()
+                }
+                (own, _) => {
+                    let color = or(own).map(Rc::from).or_else(|| invisible.clone());
+                    last = own.map(|own| (own, color.clone()));
+                    color
+                }
+            };
             Point {
                 time: p.time,
                 value,
@@ -591,7 +632,7 @@ fn apply_show_last(points: Vec<Point>, show_last: Option<f64>, connected: bool) 
         .enumerate()
         .map(|(i, mut p)| {
             if (i as i64) < first {
-                p.value = Json::Null;
+                p.value = None;
             }
             p
         })
@@ -624,7 +665,7 @@ fn apply_offset(
                 Some(p) => Point { time, ..p.clone() },
                 None => Point {
                     time,
-                    value: Json::Null,
+                    value: None,
                     color: None,
                 },
             }
@@ -765,10 +806,7 @@ fn series(
         .with("title", title)
         .with("paneId", "unrouted")
         .with("kind", kind)
-        .with(
-            "points",
-            Json::Arr(points.iter().map(Point::json).collect()),
-        )
+        .with("points", Json::Points(points))
         .with("style", style)
         .with("visible", display.pane)
         .with("display", display.json());
@@ -1569,9 +1607,13 @@ pub fn build_model(
     drawings: &Drawings,
     future: &dyn Fn(usize) -> f64,
     anchor_time: Option<f64>,
-    activity: &[(String, bool)],
+    (dialog, activity): (&Dialog, &[(String, bool)]),
 ) -> ModelOutput {
-    let overlay = declared_overlay(decl).or(decl.overlay).unwrap_or(false);
+    let given = |key: &str| dialog.prop(key);
+    let overlay = match given("overlay") {
+        Some(Value::Bool(overlay)) => *overlay,
+        _ => declared_overlay(decl).or(decl.overlay).unwrap_or(false),
+    };
     let mut ids = Ids::default();
     let mut screener: Vec<ScreenerPlot> = Vec::new();
     let mut series_out: Vec<Json> = Vec::new();
@@ -1747,22 +1789,42 @@ pub fn build_model(
     }
     let (inputs, input_values) = inputs_json(&decl.inputs, activity);
     model.push("inputs", inputs);
-    model.push("inputValues", input_values);
-    if let Some(Setting::Num(p)) = decl.setting("precision") {
-        if p.fract() == 0.0 && p.is_finite() {
-            model.push("precision", *p);
-        }
+    model.push("inputValues", with_given(input_values, &dialog.inputs));
+    let precision = match (given("precision"), decl.setting("precision")) {
+        (Some(Value::Num(p)), _) => Some(*p),
+        (None | Some(Value::Null | Value::Undef), Some(Setting::Num(p))) => Some(*p),
+        _ => None,
+    };
+    if let Some(p) = precision.filter(|p| p.fract() == 0.0 && p.is_finite()) {
+        model.push("precision", p);
     }
-    model.push("format", decl.format.as_deref().unwrap_or("inherit"));
-    if let (true, Some(Setting::Str(scale))) = (overlay, decl.setting("scale")) {
-        if matches!(scale.as_str(), "left" | "right" | "none") {
-            model.push("ownScale", true);
-            model.push("pineScale", scale.as_str());
+    let format = props(decl)
+        .into_iter()
+        .find(|p| p.key == "format")
+        .and_then(|p| match given("format") {
+            Some(value @ Value::Str(format)) if p.takes(value) => Some(format.as_str()),
+            _ => None,
+        });
+    let format = format.or(decl.format.as_deref());
+    model.push("format", format.unwrap_or("inherit"));
+    // `scale` of the dialog where it is another than the declaration's.
+    let declared_scale = match decl.setting("scale") {
+        Some(Setting::Str(scale)) => Some(scale.as_str()),
+        _ => None,
+    };
+    let scale = match given("scale") {
+        Some(Value::Str(scale)) if scale.as_str() != declared_scale.unwrap_or("right") => {
+            Some(scale.as_str())
         }
+        _ => declared_scale,
+    };
+    if let (true, Some(scale @ ("left" | "right" | "none"))) = (overlay, scale) {
+        model.push("ownScale", true);
+        model.push("pineScale", scale);
     }
     let (props, values) = props_json(decl);
     model.push("props", props);
-    model.push("propValues", values);
+    model.push("propValues", with_given(values, &dialog.props));
     if let Some(t) = anchor_time {
         model.push("anchorTime", t);
     }

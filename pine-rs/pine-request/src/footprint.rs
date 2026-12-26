@@ -120,13 +120,23 @@ impl Caller<'_> {
             .env
             .provider
             .footprints(symbol, &self.timeframe, &range);
-        // Where they cannot be read the JavaScript engine warns, which nothing
-        // shows, and every bar is na.
+        // Where they cannot be read there is a warning, and every bar is na.
         let read = match read {
             Err(e) if e.message.starts_with("not supported yet") => {
                 return Err(RunError::new(e.message))
             }
-            read => read.unwrap_or_default(),
+            Err(e) => {
+                self.warn(
+                    call.state,
+                    "request.footprint",
+                    format!(
+                        "request.footprint(): footprint data could not be loaded ({})",
+                        e.message
+                    ),
+                );
+                Vec::new()
+            }
+            Ok(read) => read,
         };
         let bars = read.into_iter().map(|b| (b.open_time.to_bits(), b.levels));
         Ok(Bars {

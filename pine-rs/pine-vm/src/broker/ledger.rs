@@ -473,6 +473,7 @@ impl Broker {
         trade.max_drawdown = v.drawdown;
         let entry = Rc::new(RefCell::new(entry));
         self.trades.push(Rc::new(RefCell::new(trade)));
+        self.first_entry_price.get_or_insert(price);
         self.ledger.push(Rc::clone(&entry));
         let cash_after = (self.config.fee == FeeKind::Percent && g != 0.0 && !g.is_nan())
             .then_some(self.netprofit);

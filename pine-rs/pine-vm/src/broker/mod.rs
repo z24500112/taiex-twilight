@@ -32,10 +32,12 @@ mod fills;
 pub mod finer;
 mod ledger;
 mod price;
+mod report;
 mod risk;
 mod script;
 mod trace;
 
+pub use report::Summary;
 pub use script::{CloseCall, ClosingFigure, ExitCall, Figure, PlaceCall, Stop, TradeFigure};
 pub use trace::Cell;
 
@@ -133,6 +135,8 @@ pub struct Config {
     pub margin_long: f64,
     pub margin_short: f64,
     pub bar_magnifier: bool,
+    /// A year's, in percent (the Sharpe and Sortino ratios).
+    pub risk_free_rate: f64,
 }
 
 impl Default for Config {
@@ -152,6 +156,7 @@ impl Default for Config {
             margin_long: 100.0,
             margin_short: 100.0,
             bar_magnifier: false,
+            risk_free_rate: 2.0,
         }
     }
 }
@@ -656,6 +661,9 @@ pub struct Broker {
     wins_profit: f64,
     losses_loss: f64,
     max_held: [f64; 3],
+    /// `_first_entry_price`; `_monthly_equity`, with the month of each.
+    first_entry_price: Option<f64>,
+    monthly: Vec<(f64, f64)>,
     /// `_pineOutstandingFees`.
     outstanding_fees: Option<f64>,
 
@@ -742,6 +750,8 @@ impl Broker {
             wins_profit: 0.0,
             losses_loss: 0.0,
             max_held: [0.0; 3],
+            first_entry_price: None,
+            monthly: Vec::new(),
             outstanding_fees: None,
             rules: RiskRules::default(),
             risk: None,

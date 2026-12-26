@@ -7,6 +7,7 @@
 
 pub mod args;
 pub mod boxes;
+pub mod context;
 pub mod display;
 pub mod drawing;
 pub mod json;

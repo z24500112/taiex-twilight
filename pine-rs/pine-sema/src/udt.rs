@@ -336,6 +336,7 @@ impl Lowering {
             members.push((m.name.text.clone(), title));
         }
         let slot = self.declaration_slot(&e.name, SlotKind::Let)?;
+        self.slots[slot as usize].titles = Some(Rc::new(members.clone()));
         self.finish(
             StmtKind::Init {
                 slot,

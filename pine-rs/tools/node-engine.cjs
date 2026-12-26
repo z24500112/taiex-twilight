@@ -151,7 +151,7 @@ const modules = new Map()
 function startWasmEngine(file, args, deliver, fail) {
   const {PineEngine} = require('../pine-wasm/engine.mjs')
   if (!modules.has(file)) modules.set(file, new WebAssembly.Module(readFileSync(file)))
-  const flags = {rawPlots: '--raw-plots', timing: '--timing', trace: '--trace', strategy: '--strategy', keepCalls: '--keep-calls'}
+  const flags = {rawPlots: '--raw-plots', timing: '--timing', trace: '--trace', strategy: '--strategy', keepCalls: '--keep-calls', prefetch: '--prefetch'}
   for (const a of args) if (!Object.values(flags).includes(a)) throw Error(`pine-wasm 沒有選項 ${a}`)
   let closed = false, answer
   const engine = new PineEngine(modules.get(file), {

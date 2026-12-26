@@ -12,6 +12,7 @@
 //!   [`reserve`]s, and its length where `answer_length` points;
 //! - `clock()`: milliseconds that never go back (`performance.now()`), `date()`:
 //!   `Date.now()`;
+//! - `pow(x, y)`: `Math.pow`;
 //! - `panicked(text, length)`: what a panic says, before the module traps;
 //!   `out_of_memory()`: the limit is reached, which throws.
 //!
@@ -44,6 +45,7 @@ const TIMING: u32 = 2;
 const TRACE: u32 = 4;
 const STRATEGY: u32 = 8;
 const KEEP_CALLS: u32 = 16;
+const PREFETCH: u32 = 32;
 
 struct Engine {
     session: Session,
@@ -132,6 +134,8 @@ pub extern "C" fn start(flags: u32) {
         timing: has(TIMING),
         trace: has(TRACE),
         strategy: has(STRATEGY),
+        whole_context: true,
+        prefetch: has(PREFETCH),
         compile: pine_sema::Options {
             drop_calls: !has(KEEP_CALLS),
             ..Default::default()

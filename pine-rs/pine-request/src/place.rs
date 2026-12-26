@@ -23,7 +23,7 @@ pub enum Values {
         tuple: bool,
     },
     /// No such symbol, which the call ignores: na.
-    Missing,
+    Missing(Option<Rc<str>>),
 }
 
 /// A value read without a script.
@@ -492,14 +492,14 @@ impl Values {
         match self {
             Values::Captured(c) => c.is_empty(),
             Values::Columns { bars, .. } => bars.is_empty(),
-            Values::Missing => true,
+            Values::Missing(_) => true,
         }
     }
 
     pub fn get(&self, index: usize) -> Value {
         match self {
             Values::Captured(c) => c.get(index),
-            Values::Missing => Value::NA,
+            Values::Missing(_) => Value::NA,
             Values::Columns {
                 bars,
                 columns,

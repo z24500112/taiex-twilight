@@ -221,6 +221,7 @@ impl Broker {
         if let Some(course) = self.course.as_mut() {
             course.finished = true;
         }
+        self.note_month();
         self.as_traded();
         self.open_rows.take();
     }

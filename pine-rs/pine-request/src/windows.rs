@@ -176,17 +176,21 @@ impl Windows {
 
 #[cfg(test)]
 mod tests {
+    use std::rc::Rc;
+
     use super::*;
 
     fn windows(declared: f64, timeframe: &str) -> Windows {
         Windows::new(&Chart {
             ticker: "X".into(),
+            tickerid: pine_vm::Value::str("X"),
             timeframe: timeframe.into(),
             info: Default::default(),
             session: None,
             light: false,
             limit: 40,
             declared,
+            given: Rc::default(),
             data: false,
             now: 0.0,
             fixed: false,

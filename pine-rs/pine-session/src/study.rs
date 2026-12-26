@@ -5,10 +5,27 @@
 //! the chart's bars afterwards (`web/src/pine-study-timeframe.ts`, DESIGN.md
 //! §1.18).
 
+use pine_draw::model::Dialog;
 use pine_std::timeframe::parse;
 use pine_vm::ir::{Declaration, Setting};
 use pine_vm::plots::{PlotEntry, PlotKind, PlotPoint, PlotStore, PointOptions};
 use pine_vm::{Bar, BarData, Value};
+
+/// The dialog's value of a setting the site shows as an input (`@pine/<name>`), else
+/// that of a saved property.
+pub fn setting<'a>(decl: &Declaration, dialog: &'a Dialog, name: &str) -> Option<&'a Value> {
+    let own = |key: &str| key.trim_start_matches('@') == format!("pine/{name}");
+    let input = decl
+        .inputs
+        .iter()
+        .find(|i| i.names.is_empty() && own(&i.key));
+    let of = |list: &'a [(String, Value)], key: &str| {
+        let found = list.iter().find(|(k, _)| k == key).map(|(_, v)| v);
+        found.filter(|v| !matches!(v, Value::Null | Value::Undef))
+    };
+    let given = input.and_then(|i| of(&dialog.inputs, &i.key));
+    given.or_else(|| of(&dialog.props, name))
+}
 
 /// The timeframe a script declares, where it is not the chart's.
 pub struct Study {
@@ -17,19 +34,30 @@ pub struct Study {
 }
 
 impl Study {
-    /// `studyTimeframeSettings`.
-    pub fn of(decl: &Declaration, chart: &str) -> Option<Study> {
+    /// `studyTimeframeSettings`: the dialog's values in the place of the declared.
+    pub fn of(decl: &Declaration, chart: &str, dialog: &Dialog) -> Result<Option<Study>, String> {
         let Some(Setting::Str(frame)) = decl.setting("timeframe") else {
-            return None;
+            return Ok(None);
+        };
+        let gaps = decl.setting("timeframe_gaps");
+        let frame = match setting(decl, dialog, "timeframe") {
+            None => frame.as_str(),
+            Some(Value::Str(frame)) => frame.as_str(),
+            Some(_) => return Err("timeframe 週期無效".into()),
+        };
+        let gaps = match setting(decl, dialog, "timeframe_gaps").filter(|_| gaps.is_some()) {
+            None => !matches!(gaps, Some(Setting::Bool(false))),
+            Some(Value::Bool(gaps)) => *gaps,
+            Some(_) => return Err("timeframe_gaps 必須是布林值".into()),
         };
         let name = |text: &str| parse(text).map(|t| t.name());
         if frame.is_empty() || name(frame) == name(chart) {
-            return None;
+            return Ok(None);
         }
-        Some(Study {
-            timeframe: frame.clone(),
-            gaps: !matches!(decl.setting("timeframe_gaps"), Some(Setting::Bool(false))),
-        })
+        Ok(Some(Study {
+            timeframe: frame.to_string(),
+            gaps,
+        }))
     }
 
     /// `fetchStudyBars`: up to where, of the last bar of the chart, and how many.

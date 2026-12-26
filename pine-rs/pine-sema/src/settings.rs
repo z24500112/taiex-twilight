@@ -74,6 +74,7 @@ pub fn declaration(source: &str, sites: &[Site], settings: Option<&Settings>) ->
                 title: title.into(),
                 kind,
                 defval,
+                names: Vec::new(),
                 active: None,
                 display: None,
                 min,
@@ -188,6 +189,15 @@ fn input(site: &Site, index: usize) -> Option<(InputMeta, Option<String>)> {
             title: title.clone().or(variable).unwrap_or_default(),
             kind,
             defval: shown_default(&value, kind),
+            names: [
+                Some(format!("in_{index}")),
+                site.variable.clone(),
+                title.clone(),
+            ]
+            .into_iter()
+            .flatten()
+            .filter(|name| !name.is_empty())
+            .collect(),
             active: site.active.map(|a| (format!("in_{index}"), a)),
             display: Some(display),
             min: number("minval"),

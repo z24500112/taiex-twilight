@@ -116,6 +116,14 @@ impl Abs {
         }
     }
 
+    /// Any value of the kinds this may be: what the host gives for a default.
+    fn of_its_kinds(&self) -> Abs {
+        Abs {
+            items: self.items.clone(),
+            ..Abs::of(self.kinds)
+        }
+    }
+
     fn na() -> Abs {
         Abs::constant(&Value::NA)
     }
@@ -203,6 +211,8 @@ impl Abs {
 /// fail.
 pub struct Facts<'p> {
     program: &'p Program,
+    /// An input may be any value of its default's kind.
+    any_input: bool,
     slots: Vec<Abs>,
     locals: Vec<Abs>,
     temps: HashMap<u32, Abs>,
@@ -213,9 +223,10 @@ pub struct Facts<'p> {
 }
 
 impl<'p> Facts<'p> {
-    pub fn of(program: &'p Program) -> Facts<'p> {
+    pub fn of(program: &'p Program, any_input: bool) -> Facts<'p> {
         let mut facts = Facts {
             program,
+            any_input,
             slots: vec![Abs::none(); program.slots.len()],
             locals: vec![Abs::none(); program.locals as usize],
             temps: HashMap::new(),
@@ -504,7 +515,12 @@ impl<'p> Facts<'p> {
         if is_input(site) {
             let default = site.params.iter().position(|p| *p == "defval");
             return match default {
-                Some(i) if name != "input.color" && name != "input.symbol" => values[i].clone(),
+                Some(i) if name != "input.color" && name != "input.symbol" => {
+                    match self.any_input {
+                        true => values[i].of_its_kinds(),
+                        false => values[i].clone(),
+                    }
+                }
                 _ => Abs::of(ANY),
             };
         }
@@ -783,7 +799,7 @@ const SAFE_TA: &[(&str, &[usize], &[usize])] = &[
     ("ta.supertrend", &[1], &[0]),
 ];
 
-/// `input.*()`: the default, as the notification service runs a script.
+/// `input.*()`: its default, or a value of the default's kind.
 fn is_input(site: &CallSite) -> bool {
     (&*site.name == "input" || site.name.starts_with("input.")) && site.id.starts_with("in_")
 }

@@ -221,6 +221,8 @@ pub struct State {
     pub inputs: HashMap<Rc<str>, Value>,
     /// `stockInputActivity`: the `active` of the inputs that give one.
     pub input_activity: Vec<(String, bool)>,
+    /// What the host sets of the run.
+    pub given: Rc<crate::Given>,
     pub clock: Rc<Clock>,
     /// `context.strategy`, once `strategy()` ran.
     pub strategy: Option<Box<Broker>>,
@@ -233,6 +235,15 @@ pub enum EnvValue {
     /// `session.isfirstbar`, `session.islastbar`.
     FirstOfDay,
     LastOfDay,
+    /// `session.islastbar` on minutes: whether a bar reaches the close of the
+    /// exchange's hours.
+    ClosesSession(Rc<str>, fn(&str, &crate::Bar) -> bool),
+    /// `chart.left_visible_bar_time`, `chart.right_visible_bar_time`: the time the
+    /// host gives, else that of the first or the last bar.
+    Visible {
+        right: bool,
+        time: Option<f64>,
+    },
     /// `dividends.future_amount`, …: the namespace, and the field of its next
     /// event the host knows ([`crate::Requests::forecast`]).
     Forecast(&'static str, &'static str),
@@ -278,9 +289,28 @@ impl State {
             logs: Vec::new(),
             inputs: HashMap::new(),
             input_activity: Vec::new(),
+            given: Rc::default(),
             clock: Rc::default(),
             strategy: None,
         }
+    }
+
+    /// An alert on this bar.
+    pub fn fire(
+        &mut self,
+        id: String,
+        message: String,
+        title: Option<Value>,
+        freq: Option<String>,
+    ) {
+        self.alerts.fired.push(crate::outputs::Alert {
+            id,
+            message,
+            title,
+            freq,
+            time: self.bars.bars[self.idx].time,
+            bar: self.idx,
+        });
     }
 
     /// The current bar as the broker of a strategy takes it.
@@ -738,7 +768,12 @@ impl<'p> Vm<'p> {
         }
         let value = self.call_wide(f, site, args)?;
         let constant = |a: &Expr| matches!(a, Expr::Const(_) | Expr::Named { .. });
-        if args.iter().all(constant) {
+        // A series the host names (`input()`, `input.source()`) is another one each bar.
+        let given = &self.state.given.inputs;
+        let named = |site: &CallSite| {
+            matches!(&*site.name, "input" | "input.source") && given.contains_key(&site.id)
+        };
+        if args.iter().all(constant) && !named(&self.program.sites[site as usize]) {
             self.inputs.resize(self.program.sites.len(), None);
             self.inputs[site as usize] = Some(value.clone());
         }
@@ -829,6 +864,14 @@ impl<'p> Vm<'p> {
                 let next = self.state.idx + 1;
                 Value::Bool(next >= self.state.bars.len() || self.state.bars.opens_day(next))
             }
+            Some(EnvValue::ClosesSession(hours, closes)) => {
+                Value::Bool(closes(hours, &self.state.bars.bars[self.state.idx]))
+            }
+            Some(EnvValue::Visible { right, time }) => {
+                let bars = &self.state.bars.bars;
+                let edge = if *right { bars.last() } else { bars.first() };
+                Value::Num(time.or(edge.map(|b| b.time)).unwrap_or(f64::NAN))
+            }
             Some(EnvValue::Forecast(..)) | None => Value::Undef,
         }
     }
@@ -852,7 +895,8 @@ impl<'p> Vm<'p> {
     /// Runs every bar, calling `after_bar` at the end of each (before the
     /// carry): the L2 trace of the comparison harness (DESIGN.md §3).
     pub fn run_with(&mut self, mut after_bar: impl FnMut(&Self)) -> Result<(), RunError> {
-        self.state.drawings.limit(&self.program.decl);
+        let given = Rc::clone(&self.state.given);
+        self.state.drawings.limit(&self.program.decl, &given);
         for idx in 0..self.state.bars.len() {
             self.state.idx = idx;
             self.state.tick += 1;
@@ -875,6 +919,14 @@ impl<'p> Vm<'p> {
             }
         }
         Ok(())
+    }
+
+    /// The first bar alone, whatever it comes to: what it asks for.
+    pub fn try_first(&mut self) {
+        if !self.state.bars.is_empty() {
+            self.state.tick += 1;
+            let _ = self.exec(&self.program.main);
+        }
     }
 
     fn broker(&mut self) -> &mut Broker {
@@ -2249,6 +2301,7 @@ mod tests {
             },
             slots: vec![SlotInfo {
                 varip: false,
+                titles: None,
                 name: "glb1_s".into(),
                 kind: SlotKind::Let,
                 history: 0,

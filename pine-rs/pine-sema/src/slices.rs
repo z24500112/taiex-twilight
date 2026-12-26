@@ -70,6 +70,9 @@ pub struct Options {
     /// Small expressions as one node each (`short.rs`); off to look at the
     /// program.
     pub short: bool,
+    /// The host may give the inputs any value: nothing is proved from what they are
+    /// in the script.
+    pub any_input: bool,
 }
 
 impl Default for Options {
@@ -78,6 +81,7 @@ impl Default for Options {
             drop_calls: true,
             keep_slices: false,
             short: true,
+            any_input: false,
         }
     }
 }
@@ -88,7 +92,7 @@ const PATHS: usize = 400;
 /// A marked function that nothing calls and that is not compiled reads
 /// variables whose statements stay for it (DESIGN.md §4 T174): refused where
 /// one may fail.
-pub fn unseen(program: &Program) -> Result<(), CompileError> {
+pub fn unseen(program: &Program, any_input: bool) -> Result<(), CompileError> {
     if program.unseen.is_empty() {
         return Ok(());
     }
@@ -97,7 +101,7 @@ pub fn unseen(program: &Program) -> Result<(), CompileError> {
         offset: Offset::Const(0.0),
     };
     let reads: Vec<Expr> = program.unseen.iter().map(read).collect();
-    let facts = Facts::of(program);
+    let facts = Facts::of(program, any_input);
     let reach = Reach::of(program, None);
     match reach.any(&reads.iter().collect::<Vec<_>>(), Scope::Controls, &|e| {
         facts.fails(e)
@@ -912,9 +916,10 @@ impl Compiler<'_> {
         unread: bool,
     ) -> Result<Option<Plan>, CompileError> {
         let request = &self.program.requests[site as usize];
+        // The dialog may give another count than the script's.
         let mut counted = matches!(
             self.program.decl.setting("calc_bars_count"),
-            Some(Setting::Num(n)) if *n > 0.0
+            Some(Setting::Num(_))
         );
         expressions(self.program, &mut |e| {
             if let Expr::Request {
@@ -1239,11 +1244,14 @@ impl Compiler<'_> {
             out.forming = Some(Box::new(whole));
         }
         if self.options.drop_calls {
+            // Most of a script's functions are none of this request's: they go ahead
+            // of the proofs, which look at every one there is.
+            compact(out);
             // Dropping a call can leave a value without a reader that only it
             // had, and with it another call; so can a result nobody reads.
             loop {
                 let before = out.clone();
-                let facts = Facts::of(&before);
+                let facts = Facts::of(&before, self.options.any_input);
                 dead::drop_infallible(out, &|e| facts.fails(e));
                 if !discard_results(out) {
                     break;

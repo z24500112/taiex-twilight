@@ -243,7 +243,10 @@ pub fn declare(state: &mut State, site: &CallSite, values: &[Value]) -> Result {
     };
     let mut capital = 1_000_000.0;
     let mut currency: Option<Rc<str>> = None;
-    for (name, v) in site.params.iter().zip(values) {
+    let given = Rc::clone(&state.given);
+    let written = site.params.iter().copied().zip(values);
+    let given = given.settings.iter().map(|(name, v)| (name.as_str(), v));
+    for (name, v) in written.chain(given) {
         let bad = || refused(site, &format!("this {name}"));
         let number = || match v {
             Value::Num(n) if !n.is_nan() => Ok(*n),
@@ -257,7 +260,7 @@ pub fn declare(state: &mut State, site: &CallSite, values: &[Value]) -> Result {
             Value::Str(s) => Ok(s.as_str()),
             _ => Err(bad()),
         };
-        match *name {
+        match name {
             "pyramiding" => config.pyramiding = number()?,
             "calc_on_order_fills" => config.calc_on_order_fills = boolean()?,
             "backtest_fill_limits_assumption" => config.limit_ticks = number()?,
@@ -287,6 +290,13 @@ pub fn declare(state: &mut State, site: &CallSite, values: &[Value]) -> Result {
             "margin_long" => config.margin_long = number()?,
             "margin_short" => config.margin_short = number()?,
             "use_bar_magnifier" => config.bar_magnifier = boolean()?,
+            // Read for the ratios alone: whatever it is, the run goes on.
+            "risk_free_rate" => {
+                config.risk_free_rate = match v {
+                    Value::Undef | Value::Null => 2.0,
+                    v => v.to_number(),
+                }
+            }
             "calc_on_every_history_tick" => {
                 if boolean()? && state.strategy.is_none() {
                     return Err(RunError::new("本站尚未實作 calc_on_every_history_tick=true 的每個歷史 tick 執行：本站未收錄歷史逐筆成交"));

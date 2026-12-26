@@ -52,6 +52,8 @@ use windows::{Whose, Windows, MOST};
 pub struct Chart {
     /// `market.symbol`: what an empty symbol means.
     pub ticker: String,
+    /// `syminfo.main_tickerid`.
+    pub tickerid: Value,
     pub timeframe: String,
     pub info: Rc<SymbolInfo>,
     /// `market.session` (`regular`, `extended`).
@@ -62,6 +64,8 @@ pub struct Chart {
     pub limit: usize,
     /// `indicator(calc_bars_count=)`; 0 without one.
     pub declared: f64,
+    /// What the host sets of the run, for the script on other bars too.
+    pub given: Rc<pine_vm::Given>,
     /// `Date.now()`.
     pub now: f64,
     /// `dynamic_requests = false` ([`Program::fixed_requests`]).
@@ -167,6 +171,11 @@ pub struct RequestEnv<'a> {
     footprint: RefCell<Option<String>>,
     /// A request that another one makes counts in the limit.
     inner_counts: Cell<bool>,
+    warnings: RefCell<Vec<Warning>>,
+    /// Nothing is read: what cannot be is na, to see what else is asked for.
+    probing: Cell<bool>,
+    /// The missing symbols it has warned of.
+    warned: RefCell<HashSet<(u32, u32, String, String)>>,
     /// The time and the exchange's calendar, shared by every run.
     clock: Rc<Clock>,
     /// The time the runs on requested bars took, without that of the reads:
@@ -405,6 +414,9 @@ impl<'a> RequestEnv<'a> {
             data: Default::default(),
             footprint: RefCell::default(),
             inner_counts: Cell::default(),
+            warnings: RefCell::default(),
+            warned: RefCell::default(),
+            probing: Cell::default(),
             levels: Default::default(),
         }
     }
@@ -426,6 +438,8 @@ impl<'a> RequestEnv<'a> {
         *self.bars.borrow_mut() = Some(bars);
         self.bindings.borrow_mut().clear();
         self.objects.borrow_mut().clear();
+        self.warnings.borrow_mut().clear();
+        self.warned.borrow_mut().clear();
         Ok(Caller {
             env: self,
             ticker: self.ticker(&self.chart.ticker)?,
@@ -469,6 +483,13 @@ impl<'a> RequestEnv<'a> {
     /// more (`chartBars`).
     pub fn chart_bars(&self) -> f64 {
         self.windows.chart_bars()
+    }
+
+    /// For a run that only shows what a script asks for (`provider` notes it and has
+    /// nothing).
+    pub fn probing(self) -> Self {
+        self.probing.set(true);
+        self
     }
 
     /// Whether a pass that has ended, with an error or without, has to run
@@ -555,19 +576,24 @@ impl<'a> RequestEnv<'a> {
         info: &SymbolInfo,
         timeframe: &str,
         session: Option<&str>,
+        visible: Option<(f64, f64)>,
+        ticker: &str,
     ) -> Result<Vec<pine_vm::EnvValue>, String> {
+        let own = self.ticker(ticker).map_err(|e| e.message.clone())?;
+        let chart = &self.chart.ticker;
         let market = pine_std::environment::Market {
             symbol: &|field| info.get(field),
             timeframe,
             main_timeframe: &self.chart.timeframe,
-            main_tickerid: self
-                .chart
-                .info
-                .get("tickerid")
-                .unwrap_or_else(|| Value::str(&self.chart.ticker)),
+            main_tickerid: self.chart.tickerid.clone(),
             session: session.or(self.chart.session.as_deref()),
             light: self.chart.light,
             now: self.chart.now,
+            visible,
+            taiwan: own.taiwan.is_some()
+                && !own.settings.chart.price_spans()
+                && info.text("timezone") == Some("Asia/Taipei"),
+            style: chart.split_once(';').map_or("", |(_, style)| style),
         };
         program
             .env
@@ -662,7 +688,50 @@ impl<'a> RequestEnv<'a> {
     }
 }
 
+/// What the chart's run warns of (`context.warn`).
+#[derive(Debug, Clone)]
+pub struct Warning {
+    pub message: String,
+    pub method: &'static str,
+    pub bar: usize,
+}
+
+impl Caller<'_> {
+    /// `ignore_invalid_symbol`: once for each request and way to it.
+    fn warn_of_symbol(&self, call: &SecurityCall<'_>, entry: &Entry, why: &str) {
+        let key = (
+            call.index,
+            call.frame,
+            entry.ticker.clone(),
+            entry.timeframe.clone(),
+        );
+        if self.depth == 0 && self.env.warned.borrow_mut().insert(key) {
+            let text = format!(
+                "request.security({}, {}) returns na: {why}",
+                entry.ticker, entry.timeframe
+            );
+            self.warn(call.state, "request.security", text);
+        }
+    }
+
+    /// Only the chart's own warnings are shown.
+    fn warn(&self, state: &State, method: &'static str, message: String) {
+        if self.depth == 0 {
+            self.env.warnings.borrow_mut().push(Warning {
+                message,
+                method,
+                bar: state.idx,
+            });
+        }
+    }
+}
+
 impl RequestEnv<'_> {
+    /// The warnings of the pass that ended.
+    pub fn warnings(&self) -> Vec<Warning> {
+        self.warnings.borrow().clone()
+    }
+
     /// The days of a `request.seed()`, all of them whatever is asked for.
     fn seed(
         &self,
@@ -862,7 +931,7 @@ impl Caller<'_> {
                         bare: call.bare,
                         flags: call.flags,
                         window: asked.window,
-                        values: Rc::new(Values::Missing),
+                        values: Rc::new(Values::Missing(None)),
                         dataset: None,
                         place: Place::Same { ahead: 0 },
                     })));
@@ -924,8 +993,12 @@ impl Caller<'_> {
         // `error.status`: of the request's own symbol, or of one that its bars
         // ask for.
         let (values, basis) = match self.run_on(call, &asked) {
-            Err(e) if call.flags.ignore_symbol && e.status == Some(404) => {
-                (Values::Missing, Basis::Own { ahead: 0 })
+            Err(e)
+                if (call.flags.ignore_symbol || self.env.probing.get())
+                    && e.status == Some(404) =>
+            {
+                let missing = Values::Missing(Some(Rc::from(e.message.as_str())));
+                (missing, Basis::Own { ahead: 0 })
             }
             result => result?,
         };
@@ -1382,7 +1455,7 @@ impl Caller<'_> {
         if !program.main.stmts.is_empty() {
             self.run(program, None, run)?;
         }
-        Ok(Values::Missing)
+        Ok(Values::Missing(None))
     }
 
     fn run(
@@ -1407,7 +1480,14 @@ impl Caller<'_> {
             return Err(unsupported("the calendar of this time zone"));
         }
         let values = env
-            .environment(program, run.info, run.timeframe, session)
+            .environment(
+                program,
+                run.info,
+                run.timeframe,
+                session,
+                None,
+                &run.ticker.text,
+            )
             .map_err(unsupported)?;
         let inner = Caller {
             env,
@@ -1430,6 +1510,7 @@ impl Caller<'_> {
         let mut vm = Vm::new(program, Rc::clone(&run.bars)).with_requests(&inner);
         vm.state.syminfo = inner.quoted_as(syminfo);
         vm.state.env = values;
+        vm.state.given = Rc::clone(&env.chart.given);
         vm.state.clock = env.clock();
         vm.capture(width)
     }
@@ -1500,7 +1581,7 @@ impl Caller<'_> {
         };
         let rows: Vec<Value> = match entry.as_ref().map(|e| (&*e.values, &e.place)) {
             None => blank()?,
-            Some((Values::Missing, _)) => return Ok(Value::NA),
+            Some((Values::Missing(_), _)) => return Ok(Value::NA),
             Some((values, _)) if values.is_empty() => blank()?,
             Some((values, place)) => {
                 let bars = place.within(call.state);
@@ -1540,6 +1621,9 @@ impl Requests for Caller<'_> {
         let Some(entry) = self.entry(call)? else {
             return Ok(Value::NA);
         };
+        if let Values::Missing(Some(why)) = &*entry.values {
+            self.warn_of_symbol(call, &entry, why);
+        }
         let Some(index) = entry.place.index(call.state)? else {
             return Ok(Value::NA);
         };

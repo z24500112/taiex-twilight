@@ -1,19 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 
-//! `input.*` as a run without changed inputs reads them (`ax` and `$i` of
-//! the bundle, `web/pine-worker-build.ts:397-430`): the default value. A
-//! typed input keeps what its first call evaluated (`_inputOptionsCache`,
-//! by the call's id), its `active` too; `input()` and `input.source()`
-//! evaluate theirs every time.
+//! `input.*` (`ax` and `$i` of the bundle, `web/pine-worker-build.ts:397-430`):
+//! the value the host gives, else the default. A typed input keeps what its
+//! first call evaluated (`_inputOptionsCache`, by the call's id), its `active`
+//! too; `input()` and `input.source()` evaluate theirs every time.
 
 use pine_vm::ir::CallSite;
-use pine_vm::{RunError, State, Value};
+use pine_vm::{BuiltinSeries, RunError, State, Value};
 
 type Result = std::result::Result<Value, RunError>;
 
 /// The site's id is `in_N`; its parameters name `defval` and `active`
 /// (`""` for the others, evaluated for nothing).
 fn read(state: &mut State, site: &CallSite, args: &[Value], kept: bool) -> Value {
+    let default = default(state, site, args, kept);
+    state.given.inputs.get(&site.id).cloned().unwrap_or(default)
+}
+
+fn default(state: &mut State, site: &CallSite, args: &[Value], kept: bool) -> Value {
     if kept {
         if let Some(v) = state.inputs.get(&site.id) {
             return v.clone();
@@ -40,9 +44,35 @@ fn read(state: &mut State, site: &CallSite, args: &[Value], kept: bool) -> Value
     value
 }
 
-/// `input()`, `input.source()`.
+/// `input()`, `input.source()`: the host gives a series by its name (`ku`).
 pub fn current(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
-    Ok(read(state, site, args, false))
+    let default = default(state, site, args, false);
+    let source = &*site.name == "input.source";
+    let Some(given) = state.given.inputs.get(&site.id) else {
+        return Ok(default);
+    };
+    Ok(match given {
+        Value::Str(name) if source || matches!(default, Value::Num(_)) => {
+            match price(state, name.as_str()) {
+                Some(price) => Value::Num(price),
+                None if source => default,
+                None => given.clone(),
+            }
+        }
+        _ => given.clone(),
+    })
+}
+
+/// The bar's value of a series an input may name (`gs`).
+fn price(state: &State, name: &str) -> Option<f64> {
+    let series = BuiltinSeries::from_name(name).filter(|s| {
+        use BuiltinSeries::*;
+        matches!(
+            s,
+            Open | High | Low | Close | Hl2 | Hlc3 | Ohlc4 | Hlcc4 | Volume
+        )
+    })?;
+    Some(state.bars.series(series, state.idx))
 }
 
 /// The typed inputs.

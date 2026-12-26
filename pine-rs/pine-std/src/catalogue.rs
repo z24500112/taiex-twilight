@@ -795,7 +795,7 @@ static FUNCTIONS: &[FunctionDef] = &[
     ns!("log.warning", ["message": Printable, "arg": Printable], 1, true, Void, clock::log_warning),
     ns!("log.error", ["message": Printable, "arg": Printable], 1, true, Void, clock::log_error),
     // `alert.any(...)`: only on a realtime bar.
-    ns!("alert", ["message": Printable, "freq": Str], 1, false, Void, clock::nothing),
+    ns!("alert", ["message": Printable, "freq": Str], 1, false, Void, clock::alert),
     ns!("math.round_to_mintick", ["number": Numeric], 1, false, Float, math::round_to_mintick),
     // `matrix.new<T>` of a user-defined type: no element type.
     ns!("matrix.new", ["rows": Numeric, "columns": Numeric, "initial_value": Element], 0, false, Void, matrix::new),

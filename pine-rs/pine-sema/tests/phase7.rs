@@ -53,7 +53,7 @@ fn run_source(source: &str, n: usize) -> Run {
         &state.drawings,
         &|_| f64::NAN,
         anchor,
-        &[],
+        (&Default::default(), &[]),
     );
     Run {
         screener: screener_view(&built.screener_plots, &state.alerts),

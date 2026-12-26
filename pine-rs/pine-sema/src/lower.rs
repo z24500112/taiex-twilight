@@ -324,6 +324,8 @@ pub struct Lowering {
     pub(crate) tuple_types: Option<Vec<Vec<Ty>>>,
     /// The `once` flags declared so far.
     pub(crate) once_count: u32,
+    /// The calls of `alert()` as they are written, numbered.
+    alerts: HashMap<Pos, usize>,
     /// Tuple declaration temporaries so far (`glb1_temp_N`).
     pub(crate) tuple_temps: u32,
     /// User functions (`func.rs`): the declarations by name, their
@@ -427,6 +429,7 @@ impl Lowering {
             in_loop: false,
             tuple_types: None,
             once_count: 0,
+            alerts: HashMap::new(),
             tuple_temps: 0,
             funcs: crate::func::Functions::default(),
         }
@@ -452,6 +455,14 @@ impl Lowering {
         self.js_objects = crate::udt::js_object_names(stmts);
         (self.from_int, self.int_intrabars) = crate::collections::from_int_sites(stmts);
         crate::walk::statements(stmts, &mut |s| collect_assigned(s, &mut self.assigned));
+        let mut alerts = Vec::new();
+        crate::walk::expressions(stmts, &mut |e| match &e.kind {
+            ExprKind::Call { callee, .. } if callee_name(callee).as_deref() == Some("alert") => {
+                alerts.push(e.pos);
+            }
+            _ => {}
+        });
+        self.alerts = alerts.into_iter().zip(0..).collect();
         self.push_scope("glb");
         let mut body = Body::default();
         for (stmt, place) in stmts.iter().zip(1..) {
@@ -551,6 +562,7 @@ impl Lowering {
             func,
             index,
             varip: false,
+            titles: None,
         });
         id
     }
@@ -1426,6 +1438,7 @@ impl Lowering {
                 "shorttitle" => decl.shorttitle = Some(text()?),
                 "format" => decl.format = Some(text()?),
                 "overlay" => decl.overlay = Some(value.boolean().ok_or_else(bad)?),
+                "precision" => decl.precision = value.number(),
                 "max_labels_count"
                 | "max_lines_count"
                 | "max_boxes_count"
@@ -2608,7 +2621,11 @@ impl Lowering {
         } else {
             def
         };
-        let site = self.site(def.name, String::new(), params, callee.pos.line);
+        let id = match def.name {
+            "alert" => format!("alert_{}", self.alerts.get(&pos).copied().unwrap_or(0)),
+            _ => String::new(),
+        };
+        let site = self.site(def.name, id, params, callee.pos.line);
         // The arguments of a call evaluated in place (`nz`, `int`, ...) are
         // still hoisted as `const pN = $.param(...)` outside lazy operands:
         // their history checks (RE10007/RE10008) run there.

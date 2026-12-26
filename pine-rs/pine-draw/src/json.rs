@@ -6,6 +6,8 @@
 //! `{"$undef":true}`, an undefined field is left out (build objects without
 //! it).
 
+use std::rc::Rc;
+
 use pine_vm::value::number_to_string;
 use pine_vm::Value;
 
@@ -19,6 +21,33 @@ pub enum Json {
     Str(String),
     Arr(Vec<Json>),
     Obj(Vec<(String, Json)>),
+    /// The points of a series: a chart of minutes has tens of thousands in each.
+    Points(Vec<Point>),
+}
+
+/// `{time, value, color}`: a value that is not a number is null, no colour is left out.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Point {
+    pub time: f64,
+    pub value: Option<f64>,
+    pub color: Option<Rc<str>>,
+}
+
+impl Point {
+    fn write(&self, out: &mut String) {
+        out.push_str("{\"time\":");
+        write_number(self.time, out);
+        out.push_str(",\"value\":");
+        match self.value {
+            Some(n) => write_number(n, out),
+            None => out.push_str("null"),
+        }
+        if let Some(color) = &self.color {
+            out.push_str(",\"color\":");
+            write_string(color, out);
+        }
+        out.push('}');
+    }
 }
 
 impl Json {
@@ -37,6 +66,16 @@ impl Json {
     pub fn push(&mut self, key: &str, value: impl Into<Json>) {
         if let Json::Obj(fields) = self {
             fields.push((key.to_string(), value.into()));
+        }
+    }
+
+    /// `object[key] = value`.
+    pub fn set(&mut self, key: &str, value: Json) {
+        if let Json::Obj(fields) = self {
+            match fields.iter_mut().find(|(k, _)| k == key) {
+                Some((_, old)) => *old = value,
+                None => fields.push((key.to_string(), value)),
+            }
         }
     }
 
@@ -61,6 +100,16 @@ impl Json {
                         out.push(',');
                     }
                     item.write(out);
+                }
+                out.push(']');
+            }
+            Json::Points(points) => {
+                out.push('[');
+                for (i, point) in points.iter().enumerate() {
+                    if i > 0 {
+                        out.push(',');
+                    }
+                    point.write(out);
                 }
                 out.push(']');
             }

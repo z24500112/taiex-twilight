@@ -458,6 +458,8 @@ pub struct SlotInfo {
     pub index: u32,
     /// Declared `varip`: a calculation on a fill leaves it as it is.
     pub varip: bool,
+    /// Of an enum's: its members and their titles.
+    pub titles: Option<Rc<Vec<(String, String)>>>,
 }
 
 /// A written call of a built-in: what the generated JavaScript passes
@@ -497,6 +499,9 @@ pub struct InputMeta {
     pub title: String,
     pub kind: &'static str,
     pub defval: Setting,
+    /// Under what the engine looks for its value: the id of its site (`in_N`), the
+    /// variable's name, its title. None for a setting of the site's own.
+    pub names: Vec<String>,
     /// `pineActiveId`, `pineActive`.
     pub active: Option<(String, bool)>,
     pub display: Option<&'static str>,
@@ -519,6 +524,7 @@ pub struct Declaration {
     pub overlay: Option<bool>,
     /// `format.*`'s value (`"price"`, ...).
     pub format: Option<String>,
+    pub precision: Option<f64>,
     /// `max_labels_count`, `max_lines_count`, `max_boxes_count`,
     /// `max_polylines_count`: whatever number they are given.
     pub max_drawings: [Option<f64>; 4],

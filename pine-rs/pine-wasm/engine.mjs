@@ -10,7 +10,7 @@
 // at once: the engine waits within its call. send(text): a message of the engine.
 // After an error thrown by message() the engine is dead; make another of the module.
 
-const FLAGS = {rawPlots: 1, timing: 2, trace: 4, strategy: 8, keepCalls: 16}
+const FLAGS = {rawPlots: 1, timing: 2, trace: 4, strategy: 8, keepCalls: 16, prefetch: 32}
 export const OUT_OF_MEMORY = 'not supported yet: a script that needs this much memory'
 
 const encoder = new TextEncoder(), decoder = new TextDecoder()
@@ -23,6 +23,7 @@ export class PineEngine {
     const pine = {
       clock,
       date: now,
+      pow: Math.pow,
       send: (at, length) => send(text(at, length)),
       read: (at, length, answerLength) => {
         const [answer, bytes] = this.#put(read(text(at, length)))

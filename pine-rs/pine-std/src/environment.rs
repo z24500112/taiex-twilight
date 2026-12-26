@@ -67,6 +67,7 @@ pub fn ty(name: &str) -> Option<Ty> {
         "dividends" | "earnings" => forecast(name).map(|(_, _, ty)| ty),
         "chart" => Some(match field {
             "bg_color" | "fg_color" => Ty::Color,
+            "left_visible_bar_time" | "right_visible_bar_time" => Ty::Int,
             "is_standard" | "is_heikinashi" | "is_kagi" | "is_linebreak" | "is_pnf"
             | "is_range" | "is_renko" => Ty::Bool,
             _ => return None,
@@ -148,6 +149,12 @@ pub struct Market<'a> {
     pub light: bool,
     /// `Date.now()`.
     pub now: f64,
+    /// The times of the first and the last bar the chart shows, where the host says.
+    pub visible: Option<(f64, f64)>,
+    /// The kind of the chart's bars, as its ticker says; empty for candles.
+    pub style: &'a str,
+    /// The bars are a Taiwan stock's or index's as they trade, in its time zone.
+    pub taiwan: bool,
 }
 
 /// The value of an environment name for this run.
@@ -158,6 +165,11 @@ pub fn resolve(name: &str, market: &Market) -> Result<EnvValue, String> {
     let constant = |v: Value| Ok(EnvValue::Const(v));
     if let Some((space, field, _)) = forecast(name) {
         return Ok(EnvValue::Forecast(space, field));
+    }
+    if let ("chart", "left_visible_bar_time" | "right_visible_bar_time") = (space, field) {
+        let right = field.starts_with("right");
+        let time = market.visible.map(|(l, r)| if right { r } else { l });
+        return Ok(EnvValue::Visible { right, time });
     }
     match space {
         NOW => constant(Value::Num(market.now)),
@@ -185,17 +197,41 @@ pub fn resolve(name: &str, market: &Market) -> Result<EnvValue, String> {
             "isfirstbar" | "isfirstbar_regular" => Ok(EnvValue::FirstOfDay),
             // On minutes the exchange session's close decides
             // (`bindSessionClose`).
-            _ if matches!(unit, Some("" | "S")) => Err(format!("{name} of an intraday chart")),
-            _ => Ok(EnvValue::LastOfDay),
+            _ => {
+                let of = |field: &str| match (market.symbol)(field) {
+                    Some(Value::Str(hours)) => Some(hours),
+                    _ => None,
+                };
+                let hours = match (field, market.session) {
+                    ("islastbar", Some("extended")) => of("session_extended").or(of("session")),
+                    _ => of("session"),
+                };
+                let hours = hours.filter(|h| {
+                    let minutes = matches!(unit, Some("" | "S"));
+                    minutes && market.taiwan && h.as_str().contains('-')
+                });
+                Ok(match hours {
+                    Some(hours) => EnvValue::ClosesSession(
+                        std::rc::Rc::from(hours.as_str()),
+                        crate::projection::closes_session,
+                    ),
+                    None => EnvValue::LastOfDay,
+                })
+            }
         },
         _ => constant(match (field, market.light) {
             ("bg_color", true) => Value::str("#ffffff"),
             ("bg_color", false) => Value::str("#151619"),
             ("fg_color", true) => Value::str("#1e293b"),
             ("fg_color", false) => Value::str("#b2b5be"),
-            // Only standard charts reach this engine.
-            ("is_standard", _) => Value::Bool(true),
-            _ => Value::Bool(false),
+            ("is_standard", _) => Value::Bool(matches!(market.style, "" | "standard")),
+            ("is_heikinashi", _) => Value::Bool(market.style == "heikinashi"),
+            // `is_kagi`, `is_renko`, …: the kind with its settings.
+            (kind, _) => Value::Bool(
+                kind.strip_prefix("is_")
+                    .and_then(|kind| market.style.strip_prefix(kind))
+                    .is_some_and(|rest| rest.starts_with('-')),
+            ),
         }),
     }
 }

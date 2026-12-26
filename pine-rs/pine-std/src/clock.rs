@@ -521,6 +521,33 @@ pub fn log_error(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
     log(state, site, args, "error")
 }
 
+/// `alert(message, freq)`: on a bar that is still forming, once for each call
+/// written unless `freq` says always (`Nu.any` of the bundle).
+pub fn alert(state: &mut State, site: &CallSite, args: &[Value]) -> Result {
+    if !state.bars.forming(state.idx) {
+        return Ok(Value::Undef);
+    }
+    let freq = match args.get(1) {
+        None | Some(Value::Undef) => "once_per_bar",
+        Some(Value::Str(freq)) => freq.as_str(),
+        _ => "",
+    };
+    let sent = match freq {
+        // The bar is not finished.
+        "once_per_bar_close" => true,
+        "once_per_bar" => state.alerts.fired.iter().any(|a| {
+            let own = a.freq.as_deref() == Some("once_per_bar") && *a.id == *site.id;
+            own && a.bar == state.idx
+        }),
+        _ => false,
+    };
+    if !sent {
+        let message = arg(args, 0).to_js_string().as_str().to_string();
+        state.fire(site.id.to_string(), message, None, Some(freq.to_string()));
+    }
+    Ok(Value::Undef)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
